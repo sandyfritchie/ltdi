@@ -129,7 +129,7 @@ function svcTile(id, own, open, via, wname, unnamed, lname) {
   const asStd = !on && unnamed && unnamed[id] ? (BY[unnamed[id]] || {}).name || unnamed[id] : '';
   const measured = ['% of English', 'accuracy', 'chrF'].includes(f.unit);
   // figures, features and levels are in "Sources, dates and notes", not on the tile; hover still has the source
-  const hover = [f.source, asStd ? `The company lists ${asStd} for a country where ${lname} is spoken, but doesn\u2019t say it\u2019s ${lname}, so the Index counts it for ${asStd}. It may well handle ${lname} speech; the company doesn\u2019t say.` : '', lo ? 'Not in the app\u2019s language setting. The company says the assistant can be used in other languages too, so the Index leaves this out rather than counting it as missing.' : ''].filter(Boolean).join('\n');
+  const hover = [f.source, asStd ? `The provider lists ${asStd} for a country where ${lname} is spoken, but doesn\u2019t say it\u2019s ${lname}, so the Index counts it for ${asStd}. It may well handle ${lname} speech; the company doesn\u2019t say.` : '', lo ? 'Not in the app\u2019s language setting. The company says the assistant can be used in other languages too, so the Index leaves this out rather than counting it as missing.' : ''].filter(Boolean).join('\n');
   const detail = thru ? `Through ${wname}` : '';
   return `<a class="tile ${thru ? 'thru' : on ? 'on' : 'off'}"${pv} href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
     <span class="mark" aria-hidden="true">${thru ? '↳' : on ? '✓' : '–'}</span>
@@ -235,7 +235,7 @@ function svcFacts(id, facts) {
   out.marks = figure ? marksOf(id) : '';
   return out;
 }
-const markKey = used => [used.includes(MARKS.own) ? `${MARKS.own} Measured by the company that makes it, so shown but not scored` : '',
+const markKey = used => [used.includes(MARKS.own) ? `${MARKS.own} Measured by its provider, so shown but not scored` : '',
   used.includes(MARKS.hidden) ? `${MARKS.hidden} On test data that isn\u2019t public, so the figure can\u2019t be checked` : '',
   used.includes('W') ? 'WER = word error rate' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
 // a disclosure triangle, drawn the same for every drop-down in the panels
