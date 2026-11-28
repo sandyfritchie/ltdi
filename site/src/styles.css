@@ -152,7 +152,6 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 .tbar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; background: var(--rule); }
 .tbar i { display: block; height: 100%; }
 .tbar-key { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-.tbar-key .tk-sep { font-style: italic; }
 .tbar-key i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 .rgaps { display: grid; grid-template-columns: repeat(3, 6.6em); gap: 0 14px; justify-content: start; }
 .rgcol { display: grid; gap: 6px; align-content: start; }
