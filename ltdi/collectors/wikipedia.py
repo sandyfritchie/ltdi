@@ -85,6 +85,7 @@ def collect() -> list[Record]:
                         "since most beyond that are bot-generated")
         out.append(Record(code, "wikipedia_articles", articles, "articles", "Wikipedia", src, method="api",
                           note="; ".join(note)))
-        out.append(Record(code, "wikipedia_active_editors", editors, "editors", "Wikipedia", src, method="api",
+        stats = src + "wiki/Special:Statistics" if eds else src  # its active registered users
+        out.append(Record(code, "wikipedia_active_editors", editors, "editors", "Wikipedia", stats, method="api",
                           note="Registered users with an edit in the last 30 days" if editors else ""))
     return out
