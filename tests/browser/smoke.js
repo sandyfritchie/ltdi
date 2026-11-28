@@ -30,11 +30,15 @@ const fail = [];
     const p = await b.newPage({ viewport: { width, height: 900 } });
     for (const v of ['/', '/#map', '/#charts', '/#opportunities', '/#plan']) {
       await p.goto(BASE + v); await p.waitForTimeout(1500);
+      // the first block after the filter row, and on Ranking the table too, so a summary that grows
+      // above it counts (elsewhere the blocks below change with what's filtered, as they should)
       const below = () => p.evaluate(() => { const c = document.querySelector('#view .controls'); let n = c && c.nextElementSibling;
-        while (n && !n.offsetHeight) n = n.nextElementSibling; return n ? Math.round(n.getBoundingClientRect().top + scrollY) : null; });
+        while (n && !n.offsetHeight) n = n.nextElementSibling;
+        const t = document.querySelector('#view .ranktab'), top = e => Math.round(e.getBoundingClientRect().top + scrollY);
+        return n ? [top(n), t ? top(t) : ''].join(',') : null; });
       const before = await below();
       const box = await p.$('#view .controls details.msel');
-      if (before == null || !box) continue;
+      if (!before || !box) continue;
       await box.evaluate(d => { d.open = true; });
       const tick = await box.$('input[type=checkbox]');
       if (!tick) continue;
@@ -43,7 +47,7 @@ const fail = [];
       const sel = await p.$('#view .controls select');  // and a provider or team, where the row has one
       if (sel) { const vs = await sel.$$eval('option', o => o.map(x => x.value)); if (vs.length > 2) { await sel.selectOption(vs[2]); await p.waitForTimeout(800); } }
       const after = await below();
-      if (after !== before) fail.push(`${width} ${v}: setting a filter moved the content below it by ${after - before}px`);
+      if (after !== before) fail.push(`${width} ${v}: setting a filter moved the content below it (${before} to ${after})`);
     }
     await p.close();
   }
