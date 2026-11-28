@@ -81,7 +81,7 @@ weight = 0.075
 # Speech: hours summed across open datasets (Common Voice, FLEURS, YODAS, WAXAL,
 # Shrutilipi, Kathbath, IndicVoices, Vaani, NaijaVoices, Multilingual LibriSpeech)
 [dimensions.data.indicators.open_speech_hours]
-label = "Open transcribed speech (hours, all datasets)"
+label = "Open speech data (hours, all datasets)"
 scale = "log"
 min = 0
 max = 10000
@@ -178,7 +178,7 @@ llm = { indicator = "web_text_words", min = 1000000000 }
 # config/services.csv: one row per service.
 
 [dimensions.tech.technologies.keyboard]
-label = "Keyboard"
+label = "Keyboards"
 weight = 1
 
 [dimensions.tech.technologies.speech_input]
@@ -190,7 +190,7 @@ label = "Text-to-speech"
 weight = 1
 
 [dimensions.tech.technologies.mt]
-label = "Machine translation"
+label = "Translation"
 weight = 1
 
 [dimensions.tech.technologies.llm]

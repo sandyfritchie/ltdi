@@ -44,7 +44,7 @@ const SORTS = {
   rank: ['#', l => l.rank ?? 1e9, 1], name: ['Language', l => l.name.toLowerCase(), 1], speakers: ['Speakers', l => vSpk(l) || 0, -1],
   online: ['Online', l => vOn(l) || 0, -1],
   ltdi: ['LTDI', l => l.ltdi, -1], tier: ['Tier', l => l.ltdi, -1],
-  gaps: ['Gaps', l => Object.values(l.gaps).reduce((n, g) => n + GAP_WEIGHT[g], 0) * 1e5 + (l.rank ?? 9e4), 1],  // fewest first
+  gaps: ['Opportunities', l => Object.values(l.gaps).reduce((n, g) => n + GAP_WEIGHT[g], 0) * 1e5 + (l.rank ?? 9e4), 1],  // fewest first
 };
 function sortBtn(key, inner = SORTS[key][0]) {
   const on = sortBy === key, arr = on ? (sortDir === SORTS[key][2] ? (SORTS[key][2] > 0 ? '▲' : '▼') : (SORTS[key][2] > 0 ? '▼' : '▲')) : '';
@@ -72,7 +72,7 @@ function gapsCell(l) {
 // several are counted in each), the share of languages and of speakers in each tier, and the
 // speakers whose language has no commercial service for each main technology
 const pctBand = r => r >= 0.75 ? 4 : r >= 0.5 ? 3 : r >= 0.25 ? 2 : 1;  // share online, for colour
-const GAP_SHORT = { speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'LLM app lists', keyboard: 'Keyboard', assistant: 'Voice assistant' };
+const GAP_SHORT = { speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'LLM app lists', keyboard: 'Keyboards', assistant: 'Voice assistant' };
 const GAP_TITLE = { llm: "Speakers whose language is in no major AI assistant's official language list (models may still answer in it)" };
 // technologies counted through a spoken variety's written standard ([written_standard] in the methodology)
 const WRITTEN_TECH = new Set(DATA.config.written_standard ? DATA.config.written_standard.technologies : []);
@@ -132,13 +132,13 @@ function ranking() {
       <span id="ctrywrap">${countryPicker()}</span>
       <span id="tierwrap">${tierPicker()}</span>
       <span id="endwrap" title="UNESCO's endangerment level, from LinguaMeta and Glottolog. Extinct languages are listed only when chosen here">${endPicker()}</span>
-      <label class="switch" title="Show only languages with a gap: a main technology with no commercial service, or only an open model or benchmark"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show gaps</label>
+      <label class="switch" title="Show only languages with an opportunity: a main technology with no commercial service, or only an open model or benchmark"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
     </div>
     <div class="rsum-wrap"><div id="rsum" class="rsum" aria-live="polite"></div></div>
     <div class="legend">
       ${DIMS.map(([k, , c]) => `<span><i class="sw" style="background:var(${c})"></i>${k === 'tech' ? 'Technology' : 'Data'}</span>`).join('\n      ')}
-      <span class="hide-sm">Gaps:</span>
+      <span class="hide-sm">Opportunities:</span>
       <span class="hide-sm"><span class="gap-i none">${TICON.tts}</span>No service found</span>
       <span class="hide-sm"><span class="gap-i open">${TICON.tts}</span>Open model or benchmark only</span>
     </div>

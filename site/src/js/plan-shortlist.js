@@ -10,7 +10,7 @@ let plan = { t: 'speech_input', from: 'none', codes: '', ex: true, com: false, q
 // The data target: how much open data each language should have, in orders of magnitude of the unit the
 // Open data column counts for the technology (0 in plan.tg: the technology's default)
 const PLAN_TARGETS = {
-  hours: { opts: [10, 100, 1e3, 1e4, 1e5, 1e6], def: 1e3, label: 'transcribed hours' },
+  hours: { opts: [10, 100, 1e3, 1e4, 1e5, 1e6], def: 1e3, label: 'hours of speech data' },
   pairs: { opts: [1e4, 1e5, 1e6, 1e7, 1e8, 1e9], def: 1e6, label: 'sentence pairs with English' },
   words: { opts: [1e6, 1e7, 1e8, 1e9, 1e10, 1e11], def: 1e8, label: 'words of web text' },
 };

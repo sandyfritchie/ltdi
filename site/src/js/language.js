@@ -49,10 +49,10 @@ function readiness(l, t, o = { com: false, q: 'all' }) {
   const llmResult = LLM_RESULTS.some(id => l._offers.has(id) && qualityOK(id, o.q));
   const unicode = ['Its script is in Unicode', fl('u')], cldr = ['Locale data in CLDR', fl('l')], text1m = ok => ['A million words of web text' + ok, ww >= 1e6];
   const list = {
-    speech_input: [[`10 hours or more of ${use}transcribed speech`, hours], ['An open speech recognition model' + (o.com ? ' licensed for commercial use' : ''), asrModel],
+    speech_input: [[`10 hours or more of ${use}speech data`, hours], ['An open speech-to-text model' + (o.com ? ' licensed for commercial use' : ''), asrModel],
       ['A published error rate on FLEURS', qv.asr_whisper_fleurs_wer != null && qualityOK('asr_open_whisper', o.q)],
       ['A public test set (FLEURS or Common Voice)', fl('f') || fl('c')], text1m(', for a language model')],
-    tts: [[`10 hours or more of ${use}transcribed speech`, hours], ['An open voice' + (o.com ? ' licensed for commercial use' : ''), voice],
+    tts: [[`10 hours or more of ${use}speech data`, hours], ['Open text-to-speech' + (o.com ? ' licensed for commercial use' : ''), voice],
       ['A keyboard to type text with', KB_ALL.some(id => l._offers.has(id))], text1m(', for text normalisation')],
     mt: [['100,000 sentence pairs with English', (l.ps || 0) >= 1e5], ['The FLORES-200 evaluation set', fl('F')],
       ['An open translation model' + (o.com ? ' licensed for commercial use' : ''), has('mt_open_nllb') || has('mt_open_madlad')],
@@ -64,7 +64,7 @@ function readiness(l, t, o = { com: false, q: 'all' }) {
     ocr: [unicode, ['A Noto font', fl('n')], ['An open OCR model (Tesseract)', has('ocr_open_tesseract')], text1m(', for training')],
     proofing: [['An open spell checker (Hunspell or LanguageTool)', has('proof_hunspell') || has('proof_languagetool')], text1m(''),
       ['A word-frequency list (Corpus Crawler)', fl('w')], ['A Universal Dependencies treebank', fl('d')]],
-    assistant: [['An open speech recognition model' + (o.com ? ' licensed for commercial use' : ''), asrModel], ['An open voice' + (o.com ? ' licensed for commercial use' : ''), voice],
+    assistant: [['An open speech-to-text model' + (o.com ? ' licensed for commercial use' : ''), asrModel], ['Open text-to-speech' + (o.com ? ' licensed for commercial use' : ''), voice],
       ['An LLM benchmark result or AI app listing', llmResult || ['llm_app_gemini', 'llm_app_copilot', 'llm_app_chatgpt'].some(id => l._offers.has(id))]],
   }[t] || [];
   return { items: list.map(([label, ok]) => ({ label, ok: !!ok })), n: list.filter(x => x[1]).length, of: list.length };
@@ -193,7 +193,7 @@ function speechDetail(l, facts) {
     ? `<p class="prov-sub">Not counted, as it isn\u2019t open data</p>${ptable(['Dataset', 'Hours', 'Access', 'Notes'], licensedShown(l.licensed).map(([name, steward, task, h, licence, paid, url, where]) =>
       `<tr><td><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${paid === 'yes' ? 'For a fee' : 'Data licence'}</td><td>${esc([steward, task, licence && licence[0].toLowerCase() + licence.slice(1), where && where !== 'the Mozilla Data Collective' ? `from ${where}` : 'on the Mozilla Data Collective'].filter(Boolean).join('; '))}</td></tr>`))}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more, listed in the database download</span></p>` : ''}` : '';
   if (!sets && !usable && !lic) return '';
-  return `<div class="prov-speech"><h4>Transcribed speech</h4>${usable}${sets}${lic}</div>`;
+  return `<div class="prov-speech"><h4>Speech data</h4>${usable}${sets}${lic}</div>`;
 }
 // Every value's source, retrieval date and note, in a list that opens by click, tap or keyboard
 // (the same details are on hover over each value, which touch and keyboard users can't reach)
@@ -331,7 +331,7 @@ function dimPanel(l, key, color) {
     const inds = Object.entries(cfg.indicators);
     for (const [ik, spec] of inds) {
       const f = facts[ik], n = d.indicators[ik];
-      const hover = f ? [f.source, 'Retrieved ' + f.retrieved, f.note].filter(Boolean).join('\n') : '';
+      const hover = f ? [f.source, 'Retrieved ' + fmtDay(f.retrieved), f.note].filter(Boolean).join('\n') : '';
       // web text comes from FineWeb-2, MADLAD-400 or HPLT 3.0, whichever holds most: the label names the one counted
       const name = ik === 'web_text_words' && f && f.source && ik in facts && f.source !== 'FineWeb' ? `Web text (${f.source.replace(' (clean)', '')} words)` : spec.label;
       const lab = f ? `<a class="indlink" href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">${esc(name)}</a>` : esc(name);
@@ -510,12 +510,12 @@ function whereLine(l, all) {
 // that matters, a link to the starter kit; coloured by kind of action, highest priority first
 function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
-  const card = o => `<a class="otile" href="#opp-${o.id}" title="${esc(`${OT[o.type].label}: ${o.title}`)}">
+  const card = o => `<a class="otile" href="#opp-${o.id}">
       <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span><b>${esc(o.short || o.title)}</b>${o.fact ? `<small>${esc(o.fact)}</small>` : ''}</a>`;
   return `<section class="dim wide opps-panel" style="--c:var(--opp)">
     <h3>Opportunities</h3>
     ${os.length ? `<div class="otiles">${os.map(card).join('')}</div>`
-      : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No gaps found in the indicators collected so far.'}</p>`}</section>`;
+      : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</section>`;
 }
 async function language(code) {
   if (code !== openFor) { provFocus = null; moreOpen = provsOpen = false; techOpen.clear(); dimOpen.clear(); openFor = code; }

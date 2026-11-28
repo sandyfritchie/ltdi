@@ -7,7 +7,7 @@ wikipedia_active_editors,Wikipedia editing community,Editors active in the last 
 flores200,FLORES-200,Professionally translated evaluation sentences,CC BY-SA 4.0,yes,https://github.com/facebookresearch/flores
 belebele,Belebele,Reading-comprehension questions,CC BY-SA 4.0,yes,https://github.com/facebookresearch/belebele
 mt_open_nllb,NLLB-200,Open translation model,CC BY-NC 4.0 (non-commercial),no,https://github.com/facebookresearch/fairseq/tree/nllb
-asr_open_whisper,Whisper,Open speech recognition model,MIT,yes,https://github.com/openai/whisper
+asr_open_whisper,Whisper,Open speech-to-text model,MIT,yes,https://github.com/openai/whisper
 cldr_coverage,Unicode CLDR,"Locale data: names, dates, numbers, character set",Unicode License v3,yes,https://cldr.unicode.org/
 kb_gboard,Android keyboard layout,A layout already shipping on Android,Not openly licensed,no,https://support.google.com/gboard/answer/6380730
 ui_firefox,Firefox localisation (Pontoon),Volunteer interface translations and terminology for the browser,MPL 2.0,yes,https://pontoon.mozilla.org/
@@ -17,7 +17,7 @@ proof_languagetool,LanguageTool,Open grammar and style checker,LGPL 2.1,yes,http
 lid_glotlid,GlotLID,Open language identification for 2000+ languages,Apache 2.0,yes,https://github.com/cisnlp/GlotLID
 lid_cld3,CLD3,Compact open language identifier,Apache 2.0,yes,https://github.com/google/cld3
 kb_open_keyman,Keyman keyboards,Open keyboard layouts from SIL and contributors,MIT (most layouts),varies,https://github.com/keymanapp/keyboards
-asr_open_mms,MMS speech recognition,Open speech recognition for 1100+ languages,CC BY-NC 4.0,no,https://github.com/facebookresearch/fairseq/tree/main/examples/mms
+asr_open_mms,MMS speech recognition,Open speech-to-text for 1100+ languages,CC BY-NC 4.0,no,https://github.com/facebookresearch/fairseq/tree/main/examples/mms
 tts_open_mms,MMS text-to-speech,Open text-to-speech models for 1100+ languages,CC BY-NC 4.0,no,https://github.com/facebookresearch/fairseq/tree/main/examples/mms
 speech_shrutilipi,Shrutilipi,Radio news bulletins aligned with transcripts (AI4Bharat),CC BY 4.0,yes,https://huggingface.co/datasets/ai4bharat/Shrutilipi
 speech_kathbath,Kathbath,Read speech from many speakers (AI4Bharat),CC BY 4.0,yes,https://huggingface.co/datasets/ai4bharat/kathbath

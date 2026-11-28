@@ -522,7 +522,7 @@ async function oppDetail(id) {
     </div>
     <h3 class="panel-h">Ready to use</h3>${kit}
     <h3 class="panel-h">Still needed</h3><div class="tablebox"><table class="otab">
-      <thead><tr><th>Gap</th><th>Notes</th></tr></thead>
+      <thead><tr><th>Opportunity</th><th>Notes</th></tr></thead>
       <tbody>${needs.map(([g, w]) => `<tr><td>${esc(g)}</td><td>${esc(w)}</td></tr>`).join('')}</tbody></table></div>
     ${countries ? `<h3 class="panel-h">Who it would reach</h3>${countries}` : ''}
     <details class="osrc"><summary>${TW}<h3 class="panel-h">Sources checked</h3></summary>${checked ? `<div class="tablebox"><table class="otab">
@@ -583,7 +583,7 @@ const SORTS = {
   rank: ['#', l => l.rank ?? 1e9, 1], name: ['Language', l => l.name.toLowerCase(), 1], speakers: ['Speakers', l => vSpk(l) || 0, -1],
   online: ['Online', l => vOn(l) || 0, -1],
   ltdi: ['LTDI', l => l.ltdi, -1], tier: ['Tier', l => l.ltdi, -1],
-  gaps: ['Gaps', l => Object.values(l.gaps).reduce((n, g) => n + GAP_WEIGHT[g], 0) * 1e5 + (l.rank ?? 9e4), 1],  // fewest first
+  gaps: ['Opportunities', l => Object.values(l.gaps).reduce((n, g) => n + GAP_WEIGHT[g], 0) * 1e5 + (l.rank ?? 9e4), 1],  // fewest first
 };
 function sortBtn(key, inner = SORTS[key][0]) {
   const on = sortBy === key, arr = on ? (sortDir === SORTS[key][2] ? (SORTS[key][2] > 0 ? '▲' : '▼') : (SORTS[key][2] > 0 ? '▼' : '▲')) : '';
@@ -611,7 +611,7 @@ function gapsCell(l) {
 // several are counted in each), the share of languages and of speakers in each tier, and the
 // speakers whose language has no commercial service for each main technology
 const pctBand = r => r >= 0.75 ? 4 : r >= 0.5 ? 3 : r >= 0.25 ? 2 : 1;  // share online, for colour
-const GAP_SHORT = { speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'LLM app lists', keyboard: 'Keyboard', assistant: 'Voice assistant' };
+const GAP_SHORT = { speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'LLM app lists', keyboard: 'Keyboards', assistant: 'Voice assistant' };
 const GAP_TITLE = { llm: "Speakers whose language is in no major AI assistant's official language list (models may still answer in it)" };
 // technologies counted through a spoken variety's written standard ([written_standard] in the methodology)
 const WRITTEN_TECH = new Set(DATA.config.written_standard ? DATA.config.written_standard.technologies : []);
@@ -671,13 +671,13 @@ function ranking() {
       <span id="ctrywrap">${countryPicker()}</span>
       <span id="tierwrap">${tierPicker()}</span>
       <span id="endwrap" title="UNESCO's endangerment level, from LinguaMeta and Glottolog. Extinct languages are listed only when chosen here">${endPicker()}</span>
-      <label class="switch" title="Show only languages with a gap: a main technology with no commercial service, or only an open model or benchmark"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show gaps</label>
+      <label class="switch" title="Show only languages with an opportunity: a main technology with no commercial service, or only an open model or benchmark"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
     </div>
     <div class="rsum-wrap"><div id="rsum" class="rsum" aria-live="polite"></div></div>
     <div class="legend">
       ${DIMS.map(([k, , c]) => `<span><i class="sw" style="background:var(${c})"></i>${k === 'tech' ? 'Technology' : 'Data'}</span>`).join('\n      ')}
-      <span class="hide-sm">Gaps:</span>
+      <span class="hide-sm">Opportunities:</span>
       <span class="hide-sm"><span class="gap-i none">${TICON.tts}</span>No service found</span>
       <span class="hide-sm"><span class="gap-i open">${TICON.tts}</span>Open model or benchmark only</span>
     </div>
@@ -791,10 +791,10 @@ function readiness(l, t, o = { com: false, q: 'all' }) {
   const llmResult = LLM_RESULTS.some(id => l._offers.has(id) && qualityOK(id, o.q));
   const unicode = ['Its script is in Unicode', fl('u')], cldr = ['Locale data in CLDR', fl('l')], text1m = ok => ['A million words of web text' + ok, ww >= 1e6];
   const list = {
-    speech_input: [[`10 hours or more of ${use}transcribed speech`, hours], ['An open speech recognition model' + (o.com ? ' licensed for commercial use' : ''), asrModel],
+    speech_input: [[`10 hours or more of ${use}speech data`, hours], ['An open speech-to-text model' + (o.com ? ' licensed for commercial use' : ''), asrModel],
       ['A published error rate on FLEURS', qv.asr_whisper_fleurs_wer != null && qualityOK('asr_open_whisper', o.q)],
       ['A public test set (FLEURS or Common Voice)', fl('f') || fl('c')], text1m(', for a language model')],
-    tts: [[`10 hours or more of ${use}transcribed speech`, hours], ['An open voice' + (o.com ? ' licensed for commercial use' : ''), voice],
+    tts: [[`10 hours or more of ${use}speech data`, hours], ['Open text-to-speech' + (o.com ? ' licensed for commercial use' : ''), voice],
       ['A keyboard to type text with', KB_ALL.some(id => l._offers.has(id))], text1m(', for text normalisation')],
     mt: [['100,000 sentence pairs with English', (l.ps || 0) >= 1e5], ['The FLORES-200 evaluation set', fl('F')],
       ['An open translation model' + (o.com ? ' licensed for commercial use' : ''), has('mt_open_nllb') || has('mt_open_madlad')],
@@ -806,7 +806,7 @@ function readiness(l, t, o = { com: false, q: 'all' }) {
     ocr: [unicode, ['A Noto font', fl('n')], ['An open OCR model (Tesseract)', has('ocr_open_tesseract')], text1m(', for training')],
     proofing: [['An open spell checker (Hunspell or LanguageTool)', has('proof_hunspell') || has('proof_languagetool')], text1m(''),
       ['A word-frequency list (Corpus Crawler)', fl('w')], ['A Universal Dependencies treebank', fl('d')]],
-    assistant: [['An open speech recognition model' + (o.com ? ' licensed for commercial use' : ''), asrModel], ['An open voice' + (o.com ? ' licensed for commercial use' : ''), voice],
+    assistant: [['An open speech-to-text model' + (o.com ? ' licensed for commercial use' : ''), asrModel], ['Open text-to-speech' + (o.com ? ' licensed for commercial use' : ''), voice],
       ['An LLM benchmark result or AI app listing', llmResult || ['llm_app_gemini', 'llm_app_copilot', 'llm_app_chatgpt'].some(id => l._offers.has(id))]],
   }[t] || [];
   return { items: list.map(([label, ok]) => ({ label, ok: !!ok })), n: list.filter(x => x[1]).length, of: list.length };
@@ -935,7 +935,7 @@ function speechDetail(l, facts) {
     ? `<p class="prov-sub">Not counted, as it isn\u2019t open data</p>${ptable(['Dataset', 'Hours', 'Access', 'Notes'], licensedShown(l.licensed).map(([name, steward, task, h, licence, paid, url, where]) =>
       `<tr><td><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${paid === 'yes' ? 'For a fee' : 'Data licence'}</td><td>${esc([steward, task, licence && licence[0].toLowerCase() + licence.slice(1), where && where !== 'the Mozilla Data Collective' ? `from ${where}` : 'on the Mozilla Data Collective'].filter(Boolean).join('; '))}</td></tr>`))}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more, listed in the database download</span></p>` : ''}` : '';
   if (!sets && !usable && !lic) return '';
-  return `<div class="prov-speech"><h4>Transcribed speech</h4>${usable}${sets}${lic}</div>`;
+  return `<div class="prov-speech"><h4>Speech data</h4>${usable}${sets}${lic}</div>`;
 }
 // Every value's source, retrieval date and note, in a list that opens by click, tap or keyboard
 // (the same details are on hover over each value, which touch and keyboard users can't reach)
@@ -1073,7 +1073,7 @@ function dimPanel(l, key, color) {
     const inds = Object.entries(cfg.indicators);
     for (const [ik, spec] of inds) {
       const f = facts[ik], n = d.indicators[ik];
-      const hover = f ? [f.source, 'Retrieved ' + f.retrieved, f.note].filter(Boolean).join('\n') : '';
+      const hover = f ? [f.source, 'Retrieved ' + fmtDay(f.retrieved), f.note].filter(Boolean).join('\n') : '';
       // web text comes from FineWeb-2, MADLAD-400 or HPLT 3.0, whichever holds most: the label names the one counted
       const name = ik === 'web_text_words' && f && f.source && ik in facts && f.source !== 'FineWeb' ? `Web text (${f.source.replace(' (clean)', '')} words)` : spec.label;
       const lab = f ? `<a class="indlink" href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">${esc(name)}</a>` : esc(name);
@@ -1252,12 +1252,12 @@ function whereLine(l, all) {
 // that matters, a link to the starter kit; coloured by kind of action, highest priority first
 function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
-  const card = o => `<a class="otile" href="#opp-${o.id}" title="${esc(`${OT[o.type].label}: ${o.title}`)}">
+  const card = o => `<a class="otile" href="#opp-${o.id}">
       <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span><b>${esc(o.short || o.title)}</b>${o.fact ? `<small>${esc(o.fact)}</small>` : ''}</a>`;
   return `<section class="dim wide opps-panel" style="--c:var(--opp)">
     <h3>Opportunities</h3>
     ${os.length ? `<div class="otiles">${os.map(card).join('')}</div>`
-      : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No gaps found in the indicators collected so far.'}</p>`}</section>`;
+      : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</section>`;
 }
 async function language(code) {
   if (code !== openFor) { provFocus = null; moreOpen = provsOpen = false; techOpen.clear(); dimOpen.clear(); openFor = code; }
@@ -2125,7 +2125,7 @@ function providersPage() {
       <li><b>Publish a complete language list for each product</b>, with a code for each entry (BCP-47, such as sw or ar-EG) and the variety's name where a locale is a distinct variety ("Egyptian Arabic", not "Arabic (Egypt)"). A machine-readable table on a documentation page is easiest to keep in step with launches.</li>
       <li><b>Say what each list means:</b> the languages a model is meant to work in, the languages an app's interface is translated into, or both.</li>
       <li><b>Publish per-language accuracy on a public test set</b>, such as FLEURS for speech or FLORES-200 for translation, and better still have it measured independently. Only independent figures change scores, but your own help users judge where a product is ready.</li>
-      <li><b>Look at the gaps.</b> The Opportunities page lists, for each language, the services that don't offer it yet and the open data that could get them started; filter it by company to see your own.</li>
+      <li><b>Look at the opportunities.</b> The Opportunities page lists, for each language, the services that don't offer it yet and the open data that could get them started; filter it by company to see your own.</li>
       <li><b>Release data and models openly.</b> Open speech, text and evaluation data for underrepresented languages raise every company's starting point, and count towards the data dimension for those languages.</li>
     </ul>
     <p>Every change to the data, including each correction, is in the repository's public history, with its source.</p>
@@ -2184,7 +2184,7 @@ FROM dataset_languages dl JOIN datasets d ON d.id = dl.dataset
 WHERE dl.language = 'ha' AND d.category = 'speech'
   AND d.counted AND d.commercial_use = 'yes'
 ORDER BY dl.amount DESC;</pre>
-    <p>Or, in Python with pandas, the languages with more than 100 hours of open speech and no speech recognition from a major company:</p>
+    <p>Or, in Python with pandas, the languages with more than 100 hours of open speech and no speech-to-text from a major provider:</p>
     <pre class="dbcode">import pandas as pd
 t = lambda n: pd.read_csv(f"ltdi-database-${esc(ed)}/{n}.csv")
 langs, facts, svc, offers = t("languages"), t("language_facts"), t("services"), t("service_languages")
@@ -2225,7 +2225,7 @@ function about() {
     <h3>What it's for</h3>
     <ul class="aims">
       <li><b>The whole picture.</b> Every language with a record, not only the hundred or so that technology companies and benchmarks usually report on, so the gap between the best- and least-served languages is visible.</li>
-      <li><b>Gaps you can act on.</b> Which technologies, services and kinds of data a language lacks, one language at a time, with the Opportunities pages suggesting where builders, researchers and funders could make the most difference.</li>
+      <li><b>Opportunities you can act on.</b> Which technologies, services and kinds of data a language lacks, one language at a time, with the Opportunities pages suggesting where builders, researchers and funders could make the most difference.</li>
       <li><b>Speakers, not just languages.</b> How many people each language reaches, where they live and how many are online, so the views can be weighed by people as well as by languages.</li>
       <li><b>Checkable.</b> Every value on a language's page links to its source, and the code and data are open on <a href="${REPO_URL}" target="_blank" rel="noopener">GitHub</a>.</li>
       <li><b>Change over time.</b> Where a source keeps a record, the Charts show how support has grown since 2019.</li>
@@ -2247,7 +2247,7 @@ function about() {
     <h3>The Plan tab's columns</h3>
     <p>Online in 5 years is the number of a language's speakers expected to be online in five years (for text technologies, online and able to text), with their share of its speakers. Countries are ISO 3166 codes, most speakers first, leaving out countries where only immigrant communities speak it, so the code, script and a country give a locale (pnb-Arab-PK).</p>
     <p>Open models are those listed for the language; † marks a licence that doesn't permit commercial use, and the commercial-use switch leaves them out. Their makers publish quality figures, each on their own test data, which say too little to compare languages by, so they aren't shown.</p>
-    <p>Speech is counted in hours of transcribed speech in the open datasets tracked, in three kinds. Read: Common Voice, Kathbath, NaijaVoices, Multilingual LibriSpeech, NCHLT Speech, and read speech shared on the Mozilla Data Collective (BibleTTS, Digital Divide Data and others). Spontaneous, people speaking in their own words: Common Voice Spontaneous Speech, WAXAL, AfriVoice, WaZoBiaSpeech, IndicVoices, SPRING-INX, Vaani. Media: Shrutilipi's radio news, VoxPopuli's European Parliament speeches, and YouTube videos with their uploaders' subtitles in YODAS2, counted by the share of a sample of subtitles that is in the language. Total hours adds the three. A tick under FLEURS test set means the language is one of the 102 in FLEURS, Google's public test set of about 12 hours of read speech a language; it stays out of training, so it doesn't count towards the data target.</p>
+    <p>Speech is counted in hours of speech data in the open datasets tracked, in three kinds. Read: Common Voice, Kathbath, NaijaVoices, Multilingual LibriSpeech, NCHLT Speech, and read speech shared on the Mozilla Data Collective (BibleTTS, Digital Divide Data and others). Spontaneous, people speaking in their own words: Common Voice Spontaneous Speech, WAXAL, AfriVoice, WaZoBiaSpeech, IndicVoices, SPRING-INX, Vaani. Media: Shrutilipi's radio news, VoxPopuli's European Parliament speeches, and YouTube videos with their uploaders' subtitles in YODAS2, counted by the share of a sample of subtitles that is in the language. Total hours adds the three. A tick under FLEURS test set means the language is one of the 102 in FLEURS, Google's public test set of about 12 hours of read speech a language; it stays out of training, so it doesn't count towards the data target.</p>
     <p>Sentence pairs with English are those in OPUS, plus those professionally translated for Google's SMOL and GATITOS. Words of web text are those in FineWeb-2, or MADLAD-400 or HPLT 3.0 where one holds more. Short of the target is how many more are needed to reach the data target chosen. With the commercial-use switch on, only speech datasets whose licence permits commercial use are counted; OPUS corpora carry their own licences, which aren't checked.</p>
     <p>The CSV adds each language's readiness and the commercial services that offer it.</p>
     <h3>Caveats and shortcomings</h3>
@@ -2272,7 +2272,7 @@ function about() {
     </ul>
     <h4>Technology</h4>
     <ul>
-      <li>Coverage is read from each company's published language lists, which can lag behind or run ahead of what a product actually does, and "supported" means different things to different vendors. A few lists are read by hand where no page could be read automatically.</li>
+      <li>Coverage is read from each provider's published language lists, which can lag behind or run ahead of what a product actually does, and "supported" means different things to different providers. A few lists are read by hand where no page could be read automatically.</li>
       <li>Quality is published for few languages. Only results measured independently of the service's maker, in the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years, change scores: a weak result counts for less, down to half. Elsewhere a listed service counts in full, however well it works. Companies' own figures and older results are shown on language pages but not scored. So for most services and languages the Index records whether a language is offered, not how well it works.</li>
       <li>LLM support means the languages each company documents for its chat app (ChatGPT, Gemini, Copilot), from its official list. A model may also work, unevenly, in languages its list doesn't name; the Index counts what each company commits to, which it can check the same way for every company.</li>
       <li>Regional providers count together as one extra service, and only for the languages they offer.</li>
@@ -2328,7 +2328,7 @@ let plan = { t: 'speech_input', from: 'none', codes: '', ex: true, com: false, q
 // The data target: how much open data each language should have, in orders of magnitude of the unit the
 // Open data column counts for the technology (0 in plan.tg: the technology's default)
 const PLAN_TARGETS = {
-  hours: { opts: [10, 100, 1e3, 1e4, 1e5, 1e6], def: 1e3, label: 'transcribed hours' },
+  hours: { opts: [10, 100, 1e3, 1e4, 1e5, 1e6], def: 1e3, label: 'hours of speech data' },
   pairs: { opts: [1e4, 1e5, 1e6, 1e7, 1e8, 1e9], def: 1e6, label: 'sentence pairs with English' },
   words: { opts: [1e6, 1e7, 1e8, 1e9, 1e10, 1e11], def: 1e8, label: 'words of web text' },
 };

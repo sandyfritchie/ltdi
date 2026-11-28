@@ -86,7 +86,7 @@ function providersPage() {
       <li><b>Publish a complete language list for each product</b>, with a code for each entry (BCP-47, such as sw or ar-EG) and the variety's name where a locale is a distinct variety ("Egyptian Arabic", not "Arabic (Egypt)"). A machine-readable table on a documentation page is easiest to keep in step with launches.</li>
       <li><b>Say what each list means:</b> the languages a model is meant to work in, the languages an app's interface is translated into, or both.</li>
       <li><b>Publish per-language accuracy on a public test set</b>, such as FLEURS for speech or FLORES-200 for translation, and better still have it measured independently. Only independent figures change scores, but your own help users judge where a product is ready.</li>
-      <li><b>Look at the gaps.</b> The Opportunities page lists, for each language, the services that don't offer it yet and the open data that could get them started; filter it by company to see your own.</li>
+      <li><b>Look at the opportunities.</b> The Opportunities page lists, for each language, the services that don't offer it yet and the open data that could get them started; filter it by company to see your own.</li>
       <li><b>Release data and models openly.</b> Open speech, text and evaluation data for underrepresented languages raise every company's starting point, and count towards the data dimension for those languages.</li>
     </ul>
     <p>Every change to the data, including each correction, is in the repository's public history, with its source.</p>
@@ -145,7 +145,7 @@ FROM dataset_languages dl JOIN datasets d ON d.id = dl.dataset
 WHERE dl.language = 'ha' AND d.category = 'speech'
   AND d.counted AND d.commercial_use = 'yes'
 ORDER BY dl.amount DESC;</pre>
-    <p>Or, in Python with pandas, the languages with more than 100 hours of open speech and no speech recognition from a major company:</p>
+    <p>Or, in Python with pandas, the languages with more than 100 hours of open speech and no speech-to-text from a major provider:</p>
     <pre class="dbcode">import pandas as pd
 t = lambda n: pd.read_csv(f"ltdi-database-${esc(ed)}/{n}.csv")
 langs, facts, svc, offers = t("languages"), t("language_facts"), t("services"), t("service_languages")
@@ -186,7 +186,7 @@ function about() {
     <h3>What it's for</h3>
     <ul class="aims">
       <li><b>The whole picture.</b> Every language with a record, not only the hundred or so that technology companies and benchmarks usually report on, so the gap between the best- and least-served languages is visible.</li>
-      <li><b>Gaps you can act on.</b> Which technologies, services and kinds of data a language lacks, one language at a time, with the Opportunities pages suggesting where builders, researchers and funders could make the most difference.</li>
+      <li><b>Opportunities you can act on.</b> Which technologies, services and kinds of data a language lacks, one language at a time, with the Opportunities pages suggesting where builders, researchers and funders could make the most difference.</li>
       <li><b>Speakers, not just languages.</b> How many people each language reaches, where they live and how many are online, so the views can be weighed by people as well as by languages.</li>
       <li><b>Checkable.</b> Every value on a language's page links to its source, and the code and data are open on <a href="${REPO_URL}" target="_blank" rel="noopener">GitHub</a>.</li>
       <li><b>Change over time.</b> Where a source keeps a record, the Charts show how support has grown since 2019.</li>
@@ -208,7 +208,7 @@ function about() {
     <h3>The Plan tab's columns</h3>
     <p>Online in 5 years is the number of a language's speakers expected to be online in five years (for text technologies, online and able to text), with their share of its speakers. Countries are ISO 3166 codes, most speakers first, leaving out countries where only immigrant communities speak it, so the code, script and a country give a locale (pnb-Arab-PK).</p>
     <p>Open models are those listed for the language; † marks a licence that doesn't permit commercial use, and the commercial-use switch leaves them out. Their makers publish quality figures, each on their own test data, which say too little to compare languages by, so they aren't shown.</p>
-    <p>Speech is counted in hours of transcribed speech in the open datasets tracked, in three kinds. Read: Common Voice, Kathbath, NaijaVoices, Multilingual LibriSpeech, NCHLT Speech, and read speech shared on the Mozilla Data Collective (BibleTTS, Digital Divide Data and others). Spontaneous, people speaking in their own words: Common Voice Spontaneous Speech, WAXAL, AfriVoice, WaZoBiaSpeech, IndicVoices, SPRING-INX, Vaani. Media: Shrutilipi's radio news, VoxPopuli's European Parliament speeches, and YouTube videos with their uploaders' subtitles in YODAS2, counted by the share of a sample of subtitles that is in the language. Total hours adds the three. A tick under FLEURS test set means the language is one of the 102 in FLEURS, Google's public test set of about 12 hours of read speech a language; it stays out of training, so it doesn't count towards the data target.</p>
+    <p>Speech is counted in hours of speech data in the open datasets tracked, in three kinds. Read: Common Voice, Kathbath, NaijaVoices, Multilingual LibriSpeech, NCHLT Speech, and read speech shared on the Mozilla Data Collective (BibleTTS, Digital Divide Data and others). Spontaneous, people speaking in their own words: Common Voice Spontaneous Speech, WAXAL, AfriVoice, WaZoBiaSpeech, IndicVoices, SPRING-INX, Vaani. Media: Shrutilipi's radio news, VoxPopuli's European Parliament speeches, and YouTube videos with their uploaders' subtitles in YODAS2, counted by the share of a sample of subtitles that is in the language. Total hours adds the three. A tick under FLEURS test set means the language is one of the 102 in FLEURS, Google's public test set of about 12 hours of read speech a language; it stays out of training, so it doesn't count towards the data target.</p>
     <p>Sentence pairs with English are those in OPUS, plus those professionally translated for Google's SMOL and GATITOS. Words of web text are those in FineWeb-2, or MADLAD-400 or HPLT 3.0 where one holds more. Short of the target is how many more are needed to reach the data target chosen. With the commercial-use switch on, only speech datasets whose licence permits commercial use are counted; OPUS corpora carry their own licences, which aren't checked.</p>
     <p>The CSV adds each language's readiness and the commercial services that offer it.</p>
     <h3>Caveats and shortcomings</h3>
@@ -233,7 +233,7 @@ function about() {
     </ul>
     <h4>Technology</h4>
     <ul>
-      <li>Coverage is read from each company's published language lists, which can lag behind or run ahead of what a product actually does, and "supported" means different things to different vendors. A few lists are read by hand where no page could be read automatically.</li>
+      <li>Coverage is read from each provider's published language lists, which can lag behind or run ahead of what a product actually does, and "supported" means different things to different providers. A few lists are read by hand where no page could be read automatically.</li>
       <li>Quality is published for few languages. Only results measured independently of the service's maker, in the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years, change scores: a weak result counts for less, down to half. Elsewhere a listed service counts in full, however well it works. Companies' own figures and older results are shown on language pages but not scored. So for most services and languages the Index records whether a language is offered, not how well it works.</li>
       <li>LLM support means the languages each company documents for its chat app (ChatGPT, Gemini, Copilot), from its official list. A model may also work, unevenly, in languages its list doesn't name; the Index counts what each company commits to, which it can check the same way for every company.</li>
       <li>Regional providers count together as one extra service, and only for the languages they offer.</li>

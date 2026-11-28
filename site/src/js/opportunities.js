@@ -277,7 +277,7 @@ async function oppDetail(id) {
     </div>
     <h3 class="panel-h">Ready to use</h3>${kit}
     <h3 class="panel-h">Still needed</h3><div class="tablebox"><table class="otab">
-      <thead><tr><th>Gap</th><th>Notes</th></tr></thead>
+      <thead><tr><th>Opportunity</th><th>Notes</th></tr></thead>
       <tbody>${needs.map(([g, w]) => `<tr><td>${esc(g)}</td><td>${esc(w)}</td></tr>`).join('')}</tbody></table></div>
     ${countries ? `<h3 class="panel-h">Who it would reach</h3>${countries}` : ''}
     <details class="osrc"><summary>${TW}<h3 class="panel-h">Sources checked</h3></summary>${checked ? `<div class="tablebox"><table class="otab">

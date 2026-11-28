@@ -35,8 +35,8 @@ TYPES = {
 }
 
 TEAMS = {
-    "keyboards": "Keyboards and input",
-    "speech": "Speech recognition",
+    "keyboards": "Keyboards",
+    "speech": "Speech-to-text",
     "tts": "Text-to-speech",
     "translation": "Translation",
     "llm": "LLMs",
@@ -66,7 +66,7 @@ RULES = {
         "missing": "Agreement from speakers on one layout, converted to CLDR Keyboards format, then a launch on the "
                    "major phone keyboards."},
     "kb-features": {"teams": ["keyboards"], "starter": ["web_text_words", "wikipedia_articles"],
-        "missing": "A word list and prediction model built from the open text, and native speakers to review the "
+        "missing": "A word list and prediction model built from the web text, and native speakers to review the "
                    "suggestions."},
     "asr-vendors": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper"],
         "missing": "Launches in the remaining services, each checked against a held-out test set in the main "
@@ -78,9 +78,9 @@ RULES = {
         "missing": "A public test set of read speech (FLORES sentences can serve as prompts) and published error "
                    "rates for open and commercial models."},
     "asr-improve": {"teams": ["speech", "data"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper"],
-        "missing": "More transcribed speech in everyday domains, and fine-tuning of open models on it."},
+        "missing": "More speech data in everyday domains, and fine-tuning of open models on it."},
     "asr-collect": {"teams": ["data", "funding", "speech"], "starter": ["cv_validated_hours", "web_text_words"],
-        "missing": "Tens of hours of transcribed speech from many speakers, collected with informed consent and an "
+        "missing": "Tens of hours of speech data from many speakers, collected with informed consent and an "
                    "open licence."},
     "tts-vendors": {"teams": ["tts"], "starter": ["tts_open_mms", "cv_validated_hours"],
         "missing": "Launches in the remaining services, with native speakers rating naturalness and how numbers "
@@ -131,7 +131,7 @@ RULES = {
         "missing": "Checking the open dictionary's licence and quality with native speakers, then packaging it "
                    "for the major office suites and phone keyboards."},
     "proof-build": {"teams": ["proofing", "data"], "starter": ["web_text_words", "wikipedia_articles"],
-        "missing": "A word list built from the open text and reviewed by native speakers, in the open Hunspell "
+        "missing": "A word list built from the web text and reviewed by native speakers, in the open Hunspell "
                    "format that most spell-checkers read."},
     "va-vendors": {"teams": ["assistants"], "starter": VA_KIT,
         "missing": "Launches on the remaining assistants, with test commands from speakers of the main regional "
@@ -179,10 +179,10 @@ COVERAGE = {
     "asr-vendors": ("speech_input", "some", "share",
         lambda c: f"Speech-to-text is offered by {c['n']} of {c['of']} major services",
         lambda c: f"Some services already recognise this language. Open training data includes {_hours(c['hours'])} "
-                  f"of transcribed speech {c['sets']}."),
+                  f"of speech data {c['sets']}."),
     "asr-none": ("speech_input", "open", "share",
         lambda c: "No speech-to-text service found among those tracked, though open resources exist",
-        lambda c: f"Open datasets hold {_hours(c['hours'])} of transcribed speech"
+        lambda c: f"Open datasets hold {_hours(c['hours'])} of speech data"
                   + (", and an open model lists the language" if c["open"] else "") + "."),
     "tts-vendors": ("tts", "some", "share",
         lambda c: f"Text-to-speech is offered by {c['n']} of {c['of']} major services",
@@ -192,10 +192,10 @@ COVERAGE = {
         lambda c: "No cloud text-to-speech voice found among those tracked, though open resources exist",
         lambda c: "None of the cloud services checked has a voice for this language. "
                   + ("An open text-to-speech model already speaks it. " if c["open"] else "")
-                  + f"Open datasets hold {_hours(c['hours'])} of transcribed speech."),
+                  + f"Open datasets hold {_hours(c['hours'])} of speech data."),
     "tts-collect": ("tts", "none", "collect",
         lambda c: "Record a single-speaker voice for text-to-speech",
-        lambda c: "No cloud or open voice was found in the sources tracked, and open speech data is thin. A few hours of clean single-speaker "
+        lambda c: "No commercial or open text-to-speech was found in the sources tracked, and open speech data is thin. A few hours of clean single-speaker "
                   "recordings would unlock a usable voice."),
     "ui-platforms": ("interface", "some", "share",
         lambda c: f"The interface is translated on {c['n']} of {c['of']} major platforms",
@@ -225,7 +225,7 @@ COVERAGE = {
                   "processors don't check it yet."),
     "va-vendors": ("assistant", "some", "share",
         lambda c: f"{c['n']} of {c['of']} major voice assistants understand this language",
-        lambda c: "One assistant already works in this language, so speech recognition, a voice and language "
+        lambda c: "One assistant already works in this language, so speech-to-text, text-to-speech and language "
                   "understanding have been shown to be feasible."),
 }
 OPEN_HOURS = {"speech_input": 20, "tts": 10}  # this much open speech also counts as an open resource
@@ -235,7 +235,7 @@ SHORT = {
     "kb-platform": "Bring the keyboard to every platform", "kb-open": "Bring the keyboard to every platform",
     "kb-none": "Design a keyboard layout",
     "kb-features": "Add predictive text", "asr-vendors": "Bring speech-to-text to every platform", "asr-none": "Build the first speech-to-text model",
-    "asr-measure": "Measure speech recognition", "asr-improve": "Improve speech recognition",
+    "asr-measure": "Measure speech-to-text", "asr-improve": "Improve speech-to-text",
     "asr-collect": "Collect speech data", "tts-vendors": "Bring text-to-speech to every platform", "tts-share": "Build the first text-to-speech voice",
     "tts-collect": "Record a voice", "mt-vendors": "Bring translation to every platform", "llm-measure": "Benchmark LLMs",
     "llm-apps": "List it in AI assistants", "llm-improve": "Improve LLMs", "llm-reading": "Add it to Belebele",
@@ -247,7 +247,7 @@ SHORT = {
     "lid-none": "Add it to language identifiers",
     "wiki-community": "Grow Wikipedia editing", "document": "Start documenting it",
 }
-# Data cards whose title states the gap ("Only 13 hours of open transcribed speech found")
+# Data cards whose title states the gap ("Only 13 hours of open speech data found")
 TITLE_GAP = {"asr-collect", "text-collect", "wiki-community", "ocr-collect"}
 
 # Where an open model already exists, the step is bringing it to every platform, not building the first
@@ -382,12 +382,12 @@ def _va_needs(f: dict[str, Record], x: dict, offered: dict) -> list[list[str]]:
     if not (offered.get("speech_input") or x["speech_input"]):
         rows.append(["Build speech-to-text", "No speech-to-text model found, open or commercial."])
     elif wers and wers[0][0] > 25:
-        rows.append(["Improve speech recognition",
+        rows.append(["Improve speech-to-text",
                      f"Publicly available quality scores indicate low quality: {wers[0][1][0].lower() + wers[0][1][1:]}."])
     if not (offered.get("tts") or x["tts"]):
         rows.append(["Build a text-to-speech voice", "No voice found, open or commercial."])
     elif _v(f, "tts_open_espeak") and not any(_v(f, i) for i in TTS_OPEN if i != "tts_open_espeak"):
-        rows.append(["Build a more natural text-to-speech voice", "The only open voice is eSpeak's, which sounds robotic."])
+        rows.append(["Build a more natural text-to-speech voice", "The only open text-to-speech is eSpeak's, which sounds robotic."])
     llms = [OPEN_LLM_NAMES[i] for i in OPEN_LLM if _v(f, i)]
     if not llms:
         rows.append(["Build an LLM", "None of the open LLMs tracked lists this language."])
@@ -477,20 +477,20 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
         """What's available to build from: open models and data"""
         op = any(_v(f, i) for i in tech_cfg.get(name, {}).get("open", []))
         have, none = {
-            "speech_input": ([op and "an open model", cv and f"{_hours(cv)} of transcribed speech"],
-                             "no open model or transcribed speech found"),
-            "tts": ([op and "an open voice", cv and f"{_hours(cv)} of speech"], "no open voice or speech data found"),
+            "speech_input": ([op and "an open model", cv and f"{_hours(cv)} of speech data"],
+                             "no open model or speech data found"),
+            "tts": ([op and "open text-to-speech", cv and f"{_hours(cv)} of speech data"], "no open text-to-speech or speech data found"),
             "keyboard": ([op and "open layouts"], "no open layout found"),
             "mt": ([op and "an open model", parallel and f"{_words(parallel)} sentence pairs"],
                    "no open model or parallel text found"),
             "ocr": ([op and "an open model"], "no open model found"),
-            "proofing": ([op and "an open spell-checker", words and f"{_words(words)} words of open text"],
+            "proofing": ([op and "an open spell-checker", words and f"{_words(words)} words of web text"],
                          "no open spell-checker or text found"),
             "interface": ([op and "a volunteer browser translation"], "no volunteer translation found"),
             "assistant": ([_and([p for p, ok in (("speech-to-text", x["speech_input"]), ("text-to-speech", x["tts"]),
                                                  ("an LLM", x["llm"])) if ok]) if (x["speech_input"] or x["tts"] or x["llm"])
                            else ""], "no open speech-to-text, text-to-speech or LLM found"),
-            "llm": ([words and f"{_words(words)} words of open text"], "no open text found"),
+            "llm": ([words and f"{_words(words)} words of web text"], "no web text found"),
             "langid": ([words and f"{_words(words)} words of web text"], "no web text found"),
         }[name]
         have = [h for h in have if h]
@@ -530,26 +530,26 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
     # Keyboard features
     feats = _v(f, "kb_apple_features")
     if _v(f, "kb_apple") and feats is not None and feats < 2 and words >= 1e7:
-        add("kb-features", "share", "keyboard", "Predictive text and autocorrect could be built from open text",
+        add("kb-features", "share", "keyboard", "Predictive text and autocorrect could be built from web text",
             f"The iOS keyboard has {feats:.0f} of 4 typing features. The open web corpora tracked hold about {_words(words)} words "
             "of openly licensed web text, enough to train word prediction.",
             (4 - feats) / 4, ["kb_apple_features", "web_text_words"],
-            f"{feats:.0f} of 4 keyboard features, {_words(words)} words of open text available")
+            f"{feats:.0f} of 4 keyboard features, {_words(words)} words of web text available")
 
     # Speech-to-text: error rates and data
     wer = _v(f, "asr_whisper_fleurs_wer")
     if wer is not None and wer >= 100:
         if cv or any(_v(f, i) for i in ASR_OPEN):  # something to measure
-            add("asr-measure", "measure", "speech_input", "Not in the speech recognition error rates tracked here",
+            add("asr-measure", "measure", "speech_input", "Not in the speech-to-text error rates tracked here",
                 "The language isn't in the published FLEURS error-rate breakdowns we track, so builders can't "
-                "tell how usable open speech recognition is.",
+                "tell how usable open speech-to-text is.",
                 1.0, ["asr_whisper_fleurs_wer"], "No published error rate")
     elif wer is not None and wer >= 25:
-        add("asr-improve", "improve", "speech_input", f"Speech recognition makes about {wer:.0f} errors per 100 words",
+        add("asr-improve", "improve", "speech_input", f"Speech-to-text makes about {wer:.0f} errors per 100 words",
             "Measured on FLEURS with a leading open model. Below about 15% is comfortably usable for dictation.",
             (wer - 10) / 40, ["asr_whisper_fleurs_wer"], f"{wer:.0f}% word error rate, {available('speech_input')}")
     if cv < 20:
-        add("asr-collect", "collect", "speech_input", f"Only {_hours(cv)} of open transcribed speech found" if cv else "No open transcribed speech found in the datasets tracked",
+        add("asr-collect", "collect", "speech_input", f"Only {_hours(cv)} of open speech data found" if cv else "No open speech data found in the datasets tracked",
             "Counted across the open speech datasets we track. Image-prompted field collection has worked at "
             "scale for Indian and African languages.",
             1 - cv / 20, ["open_speech_hours"], line("speech_input"))
@@ -600,7 +600,7 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
     # Spelling and grammar: nothing open either, but enough text for a word list
     if "proof_office" in f and not _v(f, "proof_office") and not (_v(f, "proof_hunspell") or _v(f, "proof_languagetool")) \
             and words >= 1e7:
-        add("proof-build", "share", "proofing", "A spell-checker could be built from open text",
+        add("proof-build", "share", "proofing", "A spell-checker could be built from web text",
             f"No spell-checker was found in the sources tracked. The open web corpora tracked hold about {_words(words)} words, "
             "enough for a first word list.",
             1.0, ["proof_office", "proof_hunspell", "web_text_words"], line("proofing"))
@@ -608,13 +608,13 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
     # Voice assistants: none yet, but speech recognition and a voice exist
     if any(i in f for i in VA) and not offered["assistant"] and offered["speech_input"] and offered["tts"]:
         add("va-ready", "share", "assistant", "The building blocks for a voice assistant exist",
-            "Commercial speech recognition and a synthetic voice both exist, but no major assistant "
+            "Commercial speech-to-text and text-to-speech both exist, but no major assistant "
             "understands spoken requests in this language yet.",
             1.0, VA + ASR + TTS, f"{exists('assistant')}, commercial speech-to-text and text-to-speech available")
     elif any(i in f for i in VA) and not offered["assistant"] and (cv or any(_v(f, i) for i in ASR + ASR_OPEN)):
         add("va-none", "share", "assistant", "No voice assistant tracked understands this language",
             f"None of the {len(VA)} major voice assistants tracked understands spoken requests in this language, "
-            "and commercial speech recognition or a synthetic voice is missing too.",
+            "and commercial speech-to-text or text-to-speech is missing too.",
             1.0, VA + ASR_OPEN + TTS_OPEN + OPEN_LLM, line("assistant"))
 
     # Language identification (open tools only)
@@ -645,17 +645,17 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
             "Little text online limits language models and word prediction. Digitising books and news archives "
             "is often the fastest route.",
             1 - math.log10(max(words, 1e4) / 1e4) / 4, ["web_text_words"],
-            f"{_words(words)} words of open text" + (f" and {articles:,.0f} Wikipedia articles" if articles else "") + " available")
+            f"{_words(words)} words of web text" + (f" and {articles:,.0f} Wikipedia articles" if articles else "") + " available")
     elif not has_text and "web_text_words" in f:
-        add("text-collect", "collect", "data", "No open text found in the sources tracked",
+        add("text-collect", "collect", "data", "No web text found in the sources tracked",
             "Keyboards, spell-checkers, translation and language models all start from text. Books, news, "
             "community writing and transcribed recordings, digitised and published under an open licence, "
-            "are the first step.", 1.0, ["web_text_words", "wikipedia_articles"], "No open text or Wikipedia found")
+            "are the first step.", 1.0, ["web_text_words", "wikipedia_articles"], "No web text or Wikipedia found")
         out[-1]["short"] = "Collect text"
     editors = _v(f, "wikipedia_active_editors")
     if editors is not None and editors < 100 and has_wiki:
         add("wiki-community", "collect", "data", f"Wikipedia has {editors:.0f} active editors",
-            "A small editing community limits new open text. Edit-a-thons and translation drives with "
+            "A small editing community limits new web text. Edit-a-thons and translation drives with "
             "universities have grown communities elsewhere.",
             1 - editors / 100, ["wikipedia_active_editors"], f"{editors:.0f} active editors, {articles:,.0f} articles")
     for o in out:
@@ -750,7 +750,7 @@ def _abbr(n: float) -> str:
 def _size(fact: Record) -> str:
     v, u = fact.value, fact.unit
     if u == "hours":
-        return _abbr(v) + " hours of transcribed speech"
+        return _abbr(v) + " hours of speech data"
     if u in ("words", "articles", "sentence pairs", "utterances"):
         return f"{_abbr(v)} {u}"
     if u == "editors":

@@ -58,7 +58,7 @@ class FindTests(unittest.TestCase):
         fs = facts(**{**FULL, "proof_office": 0, "proof_hunspell": 1})
         self.assertIn("An open spell-checker exists that more word processors could adopt", titles(fs, "share"))
         fs = facts(**{**FULL, "proof_office": 0, "proof_hunspell": 0, "web_text_words": 5e7})
-        self.assertIn("A spell-checker could be built from open text", titles(fs))
+        self.assertIn("A spell-checker could be built from web text", titles(fs))
 
     def test_assistant_follows_speech_and_voice(self):
         no_va = {"va_google_assistant": 0, "va_siri": 0, "va_alexa": 0, "va_bixby": 0, "va_chatgpt_voice": 0, "va_claude_voice": 0}
