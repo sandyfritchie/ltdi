@@ -29,7 +29,7 @@ import re
 from ..http import fetch
 from ..records import Record
 from ._common import ltdi_codes
-from .vendors import UNRESOLVED, _read, code, named, save_entries
+from .vendors import UNRESOLVED, _read, code, named, save_entries, with_standard
 
 ELEVEN_STT = "https://elevenlabs.io/docs/overview/capabilities/speech-to-text.md"
 ELEVEN_TTS_V4 = "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4.md"
@@ -177,6 +177,7 @@ def collect() -> list[Record]:
              "asr_assemblyai": a_asr, "asr_speechmatics": s_asr}
     save_entries({"asr_elevenlabs": e_asr_n, "tts_elevenlabs": e_tts_n, "asr_deepgram": d_asr_n, "tts_deepgram": d_tts_n,
                   "asr_assemblyai": a_n, "asr_speechmatics": s_n})
+    found = {ind: with_standard(ind, cs) for ind, cs in found.items()}
     out = []
     for ind, (source, url) in META.items():
         if len(found[ind]) < (5 if ind == "tts_deepgram" else 20):

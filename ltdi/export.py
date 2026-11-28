@@ -70,9 +70,7 @@ TABLES: dict[str, list[tuple[str, str, str]]] = {
     ],
     "service_languages": [
         ("service", "string", "services.id"), ("language", "string", "languages.code"),
-        ("listing", "string", "listed (the service's list names it), listed_as_standard (a country locale the service doesn't name "
-                              "as this variety, counted for the standard language), or result (a benchmark result)"),
-        ("counted_as", "string", "For listed_as_standard: the code of the language it counts for"),
+        ("listing", "string", "listed (the service's list names it, or a country locale where it's spoken), or result (a benchmark result)"),
         ("result", "number", "For a benchmark or quality figure: the value"), ("result_unit", "string", "Its unit"),
         ("quality_year", "integer", "Year the quality figure was measured"),
         ("quality_by", "string", "independent, or own (measured by the service's maker)"),
@@ -194,9 +192,6 @@ def build(scores: dict) -> dict[str, list[dict]]:
         listed_only |= set(spec.get("listed_only", []))
     svc_ids = set()
     quality = {}  # quality indicator -> service
-    unnamed = defaultdict(dict)
-    for r in _csv_rows(DATA / "unnamed_locales.csv"):
-        unnamed[r["indicator"]][r["language"]] = r["counted_as"]
     svc_notes = {r["id"]: r["note"] for r in _csv_rows(CONFIG / "services.csv")}
     for s in scores["services"]:
         sid = s["id"]
@@ -216,21 +211,16 @@ def build(scores: dict) -> dict[str, list[dict]]:
             q = fs.get(s.get("quality") or "")
             if f and f["value"] and s["role"] != "measured":
                 out["service_languages"].append({
-                    "service": sid, "language": code, "listing": "listed", "counted_as": "",
+                    "service": sid, "language": code, "listing": "listed",
                     "result": q["value"] if q and q["value"] else "", "result_unit": q["unit"] if q and q["value"] else "",
                     "quality_year": s.get("quality_year") or "" if q and q["value"] else "",
                     "quality_by": s.get("quality_by") or "" if q and q["value"] else "",
                     "source_url": _url(f["url"], code), "retrieved": f["retrieved"], "note": f["note"]})
             elif f and f["value"] and s["role"] == "measured":
                 out["service_languages"].append({
-                    "service": sid, "language": code, "listing": "result", "counted_as": "", "result": f["value"],
+                    "service": sid, "language": code, "listing": "result", "result": f["value"],
                     "result_unit": f["unit"], "quality_year": s.get("quality_year") or "", "quality_by": s.get("quality_by") or "",
                     "source_url": _url(f["url"], code), "retrieved": f["retrieved"], "note": f["note"]})
-            elif code in unnamed.get(sid, {}):
-                out["service_languages"].append({
-                    "service": sid, "language": code, "listing": "listed_as_standard", "counted_as": unnamed[sid][code],
-                    "result": "", "result_unit": "", "quality_year": "", "quality_by": "", "source_url": "", "retrieved": "",
-                    "note": "The service lists a country locale where this variety is spoken but doesn't name the variety"})
 
     # Datasets: speech (resources.csv), the Data Collective's one by one, the licensed ones, text and benchmarks
     def dataset(id_, name, org, category, speech_type, description, licence, commercial, acc, counted, url):

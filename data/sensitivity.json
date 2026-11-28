@@ -14,20 +14,20 @@
   {
    "ranks": "61–200",
    "languages": 140,
-   "median_range": 14,
-   "within_10pct": 0.957
+   "median_range": 15,
+   "within_10pct": 0.95
   },
   {
    "ranks": "201–1,000",
-   "languages": 805,
-   "median_range": 290,
-   "within_10pct": 0.139
+   "languages": 807,
+   "median_range": 291,
+   "within_10pct": 0.138
   },
   {
    "ranks": "1,001 and below",
-   "languages": 3003,
-   "median_range": 448,
-   "within_10pct": 0.501
+   "languages": 3001,
+   "median_range": 447,
+   "within_10pct": 0.502
   }
  ],
  "scenarios": [
@@ -70,8 +70,8 @@
    "largest": [
     {
      "name": "Amharic",
-     "from": 72,
-     "to": 75
+     "from": 73,
+     "to": 76
     },
     {
      "name": "Yue Chinese",
@@ -102,18 +102,18 @@
    "largest": [
     {
      "name": "Lower Sorbian",
-     "from": 216,
+     "from": 217,
      "to": 201
     },
     {
-     "name": "Bavarian",
-     "from": 270,
-     "to": 257
+     "name": "Shan",
+     "from": 181,
+     "to": 168
     },
     {
-     "name": "Shan",
-     "from": 179,
-     "to": 167
+     "name": "Bavarian",
+     "from": 271,
+     "to": 258
     },
     {
      "name": "Kölsch",
@@ -121,9 +121,9 @@
      "to": 286
     },
     {
-     "name": "Low German",
-     "from": 198,
-     "to": 188
+     "name": "Venetian",
+     "from": 184,
+     "to": 175
     }
    ]
   }

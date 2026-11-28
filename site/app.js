@@ -100,7 +100,7 @@ async function need(...codes) {
     if (d.via) { (DATA.via ||= {})[c] = decode(d.via.facts); l.via_dims = d.via.dimensions; }
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
                        glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, written_in: d.written_in, shares_written: d.shares_written,
-                       script_source: d.script_source, endangerment_source: d.endangerment_source, joshi: d.joshi, ud: d.ud, census: d.census, sample: d.sample, hear: d.hear, evidence: d.evidence, unnamed: d.unnamed, licensed: d.licensed, lookalikes: d.lookalikes, literacy: d.literacy });
+                       script_source: d.script_source, endangerment_source: d.endangerment_source, joshi: d.joshi, ud: d.ud, census: d.census, sample: d.sample, hear: d.hear, evidence: d.evidence, licensed: d.licensed, lookalikes: d.lookalikes, literacy: d.literacy });
     l.opportunities = d.opportunities.map(o => ({ ...withRule(o, c), kit: o.kit.map(([i, size]) => ({ ...RES[i], id: i, size })) }));
   }));
 }
@@ -855,7 +855,7 @@ const ONLY_IF_MEASURED = new Set(['llm_afrobench_gpt4o', 'llm_afrobench_gemini']
 // Regional providers appear only where they offer the language: a row of 'not yet' tiles for every language would be noise
 const LISTED_ONLY = new Set(Object.values(DATA.config.dimensions.tech.technologies).flatMap(t => t.listed_only || []));
 const regionalOn = (t, facts) => (t.regional || []).filter(id => facts[id] && facts[id].value);
-function svcTile(id, own, open, via, wname, unnamed, lname) {
+function svcTile(id, own, open, via, wname) {
   // a spoken variety: where it isn't offered itself but its written standard is, the tile shows that
   const ownOn = own[id] && (own[id].unit === 'bool' ? !!own[id].value : true);
   const thru = !ownOn && via && via[id] && (via[id].unit === 'bool' ? !!via[id].value : true);
@@ -867,15 +867,13 @@ function svcTile(id, own, open, via, wname, unnamed, lname) {
   if (!f) return `<div class="tile off"${pv}><span class="mark" aria-hidden="true">–</span><div>${by}<b>${esc(name)}</b><small>${esc(kind)} · not benchmarked</small></div></div>`;
   const on = f.unit === 'bool' ? !!f.value : true;
   const lo = !on && LISTED_ONLY.has(id);  // an app's language setting: absence isn't a gap
-  // a country locale for this variety that the company doesn't name as the variety: it counts for the standard
-  const asStd = !on && unnamed && unnamed[id] ? (BY[unnamed[id]] || {}).name || unnamed[id] : '';
   const measured = ['% of English', 'accuracy', 'chrF'].includes(f.unit);
   // figures, features and levels are in "Sources, dates and notes", not on the tile; hover still has the source
-  const hover = [f.source, asStd ? `The provider lists ${asStd} for a country where ${lname} is spoken, but doesn\u2019t say it\u2019s ${lname}, so the Index counts it for ${asStd}. It may well handle ${lname} speech; the company doesn\u2019t say.` : '', lo ? 'Not in the app\u2019s language setting. The company says the assistant can be used in other languages too, so the Index leaves this out rather than counting it as missing.' : ''].filter(Boolean).join('\n');
+  const hover = [f.source, lo ? 'Not in the app\u2019s language setting. The provider says the assistant can be used in other languages too, so the Index leaves this out rather than counting it as missing.' : ''].filter(Boolean).join('\n');
   const detail = thru ? `Through ${wname}` : '';
   return `<a class="tile ${thru ? 'thru' : on ? 'on' : 'off'}"${pv} href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
     <span class="mark" aria-hidden="true">${thru ? '↳' : on ? '✓' : '–'}</span>
-    <div>${by}<b>${esc(name)}</b><small>${lo ? `Not in ${esc(kind[0].toLowerCase() + kind.slice(1))}` : esc(kind)}${on || measured || lo ? '' : asStd ? ` · listed as ${esc(asStd)}` : ''}</small>${detail ? `<span class="det">${esc(detail)}</span>` : ''}</div></a>`;
+    <div>${by}<b>${esc(name)}</b><small>${lo ? `Not in ${esc(kind[0].toLowerCase() + kind.slice(1))}` : esc(kind)}</small>${detail ? `<span class="det">${esc(detail)}</span>` : ''}</div></a>`;
 }
 
 // A technology's services, in tile order: the global providers, regional ones (where they offer it), open source,
@@ -1055,7 +1053,7 @@ function dimPanel(l, key, color) {
     for (const [tk, t] of Object.entries(cfg.technologies)) {
       const s = d.indicators[tk], sv = s == null ? 'not measured' : s.toFixed(2);
       const tiles = t.indicator ? localeTile(facts[t.indicator], vfacts && vfacts[t.indicator], wname)
-        : techIds(t, tk, facts).map(id => svcTile(id, facts, (t.open || []).includes(id), vfacts, wname, l.unnamed, l.name)).join('');
+        : techIds(t, tk, facts).map(id => svcTile(id, facts, (t.open || []).includes(id), vfacts, wname)).join('');
       // the score and bar always shown; the services it rests on behind the triangle
       const row = `<details class="techrow" data-tk="${tk}"${techOpen.has(tk) ? ' open' : ''}><summary>
         <div class="tech-h">${TW}${TICON[tk] || ''}<b>${esc(t.label)}</b><span class="ind-val">${sv}</span></div>
@@ -2197,7 +2195,7 @@ print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code
       <li>A language with no row in <span class="code">service_languages</span> for a service isn't in that service's list. A language with no row in <span class="code">dataset_languages</span> for a dataset has none of it, or none the Index could find. Where a value wasn't collected for a language at all, <span class="code">not_collected</span> says so.</li>
       <li>Amounts are as each source states them or as the Index measured them, and <span class="code">how_counted</span> says which: <span class="code">measured</span> from every clip or document, <span class="code">sampled</span> from a sample and scaled up, <span class="code">published</span> by the dataset's makers, <span class="code">listing</span> read from a catalogue's text, or <span class="code">counted</span> from the source's own files.</li>
       <li>Datasets overlap: some are collections of others, and the same recordings can appear in more than one. The <span class="code">open_speech_hours</span> value in <span class="code">language_facts</span> is the Index's own total with known overlaps removed, so use it rather than summing a language's rows.</li>
-      <li>A service's list counts what the provider documents, not how well the service works. Where a list names only a country locale, the row is marked <span class="code">listed_as_standard</span> and counts for the standard language, not for the variety. Published quality figures are in <span class="code">result</span>, with who measured them and when.</li>
+      <li>A service's list counts what the provider documents, not how well the service works. A speech locale (ar-EG) counts for the variety spoken in that country (Egyptian Arabic); a country's text-to-speech voice counts for both the variety and the standard language. Published quality figures are in <span class="code">result</span>, with who measured them and when.</li>
       <li>Values come from the sources named in each row, read on the date in <span class="code">retrieved</span>. Corrections are welcome: see <a href="#about">About</a>.</li>
     </ul>
     <h3>Cite</h3>

@@ -278,12 +278,6 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
             units[ind] = f["unit"]
         return out
 
-    # speech services that list a country locale for a variety without naming it (tools/unnamed_locales.py)
-    unnamed: dict[str, dict[str, str]] = defaultdict(dict)
-    if (DATA / "unnamed_locales.csv").exists():
-        with (DATA / "unnamed_locales.csv").open(encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                unnamed[r["language"]][r["indicator"]] = r["counted_as"]
     # speech datasets shared under a data licence or for a fee, not counted as open (collectors/mdc.py)
     # and corpora from other distributors (config/licensed_speech.csv; ltdi/licensed.py)
     from .licensed import FIELDS, rows as licensed_rows
@@ -304,7 +298,6 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
                               **({"via": {"dimensions": via["dimensions"],
                                           "facts": encode(l["code"], scores.get("via_facts", {}).get(l["code"], {}))}}
                                  if via else {}),
-                              **({"unnamed": unnamed[l["code"]]} if l["code"] in unnamed else {}),
                               **({"licensed": licensed[l["code"]]} if l["code"] in licensed else {}),
                               "reach_by_country": l["reach_by_country"], "evidence": l.get("evidence"),
                               # where it's mainly spoken: not the countries only a census adds (immigrant and

@@ -2489,7 +2489,6 @@ speech_vendors,https://docs.speechmatics.com/speech-to-text/languages.md,9670f37
 speech_vendors,https://elevenlabs.io/docs/help-center/other/what-languages-do-you-support.md,206f7f4dd9fb8a16352d974dc141673dcafdbb6cff72f5015e06fb6ab508951e,2026-11-22
 speech_vendors,https://elevenlabs.io/docs/overview/capabilities/speech-to-text.md,a8c92dd1fa8e6f8c2ef7a3a8fd986bf7b579761f181cafc8bca6df1b3db04c22,2026-11-22
 speech_vendors,https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4.md,7401698a1930e824ccb71ee408016e5b459ff5cfaadb6060156c657a456489d3,2026-11-22
-speech_vendors,https://raw.githubusercontent.com/unicode-org/cldr-json/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/en/territories.json,1326fb3bcdf8b8cf63df73ea02ea7f8bf7a8362cbb60bd12bcdb53f3ad22bf04,2026-11-13
 speech_vendors,https://www.assemblyai.com/docs/pre-recorded-audio/supported-languages.md,d433d2200aa8a33831ee9282b111c7fb71c7f8fa2fc5e79a01689fb1b58b3a3f,2026-11-22
 ud,https://raw.githubusercontent.com/UniversalDependencies/UD_Abaza-ATB/r2.19/stats.xml,67d6ea43b4de1cfba922c00ab513355222a9b3995a22df5d2d94de0d60c51065,2026-11-13
 ud,https://raw.githubusercontent.com/UniversalDependencies/UD_Abkhaz-AbNC/r2.19/stats.xml,d390f140d2b4eed093e77f65d8c942126b73403e1c70a328b5d17e3337115735,2026-11-13
@@ -2853,7 +2852,6 @@ vendors,https://docs.cloud.google.com/speech-to-text/docs/languages,6aa5bab81224
 vendors,https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd,09aa0dc467c6039fb2d92556a3c7629d9136fe85fc540380a098a858364013ec,2026-11-13
 vendors,https://docs.cloud.google.com/text-to-speech/docs/gemini-tts,c911202ee15e4b8aa7371630d067c36270b58112303e9cdc311b93c5facb7eb4,2026-11-13
 vendors,https://docs.cloud.google.com/text-to-speech/docs/voices,f007947dd0a5d855bd92395ac776fad3c2e5f71a9944b5bf440f592240ef73fe,2026-11-13
-vendors,https://docs.cloud.google.com/translate/docs/languages,9122e4791257a8cbdb98c9bb32319a587d2aa94f4056a4d1541d813d293310c6,2026-11-13
 vendors,https://learn.microsoft.com/azure/ai-services/Translator/language-support,afcb639bda2b84df50cae092b7f8e4b64c07a6d1013d8b7d6e454a627c240633,2026-11-13
 vendors,https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2058bce7b1c91f14c68acf56f9239e8c84c4129f5b88d6c277a1f99600a9a50e,2026-11-13
 vendors,https://learn.microsoft.com/azure/ai-services/speech-service/language-support?tabs=stt,0d5f3776c8b2dc331ec79060413ce418d0eb15130249f2ce87d85f9a25fc5054,2026-11-13

@@ -25,7 +25,7 @@ from ..http import fetch
 from ..names import resolve
 from ..records import Record
 from ._common import ltdi_codes
-from .vendors import UNRESOLVED, _read, code, named, save_entries
+from .vendors import UNRESOLVED, _read, code, named, save_entries, with_standard
 
 ABBYY = "https://docs.abbyy.com/fine-reader/engine/specifications/predefined-languages.md"
 MISTRAL = "https://docs.mistral.ai/resources/languages"
@@ -173,6 +173,7 @@ def collect() -> list[Record]:
     found["va_bixby"], entries["va_bixby"] = bixby()
     found["ui_android"], entries["ui_android"] = android()
     save_entries(entries)
+    found = {ind: with_standard(ind, cs) for ind, cs in found.items()}
     out = []
     for ind, (source, url, least) in META.items():
         if len(found[ind]) < least:

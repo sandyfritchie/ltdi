@@ -19,7 +19,7 @@ import re
 from collections import defaultdict
 
 from .. import DATA
-from ..crosswalk import _speech, names_variety, to_ltdi
+from ..crosswalk import _speech, to_ltdi
 from ..htmltables import tables, text
 from ..http import fetch
 from ..names import resolve
@@ -46,19 +46,15 @@ def table(url: str, heading: str | None = None, first: str | None = None) -> lis
 
 def code(label: str, speech: bool = False, name: str = "") -> str | None:
     """LTDI code for a code cell; a cell can give alternatives ("iw or he"). speech=True for speech
-    locales, where ar-EG can be Egyptian Arabic rather than Arabic (see crosswalk.to_ltdi): but only where
-    the source's own wording for the row (name) names that variety, since a country code on an Arabic
-    model doesn't by itself say which Arabic it recognises."""
+    locales, where a country locale is the variety spoken there: ar-EG is Egyptian Arabic (see
+    crosswalk.to_ltdi). name, the source's own wording for the row, is no longer needed."""
     # "zh-HK (yue-HK)": the code in brackets is the more specific one (Amazon Transcribe's Cantonese)
     label = re.sub(r"^\s*([A-Za-z-]+)\s*\(([A-Za-z]{2,3}-[A-Za-z]{2,4})\)\s*$", r"\2 or \1", label)
     for part in label.split(" or "):
         part = part.strip().replace("_", "-")
         if not part:
             continue
-        plain = to_ltdi(part)
         c = to_ltdi(part, speech)
-        if c and c != plain and not names_variety(name, c):
-            c = plain
         if c:
             return c
     return None
@@ -77,16 +73,14 @@ def _country_codes() -> dict[str, str]:
 
 def spoken(n: str) -> str | None:
     """For a speech service's 'Language (Country)' name, the variety spoken there, where a speech
-    locale names one and the name itself names the variety: 'Gulf Arabic (United Arab Emirates)' is Gulf
-    Arabic, but 'Arabic (United Arab Emirates)' stays Arabic (crosswalk.to_ltdi, speech=True)."""
+    locale names one: 'Arabic (United Arab Emirates)' is Gulf Arabic (crosswalk.to_ltdi, speech=True)."""
     m = re.match(r"(.+?)\s*\((.+)\)$", n)
     if not m:
         return None
     lang, cc = resolve(m.group(1)), _country_codes().get(m.group(2).strip().lower())
     if not (lang and cc and f"{lang}-{cc}" in _speech()):
         return None
-    v = to_ltdi(f"{lang}-{cc}", speech=True)
-    return v if names_variety(n, v) else lang
+    return to_ltdi(f"{lang}-{cc}", speech=True)
 
 
 # How many entries each company's list has (a language often has several: English (India), English (UK);
@@ -94,6 +88,20 @@ def spoken(n: str) -> str | None:
 # entries they read, and mark() credits them to the indicator it marks.
 ENTRIES: dict[str, int] = defaultdict(int)
 _read: set[str] = set()
+
+
+@lru_cache(maxsize=1)
+def _standard() -> dict[str, str]:
+    """Variety a speech locale can name -> the standard language its country locales write: arz -> ar."""
+    return {v: s for label, v in _speech().items() if (s := to_ltdi(label)) and s != v}
+
+
+def with_standard(indicator: str, codes) -> set[str]:
+    """A text-to-speech list's languages, plus the standard of each variety in it: a country's voice
+    (ar-EG) speaks with that country's accent but mostly reads the standard written language, so it
+    counts for both Egyptian Arabic and Arabic. Other technologies' lists are unchanged."""
+    codes = set(codes)
+    return codes | {_standard()[c] for c in codes if c in _standard()} if indicator.startswith("tts_") else codes
 
 
 def named(names, indicator: str, speech: bool = False) -> set[str]:
@@ -260,6 +268,9 @@ def collect() -> list[Record]:
     def mark(indicator, codes, note=None):
         ENTRIES[indicator] += len(_read)
         _read.clear()
+        # a country's voice (ar-EG) speaks with that country's accent but mostly reads the standard
+        # written language, so it counts for both the variety and the standard
+        codes = with_standard(indicator, codes)
         for c in codes:
             found[indicator][c] = 1
             if note:

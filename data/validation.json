@@ -11,7 +11,8 @@
     "n": 1769,
     "median_ltdi": 0.05,
     "tiers": {
-     "lc": 364,
+     "m": 1,
+     "lc": 363,
      "lo": 748,
      "ld": 274,
      "ln": 383
@@ -97,11 +98,11 @@
    {
     "code": "prs",
     "name": "Dari",
-    "ltdi": 0.5845,
-    "rank": 77,
-    "tier": "lc",
+    "ltdi": 0.6011,
+    "rank": 72,
+    "tier": "m",
     "other": 0,
-    "gap": 0.528
+    "gap": 0.531
    },
    {
     "code": "mni",
@@ -116,7 +117,7 @@
     "code": "pcm",
     "name": "Nigerian Pidgin",
     "ltdi": 0.3104,
-    "rank": 141,
+    "rank": 142,
     "tier": "lc",
     "other": 0,
     "gap": 0.498
@@ -125,7 +126,7 @@
     "code": "brx",
     "name": "Bodo",
     "ltdi": 0.2837,
-    "rank": 156,
+    "rank": 157,
     "tier": "lc",
     "other": 0,
     "gap": 0.491
@@ -134,7 +135,7 @@
     "code": "ban",
     "name": "Balinese",
     "ltdi": 0.2746,
-    "rank": 162,
+    "rank": 164,
     "tier": "lc",
     "other": 0,
     "gap": 0.488
@@ -143,7 +144,7 @@
     "code": "lus",
     "name": "Mizo",
     "ltdi": 0.2629,
-    "rank": 171,
+    "rank": 173,
     "tier": "lc",
     "other": 0,
     "gap": 0.485
@@ -152,7 +153,7 @@
     "code": "mag",
     "name": "Magahi",
     "ltdi": 0.2586,
-    "rank": 176,
+    "rank": 178,
     "tier": "lc",
     "other": 0,
     "gap": 0.483
@@ -161,7 +162,7 @@
     "code": "awa",
     "name": "Awadhi",
     "ltdi": 0.2583,
-    "rank": 177,
+    "rank": 179,
     "tier": "lc",
     "other": 0,
     "gap": 0.482
@@ -170,7 +171,7 @@
     "code": "shn",
     "name": "Shan",
     "ltdi": 0.2561,
-    "rank": 179,
+    "rank": 181,
     "tier": "lc",
     "other": 0,
     "gap": 0.481
@@ -179,7 +180,7 @@
     "code": "dag",
     "name": "Dagbani",
     "ltdi": 0.244,
-    "rank": 188,
+    "rank": 190,
     "tier": "lc",
     "other": 0,
     "gap": 0.477
@@ -197,7 +198,7 @@
     "code": "fon",
     "name": "Fon",
     "ltdi": 0.2239,
-    "rank": 205,
+    "rank": 206,
     "tier": "lc",
     "other": 0,
     "gap": 0.469
@@ -206,7 +207,7 @@
     "code": "kac",
     "name": "Kachin",
     "ltdi": 0.2191,
-    "rank": 207,
+    "rank": 208,
     "tier": "lc",
     "other": 0,
     "gap": 0.469
@@ -215,7 +216,7 @@
     "code": "bew",
     "name": "Betawi",
     "ltdi": 0.217,
-    "rank": 211,
+    "rank": 212,
     "tier": "lc",
     "other": 0,
     "gap": 0.468
@@ -224,7 +225,7 @@
     "code": "quc",
     "name": "K'iche'",
     "ltdi": 0.2186,
-    "rank": 209,
+    "rank": 210,
     "tier": "lc",
     "other": 0,
     "gap": 0.468
@@ -233,7 +234,7 @@
     "code": "dga",
     "name": "Southern Dagaare",
     "ltdi": 0.2149,
-    "rank": 214,
+    "rank": 215,
     "tier": "lc",
     "other": 0,
     "gap": 0.467
@@ -242,7 +243,7 @@
     "code": "gsw",
     "name": "Swiss German",
     "ltdi": 0.2144,
-    "rank": 215,
+    "rank": 216,
     "tier": "lc",
     "other": 0,
     "gap": 0.466
@@ -251,7 +252,7 @@
     "code": "mos",
     "name": "Mossi",
     "ltdi": 0.2093,
-    "rank": 222,
+    "rank": 223,
     "tier": "lc",
     "other": 0,
     "gap": 0.463
@@ -260,7 +261,7 @@
     "code": "nyn",
     "name": "Nyankole",
     "ltdi": 0.2012,
-    "rank": 231,
+    "rank": 232,
     "tier": "lc",
     "other": 0,
     "gap": 0.459
@@ -269,7 +270,7 @@
     "code": "bem",
     "name": "Bemba",
     "ltdi": 0.1978,
-    "rank": 235,
+    "rank": 237,
     "tier": "lc",
     "other": 0,
     "gap": 0.458
@@ -278,7 +279,7 @@
     "code": "mww",
     "name": "Hmong Daw",
     "ltdi": 0.1972,
-    "rank": 236,
+    "rank": 238,
     "tier": "lc",
     "other": 0,
     "gap": 0.457
@@ -287,7 +288,7 @@
     "code": "iba",
     "name": "Iban",
     "ltdi": 0.1949,
-    "rank": 241,
+    "rank": 242,
     "tier": "lc",
     "other": 0,
     "gap": 0.456
@@ -296,7 +297,7 @@
     "code": "ach",
     "name": "Acoli",
     "ltdi": 0.1936,
-    "rank": 242,
+    "rank": 243,
     "tier": "lc",
     "other": 0,
     "gap": 0.455
@@ -305,7 +306,7 @@
     "code": "umb",
     "name": "Umbundu",
     "ltdi": 0.1934,
-    "rank": 244,
+    "rank": 245,
     "tier": "lc",
     "other": 0,
     "gap": 0.454
@@ -314,7 +315,7 @@
     "code": "lua",
     "name": "Luba-Lulua",
     "ltdi": 0.188,
-    "rank": 251,
+    "rank": 252,
     "tier": "lc",
     "other": 0,
     "gap": 0.452
@@ -323,7 +324,7 @@
     "code": "hil",
     "name": "Hiligaynon",
     "ltdi": 0.1845,
-    "rank": 255,
+    "rank": 256,
     "tier": "lc",
     "other": 0,
     "gap": 0.45
@@ -332,7 +333,7 @@
     "code": "hyw",
     "name": "Western Armenian",
     "ltdi": 0.1818,
-    "rank": 260,
+    "rank": 261,
     "tier": "lo",
     "other": 0,
     "gap": 0.447
@@ -341,7 +342,7 @@
     "code": "wal",
     "name": "Wolaytta",
     "ltdi": 0.1812,
-    "rank": 262,
+    "rank": 263,
     "tier": "lc",
     "other": 0,
     "gap": 0.447
@@ -415,7 +416,7 @@
     "code": "irk",
     "name": "Iraqw",
     "ltdi": 0.0831,
-    "rank": 614,
+    "rank": 616,
     "tier": "lc",
     "other": "Still",
     "gap": 0.677
@@ -523,7 +524,7 @@
     "code": "mgi",
     "name": "Lijili",
     "ltdi": 0.0536,
-    "rank": 1767,
+    "rank": 1768,
     "tier": "lo",
     "other": "Still",
     "gap": 0.488
@@ -532,7 +533,7 @@
     "code": "bjk",
     "name": "Barok",
     "ltdi": 0.0533,
-    "rank": 1782,
+    "rank": 1783,
     "tier": "lo",
     "other": "Still",
     "gap": 0.485
@@ -541,7 +542,7 @@
     "code": "jal",
     "name": "Yalahatan",
     "ltdi": 0.0532,
-    "rank": 1789,
+    "rank": 1790,
     "tier": "lo",
     "other": "Still",
     "gap": 0.484
@@ -550,7 +551,7 @@
     "code": "yes",
     "name": "Nyankpa",
     "ltdi": 0.0531,
-    "rank": 1798,
+    "rank": 1799,
     "tier": "lo",
     "other": "Still",
     "gap": 0.482
@@ -559,7 +560,7 @@
     "code": "juk",
     "name": "Wapan",
     "ltdi": 0.053,
-    "rank": 1806,
+    "rank": 1807,
     "tier": "lo",
     "other": "Still",
     "gap": 0.481
@@ -577,7 +578,7 @@
     "code": "bux",
     "name": "Boghom",
     "ltdi": 0.0529,
-    "rank": 1811,
+    "rank": 1812,
     "tier": "lo",
     "other": "Still",
     "gap": 0.478
@@ -586,7 +587,7 @@
     "code": "miu",
     "name": "Cacaloxtepec Mixtec",
     "ltdi": 0.0529,
-    "rank": 1811,
+    "rank": 1812,
     "tier": "lo",
     "other": "Still",
     "gap": 0.478
@@ -595,7 +596,7 @@
     "code": "rth",
     "name": "Ratahan",
     "ltdi": 0.0522,
-    "rank": 1882,
+    "rank": 1883,
     "tier": "lo",
     "other": "Still",
     "gap": 0.473

@@ -400,7 +400,7 @@ The site's `#download` page offers every recorded value as tables, without the I
 `site/data/ltdi-database-<edition>.zip` (one CSV per table, a README describing every column, and a
 Data Package `datapackage.json`) and `ltdi-database-<edition>-sqlite.zip` (the same tables in one
 indexed SQLite file). Tables: `languages`, `technologies`, `services`, `service_languages` (with each
-listing's source, and `listed_as_standard` rows for unnamed country locales), `datasets` (licence,
+listing's source), `datasets` (licence,
 commercial use, open or licensed), `dataset_languages` (amount, `how_counted`, and where to get it:
 `repository`, `subset`, `access_url`), `language_facts`, `not_collected` and `indicators`. Where to get
 each dataset comes from `data/dataset_access.csv` (`tools/access_ids.py`, monthly) and the Mozilla Data
@@ -515,11 +515,10 @@ the coalition workstream it fits.
   Translate's FLORES-200 chrF++ (Robinson et al., WMT 2023), Meta's NLLB-200 scores (2022) and Whisper's FLEURS
   word error rates (2023), and vendors' own figures (ElevenLabs' and AssemblyAI's WER bands) are shown but not
   scored. Unmeasured services count in full.
-- Speech locales such as `ar-EG` count for a spoken variety only where the source names the variety as well as
-  the code ("Egyptian Arabic", not "Arabic (Egypt)"); the names each variety is matched by are in the `names`
-  column of `config/crosswalk_speech.csv`. Otherwise the locale counts for the standard language, as text
-  services' locales do, and the variety's page marks the service "listed as" the standard language
-  (`tools/unnamed_locales.py` finds them, into `data/unnamed_locales.csv`; run it after the vendor collectors).
+- Speech locales such as `ar-EG` count for the variety spoken in that country (Egyptian Arabic;
+  `config/crosswalk_speech.csv`): a recogniser sold for Egypt is trained on speech recorded there. A country's
+  text-to-speech voice counts for both the variety and the standard language, since it speaks with the
+  country's accent but mostly reads the standard written language. Text services' locales count as the standard.
 - LinguaMeta's endangerment levels sometimes belong to a minority variety rather than the whole language (Latvian's
   is Latgalian's); `config/endangerment_overrides.csv` corrects the clear cases (Slovenian, Armenian, Latvian, Swati),
   and gives a level for some widely used languages LinguaMeta doesn't assess (reviewed by the project lead).
