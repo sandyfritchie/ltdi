@@ -706,19 +706,25 @@ def rank(lang: dict, opps: list[dict], scores: dict, facts: dict[str, Record] | 
     priority_5y  reach from those expected to in five years, times momentum:
                  1 + log2(growth in users) / 2, capped at 2, so a user base set to
                  double scores 1.5x and one set to quadruple scores 2x
-    need:  1 minus the language's current score for that technology (or its
-           overall LTDI where unmeasured), floored at 0.1, so the same gap matters
-           more where support is weakest.
+    need:  1 minus the language's current score for that technology (from commercial and regional
+           services alone on share and improve cards) (or its overall LTDI where unmeasured), floored at 0.1, so the same gap matters
+           more where support is weakest. Open models don't lower it: licensing and legal risk keep
+           companies from shipping them, so they train their own.
     weight: the technology's weight in the index (voice assistants, language identification and locale
            data count half), 1 for data collection.
     Effort (the T-shirt size) breaks ties, smallest first.
     """
+    from .score import tech_score
     facts = facts or {}
     tech = scores["dimensions"]["tech"]["indicators"]
-    weights = {k: t.get("weight", 1) for k, t in load_config()["dimensions"]["tech"]["technologies"].items()}
+    techs = load_config()["dimensions"]["tech"]["technologies"]
+    weights = {k: t.get("weight", 1) for k, t in techs.items()}
     for o in opps:
         t = TYPES[o["type"]]
-        if o["technology"] in tech:
+        spec = techs.get(o["technology"], {})
+        if o["type"] != "collect" and o["technology"] in tech and spec.get("consumer") and facts:
+            current = tech_score(facts, {**spec, "open": []}) or 0.0  # commercial and regional services only
+        elif o["technology"] in tech:
             current = tech[o["technology"]]
         elif o["technology"] == "data":
             current = scores["dimensions"]["data"]["score"]
