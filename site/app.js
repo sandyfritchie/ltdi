@@ -236,6 +236,7 @@ function showValue(f) {
   if (f.unit === 'WER band') return f.note.replace(/, as .*/, '');
   if (f.unit === 'editors') return big(v) + ' active editors';
   if (f.unit === 'sentence pairs') return big(v) + ' sentence pairs';
+  if (f.unit === 'expressions') return big(v) + ' expressions';
   if (f.unit === 'datasets') return big(v) + ' datasets';
   if (f.unit === 'datasets, weighted') return `${v >= 1000 ? big(v) : v >= 1 ? Math.round(v) : 'Under 1'} ${v >= 1.5 ? 'datasets' : 'dataset'}, weighted`;
   if (/^benchmarks of \d+$/.test(f.unit)) return `${v} of ${f.unit.split(' ').pop()}`;
@@ -488,8 +489,10 @@ async function oppDetail(id) {
     if (cs.length < 2) return '';
     const spk = cs.reduce((a, c) => a + (c.speakers || 0), 0);
     const col = k => { const known = cs.filter(c => c[k] != null); return known.length ? known.reduce((a, c) => a + c.speakers * c[k], 0) / spk : null; };
-    return `<tfoot><tr><th scope="row">Total</th><td class="num">${people(spk)}</td>${['online', 'text', 'online_5y'].map(k => `<td class="num">${share(spk, col(k))}</td>`).join('')}</tr></tfoot>`;
+    return `<tfoot><tr><th scope="row">Total</th><td class="num">${people(spk)}</td>${['online', 'text', 'online_5y'].map(k => `<td class="num">${share(spk * (k === 'online_5y' ? grow : 1), col(k))}</td>`).join('')}</tr></tfoot>`;
   };
+  // in five years: of the speakers then, as on the language page (its speaker growth)
+  const grow = ((DATA.facts[l.code] || {}).speaker_growth_5y || {}).value || 1;
   const share = (n, v) => v == null ? '—' : `${people(n * v)} <span class="pct p${pctBand(v)}">(${Math.round(v * 100)}%)</span>`;
   const kit = o.kit.length ? `<div class="tablebox"><table class="otab">
       <thead><tr><th>Resource</th><th>What it is</th><th>Quantity/Availability</th><th>Licence</th><th>Commercial use</th></tr></thead>
@@ -498,7 +501,7 @@ async function oppDetail(id) {
     : '<p class="note">No open resources found yet in the sources tracked.</p>';
   const countries = l.reach_by_country.length ? `<div class="tablebox"><table class="otab opp-reach">
       <thead><tr><th>Country</th><th class="num">Speakers</th><th class="num">Online today</th><th class="num">Online and able to text</th><th class="num">Online in five years</th></tr></thead>
-      <tbody>${l.reach_by_country.map(c => `<tr><td>${esc(c.name)}</td><td class="num">${people(c.speakers)}</td>${[c.online, c.text, c.online_5y].map(v => `<td class="num">${share(c.speakers, v)}</td>`).join('')}</tr>`).join('')}</tbody>${total(l.reach_by_country)}</table></div>` : '';
+      <tbody>${l.reach_by_country.map(c => `<tr><td>${esc(c.name)}</td><td class="num">${people(c.speakers)}</td>${[c.online, c.text, c.online_5y].map((v, i) => `<td class="num">${share(c.speakers * (i === 2 ? grow : 1), v)}</td>`).join('')}</tr>`).join('')}</tbody>${total(l.reach_by_country)}</table></div>` : '';
   // every source this card checked, with what it records for the language (or that it doesn't list it)
   // Yes first, then the other sources that record something, then those with no result for the language
   // services and benchmarks only: datasets are linked in "Ready to use" above
@@ -748,6 +751,9 @@ function ranking() {
 // the sources table's notes the rest
 const kindParts = k => { const i = k.search(/, [a-z]/); return i < 0 ? [k, ''] : [k.slice(0, i), k.slice(i + 2)]; };  // not "MMMLU, 2025"
 const SVC = Object.fromEntries(DATA.services.map(s => [s.id, [s.name, kindParts(s.kind)[0], s.provider, kindParts(s.kind)[1]]]));
+// benchmark results, shown in their own row under a technology's services, with the result in place of a tick
+const MEASURED_IDS = new Set(DATA.services.filter(s => s.role === 'measured').map(s => s.id));
+const result = f => f.unit === 'chrF' ? `${Math.round(f.value)} chrF` : f.unit === 'accuracy' ? `${Math.round(f.value * 100)}%` : f.unit === '% of English' ? `${Math.round(f.value)}% of English` : '';
 // Commitment signatories first (Gates Foundation, Sept 2026), then other large companies, smaller ones, open source; tiles follow this order
 const PROV = { google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', cohere: 'Cohere', xai: 'xAI', samsung: 'Samsung', open: 'Open source' };
 // Regional providers: one highlight chip for them all on language pages (most readers know the global ones)
@@ -871,8 +877,9 @@ function svcTile(id, own, open, via, wname) {
   // figures, features and levels are in "Sources, dates and notes", not on the tile; hover still has the source
   const hover = [f.source, lo ? 'Not in the app\u2019s language setting. The provider says the assistant can be used in other languages too, so the Index leaves this out rather than counting it as missing.' : ''].filter(Boolean).join('\n');
   const detail = thru ? `Through ${wname}` : '';
-  return `<a class="tile ${thru ? 'thru' : on ? 'on' : 'off'}"${pv} href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
-    <span class="mark" aria-hidden="true">${thru ? '↳' : on ? '✓' : '–'}</span>
+  const res = measured && on ? result(f) : '';
+  return `<a class="tile ${thru ? 'thru' : res ? 'res' : on ? 'on' : 'off'}"${pv} href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
+    ${res ? `<span class="res-v">${esc(res)}</span>` : `<span class="mark" aria-hidden="true">${thru ? '↳' : on ? '✓' : '–'}</span>`}
     <div>${by}<b>${esc(name)}</b><small>${lo ? `Not in ${esc(kind[0].toLowerCase() + kind.slice(1))}` : esc(kind)}</small>${detail ? `<span class="det">${esc(detail)}</span>` : ''}</div></a>`;
 }
 
@@ -1052,13 +1059,15 @@ function dimPanel(l, key, color) {
     const main = [], more = [], peek = [];
     for (const [tk, t] of Object.entries(cfg.technologies)) {
       const s = d.indicators[tk], sv = s == null ? 'not measured' : s.toFixed(2);
+      const ids = t.indicator ? [] : techIds(t, tk, facts), tile = id => svcTile(id, facts, (t.open || []).includes(id), vfacts, wname);
+      const bench = ids.filter(id => MEASURED_IDS.has(id) && facts[id]);
       const tiles = t.indicator ? localeTile(facts[t.indicator], vfacts && vfacts[t.indicator], wname)
-        : techIds(t, tk, facts).map(id => svcTile(id, facts, (t.open || []).includes(id), vfacts, wname)).join('');
+        : ids.filter(id => !bench.includes(id)).map(tile).join('');
       // the score and bar always shown; the services it rests on behind the triangle
       const row = `<details class="techrow" data-tk="${tk}"${techOpen.has(tk) ? ' open' : ''}><summary>
         <div class="tech-h">${TW}${TICON[tk] || ''}<b>${esc(t.label)}</b><span class="ind-val">${sv}</span></div>
         ${s == null ? '' : bar(s)}</summary>
-        ${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${tiles}</div></details>`;
+        ${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${tiles}</div>${bench.length ? `<p class="prov-sub">Benchmark results</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</details>`;
       if (t.group === 'more') { more.push(row); peek.push(`<span title="${esc(t.label)}">${TICON[tk] || ''}<span class="sr">${esc(t.label)}</span>${sv}</span>`); }
       else main.push(row);
     }
@@ -1418,7 +1427,7 @@ function loadGeo() {
     return GEO;
   }).catch(() => null);
 }
-const TIERC = { vh: '--t-vh', h: '--t-h', m: '--t-m', lc: '--t-lc', lo: '--t-lo', ld: '--t-ld', ln: '--t-ln', l: '--t-l' };
+const TIERC = { vh: '--t-vh', h: '--t-h', m: '--t-m', lc: '--t-lc', lk: '--t-lk', lo: '--t-lo', ld: '--t-ld', ln: '--t-ln', l: '--t-l' };
 const bgDots = (pts, r) => pts.map(p => `M${(p[2] - r).toFixed(2)},${p[3]}a${r.toFixed(2)},${r.toFixed(2)} 0 1,0 ${(2 * r).toFixed(2)},0a${r.toFixed(2)},${r.toFixed(2)} 0 1,0 ${(-2 * r).toFixed(2)},0`).join('');
 let mapR = null;  // base radii for the current render
 let mapFocus = null, mapFocusFresh = false;  // a language found with the search box while the map is showing
@@ -1456,7 +1465,8 @@ function tierLandShares(ls, tierKey, frame, keys) {
   if (frame) g.clip(new Path2D(frame));  // a region: only the land inside its frame counts
   // Each tier in its own colour, a corner of the colour cube, so none is a blend of two others and the
   // anti-aliased edges between areas (blends) match no tier and are left out rather than miscounted
-  const CORNERS = [[0, 255, 0], [0, 0, 255], [255, 255, 0], [0, 255, 255], [255, 0, 255], [255, 255, 255], [0, 0, 0]];
+  // (an eighth tier takes a colour off every edge of the cube: three different middle values)
+  const CORNERS = [[0, 255, 0], [0, 0, 255], [255, 255, 0], [0, 255, 255], [255, 0, 255], [255, 255, 255], [0, 0, 0], [64, 128, 192]];
   const COL = { none: [255, 0, 0], ...Object.fromEntries(keys.map((k, i) => [k, CORNERS[i]])) };
   const rgb = t => `rgb(${COL[t].join(',')})`;
   g.fillStyle = rgb('none'); g.fill(new Path2D(path));
@@ -1966,7 +1976,7 @@ function charts() {
     `<tr><td>${esc(r)}</td><td class="num">${n.toLocaleString()}</td><td class="num">${fmtS(mean)}</td><td class="num">${fmtS(wmean)}</td><td>${esc(hi)}</td><td>${esc(lo)}</td></tr>`).join('')}</tbody></table></div>`;
 
   $('#view').innerHTML = `<h2 class="sronly">Charts</h2>
-    <div class="controls sticky"><span id="cregwrap">${regionPicker()}</span><span id="cctrywrap">${countryPicker()}</span><span id="ctierwrap">${tierPicker()}</span>${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages${P ? ` · ${esc(pn)}'s services only` : ''}</span>
+    <div class="controls sticky"><span id="cregwrap">${regionPicker()}</span><span id="cctrywrap">${countryPicker()}</span><span id="ctierwrap">${tierPicker()}</span>${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
       <button type="button" class="reset" id="cresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !P ? ' hidden' : ''}>Reset filters</button></div>
     <section class="chart">
       <h3>How many languages each technology reaches today</h3>
@@ -2229,7 +2239,7 @@ function about() {
       <li><b>Change over time.</b> Where a source keeps a record, the Charts show how support has grown since 2019.</li>
     </ul>
     <h3>How a language is scored</h3>
-    <p>Each dimension averages a few indicators, each scaled from 0 to 1 between a floor and a goal (most on a logarithmic scale, so the first thousand sentences count for more than the millionth). The two are combined with a geometric mean, LTDI = √(data × technology), as in the UN's Human Development Index, so a gap in either pulls the score down: a language with excellent data but no keyboard can't score highly. A technology scores by the share of the services checked that offer the language, weighted by how fully each does (features, voice types, published error rates), with open models counting for less than commercial services. Locale data (CLDR's dates, numbers and names, which software needs before it can support a language) counts as a technology; voice assistants count half as much as other technologies, since an assistant is built mostly from speech-to-text, text-to-speech and language models, which are already counted. Whether a language's script is encoded in Unicode is reported but not scored, as nearly every recorded script is.</p>
+    <p>Each dimension averages a few indicators, each scaled from 0 to 1 between a floor and a goal (most on a logarithmic scale, so the first thousand sentences count for more than the millionth). The two are combined with a geometric mean, LTDI = √(data × technology), as in the UN's Human Development Index, so a gap in either pulls the score down: a language with excellent data but no keyboard can't score highly. A technology scores by the share of the services checked that list the language, weighted by how fully each does (features, voice types) and adjusted for quality only where it has been measured independently, with open models counting for less than commercial services. Because it's a share, adding a service that doesn't list a language lowers that language's score. Locale data (CLDR's dates, numbers and names, which software needs before it can support a language) counts as a technology; voice assistants count half as much as other technologies, since an assistant is built mostly from speech-to-text, text-to-speech and language models, which are already counted. Whether a language's script is encoded in Unicode is reported but not scored, as nearly every recorded script is.</p>
     <p>Each dimension has a floor of ${DATA.config.meta.floor}, so a language with nothing recorded in one still has a score, but ranks use the unfloored values: any language with something recorded ranks above every language with nothing, and a language's page shows its score before the floor where the floor lifts it.</p>
     <p>The top three tiers are set by score: ${DATA.config.tiers.cutoffs.map(([, t, c]) => `${t} from ${c}`).join(', ')}. Below Medium, where scores are close together and small differences mean little, a language's tier says what's recorded for it: ${DATA.config.tiers.stages.map(([, t, d]) => `<b>${esc(t)}</b>, ${esc(d.charAt(0).toLowerCase() + d.slice(1))}`).join('; ')}. These stages say what exists, not how much, so they aren't ordered by score: a language with open tools only can outscore one with a single commercial service.</p>
     <p>A spoken variety whose speakers typically write a standard language (Swiss German, Kölsch and Egyptian Arabic, say) is scored and ranked on what exists for it alone. Its page also gives a second score counting the standard's written data and text technologies, which most of its speakers can use, and marks those values “through” the standard. Dari and Southern Pashto are the exceptions: their written form is the standard itself (Persian as written in Afghanistan, standard Pashto), which sources label as Persian and Pashto, so those resources count as their own.</p>
@@ -2241,6 +2251,7 @@ function about() {
     ${table(C.data.map(([l, n]) => row(esc(l), n)).join(''), 'Indicator')}
     <h4>Technology</h4>
     ${table(techRows, 'Technology')}
+    <p class="note">Each technology's total counts spoken varieties through the standard language their speakers write, as the Charts do, so it can be higher than any one list.</p>
 
     <h3>The Plan tab's columns</h3>
     <p>Online in 5 years is the number of a language's speakers expected to be online in five years (for text technologies, online and able to text), with their share of its speakers. Countries are ISO 3166 codes, most speakers first, leaving out countries where only immigrant communities speak it, so the code, script and a country give a locale (pnb-Arab-PK).</p>
@@ -2322,7 +2333,7 @@ function about() {
 // be shared.
 const PLAN_TECHS = ['speech_input', 'tts', 'mt', 'llm', 'keyboard', 'interface', 'ocr', 'proofing', 'assistant'];
 const PLAN_VOICE = new Set(['speech_input', 'tts', 'assistant']);
-let plan = { t: 'speech_input', from: 'none', codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, fam: -1, n: 50, tg: 0 };
+let plan = { t: 'speech_input', from: 'under', codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, fam: -1, n: 50, tg: 0 };
 // The data target: how much open data each language should have, in orders of magnitude of the unit the
 // Open data column counts for the technology (0 in plan.tg: the technology's default)
 const PLAN_TARGETS = {
@@ -2356,7 +2367,7 @@ function planFromHash(h) {
   // link shows the same table to everyone; a bare #plan (the tab) keeps the settings already chosen
   const q = new URLSearchParams((h.split('?')[1]) || ''), full = q.has('t');
   if (q.get('t') && PLAN_TECHS.includes(q.get('t'))) plan.t = q.get('t');
-  if (q.get('from')) plan.from = q.get('from'); else if (full) plan.from = 'none';
+  if (q.get('from')) plan.from = q.get('from'); else if (full) plan.from = 'under';
   if (q.has('codes') || full) plan.codes = q.get('codes') || '';
   if (q.has('ex') || full) plan.ex = q.get('ex') !== '0';
   if (q.has('com') || full) plan.com = q.get('com') === '1';
@@ -2687,7 +2698,7 @@ function planPage() {
       ${P.rows.length > shown.length ? `<button type="button" class="chip" id="pl-more">Show ${Math.min(50, P.rows.length - shown.length)} more of ${(P.rows.length - shown.length).toLocaleString()}</button>` : ''}
     </section>`;
   const redraw = () => { history.replaceState(null, '', planHash()); const y = scrollY; planPage(); scrollTo(0, y); };
-  $('#pl-t').onchange = e => { plan.t = e.target.value; if (plan.from.startsWith('svc:')) plan.from = 'none'; plan.n = 50; plan.tg = 0; redraw(); };  // the target's unit changes too
+  $('#pl-t').onchange = e => { plan.t = e.target.value; if (plan.from.startsWith('svc:')) plan.from = 'under'; plan.n = 50; plan.tg = 0; redraw(); };  // the target's unit changes too
   $('#pl-from').onchange = e => { plan.from = e.target.value; plan.n = 50; redraw(); };
   $('#pl-ex').onchange = e => { plan.ex = !e.target.checked; redraw(); };
   $('#pl-com').onchange = e => { plan.com = e.target.checked; redraw(); };

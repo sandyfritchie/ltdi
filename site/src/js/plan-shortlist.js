@@ -6,7 +6,7 @@
 // be shared.
 const PLAN_TECHS = ['speech_input', 'tts', 'mt', 'llm', 'keyboard', 'interface', 'ocr', 'proofing', 'assistant'];
 const PLAN_VOICE = new Set(['speech_input', 'tts', 'assistant']);
-let plan = { t: 'speech_input', from: 'none', codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, fam: -1, n: 50, tg: 0 };
+let plan = { t: 'speech_input', from: 'under', codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, fam: -1, n: 50, tg: 0 };
 // The data target: how much open data each language should have, in orders of magnitude of the unit the
 // Open data column counts for the technology (0 in plan.tg: the technology's default)
 const PLAN_TARGETS = {
@@ -40,7 +40,7 @@ function planFromHash(h) {
   // link shows the same table to everyone; a bare #plan (the tab) keeps the settings already chosen
   const q = new URLSearchParams((h.split('?')[1]) || ''), full = q.has('t');
   if (q.get('t') && PLAN_TECHS.includes(q.get('t'))) plan.t = q.get('t');
-  if (q.get('from')) plan.from = q.get('from'); else if (full) plan.from = 'none';
+  if (q.get('from')) plan.from = q.get('from'); else if (full) plan.from = 'under';
   if (q.has('codes') || full) plan.codes = q.get('codes') || '';
   if (q.has('ex') || full) plan.ex = q.get('ex') !== '0';
   if (q.has('com') || full) plan.com = q.get('com') === '1';
@@ -371,7 +371,7 @@ function planPage() {
       ${P.rows.length > shown.length ? `<button type="button" class="chip" id="pl-more">Show ${Math.min(50, P.rows.length - shown.length)} more of ${(P.rows.length - shown.length).toLocaleString()}</button>` : ''}
     </section>`;
   const redraw = () => { history.replaceState(null, '', planHash()); const y = scrollY; planPage(); scrollTo(0, y); };
-  $('#pl-t').onchange = e => { plan.t = e.target.value; if (plan.from.startsWith('svc:')) plan.from = 'none'; plan.n = 50; plan.tg = 0; redraw(); };  // the target's unit changes too
+  $('#pl-t').onchange = e => { plan.t = e.target.value; if (plan.from.startsWith('svc:')) plan.from = 'under'; plan.n = 50; plan.tg = 0; redraw(); };  // the target's unit changes too
   $('#pl-from').onchange = e => { plan.from = e.target.value; plan.n = 50; redraw(); };
   $('#pl-ex').onchange = e => { plan.ex = !e.target.checked; redraw(); };
   $('#pl-com').onchange = e => { plan.com = e.target.checked; redraw(); };

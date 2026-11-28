@@ -16,7 +16,9 @@ ltdi.score does. Ranks are competition ranks on the same key (LTDI, then the unf
 
 Writes data/sensitivity.csv (each language's 5th, 50th and 95th percentile rank and LTDI) and
 data/sensitivity.json (a summary by rank band, and fixed scenarios: voice assistants at full weight
-or none, every technology weighted equally). Seeded, so the output is the same on every run."""
+or none, every technology weighted equally, and each provider left out in turn, since a technology score
+is a share of the services tracked and so depends on which are). Seeded, so the output is the same on
+every run."""
 
 from __future__ import annotations
 
@@ -100,6 +102,41 @@ def competition_ranks(keys: list[tuple[float, float]]) -> list[int]:
     return rank
 
 
+def provider_scenarios(langs: list[dict], cfg: dict, base_rank: list[int]) -> list[dict]:
+    """Each provider's services left out of every technology in turn, technology scores recomputed from
+    the stored facts (ltdi.score.tech_score), then everything ranked again: how much ranks depend on
+    which providers are tracked. Largest rank move first."""
+    import copy
+    import types
+
+    from .score import tech_score
+    scores = json.loads((DATA / "scores.json").read_text(encoding="utf-8"))
+    facts = {l["code"]: {k: types.SimpleNamespace(**v) for k, v in scores["facts"].get(l["code"], {}).items()} for l in langs}
+    by_prov: dict[str, set[str]] = {}
+    for sv in scores["services"]:
+        if sv.get("provider") and sv["role"] in ("consumer", "regional"):
+            by_prov.setdefault(sv["provider"], set()).add(sv["id"])
+    m = method(cfg)
+    out = []
+    for prov, ids in sorted(by_prov.items()):
+        techs = copy.deepcopy(cfg["dimensions"]["tech"]["technologies"])
+        for t in techs.values():
+            for role in ("consumer", "regional"):
+                if t.get(role):
+                    t[role] = [i for i in t[role] if i not in ids]
+        alt = [{**l, "tech": {k: (tech_score(facts[l["code"]], t) or 0.0) if k in l["tech"] else None
+                              for k, t in techs.items() if k in l["tech"]}} for l in langs]
+        rk = competition_ranks(score_all(alt, m))
+        # as for the other scenarios, moves among the top 300: further down, a language with one listing
+        # drops thousands of places when it goes, which says little about the method
+        top = [i for i in range(len(langs)) if min(base_rank[i], rk[i]) <= 300]
+        moves = sorted(((abs(rk[i] - base_rank[i]), langs[i]["name"], base_rank[i], rk[i]) for i in top), reverse=True)
+        out.append({"provider": prov, "services": len(ids), "spearman": round(spearman(base_rank, rk), 4),
+                    "moved_10_in_top_300": sum(1 for x in moves if x[0] > 10),
+                    "largest": {"name": moves[0][1], "from": moves[0][2], "to": moves[0][3]}})
+    return sorted(out, key=lambda x: -abs(x["largest"]["to"] - x["largest"]["from"]))
+
+
 def pct(xs: list[float], p: float) -> float:
     s = sorted(xs)
     return s[min(len(s) - 1, max(0, round(p / 100 * (len(s) - 1))))]
@@ -154,10 +191,11 @@ def main() -> None:
         scenarios.append({"label": label, "spearman": round(spearman(base_rank, rk), 4),
                           "moved_10_in_top_300": sum(1 for m in moves if m[0] > 10),
                           "largest": [{"name": n, "from": f, "to": t} for _, n, f, t in moves[:5]]})
+    providers = provider_scenarios(langs, cfg, base_rank)
     summary = {"draws": a.draws, "seed": SEED, "edition": cfg["meta"]["edition"],
                "varied": "technology and data weights x0.5-1.5; log-scale data goals up to 10x either way, "
                          "the benchmark goal x0.5-1.5; floor 0.025-0.075",
-               "nothing_recorded": len(nothing), "bands": bands, "scenarios": scenarios}
+               "nothing_recorded": len(nothing), "bands": bands, "scenarios": scenarios, "providers_left_out": providers}
     (DATA / "sensitivity.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{a.draws} draws over {len(langs):,} languages")
     for b in bands:
@@ -166,6 +204,10 @@ def main() -> None:
     for s in scenarios:
         print(f"  {s['label']}: Spearman {s['spearman']}, {s['moved_10_in_top_300']} of the top 300 move more than 10 places; "
               + ", ".join(f"{m['name']} {m['from']}->{m['to']}" for m in s["largest"][:3]))
+    for p in providers[:5]:
+        x = p["largest"]
+        print(f"  without {p['provider']} ({p['services']} services): Spearman {p['spearman']}, {p['moved_10_in_top_300']} of the top 300 "
+              f"move more than 10 places; largest {x['name']} {x['from']}->{x['to']}")
 
 
 if __name__ == "__main__":

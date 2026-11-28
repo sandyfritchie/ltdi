@@ -20,9 +20,10 @@ The first version. README.md describes the method in full; in brief:
   maker, in the last two years, scale a service's credit from half (poor) to full (good); being
   measured never lowers a language below its unmeasured peers. Companies' own figures are shown but
   not scored.
-- **Speech locales** count for a spoken variety (ar-EG for Egyptian Arabic) only where the source
-  names the variety as well as the code.
+- **Speech locales** count for the variety spoken in that country (ar-EG for Egyptian Arabic); a
+  country's text-to-speech voice counts for both the variety and the standard language.
 - **Spoken varieties** are scored on their own resources, with a second score through their written
   standard beside it.
 - **Tiers.** Very high, High and Medium by score; below Medium, stages by what exists: Commercial
-  (a commercial service in a main technology, or two in any), Open only, Data only, None recorded.
+  (a commercial service in a main technology other than keyboards, or two in any), Keyboard only,
+  Open only, Data only, None recorded.

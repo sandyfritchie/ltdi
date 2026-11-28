@@ -59,7 +59,7 @@ def html(f: dict) -> str:
 
 
 TIER_TEXT = {"vh": "#fff", "h": "#fff", "lo": "#fff", "ld": "#fff"}  # light text on the darker tiers
-TIER_BG = {"vh": "#1c5cab", "h": "#4b8fd9", "m": "#9cc4f0", "lc": "#f2b27a", "lo": "#e07b36", "ld": "#b4481a", "ln": "#b9c1bd"}
+TIER_BG = {"vh": "#1c5cab", "h": "#4b8fd9", "m": "#9cc4f0", "lc": "#f2b27a", "lk": "#eb9858", "lo": "#e07b36", "ld": "#b4481a", "ln": "#b9c1bd"}
 FONTS = ("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800"
          "&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=block")
 

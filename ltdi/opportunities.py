@@ -365,6 +365,10 @@ def _and(parts: list[str]) -> str:
 
 
 # The card's one line on a language's page says what exists, then what's available to build from
+# What a technology's open tools are called on a card's fact line ("Only 1 open source layout collection available")
+OPEN_NOUN = {"keyboard": ("open source layout collection", "open source layout collections"),
+             "interface": ("volunteer translation", "volunteer translations"),
+             "proofing": ("open source spell-checker", "open source spell-checkers")}
 NOUN = {"keyboard": ("major keyboards", "On"), "interface": ("platforms", "On"), "llm": ("providers", "Listed by"),
         "assistant": ("assistants", "Offered by")}
 NEG = {"On": "Not on", "Listed by": "Not listed by", "Offered by": "Not offered by"}
@@ -473,9 +477,9 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
             return f"{verb} {n} of {k} {noun}"
         return f"{NEG[verb]} " + ("the one service tracked" if k == 1 else f"any of the {k} {noun} tracked")
 
-    def available(name: str) -> str:
-        """What's available to build from: open models and data"""
-        op = any(_v(f, i) for i in tech_cfg.get(name, {}).get("open", []))
+    def available(name: str, skip_open: bool = False) -> str:
+        """What's available to build from: open models and data (skip_open: the data only, for line)"""
+        op = not skip_open and any(_v(f, i) for i in tech_cfg.get(name, {}).get("open", []))
         have, none = {
             "speech_input": ([op and "an open model", cv and f"{_hours(cv)} of speech data"],
                              "no open model or speech data found"),
@@ -494,6 +498,8 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
             "langid": ([words and f"{_words(words)} words of web text"], "no web text found"),
         }[name]
         have = [h for h in have if h]
+        if skip_open:
+            return _and(have) if have else ""
         if not have:
             return none
         out_ = _and(have) + " available"
@@ -504,6 +510,13 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
         return out_
 
     def line(name: str) -> str:
+        """The card's fact line. Where no service offers it but open ones exist, it says how many:
+        "Only 2 open source models and 572 hours of speech data available"."""
+        opn = [i for i in tech_cfg.get(name, {}).get("open", []) if _v(f, i)]
+        if not offered.get(name) and opn and name != "assistant":
+            one, many = OPEN_NOUN.get(name, ("open source model", "open source models"))
+            rest = available(name, skip_open=True)
+            return f"Only {len(opn)} {one if len(opn) == 1 else many}" + (f" and {rest}" if rest else "") + " available"
         return f"{exists(name)}, {available(name)}"
 
     # Coverage across each technology's services (COVERAGE)

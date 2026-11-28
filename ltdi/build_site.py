@@ -135,7 +135,7 @@ def coverage(scores: dict) -> dict:
     svc = {x["id"]: x for x in scores["services"]}
     tech = []
     entries = json.loads((DATA / "list_entries.json").read_text(encoding="utf-8")) if (DATA / "list_entries.json").exists() else {}
-    for t in dims["tech"]["technologies"].values():
+    for key, t in dims["tech"]["technologies"].items():
         if "indicator" in t:  # locale data: CLDR's coverage, no services
             tech.append([t["label"], count[t["indicator"]], [["Unicode CLDR", "", "quality", count[t["indicator"]], 0]]])
             continue
@@ -144,7 +144,9 @@ def coverage(scores: dict) -> dict:
                  entries.get(i, 0)] for i in ids if i in svc]
         rows += [[svc[i]["name"] if i in svc else i, svc.get(i, {}).get("provider", ""), "quality", count[i], 0]
                  for i in (t.get("measured") or {})]
-        anyc = sum(1 for c in codes if any(has(facts.get(c, {}).get(i, {})) for i in ids))
+        # any service: as the Charts count it, from each language's level, so a spoken variety counts
+        # through the standard language its speakers write for text technologies
+        anyc = sum(1 for l in ranked if l["levels"].get(key, "none") != "none")
         tech.append([t["label"], anyc, sorted(rows, key=lambda r: -r[3])])
 
     def rows_of(path: str) -> int:

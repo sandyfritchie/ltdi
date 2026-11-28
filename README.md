@@ -20,9 +20,9 @@ LTDI data derived from it carries the same licence (see [Licence](#licence)).
 
 ## Status
 
-Every language in LinguaMeta (7,450 after macrolanguage rules), ten technologies and about 80 indicators
-from some 40 sources, scored end to end with a static site. Commercial coverage is read from each
-company's published language lists; data from FineWeb-2, OPUS, Universal Dependencies, Wikipedia,
+Every language in LinguaMeta (7,452 after macrolanguage rules), 11 technologies, 93 services and 168
+indicators, scored end to end with a static site. Commercial coverage is read from each
+provider's published language lists; data from FineWeb-2, OPUS, Universal Dependencies, Wikipedia,
 open speech datasets, the Hugging Face Hub and public benchmarks.
 
 ## Pipeline
@@ -90,7 +90,9 @@ only small builds work, because then the detail is embedded.
 Each technology starts from a presence score: 0.25 for being offered at all,
 plus 0.75 times the share of the commercial services checked that offer it
 (one of four scores 0.44; all four score 1.0). An open model alone scores 0.25.
-Counting by share keeps scores comparable as more services are added. A service
+Because a score is a share of the services tracked, adding a service that doesn't list a language lowers
+that language's score: `tools/edition_diff.py` separates that from real change between editions, and
+`ltdi.sensitivity` leaves each provider out in turn (`providers_left_out` in `data/sensitivity.json`). A service
 with depth indicators (features, voice types, partial translation) earns half its
 share for offering the language and half for the depth it offers, so adding a
 service never lowers a score. Error rates and benchmark scores measured independently of the service's
@@ -115,9 +117,10 @@ where the floor lifts it.
 Tiers are in `[tiers]` in `config/methodology.toml`. The top three are set by score (Very high from
 0.9, High from 0.75, Medium from 0.6). Below Medium, where scores are close and small differences
 mean little, the tier is a stage, by what's recorded for the language: Commercial (a commercial or
-regional service in a main technology — keyboards, speech recognition, text-to-speech, translation, LLMs
-or voice assistants — or two in any technology, so OCR, an interface or proofing tools alone aren't
-enough), Open only (open tools only), Data only, and None recorded. Stages
+regional service in a main technology other than keyboards — speech-to-text, text-to-speech, translation,
+LLMs or voice assistants — or two services in any technology, so OCR, an interface or proofing tools alone
+aren't enough), Keyboard only (keyboard layouts on Gboard, SwiftKey or iOS, and no other commercial
+service), Open only (open tools only), Data only, and None recorded. Stages
 say what exists, not how much: they aren't ordered by score, so a language in Open only can outscore
 one in Commercial.
 
@@ -148,7 +151,7 @@ any name it can't resolve.
 | Tech | Speech-to-text | Google Cloud STT, Azure AI Speech, iOS dictation, Amazon Transcribe, YouTube's automatic captions, ElevenLabs Scribe, Deepgram Nova, AssemblyAI Universal-2, Speechmatics, xAI Grok (`ltdi/collectors/speech_vendors.py` and `docs_vendors.py`, refreshed by the monthly collectors since their pages can't be reached from everywhere); Whisper, MMS and Omnilingual ASR (open); depth: Whisper large-v3 FLEURS WER, Omnilingual ASR's published character error rate per language, Azure speech-to-text features | automated |
 | Tech | Text-to-speech | Google Cloud TTS, Azure AI Speech, Amazon Polly, OpenAI API text-to-speech, ElevenLabs (Eleven v4 and v3), Deepgram Aura, xAI Grok, iOS (Apple's VoiceOver voices) (Speechmatics' text to speech, in preview with English voices only, isn't counted); MMS-TTS and eSpeak NG (open); depth: number of Google voice types | automated |
 | Tech | Translation | Google Translate (its language menu, read by hand: `ltdi/collectors/translate_app.py`), Azure Translator, DeepL, Amazon Translate, Apple Translate (the Translate app), Alibaba Cloud Qwen-MT, Cohere Command A Translate (`ltdi/collectors/docs_vendors.py`); NLLB-200 and MADLAD-400 MT (open; MADLAD-400 only for the languages its paper evaluates that are in MADLAD-400, `ltdi/collectors/open_tools.py`); depth: DeepL and Azure Translator per-language features | automated |
-| Tech | LLMs | Availability: the Gemini, Copilot (its text languages and its Copilot Voice languages), ChatGPT and Claude app language lists (ChatGPT's and Claude's are the languages of the app's language setting, so they count where they name a language and are left out where they don't: `listed_only` in methodology.toml), and the model language lists of Meta AI (Llama 4), Mistral AI, Qwen (Qwen3) and Cohere (Command A+, `ltdi/collectors/docs_vendors.py`), and Cohere Labs' open-weight Tiny Aya as an open model (Gemma 4, Muse Glimmer, DeepSeek and Grok publish no list of languages, so they're left out); ChatGPT's transcribed by hand from OpenAI's help page (`ltdi/collectors/openai_docs.py`), the other four from each company's page (`ltdi/collectors/llm_lists.py`). Quality: Anthropic's Global-MMLU for Claude Fable 5.2 (relative to English, scaled from 70% to 95%), OpenAI's MMMLU (o3's accuracy, scaled from 0.60 to 0.88), and AfroBench's GPT-4o and Gemini 1.5 Pro translation from English into 56 African languages (FLORES-200 chrF, scaled from 25 to 50); at or above the top of each scale a result counts in full, as strong translation results do | automated; Anthropic's scores read by hand |
+| Tech | LLMs | Availability: the Gemini, Copilot (its text languages and its Copilot Voice languages), ChatGPT and Claude app language lists (ChatGPT's and Claude's are the languages of the app's language setting, so they count where they name a language and are left out where they don't: `listed_only` in methodology.toml), and the model language lists of Meta AI (Llama 4), Mistral AI, Qwen (Qwen3) and Cohere (Command A+, labelled "Model language list" on language pages; `ltdi/collectors/docs_vendors.py`), and Cohere Labs' open-weight Tiny Aya as an open model (Gemma 4, Muse Glimmer, DeepSeek and Grok publish no list of languages, so they're left out); ChatGPT's transcribed by hand from OpenAI's help page (`ltdi/collectors/openai_docs.py`), the other four from each company's page (`ltdi/collectors/llm_lists.py`). Quality, scored: AfroBench's GPT-4o and Gemini 1.5 Pro translation from English into 56 African languages (FLORES-200 chrF, scaled from 25 to 50; at or above the top of the scale a result counts in full), the only results measured independently in the last two years. Shown in their own row on language pages, with the result, but not scored: Anthropic's Global-MMLU for Claude Fable 5.2 and OpenAI's MMMLU for o3, which the companies measured themselves | automated; Anthropic's scores read by hand |
 | Tech | Interface language | iOS system languages, Android system translations (the Android Open Source Project's framework resources, since Google publishes no list; `ltdi/collectors/docs_vendors.py`), Windows display languages, Microsoft 365 display languages; Firefox (open, volunteer-translated); MediaWiki (Wikipedia's software; open, translated on translatewiki.net), counted where at least 100 of its core interface messages were translated or updated in the past year, or 90% are translated (`ltdi/collectors/mediawiki.py`; translatewiki.net's own statistics can't be read by a script); depth: full or partial translation on Windows and Microsoft 365 | automated |
 | Tech | Text recognition (OCR) | Google Cloud Vision, Azure AI Vision, iOS Live Text, ABBYY FineReader, Mistral OCR (`ltdi/collectors/docs_vendors.py`); Tesseract (open); depth: Google's supported vs experimental, Azure handwriting | automated |
 | Tech | Spelling and grammar | Microsoft 365 proofing tools; LibreOffice Hunspell dictionaries and LanguageTool (open) | automated |
@@ -412,7 +415,7 @@ rest of the data; the datasets listed keep their own licences.
 ## Opportunities
 
 `ltdi/opportunities.py` compares what each language has with what each technology
-needs, and proposes one of five kinds of action:
+needs, and proposes one of three kinds of action:
 
 | Type | Meaning |
 | --- | --- |

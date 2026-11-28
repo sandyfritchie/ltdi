@@ -318,19 +318,23 @@ def inherit_written(by_lang: dict[str, dict[str, Record]], names: dict[str, str]
 
 def tier_of(ltdi: float, facts: dict[str, Record], dims: dict, cfg: dict) -> str:
     """Tier key ([tiers] in the methodology): score cut-offs for the top tiers; below them, stages by
-    what's recorded for the language: a commercial or regional service, open tools only, data only,
-    or nothing."""
+    what's recorded for the language: a commercial or regional service, keyboard layouts only, open
+    tools only, data only, or nothing."""
     t = cfg["tiers"]
     for key, _, cut in t["cutoffs"]:
         if ltdi >= cut:
             return key
     techs = cfg["dimensions"]["tech"]["technologies"].values()
-    # Commercial: one commercial or regional service in a main technology (keyboards, speech, translation,
-    # LLMs...), or two anywhere, so one OCR engine or interface list alone doesn't make a language commercial
-    listed = [(x.get("group") != "more", i) for x in techs for i in x.get("consumer", []) + x.get("regional", [])
+    # Commercial: one commercial or regional service in a main technology other than keyboards (speech,
+    # translation, LLMs...), or two services anywhere, so one OCR engine or interface list alone doesn't
+    # make a language commercial. Keyboard only: keyboard layouts (Gboard, SwiftKey) and nothing else.
+    tech = cfg["dimensions"]["tech"]["technologies"]
+    listed = [(k, x.get("group") != "more") for k, x in tech.items() for i in x.get("consumer", []) + x.get("regional", [])
               if _on(facts.get(i)) and facts[i].unit == "bool"]
-    if any(main for main, _ in listed) or len(listed) >= 2:
+    if any(main and k != "keyboard" for k, main in listed) or (len(listed) >= 2 and any(k != "keyboard" for k, _ in listed)):
         return "lc"
+    if listed:
+        return "lk"
     if any(_on(facts.get(i)) and facts[i].unit == "bool" for x in techs for i in x.get("open", [])):
         return "lo"
     if dims["data"].get("raw", dims["data"]["score"]) > 0:

@@ -24,6 +24,29 @@ const fail = [];
     }
     await p.close();
   }
+  // layout: setting a filter mustn't move what's below the filter row (a reset button appearing, a count
+  // growing); the first region in the first multi-select is ticked, and the block after the row is measured
+  for (const width of [1280, 400, 320]) {
+    const p = await b.newPage({ viewport: { width, height: 900 } });
+    for (const v of ['/', '/#map', '/#charts', '/#opportunities', '/#plan']) {
+      await p.goto(BASE + v); await p.waitForTimeout(1500);
+      const below = () => p.evaluate(() => { const c = document.querySelector('#view .controls'); let n = c && c.nextElementSibling;
+        while (n && !n.offsetHeight) n = n.nextElementSibling; return n ? Math.round(n.getBoundingClientRect().top + scrollY) : null; });
+      const before = await below();
+      const box = await p.$('#view .controls details.msel');
+      if (before == null || !box) continue;
+      await box.evaluate(d => { d.open = true; });
+      const tick = await box.$('input[type=checkbox]');
+      if (!tick) continue;
+      await tick.click(); await p.waitForTimeout(800);
+      await p.evaluate(() => document.querySelectorAll('details.msel[open]').forEach(d => { d.open = false; }));
+      const sel = await p.$('#view .controls select');  // and a provider or team, where the row has one
+      if (sel) { const vs = await sel.$$eval('option', o => o.map(x => x.value)); if (vs.length > 2) { await sel.selectOption(vs[2]); await p.waitForTimeout(800); } }
+      const after = await below();
+      if (after !== before) fail.push(`${width} ${v}: setting a filter moved the content below it by ${after - before}px`);
+    }
+    await p.close();
+  }
   // addresses
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
   const at = async (u, want, title) => { await p.goto(BASE + u); await p.waitForTimeout(1000);
@@ -49,5 +72,5 @@ const fail = [];
   }
   await b.close();
   if (fail.length) { console.error(fail.join('\n')); process.exit(1); }
-  console.log(`browser checks passed: ${VIEWS.length} views at 3 widths, addresses, accessibility in both themes`);
+  console.log(`browser checks passed: ${VIEWS.length} views at 3 widths, filters without layout shift, addresses, accessibility in both themes`);
 })();

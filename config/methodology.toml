@@ -78,8 +78,9 @@ min = 0
 max = 1e5
 weight = 0.075
 
-# Speech: hours summed across open datasets (Common Voice, FLEURS, YODAS, WAXAL,
-# Shrutilipi, Kathbath, IndicVoices, Vaani, NaijaVoices, Multilingual LibriSpeech)
+# Speech: hours summed across about 30 open datasets with human-made transcripts
+# (Common Voice, FLEURS, YODAS, WAXAL, Kathbath, IndicVoices, NaijaVoices,
+# Multilingual LibriSpeech and others)
 [dimensions.data.indicators.open_speech_hours]
 label = "Open speech data (hours, all datasets)"
 scale = "log"
@@ -120,7 +121,9 @@ weight = 0.1
 #   0.75 x the share of commercial services that offer it
 #   (so one of four services scores 0.44, all four score 1.0);
 #   0.25 for an open model alone; 0 for nothing found.
-# Counting by share keeps the score meaningful as more services are added.
+# Because it's a share, adding a service that doesn't offer a language lowers that
+# language's score: tools/edition_diff.py separates that from real change, and
+# ltdi.sensitivity leaves each provider out in turn.
 # A technology with no commercial sources (language identification) counts its
 # open tools by share instead.
 # Depth indicators named after a service (tts_google_voice_types belongs to
@@ -129,16 +132,16 @@ weight = 0.1
 # a score. (score.py can also average a depth indicator describing a technology as a
 # whole with the presence score, but none is configured: every depth indicator
 # belongs to a service.)
-# Quality: where a service's quality for the language has been published
-# (services.csv: quality, with a poor and a good mark), it counts in full at or
-# above the good mark, down to half at or below the poor mark. Unmeasured
-# services count in full, so being measured never helps a language's rivals.
-# Now: Google Translate (FLORES-200 chrF++, Robinson et al. 2023), NLLB-200
-# (Meta's FLORES-200 chrF++ for the Dense 3.3B model) and Whisper
-# (FLEURS word error rate, which also counts a listed language missing from
-# Whisper's published breakdown as poor).
-# Omnilingual ASR (Meta, 2025) by its published character error rate: 25% or
-# worse counts it at half, 5% or better in full.
+# Quality: where a service's quality for the language has been measured
+# independently of its maker, in the last quality_max_age years (services.csv:
+# quality, with a poor and a good mark), it counts in full at or above the good
+# mark, down to half at or below the poor mark. Unmeasured services count in
+# full, so being measured never helps a language's rivals. At present only
+# AfroBench's LLM translation results (2025) qualify (see [llm]). Makers' own
+# figures (Whisper's FLEURS word error rates, Omnilingual ASR's character error
+# rates, ElevenLabs' and AssemblyAI's bands, Anthropic's and OpenAI's benchmark
+# results) and older ones (Google Translate's FLORES-200 chrF++ from Robinson et
+# al. 2023, NLLB-200's) are shown on language pages but not scored.
 # Major services (services.csv role "consumer") are those sold worldwide with a
 # published language list. Regional providers (role "regional": Yandex, Baidu,
 # Naver, Sarvam AI, Bhashini, Lelapa AI, GhanaNLP, Sunbird AI, Intron) count together as
@@ -195,7 +198,7 @@ weight = 1
 
 [dimensions.tech.technologies.llm]
 label = "LLMs"
-help = "{name} is listed as supported here if the company documents it in its official list for its chat app or model. LLMs may also work, unevenly, in languages the companies don't list as officially supported."
+help = "{name} is listed as supported here if the provider documents it in its official list for its chat app or model. LLMs may also work, unevenly, in languages the providers don't list as officially supported."
 # Availability in the official language lists (the Gemini, Copilot, ChatGPT and
 # Claude apps; Meta AI's Llama 4, Mistral's and Qwen3's model lists; Cohere Labs' open
 # Tiny Aya, as an open model; a presence
@@ -255,13 +258,14 @@ weight = 0.5
 # ------------------------------------------------------------------ tiers ---
 # Score cut-offs for the top three tiers; below them, stages by what's recorded
 # for the language, which separate the 96% of languages a single "Low" tier
-# lumped together: some commercial or regional service; open tools only (an
-# open model, a Keyman layout, a language identifier); some data but no tool;
-# nothing recorded.
+# lumped together: some commercial or regional service; keyboard layouts only (on
+# Gboard or SwiftKey, say); open tools only (an open model, a Keyman layout, a
+# language identifier); some data but no tool; nothing recorded.
 [tiers]
 cutoffs = [["vh", "Very high", 0.9], ["h", "High", 0.75], ["m", "Medium", 0.6]]
 # Each stage: key, label, what it means (shown on hover and on the About page)
-stages = [["lc", "Commercial", "A commercial or regional service in a main technology, or two in any"],
+stages = [["lc", "Commercial", "A commercial or regional service in a main technology other than keyboards, or two services in any"],
+          ["lk", "Keyboard only", "Keyboard layouts on commercial platforms, but no other commercial service"],
           ["lo", "Open only", "Open tools only, no commercial service"],
           ["ld", "Data only", "Data, but no technology recorded"],
           ["ln", "None recorded", "No data or technology recorded in the sources tracked"]]

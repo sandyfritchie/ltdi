@@ -12,10 +12,11 @@
     "median_ltdi": 0.05,
     "tiers": {
      "m": 1,
-     "lc": 363,
-     "lo": 748,
-     "ld": 274,
-     "ln": 383
+     "lc": 91,
+     "lk": 290,
+     "lo": 733,
+     "ld": 272,
+     "ln": 382
     }
    },
    {
@@ -26,8 +27,9 @@
     "tiers": {
      "h": 1,
      "m": 13,
-     "lc": 169,
-     "lo": 8,
+     "lc": 134,
+     "lk": 36,
+     "lo": 7,
      "ld": 2,
      "ln": 1
     }
@@ -253,7 +255,7 @@
     "name": "Mossi",
     "ltdi": 0.2093,
     "rank": 223,
-    "tier": "lc",
+    "tier": "lk",
     "other": 0,
     "gap": 0.463
    },
@@ -334,7 +336,7 @@
     "name": "Western Armenian",
     "ltdi": 0.1818,
     "rank": 261,
-    "tier": "lo",
+    "tier": "lk",
     "other": 0,
     "gap": 0.447
    },
@@ -343,7 +345,7 @@
     "name": "Wolaytta",
     "ltdi": 0.1812,
     "rank": 263,
-    "tier": "lc",
+    "tier": "lk",
     "other": 0,
     "gap": 0.447
    }
@@ -364,7 +366,8 @@
      "ld": 46,
      "ln": 244,
      "lo": 18,
-     "lc": 4
+     "lk": 3,
+     "lc": 1
     }
    },
    {
@@ -373,8 +376,9 @@
     "n": 307,
     "median_ltdi": 0.05,
     "tiers": {
-     "lo": 207,
-     "lc": 53,
+     "lo": 206,
+     "lk": 44,
+     "lc": 10,
      "ln": 21,
      "ld": 26
     }
@@ -386,8 +390,9 @@
     "median_ltdi": 0.097,
     "tiers": {
      "lo": 6,
-     "lc": 32,
-     "ln": 1
+     "lc": 15,
+     "ln": 1,
+     "lk": 17
     }
    },
    {
@@ -417,7 +422,7 @@
     "name": "Iraqw",
     "ltdi": 0.0831,
     "rank": 616,
-    "tier": "lc",
+    "tier": "lk",
     "other": "Still",
     "gap": 0.677
    },
@@ -606,7 +611,7 @@
     "name": "Northern Qiang",
     "ltdi": 0.0513,
     "rank": 1910,
-    "tier": "lc",
+    "tier": "lk",
     "other": "Still",
     "gap": 0.461
    },
@@ -624,7 +629,7 @@
     "name": "Takestani",
     "ltdi": 0.0513,
     "rank": 1920,
-    "tier": "lc",
+    "tier": "lk",
     "other": "Still",
     "gap": 0.461
    },
