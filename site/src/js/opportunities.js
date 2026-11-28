@@ -243,7 +243,7 @@ async function oppDetail(id) {
     if (cs.length < 2) return '';
     const spk = cs.reduce((a, c) => a + (c.speakers || 0), 0);
     const col = k => { const known = cs.filter(c => c[k] != null); return known.length ? known.reduce((a, c) => a + c.speakers * c[k], 0) / spk : null; };
-    return `<tfoot><tr><th scope="row">Total</th><td class="num">${people(spk)}</td>${['online', 'text', 'online_5y'].map(k => `<td class="num">${share(spk * (k === 'online_5y' ? grow : 1), col(k))}</td>`).join('')}</tr></tfoot>`;
+    return `<tfoot><tr><th scope="row">Total</th><td class="num">${people(spk)}</td>${['online', 'online_5y'].map(k => `<td class="num">${share(spk * (k === 'online_5y' ? grow : 1), col(k))}</td>`).join('')}</tr></tfoot>`;
   };
   // in five years: of the speakers then, as on the language page (its speaker growth)
   const grow = ((DATA.facts[l.code] || {}).speaker_growth_5y || {}).value || 1;
@@ -254,8 +254,8 @@ async function oppDetail(id) {
         + ks.map(k => `<tr><td><a href="${esc(k.link)}" target="_blank" rel="noopener">${esc(k.name)}</a></td><td>${esc(k.what)}</td><td class="nw">${esc(k.size)}</td><td class="nw">${esc(k.licence || '—')}</td><td class="nw">${esc(COMMERCIAL[k.commercial] || '—')}</td></tr>`).join('')).join('')}</tbody></table></div>`
     : '<p class="note">No open resources found yet in the sources tracked.</p>';
   const countries = l.reach_by_country.length ? `<div class="tablebox"><table class="otab opp-reach">
-      <thead><tr><th>Country</th><th class="num">Speakers</th><th class="num">Online today</th><th class="num">Online and able to text</th><th class="num">Online in five years</th></tr></thead>
-      <tbody>${l.reach_by_country.map(c => `<tr><td>${esc(c.name)}</td><td class="num">${people(c.speakers)}</td>${[c.online, c.text, c.online_5y].map((v, i) => `<td class="num">${share(c.speakers * (i === 2 ? grow : 1), v)}</td>`).join('')}</tr>`).join('')}</tbody>${total(l.reach_by_country)}</table></div>` : '';
+      <thead><tr><th>Country</th><th class="num">Speakers</th><th class="num">Online today</th><th class="num">Online in five years</th></tr></thead>
+      <tbody>${l.reach_by_country.map(c => `<tr><td>${esc(c.name)}</td><td class="num">${people(c.speakers)}</td>${[c.online, c.online_5y].map((v, i) => `<td class="num">${share(c.speakers * (i === 1 ? grow : 1), v)}</td>`).join('')}</tr>`).join('')}</tbody>${total(l.reach_by_country)}</table></div>` : '';
   // every source this card checked, with what it records for the language (or that it doesn't list it)
   // Yes first, then the other sources that record something, then those with no result for the language
   // services and benchmarks only: datasets are linked in "Ready to use" above
