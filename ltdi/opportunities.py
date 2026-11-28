@@ -681,15 +681,12 @@ VOICE = {"speech_input", "tts", "assistant"}  # usable without reading or writin
 
 
 def users(lang: dict, facts: dict[str, Record], technology: str) -> dict:
-    """Potential users of a technology: all speakers, connected now, and connected in five years.
-
-    Text technologies count speakers online who can read and write text on a phone;
-    voice technologies count everyone online. Falls back to all speakers where
-    connectivity data is missing.
+    """Potential users of a technology: all speakers, online now, and online in five years (every
+    technology counts everyone online). Falls back to all speakers where connectivity data is missing.
     """
     sp = float(lang.get("speakers") or 0)
     kind = "voice" if technology in VOICE else "text"
-    now, later = facts.get(f"reach_{kind}_share"), facts.get(f"reach_{kind}_share_5y")
+    now, later = facts.get("reach_voice_share"), facts.get("reach_voice_share_5y")
     growth = facts["speaker_growth_5y"].value if "speaker_growth_5y" in facts else 1.0
     if now is None or later is None:
         return {"speakers": sp, "now": sp, "5y": sp, "kind": kind, "estimated": False}
@@ -792,7 +789,7 @@ def explain(lang: dict, o: dict, facts: dict[str, Record]) -> str:
     u = o.get("users", {})
     name = lang["name"]
     if u.get("estimated"):
-        who = "online and able to text" if u["kind"] == "text" else "online"
+        who = "online"
         if u["5y"] > u["now"] * 1.05:
             people = (f"About {_people(u['now'])} {name} speakers are {who} today, and that should reach "
                       f"{_people(u['5y'])} within five years.")
@@ -815,9 +812,7 @@ def reach_by_country(lang: dict, countries: dict[str, dict[str, float]]) -> list
         d = countries.get(c["code"], {})
         if not c.get("speakers") or "internet" not in d:
             continue
-        phone, text = d.get("phone"), d.get("can_text")
-        ability = min(1.0, text / phone) if phone and text is not None else (d["literacy"] / 100 if "literacy" in d else 1.0)
         rows.append({"code": c["code"], "name": c["name"], "speakers": c["speakers"],
-                     "online": round(d["internet"] / 100, 3), "text": round(d["internet"] / 100 * ability, 3),
+                     "online": round(d["internet"] / 100, 3),
                      "online_5y": round(d.get("internet_5y", d["internet"]) / 100, 3)})
     return sorted(rows, key=lambda r: -r["speakers"])[:6]

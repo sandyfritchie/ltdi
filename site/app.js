@@ -2254,7 +2254,7 @@ function about() {
     <p class="note">Each technology's total counts spoken varieties through the standard language their speakers write, as the Charts do, so it can be higher than any one list.</p>
 
     <h3>The Plan tab's columns</h3>
-    <p>Online in 5 years is the number of a language's speakers expected to be online in five years (for text technologies, online and able to text), with their share of its speakers. Countries are ISO 3166 codes, most speakers first, leaving out countries where only immigrant communities speak it, so the code, script and a country give a locale (pnb-Arab-PK).</p>
+    <p>Online in 5 years is the number of a language's speakers expected to be online in five years, with their share of its speakers. Countries are ISO 3166 codes, most speakers first, leaving out countries where only immigrant communities speak it, so the code, script and a country give a locale (pnb-Arab-PK).</p>
     <p>Open models are those listed for the language; † marks a licence that doesn't permit commercial use, and the commercial-use switch leaves them out. Their makers publish quality figures, each on their own test data, which say too little to compare languages by, so they aren't shown.</p>
     <p>Speech is counted in hours of speech data in the open datasets tracked, in three kinds. Read: Common Voice, Kathbath, NaijaVoices, Multilingual LibriSpeech, NCHLT Speech, and read speech shared on the Mozilla Data Collective (BibleTTS, Digital Divide Data and others). Spontaneous, people speaking in their own words: Common Voice Spontaneous Speech, WAXAL, AfriVoice, WaZoBiaSpeech, IndicVoices, SPRING-INX, Vaani. Media: Shrutilipi's radio news, VoxPopuli's European Parliament speeches, and YouTube videos with their uploaders' subtitles in YODAS2, counted by the share of a sample of subtitles that is in the language. Total hours adds the three. A tick under FLEURS test set means the language is one of the 102 in FLEURS, Google's public test set of about 12 hours of read speech a language; it stays out of training, so it doesn't count towards the data target.</p>
     <p>Sentence pairs with English are those in OPUS, plus those professionally translated for Google's SMOL and GATITOS. Words of web text are those in FineWeb-2, or MADLAD-400 or HPLT 3.0 where one holds more. Short of the target is how many more are needed to reach the data target chosen. With the commercial-use switch on, only speech datasets whose licence permits commercial use are counted; OPUS corpora carry their own licences, which aren't checked.</p>
@@ -2290,7 +2290,7 @@ function about() {
       <li>Speech services name varieties by country (ar-EG), so a speech locale counts for a spoken variety only where the service names the variety too ("Egyptian Arabic"); otherwise it counts for the standard language, as text services do, and the variety's page marks the service "listed as" the standard language.</li>
     </ul>
     <h4>Reach</h4>
-    <ul><li>People online and able to text are estimated from the World Bank's national averages for each country a language is spoken in, which overstate connectivity for rural and minority-language speakers.</li></ul>
+    <ul><li>People online are estimated from the World Bank's national averages for each country a language is spoken in, which overstate connectivity for rural and minority-language speakers.</li></ul>
     <h4>Maps</h4>
     <ul>
       <li>Language areas come from Glottography's digitisation of Asher and Moseley's <i>Atlas of the World's Languages</i> (2007), drawn for a world map, so they're coarse and many overlap; ${nArea.toLocaleString()} languages have one. For ${officialNames() || 'a few languages'}, whose countries the atlas fits poorly, the areas are where they're official, from Wikipedia's list via Glottography.</li>
@@ -2411,7 +2411,7 @@ function planParse(text) {
 function planRows() {
   const T = CFG.tech.technologies[plan.t], voice = PLAN_VOICE.has(plan.t);
   const scale = l => !narrowed() ? 1 : l.speakers ? (vSpk(l) || 0) / l.speakers : 0;
-  const reach5 = l => ((voice ? l.o5 : l.ot5) || 0) * scale(l), reachNow = l => ((voice ? l.online : l.ot) || 0) * scale(l);
+  const reach5 = l => (l.o5 || 0) * scale(l), reachNow = l => (l.online || 0) * scale(l);
   let supported = new Set(), unknown = [], baseName = '';
   if (plan.from.startsWith('svc:')) {
     const id = plan.from.slice(4);
@@ -2560,7 +2560,7 @@ function slFromHash(h) {
 }
 function shortlistRows() {
   const T = CFG.tech.technologies[plan.t], voice = PLAN_VOICE.has(plan.t), o = { com: plan.com, q: plan.q };
-  const r5 = l => (voice ? l.o5 : l.ot5) || 0, r0 = l => (voice ? l.online : l.ot) || 0;
+  const r5 = l => l.o5 || 0, r0 = l => l.online || 0;
   const total = LANGS.reduce((n, l) => n + r5(l), 0);
   let cum = 0;
   const rows = shortlist.map(c => BY[c]).filter(Boolean).map(l => ({ l, r5: r5(l), r0: r0(l), rd: readiness(l, plan.t, o) }))
@@ -2569,7 +2569,7 @@ function shortlistRows() {
   return { T, voice, rows, total, base: 0 };
 }
 function shortlistPage() {
-  const P = shortlistRows(), T = P.T, who = P.voice ? 'people online' : 'people online and able to text';
+  const P = shortlistRows(), T = P.T, who = 'people online';
   const sum5 = P.rows.reduce((n, r) => n + r.r5, 0), sum0 = P.rows.reduce((n, r) => n + r.r0, 0);
   const pct = v => `${Math.round(v * 100)}%`, n = P.rows.length;
   $('#view').innerHTML = `
@@ -2649,7 +2649,7 @@ function planHead(T, P, who, scopeName, sl) {
 }
 function planRow(r, i, T, sl) {
   const c = planCells(r, T, sl), l = r.l, voice = PLAN_VOICE.has(plan.t);
-  const share = (voice ? l.o5s : l.ot5s) || 0;
+  const share = l.o5s || 0;
   const onCell = `${people(r.r5)}${share ? ` <span class="pct p${pctBand(share)}">(${Math.round(share * 100)}%)</span>` : ''}`;
   const h = v => v >= 0.05 ? hShort(v) : '—';
   const tip = k => { const t = speechSources(l, k); return t ? ` title="${esc(t)}"` : ''; };
@@ -2666,7 +2666,7 @@ function planPage() {
   const pct = v => `${Math.round(v * 100)}%`;
   const scopeName = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c]).join(', ') : regionSel.size ? [...regionSel].join(', ') : 'the world';
 
-  const who = P.voice ? 'people online' : 'people online and able to text';
+  const who = 'people online';
   $('#view').innerHTML = `
     <div class="plan-top">
     <section class="chart planhead">

@@ -3,23 +3,17 @@ and in five years.
 
 Indicators:
   IT.NET.USER.ZS  Individuals using the Internet, % of population (WDI, from ITU); full series since 2015
-  con1            Own a mobile phone, % age 15+ (Global Findex)
-  con16           Can send a text message on a mobile phone, % age 15+ (Global Findex)
-  SE.ADT.LITR.ZS  Adult literacy rate, % age 15+ (WDI)
   SP.POP.GROW     Population growth, annual % (WDI)
 
 Writes data/countries.csv (one row per country and indicator), then per-language
 records to data/records/connectivity.csv:
 
   reach_voice_share     share of speakers who use the internet
-  reach_text_share      ... and can read and write text on a phone
   reach_voice_share_5y  internet use projected five years past the latest data
-  reach_text_share_5y   ... times the same text ability
   speaker_growth_5y     population growth factor over five years
 
-Text ability for a country is con16 / con1 (of phone owners, the share who can
-text), falling back to the literacy rate, then to 1.0 where neither is
-published (mostly high-income countries). It is held constant in projections.
+(An estimate of who can also text, from Global Findex's phone and texting questions, was dropped: too
+few countries are surveyed, and literacy rates standing in for the rest say little about texting.)
 
 Internet use is projected from the trend of the last six years (least-squares
 slope, never downward), capped at 4 points a year and scaled by sqrt(1 - current
@@ -42,9 +36,6 @@ LATEST = "mrnev=1"
 SERIES = "date=2015:2026"
 INDICATORS = {
     "internet": ("IT.NET.USER.ZS", 2, SERIES, "Individuals using the Internet (% of population)"),
-    "phone": ("con1", 28, LATEST, "Own a mobile phone (% age 15+)"),
-    "can_text": ("con16", 28, LATEST, "Can send a text message on a mobile phone (% age 15+)"),
-    "literacy": ("SE.ADT.LITR.ZS", 2, LATEST, "Literacy rate, adult total (% age 15+)"),
     "pop_growth": ("SP.POP.GROW", 2, LATEST, "Population growth (annual %)"),
     "population": ("SP.POP.TOTL", 2, LATEST, "Population, total"),
 }
@@ -109,17 +100,9 @@ def rates(c: dict) -> dict | None:
     online = latest(c, "internet")
     if online is None:
         return None
-    phone, can_text, lit = latest(c, "phone"), latest(c, "can_text"), latest(c, "literacy")
-    if can_text is not None and phone:
-        text_ability = min(1.0, can_text / phone)
-    elif lit is not None:
-        text_ability = lit / 100
-    else:
-        text_ability = 1.0
     online_5y = project(c["internet"]) / 100
     growth = (1 + (latest(c, "pop_growth") or 0) / 100) ** HORIZON
-    return {"voice": online / 100, "text": online / 100 * text_ability,
-            "voice_5y": online_5y, "text_5y": online_5y * text_ability, "growth": growth}
+    return {"voice": online / 100, "voice_5y": online_5y, "growth": growth}
 
 
 def collect() -> list[Record]:
@@ -168,12 +151,8 @@ def collect() -> list[Record]:
                                                 method="api", note=f"{note} {where}")
         out += [
             rec("reach_voice_share", "voice", "share", "Speakers who use the internet."),
-            rec("reach_text_share", "text", "share",
-                "Speakers who use the internet and can read and write text on a phone."),
             rec("reach_voice_share_5y", "voice_5y", "share",
                 f"Internet use projected {HORIZON} years ahead on its recent trend."),
-            rec("reach_text_share_5y", "text_5y", "share",
-                f"Projected internet use, {HORIZON} years ahead, times today's ability to text."),
             rec("speaker_growth_5y", "growth", "factor", f"Population growth over {HORIZON} years."),
         ]
     return out

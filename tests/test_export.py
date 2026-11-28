@@ -43,7 +43,7 @@ class ExportTests(unittest.TestCase):
 
     def test_no_scores_or_placeholders(self):
         facts = {r["indicator"] for r in self.tables["language_facts"]}
-        self.assertFalse(facts & {"ltdi", "rank", "eval_benchmarks", "reach_text_share_5y"})
+        self.assertFalse(facts & {"ltdi", "rank", "eval_benchmarks", "reach_voice_share_5y"})
         self.assertNotIn(("fineweb2", "en"), {(r["dataset"], r["language"]) for r in self.tables["dataset_languages"]})
 
     def test_hausa_speech_with_where_to_get_it(self):

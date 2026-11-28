@@ -133,10 +133,9 @@ LABELS = {  # indicators the site labels in its own text
     "massive_utterances": "MASSIVE virtual assistant requests (text)",
     "wordlist_corpuscrawler": "Corpus Crawler word list (tokens)",
     "reach_voice_share": "Estimated share of speakers who use the internet (World Bank data, weighted by country)",
-    "reach_text_share": "Estimated share of speakers who use the internet and can text on a phone (World Bank data)",
     "speaker_growth_5y": "Population growth over 5 years where it's spoken (World Bank data)",
 }
-SKIP = {"belebele", "flores200", "eval_benchmarks", "reach_voice_share_5y", "reach_text_share_5y"}  # repeats, or the Index's own projections
+SKIP = {"belebele", "flores200", "eval_benchmarks", "reach_voice_share_5y"}  # repeats, or the Index's own projections
 
 META = {  # datasets with no row in config/resources.csv: organisation, licence, commercial use, url
     "parallel_sentences": ("OPUS (University of Helsinki)", "varies by corpus", "varies", "https://opus.nlpl.eu/"),

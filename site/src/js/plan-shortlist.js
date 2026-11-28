@@ -84,7 +84,7 @@ function planParse(text) {
 function planRows() {
   const T = CFG.tech.technologies[plan.t], voice = PLAN_VOICE.has(plan.t);
   const scale = l => !narrowed() ? 1 : l.speakers ? (vSpk(l) || 0) / l.speakers : 0;
-  const reach5 = l => ((voice ? l.o5 : l.ot5) || 0) * scale(l), reachNow = l => ((voice ? l.online : l.ot) || 0) * scale(l);
+  const reach5 = l => (l.o5 || 0) * scale(l), reachNow = l => (l.online || 0) * scale(l);
   let supported = new Set(), unknown = [], baseName = '';
   if (plan.from.startsWith('svc:')) {
     const id = plan.from.slice(4);
@@ -233,7 +233,7 @@ function slFromHash(h) {
 }
 function shortlistRows() {
   const T = CFG.tech.technologies[plan.t], voice = PLAN_VOICE.has(plan.t), o = { com: plan.com, q: plan.q };
-  const r5 = l => (voice ? l.o5 : l.ot5) || 0, r0 = l => (voice ? l.online : l.ot) || 0;
+  const r5 = l => l.o5 || 0, r0 = l => l.online || 0;
   const total = LANGS.reduce((n, l) => n + r5(l), 0);
   let cum = 0;
   const rows = shortlist.map(c => BY[c]).filter(Boolean).map(l => ({ l, r5: r5(l), r0: r0(l), rd: readiness(l, plan.t, o) }))
@@ -242,7 +242,7 @@ function shortlistRows() {
   return { T, voice, rows, total, base: 0 };
 }
 function shortlistPage() {
-  const P = shortlistRows(), T = P.T, who = P.voice ? 'people online' : 'people online and able to text';
+  const P = shortlistRows(), T = P.T, who = 'people online';
   const sum5 = P.rows.reduce((n, r) => n + r.r5, 0), sum0 = P.rows.reduce((n, r) => n + r.r0, 0);
   const pct = v => `${Math.round(v * 100)}%`, n = P.rows.length;
   $('#view').innerHTML = `
@@ -322,7 +322,7 @@ function planHead(T, P, who, scopeName, sl) {
 }
 function planRow(r, i, T, sl) {
   const c = planCells(r, T, sl), l = r.l, voice = PLAN_VOICE.has(plan.t);
-  const share = (voice ? l.o5s : l.ot5s) || 0;
+  const share = l.o5s || 0;
   const onCell = `${people(r.r5)}${share ? ` <span class="pct p${pctBand(share)}">(${Math.round(share * 100)}%)</span>` : ''}`;
   const h = v => v >= 0.05 ? hShort(v) : '—';
   const tip = k => { const t = speechSources(l, k); return t ? ` title="${esc(t)}"` : ''; };
@@ -339,7 +339,7 @@ function planPage() {
   const pct = v => `${Math.round(v * 100)}%`;
   const scopeName = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c]).join(', ') : regionSel.size ? [...regionSel].join(', ') : 'the world';
 
-  const who = P.voice ? 'people online' : 'people online and able to text';
+  const who = 'people online';
   $('#view').innerHTML = `
     <div class="plan-top">
     <section class="chart planhead">
