@@ -84,6 +84,8 @@ async function countryPool() {
     return { o: { ...o, priority: reach(o.u[0] * f) * o.b, priority_now: reach(o.u[1] * f) * o.b, priority_5y: reach(o.u[2] * f) * o.b * o.m }, l: BY[o.lang], n: here.get(o.lang) };
   }).filter(x => x.l && inView(x.l));
 }
+// A kit item's link: Wikipedia's is the language's own Wikipedia, not the dumps page
+const kitLink = (c, i) => { const f = DATA.facts[c][i]; return /^wikipedia_/.test(i) && f && /\.wikipedia\.org\//.test(f.url) ? { link: f.url } : {}; };
 async function need(...codes) {
   await Promise.all(codes.filter(c => BY[c] && !BY[c].opportunities).map(async c => {
     const d = EMBED ? EMBED[c] : (await shard(BY[c].shard))[c];
@@ -100,7 +102,7 @@ async function need(...codes) {
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
                        glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, written_in: d.written_in, shares_written: d.shares_written,
                        script_source: d.script_source, endangerment_source: d.endangerment_source, joshi: d.joshi, ud: d.ud, census: d.census, sample: d.sample, hear: d.hear, evidence: d.evidence, licensed: d.licensed, lookalikes: d.lookalikes, literacy: d.literacy });
-    l.opportunities = d.opportunities.map(o => ({ ...withRule(o, c), kit: o.kit.map(([i, size]) => ({ ...RES[i], id: i, size })) }));
+    l.opportunities = d.opportunities.map(o => ({ ...withRule(o, c), kit: o.kit.map(([i, size]) => ({ ...RES[i], id: i, size, ...kitLink(c, i) })) }));
   }));
 }
 function pickMatches(q) {

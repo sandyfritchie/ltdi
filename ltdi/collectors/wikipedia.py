@@ -78,7 +78,7 @@ def collect() -> list[Record]:
         listed = sum(a for _, a, _ in eds)
         articles = sum(counted(a, e) for _, a, e in eds)
         editors = sum(e for _, _, e in eds)
-        src = LIST + ("#" + eds[0][0] if eds else "")
+        src = f"https://{eds[0][0]}.wikipedia.org/" if eds else LIST  # the language's own Wikipedia
         note = [("Editions: " + ", ".join(w for w, _, _ in eds))] if len(eds) > 1 else []
         if articles < listed:
             note.append(f"{listed:,} articles listed; counted up to {PER_EDITOR:,} per active editor, "
