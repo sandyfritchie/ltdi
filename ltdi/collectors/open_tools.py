@@ -37,8 +37,9 @@ MADLAD_MT = "https://arxiv.org/abs/2309.04662"
 MADLAD_MT_DAY = "2026-11-23"
 # Read from the paper's evaluation tables (appendix, ar5iv.labs.arxiv.org/html/2309.04662) and its language table;
 # Berber (ber, a family label) is left out. Regional and script variants are listed as the paper gives them.
+# English is added: every evaluated pair translates to or from it, so the tables don't list it on its own.
 MADLAD_MT_CODES = """ace, ady, af, ak, am, ar, ar_MA, as, av, awa, ay, az, ba, ban, bbc, bci, be, bew, bg, bho, bm, bn, bo, bs,
-ca, ce, ceb, chr, cjk, ckb, cs, cv, cy, da, de, din, doi, dv, dyu, dz, ee, el, eo, es, es_MX, et, eu, fa,
+ca, ce, ceb, chr, cjk, ckb, cs, cv, cy, da, de, din, doi, dv, dyu, dz, ee, el, en, eo, es, es_MX, et, eu, fa,
 fa_AF, ff, fi, fil, fj, fo, fon, fr, fr_CA, ga, gd, gl, gn, gom, gu, ha, he, hi, hmn, hne, hr, ht, hu, hy,
 id, ig, ilo, is, iso, it, ja, jv, ka, kac, kbp, kg, kk, kl, km, kmb, kn, ko, kri, ks, ku, ky, lb, lg, ln, lo,
 lt, ltg, lus, lv, mad, mag, mai, meo, mey, mg, mi, min, mk, ml, mn, mni, mr, ms, mt, my, nd, ne, nl, no, nso,
