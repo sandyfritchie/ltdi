@@ -414,7 +414,7 @@ function oppGroups(list) {
   for (const g of by.values()) (g.items.length === 1 && g.items[0].key === 'document' ? doc.langs : out).push(g);
   return doc.langs.length ? [...out, doc] : out;  // the documentation list always last
 }
-const GROUPS_SHOWN = 20, DOC_SHOWN = 60;
+const GROUPS_SHOWN = 20, GROUPS_MORE = 100, DOC_SHOWN = 60;
 // speakers, after the name: in the countries or regions chosen, else everywhere
 const spk = g => { const n = g.n ?? g.l.speakers; return n ? ` <span class="ospk">${people(n)}</span>` : ''; };
 function oppGroup(g) {
@@ -452,7 +452,7 @@ async function opportunities(lang) {
     </div>
     ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${all.length} opportunities</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : ''}
     ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">Nothing matches these filters.</p>'}
-    ${groups.length > shown.length ? `<button class="chip more" id="showmore">Show more languages</button>` : ''}`;
+    ${groups.length > shown.length ? `<button class="chip more" id="showmore">Show 100 more</button>` : ''}`;
   $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#tmsel').onchange = e => { team = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#oresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; team = 'all'; withVarieties = false; shownGroups = GROUPS_SHOWN; docAll = false;
@@ -461,7 +461,7 @@ async function opportunities(lang) {
   if ($('#octrywrap')) wireCountries('octrywrap', async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopenCountries('octrywrap'); });
   if ($('#otierwrap')) wireMsel('otierwrap', tierPicker, tierSel, TIER_KEYS.length, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen('otierwrap'); });
   $('#opsel').onchange = e => { provider = e.target.value; team = 'all'; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
-  const more = $('#showmore'); if (more) more.onclick = () => { shownGroups += GROUPS_SHOWN; opportunities(lang); };
+  const more = $('#showmore'); if (more) more.onclick = () => { shownGroups += GROUPS_MORE; opportunities(lang); };
   const da = $('#docall'); if (da) da.onclick = () => { docAll = true; opportunities(lang); };
   navBox('opps', 'Find a language name or code', focus ? `${focus.name} (${focus.code})` : '');
 }
@@ -726,7 +726,7 @@ function ranking() {
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll || q ? all : all.slice(0, rankShown);
     $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
-      + `<button class="chip more" id="rankall">Show all ${all.length.toLocaleString()} languages</button>` : '';
+      + `<button class="chip more" id="rankall">Show all ${all.length.toLocaleString()}</button>` : '';
     const btn = $('#rankall'); if (btn) btn.onclick = () => { rankAll = true; draw(); };
     const more = $('#rank100'); if (more) more.onclick = () => { rankShown += RANK_PAGE; draw(); };
     $('#rows').innerHTML = rows.map(l => `
@@ -1548,7 +1548,7 @@ function mapSection() {
   const toggle = AREAS ? `<div class="chips mapmode" role="group" aria-label="Map view">
       <button class="chip" data-mode="areas" aria-pressed="${!!areasOn}">Areas</button>
       <button class="chip" data-mode="dots" aria-pressed="${!areasOn}">Languages</button></div>` : '';
-  let layer = dots, legend, sub;
+  let layer = dots, legend;
   const colour = P ? `the share of the ${provCoverage(LANGS[0], provider).of} ${esc(provider === 'open' ? 'open source' : pn)} ${provWhat(provider)} tracked here that cover each language${provBench(provider) ? ' (a benchmark counts where it publishes a result)' : ''}`
     : `LTDI tier (very high 0.90 and above, high 0.75–0.90, medium 0.60–0.75; below that, by what's recorded: commercial, some commercial support; open only; data only; or none recorded)`;
   if (areasOn) {
@@ -1567,11 +1567,9 @@ function mapSection() {
     const sh = tierLandShares(withArea, tierKey, frame && frame.outline, keys), pct = v => v == null ? '' : ` · ${v > 0 && v < 0.01 ? '<1' : Math.round(v * 100)}%`;
     legend = `${keys.map(c => `<span><i class="dot" style="background:var(${TIERC[c]})"></i>${legendLabels[c]}${sh ? pct(sh[c]) : ''}</span>`).join('')}
       ${sh ? `<span><i class="dot" style="background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>No area in the atlas${pct(sh.none)}</span>` : ''}`;
-    sub = `Where each language is spoken today: the ${withArea.length.toLocaleString()} languages with an area in the atlas, shaded by ${colour}. Areas overlap; each tier’s share of ${frame ? `the land in this view of ${esc(regionNames())}` : 'the world’s land'} counts the best-covered language in each place. ${countrySel.size ? `The main languages are named; to see every language spoken in ${countrySel.size > 1 ? 'these countries' : 'this country'}, switch to Languages.` : 'Hover for names.'} Areas from Glottography’s digitisations of Asher &amp; Moseley’s <i>Atlas of the World’s Languages</i> (2007), contemporary version, and, for ${officialNames()}, where they fit the countries their speakers live in better, of Wikipedia’s list of official languages by country (2024) (both CC BY 4.0); map from Natural Earth.`;
   } else {
     legend = `${keys.map(c => `<span><i class="dot" style="background:var(${TIERC[c]})"></i>${legendLabels[c]} · ${counts[c].toLocaleString()}</span>`).join('')}
       <span><i class="dot" style="background:var(--t-none);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>Not scored · ${bg.length.toLocaleString()}</span>`;
-    sub = `Each dot represents a language, placed in its traditional home. The ${LANGS.length.toLocaleString()} languages in the Index are coloured by ${colour}${bg.length ? `, with ${bg.length.toLocaleString()} other languages, not yet scored, in white` : ''}. Hover for names; select a dot for its profile. Locations from LinguaMeta; map from Natural Earth.`;
   }
   const F = mapFocus && BY[mapFocus], fp = F && pt[F.code];
   const C = countrySel.size > 0;  // countries chosen: borders, softened areas and the main languages named
@@ -1599,7 +1597,6 @@ function mapSection() {
       ${F && !F.extinct && (fp || (areasOn && AREAS.paths[F.code])) ? '<circle id="focusring" r="0"/>' : ''}
     </svg></div>
     <p class="maphint">Drag to move · double-click or + to zoom in · Ctrl or ⌘ and scroll to zoom</p>
-    <p class="sub mapsub">${sub}</p>
   </section>`;
 }
 function bindMap() {
@@ -2374,7 +2371,7 @@ function about() {
 // (#plan?t=...&from=...), so a plan can be shared.
 const PLAN_TECHS = ['speech_input', 'tts', 'mt', 'llm', 'keyboard', 'interface', 'ocr', 'proofing', 'assistant'];
 const PLAN_VOICE = new Set(['speech_input', 'tts', 'assistant']);
-let plan = { t: 'speech_input', from: 'under', codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, n: 50 };
+let plan = { t: 'speech_input', from: 'under', codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, n: 100 };
 // The data target: how much open data each language should have, in the unit the Open data column counts
 // for the technology
 const PLAN_TARGETS = {
@@ -2692,17 +2689,17 @@ function planPage() {
       <div class="plan-tablehead"><h3>${plan.from === 'under' ? 'Underrepresented languages' : 'Languages to add'}, by reach</h3><span><a class="chip slchip" href="${slHash()}" title="The languages you've marked with +">Shortlist (<span class="slcount">${shortlist.length}</span>)</a> <button type="button" class="chip" id="pl-csv">Download CSV</button> <button type="button" class="chip" id="pl-link">Copy link</button></span></div>
       <div class="tablebox">${planHead(T, P, who, scopeName, false)}
       <tbody>${shown.map((r, i) => planRow(r, i, T, false)).join('')}</tbody></table></div>
-      ${P.rows.length > shown.length ? `<button type="button" class="chip" id="pl-more">Show ${Math.min(50, P.rows.length - shown.length)} more of ${(P.rows.length - shown.length).toLocaleString()}</button>` : ''}
+      ${P.rows.length > shown.length ? `<button type="button" class="chip more" id="pl-more">Show 100 more</button>` : ''}
     </section>`;
   const redraw = () => { history.replaceState(null, '', planHash()); const y = scrollY; planPage(); scrollTo(0, y); };
-  $('#pl-t').onchange = e => { plan.t = e.target.value; if (plan.from.startsWith('svc:')) plan.from = 'under'; plan.n = 50; redraw(); };
-  $('#pl-from').onchange = e => { plan.from = e.target.value; plan.n = 50; redraw(); };
+  $('#pl-t').onchange = e => { plan.t = e.target.value; if (plan.from.startsWith('svc:')) plan.from = 'under'; plan.n = 100; redraw(); };
+  $('#pl-from').onchange = e => { plan.from = e.target.value; plan.n = 100; redraw(); };
   $('#pl-ex').onchange = e => { plan.ex = !e.target.checked; redraw(); };
   $('#pl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
   $('#view').querySelectorAll('[data-psort]').forEach(b => b.onclick = () => { planSortClick(b.dataset.psort); redraw(); });
   const ta = $('#pl-codes');
-  if (ta) ta.onchange = e => { plan.codes = e.target.value; plan.n = 50; redraw(); };
-  if ($('#pl-more')) $('#pl-more').onclick = () => { plan.n += 50; redraw(); };
+  if (ta) ta.onchange = e => { plan.codes = e.target.value; plan.n = 100; redraw(); };
+  if ($('#pl-more')) $('#pl-more').onclick = () => { plan.n += 100; redraw(); };
   $('#pl-csv').onclick = () => {
     const blob = new Blob([planCSV(P)], { type: 'text/csv' }), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = `ltdi-plan-${plan.t}.csv`; document.body.appendChild(a); a.click(); a.remove();

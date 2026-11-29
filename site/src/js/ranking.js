@@ -179,7 +179,7 @@ function ranking() {
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll || q ? all : all.slice(0, rankShown);
     $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
-      + `<button class="chip more" id="rankall">Show all ${all.length.toLocaleString()} languages</button>` : '';
+      + `<button class="chip more" id="rankall">Show all ${all.length.toLocaleString()}</button>` : '';
     const btn = $('#rankall'); if (btn) btn.onclick = () => { rankAll = true; draw(); };
     const more = $('#rank100'); if (more) more.onclick = () => { rankShown += RANK_PAGE; draw(); };
     $('#rows').innerHTML = rows.map(l => `

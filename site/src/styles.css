@@ -341,7 +341,7 @@ details.prov > summary .muted { font-size: 14px; color: var(--muted); }
 .ptable { overflow-x: auto; margin-top: 10px; }
 .ptable table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 13px; }
 .ptable th, .ptable td { text-align: start; vertical-align: top; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
-.ptable thead th { font-weight: 600; color: var(--muted); font-size: 12px; }
+.ptable thead th { font-weight: 600; color: var(--muted); }
 .ptable td:first-child { min-width: 9em; }
 .ptable td b { font-weight: 600; }
 .ptable .nw { white-space: nowrap; }
@@ -382,7 +382,7 @@ a.indlink { color: inherit; text-decoration: none; border-bottom: 1px dotted var
 a.indlink:hover { color: var(--accent); }
 @media (max-width: 860px) { .dims { grid-template-columns: 1fr; } }
 .dim { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; min-width: 0; border-top: 4px solid var(--c); }
-.dim h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 12px; font: 700 17px var(--font-display); font-stretch: 90%; }
+.dim h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 12px; font: 700 18px var(--font-display); font-stretch: 88%; }  /* as every panel's heading */
 .dim h3 { flex-wrap: wrap; }
 .dim h3 .h3r { display: flex; align-items: baseline; gap: 14px; margin-inline-start: auto; }
 .dim h3 .hs { font-size: 24px; color: var(--c); }
@@ -525,9 +525,9 @@ a.otile:hover b { text-decoration: underline; }
 .chart h3 { margin: 0; font: 700 18px var(--font-display); font-stretch: 88%; }
 /* Every panel's heading row is the same height, the heading centred in it, whether or not it has
    buttons or switches beside it; a key under it starts the same distance below */
-.chart > h3, .maphead, .plan-tablehead { min-height: 32px; display: flex; align-items: center; }
+.chart > h3, .maphead, .plan-tablehead { min-height: 32px; display: flex; align-items: center; margin-bottom: 10px; }
 .chart .sub { margin: 4px 0 12px; color: var(--muted); font-size: 14px; max-width: 70ch; }
-.legend.ord { margin: 8px 0 12px; }
+.legend.ord { margin: 0 0 12px; }
 .covrows { display: grid; grid-template-columns: minmax(90px, 180px) minmax(0, 1fr); gap: 10px 14px; align-items: center; }
 .covrows .lab { font-size: 14px; font-weight: 600; }
 .covrows .lab.off { color: var(--muted); }
@@ -541,9 +541,7 @@ a.otile:hover b { text-decoration: underline; }
 .maphead { flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
 .maphead h3 { margin: 0; }
 /* the map's description sits under the map, so its length never moves the map, and runs two thirds of its width */
-.chart .sub.mapsub { margin: 10px 0 0; max-width: 67%; }
-@media (max-width: 640px) { .chart .sub.mapsub { max-width: none; } }
-.legend.map { margin: 8px 0 12px; }
+.legend.map { margin: 0 0 12px; }
 @media (max-width: 640px) { .legend.map { min-height: 70px; align-content: flex-start; } }
 .mapmode { margin: 0; }
 .mapopts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
