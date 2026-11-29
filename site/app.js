@@ -2620,7 +2620,7 @@ document.addEventListener('click', e => {
   if (!b) return;
   e.preventDefault();
   toggleShortlist(b.dataset.sl);
-  if (curRoute().startsWith('shortlist')) { history.replaceState(null, '', slHash()); const y = scrollY; shortlistPage(); scrollTo(0, y); }
+  if (curRoute().startsWith('shortlist')) { history.replaceState(history.state, '', slHash()); const y = scrollY; shortlistPage(); scrollTo(0, y); }
 });
 function slFromHash(h) {
   const q = new URLSearchParams((h.split('?')[1]) || '');
@@ -2659,7 +2659,7 @@ function shortlistPage() {
       ${n ? `<div class="tablebox">${planHead(T, P, who, 'the world', true)}<tbody>${planSorted(P.rows, T, true).map((r, i) => planRow(r, i, T, true)).join('')}</tbody></table></div>`
           : `<p class="note">Nothing on the shortlist. Open the <a href="#plan">Plan tab</a> and select + beside the languages you want to compare, or add them above.</p>`}
     </section>`;
-  const redraw = () => { history.replaceState(null, '', slHash()); const y = scrollY; shortlistPage(); scrollTo(0, y); };
+  const redraw = () => { history.replaceState(history.state, '', slHash()); const y = scrollY; shortlistPage(); scrollTo(0, y); };
   $('#sl-t').onchange = e => { plan.t = e.target.value; redraw(); };
   $('#sl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
   $('#view').querySelectorAll('[data-psort]').forEach(b => b.onclick = () => { planSortClick(b.dataset.psort); redraw(); });
@@ -2754,7 +2754,7 @@ function planPage() {
       <tbody>${shown.map((r, i) => planRow(r, i, T, false)).join('')}</tbody></table></div>
       ${P.rows.length > shown.length ? `<button type="button" class="chip more" id="pl-more">Show 100 more</button>` : ''}
     </section>`;
-  const redraw = () => { history.replaceState(null, '', planHash()); const y = scrollY; planPage(); scrollTo(0, y); };
+  const redraw = () => { history.replaceState(history.state, '', planHash()); const y = scrollY; planPage(); scrollTo(0, y); };
   $('#pl-t').onchange = e => { plan.t = e.target.value; if (plan.from.startsWith('svc:')) plan.from = 'under'; plan.n = 100; redraw(); };
   $('#pl-from').onchange = e => { plan.from = e.target.value; plan.n = 100; redraw(); };
   $('#pl-ex').onchange = e => { plan.ex = !e.target.checked; redraw(); };
@@ -2825,15 +2825,21 @@ function countView() {
   const send = () => window.goatcounter.count && window.goatcounter.count({ path, title });
   gc.count ? send() : addEventListener('load', send, { once: true });
 }
+// How many pages deep this visit is, kept with each history entry, so Back stays on the site
+let depth = 0, routed = false;
 function route() {
+  const st = history.state;
+  if (st && st.depth != null) depth = st.depth;
+  else { depth = routed ? depth + 1 : 0; history.replaceState({ ...(st || {}), depth }, ''); }
+  routed = true;
   let missing;  // set when the address names nothing: the language asked for, or null for any other path
   if (PATHS) {  // old /#lang-yo links move to /language/yo; a # view on a language's path moves home
     const lp = location.pathname.match(/^\/language\/([^/]+)\/?$/);
-    if (location.hash.startsWith('#lang-')) history.replaceState(null, '', `/language/${location.hash.slice(6)}`);
-    else if (location.hash && location.pathname !== '/') history.replaceState(null, '', '/' + location.hash);
+    if (location.hash.startsWith('#lang-')) history.replaceState(history.state, '', `/language/${location.hash.slice(6)}`);
+    else if (location.hash && location.pathname !== '/') history.replaceState(history.state, '', '/' + location.hash);
     else if (lp && !BY[lp[1]]) {
       const hit = resolveLang(lp[1]);
-      if (hit) history.replaceState(null, '', `/language/${hit.code}`); else missing = lp[1];
+      if (hit) history.replaceState(history.state, '', `/language/${hit.code}`); else missing = lp[1];
     } else if (location.pathname !== '/' && !lp) missing = null;
   }
   const h = missing !== undefined ? '' : curRoute();
@@ -2878,7 +2884,13 @@ function route() {
 let sideOpen = false;
 function sidebarize() {
   const v = $('#view'), c = v.querySelector(':scope > .controls'), btn = $('#sidetoggle');
-  if (btn) { btn.style.visibility = c || v.querySelector(':scope > .withside') ? 'visible' : 'hidden'; btn.setAttribute('aria-expanded', sideOpen); }
+  if (btn) {  // the filters' menu where the view has filters, otherwise Back
+    const filters = !!(c || v.querySelector(':scope > .withside'));
+    btn.style.visibility = 'visible'; btn.classList.toggle('is-back', !filters);
+    btn.setAttribute('aria-label', filters ? 'Show or hide the filters' : 'Back');
+    if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
+    else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
+  }
   if (!c) return;
   const box = document.createElement('div'), side = document.createElement('aside'), inner = document.createElement('div'), main = document.createElement('div');
   box.className = 'withside' + (sideOpen ? '' : ' shut'); side.className = 'side'; side.id = 'side'; side.setAttribute('aria-label', 'Filters');
@@ -2893,7 +2905,11 @@ const setSide = open => {
   $('#sidetoggle').setAttribute('aria-expanded', open);
   const box = $('#view .withside'); if (box) box.classList.toggle('shut', !open);
 };
-$('#sidetoggle').onclick = () => setSide(!sideOpen);
+// Back: the page seen before this one on the site, or the Ranking for a page opened directly
+$('#sidetoggle').onclick = () => {
+  if (!$('#sidetoggle').classList.contains('is-back')) return setSide(!sideOpen);
+  if (depth > 0) history.back(); else go('ranking');
+};
 addEventListener('keydown', e => { if (e.key === 'Escape' && sideOpen && !e.target.closest('details[open]')) setSide(false); });
 // a click anywhere outside the panel closes it (the path is the click's as it began: a filter that redraws
 // the view replaces the panel it was clicked in)

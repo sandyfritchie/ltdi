@@ -191,7 +191,7 @@ document.addEventListener('click', e => {
   if (!b) return;
   e.preventDefault();
   toggleShortlist(b.dataset.sl);
-  if (curRoute().startsWith('shortlist')) { history.replaceState(null, '', slHash()); const y = scrollY; shortlistPage(); scrollTo(0, y); }
+  if (curRoute().startsWith('shortlist')) { history.replaceState(history.state, '', slHash()); const y = scrollY; shortlistPage(); scrollTo(0, y); }
 });
 function slFromHash(h) {
   const q = new URLSearchParams((h.split('?')[1]) || '');
@@ -230,7 +230,7 @@ function shortlistPage() {
       ${n ? `<div class="tablebox">${planHead(T, P, who, 'the world', true)}<tbody>${planSorted(P.rows, T, true).map((r, i) => planRow(r, i, T, true)).join('')}</tbody></table></div>`
           : `<p class="note">Nothing on the shortlist. Open the <a href="#plan">Plan tab</a> and select + beside the languages you want to compare, or add them above.</p>`}
     </section>`;
-  const redraw = () => { history.replaceState(null, '', slHash()); const y = scrollY; shortlistPage(); scrollTo(0, y); };
+  const redraw = () => { history.replaceState(history.state, '', slHash()); const y = scrollY; shortlistPage(); scrollTo(0, y); };
   $('#sl-t').onchange = e => { plan.t = e.target.value; redraw(); };
   $('#sl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
   $('#view').querySelectorAll('[data-psort]').forEach(b => b.onclick = () => { planSortClick(b.dataset.psort); redraw(); });
@@ -325,7 +325,7 @@ function planPage() {
       <tbody>${shown.map((r, i) => planRow(r, i, T, false)).join('')}</tbody></table></div>
       ${P.rows.length > shown.length ? `<button type="button" class="chip more" id="pl-more">Show 100 more</button>` : ''}
     </section>`;
-  const redraw = () => { history.replaceState(null, '', planHash()); const y = scrollY; planPage(); scrollTo(0, y); };
+  const redraw = () => { history.replaceState(history.state, '', planHash()); const y = scrollY; planPage(); scrollTo(0, y); };
   $('#pl-t').onchange = e => { plan.t = e.target.value; if (plan.from.startsWith('svc:')) plan.from = 'under'; plan.n = 100; redraw(); };
   $('#pl-from').onchange = e => { plan.from = e.target.value; plan.n = 100; redraw(); };
   $('#pl-ex').onchange = e => { plan.ex = !e.target.checked; redraw(); };

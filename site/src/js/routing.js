@@ -47,15 +47,21 @@ function countView() {
   const send = () => window.goatcounter.count && window.goatcounter.count({ path, title });
   gc.count ? send() : addEventListener('load', send, { once: true });
 }
+// How many pages deep this visit is, kept with each history entry, so Back stays on the site
+let depth = 0, routed = false;
 function route() {
+  const st = history.state;
+  if (st && st.depth != null) depth = st.depth;
+  else { depth = routed ? depth + 1 : 0; history.replaceState({ ...(st || {}), depth }, ''); }
+  routed = true;
   let missing;  // set when the address names nothing: the language asked for, or null for any other path
   if (PATHS) {  // old /#lang-yo links move to /language/yo; a # view on a language's path moves home
     const lp = location.pathname.match(/^\/language\/([^/]+)\/?$/);
-    if (location.hash.startsWith('#lang-')) history.replaceState(null, '', `/language/${location.hash.slice(6)}`);
-    else if (location.hash && location.pathname !== '/') history.replaceState(null, '', '/' + location.hash);
+    if (location.hash.startsWith('#lang-')) history.replaceState(history.state, '', `/language/${location.hash.slice(6)}`);
+    else if (location.hash && location.pathname !== '/') history.replaceState(history.state, '', '/' + location.hash);
     else if (lp && !BY[lp[1]]) {
       const hit = resolveLang(lp[1]);
-      if (hit) history.replaceState(null, '', `/language/${hit.code}`); else missing = lp[1];
+      if (hit) history.replaceState(history.state, '', `/language/${hit.code}`); else missing = lp[1];
     } else if (location.pathname !== '/' && !lp) missing = null;
   }
   const h = missing !== undefined ? '' : curRoute();
@@ -100,7 +106,13 @@ function route() {
 let sideOpen = false;
 function sidebarize() {
   const v = $('#view'), c = v.querySelector(':scope > .controls'), btn = $('#sidetoggle');
-  if (btn) { btn.style.visibility = c || v.querySelector(':scope > .withside') ? 'visible' : 'hidden'; btn.setAttribute('aria-expanded', sideOpen); }
+  if (btn) {  // the filters' menu where the view has filters, otherwise Back
+    const filters = !!(c || v.querySelector(':scope > .withside'));
+    btn.style.visibility = 'visible'; btn.classList.toggle('is-back', !filters);
+    btn.setAttribute('aria-label', filters ? 'Show or hide the filters' : 'Back');
+    if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
+    else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
+  }
   if (!c) return;
   const box = document.createElement('div'), side = document.createElement('aside'), inner = document.createElement('div'), main = document.createElement('div');
   box.className = 'withside' + (sideOpen ? '' : ' shut'); side.className = 'side'; side.id = 'side'; side.setAttribute('aria-label', 'Filters');
@@ -115,7 +127,11 @@ const setSide = open => {
   $('#sidetoggle').setAttribute('aria-expanded', open);
   const box = $('#view .withside'); if (box) box.classList.toggle('shut', !open);
 };
-$('#sidetoggle').onclick = () => setSide(!sideOpen);
+// Back: the page seen before this one on the site, or the Ranking for a page opened directly
+$('#sidetoggle').onclick = () => {
+  if (!$('#sidetoggle').classList.contains('is-back')) return setSide(!sideOpen);
+  if (depth > 0) history.back(); else go('ranking');
+};
 addEventListener('keydown', e => { if (e.key === 'Escape' && sideOpen && !e.target.closest('details[open]')) setSide(false); });
 // a click anywhere outside the panel closes it (the path is the click's as it began: a filter that redraws
 // the view replaces the panel it was clicked in)
