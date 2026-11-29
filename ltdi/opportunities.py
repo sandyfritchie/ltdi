@@ -91,6 +91,24 @@ RULES = {
     "tts-collect": {"teams": ["tts", "data", "funding"], "starter": ["cv_validated_hours", "cldr_coverage"],
         "missing": "Several hours of clean single-speaker studio recordings, licensed for commercial use, plus "
                    "rules for reading numbers and dates aloud."},
+    # The first step for a main technology that no other rule has a card for (FIRST)
+    "kb-first": {"teams": ["keyboards", "standards"], "starter": ["font_noto", "kb_open_keyman", "web_text_words"],
+        "missing": "A layout designed with speakers, covering every letter and mark the language uses, published "
+                   "in CLDR Keyboards format so any platform can adopt it."},
+    "asr-first": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper"],
+        "missing": "Transcribed recordings from many speakers, then a model and a launch."},
+    "tts-first": {"teams": ["tts"], "starter": ["tts_open_mms", "cv_validated_hours", "cldr_coverage"],
+        "missing": "Studio-quality recordings from one or two voice talents, plus rules for reading numbers and "
+                   "dates aloud."},
+    "mt-first": {"teams": ["translation"], "starter": ["parallel_sentences", "mt_open_nllb", "flores200", "wikipedia_articles"],
+        "missing": "Sentence pairs with a major language to train on, and a test set such as FLORES-200 to measure "
+                   "quality."},
+    "llm-first": {"teams": ["llm", "data"], "starter": ["llm_open_aya", "web_text_words", "wikipedia_articles", "flores200"],
+        "missing": "Text in the language to train or adapt a model on, and native speakers to test it on everyday "
+                   "tasks."},
+    "va-first": {"teams": ["assistants", "speech", "llm"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "tts_open_mms"],
+        "missing": "Speech-to-text, text-to-speech and an LLM that work in the language, then spoken-command data "
+                   "(how people actually phrase requests) and local content such as names, places and services."},
     "mt-vendors": {"teams": ["translation"], "starter": ["mt_open_nllb", "flores200", "wikipedia_articles"],
         "missing": "Launches in the remaining services. The open model's licence is non-commercial, so a product "
                    "needs its own training data; FLORES-200 gives a shared yardstick for quality."},
@@ -246,6 +264,9 @@ SHORT = {
     "va-ready": "Build the first voice assistant", "va-none": "Build the first voice assistant", "llm-none": "Build the first LLM",
     "lid-none": "Add it to language identifiers",
     "wiki-community": "Grow Wikipedia editing", "document": "Start documenting it",
+    "kb-first": "Design a keyboard layout", "asr-first": "Build the first speech-to-text model",
+    "tts-first": "Build the first text-to-speech voice", "mt-first": "Build the first translation model",
+    "llm-first": "Build the first LLM", "va-first": "Build the first voice assistant",
 }
 # Data cards whose title states the gap ("Only 13 hours of open speech data found")
 TITLE_GAP = {"asr-collect", "text-collect", "wiki-community", "ocr-collect"}
@@ -265,6 +286,15 @@ OPEN_LLM = ["llm_open_aya", "llm_app_qwen", "llm_app_meta"]
 
 # Benchmarks and locale data: no card of their own; each joins the still-needed list of the first card
 # for a technology it holds back
+# The first-step card for each main technology, where no other rule has one: (key, what the services are, title)
+FIRST = {
+    "keyboard": ("kb-first", "keyboards", "No keyboard layout found in the sources tracked"),
+    "speech_input": ("asr-first", "speech-to-text services", "No speech-to-text service found among those tracked"),
+    "tts": ("tts-first", "text-to-speech services", "No text-to-speech voice found among those tracked"),
+    "mt": ("mt-first", "translation services", "No translation service found among those tracked"),
+    "llm": ("llm-first", "LLM providers", "Not in the LLM providers' language lists tracked"),
+    "assistant": ("va-first", "voice assistants", "No voice assistant tracked understands this language"),
+}
 FOLD = {"asr-measure": ("speech_input",), "llm-measure": ("llm",), "llm-reading": ("llm",),
         "cldr": ("interface", "keyboard", "tts")}
 
@@ -288,7 +318,7 @@ def _effort_context(f: dict[str, Record]) -> dict:
             "hours": (_v(f, "cv_validated_hours") or 0) if hours is None else hours,
             "words": _v(f, "web_text_words") or 0, "flores": bool(_v(f, "flores200")),
             "belebele": bool(_v(f, "belebele")), "cldr": _v(f, "cldr_coverage") or 0,
-            "editors": _v(f, "wikipedia_active_editors") or 0}
+            "editors": _v(f, "wikipedia_active_editors") or 0, "parallel": _v(f, "parallel_sentences") or 0}
 
 
 def _assistant(x: dict) -> str:
@@ -322,6 +352,9 @@ EFFORT = {
     "lid-none": lambda x: "S",
     "wiki-community": lambda x: "M" if x["editors"] >= 10 else "L",
     "document": lambda x: "XL",
+    "kb-first": lambda x: "M", "asr-first": lambda x: "M" if x["hours"] >= 20 else "L" if x["hours"] else "XL",
+    "tts-first": lambda x: "M" if x["hours"] >= 10 else "L", "mt-first": lambda x: "M" if x["parallel"] >= 1e5 else "L",
+    "llm-first": lambda x: "M" if x["words"] >= 1e9 else "L" if x["words"] >= 1e7 else "XL", "va-first": _assistant,
 }
 
 
@@ -338,6 +371,7 @@ MT = _consumer("mt")
 # Every LLM benchmark tracked, scored or not: the makers' own results still show a language has been measured
 # (figures older than quality_max_age are dropped before the rules see them)
 LLM = [sv["id"] for sv in services() if sv["technology"] == "llm" and sv["role"] == "measured"]
+SERVICE_NAMES = {sv["id"]: sv["name"] for sv in services()}
 APPS = _consumer("llm")
 APPS_LISTED_ONLY = _consumer("llm", "listed_only")
 VA = _consumer("assistant")
@@ -671,6 +705,22 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
             "A small editing community limits new web text. Edit-a-thons and translation drives with "
             "universities have grown communities elsewhere.",
             1 - editors / 100, ["wikipedia_active_editors"], f"{editors:.0f} active editors, {articles:,.0f} articles")
+    # Every gap gets a card: a main technology that some commercial service tracked doesn't offer, and that no
+    # rule above has a card for (the rules look for a starting point: a service, an open model, some data),
+    # gets the first step towards it
+    acted = {o["technology"] for o in out if o["type"] in ("share", "improve")}
+    for name, (key, noun, title) in FIRST.items():
+        t = tech_cfg[name]
+        cons = [i for i in t.get("consumer", []) if i not in t.get("listed_only", ()) or _v(f, i)]
+        if name in acted or not any(i in f for i in cons) or offered[name] >= len(cons):
+            continue
+        n = offered[name]
+        regional = [i for i in t.get("regional", []) if _v(f, i)]
+        add(key, "share", name, title,
+            f"None of the {len(cons)} major {noun} tracked offers this language"
+            + (f"; {'a regional service does' if len(regional) == 1 else 'regional services do'} "
+               f"({_and([SERVICE_NAMES.get(i, i) for i in regional])})" if regional and not n else "")
+            + ".", (len(cons) - n) / len(cons), cons + t.get("regional", []) + t.get("open", []), line(name))
     for o in out:
         if o["technology"] == "assistant":
             o["needs"] = _va_needs(f, x, offered)

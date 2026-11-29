@@ -217,8 +217,10 @@ Shares aren't comparable across providers, since the number of services tracked
 differs (one for DeepL; nine for Google: seven commercial services, an open model and a benchmark).
 
 The opportunities list can be filtered by provider too: it then shows only
-opportunities whose technology includes a service from that provider that
-doesn't yet cover the language, and names the service on each card.
+opportunities whose technology the provider's main product doesn't yet cover in
+the language (as the Ranking's orange icons), and names that product on each card.
+With Show opportunities on, the Ranking lists the same languages in the same order,
+and each orange icon opens its card.
 
 The Map tab shows where each language is spoken (Glottography's language areas) or a dot for each
 of LinguaMeta's ~6,450 individual languages with a location, placed in the country with most speakers
@@ -426,7 +428,10 @@ Priority = reach × gap × need × weight: the impact on the language's communit
 existed. Reach is log10(potential users) − 4, need is 1 minus the language's current score for that
 technology, and weight is the technology's weight in the index (1 for data collection). Missing
 benchmarks and locale data don't get cards of their own: they join the "still needed" list of the
-technology they hold back (`FOLD` in `ltdi/opportunities.py`).
+technology they hold back (`FOLD` in `ltdi/opportunities.py`). Every main technology that a major
+service tracked doesn't offer gets a card: where no other rule finds a starting point (a service, an
+open model, some data), it gets the first step towards it (`FIRST`). On share and improve cards, need counts
+commercial and regional services only, not open models.
 
 Each opportunity also has an effort size, S, M, L or XL, judged from what the open world offers for
 the language, not any company's own models (`EFFORT`); it only breaks ties. Shipping a technology

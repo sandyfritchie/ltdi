@@ -77,8 +77,8 @@ function provCell(l) {
       return `<span class="pv-i na" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></span>`; }
     const on = ids.some(id => offers(l, id)), gap = !on && provGap(l, k), names = ids.map(id => SVC[id][0]).join(', ');
     const what = `${t.label} (${names}): ${on ? 'offered' : gap ? 'not for this language' : 'not in its language setting, which doesn\u2019t list every language it handles'}`;
-    // an orange icon opens the opportunity behind it
-    const card = gap && rankOpp.card.get(l.code + ' ' + k);
+    // an orange icon opens the opportunity behind it: for a language with nothing recorded yet, documenting it
+    const card = gap && (rankOpp.card.get(l.code + ' ' + k) || rankOpp.doc.get(l.code));
     const inner = `${TICON[k]}<span class="sr">${esc(what)}</span>`;
     return card ? `<a class="pv-i off" href="#opp-${card.id}" title="${esc(what)}">${inner}</a>`
       : `<span class="pv-i ${on ? 'on' : gap ? 'off' : 'na'}" title="${esc(what)}">${inner}</span>`;
@@ -87,19 +87,20 @@ function provCell(l) {
 // The opportunities behind the Ranking's last column, as the Opportunities tab ranks them with the same filters:
 // each language's best opportunity (for the provider chosen, those its main products lack), which orders the
 // table when Show opportunities is on, and for each language and technology the card an orange icon opens
-let rankOpp = { key: null, best: new Map(), card: new Map() };
+let rankOpp = { key: null, best: new Map(), card: new Map(), doc: new Map() };
 async function rankOppData() {
   const key = [provider, [...regionSel], [...countrySel], [...tierSel], weight].join('|');
   if (rankOpp.key === key) return rankOpp;
   const pool = narrowed() ? await countryPool() : (await topOpps(), TOP.map(o => ({ o, l: BY[o.lang] })).filter(x => x.l && inView(x.l)));
-  const best = new Map(), card = new Map(), rankOf = o => [o.type !== 'collect', prio(o)];  // a product card before a data one
+  const best = new Map(), card = new Map(), doc = new Map(), rankOf = o => [o.type !== 'collect', prio(o)];  // a product card before a data one
   const better = (a, b) => { const x = rankOf(a), y = rankOf(b); return x[0] !== y[0] ? x[0] : x[1] > y[1]; };
   for (const { o, l } of pool) {
+    if (o.key === 'document') doc.set(l.code, o);
     if (provider !== 'All' && !provMissing(o, l, provider).length) continue;
     if (!(best.get(l.code) >= prio(o))) best.set(l.code, prio(o));
     const k = l.code + ' ' + o.technology; if (!card.has(k) || better(o, card.get(k))) card.set(k, o);
   }
-  return rankOpp = { key, best, card };
+  return rankOpp = { key, best, card, doc };
 }
 function gapsCell(l) {
   if (provider !== 'All') return provCell(l);
