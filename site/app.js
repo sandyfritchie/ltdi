@@ -585,14 +585,14 @@ function wireMsel(wrap, make, sel, size, draw) {
   d.onclick = e => { if (e.target.closest('.msel-clear')) { sel.clear(); $(`#${wrap}`).innerHTML = make(); wireMsel(wrap, make, sel, size, draw); draw(); } };
 }
 // Sortable columns: [key, label, value for sorting, natural direction (1 = ascending first)]
-const GAP_WEIGHT = { none: 2, open: 1 };
+const GAP_WEIGHT = { none: 2, open: 1 };  // a technology with nothing found counts twice one with an open model only
 const SORTS = {
   rank: ['#', l => l.rank ?? 1e9, 1], name: ['Language', l => l.name.toLowerCase(), 1], speakers: ['Speakers', l => vSpk(l) || 0, -1],
   online: ['Online', l => vOn(l) || 0, -1],
   ltdi: ['LTDI', l => l.ltdi, -1], tier: ['Tier', l => l.ltdi, -1],
   // with Show opportunities on: the best opportunity first, as on the Opportunities tab; otherwise the fewest gaps first
   gaps: ['Opportunities', l => showGaps ? -(rankOpp.best.get(l.code) ?? -1)
-    : (provider === 'All' ? Object.values(l.gaps).reduce((n, g) => n + GAP_WEIGHT[g], 0) : provGapCount(l)) * 1e5 + (l.rank ?? 9e4), 1],
+    : gapCount(l) * 1e5 + (l.rank ?? 9e4), 1],
 };
 function sortBtn(key, inner = SORTS[key][0]) {
   const on = sortBy === key, arr = on ? (sortDir === SORTS[key][2] ? (SORTS[key][2] > 0 ? '▲' : '▼') : (SORTS[key][2] > 0 ? '▼' : '▲')) : '';
@@ -604,27 +604,30 @@ function rankHead() {
     <th class="num hide-sm hide-nar c-spk"${aria('speakers')}>${sortBtn('speakers')}</th><th class="num hide-sm c-onl" title="Estimated speakers online today, and their share of all speakers"${aria('online')}>${sortBtn('online')}</th>
     <th class="c-dim">Dimensions</th>
     <th class="num c-ltdi"${aria('ltdi')}>${sortBtn('ltdi')}</th><th class="c-tier hide-sm hide-tab"${aria('tier')}>${sortBtn('tier')}</th>
-    <th class="hide-sm c-gaps" title="${provider === 'All' ? 'Main technologies no commercial service offers' : `The main technologies ${esc(PROV_ALL[provider])} offers the language in`}"${aria('gaps')}>${sortBtn('gaps', provider === 'All' ? SORTS.gaps[0] : esc(PROV_ALL[provider]))}</th>`;
+    <th class="hide-sm c-gaps" title="${provider === 'All' ? 'Each technology: offered, open model only, or none found' : `Each technology: offered by ${esc(PROV_ALL[provider])}, not for this language, or no such service`}"${aria('gaps')}>${sortBtn('gaps', provider === 'All' ? SORTS.gaps[0] : esc(PROV_ALL[provider]))}</th>`;
 }
 const RANK_PAGE = 100;  // rows shown at first and added by "Show 100 more"; searching shows every match
-const GAP_TECH = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more' || t.gap).map(([k]) => k);  // Gaps column
-// With a provider chosen, the column shows the provider's support instead: each main technology in its
-// place, blue where its main product offers the language, orange where it offers the technology but not for
-// this language, faint grey where it has no such product at all
-const MAIN_TECH = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more').map(([k]) => k);
+// The last column: every technology's icon in its place, the six main ones above the other five.
+// All providers: full colour where a commercial service offers it, pale where only an open model (or a
+// benchmark result) does, red where none was found. With a provider chosen: full colour where its main
+// product offers it, red where it has the technology but not for this language, grey where it has no such
+// product. An icon with an opportunity behind it opens it.
+const ALL_TECH = Object.keys(CFG.tech.technologies);
+const techState = (l, k) => ({ full: 'on', part: 'on', open: 'pale' })[l.levels[k]] || 'off';
 const provTechIds = k => mainIds(CFG.tech.technologies[k], provider);
 // a gap, as the Opportunities filter counts one (provMissing): the main product lacks the language, and its list
 // says so (an app's language setting that leaves a language out doesn't: ChatGPT and Claude are used beyond it)
 const provGap = (l, k) => provMissing({ technology: k }, l, provider).length > 0;
-const provGapCount = l => MAIN_TECH.filter(k => provGap(l, k)).length;
+const provGapCount = l => ALL_TECH.filter(k => provGap(l, k)).length;
+const gapCount = l => provider === 'All' ? ALL_TECH.reduce((n, k) => n + (GAP_WEIGHT[l.levels[k]] || 0), 0) : provGapCount(l);
 function provCell(l) {
-  return `<div class="gaps">${MAIN_TECH.map(k => {
+  return `<div class="gaps">${ALL_TECH.map(k => {
     const t = CFG.tech.technologies[k], ids = provTechIds(k);
     if (!ids.length) { const what = `${t.label}: no ${PROV_ALL[provider]} service`;
       return `<span class="pv-i na" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></span>`; }
     const on = ids.some(id => offers(l, id)), gap = !on && provGap(l, k), names = ids.map(id => SVC[id][0]).join(', ');
     const what = `${t.label} (${names}): ${on ? 'offered' : gap ? 'not for this language' : 'not in its language setting, which doesn\u2019t list every language it handles'}`;
-    // an orange icon opens the opportunity behind it: for a language with nothing recorded yet, documenting it
+    // a red icon opens the opportunity behind it: for a language with nothing recorded yet, documenting it
     const card = gap && (rankOpp.card.get(l.code + ' ' + k) || rankOpp.doc.get(l.code));
     const inner = `${TICON[k]}<span class="sr">${esc(what)}</span>`;
     return card ? `<a class="pv-i off" href="#opp-${card.id}" title="${esc(what)}">${inner}</a>`
@@ -651,11 +654,11 @@ async function rankOppData() {
 }
 function gapsCell(l) {
   if (provider !== 'All') return provCell(l);
-  return `<div class="gaps">${GAP_TECH.filter(k => l.gaps[k]).map(k => {
-    const t = CFG.tech.technologies[k], open = l.gaps[k] === 'open';
-    const what = open ? (t.measured ? 'benchmark results only' : 'open model only') : 'nothing found';
+  return `<div class="gaps">${ALL_TECH.map(k => {
+    const t = CFG.tech.technologies[k], st = techState(l, k);
+    const what = `${t.label}: ${st === 'on' ? 'offered' : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
     // opens the opportunity behind it, found when clicked (the opportunities load only then)
-    return `<a class="gap-i ${open ? 'open' : 'none'}" href="#opportunities" data-opp="${k}" title="${esc(t.label)}: ${what}">${TICON[k]}<span class="sr">${esc(t.label)}: ${what}</span></a>`;
+    return `<a class="pv-i ${st}" href="#opportunities" data-opp="${k}" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></a>`;
   }).join('')}</div>`;
 }
 
@@ -686,7 +689,7 @@ function rankSummary(ls) {
   const gapItem = k => {
     const t = CFG.tech.technologies[k], n = sum(l => noCommercial(l, k) ? vSpk(l) : 0);
     return `<span class="rgap" title="${esc(GAP_TITLE[k] || `Speakers whose language has no commercial ${t.label.toLowerCase()} service`)}${WRITTEN_TECH.has(k) ? '. Spoken varieties count through the standard language their speakers write' : ''}">
-      <span class="gap-i none">${TICON[k]}</span><b>${n ? people(n) : '0'}</b><small>${esc(GAP_SHORT[k] || t.label)}</small></span>`;
+      <span class="pv-i off">${TICON[k]}</span><b>${n ? people(n) : '0'}</b><small>${esc(GAP_SHORT[k] || t.label)}</small></span>`;
   };
   const gaps = GAP_GROUPS.map(([g, ks]) => `<div class="rgcol" aria-label="${g}">${ks.map(gapItem).join('')}</div>`).join('');
   return `
@@ -718,9 +721,10 @@ const altHit = (l, q) => q && ![l.name, l.autonym, l.code, l.iso_639_3].some(s =
 
 // The key for the last column: opportunities, or the chosen provider's support
 const rankKey = () => provider === 'All'
-  ? `<span class="hide-sm">Opportunities:</span>
-      <span class="hide-sm"><span class="gap-i none">${TICON.tts}</span>No service found</span>
-      <span class="hide-sm"><span class="gap-i open">${TICON.tts}</span>Open model or benchmark only</span>`
+  ? `<span class="hide-sm">Technologies:</span>
+      <span class="hide-sm"><span class="pv-i on">${TICON.tts}</span>Offered</span>
+      <span class="hide-sm"><span class="pv-i pale">${TICON.tts}</span>Open model only</span>
+      <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>None found</span>`
   : `<span class="hide-sm">${esc(PROV_ALL[provider])}:</span>
       <span class="hide-sm"><span class="pv-i on">${TICON.tts}</span>Offered</span>
       <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
@@ -753,7 +757,7 @@ function ranking() {
     if (seq !== drawn) return;  // a later change has drawn already
     const q = query.trim().toLowerCase();
     const all = LANGS.filter(l => inView(l)
-      && (!showGaps || rankOpp.best.has(l.code)) && (!q || matches(l, q)));  // the languages the Opportunities tab lists
+      && (!showGaps || gapCount(l) > 0) && (!q || matches(l, q)));  // a red or pale icon; ordered as on the Opportunities tab
     if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
@@ -794,10 +798,10 @@ function ranking() {
   }
   $('#rows').onclick = async e => {
     const tr = e.target.closest('tr[data-code]'), a = e.target.closest('a');
-    if (a && a.dataset.opp && tr) {  // a gap icon: its card, or the language's opportunities if it has none
+    if (a && a.dataset.opp && tr) {  // an icon: its opportunity, or the language's page if it has none
       e.preventDefault();
       const o = await rankOppData(), c = tr.dataset.code, card = o.card.get(c + ' ' + a.dataset.opp) || o.doc.get(c);
-      go(card ? 'opp-' + card.id : 'opportunities-' + c);
+      go(card ? 'opp-' + card.id : 'lang-' + c);
     } else if (!a && tr) go('lang-' + tr.dataset.code);
   };
   $('#rankhead').onclick = e => {

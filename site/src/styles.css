@@ -102,7 +102,6 @@ button.reset[hidden] { display: none; }
   border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: var(--surface); color: var(--ink); font: 14px var(--font-body); }
 .msel-find:focus { outline: none; border-bottom-color: var(--ink); }
 .msel-pop label i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
-.msel-pop .gap-i .ticon { width: 17px; height: 17px; vertical-align: middle; }
 .msel-clear { display: block; width: 100%; margin-top: 4px; padding: 6px 8px; font: 13px var(--font-body); color: var(--accent, var(--muted));
   background: none; border: 0; border-top: 1px solid var(--rule); text-align: left; cursor: pointer; }
 /* The filters, in a panel over the content on the left, shown and hidden by the button beside the tabs; it
@@ -200,7 +199,7 @@ table.ranktab { table-layout: fixed; }
 .ranktab .pct, .tbl .pct, .plantab .pct, .opp-reach .pct { color: var(--muted); font-size: 13px; }
 :is(.ranktab, .plantab, .opp-reach) .pct.p4 { color: var(--pct-4); } :is(.ranktab, .plantab, .opp-reach) .pct.p3 { color: var(--pct-3); } :is(.ranktab, .plantab, .opp-reach) .pct.p2 { color: var(--pct-2); } :is(.ranktab, .plantab, .opp-reach) .pct.p1 { color: var(--pct-1); }
 .ranktab .c-name { width: 15em; } .ranktab .c-ltdi { width: 5.5em; } .ranktab .c-tier { width: 10em; } .ranktab .c-gaps { width: 10.2em; }  /* room for six icons */
-.ranktab .gaps { gap: 3px; } .ranktab .gaps .ticon { width: 16px; height: 16px; }
+.ranktab .gaps .ticon { width: 16px; height: 16px; }
 .ranktab .c-name .lname, .ranktab .c-name .auto { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ranktab .bars { min-width: 0; }  /* the Dimensions column takes the width left over */
 @media (max-width: 1240px) { .ranktab .c-name { width: 12em; } }
@@ -229,15 +228,12 @@ table.ranktab { table-layout: fixed; }
 .bar i { display: block; height: 100%; border-radius: 3px; }
 .hide-sm { }
 .gaps { display: flex; gap: 4px; align-items: center; min-height: 20px; }
-.gaps .gap-i { display: inline-flex; }
-.gaps .ticon, .legend .gap-i .ticon { width: 18px; height: 18px; vertical-align: middle; }
-.gap-i.none { color: var(--t-l); }
-.gap-i.open { color: var(--muted); }
+.gaps .ticon { width: 18px; height: 18px; vertical-align: middle; }
 /* Ranking with a provider chosen: its support for each main technology, each in its own place */
-.gaps .pv-i { display: inline-flex; }
-.pv-i.on { color: var(--accent); } .pv-i.off { color: var(--t-l); } .pv-i.na { color: var(--muted); opacity: .3; }
-a.pv-i, a.gap-i { border-radius: 4px; } a.pv-i:hover, a.gap-i.none:hover { background: color-mix(in srgb, var(--t-l) 15%, transparent); }
-a.gap-i.open:hover { background: color-mix(in srgb, var(--muted) 15%, transparent); }
+.pv-i { display: inline-flex; }
+.pv-i.on { color: var(--accent); } .pv-i.pale { color: var(--accent); opacity: .4; } .pv-i.off { color: var(--cross); } .pv-i.na { color: var(--muted); opacity: .3; }
+a.pv-i { border-radius: 4px; } a.pv-i:hover { background: color-mix(in srgb, currentColor 15%, transparent); }
+.ranktab .gaps { display: grid; grid-template-columns: repeat(6, 16px); gap: 3px; }  /* the six main technologies, then the other five */
 .legend .pv-i .ticon { width: 18px; height: 18px; vertical-align: middle; }
 .legend .rkey { display: contents; }
 @media (max-width: 640px) { .hide-sm, .legend .hide-sm { display: none; } .bars { min-width: 90px; }
