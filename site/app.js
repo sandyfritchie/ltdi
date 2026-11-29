@@ -1823,7 +1823,6 @@ function charts() {
   const P = provider !== 'All', pn = P ? PROV_ALL[provider] : '';
   const LV = P ? PLEVELS : LEVELS;
   const shown = P ? techs.map(([k, t]) => [k, t, provIds(t, provider)]).filter(([, , ids]) => ids.length) : techs.map(([k, t]) => [k, t, null]);
-  const absent = P ? techs.filter(([, t]) => !provIds(t, provider).length).map(([, t]) => t.label) : [];
   const rows = shown.map(([k, t, ids]) => {
     const lvl = l => P ? provLevel(l, ids) : levelOf(l, k, t);
     const by = Object.fromEntries(LV.map(([lv]) => [lv, langs.filter(l => lvl(l) === lv)]));
@@ -1984,8 +1983,6 @@ function charts() {
       <h3>How many languages each technology reaches today</h3>
       <div class="legend ord">${LV.map(([lv, lab]) => `<span><i class="sw" style="background:var(--ord-${lv})"></i>${esc(lab)}</span>`).join('')}</div>
       <div class="covrows">${rows.map(r => r.html).join('')}</div>
-      ${absent.length ? `<p class="note">No ${esc(pn)} service tracked for: ${esc(absent.join(', '))}.</p>` : ''}
-      ${P ? `<p class="note">${COUNTING_NOTE} <a href="#providers">How providers' languages are counted, and how to correct them</a>.</p>` : ''}
 
       <details class="tbl"><summary>Show as a table</summary>${table1}</details>
     </section>
