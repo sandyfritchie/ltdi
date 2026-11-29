@@ -153,7 +153,7 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 
 /* Totals band above the ranking */
 .rsum { display: grid; grid-template-columns: auto minmax(260px, 1fr) auto; gap: 14px 28px; align-items: start;
-  background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 18px; margin: 0 0 14px; }
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; margin: 0 0 14px; }  /* as every panel */
 .rsum .eyebrow { margin-bottom: 6px; }
 .rsum-totals { display: grid; grid-template-columns: 4.6em 5.6em 5.6em; column-gap: 20px; justify-content: start; }  /* fixed, so typing a search doesn't shift them */
 .rsum-totals > div { white-space: nowrap; }
@@ -523,8 +523,11 @@ a.otile:hover b { text-decoration: underline; }
 /* Charts */
 .chart { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; margin-top: 18px; min-width: 0; }
 .chart h3 { margin: 0; font: 700 18px var(--font-display); font-stretch: 88%; }
+/* Every panel's heading row is the same height, the heading centred in it, whether or not it has
+   buttons or switches beside it; a key under it starts the same distance below */
+.chart > h3, .maphead, .plan-tablehead { min-height: 32px; display: flex; align-items: center; }
 .chart .sub { margin: 4px 0 12px; color: var(--muted); font-size: 14px; max-width: 70ch; }
-.legend.ord { margin: 4px 0 12px; }
+.legend.ord { margin: 8px 0 12px; }
 .covrows { display: grid; grid-template-columns: minmax(90px, 180px) minmax(0, 1fr); gap: 10px 14px; align-items: center; }
 .covrows .lab { font-size: 14px; font-weight: 600; }
 .covrows .lab.off { color: var(--muted); }
@@ -535,7 +538,7 @@ a.otile:hover b { text-decoration: underline; }
 .seg:first-child { border-radius: 4px 0 0 4px; } .seg:last-child { border-radius: 0 4px 4px 0; } .seg:only-child { border-radius: 4px; }
 .seg.full { background: var(--ord-full); color: var(--on-full); } .seg.part { background: var(--ord-part); color: var(--on-part); }
 .seg.open { background: var(--ord-open); color: var(--on-open); } .seg.none { background: var(--ord-none); color: var(--muted); }
-.maphead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.maphead { flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
 .maphead h3 { margin: 0; }
 /* the map's description sits under the map, so its length never moves the map, and runs two thirds of its width */
 .chart .sub.mapsub { margin: 10px 0 0; max-width: 67%; }
@@ -569,7 +572,7 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 .mapctl button.reset { font-size: 11px; font-weight: 600; }
 .maphint { font-size: 12px; color: var(--muted); margin-top: 6px; }
 .mapwrap svg { width: 100%; height: auto; display: block; }
-.legend.map i.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.legend.map i.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 .added { display: grid; gap: 2px; }
 .added-row { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); gap: 12px; align-items: end; }
 .added-lab { font-size: 13px; line-height: 1.3; padding-bottom: 4px; }
@@ -618,7 +621,7 @@ details.method summary { cursor: pointer; font: 700 15px var(--font-display); fo
 .sl-add input { flex: 1 1 260px; min-width: 0; font: 15px var(--font-body); padding: 7px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--ink); }
 .sl-add input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .sl-controls .plan-l select { width: 100%; min-width: 0; }
 .sl-msg { min-height: 1.4em; margin: 6px 0 0; }
-.plan-tablehead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.plan-tablehead { justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 /* fixed column widths, so switching a control never reflows the table: the columns every technology has
    keep their widths, and the open data columns (four or one, by technology) share what's left */
 .plantab { table-layout: fixed; width: 100%; min-width: 1000px; }
