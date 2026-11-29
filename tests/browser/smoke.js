@@ -51,6 +51,17 @@ const fail = [];
     }
     await p.close();
   }
+  // Charts: choosing a provider keeps the key and the row height of the first chart
+  { const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+    await p.goto(BASE + '/#charts'); await p.waitForTimeout(1200);
+    const at = () => p.evaluate(() => { const s = document.querySelector('section.chart');
+      return [s.querySelector('.legend').textContent, s.querySelector('.covrows').getBoundingClientRect().top, s.querySelector('.covrows .lab').getBoundingClientRect().height].join('|'); });
+    const before = await at();
+    for (const v of (await p.$$eval('#cpsel option', o => o.map(x => x.value))).slice(1, 4)) {
+      await p.selectOption('#cpsel', v); await p.waitForTimeout(300);
+      if (await at() !== before) fail.push(`charts: choosing ${v} changed the first chart's key or row height`);
+    }
+    await p.close(); }
   // addresses
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
   const at = async (u, want, title) => { await p.goto(BASE + u); await p.waitForTimeout(1000);
