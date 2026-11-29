@@ -1376,7 +1376,7 @@ const levelOf = (l, key) => l.levels[key];  // worked out when scoring: full, pa
 // ---- provider filter (Charts) ----------------------------------------------
 // A provider's view counts its own services only: how many languages each one offers.
 let provider = 'All';
-const SERIES_PROV = { deepl: 'deepl', open_mt: 'meta', reading_bench: 'meta', open_asr: 'openai' };
+const SERIES_PROV = { deepl: 'deepl', open_mt: 'open', open_asr: 'open' };  // on Charts, open models count under Open source
 let histMode = 'langs';
 let stripMode = 'all';
 let STRIP = [];  // the region chart's dots: {x, y, r, l, tip}  // the region chart: every language spoken in a region, or only those from it  // the growth charts count languages, or their speakers
@@ -1385,10 +1385,15 @@ const provIds = (t, prov) => [...(t.consumer || []), ...(t.regional || []), ...(
 const PLEVELS = [['full', 'Offered'], ['part', 'In some of its services'], ['none', 'Not found']];
 function provLevel(l, ids) { const n = ids.filter(id => offers(l, id)).length; return n === ids.length ? 'full' : n ? 'part' : 'none'; }
 const covCache = new Map();
-function provCoverage(l, prov) {
-  const key = prov + ' ' + l.code;
+// Charts: a company's main product for each technology, without its open models, benchmark results or a
+// second product; Open source: every open model and tool, whoever made it
+const SECONDARY = new Set(['asr_youtube', 'ui_office']);
+const mainIds = (t, prov) => prov === 'open' ? [...(t.open || [])]
+  : [...(t.consumer || []), ...(t.regional || [])].filter(id => (SVC[id] || [])[2] === prov && !SECONDARY.has(id));
+function provCoverage(l, prov, idsOf = provIds) {
+  const key = prov + ' ' + l.code + (idsOf === mainIds ? ' main' : '');
   if (!covCache.has(key)) {
-    const ids = Object.values(CFG.tech.technologies).flatMap(t => provIds(t, prov));
+    const ids = Object.values(CFG.tech.technologies).flatMap(t => idsOf(t, prov));
     const n = ids.filter(id => offers(l, id)).length;
     covCache.set(key, { n, of: ids.length, share: ids.length ? n / ids.length : 0 });
   }
@@ -1832,16 +1837,15 @@ function charts() {
   const P = provider !== 'All', pn = P ? PROV_ALL[provider] : '';
   const LV = P ? PLEVELS : LEVELS;
   // every technology keeps its row; one the provider has no service for is greyed out
-  const rows = techs.map(([k, t]) => [k, t, P ? provIds(t, provider) : null]).map(([k, t, ids]) => {
+  const rows = techs.map(([k, t]) => [k, t, P ? mainIds(t, provider) : null]).map(([k, t, ids]) => {
     const off = P && !ids.length;
     if (off) return { k, t, off, by: Object.fromEntries(LV.map(([lv]) => [lv, []])),
       html: `<div class="lab off">${esc(t.short || t.label)}</div><div class="stack off"></div>` };
     const lvl = l => P ? provLevel(l, ids) : levelOf(l, k, t);
     const by = Object.fromEntries(LV.map(([lv]) => [lv, langs.filter(l => lvl(l) === lv)]));
     const label = P ? `${t.label} (${ids.map(id => SVC[id][0]).join(', ')})` : t.label;
-    const bench = P && ids.every(id => CFG.tech.technologies[k].measured && id in CFG.tech.technologies[k].measured);
-    const segs = LV.filter(([lv]) => by[lv].length).map(([lv, lab0]) => {
-      const n = by[lv].length, lab = bench ? { full: 'Benchmark result published', part: 'Some benchmark results', none: 'No published result' }[lv] : lab0;
+    const segs = LV.filter(([lv]) => by[lv].length).map(([lv, lab]) => {
+      const n = by[lv].length;
       return `<div class="seg ${lv}" tabindex="0" style="flex:${n}" data-tip="<b>${esc(label)}: ${esc(lab)}</b><br>${n} of ${N}: ${names(by[lv])}">${n / N >= 0.08 ? n : ''}</div>`;
     }).join('');
     return { k, t, by, label, html: `<div class="lab" title="${esc(label)}">${esc(t.short || t.label)}</div><div class="stack" role="img" aria-label="${esc(label)}: ${LV.map(([lv, lab]) => `${by[lv].length} ${lab.toLowerCase()}`).join(', ')}">${segs}</div>` };
@@ -1944,7 +1948,7 @@ function charts() {
 
   // 3. LTDI by region: dot strip
   const regs = REGIONS.filter(r => !regionSel.size || regionSel.has(r));
-  const sval = l => P ? provCoverage(l, provider).share : l.ltdi;
+  const sval = l => P ? provCoverage(l, provider, mainIds).share : l.ltdi;
   const SW = Math.max(340, Math.min(720, (window.innerWidth || 720) - 70)), lab = SW < 500 ? 92 : 120, top = 26, rowH = 58, x1 = 1.0;
   const x0 = P || LANGS.some(l => l.ltdi < 0.3) ? 0 : 0.3;  // start at 0 once any language scores that low
   const sx = v => lab + (Math.max(x0, v) - x0) / (x1 - x0) * (SW - lab - 30);
@@ -1954,7 +1958,7 @@ function charts() {
   // dot, which would be thousands of elements, slow on phones and thousands of keyboard stops)
   STRIP = [];
   const stripRows = [];
-  const tipOf = l => `<b>${esc(l.name)}</b><br>${P ? `${esc(pn)}: ${provCoverage(l, provider).n} of ${provCoverage(l, provider).of} ${provWhat(provider)}` : `LTDI ${l.ltdi.toFixed(3)} · rank ${rankLabel(l)}`}`;
+  const tipOf = l => `<b>${esc(l.name)}</b><br>${P ? `${esc(pn)}: ${provCoverage(l, provider, mainIds).n} of ${provCoverage(l, provider, mainIds).of} services` : `LTDI ${l.ltdi.toFixed(3)} · rank ${rankLabel(l)}`}`;
   const strip = `<svg id="strip" viewBox="0 0 ${SW} ${SH}" role="img" aria-label="${esc(P ? `Share of ${pn}'s services covering each language, by region` : 'LTDI of each language, by region')}: one dot per language; the table below lists each region's figures" style="width:100%;height:auto">
     <g class="grid">${(P ? [0, 0.25, 0.5, 0.75, 1.0] : x0 ? [0.4, 0.6, 0.8, 1.0] : [0, 0.2, 0.4, 0.6, 0.8, 1.0]).map(v => `<line x1="${sx(v)}" x2="${sx(v)}" y1="${top - 6}" y2="${SH - 22}"/><text x="${sx(v)}" y="${SH - 6}" text-anchor="middle">${P ? Math.round(v * 100) + '%' : v.toFixed(1)}</text>`).join('')}</g>
     ${regs.map((r, i) => {
