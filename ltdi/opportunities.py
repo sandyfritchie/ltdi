@@ -306,6 +306,8 @@ def _fold(out: list[dict]) -> list[dict]:
             or next((k for k in keep if k["key"] in FOLD_KEYS.get(o["key"], ())), None)
         if to:
             to.setdefault("also", []).append([o["title"], o["missing"]])  # the gap, then what's needed
+            seen = {st[0] for st in to.get("steps", [])}
+            to["steps"] = to.get("steps", []) + [st for st in o.get("steps", []) if st[0] not in seen]
             for k in ("checked", "evidence", "starter"):
                 to[k] = list(dict.fromkeys(to[k] + o[k]))
     return keep
@@ -445,6 +447,11 @@ def _va_needs(f: dict[str, Record], x: dict, offered: dict) -> list[list[str]]:
     return rows
 
 
+DOCUMENT_STEPS = [["Record speakers, with consent", "Conversations, stories and word lists."],
+                  ["Transcribe and translate the recordings", "With speakers, into a major language."],
+                  ["Archive them openly", "In an endangered-language archive such as ELAR or PARADISEC."]]
+
+
 def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
     """All opportunities for one language's facts, each with a rule key, type, technology, title,
     detail, gap, evidence, teams, starter kit (indicators of open resources) and what's still missing."""
@@ -492,6 +499,8 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
              if tagged_only else "None") + " of the sources tracked records text, speech or any tool for this "
             "language. Recordings and texts made with its speakers are where every technology starts. Some may "
             "already exist in archives that no source here counts.", 1.0, [], "Nothing recorded yet")
+        for o in out:
+            o["steps"] = DOCUMENT_STEPS
         return out
 
     # Prerequisites: text technologies and benchmarks need some written text to start from; measuring
@@ -721,9 +730,118 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
             + (f"; {'a regional service does' if len(regional) == 1 else 'regional services do'} "
                f"({_and([SERVICE_NAMES.get(i, i) for i in regional])})" if regional and not n else "")
             + ".", (len(cons) - n) / len(cons), cons + t.get("regional", []) + t.get("open", []), line(name))
+    # What it takes, as practical steps (shown under "Still needed"): what to collect, build, test and ship,
+    # given what the language already has. Folded cards add theirs (_fold).
+    def open_names(name: str) -> list[str]:
+        return [SERVICE_NAMES.get(i, i) for i in tech_cfg.get(name, {}).get("open", []) if _v(f, i)]
+
+    def launch(name: str, noun: str) -> list[str]:
+        n, k = offered.get(name, 0), n_of.get(name, 0)
+        return [f"Launch it in the {noun} that lack it",
+                f"{k - n} of the {k} major {noun} tracked don't offer it yet." if n else
+                f"None of the {k} major {noun} tracked offers it yet."]
+
+    def steps(key: str) -> list[list[str]]:
+        fam = key.split("-")[0]
+        s = []
+        if fam == "asr":
+            if key != "asr-measure" and (key in ("asr-first", "asr-none", "asr-collect", "asr-improve") or cv < 100):
+                s.append(["Collect high-quality speech data",
+                          "Transcribed recordings from many speakers of different ages, regions and accents, with consent "
+                          "and an open licence. " + (f"{_hours(cv)} found in open datasets so far." if cv else
+                                                     "None found in the open datasets tracked so far.")])
+            if key == "asr-collect":
+                return s
+            s.append(["Test on FLEURS", "FLEURS has read speech in this language: a shared yardstick for word error rate."]
+                     if _v(f, "speech_fleurs") else
+                     ["Create a test set", "A few hours of speech from speakers kept out of training, to measure word error rate."])
+            if key == "asr-measure":
+                return s
+            if key == "asr-improve":
+                s.append(["Retrain and compare", "Against the current model on the same test set, by accent and topic."])
+                return s
+            names = open_names("speech_input")
+            s.append(["Train and test a speech-to-text model",
+                      "Fine-tuning an open multilingual model" + (f" ({_and(names)} lists it)" if names else "")
+                      + " is the usual start. Below about 15% word error rate is comfortable for dictation."])
+            s.append(launch("speech_input", "speech-to-text services"))
+        elif fam == "tts":
+            names = open_names("tts")
+            s.append(["Record studio-quality speech", "Several hours from one or two voice talents, licensed for commercial use."])
+            s.append(["Write text normalisation rules", "How numbers, dates, currencies and abbreviations are read aloud"
+                      + (", starting from its CLDR locale data." if x["cldr"] else ".")])
+            s.append(["Train and test a voice", "Listening tests with native speakers for naturalness and pronunciation"
+                      + (f"; {_and(names)} already speak{'s' if len(names) == 1 else ''} it, a baseline to beat." if names else ".")])
+            s.append(launch("tts", "text-to-speech services"))
+        elif fam == "mt":
+            s.append(["Collect sentence pairs", "Sentences translated to or from English or another major language. "
+                      + (f"{_words(parallel)} found so far; a million or more makes a usable model." if parallel else
+                         "None found so far; a million or more makes a usable model.")])
+            s.append(["Test on FLORES-200", "FLORES-200 has professionally translated sentences in this language: a shared "
+                      "yardstick for quality."] if x["flores"] else
+                     ["Create a test set", "A few thousand sentences translated by professionals, kept out of training."])
+            s.append(["Train and test a translation model", "Fine-tuning an open multilingual model is the usual start"
+                      + (" (NLLB-200 covers it, under a non-commercial licence)." if _v(f, "mt_open_nllb") else ".")])
+            s.append(launch("mt", "translation services"))
+        elif fam == "llm":
+            if key in ("llm-none", "llm-first", "llm-improve"):
+                s.append(["Collect text", (f"{_words(words)} words of web text found. " if words else "No web text found. ")
+                          + "Books, news and transcribed speech under open licences add more."])
+            if key in ("llm-none", "llm-first", "llm-measure", "llm-reading") or not any(_v(f, i) for i in LLM):
+                have = [n for n, ok in (("Belebele", x["belebele"]), ("FLORES-200", x["flores"])) if ok]
+                s.append(["Benchmark models in it", f"{_and(have)} already cover{'s' if len(have) == 1 else ''} it, so "
+                          "published results are a step away." if have else
+                          "Reading and translation tests (Belebele, FLORES-200) don't include it yet."])
+            if key in ("llm-measure", "llm-reading"):
+                return s
+            s.append(["Test with native speakers", "Everyday tasks (questions, writing, summarising) rated for accuracy and fluency."])
+            if key in ("llm-none", "llm-first", "llm-improve"):
+                s.append(["Adapt a multilingual model", "More of the language in pretraining or fine-tuning, then test again."])
+            s.append(["List it in the apps", f"{n_of['llm'] - offered['llm']} of the {n_of['llm']} major LLM providers tracked "
+                      "don't list it yet." if offered["llm"] else f"None of the {n_of['llm']} major LLM providers tracked lists it yet."])
+        elif fam == "kb":
+            if key == "kb-features":
+                s.append(["Build a word list", f"From web text ({_words(words)} words found) and dictionaries."])
+                s.append(["Add predictive text and autocorrect", "In the keyboards that already have a layout for it."])
+                return s
+            if key in ("kb-none", "kb-first"):
+                if not _v(f, "script_encoded"):
+                    s.append(["Encode its script in Unicode", "A layout needs every letter in Unicode first."])
+                s.append(["Design a layout with speakers", "Every letter and mark the language uses, tested for everyday typing."])
+            s.append(["Publish it in CLDR Keyboards format", "The open interchange format any platform can adopt."])
+            s.append(launch("keyboard", "keyboards"))
+        elif fam == "ui":
+            s.append(["Agree terminology", "Shared translations for common interface words, with speakers and translators."])
+            s.append(["Translate the interface", "The platform's menus and messages, reviewed by speakers."])
+            s.append(launch("interface", "platforms"))
+        elif fam == "ocr":
+            s.append(["Collect scanned pages with transcriptions", "Printed books, newspapers and forms, in the fonts people use."])
+            s.append(["Train and test text recognition", "Character error rate on pages kept out of training."])
+            s.append(launch("ocr", "text recognition services"))
+        elif fam == "proof":
+            if key == "proof-build":
+                s.append(["Build a word list", f"From web text ({_words(words)} words found) and dictionaries, checked by speakers."
+                          if words else "From dictionaries and texts, checked by speakers."])
+                s.append(["Publish it as an open dictionary", "In the Hunspell format word processors and browsers read."])
+            s.append(launch("proofing", "word processors"))
+        elif fam == "lid":
+            s.append(["Collect example sentences", "A few thousand, from varied sources, in the scripts the language uses."])
+            s.append(["Add it to the language identifiers", "GlotLID and CLD3 take new languages from sample text."])
+        elif key == "cldr":
+            s.append(["Complete its CLDR locale data", "Names of months, days and numbers, and formats, through the CLDR survey."])
+        elif key == "text-collect":
+            s.append(["Digitise printed text", "Books, newspapers and community writing, with permission."])
+            s.append(["Publish it under an open licence", "So every technology can be trained on it."])
+        elif key == "wiki-community":
+            s.append(["Run edit-a-thons and translation drives", "With universities, libraries and community groups."])
+            s.append(["Support new editors", "Training and mentoring in the first months."])
+        elif key == "document":
+            s.extend(DOCUMENT_STEPS)
+        return s
+
     for o in out:
-        if o["technology"] == "assistant":
-            o["needs"] = _va_needs(f, x, offered)
+        o["steps"] = _va_needs(f, x, offered) + [launch("assistant", "voice assistants")] if o["technology"] == "assistant" \
+            else steps(o["key"])
     return _fold(out) if fold else out  # fold=False: every rule that fired, for tests of the rules themselves
 
 

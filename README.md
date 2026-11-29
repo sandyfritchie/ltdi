@@ -477,7 +477,8 @@ Each opportunity also carries what a team needs to decide whether to act:
   which open resources are ready.
 - **A starter kit**: the open datasets and models available for that language,
   with sizes and licences, from `config/resources.csv`.
-- **What's still missing**, in concrete terms.
+- **What's still needed**, as practical steps (collect the data, create or use a test set, train and test,
+  launch), with notes from what the language already has (`steps` in `find`).
 - **Reach by country**, and the full ranking breakdown.
 
 Every opportunity has its own shareable page at `#opp-<language>-<rule>`, for
