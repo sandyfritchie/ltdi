@@ -510,7 +510,8 @@ a.otile:hover b { text-decoration: underline; }
 .legend.ord { margin: 4px 0 12px; }
 .covrows { display: grid; grid-template-columns: minmax(90px, 180px) minmax(0, 1fr); gap: 10px 14px; align-items: center; }
 .covrows .lab { font-size: 14px; font-weight: 600; }
-.covrows .lab small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+.covrows .lab { min-width: 0; }
+.covrows .lab small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stack { display: flex; gap: 2px; height: 26px; min-width: 0; }
 .seg { display: flex; align-items: center; justify-content: center; font: 600 12px var(--font-body); font-variant-numeric: tabular-nums; min-width: 0; overflow: hidden; cursor: default; }
 .seg:first-child { border-radius: 4px 0 0 4px; } .seg:last-child { border-radius: 0 4px 4px 0; } .seg:only-child { border-radius: 4px; }
