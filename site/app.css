@@ -121,7 +121,8 @@ button.reset[hidden] { display: none; }
 .side .controls button.reset, .side .controls .note { align-self: flex-start; }
 .sidemain { min-width: 0; padding-top: 20px; }
 .sidemain > :first-child, .sidemain > .sronly + * { margin-top: 0; }
-.sidetoggle { align-self: center; display: inline-flex; padding: 6px; margin-left: -6px; border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
+.sidetoggle { align-self: flex-end; display: inline-flex; padding: 6px 6px 14px; margin: 0 0 -1px -6px;  /* its bottom line level with the tabs' text */
+  border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
 .sidetoggle:hover { background: var(--surface); }
 .sidetoggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-block: 20px 12px; }

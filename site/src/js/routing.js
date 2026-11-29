@@ -117,6 +117,9 @@ const setSide = open => {
 };
 $('#sidetoggle').onclick = () => setSide(!sideOpen);
 addEventListener('keydown', e => { if (e.key === 'Escape' && sideOpen && !e.target.closest('details[open]')) setSide(false); });
+// a click anywhere outside the panel closes it (the path is the click's as it began: a filter that redraws
+// the view replaces the panel it was clicked in)
+document.addEventListener('click', e => { if (sideOpen && !e.composedPath().some(n => n.id === 'side' || n.id === 'sidetoggle')) setSide(false); });
 addEventListener('hashchange', route);
 addEventListener('popstate', route);
 // once the first view is drawn, the map's file loads in the background, ready for the Map tab
