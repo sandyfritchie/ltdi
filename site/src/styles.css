@@ -618,10 +618,11 @@ details.method summary { cursor: pointer; font: 700 15px var(--font-display); fo
 .sl-add input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .sl-controls .plan-l select { width: 100%; min-width: 0; }
 .sl-msg { min-height: 1.4em; margin: 6px 0 0; }
 .plan-tablehead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-/* fixed column widths, so switching a control never reflows the table */
+/* fixed column widths, so switching a control never reflows the table: the columns every technology has
+   keep their widths, and the open data columns (four or one, by technology) share what's left */
 .plantab { table-layout: fixed; width: 100%; min-width: 1000px; }
-.plantab .pc-n { width: 3em; } .plantab .pc-lang { width: auto; } .plantab td.pc-ln { font-size: 14px; line-height: 1.35; } .plantab .pc-code { width: 3.7em; }
-.plantab .pc-now { width: 8.4em; } .plantab .pc-q { width: 4.8em; } .plantab .pc-fl { width: 5.4em; text-align: center; } .plantab th.pc-fl button.sort { justify-content: center; } .plantab .pc-mod { width: 12.6em; } .plantab .pc-h { width: 5em; } .plantab .pc-need { width: 6em; } .plantab .pc-cty { width: 6.5em; }
+.plantab .pc-n { width: 3em; } .plantab .pc-lang { width: 11rem; } .plantab thead tr { height: 4rem; }  /* room for the speech columns' two-line headings */ .plantab td.pc-ln { font-size: 14px; line-height: 1.35; } .plantab .pc-code { width: 3.7em; }
+.plantab .pc-now { width: 8.4em; } .plantab .pc-q { width: 4.8em; } .plantab .pc-fl { text-align: center; } .plantab th.pc-fl button.sort { justify-content: center; } .plantab .pc-mod { width: 12.6em; } .plantab .pc-cty { width: 6.5em; }
 .plantab .pc-m { font: 12.5px/1.9 var(--font-mono); color: var(--ink); }
 .plantab td.pc-src { cursor: help; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }  /* hover for the datasets */
 .plantab td { vertical-align: top; overflow-wrap: anywhere; }
