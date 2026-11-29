@@ -1809,6 +1809,15 @@ function pinBar(bar) {
   update();
 }
 
+// The coverage charts: the main technologies, then the rest under More technologies (kept open or shut
+// across filter changes)
+const covMore = { n: false, s: false };
+const covRows = (html, key) => {
+  const main = [], more = [];
+  Object.values(CFG.tech.technologies).forEach((t, i) => (t.group === 'more' ? more : main).push(html[i]));
+  return `<div class="covrows">${main.join('')}</div>${more.length ? `<details class="tbl covmore" data-cm="${key}"${covMore[key] ? ' open' : ''}><summary>More technologies</summary><div class="covrows">${more.join('')}</div></details>` : ''}`;
+};
+
 function charts() {
   const langs = LANGS.filter(inView), N = langs.length;
   const techs = Object.entries(CFG.tech.technologies);
@@ -1822,8 +1831,11 @@ function charts() {
   // 1. Coverage now (for one provider: its own services only)
   const P = provider !== 'All', pn = P ? PROV_ALL[provider] : '';
   const LV = P ? PLEVELS : LEVELS;
-  const shown = P ? techs.map(([k, t]) => [k, t, provIds(t, provider)]).filter(([, , ids]) => ids.length) : techs.map(([k, t]) => [k, t, null]);
-  const rows = shown.map(([k, t, ids]) => {
+  // every technology keeps its row; one the provider has no service for is greyed out
+  const rows = techs.map(([k, t]) => [k, t, P ? provIds(t, provider) : null]).map(([k, t, ids]) => {
+    const off = P && !ids.length;
+    if (off) return { k, t, off, by: Object.fromEntries(LV.map(([lv]) => [lv, []])),
+      html: `<div class="lab off">${esc(t.short || t.label)}</div><div class="stack off"></div>` };
     const lvl = l => P ? provLevel(l, ids) : levelOf(l, k, t);
     const by = Object.fromEntries(LV.map(([lv]) => [lv, langs.filter(l => lvl(l) === lv)]));
     const label = P ? `${t.label} (${ids.map(id => SVC[id][0]).join(', ')})` : t.label;
@@ -1832,22 +1844,23 @@ function charts() {
       const n = by[lv].length, lab = bench ? { full: 'Benchmark result published', part: 'Some benchmark results', none: 'No published result' }[lv] : lab0;
       return `<div class="seg ${lv}" tabindex="0" style="flex:${n}" data-tip="<b>${esc(label)}: ${esc(lab)}</b><br>${n} of ${N}: ${names(by[lv])}">${n / N >= 0.08 ? n : ''}</div>`;
     }).join('');
-    return { k, t, by, html: `<div class="lab" title="${esc(label)}">${esc(t.short || t.label)}<small>${P ? esc(ids.map(id => SVC[id][0]).join(', ')) : '&nbsp;'}</small></div><div class="stack" role="img" aria-label="${esc(label)}: ${LV.map(([lv, lab]) => `${by[lv].length} ${lab.toLowerCase()}`).join(', ')}">${segs}</div>` };
+    return { k, t, by, label, html: `<div class="lab" title="${esc(label)}">${esc(t.short || t.label)}</div><div class="stack" role="img" aria-label="${esc(label)}: ${LV.map(([lv, lab]) => `${by[lv].length} ${lab.toLowerCase()}`).join(', ')}">${segs}</div>` };
   });
   // 1b. The same split weighted by speakers: how many people each technology reaches
   const spk = ls => ls.reduce((n, l) => n + (vSpk(l) || 0), 0), SP = spk(langs) || 1;
   const pctS = v => { const p = v / SP * 100; return p > 0 && p < 1 ? '<1%' : Math.round(p) + '%'; };
   const rowsS = rows.map(r => {
+    if (r.off) return r.html;
     const segs = LV.filter(([lv]) => spk(r.by[lv])).map(([lv, lab]) => {
       const n = spk(r.by[lv]);
       return `<div class="seg ${lv}" tabindex="0" style="flex:${n}" data-tip="<b>${esc(r.t.label)}: ${esc(lab)}</b><br>${people(n)} speakers (${pctS(n)}) in ${r.by[lv].length.toLocaleString()} ${r.by[lv].length === 1 ? 'language' : 'languages'}: ${names(r.by[lv])}">${n / SP >= 0.08 ? people(n) : ''}</div>`;
     }).join('');
-    return `<div class="lab" title="${esc(r.t.label)}">${esc(r.t.short || r.t.label)}</div><div class="stack" role="img" aria-label="${esc(r.t.label)}: ${LV.map(([lv, lab]) => `${people(spk(r.by[lv]))} speakers ${lab.toLowerCase()}`).join(', ')}">${segs}</div>`;
-  }).join('');
+    return `<div class="lab" title="${esc(r.label)}">${esc(r.t.short || r.t.label)}</div><div class="stack" role="img" aria-label="${esc(r.t.label)}: ${LV.map(([lv, lab]) => `${people(spk(r.by[lv]))} speakers ${lab.toLowerCase()}`).join(', ')}">${segs}</div>`;
+  });
   const tableS = `<div class="tablebox"><table><thead><tr><th>Technology</th>${LV.map(([, lab]) => `<th class="num">${esc(lab)}</th>`).join('')}</tr></thead>
-    <tbody>${rows.map(r => `<tr><td>${esc(r.t.label)}</td>${LV.map(([lv]) => `<td class="num">${people(spk(r.by[lv]))} <span class="pct">(${pctS(spk(r.by[lv]))})</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    <tbody>${rows.map(r => `<tr><td>${esc(r.t.label)}</td>${LV.map(([lv]) => r.off ? '<td class="num">–</td>' : `<td class="num">${people(spk(r.by[lv]))} <span class="pct">(${pctS(spk(r.by[lv]))})</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const table1 = `<div class="tablebox"><table><thead><tr><th>Technology</th>${LV.map(([, lab]) => `<th class="num">${esc(lab)}</th>`).join('')}</tr></thead>
-    <tbody>${rows.map(r => `<tr><td>${esc(r.t.label)}</td>${LV.map(([lv]) => `<td class="num" title="${names(r.by[lv])}">${r.by[lv].length}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    <tbody>${rows.map(r => `<tr><td>${esc(r.t.label)}</td>${LV.map(([lv]) => r.off ? '<td class="num">–</td>' : `<td class="num" title="${names(r.by[lv])}">${r.by[lv].length}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
   // 2. Over time: small multiples
   const H = HIST;
@@ -1982,14 +1995,14 @@ function charts() {
     <section class="chart">
       <h3>How many languages each technology reaches today</h3>
       <div class="legend ord">${LEVELS.map(([lv, lab]) => `<span><i class="sw" style="background:var(--ord-${lv})"></i>${esc(lab)}</span>`).join('')}</div>
-      <div class="covrows">${rows.map(r => r.html).join('')}</div>
+      ${covRows(rows.map(r => r.html), 'n')}
 
       <details class="tbl"><summary>Show as a table</summary>${table1}</details>
     </section>
     <section class="chart">
       <h3>How many speakers each technology reaches today</h3>
       <div class="legend ord">${LEVELS.map(([lv, lab]) => `<span><i class="sw" style="background:var(--ord-${lv})"></i>${esc(lab)}</span>`).join('')}</div>
-      <div class="covrows">${rowsS}</div>
+      ${covRows(rowsS, 's')}
       <details class="tbl"><summary>Show as a table</summary>${tableS}</details>
     </section>
     ${P && !Object.keys(H ? H.series : {}).some(k => SERIES_PROV[k] === provider) ? '' : `<section class="chart">
@@ -2016,6 +2029,7 @@ function charts() {
   $('#cpsel').onchange = keep(v => { provider = v; });
   $('#view').querySelectorAll('[data-sm]').forEach(b => b.onclick = () => { const y = scrollY; stripMode = b.dataset.sm; charts(); scrollTo(0, y); });
   $('#view').querySelectorAll('[data-hm]').forEach(b => b.onclick = () => { const y = scrollY; histMode = b.dataset.hm; charts(); scrollTo(0, y); });
+  $('#view').querySelectorAll('details[data-cm]').forEach(d => d.ontoggle = () => { covMore[d.dataset.cm] = d.open; });
   $('#cresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; charts(); scrollTo(0, y); };
   pinBar($('.controls.sticky'));
 }
