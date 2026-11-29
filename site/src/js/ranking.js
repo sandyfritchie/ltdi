@@ -173,7 +173,7 @@ function ranking() {
   const draw = () => {
     const q = query.trim().toLowerCase();
     const all = LANGS.filter(l => inView(l)
-      && (!showGaps || GAP_TECH.some(k => l.gaps[k])) && (!q || matches(l, q)));
+      && (!showGaps || (provider === 'All' ? GAP_TECH.some(k => l.gaps[k]) : provGapCount(l) > 0)) && (!q || matches(l, q)));  // with a provider: what it offers elsewhere but not here
     if (!sortChosen) { sortBy = countrySel.size || regionSel.size ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
