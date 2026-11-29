@@ -45,7 +45,7 @@ const fail = [];
       await tick.click(); await p.waitForTimeout(800);
       await p.evaluate(() => document.querySelectorAll('details.msel[open]').forEach(d => { d.open = false; }));
       const sel = await p.$('#view .controls select');  // and a provider or team, where the row has one
-      if (sel) { const vs = await sel.$$eval('option', o => o.map(x => x.value)); if (vs.length > 2) { await sel.selectOption(vs[2]); await p.waitForTimeout(800); } }
+      if (sel) { const vs = await sel.$$eval('option', o => o.map(x => x.value).filter(v => v !== 'list')); if (vs.length > 2) { await sel.selectOption(vs[2]); await p.waitForTimeout(800); } }
       const after = await below();
       if (after !== before) fail.push(`${width} ${v}: setting a filter moved the content below it (${before} to ${after})`);
     }

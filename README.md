@@ -288,18 +288,17 @@ codes or names, or "underrepresented languages", which counts as covered every w
 lists the rest: well served is offered by at least half the major services tracked for the technology (or at
 least three of them, `full_min`), the line behind the site's "full" coverage, and either an LTDI of at least 0.63,
 a little above where Medium starts so languages just over the line stay in (`served_min`), or, below that, with enough open data for the technology (`well_served`) and no
-poor accuracy measured independently), and optionally a family or branch (Glottolog's, such as Narrow Bantu or Indo-Aryan),
-a region or countries. The languages not yet supported are ranked by the people they'd reach online in
-five years, with
-a curve of the share reached as each is added (it ends at 100%). Each row shows the language's code,
+poor accuracy measured independently), and optionally regions, countries or tiers, the same menus as the
+other tabs. The languages not yet supported are ranked by the people they'd reach online in five years.
+Each row shows the language's code,
 its scripts and countries as ISO 15924 and ISO 3166 codes (leaving out countries where only immigrant
 communities speak it, so code, script and country give a locale such as `pnb-Arab-PK`), the people
 online in five years with their share of its speakers, the open models listed for it with their
 published quality and licence (a note under the table says who measured each), and the open data for
 that technology: for speech, hours by kind (read, spontaneous, media, and test sets such
 as FLEURS (shown as a tick), kept apart since a test set should stay out of training; the kinds are in `SPEECH_KIND` in
-`ltdi/build_site.py`). A data target, in orders of magnitude of the technology's unit (10 to a million
-hours, for speech), adds how far each language is short of it. The CSV adds every country, the
+`ltdi/build_site.py`). A data target (1,000 hours of speech data, a million sentence pairs for translation, 100
+million words of web text otherwise) adds how far each language is short of it. The CSV adds every country, the
 locales, the family, engineering flags, readiness and its missing ingredients, the commercial services
 already offering it, the hours by kind and the shortfall.
 

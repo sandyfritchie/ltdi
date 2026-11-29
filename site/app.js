@@ -546,7 +546,6 @@ async function oppDetail(id) {
 let query = '', rankAll = false, rankShown = 100, sortBy = 'rank', sortDir = 1, sortChosen = false;  // until a column is chosen: by rank, or by speakers with a region or country chosen
 const tierSel = new Set();  // tiers shown in the ranking; empty means all
 let showGaps = false;       // only languages with something in the Gaps column
-const endSel = new Set();   // endangerment levels shown; empty means every living language
 // UNESCO's levels as LinguaMeta gives them; "extinct" covers languages LTDI keeps out of the ranking
 const END_LEVELS = [['not_endangered', 'Not endangered'], ['vulnerable', 'Vulnerable'], ['definitely_endangered', 'Definitely endangered'],
   ['severely_endangered', 'Severely endangered'], ['critically_endangered', 'Critically endangered'], ['revitalizing', 'Revitalizing'],
@@ -555,7 +554,6 @@ const END_LABEL = Object.fromEntries(END_LEVELS);
 const END_SOURCE = { linguameta: 'from LinguaMeta', glottolog: 'from Glottolog 5.4',
   member: 'from its most-spoken member language', review: 'reviewed by the LTDI team' };
 const endKey = l => l.extinct ? 'extinct' : l.endangerment || 'none';
-const endPicker = () => msel('endsel', endSel, END_LEVELS.map(([k, t]) => [k, t, '']), 'Any endangerment', null, '', 'Clear');
 // Tiers ([tiers] in the methodology): score cut-offs for the top three, then stages by what's recorded
 const TIER_KEYS = [...DATA.config.tiers.cutoffs.map(([k, t]) => [k, t]), ...DATA.config.tiers.stages];
 const TIER_LABEL = Object.fromEntries(TIER_KEYS);
@@ -588,7 +586,7 @@ const SORTS = {
   rank: ['#', l => l.rank ?? 1e9, 1], name: ['Language', l => l.name.toLowerCase(), 1], speakers: ['Speakers', l => vSpk(l) || 0, -1],
   online: ['Online', l => vOn(l) || 0, -1],
   ltdi: ['LTDI', l => l.ltdi, -1], tier: ['Tier', l => l.ltdi, -1],
-  gaps: ['Opportunities', l => Object.values(l.gaps).reduce((n, g) => n + GAP_WEIGHT[g], 0) * 1e5 + (l.rank ?? 9e4), 1],  // fewest first
+  gaps: ['Opportunities', l => (provider === 'All' ? Object.values(l.gaps).reduce((n, g) => n + GAP_WEIGHT[g], 0) : provGapCount(l)) * 1e5 + (l.rank ?? 9e4), 1],  // fewest first
 };
 function sortBtn(key, inner = SORTS[key][0]) {
   const on = sortBy === key, arr = on ? (sortDir === SORTS[key][2] ? (SORTS[key][2] > 0 ? '▲' : '▼') : (SORTS[key][2] > 0 ? '▼' : '▲')) : '';
@@ -600,11 +598,25 @@ function rankHead() {
     <th class="num hide-sm hide-nar c-spk"${aria('speakers')}>${sortBtn('speakers')}</th><th class="num hide-sm c-onl" title="Estimated speakers online today, and their share of all speakers"${aria('online')}>${sortBtn('online')}</th>
     <th class="c-dim">Dimensions</th>
     <th class="num c-ltdi"${aria('ltdi')}>${sortBtn('ltdi')}</th><th class="c-tier hide-sm hide-tab"${aria('tier')}>${sortBtn('tier')}</th>
-    <th class="hide-sm c-gaps" title="Main technologies no commercial service offers"${aria('gaps')}>${sortBtn('gaps')}</th>`;
+    <th class="hide-sm c-gaps" title="${provider === 'All' ? 'Main technologies no commercial service offers' : `The main technologies ${esc(PROV_ALL[provider])} offers the language in`}"${aria('gaps')}>${sortBtn('gaps', provider === 'All' ? SORTS.gaps[0] : esc(PROV_ALL[provider]))}</th>`;
 }
 const RANK_PAGE = 100;  // rows shown at first and added by "Show 100 more"; searching shows every match
 const GAP_TECH = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more' || t.gap).map(([k]) => k);  // Gaps column
+// With a provider chosen, the column shows the provider's support instead: each main technology in its
+// place, solid where its main product offers the language, faint where it doesn't, empty where it has none
+const MAIN_TECH = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more').map(([k]) => k);
+const provTechIds = k => mainIds(CFG.tech.technologies[k], provider);
+const provGapCount = l => MAIN_TECH.filter(k => { const ids = provTechIds(k); return ids.length && !ids.some(id => offers(l, id)); }).length;
+function provCell(l) {
+  return `<div class="gaps">${MAIN_TECH.map(k => {
+    const t = CFG.tech.technologies[k], ids = provTechIds(k);
+    if (!ids.length) return `<span class="pv-i na" aria-hidden="true">${TICON[k]}</span>`;
+    const on = ids.some(id => offers(l, id)), what = `${t.label} (${ids.map(id => SVC[id][0]).join(', ')}): ${on ? 'offered' : 'not offered'}`;
+    return `<span class="pv-i ${on ? 'on' : 'off'}" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></span>`;
+  }).join('')}</div>`;
+}
 function gapsCell(l) {
+  if (provider !== 'All') return provCell(l);
   return `<div class="gaps">${GAP_TECH.filter(k => l.gaps[k]).map(k => {
     const t = CFG.tech.technologies[k], open = l.gaps[k] === 'open';
     const what = open ? (t.measured ? 'benchmark results only' : 'open model only') : 'nothing found';
@@ -669,22 +681,28 @@ const matches = (l, q) => [l.name, l.autonym, l.code, l.iso_639_3].some(s => (s 
 const altHit = (l, q) => q && ![l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
   ? altNames(l).find(a => a.toLowerCase().includes(q)) : null;
 
+// The key for the last column: opportunities, or the chosen provider's support
+const rankKey = () => provider === 'All'
+  ? `<span class="hide-sm">Opportunities:</span>
+      <span class="hide-sm"><span class="gap-i none">${TICON.tts}</span>No service found</span>
+      <span class="hide-sm"><span class="gap-i open">${TICON.tts}</span>Open model or benchmark only</span>`
+  : `<span class="hide-sm">${esc(PROV_ALL[provider])}:</span>
+      <span class="hide-sm"><span class="pv-i on">${TICON.tts}</span>Offered</span>
+      <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>Not offered</span>`;
 function ranking() {
   $('#view').innerHTML = `
     <div class="controls">
       <span id="regwrap">${regionPicker()}</span>
       <span id="ctrywrap">${countryPicker()}</span>
       <span id="tierwrap">${tierPicker()}</span>
-      <span id="endwrap" title="UNESCO's endangerment level, from LinguaMeta and Glottolog. Extinct languages are listed only when chosen here">${endPicker()}</span>
+      ${providerSelect('rpsel')}
       <label class="switch" title="Show only languages with an opportunity: a main technology with no commercial service, or only an open model or benchmark"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
     </div>
     <div class="rsum-wrap"><div id="rsum" class="rsum" aria-live="polite"></div></div>
     <div class="legend">
       ${DIMS.map(([k, , c]) => `<span><i class="sw" style="background:var(${c})"></i>${k === 'tech' ? 'Technology' : 'Data'}</span>`).join('\n      ')}
-      <span class="hide-sm">Opportunities:</span>
-      <span class="hide-sm"><span class="gap-i none">${TICON.tts}</span>No service found</span>
-      <span class="hide-sm"><span class="gap-i open">${TICON.tts}</span>Open model or benchmark only</span>
+      <span id="rkey" class="rkey">${rankKey()}</span>
     </div>
     <div class="tablebox"><table class="ranktab">
       <thead><tr id="rankhead"></tr></thead>
@@ -694,14 +712,14 @@ function ranking() {
 `;
   const draw = () => {
     const q = query.trim().toLowerCase();
-    const all = (endSel.size ? ALL.filter(l => endSel.has(endKey(l))) : LANGS).filter(l => inView(l)
+    const all = LANGS.filter(l => inView(l)
       && (!showGaps || GAP_TECH.some(k => l.gaps[k])) && (!q || matches(l, q)));
     if (!sortChosen) { sortBy = countrySel.size || regionSel.size ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
     $('#rsum').innerHTML = rankSummary(all);
-    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !endSel.size && !showGaps && !q;
-    $('#rankhead').innerHTML = rankHead();
+    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && provider === 'All' && !showGaps && !q;
+    $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll || q ? all : all.slice(0, rankShown);
     $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
       + `<button class="chip more" id="rankall">Show all ${all.length.toLocaleString()} languages</button>` : '';
@@ -724,10 +742,10 @@ function ranking() {
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, draw);
   navBox('filter', 'Find a language name or code', query);
   navFilter = v => { query = v; draw(); };
-  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); endSel.clear(); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
+  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireCountries('ctrywrap', draw);
-  wireMsel('endwrap', endPicker, endSel, 0, draw);
+  $('#rpsel').onchange = e => { provider = e.target.value; draw(); };
   $('#gapsw').onchange = e => { showGaps = e.target.checked; draw(); };
   if (!ranking.closer) {  // once: a click elsewhere closes the drop-downs
     ranking.closer = e => document.querySelectorAll('details.msel[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
@@ -2051,15 +2069,16 @@ function mapPage() {
   }
   const N = LANGS.filter(inView).length;
   $('#view').innerHTML = `<h2 class="sronly">Map</h2>
-    <div class="controls sticky"><span id="mregwrap">${regionPicker()}</span><span id="mctrywrap">${countryPicker()}</span><span id="mtierwrap">${tierPicker()}</span><span class="note" style="margin:0">${N.toLocaleString()} languages</span>
-      <button type="button" class="reset" id="mresetf"${!regionSel.size && !countrySel.size && !tierSel.size ? ' hidden' : ''}>Reset filters</button></div>
+    <div class="controls sticky"><span id="mregwrap">${regionPicker()}</span><span id="mctrywrap">${countryPicker()}</span><span id="mtierwrap">${tierPicker()}</span>${providerSelect('mpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
+      <button type="button" class="reset" id="mresetf"${!regionSel.size && !countrySel.size && !tierSel.size && provider === 'All' ? ' hidden' : ''}>Reset filters</button></div>
     ${mapSection()}`;
   bindTips($('#view'));
   bindMap();
   wireMsel('mregwrap', regionPicker, regionSel, REGIONS.length, () => { const y = scrollY; mapView = null; mapPage(); reopen('mregwrap'); scrollTo(0, y); });
   wireCountries('mctrywrap', () => { const y = scrollY; mapView = null; mapPage(); reopenCountries('mctrywrap'); scrollTo(0, y); });
   wireMsel('mtierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { const y = scrollY; mapPage(); reopen('mtierwrap'); scrollTo(0, y); });
-  $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); mapView = null; mapPage(); scrollTo(0, y); };
+  $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; mapView = null; mapPage(); scrollTo(0, y); };
+  $('#mpsel').onchange = e => { const y = scrollY; provider = e.target.value; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   navBox('map', 'Find a language name or code');
   pinBar($('.controls.sticky'));
@@ -2277,7 +2296,7 @@ function about() {
     <p>Online in 5 years is the number of a language's speakers expected to be online in five years, with their share of its speakers. Countries are ISO 3166 codes, most speakers first, leaving out countries where only immigrant communities speak it, so the code, script and a country give a locale (pnb-Arab-PK).</p>
     <p>Open models are those listed for the language; † marks a licence that doesn't permit commercial use, and the commercial-use switch leaves them out. Their makers publish quality figures, each on their own test data, which say too little to compare languages by, so they aren't shown.</p>
     <p>Speech is counted in hours of speech data in the open datasets tracked, in three kinds. Read: Common Voice, Kathbath, NaijaVoices, Multilingual LibriSpeech, NCHLT Speech, and read speech shared on the Mozilla Data Collective (BibleTTS, Digital Divide Data and others). Spontaneous, people speaking in their own words: Common Voice Spontaneous Speech, WAXAL, AfriVoice, WaZoBiaSpeech, IndicVoices, SPRING-INX, Vaani. Media: Shrutilipi's radio news, VoxPopuli's European Parliament speeches, and YouTube videos with their uploaders' subtitles in YODAS2, counted by the share of a sample of subtitles that is in the language. Total hours adds the three. A tick under FLEURS test set means the language is one of the 102 in FLEURS, Google's public test set of about 12 hours of read speech a language; it stays out of training, so it doesn't count towards the data target.</p>
-    <p>Sentence pairs with English are those in OPUS, plus those professionally translated for Google's SMOL and GATITOS. Words of web text are those in FineWeb-2, or MADLAD-400 or HPLT 3.0 where one holds more. Short of the target is how many more are needed to reach the data target chosen. With the commercial-use switch on, only speech datasets whose licence permits commercial use are counted; OPUS corpora carry their own licences, which aren't checked.</p>
+    <p>Sentence pairs with English are those in OPUS, plus those professionally translated for Google's SMOL and GATITOS. Words of web text are those in FineWeb-2, or MADLAD-400 or HPLT 3.0 where one holds more. Short of the target is how many more are needed to reach a million sentence pairs, or 100 million words of web text. With the commercial-use switch on, only speech datasets whose licence permits commercial use are counted; OPUS corpora carry their own licences, which aren't checked.</p>
     <p>The CSV adds each language's readiness and the commercial services that offer it.</p>
     <h3>Caveats and shortcomings</h3>
     <h4>Languages and speakers</h4>
@@ -2348,21 +2367,20 @@ function about() {
 // ---------------------------------------------------------------------------------------- Plan ---
 // Which languages next for a product: choose a technology and a starting point (nothing, a tracked
 // service's list, or a pasted list); the languages not yet supported are ranked by the people they
-// would reach online in five years, with what already exists for each, and a curve of the share of
-// people reached as they're added. State lives in the address (#plan?t=...&from=...), so a plan can
-// be shared.
+// would reach online in five years, with what already exists for each. State lives in the address
+// (#plan?t=...&from=...), so a plan can be shared.
 const PLAN_TECHS = ['speech_input', 'tts', 'mt', 'llm', 'keyboard', 'interface', 'ocr', 'proofing', 'assistant'];
 const PLAN_VOICE = new Set(['speech_input', 'tts', 'assistant']);
-let plan = { t: 'speech_input', from: 'under', codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, fam: -1, n: 50, tg: 0 };
-// The data target: how much open data each language should have, in orders of magnitude of the unit the
-// Open data column counts for the technology (0 in plan.tg: the technology's default)
+let plan = { t: 'speech_input', from: 'under', codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, n: 50 };
+// The data target: how much open data each language should have, in the unit the Open data column counts
+// for the technology
 const PLAN_TARGETS = {
-  hours: { opts: [10, 100, 1e3, 1e4, 1e5, 1e6], def: 1e3, label: 'hours of speech data' },
-  pairs: { opts: [1e4, 1e5, 1e6, 1e7, 1e8, 1e9], def: 1e6, label: 'sentence pairs with English' },
-  words: { opts: [1e6, 1e7, 1e8, 1e9, 1e10, 1e11], def: 1e8, label: 'words of web text' },
+  hours: { def: 1e3, label: 'hours of speech data' },
+  pairs: { def: 1e6, label: 'sentence pairs with English' },
+  words: { def: 1e8, label: 'words of web text' },
 };
 const planUnit = t => PLAN_VOICE.has(t) ? 'hours' : t === 'mt' ? 'pairs' : 'words';
-const planTarget = () => { const U = PLAN_TARGETS[planUnit(plan.t)]; return U.opts.includes(plan.tg) ? plan.tg : U.def; };
+const planTarget = () => PLAN_TARGETS[planUnit(plan.t)].def;
 const magn = n => n >= 1e9 ? `${n / 1e9} billion` : n >= 1e6 ? `${n / 1e6} million` : n.toLocaleString();
 const SPEECH_KIND_LABELS = ['read', 'spontaneous', 'media', 'test set'];
 const hShort = h => h >= 10 ? Math.round(h).toLocaleString() : (+h).toFixed(1).replace(/\.0$/, '');
@@ -2391,12 +2409,11 @@ function planFromHash(h) {
   if (q.has('codes') || full) plan.codes = q.get('codes') || '';
   if (q.has('ex') || full) plan.ex = q.get('ex') !== '0';
   if (q.has('com') || full) plan.com = q.get('com') === '1';
-  plan.fam = q.has('fam') && q.get('fam') in GN_BY ? GN_BY[q.get('fam')] : -1;
   plan.s = q.get('s') in PLAN_SORTS ? q.get('s') : 'reach'; plan.d = q.get('d') === 'asc' ? 1 : q.get('d') === 'desc' ? -1 : 0;
   plan.q = 'all';
-  if (q.has('tg') || full) plan.tg = +q.get('tg') || 0;
   if (q.has('r') || full) { regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r)); }
   if (q.has('c') || full) { countrySel.clear(); (q.get('c') || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c)); }
+  if (q.has('tier') || full) { tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k)); }
 }
 function planHash() {
   const q = new URLSearchParams({ t: plan.t, from: plan.from });
@@ -2406,10 +2423,9 @@ function planHash() {
   if (plan.q !== 'all') q.set('q', plan.q);
   if (plan.s !== 'reach') q.set('s', plan.s);
   if (plan.d) q.set('d', plan.d > 0 ? 'asc' : 'desc');
-  if (plan.tg && planTarget() === plan.tg && plan.tg !== PLAN_TARGETS[planUnit(plan.t)].def) q.set('tg', plan.tg);
-  if (plan.fam >= 0) q.set('fam', GN[plan.fam][0]);
   if (regionSel.size) q.set('r', [...regionSel].join('|'));
   if (countrySel.size) q.set('c', [...countrySel].join(','));
+  if (tierSel.size) q.set('tier', [...tierSel].join(','));
   return '#plan?' + q.toString();
 }
 // Languages in a pasted list, by code, ISO 639-3 code or name
@@ -2447,7 +2463,7 @@ function planRows() {
     for (const l of LANGS) if ((l.under ? l.under[plan.t] : levelOf(l, plan.t) === 'full' && 'w') === 'w') supported.add(l.code);
     baseName = 'the languages already well served';
   }
-  const inScope = l => inRegion(l) && inCountry(l) && reach5(l) > 0 && (plan.fam < 0 || l._gp.includes(plan.fam));
+  const inScope = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0])) && reach5(l) > 0;
   // varieties of major languages (those whose speakers write another language's standard) are left out,
   // from the list and the totals, unless the starting list includes them
   const considered = LANGS.filter(l => inScope(l) && !(plan.ex && l.wi && !supported.has(l.code)));
@@ -2458,16 +2474,9 @@ function planRows() {
     .sort((a, b) => b.r5 - a.r5);
   let cum = base;
   const rows = cands.map(r => { cum += r.r5; return { ...r, share: total ? cum / total : 0 }; });
-  const groups = new Map();
-  for (const l of LANGS) {
-    if (!l._gp.length || !inRegion(l) || !inCountry(l) || supported.has(l.code) || (plan.ex && l.wi)) continue;
-    const r = reach5(l);
-    if (r > 0) for (const g of l._gp) { const x = groups.get(g) || [0, 0]; x[0]++; x[1] += r; groups.set(g, x); }
-  }
-  const famOpts = [...groups].filter(([, [n]]) => n >= 2).sort((a, b) => b[1][1] - a[1][1]).slice(0, 400);
   // underrepresented though widely available: short of open data or with poor published accuracy
   const nAttention = plan.from === 'under' ? rows.filter(r => r.l.under && 'dq'.includes(r.l.under[plan.t])).length : 0;
-  return { T, voice, rows, total, base, supported, unknown, baseName, famOpts, nAttention, nSupported: considered.filter(l => supported.has(l.code)).length };
+  return { T, voice, rows, total, base, supported, unknown, baseName, nAttention, nSupported: considered.filter(l => supported.has(l.code)).length };
 }
 function planCells(r, T, sl = false) {
   const l = r.l, cons = [...(T.consumer || [])], baseId = !sl && plan.from.startsWith('svc:') ? plan.from.slice(4) : null;
@@ -2497,27 +2506,6 @@ function planCells(r, T, sl = false) {
   const locales = cs.flatMap(c => scriptsIn(c).map(sc => `${l.code}-${sc}-${c.toUpperCase()}`));
   if (!cs.length) scripts.push(...l._sc.slice(0, 1));
   return { scripts, locales, others: `${nOn} of ${others.length}${reg ? ' + regional' : ''}`, models: models.join(', ') || '—', data, kinds, short, need, countries: cs, qual: planQual(l) };
-}
-function planCurve(rows, base, total) {
-  if (!rows.length || !total) return '';
-  const W = 720, H = 300, L = 48, R = 16, Tp = 14, B = 34, N = rows.length;
-  const sx = i => L + Math.sqrt(i / N) * (W - L - R), y0 = base / total;
-  const lo = y0 > 0.3 ? Math.floor(y0 * 10) / 10 : 0;  // start the axis just below where the list starts
-  const sy = v => Tp + (1 - (v - lo) / (1 - lo)) * (H - Tp - B);
-  const yt = [0, .25, .5, .75, 1].map(f => lo + f * (1 - lo));
-  const step = Math.max(1, Math.floor(N / 400));
-  const pts = [[0, y0], ...rows.filter((_, i) => i % step === 0 || i === N - 1).map(r => [rows.indexOf(r) + 1, r.share])];
-  const ticks = [0, 10, 25, 50, 100, 200, 500, 1000, 2000, 5000].filter(t => t < N * 0.9);
-  const marks = [25, 50, 100, 200].filter(k => k <= N).map(k => [k, rows[k - 1].share]);
-  return `<svg class="plancurve" viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of people online reached as languages are added">
-    <g class="grid">${yt.map(v => `<line x1="${L}" x2="${W - R}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${L - 6}" y="${sy(v) + 4}" text-anchor="end">${Math.round(v * 100)}%</text>`).join('')}
-      ${[...ticks, N].map(t => `<text x="${sx(t)}" y="${H - 14}" text-anchor="middle">${t === N ? N.toLocaleString() : t}</text>`).join('')}
-      <text x="${(L + W - R) / 2}" y="${H - 1}" text-anchor="middle">languages added, most-reaching first</text></g>
-    <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${pts.map(([i, v]) => `${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ')}"/>
-    <circle cx="${sx(0)}" cy="${sy(y0)}" r="4" fill="var(--accent)"/>
-    ${marks.map(([k, v]) => `<circle cx="${sx(k)}" cy="${sy(v)}" r="3.5" fill="var(--accent)"/>`).join('')}
-  </svg>
-  <div class="plan-steps"><span>Today <b>${Math.round(y0 * 100)}%</b></span>${marks.map(([k, v]) => `<span>+${k} languages <b>${Math.round(v * 100)}%</b></span>`).join('')}<span>All ${N.toLocaleString()} <b>100%</b></span></div>`;
 }
 // up to four country codes, then how many more
 // up to four country codes, then how many more; where it's official (CLDR) in bold
@@ -2683,34 +2671,19 @@ function planPage() {
   const svcOpts = [...(T.consumer || []), ...(T.regional || []), ...(T.open || [])].filter(id => SVC[id])
     .map(id => `<option value="svc:${id}"${plan.from === 'svc:' + id ? ' selected' : ''}>${esc(SVC[id][0])}${SVC[id][1] ? ` · ${esc(SVC[id][1])}` : ''}</option>`).join('');
   const shown = planSorted(P.rows, T, false).slice(0, plan.n);
-  const pct = v => `${Math.round(v * 100)}%`;
   const scopeName = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c]).join(', ') : regionSel.size ? [...regionSel].join(', ') : 'the world';
 
   const who = 'people online';
   $('#view').innerHTML = `
-    <div class="plan-top">
-    <section class="chart planhead">
-      <h2 class="plan-h">Plan which languages to add next</h2>
-      <div class="plan-controls">
-        <label class="plan-l">Technology <select id="pl-t">${PLAN_TECHS.map(k => `<option value="${k}"${plan.t === k ? ' selected' : ''}>${esc(CFG.tech.technologies[k].label)}</option>`).join('')}</select></label>
-        <label class="plan-l">Starting from <select id="pl-from"><option value="none"${plan.from === 'none' ? ' selected' : ''}>Nothing yet</option><option value="under"${plan.from === 'under' ? ' selected' : ''} title="Leaves out only well-served languages: offered by most major services, and comfortably Medium or above overall, or with enough open data for the technology">Underrepresented languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>A list I paste</option><optgroup label="This list">${svcOpts}</optgroup></select></label>
-        <label class="plan-l">Data target, in ${esc(PLAN_TARGETS[planUnit(plan.t)].label)} <select id="pl-tg" title="The table shows how far each language is short of this much open data">${PLAN_TARGETS[planUnit(plan.t)].opts.map(n => `<option value="${n}"${planTarget() === n ? ' selected' : ''}>${magn(n)}</option>`).join('')}</select></label>
-        <label class="plan-l">Family or branch <input id="pl-fam" class="plan-in" list="pl-fams" autocomplete="off" placeholder="Any, or type one: Bantu, Indo-Aryan …" value="${plan.fam >= 0 ? esc(GN[plan.fam][1]) : ''}"></label>
-        <datalist id="pl-fams">${P.famOpts.map(([g, [n, r]]) => `<option value="${esc(GN[g][1])}">${n.toLocaleString()} languages · ${people(r)}</option>`).join('')}</datalist>
-        <div class="plan-scope"><span class="plan-l">Where</span><span id="plregwrap">${regionPicker()}</span><span id="plctrywrap">${countryPicker()}</span></div>
-      </div>
-      ${plan.from === 'list' ? `<div class="plan-paste"><textarea id="pl-codes" rows="3" placeholder="Language codes or names, separated by commas, spaces or new lines: en, es, yo, Hausa ...">${esc(plan.codes)}</textarea>
-        <p class="note">${P.supported.size.toLocaleString()} recognised${P.unknown.length ? `; not recognised: ${esc(P.unknown.slice(0, 12).join(', '))}${P.unknown.length > 12 ? ' …' : ''}` : ''}.</p></div>` : ''}
-      <div class="plan-toggles">
-        <label class="switch" title="Count spoken varieties whose speakers mostly read and write a major standard language (Wu, Egyptian Arabic, Bhojpuri)"><input type="checkbox" role="switch" id="pl-ex"${plan.ex ? '' : ' checked'}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
-        <label class="switch" title="Count only open data and models whose licence permits commercial use"><input type="checkbox" role="switch" id="pl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>
-      </div>
-    </section>
-    <section class="chart plangraph">
-      <h3>${P.rows.length ? `From ${pct(P.base / (P.total || 1))} to 100% of ${who} in ${esc(scopeName)}` : 'Nothing left to add'}</h3>
-      ${planCurve(P.rows, P.base, P.total)}
-    </section>
+    <h2 class="sronly">Plan</h2>
+    <div class="controls"><span id="plregwrap">${regionPicker()}</span><span id="plctrywrap">${countryPicker()}</span><span id="pltierwrap">${tierPicker()}</span>
+      <select id="pl-from" aria-label="Starting from" title="Starting from"><option value="none"${plan.from === 'none' ? ' selected' : ''}>Nothing yet</option><option value="under"${plan.from === 'under' ? ' selected' : ''} title="Leaves out only well-served languages: offered by most major services, and comfortably Medium or above overall, or with enough open data for the technology">Underrepresented languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>A list I paste</option><optgroup label="This list">${svcOpts}</optgroup></select>
+      <select id="pl-t" aria-label="Technology">${PLAN_TECHS.map(k => `<option value="${k}"${plan.t === k ? ' selected' : ''}>${esc(CFG.tech.technologies[k].label)}</option>`).join('')}</select>
+      <label class="switch wrap" title="Count spoken varieties whose speakers mostly read and write a major standard language (Wu, Egyptian Arabic, Bhojpuri)"><input type="checkbox" role="switch" id="pl-ex"${plan.ex ? '' : ' checked'}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
+      <label class="switch wrap" title="Count only open data and models whose licence permits commercial use"><input type="checkbox" role="switch" id="pl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>
     </div>
+    ${plan.from === 'list' ? `<div class="plan-paste"><textarea id="pl-codes" rows="3" placeholder="Language codes or names, separated by commas, spaces or new lines: en, es, yo, Hausa ...">${esc(plan.codes)}</textarea>
+      <p class="note">${P.supported.size.toLocaleString()} recognised${P.unknown.length ? `; not recognised: ${esc(P.unknown.slice(0, 12).join(', '))}${P.unknown.length > 12 ? ' …' : ''}` : ''}.</p></div>` : ''}
     <section class="chart">
       <div class="plan-tablehead"><h3>${plan.from === 'under' ? 'Underrepresented languages' : 'Languages to add'}, by reach</h3><span><a class="chip slchip" href="${slHash()}" title="The languages you've marked with +">Shortlist (<span class="slcount">${shortlist.length}</span>)</a> <button type="button" class="chip" id="pl-csv">Download CSV</button> <button type="button" class="chip" id="pl-link">Copy link</button></span></div>
       <div class="tablebox">${planHead(T, P, who, scopeName, false)}
@@ -2718,17 +2691,10 @@ function planPage() {
       ${P.rows.length > shown.length ? `<button type="button" class="chip" id="pl-more">Show ${Math.min(50, P.rows.length - shown.length)} more of ${(P.rows.length - shown.length).toLocaleString()}</button>` : ''}
     </section>`;
   const redraw = () => { history.replaceState(null, '', planHash()); const y = scrollY; planPage(); scrollTo(0, y); };
-  $('#pl-t').onchange = e => { plan.t = e.target.value; if (plan.from.startsWith('svc:')) plan.from = 'under'; plan.n = 50; plan.tg = 0; redraw(); };  // the target's unit changes too
+  $('#pl-t').onchange = e => { plan.t = e.target.value; if (plan.from.startsWith('svc:')) plan.from = 'under'; plan.n = 50; redraw(); };
   $('#pl-from').onchange = e => { plan.from = e.target.value; plan.n = 50; redraw(); };
   $('#pl-ex').onchange = e => { plan.ex = !e.target.checked; redraw(); };
   $('#pl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
-  $('#pl-tg').onchange = e => { plan.tg = +e.target.value; redraw(); };
-  $('#pl-fam').onchange = e => {
-    const v = e.target.value.trim().toLowerCase();
-    if (!v) plan.fam = -1;
-    else { const hit = P.famOpts.find(([g]) => GN[g][1].toLowerCase() === v) || P.famOpts.find(([g]) => GN[g][1].toLowerCase().includes(v)); if (hit) plan.fam = hit[0]; }
-    plan.n = 50; redraw();
-  };
   $('#view').querySelectorAll('[data-psort]').forEach(b => b.onclick = () => { planSortClick(b.dataset.psort); redraw(); });
   const ta = $('#pl-codes');
   if (ta) ta.onchange = e => { plan.codes = e.target.value; plan.n = 50; redraw(); };
@@ -2743,6 +2709,7 @@ function planPage() {
   };
   wireMsel('plregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('plregwrap'); });
   wireCountries('plctrywrap', () => { redraw(); reopenCountries('plctrywrap'); });
+  wireMsel('pltierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { redraw(); reopen('pltierwrap'); });
 }
 
 // A language address that isn't a code the Index uses: its ISO 639-3 code, name, own name or another name

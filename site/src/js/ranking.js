@@ -2,7 +2,6 @@
 let query = '', rankAll = false, rankShown = 100, sortBy = 'rank', sortDir = 1, sortChosen = false;  // until a column is chosen: by rank, or by speakers with a region or country chosen
 const tierSel = new Set();  // tiers shown in the ranking; empty means all
 let showGaps = false;       // only languages with something in the Gaps column
-const endSel = new Set();   // endangerment levels shown; empty means every living language
 // UNESCO's levels as LinguaMeta gives them; "extinct" covers languages LTDI keeps out of the ranking
 const END_LEVELS = [['not_endangered', 'Not endangered'], ['vulnerable', 'Vulnerable'], ['definitely_endangered', 'Definitely endangered'],
   ['severely_endangered', 'Severely endangered'], ['critically_endangered', 'Critically endangered'], ['revitalizing', 'Revitalizing'],
@@ -11,7 +10,6 @@ const END_LABEL = Object.fromEntries(END_LEVELS);
 const END_SOURCE = { linguameta: 'from LinguaMeta', glottolog: 'from Glottolog 5.4',
   member: 'from its most-spoken member language', review: 'reviewed by the LTDI team' };
 const endKey = l => l.extinct ? 'extinct' : l.endangerment || 'none';
-const endPicker = () => msel('endsel', endSel, END_LEVELS.map(([k, t]) => [k, t, '']), 'Any endangerment', null, '', 'Clear');
 // Tiers ([tiers] in the methodology): score cut-offs for the top three, then stages by what's recorded
 const TIER_KEYS = [...DATA.config.tiers.cutoffs.map(([k, t]) => [k, t]), ...DATA.config.tiers.stages];
 const TIER_LABEL = Object.fromEntries(TIER_KEYS);
@@ -44,7 +42,7 @@ const SORTS = {
   rank: ['#', l => l.rank ?? 1e9, 1], name: ['Language', l => l.name.toLowerCase(), 1], speakers: ['Speakers', l => vSpk(l) || 0, -1],
   online: ['Online', l => vOn(l) || 0, -1],
   ltdi: ['LTDI', l => l.ltdi, -1], tier: ['Tier', l => l.ltdi, -1],
-  gaps: ['Opportunities', l => Object.values(l.gaps).reduce((n, g) => n + GAP_WEIGHT[g], 0) * 1e5 + (l.rank ?? 9e4), 1],  // fewest first
+  gaps: ['Opportunities', l => (provider === 'All' ? Object.values(l.gaps).reduce((n, g) => n + GAP_WEIGHT[g], 0) : provGapCount(l)) * 1e5 + (l.rank ?? 9e4), 1],  // fewest first
 };
 function sortBtn(key, inner = SORTS[key][0]) {
   const on = sortBy === key, arr = on ? (sortDir === SORTS[key][2] ? (SORTS[key][2] > 0 ? '▲' : '▼') : (SORTS[key][2] > 0 ? '▼' : '▲')) : '';
@@ -56,11 +54,25 @@ function rankHead() {
     <th class="num hide-sm hide-nar c-spk"${aria('speakers')}>${sortBtn('speakers')}</th><th class="num hide-sm c-onl" title="Estimated speakers online today, and their share of all speakers"${aria('online')}>${sortBtn('online')}</th>
     <th class="c-dim">Dimensions</th>
     <th class="num c-ltdi"${aria('ltdi')}>${sortBtn('ltdi')}</th><th class="c-tier hide-sm hide-tab"${aria('tier')}>${sortBtn('tier')}</th>
-    <th class="hide-sm c-gaps" title="Main technologies no commercial service offers"${aria('gaps')}>${sortBtn('gaps')}</th>`;
+    <th class="hide-sm c-gaps" title="${provider === 'All' ? 'Main technologies no commercial service offers' : `The main technologies ${esc(PROV_ALL[provider])} offers the language in`}"${aria('gaps')}>${sortBtn('gaps', provider === 'All' ? SORTS.gaps[0] : esc(PROV_ALL[provider]))}</th>`;
 }
 const RANK_PAGE = 100;  // rows shown at first and added by "Show 100 more"; searching shows every match
 const GAP_TECH = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more' || t.gap).map(([k]) => k);  // Gaps column
+// With a provider chosen, the column shows the provider's support instead: each main technology in its
+// place, solid where its main product offers the language, faint where it doesn't, empty where it has none
+const MAIN_TECH = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more').map(([k]) => k);
+const provTechIds = k => mainIds(CFG.tech.technologies[k], provider);
+const provGapCount = l => MAIN_TECH.filter(k => { const ids = provTechIds(k); return ids.length && !ids.some(id => offers(l, id)); }).length;
+function provCell(l) {
+  return `<div class="gaps">${MAIN_TECH.map(k => {
+    const t = CFG.tech.technologies[k], ids = provTechIds(k);
+    if (!ids.length) return `<span class="pv-i na" aria-hidden="true">${TICON[k]}</span>`;
+    const on = ids.some(id => offers(l, id)), what = `${t.label} (${ids.map(id => SVC[id][0]).join(', ')}): ${on ? 'offered' : 'not offered'}`;
+    return `<span class="pv-i ${on ? 'on' : 'off'}" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></span>`;
+  }).join('')}</div>`;
+}
 function gapsCell(l) {
+  if (provider !== 'All') return provCell(l);
   return `<div class="gaps">${GAP_TECH.filter(k => l.gaps[k]).map(k => {
     const t = CFG.tech.technologies[k], open = l.gaps[k] === 'open';
     const what = open ? (t.measured ? 'benchmark results only' : 'open model only') : 'nothing found';
@@ -125,22 +137,28 @@ const matches = (l, q) => [l.name, l.autonym, l.code, l.iso_639_3].some(s => (s 
 const altHit = (l, q) => q && ![l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
   ? altNames(l).find(a => a.toLowerCase().includes(q)) : null;
 
+// The key for the last column: opportunities, or the chosen provider's support
+const rankKey = () => provider === 'All'
+  ? `<span class="hide-sm">Opportunities:</span>
+      <span class="hide-sm"><span class="gap-i none">${TICON.tts}</span>No service found</span>
+      <span class="hide-sm"><span class="gap-i open">${TICON.tts}</span>Open model or benchmark only</span>`
+  : `<span class="hide-sm">${esc(PROV_ALL[provider])}:</span>
+      <span class="hide-sm"><span class="pv-i on">${TICON.tts}</span>Offered</span>
+      <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>Not offered</span>`;
 function ranking() {
   $('#view').innerHTML = `
     <div class="controls">
       <span id="regwrap">${regionPicker()}</span>
       <span id="ctrywrap">${countryPicker()}</span>
       <span id="tierwrap">${tierPicker()}</span>
-      <span id="endwrap" title="UNESCO's endangerment level, from LinguaMeta and Glottolog. Extinct languages are listed only when chosen here">${endPicker()}</span>
+      ${providerSelect('rpsel')}
       <label class="switch" title="Show only languages with an opportunity: a main technology with no commercial service, or only an open model or benchmark"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
     </div>
     <div class="rsum-wrap"><div id="rsum" class="rsum" aria-live="polite"></div></div>
     <div class="legend">
       ${DIMS.map(([k, , c]) => `<span><i class="sw" style="background:var(${c})"></i>${k === 'tech' ? 'Technology' : 'Data'}</span>`).join('\n      ')}
-      <span class="hide-sm">Opportunities:</span>
-      <span class="hide-sm"><span class="gap-i none">${TICON.tts}</span>No service found</span>
-      <span class="hide-sm"><span class="gap-i open">${TICON.tts}</span>Open model or benchmark only</span>
+      <span id="rkey" class="rkey">${rankKey()}</span>
     </div>
     <div class="tablebox"><table class="ranktab">
       <thead><tr id="rankhead"></tr></thead>
@@ -150,14 +168,14 @@ function ranking() {
 `;
   const draw = () => {
     const q = query.trim().toLowerCase();
-    const all = (endSel.size ? ALL.filter(l => endSel.has(endKey(l))) : LANGS).filter(l => inView(l)
+    const all = LANGS.filter(l => inView(l)
       && (!showGaps || GAP_TECH.some(k => l.gaps[k])) && (!q || matches(l, q)));
     if (!sortChosen) { sortBy = countrySel.size || regionSel.size ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
     $('#rsum').innerHTML = rankSummary(all);
-    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !endSel.size && !showGaps && !q;
-    $('#rankhead').innerHTML = rankHead();
+    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && provider === 'All' && !showGaps && !q;
+    $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll || q ? all : all.slice(0, rankShown);
     $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
       + `<button class="chip more" id="rankall">Show all ${all.length.toLocaleString()} languages</button>` : '';
@@ -180,10 +198,10 @@ function ranking() {
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, draw);
   navBox('filter', 'Find a language name or code', query);
   navFilter = v => { query = v; draw(); };
-  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); endSel.clear(); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
+  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireCountries('ctrywrap', draw);
-  wireMsel('endwrap', endPicker, endSel, 0, draw);
+  $('#rpsel').onchange = e => { provider = e.target.value; draw(); };
   $('#gapsw').onchange = e => { showGaps = e.target.checked; draw(); };
   if (!ranking.closer) {  // once: a click elsewhere closes the drop-downs
     ranking.closer = e => document.querySelectorAll('details.msel[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
