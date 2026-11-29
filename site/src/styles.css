@@ -233,6 +233,7 @@ table.ranktab { table-layout: fixed; }
    open model is, red where it's missing, grey where a provider has no such service */
 .pv-i { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; }
 .ranktab .gaps .pv-i .ticon, .legend .pv-i .ticon, .rgap .pv-i .ticon { width: 14px; height: 14px; }
+.legend .pv-i { display: inline-grid; }  /* centred, not the key's row of icon and label */
 .pv-i.on { background: #4a4fb8; color: #fff; } .pv-i.on .ticon { stroke-width: 2.3; }
 .pv-i.pale { background: #c9cbf0; color: #12133f; } .pv-i.pale .ticon { stroke-width: 2.1; }
 .pv-i.off { background: #c62828; color: #fff; } .pv-i.off .ticon { stroke-width: 2.3; }

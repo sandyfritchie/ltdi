@@ -591,7 +591,7 @@ const SORTS = {
   online: ['Online', l => vOn(l) || 0, -1],
   ltdi: ['LTDI', l => l.ltdi, -1], tier: ['Tier', l => l.ltdi, -1],
   // with Show opportunities on: the best opportunity first, as on the Opportunities tab; otherwise the fewest gaps first
-  gaps: ['Opportunities', l => showGaps ? -(rankOpp.best.get(l.code) ?? -1)
+  gaps: ['Technology support', l => showGaps ? -(rankOpp.best.get(l.code) ?? -1)
     : gapCount(l) * 1e5 + (l.rank ?? 9e4), 1],
 };
 function sortBtn(key, inner = SORTS[key][0]) {
@@ -604,7 +604,7 @@ function rankHead() {
     <th class="num hide-sm hide-nar c-spk"${aria('speakers')}>${sortBtn('speakers')}</th><th class="num hide-sm c-onl" title="Estimated speakers online today, and their share of all speakers"${aria('online')}>${sortBtn('online')}</th>
     <th class="c-dim">Dimensions</th>
     <th class="num c-ltdi"${aria('ltdi')}>${sortBtn('ltdi')}</th><th class="c-tier hide-sm hide-tab"${aria('tier')}>${sortBtn('tier')}</th>
-    <th class="hide-sm c-gaps" title="${provider === 'All' ? 'Each technology: offered, open model only, or none found' : `Each technology: offered by ${esc(PROV_ALL[provider])}, not for this language, or no such service`}"${aria('gaps')}>${sortBtn('gaps', provider === 'All' ? SORTS.gaps[0] : esc(PROV_ALL[provider]))}</th>`;
+    <th class="hide-sm c-gaps" title="${provider === 'All' ? 'Each technology: offered, open model only, or none found' : `Each technology: offered by ${esc(PROV_ALL[provider])}, not for this language, or no such service`}"${aria('gaps')}>${sortBtn('gaps')}</th>`;
 }
 const RANK_PAGE = 100;  // rows shown at first and added by "Show 100 more"; searching shows every match
 // The last column: every technology's icon in its place, the six main ones above the other five.
