@@ -198,8 +198,7 @@ table.ranktab { table-layout: fixed; }
 .ranktab .c-rank { width: 4.5em; } .ranktab .c-spk { width: 7.5em; } .ranktab .c-onl { width: 8.6em; }
 .ranktab .pct, .tbl .pct, .plantab .pct, .opp-reach .pct { color: var(--muted); font-size: 13px; }
 :is(.ranktab, .plantab, .opp-reach) .pct.p4 { color: var(--pct-4); } :is(.ranktab, .plantab, .opp-reach) .pct.p3 { color: var(--pct-3); } :is(.ranktab, .plantab, .opp-reach) .pct.p2 { color: var(--pct-2); } :is(.ranktab, .plantab, .opp-reach) .pct.p1 { color: var(--pct-1); }
-.ranktab .c-name { width: 15em; } .ranktab .c-ltdi { width: 5.5em; } .ranktab .c-tier { width: 10em; } .ranktab .c-gaps { width: 10.2em; }  /* room for six icons */
-.ranktab .gaps .ticon { width: 16px; height: 16px; }
+.ranktab .c-name { width: 15em; } .ranktab .c-ltdi { width: 5.5em; } .ranktab .c-tier { width: 10em; } .ranktab .c-gaps { width: 9.8rem; }  /* room for six icon tiles a row */
 .ranktab .c-name .lname, .ranktab .c-name .auto { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ranktab .bars { min-width: 0; }  /* the Dimensions column takes the width left over */
 @media (max-width: 1240px) { .ranktab .c-name { width: 12em; } }
@@ -230,11 +229,16 @@ table.ranktab { table-layout: fixed; }
 .gaps { display: flex; gap: 4px; align-items: center; min-height: 20px; }
 .gaps .ticon { width: 18px; height: 18px; vertical-align: middle; }
 /* Ranking with a provider chosen: its support for each main technology, each in its own place */
-.pv-i { display: inline-flex; }
-.pv-i.on { color: var(--accent); } .pv-i.pale { color: var(--accent); opacity: .4; } .pv-i.off { color: var(--cross); } .pv-i.na { color: var(--muted); opacity: .3; }
-a.pv-i { border-radius: 4px; } a.pv-i:hover { background: color-mix(in srgb, currentColor 15%, transparent); }
-.ranktab .gaps { display: grid; grid-template-columns: repeat(6, 16px); gap: 3px; }  /* the six main technologies, then the other five */
-.legend .pv-i .ticon { width: 18px; height: 18px; vertical-align: middle; }
+/* Technology icons as on a language's Technology panel: tiles, solid where offered, pale where only an
+   open model is, red where it's missing, grey where a provider has no such service */
+.pv-i { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; }
+.ranktab .gaps .pv-i .ticon, .legend .pv-i .ticon, .rgap .pv-i .ticon { width: 14px; height: 14px; }
+.pv-i.on { background: #4a4fb8; color: #fff; } .pv-i.on .ticon { stroke-width: 2.3; }
+.pv-i.pale { background: #c9cbf0; color: #12133f; } .pv-i.pale .ticon { stroke-width: 2.1; }
+.pv-i.off { background: #c62828; color: #fff; } .pv-i.off .ticon { stroke-width: 2.3; }
+.pv-i.na { background: color-mix(in srgb, var(--muted) 16%, transparent); color: var(--muted); }
+a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.ranktab .gaps { display: grid; grid-template-columns: repeat(6, 22px); gap: 3px; }  /* the six main technologies, then the other five */
 .legend .rkey { display: contents; }
 @media (max-width: 640px) { .hide-sm, .legend .hide-sm { display: none; } .bars { min-width: 90px; }
   .ranktab th, .ranktab td { padding-left: 6px; padding-right: 6px; }
