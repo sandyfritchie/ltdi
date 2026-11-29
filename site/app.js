@@ -1517,6 +1517,20 @@ function tierLandShares(ls, tierKey, frame, keys) {
   const land = Object.values(n).reduce((a, b) => a + b, 0) || 1;
   return Object.fromEntries(Object.entries(n).map(([k, v]) => [k, v / land]));
 }
+// The key's items keep their places whichever view is shown (areas or languages) and whatever is filtered:
+// one slot each, sized for its longest wording and number, on one line where there's room
+const keyCanvas = document.createElement('canvas').getContext('2d');
+const keyCols = (keys, labels) => {
+  keyCanvas.font = `12px ${getComputedStyle(document.body).fontFamily}`;
+  const w = t => keyCanvas.measureText(String(t)).width;
+  // the widest number each slot shows: its share of land, or its count of languages unfiltered (the most)
+  const total = {}; for (const l of LANGS) { const k = tierOf(l)[0]; total[k] = (total[k] || 0) + 1; }
+  const num = c => Math.max(w('100%'), w((total[c] ?? 99999).toLocaleString()));
+  const unscored = GEO ? Math.max(0, GEO.points.length - LANGS.length) : 99999;
+  const slot = (t, n) => Math.ceil(12 + 6 + w(t) + 6 + n + 4);  // dot, label, number, a little to spare
+  const last = Math.max(slot('No mapped area', w('100%')), slot('Not scored', w(unscored.toLocaleString())));
+  return `grid-template-columns: ${[...keys.map(c => slot(labels[c], num(c))), last].map(x => `minmax(0, ${x}fr)`).join(' ')}`;
+};
 function mapSection() {
   if (!GEO) return '';
   const provider = 'All';  // the Map tab is coloured by tier; the provider filter is for the Charts
@@ -1564,12 +1578,12 @@ function mapSection() {
     const top = new Map(drawn.map(l => [AREAS.paths[l.code], l.code]));
     layer = `<g class="areas${mapFocus ? ' focusing' : ''}">${drawn.filter(l => top.get(AREAS.paths[l.code]) === l.code).map(l =>
       `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${TIERC[tierKey(l)]})" fill-opacity="0.5" data-tip="<b>${esc(l.name)}</b><br>${tip(l)}"/>`).join('')}</g>`;
-    const sh = tierLandShares(withArea, tierKey, frame && frame.outline, keys), pct = v => v == null ? '' : ` · ${v > 0 && v < 0.01 ? '<1' : Math.round(v * 100)}%`;
+    const sh = tierLandShares(withArea, tierKey, frame && frame.outline, keys), pct = v => v == null ? '' : `<span class="n">${v > 0 && v < 0.01 ? '<1' : Math.round(v * 100)}%</span>`;
     legend = `${keys.map(c => `<span><i class="dot" style="background:var(${TIERC[c]})"></i>${legendLabels[c]}${sh ? pct(sh[c]) : ''}</span>`).join('')}
-      ${sh ? `<span><i class="dot" style="background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>No area in the atlas${pct(sh.none)}</span>` : ''}`;
+      ${sh ? `<span><i class="dot" style="background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>No mapped area${pct(sh.none)}</span>` : ''}`;
   } else {
-    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${TIERC[c]})"></i>${legendLabels[c]} · ${counts[c].toLocaleString()}</span>`).join('')}
-      <span><i class="dot" style="background:var(--t-none);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>Not scored · ${bg.length.toLocaleString()}</span>`;
+    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${TIERC[c]})"></i>${legendLabels[c]}<span class="n">${counts[c].toLocaleString()}</span></span>`).join('')}
+      <span><i class="dot" style="background:var(--t-none);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>Not scored<span class="n">${bg.length.toLocaleString()}</span></span>`;
   }
   const F = mapFocus && BY[mapFocus], fp = F && pt[F.code];
   const C = countrySel.size > 0;  // countries chosen: borders, softened areas and the main languages named
@@ -1580,7 +1594,7 @@ function mapSection() {
       <a href="${LH(F.code)}">Open its page</a><button class="x" id="mapunfocus" aria-label="Show the whole map" title="Show the whole map">×</button></div>` : '';
   return `<section class="chart">
     <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><label class="switch" title="English, French, Spanish and Portuguese"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show major languages</label>${toggle}</div></div>
-    <div class="legend map">${legend}</div>
+    <div class="legend map" style="${keyCols(keys, legendLabels)}">${legend}</div>
     ${focusBox}
     <div class="mapwrap"><div class="mapctl">
         <button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button><button id="zreset" class="reset" aria-label="Reset zoom" title="Reset">⟲</button>

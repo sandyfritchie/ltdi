@@ -178,7 +178,7 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 @container (max-width: 960px) { .rsum { grid-template-columns: auto minmax(220px, 1fr); } .rsum-gaps { grid-column: 1 / -1; } }
 @container (max-width: 660px) { .rsum { grid-template-columns: 1fr; } .rsum-totals, .rgaps { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; } }
 @media (max-width: 640px) { .rsum { padding: 12px 14px; } .rsum-totals b { font-size: 20px; } }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .sw { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
 
@@ -542,8 +542,10 @@ a.otile:hover b { text-decoration: underline; }
 .maphead { flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
 .maphead h3 { margin: 0; }
 /* the map's description sits under the map, so its length never moves the map, and runs two thirds of its width */
-.legend.map { margin: 0 0 12px; }
-@media (max-width: 640px) { .legend.map { min-height: 70px; align-content: flex-start; } }
+.legend.map { margin: 0 0 12px; display: grid; gap: 6px 8px; }
+.legend.map > span { white-space: nowrap; min-width: 0; }
+.legend.map .n { margin-left: -2px; color: var(--muted); font-variant-numeric: tabular-nums; opacity: .8; }
+@media (max-width: 1100px) { .legend.map { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; } }  /* no room for one line */
 .mapmode { margin: 0; }
 .mapopts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .mapopts .switch { font-size: 14px; }
