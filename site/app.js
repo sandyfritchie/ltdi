@@ -933,7 +933,9 @@ const ONLY_IF_MEASURED = new Set(['llm_afrobench_gpt4o', 'llm_afrobench_gemini']
 // Regional providers appear only where they offer the language: a row of 'not yet' tiles for every language would be noise
 const LISTED_ONLY = new Set(Object.values(DATA.config.dimensions.tech.technologies).flatMap(t => t.listed_only || []));
 const regionalOn = (t, facts) => (t.regional || []).filter(id => facts[id] && facts[id].value);
-function svcTile(id, own, open, via, wname) {
+// stdOn: for a technology a variety's speakers can use in their standard only in part (text-to-speech), the
+// standard's services: the tile stays off, and says the standard is available there
+function svcTile(id, own, open, via, wname, stdOn) {
   // a spoken variety: where it isn't offered itself but its written standard is, the tile shows that
   const ownOn = own[id] && (own[id].unit === 'bool' ? !!own[id].value : true);
   const thru = !ownOn && via && via[id] && (via[id].unit === 'bool' ? !!via[id].value : true);
@@ -948,7 +950,7 @@ function svcTile(id, own, open, via, wname) {
   const measured = ['% of English', 'accuracy', 'chrF'].includes(f.unit);
   // figures, features and levels are in "Sources, dates and notes", not on the tile; hover still has the source
   const hover = [f.source, lo ? 'Not in the app\u2019s language setting. The provider says the assistant can be used in other languages too, so the Index leaves this out rather than counting it as missing.' : ''].filter(Boolean).join('\n');
-  const detail = thru ? `Through ${wname}` : '';
+  const detail = thru ? `Through ${wname}` : !on && stdOn && stdOn.has(id) ? `${wname} is available` : '';
   const res = measured && on ? result(f) : '';
   return `<a class="tile ${thru ? 'thru' : res ? 'res' : on ? 'on' : 'off'}"${pv} href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
     ${res ? `<span class="res-v">${esc(res)}</span>` : `<span class="mark" aria-hidden="true">${thru ? '↳' : on ? '✓' : '–'}</span>`}
@@ -1131,7 +1133,7 @@ function dimPanel(l, key, color) {
     const main = [], more = [], peek = [];
     for (const [tk, t] of Object.entries(cfg.technologies)) {
       const s = d.indicators[tk], sv = s == null ? 'not measured' : s.toFixed(2);
-      const ids = t.indicator ? [] : techIds(t, tk, facts), tile = id => svcTile(id, facts, (t.open || []).includes(id), vfacts, wname);
+      const ids = t.indicator ? [] : techIds(t, tk, facts), tile = id => svcTile(id, facts, (t.open || []).includes(id), vfacts, wname, w && (DATA.config.written_standard?.partial || {})[tk] ? w._offers : null);
       const bench = ids.filter(id => MEASURED_IDS.has(id) && facts[id]);
       const tiles = t.indicator ? localeTile(facts[t.indicator], vfacts && vfacts[t.indicator], wname)
         : ids.filter(id => !bench.includes(id)).map(tile).join('');

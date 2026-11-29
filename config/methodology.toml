@@ -282,3 +282,7 @@ stages = [["lc", "Commercial", "A commercial or regional service in a main techn
 [written_standard]
 data = ["web_text_words", "parallel_sentences", "ud_treebank_words", "wikipedia_articles", "wikipedia_active_editors"]
 technologies = ["keyboard", "mt", "llm", "interface", "ocr", "proofing", "locale"]
+# Technologies a variety's speakers can use in the standard only in part: text-to-speech reads the standard
+# aloud, which readers of it understand, but it isn't how they speak, so the standard's score counts at this
+# share of its value (a floor under the variety's own)
+partial = { tts = 0.5 }

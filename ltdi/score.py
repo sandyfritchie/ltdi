@@ -228,7 +228,8 @@ def evidence(facts: dict[str, Record], cfg: dict) -> dict:
     return {"measured": measured, "listed": listed, "oldest": min(years) if years else None}
 
 
-def score_language(facts: dict[str, Record], cfg: dict) -> dict:
+def score_language(facts: dict[str, Record], cfg: dict, floors: dict[str, float] | None = None) -> dict:
+    """floors: per technology, a score the language has at least (a variety's share of its standard's)."""
     floor = cfg["meta"]["floor"]
     dims, missing = {}, []
 
@@ -251,6 +252,8 @@ def score_language(facts: dict[str, Record], cfg: dict) -> dict:
     parts, detail = [], {}
     for name, tech in t["technologies"].items():
         s = tech_score(facts, tech)
+        if floors and floors.get(name):
+            s = max(s or 0.0, floors[name])
         if s is None:
             missing.append(name)
             continue
@@ -407,22 +410,31 @@ def main() -> None:
         if code in effective:
             by_lang[code] = effective[code]
     via_facts: dict[str, dict[str, Record]] = {}
+    # Part of the standard's score for what its readers can use only in part ([written_standard] partial)
+    partial = cfg.get("written_standard", {}).get("partial", {})
+    std_tech: dict[str, dict] = {}
     for lang in langs:
         code = lang["code"]
         facts_l = by_lang.get(code, {})
         s = score_language(facts_l, cfg)
         eff = effective.get(code, {})
         inherited_here = {i: f for i, f in eff.items() if facts_l.get(i) is not f}
+        std = written.get(code)
+        if std and std in by_lang and std not in std_tech:
+            std_tech[std] = score_language(by_lang[std], cfg)["dimensions"]["tech"]["indicators"]
+        floors = {t: round(share * std_tech[std][t], 3) for t, share in partial.items()
+                  if std in std_tech and std_tech[std].get(t)}
         via = None
-        if inherited_here:
-            via_facts[code] = inherited_here
-            sv = score_language(eff, cfg)
+        if inherited_here or floors:
+            if inherited_here:
+                via_facts[code] = inherited_here
+            sv = score_language(eff, cfg, floors)
             via = {"ltdi": sv["ltdi"], "dimensions": sv["dimensions"], "tier": tier_of(sv["ltdi"], eff, sv["dimensions"], cfg)}
         # Opportunities: technology gaps as speakers meet them (through the standard where they write one),
         # data gaps and starter kits from the language's own records only
         opp_facts = {i: f for i, f in eff.items() if i not in data_inds} | {i: f for i, f in facts_l.items() if i in data_inds}
         # An extinct language keeps its page and scores but has no speakers to reach, so no opportunities
-        opps = [] if lang.get("extinct") else rank(lang, find(opp_facts), s, opp_facts)
+        opps = [] if lang.get("extinct") else rank(lang, find(opp_facts), s, opp_facts, floors)
         for o in opps:
             o["id"] = f"{code}-{o['key']}"
             o["kit"] = starter_kit(o, facts_l)

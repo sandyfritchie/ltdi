@@ -748,7 +748,8 @@ def _reach(n: float) -> float:
     return max(0.0, math.log10(max(n, 1)) - 4)
 
 
-def rank(lang: dict, opps: list[dict], scores: dict, facts: dict[str, Record] | None = None) -> list[dict]:
+def rank(lang: dict, opps: list[dict], scores: dict, facts: dict[str, Record] | None = None,
+         floors: dict[str, float] | None = None) -> list[dict]:
     """Priority = reach x gap x need x weight: the impact if the technology existed, computed three ways.
 
     priority     reach from all speakers
@@ -759,7 +760,8 @@ def rank(lang: dict, opps: list[dict], scores: dict, facts: dict[str, Record] | 
     need:  1 minus the language's current score for that technology (from commercial and regional
            services alone on share and improve cards) (or its overall LTDI where unmeasured), floored at 0.1, so the same gap matters
            more where support is weakest. Open models don't lower it: licensing and legal risk keep
-           companies from shipping them, so they train their own.
+           companies from shipping them, so they train their own. A spoken variety counts its share of
+           its standard's score where the standard serves it in part (text-to-speech: [written_standard] partial).
     weight: the technology's weight in the index (voice assistants, language identification and locale
            data count half), 1 for data collection.
     Effort (the T-shirt size) breaks ties, smallest first.
@@ -780,6 +782,7 @@ def rank(lang: dict, opps: list[dict], scores: dict, facts: dict[str, Record] | 
             current = scores["dimensions"]["data"]["score"]
         else:
             current = scores["ltdi"]
+        current = max(current, (floors or {}).get(o["technology"], 0.0))  # a spoken variety's share of its standard's
         need = max(0.1, 1 - current)
         weight = weights.get(o["technology"], 1)
         base = o["gap"] * need * weight

@@ -171,7 +171,10 @@ alone. A second, effective score takes the standard's value, where higher, for
 written data (web text, parallel text, treebanks, Wikipedia), locale data and the
 text technologies (keyboard, translation, LLMs, interface language, text
 recognition, proofing), as set in `[written_standard]` in
-`config/methodology.toml`, since most of the variety's speakers can use them.
+`config/methodology.toml`, since most of the variety's speakers can use them. Text-to-speech counts in part
+(`partial`): the standard's score at half its value, since an existing voice reads the standard aloud,
+which its readers understand, but isn't how they speak. Its page keeps those tiles off, noting where the
+standard is available.
 The language page shows the effective score beside its own, and marks each
 value counted "through" the standard. Opportunities for technologies take the
 effective values (no one needs a Kölsch keyboard to type German), but data
