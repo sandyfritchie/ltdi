@@ -460,7 +460,7 @@ function bindMiniMap(l) {
   a.onclick = e => { e.preventDefault(); mapFocus = l.code; mapFocusFresh = true; go('map'); };
 }
 
-// Keep a bar of filters at the top of the window once it scrolls up there. Done in script rather than
+// Keep the filters at the top of the window once they scroll up there. Done in script rather than
 // with position: sticky, which stops working when the page is hosted inside a frame or a container
 // that clips overflow; a scroll listener on the document hears whichever element is scrolling.
 function pinBar(bar) {
@@ -660,7 +660,7 @@ function charts() {
     `<tr><td>${esc(r)}</td><td class="num">${n.toLocaleString()}</td><td class="num">${fmtS(mean)}</td><td class="num">${fmtS(wmean)}</td><td>${esc(hi)}</td><td>${esc(lo)}</td></tr>`).join('')}</tbody></table></div>`;
 
   $('#view').innerHTML = `<h2 class="sronly">Charts</h2>
-    <div class="controls sticky"><span id="cregwrap">${regionPicker()}</span><span id="cctrywrap">${countryPicker()}</span><span id="ctierwrap">${tierPicker()}</span>${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
+    <div class="controls"><span id="cregwrap">${regionPicker()}</span><span id="cctrywrap">${countryPicker()}</span><span id="ctierwrap">${tierPicker()}</span>${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
       <button type="button" class="reset" id="cresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !P ? ' hidden' : ''}>Reset filters</button></div>
     <section class="chart">
       <h3>How many languages each technology reaches today</h3>
@@ -701,7 +701,6 @@ function charts() {
   $('#view').querySelectorAll('[data-hm]').forEach(b => b.onclick = () => { const y = scrollY; histMode = b.dataset.hm; charts(); scrollTo(0, y); });
   $('#view').querySelectorAll('details[data-cm]').forEach(d => d.ontoggle = () => { covMore[d.dataset.cm] = d.open; });
   $('#cresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; charts(); scrollTo(0, y); };
-  pinBar($('.controls.sticky'));
 }
 
 // ---------------------------------------------------------------- map
@@ -714,7 +713,7 @@ function mapPage() {
   }
   const N = LANGS.filter(inView).length;
   $('#view').innerHTML = `<h2 class="sronly">Map</h2>
-    <div class="controls sticky"><span id="mregwrap">${regionPicker()}</span><span id="mctrywrap">${countryPicker()}</span><span id="mtierwrap">${tierPicker()}</span>${providerSelect('mpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
+    <div class="controls"><span id="mregwrap">${regionPicker()}</span><span id="mctrywrap">${countryPicker()}</span><span id="mtierwrap">${tierPicker()}</span>${providerSelect('mpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
       <button type="button" class="reset" id="mresetf"${!regionSel.size && !countrySel.size && !tierSel.size && provider === 'All' ? ' hidden' : ''}>Reset filters</button></div>
     ${mapSection()}`;
   bindTips($('#view'));
@@ -726,6 +725,5 @@ function mapPage() {
   $('#mpsel').onchange = e => { const y = scrollY; provider = e.target.value; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   navBox('map', 'Find a language name or code');
-  pinBar($('.controls.sticky'));
 }
 

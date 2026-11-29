@@ -32,11 +32,12 @@ const fail = [];
       await p.goto(BASE + v); await p.waitForTimeout(1500);
       // the first block after the filter row, and on Ranking the table too, so a summary that grows
       // above it counts (elsewhere the blocks below change with what's filtered, as they should)
-      const below = () => p.evaluate(() => { const c = document.querySelector('#view .controls'); let n = c && c.nextElementSibling;
+      const below = () => p.evaluate(() => { const c = document.querySelector('#view .controls'), m = document.querySelector('#view .sidemain'); let n = m ? m.firstElementChild : c && c.nextElementSibling;
         while (n && !n.offsetHeight) n = n.nextElementSibling;
         const t = document.querySelector('#view .ranktab'), top = e => Math.round(e.getBoundingClientRect().top + scrollY);
         return n ? [top(n), t ? top(t) : ''].join(',') : null; });
       const before = await below();
+      if (await p.$('#sidetoggle[aria-expanded="false"]')) { await p.click('#sidetoggle'); await p.waitForTimeout(200); }  // open the filters
       const box = await p.$('#view .controls details.msel');
       if (!before || !box) continue;
       await box.evaluate(d => { d.open = true; });
@@ -53,7 +54,7 @@ const fail = [];
   }
   // Charts: choosing a provider keeps the key and the row height of the first chart
   { const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
-    await p.goto(BASE + '/#charts'); await p.waitForTimeout(1200);
+    await p.goto(BASE + '/#charts'); await p.waitForTimeout(1200); await p.click('#sidetoggle');
     const at = () => p.evaluate(() => { const s = document.querySelector('section.chart');
       return [s.querySelector('.legend').textContent, s.querySelector('.covrows').getBoundingClientRect().top, s.querySelector('.covrows .lab').getBoundingClientRect().height].join('|'); });
     const before = await at();

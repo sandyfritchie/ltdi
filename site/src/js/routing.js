@@ -93,6 +93,30 @@ function route() {
   }
   window.scrollTo(0, 0);
 }
+// The filters sit in a panel on the left, over the content, which the button beside the tabs shows and
+// hides (shut when the page opens, and kept open or shut while moving between views). Each view draws its
+// .controls first; they move into the panel as the view is drawn, which stays at the top of the window as
+// the page scrolls.
+let sideOpen = false;
+function sidebarize() {
+  const v = $('#view'), c = v.querySelector(':scope > .controls'), btn = $('#sidetoggle');
+  if (btn) { btn.style.visibility = c || v.querySelector(':scope > .withside') ? 'visible' : 'hidden'; btn.setAttribute('aria-expanded', sideOpen); }
+  if (!c) return;
+  const box = document.createElement('div'), side = document.createElement('aside'), inner = document.createElement('div'), main = document.createElement('div');
+  box.className = 'withside' + (sideOpen ? '' : ' shut'); side.className = 'side'; side.id = 'side'; side.setAttribute('aria-label', 'Filters');
+  inner.className = 'side-in'; main.className = 'sidemain';
+  [...v.childNodes].filter(n => n !== c).forEach(n => main.appendChild(n));
+  inner.appendChild(c); side.appendChild(inner); box.append(side, main); v.appendChild(box);
+  pinBar(inner);
+}
+new MutationObserver(sidebarize).observe($('#view'), { childList: true });
+const setSide = open => {
+  sideOpen = open;
+  $('#sidetoggle').setAttribute('aria-expanded', open);
+  const box = $('#view .withside'); if (box) box.classList.toggle('shut', !open);
+};
+$('#sidetoggle').onclick = () => setSide(!sideOpen);
+addEventListener('keydown', e => { if (e.key === 'Escape' && sideOpen && !e.target.closest('details[open]')) setSide(false); });
 addEventListener('hashchange', route);
 addEventListener('popstate', route);
 // once the first view is drawn, the map's file loads in the background, ready for the Map tab

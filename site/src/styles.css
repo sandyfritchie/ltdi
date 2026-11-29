@@ -81,8 +81,6 @@ button.reset[hidden] { display: none; }
 /* On/off switch (Show gaps) */
 .switch { display: inline-flex; align-items: center; gap: 8px; font: 15px var(--font-body); color: var(--ink); cursor: pointer; white-space: nowrap; }
 .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.switch.wrap { white-space: normal; }
-.controls .switch.wrap { flex: 0 1 180px; min-width: 0; padding: 0; font-size: 12px; line-height: 1.25; margin: 0; }
 .switch .track { position: relative; width: 34px; height: 20px; border-radius: 10px; background: color-mix(in srgb, var(--muted) 45%, transparent); transition: background .15s; flex: none; }
 .switch .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
   background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .15s; }
@@ -107,10 +105,24 @@ button.reset[hidden] { display: none; }
 .msel-pop .gap-i .ticon { width: 17px; height: 17px; vertical-align: middle; }
 .msel-clear { display: block; width: 100%; margin-top: 4px; padding: 6px 8px; font: 13px var(--font-body); color: var(--accent, var(--muted));
   background: none; border: 0; border-top: 1px solid var(--rule); text-align: left; cursor: pointer; }
-/* Charts: the filters stay at the top while scrolling, so their effect on lower charts shows */
-.controls.sticky { z-index: 30; background: var(--bg); padding: 10px 0; margin-block: 10px 2px; border-bottom: 1px solid transparent; }
-.controls.sticky.stuck { position: fixed; top: env(safe-area-inset-top, 0px); margin: 0; border-bottom-color: var(--rule);
-  box-shadow: 0 6px 12px -10px rgba(0,0,0,.25); }
+/* The filters, in a panel over the content on the left, shown and hidden by the button beside the tabs; it
+   stays at the top of the window while the page scrolls */
+.withside { position: relative; }
+.side { position: absolute; z-index: 40; top: 12px; left: 0; width: min(15em, 100%); }
+.withside.shut > .side { display: none; }
+.side-in { box-sizing: border-box; padding: 14px; border: 1px solid var(--rule); border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px -12px rgba(0,0,0,.3); }
+.side-in.stuck { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+.side .controls { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; margin: 0; }
+.side .controls select, .side .controls .msel summary { width: 100%; }
+.side .controls .switch { white-space: normal; align-items: flex-start; font-size: 14px; line-height: 1.3; }
+.side .controls button.reset, .side .controls .note { align-self: flex-start; }
+.sidemain { min-width: 0; padding-top: 20px; }
+.sidemain > :first-child, .sidemain > .sronly + * { margin-top: 0; }
+.sidetoggle { align-self: center; display: inline-flex; padding: 6px; margin-left: -6px; border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
+.sidetoggle:hover { background: var(--surface); }
+.sidetoggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-block: 20px 12px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { font: 600 13px/1 var(--font-body); border: 1px solid var(--rule); background: var(--surface); color: var(--ink);
