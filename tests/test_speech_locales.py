@@ -32,6 +32,9 @@ def test_no_card_says_not_offered_where_a_service_lists_the_language():
         with p.open(encoding="utf-8") as f:
             listed |= {(r["language"], r["indicator"]) for r in csv.DictReader(f)
                        if r.get("unit") == "bool" and r.get("value") in ("1", "1.0")}
+    if not (DATA / "scores.json").exists():
+        import pytest
+        pytest.skip("scores.json is built by ltdi.score, not committed")
     scores = json.loads((DATA / "scores.json").read_text(encoding="utf-8"))
     wrong = [(l["code"], o["key"]) for l in scores["languages"] for o in l.get("opportunities") or []
              if o["technology"] in ("speech_input", "tts", "assistant") and (o.get("fact") or "").startswith("Not offered by any")

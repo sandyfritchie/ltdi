@@ -654,7 +654,8 @@ function gapsCell(l) {
   return `<div class="gaps">${GAP_TECH.filter(k => l.gaps[k]).map(k => {
     const t = CFG.tech.technologies[k], open = l.gaps[k] === 'open';
     const what = open ? (t.measured ? 'benchmark results only' : 'open model only') : 'nothing found';
-    return `<span class="gap-i ${open ? 'open' : 'none'}" title="${esc(t.label)}: ${what}">${TICON[k]}<span class="sr">${esc(t.label)}: ${what}</span></span>`;
+    // opens the opportunity behind it, found when clicked (the opportunities load only then)
+    return `<a class="gap-i ${open ? 'open' : 'none'}" href="#opportunities" data-opp="${k}" title="${esc(t.label)}: ${what}">${TICON[k]}<span class="sr">${esc(t.label)}: ${what}</span></a>`;
   }).join('')}</div>`;
 }
 
@@ -791,7 +792,14 @@ function ranking() {
     ranking.closer = e => document.querySelectorAll('details.msel[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
     document.addEventListener('click', ranking.closer);
   }
-  $('#rows').onclick = e => { if (e.target.closest('a')) return; const tr = e.target.closest('tr[data-code]'); if (tr) go('lang-' + tr.dataset.code); };
+  $('#rows').onclick = async e => {
+    const tr = e.target.closest('tr[data-code]'), a = e.target.closest('a');
+    if (a && a.dataset.opp && tr) {  // a gap icon: its card, or the language's opportunities if it has none
+      e.preventDefault();
+      const o = await rankOppData(), c = tr.dataset.code, card = o.card.get(c + ' ' + a.dataset.opp) || o.doc.get(c);
+      go(card ? 'opp-' + card.id : 'opportunities-' + c);
+    } else if (!a && tr) go('lang-' + tr.dataset.code);
+  };
   $('#rankhead').onclick = e => {
     const b = e.target.closest('[data-sort]'); if (!b) return;
     const k = b.dataset.sort;
@@ -800,7 +808,7 @@ function ranking() {
     draw();
     $(`#rankhead [data-sort="${k}"]`)?.focus();
   };
-  $('#rows').onkeydown = e => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-code]'); if (tr) go('lang-' + tr.dataset.code); } };
+  $('#rows').onkeydown = e => { if (e.key === 'Enter' && !e.target.closest('a')) { const tr = e.target.closest('tr[data-code]'); if (tr) go('lang-' + tr.dataset.code); } };
 }
 
 // --------------------------------------------------------------- language

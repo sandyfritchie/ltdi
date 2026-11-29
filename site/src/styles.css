@@ -236,7 +236,8 @@ table.ranktab { table-layout: fixed; }
 /* Ranking with a provider chosen: its support for each main technology, each in its own place */
 .gaps .pv-i { display: inline-flex; }
 .pv-i.on { color: var(--accent); } .pv-i.off { color: var(--t-l); } .pv-i.na { color: var(--muted); opacity: .3; }
-a.pv-i { border-radius: 4px; } a.pv-i:hover { background: color-mix(in srgb, var(--t-l) 15%, transparent); }
+a.pv-i, a.gap-i { border-radius: 4px; } a.pv-i:hover, a.gap-i.none:hover { background: color-mix(in srgb, var(--t-l) 15%, transparent); }
+a.gap-i.open:hover { background: color-mix(in srgb, var(--muted) 15%, transparent); }
 .legend .pv-i .ticon { width: 18px; height: 18px; vertical-align: middle; }
 .legend .rkey { display: contents; }
 @media (max-width: 640px) { .hide-sm, .legend .hide-sm { display: none; } .bars { min-width: 90px; }
