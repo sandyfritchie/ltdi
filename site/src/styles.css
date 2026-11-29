@@ -153,7 +153,7 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 
 /* Totals band above the ranking */
 .rsum { display: grid; grid-template-columns: auto minmax(260px, 1fr) auto; gap: 14px 28px; align-items: start;
-  background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 18px; margin: 4px 0 14px; }
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 18px; margin: 0 0 14px; }
 .rsum .eyebrow { margin-bottom: 6px; }
 .rsum-totals { display: grid; grid-template-columns: 4.6em 5.6em 5.6em; column-gap: 20px; justify-content: start; }  /* fixed, so typing a search doesn't shift them */
 .rsum-totals > div { white-space: nowrap; }
@@ -246,6 +246,7 @@ table.ranktab { table-layout: fixed; }
 /* About */
 .about { max-width: 920px; }
 .about h2 { font: 800 clamp(26px, 4vw, 36px)/1.1 var(--font-display); font-stretch: 80%; margin: 8px 0 10px; }
+.about > h2:first-child { margin-top: 20px; }  /* the same space under the tabs as every view */
 .about h3 { font: 700 21px var(--font-display); font-stretch: 85%; margin: 34px 0 8px; }
 .about h4 { font: 700 15px var(--font-body); margin: 20px 0 6px; }
 .about p, .about li { max-width: 72ch; line-height: 1.55; }
