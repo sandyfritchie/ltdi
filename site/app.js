@@ -1383,6 +1383,9 @@ let STRIP = [];  // the region chart's dots: {x, y, r, l, tip}  // the region ch
 const offers = (l, id) => l._offers.has(id);
 const provIds = (t, prov) => [...(t.consumer || []), ...(t.regional || []), ...(t.open || []), ...Object.keys(t.measured || {})].filter(id => (SVC[id] || [])[2] === prov);
 const PLEVELS = [['full', 'Offered'], ['part', 'In some of its services'], ['none', 'Not found']];
+// Open source isn't one organisation: its services aren't "its"
+const OPEN_PLEVELS = [['full', 'Offered'], ['part', 'In some services'], ['none', 'Not found']];
+const provSvcs = (prov, name) => prov === 'open' ? 'open source services' : `${name}'s services`;
 function provLevel(l, ids) { const n = ids.filter(id => offers(l, id)).length; return n === ids.length ? 'full' : n ? 'part' : 'none'; }
 const covCache = new Map();
 // Charts: a company's main product for each technology, without its open models, benchmark results or a
@@ -1517,13 +1520,13 @@ function mapSection() {
   const keys = P ? ['vh', 'h', 'm', 'l'] : TIER_KEYS.map(([k]) => k);
   const counts = Object.fromEntries(keys.map(k => [k, 0]));
   LANGS.filter(inView).forEach(l => counts[tierKey(l)]++);
-  const legendLabels = P ? { vh: '90%+ of its services', h: '60–90%', m: '30–60%', l: 'Under 30%' } : TIER_LABEL;
+  const legendLabels = P ? { vh: provider === 'open' ? '90%+ of services' : '90%+ of its services', h: '60–90%', m: '30–60%', l: 'Under 30%' } : TIER_LABEL;
   const areasOn = mapMode === 'areas' && AREAS;
   const toggle = AREAS ? `<div class="chips mapmode" role="group" aria-label="Map view">
       <button class="chip" data-mode="areas" aria-pressed="${!!areasOn}">Areas</button>
       <button class="chip" data-mode="dots" aria-pressed="${!areasOn}">Languages</button></div>` : '';
   let layer = dots, legend, sub;
-  const colour = P ? `the share of the ${provCoverage(LANGS[0], provider).of} ${esc(pn)} ${provWhat(provider)} tracked here that cover each language${provBench(provider) ? ' (a benchmark counts where it publishes a result)' : ''}`
+  const colour = P ? `the share of the ${provCoverage(LANGS[0], provider).of} ${esc(provider === 'open' ? 'open source' : pn)} ${provWhat(provider)} tracked here that cover each language${provBench(provider) ? ' (a benchmark counts where it publishes a result)' : ''}`
     : `LTDI tier (very high 0.90 and above, high 0.75–0.90, medium 0.60–0.75; below that, by what's recorded: commercial, some commercial support; open only; data only; or none recorded)`;
   if (areasOn) {
     // a region is a place here: its frame, with every area in it at full strength (English and Spanish
@@ -1835,7 +1838,7 @@ function charts() {
 
   // 1. Coverage now (for one provider: its own services only)
   const P = provider !== 'All', pn = P ? PROV_ALL[provider] : '';
-  const LV = P ? PLEVELS : LEVELS;
+  const LV = P ? (provider === 'open' ? OPEN_PLEVELS : PLEVELS) : LEVELS;
   // every technology keeps its row; one the provider has no service for is greyed out
   const rows = techs.map(([k, t]) => [k, t, P ? mainIds(t, provider) : null]).map(([k, t, ids]) => {
     const off = P && !ids.length;
@@ -1939,7 +1942,7 @@ function charts() {
       </svg></div>`).join('')}
       <div class="added-row"><div></div><svg viewBox="0 0 ${AW} 16" aria-hidden="true">${P.map((p, i) => p.endsWith('-12') ? `<text x="${(ax(i)).toFixed(1)}" y="12" text-anchor="middle" font-size="11" fill="var(--muted)">${p.slice(0, 4)}</text>` : '').join('')}</svg></div></div>` : '';
     multiples = series.length ? `<div class="multiples">${multiples}</div>`
-      : `<p class="note">No history collected yet for ${esc(pn)}'s services.</p>`;
+      : `<p class="note">No history collected yet for ${esc(provSvcs(provider, pn))}.</p>`;
   }
   const table2 = H ? `<div class="tablebox"><table><thead><tr><th>Kind of support</th>${H.periods.filter(p => p.endsWith('-12')).map(p => `<th class="num">${p.slice(0, 4)}</th>`).join('')}</tr></thead>
     <tbody>${Object.entries(H.series).filter(([k]) => provider === 'All' || SERIES_PROV[k] === provider).map(([k, lab]) => `<tr><td>${esc(lab)}</td>${H.periods.map((p, pi) => [p, pi]).filter(([p]) => p.endsWith('-12')).map(([, pi]) => { const col = H.values[k] || {}; let n = 0, any = false;
@@ -1959,7 +1962,7 @@ function charts() {
   STRIP = [];
   const stripRows = [];
   const tipOf = l => `<b>${esc(l.name)}</b><br>${P ? `${esc(pn)}: ${provCoverage(l, provider, mainIds).n} of ${provCoverage(l, provider, mainIds).of} services` : `LTDI ${l.ltdi.toFixed(3)} · rank ${rankLabel(l)}`}`;
-  const strip = `<svg id="strip" viewBox="0 0 ${SW} ${SH}" role="img" aria-label="${esc(P ? `Share of ${pn}'s services covering each language, by region` : 'LTDI of each language, by region')}: one dot per language; the table below lists each region's figures" style="width:100%;height:auto">
+  const strip = `<svg id="strip" viewBox="0 0 ${SW} ${SH}" role="img" aria-label="${esc(P ? `Share of ${provSvcs(provider, pn)} covering each language, by region` : 'LTDI of each language, by region')}: one dot per language; the table below lists each region's figures" style="width:100%;height:auto">
     <g class="grid">${(P ? [0, 0.25, 0.5, 0.75, 1.0] : x0 ? [0.4, 0.6, 0.8, 1.0] : [0, 0.2, 0.4, 0.6, 0.8, 1.0]).map(v => `<line x1="${sx(v)}" x2="${sx(v)}" y1="${top - 6}" y2="${SH - 22}"/><text x="${sx(v)}" y="${SH - 6}" text-anchor="middle">${P ? Math.round(v * 100) + '%' : v.toFixed(1)}</text>`).join('')}</g>
     ${regs.map((r, i) => {
       const ls = LANGS.filter(l => stripMode === 'home' ? l.region === r : l._rg.has(r)).sort((a, b) => sval(a) - sval(b)), cy = top + i * rowH + rowH / 2;
@@ -2009,6 +2012,11 @@ function charts() {
       ${covRows(rowsS, 's')}
       <details class="tbl"><summary>Show as a table</summary>${tableS}</details>
     </section>
+    <section class="chart">
+      <div class="plan-tablehead"><h3>Where each language stands</h3><span class="chips" role="group" aria-label="Which languages">${[['all', 'All languages spoken there'], ['home', 'Languages from the region']].map(([k, lab]) => `<button type="button" class="chip" data-sm="${k}" aria-pressed="${stripMode === k}">${lab}</button>`).join('')}</span></div>
+      ${strip}
+      <details class="tbl"><summary>Show as a table</summary>${stripTable}</details>
+    </section>
     ${P && !Object.keys(H ? H.series : {}).some(k => SERIES_PROV[k] === provider) ? '' : `<section class="chart">
       <div class="plan-tablehead"><h3>How support has grown since 2019</h3><span class="chips" role="group" aria-label="Count">${[['langs', 'Languages'], ['speakers', 'Speakers']].map(([k, lab]) => `<button type="button" class="chip" data-hm="${k}" aria-pressed="${histMode === k}">${lab}</button>`).join('')}</span></div>
       ${multiples}
@@ -2017,12 +2025,7 @@ function charts() {
     ${added ? `<section class="chart">
       <h3>When languages were added</h3>
       ${added}
-    </section>` : ''}`}
-    <section class="chart">
-      <div class="plan-tablehead"><h3>Where each language stands</h3><span class="chips" role="group" aria-label="Which languages">${[['all', 'All languages spoken there'], ['home', 'Languages from the region']].map(([k, lab]) => `<button type="button" class="chip" data-sm="${k}" aria-pressed="${stripMode === k}">${lab}</button>`).join('')}</span></div>
-      ${strip}
-      <details class="tbl"><summary>Show as a table</summary>${stripTable}</details>
-    </section>`;
+    </section>` : ''}`}`;
   bindTips($('#view'));
   bindStrip();
   // keep the page where it is when a filter redraws the charts below
