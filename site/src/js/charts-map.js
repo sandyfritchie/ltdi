@@ -68,14 +68,14 @@ function provCoverage(l, prov, idsOf = provIds) {
 const provBench = prov => Object.values(CFG.tech.technologies).some(t => Object.keys(t.measured || {}).some(id => (SVC[id] || [])[2] === prov));
 const provWhat = prov => provBench(prov) ? 'services and benchmarks' : 'services';
 const covTier = v => v >= 0.9 ? 'vh' : v >= 0.6 ? 'h' : v >= 0.3 ? 'm' : 'l';
-function provMissing(o, l, prov) {  // the provider's services for this opportunity's technology that lack the language
+function provMissing(o, l, prov) {  // the provider's main product for this opportunity's technology, if it lacks the language (as Ranking's orange icons)
   const t = CFG.tech.technologies[o.technology];
   const label = id => { const [name, kind] = SVC[id];
     if (t.measured && id in t.measured) return `${kind} results`;
     return /^(iOS|Google Cloud|Azure|Microsoft 365|YouTube)$/.test(name) ? `${name} ${/[A-Z]/.test(kind.slice(1)) ? kind : kind.toLowerCase()}` : name; };
   // a list of an app's language setting doesn't say a language is missing, only that the setting lacks it
   // products only: a missing benchmark result isn't a missing service
-  return t ? provIds(t, prov).filter(id => !offers(l, id) && !(t.listed_only || []).includes(id) && !(t.measured && id in t.measured)).map(label) : [];
+  return t ? mainIds(t, prov).filter(id => !offers(l, id) && !(t.listed_only || []).includes(id)).map(label) : [];
 }
 function providerSelect(id) {
   const opt = ([k, n]) => `<option value="${k}"${k === provider ? ' selected' : ''}>${esc(n)}</option>`;

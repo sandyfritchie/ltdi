@@ -43,7 +43,9 @@ const SORTS = {
   rank: ['#', l => l.rank ?? 1e9, 1], name: ['Language', l => l.name.toLowerCase(), 1], speakers: ['Speakers', l => vSpk(l) || 0, -1],
   online: ['Online', l => vOn(l) || 0, -1],
   ltdi: ['LTDI', l => l.ltdi, -1], tier: ['Tier', l => l.ltdi, -1],
-  gaps: ['Opportunities', l => (provider === 'All' ? Object.values(l.gaps).reduce((n, g) => n + GAP_WEIGHT[g], 0) : provGapCount(l)) * 1e5 + (l.rank ?? 9e4), 1],  // fewest first
+  // with Show opportunities on: the best opportunity first, as on the Opportunities tab; otherwise the fewest gaps first
+  gaps: ['Opportunities', l => showGaps ? -(rankOpp.best.get(l.code) ?? -1)
+    : (provider === 'All' ? Object.values(l.gaps).reduce((n, g) => n + GAP_WEIGHT[g], 0) : provGapCount(l)) * 1e5 + (l.rank ?? 9e4), 1],
 };
 function sortBtn(key, inner = SORTS[key][0]) {
   const on = sortBy === key, arr = on ? (sortDir === SORTS[key][2] ? (SORTS[key][2] > 0 ? '▲' : '▼') : (SORTS[key][2] > 0 ? '▼' : '▲')) : '';
@@ -64,15 +66,40 @@ const GAP_TECH = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group
 // this language, faint grey where it has no such product at all
 const MAIN_TECH = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more').map(([k]) => k);
 const provTechIds = k => mainIds(CFG.tech.technologies[k], provider);
-const provGapCount = l => MAIN_TECH.filter(k => { const ids = provTechIds(k); return ids.length && !ids.some(id => offers(l, id)); }).length;
+// a gap, as the Opportunities filter counts one (provMissing): the main product lacks the language, and its list
+// says so (an app's language setting that leaves a language out doesn't: ChatGPT and Claude are used beyond it)
+const provGap = (l, k) => provMissing({ technology: k }, l, provider).length > 0;
+const provGapCount = l => MAIN_TECH.filter(k => provGap(l, k)).length;
 function provCell(l) {
   return `<div class="gaps">${MAIN_TECH.map(k => {
     const t = CFG.tech.technologies[k], ids = provTechIds(k);
     if (!ids.length) { const what = `${t.label}: no ${PROV_ALL[provider]} service`;
       return `<span class="pv-i na" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></span>`; }
-    const on = ids.some(id => offers(l, id)), what = `${t.label} (${ids.map(id => SVC[id][0]).join(', ')}): ${on ? 'offered' : 'not for this language'}`;
-    return `<span class="pv-i ${on ? 'on' : 'off'}" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></span>`;
+    const on = ids.some(id => offers(l, id)), gap = !on && provGap(l, k), names = ids.map(id => SVC[id][0]).join(', ');
+    const what = `${t.label} (${names}): ${on ? 'offered' : gap ? 'not for this language' : 'not in its language setting, which doesn\u2019t list every language it handles'}`;
+    // an orange icon opens the opportunity behind it
+    const card = gap && rankOpp.card.get(l.code + ' ' + k);
+    const inner = `${TICON[k]}<span class="sr">${esc(what)}</span>`;
+    return card ? `<a class="pv-i off" href="#opp-${card.id}" title="${esc(what)}">${inner}</a>`
+      : `<span class="pv-i ${on ? 'on' : gap ? 'off' : 'na'}" title="${esc(what)}">${inner}</span>`;
   }).join('')}</div>`;
+}
+// The opportunities behind the Ranking's last column, as the Opportunities tab ranks them with the same filters:
+// each language's best opportunity (for the provider chosen, those its main products lack), which orders the
+// table when Show opportunities is on, and for each language and technology the card an orange icon opens
+let rankOpp = { key: null, best: new Map(), card: new Map() };
+async function rankOppData() {
+  const key = [provider, [...regionSel], [...countrySel], [...tierSel], weight].join('|');
+  if (rankOpp.key === key) return rankOpp;
+  const pool = narrowed() ? await countryPool() : (await topOpps(), TOP.map(o => ({ o, l: BY[o.lang] })).filter(x => x.l && inView(x.l)));
+  const best = new Map(), card = new Map(), rankOf = o => [o.type !== 'collect', prio(o)];  // a product card before a data one
+  const better = (a, b) => { const x = rankOf(a), y = rankOf(b); return x[0] !== y[0] ? x[0] : x[1] > y[1]; };
+  for (const { o, l } of pool) {
+    if (provider !== 'All' && !provMissing(o, l, provider).length) continue;
+    if (!(best.get(l.code) >= prio(o))) best.set(l.code, prio(o));
+    const k = l.code + ' ' + o.technology; if (!card.has(k) || better(o, card.get(k))) card.set(k, o);
+  }
+  return rankOpp = { key, best, card };
 }
 function gapsCell(l) {
   if (provider !== 'All') return provCell(l);
@@ -156,7 +183,7 @@ function ranking() {
       <span id="ctrywrap">${countryPicker()}</span>
       <span id="tierwrap">${tierPicker()}</span>
       ${providerSelect('rpsel')}
-      <label class="switch" title="Show only languages with an opportunity: a main technology with no commercial service, or only an open model or benchmark"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
+      <label class="switch" title="Show only languages with an opportunity, in the order of the Opportunities tab"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
     </div>
     <div class="rsum-wrap"><div id="rsum" class="rsum" aria-live="polite"></div></div>
@@ -170,11 +197,15 @@ function ranking() {
     </table></div>
     <div id="rankmore"></div>
 `;
-  const draw = () => {
+  let drawn = 0;
+  const draw = async () => {
+    const seq = ++drawn;
+    if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
+    if (seq !== drawn) return;  // a later change has drawn already
     const q = query.trim().toLowerCase();
     const all = LANGS.filter(l => inView(l)
-      && (!showGaps || (provider === 'All' ? GAP_TECH.some(k => l.gaps[k]) : provGapCount(l) > 0)) && (!q || matches(l, q)));  // with a provider: what it offers elsewhere but not here
-    if (!sortChosen) { sortBy = countrySel.size || regionSel.size ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
+      && (!showGaps || rankOpp.best.has(l.code)) && (!q || matches(l, q)));  // the languages the Opportunities tab lists
+    if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
     $('#rsum').innerHTML = rankSummary(all);
@@ -212,7 +243,7 @@ function ranking() {
     ranking.closer = e => document.querySelectorAll('details.msel[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
     document.addEventListener('click', ranking.closer);
   }
-  $('#rows').onclick = e => { const tr = e.target.closest('tr[data-code]'); if (tr) go('lang-' + tr.dataset.code); };
+  $('#rows').onclick = e => { if (e.target.closest('a')) return; const tr = e.target.closest('tr[data-code]'); if (tr) go('lang-' + tr.dataset.code); };
   $('#rankhead').onclick = e => {
     const b = e.target.closest('[data-sort]'); if (!b) return;
     const k = b.dataset.sort;
