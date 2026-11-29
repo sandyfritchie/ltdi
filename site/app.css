@@ -544,7 +544,7 @@ a.otile:hover b { text-decoration: underline; }
 /* the map's description sits under the map, so its length never moves the map, and runs two thirds of its width */
 .legend.map { margin: 0 0 12px; display: grid; gap: 6px 8px; }
 .legend.map > span { white-space: nowrap; min-width: 0; }
-.legend.map .n { margin-left: -2px; color: var(--muted); font-variant-numeric: tabular-nums; opacity: .8; }
+.legend.map .n { margin-left: -2px; color: var(--muted); font-variant-numeric: tabular-nums; }
 @media (max-width: 1100px) { .legend.map { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; } }  /* no room for one line */
 .mapmode { margin: 0; }
 .mapopts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
