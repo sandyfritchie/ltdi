@@ -259,6 +259,7 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
             node_id.setdefault(g, len(node_id))
     from .backbone import _locales, region_group  # LinguaMeta's country -> region table (cached)
     country_region = {c: region_group(v["region"], v["subregion"]) for c, v in _locales().items() if v.get("region")}
+    country_region.setdefault("xk", "Europe")  # Kosovo: census figures only (config/census_extra.csv), not in LinguaMeta's table
     # Fields that are the same in every opportunity from a rule go to the rule, once
     rules = {k: dict(v) for k, v in scores["rules"].items()}
     by_rule: dict[str, list[dict]] = {}

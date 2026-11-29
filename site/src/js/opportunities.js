@@ -67,9 +67,12 @@ function areaLabels() {
   }
   return out;
 }
-// Two hundred countries: the drop-down has a search box, and lists the ticked ones first
+// Two hundred countries: the drop-down has a search box, and lists the ticked ones first. With regions
+// chosen it lists only their countries, and choosing regions drops the countries outside them.
+const countryInRegions = c => !regionSel.size || regionSel.has(REGION_OF[COUNTRY_REGION[c]]);
+const pruneCountries = () => { for (const c of [...countrySel]) if (!countryInRegions(c)) countrySel.delete(c); };
 function countryPicker() {
-  const opts = [...COUNTRIES].sort((a, b) => countrySel.has(b) - countrySel.has(a));
+  const opts = COUNTRIES.filter(countryInRegions).sort((a, b) => countrySel.has(b) - countrySel.has(a));
   const label = !countrySel.size ? 'All countries' : COUNTRIES.filter(c => countrySel.has(c)).map(c => COUNTRY_NAMES[c]).join(', ');
   const q = countryQuery.trim().toLowerCase();
   return `<details class="msel" id="ctrysel"><summary aria-label="Countries">${esc(label)}</summary><div class="msel-pop long">

@@ -315,9 +315,12 @@ function areaLabels() {
   }
   return out;
 }
-// Two hundred countries: the drop-down has a search box, and lists the ticked ones first
+// Two hundred countries: the drop-down has a search box, and lists the ticked ones first. With regions
+// chosen it lists only their countries, and choosing regions drops the countries outside them.
+const countryInRegions = c => !regionSel.size || regionSel.has(REGION_OF[COUNTRY_REGION[c]]);
+const pruneCountries = () => { for (const c of [...countrySel]) if (!countryInRegions(c)) countrySel.delete(c); };
 function countryPicker() {
-  const opts = [...COUNTRIES].sort((a, b) => countrySel.has(b) - countrySel.has(a));
+  const opts = COUNTRIES.filter(countryInRegions).sort((a, b) => countrySel.has(b) - countrySel.has(a));
   const label = !countrySel.size ? 'All countries' : COUNTRIES.filter(c => countrySel.has(c)).map(c => COUNTRY_NAMES[c]).join(', ');
   const q = countryQuery.trim().toLowerCase();
   return `<details class="msel" id="ctrysel"><summary aria-label="Countries">${esc(label)}</summary><div class="msel-pop long">
@@ -576,6 +579,7 @@ function wireMsel(wrap, make, sel, size, draw) {
   d.onchange = e => {
     if (e.target.checked) sel.add(e.target.value); else sel.delete(e.target.value);
     if (size && sel.size === size) sel.clear();
+    if (sel === regionSel) pruneCountries();
     $(`#${wrap}`).innerHTML = make(); $(`#${wrap} details`).open = true; wireMsel(wrap, make, sel, size, draw); draw();
   };
   d.onclick = e => { if (e.target.closest('.msel-clear')) { sel.clear(); $(`#${wrap}`).innerHTML = make(); wireMsel(wrap, make, sel, size, draw); draw(); } };
@@ -739,7 +743,8 @@ function ranking() {
       </tr>`).join('') || `<tr><td colspan="8">No language matches “${esc(query)}”.</td></tr>`;
   };
   draw();
-  wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, draw);
+  // a region choice changes the countries offered, so the country drop-down is drawn again too
+  wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
   navBox('filter', 'Find a language name or code', query);
   navFilter = v => { query = v; draw(); };
   $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
@@ -2411,6 +2416,7 @@ function planFromHash(h) {
   plan.q = 'all';
   if (q.has('r') || full) { regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r)); }
   if (q.has('c') || full) { countrySel.clear(); (q.get('c') || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c)); }
+  pruneCountries();
   if (q.has('tier') || full) { tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k)); }
 }
 function planHash() {

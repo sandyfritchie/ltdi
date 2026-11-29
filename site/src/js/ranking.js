@@ -32,6 +32,7 @@ function wireMsel(wrap, make, sel, size, draw) {
   d.onchange = e => {
     if (e.target.checked) sel.add(e.target.value); else sel.delete(e.target.value);
     if (size && sel.size === size) sel.clear();
+    if (sel === regionSel) pruneCountries();
     $(`#${wrap}`).innerHTML = make(); $(`#${wrap} details`).open = true; wireMsel(wrap, make, sel, size, draw); draw();
   };
   d.onclick = e => { if (e.target.closest('.msel-clear')) { sel.clear(); $(`#${wrap}`).innerHTML = make(); wireMsel(wrap, make, sel, size, draw); draw(); } };
@@ -195,7 +196,8 @@ function ranking() {
       </tr>`).join('') || `<tr><td colspan="8">No language matches “${esc(query)}”.</td></tr>`;
   };
   draw();
-  wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, draw);
+  // a region choice changes the countries offered, so the country drop-down is drawn again too
+  wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
   navBox('filter', 'Find a language name or code', query);
   navFilter = v => { query = v; draw(); };
   $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
