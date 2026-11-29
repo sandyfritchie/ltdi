@@ -413,6 +413,20 @@ NEG = {"On": "Not on", "Listed by": "Not listed by", "Offered by": "Not offered 
 OPEN_LLM_NAMES = {"llm_app_qwen": "Qwen3", "llm_open_aya": "Tiny Aya", "llm_app_meta": "Llama 4"}
 
 
+BENCH_NAMES = {"bench_global_mmlu": "Global-MMLU", "bench_include": "INCLUDE", "bench_mmmlu": "MMMLU",
+               "bench_belebele": "Belebele", "bench_mgsm": "MGSM", "bench_xnli": "XNLI",
+               "bench_irokobench": "IrokoBench", "bench_flores200": "FLORES-200"}  # LLM benchmarks (collectors/benchmarks.py)
+
+
+def _bench_note(f: dict[str, Record]) -> str:
+    """Which benchmarks include the language, though the model results tracked here don't."""
+    have = [n for i, n in BENCH_NAMES.items() if _v(f, i)]
+    if have:
+        return (f"{_and(have)} include{'s' if len(have) == 1 else ''} it, but the published model results tracked "
+                "here (OpenAI's MMMLU, Anthropic's Global-MMLU and AfroBench) don't.")
+    return "No benchmark tracked includes it yet; reading and translation tests such as Belebele and FLORES-200 are the usual start."
+
+
 def _va_needs(f: dict[str, Record], x: dict, offered: dict) -> list[list[str]]:
     """A voice assistant's still-needed rows: the building blocks that are missing or weak, then the
     assistant's own data. The assistant itself isn't a row: that's what the page is about."""
@@ -428,12 +442,15 @@ def _va_needs(f: dict[str, Record], x: dict, offered: dict) -> list[list[str]]:
         rows.append(["Build a text-to-speech voice", "No voice found, open or commercial."])
     elif _v(f, "tts_open_espeak") and not any(_v(f, i) for i in TTS_OPEN if i != "tts_open_espeak"):
         rows.append(["Build a more natural text-to-speech voice", "The only open text-to-speech is eSpeak's, which sounds robotic."])
+    # an LLM: only where no major provider lists the language (one that does is the assistant's LLM)
     llms = [OPEN_LLM_NAMES[i] for i in OPEN_LLM if _v(f, i)]
-    if not llms:
+    if offered.get("llm"):
+        pass
+    elif not llms:
         rows.append(["Build an LLM", "None of the open LLMs tracked lists this language."])
     elif not any(_v(f, i) for i in LLM):
         rows.append(["Benchmark available open LLMs",
-                     f"{_and(llms)} list{'s' if len(llms) == 1 else ''} it, but no published benchmark results cover it."])
+                     f"{_and(llms)} list{'s' if len(llms) == 1 else ''} it. " + _bench_note(f)])
     if _v(f, "massive_utterances"):
         rows.append(["Record voice assistant data",
                      f"MASSIVE has about {_abbr(_v(f, 'massive_utterances'))} assistant requests in this language as text, "
@@ -788,10 +805,7 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
                 s.append(["Collect text", (f"{_words(words)} words of web text found. " if words else "No web text found. ")
                           + "Books, news and transcribed speech under open licences add more."])
             if key in ("llm-none", "llm-first", "llm-measure", "llm-reading") or not any(_v(f, i) for i in LLM):
-                have = [n for n, ok in (("Belebele", x["belebele"]), ("FLORES-200", x["flores"])) if ok]
-                s.append(["Benchmark models in it", f"{_and(have)} already cover{'s' if len(have) == 1 else ''} it, so "
-                          "published results are a step away." if have else
-                          "Reading and translation tests (Belebele, FLORES-200) don't include it yet."])
+                s.append(["Benchmark models in it", _bench_note(f)])
             if key in ("llm-measure", "llm-reading"):
                 return s
             s.append(["Test with native speakers", "Everyday tasks (questions, writing, summarising) rated for accuracy and fluency."])
