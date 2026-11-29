@@ -607,15 +607,17 @@ function rankHead() {
 const RANK_PAGE = 100;  // rows shown at first and added by "Show 100 more"; searching shows every match
 const GAP_TECH = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more' || t.gap).map(([k]) => k);  // Gaps column
 // With a provider chosen, the column shows the provider's support instead: each main technology in its
-// place, solid where its main product offers the language, faint where it doesn't, empty where it has none
+// place, blue where its main product offers the language, orange where it offers the technology but not for
+// this language, faint grey where it has no such product at all
 const MAIN_TECH = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more').map(([k]) => k);
 const provTechIds = k => mainIds(CFG.tech.technologies[k], provider);
 const provGapCount = l => MAIN_TECH.filter(k => { const ids = provTechIds(k); return ids.length && !ids.some(id => offers(l, id)); }).length;
 function provCell(l) {
   return `<div class="gaps">${MAIN_TECH.map(k => {
     const t = CFG.tech.technologies[k], ids = provTechIds(k);
-    if (!ids.length) return `<span class="pv-i na" aria-hidden="true">${TICON[k]}</span>`;
-    const on = ids.some(id => offers(l, id)), what = `${t.label} (${ids.map(id => SVC[id][0]).join(', ')}): ${on ? 'offered' : 'not offered'}`;
+    if (!ids.length) { const what = `${t.label}: no ${PROV_ALL[provider]} service`;
+      return `<span class="pv-i na" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></span>`; }
+    const on = ids.some(id => offers(l, id)), what = `${t.label} (${ids.map(id => SVC[id][0]).join(', ')}): ${on ? 'offered' : 'not for this language'}`;
     return `<span class="pv-i ${on ? 'on' : 'off'}" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></span>`;
   }).join('')}</div>`;
 }
@@ -692,7 +694,8 @@ const rankKey = () => provider === 'All'
       <span class="hide-sm"><span class="gap-i open">${TICON.tts}</span>Open model or benchmark only</span>`
   : `<span class="hide-sm">${esc(PROV_ALL[provider])}:</span>
       <span class="hide-sm"><span class="pv-i on">${TICON.tts}</span>Offered</span>
-      <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>Not offered</span>`;
+      <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
+      <span class="hide-sm"><span class="pv-i na">${TICON.tts}</span>No service</span>`;
 function ranking() {
   $('#view').innerHTML = `
     <div class="controls">
