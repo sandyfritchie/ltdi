@@ -88,10 +88,6 @@ RULES = {
     "tts-share": {"teams": ["tts"], "starter": ["tts_open_mms", "cv_validated_hours", "cldr_coverage"],
         "missing": "Studio-quality recordings from one or two voice talents for a production voice, plus rules for "
                    "reading numbers and dates aloud."},
-    "tts-collect": {"teams": ["tts", "data", "funding"], "starter": ["cv_validated_hours", "cldr_coverage"],
-        "missing": "Several hours of clean single-speaker studio recordings, licensed for commercial use, plus "
-                   "rules for reading numbers and dates aloud."},
-    # The first step for a main technology that no other rule has a card for (FIRST)
     "kb-first": {"teams": ["keyboards", "standards"], "starter": ["font_noto", "kb_open_keyman", "web_text_words"],
         "missing": "A layout designed with speakers, covering every letter and mark the language uses, published "
                    "in CLDR Keyboards format so any platform can adopt it."},
@@ -211,10 +207,6 @@ COVERAGE = {
         lambda c: "None of the cloud services checked has a voice for this language. "
                   + ("An open text-to-speech model already speaks it. " if c["open"] else "")
                   + f"Open datasets hold {_hours(c['hours'])} of speech data."),
-    "tts-collect": ("tts", "none", "collect",
-        lambda c: "Record a single-speaker voice for text-to-speech",
-        lambda c: "No commercial or open text-to-speech was found in the sources tracked, and open speech data is thin. A few hours of clean single-speaker "
-                  "recordings would unlock a usable voice."),
     "ui-platforms": ("interface", "some", "share",
         lambda c: f"The interface is translated on {c['n']} of {c['of']} major platforms",
         lambda c: "People can already use some phone and computer platforms in this language. Shared terminology "
@@ -255,7 +247,7 @@ SHORT = {
     "kb-features": "Add predictive text", "asr-vendors": "Bring speech-to-text to every platform", "asr-none": "Build the first speech-to-text model",
     "asr-measure": "Measure speech-to-text", "asr-improve": "Improve speech-to-text",
     "asr-collect": "Collect speech data", "tts-vendors": "Bring text-to-speech to every platform", "tts-share": "Build the first text-to-speech voice",
-    "tts-collect": "Record a voice", "mt-vendors": "Bring translation to every platform", "llm-measure": "Benchmark LLMs",
+    "mt-vendors": "Bring translation to every platform", "llm-measure": "Benchmark LLMs",
     "llm-apps": "Get it listed by LLM providers", "llm-improve": "Improve LLMs", "llm-reading": "Add it to Belebele",
     "cldr": "Complete its CLDR locale", "text-collect": "Collect more text", "ui-platforms": "Translate more interfaces",
     "ui-community": "Bring the interface translation to every platform", "ui-none": "Translate an interface",
@@ -299,10 +291,19 @@ FOLD = {"asr-measure": ("speech_input",), "llm-measure": ("llm",), "llm-reading"
         "cldr": ("interface", "keyboard", "tts")}
 
 
+# Cards folded only into particular ones, and kept where those don't fire: building the first speech-to-text
+# model starts with collecting speech, so the data card joins it rather than repeating it
+FOLD_KEYS = {"asr-collect": ("asr-none", "asr-first")}
+
+
 def _fold(out: list[dict]) -> list[dict]:
-    keep = [o for o in out if o["key"] not in FOLD]
+    keys = {o["key"] for o in out}
+    keep = [o for o in out if o["key"] not in FOLD and not keys & set(FOLD_KEYS.get(o["key"], ()))]
     for o in out:
-        to = next((k for t in FOLD.get(o["key"], ()) for k in keep if k["technology"] == t), None)
+        if o in keep:
+            continue
+        to = next((k for t in FOLD.get(o["key"], ()) for k in keep if k["technology"] == t), None) \
+            or next((k for k in keep if k["key"] in FOLD_KEYS.get(o["key"], ())), None)
         if to:
             to.setdefault("also", []).append([o["title"], o["missing"]])  # the gap, then what's needed
             for k in ("checked", "evidence", "starter"):
@@ -336,7 +337,6 @@ EFFORT = {
     "asr-collect": lambda x: "M" if x["hours"] >= 5 else "L" if x["hours"] else "XL",
     "tts-vendors": lambda x: "S" if x["tts"] else "M" if x["hours"] >= 10 else "L",
     "tts-share": lambda x: "S" if x["tts"] else "M",
-    "tts-collect": lambda x: "M" if x["hours"] else "L",
     "mt-vendors": lambda x: "S" if x["mt"] else "M",
     "llm-measure": lambda x: "S" if x["flores"] or x["belebele"] else "M",
     "llm-apps": lambda x: "S",
@@ -498,7 +498,7 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
     # speech recognition needs a model or some speech to measure
     has_text = bool(words or _v(f, "wikipedia_articles") or _v(f, "ud_treebank_words") or _v(f, "parallel_sentences"))
     has_wiki = bool(_v(f, "wikipedia_articles") or _v(f, "wikipedia_active_editors"))
-    TEXT_RULES = {"ui-none", "ocr-collect", "tts-collect"}
+    TEXT_RULES = {"ui-none", "ocr-collect"}
 
     parallel = _v(f, "parallel_sentences") or 0
     articles = _v(f, "wikipedia_articles") or 0

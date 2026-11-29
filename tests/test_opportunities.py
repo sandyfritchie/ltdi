@@ -34,13 +34,14 @@ class FindTests(unittest.TestCase):
         fs = facts(**{**FULL, "kb_apple": 0})
         self.assertIn("A keyboard layout exists but isn't on every major platform", titles(fs, "share"))
 
-    def test_tts_gap_is_share_with_data_and_collect_without(self):
+    def test_tts_gap_is_always_a_share_card(self):
         none = {"tts_google": 0, "tts_azure": 0, "tts_amazon": 0, "tts_openai": 0, "tts_elevenlabs": 0, "tts_deepgram": 0, "tts_xai": 0,
                 "tts_apple": 0}
         self.assertTrue(any("text-to-speech" in t for t in titles(facts(**{**FULL, **none}), "share")))
         self.assertIn("Text-to-speech is offered by 7 of 8 major services", titles(facts(**{**FULL, "tts_amazon": 0}), "share"))
-        thin = facts(**{**FULL, **none, "cv_validated_hours": 3})
-        self.assertIn("Record a single-speaker voice for text-to-speech", titles(thin, "collect"))
+        thin = facts(**{**FULL, **none, "cv_validated_hours": 3})  # thin speech data: the first voice, no separate data card
+        self.assertIn("No text-to-speech voice found among those tracked", titles(thin, "share"))
+        self.assertFalse(any("text-to-speech" in t.lower() for t in titles(thin, "collect")))
 
     def test_speech_collect_counts_every_open_dataset(self):
         thin = facts(**{**FULL, "cv_validated_hours": 5})
@@ -156,11 +157,11 @@ class GateTests(unittest.TestCase):
         speech_only = dict(open_speech_hours=4, web_text_words=0, wikipedia_articles=0, cldr_coverage=0, ui_ios=0,
                            ocr_google=0, tts_google=0, belebele=0)
         got = self.keys(**speech_only)
-        for k in ("llm-measure", "llm-reading", "cldr", "ui-none", "ocr-collect", "tts-collect"):
+        for k in ("llm-measure", "llm-reading", "cldr", "ui-none", "ocr-collect"):
             self.assertNotIn(k, got)
         self.assertIn("asr-collect", got)  # speech is still worth collecting
         with_text = self.keys(**{**speech_only, "web_text_words": 2e5})
-        for k in ("llm-measure", "llm-reading", "cldr", "ui-none", "ocr-collect", "tts-collect"):
+        for k in ("llm-measure", "llm-reading", "cldr", "ui-none", "ocr-collect"):
             self.assertIn(k, with_text)
 
     def test_speech_measurement_needs_a_model_or_speech(self):
