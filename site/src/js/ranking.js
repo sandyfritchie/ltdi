@@ -136,7 +136,7 @@ function rankSummary(ls) {
       const v = pct(by[t][key], total);
       return v ? `<i style="width:${v}%;background:var(${TIERC[t]})" title="${label[t]}: ${fmtPct(v)} of ${key === 'n' ? 'languages' : 'speakers'}\n${by[t].n.toLocaleString()} ${by[t].n === 1 ? 'language' : 'languages'} with ${people(by[t].sp)} speakers"></i>` : '';
     }).join('')}</div></div>`;
-  // Grouped by kind, two technologies each: no commercial or regional service (an open model or benchmark
+  // Grouped by kind, two technologies each: no commercial service (an open model or benchmark
   // alone still counts), the same definition as the Gaps column and the Charts bars' last two segments
   const noCommercial = (l, k) => !!l.gaps[k];
   const gapItem = k => {
@@ -158,7 +158,7 @@ function rankSummary(ls) {
       <div class="tbar-key">${tiers.map(t => `<span${TIER_DESC[t] ? ` title="${esc(TIER_DESC[t])}"` : ''}><i style="background:var(${TIERC[t]})"></i>${label[t]}</span>`).join('')}</div>
     </div>
     <div class="rsum-gaps">
-      <div class="eyebrow" title="No commercial or regional service found; an open model alone doesn't count. Text technologies count spoken varieties through the standard language their speakers write">Speakers with no commercial service found</div>
+      <div class="eyebrow" title="No commercial service found; an open model alone doesn't count. Text technologies count spoken varieties through the standard language their speakers write">Speakers with no commercial service found</div>
       <div class="rgaps">${gaps}</div>
     </div>
 `;

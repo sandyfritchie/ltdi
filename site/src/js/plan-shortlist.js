@@ -116,7 +116,7 @@ function planRows() {
 function planCells(r, T, sl = false) {
   const l = r.l, cons = [...(T.consumer || [])], baseId = !sl && plan.from.startsWith('svc:') ? plan.from.slice(4) : null;
   const others = cons.filter(id => id !== baseId), nOn = others.filter(id => l._offers.has(id)).length;
-  const reg = (T.regional || []).filter(id => id !== baseId && l._offers.has(id)).length;
+  const reg = (T.regional || []).filter(id => id !== baseId && l._offers.has(id)).map(id => SVC[id][0]);
   const models = (T.open || []).filter(id => id !== baseId && l._offers.has(id) && !(plan.com && RES[id] && RES[id].commercial === 'no')).map(id => {
     const name = PLAN_SHORT[id] || (SVC[id] || [id])[0];
     return name + (RES[id] && RES[id].commercial === 'no' ? '†' : '');
@@ -140,7 +140,7 @@ function planCells(r, T, sl = false) {
   const scripts = [...new Set(cs.flatMap(scriptsIn))].sort((a, b) => l._sc.indexOf(a) - l._sc.indexOf(b));
   const locales = cs.flatMap(c => scriptsIn(c).map(sc => `${l.code}-${sc}-${c.toUpperCase()}`));
   if (!cs.length) scripts.push(...l._sc.slice(0, 1));
-  return { scripts, locales, others: `${nOn} of ${others.length}${reg ? ' + regional' : ''}`, models: models.join(', ') || '—', data, kinds, short, need, countries: cs, qual: planQual(l) };
+  return { scripts, locales, others: `${nOn} of ${others.length}${reg.length ? ` + ${reg.join(', ')}` : ''}`, models: models.join(', ') || '—', data, kinds, short, need, countries: cs, qual: planQual(l) };
 }
 // up to four country codes, then how many more
 // up to four country codes, then how many more; where it's official (CLDR) in bold
@@ -303,7 +303,9 @@ function planRow(r, i, T, sl) {
 }
 function planPage() {
   const P = planRows(), T = P.T;
+  // by provider, alphabetically (open source last), then product
   const svcOpts = [...(T.consumer || []), ...(T.regional || []), ...(T.open || [])].filter(id => SVC[id])
+    .sort((a, b) => PROV_ORDER.indexOf(SVC[a][2]) - PROV_ORDER.indexOf(SVC[b][2]) || SVC[a][0].localeCompare(SVC[b][0]))
     .map(id => `<option value="svc:${id}"${plan.from === 'svc:' + id ? ' selected' : ''}>${esc(SVC[id][0])}${SVC[id][1] ? ` · ${esc(SVC[id][1])}` : ''}</option>`).join('');
   const shown = planSorted(P.rows, T, false).slice(0, plan.n);
   const scopeName = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c]).join(', ') : regionSel.size ? [...regionSel].join(', ') : 'the world';

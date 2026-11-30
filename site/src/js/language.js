@@ -9,17 +9,14 @@ const SVC = Object.fromEntries(DATA.services.map(s => [s.id, [s.name, kindParts(
 // benchmark results, shown in their own row under a technology's services, with the result in place of a tick
 const MEASURED_IDS = new Set(DATA.services.filter(s => s.role === 'measured').map(s => s.id));
 const result = f => f.unit === 'chrF' ? `${Math.round(f.value)} chrF` : f.unit === 'accuracy' ? `${Math.round(f.value * 100)}%` : f.unit === '% of English' ? `${Math.round(f.value)}% of English` : '';
-// Commitment signatories first (Gates Foundation, Sept 2026), then other large companies, smaller ones, open source; tiles follow this order
-const PROV = { google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', cohere: 'Cohere', xai: 'xAI', samsung: 'Samsung', open: 'Open source' };
-// Regional providers: one highlight chip for them all on language pages (most readers know the global ones)
-const REGIONAL = { yandex: 'Yandex', baidu: 'Baidu', naver: 'Naver', sarvam: 'Sarvam AI', lelapa: 'Lelapa AI', ghananlp: 'GhanaNLP', sunbird: 'Sunbird AI', bhashini: 'Bhashini', intron: 'Intron' };
-const PROV_ALL = { ...PROV, ...REGIONAL };
-// Tile order: the global providers, then regional ones, then open source
-const PROV_ORDER = [...Object.keys(PROV).filter(k => k !== 'open'), ...Object.keys(REGIONAL), 'open'];
+// Providers in alphabetical order, open source last; tiles, menus and keys all follow it
+const PROV = Object.fromEntries([...Object.entries({ google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', cohere: 'Cohere', xai: 'xAI', samsung: 'Samsung' ,  yandex: 'Yandex', baidu: 'Baidu', naver: 'Naver', sarvam: 'Sarvam AI', lelapa: 'Lelapa AI', ghananlp: 'GhanaNLP', sunbird: 'Sunbird AI', bhashini: 'Bhashini', intron: 'Intron'  })]
+  .sort((a, b) => a[1].localeCompare(b[1], 'en', { sensitivity: 'base' })).concat([['open', 'Open source']]));
+const PROV_ALL = PROV;
+const PROV_ORDER = Object.keys(PROV);
 // Provider highlight: dim every other provider's tiles (one rule per provider, so new providers just work)
 document.head.insertAdjacentHTML('beforeend', `<style>${Object.keys(PROV).map(k =>
-  `section.focus-${k} .tile[data-prov]:not([data-prov="${k}"]) { opacity: .3; }`).join('\n')}
-  section.focus-regional .tile[data-prov]:not([data-regional]) { opacity: .3; }</style>`);
+  `section.focus-${k} .tile[data-prov]:not([data-prov="${k}"]) { opacity: .3; }`).join('\n')}</style>`);
 // what's open on a language page: kept while the page redraws, reset on another language
 let provFocus = null, provsOpen = false, openFor = null;
 const techOpen = new Set();  // the technologies whose services are shown
@@ -113,7 +110,8 @@ function depthText(f, ind) {
 }
 // Benchmarks of some languages only (AfroBench: African languages; Global PIQA) show a tile only where they have a result
 const ONLY_IF_MEASURED = new Set(['llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_global_piqa']);
-// Regional providers appear only where they offer the language: a row of 'not yet' tiles for every language would be noise
+// Providers covering only some regions appear only where they offer the language: a row of 'not yet' tiles for every
+// language would be noise
 const LISTED_ONLY = new Set(Object.values(DATA.config.dimensions.tech.technologies).flatMap(t => t.listed_only || []));
 const regionalOn = (t, facts) => (t.regional || []).filter(id => facts[id] && facts[id].value);
 // stdOn: for a technology a variety's speakers can use in their standard only in part (text-to-speech), the
@@ -128,8 +126,7 @@ function svcTile(id, own, open, via, wname, stdOn) {
   // a benchmark's best result across several providers' models: the tile names the model ("Global PIQA: GPT-5.4 (2026)")
   const best = !prov && f && MEASURED_IDS.has(id) && (f.source || '').match(/^[^:]+: (.+) \(\d{4}\)$/);
   if (best) name = best[1];
-  const reg = prov in REGIONAL;
-  const pv = prov ? ` data-prov="${prov}"${reg ? ' data-regional' : ''} style="--p:var(--prov-${reg ? 'regional' : prov})"` : '';
+  const pv = prov ? ` data-prov="${prov}" style="--p:var(--prov-${prov})"` : '';
   const by = prov ? `<span class="by">${esc(PROV_ALL[prov] || prov)}</span>` : best ? '<span class="by">Best result</span>' : '';
   if (!f) return `<div class="tile off"${pv}><span class="mark" aria-hidden="true">–</span><div>${by}<b>${esc(name)}</b><small>${esc(kind)} · not benchmarked</small></div></div>`;
   const on = f.unit === 'bool' ? !!f.value : true;
@@ -144,7 +141,7 @@ function svcTile(id, own, open, via, wname, stdOn) {
     <div>${by}<b>${esc(name)}</b><small>${lo ? `Not in ${esc(kind[0].toLowerCase() + kind.slice(1))}` : esc(kind)}</small>${detail ? `<span class="det">${esc(detail)}</span>` : ''}</div></a>`;
 }
 
-// A technology's services, in tile order: the global providers, regional ones (where they offer it), open source,
+// A technology's services, in tile order: providers alphabetically (those covering some regions where they offer it), open source,
 // and benchmarks (some only where they cover the language)
 function techIds(t, tk, facts) {
   const ids = [...(t.consumer || []), ...regionalOn(t, facts), ...(t.open || []),
@@ -317,8 +314,10 @@ function dimPanel(l, key, color) {
   const vfacts = (DATA.via || {})[l.code], vd = l.via_dims && l.via_dims[key], w = BY[l.written_in], wname = w ? w.name : '';
   let body = '';
   if (key === 'tech') {
-    const provs = `<details class="provs"${provsOpen ? ' open' : ''}><summary>${TW}<span class="dd-title">Providers</span></summary><div class="provkey" role="group" aria-label="Highlight a provider"><span>Highlight</span>${Object.entries({ ...PROV, ...(Object.values(cfg.technologies).some(t => regionalOn(t, facts).length) ? { regional: 'Regional providers' } : {}) }).map(([k, n]) =>
-      `<button class="chip prov" id="pv-${k}" data-pv="${k}" aria-pressed="${provFocus === k}" style="--p:var(--prov-${k})"${k === 'regional' ? ` title="${esc(Object.values(REGIONAL).join(', '))}"` : ''}><i></i>${esc(n)}</button>`).join('')}</div></details>`;
+    // a chip for each provider with a tile on the page
+    const onPage = new Set(Object.entries(cfg.technologies).flatMap(([tk, t]) => t.indicator ? [] : techIds(t, tk, facts)).map(id => (SVC[id] || [])[2]));
+    const provs = `<details class="provs"${provsOpen ? ' open' : ''}><summary>${TW}<span class="dd-title">Providers</span></summary><div class="provkey" role="group" aria-label="Highlight a provider"><span>Highlight</span>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
+      `<button class="chip prov" id="pv-${k}" data-pv="${k}" aria-pressed="${provFocus === k}" style="--p:var(--prov-${k})"><i></i>${esc(PROV[k])}</button>`).join('')}</div></details>`;
     const rows = [];
     for (const [tk, t] of Object.entries(cfg.technologies)) {
       const s = d.indicators[tk], sv = s == null ? 'not measured' : s.toFixed(2);

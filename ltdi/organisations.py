@@ -14,8 +14,8 @@ from functools import lru_cache
 
 from . import CONFIG
 
-# Community and university work first, then regional providers, then everyone else
-ORDER = ("collective", "community", "university", "regional", "nonprofit", "open-source", "standards", "company")
+# Community and university work first, then everyone else; companies alphabetically, whatever their size
+ORDER = ("collective", "community", "university", "nonprofit", "open-source", "standards", "company")
 
 
 @lru_cache(maxsize=1)
@@ -43,4 +43,5 @@ def for_language(offers: set[str], facts: dict, label) -> list[dict]:
         w = label(i)
         if w not in o["what"]:
             o["what"].append(w)
-    return sorted(found.values(), key=lambda o: (_rank(o["kind"]), -len(o["what"]), o["organisation"]))
+    return sorted(found.values(), key=lambda o: (_rank(o["kind"]), -len(o["what"]) if "company" not in o["kind"].lower() else 0,
+                                                 o["organisation"].casefold()))

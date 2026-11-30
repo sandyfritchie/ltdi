@@ -124,11 +124,12 @@ service), Open only (open tools only), Data only, and None recorded. Stages
 say what exists, not how much: they aren't ordered by score, so a language in Open only can outscore
 one in Commercial.
 
-A service counts as major when its company sells it worldwide, rather than mainly in one country
-or region, and publishes a list of the languages it supports. Regional providers, which serve mainly one country or region
-(Yandex, Baidu, Naver Papago, Sarvam AI, Bhashini, Lelapa AI, GhanaNLP's Khaya, Sunbird AI, Intron), count together as one extra commercial service, and only for the
-languages one of them offers, at the best credit among them. So a regional provider can raise a
-language's score and close a gap, but never lowers the score of a language it doesn't serve.
+A service counts in a technology's share when its company sells it worldwide and publishes a list of the
+languages it supports. Services covering only some regions (Yandex, Baidu, Naver Papago, Sarvam AI,
+Bhashini, Lelapa AI, GhanaNLP's Khaya, Sunbird AI, Intron) count together as one extra commercial service,
+and only for the languages one of them offers, at the best credit among them. So such a service can raise a
+language's score and close a gap, but never lowers the score of a language it doesn't serve. On the site,
+providers are listed alphabetically (open source last) and aren't labelled by size or region.
 
 ## Sources
 
@@ -158,7 +159,7 @@ any name it can't resolve.
 | Tech | Spelling and grammar | Microsoft 365 proofing tools; LibreOffice Hunspell dictionaries and LanguageTool (open) | automated |
 | Checklists only | Word-frequency lists (not scored: the web text behind them is mostly what FineWeb-2 measures) | Corpus Crawler's language table (pinned), linking each language's list; shown in the keyboard and spelling readiness checklists and on language pages (`ltdi/collectors/corpuscrawler.py`) | automated |
 | Tech | Voice assistant (half weight) | Each company's assistant, old and new generations together: Google Assistant / Gemini for Home (speakers and displays; Gemini for Home's early-access languages are read from Google's help page), Siri, and Alexa / Alexa+ (Alexa's skills languages; Amazon publishes no language list for Alexa+, so Alexa+'s are those named in Amazon's launch announcements, or a country's main language where only the country is named; checked November 2026), Samsung's Bixby (the languages in Samsung's October 2026 announcement, `ltdi/collectors/docs_vendors.py`), and the AI apps' voice modes, ChatGPT Voice and Claude voice mode (each app's voice language setting, read from the app in November 2026, since neither company publishes a list) | automated, and read by hand |
-| Tech | Regional providers | Translation: Yandex, Baidu, Naver Papago, Sarvam AI, Bhashini, Lelapa AI, GhanaNLP Khaya, Sunbird AI. Speech recognition: Yandex SpeechKit, Sarvam, Bhashini, Lelapa, Khaya, Sunbird, Intron. Text-to-speech: Yandex SpeechKit, Sarvam, Bhashini, Khaya, Sunbird, Intron | read by hand from each provider's language list (`ltdi/collectors/regional.py`) |
+| Tech | Services covering some regions | Translation: Yandex, Baidu, Naver Papago, Sarvam AI, Bhashini, Lelapa AI, GhanaNLP Khaya, Sunbird AI. Speech recognition: Yandex SpeechKit, Sarvam, Bhashini, Lelapa, Khaya, Sunbird, Intron. Text-to-speech: Yandex SpeechKit, Sarvam, Bhashini, Khaya, Sunbird, Intron | read by hand from each provider's language list (`ltdi/collectors/regional.py`) |
 | Tech | Language identification (half weight) | GlotLID v3 and CLD3, both open; the open models are the product here | automated |
 | Tech | Locale data (half weight) | Unicode CLDR coverage level: basic, moderate or modern | automated |
 
@@ -291,7 +292,7 @@ history (`ltdi/collectors/history.py`) comes from sources with a public record:
 The Plan tab (`#plan`) answers a product team's question: given what we support today, which languages
 next? Choose a technology and a starting point (nothing, a tracked service's list, a pasted list of
 codes or names, or "underrepresented languages", which counts as covered every well-served language and
-lists the rest: well served is offered by at least half the major services tracked for the technology (or at
+lists the rest: well served is offered by at least half the worldwide services tracked for the technology (or at
 least three of them, `full_min`), the line behind the site's "full" coverage, and either an LTDI of at least 0.63,
 a little above where Medium starts so languages just over the line stay in (`served_min`), or, below that, with enough open data for the technology (`well_served`) and no
 poor accuracy measured independently), and optionally regions, countries or tiers, the same menus as the

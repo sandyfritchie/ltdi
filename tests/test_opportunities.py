@@ -32,13 +32,13 @@ class FindTests(unittest.TestCase):
 
     def test_keyboard_on_one_platform_is_share(self):
         fs = facts(**{**FULL, "kb_apple": 0})
-        self.assertIn("A keyboard layout exists but isn't on every major platform", titles(fs, "share"))
+        self.assertIn("A keyboard layout exists but isn't on every keyboard tracked", titles(fs, "share"))
 
     def test_tts_gap_is_always_a_share_card(self):
         none = {"tts_google": 0, "tts_azure": 0, "tts_amazon": 0, "tts_openai": 0, "tts_elevenlabs": 0, "tts_deepgram": 0, "tts_xai": 0,
                 "tts_apple": 0}
         self.assertTrue(any("text-to-speech" in t for t in titles(facts(**{**FULL, **none}), "share")))
-        self.assertIn("Text-to-speech is offered by 7 of 8 major services", titles(facts(**{**FULL, "tts_amazon": 0}), "share"))
+        self.assertIn("Text-to-speech is offered by 7 of 8 services sold worldwide", titles(facts(**{**FULL, "tts_amazon": 0}), "share"))
         thin = facts(**{**FULL, **none, "cv_validated_hours": 3})  # thin speech data: the first voice, no separate data card
         self.assertIn("No text-to-speech voice found among those tracked", titles(thin, "share"))
         self.assertFalse(any("text-to-speech" in t.lower() for t in titles(thin, "collect")))
@@ -51,7 +51,7 @@ class FindTests(unittest.TestCase):
 
     def test_open_ocr_without_a_service_is_share(self):
         fs = facts(**{**FULL, "ocr_google": 0, "ocr_azure": 0, "ocr_apple": 0, "ocr_abbyy": 0, "ocr_mistral": 0, "ocr_open_tesseract": 1})
-        self.assertIn("An open text recognition model exists, but no major service", titles(fs, "share"))
+        self.assertIn("An open text recognition model exists, but no service sold worldwide", titles(fs, "share"))
         fs = facts(**{**FULL, "ocr_google": 0, "ocr_azure": 0, "ocr_apple": 0, "ocr_abbyy": 0, "ocr_mistral": 0, "ocr_open_tesseract": 0})
         self.assertIn("No text recognition found, open or commercial, in the services tracked", titles(fs, "collect"))
 
@@ -71,7 +71,7 @@ class FindTests(unittest.TestCase):
 
     def test_open_keyboard_without_a_platform_is_share(self):
         fs = facts(**{**FULL, "kb_gboard": 0, "kb_apple": 0, "kb_swiftkey": 0, "kb_open_keyman": 1})
-        self.assertIn("Open keyboard layouts exist, but no major phone keyboard", titles(fs, "share"))
+        self.assertIn("Open keyboard layouts exist, but no phone keyboard tracked", titles(fs, "share"))
 
     def test_benchmarked_language_missing_from_apps_is_share(self):
         fs = facts(**{**FULL, "llm_app_copilot": 0})
@@ -79,7 +79,7 @@ class FindTests(unittest.TestCase):
 
     def test_interface_from_volunteer_translation(self):
         fs = facts(**{**FULL, "ui_ios": 0, "ui_windows": 0, "ui_office": 0, "ui_android": 0, "ui_firefox": 1})
-        self.assertIn("Volunteers translate an open browser, but no major platform", titles(fs, "share"))
+        self.assertIn("Volunteers translate an open browser, but no platform tracked", titles(fs, "share"))
 
     def test_unmeasured_llm_joins_the_llm_card(self):
         fs = facts(**{k: v for k, v in FULL.items() if k not in ("llm_global_mmlu_rel", "llm_app_copilot")})

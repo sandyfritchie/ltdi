@@ -64,7 +64,7 @@ RULES = {
                    "in CLDR Keyboards format so any platform can adopt it."},
     "kb-open": {"teams": ["keyboards", "standards"], "starter": ["kb_open_keyman", "cldr_coverage", "web_text_words"],
         "missing": "Agreement from speakers on one layout, converted to CLDR Keyboards format, then a launch on the "
-                   "major phone keyboards."},
+                   "phone keyboards."},
     "kb-features": {"teams": ["keyboards"], "starter": ["web_text_words", "wikipedia_articles"],
         "missing": "A word list and prediction model built from the web text, and native speakers to review the "
                    "suggestions."},
@@ -143,7 +143,7 @@ RULES = {
                    "Text rendered in common fonts can bootstrap a first model."},
     "proof-share": {"teams": ["proofing"], "starter": ["proof_hunspell", "proof_languagetool"],
         "missing": "Checking the open dictionary's licence and quality with native speakers, then packaging it "
-                   "for the major office suites and phone keyboards."},
+                   "for the office suites and phone keyboards."},
     "proof-build": {"teams": ["proofing", "data"], "starter": ["web_text_words", "wikipedia_articles"],
         "missing": "A word list built from the web text and reviewed by native speakers, in the open Hunspell "
                    "format that most spell-checkers read."},
@@ -178,20 +178,20 @@ RULES = {
 # model exists), hours and sets (open transcribed speech and how many datasets it spans).
 COVERAGE = {
     "kb-platform": ("keyboard", "some", "share",
-        lambda c: "A keyboard layout exists but isn't on every major platform",
-        lambda c: f"A layout ships on {c['n']} of {c['of']} major keyboards. Contributing it to CLDR Keyboards, the "
+        lambda c: "A keyboard layout exists but isn't on every keyboard tracked",
+        lambda c: f"A layout ships on {c['n']} of {c['of']} keyboards tracked. Contributing it to CLDR Keyboards, the "
                   "open interchange format for layouts, would let any platform adopt it."),
     "kb-none": ("keyboard", "none", "share",
         lambda c: "No keyboard layout found in the sources tracked",
-        lambda c: "No major phone keyboard or open layout collection tracked has a layout for this language. Its "
+        lambda c: "No phone keyboard or open layout collection tracked has a layout for this language. Its "
                   "script is in Unicode, so a layout can be designed with speakers and shared in CLDR Keyboards "
                   "format for any platform to adopt."),
     "kb-open": ("keyboard", "open", "share",
-        lambda c: "Open keyboard layouts exist, but no major phone keyboard",
+        lambda c: "Open keyboard layouts exist, but no phone keyboard tracked",
         lambda c: "Community layouts are published under an open licence. Converting one to CLDR Keyboards format "
                   "would let phone keyboards adopt it."),
     "asr-vendors": ("speech_input", "some", "share",
-        lambda c: f"Speech-to-text is offered by {c['n']} of {c['of']} major services",
+        lambda c: f"Speech-to-text is offered by {c['n']} of {c['of']} services sold worldwide",
         lambda c: f"Some services already recognise this language. Open training data includes {_hours(c['hours'])} "
                   f"of speech data {c['sets']}."),
     "asr-none": ("speech_input", "open", "share",
@@ -199,7 +199,7 @@ COVERAGE = {
         lambda c: f"Open datasets hold {_hours(c['hours'])} of speech data"
                   + (", and an open model lists the language" if c["open"] else "") + "."),
     "tts-vendors": ("tts", "some", "share",
-        lambda c: f"Text-to-speech is offered by {c['n']} of {c['of']} major services",
+        lambda c: f"Text-to-speech is offered by {c['n']} of {c['of']} services sold worldwide",
         lambda c: "Some cloud services already have a voice for this language"
                   + (", and an open model can speak it." if c["open"] else ".")),
     "tts-share": ("tts", "open", "share",
@@ -208,22 +208,22 @@ COVERAGE = {
                   + ("An open text-to-speech model already speaks it. " if c["open"] else "")
                   + f"Open datasets hold {_hours(c['hours'])} of speech data."),
     "ui-platforms": ("interface", "some", "share",
-        lambda c: f"The interface is translated on {c['n']} of {c['of']} major platforms",
+        lambda c: f"The interface is translated on {c['n']} of {c['of']} platforms tracked",
         lambda c: "People can already use some phone and computer platforms in this language. Shared terminology "
                   "would make the remaining ones faster to translate."),
     "ui-community": ("interface", "open", "share",
-        lambda c: "Volunteers translate an open browser, but no major platform",
+        lambda c: "Volunteers translate an open browser, but no platform tracked",
         lambda c: "A volunteer community already maintains a full browser translation, with terminology a platform "
                   "could build on."),
     "ui-none": ("interface", "none", "share",
         lambda c: "Not found as an interface language on the platforms and open projects tracked",
         lambda c: "None of the phone and computer platforms tracked can be set to this language, so their apps are used in a second language."),
     "ocr-vendors": ("ocr", "some", "share",
-        lambda c: f"Text recognition is offered by {c['n']} of {c['of']} major services",
+        lambda c: f"Text recognition is offered by {c['n']} of {c['of']} services sold worldwide",
         lambda c: "Some services already read printed text in this language"
                   + (", and an open OCR model covers it." if c["open"] else ".")),
     "ocr-open": ("ocr", "open", "share",
-        lambda c: "An open text recognition model exists, but no major service",
+        lambda c: "An open text recognition model exists, but no service sold worldwide",
         lambda c: "An open OCR model reads printed text in this language. Text recognition also turns printed books "
                   "into training data for every other technology."),
     "ocr-collect": ("ocr", "none", "collect",
@@ -234,7 +234,7 @@ COVERAGE = {
         lambda c: "An open dictionary or grammar checker covers this language, but the most widely used word "
                   "processors don't check it yet."),
     "va-vendors": ("assistant", "some", "share",
-        lambda c: f"{c['n']} of {c['of']} major voice assistants understand this language",
+        lambda c: f"{c['n']} of {c['of']} voice assistants tracked understand this language",
         lambda c: "One assistant already works in this language, so speech-to-text, text-to-speech and language "
                   "understanding have been shown to be feasible."),
 }
@@ -410,7 +410,7 @@ def _and(parts: list[str]) -> str:
 OPEN_NOUN = {"keyboard": ("open source layout collection", "open source layout collections"),
              "interface": ("volunteer translation", "volunteer translations"),
              "proofing": ("open source spell-checker", "open source spell-checkers")}
-NOUN = {"keyboard": ("major keyboards", "On"), "interface": ("platforms", "On"), "llm": ("providers", "Listed by"),
+NOUN = {"keyboard": ("keyboards", "On"), "interface": ("platforms", "On"), "llm": ("providers", "Listed by"),
         "assistant": ("assistants", "Offered by")}
 NEG = {"On": "Not on", "Listed by": "Not listed by", "Offered by": "Not offered by"}
 
@@ -448,7 +448,7 @@ def _va_needs(f: dict[str, Record], x: dict, offered: dict) -> list[list[str]]:
         rows.append(["Build a text-to-speech voice", "No voice found, open or commercial."])
     elif _v(f, "tts_open_espeak") and not any(_v(f, i) for i in TTS_OPEN if i != "tts_open_espeak"):
         rows.append(["Build a more natural text-to-speech voice", "The only open text-to-speech is eSpeak's, which sounds robotic."])
-    # an LLM: only where no major provider lists the language (one that does is the assistant's LLM)
+    # an LLM: only where no worldwide provider lists the language (one that does is the assistant's LLM)
     llms = [OPEN_LLM_NAMES[i] for i in OPEN_LLM if _v(f, i)]
     if offered.get("llm"):
         pass
@@ -636,7 +636,7 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
     # Translation: the open model and FLORES-200 make every gap a launch
     mt_n = offered["mt"]
     if mt_n < len(MT) and (_v(f, "mt_open_nllb") or mt_n):
-        add("mt-vendors", "share", "mt", f"Translation is offered by {mt_n} of {len(MT)} major services",
+        add("mt-vendors", "share", "mt", f"Translation is offered by {mt_n} of {len(MT)} services sold worldwide",
             "An open model and the FLORES-200 evaluation set already cover this language, so the main "
             "remaining step is a product launch.",
             (len(MT) - mt_n) / len(MT), MT + ["mt_open_nllb", "flores200"],
@@ -670,7 +670,7 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
             (len(apps) - apps_n) / len(apps), APPS + llm, line("llm"))
     elif any(i in f for i in apps) and not apps_n and has_text:
         add("llm-none", "share", "llm", "Not in the LLM providers' language lists tracked",
-            f"None of the {len(apps)} major LLM providers tracked lists this language, and no LLM benchmark "
+            f"None of the {len(apps)} worldwide LLM providers tracked lists this language, and no LLM benchmark "
             "tracked covers it, so there's no sign that any model works in it yet.",
             1.0, APPS + OPEN_LLM + LLM, line("llm"))
     if not _v(f, "belebele") and has_text:
@@ -689,12 +689,12 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
     # Voice assistants: none yet, but speech recognition and a voice exist
     if any(i in f for i in VA) and not offered["assistant"] and offered["speech_input"] and offered["tts"]:
         add("va-ready", "share", "assistant", "The building blocks for a voice assistant exist",
-            "Commercial speech-to-text and text-to-speech both exist, but no major assistant "
+            "Commercial speech-to-text and text-to-speech both exist, but no assistant tracked "
             "understands spoken requests in this language yet.",
             1.0, VA + ASR + TTS, f"{exists('assistant')}, commercial speech-to-text and text-to-speech available")
     elif any(i in f for i in VA) and not offered["assistant"] and (cv or any(_v(f, i) for i in ASR + ASR_OPEN)):
         add("va-none", "share", "assistant", "No voice assistant tracked understands this language",
-            f"None of the {len(VA)} major voice assistants tracked understands spoken requests in this language, "
+            f"None of the {len(VA)} voice assistants tracked understands spoken requests in this language, "
             "and commercial speech-to-text or text-to-speech is missing too.",
             1.0, VA + ASR_OPEN + TTS_OPEN + OPEN_LLM, line("assistant"))
 
@@ -751,9 +751,9 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
         n = offered[name]
         regional = [i for i in t.get("regional", []) if _v(f, i)]
         add(key, "share", name, title,
-            f"None of the {len(cons)} major {noun} tracked offers this language"
-            + (f"; {'a regional service does' if len(regional) == 1 else 'regional services do'} "
-               f"({_and([SERVICE_NAMES.get(i, i) for i in regional])})" if regional and not n else "")
+            f"None of the {len(cons)} worldwide {noun} tracked offers this language"
+            + (f"; {_and([SERVICE_NAMES.get(i, i) for i in regional])} {'does' if len(regional) == 1 else 'do'}"
+               if regional and not n else "")
             + ".", (len(cons) - n) / len(cons), cons + t.get("regional", []) + t.get("open", []), line(name))
     # What it takes, as practical steps (shown under "Still needed"): what to collect, build, test and ship,
     # given what the language already has. Folded cards add theirs (_fold).
@@ -763,8 +763,8 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
     def launch(name: str, noun: str) -> list[str]:
         n, k = offered.get(name, 0), n_of.get(name, 0)
         return [f"Launch it in the {noun} that lack it",
-                f"{k - n} of the {k} major {noun} tracked " + ("doesn't" if k - n == 1 else "don't") + " offer it yet." if n else
-                f"None of the {k} major {noun} tracked offers it yet."]
+                f"{k - n} of the {k} worldwide {noun} tracked " + ("doesn't" if k - n == 1 else "don't") + " offer it yet." if n else
+                f"None of the {k} worldwide {noun} tracked offers it yet."]
 
     def steps(key: str) -> list[list[str]]:
         fam = key.split("-")[0]
@@ -822,8 +822,8 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
             s.append(["Test with native speakers", "Everyday tasks (questions, writing, summarising) rated for accuracy and fluency."])
             if key in ("llm-none", "llm-first", "llm-improve"):
                 s.append(["Adapt a multilingual model", "More of the language in pretraining or fine-tuning, then test again."])
-            s.append(["List it in the apps", f"{n_of['llm'] - offered['llm']} of the {n_of['llm']} major LLM providers tracked "
-                      + ("doesn't" if n_of['llm'] - offered['llm'] == 1 else "don't") + " list it yet." if offered["llm"] else f"None of the {n_of['llm']} major LLM providers tracked lists it yet."])
+            s.append(["List it in the apps", f"{n_of['llm'] - offered['llm']} of the {n_of['llm']} worldwide LLM providers tracked "
+                      + ("doesn't" if n_of['llm'] - offered['llm'] == 1 else "don't") + " list it yet." if offered["llm"] else f"None of the {n_of['llm']} worldwide LLM providers tracked lists it yet."])
         elif fam == "kb":
             if key == "kb-features":
                 s.append(["Build a word list", f"From web text ({_words(words)} words found) and dictionaries."])

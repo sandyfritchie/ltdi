@@ -36,23 +36,23 @@ llm_afrobench_gemini,McGill NLP and Masakhane,University lab and research commun
 bench_global_piqa,Multilingual Representation Learning (MRL) workshop,Research community,https://mrlbenchmarks.github.io/,https://arxiv.org/abs/2510.24081
 bench_mmlu_prox,University of Tokyo and co-authors,University lab,https://mmluprox.github.io/,https://aclanthology.org/2025.emnlp-main.79
 ud_treebank_words,Universal Dependencies contributors,Research community,https://universaldependencies.org/,https://universaldependencies.org/
-mt_sarvam,Sarvam AI,Regional provider,https://www.sarvam.ai/,https://www.sarvam.ai/
-asr_sarvam,Sarvam AI,Regional provider,https://www.sarvam.ai/,https://www.sarvam.ai/
-tts_sarvam,Sarvam AI,Regional provider,https://www.sarvam.ai/,https://www.sarvam.ai/
-mt_lelapa,Lelapa AI,Regional provider,https://lelapa.ai/,https://lelapa.ai/
-asr_lelapa,Lelapa AI,Regional provider,https://lelapa.ai/,https://lelapa.ai/
-mt_khaya,GhanaNLP,Regional provider,https://ghananlp.org/,https://ghananlp.org/
-asr_khaya,GhanaNLP,Regional provider,https://ghananlp.org/,https://ghananlp.org/
-tts_khaya,GhanaNLP,Regional provider,https://ghananlp.org/,https://ghananlp.org/
-mt_sunbird,Sunbird AI,Regional provider,https://sunbird.ai/,https://sunbird.ai/
-asr_sunbird,Sunbird AI,Regional provider,https://sunbird.ai/,https://sunbird.ai/
-tts_sunbird,Sunbird AI,Regional provider,https://sunbird.ai/,https://sunbird.ai/
-mt_yandex,Yandex,Regional provider,https://yandex.cloud/,https://yandex.cloud/
-asr_yandex,Yandex,Regional provider,https://yandex.cloud/,https://yandex.cloud/
-tts_yandex,Yandex,Regional provider,https://yandex.cloud/,https://yandex.cloud/
-mt_baidu,Baidu,Regional provider,https://fanyi-api.baidu.com/,https://fanyi-api.baidu.com/
-mt_alibaba,Alibaba Cloud,Regional provider,https://www.alibabacloud.com/,https://www.alibabacloud.com/
-mt_papago,Naver,Regional provider,https://papago.naver.com/,https://papago.naver.com/
+mt_sarvam,Sarvam AI,Company,https://www.sarvam.ai/,https://www.sarvam.ai/
+asr_sarvam,Sarvam AI,Company,https://www.sarvam.ai/,https://www.sarvam.ai/
+tts_sarvam,Sarvam AI,Company,https://www.sarvam.ai/,https://www.sarvam.ai/
+mt_lelapa,Lelapa AI,Company,https://lelapa.ai/,https://lelapa.ai/
+asr_lelapa,Lelapa AI,Company,https://lelapa.ai/,https://lelapa.ai/
+mt_khaya,GhanaNLP,Company,https://ghananlp.org/,https://ghananlp.org/
+asr_khaya,GhanaNLP,Company,https://ghananlp.org/,https://ghananlp.org/
+tts_khaya,GhanaNLP,Company,https://ghananlp.org/,https://ghananlp.org/
+mt_sunbird,Sunbird AI,Company,https://sunbird.ai/,https://sunbird.ai/
+asr_sunbird,Sunbird AI,Company,https://sunbird.ai/,https://sunbird.ai/
+tts_sunbird,Sunbird AI,Company,https://sunbird.ai/,https://sunbird.ai/
+mt_yandex,Yandex,Company,https://yandex.cloud/,https://yandex.cloud/
+asr_yandex,Yandex,Company,https://yandex.cloud/,https://yandex.cloud/
+tts_yandex,Yandex,Company,https://yandex.cloud/,https://yandex.cloud/
+mt_baidu,Baidu,Company,https://fanyi-api.baidu.com/,https://fanyi-api.baidu.com/
+mt_alibaba,Alibaba Cloud,Company,https://www.alibabacloud.com/,https://www.alibabacloud.com/
+mt_papago,Naver,Company,https://papago.naver.com/,https://papago.naver.com/
 speech_voxpopuli,Meta AI,Company research lab,https://ai.meta.com/research/,https://arxiv.org/abs/2101.00390
 speech_mdc,Mozilla Data Collective (Mozilla Foundation),Nonprofit data platform,https://mozilladatacollective.com/,https://www.mozillafoundation.org/en/meet-mozilla/press-center/mozilla-data-collective-launches/
 speech_mdc_nc,Mozilla Data Collective (Mozilla Foundation),Nonprofit data platform,https://mozilladatacollective.com/,https://www.mozillafoundation.org/en/meet-mozilla/press-center/mozilla-data-collective-launches/
@@ -77,11 +77,11 @@ speech_afrivoice_digital_umuganda,Digital Umuganda,Company,https://digitalumugan
 speech_afrivoice_scripted_digital_umuganda,Digital Umuganda,Company,https://digitalumuganda.com/,https://huggingface.co/datasets/DigitalUmuganda/Afrivoice_Kinyarwanda
 speech_nchlt_speech,CSIR Meraka Institute and North-West University (via SADiLaR),Government research council and university,https://sadilar.org/,https://repo.sadilar.org/
 speech_openslr_spontaneous_non_commercial,Jonathan D. Amith and collaborators (via OpenSLR),University research project,https://www.openslr.org/89/,https://www.openslr.org/resources.php
-asr_bhashini,"Bhashini (Ministry of Electronics and IT, Government of India)",Regional provider,https://bhashini.gov.in/,https://bhashini.gov.in/ulca/model/explore-models
-tts_bhashini,"Bhashini (Ministry of Electronics and IT, Government of India)",Regional provider,https://bhashini.gov.in/,https://bhashini.gov.in/ulca/model/explore-models
-mt_bhashini,"Bhashini (Ministry of Electronics and IT, Government of India)",Regional provider,https://bhashini.gov.in/,https://bhashini.gov.in/ulca/model/explore-models
-asr_intron,Intron,Regional provider,https://intron.io/,https://docs.voice.intron.io/docs/index/introduction
-tts_intron,Intron,Regional provider,https://intron.io/,https://docs.voice.intron.io/docs/index/introduction
+asr_bhashini,"Bhashini (Ministry of Electronics and IT, Government of India)",Company,https://bhashini.gov.in/,https://bhashini.gov.in/ulca/model/explore-models
+tts_bhashini,"Bhashini (Ministry of Electronics and IT, Government of India)",Company,https://bhashini.gov.in/,https://bhashini.gov.in/ulca/model/explore-models
+mt_bhashini,"Bhashini (Ministry of Electronics and IT, Government of India)",Company,https://bhashini.gov.in/,https://bhashini.gov.in/ulca/model/explore-models
+asr_intron,Intron,Company,https://intron.io/,https://docs.voice.intron.io/docs/index/introduction
+tts_intron,Intron,Company,https://intron.io/,https://docs.voice.intron.io/docs/index/introduction
 speech_wazobiaspeech_african_voices_nigeria,Data Science Nigeria and EqualyzAI,Non-profit and company,https://www.datasciencenigeria.org/,https://huggingface.co/Africanvoice
 ui_mediawiki,translatewiki.net volunteers (Wikimedia's MediaWiki),Volunteer community,https://translatewiki.net/,https://translatewiki.net/wiki/Translating:MediaWiki
 mt_open_madlad,Google Research,Company research lab,https://research.google/,https://github.com/google-research/google-research/tree/master/madlad_400

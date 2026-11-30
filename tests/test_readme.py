@@ -12,7 +12,7 @@ class ReadmeTests(unittest.TestCase):
         techs = load_config()["dimensions"]["tech"]["technologies"]
         missing = []
         for s in services():
-            label = "Regional providers" if s["role"] == "regional" else techs[s["technology"]]["label"]
+            label = "Services covering some regions" if s["role"] == "regional" else techs[s["technology"]]["label"]
             row = next((r for r in rows if r.split("|")[2].strip().startswith(label)), "")
             names = [s["name"], s["provider"].capitalize()] if s["role"] == "measured" else [s["name"]]
             if not any(n.lower() in row.lower() for n in names):
