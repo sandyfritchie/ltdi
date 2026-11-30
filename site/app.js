@@ -2851,17 +2851,17 @@ function comparePage() {
   };
   const addable = cmp.m === 'p' ? cmpProvsFor(cmp.t).filter(p => !cmp.provs.includes(p)).map(p => [p, cmpProvName(p)])
     : cmpTechsFor(cmp.p).filter(t => !cols.some(c => c[0] === t)).map(t => [t, CFG.tech.technologies[t].label]);
-  const add = addable.length ? `<select id="cm-add" aria-label="${cmp.m === 'p' ? 'Add a provider' : 'Add a technology'}"><option value="">${cmp.m === 'p' ? 'Add a provider' : 'Add a technology'}</option>${addable.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select>` : '';
+  // always there, so nothing beside it moves; with nothing left to add, disabled
+  const add = `<select id="cm-add" aria-label="${cmp.m === 'p' ? 'Add a provider' : 'Add a technology'}"${addable.length ? '' : ' disabled'}><option value="">${cmp.m === 'p' ? 'Add a provider' : 'Add a technology'}</option>${addable.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select>`;
   const what = cmp.m === 'p' ? `<select id="cm-t" aria-label="Technology">${Object.entries(CFG.tech.technologies).map(([k, t]) => `<option value="${k}"${k === cmp.t ? ' selected' : ''}>${esc(t.label)}</option>`).join('')}</select>`
     : `<select id="cm-p" aria-label="Provider">${Object.entries(PROV).map(([k, n]) => `<option value="${k}"${k === cmp.p ? ' selected' : ''}>${esc(n)}</option>`).join('')}<optgroup label="Regional providers">${Object.entries(REGIONAL).map(([k, n]) => `<option value="${k}"${k === cmp.p ? ' selected' : ''}>${esc(n)}</option>`).join('')}</optgroup></select>`;
   $('#view').innerHTML = `
     <h2 class="sronly">Compare</h2>
-    <div class="controls"><span id="cmregwrap">${regionPicker()}</span><span id="cmctrywrap">${countryPicker()}</span><span id="cmtierwrap">${tierPicker()}</span>
-      <select id="cm-m" aria-label="Compare"><option value="p"${cmp.m === 'p' ? ' selected' : ''}>Compare providers</option><option value="t"${cmp.m === 't' ? ' selected' : ''}>Compare technologies</option></select>
-      ${what}
-    </div>
+    <div class="controls"><span id="cmregwrap">${regionPicker()}</span><span id="cmctrywrap">${countryPicker()}</span><span id="cmtierwrap">${tierPicker()}</span></div>
     <section class="chart">
-      <div class="plan-tablehead"><h3>${cmp.m === 'p' ? `${esc(CFG.tech.technologies[cmp.t].label)}: languages by provider` : `${esc(cmpProvName(cmp.p))}: languages by technology`}</h3><span class="cm-tools">${add}<label class="switch" title="Only the languages some columns have and others don't"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label> <button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
+      <div class="plan-tablehead"><h3>${cmp.m === 'p' ? `${esc(CFG.tech.technologies[cmp.t].label)}: languages by provider` : `${esc(cmpProvName(cmp.p))}: languages by technology`}</h3><span><button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
+      <div class="cm-bar"><select id="cm-m" aria-label="Compare"><option value="p"${cmp.m === 'p' ? ' selected' : ''}>Compare providers</option><option value="t"${cmp.m === 't' ? ' selected' : ''}>Compare technologies</option></select>
+        ${what}${add}<label class="switch" title="Only the languages some columns have and others don't"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label></div>
       <div class="tablebox"><table class="plantab cmptab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang">Language</th><th class="pc-code">Code</th><th class="num cm-spk">Speakers</th>${cols.map(head).join('')}</tr></thead>
       <tbody>${shown.map((r, i) => `<tr><td class="num">${i + 1}</td><td class="pc-ln"><a href="${LH(r.l.code)}" title="${esc(r.l.name)}">${esc(r.l.name)}</a></td><td class="pc-m">${r.l.code}</td><td class="num">${vSpk(r.l) ? people(vSpk(r.l)) : '—'}</td>${r.lv.map((v, j) => `<td class="cm-c"${v === 'part' ? ` title="${esc(cmpPartTitle(r.l, cols[j]))}"` : ''}>${CMP_MARK[v]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       ${!cols.length ? `<p class="note">Add a ${cmp.m === 'p' ? 'provider' : 'technology'} to compare.</p>` : rows.length > shown.length ? `<button type="button" class="chip more" id="cm-more">Show ${Math.min(100, rows.length - shown.length)} more</button>` : ''}
