@@ -324,6 +324,13 @@ The **shortlist** (`#shortlist?codes=...`) collects languages from the + in the 
 language pages into one table with the same columns and their combined reach. The link carries the
 list, so a colleague opens the same table; it also downloads as CSV.
 
+The Compare tab (`#compare`) shows which languages providers support now: one technology across several
+providers (`#compare?m=p&t=speech_input&c=google.apple`), or one provider across several technologies
+(`#compare?m=t&p=apple`), never both at once. Each provider counts by its main product for a technology, as
+on Charts; "Some" means only some of its main products offer the language (Google's speech-to-text in
+Cloud but not Gboard, say). Columns are added and removed in the table's heading; the link carries them,
+and the table downloads as CSV.
+
 Language pages say how much open speech is licensed for commercial use (Yoruba: about 20 of 627
 hours, the rest NaijaVoices, CC BY-NC-SA), and starter kits have a commercial-use column.
 

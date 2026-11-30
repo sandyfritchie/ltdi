@@ -635,6 +635,16 @@ details.method summary { cursor: pointer; font: 700 15px var(--font-display); fo
 .plantab .pc-n { width: 3em; } .plantab .pc-lang { width: 11rem; } .plantab thead tr { height: 4rem; }  /* room for the speech columns' two-line headings */ .plantab td.pc-ln { font-size: 14px; line-height: 1.35; } .plantab .pc-code { width: 3.7em; }
 .plantab .pc-now { width: 8.4em; } .plantab .pc-q { width: 4.8em; } .plantab .pc-fl { text-align: center; } .plantab th.pc-fl button.sort { justify-content: center; } .plantab .pc-mod { width: 12.6em; } .plantab .pc-cty { width: 6.5em; }
 .plantab .pc-m { font: 12.5px/1.9 var(--font-mono); color: var(--ink); }
+/* Compare: a column per provider or technology, all the same width */
+.cmptab { min-width: 0; } .cmptab .cm-spk { width: 7rem; } .cmptab .cm-col { width: 8.6rem; } .cmptab .cm-addcol { width: 12rem; }
+.cmptab th.cm-col { vertical-align: bottom; } .cmptab .cm-h { display: flex; align-items: center; gap: 5px; font-weight: 700; }
+.cmptab .cm-h .ticon { width: 16px; height: 16px; color: var(--accent); }
+.cmptab th.cm-col small { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.cmptab .cm-x { margin-inline-start: auto; border: 0; background: none; color: var(--muted); font: inherit; font-size: 16px; line-height: 1; padding: 0 2px; cursor: pointer; }
+.cmptab .cm-x:hover, .cmptab .cm-x:focus-visible { color: var(--ink); }
+.cmptab td.cm-c { font-size: 14px; } .cmptab .cm-on { color: var(--accent); font-weight: 700; }
+.cmptab .cm-part { font-size: 12.5px; color: var(--ink); cursor: help; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }
+.cmptab th.cm-addcol select { width: 11em; }
 .plantab td.pc-src { cursor: help; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }  /* hover for the datasets */
 .plantab td { vertical-align: top; overflow-wrap: anywhere; }
 .plantab th, .plantab td { padding-left: 7px; padding-right: 7px; } .plantab th:first-child, .plantab td:first-child { padding-left: 12px; }

@@ -2785,6 +2785,117 @@ function planPage() {
   wireMsel('pltierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { redraw(); reopen('pltierwrap'); });
 }
 
+// Compare: which languages providers support now. Either one technology across several providers
+// (Google and Apple speech-to-text), or one provider across several technologies; never both at once.
+// Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts.
+const CMP_MAIN = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more').map(([k]) => k);
+const cmp = { m: 'p', t: 'speech_input', provs: ['google', 'apple'], p: 'google', techs: null, n: 100 };
+const cmpProvName = p => PROV_ALL[p] || p;
+const cmpIds = (t, p) => mainIds(CFG.tech.technologies[t], p);
+// The providers with a main product for a technology, and the technologies a provider has one for
+const cmpProvsFor = t => Object.keys(PROV_ALL).filter(p => cmpIds(t, p).length);
+const cmpTechsFor = p => Object.keys(CFG.tech.technologies).filter(t => cmpIds(t, p).length);
+// The table's columns: [technology, provider] pairs
+function cmpCols() {
+  if (cmp.m === 'p') return cmp.provs.filter(p => cmpIds(cmp.t, p).length).map(p => [cmp.t, p]);
+  const techs = cmp.techs || CMP_MAIN.filter(t => cmpIds(t, cmp.p).length);
+  return techs.filter(t => cmpIds(t, cmp.p).length).map(t => [t, cmp.p]);
+}
+// full: every main product offers it; part: some of them do (Google's Cloud and Gboard, say)
+function cmpLevel(l, t, p) {
+  const ids = cmpIds(t, p), n = ids.filter(id => l._offers.has(id)).length;
+  return n === ids.length ? 'full' : n ? 'part' : 'none';
+}
+const cmpProducts = (t, p) => cmpIds(t, p).map(id => [SVC[id][0], SVC[id][1]].filter(Boolean).join(' ')).join(', ');
+
+function cmpHash() {
+  const q = cmp.m === 'p' ? `m=p&t=${cmp.t}&c=${cmp.provs.join('.')}` : `m=t&p=${cmp.p}${cmp.techs ? `&c=${cmp.techs.join('.')}` : ''}`;
+  return `#compare?${q}`;
+}
+function cmpFromHash(h) {
+  const q = new URLSearchParams(h.split('?')[1] || '');
+  if (q.get('m') === 't') {
+    cmp.m = 't';
+    if (PROV_ALL[q.get('p')]) cmp.p = q.get('p');
+    cmp.techs = q.get('c') ? q.get('c').split('.').filter(t => CFG.tech.technologies[t]) : null;
+  } else if (q.get('m') === 'p') {
+    cmp.m = 'p';
+    if (CFG.tech.technologies[q.get('t')]) cmp.t = q.get('t');
+    if (q.get('c') != null) cmp.provs = q.get('c').split('.').filter(p => PROV_ALL[p]);
+  }
+}
+
+function cmpRows(cols) {
+  const rows = [];
+  for (const l of LANGS) {
+    if (!inView(l)) continue;
+    const lv = cols.map(([t, p]) => cmpLevel(l, t, p));
+    if (lv.some(v => v !== 'none')) rows.push({ l, lv });
+  }
+  return rows.sort((a, b) => (vSpk(b.l) || 0) - (vSpk(a.l) || 0) || a.l.name.localeCompare(b.l.name));
+}
+const CMP_MARK = { full: '<span class="cm-on" aria-label="Offered">✓</span>', part: '<span class="cm-part" aria-label="In some products">Some</span>', none: '<span class="muted" aria-label="Not found">–</span>' };
+
+function comparePage() {
+  const cols = cmpCols(), rows = cmpRows(cols), shown = rows.slice(0, cmp.n);
+  const count = i => rows.filter(r => r.lv[i] !== 'none').length;
+  const head = ([t, p], i) => {
+    const label = cmp.m === 'p' ? esc(cmpProvName(p)) : `${TICON[t] || ''}${esc(CFG.tech.technologies[t].label)}`;
+    return `<th class="cm-col" title="${esc(cmpProducts(t, p))}"><span class="cm-h">${label}<button type="button" class="cm-x" data-cmx="${i}" aria-label="Remove ${esc(cmp.m === 'p' ? cmpProvName(p) : CFG.tech.technologies[t].label)}">×</button></span><small>${count(i).toLocaleString()} languages</small></th>`;
+  };
+  const addable = cmp.m === 'p' ? cmpProvsFor(cmp.t).filter(p => !cmp.provs.includes(p)).map(p => [p, cmpProvName(p)])
+    : cmpTechsFor(cmp.p).filter(t => !cols.some(c => c[0] === t)).map(t => [t, CFG.tech.technologies[t].label]);
+  const add = addable.length ? `<select id="cm-add" aria-label="${cmp.m === 'p' ? 'Add a provider' : 'Add a technology'}"><option value="">${cmp.m === 'p' ? 'Add a provider' : 'Add a technology'}</option>${addable.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select>` : '';
+  const what = cmp.m === 'p' ? `<select id="cm-t" aria-label="Technology">${Object.entries(CFG.tech.technologies).map(([k, t]) => `<option value="${k}"${k === cmp.t ? ' selected' : ''}>${esc(t.label)}</option>`).join('')}</select>`
+    : `<select id="cm-p" aria-label="Provider">${Object.entries(PROV).map(([k, n]) => `<option value="${k}"${k === cmp.p ? ' selected' : ''}>${esc(n)}</option>`).join('')}<optgroup label="Regional providers">${Object.entries(REGIONAL).map(([k, n]) => `<option value="${k}"${k === cmp.p ? ' selected' : ''}>${esc(n)}</option>`).join('')}</optgroup></select>`;
+  $('#view').innerHTML = `
+    <h2 class="sronly">Compare</h2>
+    <div class="controls"><span id="cmregwrap">${regionPicker()}</span><span id="cmctrywrap">${countryPicker()}</span><span id="cmtierwrap">${tierPicker()}</span>
+      <select id="cm-m" aria-label="Compare"><option value="p"${cmp.m === 'p' ? ' selected' : ''}>Compare providers</option><option value="t"${cmp.m === 't' ? ' selected' : ''}>Compare technologies</option></select>
+      ${what}
+    </div>
+    <section class="chart">
+      <div class="plan-tablehead"><h3>${cmp.m === 'p' ? `${esc(CFG.tech.technologies[cmp.t].label)}: languages by provider` : `${esc(cmpProvName(cmp.p))}: languages by technology`}</h3><span><button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
+      <div class="tablebox"><table class="plantab cmptab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang">Language</th><th class="pc-code">Code</th><th class="num cm-spk">Speakers</th>${cols.map(head).join('')}<th class="cm-addcol">${add}</th></tr></thead>
+      <tbody>${shown.map((r, i) => `<tr><td class="num">${i + 1}</td><td class="pc-ln"><a href="${LH(r.l.code)}">${esc(r.l.name)}</a></td><td class="pc-m">${r.l.code}</td><td class="num">${vSpk(r.l) ? people(vSpk(r.l)) : '—'}</td>${r.lv.map((v, j) => `<td class="cm-c"${v === 'part' ? ` title="${esc(cmpPartTitle(r.l, cols[j]))}"` : ''}>${CMP_MARK[v]}</td>`).join('')}<td></td></tr>`).join('')}</tbody></table></div>
+      ${!cols.length ? `<p class="note">Add a ${cmp.m === 'p' ? 'provider' : 'technology'} to compare.</p>` : rows.length > shown.length ? `<button type="button" class="chip more" id="cm-more">Show 100 more</button>` : ''}
+    </section>`;
+  const redraw = () => { history.replaceState(history.state, '', cmpHash()); const y = scrollY; comparePage(); scrollTo(0, y); };
+  $('#cm-m').onchange = e => { cmp.m = e.target.value; cmp.n = 100; redraw(); };
+  if ($('#cm-t')) $('#cm-t').onchange = e => { cmp.t = e.target.value; cmp.n = 100; redraw(); };
+  if ($('#cm-p')) $('#cm-p').onchange = e => { cmp.p = e.target.value; cmp.techs = null; cmp.n = 100; redraw(); };
+  if ($('#cm-add')) $('#cm-add').onchange = e => {
+    const k = e.target.value;
+    if (!k) return;
+    if (cmp.m === 'p') cmp.provs = [...cmp.provs, k]; else cmp.techs = [...cols.map(c => c[0]), k];
+    redraw();
+  };
+  $('#view').querySelectorAll('[data-cmx]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.cmx;
+    if (cmp.m === 'p') cmp.provs = cmp.provs.filter(p => p !== cols[i][1]); else cmp.techs = cols.map(c => c[0]).filter((_, j) => j !== i);
+    redraw();
+  });
+  if ($('#cm-more')) $('#cm-more').onclick = () => { cmp.n += 100; redraw(); };
+  $('#cm-csv').onclick = () => {
+    const q = s => /[",\n]/.test(s) ? `"${String(s).replace(/"/g, '""')}"` : s;
+    const name = ([t, p]) => cmp.m === 'p' ? cmpProvName(p) : CFG.tech.technologies[t].label;
+    const lines = [['Language', 'Code', 'Speakers', ...cols.map(name)].map(q).join(',')]
+      .concat(rows.map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), ...r.lv.map(v => ({ full: 'yes', part: 'some', none: '' })[v])].map(q).join(',')));
+    const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `ltdi-compare-${cmp.m === 'p' ? cmp.t : cmp.p}.csv`; document.body.appendChild(a); a.click(); a.remove();
+  };
+  $('#cm-link').onclick = async e => {
+    try { await navigator.clipboard.writeText(location.href.split('#')[0] + cmpHash()); e.target.textContent = 'Link copied'; } catch (err) { e.target.textContent = 'Copy the address bar'; }
+  };
+  wireMsel('cmregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('cmregwrap'); });
+  wireCountries('cmctrywrap', () => { redraw(); reopenCountries('cmctrywrap'); });
+  wireMsel('cmtierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { redraw(); reopen('cmtierwrap'); });
+}
+// "In some of its products": which of them offer it
+function cmpPartTitle(l, [t, p]) {
+  const ids = cmpIds(t, p);
+  return ids.map(id => `${[SVC[id][0], SVC[id][1]].filter(Boolean).join(' ')}: ${l._offers.has(id) ? 'offered' : 'not found'}`).join('\n');
+}
 // A language address that isn't a code the Index uses: its ISO 639-3 code, name, own name or another name
 function resolveLang(raw) {
   let q;
@@ -2869,18 +2980,19 @@ function route() {
   else if ((m = h.match(/^opp-([a-z0-9-]+)$/))) oppDetail(m[1]);
   else if (h === 'plan' || h.startsWith('plan?')) { planFromHash(h); planPage(); }
   else if (h === 'shortlist' || h.startsWith('shortlist?')) { slFromHash(h); shortlistPage(); }
+  else if (h === 'compare' || h.startsWith('compare?')) { cmpFromHash(h); comparePage(); }
   else ranking();
   // The Opportunities tab always opens the full list, with the filters left as they were
   const otab = document.getElementById('tab-opportunities');
   if (otab) otab.setAttribute('href', '#opportunities');
-  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : ['charts', 'map', 'about'].includes(h) ? h : h === 'providers' || h === 'download' ? 'about' : (h === '' || h === 'ranking') ? 'ranking' : '';
+  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : ['charts', 'map', 'about'].includes(h) ? h : h === 'providers' || h === 'download' ? 'about' : (h === '' || h === 'ranking') ? 'ranking' : '';
   tipHide();
-  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', about: 'About', providers: 'For providers', download: 'Download the database' };
+  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', about: 'About', providers: 'For providers', download: 'Download the database' };
   document.title = missing !== undefined || (lm && !BY[lm[1]]) ? 'Not found · Language Technology Development Index'
     : lm && BY[lm[1]] ? `${BY[lm[1]].name}: language technology support · LTDI`
     : TT[['providers', 'download'].includes(h) ? h : tab] ? `${TT[['providers', 'download'].includes(h) ? h : tab]} · Language Technology Development Index` : 'Language Technology Development Index';
   countView();
-  for (const t of ['ranking', 'map', 'charts', 'opportunities', 'plan', 'about']) {
+  for (const t of ['ranking', 'map', 'charts', 'opportunities', 'plan', 'compare', 'about']) {
     const a = document.getElementById('tab-' + t);
     if (a) t === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   }
