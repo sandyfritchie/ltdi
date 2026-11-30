@@ -2234,7 +2234,7 @@ function providersPage() {
     <p>Where a service's accuracy for a language has been measured independently of its provider, in the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years, the measurement scales the service's credit, from half for poor results to full for good ones. Figures a company publishes about its own service are shown on each language's page but don't change scores, so publishing accuracy never costs a company anything, and figures older than ${numWord(DATA.config.dimensions.tech.quality_max_age)} years are left out.</p>
     <p>For LLMs, the count is the languages each provider documents, from its official list: for some providers the languages of its chat app's interface, for others the languages its model supports, as each publishes them (the table below says which). A language-setting list names the languages an app's interface is translated into, and both companies that publish one say their assistants can be used in others too, so a language missing from it isn't counted against the app: it counts where it names a language and is left out where it doesn't. A model may also work, unevenly, in languages its company doesn't list; the Index counts what each company commits to, the one thing it can check the same way for every company.</p>
     <h3>Which providers count, and how</h3>
-    <p>A service counts as major when its provider offers it worldwide, rather than mainly in one country or region, and publishes a list of the languages it supports. Every such service the Index has found is tracked; if one is missing, say so (below) and it will be added from the next edition.</p>
+    <p>A service counts as worldwide when its provider offers it worldwide, rather than mainly in some countries or regions, and publishes a list of the languages it supports. Every such service the Index has found is tracked; if one is missing, say so (below) and it will be added from the next edition.</p>
     <p>For each technology, a language is widely available when at least half of the worldwide services tracked offer it, or at least ${numWord(DATA.config.dimensions.tech.full_min)} of them do; the second test keeps the bar from rising each time another service is tracked. A widely available language counts as well served if it's comfortably Medium or above overall, with an LTDI of at least ${DATA.config.dimensions.tech.served_min}. Below that it also has to have the open data the technology is built from (for speech, at least 1,000 hours of open transcribed speech; for translation, a million sentence pairs; for LLMs, a billion words of web text), with no independent measurement in the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years showing poor accuracy for it. Every other language is underrepresented for that technology, so being listed by several companies doesn't by itself take a language off that list. Services covering only some regions count together as one extra service where any of them offers a language. Open models count for less than commercial services, and never as a worldwide service.</p>
     <div class="tablebox"><table class="covtab provtab"><thead><tr><th>Technology</th><th>Service</th><th>Counted as</th><th class="num">Languages</th><th class="num">Entries in its list</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="note">Languages are counted among the ${(DATA.coverage || {}).n?.toLocaleString() || ''} ranked languages. Entries in a list are shown where they're known.</p>
@@ -2304,13 +2304,13 @@ FROM dataset_languages dl JOIN datasets d ON d.id = dl.dataset
 WHERE dl.language = 'ha' AND d.category = 'speech'
   AND d.counted AND d.commercial_use = 'yes'
 ORDER BY dl.amount DESC;</pre>
-    <p>Or, in Python with pandas, the languages with more than 100 hours of open speech and no speech-to-text from a major provider:</p>
+    <p>Or, in Python with pandas, the languages with more than 100 hours of open speech and no speech-to-text from a worldwide service:</p>
     <pre class="dbcode">import pandas as pd
 t = lambda n: pd.read_csv(f"ltdi-database-${esc(ed)}/{n}.csv")
 langs, facts, svc, offers = t("languages"), t("language_facts"), t("services"), t("service_languages")
 hours = facts[facts.indicator == "open_speech_hours"].set_index("language").value
-major_asr = svc[(svc.technology == "speech_input") &amp; (svc.role == "consumer")].id
-served = set(offers[offers.service.isin(major_asr) &amp; (offers.listing == "listed")].language)
+worldwide_asr = svc[(svc.technology == "speech_input") &amp; (svc.role == "consumer")].id
+served = set(offers[offers.service.isin(worldwide_asr) &amp; (offers.listing == "listed")].language)
 print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code", "name", "speakers"]])</pre>
     <h3>Reading it carefully</h3>
     <ul>
@@ -2414,7 +2414,7 @@ function about() {
     <h4>Opportunities</h4>
     <ul><li>Opportunities are gaps in the sources tracked here, ranked by the impact on the community if the technology existed: how many people could use it, how big the gap is and the technology's weight in the index. Each also has an effort size, S to XL, from the open models, data and test sets available for the language. The sizes are rough guides, not estimates, and a gap may already be filled by something no source here records.</li>
       <li>The Plan tab ranks the languages a product doesn't yet support by the people they'd reach online in five years. That's an estimate from LinguaMeta's speaker counts and national connectivity averages, so it favours large languages and overstates reach in rural areas; it says nothing about demand, cost or competition. "Commercially usable" follows each dataset's and model's published licence, and isn't legal advice.</li>
-      <li>Each kind of opportunity is suggested only where its first step is possible: text technologies and benchmarks need some written text, a Wikipedia card needs a Wikipedia. Where none fits, a technology that no major service tracked offers still gets a card for its first step. A language with nothing recorded gets a single card about documentation and first recordings with its speakers. Before a language is chosen, the list shows at most two cards per language.</li></ul>
+      <li>Each kind of opportunity is suggested only where its first step is possible: text technologies and benchmarks need some written text, a Wikipedia card needs a Wikipedia. Where none fits, a technology that no worldwide service tracked offers still gets a card for its first step. A language with nothing recorded gets a single card about documentation and first recordings with its speakers. Before a language is chosen, the list shows at most two cards per language.</li></ul>
 
     ${stabilitySection()}
     ${validationSection()}
@@ -2445,6 +2445,7 @@ function about() {
 const PLAN_TECHS = ['speech_input', 'tts', 'mt', 'llm', 'keyboard', 'interface', 'ocr', 'proofing', 'assistant'];
 const PLAN_VOICE = new Set(['speech_input', 'tts', 'assistant']);
 let plan = { t: 'speech_input', from: 'under', codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, n: 100 };
+const PLAN_DEFAULT = { ...plan };
 // The data target: how much open data each language should have, in the unit the Open data column counts
 // for the technology
 const PLAN_TARGETS = {
@@ -2531,7 +2532,7 @@ function planRows() {
     ({ found: supported, unknown } = planParse(plan.codes));
     baseName = 'your list';
   } else if (plan.from === 'under') {
-    // well served: widely available (at least half the major services tracked, or at least full_min of them),
+    // well served: widely available (at least half the worldwide services tracked, or at least full_min of them),
     // and an LTDI of at least served_min, or else with enough open data and no poor accuracy (ltdi.score.coverage: under);
     // what's left is underrepresented
     for (const l of LANGS) if ((l.under ? l.under[plan.t] : levelOf(l, plan.t) === 'full' && 'w') === 'w') supported.add(l.code);
@@ -2753,10 +2754,11 @@ function planPage() {
   $('#view').innerHTML = `
     <h2 class="sronly">Plan</h2>
     <div class="controls"><span id="plregwrap">${regionPicker()}</span><span id="plctrywrap">${countryPicker()}</span><span id="pltierwrap">${tierPicker()}</span>
-      <select id="pl-from" aria-label="Starting from" title="Starting from"><option value="none"${plan.from === 'none' ? ' selected' : ''}>Nothing yet</option><option value="under"${plan.from === 'under' ? ' selected' : ''} title="Leaves out only well-served languages: offered by most major services, and comfortably Medium or above overall, or with enough open data for the technology">Underrepresented languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>A list I paste</option><optgroup label="This list">${svcOpts}</optgroup></select>
+      <select id="pl-from" aria-label="Starting from" title="Starting from"><option value="none"${plan.from === 'none' ? ' selected' : ''}>Nothing yet</option><option value="under"${plan.from === 'under' ? ' selected' : ''} title="Leaves out only well-served languages: offered by most worldwide services, and comfortably Medium or above overall, or with enough open data for the technology">Underrepresented languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>A list I paste</option><optgroup label="This list">${svcOpts}</optgroup></select>
       <select id="pl-t" aria-label="Technology">${PLAN_TECHS.map(k => `<option value="${k}"${plan.t === k ? ' selected' : ''}>${esc(CFG.tech.technologies[k].label)}</option>`).join('')}</select>
       <label class="switch" title="Count spoken varieties whose speakers mostly read and write a major standard language (Wu, Egyptian Arabic, Bhojpuri)"><input type="checkbox" role="switch" id="pl-ex"${plan.ex ? '' : ' checked'}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
       <label class="switch" title="Count only open data and models whose licence permits commercial use"><input type="checkbox" role="switch" id="pl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>
+      <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size && plan.t === PLAN_DEFAULT.t && plan.from === PLAN_DEFAULT.from && plan.ex === PLAN_DEFAULT.ex && plan.com === PLAN_DEFAULT.com ? ' hidden' : ''}>Reset filters</button>
     </div>
     ${plan.from === 'list' ? `<div class="plan-paste"><textarea id="pl-codes" rows="3" placeholder="Language codes or names, separated by commas, spaces or new lines: en, es, yo, Hausa ...">${esc(plan.codes)}</textarea>
       <p class="note">${P.supported.size.toLocaleString()} recognised${P.unknown.length ? `; not recognised: ${esc(P.unknown.slice(0, 12).join(', '))}${P.unknown.length > 12 ? ' …' : ''}` : ''}.</p></div>` : ''}
@@ -2771,6 +2773,8 @@ function planPage() {
   $('#pl-from').onchange = e => { plan.from = e.target.value; plan.n = 100; redraw(); };
   $('#pl-ex').onchange = e => { plan.ex = !e.target.checked; redraw(); };
   $('#pl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
+  $('#plresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear();
+    Object.assign(plan, { t: PLAN_DEFAULT.t, from: PLAN_DEFAULT.from, ex: PLAN_DEFAULT.ex, com: PLAN_DEFAULT.com, n: 100 }); redraw(); };
   $('#view').querySelectorAll('[data-psort]').forEach(b => b.onclick = () => { planSortClick(b.dataset.psort); redraw(); });
   const ta = $('#pl-codes');
   if (ta) ta.onchange = e => { plan.codes = e.target.value; plan.n = 100; redraw(); };
@@ -2860,7 +2864,8 @@ function comparePage() {
     : `<select id="cm-p" aria-label="Provider">${Object.entries(PROV).map(([k, n]) => `<option value="${k}"${k === cmp.p ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
   $('#view').innerHTML = `
     <h2 class="sronly">Compare</h2>
-    <div class="controls"><span id="cmregwrap">${regionPicker()}</span><span id="cmctrywrap">${countryPicker()}</span><span id="cmtierwrap">${tierPicker()}</span></div>
+    <div class="controls"><span id="cmregwrap">${regionPicker()}</span><span id="cmctrywrap">${countryPicker()}</span><span id="cmtierwrap">${tierPicker()}</span>
+      <button type="button" class="reset" id="cmresetf"${!regionSel.size && !countrySel.size && !tierSel.size ? ' hidden' : ''}>Reset filters</button></div>
     <section class="chart">
       <div class="plan-tablehead"><h3>${cmp.m === 'p' ? `${esc(CFG.tech.technologies[cmp.t].label)}: languages by provider` : `${esc(cmpProvName(cmp.p))}: languages by technology`}</h3><span><button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
       <div class="cm-bar"><select id="cm-m" aria-label="Compare"><option value="p"${cmp.m === 'p' ? ' selected' : ''}>Compare providers</option><option value="t"${cmp.m === 't' ? ' selected' : ''}>Compare technologies</option></select>
@@ -2872,6 +2877,7 @@ function comparePage() {
   const redraw = () => { history.replaceState(history.state, '', cmpHash()); const y = scrollY; comparePage(); scrollTo(0, y); };
   $('#cm-m').onchange = e => { cmp.m = e.target.value; cmp.n = 100; redraw(); };
   $('#cm-diff').onchange = e => { cmp.diff = e.target.checked; cmp.n = 100; redraw(); };
+  $('#cmresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); cmp.n = 100; redraw(); };
   if ($('#cm-t')) $('#cm-t').onchange = e => { cmp.t = e.target.value; cmp.provs = null; cmp.n = 100; redraw(); };
   if ($('#cm-p')) $('#cm-p').onchange = e => { cmp.p = e.target.value; cmp.techs = null; cmp.n = 100; redraw(); };
   if ($('#cm-add')) $('#cm-add').onchange = e => {
