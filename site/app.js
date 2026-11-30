@@ -859,7 +859,7 @@ const qualityOK = (id, q) => { const t = TEST_OF[id]; if (!t) return false;
 // Readiness: for each technology, the ingredients a team would look for before building, and whether
 // each is recorded here. o.com counts only commercially usable data and models; o.q is the quality filter.
 const KB_ALL = ['kb_gboard', 'kb_apple', 'kb_swiftkey', 'kb_open_keyman'];
-const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_gpt4o', 'llm_afrobench_gemini'];
+const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_global_piqa', 'llm_mmlu_prox'];
 function readiness(l, t, o = { com: false, q: 'all' }) {
   const has = id => l._offers.has(id) && !(o.com && RES[id] && RES[id].commercial === 'no');
   const fl = k => (l.rk || '').includes(k), ww = l.ww || 0, qv = l.qv || {};
@@ -940,10 +940,14 @@ function svcTile(id, own, open, via, wname, stdOn) {
   const ownOn = own[id] && (own[id].unit === 'bool' ? !!own[id].value : true);
   const thru = !ownOn && via && via[id] && (via[id].unit === 'bool' ? !!via[id].value : true);
   const facts = thru ? { ...own, ...via } : own;
-  const f = facts[id], [name, kind, prov] = SVC[id] || [id, '', ''];
+  const f = facts[id];
+  let [name, kind, prov] = SVC[id] || [id, '', ''];
+  // a benchmark's best result across several providers' models: the tile names the model ("Global PIQA: GPT-5.4 (2026)")
+  const best = !prov && f && MEASURED_IDS.has(id) && (f.source || '').match(/^[^:]+: (.+) \(\d{4}\)$/);
+  if (best) name = best[1];
   const reg = prov in REGIONAL;
   const pv = prov ? ` data-prov="${prov}"${reg ? ' data-regional' : ''} style="--p:var(--prov-${reg ? 'regional' : prov})"` : '';
-  const by = prov ? `<span class="by">${esc(PROV_ALL[prov] || prov)}</span>` : '';
+  const by = prov ? `<span class="by">${esc(PROV_ALL[prov] || prov)}</span>` : best ? '<span class="by">Best result</span>' : '';
   if (!f) return `<div class="tile off"${pv}><span class="mark" aria-hidden="true">–</span><div>${by}<b>${esc(name)}</b><small>${esc(kind)} · not benchmarked</small></div></div>`;
   const on = f.unit === 'bool' ? !!f.value : true;
   const lo = !on && LISTED_ONLY.has(id);  // an app's language setting: absence isn't a gap
@@ -2388,7 +2392,7 @@ function about() {
       <li>LLM support means the languages each provider documents for its chat app (ChatGPT, Gemini, Copilot), from its official list. A model may also work, unevenly, in languages its list doesn't name; the Index counts what each company commits to, which it can check the same way for every company.</li>
       <li>Regional providers count together as one extra service, and only for the languages they offer.</li>
       <li>Voice assistants count each provider's assistant across its old and new generations: Google Assistant or Gemini for Home on speakers and displays, Siri, and Alexa or Alexa+. Gemini for Home and Alexa+ are in early access and so far cover only languages the older assistants already had. Amazon publishes no language list for Alexa+, so its languages are the ones Amazon's launch announcements name, or a country's main language where they name only the country. The row counts half as much as other technologies.</li>
-      <li>LLM quality that changes scores comes from AfroBench's independent translation results for GPT-4o and Gemini 1.5 Pro (2025), each for one model at one time, so newer models may do better. Companies' own results, such as Claude Fable 5.2 on Global-MMLU (2026) and OpenAI o3 on MMMLU (2025), are shown but not scored.</li>
+      <li>LLM quality that changes scores comes from AfroBench's independent translation results for GPT-4o and Gemini 1.5 Pro (2025), each for one model at one time, so newer models may do better. Companies' own results, such as Claude Fable 5.2 on Global-MMLU (2026) and OpenAI o3 on MMMLU (2025), are shown but not scored, as are the best frontier model results on Global PIQA (2026) and, for languages it doesn't cover, MMLU-ProX (2025).</li>
       <li>Speech services name varieties by country (ar-EG), so a speech locale counts for a spoken variety only where the service names the variety too ("Egyptian Arabic"); otherwise it counts for the standard language, as text services do, and the variety's page marks the service "listed as" the standard language.</li>
     </ul>
     <h4>Reach</h4>

@@ -29,10 +29,11 @@ def load_config() -> dict:
         t.update(consumer=[], regional=[], open=[], depth={}, depth_owner={}, quality={})
     num = lambda x: float(x) if "." in x else int(x)
     # Published quality changes scores only where it was measured independently, and in the last
-    # quality_max_age years ([dimensions.tech]); the site shows only those, too (score.counted_quality)
+    # quality_max_age years ([dimensions.tech]); the site shows only those, too (score.counted_quality).
+    # Results marked scored=no are shown on language pages but never scored
     max_age = cfg["dimensions"]["tech"].get("quality_max_age")
     year = int(cfg["meta"]["edition"][:4])
-    counted = lambda sv: sv.get("quality_by") == "independent" and (
+    counted = lambda sv: sv.get("quality_by") == "independent" and sv.get("scored") != "no" and (
         not max_age or not sv.get("quality_year") or int(sv["quality_year"]) >= year - max_age)
     for sv in services():
         t = techs[sv["technology"]]

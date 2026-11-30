@@ -423,7 +423,7 @@ def _bench_note(f: dict[str, Record]) -> str:
     have = [n for i, n in BENCH_NAMES.items() if _v(f, i)]
     if have:
         return (f"{_and(have)} include{'s' if len(have) == 1 else ''} it, but the published model results tracked "
-                "here (OpenAI's MMMLU, Anthropic's Global-MMLU and AfroBench) don't.")
+                "here (OpenAI's MMMLU, Anthropic's Global-MMLU, AfroBench, Global PIQA and MMLU-ProX) don't.")
     return "No benchmark tracked includes it yet; reading and translation tests such as Belebele and FLORES-200 are the usual start."
 
 
@@ -755,7 +755,7 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
     def launch(name: str, noun: str) -> list[str]:
         n, k = offered.get(name, 0), n_of.get(name, 0)
         return [f"Launch it in the {noun} that lack it",
-                f"{k - n} of the {k} major {noun} tracked don't offer it yet." if n else
+                f"{k - n} of the {k} major {noun} tracked " + ("doesn't" if k - n == 1 else "don't") + " offer it yet." if n else
                 f"None of the {k} major {noun} tracked offers it yet."]
 
     def steps(key: str) -> list[list[str]]:
@@ -804,15 +804,18 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
             if key in ("llm-none", "llm-first", "llm-improve"):
                 s.append(["Collect text", (f"{_words(words)} words of web text found. " if words else "No web text found. ")
                           + "Books, news and transcribed speech under open licences add more."])
-            if key in ("llm-none", "llm-first", "llm-measure", "llm-reading") or not any(_v(f, i) for i in LLM):
+            if key in ("llm-none", "llm-first", "llm-measure") or not any(_v(f, i) for i in LLM):
                 s.append(["Benchmark models in it", _bench_note(f)])
+            elif key == "llm-reading":
+                s.append(["Translate Belebele's questions", "Belebele asks multiple-choice questions about FLORES-200 passages"
+                          + (", which are already translated into this language." if x["flores"] else "; the passages need translating too.")])
             if key in ("llm-measure", "llm-reading"):
                 return s
             s.append(["Test with native speakers", "Everyday tasks (questions, writing, summarising) rated for accuracy and fluency."])
             if key in ("llm-none", "llm-first", "llm-improve"):
                 s.append(["Adapt a multilingual model", "More of the language in pretraining or fine-tuning, then test again."])
             s.append(["List it in the apps", f"{n_of['llm'] - offered['llm']} of the {n_of['llm']} major LLM providers tracked "
-                      "don't list it yet." if offered["llm"] else f"None of the {n_of['llm']} major LLM providers tracked lists it yet."])
+                      + ("doesn't" if n_of['llm'] - offered['llm'] == 1 else "don't") + " list it yet." if offered["llm"] else f"None of the {n_of['llm']} major LLM providers tracked lists it yet."])
         elif fam == "kb":
             if key == "kb-features":
                 s.append(["Build a word list", f"From web text ({_words(words)} words found) and dictionaries."])
