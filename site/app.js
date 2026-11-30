@@ -2849,6 +2849,14 @@ function cmpRows(cols) {
 }
 const CMP_MARK = { full: '<span class="cm-on" aria-label="Offered">✓</span>', part: '<span class="cm-part" aria-label="In some products">Some</span>', none: '<span class="muted" aria-label="Not found">–</span>' };
 
+// The filters in the headline, so none is forgotten: "Data-only languages of Africa"
+const CMP_TIER = { vh: 'Very-high-tier', h: 'High-tier', m: 'Medium-tier', lc: 'Commercial-tier', lk: 'Keyboard-only', lo: 'Open-only', ld: 'Data-only', ln: 'Unrecorded' };
+function cmpScope() {
+  const list = xs => xs.length > 3 ? `${xs.slice(0, 2).join(', ')} and ${xs.length - 2} more` : xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0];
+  const tiers = TIER_KEYS.map(([k]) => k).filter(k => tierSel.has(k)).map(k => CMP_TIER[k] || TIER_LABEL[k]);
+  const where = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c] || c.toUpperCase()) : [...regionSel];
+  return `${tiers.length ? `${list(tiers)} languages` : 'languages'}${where.length ? ` of ${list(where)}` : ''}`;
+}
 function comparePage() {
   const cols = cmpCols(), rows = cmpRows(cols), shown = rows.slice(0, cmp.n);
   const count = i => rows.filter(r => r.lv[i] !== 'none').length;
@@ -2867,7 +2875,7 @@ function comparePage() {
     <div class="controls"><span id="cmregwrap">${regionPicker()}</span><span id="cmctrywrap">${countryPicker()}</span><span id="cmtierwrap">${tierPicker()}</span>
       <button type="button" class="reset" id="cmresetf"${!regionSel.size && !countrySel.size && !tierSel.size ? ' hidden' : ''}>Reset filters</button></div>
     <section class="chart">
-      <div class="plan-tablehead"><h3>${cmp.m === 'p' ? `${esc(CFG.tech.technologies[cmp.t].label)}: languages by provider` : `${esc(cmpProvName(cmp.p))}: languages by technology`}</h3><span><button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
+      <div class="plan-tablehead"><h3>${esc(cmp.m === 'p' ? CFG.tech.technologies[cmp.t].label : cmpProvName(cmp.p))}: ${esc(cmpScope())} by ${cmp.m === 'p' ? 'provider' : 'technology'}</h3><span><button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
       <div class="cm-bar"><select id="cm-m" aria-label="Compare"><option value="p"${cmp.m === 'p' ? ' selected' : ''}>Compare providers</option><option value="t"${cmp.m === 't' ? ' selected' : ''}>Compare technologies</option></select>
         ${what}${add}<label class="switch" title="Only the languages some columns have and others don't"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label></div>
       <div class="tablebox"><table class="plantab cmptab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang">Language</th><th class="pc-code">Code</th><th class="num cm-spk">Speakers</th>${cols.map(head).join('')}</tr></thead>
