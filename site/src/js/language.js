@@ -21,7 +21,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>${Object.keys(PROV).map(k 
   `section.focus-${k} .tile[data-prov]:not([data-prov="${k}"]) { opacity: .3; }`).join('\n')}
   section.focus-regional .tile[data-prov]:not([data-regional]) { opacity: .3; }</style>`);
 // what's open on a language page: kept while the page redraws, reset on another language
-let provFocus = null, moreOpen = false, provsOpen = false, openFor = null;
+let provFocus = null, provsOpen = false, openFor = null;
 const techOpen = new Set();  // the technologies whose services are shown
 const dimOpen = new Set();  // the panels (tech, data) whose breakdown is shown
 const ROLE_OF = Object.fromEntries(DATA.services.map(s => [s.id, s.role]));
@@ -293,7 +293,6 @@ function provList(l, key, facts, vfacts, wname) {
   return `<details class="prov"><summary>${TW}<span class="dd-title">Sources, dates and notes</span> <span class="muted">· ${n}</span></summary>${body}${speech}</details>`;
 }
 // the share card's icons (technology) and headline figures (data), beside the panel title
-const SUM_TECH = ['keyboard', 'speech_input', 'tts', 'mt', 'llm', 'assistant'];
 const SUM_FIGS = [['web_text_words', 'words', 'word'], ['parallel_sentences', 'sentence pairs', 'sentence pair'],
   ['wikipedia_articles', 'articles', 'article'], ['open_speech_hours', 'hours', 'hour']];
 function compact(v) {
@@ -303,9 +302,12 @@ function compact(v) {
     if (v >= n) return (v / n < 10 ? (v / n).toFixed(1).replace(/\.0$/, '') : (v / n).toFixed(0)) + u;
 }
 function headSum(l, key, facts) {
-  if (key === 'tech') {
-    const t = SUM_TECH.filter(k => ['full', 'part', 'open'].includes(l.levels[k]));
-    return t.length ? `<span class="hsum">${t.map(k => `<span class="hti ${l.levels[k] === 'open' ? 'o' : 'c'}" title="${esc(CFG.tech.technologies[k].label)}">${TICON[k] || ''}</span>`).join('')}</span>` : '';
+  if (key === 'tech') {  // every technology, as on the ranking: offered, open only, or none found
+    return `<span class="hsum">${Object.entries(CFG.tech.technologies).map(([k, t]) => {
+      const st = ['full', 'part'].includes(l.levels[k]) ? 'c' : l.levels[k] === 'open' ? 'o' : 'x';
+      const what = `${t.label}: ${st === 'c' ? 'offered' : st === 'o' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
+      return `<span class="hti ${st}" title="${esc(what)}">${TICON[k] || ''}<span class="sr">${esc(what)}</span></span>`;
+    }).join('')}</span>`;
   }
   const f = SUM_FIGS.filter(([k]) => facts[k] && facts[k].value > 0);
   return f.length ? `<span class="hsum">${f.map(([k, many, one]) => `<span class="hfig"><b>${compact(facts[k].value)}</b> ${facts[k].value === 1 ? one : many}</span>`).join('')}</span>` : '';
@@ -317,7 +319,7 @@ function dimPanel(l, key, color) {
   if (key === 'tech') {
     const provs = `<details class="provs"${provsOpen ? ' open' : ''}><summary>${TW}<span class="dd-title">Providers</span></summary><div class="provkey" role="group" aria-label="Highlight a provider"><span>Highlight</span>${Object.entries({ ...PROV, ...(Object.values(cfg.technologies).some(t => regionalOn(t, facts).length) ? { regional: 'Regional providers' } : {}) }).map(([k, n]) =>
       `<button class="chip prov" id="pv-${k}" data-pv="${k}" aria-pressed="${provFocus === k}" style="--p:var(--prov-${k})"${k === 'regional' ? ` title="${esc(Object.values(REGIONAL).join(', '))}"` : ''}><i></i>${esc(n)}</button>`).join('')}</div></details>`;
-    const main = [], more = [], peek = [];
+    const rows = [];
     for (const [tk, t] of Object.entries(cfg.technologies)) {
       const s = d.indicators[tk], sv = s == null ? 'not measured' : s.toFixed(2);
       const ids = t.indicator ? [] : techIds(t, tk, facts), tile = id => svcTile(id, facts, (t.open || []).includes(id), vfacts, wname, w && (DATA.config.written_standard?.partial || {})[tk] ? w._offers : null);
@@ -329,13 +331,9 @@ function dimPanel(l, key, color) {
         <div class="tech-h">${TW}${TICON[tk] || ''}<b>${esc(t.label)}</b><span class="ind-val">${sv}</span></div>
         ${s == null ? '' : bar(s)}</summary>
         ${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${tiles}</div>${bench.length ? `<p class="prov-sub">Benchmark results</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</details>`;
-      if (t.group === 'more') { more.push(row); peek.push(`<span title="${esc(t.label)}">${TICON[tk] || ''}<span class="sr">${esc(t.label)}</span>${sv}</span>`); }
-      else main.push(row);
+      rows.push(row);
     }
-    body += main.join('');
-    if (more.length) body += `<details class="more-tech"${moreOpen ? ' open' : ''}>
-      <summary>${TW}<span class="dd-title">More technologies</span><span class="mt-peek">${peek.join('')}</span></summary>${more.join('')}</details>`;
-    body += provs;
+    body += rows.join('') + provs;
   } else {
     body += '<div class="inds">';
     const inds = Object.entries(cfg.indicators);
@@ -528,7 +526,7 @@ function oppPanel(l) {
       : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</section>`;
 }
 async function language(code) {
-  if (code !== openFor) { provFocus = null; moreOpen = provsOpen = false; techOpen.clear(); dimOpen.clear(); openFor = code; }
+  if (code !== openFor) { provFocus = null; provsOpen = false; techOpen.clear(); dimOpen.clear(); openFor = code; }
   const l = BY[code];
   if (!l) return ranking();
   await need(code);
@@ -571,12 +569,12 @@ async function language(code) {
   navBox('go', 'Find another language');
 }
 
-// The technology panel's drop-downs: each technology's services, More technologies, Providers (remembered between
+// The technology panel's drop-downs: each technology's services, Providers (remembered between
 // languages) and the sources; Expand all opens every one but the sources, Hide all closes every one (each greyed out when there's nothing to do)
 function bindTechPanel() {
   const sec = $('section.dim.techdim');
   if (!sec) return;
-  const all = () => [...sec.querySelectorAll('details.techrow, details.more-tech, details.provs, details.prov')];
+  const all = () => [...sec.querySelectorAll('details.techrow, details.provs, details.prov')];
   const expandable = () => all().filter(d => !d.classList.contains('prov'));  // Expand all leaves the sources closed
   const sync = () => {
     sec.querySelector('[data-xall="1"]').disabled = expandable().every(d => d.open);
@@ -584,7 +582,6 @@ function bindTechPanel() {
   };
   for (const d of all()) d.addEventListener('toggle', () => {
     if (d.classList.contains('techrow')) d.open ? techOpen.add(d.dataset.tk) : techOpen.delete(d.dataset.tk);
-    else if (d.classList.contains('more-tech')) moreOpen = d.open;
     else if (d.classList.contains('provs')) provsOpen = d.open;
     sync();
   });
