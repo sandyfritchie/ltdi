@@ -79,7 +79,8 @@ function provCell(l) {
     if (!ids.length) { const what = `${t.label}: no ${PROV_ALL[provider]} service`;
       return `<span class="pv-i na" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></span>`; }
     const on = ids.some(id => offers(l, id)), gap = !on && provGap(l, k), names = ids.map(id => SVC[id][0]).join(', ');
-    const what = `${t.label} (${names}): ${on ? 'offered' : gap ? 'not for this language' : 'not in its language setting, which doesn\u2019t list every language it handles'}`;
+    const via = on && !ids.some(id => l._own.has(id));  // through the standard its speakers write
+    const what = `${t.label} (${names}): ${via ? `offered in ${BY[l.wi] ? BY[l.wi].name : 'the standard language'}, which its speakers write` : on ? 'offered' : gap ? 'not for this language' : 'not in its language setting, which doesn\u2019t list every language it handles'}`;
     // a red icon opens the opportunity behind it: for a language with nothing recorded yet, documenting it
     const card = gap && (rankOpp.card.get(l.code + ' ' + k) || rankOpp.doc.get(l.code));
     const inner = `${TICON[k]}<span class="sr">${esc(what)}</span>`;

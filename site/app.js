@@ -627,7 +627,8 @@ function provCell(l) {
     if (!ids.length) { const what = `${t.label}: no ${PROV_ALL[provider]} service`;
       return `<span class="pv-i na" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></span>`; }
     const on = ids.some(id => offers(l, id)), gap = !on && provGap(l, k), names = ids.map(id => SVC[id][0]).join(', ');
-    const what = `${t.label} (${names}): ${on ? 'offered' : gap ? 'not for this language' : 'not in its language setting, which doesn\u2019t list every language it handles'}`;
+    const via = on && !ids.some(id => l._own.has(id));  // through the standard its speakers write
+    const what = `${t.label} (${names}): ${via ? `offered in ${BY[l.wi] ? BY[l.wi].name : 'the standard language'}, which its speakers write` : on ? 'offered' : gap ? 'not for this language' : 'not in its language setting, which doesn\u2019t list every language it handles'}`;
     // a red icon opens the opportunity behind it: for a language with nothing recorded yet, documenting it
     const card = gap && (rankOpp.card.get(l.code + ' ' + k) || rankOpp.doc.get(l.code));
     const inner = `${TICON[k]}<span class="sr">${esc(what)}</span>`;
@@ -1462,12 +1463,14 @@ let histMode = 'langs';
 let stripMode = 'all';
 let STRIP = [];  // the region chart's dots: {x, y, r, l, tip}  // the region chart: every language spoken in a region, or only those from it  // the growth charts count languages, or their speakers
 const offers = (l, id) => l._offers.has(id);
+// A provider's own list, for its coverage on Charts and the Map: a spoken variety doesn't count through its written standard
+const ownOffers = (l, id) => l._own.has(id);
 const provIds = (t, prov) => [...(t.consumer || []), ...(t.regional || []), ...(t.open || []), ...Object.keys(t.measured || {})].filter(id => (SVC[id] || [])[2] === prov);
 const PLEVELS = [['full', 'Offered'], ['part', 'In some of its services'], ['none', 'Not found']];
 // Open source isn't one organisation: its services aren't "its"
 const OPEN_PLEVELS = [['full', 'Offered'], ['part', 'In some services'], ['none', 'Not found']];
 const provSvcs = (prov, name) => prov === 'open' ? 'open source services' : `${name}'s services`;
-function provLevel(l, ids) { const n = ids.filter(id => offers(l, id)).length; return n === ids.length ? 'full' : n ? 'part' : 'none'; }
+function provLevel(l, ids) { const n = ids.filter(id => ownOffers(l, id)).length; return n === ids.length ? 'full' : n ? 'part' : 'none'; }
 const covCache = new Map();
 // Charts: a company's main product for each technology, without its open models, benchmark results or a
 // second product; Open source: every open model and tool, whoever made it
@@ -1478,7 +1481,7 @@ function provCoverage(l, prov, idsOf = provIds) {
   const key = prov + ' ' + l.code + (idsOf === mainIds ? ' main' : '');
   if (!covCache.has(key)) {
     const ids = Object.values(CFG.tech.technologies).flatMap(t => idsOf(t, prov));
-    const n = ids.filter(id => offers(l, id)).length;
+    const n = ids.filter(id => ownOffers(l, id)).length;
     covCache.set(key, { n, of: ids.length, share: ids.length ? n / ids.length : 0 });
   }
   return covCache.get(key);
