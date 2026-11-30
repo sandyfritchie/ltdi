@@ -70,7 +70,7 @@ const techState = (l, k) => ({ full: 'on', part: 'on', open: 'pale' })[l.levels[
 const provTechIds = k => mainIds(CFG.tech.technologies[k], provider);
 // a gap, as the Opportunities filter counts one (provMissing): the main product lacks the language, and its list
 // says so (an app's language setting that leaves a language out doesn't: ChatGPT and Claude are used beyond it)
-const provGap = (l, k) => provMissing({ technology: k }, l, provider).length > 0;
+const provGap = (l, k) => provMissing({ technology: k }, l, provider).length > 0 || rankOpp.card.has(l.code + ' ' + k);
 const provGapCount = l => ALL_TECH.filter(k => provGap(l, k)).length;
 const gapCount = l => provider === 'All' ? ALL_TECH.reduce((n, k) => n + (GAP_WEIGHT[l.levels[k]] || 0), 0) : provGapCount(l);
 function provCell(l) {

@@ -618,7 +618,7 @@ const techState = (l, k) => ({ full: 'on', part: 'on', open: 'pale' })[l.levels[
 const provTechIds = k => mainIds(CFG.tech.technologies[k], provider);
 // a gap, as the Opportunities filter counts one (provMissing): the main product lacks the language, and its list
 // says so (an app's language setting that leaves a language out doesn't: ChatGPT and Claude are used beyond it)
-const provGap = (l, k) => provMissing({ technology: k }, l, provider).length > 0;
+const provGap = (l, k) => provMissing({ technology: k }, l, provider).length > 0 || rankOpp.card.has(l.code + ' ' + k);
 const provGapCount = l => ALL_TECH.filter(k => provGap(l, k)).length;
 const gapCount = l => provider === 'All' ? ALL_TECH.reduce((n, k) => n + (GAP_WEIGHT[l.levels[k]] || 0), 0) : provGapCount(l);
 function provCell(l) {
@@ -1498,7 +1498,9 @@ function provMissing(o, l, prov) {  // the provider's main product for this oppo
     return /^(iOS|Google Cloud|Azure|Microsoft 365|YouTube)$/.test(name) ? `${name} ${/[A-Z]/.test(kind.slice(1)) ? kind : kind.toLowerCase()}` : name; };
   // a list of an app's language setting doesn't say a language is missing, only that the setting lacks it
   // products only: a missing benchmark result isn't a missing service
-  return t ? mainIds(t, prov).filter(id => !offers(l, id) && !(t.listed_only || []).includes(id)).map(label) : [];
+  // a card for adapting a standard's service to a spoken variety: the provider's own list is what lacks it
+  const has = /-variety$/.test(o.key || '') ? ownOffers : offers;
+  return t ? mainIds(t, prov).filter(id => !has(l, id) && !(t.listed_only || []).includes(id)).map(label) : [];
 }
 function providerSelect(id) {
   const opt = ([k, n]) => `<option value="${k}"${k === provider ? ' selected' : ''}>${esc(n)}</option>`;

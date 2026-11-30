@@ -114,6 +114,12 @@ RULES = {
     "llm-apps": {"teams": ["llm", "evaluation"], "starter": ["belebele", "flores200"],
         "missing": "Testing by native speakers on everyday tasks, then listing the language in the apps' "
                    "supported languages."},
+    "mt-variety": {"teams": ["translation", "data"], "starter": ["web_text_words", "wikipedia_articles"],
+        "missing": "Text written in the variety as people use it, with translations into the standard, and native "
+                   "speakers to test models on it."},
+    "llm-variety": {"teams": ["llm", "data"], "starter": ["web_text_words", "wikipedia_articles"],
+        "missing": "Text written in the variety as people use it, and native speakers to test models on everyday "
+                   "tasks in it."},
     "llm-improve": {"teams": ["llm", "data"], "starter": ["web_text_words", "wikipedia_articles"],
         "missing": "More high-quality text and instruction data, and evaluation by native speakers."},
     "llm-reading": {"teams": ["evaluation"], "starter": ["flores200"],
@@ -259,6 +265,7 @@ SHORT = {
     "kb-first": "Design a keyboard layout", "asr-first": "Build the first speech-to-text model",
     "tts-first": "Build the first text-to-speech voice", "mt-first": "Build the first translation model",
     "llm-first": "Build the first LLM", "va-first": "Build the first voice assistant",
+    "mt-variety": "Adapt translation to this variety", "llm-variety": "Adapt LLMs to this variety",
 }
 # Data cards whose title states the gap ("Only 13 hours of open speech data found")
 TITLE_GAP = {"asr-collect", "text-collect", "wiki-community", "ocr-collect"}
@@ -357,6 +364,7 @@ EFFORT = {
     "kb-first": lambda x: "M", "asr-first": lambda x: "M" if x["hours"] >= 20 else "L" if x["hours"] else "XL",
     "tts-first": lambda x: "M" if x["hours"] >= 10 else "L", "mt-first": lambda x: "M" if x["parallel"] >= 1e5 else "L",
     "llm-first": lambda x: "M" if x["words"] >= 1e9 else "L" if x["words"] >= 1e7 else "XL", "va-first": _assistant,
+    "mt-variety": lambda x: "M", "llm-variety": lambda x: "M",
 }
 
 
@@ -475,9 +483,13 @@ DOCUMENT_STEPS = [["Record speakers, with consent", "Conversations, stories and 
                   ["Archive them openly", "In an endangered-language archive such as ELAR or PARADISEC."]]
 
 
-def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
+def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None = None,
+         std_name: str | None = None) -> list[dict]:
     """All opportunities for one language's facts, each with a rule key, type, technology, title,
-    detail, gap, evidence, teams, starter kit (indicators of open resources) and what's still missing."""
+    detail, gap, evidence, teams, starter kit (indicators of open resources) and what's still missing.
+    For a spoken variety served through the standard its speakers write, f has the standard's text
+    technologies; own (its own facts) and std_name (the standard's name) add translation and LLM cards
+    where no service lists the variety itself."""
     out = []
     x = _effort_context(f)
 
@@ -798,6 +810,15 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
             s.append(["Train and test a voice", "Listening tests with native speakers for naturalness and pronunciation"
                       + (f"; {_and(names)} already speak{'s' if len(names) == 1 else ''} it, a baseline to beat." if names else ".")])
             s.append(launch("tts", "text-to-speech services"))
+        elif key in ("mt-variety", "llm-variety"):
+            tech = key.split("-")[0]
+            ids = _consumer(tech) + _consumer(tech, "regional")
+            s.append(["Collect text written in it", "Messages, social media and transcribed speech, written the way people "
+                      "speak" + (f", with translations into {std_name}." if tech == "mt" else ".")])
+            s.append(["Create a test set", "Sentences written in the variety, translated by speakers, kept out of training."]
+                     if tech == "mt" else ["Test with native speakers", "Everyday tasks in the variety, rated for accuracy and fluency."])
+            s.append(["Adapt a model", f"Fine-tune a multilingual model that handles {std_name} on the variety's text, then test again."])
+            s.append(["List it in the products", f"None of the {len(ids)} services tracked lists it yet; they list {std_name}."])
         elif fam == "mt":
             s.append(["Collect sentence pairs", "Sentences translated to or from English or another major language. "
                       + (f"{_words(parallel)} found so far; a million or more makes a usable model." if parallel else
@@ -863,6 +884,16 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
         elif key == "document":
             s.extend(DOCUMENT_STEPS)
         return s
+
+    # A spoken variety served through its written standard: translation and LLMs that handle it as written
+    if own is not None and std_name:
+        for tech, key, what in (("mt", "mt-variety", f"Speakers can use translation in {std_name}, but no service tracked "
+                                 "lists this variety, so text written the way people speak it isn't translated as such."),
+                                ("llm", "llm-variety", f"Speakers can use LLMs in {std_name}, but no provider tracked lists "
+                                 "this variety, so models may misread it as people write it in messages and online.")):
+            ids = _consumer(tech) + _consumer(tech, "regional")
+            if any(_v(f, i) for i in ids) and not any(_v(own, i) for i in ids):
+                add(key, "improve", tech, f"Offered in {std_name}, not for this variety", what, 0.5, ids, f"Offered in {std_name} only")
 
     for o in out:
         o["steps"] = _va_needs(f, x, offered) + [launch("assistant", "voice assistants")] if o["technology"] == "assistant" \

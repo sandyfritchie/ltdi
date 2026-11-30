@@ -77,7 +77,9 @@ function provMissing(o, l, prov) {  // the provider's main product for this oppo
     return /^(iOS|Google Cloud|Azure|Microsoft 365|YouTube)$/.test(name) ? `${name} ${/[A-Z]/.test(kind.slice(1)) ? kind : kind.toLowerCase()}` : name; };
   // a list of an app's language setting doesn't say a language is missing, only that the setting lacks it
   // products only: a missing benchmark result isn't a missing service
-  return t ? mainIds(t, prov).filter(id => !offers(l, id) && !(t.listed_only || []).includes(id)).map(label) : [];
+  // a card for adapting a standard's service to a spoken variety: the provider's own list is what lacks it
+  const has = /-variety$/.test(o.key || '') ? ownOffers : offers;
+  return t ? mainIds(t, prov).filter(id => !has(l, id) && !(t.listed_only || []).includes(id)).map(label) : [];
 }
 function providerSelect(id) {
   const opt = ([k, n]) => `<option value="${k}"${k === provider ? ' selected' : ''}>${esc(n)}</option>`;

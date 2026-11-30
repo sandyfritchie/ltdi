@@ -413,6 +413,7 @@ def main() -> None:
     # Part of the standard's score for what its readers can use only in part ([written_standard] partial)
     partial = cfg.get("written_standard", {}).get("partial", {})
     std_tech: dict[str, dict] = {}
+    names = {l["code"]: l["name"] for l in langs}
     for lang in langs:
         code = lang["code"]
         facts_l = by_lang.get(code, {})
@@ -434,7 +435,9 @@ def main() -> None:
         # data gaps and starter kits from the language's own records only
         opp_facts = {i: f for i, f in eff.items() if i not in data_inds} | {i: f for i, f in facts_l.items() if i in data_inds}
         # An extinct language keeps its page and scores but has no speakers to reach, so no opportunities
-        opps = [] if lang.get("extinct") else rank(lang, find(opp_facts), s, opp_facts, floors)
+        std_name = names.get(std) if inherited_here else None
+        opps = [] if lang.get("extinct") else rank(lang, find(opp_facts, own=facts_l if std_name else None, std_name=std_name),
+                                                   s, opp_facts, floors)
         for o in opps:
             o["id"] = f"{code}-{o['key']}"
             o["kit"] = starter_kit(o, facts_l)
