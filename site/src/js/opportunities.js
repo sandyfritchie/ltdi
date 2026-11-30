@@ -204,7 +204,7 @@ async function opportunities(lang) {
     </div>
     ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${all.length} opportunities</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : ''}
     ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">Nothing matches these filters.</p>'}
-    ${groups.length > shown.length ? `<button class="chip more" id="showmore">Show 100 more</button>` : ''}`;
+    ${groups.length > shown.length ? `<button class="chip more" id="showmore">Show ${Math.min(GROUPS_MORE, groups.length - shown.length)} more</button>` : ''}`;
   $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#tmsel').onchange = e => { team = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#oresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; team = 'all'; withVarieties = false; shownGroups = GROUPS_SHOWN; docAll = false;

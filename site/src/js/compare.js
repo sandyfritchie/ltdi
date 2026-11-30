@@ -2,15 +2,19 @@
 // (Google and Apple speech-to-text), or one provider across several technologies; never both at once.
 // Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts.
 const CMP_MAIN = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more').map(([k]) => k);
-const cmp = { m: 'p', t: 'speech_input', provs: ['google', 'apple'], p: 'google', techs: null, diff: false, n: 100 };
+const cmp = { m: 'p', t: 'speech_input', provs: null, p: 'google', techs: null, diff: false, n: 100 };
 const cmpProvName = p => PROV_ALL[p] || p;
 const cmpIds = (t, p) => mainIds(CFG.tech.technologies[t], p);
 // The providers with a main product for a technology, and the technologies a provider has one for
 const cmpProvsFor = t => Object.keys(PROV_ALL).filter(p => cmpIds(t, p).length);
 const cmpTechsFor = p => Object.keys(CFG.tech.technologies).filter(t => cmpIds(t, p).length);
+// To start with, the two providers whose main products cover the most languages for the technology
+// (companies only: open source isn't one provider)
+const cmpTopTwo = t => cmpProvsFor(t).filter(p => p !== 'open')
+  .map(p => [p, LANGS.filter(l => cmpLevel(l, t, p) !== 'none').length]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([p]) => p);
 // The table's columns: [technology, provider] pairs
 function cmpCols() {
-  if (cmp.m === 'p') return cmp.provs.filter(p => cmpIds(cmp.t, p).length).map(p => [cmp.t, p]);
+  if (cmp.m === 'p') return (cmp.provs ??= cmpTopTwo(cmp.t)).filter(p => cmpIds(cmp.t, p).length).map(p => [cmp.t, p]);
   const techs = cmp.techs || CMP_MAIN.filter(t => cmpIds(t, cmp.p).length);
   return techs.filter(t => cmpIds(t, cmp.p).length).map(t => [t, cmp.p]);
 }
@@ -22,7 +26,7 @@ function cmpLevel(l, t, p) {
 const cmpProducts = (t, p) => cmpIds(t, p).map(id => [SVC[id][0], SVC[id][1]].filter(Boolean).join(' ')).join(', ');
 
 function cmpHash() {
-  const q = cmp.m === 'p' ? `m=p&t=${cmp.t}&c=${cmp.provs.join('.')}` : `m=t&p=${cmp.p}${cmp.techs ? `&c=${cmp.techs.join('.')}` : ''}`;
+  const q = cmp.m === 'p' ? `m=p&t=${cmp.t}&c=${(cmp.provs ??= cmpTopTwo(cmp.t)).join('.')}` : `m=t&p=${cmp.p}${cmp.techs ? `&c=${cmp.techs.join('.')}` : ''}`;
   return `#compare?${q}${cmp.diff ? '&d=1' : ''}`;
 }
 function cmpFromHash(h) {
@@ -35,7 +39,7 @@ function cmpFromHash(h) {
   } else if (q.get('m') === 'p') {
     cmp.m = 'p';
     if (CFG.tech.technologies[q.get('t')]) cmp.t = q.get('t');
-    if (q.get('c') != null) cmp.provs = q.get('c').split('.').filter(p => PROV_ALL[p]);
+    cmp.provs = q.get('c') != null ? q.get('c').split('.').filter(p => PROV_ALL[p]) : null;
   }
 }
 
@@ -44,8 +48,8 @@ function cmpRows(cols) {
   for (const l of LANGS) {
     if (!inView(l)) continue;
     const lv = cols.map(([t, p]) => cmpLevel(l, t, p));
-    // differences only: languages the columns don't all agree on
-    if (lv.some(v => v !== 'none') && (!cmp.diff || lv.some(v => v !== lv[0]))) rows.push({ l, lv });
+    // differences only: languages the columns don't all agree on (with one column, all of its languages)
+    if (lv.some(v => v !== 'none') && (!cmp.diff || cols.length < 2 || lv.some(v => v !== lv[0]))) rows.push({ l, lv });
   }
   return rows.sort((a, b) => (vSpk(b.l) || 0) - (vSpk(a.l) || 0) || a.l.name.localeCompare(b.l.name));
 }
@@ -73,12 +77,12 @@ function comparePage() {
       <div class="plan-tablehead"><h3>${cmp.m === 'p' ? `${esc(CFG.tech.technologies[cmp.t].label)}: languages by provider` : `${esc(cmpProvName(cmp.p))}: languages by technology`}</h3><span class="cm-tools">${add}<label class="switch" title="Only the languages some columns have and others don't"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label> <button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
       <div class="tablebox"><table class="plantab cmptab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang">Language</th><th class="pc-code">Code</th><th class="num cm-spk">Speakers</th>${cols.map(head).join('')}</tr></thead>
       <tbody>${shown.map((r, i) => `<tr><td class="num">${i + 1}</td><td class="pc-ln"><a href="${LH(r.l.code)}" title="${esc(r.l.name)}">${esc(r.l.name)}</a></td><td class="pc-m">${r.l.code}</td><td class="num">${vSpk(r.l) ? people(vSpk(r.l)) : '—'}</td>${r.lv.map((v, j) => `<td class="cm-c"${v === 'part' ? ` title="${esc(cmpPartTitle(r.l, cols[j]))}"` : ''}>${CMP_MARK[v]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-      ${!cols.length ? `<p class="note">Add a ${cmp.m === 'p' ? 'provider' : 'technology'} to compare.</p>` : rows.length > shown.length ? `<button type="button" class="chip more" id="cm-more">Show 100 more</button>` : ''}
+      ${!cols.length ? `<p class="note">Add a ${cmp.m === 'p' ? 'provider' : 'technology'} to compare.</p>` : rows.length > shown.length ? `<button type="button" class="chip more" id="cm-more">Show ${Math.min(100, rows.length - shown.length)} more</button>` : ''}
     </section>`;
   const redraw = () => { history.replaceState(history.state, '', cmpHash()); const y = scrollY; comparePage(); scrollTo(0, y); };
   $('#cm-m').onchange = e => { cmp.m = e.target.value; cmp.n = 100; redraw(); };
   $('#cm-diff').onchange = e => { cmp.diff = e.target.checked; cmp.n = 100; redraw(); };
-  if ($('#cm-t')) $('#cm-t').onchange = e => { cmp.t = e.target.value; cmp.n = 100; redraw(); };
+  if ($('#cm-t')) $('#cm-t').onchange = e => { cmp.t = e.target.value; cmp.provs = null; cmp.n = 100; redraw(); };
   if ($('#cm-p')) $('#cm-p').onchange = e => { cmp.p = e.target.value; cmp.techs = null; cmp.n = 100; redraw(); };
   if ($('#cm-add')) $('#cm-add').onchange = e => {
     const k = e.target.value;
