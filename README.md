@@ -328,9 +328,10 @@ The Compare tab (`#compare`) shows which languages providers support now: one te
 providers (starting with the two companies whose main products cover the most languages for it) (`#compare?m=p&t=speech_input&c=google.apple`), or one provider across several technologies
 (`#compare?m=t&p=apple`), never both at once. Each provider counts by its main product for a technology, as
 on Charts; "Some" means only some of its main products offer the language (Google's speech-to-text in
-Cloud but not Gboard, say). Everything but the region, country and tier filters sits in a row above the table: what to compare, the technology or provider, a menu to add columns (each removed with the × in
-their heading; "Show differences only" keeps the languages the columns don't all agree on (`&d=1`). The
-link carries all of it, and the table downloads as CSV.
+Cloud but not Gboard, say). Regions, countries and tiers are in the filter panel; the rest sits in a row
+above the table: what to compare, the technology or provider, a menu to add columns (each removed with the
+× in its heading), and "Show differences only", which keeps the languages the columns don't all agree on
+(`&d=1`). The link carries all of it, and the table downloads as CSV.
 
 Language pages say how much open speech is licensed for commercial use (Yoruba: about 20 of 627
 hours, the rest NaijaVoices, CC BY-NC-SA), and starter kits have a commercial-use column.
