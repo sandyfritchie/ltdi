@@ -636,15 +636,24 @@ details.method summary { cursor: pointer; font: 700 15px var(--font-display); fo
 .plantab .pc-now { width: 8.4em; } .plantab .pc-q { width: 4.8em; } .plantab .pc-fl { text-align: center; } .plantab th.pc-fl button.sort { justify-content: center; } .plantab .pc-mod { width: 12.6em; } .plantab .pc-cty { width: 6.5em; }
 .plantab .pc-m { font: 12.5px/1.9 var(--font-mono); color: var(--ink); }
 /* Compare: a column per provider or technology, all the same width */
-.cmptab { min-width: 0; } .cmptab .cm-spk { width: 7rem; } .cmptab .cm-col { width: 8.6rem; } .cmptab .cm-addcol { width: 12rem; }
-.cmptab th.cm-col { vertical-align: bottom; } .cmptab .cm-h { display: flex; align-items: center; gap: 5px; font-weight: 700; }
+/* columns keep their widths as others are added: the table grows to the right, and scrolls once it's wider
+   than the page */
+.cmptab { min-width: 0; width: auto; table-layout: auto; } .plantab.cmptab th, .plantab.cmptab td { white-space: nowrap; }
+.cmptab .pc-n { width: 2.6em; } .cmptab .pc-lang { width: 8.5rem; min-width: 8.5rem; } .cmptab .pc-code { width: 3.8rem; min-width: 3.8rem; }
+.cmptab .cm-spk { width: 5rem; min-width: 5rem; } .cmptab .cm-col { width: 6rem; min-width: 6rem; max-width: 6rem; }
+.cmptab td.pc-ln a { display: block; max-width: 8.5rem; overflow: hidden; text-overflow: ellipsis; }  /* long names end in …, in full on hover */
+.cmptab .cm-n { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
+.cmptab .cm-n .ticon { vertical-align: -3px; margin-inline-end: 4px; }
+.plantab.cmptab th.cm-tech .cm-n { white-space: normal; }  /* a technology's name wraps; a provider's ends in … */
+.plan-tablehead .cm-tools { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; } .cm-tools .switch { font-size: 14px; margin-inline-end: 6px; }
+.cmptab th.cm-col { vertical-align: bottom; } .cmptab .cm-h { display: flex; align-items: center; gap: 4px; font-weight: 700; }
 .cmptab .cm-h .ticon { width: 16px; height: 16px; color: var(--accent); }
-.cmptab th.cm-col small { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.cmptab th.cm-col small { display: block; font: 400 12px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--muted); white-space: nowrap; }
 .cmptab .cm-x { margin-inline-start: auto; border: 0; background: none; color: var(--muted); font: inherit; font-size: 16px; line-height: 1; padding: 0 2px; cursor: pointer; }
 .cmptab .cm-x:hover, .cmptab .cm-x:focus-visible { color: var(--ink); }
 .cmptab td.cm-c { font-size: 14px; } .cmptab .cm-on { color: var(--accent); font-weight: 700; }
 .cmptab .cm-part { font-size: 12.5px; color: var(--ink); cursor: help; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }
-.cmptab th.cm-addcol select { width: 11em; }
+.cm-tools select { width: 11em; flex: none; }
 .plantab td.pc-src { cursor: help; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }  /* hover for the datasets */
 .plantab td { vertical-align: top; overflow-wrap: anywhere; }
 .plantab th, .plantab td { padding-left: 7px; padding-right: 7px; } .plantab th:first-child, .plantab td:first-child { padding-left: 12px; }
