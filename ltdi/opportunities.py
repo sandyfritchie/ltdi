@@ -380,6 +380,11 @@ VA = _consumer("assistant")
 LID = _consumer("langid", "open")
 
 
+# Results that are the best of several models (collectors/llm_results.py), with the mark below which models lag:
+# about 10 points under the best results in English (96% on Global PIQA, 81% on MMLU-ProX)
+BEST_OF = {"llm_global_piqa": ("Global PIQA", 0.86), "llm_mmlu_prox": ("MMLU-ProX", 0.71)}
+
+
 def _v(f: dict[str, Record], ind: str) -> float | None:
     return f[ind].value if ind in f else None
 
@@ -648,6 +653,8 @@ def find(f: dict[str, Record], fold: bool = True) -> list[dict]:
         acc = _v(f, "llm_mmmlu_openai")
         weak = [s for s in (f"{rel:.0f}% of English" if rel is not None and rel < 97 else None,
                             f"{acc * 100:.0f}% accuracy" if acc is not None and acc < 0.85 else None) if s]
+        weak += [f"{_v(f, i) * 100:.0f}% accuracy on {name}" for i, (name, mark) in BEST_OF.items()
+                 if _v(f, i) is not None and _v(f, i) < mark]
         if weak:
             add("llm-improve", "improve", "llm", "LLMs lag behind their English performance",
                 "Benchmark results: " + "; ".join(weak) + ".", 0.5, llm, "; ".join(weak) + f", {available('llm')}")
