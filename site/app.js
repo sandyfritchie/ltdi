@@ -1185,6 +1185,11 @@ function wbLink(f) {
   const cs = ((f.note || '').split(': ')[1] || '').replace('\u2026', '').split(', ').filter(c => /^[A-Z]{2}$/.test(c));
   return cs.length ? `${f.url}?locations=${cs.join('-')}` : f.url;
 }
+// The StatCounter link opens the country with most speakers online, first in the note's list
+function statTitle(f) {
+  const c = ((f.note || '').split(': ')[1] || '').split(', ')[0].toLowerCase();
+  return `StatCounter's figures for ${COUNTRY_NAMES[c] || c.toUpperCase()}`;
+}
 // The people: speakers, how many are online now and in five years (World Bank internet use), and the mobile
 // operating systems where it's spoken (StatCounter)
 function peopleRow(l) {
@@ -1197,7 +1202,7 @@ function peopleRow(l) {
     <span title="${esc(f.reach_voice_share_5y ? f.reach_voice_share_5y.note : '')}">Online in five years <b>${people(n('reach_voice_share_5y') * g)}</b></span>
     <a href="${esc(wbLink(f.reach_voice_share))}" target="_blank" rel="noopener">World Bank data</a>` : ''}
     ${f.mobile_android_share && f.mobile_ios_share ? `<span class="fgroup"><span title="${esc(f.mobile_ios_share.note)}">Mobile <b>${Math.round(f.mobile_android_share.value * 100)}% Android · ${Math.round(f.mobile_ios_share.value * 100)}% iOS</b></span>
-    <a href="${esc(f.mobile_ios_share.url)}" target="_blank" rel="noopener">StatCounter data</a></span>` : ''}</div>`;
+    <a href="${esc(f.mobile_ios_share.url)}" target="_blank" rel="noopener" title="${esc(statTitle(f.mobile_ios_share))}">StatCounter data</a></span>` : ''}</div>`;
 }
 // Its official status by country, most speakers first: "Mexico (in practice)", "India (in a region)"
 function offList(l) {
