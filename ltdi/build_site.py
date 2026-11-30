@@ -321,6 +321,8 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
             # why each technology is underrepresented: a(vailability), d(ata), q(uality), or w(ell served)
             "under": "".join((l.get("under") or {}).get(t, "a" if l["levels"][t] != "full" else "w") for t in techs),
             "offers": [svc_index[i] for i in l["offers"]],
+            # a spoken variety's own services, without its written standard's (Compare lists providers' own lists)
+            **({"oo": [svc_index[i] for i in l["own_offers"]]} if "own_offers" in l else {}),
             "opportunity_count": len(opps),
             "alt": "|".join(l.get("alt_names") or []),  # other names, for search
             # its countries, with LinguaMeta's speakers in each where known ("us:319000000 gb:64000000 jm"),

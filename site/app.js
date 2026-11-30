@@ -54,6 +54,7 @@ for (const l of ALL) {
   // every region it's spoken in, not just its home: English counts in the Americas and Oceania too
   l._rg = new Set([...(l.rg || '')].map(c => REGION_OF[c]).concat(l.region ? [l.region] : []));
   l._offers = new Set(l.offers.map(i => DATA.services[i].id));
+  l._own = l.oo ? new Set(l.oo.map(i => DATA.services[i].id)) : l._offers;  // without services through its written standard
   l.levels = Object.fromEntries(Object.keys(CFG.tech.technologies).map((t, i) => [t, LEVEL_CODE[l.levels[i]]]));
   if (typeof l.under === 'string') l.under = Object.fromEntries(Object.keys(CFG.tech.technologies).map((t, i) => [t, l.under[i] || 'a']));
   l.dimensions = Object.fromEntries(Object.entries(l.scores).map(([k, v]) => [k, { score: v, indicators: {} }]));
@@ -2794,7 +2795,8 @@ function planPage() {
 
 // Compare: which languages providers support now. Either one technology across several providers
 // (Google and Apple speech-to-text), or one provider across several technologies; never both at once.
-// Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts.
+// Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts, and only
+// where it lists the language itself: a spoken variety doesn't count through the standard its speakers write.
 const CMP_MAIN = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more').map(([k]) => k);
 const cmp = { m: 'p', t: 'speech_input', provs: null, p: 'google', techs: null, diff: false, n: 100 };
 const cmpProvName = p => PROV_ALL[p] || p;
@@ -2814,7 +2816,7 @@ function cmpCols() {
 }
 // full: every main product offers it; part: some of them do (Google's Cloud and Gboard, say)
 function cmpLevel(l, t, p) {
-  const ids = cmpIds(t, p), n = ids.filter(id => l._offers.has(id)).length;
+  const ids = cmpIds(t, p), n = ids.filter(id => l._own.has(id)).length;
   return n === ids.length ? 'full' : n ? 'part' : 'none';
 }
 const cmpProducts = (t, p) => cmpIds(t, p).map(id => [SVC[id][0], SVC[id][1]].filter(Boolean).join(' ')).join(', ');
@@ -2918,7 +2920,7 @@ function comparePage() {
 // "In some of its products": which of them offer it
 function cmpPartTitle(l, [t, p]) {
   const ids = cmpIds(t, p);
-  return ids.map(id => `${[SVC[id][0], SVC[id][1]].filter(Boolean).join(' ')}: ${l._offers.has(id) ? 'offered' : 'not found'}`).join('\n');
+  return ids.map(id => `${[SVC[id][0], SVC[id][1]].filter(Boolean).join(' ')}: ${l._own.has(id) ? 'offered' : 'not found'}`).join('\n');
 }
 // A language address that isn't a code the Index uses: its ISO 639-3 code, name, own name or another name
 function resolveLang(raw) {
