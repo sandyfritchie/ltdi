@@ -376,6 +376,7 @@ details.prov li { overflow-wrap: anywhere; }
 /* a note about a fact, behind a small "i" */
 details.info { display: inline-block; position: relative; margin-inline-start: 6px; vertical-align: 1px; }
 h2 details.info { vertical-align: 6px; font-size: 14px; letter-spacing: 0; font-stretch: normal; }  /* beside a language's name */
+h2 .codes + details.info { vertical-align: 0; }  /* centred on the codes box */
 details.info summary { list-style: none; display: grid; place-items: center; width: 15px; height: 15px; border: 1px solid var(--muted); border-radius: 50%;
   font: italic 700 10px/1 Georgia, "Times New Roman", serif; color: var(--muted); cursor: pointer; user-select: none; }
 details.info summary::-webkit-details-marker { display: none; }
