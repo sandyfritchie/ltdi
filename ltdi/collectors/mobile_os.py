@@ -9,7 +9,9 @@ internet use, from data/countries.csv). Shown on language pages; not scored.
   mobile_ios_share      the same for iOS
 
 StatCounter can't be reached from every network, so downloading runs in GitHub Actions:
-  python -m ltdi.collectors.mobile_os --fetch    one request per country into data/sources/mobile_os.csv
+  python -m ltdi.collectors.mobile_os --fetch    one request per country into data/sources/mobile_os.csv,
+                                                 with each country's page on StatCounter (linked from
+                                                 language pages: the country with most speakers online)
   python -m ltdi.collectors mobile_os            per-language records from that file
 """
 
@@ -18,10 +20,13 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import html
 import io
 import json
+import re
 import sys
 import time
+import unicodedata
 from collections import defaultdict
 
 from .. import DATA
@@ -59,10 +64,58 @@ def parse(text: str) -> dict | None:
             "months": len(rows), "from": rows[0]["Date"], "to": rows[-1]["Date"]}
 
 
+# Countries whose menu name and page name differ more than the matching below allows
+SLUGS = {"us": "united-states-of-america", "kr": "south-korea", "kp": "north-korea", "la": "lao",
+         "cd": "congo-democratic-republic-of-the", "cg": "congo-republic-of-the", "vg": "british-virgin-islands",
+         "pn": "pitcairn-islands"}
+
+
+def _norm(n: str) -> str:
+    n = unicodedata.normalize("NFKD", html.unescape(n)).encode("ascii", "ignore").decode().lower()
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", n).split())
+
+
+def pages(text: str) -> tuple[dict[str, str], dict[str, str]]:
+    """({ISO2 code: its StatCounter page slug}, {ISO2 code: menu name} for the rest), joining the page's country
+    menu ("Korea, Republic of") to its country links ("South Korea") by name."""
+    slugs = {_norm(n): sl for sl, n in re.findall(r'href="/os-market-share/mobile/([a-z0-9-]+)">([^<]+)</a>', text)}
+    found, rest = dict(SLUGS), {}
+    for cc, n in re.findall(r'<option value="([A-Z]{2})">([^<]+)</option>', text):
+        cc = cc.lower()
+        if cc in found:
+            continue
+        hit = next((slugs[_norm(c)] for c in (n, n.split(",")[0], n.split("(")[0]) if _norm(c) in slugs), None)
+        if hit:
+            found[cc] = hit
+        else:
+            rest[cc] = n
+    return found, rest
+
+
+def page_for(cc: str, found: dict, rest: dict) -> str:
+    """A country's page: from the menu, else a guess from its name that the page itself confirms."""
+    if cc in found:
+        return f"{PAGE}/{found[cc]}"
+    if cc in rest:
+        guess = _norm(re.split(r"[,(]", rest[cc])[0]).replace(" ", "-")
+        try:
+            if f"os-market-share/mobile/{guess}\"" in fetch_text(f"{PAGE}/{guess}"):
+                found[cc] = guess
+                return f"{PAGE}/{guess}"
+        except Exception:
+            pass
+    return PAGE
+
+
 def fetch() -> None:
     langs = json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
     codes = sorted({c["code"].upper() for l in langs for c in l["countries"]})
     fm, tm = months()
+    try:
+        found, rest = pages(fetch_text(f"{PAGE}/worldwide"))
+    except Exception as e:
+        print(f"country pages: {e}", file=sys.stderr)
+        found, rest = {}, {}
     out = []
     for cc in codes:
         url = CSV.format(cc=cc, f=fm.replace("-", ""), t=tm.replace("-", ""), fm=fm, tm=tm)
@@ -72,11 +125,11 @@ def fetch() -> None:
             print(f"{cc}: {e}", file=sys.stderr)
             r = None
         if r:
-            out.append({"country": cc.lower(), **r})
+            out.append({"country": cc.lower(), **r, "page": page_for(cc.lower(), found, rest)})
         time.sleep(1)
     SOURCE.parent.mkdir(parents=True, exist_ok=True)
     with SOURCE.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, ["country", "android", "ios", "months", "from", "to"])
+        w = csv.DictWriter(f, ["country", "android", "ios", "months", "from", "to", "page"])
         w.writeheader()
         w.writerows(out)
     print(f"wrote {SOURCE}: {len(out)} of {len(codes)} countries, {fm} to {tm}")
@@ -102,13 +155,16 @@ def collect() -> list[Record]:
             tot += w
             acc["android"] += w * float(r["android"])
             acc["ios"] += w * float(r["ios"])
-            used.append(c["code"].upper())
+            used.append((w, c["code"]))
         if not tot:
             continue
+        used.sort(reverse=True)
+        top = os_by[used[0][1]].get("page") or PAGE  # the page of the country with most speakers online
+        used = [c.upper() for _, c in used]
         span = next(iter(os_by.values()))
         where = (f"Mobile page views, {span['from']} to {span['to']}, weighted by speakers online in {len(used)} "
                  f"{'country' if len(used) == 1 else 'countries'}: {', '.join(used[:8])}{'…' if len(used) > 8 else ''}")
-        out += [Record(l["code"], f"mobile_{k}_share", round(acc[k] / tot, 3), "share", "StatCounter Global Stats", PAGE,
+        out += [Record(l["code"], f"mobile_{k}_share", round(acc[k] / tot, 3), "share", "StatCounter Global Stats", top,
                        method="download", note=where) for k in ("android", "ios")]
     return out
 
