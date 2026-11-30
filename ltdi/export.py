@@ -134,6 +134,8 @@ LABELS = {  # indicators the site labels in its own text
     "wordlist_corpuscrawler": "Corpus Crawler word list (tokens)",
     "reach_voice_share": "Estimated share of speakers who use the internet (World Bank data, weighted by country)",
     "speaker_growth_5y": "Population growth over 5 years where it's spoken (World Bank data)",
+    "mobile_android_share": "Share of mobile page views from Android where it's spoken (StatCounter, weighted by country)",
+    "mobile_ios_share": "Share of mobile page views from iOS where it's spoken (StatCounter, weighted by country)",
 }
 SKIP = {"belebele", "flores200", "eval_benchmarks", "reach_voice_share_5y"}  # repeats, or the Index's own projections
 

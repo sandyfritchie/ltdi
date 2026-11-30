@@ -31,6 +31,8 @@ values from, as each source states them:
   samples are used. https://huggingface.co/datasets/HuggingFaceFW/fineweb-2
 - World Bank World Development Indicators: CC BY 4.0, with the World Bank's additional terms.
   https://data.worldbank.org/summary-terms-of-use
+- StatCounter Global Stats: CC BY-SA 3.0 Unported; mobile operating system shares by country.
+  https://gs.statcounter.com/os-market-share/mobile
 - UNdata (UN Statistics Division) census tables: "may be copied freely, duplicated and further
   distributed provided that UNdata is cited as the reference." https://data.un.org
 - US Census Bureau, American Community Survey: a work of the US government.
