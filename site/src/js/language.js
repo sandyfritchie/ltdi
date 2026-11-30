@@ -111,8 +111,8 @@ function depthText(f, ind) {
   }
   return showValue(f);
 }
-// Benchmarks of a few languages (AfroBench: African languages) show a tile only where they have a result
-const ONLY_IF_MEASURED = new Set(['llm_afrobench_gpt4o', 'llm_afrobench_gemini']);
+// Benchmarks of some languages only (AfroBench: African languages; Global PIQA) show a tile only where they have a result
+const ONLY_IF_MEASURED = new Set(['llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_global_piqa']);
 // Regional providers appear only where they offer the language: a row of 'not yet' tiles for every language would be noise
 const LISTED_ONLY = new Set(Object.values(DATA.config.dimensions.tech.technologies).flatMap(t => t.listed_only || []));
 const regionalOn = (t, facts) => (t.regional || []).filter(id => facts[id] && facts[id].value);

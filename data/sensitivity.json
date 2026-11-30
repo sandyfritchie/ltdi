@@ -14,19 +14,19 @@
   {
    "ranks": "61–200",
    "languages": 140,
-   "median_range": 16,
+   "median_range": 15,
    "within_10pct": 0.95
   },
   {
    "ranks": "201–1,000",
    "languages": 809,
-   "median_range": 291,
-   "within_10pct": 0.141
+   "median_range": 289,
+   "within_10pct": 0.138
   },
   {
    "ranks": "1,001 and below",
    "languages": 3000,
-   "median_range": 447,
+   "median_range": 446,
    "within_10pct": 0.502
   }
  ],
@@ -34,12 +34,12 @@
   {
    "label": "Voice assistants at full weight",
    "spearman": 0.9996,
-   "moved_10_in_top_300": 1,
+   "moved_10_in_top_300": 0,
    "largest": [
     {
      "name": "Gulf Arabic",
-     "from": 309,
-     "to": 297
+     "from": 294,
+     "to": 287
     },
     {
      "name": "Uzbek",
@@ -57,53 +57,63 @@
      "to": 58
     },
     {
-     "name": "Kölsch",
-     "from": 298,
-     "to": 300
+     "name": "Kyrgyz",
+     "from": 71,
+     "to": 73
     }
    ]
   },
   {
    "label": "Voice assistants left out",
    "spearman": 0.9999,
-   "moved_10_in_top_300": 0,
+   "moved_10_in_top_300": 1,
    "largest": [
+    {
+     "name": "Gulf Arabic",
+     "from": 294,
+     "to": 306
+    },
     {
      "name": "Yue Chinese",
      "from": 79,
      "to": 82
     },
     {
-     "name": "Mongolian",
-     "from": 71,
-     "to": 74
-    },
-    {
-     "name": "Amharic",
-     "from": 72,
-     "to": 75
-    },
-    {
      "name": "Zulu",
-     "from": 73,
-     "to": 71
+     "from": 74,
+     "to": 72
     },
     {
      "name": "Thai",
      "from": 20,
      "to": 22
+    },
+    {
+     "name": "Somali",
+     "from": 83,
+     "to": 85
     }
    ]
   },
   {
    "label": "Every technology weighted equally",
    "spearman": 0.9971,
-   "moved_10_in_top_300": 4,
+   "moved_10_in_top_300": 5,
    "largest": [
+    {
+     "name": "Gulf Arabic",
+     "from": 294,
+     "to": 310
+    },
     {
      "name": "Lower Sorbian",
      "from": 217,
      "to": 203
+    },
+    {
+     "name": "Kölsch",
+     "from": 300,
+     "to": 287
     },
     {
      "name": "Bavarian",
@@ -114,16 +124,6 @@
      "name": "Shan",
      "from": 181,
      "to": 169
-    },
-    {
-     "name": "Kölsch",
-     "from": 298,
-     "to": 286
-    },
-    {
-     "name": "Venetian",
-     "from": 184,
-     "to": 175
     }
    ]
   }
@@ -133,18 +133,18 @@
    "provider": "google",
    "services": 9,
    "spearman": 0.9938,
-   "moved_10_in_top_300": 50,
+   "moved_10_in_top_300": 49,
    "largest": {
     "name": "Moksha",
-    "from": 296,
-    "to": 369
+    "from": 298,
+    "to": 371
    }
   },
   {
    "provider": "microsoft",
    "services": 9,
    "spearman": 0.9945,
-   "moved_10_in_top_300": 66,
+   "moved_10_in_top_300": 69,
    "largest": {
     "name": "Inuktitut",
     "from": 219,
@@ -159,29 +159,18 @@
    "largest": {
     "name": "Fanti",
     "from": 234,
-    "to": 285
-   }
-  },
-  {
-   "provider": "alibaba",
-   "services": 2,
-   "spearman": 1.0,
-   "moved_10_in_top_300": 11,
-   "largest": {
-    "name": "Najdi Arabic",
-    "from": 207,
-    "to": 255
+    "to": 286
    }
   },
   {
    "provider": "abbyy",
    "services": 1,
    "spearman": 0.9999,
-   "moved_10_in_top_300": 19,
+   "moved_10_in_top_300": 18,
    "largest": {
     "name": "Western Armenian",
     "from": 261,
-    "to": 302
+    "to": 304
    }
   },
   {
@@ -199,11 +188,11 @@
    "provider": "sunbird",
    "services": 3,
    "spearman": 0.9999,
-   "moved_10_in_top_300": 7,
+   "moved_10_in_top_300": 5,
    "largest": {
-    "name": "Konzo",
-    "from": 299,
-    "to": 333
+    "name": "Kipsigis",
+    "from": 239,
+    "to": 273
    }
   },
   {
@@ -214,7 +203,7 @@
    "largest": {
     "name": "Western Mari",
     "from": 244,
-    "to": 277
+    "to": 278
    }
   },
   {
@@ -232,7 +221,7 @@
    "provider": "apple",
    "services": 7,
    "spearman": 0.9988,
-   "moved_10_in_top_300": 7,
+   "moved_10_in_top_300": 8,
    "largest": {
     "name": "Wu Chinese",
     "from": 247,
@@ -248,6 +237,17 @@
     "name": "Kamba",
     "from": 204,
     "to": 227
+   }
+  },
+  {
+   "provider": "alibaba",
+   "services": 2,
+   "spearman": 1.0,
+   "moved_10_in_top_300": 10,
+   "largest": {
+    "name": "Pangasinan",
+    "from": 194,
+    "to": 215
    }
   },
   {
@@ -279,8 +279,8 @@
    "moved_10_in_top_300": 0,
    "largest": {
     "name": "Eastern Mari",
-    "from": 145,
-    "to": 151
+    "from": 146,
+    "to": 153
    }
   },
   {
@@ -289,9 +289,20 @@
    "spearman": 1.0,
    "moved_10_in_top_300": 0,
    "largest": {
-    "name": "Kipsigis",
-    "from": 239,
-    "to": 245
+    "name": "Tamasheq",
+    "from": 290,
+    "to": 297
+   }
+  },
+  {
+   "provider": "xai",
+   "services": 2,
+   "spearman": 1.0,
+   "moved_10_in_top_300": 0,
+   "largest": {
+    "name": "Gulf Arabic",
+    "from": 294,
+    "to": 301
    }
   },
   {
@@ -322,20 +333,9 @@
    "spearman": 1.0,
    "moved_10_in_top_300": 0,
    "largest": {
-    "name": "Mongolian",
-    "from": 71,
-    "to": 75
-   }
-  },
-  {
-   "provider": "xai",
-   "services": 2,
-   "spearman": 1.0,
-   "moved_10_in_top_300": 0,
-   "largest": {
-    "name": "Mesopotamian Arabic",
-    "from": 225,
-    "to": 221
+    "name": "Gulf Arabic",
+    "from": 294,
+    "to": 290
    }
   },
   {
@@ -400,8 +400,8 @@
    "moved_10_in_top_300": 0,
    "largest": {
     "name": "Zulu",
-    "from": 73,
-    "to": 73
+    "from": 74,
+    "to": 74
    }
   },
   {
@@ -411,8 +411,8 @@
    "moved_10_in_top_300": 0,
    "largest": {
     "name": "Zulu",
-    "from": 73,
-    "to": 73
+    "from": 74,
+    "to": 74
    }
   },
   {
@@ -422,8 +422,8 @@
    "moved_10_in_top_300": 0,
    "largest": {
     "name": "Zulu",
-    "from": 73,
-    "to": 73
+    "from": 74,
+    "to": 74
    }
   }
  ]

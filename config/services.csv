@@ -46,7 +46,7 @@ llm_global_mmlu_rel,llm,measured,Claude Fable 5.2,"Global-MMLU, 2026",anthropic,
 llm_mmmlu_openai,llm,measured,OpenAI o3,"MMMLU, 2025",openai,,0.6,0.88,,Accuracy,,,,2025,own,MMMLU,"MMLU's 14,042 test questions, professionally translated",yes,
 llm_afrobench_gpt4o,llm,measured,GPT-4o,"AfroBench translation, 2025",openai,,25,50,,chrF from English,,,,2025,independent,FLORES-200 in AfroBench,,yes,
 llm_afrobench_gemini,llm,measured,Gemini 1.5 Pro,"AfroBench translation, 2025",google,,25,50,,chrF from English,,,,2025,independent,FLORES-200 in AfroBench,,yes,
-llm_global_piqa,llm,measured,Frontier models,"Global PIQA, 2026",,,0.5,1,,"Best of Gemini 3.1 Pro, GPT-5.4 and Claude Sonnet 4.6",,,,2026,independent,Global PIQA,,yes,no
+llm_global_piqa,llm,measured,Frontier models,"Global PIQA, 2026",,,0.7,0.9,,"Best of Gemini 3.1 Pro, GPT-5.4 and Claude Sonnet 4.6",,,,2026,independent,Global PIQA,,yes,
 llm_mmlu_prox,llm,measured,Published models,"MMLU-ProX, 2025",,,0.1,1,,Best model in the published table,,,,2025,independent,MMLU-ProX,"11,829 questions per language, translated from English and reviewed by experts",yes,no
 ui_ios,interface,consumer,iOS,System language,apple,,,,,,,,,,,,,,
 ui_android,interface,consumer,Android,System language,google,,,,,,,,,,,,,,
