@@ -626,11 +626,13 @@ function provCell(l) {
     const t = CFG.tech.technologies[k], ids = provTechIds(k);
     if (!ids.length) { const what = `${t.label}: no ${PROV_ALL[provider]} service`;
       return `<span class="pv-i na" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></span>`; }
-    const on = ids.some(id => offers(l, id)), gap = !on && provGap(l, k), names = ids.map(id => SVC[id][0]).join(', ');
-    const via = on && !ids.some(id => l._own.has(id));  // through the standard its speakers write
-    const what = `${t.label} (${names}): ${via ? `offered in ${BY[l.wi] ? BY[l.wi].name : 'the standard language'}, which its speakers write` : on ? 'offered' : gap ? 'not for this language' : 'not in its language setting, which doesn\u2019t list every language it handles'}`;
+    // the provider's own list, as on Compare, Charts and the Map (a spoken variety doesn't count through its
+    // written standard); red where the list leaves the language out, linked where there's an opportunity
+    const on = ids.some(id => ownOffers(l, id)), names = ids.map(id => SVC[id][0]).join(', ');
+    const gap = !on && ids.some(id => !ownOffers(l, id) && !(t.listed_only || []).includes(id));
+    const what = `${t.label} (${names}): ${on ? 'offered' : gap ? 'not for this language' : 'not in its language setting, which doesn\u2019t list every language it handles'}`;
     // a red icon opens the opportunity behind it: for a language with nothing recorded yet, documenting it
-    const card = gap && (rankOpp.card.get(l.code + ' ' + k) || rankOpp.doc.get(l.code));
+    const card = gap && provGap(l, k) && (rankOpp.card.get(l.code + ' ' + k) || rankOpp.doc.get(l.code));
     const inner = `${TICON[k]}<span class="sr">${esc(what)}</span>`;
     return card ? `<a class="pv-i off" href="#opp-${card.id}" title="${esc(what)}">${inner}</a>`
       : `<span class="pv-i ${on ? 'on' : gap ? 'off' : 'na'}" title="${esc(what)}">${inner}</span>`;
@@ -2359,6 +2361,7 @@ function about() {
     <p>Each dimension has a floor of ${DATA.config.meta.floor}, so a language with nothing recorded in one still has a score, but ranks use the unfloored values: any language with something recorded ranks above every language with nothing, and a language's page shows its score before the floor where the floor lifts it.</p>
     <p>The top three tiers are set by score: ${DATA.config.tiers.cutoffs.map(([, t, c]) => `${t} from ${c}`).join(', ')}. Below Medium, where scores are close together and small differences mean little, a language's tier says what's recorded for it: ${DATA.config.tiers.stages.map(([, t, d]) => `<b>${esc(t)}</b>, ${esc(d.charAt(0).toLowerCase() + d.slice(1))}`).join('; ')}. These stages say what exists, not how much, so they aren't ordered by score: a language with open tools only can outscore one with a single commercial service.</p>
     <p>A spoken variety whose speakers typically write a standard language (Swiss German, Kölsch and Egyptian Arabic, say) is scored and ranked on what exists for it alone. Its page also gives a second score counting the standard's written data and text technologies, which most of its speakers can use, and marks those values “through” the standard. Dari and Southern Pashto are the exceptions: their written form is the standard itself (Persian as written in Afghanistan, standard Pashto), which sources label as Persian and Pashto, so those resources count as their own.</p>
+    <p>With a provider selected, the site shows that provider's own language lists. Otherwise it counts a spoken variety as served by technology in the standard language its speakers write, such as Malagasy for Tandroy-Mahafaly.</p>
     <h3>Why something is missing for a language</h3>
     <p>Most sources cover only a small share of the world's languages, so most values on most pages are missing. A missing value nearly always means a source doesn't list or measure the language, not that the language has nothing: a language may have speech data in an archive no source here counts, or a keyboard that isn't in any app store. These are the ${N.toLocaleString()} ranked languages each source covers.</p>
     <h4>Language information</h4>
