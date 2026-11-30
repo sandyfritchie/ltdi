@@ -407,7 +407,7 @@ function codesRow(l) {
   const code = (title, href, text) => `<a class="code" href="${href}" target="_blank" rel="noopener" title="${title}">${esc(text)}</a>`;
   return `<span class="codes" aria-label="Codes">${[
     code('BCP 47 tag: in the IANA subtag registry', `https://r12a.github.io/app-subtags/?check=${encodeURIComponent(l.code)}`, l.code),
-    l.iso_639_3 ? code('ISO 639-3 code: on Ethnologue', `https://www.ethnologue.com/language/${encodeURIComponent(l.iso_639_3)}/`, l.iso_639_3) : '',
+    l.iso_639_3 ? code('ISO 639-3 code: in the SIL registry', `https://iso639-3.sil.org/code/${encodeURIComponent(l.iso_639_3)}`, l.iso_639_3) : '',
     l.glottocode ? code('Glottocode: on Glottolog', `https://glottolog.org/resource/languoid/id/${encodeURIComponent(l.glottocode)}`, l.glottocode) : ''].filter(Boolean).join(' · ')}</span>`;
 }
 
