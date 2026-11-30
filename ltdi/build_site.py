@@ -611,8 +611,10 @@ def main() -> None:
     for l in index["languages"]:
         shards.setdefault(l["shard"], {})[l["code"]] = details[l["code"]]
     total = 0
+    build = hashlib.sha256()  # of every data file the page fetches, so it can ask for this build's (core.js: DATA.v)
     for n, group in shards.items():
         text = _dump(group)
+        build.update(text.encode())
         total += len(text.encode())
         (out / f"{n}.json").write_text(text, encoding="utf-8")
     embed = _dump(details) if total <= EMBED_LIMIT else "null"
@@ -620,7 +622,9 @@ def main() -> None:
     if (DATA / "borders.json").exists():
         shutil.copyfile(DATA / "borders.json", SITE / "data" / "borders.json")
     # each country's own top opportunities, fetched when the country filter is first used
-    (SITE / "data" / "country_opportunities.json").write_text(_dump(country_opportunities(scores)), encoding="utf-8")
+    text = _dump(country_opportunities(scores))
+    build.update(text.encode())
+    (SITE / "data" / "country_opportunities.json").write_text(text, encoding="utf-8")
 
     # what changed, and when, as an Atom feed (ltdi.changes)
     from .changes import write_feed
@@ -640,9 +644,13 @@ def main() -> None:
 
     src = template().replace("<!--__STATIC__-->", static_summary(scores))
     # the over-time history is only for the Charts page, so it's fetched when that opens
-    (SITE / "data" / "history.json").write_text(_dump(index.pop("history", None)), encoding="utf-8")
     # likewise the top opportunities, for the Opportunities tab
-    (SITE / "data" / "top_opportunities.json").write_text(_dump(index.pop("top_opportunities", [])), encoding="utf-8")
+    for name, text in (("history", _dump(index.pop("history", None))), ("top_opportunities", _dump(index.pop("top_opportunities", [])))):
+        build.update(text.encode())
+        (SITE / "data" / f"{name}.json").write_text(text, encoding="utf-8")
+    # Facts name their source by its place in the index's table, which moves between builds, so a file from
+    # one build read with the index of another links to the wrong page: the page asks for its own build's
+    index["v"] = build.hexdigest()[:10]
     # languages with neither an area nor a point on the map: their pages leave out the small map, so the
     # space it takes is known before the map's own file (data/map.json) arrives
     if (DATA / "world_languages.json").exists():

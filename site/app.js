@@ -29,7 +29,7 @@ const numWord = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven
 // the detail of the languages in that shard (so the site is a few dozen files, not thousands).
 const EMBED = window.LTDI_DATA ? window.LTDI_LANGS || null : JSON.parse(document.getElementById('ltdi-langs').textContent || 'null');
 const SHARDS = {};
-const shard = n => SHARDS[n] ??= fetch(`data/lang/${n}.json`).then(r => r.json());
+const shard = n => SHARDS[n] ??= fetch(`data/lang/${n}.json?v=${DATA.v}`).then(r => r.json());
 const RULES = DATA.rules, RES = DATA.resources;
 DATA.facts = {};
 const LEVEL_CODE = { f: 'full', p: 'part', o: 'open', n: 'none' };
@@ -64,7 +64,7 @@ const withRule = (o, lang) => ({ ...RULES[o.key], ...o, id: `${lang}-${o.key}` }
 let TOP = [], TOPP;
 // every opportunity, its priorities worked out from b, u and m as ltdi.opportunities.rank does
 const oppReach = n => Math.max(0, Math.log10(Math.max(n, 1)) - 4);
-const topOpps = () => TOPP ??= fetch('data/top_opportunities.json').then(r => r.json()).catch(() => []).then(t => (TOP = t.map(o => withRule({ ...o,
+const topOpps = () => TOPP ??= fetch(`data/top_opportunities.json?v=${DATA.v}`).then(r => r.json()).catch(() => []).then(t => (TOP = t.map(o => withRule({ ...o,
   priority: oppReach(o.u[0]) * o.b, priority_now: oppReach(o.u[1]) * o.b, priority_5y: oppReach(o.u[2]) * o.b * o.m }, o.lang))));
 // With countries or regions chosen, every opportunity of the languages spoken there (data/country_opportunities.json
 // lists each country's languages and speakers, fetched once), ranked by reach there: each one's potential
@@ -73,8 +73,8 @@ const topOpps = () => TOPP ??= fetch('data/top_opportunities.json').then(r => r.
 let COPP = null;
 // The over-time history, for the Charts page only (data/history.json), fetched when that first opens
 let HIST = null, HISTP;
-const histData = () => HISTP ??= fetch('data/history.json').then(r => r.json()).catch(() => null).then(h => (HIST = h));
-const countryOpps = () => COPP ??= fetch('data/country_opportunities.json').then(r => r.json());
+const histData = () => HISTP ??= fetch(`data/history.json?v=${DATA.v}`).then(r => r.json()).catch(() => null).then(h => (HIST = h));
+const countryOpps = () => COPP ??= fetch(`data/country_opportunities.json?v=${DATA.v}`).then(r => r.json());
 async function countryPool() {
   const [d] = await Promise.all([countryOpps(), topOpps()]), here = new Map();
   // the countries chosen, or every country in the regions chosen
