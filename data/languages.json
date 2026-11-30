@@ -147131,10 +147131,12 @@
   "speakers": 1500000,
   "members": [],
   "scripts": [
-   "mtei"
+   "mtei",
+   "beng"
   ],
   "script_names": [
-   "Meetei Mayek"
+   "Meetei Mayek",
+   "Bengali"
   ],
   "countries": [
    {

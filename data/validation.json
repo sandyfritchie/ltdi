@@ -109,11 +109,11 @@
    {
     "code": "mni",
     "name": "Meiteilon (Manipuri)",
-    "ltdi": 0.3454,
-    "rank": 128,
+    "ltdi": 0.3533,
+    "rank": 126,
     "tier": "lc",
     "other": 0,
-    "gap": 0.504
+    "gap": 0.505
    },
    {
     "code": "pcm",
