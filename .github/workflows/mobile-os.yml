@@ -1,0 +1,33 @@
+# Downloads mobile operating system shares by country from StatCounter Global Stats
+# (ltdi/collectors/mobile_os.py), which isn't reachable from every network. Runs on the 4th of each
+# month or by hand (Actions -> Mobile OS -> Run workflow); it commits data/sources/mobile_os.csv.
+name: Mobile OS
+
+on:
+  schedule:
+    - cron: "23 6 4 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Download
+        run: python -m ltdi.collectors.mobile_os --fetch
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/sources/mobile_os.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "Mobile OS: StatCounter shares from run ${{ github.run_id }}"
+          git pull --rebase
+          git push
