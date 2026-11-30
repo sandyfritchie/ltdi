@@ -5,7 +5,9 @@ benchmarks,https://huggingface.co/api/datasets/CohereLabs/Global-MMLU,acf01cba59
 benchmarks,https://huggingface.co/api/datasets/CohereLabs/include-base-44,1377a62e9aeb533fa9233dbbdc4fcd250e1c4d54d5249f6adf5fe063599fc3be,2026-11-08
 benchmarks,https://huggingface.co/api/datasets/facebook/xnli,122a500efe0d6478b7a87a06d3056c85d7b4644ee04760aaa6374d2d42300250,2026-11-08
 benchmarks,https://huggingface.co/api/datasets/juletxara/mgsm,8964d7f9ecd326ca21d0b8e902eda995de5fb7ad447fa0583b4c9f4148f21a17,2026-11-08
+benchmarks,https://huggingface.co/api/datasets/li-lab/MMLU-ProX,29b7b62e2ee4115c56019bf839d8de977700c6f6a3bdd73efea66994fe5bc40d,2026-11-29
 benchmarks,https://huggingface.co/api/datasets/masakhane/afrixnli,5f996a7a3aba3b19f4da4841677c896badb4c8c0d7891a55d3d6769f8d986d81,2026-11-08
+benchmarks,https://huggingface.co/api/datasets/mrlbenchmarks/global-piqa-nonparallel,0a908d44ba906c58958263725720deaf5a6280340d61ce39ecc179ac084eade9,2026-11-29
 benchmarks,https://huggingface.co/api/datasets/openai/MMMLU,5761a5188767430aa78379772faf7c0aa451e648d3893e437cc59397ab030240,2026-11-08
 cldr,https://raw.githubusercontent.com/unicode-org/cldr-json/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-core/coverageLevels.json,1240d0aec58ef119e7b941ca400b9ee9033dd4813f7dc50ec872b70d194d2dcd,2026-11-08
 common_voice,https://raw.githubusercontent.com/common-voice/cv-dataset/65ca2460d5e686ea03902a932bbca09b322dc4b0/datasets/scripted-speech/cv-corpus-27.0-2026-09-11.json,6f1b7a28b299a263efaf73787569e50cfbda0fa1ccda2eeb52ecf3a046aaf867,2026-11-08

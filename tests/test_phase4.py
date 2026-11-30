@@ -41,7 +41,8 @@ class OrganisationTests(unittest.TestCase):
     def test_every_id_is_tracked(self):
         known = {s["id"] for s in services()}
         known |= {r["indicator"] for r in csv.DictReader((CONFIG / "resources.csv").open(encoding="utf-8"))}
-        known |= {f"bench_{k}" for k in ("global_mmlu", "mmmlu", "include", "xnli", "mgsm", "irokobench")}
+        from ltdi.collectors.benchmarks import HF
+        known |= {f"bench_{k}" for k in HF}
         known |= {"ud_treebank_words", "wikipedia_articles"}
         for i, row in table().items():
             self.assertIn(i, known, i)

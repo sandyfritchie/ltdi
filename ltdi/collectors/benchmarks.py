@@ -6,8 +6,8 @@
 Benchmarks (language lists from each dataset's Hugging Face card, or from records
 other collectors write):
   FLORES-200 (translation), Belebele (reading comprehension), FLEURS (speech recognition),
-  Global-MMLU, MMMLU and INCLUDE (knowledge and reasoning), XNLI (inference),
-  MGSM (maths), IrokoBench (AfriXNLI and AfriMMLU, African languages)
+  Global-MMLU, MMMLU, INCLUDE and MMLU-ProX (knowledge and reasoning), XNLI (inference),
+  MGSM (maths), IrokoBench (AfriXNLI and AfriMMLU, African languages), Global PIQA (commonsense)
 
 Run:  python -m ltdi.collectors benchmarks   (needs huggingface.co; run flores200, belebele, speech first)
 """
@@ -31,7 +31,10 @@ HF = {
     "xnli": ("XNLI", "facebook/xnli"),
     "mgsm": ("MGSM", "juletxara/mgsm"),
     "irokobench": ("IrokoBench", "masakhane/afrixnli"),
+    "global_piqa": ("Global PIQA", "mrlbenchmarks/global-piqa-nonparallel"),
+    "mmlu_prox": ("MMLU-ProX", "li-lab/MMLU-ProX"),
 }
+ALIASES = {"cls": "san"}  # config labels the crosswalk doesn't know: Classical Sanskrit (Global PIQA)
 FROM_RECORDS = {"flores200": ("FLORES-200", "flores200"), "belebele": ("Belebele", "belebele"),
                 "fleurs": ("FLEURS", "speech_fleurs")}
 ORIGINAL_ENGLISH = {"mmmlu", "include"}  # translated from (or alongside) English originals
@@ -55,7 +58,7 @@ def collect() -> list[Record]:
     names = by_name()
     for key, (_, repo) in HF.items():
         cfg = configs(repo)
-        labels = {re.split(r"[_.]", c)[0].lower() for c in cfg} - {"all", "default"}  # "all_languages" configs, not Allar
+        labels = {ALIASES.get(x, x) for x in (re.split(r"[_.]", c)[0].lower() for c in cfg)} - {"all", "default"}  # "all_languages" configs, not Allar
         found = present(labels) | {names[c] for c in cfg if c in names}
         covered[key] = found | ({"en"} if key in ORIGINAL_ENGLISH else set())
     current = {}

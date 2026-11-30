@@ -33,8 +33,8 @@ bench_mgsm,Google Research,Company research lab,https://github.com/google-resear
 bench_irokobench,Masakhane,Research community,https://www.masakhane.io/,https://huggingface.co/datasets/masakhane/afrixnli
 llm_afrobench_gpt4o,McGill NLP and Masakhane,University lab and research community,https://github.com/McGill-NLP/AfroBench,https://github.com/McGill-NLP/AfroBench
 llm_afrobench_gemini,McGill NLP and Masakhane,University lab and research community,https://github.com/McGill-NLP/AfroBench,https://github.com/McGill-NLP/AfroBench
-llm_global_piqa,Multilingual Representation Learning (MRL) workshop,Research community,https://mrlbenchmarks.github.io/,https://arxiv.org/abs/2510.24081
-llm_mmlu_prox,University of Tokyo and co-authors,University lab,https://mmluprox.github.io/,https://aclanthology.org/2025.emnlp-main.79
+bench_global_piqa,Multilingual Representation Learning (MRL) workshop,Research community,https://mrlbenchmarks.github.io/,https://arxiv.org/abs/2510.24081
+bench_mmlu_prox,University of Tokyo and co-authors,University lab,https://mmluprox.github.io/,https://aclanthology.org/2025.emnlp-main.79
 ud_treebank_words,Universal Dependencies contributors,Research community,https://universaldependencies.org/,https://universaldependencies.org/
 mt_sarvam,Sarvam AI,Regional provider,https://www.sarvam.ai/,https://www.sarvam.ai/
 asr_sarvam,Sarvam AI,Regional provider,https://www.sarvam.ai/,https://www.sarvam.ai/

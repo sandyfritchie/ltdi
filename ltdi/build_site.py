@@ -440,8 +440,8 @@ def what_label(scores: dict):
     res = {r["indicator"]: r["name"] for r in csv.DictReader((CONFIG / "resources.csv").open(encoding="utf-8"))}
     bench = {"bench_global_mmlu": "Global-MMLU", "bench_mmmlu": "MMMLU", "bench_include": "INCLUDE", "bench_xnli": "XNLI",
              "bench_mgsm": "MGSM", "bench_irokobench": "IrokoBench", "llm_afrobench_gpt4o": "AfroBench results",
-             "llm_afrobench_gemini": "AfroBench results", "llm_global_piqa": "Global PIQA results",
-             "llm_mmlu_prox": "MMLU-ProX results", "ud_treebank_words": "Universal Dependencies treebank",
+             "llm_afrobench_gemini": "AfroBench results", "bench_global_piqa": "Global PIQA",
+             "bench_mmlu_prox": "MMLU-ProX", "ud_treebank_words": "Universal Dependencies treebank",
              "wikipedia_articles": "Wikipedia"}
 
     def label(i: str) -> str:
