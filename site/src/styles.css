@@ -639,14 +639,14 @@ details.method summary { cursor: pointer; font: 700 15px var(--font-display); fo
 /* fixed column widths, so switching a control never reflows the table: the columns every technology has
    keep their widths, and the open data columns (four or one, by technology) share what's left */
 .plantab { table-layout: fixed; width: 100%; min-width: 1000px; }
-.plantab .pc-n { width: 2.75rem; } .plantab .pc-lang { width: 10rem; } .plantab thead tr { height: 4rem; }  /* room for the speech columns' two-line headings */ .plantab td.pc-ln { font-size: 14px; line-height: 1.35; } .plantab .pc-code { width: 3.8rem; }
-.plantab .pc-now { width: 8.4em; } .plantab .pc-q { width: 4.8em; } .plantab .pc-fl { text-align: center; } .plantab th.pc-fl button.sort { justify-content: center; } .plantab .pc-mod { width: 12.6em; } .plantab .pc-cty { width: 6.5em; }
+.plantab .pc-n { width: 2.75rem; } .plantab .pc-lang { width: 10rem; } .plantab thead tr { height: 4rem; }  /* room for the speech columns' two-line headings */ .plantab td.pc-ln { font-size: 14px; line-height: 1.35; } .plantab .pc-code { width: 3rem; }
+.plantab .pc-now { width: 8.4em; } .plantab .pc-q { width: 4.8em; } .plantab .pc-fl { text-align: center; width: 3rem; } .plantab th.pc-fl, .plantab td.pc-fl { padding-left: 3px; padding-right: 3px; } .plantab th.pc-fl button.sort { justify-content: center; } .plantab .pc-mod { width: 9.4em; } .plantab .pc-cty { width: 6em; }
 .plantab .pc-m { font: 12.5px/1.9 var(--font-mono); color: var(--ink); }
 /* Compare: a column per provider or technology, all the same width */
 /* columns keep their widths as others are added: the table grows to the right, and scrolls once it's wider
    than the page */
 .cmptab { min-width: 0; width: auto; table-layout: auto; } .plantab.cmptab th, .plantab.cmptab td { white-space: nowrap; }
-.cmptab .pc-n { min-width: 2.75rem; } .cmptab .pc-lang { min-width: 10rem; } .cmptab .pc-code { min-width: 3.8rem; }  /* as on Plan */
+.cmptab .pc-n { min-width: 2.75rem; } .cmptab .pc-lang { min-width: 10rem; } .cmptab .pc-code { min-width: 3rem; }  /* as on Plan */
 .cmptab .cm-spk { width: 5rem; min-width: 5rem; } .cmptab .cm-col { width: 6rem; min-width: 6rem; max-width: 6rem; }
 .cmptab td.pc-ln a { display: block; max-width: 10rem; overflow: hidden; text-overflow: ellipsis; }  /* long names end in …, in full on hover */
 .cmptab .cm-n { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
