@@ -6,7 +6,6 @@
 const PLAN_TECHS = ['speech_input', 'tts', 'mt', 'llm', 'keyboard', 'interface', 'ocr', 'proofing', 'assistant'];
 const PLAN_VOICE = new Set(['speech_input', 'tts', 'assistant']);
 let plan = { t: 'speech_input', from: 'under', codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, n: 100 };
-const PLAN_DEFAULT = { ...plan };
 // The data target: how much open data each language should have, in the unit the Open data column counts
 // for the technology
 const PLAN_TARGETS = {
@@ -315,11 +314,13 @@ function planPage() {
   $('#view').innerHTML = `
     <h2 class="sronly">Plan</h2>
     <div class="controls"><span id="plregwrap">${regionPicker()}</span><span id="plctrywrap">${countryPicker()}</span><span id="pltierwrap">${tierPicker()}</span>
+      <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size ? ' hidden' : ''}>Reset filters</button>
+    </div>
+    <div class="viewbar">
       <select id="pl-from" aria-label="Starting from" title="Starting from"><option value="none"${plan.from === 'none' ? ' selected' : ''}>Nothing yet</option><option value="under"${plan.from === 'under' ? ' selected' : ''} title="Leaves out only well-served languages: offered by most worldwide services, and comfortably Medium or above overall, or with enough open data for the technology">Underrepresented languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>A list I paste</option><optgroup label="This list">${svcOpts}</optgroup></select>
       <select id="pl-t" aria-label="Technology">${PLAN_TECHS.map(k => `<option value="${k}"${plan.t === k ? ' selected' : ''}>${esc(CFG.tech.technologies[k].label)}</option>`).join('')}</select>
       <label class="switch" title="Count spoken varieties whose speakers mostly read and write a major standard language (Wu, Egyptian Arabic, Bhojpuri)"><input type="checkbox" role="switch" id="pl-ex"${plan.ex ? '' : ' checked'}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
       <label class="switch" title="Count only open data and models whose licence permits commercial use"><input type="checkbox" role="switch" id="pl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>
-      <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size && plan.t === PLAN_DEFAULT.t && plan.from === PLAN_DEFAULT.from && plan.ex === PLAN_DEFAULT.ex && plan.com === PLAN_DEFAULT.com ? ' hidden' : ''}>Reset filters</button>
     </div>
     ${plan.from === 'list' ? `<div class="plan-paste"><textarea id="pl-codes" rows="3" placeholder="Language codes or names, separated by commas, spaces or new lines: en, es, yo, Hausa ...">${esc(plan.codes)}</textarea>
       <p class="note">${P.supported.size.toLocaleString()} recognised${P.unknown.length ? `; not recognised: ${esc(P.unknown.slice(0, 12).join(', '))}${P.unknown.length > 12 ? ' …' : ''}` : ''}.</p></div>` : ''}
@@ -334,8 +335,7 @@ function planPage() {
   $('#pl-from').onchange = e => { plan.from = e.target.value; plan.n = 100; redraw(); };
   $('#pl-ex').onchange = e => { plan.ex = !e.target.checked; redraw(); };
   $('#pl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
-  $('#plresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear();
-    Object.assign(plan, { t: PLAN_DEFAULT.t, from: PLAN_DEFAULT.from, ex: PLAN_DEFAULT.ex, com: PLAN_DEFAULT.com, n: 100 }); redraw(); };
+  $('#plresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); plan.n = 100; redraw(); };
   $('#view').querySelectorAll('[data-psort]').forEach(b => b.onclick = () => { planSortClick(b.dataset.psort); redraw(); });
   const ta = $('#pl-codes');
   if (ta) ta.onchange = e => { plan.codes = e.target.value; plan.n = 100; redraw(); };

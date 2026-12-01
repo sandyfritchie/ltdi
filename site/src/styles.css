@@ -128,6 +128,11 @@ button.reset[hidden] { display: none; }
 .sidetoggle:hover { background: var(--surface); }
 .sidetoggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-block: 20px 12px; }
+/* Plan, Compare and Opportunities: the menus that shape the table (or cards) in a row above it, the same on each,
+   so switching tabs moves nothing; regions, countries and tiers stay in the filter panel */
+.viewbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 18px; min-height: 36px; }
+.viewbar select { width: 13em; max-width: 100%; flex: none; box-sizing: border-box; } .viewbar .switch { font-size: 14px; margin-inline-start: 4px; white-space: normal; max-width: 100%; }
+.viewbar + .chart, .viewbar + .plan-paste { margin-top: 12px; } .viewbar + .opp-list, .viewbar + .lhead { margin-top: 12px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { font: 600 13px/1 var(--font-body); border: 1px solid var(--rule); background: var(--surface); color: var(--ink);
   border-radius: 999px; padding: 7px 12px; cursor: pointer; }
@@ -632,20 +637,20 @@ details.method summary { cursor: pointer; font: 700 15px var(--font-display); fo
 /* fixed column widths, so switching a control never reflows the table: the columns every technology has
    keep their widths, and the open data columns (four or one, by technology) share what's left */
 .plantab { table-layout: fixed; width: 100%; min-width: 1000px; }
-.plantab .pc-n { width: 3em; } .plantab .pc-lang { width: 11rem; } .plantab thead tr { height: 4rem; }  /* room for the speech columns' two-line headings */ .plantab td.pc-ln { font-size: 14px; line-height: 1.35; } .plantab .pc-code { width: 3.7em; }
+.plantab .pc-n { width: 2.75rem; } .plantab .pc-lang { width: 10rem; } .plantab thead tr { height: 4rem; }  /* room for the speech columns' two-line headings */ .plantab td.pc-ln { font-size: 14px; line-height: 1.35; } .plantab .pc-code { width: 3.8rem; }
 .plantab .pc-now { width: 8.4em; } .plantab .pc-q { width: 4.8em; } .plantab .pc-fl { text-align: center; } .plantab th.pc-fl button.sort { justify-content: center; } .plantab .pc-mod { width: 12.6em; } .plantab .pc-cty { width: 6.5em; }
 .plantab .pc-m { font: 12.5px/1.9 var(--font-mono); color: var(--ink); }
 /* Compare: a column per provider or technology, all the same width */
 /* columns keep their widths as others are added: the table grows to the right, and scrolls once it's wider
    than the page */
 .cmptab { min-width: 0; width: auto; table-layout: auto; } .plantab.cmptab th, .plantab.cmptab td { white-space: nowrap; }
-.cmptab .pc-n { width: 2.6em; } .cmptab .pc-lang { width: 8.5rem; min-width: 8.5rem; } .cmptab .pc-code { width: 3.8rem; min-width: 3.8rem; }
+.cmptab .pc-n { min-width: 2.75rem; } .cmptab .pc-lang { min-width: 10rem; } .cmptab .pc-code { min-width: 3.8rem; }  /* as on Plan */
 .cmptab .cm-spk { width: 5rem; min-width: 5rem; } .cmptab .cm-col { width: 6rem; min-width: 6rem; max-width: 6rem; }
-.cmptab td.pc-ln a { display: block; max-width: 8.5rem; overflow: hidden; text-overflow: ellipsis; }  /* long names end in …, in full on hover */
+.cmptab td.pc-ln a { display: block; max-width: 10rem; overflow: hidden; text-overflow: ellipsis; }  /* long names end in …, in full on hover */
 .cmptab .cm-n { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
 .cmptab .cm-n .ticon { vertical-align: -3px; margin-inline-end: 4px; }
 .plantab.cmptab th.cm-tech .cm-n { white-space: normal; }  /* a technology's name wraps; a provider's ends in … */
-.cm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 12px; } .cm-bar .switch { font-size: 14px; margin-inline-start: 4px; }
+
 .cmptab th.cm-col { vertical-align: bottom; } .cmptab .cm-h { display: flex; align-items: center; gap: 4px; font-weight: 700; }
 .cmptab .cm-h .ticon { width: 16px; height: 16px; color: var(--accent); }
 .cmptab th.cm-col small { display: block; font: 400 12px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--muted); white-space: nowrap; }
@@ -653,7 +658,7 @@ details.method summary { cursor: pointer; font: 700 15px var(--font-display); fo
 .cmptab .cm-x:hover, .cmptab .cm-x:focus-visible { color: var(--ink); }
 .cmptab td.cm-c { font-size: 14px; } .cmptab .cm-on { color: var(--accent); font-weight: 700; }
 .cmptab .cm-part { font-size: 12.5px; color: var(--ink); cursor: help; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }
-.cm-bar select { width: 11em; flex: none; } .cm-bar #cm-m { width: auto; }  /* as wide as its longer option, whichever is chosen */
+
 .plantab td.pc-src { cursor: help; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }  /* hover for the datasets */
 .plantab td { vertical-align: top; overflow-wrap: anywhere; }
 .plantab th, .plantab td { padding-left: 7px; padding-right: 7px; } .plantab th:first-child, .plantab td:first-child { padding-left: 12px; }

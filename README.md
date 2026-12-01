@@ -296,7 +296,7 @@ lists the rest: well served is offered by at least half the worldwide services t
 least three of them, `full_min`), the line behind the site's "full" coverage, and either an LTDI of at least 0.63,
 a little above where Medium starts so languages just over the line stay in (`served_min`), or, below that, with enough open data for the technology (`well_served`) and no
 poor accuracy measured independently), and optionally regions, countries or tiers, the same menus as the
-other tabs. The languages not yet supported are ranked by the people they'd reach online in five years.
+other tabs (in the filter panel; the rest sit in a row above the table, as on Compare and Opportunities). The languages not yet supported are ranked by the people they'd reach online in five years.
 Each row shows the language's code,
 its scripts and countries as ISO 15924 and ISO 3166 codes (leaving out countries where only immigrant
 communities speak it, so code, script and country give a locale such as `pnb-Arab-PK`), the people
