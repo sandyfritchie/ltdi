@@ -5,7 +5,7 @@
 // (#plan?t=...&from=...), so a plan can be shared.
 const PLAN_TECHS = ['speech_input', 'tts', 'mt', 'llm', 'keyboard', 'interface', 'ocr', 'proofing', 'assistant'];
 const PLAN_VOICE = new Set(['speech_input', 'tts', 'assistant']);
-let plan = { t: 'speech_input', from: 'under', codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, n: 100 };
+let plan = { t: 'speech_input', from: 'under', picked: false, codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, n: 100 };
 // The data target: how much open data each language should have, in the unit the Open data column counts
 // for the technology
 const PLAN_TARGETS = {
@@ -39,7 +39,8 @@ function planFromHash(h) {
   // link shows the same table to everyone; a bare #plan (the tab) keeps the settings already chosen
   const q = new URLSearchParams((h.split('?')[1]) || ''), full = q.has('t');
   if (q.get('t') && PLAN_TECHS.includes(q.get('t'))) plan.t = q.get('t');
-  if (q.get('from')) plan.from = q.get('from'); else if (full) plan.from = 'under';
+  // until a starting point is chosen, the menu says "Starting from…" over the default, underrepresented languages
+  if (q.get('from')) { plan.from = q.get('from'); plan.picked = true; } else if (full) { plan.from = 'under'; plan.picked = false; }
   if (q.has('codes') || full) plan.codes = q.get('codes') || '';
   if (q.has('ex') || full) plan.ex = q.get('ex') !== '0';
   if (q.has('com') || full) plan.com = q.get('com') === '1';
@@ -51,7 +52,8 @@ function planFromHash(h) {
   if (q.has('tier') || full) { tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k)); }
 }
 function planHash() {
-  const q = new URLSearchParams({ t: plan.t, from: plan.from });
+  const q = new URLSearchParams({ t: plan.t });
+  if (plan.picked) q.set('from', plan.from);
   if (plan.from === 'list' && plan.codes.trim()) q.set('codes', plan.codes.split(/[\n,;\t]+/).map(x => x.trim()).filter(Boolean).join(','));
   if (!plan.ex) q.set('ex', '0');
   if (plan.com) q.set('com', '1');
@@ -317,7 +319,7 @@ function planPage() {
       <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size ? ' hidden' : ''}>Reset filters</button>
     </div>
     <div class="viewbar">
-      <select id="pl-from" aria-label="Starting from" title="Starting from"><option value="none"${plan.from === 'none' ? ' selected' : ''}>Nothing yet</option><option value="under"${plan.from === 'under' ? ' selected' : ''} title="Leaves out only well-served languages: offered by most worldwide services, and comfortably Medium or above overall, or with enough open data for the technology">Underrepresented languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>A list I paste</option><optgroup label="This list">${svcOpts}</optgroup></select>
+      <select id="pl-from" aria-label="Starting from" title="Starting from">${plan.picked ? '' : '<option value="" selected disabled hidden>Starting from…</option>'}<option value="none"${plan.from === 'none' ? ' selected' : ''}>Nothing yet</option><option value="under"${plan.picked && plan.from === 'under' ? ' selected' : ''} title="Leaves out only well-served languages: offered by most worldwide services, and comfortably Medium or above overall, or with enough open data for the technology">Underrepresented languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>A list I paste</option><optgroup label="This list">${svcOpts}</optgroup></select>
       <select id="pl-t" aria-label="Technology">${PLAN_TECHS.map(k => `<option value="${k}"${plan.t === k ? ' selected' : ''}>${esc(CFG.tech.technologies[k].label)}</option>`).join('')}</select>
       <label class="switch" title="Count spoken varieties whose speakers mostly read and write a major standard language (Wu, Egyptian Arabic, Bhojpuri)"><input type="checkbox" role="switch" id="pl-ex"${plan.ex ? '' : ' checked'}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
       <label class="switch" title="Count only open data and models whose licence permits commercial use"><input type="checkbox" role="switch" id="pl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>
@@ -332,7 +334,7 @@ function planPage() {
     </section>`;
   const redraw = () => { history.replaceState(history.state, '', planHash()); const y = scrollY; planPage(); scrollTo(0, y); };
   $('#pl-t').onchange = e => { plan.t = e.target.value; if (plan.from.startsWith('svc:')) plan.from = 'under'; plan.n = 100; redraw(); };
-  $('#pl-from').onchange = e => { plan.from = e.target.value; plan.n = 100; redraw(); };
+  $('#pl-from').onchange = e => { plan.from = e.target.value; plan.picked = true; plan.n = 100; redraw(); };
   $('#pl-ex').onchange = e => { plan.ex = !e.target.checked; redraw(); };
   $('#pl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
   $('#plresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); plan.n = 100; redraw(); };
