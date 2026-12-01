@@ -620,6 +620,8 @@ details.method summary { cursor: pointer; font: 700 15px var(--font-display); fo
 .sronly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .plan-l select { min-width: 15em; }
 .plan-paste { margin-top: 12px; }
+@media (max-width: 700px) { .plan-paste textarea { min-height: 7.6em; } }
+@media (max-width: 400px) { .plan-paste textarea { min-height: 10.6em; } }  /* room for the whole hint on a phone */
 .rel-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 6px 18px; }
 .rel-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
 .slbtn { float: right; margin: 1px 0 0 6px; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid var(--rule);

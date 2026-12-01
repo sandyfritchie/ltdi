@@ -52,7 +52,7 @@ function planFromHash(h) {
 }
 function planHash() {
   const q = new URLSearchParams({ t: plan.t, from: plan.from });
-  if (plan.from === 'list' && plan.codes.trim()) q.set('codes', plan.codes.trim().split(/[\s,;]+/).join(','));
+  if (plan.from === 'list' && plan.codes.trim()) q.set('codes', plan.codes.split(/[\n,;\t]+/).map(x => x.trim()).filter(Boolean).join(','));
   if (!plan.ex) q.set('ex', '0');
   if (plan.com) q.set('com', '1');
   if (plan.q !== 'all') q.set('q', plan.q);
@@ -322,7 +322,7 @@ function planPage() {
       <label class="switch" title="Count spoken varieties whose speakers mostly read and write a major standard language (Wu, Egyptian Arabic, Bhojpuri)"><input type="checkbox" role="switch" id="pl-ex"${plan.ex ? '' : ' checked'}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
       <label class="switch" title="Count only open data and models whose licence permits commercial use"><input type="checkbox" role="switch" id="pl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>
     </div>
-    ${plan.from === 'list' ? `<div class="plan-paste"><textarea id="pl-codes" rows="3" placeholder="Language codes or names, separated by commas, spaces or new lines: en, es, yo, Hausa ...">${esc(plan.codes)}</textarea>
+    ${plan.from === 'list' ? `<div class="plan-paste"><textarea id="pl-codes" rows="3" placeholder="Paste the languages you already support, as codes or names separated by commas, tabs or new lines (en, es, yo, Hausa …). The table below then gives a prioritised list of the next languages you could add.">${esc(plan.codes)}</textarea>
       <p class="note">${P.supported.size.toLocaleString()} recognised${P.unknown.length ? `; not recognised: ${esc(P.unknown.slice(0, 12).join(', '))}${P.unknown.length > 12 ? ' …' : ''}` : ''}.</p></div>` : ''}
     <section class="chart">
       <div class="plan-tablehead"><h3>${plan.from === 'under' ? 'Underrepresented languages' : 'Languages to add'}, by reach</h3><span><a class="chip slchip" href="${slHash()}" title="The languages you've marked with +">Shortlist (<span class="slcount">${shortlist.length}</span>)</a> <button type="button" class="chip" id="pl-csv">Download CSV</button> <button type="button" class="chip" id="pl-link">Copy link</button></span></div>
