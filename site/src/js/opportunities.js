@@ -206,7 +206,7 @@ async function opportunities(lang) {
     </div>
     ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${all.length} opportunities</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : ''}
     ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">Nothing matches these filters.</p>'}
-    ${groups.length > shown.length ? `<button class="chip more" id="showmore">Show ${Math.min(GROUPS_MORE, groups.length - shown.length)} more</button>` : ''}`;
+    ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
   $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#tmsel').onchange = e => { team = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#oresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); shownGroups = GROUPS_SHOWN; docAll = false;
@@ -216,6 +216,7 @@ async function opportunities(lang) {
   if ($('#otierwrap')) wireMsel('otierwrap', tierPicker, tierSel, TIER_KEYS.length, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen('otierwrap'); });
   $('#opsel').onchange = e => { provider = e.target.value; team = 'all'; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   const more = $('#showmore'); if (more) more.onclick = () => { shownGroups += GROUPS_MORE; opportunities(lang); };
+  const every = $('#showall'); if (every) every.onclick = () => { shownGroups = groups.length; opportunities(lang); };
   const da = $('#docall'); if (da) da.onclick = () => { docAll = true; opportunities(lang); };
   navBox('opps', 'Find a language name or code', focus ? `${focus.name} (${focus.code})` : '');
 }

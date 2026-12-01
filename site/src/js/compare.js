@@ -87,7 +87,7 @@ function comparePage() {
       <div class="plan-tablehead"><h3>${esc(cmp.m === 'p' ? CFG.tech.technologies[cmp.t].label : cmpProvName(cmp.p))}: ${esc(cmpScope())} by ${cmp.m === 'p' ? 'provider' : 'technology'}</h3><span><button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
       <div class="tablebox"><table class="plantab cmptab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang">Language</th><th class="pc-code">Code</th><th class="num cm-spk">Speakers</th>${cols.map(head).join('')}</tr></thead>
       <tbody>${shown.map((r, i) => `<tr><td class="num">${i + 1}</td><td class="pc-ln"><a href="${LH(r.l.code)}" title="${esc(r.l.name)}">${esc(r.l.name)}</a></td><td class="pc-m">${r.l.code}</td><td class="num">${vSpk(r.l) ? people(vSpk(r.l)) : '—'}</td>${r.lv.map((v, j) => `<td class="cm-c"${v === 'part' ? ` title="${esc(cmpPartTitle(r.l, cols[j]))}"` : ''}>${CMP_MARK[v]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-      ${!cols.length ? `<p class="note">Add a ${cmp.m === 'p' ? 'provider' : 'technology'} to compare.</p>` : rows.length > shown.length ? `<button type="button" class="chip more" id="cm-more">Show ${Math.min(100, rows.length - shown.length)} more</button>` : ''}
+      ${!cols.length ? `<p class="note">Add a ${cmp.m === 'p' ? 'provider' : 'technology'} to compare.</p>` : rows.length > shown.length ? `${rows.length - shown.length > 100 ? '<button type="button" class="chip more" id="cm-more">Show 100 more</button> ' : ''}<button type="button" class="chip more" id="cm-all">Show all ${rows.length.toLocaleString()}</button>` : ''}
     </section>`;
   const redraw = () => { history.replaceState(history.state, '', cmpHash()); const y = scrollY; comparePage(); scrollTo(0, y); };
   $('#cm-m').onchange = e => { cmp.m = e.target.value; cmp.n = 100; redraw(); };
@@ -107,6 +107,7 @@ function comparePage() {
     redraw();
   });
   if ($('#cm-more')) $('#cm-more').onclick = () => { cmp.n += 100; redraw(); };
+  if ($('#cm-all')) $('#cm-all').onclick = () => { cmp.n = rows.length; redraw(); };
   $('#cm-csv').onclick = () => {
     const q = s => /[",\n]/.test(s) ? `"${String(s).replace(/"/g, '""')}"` : s;
     const name = ([t, p]) => cmp.m === 'p' ? cmpProvName(p) : CFG.tech.technologies[t].label;
