@@ -316,7 +316,7 @@ usable data and models only** counts only open data and models whose licence per
 public test set for every language) has its own column. Omnilingual ASR's published error rates aren't
 shown: each is measured on held-out data from that language's own training sources, for most small
 languages a few readers of Bible recordings, so they read far better than the model does on everyday
-speech. For speech, ticks mark the languages in FLEURS and those in FLORES-200, the text FLEURS speakers read aloud. The CSV adds **readiness**, the ingredients a team would look for before
+speech. For speech, ticks mark the languages in FLEURS and those in FLORES+ (`ltdi/collectors/flores_plus.py`), the text FLEURS speakers read aloud. The CSV adds **readiness**, the ingredients a team would look for before
 building (transcribed speech, an open model, a published error rate, a public test set and text for a
 language model, for speech-to-text). The state is kept in the address, so
 a plan can be shared.
@@ -615,7 +615,7 @@ network for the DLS sample); the About page shows the result.
   (or repository and commit) the collector read, with its SHA-256 and download day.
 - **Pinned sources.** Every source in a repository is read at a fixed commit or tag: CLDR, FineWeb-2's
   distribution, GlotLID, CLD3, Firefox's locales, Whisper, OpenAI's simple-evals, FLORES-200,
-  Belebele, DeepL's language table, Common Voice, LinguaMeta, Tesseract, the LibreOffice dictionaries,
+  FLORES+ (its Hugging Face file list), Belebele, DeepL's language table, Common Voice, LinguaMeta, Tesseract, the LibreOffice dictionaries,
   LanguageTool and Keyman (each pin is the commit whose content the current records came from), and
   each Universal Dependencies treebank at its release tag. Updating a pin is a deliberate change.
   Not pinnable: vendors' documentation pages, Wikipedia, the Hugging Face Hub listing and the World
