@@ -3,6 +3,7 @@ cv_validated_hours,Mozilla Foundation,Nonprofit,https://commonvoice.mozilla.org/
 web_text_words,Hugging Face,Company,https://huggingface.co/HuggingFaceFW,https://huggingface.co/datasets/HuggingFaceFW/fineweb-2
 wikipedia_articles,Wikimedia Foundation and Wikipedia's volunteer editors,Nonprofit and volunteer community,https://wikimediafoundation.org/,https://wikimediafoundation.org/
 flores_plus,Open Language Data Initiative,Research community,https://oldi.org,https://huggingface.co/datasets/openlanguagedata/flores_plus
+oldi_seed,Open Language Data Initiative,Research community,https://oldi.org,https://huggingface.co/datasets/openlanguagedata/oldi_seed
 belebele,Meta AI,Company research lab,https://ai.meta.com/research/,https://github.com/facebookresearch/belebele
 mt_open_nllb,Meta AI,Company research lab,https://ai.meta.com/research/,https://github.com/facebookresearch/fairseq/tree/nllb
 asr_open_mms,Meta AI,Company research lab,https://ai.meta.com/research/,https://github.com/facebookresearch/fairseq/tree/main/examples/mms

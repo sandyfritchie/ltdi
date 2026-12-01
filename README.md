@@ -615,7 +615,7 @@ network for the DLS sample); the About page shows the result.
   (or repository and commit) the collector read, with its SHA-256 and download day.
 - **Pinned sources.** Every source in a repository is read at a fixed commit or tag: CLDR, FineWeb-2's
   distribution, GlotLID, CLD3, Firefox's locales, Whisper, OpenAI's simple-evals, FLORES-200,
-  FLORES+ (its Hugging Face file list), Belebele, DeepL's language table, Common Voice, LinguaMeta, Tesseract, the LibreOffice dictionaries,
+  FLORES+ and OLDI-Seed (their Hugging Face file lists), Belebele, DeepL's language table, Common Voice, LinguaMeta, Tesseract, the LibreOffice dictionaries,
   LanguageTool and Keyman (each pin is the commit whose content the current records came from), and
   each Universal Dependencies treebank at its release tag. Updating a pin is a deliberate change.
   Not pinnable: vendors' documentation pages, Wikipedia, the Hugging Face Hub listing and the World

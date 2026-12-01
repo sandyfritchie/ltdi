@@ -96,7 +96,7 @@ RULES = {
     "tts-first": {"teams": ["tts"], "starter": ["tts_open_mms", "cv_validated_hours", "cldr_coverage"],
         "missing": "Studio-quality recordings from one or two voice talents, plus rules for reading numbers and "
                    "dates aloud."},
-    "mt-first": {"teams": ["translation"], "starter": ["parallel_sentences", "mt_open_nllb", "flores_plus", "wikipedia_articles"],
+    "mt-first": {"teams": ["translation"], "starter": ["parallel_sentences", "oldi_seed", "mt_open_nllb", "flores_plus", "wikipedia_articles"],
         "missing": "Sentence pairs with a major language to train on, and a test set such as FLORES+ to measure "
                    "quality."},
     "llm-first": {"teams": ["llm", "data"], "starter": ["llm_open_aya", "web_text_words", "wikipedia_articles", "flores_plus"],
@@ -105,7 +105,7 @@ RULES = {
     "va-first": {"teams": ["assistants", "speech", "llm"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "tts_open_mms"],
         "missing": "Speech-to-text, text-to-speech and an LLM that work in the language, then spoken-command data "
                    "(how people actually phrase requests) and local content such as names, places and services."},
-    "mt-vendors": {"teams": ["translation"], "starter": ["mt_open_nllb", "flores_plus", "wikipedia_articles"],
+    "mt-vendors": {"teams": ["translation"], "starter": ["mt_open_nllb", "oldi_seed", "flores_plus", "wikipedia_articles"],
         "missing": "Launches in the remaining services. The open model's licence is non-commercial, so a product "
                    "needs its own training data; FLORES+ gives a shared yardstick for quality."},
     "llm-measure": {"teams": ["evaluation", "llm"], "starter": ["flores_plus", "belebele", "web_text_words"],
@@ -326,7 +326,7 @@ def _effort_context(f: dict[str, Record]) -> dict:
     hours = _v(f, "open_speech_hours")
     return {**has, "llm": any(_v(f, i) for i in OPEN_LLM),
             "hours": (_v(f, "cv_validated_hours") or 0) if hours is None else hours,
-            "words": _v(f, "web_text_words") or 0, "flores": bool(_v(f, "flores_plus")),
+            "words": _v(f, "web_text_words") or 0, "flores": bool(_v(f, "flores_plus")), "seed": bool(_v(f, "oldi_seed")),
             "belebele": bool(_v(f, "belebele")), "cldr": _v(f, "cldr_coverage") or 0,
             "editors": _v(f, "wikipedia_active_editors") or 0, "parallel": _v(f, "parallel_sentences") or 0}
 
@@ -821,8 +821,9 @@ def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None 
             s.append(["List it in the products", f"None of the {len(ids)} services tracked lists it yet; they list {std_name}."])
         elif fam == "mt":
             s.append(["Collect sentence pairs", "Sentences translated to or from English or another major language. "
-                      + (f"{_words(parallel)} found so far; a million or more makes a usable model." if parallel else
-                         "None found so far; a million or more makes a usable model.")])
+                      + (f"{_words(parallel)} found so far" if parallel else "None found so far")
+                      + ("; OLDI-Seed's 6,000 professionally translated sentences are a clean start" if x["seed"] else "")
+                      + "; a million or more makes a usable model."])
             s.append(["Test on FLORES+", "FLORES+ has professionally translated sentences in this language: a shared "
                       "yardstick for quality."] if x["flores"] else
                      ["Create a test set", "A few thousand sentences translated by professionals, kept out of training."])

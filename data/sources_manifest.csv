@@ -115,6 +115,7 @@ mediawiki,https://github.com/wikimedia/mediawiki@f81b1d734181e1b6b5c5d3d7208e5f0
 mms,https://dl.fbaipublicfiles.com/mms/asr/mms1b_all_langs.html,43ae4e7cf25328656f5f09d5df8e10aac927cfc1ff66864f9b2659fe64f17a3f,2026-11-08
 mms,https://dl.fbaipublicfiles.com/mms/tts/all-tts-languages.html,41d1aeafa67315bf7c0a1a34196384faf6523ce36e974557ba8b40dfd16f039e,2026-11-08
 mt_quality,https://github.com/cmu-llab/gpt_mt_benchmark@0326b5217cb998e63b8ee90e7830c37cce16eb9b,0326b5217cb998e63b8ee90e7830c37cce16eb9b,2026-11-12
+oldi_seed,https://huggingface.co/api/datasets/openlanguagedata/oldi_seed/tree/ba216439cfc272bbc940c5ab1cec5556937604a3/seed,7fb4d68c4421b7804cf18465713e8348c068bb0a95741547e95b41a4763b13ef,2026-12-01
 omnilingual,https://raw.githubusercontent.com/facebookresearch/omnilingual-asr/81f51e224ce9e74b02cc2a3eaf21b2d91d743455/per_language_results_table_7B_llm_asr.csv,b0a3a09db02735b3ec878823b306c126081ada7000e949660e067e4091f02450,2026-11-12
 open_tools,https://github.com/LibreOffice/dictionaries@c0865a85eb67dc377f2cf8e8fe2c4fa9e53f0dcb,c0865a85eb67dc377f2cf8e8fe2c4fa9e53f0dcb,2026-11-08
 open_tools,https://github.com/keymanapp/keyboards@87aca49ac813fd7ff68a2c9ef030440e99b49af8,87aca49ac813fd7ff68a2c9ef030440e99b49af8,2026-11-08
