@@ -2489,7 +2489,7 @@ function planFromHash(h) {
   // link shows the same table to everyone; a bare #plan (the tab) keeps the settings already chosen
   const q = new URLSearchParams((h.split('?')[1]) || ''), full = q.has('t');
   if (q.get('t') && PLAN_TECHS.includes(q.get('t'))) plan.t = q.get('t');
-  // until a starting point is chosen, the menu says "Starting from…" over the default, underrepresented languages
+  // until a starting point is chosen, the menu says "Starting from…" over the default, well-served languages
   if (q.get('from')) { plan.from = q.get('from'); plan.picked = true; } else if (full) { plan.from = 'under'; plan.picked = false; }
   if (q.has('codes') || full) plan.codes = q.get('codes') || '';
   if (q.has('ex') || full) plan.ex = q.get('ex') !== '0';
@@ -2769,7 +2769,7 @@ function planPage() {
       <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size ? ' hidden' : ''}>Reset filters</button>
     </div>
     <div class="viewbar">
-      <select id="pl-from" aria-label="Starting from" title="Starting from">${plan.picked ? '' : '<option value="" selected disabled hidden>Starting from…</option>'}<option value="none"${plan.from === 'none' ? ' selected' : ''}>Nothing yet</option><option value="under"${plan.picked && plan.from === 'under' ? ' selected' : ''} title="Leaves out only well-served languages: offered by most worldwide services, and comfortably Medium or above overall, or with enough open data for the technology">Underrepresented languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>A list I paste</option><optgroup label="This list">${svcOpts}</optgroup></select>
+      <select id="pl-from" aria-label="Starting from" title="The languages you already support. The table below ranks the ones you don't yet support by the people they'd reach online in five years.">${plan.picked ? '' : '<option value="" selected disabled hidden>Starting from…</option>'}<option value="none"${plan.from === 'none' ? ' selected' : ''}>Nothing yet</option><option value="under"${plan.picked && plan.from === 'under' ? ' selected' : ''} title="Every language offered by most worldwide services and either comfortably Medium or above overall or with enough open data for the technology">Well-served languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>A list I paste</option><optgroup label="This list">${svcOpts}</optgroup></select>
       <select id="pl-t" aria-label="Technology">${PLAN_TECHS.map(k => `<option value="${k}"${plan.t === k ? ' selected' : ''}>${esc(CFG.tech.technologies[k].label)}</option>`).join('')}</select>
       <label class="switch" title="Count spoken varieties whose speakers mostly read and write a major standard language (Wu, Egyptian Arabic, Bhojpuri)"><input type="checkbox" role="switch" id="pl-ex"${plan.ex ? '' : ' checked'}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
       <label class="switch" title="Count only open data and models whose licence permits commercial use"><input type="checkbox" role="switch" id="pl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>

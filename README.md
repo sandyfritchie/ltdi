@@ -291,8 +291,8 @@ history (`ltdi/collectors/history.py`) comes from sources with a public record:
 
 The Plan tab (`#plan`) answers a product team's question: given what we support today, which languages
 next? Choose a technology and a starting point (nothing, a tracked service's list, a pasted list of
-codes or names, or "underrepresented languages", which counts as covered every well-served language and
-lists the rest: well served is offered by at least half the worldwide services tracked for the technology (or at
+codes or names, or "well-served languages", which counts as covered every well-served language and
+lists the rest, the underrepresented languages: well served is offered by at least half the worldwide services tracked for the technology (or at
 least three of them, `full_min`), the line behind the site's "full" coverage, and either an LTDI of at least 0.63,
 a little above where Medium starts so languages just over the line stay in (`served_min`), or, below that, with enough open data for the technology (`well_served`) and no
 poor accuracy measured independently), and optionally regions, countries or tiers, the same menus as the
