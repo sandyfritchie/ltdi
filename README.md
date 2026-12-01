@@ -316,7 +316,7 @@ usable data and models only** counts only open data and models whose licence per
 public test set for every language) has its own column. Omnilingual ASR's published error rates aren't
 shown: each is measured on held-out data from that language's own training sources, for most small
 languages a few readers of Bible recordings, so they read far better than the model does on everyday
-speech. For speech, a tick marks the languages with a FLEURS test set. The CSV adds **readiness**, the ingredients a team would look for before
+speech. For speech, ticks mark the languages in FLEURS and those in FLORES-200, the text FLEURS speakers read aloud. The CSV adds **readiness**, the ingredients a team would look for before
 building (transcribed speech, an open model, a published error rate, a public test set and text for a
 language model, for speech-to-text). The state is kept in the address, so
 a plan can be shared.
