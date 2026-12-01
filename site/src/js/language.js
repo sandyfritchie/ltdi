@@ -54,7 +54,7 @@ function readiness(l, t, o = { com: false, q: 'all' }) {
       ['A public test set (FLEURS or Common Voice)', fl('f') || fl('c')], text1m(', for a language model')],
     tts: [[`10 hours or more of ${use}speech data`, hours], ['Open text-to-speech' + (o.com ? ' licensed for commercial use' : ''), voice],
       ['A keyboard to type text with', KB_ALL.some(id => l._offers.has(id))], text1m(', for text normalisation')],
-    mt: [['100,000 sentence pairs with English', (l.ps || 0) >= 1e5], ['The FLORES-200 evaluation set', fl('F')],
+    mt: [['100,000 sentence pairs with English', (l.ps || 0) >= 1e5], ['The FLORES+ evaluation set', fl('F')],
       ['An open translation model' + (o.com ? ' licensed for commercial use' : ''), has('mt_open_nllb') || has('mt_open_madlad')],
       ['A published quality score', (qv.mt_nllb_flores_chrf != null && qualityOK('mt_open_nllb', o.q)) || (qv.mt_google_flores_chrf != null && qualityOK('mt_google', o.q))]],
     llm: [['100 million words of web text', ww >= 1e8], ['Covered by a public benchmark', fl('b')], ['A published LLM result', llmResult]],

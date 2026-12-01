@@ -5,11 +5,11 @@
 
 Benchmarks (language lists from each dataset's Hugging Face card, or from records
 other collectors write):
-  FLORES-200 (translation), Belebele (reading comprehension), FLEURS (speech recognition),
+  FLORES+ (translation), Belebele (reading comprehension), FLEURS (speech recognition),
   Global-MMLU, MMMLU, INCLUDE and MMLU-ProX (knowledge and reasoning), XNLI (inference),
   MGSM (maths), IrokoBench (AfriXNLI and AfriMMLU, African languages), Global PIQA (commonsense)
 
-Run:  python -m ltdi.collectors benchmarks   (needs huggingface.co; run flores200, belebele, speech first)
+Run:  python -m ltdi.collectors benchmarks   (needs huggingface.co; run flores_plus, belebele, speech first)
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ HF = {
     "mmlu_prox": ("MMLU-ProX", "li-lab/MMLU-ProX"),
 }
 ALIASES = {"cls": "san"}  # config labels the crosswalk doesn't know: Classical Sanskrit (Global PIQA)
-FROM_RECORDS = {"flores200": ("FLORES-200", "flores200"), "belebele": ("Belebele", "belebele"),
+FROM_RECORDS = {"flores_plus": ("FLORES+", "flores_plus"), "belebele": ("Belebele", "belebele"),
                 "fleurs": ("FLEURS", "speech_fleurs")}
 ORIGINAL_ENGLISH = {"mmmlu", "include"}  # translated from (or alongside) English originals
 

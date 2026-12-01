@@ -49,11 +49,13 @@ class OrganisationTests(unittest.TestCase):
             self.assertTrue(row["source"].startswith("https://"), i)
 
     def test_grouped_by_organisation(self):
-        facts = {"mt_open_nllb": {"value": 1}, "flores200": {"value": 1}, "speech_naijavoices": {"value": 600}}
+        facts = {"mt_open_nllb": {"value": 1}, "flores_plus": {"value": 1}, "speech_naijavoices": {"value": 600}}
         orgs = for_language({"mt_open_nllb"}, facts, lambda i: i)
         self.assertEqual(orgs[0]["organisation"], "NaijaVoices community and Lanfrica")  # community first
         meta = next(o for o in orgs if o["organisation"] == "Meta AI")
-        self.assertEqual(sorted(meta["what"]), ["flores200", "mt_open_nllb"])
+        self.assertEqual(meta["what"], ["mt_open_nllb"])
+        oldi = next(o for o in orgs if o["organisation"] == "Open Language Data Initiative")
+        self.assertEqual(oldi["what"], ["flores_plus"])
 
 
 class WindowTests(unittest.TestCase):

@@ -878,7 +878,7 @@ function readiness(l, t, o = { com: false, q: 'all' }) {
       ['A public test set (FLEURS or Common Voice)', fl('f') || fl('c')], text1m(', for a language model')],
     tts: [[`10 hours or more of ${use}speech data`, hours], ['Open text-to-speech' + (o.com ? ' licensed for commercial use' : ''), voice],
       ['A keyboard to type text with', KB_ALL.some(id => l._offers.has(id))], text1m(', for text normalisation')],
-    mt: [['100,000 sentence pairs with English', (l.ps || 0) >= 1e5], ['The FLORES-200 evaluation set', fl('F')],
+    mt: [['100,000 sentence pairs with English', (l.ps || 0) >= 1e5], ['The FLORES+ evaluation set', fl('F')],
       ['An open translation model' + (o.com ? ' licensed for commercial use' : ''), has('mt_open_nllb') || has('mt_open_madlad')],
       ['A published quality score', (qv.mt_nllb_flores_chrf != null && qualityOK('mt_open_nllb', o.q)) || (qv.mt_google_flores_chrf != null && qualityOK('mt_google', o.q))]],
     llm: [['100 million words of web text', ww >= 1e8], ['Covered by a public benchmark', fl('b')], ['A published LLM result', llmResult]],
@@ -2255,7 +2255,7 @@ function providersPage() {
     <ul>
       <li><b>Publish a complete language list for each product</b>, with a code for each entry (BCP-47, such as sw or ar-EG) and the variety's name where a locale is a distinct variety ("Egyptian Arabic", not "Arabic (Egypt)"). A machine-readable table on a documentation page is easiest to keep in step with launches.</li>
       <li><b>Say what each list means:</b> the languages a model is meant to work in, the languages an app's interface is translated into, or both.</li>
-      <li><b>Publish per-language accuracy on a public test set</b>, such as FLEURS for speech or FLORES-200 for translation, and better still have it measured independently. Only independent figures change scores, but your own help users judge where a product is ready.</li>
+      <li><b>Publish per-language accuracy on a public test set</b>, such as FLEURS for speech or FLORES+ for translation, and better still have it measured independently. Only independent figures change scores, but your own help users judge where a product is ready.</li>
       <li><b>Look at the opportunities.</b> The Opportunities page lists, for each language, the services that don't offer it yet and the open data that could get them started; filter it by company to see your own.</li>
       <li><b>Release data and models openly.</b> Open speech, text and evaluation data for underrepresented languages raise every provider's starting point, and count towards the data dimension for those languages.</li>
     </ul>
@@ -2473,7 +2473,7 @@ const hShort = h => h >= 10 ? Math.round(h).toLocaleString() : (+h).toFixed(1).r
 // commercial-use switch; training hours leave out benchmarks, which should stay out of training
 const speechKinds = l => (plan.com ? l.skc || l.sk : l.sk) || (l.sh ? [l.sh, 0, 0, 0] : [0, 0, 0, 0]);
 const trainHours = k => k[0] + k[1] + k[2];
-const inFlores = l => (l.rk || '').includes('P');  // in FLORES+
+const inFlores = l => (l.rk || '').includes('F');  // in FLORES+
 // The datasets behind one kind's hours, for the cell's hover text: name, hours and licence, largest first
 function speechSources(l, kind) {
   return Object.entries(l.sd || {}).filter(([i]) => DATA.speech_kind[i] === kind && !(plan.com && RES[i] && RES[i].commercial !== 'yes'))

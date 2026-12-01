@@ -137,14 +137,14 @@ LABELS = {  # indicators the site labels in its own text
     "mobile_android_share": "Share of mobile page views from Android where it's spoken (StatCounter, weighted by country)",
     "mobile_ios_share": "Share of mobile page views from iOS where it's spoken (StatCounter, weighted by country)",
 }
-SKIP = {"belebele", "flores200", "eval_benchmarks", "reach_voice_share_5y"}  # repeats, or the Index's own projections
+SKIP = {"belebele", "flores_plus", "eval_benchmarks", "reach_voice_share_5y"}  # repeats, or the Index's own projections
 
 META = {  # datasets with no row in config/resources.csv: organisation, licence, commercial use, url
     "parallel_sentences": ("OPUS (University of Helsinki)", "varies by corpus", "varies", "https://opus.nlpl.eu/"),
     "ud_treebank_words": ("Universal Dependencies contributors", "varies by treebank", "varies", "https://universaldependencies.org/"),
     "lexicon_panlex": ("PanLex", "CC0 1.0", "yes", "https://panlex.org/"),
     "bench_belebele": ("Meta AI", "", "", "https://github.com/facebookresearch/belebele"),
-    "bench_flores200": ("Meta AI", "", "", "https://github.com/facebookresearch/flores"),
+    "bench_flores_plus": ("Open Language Data Initiative", "", "", "https://huggingface.co/datasets/openlanguagedata/flores_plus"),
     "bench_fleurs": ("Google Research", "CC BY 4.0", "yes", "https://huggingface.co/datasets/google/fleurs"),
 }
 

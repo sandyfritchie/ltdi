@@ -74,7 +74,7 @@ RULES = {
     "asr-none": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper"],
         "missing": "A production model and a launch. If the open recordings come from few speakers, more varied "
                    "voices first."},
-    "asr-measure": {"teams": ["evaluation", "speech"], "starter": ["cv_validated_hours", "flores200"],
+    "asr-measure": {"teams": ["evaluation", "speech"], "starter": ["cv_validated_hours", "flores_plus"],
         "missing": "A public test set of read speech (FLORES sentences can serve as prompts) and published error "
                    "rates for open and commercial models."},
     "asr-improve": {"teams": ["speech", "data"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper"],
@@ -96,22 +96,22 @@ RULES = {
     "tts-first": {"teams": ["tts"], "starter": ["tts_open_mms", "cv_validated_hours", "cldr_coverage"],
         "missing": "Studio-quality recordings from one or two voice talents, plus rules for reading numbers and "
                    "dates aloud."},
-    "mt-first": {"teams": ["translation"], "starter": ["parallel_sentences", "mt_open_nllb", "flores200", "wikipedia_articles"],
-        "missing": "Sentence pairs with a major language to train on, and a test set such as FLORES-200 to measure "
+    "mt-first": {"teams": ["translation"], "starter": ["parallel_sentences", "mt_open_nllb", "flores_plus", "wikipedia_articles"],
+        "missing": "Sentence pairs with a major language to train on, and a test set such as FLORES+ to measure "
                    "quality."},
-    "llm-first": {"teams": ["llm", "data"], "starter": ["llm_open_aya", "web_text_words", "wikipedia_articles", "flores200"],
+    "llm-first": {"teams": ["llm", "data"], "starter": ["llm_open_aya", "web_text_words", "wikipedia_articles", "flores_plus"],
         "missing": "Text in the language to train or adapt a model on, and native speakers to test it on everyday "
                    "tasks."},
     "va-first": {"teams": ["assistants", "speech", "llm"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "tts_open_mms"],
         "missing": "Speech-to-text, text-to-speech and an LLM that work in the language, then spoken-command data "
                    "(how people actually phrase requests) and local content such as names, places and services."},
-    "mt-vendors": {"teams": ["translation"], "starter": ["mt_open_nllb", "flores200", "wikipedia_articles"],
+    "mt-vendors": {"teams": ["translation"], "starter": ["mt_open_nllb", "flores_plus", "wikipedia_articles"],
         "missing": "Launches in the remaining services. The open model's licence is non-commercial, so a product "
-                   "needs its own training data; FLORES-200 gives a shared yardstick for quality."},
-    "llm-measure": {"teams": ["evaluation", "llm"], "starter": ["flores200", "belebele", "web_text_words"],
+                   "needs its own training data; FLORES+ gives a shared yardstick for quality."},
+    "llm-measure": {"teams": ["evaluation", "llm"], "starter": ["flores_plus", "belebele", "web_text_words"],
         "missing": "Professionally translated benchmark items, for example a Global-MMLU or MMMLU edition, and "
                    "published results for leading models."},
-    "llm-apps": {"teams": ["llm", "evaluation"], "starter": ["belebele", "flores200"],
+    "llm-apps": {"teams": ["llm", "evaluation"], "starter": ["belebele", "flores_plus"],
         "missing": "Testing by native speakers on everyday tasks, then listing the language in the apps' "
                    "supported languages."},
     "mt-variety": {"teams": ["translation", "data"], "starter": ["web_text_words", "wikipedia_articles"],
@@ -122,7 +122,7 @@ RULES = {
                    "tasks in it."},
     "llm-improve": {"teams": ["llm", "data"], "starter": ["web_text_words", "wikipedia_articles"],
         "missing": "More high-quality text and instruction data, and evaluation by native speakers."},
-    "llm-reading": {"teams": ["evaluation"], "starter": ["flores200"],
+    "llm-reading": {"teams": ["evaluation"], "starter": ["flores_plus"],
         "missing": "Belebele's questions translated into this language. Belebele is built on FLORES-200 passages, "
                    "so where those exist only the questions are needed."},
     "cldr": {"teams": ["standards", "keyboards"], "starter": ["cldr_coverage"],
@@ -162,7 +162,7 @@ RULES = {
     "va-none": {"teams": ["assistants", "speech", "llm"], "starter": VA_KIT,
         "missing": "Speech-to-text, text-to-speech and an LLM that work in the language, then spoken-command data "
                    "(how people actually phrase requests) and local content such as names, places and services."},
-    "llm-none": {"teams": ["llm", "data"], "starter": ["llm_open_aya", "llm_app_qwen", "web_text_words", "wikipedia_articles", "flores200"],
+    "llm-none": {"teams": ["llm", "data"], "starter": ["llm_open_aya", "llm_app_qwen", "web_text_words", "wikipedia_articles", "flores_plus"],
         "missing": "A model trained or adapted on more text in the language, tested by native speakers on everyday "
                    "tasks, then listed in the apps' supported languages."},
     "lid-none": {"teams": ["data", "evaluation"], "starter": ["web_text_words", "wikipedia_articles"],
@@ -326,7 +326,7 @@ def _effort_context(f: dict[str, Record]) -> dict:
     hours = _v(f, "open_speech_hours")
     return {**has, "llm": any(_v(f, i) for i in OPEN_LLM),
             "hours": (_v(f, "cv_validated_hours") or 0) if hours is None else hours,
-            "words": _v(f, "web_text_words") or 0, "flores": bool(_v(f, "flores200")),
+            "words": _v(f, "web_text_words") or 0, "flores": bool(_v(f, "flores_plus")),
             "belebele": bool(_v(f, "belebele")), "cldr": _v(f, "cldr_coverage") or 0,
             "editors": _v(f, "wikipedia_active_editors") or 0, "parallel": _v(f, "parallel_sentences") or 0}
 
@@ -428,7 +428,7 @@ OPEN_LLM_NAMES = {"llm_app_qwen": "Qwen3", "llm_open_aya": "Tiny Aya", "llm_app_
 
 BENCH_NAMES = {"bench_global_mmlu": "Global-MMLU", "bench_include": "INCLUDE", "bench_mmmlu": "MMMLU",
                "bench_belebele": "Belebele", "bench_mgsm": "MGSM", "bench_xnli": "XNLI",
-               "bench_irokobench": "IrokoBench", "bench_flores200": "FLORES-200",
+               "bench_irokobench": "IrokoBench", "bench_flores_plus": "FLORES+",
                "bench_global_piqa": "Global PIQA", "bench_mmlu_prox": "MMLU-ProX"}  # LLM benchmarks (collectors/benchmarks.py)
 
 
@@ -438,7 +438,7 @@ def _bench_note(f: dict[str, Record]) -> str:
     if have:
         return (f"{_and(have)} include{'s' if len(have) == 1 else ''} it, but the published model results tracked "
                 "here (OpenAI's MMMLU, Anthropic's Global-MMLU, AfroBench, Global PIQA and MMLU-ProX) don't.")
-    return "No benchmark tracked includes it yet; reading and translation tests such as Belebele and FLORES-200 are the usual start."
+    return "No benchmark tracked includes it yet; reading and translation tests such as Belebele and FLORES+ are the usual start."
 
 
 def _va_needs(f: dict[str, Record], x: dict, offered: dict) -> list[list[str]]:
@@ -645,13 +645,13 @@ def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None 
             "scale for Indian and African languages.",
             1 - cv / 20, ["open_speech_hours"], line("speech_input"))
 
-    # Translation: the open model and FLORES-200 make every gap a launch
+    # Translation: the open model and FLORES+ make every gap a launch
     mt_n = offered["mt"]
     if mt_n < len(MT) and (_v(f, "mt_open_nllb") or mt_n):
         add("mt-vendors", "share", "mt", f"Translation is offered by {mt_n} of {len(MT)} services sold worldwide",
-            "An open model and the FLORES-200 evaluation set already cover this language, so the main "
+            "An open model and the FLORES+ evaluation set already cover this language, so the main "
             "remaining step is a product launch.",
-            (len(MT) - mt_n) / len(MT), MT + ["mt_open_nllb", "flores200"],
+            (len(MT) - mt_n) / len(MT), MT + ["mt_open_nllb", "flores_plus"],
             line("mt"))
 
     # LLMs
@@ -823,7 +823,7 @@ def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None 
             s.append(["Collect sentence pairs", "Sentences translated to or from English or another major language. "
                       + (f"{_words(parallel)} found so far; a million or more makes a usable model." if parallel else
                          "None found so far; a million or more makes a usable model.")])
-            s.append(["Test on FLORES-200", "FLORES-200 has professionally translated sentences in this language: a shared "
+            s.append(["Test on FLORES+", "FLORES+ has professionally translated sentences in this language: a shared "
                       "yardstick for quality."] if x["flores"] else
                      ["Create a test set", "A few thousand sentences translated by professionals, kept out of training."])
             s.append(["Train and test a translation model", "Fine-tuning an open multilingual model is the usual start"
@@ -836,8 +836,8 @@ def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None 
             if key in ("llm-none", "llm-first", "llm-measure") or not any(_v(f, i) for i in LLM):
                 s.append(["Benchmark models in it", _bench_note(f)])
             elif key == "llm-reading":
-                s.append(["Translate Belebele's questions", "Belebele asks multiple-choice questions about FLORES-200 passages"
-                          + (", which are already translated into this language." if x["flores"] else "; the passages need translating too.")])
+                s.append(["Translate Belebele's questions", "Belebele asks multiple-choice questions about FLORES passages"
+                          + (", which FLORES+ already has in this language." if x["flores"] else "; the passages need translating too.")])
             if key in ("llm-measure", "llm-reading"):
                 return s
             s.append(["Test with native speakers", "Everyday tasks (questions, writing, summarising) rated for accuracy and fluency."])

@@ -88,7 +88,7 @@ function providersPage() {
     <ul>
       <li><b>Publish a complete language list for each product</b>, with a code for each entry (BCP-47, such as sw or ar-EG) and the variety's name where a locale is a distinct variety ("Egyptian Arabic", not "Arabic (Egypt)"). A machine-readable table on a documentation page is easiest to keep in step with launches.</li>
       <li><b>Say what each list means:</b> the languages a model is meant to work in, the languages an app's interface is translated into, or both.</li>
-      <li><b>Publish per-language accuracy on a public test set</b>, such as FLEURS for speech or FLORES-200 for translation, and better still have it measured independently. Only independent figures change scores, but your own help users judge where a product is ready.</li>
+      <li><b>Publish per-language accuracy on a public test set</b>, such as FLEURS for speech or FLORES+ for translation, and better still have it measured independently. Only independent figures change scores, but your own help users judge where a product is ready.</li>
       <li><b>Look at the opportunities.</b> The Opportunities page lists, for each language, the services that don't offer it yet and the open data that could get them started; filter it by company to see your own.</li>
       <li><b>Release data and models openly.</b> Open speech, text and evaluation data for underrepresented languages raise every provider's starting point, and count towards the data dimension for those languages.</li>
     </ul>

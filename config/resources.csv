@@ -4,7 +4,7 @@ cv_spontaneous_hours,Common Voice Spontaneous Speech,"Answers to questions in vo
 web_text_words,FineWeb-2 and MADLAD-400,"Filtered web text (FineWeb-2, or MADLAD-400 where it holds more)",ODC-By 1.0 / CC BY 4.0,yes,https://huggingface.co/datasets/HuggingFaceFW/fineweb-2
 wikipedia_articles,Wikipedia,Encyclopedia articles,CC BY-SA 4.0,yes,https://dumps.wikimedia.org/
 wikipedia_active_editors,Wikipedia editing community,Editors active in the last 30 days,,,https://stats.wikimedia.org/
-flores200,FLORES-200,Professionally translated evaluation sentences,CC BY-SA 4.0,yes,https://github.com/facebookresearch/flores
+flores_plus,FLORES+,Professionally translated evaluation sentences,CC BY-SA 4.0,yes,https://huggingface.co/datasets/openlanguagedata/flores_plus
 belebele,Belebele,Reading-comprehension questions,CC BY-SA 4.0,yes,https://github.com/facebookresearch/belebele
 mt_open_nllb,NLLB-200,Open translation model,CC BY-NC 4.0 (non-commercial),no,https://github.com/facebookresearch/fairseq/tree/nllb
 asr_open_whisper,Whisper,Open speech-to-text model,MIT,yes,https://github.com/openai/whisper

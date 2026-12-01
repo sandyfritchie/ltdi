@@ -127,17 +127,17 @@
    {
     "code": "brx",
     "name": "Bodo",
-    "ltdi": 0.2837,
-    "rank": 158,
+    "ltdi": 0.2927,
+    "rank": 155,
     "tier": "lc",
     "other": 0,
-    "gap": 0.491
+    "gap": 0.492
    },
    {
     "code": "ban",
     "name": "Balinese",
     "ltdi": 0.2746,
-    "rank": 165,
+    "rank": 166,
     "tier": "lc",
     "other": 0,
     "gap": 0.488
@@ -215,15 +215,6 @@
     "gap": 0.469
    },
    {
-    "code": "bew",
-    "name": "Betawi",
-    "ltdi": 0.217,
-    "rank": 212,
-    "tier": "lc",
-    "other": 0,
-    "gap": 0.468
-   },
-   {
     "code": "quc",
     "name": "K'iche'",
     "ltdi": 0.2186,
@@ -233,28 +224,37 @@
     "gap": 0.468
    },
    {
-    "code": "dga",
-    "name": "Southern Dagaare",
-    "ltdi": 0.2149,
-    "rank": 215,
+    "code": "bew",
+    "name": "Betawi",
+    "ltdi": 0.217,
+    "rank": 212,
     "tier": "lc",
     "other": 0,
     "gap": 0.467
    },
    {
-    "code": "gsw",
-    "name": "Swiss German",
-    "ltdi": 0.2144,
-    "rank": 216,
+    "code": "dga",
+    "name": "Southern Dagaare",
+    "ltdi": 0.2149,
+    "rank": 217,
     "tier": "lc",
     "other": 0,
     "gap": 0.466
    },
    {
+    "code": "gsw",
+    "name": "Swiss German",
+    "ltdi": 0.2144,
+    "rank": 218,
+    "tier": "lc",
+    "other": 0,
+    "gap": 0.465
+   },
+   {
     "code": "mos",
     "name": "Mossi",
     "ltdi": 0.2093,
-    "rank": 223,
+    "rank": 224,
     "tier": "lk",
     "other": 0,
     "gap": 0.463
@@ -287,18 +287,18 @@
     "gap": 0.457
    },
    {
-    "code": "iba",
-    "name": "Iban",
-    "ltdi": 0.1949,
-    "rank": 242,
-    "tier": "lc",
-    "other": 0,
-    "gap": 0.456
-   },
-   {
     "code": "ach",
     "name": "Acoli",
     "ltdi": 0.1936,
+    "rank": 244,
+    "tier": "lc",
+    "other": 0,
+    "gap": 0.455
+   },
+   {
+    "code": "iba",
+    "name": "Iban",
+    "ltdi": 0.1949,
     "rank": 243,
     "tier": "lc",
     "other": 0,
@@ -308,43 +308,43 @@
     "code": "umb",
     "name": "Umbundu",
     "ltdi": 0.1934,
-    "rank": 245,
+    "rank": 246,
     "tier": "lc",
     "other": 0,
     "gap": 0.454
    },
    {
-    "code": "lua",
-    "name": "Luba-Lulua",
-    "ltdi": 0.188,
+    "code": "dar",
+    "name": "Dargwa",
+    "ltdi": 0.1881,
     "rank": 252,
     "tier": "lc",
     "other": 0,
     "gap": 0.452
    },
    {
+    "code": "lua",
+    "name": "Luba-Lulua",
+    "ltdi": 0.188,
+    "rank": 253,
+    "tier": "lc",
+    "other": 0,
+    "gap": 0.451
+   },
+   {
     "code": "hil",
     "name": "Hiligaynon",
     "ltdi": 0.1845,
-    "rank": 256,
+    "rank": 257,
     "tier": "lc",
     "other": 0,
-    "gap": 0.45
+    "gap": 0.449
    },
    {
     "code": "hyw",
     "name": "Western Armenian",
     "ltdi": 0.1818,
-    "rank": 261,
-    "tier": "lk",
-    "other": 0,
-    "gap": 0.447
-   },
-   {
-    "code": "wal",
-    "name": "Wolaytta",
-    "ltdi": 0.1812,
-    "rank": 263,
+    "rank": 262,
     "tier": "lk",
     "other": 0,
     "gap": 0.447
@@ -387,7 +387,7 @@
     "group": "Ascending",
     "label": "Ascending",
     "n": 39,
-    "median_ltdi": 0.097,
+    "median_ltdi": 0.1,
     "tiers": {
      "lo": 6,
      "lc": 15,
