@@ -32,6 +32,7 @@ import sqlite3
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
+from urllib.parse import urlparse
 
 from . import CONFIG, DATA, ROOT
 
@@ -324,8 +325,11 @@ def build(scores: dict) -> dict[str, list[dict]]:
             if f and f["value"]:
                 u = _url(f["url"], code)
                 if ind == "wikipedia_articles":
-                    wiki = u.split("#")[-1]
-                    acc = {"repository": "dumps.wikimedia.org", "subset": f"{wiki.replace('-', '_')}wiki", "url": f"https://{wiki}.wikipedia.org/"}
+                    # the language's own Wikipedia (https://ab.wikipedia.org/), and any other editions in the note
+                    m = re.search(r"Editions: ([\w, -]+)", f["note"] or "")
+                    wikis = m.group(1).split(", ") if m else [urlparse(u).hostname.split(".")[0]]
+                    acc = {"repository": "dumps.wikimedia.org", "subset": " ".join(f"{w.replace('-', '_')}wiki" for w in wikis),
+                           "url": f"https://{wikis[0]}.wikipedia.org/"}
                 elif ind == "parallel_sentences":
                     m = re.search(r"OPUS codes? ([\w, ]+)$", f["note"])
                     acc = {"repository": "opus.nlpl.eu", "subset": " ".join(m.group(1).split(", ")) if m else code, "url": u}

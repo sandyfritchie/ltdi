@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import dataclasses
+import re
 import datetime as dt
 from collections import Counter
 from pathlib import Path
@@ -47,7 +48,8 @@ class Record:
 
 def write_records(path: Path, records: Iterable[Record]) -> int:
     """Write records, folding the most common zero row of each indicator ("not offered", "no hours") into one
-    row with language "*": every language without a row of its own has value 0, with that row's note."""
+    row with language "*": every language without a row of its own has value 0, with that row's note (and its
+    page, the language's code in it as {lang})."""
     path.parent.mkdir(parents=True, exist_ok=True)
     records = list(records)
     rest = lambda r: tuple(v for k, v in dataclasses.asdict(r).items() if k not in ("language", "url"))
@@ -58,12 +60,18 @@ def write_records(path: Path, records: Iterable[Record]) -> int:
             common[r.indicator][rest(r)] += 1
     fold = {ind: (c.most_common(1) or [(None, 0)])[0] for ind, c in common.items()}
     rows, folded = [], {}
+    # the "*" row's page, with the language's code as {lang} where it's a query's value (?source=aaa,
+    # ?language=language:aad); read_records fills it in for each language
+    star = lambda r, **kw: dataclasses.replace(
+        r, language="*", url=re.sub(rf"(?<=[=:]){re.escape(r.language)}(?=$|&)", "{lang}", r.url), **kw)
     for r in records:
         key, n = fold[r.indicator]
-        if n and rest(r) == key:
-            folded.setdefault(r.indicator, dataclasses.replace(r, language="*"))
+        if n > 1 and rest(r) == key:
+            folded.setdefault(r.indicator, star(r))
         else:
             rows.append(dataclasses.asdict(r))
+            if n == 1 and not r.value:  # no two zero rows alike: each stays its language's own, and "*" has no note
+                folded.setdefault(r.indicator, star(r, note=""))
     rows += [dataclasses.asdict(r) for r in folded.values()]
     rows.sort(key=lambda r: (r["indicator"], r["language"]))
     with path.open("w", newline="", encoding="utf-8") as f:
@@ -80,7 +88,8 @@ def read_records(path: Path, languages: Iterable[str] | None = None) -> list[Rec
     out = [r for r in rows if r.language != "*"]
     have = {(r.language, r.indicator) for r in out}
     for d in (r for r in rows if r.language == "*"):
-        out += [dataclasses.replace(d, language=l) for l in languages or [] if (l, d.indicator) not in have]
+        out += [dataclasses.replace(d, language=l, url=d.url.replace("{lang}", l))
+                for l in languages or [] if (l, d.indicator) not in have]
     return out
 
 

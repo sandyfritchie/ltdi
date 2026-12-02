@@ -30,24 +30,21 @@ def figures() -> dict:
                        [c[1] for c in cfg["tiers"]["cutoffs"]] + [s[1] for s in stages]]}
 
 
-COLORS = ["#1c5cab", "#4b8fd9", "#9cc4f0", "#f2b27a", "#e07b36", "#b4481a", "#b9c1bd"]
-
-
 def html(f: dict) -> str:
-    bar = "".join(f'<i style="flex:{max(s, 0.004):.4f};background:{c}"></i>' for (_, s), c in zip(f["shares"], COLORS))
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
+    bar = "".join(f'<i style="flex:{max(s, 0.004):.4f};background:{TIER_BG[t]}"></i>' for t, s in f["shares"])
+    return f"""<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{FONTS}"><style>
     body {{ margin: 0; width: 1200px; height: 630px; background: #f5f7f6; color: #16201d;
-           font-family: "Inter Display", Inter, sans-serif; display: flex; flex-direction: column; justify-content: space-between;
+           font-family: "Source Sans 3", "Noto Sans", sans-serif; display: flex; flex-direction: column; justify-content: space-between;
            padding: 64px 72px 56px; box-sizing: border-box; border-top: 14px solid #1c5cab; }}
-    .eyebrow {{ font: 500 22px "DejaVu Sans Mono", monospace; letter-spacing: .08em; color: #5b6763; text-transform: uppercase; }}
-    h1 {{ font-weight: 800; font-size: 76px; line-height: 1.02; letter-spacing: -.02em; margin: 18px 0 0; max-width: 1000px; }}
+    .eyebrow {{ font: 500 22px "IBM Plex Mono", monospace; letter-spacing: .08em; color: #5b6763; text-transform: uppercase; }}
+    h1 {{ font-family: Archivo, sans-serif; font-weight: 800; font-size: 76px; line-height: 1.02; letter-spacing: -.02em; margin: 18px 0 0; max-width: 1000px; }}
     p {{ font-size: 28px; color: #5b6763; margin: 18px 0 0; max-width: 960px; line-height: 1.3; }}
     .figs {{ display: flex; gap: 56px; }}
-    .figs b {{ display: block; font-size: 54px; font-weight: 800; letter-spacing: -.01em; }}
+    .figs b {{ display: block; font-family: Archivo, sans-serif; font-size: 54px; font-weight: 800; letter-spacing: -.01em; }}
     .figs span {{ font-size: 22px; color: #5b6763; }}
     .bar {{ display: flex; height: 18px; border-radius: 4px; overflow: hidden; margin-top: 26px; }}
     .bar i {{ display: block; }}
-    .url {{ position: absolute; right: 72px; top: 76px; font: 500 22px "DejaVu Sans Mono", monospace; color: #1c5cab; }}
+    .url {{ position: absolute; right: 72px; top: 76px; font: 500 22px "IBM Plex Mono", monospace; color: #1c5cab; }}
     </style></head><body>
     <div><div class="eyebrow">Edition {f["edition"]}</div><div class="url">langtechindex.org</div>
       <h1>Language Technology Development Index</h1>
@@ -275,7 +272,7 @@ def main() -> None:
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1200, "height": 630})
-        pg.set_content(page_html)
+        pg.set_content(page_html, wait_until="networkidle")  # the web fonts
         pg.wait_for_timeout(300)
         pg.screenshot(path=str(ROOT / "site" / "og.png"))
         b.close()

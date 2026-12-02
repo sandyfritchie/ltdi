@@ -25,10 +25,11 @@ jobs:
           python-version: "3.11"
       - name: Install the test runner (the pipeline itself needs only the standard library)
         run: pip install pytest
-      - name: Tests
-        run: python -m pytest tests -q
       - name: Score
         run: python -m ltdi.score > /dev/null
+      # after scoring: the export and speech-locale tests read data/scores.json (skipped without it)
+      - name: Tests
+        run: python -m pytest tests -q
       - name: Rank ranges (sensitivity)
         run: python -m ltdi.sensitivity > /dev/null
       - name: Build the site

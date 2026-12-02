@@ -93,7 +93,7 @@ let geoLoading = null;
 const NOMAP = new Set(DATA.nomap || []);  // languages with no area or point: no small map on their pages
 function loadGeo() {
   if (GEO || !window.LTDI_MAP_URL) return Promise.resolve(GEO);
-  return geoLoading ??= fetch(window.LTDI_MAP_URL).then(r => r.json()).then(g => {
+  return geoLoading ??= getJSON(window.LTDI_MAP_URL).then(g => {
     GEO = g; AREAS = g && g.areas; OFFICIAL_AREA = new Set((AREAS && AREAS.official) || []);
     const h = curRoute(), m = h.match(/^lang-([a-z0-9]+)$/);
     if (h === 'map' && document.getElementById('mapwait')) mapPage();
@@ -101,7 +101,7 @@ function loadGeo() {
       document.getElementById('minimap').outerHTML = miniMap(BY[m[1]]); bindMiniMap(BY[m[1]]);
     }
     return GEO;
-  }).catch(() => null);
+  }).catch(() => { geoLoading = null; return null; });  // tried again the next time the map is wanted
 }
 const TIERC = { vh: '--t-vh', h: '--t-h', m: '--t-m', lc: '--t-lc', lk: '--t-lk', lo: '--t-lo', ld: '--t-ld', ln: '--t-ln', l: '--t-l' };
 const bgDots = (pts, r) => pts.map(p => `M${(p[2] - r).toFixed(2)},${p[3]}a${r.toFixed(2)},${r.toFixed(2)} 0 1,0 ${(2 * r).toFixed(2)},0a${r.toFixed(2)},${r.toFixed(2)} 0 1,0 ${(-2 * r).toFixed(2)},0`).join('');
@@ -120,13 +120,13 @@ let AREAS = GEO && GEO.areas;  // embedded with the basemap
 // countries; until they arrive the world map's own (110m) are drawn, then the map redraws in place
 let BORDERS = null, bordersLoading = null;
 function loadBorders() {
-  bordersLoading ??= fetch('data/borders.json').then(r => r.json()).then(d => {
+  bordersLoading ??= getJSON(`data/borders.json?v=${DATA.v}`).then(d => {
     BORDERS = { ...d, all: Object.values(d.countries).join('') + d.other };
     if (countrySel.size && document.getElementById('worldmap') && curRoute() === 'map') {
       const y = scrollY, open = document.querySelector('#mctrywrap details')?.open;  // a drop-down left open stays open
       mapPage(); if (open) reopenCountries('mctrywrap'); scrollTo(0, y);
     }
-  }).catch(() => {});
+  }).catch(() => { bordersLoading = null; });
   return bordersLoading;
 }
 // Share of the land drawn where the best-covered language is in each tier: paint the areas, lowest
@@ -195,7 +195,7 @@ function mapSection() {
   const dots = LANGS.filter(l => pt[l.code] && onMap(l)).sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || val(a) - val(b)).map(l => {
     const c = tierKey(l), p = pt[l.code];
     return `<a href="${LH(l.code)}"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${TIERC[c]})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"
-      opacity="${inView(l) ? 1 : 0.25}" tabindex="0" data-tip="<b>${esc(l.name)}</b><br>${tip(l)}"/></a>`;
+      opacity="${inView(l) ? 1 : 0.25}" tabindex="0" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/></a>`;
   }).join('');
   const keys = P ? ['vh', 'h', 'm', 'l'] : TIER_KEYS.map(([k]) => k);
   const counts = Object.fromEntries(keys.map(k => [k, 0]));
@@ -220,7 +220,7 @@ function mapSection() {
     const drawn = withArea.sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || order[tierKey(a)] - order[tierKey(b)] || (AREAS.area[b.code] || 0) - (AREAS.area[a.code] || 0));
     const top = new Map(drawn.map(l => [AREAS.paths[l.code], l.code]));
     layer = `<g class="areas${mapFocus ? ' focusing' : ''}">${drawn.filter(l => top.get(AREAS.paths[l.code]) === l.code).map(l =>
-      `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${TIERC[tierKey(l)]})" fill-opacity="0.5" data-tip="<b>${esc(l.name)}</b><br>${tip(l)}"/>`).join('')}</g>`;
+      `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${TIERC[tierKey(l)]})" fill-opacity="0.5" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/>`).join('')}</g>`;
     const sh = tierLandShares(withArea, tierKey, frame && frame.outline, keys), pct = v => v == null ? '' : `<span class="n">${v > 0 && v < 0.01 ? '<1' : Math.round(v * 100)}%</span>`;
     legend = `${keys.map(c => `<span><i class="dot" style="background:var(${TIERC[c]})"></i>${legendLabels[c]}${sh ? pct(sh[c]) : ''}</span>`).join('')}
       ${sh ? `<span><i class="dot" style="background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>No mapped area${pct(sh.none)}</span>` : ''}`;
@@ -526,7 +526,7 @@ function charts() {
     const label = P ? `${t.label} (${ids.map(id => SVC[id][0]).join(', ')})` : t.label;
     const segs = LV.filter(([lv]) => by[lv].length).map(([lv, lab]) => {
       const n = by[lv].length;
-      return `<div class="seg ${lv}" tabindex="0" style="flex:${n}" data-tip="<b>${esc(label)}: ${esc(lab)}</b><br>${n} of ${N}: ${names(by[lv])}">${n / N >= 0.08 ? n : ''}</div>`;
+      return `<div class="seg ${lv}" tabindex="0" style="flex:${n}" data-tip="${esc(`<b>${esc(label)}: ${esc(lab)}</b><br>${n} of ${N}: ${names(by[lv])}`)}">${n / N >= 0.08 ? n : ''}</div>`;
     }).join('');
     return { k, t, by, label, html: `<div class="lab" title="${esc(label)}">${esc(t.short || t.label)}</div><div class="stack" role="img" aria-label="${esc(label)}: ${LV.map(([lv, lab]) => `${by[lv].length} ${lab.toLowerCase()}`).join(', ')}">${segs}</div>` };
   });
@@ -537,7 +537,7 @@ function charts() {
     if (r.off) return r.html;
     const segs = LV.filter(([lv]) => spk(r.by[lv])).map(([lv, lab]) => {
       const n = spk(r.by[lv]);
-      return `<div class="seg ${lv}" tabindex="0" style="flex:${n}" data-tip="<b>${esc(r.t.label)}: ${esc(lab)}</b><br>${people(n)} speakers (${pctS(n)}) in ${r.by[lv].length.toLocaleString()} ${r.by[lv].length === 1 ? 'language' : 'languages'}: ${names(r.by[lv])}">${n / SP >= 0.08 ? people(n) : ''}</div>`;
+      return `<div class="seg ${lv}" tabindex="0" style="flex:${n}" data-tip="${esc(`<b>${esc(r.t.label)}: ${esc(lab)}</b><br>${people(n)} speakers (${pctS(n)}) in ${r.by[lv].length.toLocaleString()} ${r.by[lv].length === 1 ? 'language' : 'languages'}: ${names(r.by[lv])}`)}">${n / SP >= 0.08 ? people(n) : ''}</div>`;
     }).join('');
     return `<div class="lab" title="${esc(r.label)}">${esc(r.t.short || r.t.label)}</div><div class="stack" role="img" aria-label="${esc(r.t.label)}: ${LV.map(([lv, lab]) => `${people(spk(r.by[lv]))} speakers ${lab.toLowerCase()}`).join(', ')}">${segs}</div>`;
   });
@@ -727,16 +727,15 @@ function mapPage() {
   }
   const N = LANGS.filter(inView).length;
   $('#view').innerHTML = `<h2 class="sronly">Map</h2>
-    <div class="controls"><span id="mregwrap">${regionPicker()}</span><span id="mctrywrap">${countryPicker()}</span><span id="mtierwrap">${tierPicker()}</span>${providerSelect('mpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
-      <button type="button" class="reset" id="mresetf"${!regionSel.size && !countrySel.size && !tierSel.size && provider === 'All' ? ' hidden' : ''}>Reset filters</button></div>
+    <div class="controls"><span id="mregwrap">${regionPicker()}</span><span id="mctrywrap">${countryPicker()}</span><span id="mtierwrap">${tierPicker()}</span><span class="note" style="margin:0">${N.toLocaleString()} languages</span>
+      <button type="button" class="reset" id="mresetf"${!regionSel.size && !countrySel.size && !tierSel.size ? ' hidden' : ''}>Reset filters</button></div>
     ${mapSection()}`;
   bindTips($('#view'));
   bindMap();
   wireMsel('mregwrap', regionPicker, regionSel, REGIONS.length, () => { const y = scrollY; mapView = null; mapPage(); reopen('mregwrap'); scrollTo(0, y); });
   wireCountries('mctrywrap', () => { const y = scrollY; mapView = null; mapPage(); reopenCountries('mctrywrap'); scrollTo(0, y); });
   wireMsel('mtierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { const y = scrollY; mapPage(); reopen('mtierwrap'); scrollTo(0, y); });
-  $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; mapView = null; mapPage(); scrollTo(0, y); };
-  $('#mpsel').onchange = e => { const y = scrollY; provider = e.target.value; mapPage(); scrollTo(0, y); };
+  $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); mapView = null; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   navBox('map', 'Find a language name or code');
 }

@@ -210,7 +210,7 @@ function ranking() {
   const draw = async () => {
     const seq = ++drawn;
     if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
-    if (seq !== drawn) return;  // a later change has drawn already
+    if (seq !== drawn || !document.getElementById('rows')) return;  // a later change has drawn already, or another view
     const q = query.trim().toLowerCase();
     const all = LANGS.filter(l => inView(l)
       && (!showGaps || gapCount(l) > 0) && (!q || matches(l, q)));  // a red or pale icon; ordered as on the Opportunities tab

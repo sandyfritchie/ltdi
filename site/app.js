@@ -29,7 +29,9 @@ const numWord = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven
 // the detail of the languages in that shard (so the site is a few dozen files, not thousands).
 const EMBED = window.LTDI_DATA ? window.LTDI_LANGS || null : JSON.parse(document.getElementById('ltdi-langs').textContent || 'null');
 const SHARDS = {};
-const shard = n => SHARDS[n] ??= fetch(`data/lang/${n}.json?v=${DATA.v}`).then(r => r.json());
+// a file that failed to load isn't kept: the next view that needs it fetches it again
+const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(`${r.status} ${u}`); return r.json(); });
+const shard = n => SHARDS[n] ??= getJSON(`data/lang/${n}.json?v=${DATA.v}`).catch(e => { delete SHARDS[n]; throw e; });
 const RULES = DATA.rules, RES = DATA.resources;
 DATA.facts = {};
 const LEVEL_CODE = { f: 'full', p: 'part', o: 'open', n: 'none' };
@@ -65,7 +67,7 @@ const withRule = (o, lang) => ({ ...RULES[o.key], ...o, id: `${lang}-${o.key}` }
 let TOP = [], TOPP;
 // every opportunity, its priorities worked out from b, u and m as ltdi.opportunities.rank does
 const oppReach = n => Math.max(0, Math.log10(Math.max(n, 1)) - 4);
-const topOpps = () => TOPP ??= fetch(`data/top_opportunities.json?v=${DATA.v}`).then(r => r.json()).catch(() => []).then(t => (TOP = t.map(o => withRule({ ...o,
+const topOpps = () => TOPP ??= getJSON(`data/top_opportunities.json?v=${DATA.v}`).catch(() => { TOPP = null; return []; }).then(t => (TOP = t.map(o => withRule({ ...o,
   priority: oppReach(o.u[0]) * o.b, priority_now: oppReach(o.u[1]) * o.b, priority_5y: oppReach(o.u[2]) * o.b * o.m }, o.lang))));
 // With countries or regions chosen, every opportunity of the languages spoken there (data/country_opportunities.json
 // lists each country's languages and speakers, fetched once), ranked by reach there: each one's potential
@@ -74,8 +76,8 @@ const topOpps = () => TOPP ??= fetch(`data/top_opportunities.json?v=${DATA.v}`).
 let COPP = null;
 // The over-time history, for the Charts page only (data/history.json), fetched when that first opens
 let HIST = null, HISTP;
-const histData = () => HISTP ??= fetch(`data/history.json?v=${DATA.v}`).then(r => r.json()).catch(() => null).then(h => (HIST = h));
-const countryOpps = () => COPP ??= fetch(`data/country_opportunities.json?v=${DATA.v}`).then(r => r.json());
+const histData = () => HISTP ??= getJSON(`data/history.json?v=${DATA.v}`).catch(() => { HISTP = null; return null; }).then(h => (HIST = h));
+const countryOpps = () => COPP ??= getJSON(`data/country_opportunities.json?v=${DATA.v}`).catch(e => { COPP = null; throw e; });
 async function countryPool() {
   const [d] = await Promise.all([countryOpps(), topOpps()]), here = new Map();
   // the countries chosen, or every country in the regions chosen
@@ -201,7 +203,7 @@ document.getElementById('go').addEventListener('change', e => {
 });
 const DIMS = [['tech', 't', '--tech'], ['data', 'd', '--data']];  // the order on a language's page
 const $ = (s, el = document) => el.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const OT = DATA.opportunity_types;
 // Where the floor lifts a dimension, its unfloored score: what the rank goes by among languages the floor puts level
 const rawText = l => l.raw ? `Before the floor of ${DATA.config.meta.floor}: ${DIMS.filter(([k]) => k in l.raw).map(([k]) => `${CFG[k].label.toLowerCase()} ${l.raw[k].toFixed(3)}`).join(', ')}` : '';
@@ -429,12 +431,13 @@ function oppGroup(g) {
 let team = 'all', shownGroups = GROUPS_SHOWN, docAll = false;
 let withVarieties = false;  // varieties whose speakers write a major standard (Egyptian Arabic, Wu): off by default, as on the Plan page
 async function opportunities(lang) {
-  const focus = lang && BY[lang] ? BY[lang] : null;
+  const focus = lang && BY[lang] ? BY[lang] : null, r = curRoute();
   if (focus) await need(focus.code);
   else if (!narrowed()) await topOpps();
   // with countries or regions chosen, ranked by reach there: each language's speakers in those places
   const pool = focus ? focus.opportunities.map(o => ({ o, l: focus })) : narrowed() ? await countryPool()
     : TOP.map(o => ({ o, l: BY[o.lang] })).filter(x => inView(x.l));
+  if (curRoute() !== r) return;  // moved on to another view while the files loaded
   const all = pool
     .filter(x => provider === 'All' || provMissing(x.o, x.l, provider).length)
     .filter(x => withVarieties || !x.l.wi || focus)
@@ -450,7 +453,7 @@ async function opportunities(lang) {
     </div>
     <div class="viewbar">
       ${providerSelect('opsel')}
-      <select id="tmsel" aria-label="What your team works on"><option value="all">Every team (${all.length})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k]).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k]})</option>`).join('')}</select>
+      <select id="tmsel" aria-label="What your team works on"><option value="all">Every team (${all.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k]).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
       <label class="switch"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
     </div>
     ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${all.length} opportunities</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : ''}
@@ -488,7 +491,9 @@ function kitGroups(kit) {
 async function oppDetail(id) {
   const l = BY[id.split('-')[0]];
   if (!l) return opportunities();
+  const r = curRoute();
   await need(l.code);
+  if (curRoute() !== r) return;
   const o = l.opportunities.find(y => y.id === id);
   if (!o) return opportunities();
   const facts = DATA.facts[l.code] || {};
@@ -497,7 +502,9 @@ async function oppDetail(id) {
   const total = cs => {
     if (cs.length < 2) return '';
     const spk = cs.reduce((a, c) => a + (c.speakers || 0), 0);
-    const col = k => { const known = cs.filter(c => c[k] != null); return known.length ? known.reduce((a, c) => a + c.speakers * c[k], 0) / spk : null; };
+    // the speaker-weighted share over the countries with a figure (the others aren't counted as none online)
+    const col = k => { const known = cs.filter(c => c[k] != null && c.speakers), kspk = known.reduce((a, c) => a + c.speakers, 0);
+      return kspk ? known.reduce((a, c) => a + c.speakers * c[k], 0) / kspk : null; };
     return `<tfoot><tr><th scope="row">Total</th><td class="num">${people(spk)}</td>${['online', 'online_5y'].map(k => `<td class="num">${share(spk * (k === 'online_5y' ? grow : 1), col(k))}</td>`).join('')}</tr></tfoot>`;
   };
   // in five years: of the speakers then, as on the language page (its speaker growth)
@@ -761,7 +768,7 @@ function ranking() {
   const draw = async () => {
     const seq = ++drawn;
     if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
-    if (seq !== drawn) return;  // a later change has drawn already
+    if (seq !== drawn || !document.getElementById('rows')) return;  // a later change has drawn already, or another view
     const q = query.trim().toLowerCase();
     const all = LANGS.filter(l => inView(l)
       && (!showGaps || gapCount(l) > 0) && (!q || matches(l, q)));  // a red or pale icon; ordered as on the Opportunities tab
@@ -1360,7 +1367,9 @@ async function language(code) {
   if (code !== openFor) { provFocus = null; provsOpen = false; techOpen.clear(); dimOpen.clear(); openFor = code; }
   const l = BY[code];
   if (!l) return ranking();
+  const r = curRoute();
   await need(code);
+  if (curRoute() !== r) return;  // moved on to another view while the language's file loaded
   $('#view').innerHTML = `
     <div class="lhead lang">
       <div class="lmain"><h2>${esc(l.name)} <span class="auto">${esc(l.autonym !== l.name ? l.autonym : '')}</span> ${codesRow(l)}${l.note ? infoTip('About this language', esc(l.note)) : ''}</h2>
@@ -1517,7 +1526,7 @@ let geoLoading = null;
 const NOMAP = new Set(DATA.nomap || []);  // languages with no area or point: no small map on their pages
 function loadGeo() {
   if (GEO || !window.LTDI_MAP_URL) return Promise.resolve(GEO);
-  return geoLoading ??= fetch(window.LTDI_MAP_URL).then(r => r.json()).then(g => {
+  return geoLoading ??= getJSON(window.LTDI_MAP_URL).then(g => {
     GEO = g; AREAS = g && g.areas; OFFICIAL_AREA = new Set((AREAS && AREAS.official) || []);
     const h = curRoute(), m = h.match(/^lang-([a-z0-9]+)$/);
     if (h === 'map' && document.getElementById('mapwait')) mapPage();
@@ -1525,7 +1534,7 @@ function loadGeo() {
       document.getElementById('minimap').outerHTML = miniMap(BY[m[1]]); bindMiniMap(BY[m[1]]);
     }
     return GEO;
-  }).catch(() => null);
+  }).catch(() => { geoLoading = null; return null; });  // tried again the next time the map is wanted
 }
 const TIERC = { vh: '--t-vh', h: '--t-h', m: '--t-m', lc: '--t-lc', lk: '--t-lk', lo: '--t-lo', ld: '--t-ld', ln: '--t-ln', l: '--t-l' };
 const bgDots = (pts, r) => pts.map(p => `M${(p[2] - r).toFixed(2)},${p[3]}a${r.toFixed(2)},${r.toFixed(2)} 0 1,0 ${(2 * r).toFixed(2)},0a${r.toFixed(2)},${r.toFixed(2)} 0 1,0 ${(-2 * r).toFixed(2)},0`).join('');
@@ -1544,13 +1553,13 @@ let AREAS = GEO && GEO.areas;  // embedded with the basemap
 // countries; until they arrive the world map's own (110m) are drawn, then the map redraws in place
 let BORDERS = null, bordersLoading = null;
 function loadBorders() {
-  bordersLoading ??= fetch('data/borders.json').then(r => r.json()).then(d => {
+  bordersLoading ??= getJSON(`data/borders.json?v=${DATA.v}`).then(d => {
     BORDERS = { ...d, all: Object.values(d.countries).join('') + d.other };
     if (countrySel.size && document.getElementById('worldmap') && curRoute() === 'map') {
       const y = scrollY, open = document.querySelector('#mctrywrap details')?.open;  // a drop-down left open stays open
       mapPage(); if (open) reopenCountries('mctrywrap'); scrollTo(0, y);
     }
-  }).catch(() => {});
+  }).catch(() => { bordersLoading = null; });
   return bordersLoading;
 }
 // Share of the land drawn where the best-covered language is in each tier: paint the areas, lowest
@@ -1619,7 +1628,7 @@ function mapSection() {
   const dots = LANGS.filter(l => pt[l.code] && onMap(l)).sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || val(a) - val(b)).map(l => {
     const c = tierKey(l), p = pt[l.code];
     return `<a href="${LH(l.code)}"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${TIERC[c]})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"
-      opacity="${inView(l) ? 1 : 0.25}" tabindex="0" data-tip="<b>${esc(l.name)}</b><br>${tip(l)}"/></a>`;
+      opacity="${inView(l) ? 1 : 0.25}" tabindex="0" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/></a>`;
   }).join('');
   const keys = P ? ['vh', 'h', 'm', 'l'] : TIER_KEYS.map(([k]) => k);
   const counts = Object.fromEntries(keys.map(k => [k, 0]));
@@ -1644,7 +1653,7 @@ function mapSection() {
     const drawn = withArea.sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || order[tierKey(a)] - order[tierKey(b)] || (AREAS.area[b.code] || 0) - (AREAS.area[a.code] || 0));
     const top = new Map(drawn.map(l => [AREAS.paths[l.code], l.code]));
     layer = `<g class="areas${mapFocus ? ' focusing' : ''}">${drawn.filter(l => top.get(AREAS.paths[l.code]) === l.code).map(l =>
-      `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${TIERC[tierKey(l)]})" fill-opacity="0.5" data-tip="<b>${esc(l.name)}</b><br>${tip(l)}"/>`).join('')}</g>`;
+      `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${TIERC[tierKey(l)]})" fill-opacity="0.5" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/>`).join('')}</g>`;
     const sh = tierLandShares(withArea, tierKey, frame && frame.outline, keys), pct = v => v == null ? '' : `<span class="n">${v > 0 && v < 0.01 ? '<1' : Math.round(v * 100)}%</span>`;
     legend = `${keys.map(c => `<span><i class="dot" style="background:var(${TIERC[c]})"></i>${legendLabels[c]}${sh ? pct(sh[c]) : ''}</span>`).join('')}
       ${sh ? `<span><i class="dot" style="background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>No mapped area${pct(sh.none)}</span>` : ''}`;
@@ -1950,7 +1959,7 @@ function charts() {
     const label = P ? `${t.label} (${ids.map(id => SVC[id][0]).join(', ')})` : t.label;
     const segs = LV.filter(([lv]) => by[lv].length).map(([lv, lab]) => {
       const n = by[lv].length;
-      return `<div class="seg ${lv}" tabindex="0" style="flex:${n}" data-tip="<b>${esc(label)}: ${esc(lab)}</b><br>${n} of ${N}: ${names(by[lv])}">${n / N >= 0.08 ? n : ''}</div>`;
+      return `<div class="seg ${lv}" tabindex="0" style="flex:${n}" data-tip="${esc(`<b>${esc(label)}: ${esc(lab)}</b><br>${n} of ${N}: ${names(by[lv])}`)}">${n / N >= 0.08 ? n : ''}</div>`;
     }).join('');
     return { k, t, by, label, html: `<div class="lab" title="${esc(label)}">${esc(t.short || t.label)}</div><div class="stack" role="img" aria-label="${esc(label)}: ${LV.map(([lv, lab]) => `${by[lv].length} ${lab.toLowerCase()}`).join(', ')}">${segs}</div>` };
   });
@@ -1961,7 +1970,7 @@ function charts() {
     if (r.off) return r.html;
     const segs = LV.filter(([lv]) => spk(r.by[lv])).map(([lv, lab]) => {
       const n = spk(r.by[lv]);
-      return `<div class="seg ${lv}" tabindex="0" style="flex:${n}" data-tip="<b>${esc(r.t.label)}: ${esc(lab)}</b><br>${people(n)} speakers (${pctS(n)}) in ${r.by[lv].length.toLocaleString()} ${r.by[lv].length === 1 ? 'language' : 'languages'}: ${names(r.by[lv])}">${n / SP >= 0.08 ? people(n) : ''}</div>`;
+      return `<div class="seg ${lv}" tabindex="0" style="flex:${n}" data-tip="${esc(`<b>${esc(r.t.label)}: ${esc(lab)}</b><br>${people(n)} speakers (${pctS(n)}) in ${r.by[lv].length.toLocaleString()} ${r.by[lv].length === 1 ? 'language' : 'languages'}: ${names(r.by[lv])}`)}">${n / SP >= 0.08 ? people(n) : ''}</div>`;
     }).join('');
     return `<div class="lab" title="${esc(r.label)}">${esc(r.t.short || r.t.label)}</div><div class="stack" role="img" aria-label="${esc(r.t.label)}: ${LV.map(([lv, lab]) => `${people(spk(r.by[lv]))} speakers ${lab.toLowerCase()}`).join(', ')}">${segs}</div>`;
   });
@@ -2151,16 +2160,15 @@ function mapPage() {
   }
   const N = LANGS.filter(inView).length;
   $('#view').innerHTML = `<h2 class="sronly">Map</h2>
-    <div class="controls"><span id="mregwrap">${regionPicker()}</span><span id="mctrywrap">${countryPicker()}</span><span id="mtierwrap">${tierPicker()}</span>${providerSelect('mpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
-      <button type="button" class="reset" id="mresetf"${!regionSel.size && !countrySel.size && !tierSel.size && provider === 'All' ? ' hidden' : ''}>Reset filters</button></div>
+    <div class="controls"><span id="mregwrap">${regionPicker()}</span><span id="mctrywrap">${countryPicker()}</span><span id="mtierwrap">${tierPicker()}</span><span class="note" style="margin:0">${N.toLocaleString()} languages</span>
+      <button type="button" class="reset" id="mresetf"${!regionSel.size && !countrySel.size && !tierSel.size ? ' hidden' : ''}>Reset filters</button></div>
     ${mapSection()}`;
   bindTips($('#view'));
   bindMap();
   wireMsel('mregwrap', regionPicker, regionSel, REGIONS.length, () => { const y = scrollY; mapView = null; mapPage(); reopen('mregwrap'); scrollTo(0, y); });
   wireCountries('mctrywrap', () => { const y = scrollY; mapView = null; mapPage(); reopenCountries('mctrywrap'); scrollTo(0, y); });
   wireMsel('mtierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { const y = scrollY; mapPage(); reopen('mtierwrap'); scrollTo(0, y); });
-  $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; mapView = null; mapPage(); scrollTo(0, y); };
-  $('#mpsel').onchange = e => { const y = scrollY; provider = e.target.value; mapPage(); scrollTo(0, y); };
+  $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); mapView = null; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   navBox('map', 'Find a language name or code');
 }
@@ -2335,7 +2343,7 @@ print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code
     <p class="cite">${esc(dbCite())}</p>
   </article>`;
   if (DB_INFO) fill();
-  else fetch('data/database.json').then(r => r.ok ? r.json() : null).then(j => { if (j) { DB_INFO = j; fill(); } }).catch(() => {});
+  else fetch(`data/database.json?v=${DATA.v}`).then(r => r.ok ? r.json() : null).then(j => { if (j) { DB_INFO = j; fill(); } }).catch(() => {});
 }
 const citeText = () => `Ritchie, Sandy (${DATA.edition.slice(0, 4)}). Language Technology Development Index (LTDI), edition ${DATA.edition} (methodology ${DATA.config.meta.methodology_version}). https://langtechindex.org`;
 function about() {
@@ -2826,7 +2834,8 @@ const cmpTopTwo = t => cmpProvsFor(t).filter(p => p !== 'open')
 // The table's columns: [technology, provider] pairs
 function cmpCols() {
   if (cmp.m === 'p') return (cmp.provs ??= cmpTopTwo(cmp.t)).filter(p => cmpIds(cmp.t, p).length).map(p => [cmp.t, p]);
-  const techs = cmp.techs || CMP_MAIN.filter(t => cmpIds(t, cmp.p).length);
+  // to start with, the provider's main technologies, or all it has where it has none of those (ABBYY: OCR)
+  const main = CMP_MAIN.filter(t => cmpIds(t, cmp.p).length), techs = cmp.techs || (main.length ? main : cmpTechsFor(cmp.p));
   return techs.filter(t => cmpIds(t, cmp.p).length).map(t => [t, cmp.p]);
 }
 // full: every main product offers it; part: some of them do (Google's Cloud and Gboard, say)
@@ -2849,7 +2858,7 @@ function cmpFromHash(h) {
     cmp.techs = q.get('c') ? q.get('c').split('.').filter(t => CFG.tech.technologies[t]) : null;
   } else if (q.get('m') === 'p') {
     cmp.m = 'p';
-    if (CFG.tech.technologies[q.get('t')]) cmp.t = q.get('t');
+    if (CFG.tech.technologies[q.get('t')] && cmpProvsFor(q.get('t')).length) cmp.t = q.get('t');
     cmp.provs = q.get('c') != null ? q.get('c').split('.').filter(p => PROV_ALL[p]) : null;
   }
 }
@@ -2885,7 +2894,7 @@ function comparePage() {
     : cmpTechsFor(cmp.p).filter(t => !cols.some(c => c[0] === t)).map(t => [t, CFG.tech.technologies[t].label]);
   // always there, so nothing beside it moves; with nothing left to add, disabled
   const add = `<select id="cm-add" aria-label="${cmp.m === 'p' ? 'Add a provider' : 'Add a technology'}"${addable.length ? '' : ' disabled'}><option value="">${cmp.m === 'p' ? 'Add a provider' : 'Add a technology'}</option>${addable.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select>`;
-  const what = cmp.m === 'p' ? `<select id="cm-t" aria-label="Technology">${Object.entries(CFG.tech.technologies).map(([k, t]) => `<option value="${k}"${k === cmp.t ? ' selected' : ''}>${esc(t.label)}</option>`).join('')}</select>`
+  const what = cmp.m === 'p' ? `<select id="cm-t" aria-label="Technology">${Object.entries(CFG.tech.technologies).filter(([k]) => cmpProvsFor(k).length).map(([k, t]) => `<option value="${k}"${k === cmp.t ? ' selected' : ''}>${esc(t.label)}</option>`).join('')}</select>`
     : `<select id="cm-p" aria-label="Provider">${Object.entries(PROV).map(([k, n]) => `<option value="${k}"${k === cmp.p ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
   $('#view').innerHTML = `
     <h2 class="sronly">Compare</h2>
@@ -2996,9 +3005,10 @@ function route() {
   routed = true;
   let missing;  // set when the address names nothing: the language asked for, or null for any other path
   if (PATHS) {  // old /#lang-yo links move to /language/yo; a # view on a language's path moves home
-    const lp = location.pathname.match(/^\/language\/([^/]+)\/?$/);
+    // (then resolved like any language address: /#lang-eng finds English, /language/en)
     if (location.hash.startsWith('#lang-')) history.replaceState(history.state, '', `/language/${location.hash.slice(6)}`);
-    else if (location.hash && location.pathname !== '/') history.replaceState(history.state, '', '/' + location.hash);
+    const lp = location.pathname.match(/^\/language\/([^/]+)\/?$/);
+    if (location.hash && location.pathname !== '/') history.replaceState(history.state, '', '/' + location.hash);
     else if (lp && !BY[lp[1]]) {
       const hit = resolveLang(lp[1]);
       if (hit) history.replaceState(history.state, '', `/language/${hit.code}`); else missing = lp[1];
@@ -3007,6 +3017,7 @@ function route() {
   const h = missing !== undefined ? '' : curRoute();
   let m;
   if (h !== 'map') { mapFocus = null; mapView = null; }
+  if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
   navBox('go', 'Find a language name or code');  // each view may give the box another job
   if (missing !== undefined) notFound(missing);
   else if ((m = h.match(/^lang-([a-z]+)$/)) && BY[m[1]]) language(m[1]);
@@ -3077,8 +3088,11 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && sideOpen && !e.targ
 // a click anywhere outside the panel closes it (the path is the click's as it began: a filter that redraws
 // the view replaces the panel it was clicked in)
 document.addEventListener('click', e => { if (sideOpen && !e.composedPath().some(n => n.id === 'side' || n.id === 'sidetoggle')) setSide(false); });
-addEventListener('hashchange', route);
-addEventListener('popstate', route);
+// Back and Forward between # addresses fire both: the view is drawn once
+let lastRoute = '';
+const routeOnce = () => { if (location.href === lastRoute) return; lastRoute = location.href; setTimeout(() => { lastRoute = ''; }, 100); route(); };
+addEventListener('hashchange', routeOnce);
+addEventListener('popstate', routeOnce);
 // once the first view is drawn, the map's file loads in the background, ready for the Map tab
 addEventListener('load', () => setTimeout(loadGeo, 300));
 // On the public site, links to the site's own views move between them without reloading the page

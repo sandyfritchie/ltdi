@@ -16,7 +16,8 @@ const cmpTopTwo = t => cmpProvsFor(t).filter(p => p !== 'open')
 // The table's columns: [technology, provider] pairs
 function cmpCols() {
   if (cmp.m === 'p') return (cmp.provs ??= cmpTopTwo(cmp.t)).filter(p => cmpIds(cmp.t, p).length).map(p => [cmp.t, p]);
-  const techs = cmp.techs || CMP_MAIN.filter(t => cmpIds(t, cmp.p).length);
+  // to start with, the provider's main technologies, or all it has where it has none of those (ABBYY: OCR)
+  const main = CMP_MAIN.filter(t => cmpIds(t, cmp.p).length), techs = cmp.techs || (main.length ? main : cmpTechsFor(cmp.p));
   return techs.filter(t => cmpIds(t, cmp.p).length).map(t => [t, cmp.p]);
 }
 // full: every main product offers it; part: some of them do (Google's Cloud and Gboard, say)
@@ -39,7 +40,7 @@ function cmpFromHash(h) {
     cmp.techs = q.get('c') ? q.get('c').split('.').filter(t => CFG.tech.technologies[t]) : null;
   } else if (q.get('m') === 'p') {
     cmp.m = 'p';
-    if (CFG.tech.technologies[q.get('t')]) cmp.t = q.get('t');
+    if (CFG.tech.technologies[q.get('t')] && cmpProvsFor(q.get('t')).length) cmp.t = q.get('t');
     cmp.provs = q.get('c') != null ? q.get('c').split('.').filter(p => PROV_ALL[p]) : null;
   }
 }
@@ -75,7 +76,7 @@ function comparePage() {
     : cmpTechsFor(cmp.p).filter(t => !cols.some(c => c[0] === t)).map(t => [t, CFG.tech.technologies[t].label]);
   // always there, so nothing beside it moves; with nothing left to add, disabled
   const add = `<select id="cm-add" aria-label="${cmp.m === 'p' ? 'Add a provider' : 'Add a technology'}"${addable.length ? '' : ' disabled'}><option value="">${cmp.m === 'p' ? 'Add a provider' : 'Add a technology'}</option>${addable.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select>`;
-  const what = cmp.m === 'p' ? `<select id="cm-t" aria-label="Technology">${Object.entries(CFG.tech.technologies).map(([k, t]) => `<option value="${k}"${k === cmp.t ? ' selected' : ''}>${esc(t.label)}</option>`).join('')}</select>`
+  const what = cmp.m === 'p' ? `<select id="cm-t" aria-label="Technology">${Object.entries(CFG.tech.technologies).filter(([k]) => cmpProvsFor(k).length).map(([k, t]) => `<option value="${k}"${k === cmp.t ? ' selected' : ''}>${esc(t.label)}</option>`).join('')}</select>`
     : `<select id="cm-p" aria-label="Provider">${Object.entries(PROV).map(([k, n]) => `<option value="${k}"${k === cmp.p ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
   $('#view').innerHTML = `
     <h2 class="sronly">Compare</h2>

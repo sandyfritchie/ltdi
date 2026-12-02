@@ -180,12 +180,13 @@ function oppGroup(g) {
 let team = 'all', shownGroups = GROUPS_SHOWN, docAll = false;
 let withVarieties = false;  // varieties whose speakers write a major standard (Egyptian Arabic, Wu): off by default, as on the Plan page
 async function opportunities(lang) {
-  const focus = lang && BY[lang] ? BY[lang] : null;
+  const focus = lang && BY[lang] ? BY[lang] : null, r = curRoute();
   if (focus) await need(focus.code);
   else if (!narrowed()) await topOpps();
   // with countries or regions chosen, ranked by reach there: each language's speakers in those places
   const pool = focus ? focus.opportunities.map(o => ({ o, l: focus })) : narrowed() ? await countryPool()
     : TOP.map(o => ({ o, l: BY[o.lang] })).filter(x => inView(x.l));
+  if (curRoute() !== r) return;  // moved on to another view while the files loaded
   const all = pool
     .filter(x => provider === 'All' || provMissing(x.o, x.l, provider).length)
     .filter(x => withVarieties || !x.l.wi || focus)
@@ -201,7 +202,7 @@ async function opportunities(lang) {
     </div>
     <div class="viewbar">
       ${providerSelect('opsel')}
-      <select id="tmsel" aria-label="What your team works on"><option value="all">Every team (${all.length})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k]).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k]})</option>`).join('')}</select>
+      <select id="tmsel" aria-label="What your team works on"><option value="all">Every team (${all.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k]).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
       <label class="switch"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
     </div>
     ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${all.length} opportunities</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : ''}
@@ -239,7 +240,9 @@ function kitGroups(kit) {
 async function oppDetail(id) {
   const l = BY[id.split('-')[0]];
   if (!l) return opportunities();
+  const r = curRoute();
   await need(l.code);
+  if (curRoute() !== r) return;
   const o = l.opportunities.find(y => y.id === id);
   if (!o) return opportunities();
   const facts = DATA.facts[l.code] || {};
@@ -248,7 +251,9 @@ async function oppDetail(id) {
   const total = cs => {
     if (cs.length < 2) return '';
     const spk = cs.reduce((a, c) => a + (c.speakers || 0), 0);
-    const col = k => { const known = cs.filter(c => c[k] != null); return known.length ? known.reduce((a, c) => a + c.speakers * c[k], 0) / spk : null; };
+    // the speaker-weighted share over the countries with a figure (the others aren't counted as none online)
+    const col = k => { const known = cs.filter(c => c[k] != null && c.speakers), kspk = known.reduce((a, c) => a + c.speakers, 0);
+      return kspk ? known.reduce((a, c) => a + c.speakers * c[k], 0) / kspk : null; };
     return `<tfoot><tr><th scope="row">Total</th><td class="num">${people(spk)}</td>${['online', 'online_5y'].map(k => `<td class="num">${share(spk * (k === 'online_5y' ? grow : 1), col(k))}</td>`).join('')}</tr></tfoot>`;
   };
   // in five years: of the speakers then, as on the language page (its speaker growth)

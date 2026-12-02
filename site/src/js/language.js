@@ -536,7 +536,9 @@ async function language(code) {
   if (code !== openFor) { provFocus = null; provsOpen = false; techOpen.clear(); dimOpen.clear(); openFor = code; }
   const l = BY[code];
   if (!l) return ranking();
+  const r = curRoute();
   await need(code);
+  if (curRoute() !== r) return;  // moved on to another view while the language's file loaded
   $('#view').innerHTML = `
     <div class="lhead lang">
       <div class="lmain"><h2>${esc(l.name)} <span class="auto">${esc(l.autonym !== l.name ? l.autonym : '')}</span> ${codesRow(l)}${l.note ? infoTip('About this language', esc(l.note)) : ''}</h2>

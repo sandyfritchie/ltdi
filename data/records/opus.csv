@@ -1,5 +1,5 @@
 language,indicator,value,unit,source,url,retrieved,method,note
-*,parallel_sentences,0,sentence pairs,OPUS,https://opus.nlpl.eu/opusapi/?source=aaa&target=en&preprocessing=moses&version=latest,2026-11-12,download,
+*,parallel_sentences,0,sentence pairs,OPUS,https://opus.nlpl.eu/opusapi/?source={lang}&target=en&preprocessing=moses&version=latest,2026-11-12,download,
 aa,parallel_sentences,17726,sentence pairs,OPUS,https://opus.nlpl.eu/opusapi/?source=aa&target=en&preprocessing=moses&version=latest,2026-11-12,download,"2 corpora; plus 6,487 pairs professionally translated for Google's SMOL and GATITOS (GATITOS 4,015, SmolDoc 1,609, SmolSent 863)"
 aae,parallel_sentences,623,sentence pairs,OPUS,https://opus.nlpl.eu/opusapi/?source=aae&target=en&preprocessing=moses&version=latest,2026-11-12,download,1 corpora
 ab,parallel_sentences,11500,sentence pairs,OPUS,https://opus.nlpl.eu/opusapi/?source=ab&target=en&preprocessing=moses&version=latest,2026-11-12,download,"4 corpora; plus 3,976 pairs professionally translated for Google's SMOL and GATITOS (GATITOS 3,976)"

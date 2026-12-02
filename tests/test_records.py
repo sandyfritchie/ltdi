@@ -31,6 +31,26 @@ class RecordFileTests(unittest.TestCase):
             back = {(r.language, r.indicator): r for r in read_records(p, LANGS)}
         self.assertEqual(back, {(r.language, r.indicator): r for r in recs})
 
+    def test_folded_row_links_each_language_its_own_page(self):
+        url = lambda l: f"https://example.org/api?source={l}&target=en"
+        recs = [Record(l, "p", v, "pairs", "Src", url(l), "2026-11-08", "download", "") for l, v in
+                (("en", 5), ("hi", 0), ("sw", 0))]
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "x.csv"
+            write_records(p, recs)
+            back = {r.language: r for r in read_records(p, LANGS + ["yo"])}
+        self.assertEqual({l: r.url for l, r in back.items()}, {l: url(l) for l in ("en", "hi", "sw", "yo")})
+
+    def test_unshared_zero_rows_keep_their_notes(self):
+        recs = [Record(l, "d", 0, "datasets", "Src", f"https://example.org/?language={l}", "2026-11-08", "download",
+                       f"tags: {l}") for l in ("en", "hi")]
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "x.csv"
+            write_records(p, recs)
+            back = {r.language: r for r in read_records(p, ["en", "hi", "yo"])}
+        self.assertEqual((back["en"].note, back["hi"].note, back["yo"].note), ("tags: en", "tags: hi", ""))
+        self.assertEqual(back["yo"].url, "https://example.org/?language=yo")
+
     def test_vendor_lists_round_trip(self):
         recs = [rec("en", "f", 4, "features of 4", "All"), rec("hi", "f", 2, "features of 4", "All"),
                 rec("sw", "f", 0, "features of 4", "None"), rec("en", "b", 1), rec("hi", "b", 0), rec("sw", "b", 1)]

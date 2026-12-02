@@ -56,9 +56,10 @@ function route() {
   routed = true;
   let missing;  // set when the address names nothing: the language asked for, or null for any other path
   if (PATHS) {  // old /#lang-yo links move to /language/yo; a # view on a language's path moves home
-    const lp = location.pathname.match(/^\/language\/([^/]+)\/?$/);
+    // (then resolved like any language address: /#lang-eng finds English, /language/en)
     if (location.hash.startsWith('#lang-')) history.replaceState(history.state, '', `/language/${location.hash.slice(6)}`);
-    else if (location.hash && location.pathname !== '/') history.replaceState(history.state, '', '/' + location.hash);
+    const lp = location.pathname.match(/^\/language\/([^/]+)\/?$/);
+    if (location.hash && location.pathname !== '/') history.replaceState(history.state, '', '/' + location.hash);
     else if (lp && !BY[lp[1]]) {
       const hit = resolveLang(lp[1]);
       if (hit) history.replaceState(history.state, '', `/language/${hit.code}`); else missing = lp[1];
@@ -67,6 +68,7 @@ function route() {
   const h = missing !== undefined ? '' : curRoute();
   let m;
   if (h !== 'map') { mapFocus = null; mapView = null; }
+  if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
   navBox('go', 'Find a language name or code');  // each view may give the box another job
   if (missing !== undefined) notFound(missing);
   else if ((m = h.match(/^lang-([a-z]+)$/)) && BY[m[1]]) language(m[1]);
@@ -137,8 +139,11 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && sideOpen && !e.targ
 // a click anywhere outside the panel closes it (the path is the click's as it began: a filter that redraws
 // the view replaces the panel it was clicked in)
 document.addEventListener('click', e => { if (sideOpen && !e.composedPath().some(n => n.id === 'side' || n.id === 'sidetoggle')) setSide(false); });
-addEventListener('hashchange', route);
-addEventListener('popstate', route);
+// Back and Forward between # addresses fire both: the view is drawn once
+let lastRoute = '';
+const routeOnce = () => { if (location.href === lastRoute) return; lastRoute = location.href; setTimeout(() => { lastRoute = ''; }, 100); route(); };
+addEventListener('hashchange', routeOnce);
+addEventListener('popstate', routeOnce);
 // once the first view is drawn, the map's file loads in the background, ready for the Map tab
 addEventListener('load', () => setTimeout(loadGeo, 300));
 // On the public site, links to the site's own views move between them without reloading the page

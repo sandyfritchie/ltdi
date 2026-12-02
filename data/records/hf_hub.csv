@@ -1,9 +1,10 @@
 language,indicator,value,unit,source,url,retrieved,method,note
-*,hf_datasets,0.0,"datasets, weighted",Hugging Face Hub,https://huggingface.co/datasets?language=language:aad,2026-11-18,download,"8 datasets; 8 tagged with more than 20 languages, counted in part; tags: aad"
+*,hf_datasets,0.0,"datasets, weighted",Hugging Face Hub,https://huggingface.co/datasets?language=language:{lang},2026-11-18,download,
 aa,hf_datasets,184.7,"datasets, weighted",Hugging Face Hub,https://huggingface.co/datasets?language=language:aa,2026-11-18,download,"243 datasets; 70 tagged with more than 20 languages, counted in part; tags: aa, aar"
 aaa,hf_datasets,0.2,"datasets, weighted",Hugging Face Hub,https://huggingface.co/datasets?language=language:aaa,2026-11-18,download,"12 datasets; 12 tagged with more than 20 languages, counted in part; tags: aaa"
 aab,hf_datasets,0.1,"datasets, weighted",Hugging Face Hub,https://huggingface.co/datasets?language=language:aab,2026-11-18,download,"11 datasets; 11 tagged with more than 20 languages, counted in part; tags: aab"
 aac,hf_datasets,0.1,"datasets, weighted",Hugging Face Hub,https://huggingface.co/datasets?language=language:aac,2026-11-18,download,"10 datasets; 10 tagged with more than 20 languages, counted in part; tags: aac"
+aad,hf_datasets,0.0,"datasets, weighted",Hugging Face Hub,https://huggingface.co/datasets?language=language:aad,2026-11-18,download,"8 datasets; 8 tagged with more than 20 languages, counted in part; tags: aad"
 aae,hf_datasets,0.3,"datasets, weighted",Hugging Face Hub,https://huggingface.co/datasets?language=language:aae,2026-11-18,download,"7 datasets; 7 tagged with more than 20 languages, counted in part; tags: aae"
 aaf,hf_datasets,0.0,"datasets, weighted",Hugging Face Hub,https://huggingface.co/datasets?language=language:aaf,2026-11-18,download,"7 datasets; 7 tagged with more than 20 languages, counted in part; tags: aaf"
 aag,hf_datasets,0.0,"datasets, weighted",Hugging Face Hub,https://huggingface.co/datasets?language=language:aag,2026-11-18,download,"6 datasets; 6 tagged with more than 20 languages, counted in part; tags: aag"
