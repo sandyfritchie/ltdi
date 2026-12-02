@@ -37,6 +37,7 @@ YODAS_META = f"{HF}/espnet/yodas2/raw/main/meta.py"
 YODAS_DUR = f"{HF}/espnet/yodas2/resolve/main/data/{{subset}}/duration/{{shard:08d}}.txt"
 FLEURS = f"{HF}/google/fleurs/raw/main/README.md"
 FLEURS_HOURS = 12
+TEST_SETS = {"FLEURS"}  # benchmarks, not counted in open_speech_hours
 SAMPLE = 40  # duration files read per YODAS language at most; the rest is extrapolated
 
 
@@ -140,7 +141,8 @@ def collect() -> list[Record]:
             h, src, url, note = per[code].get(d, (0, d, "", ""))
             out.append(Record(code, f"speech_{_slug(d)}", round(h, 1), "hours", src, url,
                               method=basis.get((code, d), "published"), note=note))
-        parts = {**{d: v[0] for d, v in per[code].items()}, "Common Voice": cv.get(code, 0),
+        # FLEURS is a test set: shown with the language's speech data, but kept out of training hours
+        parts = {**{d: v[0] for d, v in per[code].items() if d not in TEST_SETS}, "Common Voice": cv.get(code, 0),
                  "Common Voice Spontaneous": cvs.get(code, 0), "Mozilla Data Collective": mdc.get(code, 0)}
         total = sum(parts.values())
         breakdown = ", ".join(f"{d} {h:,.0f}" for d, h in sorted(parts.items(), key=lambda x: -x[1]) if h >= 0.5)

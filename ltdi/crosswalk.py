@@ -8,9 +8,11 @@ Resolution order for a label:
    config/language_overrides.csv
 4. A macrolanguage represented by its members: its label_to member (zh -> cmn, no -> nb),
    or else its most-spoken member
-5. The label's first subtag, run through steps 1-4 again
+5. Shorter forms of the label, run through steps 1-4 again: language-script-region, then
+   language-script, language-region and language (pa-Arab-IN: pa-arab, so Western Punjabi)
 Labels that don't resolve return None and are skipped by collectors. Speech locales are first looked up
-in config/crosswalk_speech.csv (ar-EG -> Egyptian Arabic): see to_ltdi(speech=True).
+in config/crosswalk_speech.csv (ar-EG -> Egyptian Arabic), with any script subtag left out
+(ar-Arab-EG): see to_ltdi(speech=True).
 """
 
 from __future__ import annotations
@@ -74,9 +76,35 @@ def to_ltdi(label: str, speech: bool = False) -> str | None:
     Saudi and Yemeni locales, which cover several varieties, stay Arabic."""
     table = _table()
     key = _norm(label)
-    if speech and key in _speech():
-        return _speech()[key]
-    if key in table:
-        return table[key]
-    base = re.split(r"-", key)[0]
-    return table.get(base)
+    if speech:
+        for k in (key, _without_script(key)):
+            if k in _speech():
+                return _speech()[k]
+    for k in _fallbacks(key):
+        if k in table:
+            return table[k]
+    return None
+
+
+def _is_script(subtag: str) -> bool:
+    return len(subtag) == 4 and subtag.isalpha()
+
+
+def _without_script(key: str) -> str:
+    """ar-arab-eg -> ar-eg"""
+    parts = key.split("-")
+    return "-".join(parts[:1] + parts[2:]) if len(parts) > 1 and _is_script(parts[1]) else key
+
+
+def _fallbacks(key: str) -> list[str]:
+    """The label, then shorter forms: pa-arab-in -> pa-arab-in, pa-arab, pa-in, pa (each once)."""
+    parts = key.split("-")
+    out = [key]
+    if len(parts) > 1 and _is_script(parts[1]):
+        out += ["-".join(parts[:2])]
+        if len(parts) > 2:
+            out += ["-".join(parts[:1] + parts[2:3])]
+    elif len(parts) > 2:
+        out += ["-".join(parts[:2])]
+    out.append(parts[0])
+    return list(dict.fromkeys(out))

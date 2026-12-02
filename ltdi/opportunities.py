@@ -197,7 +197,8 @@ COVERAGE = {
         lambda c: "Community layouts are published under an open licence. Converting one to CLDR Keyboards format "
                   "would let phone keyboards adopt it."),
     "asr-vendors": ("speech_input", "some", "share",
-        lambda c: f"Speech-to-text is offered by {c['n']} of {c['of']} services sold worldwide",
+        lambda c: f"Speech-to-text is offered by {c['n']} of {c['of']} services sold worldwide" if c["n"] or not c.get("reg")
+        else f"Speech-to-text is offered regionally, not yet by any of the {c['of']} services sold worldwide",
         lambda c: f"Some services already recognise this language. Open training data includes {_hours(c['hours'])} "
                   f"of speech data {c['sets']}."),
     "asr-none": ("speech_input", "open", "share",
@@ -205,7 +206,8 @@ COVERAGE = {
         lambda c: f"Open datasets hold {_hours(c['hours'])} of speech data"
                   + (", and an open model lists the language" if c["open"] else "") + "."),
     "tts-vendors": ("tts", "some", "share",
-        lambda c: f"Text-to-speech is offered by {c['n']} of {c['of']} services sold worldwide",
+        lambda c: f"Text-to-speech is offered by {c['n']} of {c['of']} services sold worldwide" if c["n"] or not c.get("reg")
+        else f"Text-to-speech is offered regionally, not yet by any of the {c['of']} services sold worldwide",
         lambda c: "Some cloud services already have a voice for this language"
                   + (", and an open model can speak it." if c["open"] else ".")),
     "tts-share": ("tts", "open", "share",
@@ -320,11 +322,24 @@ def _fold(out: list[dict]) -> list[dict]:
     return keep
 
 
+# Formant synthesis (eSpeak NG) reads text aloud, but robotically: not a voice a product would ship
+NOT_SHIPPABLE = {"tts_open_espeak"}
+
+
 def _effort_context(f: dict[str, Record]) -> dict:
+    """What the open world offers for the language. An open model counts only where a company could ship
+    it: its licence allows commercial use (resources.csv commercial isn't "no": not NLLB-200, MMS or Tiny
+    Aya) and it isn't formant synthesis. An open speech-to-text model also needs the language tested
+    (in FLEURS) or 50 hours of open speech: a model trained on a few hours (Omnilingual ASR covers 1,600
+    languages) is a start, not a product."""
     tech = load_config()["dimensions"]["tech"]["technologies"]
-    has = {t: any(_v(f, i) for i in tech[t].get("open", [])) for t in ("speech_input", "tts", "mt", "ocr")}
+    res = resources()
+    usable = lambda i: bool(_v(f, i)) and res.get(i, {}).get("commercial") != "no" and i not in NOT_SHIPPABLE
+    has = {t: any(usable(i) for i in tech[t].get("open", [])) for t in ("speech_input", "tts", "mt", "ocr")}
     hours = _v(f, "open_speech_hours")
-    return {**has, "llm": any(_v(f, i) for i in OPEN_LLM),
+    tested = bool(_v(f, "speech_fleurs")) or (hours or 0) >= 50
+    has["speech_input"] = has["speech_input"] and tested
+    return {**has, "llm": any(usable(i) for i in OPEN_LLM),
             "hours": (_v(f, "cv_validated_hours") or 0) if hours is None else hours,
             "words": _v(f, "web_text_words") or 0, "flores": bool(_v(f, "flores_plus")), "seed": bool(_v(f, "oldi_seed")),
             "belebele": bool(_v(f, "belebele")), "cldr": _v(f, "cldr_coverage") or 0,
@@ -553,6 +568,8 @@ def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None 
         n, k = offered.get(name, 0), n_of.get(name, 0)
         if n:
             return f"{verb} {n} of {k} {noun}"
+        if any(_v(f, i) for i in tech_cfg.get(name, {}).get("regional", [])):
+            return f"{verb} regional providers only"
         return f"{NEG[verb]} " + ("the one service tracked" if k == 1 else f"any of the {k} {noun} tracked")
 
     def available(name: str, skip_open: bool = False) -> str:
@@ -608,14 +625,17 @@ def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None 
         if not cons or not any(i in f for i in cons):
             continue
         has_open = any(_v(f, i) for i in opn)
-        c = {"n": n, "of": len(cons), "open": has_open, "hours": cv, "sets": sets}
-        when = ("some" if n < len(cons) else None) if n else \
+        # regional providers count together as one more service where one offers the language, as in
+        # the scores (score.tech_score): a language only they offer has some services, not none
+        reg = int(any(_v(f, i) for i in t.get("regional", [])))
+        c = {"n": n, "of": len(cons), "open": has_open, "hours": cv, "sets": sets, "reg": reg}
+        when = ("some" if n < len(cons) else None) if n or reg else \
             "open" if has_open or cv >= OPEN_HOURS.get(name, math.inf) else "none"
         for key, (tech, w, type_, title, detail) in COVERAGE.items():
             if tech == name and w == when and (has_text or key not in TEXT_RULES) and \
                     (key != "kb-none" or _v(f, "script_encoded")):
-                gap = (len(cons) - n) / len(cons) if when == "some" else 1.0
-                ev = cons + opn + (["open_speech_hours"] if name in OPEN_HOURS else [])
+                gap = (len(cons) - n) / (len(cons) + reg) if when == "some" else 1.0
+                ev = cons + t.get("regional", []) + opn + (["open_speech_hours"] if name in OPEN_HOURS else [])
                 add(key, type_, tech, title(c), detail(c), gap, ev, line(name))
 
     # Keyboard features
@@ -646,12 +666,13 @@ def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None 
             1 - cv / 20, ["open_speech_hours"], line("speech_input"))
 
     # Translation: the open model and FLORES+ make every gap a launch
-    mt_n = offered["mt"]
-    if mt_n < len(MT) and (_v(f, "mt_open_nllb") or mt_n):
-        add("mt-vendors", "share", "mt", f"Translation is offered by {mt_n} of {len(MT)} services sold worldwide",
+    mt_n, mt_reg = offered["mt"], int(any(_v(f, i) for i in tech_cfg["mt"].get("regional", [])))
+    if mt_n < len(MT) and (_v(f, "mt_open_nllb") or mt_n or mt_reg):
+        add("mt-vendors", "share", "mt", f"Translation is offered by {mt_n} of {len(MT)} services sold worldwide" if mt_n or not mt_reg
+            else f"Translation is offered regionally, not yet by any of the {len(MT)} services sold worldwide",
             "An open model and the FLORES+ evaluation set already cover this language, so the main "
             "remaining step is a product launch.",
-            (len(MT) - mt_n) / len(MT), MT + ["mt_open_nllb", "flores_plus"],
+            (len(MT) - mt_n) / (len(MT) + mt_reg), MT + ["mt_open_nllb", "flores_plus"],
             line("mt"))
 
     # LLMs
