@@ -37,8 +37,11 @@ jobs:
       - name: Write the language pages
         run: python -m ltdi.pages
       # A link-preview card for each language with at least a million speakers (site/og/<code>.png;
-      # tools/og_image.py), drawn here rather than committed. The Noto fonts are for the endonyms' scripts
+      # tools/og_image.py), drawn here rather than committed. The Noto fonts are for the endonyms' scripts.
+      # Usually about 3 minutes; Ubuntu's package mirror is sometimes slow enough to take 10, and has hung
+      # for most of an hour, so the step stops at 20 (run the workflow again: it's safe to repeat)
       - name: Draw the language cards
+        timeout-minutes: 20
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q fonts-noto-core fonts-noto-cjk fonts-noto-extra
           pip install playwright
