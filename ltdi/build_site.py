@@ -209,7 +209,7 @@ def usual_opportunity_fields(details: dict) -> dict:
             by[o["key"]].append(o)
     usual: dict[str, dict] = {}
     for key, opps in by.items():
-        for f in set().union(*opps) - {"key"}:
+        for f in sorted(set().union(*opps) - {"key"}):  # sorted: the same file on every run
             if not all(f in o for o in opps):
                 continue
             text, n = Counter(_dump(o[f]) for o in opps).most_common(1)[0]
