@@ -29,7 +29,7 @@ from . import CONFIG, DATA, ROOT
 
 SITE = ROOT / "site"
 EMBED_LIMIT = 3_000_000  # bytes of per-language data to embed in the page
-SHARD_SIZE = 150  # languages per detail file
+SHARD_SIZE = 50  # languages per detail file (opening a language loads its file: about 20 KB gzipped)
 
 
 SUMMARY = ("code", "name", "autonym", "iso_639_3", "speakers", "region", "ltdi", "rank", "tied", "tier", "gaps", "endangerment")
@@ -194,6 +194,43 @@ def opp_item(o: dict) -> dict:
     return {k: o[k] for k in ("key", "short", "fact", "size")} | {
         "b": round(o["gap"] * o["need"] * o["weight"], 4),
         "u": [o["users"]["speakers"], o["users"]["now"], o["users"]["5y"]], "m": o["momentum"]}
+
+
+def usual_opportunity_fields(details: dict) -> dict:
+    """Each opportunity's fields as most languages have them, sent once per rule: {key: {field: value}}.
+    Each language's opportunity then keeps only what differs (core.js: need puts the rest back). A field
+    is taken out only where every language's opportunity of that rule has it, so a missing field stays
+    missing; "checked" the same as "evidence" (most often) is written "=" first."""
+    by: dict[str, list[dict]] = defaultdict(list)
+    for d in details.values():
+        for o in d["opportunities"]:
+            if o.get("checked") is not None and o.get("checked") == o.get("evidence"):
+                o["checked"] = "="
+            by[o["key"]].append(o)
+    usual: dict[str, dict] = {}
+    for key, opps in by.items():
+        for f in set().union(*opps) - {"key"}:
+            if not all(f in o for o in opps):
+                continue
+            text, n = Counter(_dump(o[f]) for o in opps).most_common(1)[0]
+            if n < 2:
+                continue
+            usual.setdefault(key, {})[f] = json.loads(text)
+            for o in opps:
+                if _dump(o[f]) == text:
+                    del o[f]
+    return usual
+
+
+def table_opps(top: list[dict]) -> dict:
+    """The opportunities list as a table: each repeated text (rule, short title, fact, size) once in its
+    own list and named by its place there, and a row per opportunity, [key, short, fact, size, b, u now...,
+    m, lang] (core.js: topOpps reads it back), a third the size of an object per opportunity."""
+    cols = {"keys": "key", "shorts": "short", "facts": "fact", "sizes": "size"}
+    lists: dict[str, dict] = {c: {} for c in cols}
+    rows = [[lists[c].setdefault(o[f], len(lists[c])) for c, f in cols.items()] + [o["b"], *o["u"], o["m"], o["lang"]]
+            for o in top]
+    return {**{c: list(v) for c, v in lists.items()}, "rows": rows}
 
 
 def country_opportunities(scores: dict) -> dict:
@@ -375,6 +412,7 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
         d["facts"] = {ind: f for ind, f in d["facts"].items() if _dump(f) != defaults.get(ind)}
         if lacks:
             d["lacks"] = lacks
+    opp_usual = usual_opportunity_fields(details)
     shard = {c: i // SHARD_SIZE for i, c in enumerate(sorted(details))}
     for l in langs:
         l["shard"] = shard[l["code"]]
@@ -405,7 +443,7 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
     from .engineering import FLAGS
     index["flags"] = {FLAG_LETTER[k]: [k, v] for k, v in FLAGS.items()}
     index["speech_kind"] = {i: SPEECH_KINDS.index(k) for i, k in SPEECH_KIND.items()}
-    index |= {"history": hist, "languages": langs, "top_opportunities": top, "country_names": country_names,
+    index |= {"opp_usual": opp_usual, "history": hist, "languages": langs, "top_opportunities": top, "country_names": country_names,
               "units": units,
               "fact_defaults": {ind: json.loads(f) for ind, f in defaults.items()},
               "sources": [list(k) for k in sorted(sources, key=sources.get)]}
@@ -421,7 +459,9 @@ def compact(index: dict) -> None:
       scores {"data": .61, "tech": .56}   -> "s": [.61, .56] in DIM_ORDER
       raw {"data": 0.0}                   -> "rw": [0.0, null] in DIM_ORDER
       endangerment "not_endangered"       -> "en": index into ENDANGERMENT
-      opportunity_count 11                -> "oc": 11"""
+      opportunity_count 11                -> "oc": 11
+      region "Africa"                     -> one letter (REGION_CODE)
+      shard                               -> left out: the page works it out (SHARD_SIZE, as "shard_size")"""
     techs = list(index["config"]["dimensions"]["tech"]["technologies"])
     dims = list(index["config"]["dimensions"])
     levels = sorted({l.get("endangerment") for l in index["languages"] if l.get("endangerment")})
@@ -438,6 +478,10 @@ def compact(index: dict) -> None:
         if (e := l.pop("endangerment", None)):
             l["en"] = levels.index(e)
         l["oc"] = l.pop("opportunity_count", 0)
+        if l.get("region") in REGION_CODE:
+            l["region"] = REGION_CODE[l["region"]]
+        l.pop("shard", None)
+    index["shard_size"] = SHARD_SIZE
 
 
 def what_label(scores: dict):
@@ -658,7 +702,7 @@ def main() -> None:
     src = template().replace("<!--__STATIC__-->", static_summary(scores))
     # the over-time history is only for the Charts page, so it's fetched when that opens
     # likewise the top opportunities, for the Opportunities tab
-    for name, text in (("history", _dump(index.pop("history", None))), ("top_opportunities", _dump(index.pop("top_opportunities", [])))):
+    for name, text in (("history", _dump(index.pop("history", None))), ("top_opportunities", _dump(table_opps(index.pop("top_opportunities", []))))):
         build.update(text.encode())
         (SITE / "data" / f"{name}.json").write_text(text, encoding="utf-8")
     # Facts name their source by its place in the index's table, which moves between builds, so a file from
@@ -692,7 +736,10 @@ def main() -> None:
     # them, so the public site loads them on their own (data/map.json), after the first view is drawn
     (SITE / "data" / "map.json").write_text(geo_text, encoding="utf-8")
     map_url = f"/data/map.json?v={hashlib.sha256(geo_text.encode()).hexdigest()[:10]}"
-    data_js = ("window.LTDI_DATA=" + _dump(index) + ";\nwindow.LTDI_MAP_URL=" + json.dumps(map_url) + ";\nwindow.LTDI_LANGS=" + embed + ";\n")
+    # as a JSON string parsed at run time, which browsers read much faster than the same object as script
+    # (in single quotes: the JSON's own double quotes then need no escaping)
+    quoted = "'" + _dump(index).replace("\\", "\\\\").replace("'", "\\'") + "'"
+    data_js = ("window.LTDI_DATA=JSON.parse(" + quoted + ");\nwindow.LTDI_MAP_URL=" + json.dumps(map_url) + ";\nwindow.LTDI_LANGS=" + embed + ";\n")
     html = write_app(page, data_js)
     write_language_pages()
     print(f"wrote site/index.html ({len(html.encode()) / 1e3:.0f} KB, data/index.js {len(data_js.encode()) / 1e6:.2f} MB, data/map.json {len(geo_text.encode()) / 1e6:.2f} MB; index {len(_dump(index).encode()) / 1e6:.2f} MB, "

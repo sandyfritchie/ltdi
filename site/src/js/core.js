@@ -35,8 +35,11 @@ const RULES = DATA.rules, RES = DATA.resources;
 DATA.facts = {};
 const LEVEL_CODE = { f: 'full', p: 'part', o: 'open', n: 'none' };
 const GAP_CODE = { n: 'none', o: 'open' };
+// each language's detail file (build_site: SHARD_SIZE languages a file, in code order)
+if (DATA.shard_size) [...ALL].sort((a, b) => a.code < b.code ? -1 : 1).forEach((l, i) => { l.shard = Math.floor(i / DATA.shard_size); });
 for (const l of ALL) {
   // the compact per-language fields (build_site.compact), back to their usual shape
+  if (REGION_OF[l.region]) l.region = REGION_OF[l.region];
   l.gaps = {};
   if (l.gx) [...l.gx].forEach((c, i) => { if (GAP_CODE[c]) l.gaps[DATA.gap_order[i]] = GAP_CODE[c]; });
   l.scores = Object.fromEntries(DATA.dim_order.map((k, i) => [k, l.s[i]]));
@@ -66,7 +69,10 @@ const withRule = (o, lang) => ({ ...RULES[o.key], ...o, id: `${lang}-${o.key}` }
 let TOP = [], TOPP;
 // every opportunity, its priorities worked out from b, u and m as ltdi.opportunities.rank does
 const oppReach = n => Math.max(0, Math.log10(Math.max(n, 1)) - 4);
-const topOpps = () => TOPP ??= getJSON(`data/top_opportunities.json?v=${DATA.v}`).catch(() => { TOPP = null; return []; }).then(t => (TOP = t.map(o => withRule({ ...o,
+// the file is a table (build_site.table_opps): each row's texts by their place in the lists beside it
+const untable = t => t.rows ? t.rows.map(([k, s, f, z, b, u0, u1, u2, m, lang]) =>
+  ({ key: t.keys[k], short: t.shorts[s], fact: t.facts[f], size: t.sizes[z], b, u: [u0, u1, u2], m, lang })) : t;
+const topOpps = () => TOPP ??= getJSON(`data/top_opportunities.json?v=${DATA.v}`).then(untable).catch(() => { TOPP = null; return []; }).then(t => (TOP = t.map(o => withRule({ ...o,
   priority: oppReach(o.u[0]) * o.b, priority_now: oppReach(o.u[1]) * o.b, priority_5y: oppReach(o.u[2]) * o.b * o.m }, o.lang))));
 // With countries or regions chosen, every opportunity of the languages spoken there (data/country_opportunities.json
 // lists each country's languages and speakers, fetched once), ranked by reach there: each one's potential
@@ -105,7 +111,10 @@ async function need(...codes) {
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
                        glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, written_in: d.written_in, shares_written: d.shares_written,
                        script_source: d.script_source, endangerment_source: d.endangerment_source, joshi: d.joshi, ud: d.ud, census: d.census, sample: d.sample, hear: d.hear, evidence: d.evidence, licensed: d.licensed, lookalikes: d.lookalikes, literacy: d.literacy });
-    l.opportunities = d.opportunities.map(o => ({ ...withRule(o, c), kit: o.kit.map(([i, size]) => ({ ...RES[i], id: i, size, ...kitLink(c, i) })) }));
+    // each opportunity's fields as most languages have them (DATA.opp_usual), then its own
+    l.opportunities = d.opportunities.map(own => { const o = { ...(DATA.opp_usual || {})[own.key], ...own };
+      if (o.checked === '=') o.checked = o.evidence;
+      return { ...withRule(o, c), kit: o.kit.map(([i, size]) => ({ ...RES[i], id: i, size, ...kitLink(c, i) })) }; });
   }));
 }
 function pickMatches(q) {

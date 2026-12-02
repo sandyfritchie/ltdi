@@ -94,12 +94,22 @@ function provCell(l) {
 // each language's best opportunity (for the provider chosen, those its main products lack), which orders the
 // table when Show opportunities is on, and for each language and technology the card an orange icon opens
 let rankOpp = { key: null, best: new Map(), card: new Map(), doc: new Map() };
+const rankOf = o => [o.type !== 'collect', prio(o)];  // a product card before a data one
+const better = (a, b) => { const x = rankOf(a), y = rankOf(b); return x[0] !== y[0] ? x[0] : x[1] > y[1]; };
+// The card an icon opens. With no filter that changes the ranking of opportunities, the language's own file
+// has them all (a few hundred KB), so the full list (several MB) isn't fetched for one click
+async function iconCard(c, tech) {
+  if (narrowed() || provider !== 'All') { const o = await rankOppData(); return o.card.get(c + ' ' + tech) || o.doc.get(c); }
+  await need(c);
+  let card = null;
+  for (const o of BY[c].opportunities) if (o.technology === tech && (!card || better(o, card))) card = o;
+  return card || BY[c].opportunities.find(o => o.key === 'document');
+}
 async function rankOppData() {
   const key = [provider, [...regionSel], [...countrySel], [...tierSel], weight].join('|');
   if (rankOpp.key === key) return rankOpp;
   const pool = narrowed() ? await countryPool() : (await topOpps(), TOP.map(o => ({ o, l: BY[o.lang] })).filter(x => x.l && inView(x.l)));
-  const best = new Map(), card = new Map(), doc = new Map(), rankOf = o => [o.type !== 'collect', prio(o)];  // a product card before a data one
-  const better = (a, b) => { const x = rankOf(a), y = rankOf(b); return x[0] !== y[0] ? x[0] : x[1] > y[1]; };
+  const best = new Map(), card = new Map(), doc = new Map();
   for (const { o, l } of pool) {
     if (o.key === 'document') doc.set(l.code, o);
     if (provider !== 'All' && !provMissing(o, l, provider).length) continue;
@@ -257,7 +267,7 @@ function ranking() {
     const tr = e.target.closest('tr[data-code]'), a = e.target.closest('a');
     if (a && a.dataset.opp && tr) {  // an icon: its opportunity, or the language's page if it has none
       e.preventDefault();
-      const o = await rankOppData(), c = tr.dataset.code, card = o.card.get(c + ' ' + a.dataset.opp) || o.doc.get(c);
+      const c = tr.dataset.code, card = await iconCard(c, a.dataset.opp);
       go(card ? 'opp-' + card.id : 'lang-' + c);
     } else if (!a && tr) go('lang-' + tr.dataset.code);
   };

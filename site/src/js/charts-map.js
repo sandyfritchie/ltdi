@@ -24,13 +24,18 @@ function bindStrip() {
   svg.addEventListener('mouseleave', () => { hit.setAttribute('visibility', 'hidden'); tipHide(); });
   svg.addEventListener('click', e => { const d = at(e); if (d) { tipHide(); go('lang-' + d.l.code); } });
 }
+// One set of listeners on the container for all its tips (the map has thousands of dots and areas), once
+// per container: the tip of whatever [data-tip] element the pointer or focus is on
 function bindTips(root) {
-  root.querySelectorAll('[data-tip]').forEach(el => {
-    el.addEventListener('mousemove', e => tipShow(e, el.getAttribute('data-tip')));
-    el.addEventListener('mouseleave', tipHide);
-    el.addEventListener('focus', e => { const r = el.getBoundingClientRect(); tipShow({ clientX: r.left, clientY: r.bottom }, el.getAttribute('data-tip')); });
-    el.addEventListener('blur', tipHide);
-  });
+  if (root._tips) return;
+  root._tips = true;
+  let over = null;
+  root.addEventListener('mousemove', e => { const el = e.target.closest && e.target.closest('[data-tip]');
+    if (el && root.contains(el)) { over = el; tipShow(e, el.getAttribute('data-tip')); } else if (over) { over = null; tipHide(); } });
+  root.addEventListener('mouseleave', () => { over = null; tipHide(); });
+  root.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-tip]');
+    if (el && root.contains(el)) { const r = el.getBoundingClientRect(); tipShow({ clientX: r.left, clientY: r.bottom }, el.getAttribute('data-tip')); } });
+  root.addEventListener('focusout', tipHide);
 }
 
 const LEVELS = [['full', 'Widely available'], ['part', 'In some services'], ['open', 'Open model only'], ['none', 'None found']];
@@ -135,7 +140,18 @@ const loadMiniBorders = () => miniBordersLoading ??= getJSON(`data/borders_mini.
   .then(d => Object.values(d.countries).join('') + d.other).catch(() => { miniBordersLoading = null; return null; });
 // Share of the land drawn where the best-covered language is in each tier: paint the areas, lowest
 // tier first, on a small canvas and count pixels (Equal Earth keeps areas true)
+// The same languages, tiers and frame give the same shares: worked out once (the count reads every pixel
+// of a map three times the size), not again on every redraw (closing a found language, switching views)
+const LAND_SHARES = new Map();
 function tierLandShares(ls, tierKey, frame, keys) {
+  const id = [frame || '', keys.join(','), ls.map(l => l.code + ':' + tierKey(l)).sort().join(' ')].join('|');
+  if (!LAND_SHARES.has(id)) {
+    if (LAND_SHARES.size > 30) LAND_SHARES.delete(LAND_SHARES.keys().next().value);
+    LAND_SHARES.set(id, countLandShares(ls, tierKey, frame, keys));
+  }
+  return LAND_SHARES.get(id);
+}
+function countLandShares(ls, tierKey, frame, keys) {
   const { width: W0, height: H0, path } = GEO.basemap, c = document.createElement('canvas');
   const S = 3, W = W0 * S, H = H0 * S;  // drawn at three times the map's size, so edges are a small share
   c.width = W; c.height = H;
