@@ -50,7 +50,14 @@ def write_app(page: str, data_js: str) -> str:
     css = re.search(r"<style>(.*?)</style>", head, re.S)
     js = body[body.rindex("<script>") + len("<script>"):body.rindex("</script>")]
     skeleton = body[:body.index('<script id="ltdi-data"')]
-    files = {"app.css": css.group(1), "app.js": js, "data/index.js": data_js}
+    # the site serves its own fonts (tools/web_fonts.py) in place of Google Fonts, which the preview keeps
+    fonts = SITE / "src" / "fonts.css"
+    if fonts.exists():
+        head = re.sub(r'<link rel="preconnect" href="https://fonts\.(googleapis|gstatic)\.com"[^>]*>\n', "", head)
+        head = re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]*">\n',
+                      '<link rel="preload" href="/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+                      '<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>\n', head)
+    files = {"app.css": (fonts.read_text(encoding="utf-8") if fonts.exists() else "") + css.group(1), "app.js": js, "data/index.js": data_js}
     for name, text in files.items():
         (SITE / name).write_text(text, encoding="utf-8")
     v = {k: _v(t) for k, t in files.items()}

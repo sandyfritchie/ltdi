@@ -132,6 +132,44 @@ def write_borders() -> dict:
     return detail["countries"]
 
 
+def simplify_path(path: str, tolerance: float, digits: int = 1) -> str:
+    """An SVG path of straight-line rings (M...L...Z), each simplified (Douglas-Peucker: no point moves
+    more than `tolerance` map units) and rounded to `digits` decimals; rings left with fewer than three
+    points keep their first three."""
+    out = []
+    for ring in path.split("Z"):
+        pts = [tuple(map(float, p.split(","))) for p in ring.replace("M", "L").split("L") if p]
+        if len(pts) < 3:
+            continue
+        keep, stack, t2 = {0, len(pts) - 1}, [(0, len(pts) - 1)], tolerance * tolerance
+        while stack:
+            a, b = stack.pop()
+            (x1, y1), (x2, y2) = pts[a], pts[b]
+            dx, dy = x2 - x1, y2 - y1
+            n = dx * dx + dy * dy or 1e-12
+            far, at = -1.0, -1
+            for i in range(a + 1, b):
+                x, y = pts[i]
+                t = max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / n))
+                e = (x1 + t * dx - x) ** 2 + (y1 + t * dy - y) ** 2
+                if e > far:
+                    far, at = e, i
+            if at > 0 and far > t2:
+                keep.add(at)
+                stack += [(a, at), (at, b)]
+        kept = [pts[i] for i in sorted(keep)]
+        if len(kept) < 3:
+            kept = pts[:3]
+        q: list[str] = []
+        for x, y in kept:
+            p = f"{round(x, digits):g},{round(y, digits):g}"
+            if not q or q[-1] != p:
+                q.append(p)
+        if len(q) >= 3:
+            out.append("M" + "L".join(q) + "Z")
+    return "".join(out)
+
+
 def country_shapes() -> dict:
     """{country: shapely geometry in basemap pixels}, for the areas step's labels."""
     from shapely.geometry import MultiPolygon, Polygon

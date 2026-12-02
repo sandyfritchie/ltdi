@@ -381,8 +381,13 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
     hist = scores.get("history")
     if hist:  # one string per language and series: 1, 0, or . (no data) for each period
         periods = hist["periods"]
-        hist = {**hist, "values": {s: {c: "".join(".01"[v[p] + 1] if p in v else "." for p in periods)
-                                       for c, v in by.items()} for s, by in hist["values"].items()}}
+        values = {s: {c: "".join(".01"[v[p] + 1] if p in v else "." for p in periods)
+                      for c, v in by.items()} for s, by in hist["values"].items()}
+        # most languages share one string per series (never offered): that one once, in "base", and only
+        # the languages that differ from it
+        base = {s: Counter(by.values()).most_common(1)[0][0] for s, by in values.items() if by}
+        hist = {**hist, "base": base, "values": {s: {c: v for c, v in by.items() if v != base.get(s)}
+                                                 for s, by in values.items()}}
     index = {k: scores[k] for k in ("edition", "labels", "config", "services", "resources",
                                     "opportunity_types", "teams")} | {"rules": rules}
     country_names = {c["code"]: c["name"] for l in scores["languages"] for c in l["countries"] if c["code"] not in NOT_PLACES}
@@ -623,6 +628,12 @@ def main() -> None:
     # detailed borders and coasts, fetched when the map is first zoomed to chosen countries
     if (DATA / "borders.json").exists():
         shutil.copyfile(DATA / "borders.json", SITE / "data" / "borders.json")
+        # the same, simplified for the small map on a language's page (at most 420px across an eighth of
+        # the world: a tenth of a map unit is about a third of a pixel there), a third the size
+        from .geo import simplify_path
+        b = json.loads((DATA / "borders.json").read_text(encoding="utf-8"))
+        mini = {"countries": {k: simplify_path(v, 0.1) for k, v in b["countries"].items()}, "other": simplify_path(b["other"], 0.1)}
+        (SITE / "data" / "borders_mini.json").write_text(_dump(mini), encoding="utf-8")
     # each country's own top opportunities, fetched when the country filter is first used
     text = _dump(country_opportunities(scores))
     build.update(text.encode())

@@ -220,7 +220,7 @@ function ranking() {
     $('#rsum').innerHTML = rankSummary(all);
     $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && provider === 'All' && !showGaps && !q;
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
-    const rows = rankAll || q ? all : all.slice(0, rankShown);
+    const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
     $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
       + `<button class="chip more" id="rankall">Show all ${all.length.toLocaleString()}</button>` : '';
     const btn = $('#rankall'); if (btn) btn.onclick = () => { rankAll = true; draw(); };
@@ -242,7 +242,8 @@ function ranking() {
   // a region choice changes the countries offered, so the country drop-down is drawn again too
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
   navBox('filter', 'Find a language name or code', query);
-  navFilter = v => { query = v; draw(); };
+  // typed: drawn once the typing pauses, not on every keystroke
+  let typing; navFilter = v => { query = v; clearTimeout(typing); typing = setTimeout(draw, 120); };
   $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireCountries('ctrywrap', draw);

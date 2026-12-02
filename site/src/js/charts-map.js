@@ -129,6 +129,10 @@ function loadBorders() {
   }).catch(() => { bordersLoading = null; });
   return bordersLoading;
 }
+// The same outlines simplified for the small map on a language's page (data/borders_mini.json, a third the size)
+let miniBordersLoading = null;
+const loadMiniBorders = () => miniBordersLoading ??= getJSON(`data/borders_mini.json?v=${DATA.v}`)
+  .then(d => Object.values(d.countries).join('') + d.other).catch(() => { miniBordersLoading = null; return null; });
 // Share of the land drawn where the best-covered language is in each tier: paint the areas, lowest
 // tier first, on a small canvas and count pixels (Equal Earth keeps areas true)
 function tierLandShares(ls, tierKey, frame, keys) {
@@ -467,9 +471,9 @@ function bindMiniMap(l) {
   if (dot) dot.setAttribute('r', (w * 0.014).toFixed(3));
   const ring = svg.querySelector('.mring');
   ring.setAttribute('cx', cx); ring.setAttribute('cy', cy); ring.setAttribute('r', small ? (w * 0.06).toFixed(3) : 0);
-  // zoomed in: the detailed coasts and borders (fetched once, as for countries on the Map tab)
-  if (w < W / 3) loadBorders().then(() => {
-    if (BORDERS && svg.isConnected) svg.querySelectorAll('.land, .mborders').forEach(e => e.setAttribute('d', BORDERS.all));
+  // zoomed in: the detailed coasts and borders, simplified to what the small map can show (fetched once)
+  if (w < W / 3) loadMiniBorders().then(all => {
+    if (all && svg.isConnected) svg.querySelectorAll('.land, .mborders').forEach(e => e.setAttribute('d', all));
   });
   a.onclick = e => { e.preventDefault(); mapFocus = l.code; mapFocusFresh = true; go('map'); };
 }
@@ -550,8 +554,10 @@ function charts() {
 
   // 2. Over time: small multiples
   const H = HIST;
-  // one string per series and language: '1', '0' or '.' (no data) for each period
-  const hv = (key, code, i) => { const c = ((H.values[key] || {})[code] || '')[i]; return c === '1' ? 1 : c === '0' ? 0 : null; };
+  // one string per series and language: '1', '0' or '.' (no data) for each period; a language not listed
+  // has the series' usual one (H.base)
+  const hstr = (key, code) => (H.values[key] || {})[code] ?? (H.base || {})[key] ?? '';
+  const hv = (key, code, i) => { const c = hstr(key, code)[i]; return c === '1' ? 1 : c === '0' ? 0 : null; };
   let multiples = '<p class="note">No history collected yet.</p>', added = '';
   if (H) {
     const spkMode = histMode === 'speakers';
@@ -560,7 +566,7 @@ function charts() {
     const series = Object.entries(H.series).filter(([key]) => provider === 'All' || SERIES_PROV[key] === provider);  // P is the periods here
     const wt = histMode === 'speakers' ? (l => vSpk(l) || 0) : (() => 1), fmtH = histMode === 'speakers' ? people : (v => v.toLocaleString());
     // each language's history string per series, read once: '1' supported, '0' not, '.' no record
-    const HS = Object.fromEntries(series.map(([key]) => { const vs = H.values[key] || {}; return [key, langs.map(l => vs[l.code] || '')]; }));
+    const HS = Object.fromEntries(series.map(([key]) => [key, langs.map(l => hstr(key, l.code))]));
     const VALS = Object.fromEntries(series.map(([key]) => {
       const tot = P.map(() => 0), seen = P.map(() => false);
       HS[key].forEach((str, j) => { for (let i = 0; i < str.length; i++) { const c = str[i]; if (c === '1') { tot[i] += wt(langs[j]); seen[i] = true; } else if (c === '0') seen[i] = true; } });
