@@ -107,7 +107,7 @@ const TIERC = { vh: '--t-vh', h: '--t-h', m: '--t-m', lc: '--t-lc', lk: '--t-lk'
 const bgDots = (pts, r) => pts.map(p => `M${(p[2] - r).toFixed(2)},${p[3]}a${r.toFixed(2)},${r.toFixed(2)} 0 1,0 ${(2 * r).toFixed(2)},0a${r.toFixed(2)},${r.toFixed(2)} 0 1,0 ${(-2 * r).toFixed(2)},0`).join('');
 let mapR = null;  // base radii for the current render
 let mapFocus = null, mapFocusFresh = false;  // a language found with the search box while the map is showing
-// "Show major languages" off: English, French, Spanish and Portuguese left off the map
+// "Show English, French, Spanish and Portuguese" off: those four left off the map
 let mapMajors = true;
 const MAP_MAJORS = new Set(['en', 'fr', 'es', 'pt']);
 function onMap(l) { return mapMajors || !MAP_MAJORS.has(l.code) || l.code === mapFocus; }
@@ -236,7 +236,7 @@ function mapSection() {
       : `LTDI ${F.ltdi.toFixed(3)} · ${tierOf(F)[1]} · rank ${rankLabel(F)}${areasOn && !AREAS.paths[F.code] ? (fp ? ' · no area in the atlas, so shown at its location' : '') : ''}${!fp && !(areasOn && AREAS.paths[F.code]) ? ' · no location recorded, so not on the map' : ''}`}</span>
       <a href="${LH(F.code)}">Open its page</a><button class="x" id="mapunfocus" aria-label="Show the whole map" title="Show the whole map">×</button></div>` : '';
   return `<section class="chart">
-    <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><label class="switch" title="English, French, Spanish and Portuguese"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show major languages</label>${toggle}</div></div>
+    <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><label class="switch"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish and Portuguese</label>${toggle}</div></div>
     <div class="legend map" style="${keyCols(keys, legendLabels)}">${legend}</div>
     ${focusBox}
     <div class="mapwrap"><div class="mapctl">
@@ -516,6 +516,8 @@ function charts() {
   // 1. Coverage now (for one provider: its own services only)
   const P = provider !== 'All', pn = P ? PROV_ALL[provider] : '';
   const LV = P ? (provider === 'open' ? OPEN_PLEVELS : PLEVELS) : LEVELS;
+  // the same key for one provider as for all, so choosing one moves nothing (tests/browser/smoke.js)
+  const legendOrd = LEVELS.map(([lv, lab]) => `<span><i class="sw" style="background:var(--ord-${lv})"></i>${esc(lab)}</span>`).join('');
   // every technology keeps its row; one the provider has no service for is greyed out
   const rows = techs.map(([k, t]) => [k, t, P ? mainIds(t, provider) : null]).map(([k, t, ids]) => {
     const off = P && !ids.length;
@@ -642,7 +644,7 @@ function charts() {
   const strip = `<svg id="strip" viewBox="0 0 ${SW} ${SH}" role="img" aria-label="${esc(P ? `Share of ${provSvcs(provider, pn)} covering each language, by region` : 'LTDI of each language, by region')}: one dot per language; the table below lists each region's figures" style="width:100%;height:auto">
     <g class="grid">${(P ? [0, 0.25, 0.5, 0.75, 1.0] : x0 ? [0.4, 0.6, 0.8, 1.0] : [0, 0.2, 0.4, 0.6, 0.8, 1.0]).map(v => `<line x1="${sx(v)}" x2="${sx(v)}" y1="${top - 6}" y2="${SH - 22}"/><text x="${sx(v)}" y="${SH - 6}" text-anchor="middle">${P ? Math.round(v * 100) + '%' : v.toFixed(1)}</text>`).join('')}</g>
     ${regs.map((r, i) => {
-      const ls = LANGS.filter(l => stripMode === 'home' ? l.region === r : l._rg.has(r)).sort((a, b) => sval(a) - sval(b)), cy = top + i * rowH + rowH / 2;
+      const ls = langs.filter(l => stripMode === 'home' ? l.region === r : l._rg.has(r)).sort((a, b) => sval(a) - sval(b)), cy = top + i * rowH + rowH / 2;
       if (!ls.length) return `<text x="0" y="${cy + 4}" fill="var(--ink)" font-size="13" font-weight="600">${esc(r)}</text>`;
       const lo = ls[0], hi = ls[ls.length - 1];
       // where several share the lowest (or highest) value, say how many rather than name one of them
@@ -678,14 +680,14 @@ function charts() {
       <button type="button" class="reset" id="cresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !P ? ' hidden' : ''}>Reset filters</button></div>
     <section class="chart">
       <h3>How many languages each technology reaches today</h3>
-      <div class="legend ord">${LEVELS.map(([lv, lab]) => `<span><i class="sw" style="background:var(--ord-${lv})"></i>${esc(lab)}</span>`).join('')}</div>
+      <div class="legend ord">${legendOrd}</div>
       ${covRows(rows.map(r => r.html), 'n')}
 
       <details class="tbl"><summary>Show as a table</summary>${table1}</details>
     </section>
     <section class="chart">
       <h3>How many speakers each technology reaches today</h3>
-      <div class="legend ord">${LEVELS.map(([lv, lab]) => `<span><i class="sw" style="background:var(--ord-${lv})"></i>${esc(lab)}</span>`).join('')}</div>
+      <div class="legend ord">${legendOrd}</div>
       ${covRows(rowsS, 's')}
       <details class="tbl"><summary>Show as a table</summary>${tableS}</details>
     </section>

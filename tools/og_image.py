@@ -26,8 +26,8 @@ def figures() -> dict:
     stages = cfg["tiers"]["stages"]
     return {"edition": edition, "n": len(rows), "top": sum(1 for r in rows if r["tier"] in top),
             "none": sum(1 for r in rows if r["tier"] == stages[-1][1]),
-            "shares": [(t, sum(1 for r in rows if r["tier"] == t) / len(rows)) for t in
-                       [c[1] for c in cfg["tiers"]["cutoffs"]] + [s[1] for s in stages]]}
+            "shares": [(k, sum(1 for r in rows if r["tier"] == t) / len(rows)) for k, t in
+                       [c[:2] for c in cfg["tiers"]["cutoffs"]] + [s[:2] for s in stages]]}
 
 
 def html(f: dict) -> str:

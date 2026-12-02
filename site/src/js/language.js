@@ -40,10 +40,13 @@ const qualityOK = (id, q) => { const t = TEST_OF[id]; if (!t) return false;
 // each is recorded here. o.com counts only commercially usable data and models; o.q is the quality filter.
 const KB_ALL = ['kb_gboard', 'kb_apple', 'kb_swiftkey', 'kb_open_keyman'];
 const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_global_piqa', 'llm_mmlu_prox'];
+// a dataset whose terms rule out a technology's use (resources.csv not_for: Swivuriso, for text-to-speech)
+const notFor = (i, t) => ((RES[i] || {}).not_for || '').split(' ').includes(t);
 function readiness(l, t, o = { com: false, q: 'all' }) {
   const has = id => l._offers.has(id) && !(o.com && RES[id] && RES[id].commercial === 'no');
   const fl = k => (l.rk || '').includes(k), ww = l.ww || 0, qv = l.qv || {};
-  const hours = ((o.com ? l.shc : l.sh) || 0) >= 10, use = o.com ? 'commercially usable ' : 'open ';
+  const barred = Object.entries(l.sd || {}).reduce((n, [i, v]) => n + (notFor(i, t) ? v : 0), 0);
+  const hours = ((o.com ? l.shc : l.sh) || 0) - barred >= 10, use = o.com ? 'commercially usable ' : 'open ';
   const asrModel = ['asr_open_whisper', 'asr_open_mms', 'asr_open_omnilingual'].some(has);
   const voice = has('tts_open_mms');
   const llmResult = LLM_RESULTS.some(id => l._offers.has(id) && qualityOK(id, o.q));

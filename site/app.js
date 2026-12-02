@@ -871,10 +871,13 @@ const qualityOK = (id, q) => { const t = TEST_OF[id]; if (!t) return false;
 // each is recorded here. o.com counts only commercially usable data and models; o.q is the quality filter.
 const KB_ALL = ['kb_gboard', 'kb_apple', 'kb_swiftkey', 'kb_open_keyman'];
 const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_global_piqa', 'llm_mmlu_prox'];
+// a dataset whose terms rule out a technology's use (resources.csv not_for: Swivuriso, for text-to-speech)
+const notFor = (i, t) => ((RES[i] || {}).not_for || '').split(' ').includes(t);
 function readiness(l, t, o = { com: false, q: 'all' }) {
   const has = id => l._offers.has(id) && !(o.com && RES[id] && RES[id].commercial === 'no');
   const fl = k => (l.rk || '').includes(k), ww = l.ww || 0, qv = l.qv || {};
-  const hours = ((o.com ? l.shc : l.sh) || 0) >= 10, use = o.com ? 'commercially usable ' : 'open ';
+  const barred = Object.entries(l.sd || {}).reduce((n, [i, v]) => n + (notFor(i, t) ? v : 0), 0);
+  const hours = ((o.com ? l.shc : l.sh) || 0) - barred >= 10, use = o.com ? 'commercially usable ' : 'open ';
   const asrModel = ['asr_open_whisper', 'asr_open_mms', 'asr_open_omnilingual'].some(has);
   const voice = has('tts_open_mms');
   const llmResult = LLM_RESULTS.some(id => l._offers.has(id) && qualityOK(id, o.q));
@@ -1540,7 +1543,7 @@ const TIERC = { vh: '--t-vh', h: '--t-h', m: '--t-m', lc: '--t-lc', lk: '--t-lk'
 const bgDots = (pts, r) => pts.map(p => `M${(p[2] - r).toFixed(2)},${p[3]}a${r.toFixed(2)},${r.toFixed(2)} 0 1,0 ${(2 * r).toFixed(2)},0a${r.toFixed(2)},${r.toFixed(2)} 0 1,0 ${(-2 * r).toFixed(2)},0`).join('');
 let mapR = null;  // base radii for the current render
 let mapFocus = null, mapFocusFresh = false;  // a language found with the search box while the map is showing
-// "Show major languages" off: English, French, Spanish and Portuguese left off the map
+// "Show English, French, Spanish and Portuguese" off: those four left off the map
 let mapMajors = true;
 const MAP_MAJORS = new Set(['en', 'fr', 'es', 'pt']);
 function onMap(l) { return mapMajors || !MAP_MAJORS.has(l.code) || l.code === mapFocus; }
@@ -1669,7 +1672,7 @@ function mapSection() {
       : `LTDI ${F.ltdi.toFixed(3)} · ${tierOf(F)[1]} · rank ${rankLabel(F)}${areasOn && !AREAS.paths[F.code] ? (fp ? ' · no area in the atlas, so shown at its location' : '') : ''}${!fp && !(areasOn && AREAS.paths[F.code]) ? ' · no location recorded, so not on the map' : ''}`}</span>
       <a href="${LH(F.code)}">Open its page</a><button class="x" id="mapunfocus" aria-label="Show the whole map" title="Show the whole map">×</button></div>` : '';
   return `<section class="chart">
-    <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><label class="switch" title="English, French, Spanish and Portuguese"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show major languages</label>${toggle}</div></div>
+    <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><label class="switch"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish and Portuguese</label>${toggle}</div></div>
     <div class="legend map" style="${keyCols(keys, legendLabels)}">${legend}</div>
     ${focusBox}
     <div class="mapwrap"><div class="mapctl">
@@ -1949,6 +1952,8 @@ function charts() {
   // 1. Coverage now (for one provider: its own services only)
   const P = provider !== 'All', pn = P ? PROV_ALL[provider] : '';
   const LV = P ? (provider === 'open' ? OPEN_PLEVELS : PLEVELS) : LEVELS;
+  // the same key for one provider as for all, so choosing one moves nothing (tests/browser/smoke.js)
+  const legendOrd = LEVELS.map(([lv, lab]) => `<span><i class="sw" style="background:var(--ord-${lv})"></i>${esc(lab)}</span>`).join('');
   // every technology keeps its row; one the provider has no service for is greyed out
   const rows = techs.map(([k, t]) => [k, t, P ? mainIds(t, provider) : null]).map(([k, t, ids]) => {
     const off = P && !ids.length;
@@ -2075,7 +2080,7 @@ function charts() {
   const strip = `<svg id="strip" viewBox="0 0 ${SW} ${SH}" role="img" aria-label="${esc(P ? `Share of ${provSvcs(provider, pn)} covering each language, by region` : 'LTDI of each language, by region')}: one dot per language; the table below lists each region's figures" style="width:100%;height:auto">
     <g class="grid">${(P ? [0, 0.25, 0.5, 0.75, 1.0] : x0 ? [0.4, 0.6, 0.8, 1.0] : [0, 0.2, 0.4, 0.6, 0.8, 1.0]).map(v => `<line x1="${sx(v)}" x2="${sx(v)}" y1="${top - 6}" y2="${SH - 22}"/><text x="${sx(v)}" y="${SH - 6}" text-anchor="middle">${P ? Math.round(v * 100) + '%' : v.toFixed(1)}</text>`).join('')}</g>
     ${regs.map((r, i) => {
-      const ls = LANGS.filter(l => stripMode === 'home' ? l.region === r : l._rg.has(r)).sort((a, b) => sval(a) - sval(b)), cy = top + i * rowH + rowH / 2;
+      const ls = langs.filter(l => stripMode === 'home' ? l.region === r : l._rg.has(r)).sort((a, b) => sval(a) - sval(b)), cy = top + i * rowH + rowH / 2;
       if (!ls.length) return `<text x="0" y="${cy + 4}" fill="var(--ink)" font-size="13" font-weight="600">${esc(r)}</text>`;
       const lo = ls[0], hi = ls[ls.length - 1];
       // where several share the lowest (or highest) value, say how many rather than name one of them
@@ -2111,14 +2116,14 @@ function charts() {
       <button type="button" class="reset" id="cresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !P ? ' hidden' : ''}>Reset filters</button></div>
     <section class="chart">
       <h3>How many languages each technology reaches today</h3>
-      <div class="legend ord">${LEVELS.map(([lv, lab]) => `<span><i class="sw" style="background:var(--ord-${lv})"></i>${esc(lab)}</span>`).join('')}</div>
+      <div class="legend ord">${legendOrd}</div>
       ${covRows(rows.map(r => r.html), 'n')}
 
       <details class="tbl"><summary>Show as a table</summary>${table1}</details>
     </section>
     <section class="chart">
       <h3>How many speakers each technology reaches today</h3>
-      <div class="legend ord">${LEVELS.map(([lv, lab]) => `<span><i class="sw" style="background:var(--ord-${lv})"></i>${esc(lab)}</span>`).join('')}</div>
+      <div class="legend ord">${legendOrd}</div>
       ${covRows(rowsS, 's')}
       <details class="tbl"><summary>Show as a table</summary>${tableS}</details>
     </section>
@@ -2414,7 +2419,7 @@ function about() {
     <h4>Technology</h4>
     <ul>
       <li>Coverage is read from each provider's published language lists, which can lag behind or run ahead of what a product actually does, and "supported" means different things to different providers. A few lists are read by hand where no page could be read automatically.</li>
-      <li>Quality is published for few languages. Only results measured independently of the service's provider, in the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years, change scores: a weak result counts for less, down to half. Elsewhere a listed service counts in full, however well it works. Companies' own figures and older results are shown on language pages but not scored. So for most services and languages the Index records whether a language is offered, not how well it works.</li>
+      <li>Quality is published for few languages. Only results measured independently of the service's provider, in the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years, change scores: a weak result counts for less, down to half. Elsewhere a listed service counts in full, however well it works. Companies' own recent figures are shown on language pages but not scored; older results are left out. So for most services and languages the Index records whether a language is offered, not how well it works.</li>
       <li>LLM support means the languages each provider documents for its chat app (ChatGPT, Gemini, Copilot), from its official list. A model may also work, unevenly, in languages its list doesn't name; the Index counts what each company commits to, which it can check the same way for every company.</li>
       <li>Services covering only some regions count together as one extra service, and only for the languages they offer.</li>
       <li>Voice assistants count each provider's assistant across its old and new generations: Google Assistant or Gemini for Home on speakers and displays, Siri, and Alexa or Alexa+. Gemini for Home and Alexa+ are in early access and so far cover only languages the older assistants already had. Amazon publishes no language list for Alexa+, so its languages are the ones Amazon's launch announcements name, or a country's main language where they name only the country. The row counts half as much as other technologies.</li>
@@ -2479,12 +2484,16 @@ const SPEECH_KIND_LABELS = ['read', 'spontaneous', 'media', 'test set'];
 const hShort = h => h >= 10 ? Math.round(h).toLocaleString() : (+h).toFixed(1).replace(/\.0$/, '');
 // Open speech hours by kind ([read, spontaneous, media, test set]), following the
 // commercial-use switch; training hours leave out benchmarks, which should stay out of training
-const speechKinds = l => (plan.com ? l.skc || l.sk : l.sk) || (l.sh ? [l.sh, 0, 0, 0] : [0, 0, 0, 0]);
+// minus the hours of datasets whose terms rule out the technology's use (language.js: notFor)
+const withoutBarred = (l, k) => { k = [...k];
+  for (const [i, v] of Object.entries(l.sd || {})) if (notFor(i, plan.t) && DATA.speech_kind[i] != null) k[DATA.speech_kind[i]] = Math.max(0, k[DATA.speech_kind[i]] - v);
+  return k; };
+const speechKinds = l => withoutBarred(l, (plan.com ? l.skc || l.sk : l.sk) || (l.sh ? [l.sh, 0, 0, 0] : [0, 0, 0, 0]));
 const trainHours = k => k[0] + k[1] + k[2];
 const inFlores = l => (l.rk || '').includes('F');  // in FLORES+
 // The datasets behind one kind's hours, for the cell's hover text: name, hours and licence, largest first
 function speechSources(l, kind) {
-  return Object.entries(l.sd || {}).filter(([i]) => DATA.speech_kind[i] === kind && !(plan.com && RES[i] && RES[i].commercial !== 'yes'))
+  return Object.entries(l.sd || {}).filter(([i]) => DATA.speech_kind[i] === kind && !notFor(i, plan.t) && !(plan.com && RES[i] && RES[i].commercial !== 'yes'))
     .sort((a, b) => b[1] - a[1])
     .map(([i, v]) => { const R = RES[i] || {}; return `${R.name || i}: ${i === 'speech_fleurs' ? 'about ' : ''}${hShort(v)} hours${R.licence ? `, ${R.licence}` : ''}${R.commercial === 'no' ? ' (not for commercial use)' : ''}`; })
     .join('\n');
@@ -2587,7 +2596,7 @@ function planCells(r, T, sl = false) {
   if (PLAN_VOICE.has(plan.t)) {
     kinds = speechKinds(l); have = trainHours(kinds);
     const parts = kinds.map((h, i) => h >= 0.05 ? `${hShort(h)} h ${SPEECH_KIND_LABELS[i]}` : '').filter(Boolean);
-    const usable = !plan.com && l.skc ? trainHours(l.skc) : null;
+    const usable = !plan.com && l.skc ? trainHours(withoutBarred(l, l.skc)) : null;
     data = parts.length ? parts.join(' · ') + (usable != null ? ` (${hShort(usable)} h of the training data usable commercially)` : '') : '—';
   } else if (plan.t === 'mt') { have = l.ps || 0; data = l.ps ? big(l.ps) + ' sentence pairs' : '—'; }
   else { have = l.ww || 0; data = l.ww ? big(l.ww) + ' words of web text' : '—'; }
@@ -3061,18 +3070,28 @@ function sidebarize() {
   if (btn) {  // the filters' menu where the view has filters, otherwise Back
     const filters = !!(c || v.querySelector(':scope > .withside'));
     btn.style.visibility = 'visible'; btn.classList.toggle('is-back', !filters);
-    btn.setAttribute('aria-label', filters ? 'Show or hide the filters' : 'Back');
     if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
     else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
   }
-  if (!c) return;
+  if (!c) return countFilters();
   const box = document.createElement('div'), side = document.createElement('aside'), inner = document.createElement('div'), main = document.createElement('div');
   box.className = 'withside' + (sideOpen ? '' : ' shut'); side.className = 'side'; side.id = 'side'; side.setAttribute('aria-label', 'Filters');
   inner.className = 'side-in'; main.className = 'sidemain';
   [...v.childNodes].filter(n => n !== c).forEach(n => main.appendChild(n));
   inner.appendChild(c); side.appendChild(inner); box.append(side, main); v.appendChild(box);
   pinBar(inner);
+  countFilters();
 }
+// How many of the panel's filters are on (regions, countries, tiers, and a provider where the panel has
+// one), on the button: "Filters (2)", so a filter set on one tab isn't forgotten on the next
+function countFilters() {
+  const side = document.getElementById('side'), out = document.getElementById('nfilters');
+  if (!out) return;
+  const pickers = side && side.querySelector('.msel'), ps = side && side.querySelector('select[id$="psel"]');
+  out.textContent = (pickers ? [regionSel, countrySel, tierSel].filter(s => s.size).length : 0) + (ps && provider !== 'All' ? 1 : 0);
+}
+// after a filter's own handler has redrawn the view
+for (const ev of ['change', 'click']) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('#side')) setTimeout(countFilters); });
 new MutationObserver(sidebarize).observe($('#view'), { childList: true });
 const setSide = open => {
   sideOpen = open;

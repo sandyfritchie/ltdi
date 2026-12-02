@@ -43,3 +43,17 @@ def test_values_are_numbers_and_dates_are_dates():
     for name, r in records(manual=False):
         float(r["value"])
         dt.date.fromisoformat(r["retrieved"])
+
+
+def test_every_language_has_every_data_indicator():
+    """A data indicator missing for a language drops out of its data score, so a language with no rows
+    at all would score above one with a small value (PanLex once did this): every language needs a value,
+    its own or the "*" row's zero."""
+    import json
+    from ltdi.records import read_dir
+    codes = [l["code"] for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))]
+    have = {}
+    for r in read_dir(DATA / "records", codes) + read_dir(DATA / "manual", codes):
+        have.setdefault(r.indicator, set()).add(r.language)
+    missing = {i: len(codes) - len(have.get(i, set())) for i in load_config()["dimensions"]["data"]["indicators"]}
+    assert not any(missing.values()), {i: n for i, n in missing.items() if n}

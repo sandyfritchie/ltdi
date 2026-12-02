@@ -1,4 +1,5 @@
 language,indicator,value,unit,source,url,retrieved,method,note
+*,lexicon_panlex,0,expressions,PanLex (2024-03-01 dump),https://huggingface.co/datasets/cointegrated/panlex-meanings,2026-11-18,download,
 aa,lexicon_panlex,1730,expressions,PanLex (2024-03-01 dump),https://vocab.panlex.org/aar-000,2026-11-18,download,"1,730 expressions in 2,082 entries (an expression with one of its meanings), in 1 variety"
 aab,lexicon_panlex,734,expressions,PanLex (2024-03-01 dump),https://vocab.panlex.org/aab-000,2026-11-18,download,"734 expressions in 760 entries (an expression with one of its meanings), in 1 variety"
 ab,lexicon_panlex,11616,expressions,PanLex (2024-03-01 dump),https://vocab.panlex.org/abk-000,2026-11-18,download,"11,616 expressions in 15,424 entries (an expression with one of its meanings), in 10 varieties"

@@ -312,8 +312,8 @@ already offering it, the hours by kind and the shortfall.
 Switches and menus: **Include varieties of major languages** (off by default) counts spoken varieties
 whose speakers mostly write a standard language (`config/written_standards.csv`); **Commercially
 usable data and models only** counts only open data and models whose licence permits commercial use
-(`commercial` in `config/resources.csv`). For translation, NLLB-200's chrF++ on FLORES-200 (one
-public test set for every language) has its own column. Omnilingual ASR's published error rates aren't
+(`commercial` in `config/resources.csv`). A dataset whose terms rule out a technology isn't counted for
+it, here or in starter kits (`not_for`: Swivuriso's terms exclude text-to-speech). Omnilingual ASR's published error rates aren't
 shown: each is measured on held-out data from that language's own training sources, for most small
 languages a few readers of Bible recordings, so they read far better than the model does on everyday
 speech. For speech, ticks mark the languages in FLEURS and those in FLORES+ (`ltdi/collectors/flores_plus.py`), the text FLEURS speakers read aloud. The CSV adds **readiness**, the ingredients a team would look for before
@@ -533,10 +533,11 @@ the coalition workstream it fits.
   scripts for about 690 more; another 71 are held in `config/qq_scripts_held.csv` until checked (several scripts, or a
   rare one): remove a row once checked, and put any correction in `config/language_overrides.csv` (scripts column). Without speakers, opportunities can't be ranked by reach.
 - Published quality discounts a service where it's poor, but only where it was measured independently in the
-  last two years (`quality_year` and `quality_by` in `config/services.csv`). Older results, such as Google
-  Translate's FLORES-200 chrF++ (Robinson et al., WMT 2023), Meta's NLLB-200 scores (2022) and Whisper's FLEURS
-  word error rates (2023), and vendors' own figures (ElevenLabs' and AssemblyAI's WER bands) are shown but not
-  scored. Unmeasured services count in full.
+  last two years (`quality_year` and `quality_by` in `config/services.csv`). Vendors' own recent figures
+  (ElevenLabs' and AssemblyAI's WER bands) are shown but not scored. Results more than two years old, such as
+  Google Translate's FLORES-200 chrF++ (Robinson et al., WMT 2023), Meta's NLLB-200 scores (2022) and Whisper's
+  FLEURS word error rates (2023), are neither shown nor scored (`quality_max_age` in
+  `config/methodology.toml`). Unmeasured services count in full.
 - Speech locales such as `ar-EG` count for the variety spoken in that country (Egyptian Arabic;
   `config/crosswalk_speech.csv`): a recogniser sold for Egypt is trained on speech recorded there. A country's
   text-to-speech voice counts for both the variety and the standard language, since it speaks with the

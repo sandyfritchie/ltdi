@@ -20,12 +20,16 @@ const SPEECH_KIND_LABELS = ['read', 'spontaneous', 'media', 'test set'];
 const hShort = h => h >= 10 ? Math.round(h).toLocaleString() : (+h).toFixed(1).replace(/\.0$/, '');
 // Open speech hours by kind ([read, spontaneous, media, test set]), following the
 // commercial-use switch; training hours leave out benchmarks, which should stay out of training
-const speechKinds = l => (plan.com ? l.skc || l.sk : l.sk) || (l.sh ? [l.sh, 0, 0, 0] : [0, 0, 0, 0]);
+// minus the hours of datasets whose terms rule out the technology's use (language.js: notFor)
+const withoutBarred = (l, k) => { k = [...k];
+  for (const [i, v] of Object.entries(l.sd || {})) if (notFor(i, plan.t) && DATA.speech_kind[i] != null) k[DATA.speech_kind[i]] = Math.max(0, k[DATA.speech_kind[i]] - v);
+  return k; };
+const speechKinds = l => withoutBarred(l, (plan.com ? l.skc || l.sk : l.sk) || (l.sh ? [l.sh, 0, 0, 0] : [0, 0, 0, 0]));
 const trainHours = k => k[0] + k[1] + k[2];
 const inFlores = l => (l.rk || '').includes('F');  // in FLORES+
 // The datasets behind one kind's hours, for the cell's hover text: name, hours and licence, largest first
 function speechSources(l, kind) {
-  return Object.entries(l.sd || {}).filter(([i]) => DATA.speech_kind[i] === kind && !(plan.com && RES[i] && RES[i].commercial !== 'yes'))
+  return Object.entries(l.sd || {}).filter(([i]) => DATA.speech_kind[i] === kind && !notFor(i, plan.t) && !(plan.com && RES[i] && RES[i].commercial !== 'yes'))
     .sort((a, b) => b[1] - a[1])
     .map(([i, v]) => { const R = RES[i] || {}; return `${R.name || i}: ${i === 'speech_fleurs' ? 'about ' : ''}${hShort(v)} hours${R.licence ? `, ${R.licence}` : ''}${R.commercial === 'no' ? ' (not for commercial use)' : ''}`; })
     .join('\n');
@@ -128,7 +132,7 @@ function planCells(r, T, sl = false) {
   if (PLAN_VOICE.has(plan.t)) {
     kinds = speechKinds(l); have = trainHours(kinds);
     const parts = kinds.map((h, i) => h >= 0.05 ? `${hShort(h)} h ${SPEECH_KIND_LABELS[i]}` : '').filter(Boolean);
-    const usable = !plan.com && l.skc ? trainHours(l.skc) : null;
+    const usable = !plan.com && l.skc ? trainHours(withoutBarred(l, l.skc)) : null;
     data = parts.length ? parts.join(' · ') + (usable != null ? ` (${hShort(usable)} h of the training data usable commercially)` : '') : '—';
   } else if (plan.t === 'mt') { have = l.ps || 0; data = l.ps ? big(l.ps) + ' sentence pairs' : '—'; }
   else { have = l.ww || 0; data = l.ww ? big(l.ww) + ' words of web text' : '—'; }

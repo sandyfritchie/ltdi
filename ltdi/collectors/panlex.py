@@ -28,6 +28,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 from ..crosswalk import to_ltdi
+from ._common import ltdi_codes
 from ..http import USER_AGENT, note
 from ..records import Record
 
@@ -101,7 +102,11 @@ def collect() -> list[Record]:
         code = to_ltdi(iso)
         if code and n and n > best.get(code, (0,))[0]:  # a macrolanguage and a member can share a code: the larger
             best[code] = (n, rows, uids, iso)
-    return [Record(code, "lexicon_panlex", n, "expressions", SOURCE, PAGE.format(uid=uids[0] if uids else iso + "-000"),
-                   note=f"{n:,} expressions in {rows:,} entries (an expression with one of its meanings), "
-                        f"in {len(uids)} {'variety' if len(uids) == 1 else 'varieties'}")
-            for code, (n, rows, uids, iso) in sorted(best.items())]
+    found = [Record(code, "lexicon_panlex", n, "expressions", SOURCE, PAGE.format(uid=uids[0] if uids else iso + "-000"),
+                    note=f"{n:,} expressions in {rows:,} entries (an expression with one of its meanings), "
+                         f"in {len(uids)} {'variety' if len(uids) == 1 else 'varieties'}")
+             for code, (n, rows, uids, iso) in sorted(best.items())]
+    # every other language: none in the dump (a zero, written as one "*" row), not "not collected", which
+    # would leave the indicator out of its data score and put a small dictionary below none at all
+    return found + [Record(code, "lexicon_panlex", 0, "expressions", SOURCE, f"https://huggingface.co/datasets/{DATASET}")
+                    for code in ltdi_codes() if code not in best]

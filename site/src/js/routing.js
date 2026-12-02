@@ -112,18 +112,28 @@ function sidebarize() {
   if (btn) {  // the filters' menu where the view has filters, otherwise Back
     const filters = !!(c || v.querySelector(':scope > .withside'));
     btn.style.visibility = 'visible'; btn.classList.toggle('is-back', !filters);
-    btn.setAttribute('aria-label', filters ? 'Show or hide the filters' : 'Back');
     if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
     else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
   }
-  if (!c) return;
+  if (!c) return countFilters();
   const box = document.createElement('div'), side = document.createElement('aside'), inner = document.createElement('div'), main = document.createElement('div');
   box.className = 'withside' + (sideOpen ? '' : ' shut'); side.className = 'side'; side.id = 'side'; side.setAttribute('aria-label', 'Filters');
   inner.className = 'side-in'; main.className = 'sidemain';
   [...v.childNodes].filter(n => n !== c).forEach(n => main.appendChild(n));
   inner.appendChild(c); side.appendChild(inner); box.append(side, main); v.appendChild(box);
   pinBar(inner);
+  countFilters();
 }
+// How many of the panel's filters are on (regions, countries, tiers, and a provider where the panel has
+// one), on the button: "Filters (2)", so a filter set on one tab isn't forgotten on the next
+function countFilters() {
+  const side = document.getElementById('side'), out = document.getElementById('nfilters');
+  if (!out) return;
+  const pickers = side && side.querySelector('.msel'), ps = side && side.querySelector('select[id$="psel"]');
+  out.textContent = (pickers ? [regionSel, countrySel, tierSel].filter(s => s.size).length : 0) + (ps && provider !== 'All' ? 1 : 0);
+}
+// after a filter's own handler has redrawn the view
+for (const ev of ['change', 'click']) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('#side')) setTimeout(countFilters); });
 new MutationObserver(sidebarize).observe($('#view'), { childList: true });
 const setSide = open => {
   sideOpen = open;
