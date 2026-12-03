@@ -13,3 +13,5 @@ site/og/
 
 # Hyperglot writes its own cache where the fonts collector runs
 .hyperglot-cache
+site/about.html
+site/opportunities.html

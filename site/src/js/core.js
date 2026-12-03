@@ -3,10 +3,13 @@
 const DATA = window.LTDI_DATA || JSON.parse(document.getElementById('ltdi-data').textContent);
 const PATHS = !!window.LTDI_DATA;
 const LH = code => PATHS ? `/language/${code}` : `#lang-${code}`;  // a language page's address
-// The current view: lang-yo for /language/yo, otherwise what follows the #
+// Views with a page of their own on the public site (ltdi/pages.py), so search engines can find them
+const VIEW_PATH = /^\/(about|opportunities)\/?$/;
+// The current view: lang-yo for /language/yo, about for /about, otherwise what follows the #
 function curRoute() {
   const m = PATHS && location.pathname.match(/^\/language\/([a-z0-9]+)\/?$/);
-  return m && (!location.hash || location.hash.startsWith('#lang-')) ? 'lang-' + m[1] : location.hash.slice(1);
+  const v = PATHS && !location.hash && location.pathname.match(VIEW_PATH);
+  return v ? v[1] : m && (!location.hash || location.hash.startsWith('#lang-')) ? 'lang-' + m[1] : location.hash.slice(1);
 }
 // The view without the filters in its address (#ranking?r=Africa -> ranking)
 const curView = () => curRoute().split('?')[0];
@@ -14,7 +17,7 @@ const curView = () => curRoute().split('?')[0];
 function go(h) {
   if (!PATHS) { location.hash = h; return; }
   const m = h.match(/^lang-([a-z0-9]+)$/);
-  history.pushState(null, '', m ? `/language/${m[1]}` : '/#' + h);
+  history.pushState(null, '', m ? `/language/${m[1]}` : VIEW_PATH.test('/' + h) ? '/' + h : '/#' + h);
   route();
 }
 const REGION_OF = { A: 'Africa', S: 'South Asia', R: 'Rest of Asia', E: 'Europe', M: 'Americas', O: 'Oceania' };

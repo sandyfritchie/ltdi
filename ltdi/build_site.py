@@ -731,7 +731,7 @@ def main() -> None:
     # data/index.js) and small pages that load them: the home page here, a page per language at publish
     # time (ltdi.pages)
     (SITE / "artifact.html").write_text(page, encoding="utf-8")
-    from .pages import write_app, write_language_pages
+    from .pages import dataset_jsonld, write_app, write_language_pages
     # the map's outlines, areas and points are a third of the data and only the map and language pages draw
     # them, so the public site loads them on their own (data/map.json), after the first view is drawn
     (SITE / "data" / "map.json").write_text(geo_text, encoding="utf-8")
@@ -740,7 +740,7 @@ def main() -> None:
     # (in single quotes: the JSON's own double quotes then need no escaping)
     quoted = "'" + _dump(index).replace("\\", "\\\\").replace("'", "\\'") + "'"
     data_js = ("window.LTDI_DATA=JSON.parse(" + quoted + ");\nwindow.LTDI_MAP_URL=" + json.dumps(map_url) + ";\nwindow.LTDI_LANGS=" + embed + ";\n")
-    html = write_app(page, data_js)
+    html = write_app(page, data_js, dataset_jsonld(scores["edition"], sum(1 for l in scores["languages"] if l.get("rank"))))
     write_language_pages()
     print(f"wrote site/index.html ({len(html.encode()) / 1e3:.0f} KB, data/index.js {len(data_js.encode()) / 1e6:.2f} MB, data/map.json {len(geo_text.encode()) / 1e6:.2f} MB; index {len(_dump(index).encode()) / 1e6:.2f} MB, "
           f"{len(details)} languages in {len(shards)} files, {total / 1e6:.2f} MB, {'embedded' if embed != 'null' else 'loaded on demand'})")

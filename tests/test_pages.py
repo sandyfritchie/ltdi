@@ -2,7 +2,10 @@
 
 import unittest
 
-from ltdi.pages import _meta, describe
+import json
+import re
+
+from ltdi.pages import _meta, dataset_jsonld, describe, strip_jsonld, view_pages
 
 CFG = {"tiers": {"cutoffs": [["vh", "Very high", 0.9]], "stages": [["lc", "Commercial", ""]]},
        "dimensions": {"tech": {"technologies": {"llm": {"label": "LLMs"}, "assistant": {"label": "Voice assistant"},
@@ -35,6 +38,25 @@ class PageTests(unittest.TestCase):
         self.assertIn('content="Says &quot;hi&quot;"', page)
         self.assertIn('<main id="view"><p>static</p></main>', page)
         self.assertNotIn("top 20", page)
+
+    def test_dataset_markup_on_the_home_page_only(self):
+        block = dataset_jsonld("2026-11", 6818)
+        d = json.loads(re.search(r">\n(.*)\n</script>", block, re.S).group(1))
+        self.assertEqual((d["@type"], d["version"]), ("Dataset", "2026-11"))
+        self.assertIn("https://langtechindex.org/data/ltdi-2026-11.csv", [x["contentUrl"] for x in d["distribution"]])
+        self.assertIn("6,818 living languages", d["description"])
+        page = HOME.replace("</title>", "</title>" + block)
+        self.assertEqual(strip_jsonld(page), HOME)
+
+    def test_view_pages(self):
+        langs = [{**LANG, "opportunities": [{"priority": p, "title": f"T{p}", "short": f"S{p}"} for p in (3, 2, 1)]}]
+        pages = {p: (t, d, st) for p, t, d, st in view_pages({"edition": "2026-11", "languages": langs}, 6818)}
+        self.assertEqual(set(pages), {"about", "opportunities"})
+        self.assertIn("6,818 living languages", pages["about"][1])
+        self.assertIn("3 gaps", pages["opportunities"][1])
+        st = pages["opportunities"][2]
+        self.assertIn('<a href="/language/yo">Yoruba</a>: S3', st)
+        self.assertNotIn("S1", st)  # at most two a language, as the view lists them
 
 
 if __name__ == "__main__":

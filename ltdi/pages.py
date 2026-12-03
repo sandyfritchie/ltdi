@@ -1,5 +1,5 @@
-"""The public site's pages: the home page, a page for every language at /language/<code>, a 404 page and
-the sitemap.
+"""The public site's pages: the home page, a page for every language at /language/<code>, pages for the
+About and Opportunities views at /about and /opportunities, a 404 page and the sitemap.
 
 The site is one app. build_site writes its parts as files the browser caches between pages and visits
 (app.css, app.js and data/index.js, each linked with its content hash so a new edition is picked up at
@@ -43,9 +43,10 @@ def _v(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:10]
 
 
-def write_app(page: str, data_js: str) -> str:
+def write_app(page: str, data_js: str, jsonld: str = "") -> str:
     """Split the assembled page (site/src assembled, with its data) into app.css, app.js and data/index.js plus
-    the home page's HTML; write them and return the home page."""
+    the home page's HTML; write them and return the home page. jsonld: the Dataset description for search
+    engines (dataset_jsonld), on the home page only."""
     head, _, body = page.partition('<div class="wrap">')
     css = re.search(r"<style>(.*?)</style>", head, re.S)
     js = body[body.rindex("<script>") + len("<script>"):body.rindex("</script>")]
@@ -63,16 +64,58 @@ def write_app(page: str, data_js: str) -> str:
     v = {k: _v(t) for k, t in files.items()}
     head = head.replace(css.group(0), f'<link rel="stylesheet" href="/app.css?v={v["app.css"]}">')
     head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")  # the preview's, not the site's
+    # the Opportunities and About tabs link to their own pages (write_view_pages), which search engines can
+    # find; the preview, which can't serve paths, keeps their # addresses
+    skeleton = skeleton.replace('href="#opportunities" id="tab-opportunities"', 'href="/opportunities" id="tab-opportunities"')
+    skeleton = skeleton.replace('href="#about" id="tab-about"', 'href="/about" id="tab-about"')
     html = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-            '<base href="/">\n' + head + '</head>\n<body>\n<div class="wrap">' + skeleton
+            '<base href="/">\n' + head + jsonld + '</head>\n<body>\n<div class="wrap">' + skeleton
             + _counter()
             + f'<script src="/data/index.js?v={v["data/index.js"]}"></script>\n'
             + f'<script src="/app.js?v={v["app.js"]}"></script>\n</body>\n</html>\n')
     (SITE / "index.html").write_text(html, encoding="utf-8")
-    not_found = html.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
+    not_found = strip_jsonld(html).replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
     (SITE / "404.html").write_text(not_found, encoding="utf-8")
     return html
+
+
+LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"  # the data's licence (CC BY-SA 4.0)
+
+
+def dataset_jsonld(edition: str, n_ranked: int) -> str:
+    """schema.org Dataset markup for the home page, so Google Dataset Search and other search engines can
+    list the Index with its edition, licence and downloads."""
+    d = {
+        "@context": "https://schema.org", "@type": "Dataset",
+        "name": "Language Technology Development Index (LTDI)", "alternateName": "LTDI",
+        "description": (f"Scores for {n_ranked:,} living languages on how well technology supports them (keyboards, "
+                        "speech-to-text, text-to-speech, translation, LLMs, text recognition, spelling and grammar, "
+                        "interfaces, voice assistants, language identification and locale data) and how much data "
+                        "exists to build more (web text, parallel text, open speech, Wikipedia and treebanks), with "
+                        "each language's gaps and opportunities. Every value is linked to its source."),
+        "url": f"{SITE_URL}/", "sameAs": "https://github.com/sandyfritchie/ltdi",
+        "version": edition, "dateModified": edition, "license": LICENCE_URL, "isAccessibleForFree": True,
+        "creator": {"@type": "Person", "name": "Sandy Ritchie"},
+        "keywords": ["language technology", "low-resource languages", "underrepresented languages", "digital language support",
+                     "speech recognition", "machine translation", "language data", "linguistic diversity"],
+        "spatialCoverage": "Worldwide", "inLanguage": "en",
+        "variableMeasured": ["LTDI score", "Data availability", "Technology support", "Tier", "Rank"],
+        "distribution": [
+            {"@type": "DataDownload", "name": "Scores", "encodingFormat": "text/csv",
+             "contentUrl": f"{SITE_URL}/data/ltdi-{edition}.csv"},
+            {"@type": "DataDownload", "name": "Services offering each language", "encodingFormat": "text/csv",
+             "contentUrl": f"{SITE_URL}/data/ltdi-{edition}-services.csv"},
+            {"@type": "DataDownload", "name": "JSON API", "encodingFormat": "application/json",
+             "contentUrl": f"{SITE_URL}/api/v1/index.json"}],
+    }
+    text = json.dumps(d, ensure_ascii=False, indent=1).replace("</", "<\\/")
+    return f'<script type="application/ld+json">\n{text}\n</script>\n'
+
+
+def strip_jsonld(html: str) -> str:
+    """The page without the home page's Dataset markup (language pages, the 404 page)."""
+    return re.sub(r'<script type="application/ld\+json">.*?</script>\n', "", html, count=1, flags=re.S)
 
 
 # Languages with their own link-preview card (site/og/<code>.png, drawn at publish time by
@@ -138,6 +181,48 @@ def describe(l: dict, cfg: dict, n_ranked: int) -> tuple[str, str, str]:
     return title, desc, static
 
 
+# The views with their own page as well as their # address: (path, title, description, static text)
+def view_pages(scores: dict, n_ranked: int) -> list[tuple[str, str, str, str]]:
+    """About and Opportunities: their own addresses (/about, /opportunities), so search engines can find
+    them; the app opens the view as it does at /#about. Each says what it is before the app opens."""
+    ed = scores["edition"]
+    csv_link = f'<a href="/data/ltdi-{ed}.csv">CSV file</a>'
+    about_desc = (f"How the Language Technology Development Index scores {n_ranked:,} living languages on data and "
+                  "technology: its sources, method, tiers and caveats.")
+    about = (f'<noscript><div class="static"><h2>About the Index</h2><p>{escape(about_desc)}</p>'
+             "<p>Each language is scored from 0 to 1 on two dimensions: data (web text, parallel text with English, "
+             "open speech, Wikipedia and treebanks) and technology (keyboards, speech-to-text, text-to-speech, "
+             "translation, LLMs, text recognition, spelling and grammar, interfaces, voice assistants, language "
+             "identification and locale data, each scored by the share of the services tracked that offer the "
+             "language). The two are combined with a geometric mean, so a gap in either pulls the score down.</p>"
+             f"<p>This page needs JavaScript for the full methodology. The scores for edition {escape(ed)} are a {csv_link} "
+             '(CC BY-SA 4.0), and the code and data are on <a href="https://github.com/sandyfritchie/ltdi">GitHub</a>.</p>'
+             "</div></noscript>")
+    # the most impactful opportunities, at most two per language, as the Opportunities view lists them
+    opps, per = [], {}
+    for l in scores["languages"]:
+        for o in l.get("opportunities") or []:
+            opps.append((o.get("priority") or 0, l, o))
+    opps.sort(key=lambda x: -x[0])
+    top = []
+    for _, l, o in opps:
+        if per.get(l["code"], 0) < 2:
+            per[l["code"]] = per.get(l["code"], 0) + 1
+            top.append((l, o))
+        if len(top) == 20:
+            break
+    n_langs = sum(1 for l in scores["languages"] if l.get("opportunities"))
+    opp_desc = (f"Where builders, researchers and funders could make the most difference: {len(opps):,} gaps in "
+                f"language technology and data across {n_langs:,} languages, ranked by the people they would reach.")
+    items = "".join(f'<li><a href="/language/{escape(l["code"])}">{escape(l["name"])}</a>: '
+                    f'{escape(o.get("short") or o["title"])}</li>' for l, o in top)
+    opp = (f'<noscript><div class="static"><h2>Opportunities</h2><p>{escape(opp_desc)}</p><ol>{items}</ol>'
+           "<p>This page needs JavaScript for the full list, with filters and each opportunity's evidence and "
+           "starter kit.</p></div></noscript>")
+    return [("about", "About · Language Technology Development Index", about_desc, about),
+            ("opportunities", "Opportunities · Language Technology Development Index", opp_desc, opp)]
+
+
 def write_language_pages() -> int:
     """site/language/<code>.html for every language, and site/sitemap.xml (needs data/scores.json and
     the home page from build_site)."""
@@ -146,11 +231,16 @@ def write_language_pages() -> int:
     cfg = scores["config"]
     cfg["meta"]["edition"] = scores["edition"]
     home = (SITE / "index.html").read_text(encoding="utf-8")
+    n_ranked = sum(1 for l in scores["languages"] if l.get("rank"))
+    urls = [f"{SITE_URL}/"]
+    for path, title, desc, static in view_pages(scores, n_ranked):
+        url = f"{SITE_URL}/{path}"
+        (SITE / f"{path}.html").write_text(_meta(strip_jsonld(home), title, desc, url, static), encoding="utf-8")
+        urls.append(url)
+    home = strip_jsonld(home)  # the Dataset markup is the home page's
     out = SITE / "language"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
-    n_ranked = sum(1 for l in scores["languages"] if l.get("rank"))
-    urls = [f"{SITE_URL}/"]
     for l in scores["languages"]:
         url = f"{SITE_URL}/language/{l['code']}"
         title, desc, static = describe(l, cfg, n_ranked)
@@ -167,7 +257,7 @@ def write_language_pages() -> int:
 
 def main() -> None:
     n = write_language_pages()
-    print(f"wrote {n:,} language pages to site/language and site/sitemap.xml")
+    print(f"wrote {n:,} language pages to site/language, site/about.html, site/opportunities.html and site/sitemap.xml")
 
 
 if __name__ == "__main__":

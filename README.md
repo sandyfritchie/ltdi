@@ -393,11 +393,14 @@ on every push (`.github/workflows/check.yml`). To run the browser checks locally
 
 Each language has its own address, `https://langtechindex.org/language/<code>` (`/language/yo`), with its
 own title, description and link preview, so search engines can find it and a shared link shows the
-language. The other views keep `#` addresses on the home page (`/#plan?t=mt`, `/#charts`); old
-`/#lang-yo` links move to `/language/yo`. The site is one app: `app.js`, `app.css` and `data/index.js`
+language. About and Opportunities have their own pages too, `/about` and `/opportunities` (`/#about`
+moves there; Opportunities with a filter on keeps its `#` address, `/#opportunities?r=Africa`). The
+other views keep `#` addresses on the home page (`/#plan?t=mt`, `/#charts`); old `/#lang-yo` links move
+to `/language/yo`. The home page describes the Index as a schema.org Dataset (edition, licence, CSV and
+API downloads), so Google Dataset Search can list it. The site is one app: `app.js`, `app.css` and `data/index.js`
 are cached files (linked with their content hash, so a new edition loads at once), and every page,
-including the 7,450 language pages, `404.html` and the home page, is a small file that loads them
-(`ltdi/pages.py`). The language pages and `sitemap.xml` are generated when the site is published, like
+including the 7,450 language pages, the About and Opportunities pages, `404.html` and the home page, is a
+small file that loads them (`ltdi/pages.py`). These pages and `sitemap.xml` are generated when the site is published, like
 the JSON API, rather than committed. The preview (`site/artifact.html`) keeps everything inline and uses
 `#lang-<code>`.
 

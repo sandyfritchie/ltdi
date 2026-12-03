@@ -59,12 +59,14 @@ function route() {
   if (PATHS) {  // old /#lang-yo links move to /language/yo; a # view on a language's path moves home
     // (then resolved like any language address: /#lang-eng finds English, /language/en)
     if (location.hash.startsWith('#lang-')) history.replaceState(history.state, '', `/language/${location.hash.slice(6)}`);
+    // /#about and /#opportunities move to the views' own pages
+    else if (location.pathname === '/' && VIEW_PATH.test('/' + location.hash.slice(1))) history.replaceState(history.state, '', '/' + location.hash.slice(1));
     const lp = location.pathname.match(/^\/language\/([^/]+)\/?$/);
     if (location.hash && location.pathname !== '/') history.replaceState(history.state, '', '/' + location.hash);
     else if (lp && !BY[lp[1]]) {
       const hit = resolveLang(lp[1]);
       if (hit) history.replaceState(history.state, '', `/language/${hit.code}`); else missing = lp[1];
-    } else if (location.pathname !== '/' && !lp) missing = null;
+    } else if (location.pathname !== '/' && !lp && !VIEW_PATH.test(location.pathname)) missing = null;
   }
   const full = missing !== undefined ? '' : curRoute(), base = full.split('?')[0];
   // the views with filters in their address: the view's name alone below, the filters set from the rest
@@ -92,7 +94,7 @@ function route() {
   else ranking();
   // The Opportunities tab always opens the full list, with the filters left as they were
   const otab = document.getElementById('tab-opportunities');
-  if (otab) otab.setAttribute('href', '#opportunities');
+  if (otab) otab.setAttribute('href', PATHS ? '/opportunities' : '#opportunities');
   const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : ['charts', 'map', 'about'].includes(h) ? h : h === 'providers' || h === 'download' ? 'about' : (h === '' || h === 'ranking') ? 'ranking' : '';
   tipHide();
   const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', about: 'About', providers: 'For providers', download: 'Download the database' };
@@ -168,9 +170,11 @@ function filtersFromHash(h, country = 'c', withProvider = true) {
 // After each change, the address says what's shown (replaced, not added: Back still leaves the view)
 function filtersToAddress() {
   const h = curRoute(), base = h.split('?')[0];
-  if (!(base in FILTER_VIEWS) || (!PATHS ? false : location.pathname !== '/')) return;
+  if (!(base in FILTER_VIEWS) || (!PATHS ? false : location.pathname !== '/' && !VIEW_PATH.test(location.pathname))) return;
   const q = filterParams(FILTER_VIEWS[base]).toString().replace(/%2C/g, ',').replace(/%7C/g, '|'), want = q ? `#${base || 'ranking'}?${q}` : base ? `#${base}` : '';
-  if (want !== location.hash) history.replaceState(history.state, '', (PATHS ? '/' : location.pathname) + (want || (PATHS ? '' : '#')));
+  // a view with its own page keeps it while no filter is on (/opportunities), and moves to /#opportunities?r=... with one
+  if (PATHS && !q && VIEW_PATH.test('/' + base)) { if (location.pathname !== '/' + base || location.hash) history.replaceState(history.state, '', '/' + base); return; }
+  if (want !== location.hash || location.pathname !== '/') history.replaceState(history.state, '', (PATHS ? '/' : location.pathname) + (want || (PATHS ? '' : '#')));
 }
 // How many of the panel's filters are on (regions, countries, tiers, and a provider where the panel has
 // one), on the button: "Filters (2)", so a filter set on one tab isn't forgotten on the next
@@ -216,7 +220,7 @@ if (PATHS) document.addEventListener('click', e => {
   const a = e.target.closest('a[href]');
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.getAttribute('target')) return;
   const u = new URL(a.getAttribute('href'), document.baseURI);  // getAttribute: an SVG link's href isn't a string
-  if (u.origin !== location.origin || !(u.pathname === '/' && u.hash || /^\/language\/[a-z0-9]+\/?$/.test(u.pathname))) return;
+  if (u.origin !== location.origin || !(u.pathname === '/' && u.hash || /^\/language\/[a-z0-9]+\/?$/.test(u.pathname) || VIEW_PATH.test(u.pathname))) return;
   e.preventDefault();
   if (u.href !== location.href) history.pushState(null, '', u.pathname + u.search + u.hash);
   route();
