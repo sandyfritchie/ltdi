@@ -1,6 +1,7 @@
 # Character inventories from FineWeb-2 text (ltdi/collectors/fineweb_chars.py): which letters each
 # language's web text uses, for the ~6,300 languages with no documented character set. Run by hand
-# (Actions -> FineWeb-2 characters -> Run workflow); results are committed to data/fineweb_chars.csv.
+# (Actions -> FineWeb-2 characters -> Run workflow); results are committed to data/fineweb_chars.csv
+# (only when every job finished), with the site rebuilt, and published (.github/actions/rebuild).
 name: FineWeb-2 characters
 
 on:
@@ -41,10 +42,10 @@ jobs:
 
   commit:
     needs: sample
-    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write  # to start Publish site
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -54,13 +55,9 @@ jobs:
         with:
           pattern: chars-*
           merge-multiple: true
-      - name: Merge and commit
-        run: |
-          python -m ltdi.collectors.fineweb_chars --merge chars-*.csv
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/fineweb_chars.csv
-          git diff --cached --quiet && exit 0
-          git commit -m "FineWeb-2 characters: results from run ${{ github.run_id }}"
-          git pull --rebase
-          git push
+      - name: Merge
+        run: python -m ltdi.collectors.fineweb_chars --merge chars-*.csv
+      - uses: ./.github/actions/rebuild
+        with:
+          add: data/fineweb_chars.csv
+          message: "FineWeb-2 characters: results from run ${{ github.run_id }}"

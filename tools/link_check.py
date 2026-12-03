@@ -132,6 +132,14 @@ def main() -> None:
     print("Failed:")
     for r in bad[:150]:
         print(f"  {r['status']}  {r['url']}  ({r['where']}, {r['uses']} uses) {r['error']}")
+    # on GitHub, the same on the run's page (its summary), so failures aren't only in the log or the CSV
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(f"### Source links: {len(rows) - len(bad):,} fine, {len(bad):,} failed\n\n")
+            if bad:
+                f.write("| Status | Host | Links |\n|---|---|---:|\n")
+                f.writelines(f"| {status} | {host} | {n} |\n" for (host, status), n in by.most_common(40))
+                f.write("\nEvery failure is in the link-check artifact (link_check.csv).\n")
     sys.exit(0)
 
 

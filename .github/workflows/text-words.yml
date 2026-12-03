@@ -30,7 +30,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Count
-        env:
+        env:  # the inputs reach the shell as variables, never pasted into the script
           LABELS: ${{ inputs.labels }}
+          DATASET: ${{ inputs.dataset }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}  # for gated datasets; optional
-        run: python tools/text_words.py "${{ inputs.dataset }}" $LABELS --shard "${{ matrix.shard }}/8"
+        run: python tools/text_words.py "$DATASET" $LABELS --shard "${{ matrix.shard }}/8"

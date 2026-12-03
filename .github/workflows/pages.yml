@@ -13,9 +13,10 @@ permissions:
   pages: write
   id-token: write
 
+# One publish at a time: a newer one waits for the one under way rather than cancelling it half-deployed
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 # Two jobs, as GitHub's own Pages workflows do: deploying in the job that uploaded sometimes can't see
 # the upload yet ("No artifacts named github-pages were found")

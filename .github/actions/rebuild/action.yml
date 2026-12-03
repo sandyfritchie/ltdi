@@ -1,0 +1,40 @@
+# After a workflow collects new data: score, rebuild the site and refresh the top-50 reference (new data
+# moves scores a little), commit it all with the data, and start "Publish site" (a push made by a
+# workflow doesn't start other workflows). Without this, the data would land on main with a site that
+# no longer matches it, and the next push would fail Check. Needs contents: write and actions: write.
+name: Rebuild and publish
+description: Score, rebuild the site, commit it with the new data and start Publish site
+inputs:
+  add:
+    description: The new data to commit (paths for git add)
+    required: true
+  message:
+    description: The commit message
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Score, build and test
+      shell: bash
+      run: |
+        pip install -q pytest jsonschema
+        python -m ltdi.score > /dev/null
+        python -m ltdi.sensitivity > /dev/null
+        python -m ltdi.build_site
+        python -m pytest tests -q --deselect tests/test_golden.py::test_top_50_and_sentinels_unchanged
+        UPDATE_GOLDEN=1 python -m pytest tests/test_golden.py -q
+    - name: Commit and publish
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        ADD: ${{ inputs.add }}
+        MESSAGE: ${{ inputs.message }}
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+        git add $ADD data/editions/ data/sensitivity.csv site/ tests/fixtures/golden.csv
+        git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+        git commit -m "$MESSAGE"
+        git pull --rebase
+        git push
+        gh workflow run pages.yml --ref main

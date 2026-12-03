@@ -42,13 +42,17 @@ jobs:
       - run: pip install pyarrow soundfile
       - name: Measure
         if: matrix.shard < fromJSON(inputs.shards)
+        # the inputs reach the shell as variables, never pasted into the script (so they can't run as commands)
         env:
           URLS: ${{ inputs.urls }}
+          DATASET: ${{ inputs.dataset }}
+          PREFIX: ${{ inputs.prefix }}
+          RANGED: ${{ inputs.ranged }}
+          SHARD: ${{ matrix.shard }}/${{ inputs.shards }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}  # for gated datasets; optional
         run: |
           if [ -n "$URLS" ]; then
-            python tools/audio_hours.py --urls $URLS --shard "${{ matrix.shard }}/${{ inputs.shards }}"
+            python tools/audio_hours.py --urls $URLS --shard "$SHARD"
           else
-            python tools/audio_hours.py "${{ inputs.dataset }}" "${{ inputs.prefix }}" --shard "${{ matrix.shard }}/${{ inputs.shards }}" \
-              $([ "${{ inputs.ranged }}" = "true" ] && echo --ranged)
+            python tools/audio_hours.py "$DATASET" "$PREFIX" --shard "$SHARD" $([ "$RANGED" = "true" ] && echo --ranged)
           fi

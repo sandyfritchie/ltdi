@@ -1,7 +1,8 @@
 # Checks the language of OPUS's web-mined parallel corpora with GlotLID (ltdi/collectors/opus_lid.py).
 # Run by hand (Actions -> OPUS language check -> Run workflow). With no languages given it checks every
 # language's web-mined corpora up to 20M sentence pairs, in 8 parallel jobs, and commits the results to
-# data/opus_lid.csv. OPUS's storage isn't reachable from every network, so it runs here.
+# data/opus_lid.csv (only when every job finished), with the site rebuilt, and publishes it
+# (.github/actions/rebuild). OPUS's storage isn't reachable from every network, so it runs here.
 name: OPUS language check
 
 on:
@@ -49,10 +50,10 @@ jobs:
 
   commit:
     needs: check
-    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write  # to start Publish site
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -62,13 +63,9 @@ jobs:
         with:
           pattern: shard-*
           merge-multiple: true
-      - name: Merge and commit
-        run: |
-          python -m ltdi.collectors.opus_lid --merge shard-*.csv
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/opus_lid.csv
-          git diff --cached --quiet && exit 0
-          git commit -m "OPUS language check: results from run ${{ github.run_id }}"
-          git pull --rebase
-          git push
+      - name: Merge
+        run: python -m ltdi.collectors.opus_lid --merge shard-*.csv
+      - uses: ./.github/actions/rebuild
+        with:
+          add: data/opus_lid.csv
+          message: "OPUS language check: results from run ${{ github.run_id }}"
