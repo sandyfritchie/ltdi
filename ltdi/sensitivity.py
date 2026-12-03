@@ -84,13 +84,15 @@ def score_all(langs: list[dict], m: dict) -> list[tuple[float, float]]:
             if share is not None:
                 n *= 1 - (1 - spec.get("narrow_floor", 0.5)) * share
             parts.append((n, spec["weight"]))
-        tw = sum(w for _, w in parts)
-        data = sum(n * w for n, w in parts) / tw if tw else 0.0
+        # math.fsum and the tie-break rounded, as in score.py: the same ranks as the edition's, and the same
+        # sums on every Python (sum() of floats changed in 3.12)
+        tw = math.fsum(w for _, w in parts)
+        data = math.fsum(n * w for n, w in parts) / tw if tw else 0.0
         tparts = [(s, m["tech"][k]) for k, s in l["tech"].items()]
-        tw = sum(w for _, w in tparts)
-        tech = sum(s * w for s, w in tparts) / tw if tw else 0.0
+        tw = math.fsum(w for _, w in tparts)
+        tech = math.fsum(s * w for s, w in tparts) / tw if tw else 0.0
         d, t = round(max(m["floor"], data), 4), round(max(m["floor"], tech), 4)
-        out.append((round(math.sqrt(d * t), 4), (round(data, 4) + round(tech, 4)) / 2))
+        out.append((round(math.sqrt(d * t), 4), round((round(data, 4) + round(tech, 4)) / 2, 9)))
     return out
 
 
@@ -152,6 +154,9 @@ def main() -> None:
     if mism:
         raise SystemExit(f"re-scoring doesn't reproduce ltdi.score for {mism} languages; is data/scores.json current?")
     base_rank = competition_ranks(base)
+    off = sum(1 for l, r in zip(langs, base_rank) if l.get("rank") and l["rank"] != r)
+    if off:  # the ranges are around the edition's own ranks, or they mean nothing
+        raise SystemExit(f"re-scoring ranks {off} languages differently from ltdi.score")
     rng = random.Random(SEED)
     ranks: list[list[int]] = [[] for _ in langs]
     ltdis: list[list[float]] = [[] for _ in langs]
