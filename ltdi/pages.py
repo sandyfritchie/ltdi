@@ -243,7 +243,10 @@ def write_language_pages() -> int:
         url = f"{SITE_URL}/language/{l['code']}"
         title, desc, static = describe(l, cfg, n_ranked)
         image = (f"{SITE_URL}/og/{l['code']}.png", f"{l['name']}: LTDI {l['ltdi']:.3f}, rank {l['rank']:,} of {n_ranked:,}") if has_card(l) else None
-        (out / f"{l['code']}.html").write_text(_meta(home, title, desc, url, static, image), encoding="utf-8")
+        page = _meta(home, title, desc, url, static, image)
+        if l.get("extinct"):  # kept for links and search on the site, but not offered to search engines
+            page = page.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
+        (out / f"{l['code']}.html").write_text(page, encoding="utf-8")
         if not l.get("extinct"):
             urls.append(url)
     ed = scores["edition"]
