@@ -71,12 +71,14 @@ min = 100
 max = 1e6
 weight = 0.075
 
+# Active editors tell more about a language's community online than about data to build from: a small
+# weight (and the data weights add up to 1)
 [dimensions.data.indicators.wikipedia_active_editors]
 label = "Wikipedia active editors"
 scale = "log"
 min = 0
 max = 1e5
-weight = 0.075
+weight = 0.025
 
 # Speech: hours summed across about 30 open datasets with human-made transcripts
 # (Common Voice, YODAS, WAXAL, Kathbath, IndicVoices, NaijaVoices, Multilingual
