@@ -406,6 +406,8 @@ One file per language at a stable address, for other people's tools:
     https://langtechindex.org/api/v1/services.json          services and benchmarks, by technology
     https://langtechindex.org/api/v1/indicators.json        each indicator's unit and usual note
     https://langtechindex.org/api/v1/sources.json           sources, by the id each value cites
+    https://langtechindex.org/api/v1/languages.ndjson.gz    every language file in one, a line each (gzipped)
+    https://langtechindex.org/api/v1/lookup.json            ISO 639-3 codes, Glottocodes and names to the Index's code
 
 Within v1, fields are only added, never renamed or removed. Values change with each edition (`edition`);
 a change of method raises `methodology_version`; breaking changes go to `/api/v2/`, with v1 kept

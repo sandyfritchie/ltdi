@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install the test runner (the pipeline itself needs only the standard library)
-        run: pip install pytest
+        run: pip install pytest jsonschema
       - name: Score
         run: python -m ltdi.score > /dev/null
       # after scoring: the export and speech-locale tests read data/scores.json (skipped without it)

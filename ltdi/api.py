@@ -7,6 +7,8 @@
     site/api/v1/indicators.json            each indicator's unit and usual note
     site/api/v1/sources.json               each source a value comes from
     site/api/v1/schema.json                JSON Schema for the language files
+    site/api/v1/languages.ndjson.gz        every language file, one per line, gzipped: all of them in one request
+    site/api/v1/lookup.json                each ISO 639-3 code, Glottocode and other name to the Index's code
 
 Served by GitHub Pages at https://langtechindex.org/api/v1/..., which allows requests from any site.
 The files are generated when the site is published (pages.yml runs python -m ltdi.api), not committed:
@@ -20,6 +22,7 @@ one edition alongside it. Written by build_site, so it always matches the site."
 from __future__ import annotations
 
 import csv
+import gzip
 import json
 import re
 import shutil
@@ -45,7 +48,7 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
     meta = {"api_version": API_VERSION, "edition": scores["edition"],
             "methodology_version": cfg["meta"].get("methodology_version"), "schema": f"{BASE}/schema.json"}
     about = {"licence": "CC BY-SA 4.0", "documentation": f"{SITE_URL}/#about",
-             "cite": f"Ritchie, Sandy (2026). Language Technology Development Index (LTDI), edition {scores['edition']}. {SITE_URL}",
+             "cite": f"Ritchie, Sandy ({scores['edition'][:4]}). Language Technology Development Index (LTDI), edition {scores['edition']}. {SITE_URL}",
              "stability": "Within v1, fields are only added, never renamed or removed, and their meanings don't change. "
                           "Values change with each edition; a change of method raises methodology_version. "
                           "Breaking changes go to /api/v2/, with v1 kept alongside it for at least one edition."}
@@ -55,10 +58,13 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
     if (DATA / "sensitivity.csv").exists():
         rr = {r["code"]: [int(r["rank_p5"]), int(r["rank_p95"])] for r in csv.DictReader((DATA / "sensitivity.csv").open(encoding="utf-8"))}
     fam, isolates = families
-    from .build_site import what_label
+    from .build_site import NOT_PLACES, PARTS, what_label
     from .demand import STATUS_LABEL, country_literacy, language_literacy, official
     from .organisations import for_language
     off, lit, clit, label = official(), language_literacy(), country_literacy(), what_label(scores)
+    svc_tech: dict[str, set[str]] = {}
+    for s in scores["services"]:
+        svc_tech.setdefault(s["technology"], set()).add(s["id"])
 
     # shared tables: sources (url may hold {lang}), and each indicator's unit and most common note
     sources: dict[tuple, int] = {}
@@ -75,7 +81,7 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
         sid = sources.setdefault((f["source"], url, f["retrieved"], f["method"]), len(sources))
         return {"value": f["value"], "source": sid, **({"note": f["note"]} if f["note"] and f["note"] != usual[i] else {})}
 
-    index = []
+    index, docs = [], []
     for l in scores["languages"]:
         code = l["code"]
         fs = scores["facts"].get(code, {})
@@ -88,9 +94,12 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
             "family": ({"isolate": True} if code in isolates else
                        {"isolate": False, "path": [{"glottocode": g, "name": gnames.get(g, g)} for g in p]} if p else None),
             "scripts": l.get("scripts") or [],
+            # places people live: not CLDR's pseudo-locales (XA) or uninhabited territories (Antarctica, say),
+            # and, for locales, not its codes for parts of other countries (the Canary Islands, say)
             "countries": [{"code": c["code"], "speakers": c.get("speakers"), "scripts": c.get("scripts") or [],
-                           "census_only": bool(c.get("census_only"))} for c in l["countries"]],
-            "locales": [f"{code}-{s.title()}-{c['code'].upper()}" for c in l["countries"] if not c.get("census_only")
+                           "census_only": bool(c.get("census_only"))} for c in l["countries"] if c["code"] not in NOT_PLACES],
+            "locales": [f"{code}-{s.title()}-{c['code'].upper()}" for c in l["countries"]
+                        if not c.get("census_only") and c["code"] not in NOT_PLACES | PARTS
                         for s in (c.get("scripts") or (l.get("scripts") or [])[:1])],
             "official_in": {c: STATUS_LABEL[st] for c, st in sorted(off.get(code, {}).items())},
             "literacy": {c["code"]: {"adults": clit.get(c["code"]), **({"in_language": lit[code][c["code"]]} if c["code"] in lit.get(code, {}) else {})}
@@ -105,14 +114,23 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
                                                        "tier": tier_label.get(l["via"]["tier"], l["via"]["tier"])}}
                          if l.get("via") else {})},
             "technologies": {t: {"level": l["levels"].get(t), **({"gap": l["gaps"][t]} if l["gaps"].get(t) else {}),
-                                 "offered_by": [s for s in l["offers"] if s in _svc_tech(scores, t)]} for t in techs},
+                                 "offered_by": [s for s in l["offers"] if s in svc_tech.get(t, set())]} for t in techs},
             "values": {i: fact(code, f, i) for i, f in fs.items() if not (f["unit"] == "bool" and not f["value"])},
             "opportunities": [{"key": o["key"], "type": o["type"], "technology": o["technology"], "title": o["title"],
                                "why": o.get("why") or o.get("detail"), "priority_now": o.get("priority_now"),
-                               "priority_5y": o.get("priority_5y")} for o in l["opportunities"]],
+                               "priority_5y": o.get("priority_5y"), "id": o["id"], "size": o.get("size"),
+                               "page": f"{SITE_URL}/#opp-{o['id']}",
+                               "steps": [{"step": s[0], "detail": s[1]} for s in o.get("steps") or []],
+                               "still_needed": o.get("missing"),
+                               "starter_kit": [{"indicator": k["indicator"], "name": k["name"], "what": k.get("what"),
+                                                "amount": k.get("size"), "licence": k.get("licence"),
+                                                "commercial_use": k.get("commercial"), "link": k.get("link")}
+                                               for k in o.get("kit") or []]}
+                              for o in l["opportunities"]],
             "links": {"page": f"{SITE_URL}/language/{code}", "linguameta": l.get("source")},
         }
         (out / "languages" / f"{code}.json").write_text(_dump(doc), encoding="utf-8")
+        docs.append(_dump(doc))
         index.append({"code": code, "name": l["name"], "iso_639_3": l.get("iso_639_3"), "ltdi": l["ltdi"],
                       "rank": l.get("rank"), "tier": tier_label.get(l["tier"], l["tier"]), "file": f"languages/{code}.json"})
 
@@ -124,18 +142,21 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
     (out / "sources.json").write_text(_dump({**meta, "note": "A source's url may contain {lang}: replace it with the language's code.",
         "sources": [{"id": i, "name": k[0], "url": k[1], "retrieved": k[2], "method": k[3]} for k, i in sources.items()]}),
         encoding="utf-8")
+    # all the language files in one (mtime 0: the same bytes for the same data)
+    with gzip.GzipFile(out / "languages.ndjson.gz", "wb", mtime=0) as z:
+        z.write(("\n".join(docs) + "\n").encode("utf-8"))
+    # from other identifiers to the Index's code; a name several languages share isn't listed
+    langs = scores["languages"]
+    alt: dict[str, set[str]] = {}
+    for l in langs:
+        for n in {l["name"], *(l.get("alt_names") or [])}:
+            alt.setdefault(n.casefold(), set()).add(l["code"])
+    (out / "lookup.json").write_text(_dump({**meta,
+        "iso_639_3": {l["iso_639_3"]: l["code"] for l in langs if l.get("iso_639_3")},
+        "glottocode": {l["glottocode"]: l["code"] for l in langs if l.get("glottocode")},
+        "name": {n: next(iter(c)) for n, c in sorted(alt.items()) if len(c) == 1}}), encoding="utf-8")
     (out / "schema.json").write_text(json.dumps(SCHEMA, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return len(index)
-
-
-_TECH_SVC: dict[str, set[str]] = {}
-
-
-def _svc_tech(scores: dict, t: str) -> set[str]:
-    if not _TECH_SVC:
-        for s in scores["services"]:
-            _TECH_SVC.setdefault(s["technology"], set()).add(s["id"])
-    return _TECH_SVC.get(t, set())
 
 
 _num = {"type": ["number", "null"]}
@@ -188,8 +209,21 @@ SCHEMA = {
         "values": {"type": "object", "description": "Recorded values by indicator (indicators.json); offered-or-not values appear only when offered",
                    "additionalProperties": {"type": "object", "required": ["value", "source"], "properties": {
                        "value": {}, "source": {"type": "integer", "description": "id in sources.json"}, "note": {"type": "string"}}}},
-        "opportunities": {"type": "array", "items": {"type": "object"}},
-        "links": {"type": "object"},
+        "opportunities": {"type": "array", "description": "What could be built or collected next, as on the site's Opportunities tab",
+            "items": {"type": "object", "properties": {
+                "key": {"type": "string", "description": "The kind of opportunity (the same key across languages)"},
+                "id": {"type": "string"}, "page": {"type": "string", "description": "Its page on the site"},
+                "type": {"type": "string"}, "technology": {"type": "string"}, "title": {"type": "string"}, "why": _str,
+                "priority_now": _num, "priority_5y": _num,
+                "size": {**_str, "description": "Effort from what's openly available: S, M, L or XL"},
+                "steps": {"type": "array", "items": {"type": "object", "properties": {"step": {"type": "string"}, "detail": {"type": "string"}}}},
+                "still_needed": _str,
+                "starter_kit": {"type": "array", "description": "Open data and models to start from",
+                    "items": {"type": "object", "properties": {
+                        "indicator": {"type": "string"}, "name": {"type": "string"}, "what": _str,
+                        "amount": {**_str, "description": "How much there is for this language"},
+                        "licence": _str, "commercial_use": {**_str, "description": "yes, no or varies"}, "link": _str}}}}}},
+        "links": {"type": "object", "properties": {"page": {"type": "string"}, "linguameta": _str}},
     },
 }
 
