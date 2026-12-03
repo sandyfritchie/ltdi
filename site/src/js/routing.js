@@ -1,6 +1,6 @@
 // A language address that isn't a code the Index uses: its ISO 639-3 code, name, own name or another name
 import {
-  $, ALL, BY, HIST, LH, PATHS, VIEW_PATH, curRoute, curView, esc, go, histData, navBox, tierChip
+  $, ALL, BY, HIST, LH, PATHS, VIEW_PATH, curRoute, curView, esc, go, histData, markScrollables, navBox, tierChip
 } from './core.js';
 import {
   COUNTRY_NAMES, REGIONS, countrySel, oppDetail, opportunities, pruneCountries, regionSel
@@ -151,13 +151,6 @@ function sidebarize() {
   if (had && had.isConnected) had.focus({ preventScroll: true });
   pinBar(inner);
   countFilters();
-}
-// A table wider than its box scrolls sideways: such a box takes keyboard focus, so the arrow keys can
-// scroll it (and a narrower window may need it where a wider one didn't)
-function markScrollables() {
-  for (const t of document.querySelectorAll('#view .tablebox')) {
-    if (t.scrollWidth > t.clientWidth + 1) t.tabIndex = 0; else t.removeAttribute('tabindex');
-  }
 }
 let scrollTimer; addEventListener('resize', () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(markScrollables, 200); });
 // a table scrolled sideways shades the edge of the column that stays in view (Plan's and Compare's language)

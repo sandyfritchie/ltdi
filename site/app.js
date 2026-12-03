@@ -267,6 +267,13 @@ function showValue(f) {
 const bar = (v, color) => `<div class="bar"><i style="width:${(v * 100).toFixed(1)}%;${color ? `background:var(${color})` : ''}"></i></div>`;
 // for other modules, which can read these bindings but not assign them
 function setNavFilter(v) { navFilter = v; }
+// A table wider than its box scrolls sideways: such a box takes keyboard focus, so the arrow keys can
+// scroll it (and a narrower window may need it where a wider one didn't)
+function markScrollables() {
+  for (const t of document.querySelectorAll('#view .tablebox')) {
+    if (t.scrollWidth > t.clientWidth + 1) t.tabIndex = 0; else t.removeAttribute('tabindex');
+  }
+}
 // ---------------------------------------------------------- opportunities
 const WEIGHT = {
   '5y': { key: 'priority_5y', label: 'Users in five years', note: 'speakers expected to be online in five years, with a boost where that number is growing fast' },
@@ -2891,16 +2898,37 @@ function planRow(r, i, T, sl) {
   return `<tr><td class="num">${i + 1}</td><td class="pc-ln">${slButton(l)}<a href="${LH(l.code)}" title="${esc([famName(l), branchName(l)].filter(Boolean).join(' › '))}">${esc(l.name)}</a></td><td class="pc-m">${l.code}</td><td class="pc-m">${c.scripts.join(' ') || '—'}</td><td class="pc-m" title="${esc(c.locales.join(' '))}">${planCodes(c.countries, l)}</td><td class="num">${onCell}</td><td class="small">${esc(c.models)}</td>${PLAN_QCOL[plan.t] ? `<td class="num">${c.qual}</td>` : ''}${data}${voice ? `<td class="num" title="${esc(c.short ? `${hShort(c.short)} hours short of the target, ${magn(planTarget())}` : `Meets the target, ${magn(planTarget())} hours`)}">${trainHours(c.kinds) >= 0.05 ? hShort(trainHours(c.kinds)) : '—'}</td>`
     : `<td class="num${c.short ? '' : ' muted'}">${esc(c.need)}</td>`}${READY[plan.t] ? `<td class="pc-fl">${isReady(l) ? '<span aria-label="yes">✓</span>' : '<span class="muted" aria-label="no">—</span>'}</td>` : ''}</tr>`;
 }
+const planRecognised = P => `${P.supported.size.toLocaleString()} recognised${P.unknown.length ? `; not recognised: ${esc(P.unknown.slice(0, 12).join(', '))}${P.unknown.length > 12 ? ' …' : ''}` : ''}.`;
+function planTable(P, scopeName) {
+  const shown = planSorted(P.rows, P.T, false).slice(0, plan.n);
+  return `<section class="chart" id="pl-table">
+      <div class="plan-tablehead"><h3>Languages to add</h3><span><a class="chip slchip" href="${slHash()}" title="The languages you've marked with +">Shortlist (<span class="slcount">${shortlist.length}</span>)</a> <button type="button" class="chip" id="pl-csv">Download CSV</button> <button type="button" class="chip" id="pl-link">Copy link</button></span></div>
+      <div class="tablebox">${planHead(P.T, P, 'people online', scopeName, false)}
+      <tbody>${shown.map((r, i) => planRow(r, i, P.T, false)).join('')}</tbody></table></div>
+      ${P.rows.length > shown.length ? `${P.rows.length - shown.length > 100 ? '<button type="button" class="chip more" id="pl-more">Show 100 more</button> ' : ''}<button type="button" class="chip more" id="pl-all">Show all ${P.rows.length.toLocaleString()}</button>` : ''}
+    </section>`;
+}
+function wirePlanTable(P, redraw) {
+  $('#pl-table').querySelectorAll('[data-psort]').forEach(b => b.onclick = () => { planSortClick(b.dataset.psort); redraw(); });
+  if ($('#pl-more')) $('#pl-more').onclick = () => { plan.n += 100; redraw(); };
+  if ($('#pl-all')) $('#pl-all').onclick = () => { plan.n = P.rows.length; redraw(); };
+  $('#pl-csv').onclick = () => {
+    const blob = new Blob([planCSV(P)], { type: 'text/csv' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `ltdi-plan-${plan.t}.csv`; document.body.appendChild(a); a.click(); a.remove();
+  };
+  $('#pl-link').onclick = async e => {
+    const url = location.href.split('#')[0] + planHash();
+    try { await navigator.clipboard.writeText(url); e.target.textContent = 'Link copied'; } catch (err) { e.target.textContent = 'Copy the address bar'; }
+  };
+}
 function planPage() {
   const P = planRows(), T = P.T;
   // by provider, alphabetically (open source last), then product
   const svcOpts = [...(T.consumer || []), ...(T.regional || []), ...(T.open || [])].filter(id => SVC[id])
     .sort((a, b) => PROV_ORDER.indexOf(SVC[a][2]) - PROV_ORDER.indexOf(SVC[b][2]) || SVC[a][0].localeCompare(SVC[b][0]))
     .map(id => `<option value="svc:${id}"${plan.from === 'svc:' + id ? ' selected' : ''}>${esc(SVC[id][0])}${SVC[id][1] ? ` · ${esc(SVC[id][1])}` : ''}</option>`).join('');
-  const shown = planSorted(P.rows, T, false).slice(0, plan.n);
   const scopeName = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c]).join(', ') : regionSel.size ? [...regionSel].join(', ') : 'the world';
 
-  const who = 'people online';
   $('#view').innerHTML = `
     <h2 class="sronly">Plan</h2>
     <div class="controls"><span id="plregwrap">${regionPicker()}</span><span id="plctrywrap">${countryPicker()}</span><span id="pltierwrap">${tierPicker()}</span>
@@ -2913,32 +2941,29 @@ function planPage() {
       <label class="switch" title="Count only open data and models whose licence permits commercial use"><input type="checkbox" role="switch" id="pl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>
     </div>
     ${plan.from === 'list' ? `<div class="plan-paste"><textarea id="pl-codes" rows="3" placeholder="Paste the languages you already support, as codes or names separated by commas, tabs or new lines (en, es, yo, Hausa …). The table below then gives a prioritised list of the next languages you could add.">${esc(plan.codes)}</textarea>
-      <p class="note">${P.supported.size.toLocaleString()} recognised${P.unknown.length ? `; not recognised: ${esc(P.unknown.slice(0, 12).join(', '))}${P.unknown.length > 12 ? ' …' : ''}` : ''}.</p></div>` : ''}
-    <section class="chart">
-      <div class="plan-tablehead"><h3>Languages to add</h3><span><a class="chip slchip" href="${slHash()}" title="The languages you've marked with +">Shortlist (<span class="slcount">${shortlist.length}</span>)</a> <button type="button" class="chip" id="pl-csv">Download CSV</button> <button type="button" class="chip" id="pl-link">Copy link</button></span></div>
-      <div class="tablebox">${planHead(T, P, who, scopeName, false)}
-      <tbody>${shown.map((r, i) => planRow(r, i, T, false)).join('')}</tbody></table></div>
-      ${P.rows.length > shown.length ? `${P.rows.length - shown.length > 100 ? '<button type="button" class="chip more" id="pl-more">Show 100 more</button> ' : ''}<button type="button" class="chip more" id="pl-all">Show all ${P.rows.length.toLocaleString()}</button>` : ''}
-    </section>`;
+      <p class="note" id="pl-rec">${planRecognised(P)}</p></div>` : ''}
+    ${planTable(P, scopeName)}`;
   const redraw = () => { history.replaceState(history.state, '', planHash()); const y = scrollY; planPage(); scrollTo(0, y); };
   $('#pl-t').onchange = e => { plan.t = e.target.value; if (plan.from.startsWith('svc:')) plan.from = 'under'; plan.n = 100; redraw(); };
   $('#pl-from').onchange = e => { plan.from = e.target.value; plan.picked = true; plan.n = 100; redraw(); };
   $('#pl-ex').onchange = e => { plan.ex = !e.target.checked; redraw(); };
   $('#pl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
   $('#plresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); plan.n = 100; redraw(); };
-  $('#view').querySelectorAll('[data-psort]').forEach(b => b.onclick = () => { planSortClick(b.dataset.psort); redraw(); });
+  wirePlanTable(P, redraw);
+  // a pasted or typed list applies as it's typed (after a short pause), redrawing the table and the
+  // recognised line only, so the box keeps its focus (and a phone its keyboard)
   const ta = $('#pl-codes');
-  if (ta) ta.onchange = e => { plan.codes = e.target.value; plan.n = 100; redraw(); };
-  if ($('#pl-more')) $('#pl-more').onclick = () => { plan.n += 100; redraw(); };
-  if ($('#pl-all')) $('#pl-all').onclick = () => { plan.n = P.rows.length; redraw(); };
-  $('#pl-csv').onclick = () => {
-    const blob = new Blob([planCSV(P)], { type: 'text/csv' }), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = `ltdi-plan-${plan.t}.csv`; document.body.appendChild(a); a.click(); a.remove();
-  };
-  $('#pl-link').onclick = async e => {
-    const url = location.href.split('#')[0] + planHash();
-    try { await navigator.clipboard.writeText(url); e.target.textContent = 'Link copied'; } catch (err) { e.target.textContent = 'Copy the address bar'; }
-  };
+  if (ta) {
+    let timer;
+    ta.oninput = () => { clearTimeout(timer); timer = setTimeout(() => {
+      if (ta.value === plan.codes) return;
+      plan.codes = ta.value; plan.n = 100; history.replaceState(history.state, '', planHash());
+      const Q = planRows();
+      $('#pl-rec').innerHTML = planRecognised(Q);
+      $('#pl-table').outerHTML = planTable(Q, scopeName);
+      wirePlanTable(Q, redraw); markScrollables();
+    }, 350); };
+  }
   wireMsel('plregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('plregwrap'); });
   wireCountries('plctrywrap', () => { redraw(); reopenCountries('plctrywrap'); });
   wireMsel('pltierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { redraw(); reopen('pltierwrap'); });
@@ -3216,13 +3241,6 @@ function sidebarize() {
   if (had && had.isConnected) had.focus({ preventScroll: true });
   pinBar(inner);
   countFilters();
-}
-// A table wider than its box scrolls sideways: such a box takes keyboard focus, so the arrow keys can
-// scroll it (and a narrower window may need it where a wider one didn't)
-function markScrollables() {
-  for (const t of document.querySelectorAll('#view .tablebox')) {
-    if (t.scrollWidth > t.clientWidth + 1) t.tabIndex = 0; else t.removeAttribute('tabindex');
-  }
 }
 let scrollTimer; addEventListener('resize', () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(markScrollables, 200); });
 // a table scrolled sideways shades the edge of the column that stays in view (Plan's and Compare's language)

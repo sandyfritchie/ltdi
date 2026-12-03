@@ -270,3 +270,10 @@ export function showValue(f) {
 export const bar = (v, color) => `<div class="bar"><i style="width:${(v * 100).toFixed(1)}%;${color ? `background:var(${color})` : ''}"></i></div>`;
 // for other modules, which can read these bindings but not assign them
 export function setNavFilter(v) { navFilter = v; }
+// A table wider than its box scrolls sideways: such a box takes keyboard focus, so the arrow keys can
+// scroll it (and a narrower window may need it where a wider one didn't)
+export function markScrollables() {
+  for (const t of document.querySelectorAll('#view .tablebox')) {
+    if (t.scrollWidth > t.clientWidth + 1) t.tabIndex = 0; else t.removeAttribute('tabindex');
+  }
+}
