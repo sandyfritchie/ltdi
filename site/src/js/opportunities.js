@@ -205,7 +205,7 @@ async function opportunities(lang) {
       <select id="tmsel" aria-label="What your team works on"><option value="all">Every team (${all.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k]).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
       <label class="switch"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
     </div>
-    ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${all.length} opportunities</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : ''}
+    ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${all.length} opportunities</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : '<h2 class="sronly">Opportunities</h2>'}
     ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">Nothing matches these filters.</p>'}
     ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
   $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };

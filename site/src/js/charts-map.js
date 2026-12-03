@@ -1,7 +1,10 @@
 // ----------------------------------------------------------------- charts
 const tipEl = () => document.getElementById('tip');
 function tipShow(e, html) { const t = tipEl(); if (!t) return; t.innerHTML = html; t.hidden = false;
-  const x = Math.min(e.clientX + 14, window.innerWidth - 300), y = e.clientY + 14; t.style.left = x + 'px'; t.style.top = y + 'px'; }
+  // beside the pointer, kept inside the window: above it near the bottom edge, left of it near the right
+  const w = t.offsetWidth, h = t.offsetHeight, W = window.innerWidth, H = window.innerHeight;
+  const x = Math.max(8, Math.min(e.clientX + 14, W - w - 8)), y = e.clientY + 14 + h > H - 8 ? Math.max(8, e.clientY - h - 10) : e.clientY + 14;
+  t.style.left = x + 'px'; t.style.top = y + 'px'; }
 function tipHide() { const t = tipEl(); if (t) t.hidden = true; }
 // The region chart: the nearest dot to the pointer within its radius shows its tip; selecting it opens the language
 function bindStrip() {
@@ -214,8 +217,9 @@ function mapSection() {
     const c = provCoverage(l, provider); return `${esc(pn)}: ${c.n} of ${c.of} ${provWhat(provider)}`; };
   const dots = LANGS.filter(l => pt[l.code] && onMap(l)).sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || val(a) - val(b)).map(l => {
     const c = tierKey(l), p = pt[l.code];
-    return `<a href="${LH(l.code)}"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${TIERC[c]})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"
-      opacity="${inView(l) ? 1 : 0.25}" tabindex="0" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/></a>`;
+    // out of the tab order (thousands of dots): from the keyboard, the search box above finds a language here
+    return `<a href="${LH(l.code)}" tabindex="-1"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${TIERC[c]})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"
+      opacity="${inView(l) ? 1 : 0.25}" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/></a>`;
   }).join('');
   const keys = P ? ['vh', 'h', 'm', 'l'] : TIER_KEYS.map(([k]) => k);
   const counts = Object.fromEntries(keys.map(k => [k, 0]));

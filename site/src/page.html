@@ -23,6 +23,7 @@
 </style>
 
 <div class="wrap">
+  <button type="button" class="skip" id="skip">Skip to main content</button>
   <header class="mast">
     <h1><a class="home" href="#ranking">Language Technology Development Index</a></h1>
     <p class="lede">How well technology supports each language, and how much data exists to build more.</p>
@@ -30,8 +31,8 @@
   <nav class="tabs" aria-label="Views"><button type="button" class="sidetoggle" id="sidetoggle" aria-controls="side" aria-expanded="false" style="visibility:hidden"><span class="i-menu">Filters (<span id="nfilters">0</span>)</span><span class="i-back"><svg viewBox="0 4 20 12" width="20" height="12" aria-hidden="true"><path d="M8 5 3 10l5 5M3 10h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Back</span></button><a href="#ranking" id="tab-ranking">Ranking</a><a href="#map" id="tab-map">Map</a><a href="#charts" id="tab-charts">Charts</a><a href="#opportunities" id="tab-opportunities">Opportunities</a><a href="#plan" id="tab-plan">Plan</a><a href="#compare" id="tab-compare">Compare</a><a href="#about" id="tab-about">About</a>
     <span class="pickwrap navsearch" role="search"><input class="pick" id="go" autocomplete="off" role="combobox" aria-autocomplete="list"
       aria-expanded="false" aria-controls="go-list" aria-label="Find a language name or code" placeholder="Find a language name or code" onfocus="this.select()"><ul class="picklist" id="go-list" role="listbox" hidden></ul></span></nav>
-  <main id="view"><!--__STATIC__--></main>
-  <div id="tip" hidden></div>
+  <main id="view" tabindex="-1"><!--__STATIC__--></main>
+  <div id="tip" role="tooltip" hidden></div>
 </div>
 
 <script id="ltdi-data" type="application/json">/*__DATA__*/</script>

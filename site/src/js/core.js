@@ -136,7 +136,7 @@ function pickMatches(q) {
 }
 (function wirePickers() {
   const listOf = inp => document.getElementById(inp.id + '-list');
-  const close = inp => { const ul = listOf(inp); if (ul) { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); } };
+  const close = inp => { const ul = listOf(inp); if (ul) { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); } inp.removeAttribute('aria-activedescendant'); };
   const choose = (inp, { l }) => { inp.value = `${l.name} (${l.code})`; close(inp); inp.dispatchEvent(new Event('change', { bubbles: true })); };
   const show = inp => {
     const ul = listOf(inp), found = pickMatches(inp.value);
@@ -146,6 +146,8 @@ function pickMatches(q) {
       || '<li class="none" aria-disabled="true">No language found</li>';
     ul.hidden = !inp.value.trim();
     inp.setAttribute('aria-expanded', String(!ul.hidden));
+    // the highlighted choice (the first), for screen readers as for sight
+    if (!ul.hidden && found.length) inp.setAttribute('aria-activedescendant', `${inp.id}-o0`); else inp.removeAttribute('aria-activedescendant');
   };
   const move = (inp, d) => {
     const ul = listOf(inp); if (ul.hidden || !ul._found?.length) return;
@@ -187,8 +189,9 @@ function navBox(mode, placeholder, value = '') {
   inp.value = value;
   const ul = document.getElementById('go-list'); ul.hidden = true;
   // a combobox says whether its list is open; a plain search box has no list
-  if (mode === 'filter') { inp.removeAttribute('aria-expanded'); inp.removeAttribute('aria-controls'); }
-  else { inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-controls', 'go-list'); }
+  inp.removeAttribute('aria-activedescendant');
+  if (mode === 'filter') { inp.removeAttribute('aria-expanded'); inp.removeAttribute('aria-controls'); inp.removeAttribute('aria-autocomplete'); }
+  else { inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-controls', 'go-list'); inp.setAttribute('aria-autocomplete', 'list'); }
 }
 document.getElementById('go').addEventListener('input', e => {
   if (navMode === 'filter' && navFilter) navFilter(e.target.value);

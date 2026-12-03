@@ -110,10 +110,9 @@
     --ord-full: #9ec5f4; --ord-part: #5598e7; --ord-open: #256abf; --ord-none: #26322e;
     --on-full: #0d2a4d; --on-part: #0d2a4d; --on-open: #ffffff;
     --pct-4: #7fb0ee; --pct-3: #a6c8f2; --pct-2: #e9a061; --pct-1: #f27f52;
-    --pct-4: #7fb0ee; --pct-3: #a6c8f2; --pct-2: #e9a061; --pct-1: #f27f52;
   --t-vh: #2a6cc0; --t-h: #4b94e8; --t-m: #8db8ea; --t-lc: #e9a061; --t-lk: #dc8d4b; --t-lo: #cf7b36; --t-ld: #a9410f; --t-ln: #4f5a57;
   --t-l: #a9410f; --t-none: #f4f6f5; --t-none-edge: #f4f6f5; --t-none-op: 0.45; --land: #26302d;
-    --prov-anthropic: #8fd3f5; --prov-apple: #3fb59a; --prov-openai: #6e7b88; --prov-microsoft: #f5d86a; --prov-meta: #f08c45; --prov-google: #d9505e; --prov-deepl: #f1a3c8; --prov-mistral: #3d6fd1; --prov-alibaba: #a8663a; --prov-amazon: #8fcf5a; --prov-open: #c3b28f;
+    --prov-anthropic: #8fd3f5; --prov-apple: #3fb59a; --prov-openai: #6e7b88; --prov-microsoft: #f5d86a; --prov-meta: #f08c45; --prov-google: #d9505e; --prov-deepl: #f1a3c8; --prov-mistral: #3d6fd1; --prov-alibaba: #a8663a; --prov-amazon: #8fcf5a; --prov-open: #c3b28f; --prov-elevenlabs: #b43b7d; --prov-speechmatics: #4169b1; --prov-abbyy: #bf3a3a; --prov-cohere: #497263; --prov-xai: #7160a7; --prov-samsung: #425ae7; --prov-intron: #8254a8;
   }
 }
 :root[data-theme="dark"] {
@@ -123,9 +122,10 @@
   --tier-ink-light: #0f1a20; --tier-ink-dark: #e5ece9; --track: #24302c; color-scheme: dark;
   --ord-full: #9ec5f4; --ord-part: #5598e7; --ord-open: #256abf; --ord-none: #26322e;
   --on-full: #0d2a4d; --on-part: #0d2a4d; --on-open: #ffffff;
+  --pct-4: #7fb0ee; --pct-3: #a6c8f2; --pct-2: #e9a061; --pct-1: #f27f52;
   --t-vh: #2a6cc0; --t-h: #4b94e8; --t-m: #8db8ea; --t-lc: #e9a061; --t-lk: #dc8d4b; --t-lo: #cf7b36; --t-ld: #a9410f; --t-ln: #4f5a57;
   --t-l: #a9410f; --t-none: #f4f6f5; --t-none-edge: #f4f6f5; --t-none-op: 0.45; --land: #26302d;
-    --prov-anthropic: #8fd3f5; --prov-apple: #3fb59a; --prov-openai: #6e7b88; --prov-microsoft: #f5d86a; --prov-meta: #f08c45; --prov-google: #d9505e; --prov-deepl: #f1a3c8; --prov-mistral: #3d6fd1; --prov-alibaba: #a8663a; --prov-amazon: #8fcf5a; --prov-open: #c3b28f;
+    --prov-anthropic: #8fd3f5; --prov-apple: #3fb59a; --prov-openai: #6e7b88; --prov-microsoft: #f5d86a; --prov-meta: #f08c45; --prov-google: #d9505e; --prov-deepl: #f1a3c8; --prov-mistral: #3d6fd1; --prov-alibaba: #a8663a; --prov-amazon: #8fcf5a; --prov-open: #c3b28f; --prov-elevenlabs: #b43b7d; --prov-speechmatics: #4169b1; --prov-abbyy: #bf3a3a; --prov-cohere: #497263; --prov-xai: #7160a7; --prov-samsung: #425ae7; --prov-intron: #8254a8;
 }
 body { background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font-body); }
 .wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 64px;
@@ -460,6 +460,10 @@ h2 .codes + details.info { vertical-align: 0; }  /* centred on the codes box */
 details.info summary { list-style: none; display: grid; place-items: center; width: 15px; height: 15px; border: 1px solid var(--muted); border-radius: 50%;
   font: italic 700 10px/1 Georgia, "Times New Roman", serif; color: var(--muted); cursor: pointer; user-select: none; }
 details.info summary::-webkit-details-marker { display: none; }
+/* Small controls answer to a touch 24px across or more (WCAG 2.5.8), around what's drawn, which stays as it is */
+details.info summary, .slbtn, .cmptab .cm-x { position: relative; }
+details.info summary::after, .slbtn::after, .cmptab .cm-x::after { content: ""; position: absolute; inset: 50% auto auto 50%;
+  width: 26px; height: 26px; transform: translate(-50%, -50%); }
 details.info summary:hover, details.info[open] summary { border-color: var(--ink); color: var(--ink); }
 .info-pop { position: absolute; top: 22px; left: -8px; z-index: 30; width: min(340px, calc(100vw - 32px)); padding: 10px 12px; background: var(--surface);
   border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .12); color: var(--ink); font-size: 13px; line-height: 1.5; font-weight: 400; }
@@ -515,6 +519,12 @@ details.provs > summary, details.prov > summary { list-style: none; cursor: poin
 details.provs .provkey { margin: 10px 0 0; }
 .tech-h b { font-weight: 600; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* For keyboard users: out of sight until tabbed to, then over the page's top corner (nothing moves) */
+.skip { position: absolute; left: 8px; top: -200px; z-index: 100; padding: 8px 14px; border: 2px solid var(--ink);
+  border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.skip:focus { top: 8px; }
+/* the view takes focus when a new page opens (routing.js), so screen readers start there; no ring for it */
+#view:focus { outline: none; }
 
 .tech-h .ind-val { margin-left: auto; font-size: 14px; }
 .ticon { width: 20px; height: 20px; color: var(--c); flex: none; }
@@ -551,6 +561,8 @@ a.tile:hover { border-color: var(--muted); }
 /* Compare */
 .gap { font: 500 12px var(--font-mono); }
 @media (prefers-reduced-motion: no-preference) { .bar i { transition: width .4s ease; } }
+/* and for those who ask for less motion, the switches, arrows and tiles change without sliding or fading */
+@media (prefers-reduced-motion: reduce) { .switch .track, .switch .track::after, .tw, .tile { transition: none; } }
 
 /* Tabs */
 nav.tabs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 22px; border-bottom: 1px solid var(--rule); margin-top: 6px; }
@@ -670,7 +682,7 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 .axis text, .grid text { fill: var(--muted); font: 11px var(--font-body); }
 .grid line { stroke: var(--rule); }
 .tbl { margin-top: 10px; } .tbl summary { cursor: pointer; color: var(--accent); font-size: 14px; }
-#tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--bg); font: 13px/1.4 var(--font-body); padding: 7px 9px; border-radius: 6px; max-width: 280px; box-shadow: 0 2px 8px rgb(0 0 0 / .15); }
+#tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: var(--bg); font: 13px/1.4 var(--font-body); padding: 7px 9px; border-radius: 6px; max-width: 280px; box-shadow: 0 2px 8px rgb(0 0 0 / .15); }
 .opp-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; font-size: 13px; color: var(--muted); }
 .opp-foot a { font-weight: 600; }
 details.method { margin-top: 24px; border-top: 1px solid var(--rule); padding-top: 12px; }

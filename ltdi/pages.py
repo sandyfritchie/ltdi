@@ -93,12 +93,12 @@ def _meta(html: str, title: str, description: str, url: str, static: str, image:
             (r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{d}">'),
             (r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{u}">'),
             (r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{u}">'),
-            (r'<main id="view">.*?</main>', f'<main id="view">{static}</main>')]
+            (r'(<main id="view"[^>]*>).*?</main>', static)]  # the view's tag kept, its content replaced
     if image:  # the language's own card
         subs += [(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{escape(image[0], quote=True)}">'),
                  (r'<meta property="og:image:alt" content="[^"]*">', f'<meta property="og:image:alt" content="{escape(image[1], quote=True)}">')]
     for pat, rep in subs:
-        html, n = re.subn(pat, lambda _m, r=rep: r, html, count=1, flags=re.S)
+        html, n = re.subn(pat, lambda m, r=rep: m.group(1) + r + "</main>" if m.re.groups else r, html, count=1, flags=re.S)
         assert n == 1, pat
     return html
 

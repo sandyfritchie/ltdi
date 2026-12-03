@@ -29,13 +29,19 @@ const tierPicker = () => msel('tiersel', tierSel, TIER_KEYS.map(([k, t]) => [k, 
 // Wire a drop-down: ticking updates the set, redraws, and keeps the drop-down open
 function wireMsel(wrap, make, sel, size, draw) {
   const d = $(`#${wrap} details`);
+  // the picker is drawn again (and often the whole view): focus goes back to the box just ticked, or to
+  // the picker's button after Clear, so a keyboard user carries on where they were
+  const refocus = sel => { const el = document.querySelector(`#${wrap} ${sel}`); if (el) el.focus({ preventScroll: true }); };
   d.onchange = e => {
     if (e.target.checked) sel.add(e.target.value); else sel.delete(e.target.value);
     if (size && sel.size === size) sel.clear();
     if (sel === regionSel) pruneCountries();
-    $(`#${wrap}`).innerHTML = make(); $(`#${wrap} details`).open = true; wireMsel(wrap, make, sel, size, draw); draw();
+    const box = `input[value="${CSS.escape(e.target.value)}"]`;
+    $(`#${wrap}`).innerHTML = make(); $(`#${wrap} details`).open = true; wireMsel(wrap, make, sel, size, draw);
+    Promise.resolve(draw()).then(() => refocus(box));  // (some views draw once their files arrive)
   };
-  d.onclick = e => { if (e.target.closest('.msel-clear')) { sel.clear(); $(`#${wrap}`).innerHTML = make(); wireMsel(wrap, make, sel, size, draw); draw(); } };
+  d.onclick = e => { if (e.target.closest('.msel-clear')) { sel.clear(); $(`#${wrap}`).innerHTML = make(); wireMsel(wrap, make, sel, size, draw);
+    Promise.resolve(draw()).then(() => refocus('summary')); } };
 }
 // Sortable columns: [key, label, value for sorting, natural direction (1 = ascending first)]
 const GAP_WEIGHT = { none: 2, open: 1 };  // a technology with nothing found counts twice one with an open model only
@@ -196,7 +202,7 @@ const rankKey = () => provider === 'All'
       <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
       <span class="hide-sm"><span class="pv-i na">${TICON.tts}</span>No service</span>`;
 function ranking() {
-  $('#view').innerHTML = `
+  $('#view').innerHTML = `<h2 class="sronly">Ranking</h2>
     <div class="controls">
       <span id="regwrap">${regionPicker()}</span>
       <span id="ctrywrap">${countryPicker()}</span>

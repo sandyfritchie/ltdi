@@ -53,6 +53,7 @@ function route() {
   const st = history.state;
   if (st && st.depth != null) depth = st.depth;
   else { depth = routed ? depth + 1 : 0; history.replaceState({ ...(st || {}), depth }, ''); }
+  const wasRouted = routed;
   routed = true;
   let missing;  // set when the address names nothing: the language asked for, or null for any other path
   if (PATHS) {  // old /#lang-yo links move to /language/yo; a # view on a language's path moves home
@@ -101,7 +102,11 @@ function route() {
     if (a) t === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   }
   window.scrollTo(0, 0);
+  // after following a link or Back, keyboard and screen reader users start on the new page, not on the
+  // link they left (not on first load, and not while typing in the search box)
+  if (wasRouted && document.activeElement !== $('#go')) $('#view').focus({ preventScroll: true });
 }
+document.getElementById('skip').onclick = () => { $('#view').focus(); };
 // The filters sit in a panel on the left, over the content, which the button beside the tabs shows and
 // hides (shut when the page opens, and kept open or shut while moving between views). Each view draws its
 // .controls first; they move into the panel as the view is drawn, which stays at the top of the window as
@@ -115,15 +120,27 @@ function sidebarize() {
     if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
     else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
   }
+  markScrollables();
   if (!c) return countFilters();
   const box = document.createElement('div'), side = document.createElement('aside'), inner = document.createElement('div'), main = document.createElement('div');
   box.className = 'withside' + (sideOpen ? '' : ' shut'); side.className = 'side'; side.id = 'side'; side.setAttribute('aria-label', 'Filters');
   inner.className = 'side-in'; main.className = 'sidemain';
+  // moving the controls takes focus off whatever had it (a filter just ticked): given back after
+  const had = c.contains(document.activeElement) ? document.activeElement : null;
   [...v.childNodes].filter(n => n !== c).forEach(n => main.appendChild(n));
   inner.appendChild(c); side.appendChild(inner); box.append(side, main); v.appendChild(box);
+  if (had && had.isConnected) had.focus({ preventScroll: true });
   pinBar(inner);
   countFilters();
 }
+// A table wider than its box scrolls sideways: such a box takes keyboard focus, so the arrow keys can
+// scroll it (and a narrower window may need it where a wider one didn't)
+function markScrollables() {
+  for (const t of document.querySelectorAll('#view .tablebox')) {
+    if (t.scrollWidth > t.clientWidth + 1) t.tabIndex = 0; else t.removeAttribute('tabindex');
+  }
+}
+let scrollTimer; addEventListener('resize', () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(markScrollables, 200); });
 // How many of the panel's filters are on (regions, countries, tiers, and a provider where the panel has
 // one), on the button: "Filters (2)", so a filter set on one tab isn't forgotten on the next
 function countFilters() {
