@@ -3,6 +3,14 @@
 // service's list, or a pasted list); the languages not yet supported are ranked by the people they
 // would reach online in five years, with what already exists for each. State lives in the address
 // (#plan?t=...&from=...), so a plan can be shared.
+import { $, ALL, BY, CFG, DATA, LANGS, LH, RES, big, curRoute, esc, people, tierOf } from './core.js';
+import {
+  COUNTRY_NAMES, REGIONS, countryIn, countryPicker, countrySel, inCountry, inRegion, narrowed, pruneCountries,
+  regionPicker, regionSel, reopen, reopenCountries, setCountryQuery, vSpk, wireCountries
+} from './opportunities.js';
+import { TIER_KEYS, TIER_LABEL, pctBand, tierPicker, tierSel, wireMsel } from './ranking.js';
+import { PROV_ORDER, SVC, branchName, famName, flagLabels, notFor, readiness } from './language.js';
+import { levelOf } from './charts-map.js';
 const PLAN_TECHS = ['speech_input', 'tts', 'mt', 'llm', 'keyboard', 'interface', 'ocr', 'proofing', 'assistant'];
 const PLAN_VOICE = new Set(['speech_input', 'tts', 'assistant']);
 let plan = { t: 'speech_input', from: 'under', picked: false, codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, n: 100 };
@@ -39,7 +47,7 @@ function speechSources(l, kind) {
 const PLAN_QCOL = {};
 const PLAN_SHORT = { asr_open_omnilingual: 'OASR' };  // short names in the narrow models column
 const planQual = l => { const Q = PLAN_QCOL[plan.t], v = Q && l.qv && l.qv[Q[0]]; return v != null ? Q[2](v) : '—'; };
-function planFromHash(h) {
+export function planFromHash(h) {
   // A link with its settings (t=...) sets them all, a setting left out being the default, so a shared
   // link shows the same table to everyone; a bare #plan (the tab) keeps the settings already chosen
   const q = new URLSearchParams((h.split('?')[1]) || ''), full = q.has('t');
@@ -200,7 +208,7 @@ document.addEventListener('click', e => {
   toggleShortlist(b.dataset.sl);
   if (curRoute().startsWith('shortlist')) { history.replaceState(history.state, '', slHash()); const y = scrollY; shortlistPage(); scrollTo(0, y); }
 });
-function slFromHash(h) {
+export function slFromHash(h) {
   const q = new URLSearchParams((h.split('?')[1]) || '');
   if (q.has('codes')) { shortlist = [...new Set(q.get('codes').split(',').map(c => c.trim().toLowerCase()).filter(c => BY[c]))]; saveShortlist(); }
   if (q.get('t') && PLAN_TECHS.includes(q.get('t'))) plan.t = q.get('t');
@@ -218,7 +226,7 @@ function shortlistRows() {
     .map(r => { cum += r.r5; return { ...r, share: total ? cum / total : 0 }; });
   return { T, voice, rows, total, base: 0 };
 }
-function shortlistPage() {
+export function shortlistPage() {
   const P = shortlistRows(), T = P.T, who = 'people online';
   const sum5 = P.rows.reduce((n, r) => n + r.r5, 0), sum0 = P.rows.reduce((n, r) => n + r.r0, 0);
   const pct = v => `${Math.round(v * 100)}%`, n = P.rows.length;
@@ -308,7 +316,7 @@ function planRow(r, i, T, sl) {
   return `<tr><td class="num">${i + 1}</td><td class="pc-ln">${slButton(l)}<a href="${LH(l.code)}" title="${esc([famName(l), branchName(l)].filter(Boolean).join(' › '))}">${esc(l.name)}</a></td><td class="pc-m">${l.code}</td><td class="pc-m">${c.scripts.join(' ') || '—'}</td><td class="pc-m" title="${esc(c.locales.join(' '))}">${planCodes(c.countries, l)}</td><td class="num">${onCell}</td><td class="small">${esc(c.models)}</td>${PLAN_QCOL[plan.t] ? `<td class="num">${c.qual}</td>` : ''}${data}${voice ? `<td class="num" title="${esc(c.short ? `${hShort(c.short)} hours short of the target, ${magn(planTarget())}` : `Meets the target, ${magn(planTarget())} hours`)}">${trainHours(c.kinds) >= 0.05 ? hShort(trainHours(c.kinds)) : '—'}</td>`
     : `<td class="num${c.short ? '' : ' muted'}">${esc(c.need)}</td>`}</tr>`;
 }
-function planPage() {
+export function planPage() {
   const P = planRows(), T = P.T;
   // by provider, alphabetically (open source last), then product
   const svcOpts = [...(T.consumer || []), ...(T.regional || []), ...(T.open || [])].filter(id => SVC[id])
@@ -342,7 +350,7 @@ function planPage() {
   $('#pl-from').onchange = e => { plan.from = e.target.value; plan.picked = true; plan.n = 100; redraw(); };
   $('#pl-ex').onchange = e => { plan.ex = !e.target.checked; redraw(); };
   $('#pl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
-  $('#plresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); plan.n = 100; redraw(); };
+  $('#plresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); plan.n = 100; redraw(); };
   $('#view').querySelectorAll('[data-psort]').forEach(b => b.onclick = () => { planSortClick(b.dataset.psort); redraw(); });
   const ta = $('#pl-codes');
   if (ta) ta.onchange = e => { plan.codes = e.target.value; plan.n = 100; redraw(); };

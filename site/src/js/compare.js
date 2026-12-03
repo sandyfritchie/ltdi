@@ -2,6 +2,15 @@
 // (Google and Apple speech-to-text), or one provider across several technologies; never both at once.
 // Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts, and only
 // where it lists the language itself: a spoken variety doesn't count through the standard its speakers write.
+import { $, CFG, LANGS, LH, esc, people } from './core.js';
+import {
+  COUNTRY_NAMES, REGIONS, countryPicker, countrySel, inView, regionPicker, regionSel, reopen, reopenCountries,
+  setCountryQuery, vSpk, wireCountries
+} from './opportunities.js';
+import { TIER_KEYS, TIER_LABEL, tierPicker, tierSel, wireMsel } from './ranking.js';
+import { PROV, PROV_ALL, SVC, TICON } from './language.js';
+import { mainIds } from './charts-map.js';
+import { filterParams, filtersFromHash } from './routing.js';
 const CMP_MAIN = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more').map(([k]) => k);
 const cmp = { m: 'p', t: 'speech_input', provs: null, p: 'google', techs: null, diff: false, n: 100 };
 const cmpProvName = p => PROV_ALL[p] || p;
@@ -32,7 +41,7 @@ function cmpHash() {
   const f = filterParams(false, 'ctry').toString().replace(/%2C/g, ',').replace(/%7C/g, '|');  // the filters too (ctry: c is the columns here)
   return `#compare?${q}${cmp.diff ? '&d=1' : ''}${f ? '&' + f : ''}`;
 }
-function cmpFromHash(h) {
+export function cmpFromHash(h) {
   const q = new URLSearchParams(h.split('?')[1] || '');
   filtersFromHash(h, 'ctry', false);
   cmp.diff = q.get('d') === '1';
@@ -67,7 +76,7 @@ function cmpScope() {
   const where = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c] || c.toUpperCase()) : [...regionSel];
   return `${tiers.length ? `${list(tiers)} languages` : 'languages'}${where.length ? ` of ${list(where)}` : ''}`;
 }
-function comparePage() {
+export function comparePage() {
   const cols = cmpCols(), rows = cmpRows(cols), shown = rows.slice(0, cmp.n);
   const count = i => rows.filter(r => r.lv[i] !== 'none').length;
   const head = ([t, p], i) => {
@@ -95,7 +104,7 @@ function comparePage() {
   const redraw = () => { history.replaceState(history.state, '', cmpHash()); const y = scrollY; comparePage(); scrollTo(0, y); };
   $('#cm-m').onchange = e => { cmp.m = e.target.value; cmp.n = 100; redraw(); };
   $('#cm-diff').onchange = e => { cmp.diff = e.target.checked; cmp.n = 100; redraw(); };
-  $('#cmresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); cmp.n = 100; redraw(); };
+  $('#cmresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); cmp.n = 100; redraw(); };
   if ($('#cm-t')) $('#cm-t').onchange = e => { cmp.t = e.target.value; cmp.provs = null; cmp.n = 100; redraw(); };
   if ($('#cm-p')) $('#cm-p').onchange = e => { cmp.p = e.target.value; cmp.techs = null; cmp.n = 100; redraw(); };
   if ($('#cm-add')) $('#cm-add').onchange = e => {

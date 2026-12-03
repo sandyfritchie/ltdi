@@ -54,6 +54,9 @@ jobs:
           node-version: "22"
       - name: Install the browser test tools
         run: npm ci && npx playwright install --with-deps chromium
+      # the app's ES modules: every name imported or the browser's, imports exported, none assigned
+      - name: The site's script modules
+        run: node tests/js/modules.mjs
       - name: Browser checks
         run: |
           python tools/serve.py 8765 &

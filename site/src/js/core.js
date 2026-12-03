@@ -1,32 +1,36 @@
 // The public site loads its data as data/index.js (window.LTDI_DATA, LTDI_MAP, LTDI_LANGS) and gives each
 // language its own address, /language/<code>; the preview inlines the data and uses #lang-<code>.
-const DATA = window.LTDI_DATA || JSON.parse(document.getElementById('ltdi-data').textContent);
-const PATHS = !!window.LTDI_DATA;
-const LH = code => PATHS ? `/language/${code}` : `#lang-${code}`;  // a language page's address
+import { countryIn, inView } from './opportunities.js';
+import { TIER_DESC, TIER_LABEL, altNames } from './ranking.js';
+import { GEO, mapPage, setMapFocus, setMapFocusFresh } from './charts-map.js';
+import { route } from './routing.js';
+export const DATA = window.LTDI_DATA || JSON.parse(document.getElementById('ltdi-data').textContent);
+export const PATHS = !!window.LTDI_DATA;
+export const LH = code => PATHS ? `/language/${code}` : `#lang-${code}`;  // a language page's address
 // Views with a page of their own on the public site (ltdi/pages.py), so search engines can find them
-const VIEW_PATH = /^\/(about|opportunities)\/?$/;
+export const VIEW_PATH = /^\/(about|opportunities)\/?$/;
 // The current view: lang-yo for /language/yo, about for /about, otherwise what follows the #
-function curRoute() {
+export function curRoute() {
   const m = PATHS && location.pathname.match(/^\/language\/([a-z0-9]+)\/?$/);
   const v = PATHS && !location.hash && location.pathname.match(VIEW_PATH);
   return v ? v[1] : m && (!location.hash || location.hash.startsWith('#lang-')) ? 'lang-' + m[1] : location.hash.slice(1);
 }
 // The view without the filters in its address (#ranking?r=Africa -> ranking)
-const curView = () => curRoute().split('?')[0];
+export const curView = () => curRoute().split('?')[0];
 // Go to a view: languages by their path, everything else by its # on the home page
-function go(h) {
+export function go(h) {
   if (!PATHS) { location.hash = h; return; }
   const m = h.match(/^lang-([a-z0-9]+)$/);
   history.pushState(null, '', m ? `/language/${m[1]}` : VIEW_PATH.test('/' + h) ? '/' + h : '/#' + h);
   route();
 }
-const REGION_OF = { A: 'Africa', S: 'South Asia', R: 'Rest of Asia', E: 'Europe', M: 'Americas', O: 'Oceania' };
+export const REGION_OF = { A: 'Africa', S: 'South Asia', R: 'Rest of Asia', E: 'Europe', M: 'Americas', O: 'Oceania' };
 // Extinct languages keep their pages and turn up in search, but are left out of the ranking, totals,
 // charts and map (LANGS) unless chosen in the ranking's endangerment drop-down
-const ALL = DATA.languages, BY = Object.fromEntries(ALL.map(l => [l.code, l]));
-const LANGS = ALL.filter(l => !l.extinct);
-const CFG = DATA.config.dimensions, L = DATA.labels;
-const numWord = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || String(n);
+export const ALL = DATA.languages, BY = Object.fromEntries(ALL.map(l => [l.code, l]));
+export const LANGS = ALL.filter(l => !l.extinct);
+export const CFG = DATA.config.dimensions, L = DATA.labels;
+export const numWord = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || String(n);
 // The page carries an index (every language's scores, coverage and gaps, and the top opportunities).
 // Each language's own detail (facts, opportunities, reach by country) is embedded when small,
 // otherwise fetched the first time one of its pages opens, from data/lang/<shard>.json, which holds
@@ -34,9 +38,9 @@ const numWord = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven
 const EMBED = window.LTDI_DATA ? window.LTDI_LANGS || null : JSON.parse(document.getElementById('ltdi-langs').textContent || 'null');
 const SHARDS = {};
 // a file that failed to load isn't kept: the next view that needs it fetches it again
-const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(`${r.status} ${u}`); return r.json(); });
+export const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(`${r.status} ${u}`); return r.json(); });
 const shard = n => SHARDS[n] ??= getJSON(`data/lang/${n}.json?v=${DATA.v}`).catch(e => { delete SHARDS[n]; throw e; });
-const RULES = DATA.rules, RES = DATA.resources;
+export const RULES = DATA.rules, RES = DATA.resources;
 DATA.facts = {};
 const LEVEL_CODE = { f: 'full', p: 'part', o: 'open', n: 'none' };
 const GAP_CODE = { n: 'none', o: 'open' };
@@ -71,13 +75,13 @@ for (const l of ALL) {
 // An opportunity carries only what differs by language; the rest is on its rule
 const withRule = (o, lang) => ({ ...RULES[o.key], ...o, id: `${lang}-${o.key}` });
 // The top opportunities worldwide (data/top_opportunities.json), fetched when the Opportunities tab first needs them
-let TOP = [], TOPP;
+export let TOP = [], TOPP;
 // every opportunity, its priorities worked out from b, u and m as ltdi.opportunities.rank does
 const oppReach = n => Math.max(0, Math.log10(Math.max(n, 1)) - 4);
 // the file is a table (build_site.table_opps): each row's texts by their place in the lists beside it
 const untable = t => t.rows ? t.rows.map(([k, s, f, z, b, u0, u1, u2, m, lang]) =>
   ({ key: t.keys[k], short: t.shorts[s], fact: t.facts[f], size: t.sizes[z], b, u: [u0, u1, u2], m, lang })) : t;
-const topOpps = () => TOPP ??= getJSON(`data/top_opportunities.json?v=${DATA.v}`).then(untable).catch(() => { TOPP = null; return []; }).then(t => (TOP = t.map(o => withRule({ ...o,
+export const topOpps = () => TOPP ??= getJSON(`data/top_opportunities.json?v=${DATA.v}`).then(untable).catch(() => { TOPP = null; return []; }).then(t => (TOP = t.map(o => withRule({ ...o,
   priority: oppReach(o.u[0]) * o.b, priority_now: oppReach(o.u[1]) * o.b, priority_5y: oppReach(o.u[2]) * o.b * o.m }, o.lang))));
 // With countries or regions chosen, every opportunity of the languages spoken there (data/country_opportunities.json
 // lists each country's languages and speakers, fetched once), ranked by reach there: each one's potential
@@ -85,10 +89,10 @@ const topOpps = () => TOPP ??= getJSON(`data/top_opportunities.json?v=${DATA.v}`
 // weight) [x momentum], as for the global list
 let COPP = null;
 // The over-time history, for the Charts page only (data/history.json), fetched when that first opens
-let HIST = null, HISTP;
-const histData = () => HISTP ??= getJSON(`data/history.json?v=${DATA.v}`).catch(() => { HISTP = null; return null; }).then(h => (HIST = h));
+export let HIST = null, HISTP;
+export const histData = () => HISTP ??= getJSON(`data/history.json?v=${DATA.v}`).catch(() => { HISTP = null; return null; }).then(h => (HIST = h));
 const countryOpps = () => COPP ??= getJSON(`data/country_opportunities.json?v=${DATA.v}`).catch(e => { COPP = null; throw e; });
-async function countryPool() {
+export async function countryPool() {
   const [d] = await Promise.all([countryOpps(), topOpps()]), here = new Map();
   // the countries chosen, or every country in the regions chosen
   for (const [c, rows] of Object.entries(d.by_country)) if (countryIn(c)) for (const [lang, n] of rows) here.set(lang, (here.get(lang) || 0) + n);
@@ -100,7 +104,7 @@ async function countryPool() {
 }
 // A kit item's link: Wikipedia's is the language's own Wikipedia, not the dumps page
 const kitLink = (c, i) => { const f = DATA.facts[c][i]; return /^wikipedia_/.test(i) && f && /\.wikipedia\.org\//.test(f.url) ? { link: f.url } : {}; };
-async function need(...codes) {
+export async function need(...codes) {
   await Promise.all(codes.filter(c => BY[c] && !BY[c].opportunities).map(async c => {
     const d = EMBED ? EMBED[c] : (await shard(BY[c].shard))[c];
     const l = BY[c];
@@ -186,7 +190,7 @@ const pickedCode = v => { const m = /\(([^()]+)\)\s*$/.exec(v || ''); return m &
 //   map      charts: the choice is found on the map
 //   go       anywhere else: the choice's page opens
 let navMode = 'go', navFilter = null;
-function navBox(mode, placeholder, value = '') {
+export function navBox(mode, placeholder, value = '') {
   const inp = document.getElementById('go');
   navMode = mode; navFilter = null;
   inp.placeholder = placeholder; inp.setAttribute('aria-label', placeholder);
@@ -213,35 +217,35 @@ document.getElementById('go').addEventListener('change', e => {
   if (!c) return;
   e.target.value = ''; e.target.blur();
   if (navMode === 'map' && GEO && document.getElementById('worldmap')) {
-    mapFocus = c; mapFocusFresh = true;
+    setMapFocus(c); setMapFocusFresh(true);
     const y = scrollY; mapPage(); scrollTo(0, y);  // the page stays put, so the box stays in reach
   } else go('lang-' + c);
 });
-const DIMS = [['tech', 't', '--tech'], ['data', 'd', '--data']];  // the order on a language's page
-const $ = (s, el = document) => el.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const DIMS = [['tech', 't', '--tech'], ['data', 'd', '--data']];  // the order on a language's page
+export const $ = (s, el = document) => el.querySelector(s);
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const OT = DATA.opportunity_types;
 // Where the floor lifts a dimension, its unfloored score: what the rank goes by among languages the floor puts level
-const rawText = l => l.raw ? `Before the floor of ${DATA.config.meta.floor}: ${DIMS.filter(([k]) => k in l.raw).map(([k]) => `${CFG[k].label.toLowerCase()} ${l.raw[k].toFixed(3)}`).join(', ')}` : '';
+export const rawText = l => l.raw ? `Before the floor of ${DATA.config.meta.floor}: ${DIMS.filter(([k]) => k in l.raw).map(([k]) => `${CFG[k].label.toLowerCase()} ${l.raw[k].toFixed(3)}`).join(', ')}` : '';
 
 // A language's tier [key, label]; or of a tier key ("through German": the standard's tier)
-const tierOf = l => { const k = typeof l === 'string' ? l : l.tier; return [k, TIER_LABEL[k] || k]; };
-const tierChip = l => { const [c, t] = tierOf(l); return `<span class="tier ${c}"${TIER_DESC[c] ? ` title="${esc(TIER_DESC[c])}"` : ''}>${esc(t)}</span>`; };
-function people(n) {
+export const tierOf = l => { const k = typeof l === 'string' ? l : l.tier; return [k, TIER_LABEL[k] || k]; };
+export const tierChip = l => { const [c, t] = tierOf(l); return `<span class="tier ${c}"${TIER_DESC[c] ? ` title="${esc(TIER_DESC[c])}"` : ''}>${esc(t)}</span>`; };
+export function people(n) {
   if (!n) return '—';
   if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
   if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + 'M';
   if (n >= 1e3) return Math.round(n / 1e3) + 'K';
   return String(Math.round(n));
 }
-function big(n) {
+export function big(n) {
   if (n >= 1e12) return (n / 1e12).toFixed(1) + 'T';
   if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B';
   if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
   if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
   return n.toLocaleString();
 }
-function showValue(f) {
+export function showValue(f) {
   if (!f) return 'not collected';
   const v = f.value;
   if (f.unit === 'bool') return v ? 'Yes' : 'No';
@@ -263,5 +267,6 @@ function showValue(f) {
   if (/^benchmarks of \d+$/.test(f.unit)) return `${v} of ${f.unit.split(' ').pop()}`;
   return v;
 }
-const bar = (v, color) => `<div class="bar"><i style="width:${(v * 100).toFixed(1)}%;${color ? `background:var(${color})` : ''}"></i></div>`;
-
+export const bar = (v, color) => `<div class="bar"><i style="width:${(v * 100).toFixed(1)}%;${color ? `background:var(${color})` : ''}"></i></div>`;
+// for other modules, which can read these bindings but not assign them
+export function setNavFilter(v) { navFilter = v; }

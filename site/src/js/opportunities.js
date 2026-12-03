@@ -1,51 +1,59 @@
 // ---------------------------------------------------------- opportunities
+import {
+  $, BY, CFG, DATA, L, LANGS, LH, REGION_OF, TOP, countryPool, curRoute, curView, esc, go, navBox, need, people,
+  showValue, tierOf, topOpps
+} from './core.js';
+import { TIER_KEYS, msel, pctBand, tierPicker, tierSel, wireMsel } from './ranking.js';
+import { COMMERCIAL, ROLE_OF, SVC, TW, fmtDay } from './language.js';
+import { AREAS, GEO, onMap, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
+import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
 const WEIGHT = {
   '5y': { key: 'priority_5y', label: 'Users in five years', note: 'speakers expected to be online in five years, with a boost where that number is growing fast' },
   now: { key: 'priority_now', label: 'Users today', note: 'speakers who are online today' },
   speakers: { key: 'priority', label: 'All speakers', note: 'every speaker, online or not' },
 };
-let weight = '5y';
-const prio = o => o[WEIGHT[weight].key] ?? o.priority;
+export let weight = '5y';
+export const prio = o => o[WEIGHT[weight].key] ?? o.priority;
 
 const TEAMS = DATA.teams;
 const REGION_ORDER = ['Africa', 'South Asia', 'Rest of Asia', 'Europe', 'Americas', 'Oceania'];
-const REGIONS = REGION_ORDER.filter(r => LANGS.some(l => l._rg.has(r)));
+export const REGIONS = REGION_ORDER.filter(r => LANGS.some(l => l._rg.has(r)));
 // Regions are tick-boxes, so several can be looked at together (all of Asia; Africa and South Asia).
 // None ticked means every region; ticking them all clears the set.
-const regionSel = new Set();
-const inRegion = l => !regionSel.size || [...regionSel].some(r => l._rg.has(r));
+export const regionSel = new Set();
+export const inRegion = l => !regionSel.size || [...regionSel].some(r => l._rg.has(r));
 // Countries: languages spoken there (LinguaMeta's country list), several at once like regions
-const countrySel = new Set();
+export const countrySel = new Set();
 let countryQuery = '';  // what's typed in the country drop-down's search box
-const inCountry = l => !countrySel.size || [...countrySel].some(c => l._cc.has(c));
+export const inCountry = l => !countrySel.size || [...countrySel].some(c => l._cc.has(c));
 // region, country and tier together (the tier set is shared by every page)
-const inView = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0]));
-const COUNTRY_NAMES = DATA.country_names || {};
+export const inView = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0]));
+export const COUNTRY_NAMES = DATA.country_names || {};
 // A rank, with "=" where languages share a score (and so a rank): "=1,914"
 // Where the rank falls in 90% of re-scorings with other reasonable weights, goalposts and floors (ltdi.sensitivity)
 const rangeText = l => l.rr && l.rr[0] !== l.rr[1] ? `${l.rr[0].toLocaleString()}–${l.rr[1].toLocaleString()}` : '';
-const rankTitle = l => [l.tied ? `Tied with ${l.tied.toLocaleString()} other ${l.tied === 1 ? 'language' : 'languages'}` : '',
+export const rankTitle = l => [l.tied ? `Tied with ${l.tied.toLocaleString()} other ${l.tied === 1 ? 'language' : 'languages'}` : '',
   rangeText(l) ? `Ranks ${rangeText(l)} under other reasonable weightings` : ''].filter(Boolean).join('\n');
-const rankLabel = l => l.rank ? `${l.tied ? '=' : ''}${l.rank.toLocaleString()}` : '–';
+export const rankLabel = l => l.rank ? `${l.tied ? '=' : ''}${l.rank.toLocaleString()}` : '–';
 const COUNTRY_REGION = DATA.country_regions || {}, COUNTRY_ONLINE = DATA.country_online || {};
 // Speakers in view: with a region or country chosen, a language counts only its speakers in the
 // countries chosen (or the chosen regions' countries), from LinguaMeta's per-country figures; online,
 // each country's share of people using the internet. English in Africa is its speakers in Nigeria,
 // South Africa and the rest, not its world total.
-const narrowed = () => regionSel.size > 0 || countrySel.size > 0;
-const countryIn = c => (!countrySel.size || countrySel.has(c)) && (!regionSel.size || regionSel.has(REGION_OF[COUNTRY_REGION[c]]));
+export const narrowed = () => regionSel.size > 0 || countrySel.size > 0;
+export const countryIn = c => (!countrySel.size || countrySel.has(c)) && (!regionSel.size || regionSel.has(REGION_OF[COUNTRY_REGION[c]]));
 function inViewCounts(l) {
   const cs = Object.entries(l._cs), here = cs.filter(([c]) => countryIn(c)), known = here.filter(([, n]) => n);
   if (known.length) return known;
   // no per-country figure: the whole language if all of it is in view (or it has no countries listed)
   return (!cs.length || here.length === cs.length) && l.speakers ? null : [];
 }
-function vSpk(l) {
+export function vSpk(l) {
   if (!narrowed()) return l.speakers;
   const k = inViewCounts(l);
   return k === null ? l.speakers : k.reduce((n, [, x]) => n + x, 0);
 }
-function vOn(l) {
+export function vOn(l) {
   if (!narrowed()) return l.online;
   const k = inViewCounts(l), rate = l.speakers && l.online ? l.online / l.speakers : null;
   if (k === null) return l.online;
@@ -58,7 +66,7 @@ const COUNTRIES = Object.keys(COUNTRY_N).filter(c => COUNTRY_NAMES[c]).sort((a, 
 // Names for the chosen countries' main languages on the areas map: the ten with the most speakers in
 // each country (LinguaMeta's per-country figures, then the area they cover there), at the most central
 // point of their largest piece inside it (from the areas step)
-function areaLabels() {
+export function areaLabels() {
   const L = (AREAS && AREAS.labels) || {}, seen = new Set(), out = [];
   for (const c of countrySel) {
     const rows = (L[c] || []).filter(([code]) => BY[code] && !BY[code].extinct && inView(BY[code]) && onMap(BY[code]));
@@ -70,8 +78,8 @@ function areaLabels() {
 // Two hundred countries: the drop-down has a search box, and lists the ticked ones first. With regions
 // chosen it lists only their countries, and choosing regions drops the countries outside them.
 const countryInRegions = c => !regionSel.size || regionSel.has(REGION_OF[COUNTRY_REGION[c]]);
-const pruneCountries = () => { for (const c of [...countrySel]) if (!countryInRegions(c)) countrySel.delete(c); };
-function countryPicker() {
+export const pruneCountries = () => { for (const c of [...countrySel]) if (!countryInRegions(c)) countrySel.delete(c); };
+export function countryPicker() {
   const opts = COUNTRIES.filter(countryInRegions).sort((a, b) => countrySel.has(b) - countrySel.has(a));
   const label = !countrySel.size ? 'All countries' : COUNTRIES.filter(c => countrySel.has(c)).map(c => COUNTRY_NAMES[c]).join(', ');
   const q = countryQuery.trim().toLowerCase();
@@ -82,7 +90,7 @@ function countryPicker() {
 }
 // The country drop-down: as wireMsel, plus its search box, which filters the list as you type and
 // keeps its text and focus when ticking redraws the list
-function wireCountries(wrap, draw) {
+export function wireCountries(wrap, draw) {
   const d = $(`#${wrap} details`), find = d.querySelector('.msel-find');
   const filter = () => {
     const q = find.value.trim().toLowerCase(); countryQuery = find.value;
@@ -111,12 +119,12 @@ function wireCountries(wrap, draw) {
   };
   d.onclick = e => { if (e.target.closest('.msel-clear')) { countrySel.clear(); countryQuery = ''; redraw(); draw(); } };
 }
-const regionPicker = () => msel('regsel', regionSel, REGIONS.map(r => [r, r, '', ` <span class="cnt">${LANGS.filter(l => l._rg.has(r)).length.toLocaleString()}</span>`]),
+export const regionPicker = () => msel('regsel', regionSel, REGIONS.map(r => [r, r, '', ` <span class="cnt">${LANGS.filter(l => l._rg.has(r)).length.toLocaleString()}</span>`]),
   'All regions', 'All regions', '', 'Show all regions');
 const regionNames = () => { const r = countrySel.size ? COUNTRIES.filter(c => countrySel.has(c)).map(c => COUNTRY_NAMES[c]) : REGIONS.filter(x => regionSel.has(x)); return r.length < 3 ? r.join(' and ') : `${r.slice(0, -1).join(', ')} and ${r.at(-1)}`; };
 // The map frame for the countries ticked (their outlines, and a box around their mainlands), else
 // for the regions ticked: their outlines together, and a box around them all
-function regionFrame() {
+export function regionFrame() {
   const C = GEO.basemap.countries, cs = C ? [...countrySel].map(c => C[c]).filter(Boolean) : [];
   const R = GEO.basemap.regions, fs = cs.length ? cs : R ? [...regionSel].map(r => R[r]).filter(Boolean) : [];
   if (!fs.length) return null;
@@ -132,7 +140,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') document.querySelectorAll('details.msel[open], details.info[open]').forEach(d => { d.open = false; d.querySelector('summary')?.focus(); });
 });
 // A small "i" after a fact, opening a note about it (where its figures come from, how it's counted)
-function infoTip(label, html) {
+export function infoTip(label, html) {
   return `<details class="info"><summary aria-label="${esc(label)}" title="${esc(label)}">i</summary><div class="info-pop" role="note">${html}</div></details>`;
 }
 // keep an opened note inside the window
@@ -144,8 +152,8 @@ document.addEventListener('toggle', e => {
   const r = pop.getBoundingClientRect(), over = r.right - (document.documentElement.clientWidth - 12);
   if (over > 0) pop.style.left = `${-8 - over}px`;
 }, true);
-const reopen = wrap => { const d = $(`#${wrap} details`); if (d) d.open = true; };
-const reopenCountries = wrap => { const d = $(`#${wrap} details`); if (!d) return; d.open = true;
+export const reopen = wrap => { const d = $(`#${wrap} details`); if (d) d.open = true; };
+export const reopenCountries = wrap => { const d = $(`#${wrap} details`); if (!d) return; d.open = true;
   const f = d.querySelector('.msel-find'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } };
 // One opportunity as on a language's page: the action, its one line and its size; the language named
 // above it where the list spans languages
@@ -179,7 +187,7 @@ function oppGroup(g) {
 
 let team = 'all', shownGroups = GROUPS_SHOWN, docAll = false;
 let withVarieties = false;  // varieties whose speakers write a major standard (Egyptian Arabic, Wu): off by default, as on the Plan page
-async function opportunities(lang) {
+export async function opportunities(lang) {
   const focus = lang && BY[lang] ? BY[lang] : null, r = curView();
   if (focus) await need(focus.code);
   else if (!narrowed()) await topOpps();
@@ -215,7 +223,7 @@ async function opportunities(lang) {
   if ($('#orwrap')) wireMsel('orwrap', regionPicker, regionSel, REGIONS.length, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen('orwrap'); });
   if ($('#octrywrap')) wireCountries('octrywrap', async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopenCountries('octrywrap'); });
   if ($('#otierwrap')) wireMsel('otierwrap', tierPicker, tierSel, TIER_KEYS.length, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen('otierwrap'); });
-  $('#opsel').onchange = e => { provider = e.target.value; team = 'all'; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
+  $('#opsel').onchange = e => { setProvider(e.target.value); team = 'all'; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   const more = $('#showmore'); if (more) more.onclick = () => { shownGroups += GROUPS_MORE; opportunities(lang); };
   const every = $('#showall'); if (every) every.onclick = () => { shownGroups = groups.length; opportunities(lang); };
   const da = $('#docall'); if (da) da.onclick = () => { docAll = true; opportunities(lang); };
@@ -237,7 +245,7 @@ function kitGroups(kit) {
   return [...out];
 }
 
-async function oppDetail(id) {
+export async function oppDetail(id) {
   const l = BY[id.split('-')[0]];
   if (!l) return opportunities();
   const r = curRoute();
@@ -304,4 +312,5 @@ async function oppDetail(id) {
     catch { e.target.textContent = url; }
   };
 }
-
+// for other modules, which can read these bindings but not assign them
+export function setCountryQuery(v) { countryQuery = v; }

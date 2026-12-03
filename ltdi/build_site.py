@@ -21,6 +21,7 @@ import hashlib
 import json
 import math
 import re
+from pathlib import Path
 import shutil
 from collections import Counter, defaultdict
 from html import escape as html_escape
@@ -622,14 +623,38 @@ def static_summary(scores: dict) -> str:
             f"<table><thead><tr><th>Rank</th><th>Language</th><th>LTDI</th><th>Tier</th></tr></thead><tbody>{rows}</tbody></table></div></noscript>")
 
 
+IMPORT = re.compile(r"^import (?:\{[^}]*\} from )?'(\./[\w-]+\.js)';\n", re.M)
+
+
+def join_modules(entry: Path) -> str:
+    """The app's ES modules (site/src/js) as one script, for the preview's inline script and the site's
+    app.js: the modules the entry imports, in its order, each without its import lines and with its
+    exports made plain declarations, so they share one scope as the sections of one script. Modules
+    import only from the entry's list, and each runs after those it needs at load time (the entry's order);
+    tests/js/modules.mjs checks the imports and exports as a browser would."""
+    order = [m.group(1) for m in IMPORT.finditer(entry.read_text(encoding="utf-8"))]
+    parts = []
+    for name in order:
+        text = (entry.parent / name).read_text(encoding="utf-8")
+        text = re.sub(r"^export (?=(?:async )?function |const |let |class )", "", IMPORT.sub("", text), flags=re.M)
+        assert not re.search(r"^\s*(?:import|export)\b", text, re.M), f"{name}: an import or export the joiner doesn't handle"
+        parts.append(text.removesuffix("\n"))
+    return "\n".join(parts)
+
+
 def template() -> str:
     """The page's source, site/src/page.html, with each <!--#include path--> line replaced by that file
-    from site/src (styles.css, and the app's script in sections under js/)."""
+    from site/src (styles.css), and <!--#modules js/main.js--> by the app's modules joined (join_modules)."""
     src = SITE / "src"
     out = []
     for line in (src / "page.html").read_text(encoding="utf-8").split("\n"):
-        m = re.fullmatch(r"<!--#include (\S+)-->", line)
-        out.append((src / m.group(1)).read_text(encoding="utf-8").removesuffix("\n") if m else line)
+        m = re.fullmatch(r"<!--#(include|modules) (\S+)-->", line)
+        if not m:
+            out.append(line)
+        elif m.group(1) == "modules":
+            out.append(join_modules(src / m.group(2)))
+        else:
+            out.append((src / m.group(2)).read_text(encoding="utf-8").removesuffix("\n"))
     return "\n".join(out)
 
 

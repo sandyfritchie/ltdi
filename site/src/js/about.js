@@ -1,5 +1,9 @@
 // ---------------------------------------------------------------- about
 // What's tracked, the rule for including a service, and what's known to be missing
+import { $, DATA, LANGS, LH, PATHS, curRoute, esc, numWord } from './core.js';
+import { TIER_KEYS, TIER_LABEL } from './ranking.js';
+import { PROV_ALL, PROV_ORDER } from './language.js';
+import { TIERC, officialNames } from './charts-map.js';
 function inclusionSection() {
   const S = DATA.services;
   const by = role => S.filter(s => s.role === role);
@@ -51,14 +55,14 @@ function validationSection() {
 }
 // How a service's languages are counted, said wherever a count appears (About, Charts, For providers)
 const COUNTING_NOTE = "Each count is the number of distinct languages in the provider's own published list, read from the page linked on every language's profile. A list often has several entries for one language: English for each country, a language in two scripts, or both a language and its varieties. Those count once here, so a count is usually lower than the company's own figure, which may count them separately.";
-const CORRECTIONS_EMAIL = 'corrections@langtechindex.org';
+export const CORRECTIONS_EMAIL = 'corrections@langtechindex.org';
 const SUPPORT_EMAIL = 'support@langtechindex.org';
 const INDEPENDENCE = "The Index is maintained by Sandy Ritchie, an independent researcher previously at Google and Google DeepMind. The Index has no funding from, and no affiliation with, any company or organisation whose products or data it tracks, and every company is counted by the same rules.";
 // Services listed by provider, alphabetically (open source and benchmarks last), then by name
 const provRank = p => { const i = PROV_ORDER.indexOf(p); return i < 0 ? PROV_ORDER.length : i; };
 const svcSort = (a, b) => provRank(a[1]) - provRank(b[1]) || a[0].localeCompare(b[0]);
 // For providers: how a company's numbers are made, which companies count, and how to correct them
-function providersPage() {
+export function providersPage() {
   const C = DATA.coverage || { tech: [] }, T = DATA.config.dimensions.tech.technologies;
   const role = r => ({ consumer: 'Worldwide', regional: 'Some regions', open: 'Open model', quality: 'Benchmark' })[r] || r;
   // LLM lists differ in kind (an app's interface languages, or a model's), so say which each is
@@ -98,7 +102,7 @@ function providersPage() {
   </article>`;
 }
 // What the Index is for, how far each source reaches, and the limits of the data, sources and views
-const REPO_URL = 'https://github.com/sandyfritchie/ltdi';
+export const REPO_URL = 'https://github.com/sandyfritchie/ltdi';
 // The database download (ltdi/export.py writes the files and data/database.json when the site is published)
 const DB_TABLES = [
   ['languages', 'One row per language or variety: codes, names, speakers, countries, scripts, endangerment'],
@@ -113,7 +117,7 @@ const DB_TABLES = [
 ];
 let DB_INFO = null;
 const dbCite = () => `Ritchie, Sandy (${DATA.edition.slice(0, 4)}). Language Technology Development Index (LTDI) database, edition ${DATA.edition}. https://langtechindex.org/#download`;
-function downloadPage() {
+export function downloadPage() {
   const ed = DATA.edition, csvFile = `data/ltdi-database-${ed}.zip`, sqlFile = `data/ltdi-database-${ed}-sqlite.zip`;
   const mb = b => b ? `${(b / 1e6).toFixed(1)} MB` : '';
   const fill = () => {
@@ -171,7 +175,7 @@ print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code
   else fetch(`data/database.json?v=${DATA.v}`).then(r => r.ok ? r.json() : null).then(j => { if (j) { DB_INFO = j; fill(); } }).catch(() => {});
 }
 const citeText = () => `Ritchie, Sandy (${DATA.edition.slice(0, 4)}). Language Technology Development Index (LTDI), edition ${DATA.edition} (methodology ${DATA.config.meta.methodology_version}). https://langtechindex.org`;
-function about() {
+export function about() {
   const C = DATA.coverage || { n: LANGS.length, meta: [], data: [], tech: [] }, N = C.n;
   const pct = n => { const p = n / N * 100; return p > 0 && p < 1 ? '<1%' : Math.round(p) + '%'; };
   const row = (label, n, extra = '') => `<tr><td>${label}</td><td class="num">${n.toLocaleString()}</td>

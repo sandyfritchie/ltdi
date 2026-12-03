@@ -1,33 +1,43 @@
 // ---------------------------------------------------------------- ranking
+import {
+  $, BY, CFG, DATA, DIMS, LANGS, LH, TOP, bar, countryPool, esc, go, navBox, need, people, rawText, setNavFilter,
+  tierChip, tierOf, topOpps
+} from './core.js';
+import {
+  REGIONS, countryPicker, countrySel, inView, narrowed, prio, pruneCountries, rankLabel, rankTitle, regionPicker,
+  regionSel, setCountryQuery, vOn, vSpk, weight, wireCountries
+} from './opportunities.js';
+import { PROV_ALL, SVC, TICON } from './language.js';
+import { TIERC, mainIds, ownOffers, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
 let query = '', rankAll = false, rankShown = 100, sortBy = 'rank', sortDir = 1, sortChosen = false;  // until a column is chosen: by rank, or by speakers with a region or country chosen
-const tierSel = new Set();  // tiers shown in the ranking; empty means all
+export const tierSel = new Set();  // tiers shown in the ranking; empty means all
 let showGaps = false;       // only languages with something in the Gaps column
 // UNESCO's levels as LinguaMeta gives them; "extinct" covers languages LTDI keeps out of the ranking
 const END_LEVELS = [['not_endangered', 'Not endangered'], ['vulnerable', 'Vulnerable'], ['definitely_endangered', 'Definitely endangered'],
   ['severely_endangered', 'Severely endangered'], ['critically_endangered', 'Critically endangered'], ['revitalizing', 'Revitalizing'],
   ['extinct', 'Extinct'], ['none', 'Not assessed']];
-const END_LABEL = Object.fromEntries(END_LEVELS);
-const END_SOURCE = { linguameta: 'from LinguaMeta', glottolog: 'from Glottolog 5.4',
+export const END_LABEL = Object.fromEntries(END_LEVELS);
+export const END_SOURCE = { linguameta: 'from LinguaMeta', glottolog: 'from Glottolog 5.4',
   member: 'from its most-spoken member language', review: 'reviewed by the LTDI team' };
-const endKey = l => l.extinct ? 'extinct' : l.endangerment || 'none';
+export const endKey = l => l.extinct ? 'extinct' : l.endangerment || 'none';
 // Tiers ([tiers] in the methodology): score cut-offs for the top three, then stages by what's recorded
-const TIER_KEYS = [...DATA.config.tiers.cutoffs.map(([k, t]) => [k, t]), ...DATA.config.tiers.stages];
-const TIER_LABEL = Object.fromEntries(TIER_KEYS);
+export const TIER_KEYS = [...DATA.config.tiers.cutoffs.map(([k, t]) => [k, t]), ...DATA.config.tiers.stages];
+export const TIER_LABEL = Object.fromEntries(TIER_KEYS);
 // what each tier means, on hover: the score range for the top three, what's recorded for the stages
-const TIER_DESC = Object.fromEntries([...DATA.config.tiers.cutoffs.map(([k, t, c], i, a) => [k, `${t}: LTDI ${c.toFixed(2)}${i ? `–${a[i - 1][2].toFixed(2)}` : ' and above'}`]),
+export const TIER_DESC = Object.fromEntries([...DATA.config.tiers.cutoffs.map(([k, t, c], i, a) => [k, `${t}: LTDI ${c.toFixed(2)}${i ? `–${a[i - 1][2].toFixed(2)}` : ' and above'}`]),
   ...DATA.config.tiers.stages.map(([k, t, d]) => [k, `${t}: ${d.charAt(0).toLowerCase() + d.slice(1)}`])]);
 // A drop-down of tick boxes, so several values can be chosen at once (Medium and Low, say)
-function msel(id, sel, opts, none, all, prefix, clear) {
+export function msel(id, sel, opts, none, all, prefix, clear) {
   const label = !sel.size ? none : sel.size === opts.length && all ? all
     : prefix + opts.filter(([k]) => sel.has(k)).map(([, t]) => t).join(', ');
   return `<details class="msel" id="${id}"><summary aria-label="${esc(none)}">${esc(label)}</summary><div class="msel-pop">
     ${opts.map(([k, t, mark, after = '']) => `<label><input type="checkbox" value="${k}"${sel.has(k) ? ' checked' : ''}>${mark}${esc(t)}${after}</label>`).join('')}
     ${sel.size ? `<button type="button" class="msel-clear">${esc(clear)}</button>` : ''}</div></details>`;
 }
-const tierPicker = () => msel('tiersel', tierSel, TIER_KEYS.map(([k, t]) => [k, t, `<i style="background:var(${TIERC[k]})"></i>`]),
+export const tierPicker = () => msel('tiersel', tierSel, TIER_KEYS.map(([k, t]) => [k, t, `<i style="background:var(${TIERC[k]})"></i>`]),
   'All tiers', 'All tiers', '', 'Show all tiers');
 // Wire a drop-down: ticking updates the set, redraws, and keeps the drop-down open
-function wireMsel(wrap, make, sel, size, draw) {
+export function wireMsel(wrap, make, sel, size, draw) {
   const d = $(`#${wrap} details`);
   // the picker is drawn again (and often the whole view): focus goes back to the box just ticked, or to
   // the picker's button after Clear, so a keyboard user carries on where they were
@@ -138,7 +148,7 @@ function gapsCell(l) {
 // Totals for the languages in view: speakers and online (summed per language, so people who speak
 // several are counted in each), the share of languages and of speakers in each tier, and the
 // speakers whose language has no commercial service for each main technology
-const pctBand = r => r >= 0.75 ? 4 : r >= 0.5 ? 3 : r >= 0.25 ? 2 : 1;  // share online, for colour
+export const pctBand = r => r >= 0.75 ? 4 : r >= 0.5 ? 3 : r >= 0.25 ? 2 : 1;  // share online, for colour
 const GAP_SHORT = { speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'LLMs', keyboard: 'Keyboards', assistant: 'Voice assistant' };
 const GAP_TITLE = { llm: "Speakers whose language is in no major LLM provider's official language list (models may still answer in it)" };
 // technologies counted through a spoken variety's written standard ([written_standard] in the methodology)
@@ -186,7 +196,7 @@ function rankSummary(ls) {
 
 // Search by name, autonym, code or any other English name LinguaMeta records ("Cantonese" finds Yue
 // Chinese, "Buryat" the Buriat languages)
-const altNames = l => l._alt ??= (l.alt ? l.alt.split('|') : []);
+export const altNames = l => l._alt ??= (l.alt ? l.alt.split('|') : []);
 const matches = (l, q) => [l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
   || altNames(l).some(a => a.toLowerCase().includes(q));
 const altHit = (l, q) => q && ![l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
@@ -202,7 +212,7 @@ const rankKey = () => provider === 'All'
       <span class="hide-sm"><span class="pv-i on">${TICON.tts}</span>Offered</span>
       <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
       <span class="hide-sm"><span class="pv-i na">${TICON.tts}</span>No service</span>`;
-function ranking() {
+export function ranking() {
   $('#view').innerHTML = `<h2 class="sronly">Ranking</h2>
     <div class="controls">
       <span id="regwrap">${regionPicker()}</span>
@@ -260,11 +270,11 @@ function ranking() {
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
   navBox('filter', 'Find a language name or code', query);
   // typed: drawn once the typing pauses, not on every keystroke
-  let typing; navFilter = v => { query = v; clearTimeout(typing); typing = setTimeout(draw, 120); };
-  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
+  let typing; setNavFilter(v => { query = v; clearTimeout(typing); typing = setTimeout(draw, 120); });
+  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireCountries('ctrywrap', draw);
-  $('#rpsel').onchange = e => { provider = e.target.value; draw(); };
+  $('#rpsel').onchange = e => { setProvider(e.target.value); draw(); };
   $('#gapsw').onchange = e => { showGaps = e.target.checked; draw(); };
   if (!ranking.closer) {  // once: a click elsewhere closes the drop-downs
     ranking.closer = e => document.querySelectorAll('details.msel[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });

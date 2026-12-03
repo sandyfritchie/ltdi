@@ -1,19 +1,27 @@
 // --------------------------------------------------------------- language
+import {
+  $, BY, CFG, DATA, DIMS, LANGS, LH, RES, bar, big, curRoute, esc, navBox, need, people, rawText, showValue,
+  tierChip, tierOf
+} from './core.js';
+import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
+import { END_LABEL, END_SOURCE, endKey, ranking } from './ranking.js';
+import { bindMiniMap, miniMap } from './charts-map.js';
+import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
 
 // Service tiles on the technology panel: plain names (no logos), status, and what each offers
 // Service names, kinds and providers come from config/services.csv
 // a kind with a qualifier ("Open model, languages its paper evaluates"): the tile shows what comes before the comma,
 // the sources table's notes the rest
 const kindParts = k => { const i = k.search(/, [a-z]/); return i < 0 ? [k, ''] : [k.slice(0, i), k.slice(i + 2)]; };  // not "MMMLU, 2025"
-const SVC = Object.fromEntries(DATA.services.map(s => [s.id, [s.name, kindParts(s.kind)[0], s.provider, kindParts(s.kind)[1]]]));
+export const SVC = Object.fromEntries(DATA.services.map(s => [s.id, [s.name, kindParts(s.kind)[0], s.provider, kindParts(s.kind)[1]]]));
 // benchmark results, shown in their own row under a technology's services, with the result in place of a tick
 const MEASURED_IDS = new Set(DATA.services.filter(s => s.role === 'measured').map(s => s.id));
 const result = f => f.unit === 'chrF' ? `${Math.round(f.value)} chrF` : f.unit === 'accuracy' ? `${Math.round(f.value * 100)}%` : f.unit === '% of English' ? `${Math.round(f.value)}% of English` : '';
 // Providers in alphabetical order, open source last; tiles, menus and keys all follow it
-const PROV = Object.fromEntries([...Object.entries({ google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', adobe: 'Adobe', cohere: 'Cohere', grammarly: 'Grammarly', xai: 'xAI', samsung: 'Samsung' ,  yandex: 'Yandex', baidu: 'Baidu', naver: 'Naver', sarvam: 'Sarvam AI', lelapa: 'Lelapa AI', ghananlp: 'GhanaNLP', sunbird: 'Sunbird AI', bhashini: 'Bhashini', intron: 'Intron'  })]
+export const PROV = Object.fromEntries([...Object.entries({ google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', adobe: 'Adobe', cohere: 'Cohere', grammarly: 'Grammarly', xai: 'xAI', samsung: 'Samsung' ,  yandex: 'Yandex', baidu: 'Baidu', naver: 'Naver', sarvam: 'Sarvam AI', lelapa: 'Lelapa AI', ghananlp: 'GhanaNLP', sunbird: 'Sunbird AI', bhashini: 'Bhashini', intron: 'Intron'  })]
   .sort((a, b) => a[1].localeCompare(b[1], 'en', { sensitivity: 'base' })).concat([['open', 'Open source']]));
-const PROV_ALL = PROV;
-const PROV_ORDER = Object.keys(PROV);
+export const PROV_ALL = PROV;
+export const PROV_ORDER = Object.keys(PROV);
 // Provider highlight: dim every other provider's tiles (one rule per provider, so new providers just work)
 document.head.insertAdjacentHTML('beforeend', `<style>${Object.keys(PROV).map(k =>
   `section.focus-${k} .tile[data-prov]:not([data-prov="${k}"]) { opacity: .3; }`).join('\n')}</style>`);
@@ -21,7 +29,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>${Object.keys(PROV).map(k 
 let provFocus = null, provsOpen = false, openFor = null;
 const techOpen = new Set();  // the technologies whose services are shown
 const dimOpen = new Set();  // the panels (tech, data) whose breakdown is shown
-const ROLE_OF = Object.fromEntries(DATA.services.map(s => [s.id, s.role]));
+export const ROLE_OF = Object.fromEntries(DATA.services.map(s => [s.id, s.role]));
 const DEPTH_OF = Object.fromEntries(DATA.services.filter(s => s.depth).map(s => [s.id, s.depth]));
 // A published quality measure that discounts a service where it's poor (services.csv: quality)
 const QUALITY_OF = Object.fromEntries(DATA.services.filter(s => s.quality).map(s => [s.id, s]));
@@ -29,10 +37,10 @@ const QUALITY_OF = Object.fromEntries(DATA.services.filter(s => s.quality).map(s
 const TEST_OF = Object.fromEntries(DATA.services.filter(s => s.test_set).map(s => [s.id, s]));
 // Families (Glottolog): the groups above each language, and the nearest relatives with more support
 const GN = DATA.gnodes, GN_BY = Object.fromEntries(GN.map(([g], i) => [g, i]));
-const famName = l => l._gp.length ? GN[l._gp[0]][1] : l.giso ? 'Isolate' : '';
-const branchName = l => l._gp.length > 1 ? GN[l._gp[l._gp.length - 1]][1] : '';
+export const famName = l => l._gp.length ? GN[l._gp[0]][1] : l.giso ? 'Isolate' : '';
+export const branchName = l => l._gp.length > 1 ? GN[l._gp[l._gp.length - 1]][1] : '';
 // Engineering flags: what makes building for a language cost more (ltdi.engineering)
-const flagLabels = l => l._fx.map(f => (DATA.flags[f] || [, f])[1]);
+export const flagLabels = l => l._fx.map(f => (DATA.flags[f] || [, f])[1]);
 // A figure passes the planner's quality filter: all, on public test sets, or independent only
 const qualityOK = (id, q) => { const t = TEST_OF[id]; if (!t) return false;
   return q === 'pub' ? t.test_public !== 'no' : q === 'ind' ? t.quality_by === 'independent' : true; };
@@ -42,8 +50,8 @@ const KB_ALL = ['kb_gboard', 'kb_apple', 'kb_swiftkey', 'kb_open_keyman'];
 const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_global_piqa', 'llm_mmlu_prox'];
 // a dataset whose terms rule out a technology or that is unsuited to it (resources.csv not_for: Swivuriso's terms and
 // YODAS2's YouTube audio, for text-to-speech)
-const notFor = (i, t) => ((RES[i] || {}).not_for || '').split(' ').includes(t);
-function readiness(l, t, o = { com: false, q: 'all' }) {
+export const notFor = (i, t) => ((RES[i] || {}).not_for || '').split(' ').includes(t);
+export function readiness(l, t, o = { com: false, q: 'all' }) {
   const has = id => l._offers.has(id) && !(o.com && RES[id] && RES[id].commercial === 'no');
   const fl = k => (l.rk || '').includes(k), ww = l.ww || 0, qv = l.qv || {};
   const barred = Object.entries(l.sd || {}).reduce((n, [i, v]) => n + (notFor(i, t) ? v : 0), 0);
@@ -83,7 +91,7 @@ function qualityText(f, q) {
   return `${band[0].toUpperCase() + band.slice(1)} quality${year ? ` (${year})` : ''}`;
 }
 const ICON = p => `<svg class="ticon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const TICON = {
+export const TICON = {
   keyboard: ICON('<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7 14h10"/>'),
   speech_input: ICON('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'),
   tts: ICON('<path d="M4 10v4h3.5L12 18V6L7.5 10H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'),
@@ -172,7 +180,7 @@ const fmtHours = h => h >= 10 ? `${Math.round(h).toLocaleString()} hours` : `${(
 // Licensed corpora shown on a page: the largest first (by hours where given), at most LICENSED_SHOWN
 const LICENSED_SHOWN = 6;
 const licensedShown = list => [...list].sort((a, b) => (+b[3] || 0) - (+a[3] || 0)).slice(0, LICENSED_SHOWN);
-const COMMERCIAL = { yes: 'Permitted', no: 'Not permitted', varies: 'Varies' };
+export const COMMERCIAL = { yes: 'Permitted', no: 'Not permitted', varies: 'Varies' };
 // How each speech dataset's hours were obtained (the record's method; ltdi/collectors/speech.py), as a mark on the
 // hours: none where its makers publish them (or the Mozilla Data Collective lists them), a key under the table
 const SPEECH_MARK = { measured: '*', sampled: '\u2020' };
@@ -206,7 +214,7 @@ function speechDetail(l, facts) {
 }
 // Every value's source, retrieval date and note, in a list that opens by click, tap or keyboard
 // (the same details are on hover over each value, which touch and keyboard users can't reach)
-const fmtDay = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return d; } };
+export const fmtDay = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return d; } };
 // One row of the sources table: what, any figure or detail, its source(s), when retrieved, and notes
 const srcLink = f => { const u = (f.url || '').split(' ')[0]; return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(f.source)}</a>` : esc(f.source); };
 function provRow(label, f, o = {}) {
@@ -248,7 +256,7 @@ const markKey = used => [used.includes(MARKS.own) ? `${MARKS.own} Measured by it
   used.includes(MARKS.hidden) ? `${MARKS.hidden} On test data that isn\u2019t public, so the figure can\u2019t be checked` : '',
   used.includes('W') ? 'WER = word error rate' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
 // a disclosure triangle, drawn the same for every drop-down in the panels
-const TW = '<span class="tw" aria-hidden="true"></span>';
+export const TW = '<span class="tw" aria-hidden="true"></span>';
 function provList(l, key, facts, vfacts, wname) {
   let body = '', n = 0, marks = '';
   const head = cols => `<thead><tr>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>`;
@@ -474,7 +482,7 @@ function hearBlock(l) {
     <div class="clips">${h.clips.map(clip).join('')}</div>
     <div class="hear-src">Recorded by <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(h.clips[0][3])}" target="_blank" rel="noopener">${esc(h.speaker)}</a> for <a href="https://lingualibre.org" target="_blank" rel="noopener">Lingua Libre</a></div></div>`;
 }
-let hearAudio = null;
+export let hearAudio = null;
 function bindHear() {
   document.querySelectorAll('.hear .clip').forEach(b => b.onclick = () => {
     const same = hearAudio && hearAudio.dataset.src === b.dataset.src && !hearAudio.paused;
@@ -564,7 +572,7 @@ function oppPanel(l) {
     ${os.length ? `<div class="otiles">${os.map(card).join('')}</div>`
       : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</section>`;
 }
-async function language(code) {
+export async function language(code) {
   if (code !== openFor) { provFocus = null; provsOpen = false; techOpen.clear(); dimOpen.clear(); openFor = code; }
   const l = BY[code];
   if (!l) return ranking();

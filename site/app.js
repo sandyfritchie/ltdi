@@ -214,7 +214,7 @@ document.getElementById('go').addEventListener('change', e => {
   if (!c) return;
   e.target.value = ''; e.target.blur();
   if (navMode === 'map' && GEO && document.getElementById('worldmap')) {
-    mapFocus = c; mapFocusFresh = true;
+    setMapFocus(c); setMapFocusFresh(true);
     const y = scrollY; mapPage(); scrollTo(0, y);  // the page stays put, so the box stays in reach
   } else go('lang-' + c);
 });
@@ -265,7 +265,8 @@ function showValue(f) {
   return v;
 }
 const bar = (v, color) => `<div class="bar"><i style="width:${(v * 100).toFixed(1)}%;${color ? `background:var(${color})` : ''}"></i></div>`;
-
+// for other modules, which can read these bindings but not assign them
+function setNavFilter(v) { navFilter = v; }
 // ---------------------------------------------------------- opportunities
 const WEIGHT = {
   '5y': { key: 'priority_5y', label: 'Users in five years', note: 'speakers expected to be online in five years, with a boost where that number is growing fast' },
@@ -483,7 +484,7 @@ async function opportunities(lang) {
   if ($('#orwrap')) wireMsel('orwrap', regionPicker, regionSel, REGIONS.length, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen('orwrap'); });
   if ($('#octrywrap')) wireCountries('octrywrap', async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopenCountries('octrywrap'); });
   if ($('#otierwrap')) wireMsel('otierwrap', tierPicker, tierSel, TIER_KEYS.length, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen('otierwrap'); });
-  $('#opsel').onchange = e => { provider = e.target.value; team = 'all'; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
+  $('#opsel').onchange = e => { setProvider(e.target.value); team = 'all'; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   const more = $('#showmore'); if (more) more.onclick = () => { shownGroups += GROUPS_MORE; opportunities(lang); };
   const every = $('#showall'); if (every) every.onclick = () => { shownGroups = groups.length; opportunities(lang); };
   const da = $('#docall'); if (da) da.onclick = () => { docAll = true; opportunities(lang); };
@@ -572,7 +573,8 @@ async function oppDetail(id) {
     catch { e.target.textContent = url; }
   };
 }
-
+// for other modules, which can read these bindings but not assign them
+function setCountryQuery(v) { countryQuery = v; }
 // ---------------------------------------------------------------- ranking
 let query = '', rankAll = false, rankShown = 100, sortBy = 'rank', sortDir = 1, sortChosen = false;  // until a column is chosen: by rank, or by speakers with a region or country chosen
 const tierSel = new Set();  // tiers shown in the ranking; empty means all
@@ -835,11 +837,11 @@ function ranking() {
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
   navBox('filter', 'Find a language name or code', query);
   // typed: drawn once the typing pauses, not on every keystroke
-  let typing; navFilter = v => { query = v; clearTimeout(typing); typing = setTimeout(draw, 120); };
-  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
+  let typing; setNavFilter(v => { query = v; clearTimeout(typing); typing = setTimeout(draw, 120); });
+  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireCountries('ctrywrap', draw);
-  $('#rpsel').onchange = e => { provider = e.target.value; draw(); };
+  $('#rpsel').onchange = e => { setProvider(e.target.value); draw(); };
   $('#gapsw').onchange = e => { showGaps = e.target.checked; draw(); };
   if (!ranking.closer) {  // once: a click elsewhere closes the drop-downs
     ranking.closer = e => document.querySelectorAll('details.msel[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
@@ -2243,7 +2245,7 @@ function charts() {
   $('#view').querySelectorAll('[data-sm]').forEach(b => b.onclick = () => { const y = scrollY; stripMode = b.dataset.sm; charts(); scrollTo(0, y); });
   $('#view').querySelectorAll('[data-hm]').forEach(b => b.onclick = () => { const y = scrollY; histMode = b.dataset.hm; charts(); scrollTo(0, y); });
   $('#view').querySelectorAll('details[data-cm]').forEach(d => d.ontoggle = () => { covMore[d.dataset.cm] = d.open; });
-  $('#cresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; charts(); scrollTo(0, y); };
+  $('#cresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); provider = 'All'; charts(); scrollTo(0, y); };
 }
 
 // ---------------------------------------------------------------- map
@@ -2264,11 +2266,15 @@ function mapPage() {
   wireMsel('mregwrap', regionPicker, regionSel, REGIONS.length, () => { const y = scrollY; mapView = null; mapPage(); reopen('mregwrap'); scrollTo(0, y); });
   wireCountries('mctrywrap', () => { const y = scrollY; mapView = null; mapPage(); reopenCountries('mctrywrap'); scrollTo(0, y); });
   wireMsel('mtierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { const y = scrollY; mapPage(); reopen('mtierwrap'); scrollTo(0, y); });
-  $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); mapView = null; mapPage(); scrollTo(0, y); };
+  $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); mapView = null; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   navBox('map', 'Find a language name or code');
 }
-
+// for other modules, which can read these bindings but not assign them
+function setMapFocus(v) { mapFocus = v; }
+function setMapFocusFresh(v) { mapFocusFresh = v; }
+function setMapView(v) { mapView = v; }
+function setProvider(v) { provider = v; }
 // ---------------------------------------------------------------- about
 // What's tracked, the rule for including a service, and what's known to be missing
 function inclusionSection() {
@@ -2897,7 +2903,7 @@ function planPage() {
   $('#pl-from').onchange = e => { plan.from = e.target.value; plan.picked = true; plan.n = 100; redraw(); };
   $('#pl-ex').onchange = e => { plan.ex = !e.target.checked; redraw(); };
   $('#pl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
-  $('#plresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); plan.n = 100; redraw(); };
+  $('#plresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); plan.n = 100; redraw(); };
   $('#view').querySelectorAll('[data-psort]').forEach(b => b.onclick = () => { planSortClick(b.dataset.psort); redraw(); });
   const ta = $('#pl-codes');
   if (ta) ta.onchange = e => { plan.codes = e.target.value; plan.n = 100; redraw(); };
@@ -3013,7 +3019,7 @@ function comparePage() {
   const redraw = () => { history.replaceState(history.state, '', cmpHash()); const y = scrollY; comparePage(); scrollTo(0, y); };
   $('#cm-m').onchange = e => { cmp.m = e.target.value; cmp.n = 100; redraw(); };
   $('#cm-diff').onchange = e => { cmp.diff = e.target.checked; cmp.n = 100; redraw(); };
-  $('#cmresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); cmp.n = 100; redraw(); };
+  $('#cmresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); cmp.n = 100; redraw(); };
   if ($('#cm-t')) $('#cm-t').onchange = e => { cmp.t = e.target.value; cmp.provs = null; cmp.n = 100; redraw(); };
   if ($('#cm-p')) $('#cm-p').onchange = e => { cmp.p = e.target.value; cmp.techs = null; cmp.n = 100; redraw(); };
   if ($('#cm-add')) $('#cm-add').onchange = e => {
@@ -3124,7 +3130,7 @@ function route() {
   const h = base in FILTER_VIEWS ? base : full;
   if (base in FILTER_VIEWS) filtersFromHash(full);
   let m;
-  if (h !== 'map') { mapFocus = null; mapView = null; }
+  if (h !== 'map') { setMapFocus(null); setMapView(null); }
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
   navBox('go', 'Find a language name or code');  // each view may give the box another job
   if (missing !== undefined) notFound(missing);
@@ -3216,7 +3222,7 @@ function filtersFromHash(h, country = 'c', withProvider = true) {
   countrySel.clear(); (q.get(country) || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
   pruneCountries();
   tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k));
-  if (withProvider) provider = PROV[q.get('p')] || q.get('p') === 'open' ? q.get('p') : 'All';
+  if (withProvider) setProvider(PROV[q.get('p')] || q.get('p') === 'open' ? q.get('p') : 'All');
 }
 // After each change, the address says what's shown (replaced, not added: Back still leaves the view)
 function filtersToAddress() {

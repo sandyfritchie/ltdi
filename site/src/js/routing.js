@@ -1,4 +1,18 @@
 // A language address that isn't a code the Index uses: its ISO 639-3 code, name, own name or another name
+import {
+  $, ALL, BY, HIST, LH, PATHS, VIEW_PATH, curRoute, curView, esc, go, histData, navBox, tierChip
+} from './core.js';
+import {
+  COUNTRY_NAMES, REGIONS, countrySel, oppDetail, opportunities, pruneCountries, regionSel
+} from './opportunities.js';
+import { TIER_LABEL, altNames, ranking, tierSel } from './ranking.js';
+import { PROV, hearAudio, language } from './language.js';
+import {
+  charts, loadGeo, mapPage, pinBar, provider, setMapFocus, setMapView, setProvider, tipHide
+} from './charts-map.js';
+import { about, downloadPage, providersPage } from './about.js';
+import { planFromHash, planPage, shortlistPage, slFromHash } from './plan-shortlist.js';
+import { cmpFromHash, comparePage } from './compare.js';
 function resolveLang(raw) {
   let q;
   try { q = decodeURIComponent(raw); } catch (e) { q = raw; }
@@ -49,7 +63,7 @@ function countView() {
 }
 // How many pages deep this visit is, kept with each history entry, so Back stays on the site
 let depth = 0, routed = false;
-function route() {
+export function route() {
   const st = history.state;
   if (st && st.depth != null) depth = st.depth;
   else { depth = routed ? depth + 1 : 0; history.replaceState({ ...(st || {}), depth }, ''); }
@@ -73,7 +87,7 @@ function route() {
   const h = base in FILTER_VIEWS ? base : full;
   if (base in FILTER_VIEWS) filtersFromHash(full);
   let m;
-  if (h !== 'map') { mapFocus = null; mapView = null; }
+  if (h !== 'map') { setMapFocus(null); setMapView(null); }
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
   navBox('go', 'Find a language name or code');  // each view may give the box another job
   if (missing !== undefined) notFound(missing);
@@ -149,7 +163,7 @@ let scrollTimer; addEventListener('resize', () => { clearTimeout(scrollTimer); s
 // The filters in the address, so a view can be bookmarked or sent as it is: #ranking?r=Africa&tier=lk,lo
 // (regions, countries, tiers, and the provider where the view has one; the same names as Plan's)
 const FILTER_VIEWS = { ranking: true, '': true, charts: true, opportunities: true, map: false };  // view: has a provider menu
-function filterParams(withProvider, country = 'c') {
+export function filterParams(withProvider, country = 'c') {
   const q = new URLSearchParams();
   if (regionSel.size) q.set('r', [...regionSel].join('|'));
   if (countrySel.size) q.set(country, [...countrySel].join(','));
@@ -158,14 +172,14 @@ function filterParams(withProvider, country = 'c') {
   return q;
 }
 // An address with filters sets them all (one left out is off); a bare tab (#map) keeps those already chosen
-function filtersFromHash(h, country = 'c', withProvider = true) {
+export function filtersFromHash(h, country = 'c', withProvider = true) {
   const q = new URLSearchParams(h.split('?')[1] || '');
   if (!['r', country, 'tier', 'p'].some(k => q.has(k))) return;
   regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
   countrySel.clear(); (q.get(country) || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
   pruneCountries();
   tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k));
-  if (withProvider) provider = PROV[q.get('p')] || q.get('p') === 'open' ? q.get('p') : 'All';
+  if (withProvider) setProvider(PROV[q.get('p')] || q.get('p') === 'open' ? q.get('p') : 'All');
 }
 // After each change, the address says what's shown (replaced, not added: Back still leaves the view)
 function filtersToAddress() {

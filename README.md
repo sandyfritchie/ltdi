@@ -82,7 +82,7 @@ only small builds work, because then the detail is embedded.
 | `tools/og_image.py` | The link-preview image, `site/og.png`, with the edition's headline figures (re-run each edition) |
 | `tools/validate.py` | Compares LTDI with Joshi et al.'s classes and SIL's Digital Language Support levels (`data/validation.json`, shown on the About page) |
 | `tools/edition_diff.py` | Splits the change in scores since an earlier commit into the method's part and the data's |
-| `site/src/` | The page's source: HTML, styles and script in sections (see its README) |
+| `site/src/` | The page's source: HTML, styles and the script as ES modules (see its README) |
 | `site/` | Build output |
 
 ## Technology scores
@@ -382,11 +382,13 @@ is compared with the last, for every service and benchmark, both ways.
 
 `python -m pytest tests` covers the pipeline. `tests/browser/smoke.js` opens every view of the built site
 in a browser and fails on a script error, a missing file, a page wider than the screen (at 1280, 400
-and 320px), a wrong address, or an accessibility problem found by axe-core, in light and dark. Both run
-on every push (`.github/workflows/check.yml`). To run the browser checks locally:
+and 320px), a wrong address, or an accessibility problem found by axe-core, in light and dark.
+`tests/js/modules.mjs` checks the site's script modules (`site/src/README.md`). All three run on every
+push (`.github/workflows/check.yml`). To run the browser and module checks locally:
 
     python tools/serve.py &          # serves site/ the way GitHub Pages does
     npm ci && npx playwright install chromium
+    node tests/js/modules.mjs
     node tests/browser/smoke.js
 
 ## Addresses

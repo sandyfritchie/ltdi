@@ -1,11 +1,20 @@
 // ----------------------------------------------------------------- charts
+import {
+  $, ALL, BY, CFG, DATA, HIST, LANGS, LH, curRoute, curView, esc, getJSON, go, navBox, people, tierOf
+} from './core.js';
+import {
+  REGIONS, areaLabels, countryPicker, countrySel, inView, rankLabel, regionFrame, regionPicker, regionSel, reopen,
+  reopenCountries, setCountryQuery, vSpk, wireCountries
+} from './opportunities.js';
+import { TIER_KEYS, TIER_LABEL, tierPicker, tierSel, wireMsel } from './ranking.js';
+import { PROV, PROV_ALL, SVC } from './language.js';
 const tipEl = () => document.getElementById('tip');
 function tipShow(e, html) { const t = tipEl(); if (!t) return; t.innerHTML = html; t.hidden = false;
   // beside the pointer, kept inside the window: above it near the bottom edge, left of it near the right
   const w = t.offsetWidth, h = t.offsetHeight, W = window.innerWidth, H = window.innerHeight;
   const x = Math.max(8, Math.min(e.clientX + 14, W - w - 8)), y = e.clientY + 14 + h > H - 8 ? Math.max(8, e.clientY - h - 10) : e.clientY + 14;
   t.style.left = x + 'px'; t.style.top = y + 'px'; }
-function tipHide() { const t = tipEl(); if (t) t.hidden = true; }
+export function tipHide() { const t = tipEl(); if (t) t.hidden = true; }
 // The region chart: the nearest dot to the pointer within its radius shows its tip; selecting it opens the language
 function bindStrip() {
   const svg = document.getElementById('strip'), hit = document.getElementById('strip-hit');
@@ -42,18 +51,18 @@ function bindTips(root) {
 }
 
 const LEVELS = [['full', 'Widely available'], ['part', 'In some services'], ['open', 'Open model only'], ['none', 'None found']];
-const levelOf = (l, key) => l.levels[key];  // worked out when scoring: full, part, open or none
+export const levelOf = (l, key) => l.levels[key];  // worked out when scoring: full, part, open or none
 
 // ---- provider filter (Charts) ----------------------------------------------
 // A provider's view counts its own services only: how many languages each one offers.
-let provider = 'All';
+export let provider = 'All';
 const SERIES_PROV = { deepl: 'deepl', open_mt: 'open', open_asr: 'open' };  // on Charts, open models count under Open source
 let histMode = 'langs';
 let stripMode = 'all';
 let STRIP = [];  // the region chart's dots: {x, y, r, l, tip}  // the region chart: every language spoken in a region, or only those from it  // the growth charts count languages, or their speakers
 const offers = (l, id) => l._offers.has(id);
 // A provider's own list, for its coverage on Charts and the Map: a spoken variety doesn't count through its written standard
-const ownOffers = (l, id) => l._own.has(id);
+export const ownOffers = (l, id) => l._own.has(id);
 const provIds = (t, prov) => [...(t.consumer || []), ...(t.regional || []), ...(t.open || []), ...Object.keys(t.measured || {})].filter(id => (SVC[id] || [])[2] === prov);
 const PLEVELS = [['full', 'Offered'], ['part', 'In some of its services'], ['none', 'Not found']];
 // Open source isn't one organisation: its services aren't "its"
@@ -64,7 +73,7 @@ const covCache = new Map();
 // Charts: a company's main product for each technology, without its open models, benchmark results or a
 // second product; Open source: every open model and tool, whoever made it
 const SECONDARY = new Set(['asr_youtube', 'ui_office']);
-const mainIds = (t, prov) => prov === 'open' ? [...(t.open || [])]
+export const mainIds = (t, prov) => prov === 'open' ? [...(t.open || [])]
   : [...(t.consumer || []), ...(t.regional || [])].filter(id => (SVC[id] || [])[2] === prov && !SECONDARY.has(id));
 function provCoverage(l, prov, idsOf = provIds) {
   const key = prov + ' ' + l.code + (idsOf === mainIds ? ' main' : '');
@@ -78,7 +87,7 @@ function provCoverage(l, prov, idsOf = provIds) {
 const provBench = prov => Object.values(CFG.tech.technologies).some(t => Object.keys(t.measured || {}).some(id => (SVC[id] || [])[2] === prov));
 const provWhat = prov => provBench(prov) ? 'services and benchmarks' : 'services';
 const covTier = v => v >= 0.9 ? 'vh' : v >= 0.6 ? 'h' : v >= 0.3 ? 'm' : 'l';
-function provMissing(o, l, prov) {  // the provider's main product for this opportunity's technology, if it lacks the language (as Ranking's orange icons)
+export function provMissing(o, l, prov) {  // the provider's main product for this opportunity's technology, if it lacks the language (as Ranking's orange icons)
   const t = CFG.tech.technologies[o.technology];
   const label = id => { const [name, kind] = SVC[id];
     if (t.measured && id in t.measured) return `${kind} results`;
@@ -89,17 +98,17 @@ function provMissing(o, l, prov) {  // the provider's main product for this oppo
   const has = /-variety$/.test(o.key || '') ? ownOffers : offers;
   return t ? mainIds(t, prov).filter(id => !has(l, id) && !(t.listed_only || []).includes(id)).map(label) : [];
 }
-function providerSelect(id) {
+export function providerSelect(id) {
   const opt = ([k, n]) => `<option value="${k}"${k === provider ? ' selected' : ''}>${esc(n)}</option>`;
   return `<select id="${id}" aria-label="Provider"><option value="All"${provider === 'All' ? ' selected' : ''}>All providers</option>${Object.entries(PROV).map(opt).join('')}</select>`;
 }
 
 // The map's outlines, areas and points: inline in the preview; on the public site its own file
 // (data/map.json), loaded once the first view is drawn, or at once for a view that draws a map
-let GEO = window.LTDI_DATA ? null : JSON.parse(document.getElementById('ltdi-map').textContent || 'null');
+export let GEO = window.LTDI_DATA ? null : JSON.parse(document.getElementById('ltdi-map').textContent || 'null');
 let geoLoading = null;
 const NOMAP = new Set(DATA.nomap || []);  // languages with no area or point: no small map on their pages
-function loadGeo() {
+export function loadGeo() {
   if (GEO || !window.LTDI_MAP_URL) return Promise.resolve(GEO);
   return geoLoading ??= getJSON(window.LTDI_MAP_URL).then(g => {
     GEO = g; AREAS = g && g.areas; OFFICIAL_AREA = new Set((AREAS && AREAS.official) || []);
@@ -111,19 +120,19 @@ function loadGeo() {
     return GEO;
   }).catch(() => { geoLoading = null; return null; });  // tried again the next time the map is wanted
 }
-const TIERC = { vh: '--t-vh', h: '--t-h', m: '--t-m', lc: '--t-lc', lk: '--t-lk', lo: '--t-lo', ld: '--t-ld', ln: '--t-ln', l: '--t-l' };
+export const TIERC = { vh: '--t-vh', h: '--t-h', m: '--t-m', lc: '--t-lc', lk: '--t-lk', lo: '--t-lo', ld: '--t-ld', ln: '--t-ln', l: '--t-l' };
 const bgDots = (pts, r) => pts.map(p => `M${(p[2] - r).toFixed(2)},${p[3]}a${r.toFixed(2)},${r.toFixed(2)} 0 1,0 ${(2 * r).toFixed(2)},0a${r.toFixed(2)},${r.toFixed(2)} 0 1,0 ${(-2 * r).toFixed(2)},0`).join('');
 let mapR = null;  // base radii for the current render
 let mapFocus = null, mapFocusFresh = false;  // a language found with the search box while the map is showing
 // "Show English, French, Spanish and Portuguese" off: those four left off the map
 let mapMajors = true;
 const MAP_MAJORS = new Set(['en', 'fr', 'es', 'pt']);
-function onMap(l) { return mapMajors || !MAP_MAJORS.has(l.code) || l.code === mapFocus; }
+export function onMap(l) { return mapMajors || !MAP_MAJORS.has(l.code) || l.code === mapFocus; }
 let mapView = null;  // the map's zoom, kept while the map page redraws (switching areas and dots, say)
 // Map view: the areas where languages are spoken, shaded by tier (Glottography), or a dot per language
 let mapMode = 'areas';
 const SOFT_MIN = 2400;  // the least blur of the language areas, as a fraction of the map's width
-let AREAS = GEO && GEO.areas;  // embedded with the basemap
+export let AREAS = GEO && GEO.areas;  // embedded with the basemap
 // Natural Earth 50m outlines (data/borders.json), fetched the first time the map is zoomed to chosen
 // countries; until they arrive the world map's own (110m) are drawn, then the map redraws in place
 let BORDERS = null, bordersLoading = null;
@@ -429,14 +438,14 @@ function bindMap() {
 
 // The languages whose area is where they're official (Wikipedia, via Glottography) rather than the atlas's
 let OFFICIAL_AREA = new Set((AREAS && AREAS.official) || []);
-function officialNames() {
+export function officialNames() {
   const ns = [...OFFICIAL_AREA].filter(c => BY[c]).map(c => BY[c].name).sort();
   return ns.length > 1 ? `${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}` : ns[0] || '';
 }
 // A small map on a language's page: its area in the atlas, or its dot where it has none, framed as the
 // Map tab frames a language found with the search box. Selecting it opens the language on the Map tab.
 const MINI_ASPECT = 0.62;
-function miniMap(l) {
+export function miniMap(l) {
   if (l.extinct || NOMAP.has(l.code)) return '';
   if (!GEO) {  // the map's file is still on its way: keep the small map's space (the basemap is 1000 wide)
     loadGeo();
@@ -472,7 +481,7 @@ function sizeMiniMap() {
   }
 }
 addEventListener('resize', () => { cancelAnimationFrame(sizeMiniMap.raf); sizeMiniMap.raf = requestAnimationFrame(sizeMiniMap); });
-function bindMiniMap(l) {
+export function bindMiniMap(l) {
   const a = document.getElementById('minimap'), svg = a && a.querySelector('svg');
   if (!svg) return;
   sizeMiniMap();
@@ -501,7 +510,7 @@ function bindMiniMap(l) {
 // Keep the filters at the top of the window once they scroll up there. Done in script rather than
 // with position: sticky, which stops working when the page is hosted inside a frame or a container
 // that clips overflow; a scroll listener on the document hears whichever element is scrolling.
-function pinBar(bar) {
+export function pinBar(bar) {
   if (!bar) return;
   const spot = document.createElement('div'); bar.before(spot);
   const update = () => {
@@ -527,7 +536,7 @@ const covRows = (html, key) => {
   return `<div class="covrows">${main.join('')}</div>${more.length ? `<details class="tbl covmore" data-cm="${key}"${covMore[key] ? ' open' : ''}><summary>More technologies</summary><div class="covrows">${more.join('')}</div></details>` : ''}`;
 };
 
-function charts() {
+export function charts() {
   const langs = LANGS.filter(inView), N = langs.length;
   const techs = Object.entries(CFG.tech.technologies);
   // tooltips name languages by speakers, up to 12, so they stay readable with thousands of languages
@@ -742,12 +751,12 @@ function charts() {
   $('#view').querySelectorAll('[data-sm]').forEach(b => b.onclick = () => { const y = scrollY; stripMode = b.dataset.sm; charts(); scrollTo(0, y); });
   $('#view').querySelectorAll('[data-hm]').forEach(b => b.onclick = () => { const y = scrollY; histMode = b.dataset.hm; charts(); scrollTo(0, y); });
   $('#view').querySelectorAll('details[data-cm]').forEach(d => d.ontoggle = () => { covMore[d.dataset.cm] = d.open; });
-  $('#cresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); provider = 'All'; charts(); scrollTo(0, y); };
+  $('#cresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); provider = 'All'; charts(); scrollTo(0, y); };
 }
 
 // ---------------------------------------------------------------- map
 // The map has the region, country and tier filters; the search box finds a language on it
-function mapPage() {
+export function mapPage() {
   if (!GEO && window.LTDI_MAP_URL) {  // the map's file is still on its way: draw the page when it arrives
     $('#view').innerHTML = '<div id="mapwait" class="muted" role="status" style="min-height:70vh">Loading the map\u2026</div>';
     loadGeo();
@@ -763,8 +772,12 @@ function mapPage() {
   wireMsel('mregwrap', regionPicker, regionSel, REGIONS.length, () => { const y = scrollY; mapView = null; mapPage(); reopen('mregwrap'); scrollTo(0, y); });
   wireCountries('mctrywrap', () => { const y = scrollY; mapView = null; mapPage(); reopenCountries('mctrywrap'); scrollTo(0, y); });
   wireMsel('mtierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { const y = scrollY; mapPage(); reopen('mtierwrap'); scrollTo(0, y); });
-  $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); mapView = null; mapPage(); scrollTo(0, y); };
+  $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); mapView = null; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   navBox('map', 'Find a language name or code');
 }
-
+// for other modules, which can read these bindings but not assign them
+export function setMapFocus(v) { mapFocus = v; }
+export function setMapFocusFresh(v) { mapFocusFresh = v; }
+export function setMapView(v) { mapView = v; }
+export function setProvider(v) { provider = v; }
