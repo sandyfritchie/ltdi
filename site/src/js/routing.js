@@ -205,6 +205,12 @@ addEventListener('hashchange', routeOnce);
 addEventListener('popstate', routeOnce);
 // once the first view is drawn, the map's file loads in the background, ready for the Map tab
 addEventListener('load', () => setTimeout(loadGeo, 300));
+// A link the data supplies goes only to a web address: one that would run script (javascript:, data:)
+// isn't followed, whatever a source's record holds
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if (a && /^\s*(javascript|data|vbscript):/i.test(a.getAttribute('href'))) e.preventDefault();
+}, true);
 // On the public site, links to the site's own views move between them without reloading the page
 if (PATHS) document.addEventListener('click', e => {
   const a = e.target.closest('a[href]');

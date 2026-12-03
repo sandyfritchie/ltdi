@@ -212,6 +212,8 @@ table.ranktab { table-layout: fixed; }
 :is(.ranktab, .plantab, .opp-reach) .pct.p4 { color: var(--pct-4); } :is(.ranktab, .plantab, .opp-reach) .pct.p3 { color: var(--pct-3); } :is(.ranktab, .plantab, .opp-reach) .pct.p2 { color: var(--pct-2); } :is(.ranktab, .plantab, .opp-reach) .pct.p1 { color: var(--pct-1); }
 .ranktab .c-name { width: 15em; } .ranktab .c-ltdi { width: 5.5em; } .ranktab .c-tier { width: 10em; } .ranktab .c-gaps { width: 9.8rem; }  /* room for six icon tiles a row */
 .ranktab .c-name .lname, .ranktab .c-name .auto { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the name is a link (a new tab, a copied address), drawn as before */
+.ranktab a.lname { display: block; color: inherit; text-decoration: none; }
 .ranktab .bars { min-width: 0; }  /* the Dimensions column takes the width left over */
 @media (max-width: 1240px) { .ranktab .c-name { width: 12em; } }
 @media (max-width: 1040px) { .hide-tab { display: none; } }  /* the score already gives the tier */

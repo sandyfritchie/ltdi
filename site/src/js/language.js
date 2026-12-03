@@ -496,7 +496,7 @@ function censusInfo(l) {
   const src = [...new Map(cs.map(c => [c[2], agency(c)])).entries()];
   return infoTip('Where these countries come from', `Countries and speaker numbers for the following ${cs.length > 1 ? 'countries come from national censuses' : 'country come from its national census'}:
     ${cs.map(c => `${esc(c[0])}${year(c) ? ` (${year(c).replace('-', '–')})` : ''}`).join(', ')}.
-    <span class="info-src">${src.map(([u, n]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</span>`);
+    <span class="info-src">${src.map(([u, n]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</span>`);
 }
 // Whether the main script is encoded in Unicode: reported, not scored
 function unicodeNote(l) {

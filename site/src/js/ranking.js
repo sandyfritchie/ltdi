@@ -129,8 +129,9 @@ function gapsCell(l) {
   return `<div class="gaps">${ALL_TECH.map(k => {
     const t = CFG.tech.technologies[k], st = techState(l, k);
     const what = `${t.label}: ${st === 'on' ? 'offered' : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
-    // opens the opportunity behind it, found when clicked (the opportunities load only then)
-    return `<a class="pv-i ${st}" href="#opportunities" data-opp="${k}" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></a>`;
+    // opens the opportunity behind it, found when clicked (the opportunities load only then); its address,
+    // for a new tab or a copied link, is the language's page
+    return `<a class="pv-i ${st}" href="${LH(l.code)}" data-opp="${k}" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></a>`;
   }).join('')}</div>`;
 }
 
@@ -242,9 +243,9 @@ function ranking() {
     const btn = $('#rankall'); if (btn) btn.onclick = () => { rankAll = true; draw(); };
     const more = $('#rank100'); if (more) more.onclick = () => { rankShown += RANK_PAGE; draw(); };
     $('#rows').innerHTML = rows.map(l => `
-      <tr tabindex="0" data-code="${l.code}">
+      <tr data-code="${l.code}">
         <td class="rank"${rankTitle(l) ? ` title="${esc(rankTitle(l))}"` : ''}>${rankLabel(l)}</td>
-        <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><div class="lname">${esc(l.name)}</div><div class="auto">${altHit(l, q) ? `also ${esc(altHit(l, q))}` : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
+        <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><a class="lname" href="${LH(l.code)}">${esc(l.name)}</a><div class="auto">${altHit(l, q) ? `also ${esc(altHit(l, q))}` : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
         <td class="num hide-sm hide-nar">${people(vSpk(l))}</td>
         <td class="num hide-sm">${people(vOn(l))}${vOn(l) && vSpk(l) ? ` <span class="pct p${pctBand(vOn(l) / vSpk(l))}">(${Math.round(vOn(l) / vSpk(l) * 100)}%)</span>` : ''}</td>
         <td><div class="bars" role="img" aria-label="Data ${l.dimensions.data.score}, technology ${l.dimensions.tech.score}">
@@ -272,6 +273,7 @@ function ranking() {
   $('#rows').onclick = async e => {
     const tr = e.target.closest('tr[data-code]'), a = e.target.closest('a');
     if (a && a.dataset.opp && tr) {  // an icon: its opportunity, or the language's page if it has none
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;  // a new tab or window: the language's page
       e.preventDefault();
       const c = tr.dataset.code, card = await iconCard(c, a.dataset.opp);
       go(card ? 'opp-' + card.id : 'lang-' + c);
@@ -285,6 +287,5 @@ function ranking() {
     draw();
     $(`#rankhead [data-sort="${k}"]`)?.focus();
   };
-  $('#rows').onkeydown = e => { if (e.key === 'Enter' && !e.target.closest('a')) { const tr = e.target.closest('tr[data-code]'); if (tr) go('lang-' + tr.dataset.code); } };
 }
 

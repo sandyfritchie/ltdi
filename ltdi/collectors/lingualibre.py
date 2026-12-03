@@ -85,6 +85,8 @@ def plain(word: str) -> bool:
 def glosses(iso: str) -> dict[str, str]:
     """{Commons file name: English gloss}: Wikidata lexemes in the language whose forms have a Lingua
     Libre recording (P443, pronunciation audio), with the first English gloss of their senses."""
+    if not re.fullmatch(r"[a-z]{2,3}(-[a-z0-9]+)*", iso):  # a language code, from a Commons category's name: only that in the query
+        return {}
     q = f"""SELECT ?audio (SAMPLE(?g) AS ?gloss) WHERE {{
       ?lang wdt:P220 "{iso}" . ?lexeme dct:language ?lang ; ontolex:lexicalForm ?form ; ontolex:sense ?sense .
       ?form wdt:P443 ?audio . FILTER(CONTAINS(STR(?audio), "LL-Q"))

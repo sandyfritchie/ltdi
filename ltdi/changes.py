@@ -91,12 +91,15 @@ def _day(period: str) -> str:
 def feed(data: dict, names: dict[str, str]) -> str:
     groups: dict[tuple, list[str]] = defaultdict(list)
     for a, b, s, lang, d in data["events"]:
-        groups[(b, a, s, d)].append(names.get(lang, lang))
+        groups[(b, a, s, d)].append((names.get(lang, lang), lang))
     entries = sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][2]), reverse=True)[:FEED_GROUPS]
     updated = _day(max((k[0] for k, _ in entries), default="2026-01")) + "T00:00:00Z"
     items = []
-    for (b, a, s, d), langs in entries:
+    for (b, a, s, d), named in entries:
         label = data["series"].get(s, s)
+        # two languages of one name (Konkani: gom and knn) told apart by their codes
+        twice = {n for n, _ in named if sum(m == n for m, _ in named) > 1}
+        langs = [f"{n} ({c})" if n in twice else n for n, c in named]
         n = f"{len(langs)} {'language' if len(langs) == 1 else 'languages'}"
         title = f"{label}: {n} added" if d > 0 else f"{label}: {n} no longer listed"
         items.append(f"""  <entry>

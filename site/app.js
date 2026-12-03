@@ -701,8 +701,9 @@ function gapsCell(l) {
   return `<div class="gaps">${ALL_TECH.map(k => {
     const t = CFG.tech.technologies[k], st = techState(l, k);
     const what = `${t.label}: ${st === 'on' ? 'offered' : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
-    // opens the opportunity behind it, found when clicked (the opportunities load only then)
-    return `<a class="pv-i ${st}" href="#opportunities" data-opp="${k}" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></a>`;
+    // opens the opportunity behind it, found when clicked (the opportunities load only then); its address,
+    // for a new tab or a copied link, is the language's page
+    return `<a class="pv-i ${st}" href="${LH(l.code)}" data-opp="${k}" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></a>`;
   }).join('')}</div>`;
 }
 
@@ -814,9 +815,9 @@ function ranking() {
     const btn = $('#rankall'); if (btn) btn.onclick = () => { rankAll = true; draw(); };
     const more = $('#rank100'); if (more) more.onclick = () => { rankShown += RANK_PAGE; draw(); };
     $('#rows').innerHTML = rows.map(l => `
-      <tr tabindex="0" data-code="${l.code}">
+      <tr data-code="${l.code}">
         <td class="rank"${rankTitle(l) ? ` title="${esc(rankTitle(l))}"` : ''}>${rankLabel(l)}</td>
-        <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><div class="lname">${esc(l.name)}</div><div class="auto">${altHit(l, q) ? `also ${esc(altHit(l, q))}` : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
+        <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><a class="lname" href="${LH(l.code)}">${esc(l.name)}</a><div class="auto">${altHit(l, q) ? `also ${esc(altHit(l, q))}` : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
         <td class="num hide-sm hide-nar">${people(vSpk(l))}</td>
         <td class="num hide-sm">${people(vOn(l))}${vOn(l) && vSpk(l) ? ` <span class="pct p${pctBand(vOn(l) / vSpk(l))}">(${Math.round(vOn(l) / vSpk(l) * 100)}%)</span>` : ''}</td>
         <td><div class="bars" role="img" aria-label="Data ${l.dimensions.data.score}, technology ${l.dimensions.tech.score}">
@@ -844,6 +845,7 @@ function ranking() {
   $('#rows').onclick = async e => {
     const tr = e.target.closest('tr[data-code]'), a = e.target.closest('a');
     if (a && a.dataset.opp && tr) {  // an icon: its opportunity, or the language's page if it has none
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;  // a new tab or window: the language's page
       e.preventDefault();
       const c = tr.dataset.code, card = await iconCard(c, a.dataset.opp);
       go(card ? 'opp-' + card.id : 'lang-' + c);
@@ -857,7 +859,6 @@ function ranking() {
     draw();
     $(`#rankhead [data-sort="${k}"]`)?.focus();
   };
-  $('#rows').onkeydown = e => { if (e.key === 'Enter' && !e.target.closest('a')) { const tr = e.target.closest('tr[data-code]'); if (tr) go('lang-' + tr.dataset.code); } };
 }
 
 // --------------------------------------------------------------- language
@@ -1358,7 +1359,7 @@ function censusInfo(l) {
   const src = [...new Map(cs.map(c => [c[2], agency(c)])).entries()];
   return infoTip('Where these countries come from', `Countries and speaker numbers for the following ${cs.length > 1 ? 'countries come from national censuses' : 'country come from its national census'}:
     ${cs.map(c => `${esc(c[0])}${year(c) ? ` (${year(c).replace('-', '–')})` : ''}`).join(', ')}.
-    <span class="info-src">${src.map(([u, n]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</span>`);
+    <span class="info-src">${src.map(([u, n]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</span>`);
 }
 // Whether the main script is encoded in Unicode: reported, not scored
 function unicodeNote(l) {
@@ -2305,10 +2306,10 @@ function validationSection() {
   return `<h3>How it compares with other classifications</h3>
     <p>Two earlier studies classify languages by their digital resources. LTDI broadly agrees with both: its median score never falls from one of their groups to the next. No two such measures agree exactly, since each draws on different, incomplete sources from a different year.</p>
     <h4>Joshi et al. (2020), resource classes</h4>
-    <p class="note"><a href="${J.source}" target="_blank" rel="noopener">The State and Fate of Linguistic Diversity and Inclusion in the NLP World</a>: six classes by labelled and unlabelled data. ${J.n.toLocaleString()} ranked languages have a class; rank correlation with LTDI ${J.spearman.toFixed(2)}.</p>
+    <p class="note"><a href="${esc(J.source)}" target="_blank" rel="noopener">The State and Fate of Linguistic Diversity and Inclusion in the NLP World</a>: six classes by labelled and unlabelled data. ${J.n.toLocaleString()} ranked languages have a class; rank correlation with LTDI ${J.spearman.toFixed(2)}.</p>
     ${table(J, 'Class')}${dis(J, o => `class ${o}`)}
     <h4>Simons, Thomas and White (2022), Digital Language Support</h4>
-    <p class="note"><a href="${D.paper}" target="_blank" rel="noopener">Assessing Digital Language Support on a Global Scale</a>: five levels from 143 tools' language lists, ${esc(D.as_of)}. Only a 10% sample is public (<a href="${D.source}" target="_blank" rel="noopener">sil-ai/dls-results</a>), of which ${D.n.toLocaleString()} languages match ranked ones; rank correlation with their score ${D.spearman.toFixed(2)}, with their level ${D.spearman_level.toFixed(2)}.</p>
+    <p class="note"><a href="${esc(D.paper)}" target="_blank" rel="noopener">Assessing Digital Language Support on a Global Scale</a>: five levels from 143 tools' language lists, ${esc(D.as_of)}. Only a 10% sample is public (<a href="${esc(D.source)}" target="_blank" rel="noopener">sil-ai/dls-results</a>), of which ${D.n.toLocaleString()} languages match ranked ones; rank correlation with their score ${D.spearman.toFixed(2)}, with their level ${D.spearman_level.toFixed(2)}.</p>
     ${table(D, 'Level')}${dis(D, o => o)}
     ${B ? `<h4>All three compared</h4>
     <p>The useful question is whether LTDI differs from them more than they differ from each other. On the ${B.n} languages all three cover, LTDI agrees with each study more closely than the two studies agree with each other (rank correlations; 1 would be the same order):</p>
@@ -3251,6 +3252,12 @@ addEventListener('hashchange', routeOnce);
 addEventListener('popstate', routeOnce);
 // once the first view is drawn, the map's file loads in the background, ready for the Map tab
 addEventListener('load', () => setTimeout(loadGeo, 300));
+// A link the data supplies goes only to a web address: one that would run script (javascript:, data:)
+// isn't followed, whatever a source's record holds
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if (a && /^\s*(javascript|data|vbscript):/i.test(a.getAttribute('href'))) e.preventDefault();
+}, true);
 // On the public site, links to the site's own views move between them without reloading the page
 if (PATHS) document.addEventListener('click', e => {
   const a = e.target.closest('a[href]');
