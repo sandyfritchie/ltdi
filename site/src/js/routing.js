@@ -160,6 +160,10 @@ function markScrollables() {
   }
 }
 let scrollTimer; addEventListener('resize', () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(markScrollables, 200); });
+// a table scrolled sideways shades the edge of the column that stays in view (Plan's and Compare's language)
+document.addEventListener('scroll', e => {
+  const t = e.target; if (t instanceof Element && t.classList.contains('tablebox')) t.classList.toggle('scrolled', t.scrollLeft > 0);
+}, { capture: true, passive: true });
 // The filters in the address, so a view can be bookmarked or sent as it is: #ranking?r=Africa&tier=lk,lo
 // (regions, countries, tiers, and the provider where the view has one; the same names as Plan's)
 const FILTER_VIEWS = { ranking: true, '': true, charts: true, opportunities: true, map: false };  // view: has a provider menu
