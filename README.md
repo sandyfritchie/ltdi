@@ -94,8 +94,8 @@ Because a score is a share of the services tracked, adding a service that doesn'
 that language's score: `tools/edition_diff.py` separates that from real change between editions, and
 `ltdi.sensitivity` leaves each provider out in turn (`providers_left_out` in `data/sensitivity.json`). A service
 with depth indicators (features, voice types, partial translation) earns half its
-share for offering the language and half for the depth it offers, so adding a
-service never lowers a score. Error rates and benchmark scores measured independently of the service's
+share for offering the language and half for the depth it offers, so offering a language always
+counts, however little depth the service has. Error rates and benchmark scores measured independently of the service's
 maker, in the last two years (`quality_max_age`), work as quality factors on the service they measure
 (below); companies' own figures, older results and the MMLU-ProX LLM results are shown on language pages but not scored. LLMs score
 availability in the official app language lists, times a quality factor from those benchmarks: 0.5 + 0.5 × the
@@ -457,7 +457,8 @@ commercial and regional services only, not open models.
 
 Each opportunity also has an effort size, S, M, L or XL, judged from what the open world offers for
 the language, not any company's own models (`EFFORT`); it only breaks ties. Shipping a technology
-is S where an open model covers the language, M where only open data does, and L otherwise. An open
+is S where an open model covers the language, M where only open data does (for text-to-speech, 10 hours
+of speech a voice can be built from, so not crowd-recorded sets), and L otherwise. An open
 model counts only where a company could ship it: its licence allows commercial use (not NLLB-200, MMS or
 Tiny Aya), it isn't formant synthesis (eSpeak NG), and for speech-to-text the language is in FLEURS or
 has 50 hours of open speech;
@@ -511,8 +512,9 @@ the coalition workstream it fits.
 ## Known limitations
 
 - Keyboard and text-to-speech depth still come from one vendor each (Apple, Google); speech, translation and LLMs have two.
-- LLM provider lists cover Gemini, Copilot, ChatGPT, Claude, Meta AI, Mistral AI and Qwen, plus the open Tiny Aya. Gemma 4, Muse Glimmer, DeepSeek and Grok give language counts but no list, so they aren't tracked; nor are Samsung Keyboard, Facebook, WhatsApp or Google Search's interface, which publish no list of their languages. Meta publishes no list for the Meta AI app, so Llama 4's model card stands in; Qwen3.5 says it supports 201 languages but publishes no list, so Qwen3's stands in. Lists copied by hand (ChatGPT, Claude, Meta AI, Mistral AI, Qwen and the regional providers) can't notice a change to their page, so `tools/stale_lists.py` lists any copied more than three months ago, and the monthly collectors open a GitHub issue for them.
-- Spelling and grammar has one commercial source, so it alone gives full presence. Google's assistant list covers
+- LLM provider lists cover Gemini, Copilot, ChatGPT, Claude, Grok, Apple Intelligence, Galaxy AI, Meta AI, Mistral AI, Qwen, Cohere and Amazon Nova, plus the open Tiny Aya. Gemma 4, Muse Glimmer and DeepSeek give language counts but no list, so they aren't tracked; Grok publishes none either, so its App Store listing's languages stand in. Nor are Samsung Keyboard, Facebook, WhatsApp or Google Search's interface, which publish no list of their languages. Meta publishes no list for the Meta AI app, so Llama 4's model card stands in; Qwen3.5 says it supports 201 languages but publishes no list, so Qwen3's stands in. Lists copied by hand (ChatGPT, Claude, Meta AI, Mistral AI, Qwen and the regional providers) can't notice a change to their page, so `tools/stale_lists.py` lists any copied more than three months ago, and the monthly collectors open a GitHub issue for them.
+- Spelling and grammar's commercial services other than Microsoft 365 (Chrome, macOS, DeepL Write, Grammarly) cover
+  mostly large languages, so a language only Microsoft 365 checks scores 0.4 for it. Google's assistant list covers
   speakers and displays; Gemini Live on phones has no full public language list yet. Siri's list is by country,
   so Portuguese, Russian and Japanese are inferred from Brazil, Russia and Japan.
 - Open speech hours are a sum: YODAS2 counts hours of video with manually uploaded subtitles, not checked
@@ -588,14 +590,14 @@ rank and LTDI to `data/sensitivity.csv`, and a summary to `data/sensitivity.json
 output is reproducible; CI re-runs it and checks the committed files.
 
 Language pages show the 5th–95th percentile range ("Rank range 69–79"), and the ranking table shows
-it on hovering a rank. The top 60 move by a median of 4 places and ranks 61–200 by 14, but ranks
-201–1,000 by 193: there, the tier says more than the exact rank. Fixed scenarios test the weights the
+it on hovering a rank. The top 60 move by a median of 4 places and ranks 61–200 by 16, but ranks
+201–1,000 by 274: there, the tier says more than the exact rank. Fixed scenarios test the weights the
 review questioned: voice assistants at full weight or left out move no language in the top 300 by
 more than 10 places; weighting every technology equally moves 14.
 
 Each language page also says what its technology score rests on: how many entries in services'
 language lists, and how many quality measurements (benchmarks, error rates, translation scores),
-with the year of the oldest. 5,783 languages have no quality measurement at all.
+with the year of the oldest. 6,668 of the 6,818 ranked languages have no quality measurement at all.
 
 ## Validation
 

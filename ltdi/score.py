@@ -53,8 +53,8 @@ def credit(facts: dict[str, Record], tech: dict, service: str) -> float:
     """How fully one service supports the language: 0 if not at all, 1 if fully.
 
     A service with depth indicators (features, voice types, translation levels) earns
-    half for offering the language and half for the depth it offers, so adding a
-    service never lowers a score.
+    half for offering the language and half for the depth it offers, so offering a
+    language always counts, however little depth the service has.
     """
     if not (service in facts and facts[service].value):
         return 0.0
