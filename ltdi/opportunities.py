@@ -1010,7 +1010,7 @@ def resources() -> dict[str, dict]:
 
 def not_for_hours(f: dict[str, Record], tech: str) -> float:
     """Open speech hours a technology can't build from (resources.csv not_for): for text-to-speech, sets
-    whose terms rule it out (Swivuriso) and crowd-recorded sets (many voices on their own devices)."""
+    whose terms rule it out (Swivuriso) and YODAS2's YouTube audio (music, sound effects, loose subtitles)."""
     return math.fsum(_v(f, i) or 0 for i in _not_for(tech))
 
 

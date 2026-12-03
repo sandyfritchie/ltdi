@@ -5,7 +5,7 @@
  "ranked": 6818,
  "licence": "CC BY-SA 4.0",
  "cite": "Ritchie, Sandy (2026). Language Technology Development Index (LTDI), edition 2026-11 (methodology 1.0). https://langtechindex.org",
- "config_sha256": "e7e9a1967b6ff79eda56734e342aadc55b13a0b0dfa4833465ea8edaf41f0015",
+ "config_sha256": "6e15de2e5f9dde0b14662e2d6d29e165b91bcb22d77e33a9201b9571b1f5a5ff",
  "records_sha256": "eed41f25eb7e537f686fb3464f59e73ce24d28978493b8996569416a4b6e3767",
  "columns": {
   "rank": "Rank among living languages; languages with the same score share a rank. Empty for extinct languages",

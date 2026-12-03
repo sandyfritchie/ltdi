@@ -41,7 +41,7 @@ const qualityOK = (id, q) => { const t = TEST_OF[id]; if (!t) return false;
 const KB_ALL = ['kb_gboard', 'kb_apple', 'kb_swiftkey', 'kb_open_keyman'];
 const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_global_piqa', 'llm_mmlu_prox'];
 // a dataset whose terms rule out a technology or that is unsuited to it (resources.csv not_for: Swivuriso's terms and
-// crowd-recorded speech, for text-to-speech)
+// YODAS2's YouTube audio, for text-to-speech)
 const notFor = (i, t) => ((RES[i] || {}).not_for || '').split(' ').includes(t);
 function readiness(l, t, o = { com: false, q: 'all' }) {
   const has = id => l._offers.has(id) && !(o.com && RES[id] && RES[id].commercial === 'no');

@@ -316,10 +316,9 @@ whose speakers mostly write a standard language (`config/written_standards.csv`)
 usable data and models only** counts only open data and models whose licence permits commercial use
 (`commercial` in `config/resources.csv`). A dataset whose terms rule out a technology, or that is unsuited to it, isn't counted for
 it, here, in opportunities or in starter kits (`not_for`): Swivuriso's terms exclude text-to-speech, and
-crowd-recorded speech (Common Voice, Kathbath, IndicVoices, Vaani, NaijaVoices, WAXAL's natural speech,
-the Omnilingual ASR Corpus, African Next Voices, Digital Umuganda's AfriVoice, NCHLT and SPRING-INX:
-many voices recorded on their own devices) counts for speech-to-text but not towards building a voice,
-which needs clean recordings of one speaker. Omnilingual ASR's published error rates aren't
+YODAS2's YouTube audio, often over music and sound effects with subtitles that don't match the speech,
+counts for speech-to-text but not towards building a voice. Other speech-recognition data counts for
+both, since voices are now often trained on many speakers' recordings. Omnilingual ASR's published error rates aren't
 shown: each is measured on held-out data from that language's own training sources, for most small
 languages a few readers of Bible recordings, so they read far better than the model does on everyday
 speech. For speech, ticks mark the languages in FLEURS and those in FLORES+ (`ltdi/collectors/flores_plus.py`), the text FLEURS speakers read aloud. The CSV adds **readiness**, the ingredients a team would look for before
@@ -458,7 +457,7 @@ commercial and regional services only, not open models.
 Each opportunity also has an effort size, S, M, L or XL, judged from what the open world offers for
 the language, not any company's own models (`EFFORT`); it only breaks ties. Shipping a technology
 is S where an open model covers the language, M where only open data does (for text-to-speech, 10 hours
-of speech a voice can be built from, so not crowd-recorded sets), and L otherwise. An open
+of speech a voice can be built from, so not YODAS2's YouTube audio), and L otherwise. An open
 model counts only where a company could ship it: its licence allows commercial use (not NLLB-200, MMS or
 Tiny Aya), it isn't formant synthesis (eSpeak NG), and for speech-to-text the language is in FLEURS or
 has 50 hours of open speech;
