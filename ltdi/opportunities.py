@@ -501,84 +501,65 @@ DOCUMENT_STEPS = [["Record speakers, with consent", "Conversations, stories and 
                   ["Archive them openly", "In an endangered-language archive such as ELAR or PARADISEC."]]
 
 
-def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None = None,
-         std_name: str | None = None) -> list[dict]:
-    """All opportunities for one language's facts, each with a rule key, type, technology, title,
-    detail, gap, evidence, teams, starter kit (indicators of open resources) and what's still missing.
-    For a spoken variety served through the standard its speakers write, f has the standard's text
-    technologies; own (its own facts) and std_name (the standard's name) add translation and LLM cards
-    where no service lists the variety itself."""
-    out = []
-    x = _effort_context(f)
+class _Lang:
+    """What the rules know about one language: its facts, what's offered and what's available, and the
+    cards found so far (out). find() runs the rules in turn; each adds its cards with add()."""
 
-    def add(key, type_, tech, title, detail, gap, evidence, fact=""):
+    def __init__(self, f: dict[str, Record], std_name: str | None = None):
+        self.f, self.std_name, self.out = f, std_name, []
+        self.x = _effort_context(f)
+        self.tech_cfg = load_config()["dimensions"]["tech"]["technologies"]
+        # Open speech datasets for this language, largest first; they replace Common Voice in starter kits
+        self.speech_sets = sorted((i for i in f if i.startswith("speech_") and _v(f, i)), key=lambda i: -f[i].value)
+        cv = _v(f, "open_speech_hours")
+        self.cv = (_v(f, "cv_validated_hours") or 0) if cv is None else cv
+        self.tts_cv = max(0.0, self.cv - not_for_hours(f, "tts"))  # what a voice can be built from (resources.csv not_for)
+        n_sets = len(self.speech_sets) + (1 if _v(f, "cv_validated_hours") else 0)
+        self.sets = f"across {n_sets} open dataset{'s' if n_sets != 1 else ''}"
+        self.words = _v(f, "web_text_words") or 0
+        self.parallel = _v(f, "parallel_sentences") or 0
+        self.articles = _v(f, "wikipedia_articles") or 0
+        # Prerequisites: text technologies and benchmarks need some written text to start from; measuring
+        # speech recognition needs a model or some speech to measure
+        self.has_text = bool(self.words or _v(f, "wikipedia_articles") or _v(f, "ud_treebank_words") or self.parallel)
+        self.has_wiki = bool(_v(f, "wikipedia_articles") or _v(f, "wikipedia_active_editors"))
+        self.offered: dict[str, int] = {}  # how many of each technology's services offer it (_rules_coverage)
+        self.n_of: dict[str, int] = {}     # and how many are tracked
+
+    def v(self, i: str):
+        return _v(self.f, i)
+
+    def expand(self, starter: list[str]) -> list[str]:
+        return [x for i in starter for x in ([*self.speech_sets[:3], i] if i == "cv_validated_hours" else [i])]
+
+    def add(self, key, type_, tech, title, detail, gap, evidence, fact=""):
         """fact: the one figure that matters, for the compact card on a language's page (with SHORT[key])"""
         if gap > 0:
             rule = RULES[key]
-            out.append({"key": key, "type": type_, "technology": tech, "title": title, "detail": detail,
-                        "short": SHORT_OPEN[key][1] if key in SHORT_OPEN and x[SHORT_OPEN[key][0]] else SHORT[key],
-                        "fact": fact,
-                        # the gap in a few words, for "Still needed": what exists, or a data card's title
-                        "gap_text": title if key in TITLE_GAP else fact.split(", ")[0],
-                        "gap": round(min(1.0, gap), 3), "evidence": [e for e in evidence if e in f],
-                        "checked": list(dict.fromkeys(evidence)),  # every source checked, found or not
-                        "teams": rule["teams"], "missing": rule["missing"], "size": EFFORT[key](x),
-                        "starter": [i for i in _expand(rule["starter"]) if _v(f, i)]})
+            self.out.append({"key": key, "type": type_, "technology": tech, "title": title, "detail": detail,
+                             "short": SHORT_OPEN[key][1] if key in SHORT_OPEN and self.x[SHORT_OPEN[key][0]] else SHORT[key],
+                             "fact": fact,
+                             # the gap in a few words, for "Still needed": what exists, or a data card's title
+                             "gap_text": title if key in TITLE_GAP else fact.split(", ")[0],
+                             "gap": round(min(1.0, gap), 3), "evidence": [e for e in evidence if e in self.f],
+                             "checked": list(dict.fromkeys(evidence)),  # every source checked, found or not
+                             "teams": rule["teams"], "missing": rule["missing"], "size": EFFORT[key](self.x),
+                             "starter": [i for i in self.expand(rule["starter"]) if self.v(i)]})
 
-    # Open speech datasets for this language, largest first; they replace Common Voice in starter kits
-    speech_sets = sorted((i for i in f if i.startswith("speech_") and _v(f, i)), key=lambda i: -f[i].value)
-
-    def _expand(starter):
-        return [x for i in starter for x in ([*speech_sets[:3], i] if i == "cv_validated_hours" else [i])]
-
-    cv = _v(f, "open_speech_hours")
-    cv = (_v(f, "cv_validated_hours") or 0) if cv is None else cv
-    tts_cv = max(0.0, cv - not_for_hours(f, "tts"))  # what a voice can be built from (resources.csv not_for)
-    n_sets = len(speech_sets) + (1 if _v(f, "cv_validated_hours") else 0)
-    sets = f"across {n_sets} open dataset{'s' if n_sets != 1 else ''}"
-    words = _v(f, "web_text_words") or 0
-    tech_cfg = load_config()["dimensions"]["tech"]["technologies"]
-
-    # Nothing recorded at all (the "None recorded" tier): one card about documentation and first data,
-    # not a card for every technology the language lacks
-    data_inds = load_config()["dimensions"]["data"]["indicators"]
-    services_on = any(_v(f, i) and f[i].unit == "bool" for t in tech_cfg.values()
-                      for i in (*t.get("consumer", []), *t.get("regional", []), *t.get("open", [])))
-    # A share of a few large multilingual collections that tag the language among dozens of others (a
-    # Hugging Face count below one dataset) isn't data to build on
-    tagged_only = 0 < (_v(f, "hf_datasets") or 0) < 1
-    if not services_on and not any(_v(f, i) for i in data_inds if not (i == "hf_datasets" and tagged_only)):
-        add("document", "collect", "data", "No data or technology found: start with documentation",
-            ("Apart from a few large multilingual collections that tag it among dozens of languages, none"
-             if tagged_only else "None") + " of the sources tracked records text, speech or any tool for this "
-            "language. Recordings and texts made with its speakers are where every technology starts. Some may "
-            "already exist in archives that no source here counts.", 1.0, [], "Nothing recorded yet")
-        for o in out:
-            o["steps"] = DOCUMENT_STEPS
-        return out
-
-    # Prerequisites: text technologies and benchmarks need some written text to start from; measuring
-    # speech recognition needs a model or some speech to measure
-    has_text = bool(words or _v(f, "wikipedia_articles") or _v(f, "ud_treebank_words") or _v(f, "parallel_sentences"))
-    has_wiki = bool(_v(f, "wikipedia_articles") or _v(f, "wikipedia_active_editors"))
-    TEXT_RULES = {"ui-none", "ocr-collect"}
-
-    parallel = _v(f, "parallel_sentences") or 0
-    articles = _v(f, "wikipedia_articles") or 0
-
-    def exists(name: str) -> str:
+    def exists(self, name: str) -> str:
         """What exists: how many of the services tracked offer it"""
         noun, verb = NOUN.get(name, ("services", "Offered by"))
-        n, k = offered.get(name, 0), n_of.get(name, 0)
+        n, k = self.offered.get(name, 0), self.n_of.get(name, 0)
         if n:
             return f"{verb} {n} of {k} {noun}"
-        if any(_v(f, i) for i in tech_cfg.get(name, {}).get("regional", [])):
+        if any(self.v(i) for i in self.tech_cfg.get(name, {}).get("regional", [])):
             return f"{verb} regional providers only"
         return f"{NEG[verb]} " + ("the one service tracked" if k == 1 else f"any of the {k} {noun} tracked")
 
-    def available(name: str, skip_open: bool = False) -> str:
+    def available(self, name: str, skip_open: bool = False) -> str:
         """What's available to build from: open models and data (skip_open: the data only, for line)"""
-        op = not skip_open and any(_v(f, i) for i in tech_cfg.get(name, {}).get("open", []))
+        x, cv, tts_cv, words, parallel = self.x, self.cv, self.tts_cv, self.words, self.parallel
+        op = not skip_open and any(self.v(i) for i in self.tech_cfg.get(name, {}).get("open", []))
         have, none = {
             "speech_input": ([op and "an open model", cv and f"{_hours(cv)} of speech data"],
                              "no open model or speech data found"),
@@ -601,331 +582,434 @@ def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None 
             return _and(have) if have else ""
         if not have:
             return none
-        out_ = _and(have) + " available"
+        out = _and(have) + " available"
         if name == "assistant":
-            out_ = "open " + out_
+            out = "open " + out
         if name == "llm":
-            out_ += " to train a model"
-        return out_
+            out += " to train a model"
+        return out
 
-    def line(name: str) -> str:
+    def line(self, name: str) -> str:
         """The card's fact line. Where no service offers it but open ones exist, it says how many:
         "Only 2 open source models and 572 hours of speech data available"."""
-        opn = [i for i in tech_cfg.get(name, {}).get("open", []) if _v(f, i)]
-        if not offered.get(name) and opn and name != "assistant":
+        opn = [i for i in self.tech_cfg.get(name, {}).get("open", []) if self.v(i)]
+        if not self.offered.get(name) and opn and name != "assistant":
             one, many = OPEN_NOUN.get(name, ("open source model", "open source models"))
-            rest = available(name, skip_open=True)
+            rest = self.available(name, skip_open=True)
             return f"Only {len(opn)} {one if len(opn) == 1 else many}" + (f" and {rest}" if rest else "") + " available"
-        return f"{exists(name)}, {available(name)}"
+        return f"{self.exists(name)}, {self.available(name)}"
 
-    # Coverage across each technology's services (COVERAGE)
-    offered, n_of = {}, {}
-    for name, t in tech_cfg.items():
+    def open_names(self, name: str) -> list[str]:
+        return [SERVICE_NAMES.get(i, i) for i in self.tech_cfg.get(name, {}).get("open", []) if self.v(i)]
+
+    def launch(self, name: str, noun: str) -> list[str]:
+        n, k = self.offered.get(name, 0), self.n_of.get(name, 0)
+        return [f"Launch it in the {noun} that lack it",
+                f"{k - n} of the {k} worldwide {noun} tracked " + ("doesn't" if k - n == 1 else "don't") + " offer it yet." if n else
+                f"None of the {k} worldwide {noun} tracked offers it yet."]
+
+
+def _rules_nothing_recorded(c: _Lang) -> bool:
+    """The "None recorded" tier: one card about documentation and first data, not a card for every
+    technology the language lacks. True when that's the only card."""
+    f = c.f
+    data_inds = load_config()["dimensions"]["data"]["indicators"]
+    services_on = any(_v(f, i) and f[i].unit == "bool" for t in c.tech_cfg.values()
+                      for i in (*t.get("consumer", []), *t.get("regional", []), *t.get("open", [])))
+    # A share of a few large multilingual collections that tag the language among dozens of others (a
+    # Hugging Face count below one dataset) isn't data to build on
+    tagged_only = 0 < (_v(f, "hf_datasets") or 0) < 1
+    if services_on or any(_v(f, i) for i in data_inds if not (i == "hf_datasets" and tagged_only)):
+        return False
+    c.add("document", "collect", "data", "No data or technology found: start with documentation",
+          ("Apart from a few large multilingual collections that tag it among dozens of languages, none"
+           if tagged_only else "None") + " of the sources tracked records text, speech or any tool for this "
+          "language. Recordings and texts made with its speakers are where every technology starts. Some may "
+          "already exist in archives that no source here counts.", 1.0, [], "Nothing recorded yet")
+    for o in c.out:
+        o["steps"] = DOCUMENT_STEPS
+    return True
+
+
+TEXT_RULES = {"ui-none", "ocr-collect"}  # coverage cards that need some written text
+
+
+def _rules_coverage(c: _Lang) -> None:
+    """Coverage across each technology's services (COVERAGE); also counts what's offered (c.offered)."""
+    f = c.f
+    for name, t in c.tech_cfg.items():
         # a list of an app's language setting counts only where it names the language (score.stated)
         cons = [i for i in t.get("consumer", []) if i not in t.get("listed_only", ()) or _v(f, i)]
         opn = t.get("open", [])
-        n = offered[name] = sum(1 for i in cons if _v(f, i))
-        n_of[name] = len(t.get("consumer", []))  # every service tracked, including app settings that don't list it
+        n = c.offered[name] = sum(1 for i in cons if _v(f, i))
+        c.n_of[name] = len(t.get("consumer", []))  # every service tracked, including app settings that don't list it
         if not cons or not any(i in f for i in cons):
             continue
         has_open = any(_v(f, i) for i in opn)
         # regional providers count together as one more service where one offers the language, as in
         # the scores (score.tech_score): a language only they offer has some services, not none
         reg = int(any(_v(f, i) for i in t.get("regional", [])))
-        hrs = tts_cv if name == "tts" else cv
-        c = {"n": n, "of": len(cons), "open": has_open, "hours": hrs, "sets": sets, "reg": reg}
+        hrs = c.tts_cv if name == "tts" else c.cv
+        ctx = {"n": n, "of": len(cons), "open": has_open, "hours": hrs, "sets": c.sets, "reg": reg}
         when = ("some" if n < len(cons) else None) if n or reg else \
             "open" if has_open or hrs >= OPEN_HOURS.get(name, math.inf) else "none"
         for key, (tech, w, type_, title, detail) in COVERAGE.items():
-            if tech == name and w == when and (has_text or key not in TEXT_RULES) and \
+            if tech == name and w == when and (c.has_text or key not in TEXT_RULES) and \
                     (key != "kb-none" or _v(f, "script_encoded")):
                 gap = (len(cons) - n) / (len(cons) + reg) if when == "some" else 1.0
                 ev = cons + t.get("regional", []) + opn + (["open_speech_hours"] if name in OPEN_HOURS else [])
-                add(key, type_, tech, title(c), detail(c), gap, ev, line(name))
+                c.add(key, type_, tech, title(ctx), detail(ctx), gap, ev, c.line(name))
 
-    # Keyboard features
-    feats = _v(f, "kb_apple_features")
-    if _v(f, "kb_apple") and feats is not None and feats < 2 and words >= 1e7:
-        add("kb-features", "share", "keyboard", "Predictive text and autocorrect could be built from web text",
-            f"The iOS keyboard has {feats:.0f} of 4 typing features. The open web corpora tracked hold about {_words(words)} words "
-            "of openly licensed web text, enough to train word prediction.",
-            (4 - feats) / 4, ["kb_apple_features", "web_text_words"],
-            f"{feats:.0f} of 4 keyboard features, {_words(words)} words of web text available")
 
-    # Speech-to-text: error rates and data
-    wer = _v(f, "asr_whisper_fleurs_wer")
+def _rules_keyboard(c: _Lang) -> None:
+    """Keyboard features"""
+    feats, words = c.v("kb_apple_features"), c.words
+    if c.v("kb_apple") and feats is not None and feats < 2 and words >= 1e7:
+        c.add("kb-features", "share", "keyboard", "Predictive text and autocorrect could be built from web text",
+              f"The iOS keyboard has {feats:.0f} of 4 typing features. The open web corpora tracked hold about {_words(words)} words "
+              "of openly licensed web text, enough to train word prediction.",
+              (4 - feats) / 4, ["kb_apple_features", "web_text_words"],
+              f"{feats:.0f} of 4 keyboard features, {_words(words)} words of web text available")
+
+
+def _rules_speech_input(c: _Lang) -> None:
+    """Speech-to-text: error rates and data"""
+    wer, cv = c.v("asr_whisper_fleurs_wer"), c.cv
     if wer is not None and wer >= 100:
-        if cv or any(_v(f, i) for i in ASR_OPEN):  # something to measure
-            add("asr-measure", "measure", "speech_input", "Not in the speech-to-text error rates tracked here",
-                "The language isn't in the published FLEURS error-rate breakdowns we track, so builders can't "
-                "tell how usable open speech-to-text is.",
-                1.0, ["asr_whisper_fleurs_wer"], "No published error rate")
+        if cv or any(c.v(i) for i in ASR_OPEN):  # something to measure
+            c.add("asr-measure", "measure", "speech_input", "Not in the speech-to-text error rates tracked here",
+                  "The language isn't in the published FLEURS error-rate breakdowns we track, so builders can't "
+                  "tell how usable open speech-to-text is.",
+                  1.0, ["asr_whisper_fleurs_wer"], "No published error rate")
     elif wer is not None and wer >= 25:
-        add("asr-improve", "improve", "speech_input", f"Speech-to-text makes about {wer:.0f} errors per 100 words",
-            "Measured on FLEURS with a leading open model. Below about 15% is comfortably usable for dictation.",
-            (wer - 10) / 40, ["asr_whisper_fleurs_wer"], f"{wer:.0f}% word error rate, {available('speech_input')}")
+        c.add("asr-improve", "improve", "speech_input", f"Speech-to-text makes about {wer:.0f} errors per 100 words",
+              "Measured on FLEURS with a leading open model. Below about 15% is comfortably usable for dictation.",
+              (wer - 10) / 40, ["asr_whisper_fleurs_wer"], f"{wer:.0f}% word error rate, {c.available('speech_input')}")
     if cv < 20:
-        add("asr-collect", "collect", "speech_input", f"Only {_hours(cv)} of open speech data found" if cv else "No open speech data found in the datasets tracked",
-            "Counted across the open speech datasets we track. Image-prompted field collection has worked at "
-            "scale for Indian and African languages.",
-            1 - cv / 20, ["open_speech_hours"], line("speech_input"))
+        c.add("asr-collect", "collect", "speech_input", f"Only {_hours(cv)} of open speech data found" if cv else "No open speech data found in the datasets tracked",
+              "Counted across the open speech datasets we track. Image-prompted field collection has worked at "
+              "scale for Indian and African languages.",
+              1 - cv / 20, ["open_speech_hours"], c.line("speech_input"))
 
-    # Translation: the open model and FLORES+ make every gap a launch
-    mt_n, mt_reg = offered["mt"], int(any(_v(f, i) for i in tech_cfg["mt"].get("regional", [])))
-    if mt_n < len(MT) and (_v(f, "mt_open_nllb") or mt_n or mt_reg):
-        add("mt-vendors", "share", "mt", f"Translation is offered by {mt_n} of {len(MT)} services sold worldwide" if mt_n or not mt_reg
-            else f"Translation is offered regionally, not yet by any of the {len(MT)} services sold worldwide",
-            "An open model and the FLORES+ evaluation set already cover this language, so the main "
-            "remaining step is a product launch.",
-            (len(MT) - mt_n) / (len(MT) + mt_reg), MT + ["mt_open_nllb", "flores_plus"],
-            line("mt"))
 
-    # LLMs
+def _rules_translation(c: _Lang) -> None:
+    """Translation: the open model and FLORES+ make every gap a launch"""
+    mt_n, mt_reg = c.offered["mt"], int(any(c.v(i) for i in c.tech_cfg["mt"].get("regional", [])))
+    if mt_n < len(MT) and (c.v("mt_open_nllb") or mt_n or mt_reg):
+        c.add("mt-vendors", "share", "mt", f"Translation is offered by {mt_n} of {len(MT)} services sold worldwide" if mt_n or not mt_reg
+              else f"Translation is offered regionally, not yet by any of the {len(MT)} services sold worldwide",
+              "An open model and the FLORES+ evaluation set already cover this language, so the main "
+              "remaining step is a product launch.",
+              (len(MT) - mt_n) / (len(MT) + mt_reg), MT + ["mt_open_nllb", "flores_plus"],
+              c.line("mt"))
+
+
+def _rules_llms(c: _Lang) -> None:
+    """LLMs: benchmark results, the providers' lists and the reading benchmark"""
+    f = c.f
     llm = [i for i in LLM if i in f]
-    if not llm and has_text:
-        add("llm-measure", "measure", "llm", "Not in the LLM benchmark results tracked here",
-            f"None of the {len(LLM)} published LLM benchmark results we track covers this language. Adding it "
-            "would give builders and buyers a baseline.",
-            1.0, LLM, "No benchmark results")
+    if not llm and c.has_text:
+        c.add("llm-measure", "measure", "llm", "Not in the LLM benchmark results tracked here",
+              f"None of the {len(LLM)} published LLM benchmark results we track covers this language. Adding it "
+              "would give builders and buyers a baseline.",
+              1.0, LLM, "No benchmark results")
     else:
-        rel = _v(f, "llm_global_mmlu_rel")
-        acc = _v(f, "llm_mmmlu_openai")
+        rel = c.v("llm_global_mmlu_rel")
+        acc = c.v("llm_mmmlu_openai")
         weak = [s for s in (f"{rel:.0f}% of English" if rel is not None and rel < 97 else None,
                             f"{acc * 100:.0f}% accuracy" if acc is not None and acc < 0.85 else None) if s]
-        weak += [f"{_v(f, i) * 100:.0f}% accuracy on {name}" for i, (name, mark) in BEST_OF.items()
-                 if _v(f, i) is not None and _v(f, i) < mark]
+        weak += [f"{c.v(i) * 100:.0f}% accuracy on {name}" for i, (name, mark) in BEST_OF.items()
+                 if c.v(i) is not None and c.v(i) < mark]
         if weak:
-            add("llm-improve", "improve", "llm", "LLMs lag behind their English performance",
-                "Benchmark results: " + "; ".join(weak) + ".", 0.5, llm, "; ".join(weak) + f", {available('llm')}")
-    apps_n = offered["llm"]
-    apps = [i for i in APPS if i not in APPS_LISTED_ONLY or _v(f, i)]
+            c.add("llm-improve", "improve", "llm", "LLMs lag behind their English performance",
+                  "Benchmark results: " + "; ".join(weak) + ".", 0.5, llm, "; ".join(weak) + f", {c.available('llm')}")
+    apps_n = c.offered["llm"]
+    apps = [i for i in APPS if i not in APPS_LISTED_ONLY or c.v(i)]
     if any(i in f for i in apps) and apps_n < len(apps) and (apps_n or llm):
-        add("llm-apps", "share", "llm", (f"Listed by {apps_n} of {len(APPS)} providers" if apps_n
-                                    else "Not in the LLM providers' language lists tracked"),
-            ("Some assistants already list it. " if apps_n else "")
-            + ("Benchmarks show models already work in it, so listing it could be a short step."
-               if llm else "Listing it would tell speakers they can rely on it."),
-            (len(apps) - apps_n) / len(apps), APPS + llm, line("llm"))
-    elif any(i in f for i in apps) and not apps_n and has_text:
-        add("llm-none", "share", "llm", "Not in the LLM providers' language lists tracked",
-            f"None of the {len(apps)} worldwide LLM providers tracked lists this language, and no LLM benchmark "
-            "tracked covers it, so there's no sign that any model works in it yet.",
-            1.0, APPS + OPEN_LLM + LLM, line("llm"))
-    if not _v(f, "belebele") and has_text:
-        add("llm-reading", "measure", "llm", "Not in Belebele, the reading-comprehension benchmark tracked here",
-            "Belebele, the widest multilingual reading benchmark, doesn't include this language yet.",
-            0.5, ["belebele"], "Not in Belebele yet")
+        c.add("llm-apps", "share", "llm", (f"Listed by {apps_n} of {len(APPS)} providers" if apps_n
+                                          else "Not in the LLM providers' language lists tracked"),
+              ("Some assistants already list it. " if apps_n else "")
+              + ("Benchmarks show models already work in it, so listing it could be a short step."
+                 if llm else "Listing it would tell speakers they can rely on it."),
+              (len(apps) - apps_n) / len(apps), APPS + llm, c.line("llm"))
+    elif any(i in f for i in apps) and not apps_n and c.has_text:
+        c.add("llm-none", "share", "llm", "Not in the LLM providers' language lists tracked",
+              f"None of the {len(apps)} worldwide LLM providers tracked lists this language, and no LLM benchmark "
+              "tracked covers it, so there's no sign that any model works in it yet.",
+              1.0, APPS + OPEN_LLM + LLM, c.line("llm"))
+    if not c.v("belebele") and c.has_text:
+        c.add("llm-reading", "measure", "llm", "Not in Belebele, the reading-comprehension benchmark tracked here",
+              "Belebele, the widest multilingual reading benchmark, doesn't include this language yet.",
+              0.5, ["belebele"], "Not in Belebele yet")
 
-    # Spelling and grammar: nothing open either, but enough text for a word list
-    if any(i in f for i in PROOF) and not any(_v(f, i) for i in PROOF) \
-            and not (_v(f, "proof_hunspell") or _v(f, "proof_languagetool")) and words >= 1e7:
-        add("proof-build", "share", "proofing", "A spell-checker could be built from web text",
-            f"No spell-checker was found in the sources tracked. The open web corpora tracked hold about {_words(words)} words, "
-            "enough for a first word list.",
-            1.0, PROOF + ["proof_hunspell", "web_text_words"], line("proofing"))
 
-    # Voice assistants: none yet, but speech recognition and a voice exist
+def _rules_proofing(c: _Lang) -> None:
+    """Spelling and grammar: nothing open either, but enough text for a word list"""
+    words = c.words
+    if any(i in c.f for i in PROOF) and not any(c.v(i) for i in PROOF) \
+            and not (c.v("proof_hunspell") or c.v("proof_languagetool")) and words >= 1e7:
+        c.add("proof-build", "share", "proofing", "A spell-checker could be built from web text",
+              f"No spell-checker was found in the sources tracked. The open web corpora tracked hold about {_words(words)} words, "
+              "enough for a first word list.",
+              1.0, PROOF + ["proof_hunspell", "web_text_words"], c.line("proofing"))
+
+
+def _rules_assistant(c: _Lang) -> None:
+    """Voice assistants: none yet, but speech recognition and a voice exist"""
+    f, offered = c.f, c.offered
     if any(i in f for i in VA) and not offered["assistant"] and offered["speech_input"] and offered["tts"]:
-        add("va-ready", "share", "assistant", "The building blocks for a voice assistant exist",
-            "Commercial speech-to-text and text-to-speech both exist, but no assistant tracked "
-            "understands spoken requests in this language yet.",
-            1.0, VA + ASR + TTS, f"{exists('assistant')}, commercial speech-to-text and text-to-speech available")
-    elif any(i in f for i in VA) and not offered["assistant"] and (cv or any(_v(f, i) for i in ASR + ASR_OPEN)):
-        add("va-none", "share", "assistant", "No voice assistant tracked understands this language",
-            f"None of the {len(VA)} voice assistants tracked understands spoken requests in this language, "
-            "and commercial speech-to-text or text-to-speech is missing too.",
-            1.0, VA + ASR_OPEN + TTS_OPEN + OPEN_LLM, line("assistant"))
+        c.add("va-ready", "share", "assistant", "The building blocks for a voice assistant exist",
+              "Commercial speech-to-text and text-to-speech both exist, but no assistant tracked "
+              "understands spoken requests in this language yet.",
+              1.0, VA + ASR + TTS, f"{c.exists('assistant')}, commercial speech-to-text and text-to-speech available")
+    elif any(i in f for i in VA) and not offered["assistant"] and (c.cv or any(c.v(i) for i in ASR + ASR_OPEN)):
+        c.add("va-none", "share", "assistant", "No voice assistant tracked understands this language",
+              f"None of the {len(VA)} voice assistants tracked understands spoken requests in this language, "
+              "and commercial speech-to-text or text-to-speech is missing too.",
+              1.0, VA + ASR_OPEN + TTS_OPEN + OPEN_LLM, c.line("assistant"))
 
-    # Language identification (open tools only)
-    if any(i in f for i in LID) and not any(_v(f, i) for i in LID) and words:
-        add("lid-none", "share", "langid", "Not recognised by the open language identifiers tracked",
-            "Web-scale data collection starts by identifying each page's language, so text in this language "
-            "is lost from open datasets.",
-            1.0, LID + ["web_text_words"], f"Not identified by any of the {len(LID)} open identifiers tracked, {available('langid')}")
 
-    # Writing system
-    cldr = _v(f, "cldr_coverage")
-    if cldr is not None and cldr < 3 and has_text:
+def _rules_langid(c: _Lang) -> None:
+    """Language identification (open tools only)"""
+    if any(i in c.f for i in LID) and not any(c.v(i) for i in LID) and c.words:
+        c.add("lid-none", "share", "langid", "Not recognised by the open language identifiers tracked",
+              "Web-scale data collection starts by identifying each page's language, so text in this language "
+              "is lost from open datasets.",
+              1.0, LID + ["web_text_words"], f"Not identified by any of the {len(LID)} open identifiers tracked, {c.available('langid')}")
+
+
+def _rules_locale(c: _Lang) -> None:
+    """Writing system: Unicode CLDR's locale data"""
+    cldr = c.v("cldr_coverage")
+    if cldr is not None and cldr < 3 and c.has_text:
         if cldr:
             title = f"Locale data in Unicode CLDR is {['', 'basic', 'moderate'][int(cldr)]}"
-        elif "below basic" in (f["cldr_coverage"].note or ""):
+        elif "below basic" in (c.f["cldr_coverage"].note or ""):
             title = "Unicode CLDR's locale is below basic coverage"  # in CLDR: complete it
         else:
             title = "No locale in Unicode CLDR"  # add one
-        add("cldr", "standardise", "locale", title,
-            "Complete CLDR data (names, dates, numbers, character sets) underpins interface localisation, "
-            "keyboards and reading numbers aloud in text-to-speech.",
-            (3 - cldr) / 3, ["cldr_coverage"], f"{['', 'Basic', 'Moderate'][int(cldr)]} coverage" if cldr
-            else "Below basic coverage" if "below" in title else "No locale yet")
+        c.add("cldr", "standardise", "locale", title,
+              "Complete CLDR data (names, dates, numbers, character sets) underpins interface localisation, "
+              "keyboards and reading numbers aloud in text-to-speech.",
+              (3 - cldr) / 3, ["cldr_coverage"], f"{['', 'Basic', 'Moderate'][int(cldr)]} coverage" if cldr
+              else "Below basic coverage" if "below" in title else "No locale yet")
 
-    # Text data
+
+def _rules_text_data(c: _Lang) -> None:
+    """Text data and the Wikipedia community"""
+    words, articles = c.words, c.articles
     if words and words < 1e8:
-        add("text-collect", "collect", "data", f"Only about {_words(words)} words of open web text found",
-            "Little text online limits language models and word prediction. Digitising books and news archives "
-            "is often the fastest route.",
-            1 - math.log10(max(words, 1e4) / 1e4) / 4, ["web_text_words"],
-            f"{_words(words)} words of web text" + (f" and {articles:,.0f} Wikipedia articles" if articles else "") + " available")
-    elif not has_text and "web_text_words" in f:
-        add("text-collect", "collect", "data", "No web text found in the sources tracked",
-            "Keyboards, spell-checkers, translation and language models all start from text. Books, news, "
-            "community writing and transcribed recordings, digitised and published under an open licence, "
-            "are the first step.", 1.0, ["web_text_words", "wikipedia_articles"], "No web text or Wikipedia found")
-        out[-1]["short"] = "Collect text"
-    editors = _v(f, "wikipedia_active_editors")
-    if editors is not None and editors < 100 and has_wiki:
-        add("wiki-community", "collect", "data", f"Wikipedia has {editors:.0f} active editors",
-            "A small editing community limits new web text. Edit-a-thons and translation drives with "
-            "universities have grown communities elsewhere.",
-            1 - editors / 100, ["wikipedia_active_editors"], f"{editors:.0f} active editors, {articles:,.0f} articles")
-    # Every gap gets a card: a main technology that some commercial service tracked doesn't offer, and that no
-    # rule above has a card for (the rules look for a starting point: a service, an open model, some data),
-    # gets the first step towards it
-    acted = {o["technology"] for o in out if o["type"] in ("share", "improve")}
+        c.add("text-collect", "collect", "data", f"Only about {_words(words)} words of open web text found",
+              "Little text online limits language models and word prediction. Digitising books and news archives "
+              "is often the fastest route.",
+              1 - math.log10(max(words, 1e4) / 1e4) / 4, ["web_text_words"],
+              f"{_words(words)} words of web text" + (f" and {articles:,.0f} Wikipedia articles" if articles else "") + " available")
+    elif not c.has_text and "web_text_words" in c.f:
+        c.add("text-collect", "collect", "data", "No web text found in the sources tracked",
+              "Keyboards, spell-checkers, translation and language models all start from text. Books, news, "
+              "community writing and transcribed recordings, digitised and published under an open licence, "
+              "are the first step.", 1.0, ["web_text_words", "wikipedia_articles"], "No web text or Wikipedia found")
+        c.out[-1]["short"] = "Collect text"
+    editors = c.v("wikipedia_active_editors")
+    if editors is not None and editors < 100 and c.has_wiki:
+        c.add("wiki-community", "collect", "data", f"Wikipedia has {editors:.0f} active editors",
+              "A small editing community limits new web text. Edit-a-thons and translation drives with "
+              "universities have grown communities elsewhere.",
+              1 - editors / 100, ["wikipedia_active_editors"], f"{editors:.0f} active editors, {articles:,.0f} articles")
+
+
+def _rules_first_steps(c: _Lang) -> None:
+    """Every gap gets a card: a main technology that some commercial service tracked doesn't offer, and that
+    no rule above has a card for (the rules look for a starting point: a service, an open model, some data),
+    gets the first step towards it"""
+    acted = {o["technology"] for o in c.out if o["type"] in ("share", "improve")}
     for name, (key, noun, title) in FIRST.items():
-        t = tech_cfg[name]
-        cons = [i for i in t.get("consumer", []) if i not in t.get("listed_only", ()) or _v(f, i)]
-        if name in acted or not any(i in f for i in cons) or offered[name] >= len(cons):
+        t = c.tech_cfg[name]
+        cons = [i for i in t.get("consumer", []) if i not in t.get("listed_only", ()) or c.v(i)]
+        if name in acted or not any(i in c.f for i in cons) or c.offered[name] >= len(cons):
             continue
-        n = offered[name]
-        regional = [i for i in t.get("regional", []) if _v(f, i)]
-        add(key, "share", name, title,
-            f"None of the {len(cons)} worldwide {noun} tracked offers this language"
-            + (f"; {_and([SERVICE_NAMES.get(i, i) for i in regional])} {'does' if len(regional) == 1 else 'do'}"
-               if regional and not n else "")
-            + ".", (len(cons) - n) / len(cons), cons + t.get("regional", []) + t.get("open", []), line(name))
-    # What it takes, as practical steps (shown under "Still needed"): what to collect, build, test and ship,
-    # given what the language already has. Folded cards add theirs (_fold).
-    def open_names(name: str) -> list[str]:
-        return [SERVICE_NAMES.get(i, i) for i in tech_cfg.get(name, {}).get("open", []) if _v(f, i)]
+        n = c.offered[name]
+        regional = [i for i in t.get("regional", []) if c.v(i)]
+        c.add(key, "share", name, title,
+              f"None of the {len(cons)} worldwide {noun} tracked offers this language"
+              + (f"; {_and([SERVICE_NAMES.get(i, i) for i in regional])} {'does' if len(regional) == 1 else 'do'}"
+                 if regional and not n else "")
+              + ".", (len(cons) - n) / len(cons), cons + t.get("regional", []) + t.get("open", []), c.line(name))
 
-    def launch(name: str, noun: str) -> list[str]:
-        n, k = offered.get(name, 0), n_of.get(name, 0)
-        return [f"Launch it in the {noun} that lack it",
-                f"{k - n} of the {k} worldwide {noun} tracked " + ("doesn't" if k - n == 1 else "don't") + " offer it yet." if n else
-                f"None of the {k} worldwide {noun} tracked offers it yet."]
 
-    def steps(key: str) -> list[list[str]]:
-        fam = key.split("-")[0]
-        s = []
-        if fam == "asr":
-            if key != "asr-measure" and (key in ("asr-first", "asr-none", "asr-collect", "asr-improve") or cv < 100):
-                s.append(["Collect high-quality speech data",
-                          "Transcribed recordings from many speakers of different ages, regions and accents, with consent "
-                          "and an open licence. " + (f"{_hours(cv)} found in open datasets so far." if cv else
-                                                     "None found in the open datasets tracked so far.")])
-            if key == "asr-collect":
-                return s
-            s.append(["Test on FLEURS", "FLEURS has read speech in this language: a shared yardstick for word error rate."]
-                     if _v(f, "speech_fleurs") else
-                     ["Create a test set", "A few hours of speech from speakers kept out of training, to measure word error rate."])
-            if key == "asr-measure":
-                return s
-            if key == "asr-improve":
-                s.append(["Retrain and compare", "Against the current model on the same test set, by accent and topic."])
-                return s
-            names = open_names("speech_input")
-            s.append(["Train and test a speech-to-text model",
-                      "Fine-tuning an open multilingual model" + (f" ({_and(names)} lists it)" if names else "")
-                      + " is the usual start. Below about 15% word error rate is comfortable for dictation."])
-            s.append(launch("speech_input", "speech-to-text services"))
-        elif fam == "tts":
-            names = open_names("tts")
-            s.append(["Record studio-quality speech", "Several hours from one or two voice talents, licensed for commercial use."])
-            s.append(["Write text normalisation rules", "How numbers, dates, currencies and abbreviations are read aloud"
-                      + (", starting from its CLDR locale data." if x["cldr"] else ".")])
-            s.append(["Train and test a voice", "Listening tests with native speakers for naturalness and pronunciation"
-                      + (f"; {_and(names)} already speak{'s' if len(names) == 1 else ''} it, a baseline to beat." if names else ".")])
-            s.append(launch("tts", "text-to-speech services"))
-        elif key in ("mt-variety", "llm-variety"):
-            tech = key.split("-")[0]
-            ids = _consumer(tech) + _consumer(tech, "regional")
-            s.append(["Collect text written in it", "Messages, social media and transcribed speech, written the way people "
-                      "speak" + (f", with translations into {std_name}." if tech == "mt" else ".")])
-            s.append(["Create a test set", "Sentences written in the variety, translated by speakers, kept out of training."]
-                     if tech == "mt" else ["Test with native speakers", "Everyday tasks in the variety, rated for accuracy and fluency."])
-            s.append(["Adapt a model", f"Fine-tune a multilingual model that handles {std_name} on the variety's text, then test again."])
-            s.append(["List it in the products", f"None of the {len(ids)} services tracked lists it yet; they list {std_name}."])
-        elif fam == "mt":
-            s.append(["Collect sentence pairs", "Sentences translated to or from English or another major language. "
-                      + (f"{_words(parallel)} found so far" if parallel else "None found so far")
-                      + ("; OLDI-Seed's 6,000 professionally translated sentences are a clean start" if x["seed"] else "")
-                      + "; a million or more makes a usable model."])
-            s.append(["Test on FLORES+", "FLORES+ has professionally translated sentences in this language: a shared "
-                      "yardstick for quality."] if x["flores"] else
-                     ["Create a test set", "A few thousand sentences translated by professionals, kept out of training."])
-            s.append(["Train and test a translation model", "Fine-tuning an open multilingual model is the usual start"
-                      + (" (NLLB-200 covers it, under a non-commercial licence)." if _v(f, "mt_open_nllb") else ".")])
-            s.append(launch("mt", "translation services"))
-        elif fam == "llm":
-            if key in ("llm-none", "llm-first", "llm-improve"):
-                s.append(["Collect text", (f"{_words(words)} words of web text found. " if words else "No web text found. ")
-                          + "Books, news and transcribed speech under open licences add more."])
-            if key in ("llm-none", "llm-first", "llm-measure") or not any(_v(f, i) for i in LLM):
-                s.append(["Benchmark models in it", _bench_note(f)])
-            elif key == "llm-reading":
-                s.append(["Translate Belebele's questions", "Belebele asks multiple-choice questions about FLORES passages"
-                          + (", which FLORES+ already has in this language." if x["flores"] else "; the passages need translating too.")])
-            if key in ("llm-measure", "llm-reading"):
-                return s
-            s.append(["Test with native speakers", "Everyday tasks (questions, writing, summarising) rated for accuracy and fluency."])
-            if key in ("llm-none", "llm-first", "llm-improve"):
-                s.append(["Adapt a multilingual model", "More of the language in pretraining or fine-tuning, then test again."])
-            s.append(["List it in the apps", f"{n_of['llm'] - offered['llm']} of the {n_of['llm']} worldwide LLM providers tracked "
-                      + ("doesn't" if n_of['llm'] - offered['llm'] == 1 else "don't") + " list it yet." if offered["llm"] else f"None of the {n_of['llm']} worldwide LLM providers tracked lists it yet."])
-        elif fam == "kb":
-            if key == "kb-features":
-                s.append(["Build a word list", f"From web text ({_words(words)} words found) and dictionaries."])
-                s.append(["Add predictive text and autocorrect", "In the keyboards that already have a layout for it."])
-                return s
-            if key in ("kb-none", "kb-first"):
-                if not _v(f, "script_encoded"):
-                    s.append(["Encode its script in Unicode", "A layout needs every letter in Unicode first."])
-                s.append(["Design a layout with speakers", "Every letter and mark the language uses, tested for everyday typing."])
-            s.append(["Publish it in CLDR Keyboards format", "The open interchange format any platform can adopt."])
-            s.append(launch("keyboard", "keyboards"))
-        elif fam == "ui":
-            s.append(["Agree terminology", "Shared translations for common interface words, with speakers and translators."])
-            s.append(["Translate the interface", "The platform's menus and messages, reviewed by speakers."])
-            s.append(launch("interface", "platforms"))
-        elif fam == "ocr":
-            s.append(["Collect scanned pages with transcriptions", "Printed books, newspapers and forms, in the fonts people use."])
-            s.append(["Train and test text recognition", "Character error rate on pages kept out of training."])
-            s.append(launch("ocr", "text recognition services"))
-        elif fam == "proof":
-            if key == "proof-build":
-                s.append(["Build a word list", f"From web text ({_words(words)} words found) and dictionaries, checked by speakers."
-                          if words else "From dictionaries and texts, checked by speakers."])
-                s.append(["Publish it as an open dictionary", "In the Hunspell format word processors and browsers read."])
-            s.append(launch("proofing", "word processors"))
-        elif fam == "lid":
-            s.append(["Collect example sentences", "A few thousand, from varied sources, in the scripts the language uses."])
-            s.append(["Add it to the language identifiers", "GlotLID and CLD3 take new languages from sample text."])
-        elif key == "cldr":
-            s.append(["Complete its CLDR locale data", "Names of months, days and numbers, and formats, through the CLDR survey."])
-        elif key == "text-collect":
-            s.append(["Digitise printed text", "Books, newspapers and community writing, with permission."])
-            s.append(["Publish it under an open licence", "So every technology can be trained on it."])
-        elif key == "wiki-community":
-            s.append(["Run edit-a-thons and translation drives", "With universities, libraries and community groups."])
-            s.append(["Support new editors", "Training and mentoring in the first months."])
-        elif key == "document":
-            s.extend(DOCUMENT_STEPS)
+def _rules_varieties(c: _Lang, own: dict[str, Record] | None) -> None:
+    """A spoken variety served through its written standard: translation and LLMs that handle it as written"""
+    std_name = c.std_name
+    if own is None or not std_name:
+        return
+    for tech, key, what in (("mt", "mt-variety", f"Speakers can use translation in {std_name}, but no service tracked "
+                             "lists this variety, so text written the way people speak it isn't translated as such."),
+                            ("llm", "llm-variety", f"Speakers can use LLMs in {std_name}, but no provider tracked lists "
+                             "this variety, so models may misread it as people write it in messages and online.")):
+        ids = _consumer(tech) + _consumer(tech, "regional")
+        if any(c.v(i) for i in ids) and not any(_v(own, i) for i in ids):
+            c.add(key, "improve", tech, f"Offered in {std_name}, not for this variety", what, 0.5, ids, f"Offered in {std_name} only")
+
+
+# What it takes, as practical steps (shown under "Still needed"): what to collect, build, test and ship,
+# given what the language already has. Folded cards add theirs (_fold). One function per rule family.
+def _steps_asr(c: _Lang, key: str) -> list[list[str]]:
+    cv, s = c.cv, []
+    if key != "asr-measure" and (key in ("asr-first", "asr-none", "asr-collect", "asr-improve") or cv < 100):
+        s.append(["Collect high-quality speech data",
+                  "Transcribed recordings from many speakers of different ages, regions and accents, with consent "
+                  "and an open licence. " + (f"{_hours(cv)} found in open datasets so far." if cv else
+                                             "None found in the open datasets tracked so far.")])
+    if key == "asr-collect":
         return s
+    s.append(["Test on FLEURS", "FLEURS has read speech in this language: a shared yardstick for word error rate."]
+             if c.v("speech_fleurs") else
+             ["Create a test set", "A few hours of speech from speakers kept out of training, to measure word error rate."])
+    if key == "asr-measure":
+        return s
+    if key == "asr-improve":
+        s.append(["Retrain and compare", "Against the current model on the same test set, by accent and topic."])
+        return s
+    names = c.open_names("speech_input")
+    s.append(["Train and test a speech-to-text model",
+              "Fine-tuning an open multilingual model" + (f" ({_and(names)} lists it)" if names else "")
+              + " is the usual start. Below about 15% word error rate is comfortable for dictation."])
+    s.append(c.launch("speech_input", "speech-to-text services"))
+    return s
 
-    # A spoken variety served through its written standard: translation and LLMs that handle it as written
-    if own is not None and std_name:
-        for tech, key, what in (("mt", "mt-variety", f"Speakers can use translation in {std_name}, but no service tracked "
-                                 "lists this variety, so text written the way people speak it isn't translated as such."),
-                                ("llm", "llm-variety", f"Speakers can use LLMs in {std_name}, but no provider tracked lists "
-                                 "this variety, so models may misread it as people write it in messages and online.")):
-            ids = _consumer(tech) + _consumer(tech, "regional")
-            if any(_v(f, i) for i in ids) and not any(_v(own, i) for i in ids):
-                add(key, "improve", tech, f"Offered in {std_name}, not for this variety", what, 0.5, ids, f"Offered in {std_name} only")
 
-    for o in out:
-        o["steps"] = _va_needs(f, x, offered) + [launch("assistant", "voice assistants")] if o["technology"] == "assistant" \
-            else steps(o["key"])
-    return _fold(out) if fold else out  # fold=False: every rule that fired, for tests of the rules themselves
+def _steps_tts(c: _Lang, key: str) -> list[list[str]]:
+    names = c.open_names("tts")
+    return [["Record studio-quality speech", "Several hours from one or two voice talents, licensed for commercial use."],
+            ["Write text normalisation rules", "How numbers, dates, currencies and abbreviations are read aloud"
+             + (", starting from its CLDR locale data." if c.x["cldr"] else ".")],
+            ["Train and test a voice", "Listening tests with native speakers for naturalness and pronunciation"
+             + (f"; {_and(names)} already speak{'s' if len(names) == 1 else ''} it, a baseline to beat." if names else ".")],
+            c.launch("tts", "text-to-speech services")]
+
+
+def _steps_variety(c: _Lang, key: str) -> list[list[str]]:
+    tech, std_name = key.split("-")[0], c.std_name
+    ids = _consumer(tech) + _consumer(tech, "regional")
+    return [["Collect text written in it", "Messages, social media and transcribed speech, written the way people "
+             "speak" + (f", with translations into {std_name}." if tech == "mt" else ".")],
+            ["Create a test set", "Sentences written in the variety, translated by speakers, kept out of training."]
+            if tech == "mt" else ["Test with native speakers", "Everyday tasks in the variety, rated for accuracy and fluency."],
+            ["Adapt a model", f"Fine-tune a multilingual model that handles {std_name} on the variety's text, then test again."],
+            ["List it in the products", f"None of the {len(ids)} services tracked lists it yet; they list {std_name}."]]
+
+
+def _steps_mt(c: _Lang, key: str) -> list[list[str]]:
+    parallel = c.parallel
+    return [["Collect sentence pairs", "Sentences translated to or from English or another major language. "
+             + (f"{_words(parallel)} found so far" if parallel else "None found so far")
+             + ("; OLDI-Seed's 6,000 professionally translated sentences are a clean start" if c.x["seed"] else "")
+             + "; a million or more makes a usable model."],
+            ["Test on FLORES+", "FLORES+ has professionally translated sentences in this language: a shared "
+             "yardstick for quality."] if c.x["flores"] else
+            ["Create a test set", "A few thousand sentences translated by professionals, kept out of training."],
+            ["Train and test a translation model", "Fine-tuning an open multilingual model is the usual start"
+             + (" (NLLB-200 covers it, under a non-commercial licence)." if c.v("mt_open_nllb") else ".")],
+            c.launch("mt", "translation services")]
+
+
+def _steps_llm(c: _Lang, key: str) -> list[list[str]]:
+    words, offered, n_of, s = c.words, c.offered, c.n_of, []
+    if key in ("llm-none", "llm-first", "llm-improve"):
+        s.append(["Collect text", (f"{_words(words)} words of web text found. " if words else "No web text found. ")
+                  + "Books, news and transcribed speech under open licences add more."])
+    if key in ("llm-none", "llm-first", "llm-measure") or not any(c.v(i) for i in LLM):
+        s.append(["Benchmark models in it", _bench_note(c.f)])
+    elif key == "llm-reading":
+        s.append(["Translate Belebele's questions", "Belebele asks multiple-choice questions about FLORES passages"
+                  + (", which FLORES+ already has in this language." if c.x["flores"] else "; the passages need translating too.")])
+    if key in ("llm-measure", "llm-reading"):
+        return s
+    s.append(["Test with native speakers", "Everyday tasks (questions, writing, summarising) rated for accuracy and fluency."])
+    if key in ("llm-none", "llm-first", "llm-improve"):
+        s.append(["Adapt a multilingual model", "More of the language in pretraining or fine-tuning, then test again."])
+    s.append(["List it in the apps", f"{n_of['llm'] - offered['llm']} of the {n_of['llm']} worldwide LLM providers tracked "
+              + ("doesn't" if n_of['llm'] - offered['llm'] == 1 else "don't") + " list it yet." if offered["llm"] else f"None of the {n_of['llm']} worldwide LLM providers tracked lists it yet."])
+    return s
+
+
+def _steps_kb(c: _Lang, key: str) -> list[list[str]]:
+    s = []
+    if key == "kb-features":
+        return [["Build a word list", f"From web text ({_words(c.words)} words found) and dictionaries."],
+                ["Add predictive text and autocorrect", "In the keyboards that already have a layout for it."]]
+    if key in ("kb-none", "kb-first"):
+        if not c.v("script_encoded"):
+            s.append(["Encode its script in Unicode", "A layout needs every letter in Unicode first."])
+        s.append(["Design a layout with speakers", "Every letter and mark the language uses, tested for everyday typing."])
+    s.append(["Publish it in CLDR Keyboards format", "The open interchange format any platform can adopt."])
+    s.append(c.launch("keyboard", "keyboards"))
+    return s
+
+
+def _steps_proof(c: _Lang, key: str) -> list[list[str]]:
+    s = []
+    if key == "proof-build":
+        s.append(["Build a word list", f"From web text ({_words(c.words)} words found) and dictionaries, checked by speakers."
+                  if c.words else "From dictionaries and texts, checked by speakers."])
+        s.append(["Publish it as an open dictionary", "In the Hunspell format word processors and browsers read."])
+    s.append(c.launch("proofing", "word processors"))
+    return s
+
+
+# Steps that don't depend on the rule within the family, by family or by rule key
+_FIXED_STEPS = {
+    "ui": lambda c: [["Agree terminology", "Shared translations for common interface words, with speakers and translators."],
+                     ["Translate the interface", "The platform's menus and messages, reviewed by speakers."],
+                     c.launch("interface", "platforms")],
+    "ocr": lambda c: [["Collect scanned pages with transcriptions", "Printed books, newspapers and forms, in the fonts people use."],
+                      ["Train and test text recognition", "Character error rate on pages kept out of training."],
+                      c.launch("ocr", "text recognition services")],
+    "lid": lambda c: [["Collect example sentences", "A few thousand, from varied sources, in the scripts the language uses."],
+                      ["Add it to the language identifiers", "GlotLID and CLD3 take new languages from sample text."]],
+    "cldr": lambda c: [["Complete its CLDR locale data", "Names of months, days and numbers, and formats, through the CLDR survey."]],
+    "text-collect": lambda c: [["Digitise printed text", "Books, newspapers and community writing, with permission."],
+                               ["Publish it under an open licence", "So every technology can be trained on it."]],
+    "wiki-community": lambda c: [["Run edit-a-thons and translation drives", "With universities, libraries and community groups."],
+                                 ["Support new editors", "Training and mentoring in the first months."]],
+    "document": lambda c: list(DOCUMENT_STEPS),
+}
+_STEPS = {"asr": _steps_asr, "tts": _steps_tts, "mt": _steps_mt, "llm": _steps_llm, "kb": _steps_kb, "proof": _steps_proof}
+
+
+def _steps(c: _Lang, key: str) -> list[list[str]]:
+    if key in ("mt-variety", "llm-variety"):
+        return _steps_variety(c, key)
+    fam = key.split("-")[0]
+    if fam in _STEPS:
+        return _STEPS[fam](c, key)
+    fixed = _FIXED_STEPS.get(fam) or _FIXED_STEPS.get(key)
+    return fixed(c) if fixed else []
+
+
+# The rules after the coverage cards, in the order their cards are listed
+_RULES = (_rules_keyboard, _rules_speech_input, _rules_translation, _rules_llms, _rules_proofing, _rules_assistant,
+          _rules_langid, _rules_locale, _rules_text_data, _rules_first_steps)
+
+
+def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None = None,
+         std_name: str | None = None) -> list[dict]:
+    """All opportunities for one language's facts, each with a rule key, type, technology, title,
+    detail, gap, evidence, teams, starter kit (indicators of open resources) and what's still missing.
+    For a spoken variety served through the standard its speakers write, f has the standard's text
+    technologies; own (its own facts) and std_name (the standard's name) add translation and LLM cards
+    where no service lists the variety itself."""
+    c = _Lang(f, std_name)
+    if _rules_nothing_recorded(c):
+        return c.out
+    _rules_coverage(c)
+    for rule in _RULES:
+        rule(c)
+    _rules_varieties(c, own)
+    for o in c.out:
+        o["steps"] = _va_needs(f, c.x, c.offered) + [c.launch("assistant", "voice assistants")] \
+            if o["technology"] == "assistant" else _steps(c, o["key"])
+    return _fold(c.out) if fold else c.out  # fold=False: every rule that fired, for tests of the rules themselves
 
 
 VOICE = {"speech_input", "tts", "assistant"}  # usable without reading or writing
