@@ -49,14 +49,16 @@ class PageTests(unittest.TestCase):
         self.assertEqual(strip_jsonld(page), HOME)
 
     def test_view_pages(self):
-        langs = [{**LANG, "opportunities": [{"priority": p, "title": f"T{p}", "short": f"S{p}"} for p in (3, 2, 1)]}]
+        mk = lambda ps: [{"priority_5y": p, "title": f"T{p}", "short": f"S{p}", "key": f"k{p}"} for p in ps]
+        langs = [{**LANG, "opportunities": mk((3, 2, 1))},
+                 {**LANG, "code": "wuu", "name": "Wu", "written_in": "zh", "opportunities": mk((9,))}]
         pages = {p: (t, d, st) for p, t, d, st in view_pages({"edition": "2026-11", "languages": langs}, 6818)}
         self.assertEqual(set(pages), {"about", "opportunities"})
         self.assertIn("6,818 living languages", pages["about"][1])
-        self.assertIn("3 gaps", pages["opportunities"][1])
+        self.assertIn("4 gaps", pages["opportunities"][1])
         st = pages["opportunities"][2]
-        self.assertIn('<a href="/language/yo">Yoruba</a>: S3', st)
-        self.assertNotIn("S1", st)  # at most two a language, as the view lists them
+        self.assertIn('<a href="/language/yo">Yoruba</a>: S3; S2; S1', st)  # each language with all its cards
+        self.assertNotIn("Wu", st)  # varieties of a written standard are off when the view opens
 
 
 if __name__ == "__main__":

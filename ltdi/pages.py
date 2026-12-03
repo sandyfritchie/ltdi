@@ -198,24 +198,22 @@ def view_pages(scores: dict, n_ranked: int) -> list[tuple[str, str, str, str]]:
              f"<p>This page needs JavaScript for the full methodology. The scores for edition {escape(ed)} are a {csv_link} "
              '(CC BY-SA 4.0), and the code and data are on <a href="https://github.com/sandyfritchie/ltdi">GitHub</a>.</p>'
              "</div></noscript>")
-    # the most impactful opportunities, at most two per language, as the Opportunities view lists them
-    opps, per = [], {}
-    for l in scores["languages"]:
-        for o in l.get("opportunities") or []:
-            opps.append((o.get("priority") or 0, l, o))
-    opps.sort(key=lambda x: -x[0])
-    top = []
+    # the languages first in the Opportunities view as it opens: ranked by the people their opportunities
+    # would reach in five years, varieties of a written standard left out (the view's switch is off), the
+    # languages with only a documentation card at the end, and each with all its cards
+    opps = [(o.get("priority_5y") or o.get("priority") or 0, l, o) for l in scores["languages"]
+            if not l.get("written_in") for o in l.get("opportunities") or []]
+    opps.sort(key=lambda x: (-x[0], x[1]["code"], x[2].get("key", "")))
+    groups: dict[str, tuple[dict, list]] = {}
     for _, l, o in opps:
-        if per.get(l["code"], 0) < 2:
-            per[l["code"]] = per.get(l["code"], 0) + 1
-            top.append((l, o))
-        if len(top) == 20:
-            break
+        groups.setdefault(l["code"], (l, []))[1].append(o)
+    top = [g for g in groups.values() if not all(o.get("key") == "document" for o in g[1])][:20]
+    n_all = sum(len(l.get("opportunities") or []) for l in scores["languages"])
     n_langs = sum(1 for l in scores["languages"] if l.get("opportunities"))
-    opp_desc = (f"Where builders, researchers and funders could make the most difference: {len(opps):,} gaps in "
+    opp_desc = (f"Where builders, researchers and funders could make the most difference: {n_all:,} gaps in "
                 f"language technology and data across {n_langs:,} languages, ranked by the people they would reach.")
     items = "".join(f'<li><a href="/language/{escape(l["code"])}">{escape(l["name"])}</a>: '
-                    f'{escape(o.get("short") or o["title"])}</li>' for l, o in top)
+                    + escape("; ".join(o.get("short") or o["title"] for o in os)) + "</li>" for l, os in top)
     opp = (f'<noscript><div class="static"><h2>Opportunities</h2><p>{escape(opp_desc)}</p><ol>{items}</ol>'
            "<p>This page needs JavaScript for the full list, with filters and each opportunity's evidence and "
            "starter kit.</p></div></noscript>")
