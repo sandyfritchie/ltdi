@@ -130,7 +130,7 @@ let BORDERS = null, bordersLoading = null;
 function loadBorders() {
   bordersLoading ??= getJSON(`data/borders.json?v=${DATA.v}`).then(d => {
     BORDERS = { ...d, all: Object.values(d.countries).join('') + d.other };
-    if (countrySel.size && document.getElementById('worldmap') && curRoute() === 'map') {
+    if (countrySel.size && document.getElementById('worldmap') && curView() === 'map') {
       const y = scrollY, open = document.querySelector('#mctrywrap details')?.open;  // a drop-down left open stays open
       mapPage(); if (open) reopenCountries('mctrywrap'); scrollTo(0, y);
     }

@@ -9,6 +9,8 @@ function curRoute() {
   const m = PATHS && location.pathname.match(/^\/language\/([a-z0-9]+)\/?$/);
   return m && (!location.hash || location.hash.startsWith('#lang-')) ? 'lang-' + m[1] : location.hash.slice(1);
 }
+// The view without the filters in its address (#ranking?r=Africa -> ranking)
+const curView = () => curRoute().split('?')[0];
 // Go to a view: languages by their path, everything else by its # on the home page
 function go(h) {
   if (!PATHS) { location.hash = h; return; }
@@ -443,13 +445,13 @@ function oppGroup(g) {
 let team = 'all', shownGroups = GROUPS_SHOWN, docAll = false;
 let withVarieties = false;  // varieties whose speakers write a major standard (Egyptian Arabic, Wu): off by default, as on the Plan page
 async function opportunities(lang) {
-  const focus = lang && BY[lang] ? BY[lang] : null, r = curRoute();
+  const focus = lang && BY[lang] ? BY[lang] : null, r = curView();
   if (focus) await need(focus.code);
   else if (!narrowed()) await topOpps();
   // with countries or regions chosen, ranked by reach there: each language's speakers in those places
   const pool = focus ? focus.opportunities.map(o => ({ o, l: focus })) : narrowed() ? await countryPool()
     : TOP.map(o => ({ o, l: BY[o.lang] })).filter(x => inView(x.l));
-  if (curRoute() !== r) return;  // moved on to another view while the files loaded
+  if (curView() !== r) return;  // moved on to another view while the files loaded
   const all = pool
     .filter(x => provider === 'All' || provMissing(x.o, x.l, provider).length)
     .filter(x => withVarieties || !x.l.wi || focus)
@@ -1595,7 +1597,7 @@ let BORDERS = null, bordersLoading = null;
 function loadBorders() {
   bordersLoading ??= getJSON(`data/borders.json?v=${DATA.v}`).then(d => {
     BORDERS = { ...d, all: Object.values(d.countries).join('') + d.other };
-    if (countrySel.size && document.getElementById('worldmap') && curRoute() === 'map') {
+    if (countrySel.size && document.getElementById('worldmap') && curView() === 'map') {
       const y = scrollY, open = document.querySelector('#mctrywrap details')?.open;  // a drop-down left open stays open
       mapPage(); if (open) reopenCountries('mctrywrap'); scrollTo(0, y);
     }
@@ -2911,10 +2913,12 @@ const cmpProducts = (t, p) => cmpIds(t, p).map(id => [SVC[id][0], SVC[id][1]].fi
 
 function cmpHash() {
   const q = cmp.m === 'p' ? `m=p&t=${cmp.t}&c=${(cmp.provs ??= cmpTopTwo(cmp.t)).join('.')}` : `m=t&p=${cmp.p}${cmp.techs ? `&c=${cmp.techs.join('.')}` : ''}`;
-  return `#compare?${q}${cmp.diff ? '&d=1' : ''}`;
+  const f = filterParams(false, 'ctry').toString().replace(/%2C/g, ',').replace(/%7C/g, '|');  // the filters too (ctry: c is the columns here)
+  return `#compare?${q}${cmp.diff ? '&d=1' : ''}${f ? '&' + f : ''}`;
 }
 function cmpFromHash(h) {
   const q = new URLSearchParams(h.split('?')[1] || '');
+  filtersFromHash(h, 'ctry', false);
   cmp.diff = q.get('d') === '1';
   if (q.get('m') === 't') {
     cmp.m = 't';
@@ -3079,7 +3083,10 @@ function route() {
       if (hit) history.replaceState(history.state, '', `/language/${hit.code}`); else missing = lp[1];
     } else if (location.pathname !== '/' && !lp) missing = null;
   }
-  const h = missing !== undefined ? '' : curRoute();
+  const full = missing !== undefined ? '' : curRoute(), base = full.split('?')[0];
+  // the views with filters in their address: the view's name alone below, the filters set from the rest
+  const h = base in FILTER_VIEWS ? base : full;
+  if (base in FILTER_VIEWS) filtersFromHash(full);
   let m;
   if (h !== 'map') { mapFocus = null; mapView = null; }
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
@@ -3088,7 +3095,7 @@ function route() {
   else if ((m = h.match(/^lang-([a-z]+)$/)) && BY[m[1]]) language(m[1]);
   else if (m) notFound(m[1]);  // #lang-xx for a code the Index doesn't have
   else if ((m = h.match(/^compare-([a-z]+)-([a-z]+)$/))) go('lang-' + m[1]);  // comparison pages are gone: the first language
-  else if (h === 'charts') { if (!HIST) $('#view').innerHTML = ''; histData().then(() => curRoute() === 'charts' && charts()); }
+  else if (h === 'charts') { if (!HIST) $('#view').innerHTML = ''; histData().then(() => curView() === 'charts' && charts()); }
   else if (h === 'map') mapPage();
   else if (h === 'about') about();
   else if (h === 'providers') providersPage();
@@ -3154,6 +3161,34 @@ function markScrollables() {
   }
 }
 let scrollTimer; addEventListener('resize', () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(markScrollables, 200); });
+// The filters in the address, so a view can be bookmarked or sent as it is: #ranking?r=Africa&tier=lk,lo
+// (regions, countries, tiers, and the provider where the view has one; the same names as Plan's)
+const FILTER_VIEWS = { ranking: true, '': true, charts: true, opportunities: true, map: false };  // view: has a provider menu
+function filterParams(withProvider, country = 'c') {
+  const q = new URLSearchParams();
+  if (regionSel.size) q.set('r', [...regionSel].join('|'));
+  if (countrySel.size) q.set(country, [...countrySel].join(','));
+  if (tierSel.size) q.set('tier', [...tierSel].join(','));
+  if (withProvider && provider !== 'All') q.set('p', provider);
+  return q;
+}
+// An address with filters sets them all (one left out is off); a bare tab (#map) keeps those already chosen
+function filtersFromHash(h, country = 'c', withProvider = true) {
+  const q = new URLSearchParams(h.split('?')[1] || '');
+  if (!['r', country, 'tier', 'p'].some(k => q.has(k))) return;
+  regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
+  countrySel.clear(); (q.get(country) || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
+  pruneCountries();
+  tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k));
+  if (withProvider) provider = PROV[q.get('p')] || q.get('p') === 'open' ? q.get('p') : 'All';
+}
+// After each change, the address says what's shown (replaced, not added: Back still leaves the view)
+function filtersToAddress() {
+  const h = curRoute(), base = h.split('?')[0];
+  if (!(base in FILTER_VIEWS) || (!PATHS ? false : location.pathname !== '/')) return;
+  const q = filterParams(FILTER_VIEWS[base]).toString().replace(/%2C/g, ',').replace(/%7C/g, '|'), want = q ? `#${base || 'ranking'}?${q}` : base ? `#${base}` : '';
+  if (want !== location.hash) history.replaceState(history.state, '', (PATHS ? '/' : location.pathname) + (want || (PATHS ? '' : '#')));
+}
 // How many of the panel's filters are on (regions, countries, tiers, and a provider where the panel has
 // one), on the button: "Filters (2)", so a filter set on one tab isn't forgotten on the next
 function countFilters() {
@@ -3161,6 +3196,7 @@ function countFilters() {
   if (!out) return;
   const pickers = side && side.querySelector('.msel'), ps = side && side.querySelector('select[id$="psel"]');
   out.textContent = (pickers ? [regionSel, countrySel, tierSel].filter(s => s.size).length : 0) + (ps && provider !== 'All' ? 1 : 0);
+  filtersToAddress();
 }
 // after a filter's own handler has redrawn the view
 for (const ev of ['change', 'click']) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('#side')) setTimeout(countFilters); });

@@ -29,10 +29,12 @@ const cmpProducts = (t, p) => cmpIds(t, p).map(id => [SVC[id][0], SVC[id][1]].fi
 
 function cmpHash() {
   const q = cmp.m === 'p' ? `m=p&t=${cmp.t}&c=${(cmp.provs ??= cmpTopTwo(cmp.t)).join('.')}` : `m=t&p=${cmp.p}${cmp.techs ? `&c=${cmp.techs.join('.')}` : ''}`;
-  return `#compare?${q}${cmp.diff ? '&d=1' : ''}`;
+  const f = filterParams(false, 'ctry').toString().replace(/%2C/g, ',').replace(/%7C/g, '|');  // the filters too (ctry: c is the columns here)
+  return `#compare?${q}${cmp.diff ? '&d=1' : ''}${f ? '&' + f : ''}`;
 }
 function cmpFromHash(h) {
   const q = new URLSearchParams(h.split('?')[1] || '');
+  filtersFromHash(h, 'ctry', false);
   cmp.diff = q.get('d') === '1';
   if (q.get('m') === 't') {
     cmp.m = 't';

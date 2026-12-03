@@ -66,7 +66,10 @@ function route() {
       if (hit) history.replaceState(history.state, '', `/language/${hit.code}`); else missing = lp[1];
     } else if (location.pathname !== '/' && !lp) missing = null;
   }
-  const h = missing !== undefined ? '' : curRoute();
+  const full = missing !== undefined ? '' : curRoute(), base = full.split('?')[0];
+  // the views with filters in their address: the view's name alone below, the filters set from the rest
+  const h = base in FILTER_VIEWS ? base : full;
+  if (base in FILTER_VIEWS) filtersFromHash(full);
   let m;
   if (h !== 'map') { mapFocus = null; mapView = null; }
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
@@ -75,7 +78,7 @@ function route() {
   else if ((m = h.match(/^lang-([a-z]+)$/)) && BY[m[1]]) language(m[1]);
   else if (m) notFound(m[1]);  // #lang-xx for a code the Index doesn't have
   else if ((m = h.match(/^compare-([a-z]+)-([a-z]+)$/))) go('lang-' + m[1]);  // comparison pages are gone: the first language
-  else if (h === 'charts') { if (!HIST) $('#view').innerHTML = ''; histData().then(() => curRoute() === 'charts' && charts()); }
+  else if (h === 'charts') { if (!HIST) $('#view').innerHTML = ''; histData().then(() => curView() === 'charts' && charts()); }
   else if (h === 'map') mapPage();
   else if (h === 'about') about();
   else if (h === 'providers') providersPage();
@@ -141,6 +144,34 @@ function markScrollables() {
   }
 }
 let scrollTimer; addEventListener('resize', () => { clearTimeout(scrollTimer); scrollTimer = setTimeout(markScrollables, 200); });
+// The filters in the address, so a view can be bookmarked or sent as it is: #ranking?r=Africa&tier=lk,lo
+// (regions, countries, tiers, and the provider where the view has one; the same names as Plan's)
+const FILTER_VIEWS = { ranking: true, '': true, charts: true, opportunities: true, map: false };  // view: has a provider menu
+function filterParams(withProvider, country = 'c') {
+  const q = new URLSearchParams();
+  if (regionSel.size) q.set('r', [...regionSel].join('|'));
+  if (countrySel.size) q.set(country, [...countrySel].join(','));
+  if (tierSel.size) q.set('tier', [...tierSel].join(','));
+  if (withProvider && provider !== 'All') q.set('p', provider);
+  return q;
+}
+// An address with filters sets them all (one left out is off); a bare tab (#map) keeps those already chosen
+function filtersFromHash(h, country = 'c', withProvider = true) {
+  const q = new URLSearchParams(h.split('?')[1] || '');
+  if (!['r', country, 'tier', 'p'].some(k => q.has(k))) return;
+  regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
+  countrySel.clear(); (q.get(country) || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
+  pruneCountries();
+  tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k));
+  if (withProvider) provider = PROV[q.get('p')] || q.get('p') === 'open' ? q.get('p') : 'All';
+}
+// After each change, the address says what's shown (replaced, not added: Back still leaves the view)
+function filtersToAddress() {
+  const h = curRoute(), base = h.split('?')[0];
+  if (!(base in FILTER_VIEWS) || (!PATHS ? false : location.pathname !== '/')) return;
+  const q = filterParams(FILTER_VIEWS[base]).toString().replace(/%2C/g, ',').replace(/%7C/g, '|'), want = q ? `#${base || 'ranking'}?${q}` : base ? `#${base}` : '';
+  if (want !== location.hash) history.replaceState(history.state, '', (PATHS ? '/' : location.pathname) + (want || (PATHS ? '' : '#')));
+}
 // How many of the panel's filters are on (regions, countries, tiers, and a provider where the panel has
 // one), on the button: "Filters (2)", so a filter set on one tab isn't forgotten on the next
 function countFilters() {
@@ -148,6 +179,7 @@ function countFilters() {
   if (!out) return;
   const pickers = side && side.querySelector('.msel'), ps = side && side.querySelector('select[id$="psel"]');
   out.textContent = (pickers ? [regionSel, countrySel, tierSel].filter(s => s.size).length : 0) + (ps && provider !== 'All' ? 1 : 0);
+  filtersToAddress();
 }
 // after a filter's own handler has redrawn the view
 for (const ev of ['change', 'click']) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('#side')) setTimeout(countFilters); });

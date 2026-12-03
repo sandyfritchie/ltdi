@@ -180,13 +180,13 @@ function oppGroup(g) {
 let team = 'all', shownGroups = GROUPS_SHOWN, docAll = false;
 let withVarieties = false;  // varieties whose speakers write a major standard (Egyptian Arabic, Wu): off by default, as on the Plan page
 async function opportunities(lang) {
-  const focus = lang && BY[lang] ? BY[lang] : null, r = curRoute();
+  const focus = lang && BY[lang] ? BY[lang] : null, r = curView();
   if (focus) await need(focus.code);
   else if (!narrowed()) await topOpps();
   // with countries or regions chosen, ranked by reach there: each language's speakers in those places
   const pool = focus ? focus.opportunities.map(o => ({ o, l: focus })) : narrowed() ? await countryPool()
     : TOP.map(o => ({ o, l: BY[o.lang] })).filter(x => inView(x.l));
-  if (curRoute() !== r) return;  // moved on to another view while the files loaded
+  if (curView() !== r) return;  // moved on to another view while the files loaded
   const all = pool
     .filter(x => provider === 'All' || provMissing(x.o, x.l, provider).length)
     .filter(x => withVarieties || !x.l.wi || focus)

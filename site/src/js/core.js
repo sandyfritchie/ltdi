@@ -8,6 +8,8 @@ function curRoute() {
   const m = PATHS && location.pathname.match(/^\/language\/([a-z0-9]+)\/?$/);
   return m && (!location.hash || location.hash.startsWith('#lang-')) ? 'lang-' + m[1] : location.hash.slice(1);
 }
+// The view without the filters in its address (#ranking?r=Africa -> ranking)
+const curView = () => curRoute().split('?')[0];
 // Go to a view: languages by their path, everything else by its # on the home page
 function go(h) {
   if (!PATHS) { location.hash = h; return; }
