@@ -1274,6 +1274,34 @@ function placeRow(l) {
     ${l.sample || !l.script_names.length ? '' : `<span>${l.script_names.length > 1 ? 'Scripts' : 'Script'} <b>${esc(l.script_names.join(', '))}</b>${unicodeNote(l)}${writtenInfo(l)}</span>`}</div>`;
 }
 // Its codes, each linking to where it's defined or described: a small box beside the endonym
+// Its family (Glottolog), the nearest relatives with more support (a start for transfer learning: up to
+// three, from the smallest group of its family that has any and no more than 100 languages, so not
+// distant cousins in a family of thousands; highest score first), and what makes it harder to build
+// for (ltdi.engineering), with any look-alike letters its web text uses
+const KIN_MAX = 100;
+const FLAG_SHORT = { r: 'Right to left', s: 'Complex shaping', w: 'No spaces between words', i: 'Input method', m: 'Several scripts', l: 'Look-alike letters' };
+let groupLangs = null;
+function relatives(l) {
+  if (!groupLangs) { groupLangs = new Map(); for (const x of LANGS) for (const g of x._gp) (groupLangs.get(g) || groupLangs.set(g, []).get(g)).push(x); }
+  for (let d = l._gp.length - 1; d >= Math.min(1, l._gp.length - 1); d--) {
+    const all = groupLangs.get(l._gp[d]) || [];
+    if (all.length > KIN_MAX) break;
+    const r = all.filter(x => x !== l && x.ltdi > l.ltdi).sort((a, b) => b.ltdi - a.ltdi).slice(0, 3);
+    if (r.length) return { group: GN[l._gp[d]][1], r };
+  }
+  return null;
+}
+function kinRow(l) {
+  const fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), rel = l.extinct ? null : relatives(l);
+  const flag = f => { const [, label] = DATA.flags[f] || [, f], short = FLAG_SHORT[f] || label;
+    const look = f === 'l' && l.lookalikes && l.lookalikes.length ? ': ' + l.lookalikes.map(([used, for_]) => `${used} for ${for_}`).join(', ') : '';
+    return `<b title="${esc(label + look)}">${esc(short)}${look ? ` (${esc(look.slice(2))})` : ''}</b>`; };
+  const parts = [
+    fam && `<span${path ? ` title="${esc(path)}"` : ''}>Family <b>${esc(fam)}</b></span>`,
+    rel && `<span title="${esc(`In Glottolog's ${rel.group} group`)}">Relatives with more support ${rel.r.map(x => `<a href="${LH(x.code)}">${esc(x.name)}</a>`).join(', ')}</span>`,
+    l._fx.length && `<span>Engineering ${l._fx.map(flag).join(', ')}</span>`].filter(Boolean);
+  return parts.length ? `<div class="facts">${parts.join('')}</div>` : '';
+}
 function codesRow(l) {
   // no labels: each says what it is on hover
   const code = (title, href, text) => `<a class="code" href="${href}" target="_blank" rel="noopener" title="${title}">${esc(text)}</a>`;
@@ -1409,6 +1437,7 @@ async function language(code) {
       <div class="lmain"><h2>${esc(l.name)} <span class="auto">${esc(l.autonym !== l.name ? l.autonym : '')}</span> ${codesRow(l)}${l.note ? infoTip('About this language', esc(l.note)) : ''}</h2>
         ${peopleRow(l)}
         ${placeRow(l)}
+        ${kinRow(l)}
         ${sampleBlock(l)}
         ${hearBlock(l)}
       </div>
