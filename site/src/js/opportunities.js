@@ -185,7 +185,9 @@ function oppGroup(g) {
     <div class="ochips" style="--c:var(--opp)">${names.map(x => `<a class="ochip" href="#opp-${x.items[0].id}">${esc(x.l.name)}${spk(x)}</a>`).join('')}${g.langs.length > names.length ? `<button type="button" class="chip" id="docall">And ${(g.langs.length - names.length).toLocaleString()} more</button>` : ''}</div></section>`;
 }
 
-let team = 'all', shownGroups = GROUPS_SHOWN, docAll = false;
+let team = 'all', effort = 'all', shownGroups = GROUPS_SHOWN, docAll = false;
+// Effort, from what's openly available (ltdi.opportunities EFFORT): the letters on the cards
+const EFFORTS = { S: 'Small effort', M: 'Medium effort', L: 'Large effort', XL: 'Very large effort' };
 let withVarieties = false;  // varieties whose speakers write a major standard (Egyptian Arabic, Wu): off by default, as on the Plan page
 export async function opportunities(lang) {
   const focus = lang && BY[lang] ? BY[lang] : null, r = curView();
@@ -199,8 +201,11 @@ export async function opportunities(lang) {
     .filter(x => provider === 'All' || provMissing(x.o, x.l, provider).length)
     .filter(x => withVarieties || !x.l.wi || focus)
     .sort((a, b) => prio(b.o) - prio(a.o));
-  const byTeam = all.filter(x => team === 'all' || x.o.teams.includes(team));
-  const tcount = Object.fromEntries(Object.keys(TEAMS).map(k => [k, all.filter(x => x.o.teams.includes(k)).length]));
+  // each menu counts what the other leaves in
+  const inTeam = x => team === 'all' || x.o.teams.includes(team), ofEffort = x => effort === 'all' || x.o.size === effort;
+  const byTeam = all.filter(x => inTeam(x) && ofEffort(x)), forTeams = all.filter(ofEffort), forEfforts = all.filter(inTeam);
+  const tcount = Object.fromEntries(Object.keys(TEAMS).map(k => [k, forTeams.filter(x => x.o.teams.includes(k)).length]));
+  const ecount = Object.fromEntries(Object.keys(EFFORTS).map(k => [k, forEfforts.filter(x => x.o.size === k).length]));
   const groups = oppGroups(byTeam), shown = groups.slice(0, shownGroups);
   const filtered = regionSel.size || ((tierSel.size || countrySel.size) && !focus);
   $('#view').innerHTML = `
@@ -210,7 +215,8 @@ export async function opportunities(lang) {
     </div>
     <div class="viewbar">
       ${providerSelect('opsel')}
-      <select id="tmsel" aria-label="What your team works on"><option value="all">Every team (${all.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k]).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
+      <select id="tmsel" aria-label="What your team works on"><option value="all">Every team (${forTeams.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k] || team === k).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
+      <select id="efsel" aria-label="Effort"><option value="all">Any effort (${forEfforts.length.toLocaleString()})</option>${Object.entries(EFFORTS).map(([k, t]) => `<option value="${k}"${effort === k ? ' selected' : ''}>${t} (${ecount[k].toLocaleString()})</option>`).join('')}</select>
       <label class="switch"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
     </div>
     ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${all.length} opportunities</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : '<h2 class="sronly">Opportunities</h2>'}
@@ -218,12 +224,13 @@ export async function opportunities(lang) {
     ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
   $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#tmsel').onchange = e => { team = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
+  $('#efsel').onchange = e => { effort = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#oresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); shownGroups = GROUPS_SHOWN; docAll = false;
     opportunities(lang); };
   if ($('#orwrap')) wireMsel('orwrap', regionPicker, regionSel, REGIONS.length, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen('orwrap'); });
   if ($('#octrywrap')) wireCountries('octrywrap', async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopenCountries('octrywrap'); });
   if ($('#otierwrap')) wireMsel('otierwrap', tierPicker, tierSel, TIER_KEYS.length, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen('otierwrap'); });
-  $('#opsel').onchange = e => { setProvider(e.target.value); team = 'all'; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
+  $('#opsel').onchange = e => { setProvider(e.target.value); team = 'all'; effort = 'all'; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   const more = $('#showmore'); if (more) more.onclick = () => { shownGroups += GROUPS_MORE; opportunities(lang); };
   const every = $('#showall'); if (every) every.onclick = () => { shownGroups = groups.length; opportunities(lang); };
   const da = $('#docall'); if (da) da.onclick = () => { docAll = true; opportunities(lang); };

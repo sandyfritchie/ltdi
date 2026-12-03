@@ -323,8 +323,13 @@ shown: each is measured on held-out data from that language's own training sourc
 languages a few readers of Bible recordings, so they read far better than the model does on everyday
 speech. For speech, ticks mark the languages in FLEURS and those in FLORES+ (`ltdi/collectors/flores_plus.py`), the text FLEURS speakers read aloud. The CSV adds **readiness**, the ingredients a team would look for before
 building (transcribed speech, an open model, a published error rate, a public test set and text for a
-language model, for speech-to-text). The state is kept in the address, so
-a plan can be shared.
+language model, for speech-to-text). **Ready to build** marks the languages with enough data to build
+from and a public test set: for speech-to-text, 100 hours or more of commercially licensed speech
+(test sets aside) and FLEURS or Common Voice; for text-to-speech, 10 hours of commercially licensed
+speech suited to voices (judged by listening, so no recorded test set); for translation, 100,000
+sentence pairs with English and FLORES+; for LLMs, 100 million words of web text and Belebele or
+FLORES+. Sorting by that column puts them first, each group by reach. The state is kept in the
+address, so a plan can be shared.
 
 The **shortlist** (`#shortlist?codes=...`) collects languages from the + in the Plan table or on
 language pages into one table with the same columns and their combined reach. The link carries the
@@ -501,7 +506,7 @@ Each opportunity also carries what a team needs to decide whether to act:
 - **Teams** that could take it on (keyboards, speech, text-to-speech, translation,
   LLMs, text recognition, spelling and grammar, voice assistants, data collection,
   evaluation, standards and localisation, funding), so the site can filter
-  by "what does your team work on?".
+  by "what does your team work on?", and by effort.
 - **A plain-language reason**: who it would reach, now and in five years, and
   which open resources are ready.
 - **A starter kit**: the open datasets and models available for that language,

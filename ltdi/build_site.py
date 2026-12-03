@@ -523,7 +523,8 @@ PLAN_QUALITY = ("asr_whisper_fleurs_wer", "mt_nllb_flores_chrf", "mt_google_flor
 # Ingredients the readiness checklists need that aren't services (services come from "offers"), one letter each
 READY_FLAGS = {"f": ("speech_fleurs", 0), "c": ("cv_validated_hours", 0), "F": ("flores_plus", 0), "b": ("eval_benchmarks", 0),
                "u": ("script_encoded", 0), "l": ("cldr_coverage", 0), "n": ("font_noto", 0), "d": ("ud_treebank_words", 0),
-               "w": ("wordlist_corpuscrawler", 0)}
+               "w": ("wordlist_corpuscrawler", 0),
+               "B": ("belebele", 0)}
 
 
 # What kind of speech each open dataset holds, for the Plan tab: read aloud; spontaneous (people speaking in
