@@ -127,8 +127,7 @@ weight = 0.1
 # language's score: tools/edition_diff.py separates that from real change, and
 # ltdi.sensitivity leaves each provider out in turn.
 # A technology with no commercial sources counts its open tools by share instead
-# (none at present: language identification counts Amazon Comprehend and Azure AI
-# Language since December 2026).
+# (none at present). Language identification is scored as presence instead (any_tool).
 # Depth indicators named after a service (tts_google_voice_types belongs to
 # tts_google) weight that service's share: it earns half for offering the
 # language and half for the depth it offers, so adding a service never lowers
@@ -247,6 +246,12 @@ short = "Lang ID"  # where space is tight (chart labels)
 group = "more"  # shown under "More technologies" on the site
 # Mostly invisible to users, but every web-scale data pipeline starts with it.
 weight = 0.5
+# Scored as presence, not share: full credit when any tracked identifier, open
+# or commercial, recognises the language. It's a building block inside other
+# technologies, and what matters for a language is whether its text can be found
+# and sorted at all, not how many companies sell detection for it (the commercial
+# services cover far fewer languages than GlotLID).
+any_tool = true
 
 [dimensions.tech.technologies.locale]
 label = "Locale data"

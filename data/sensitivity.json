@@ -14,42 +14,32 @@
   {
    "ranks": "61–200",
    "languages": 140,
-   "median_range": 15,
-   "within_10pct": 0.95
+   "median_range": 16,
+   "within_10pct": 0.936
   },
   {
    "ranks": "201–1,000",
-   "languages": 800,
-   "median_range": 303,
-   "within_10pct": 0.13
+   "languages": 810,
+   "median_range": 274,
+   "within_10pct": 0.128
   },
   {
    "ranks": "1,001 and below",
-   "languages": 3009,
-   "median_range": 382,
-   "within_10pct": 0.501
+   "languages": 2999,
+   "median_range": 390,
+   "within_10pct": 0.482
   }
  ],
  "scenarios": [
   {
    "label": "Voice assistants at full weight",
-   "spearman": 0.9998,
-   "moved_10_in_top_300": 1,
+   "spearman": 0.9999,
+   "moved_10_in_top_300": 0,
    "largest": [
     {
-     "name": "Gulf Arabic",
-     "from": 290,
-     "to": 279
-    },
-    {
-     "name": "Zhuang",
-     "from": 283,
-     "to": 286
-    },
-    {
-     "name": "Pashto",
-     "from": 90,
-     "to": 87
+     "name": "Maori",
+     "from": 99,
+     "to": 96
     },
     {
      "name": "Hausa",
@@ -57,26 +47,31 @@
      "to": 70
     },
     {
+     "name": "Yue Chinese",
+     "from": 77,
+     "to": 75
+    },
+    {
      "name": "Swahili",
      "from": 52,
      "to": 50
+    },
+    {
+     "name": "Pashto",
+     "from": 90,
+     "to": 88
     }
    ]
   },
   {
    "label": "Voice assistants left out",
-   "spearman": 0.9999,
+   "spearman": 0.9996,
    "moved_10_in_top_300": 0,
    "largest": [
     {
-     "name": "Gulf Arabic",
-     "from": 290,
-     "to": 297
-    },
-    {
      "name": "Maori",
-     "from": 98,
-     "to": 103
+     "from": 99,
+     "to": 104
     },
     {
      "name": "Basque",
@@ -84,46 +79,51 @@
      "to": 57
     },
     {
-     "name": "Irish",
-     "from": 72,
-     "to": 75
+     "name": "Somali",
+     "from": 81,
+     "to": 84
     },
     {
-     "name": "Sindhi",
-     "from": 82,
-     "to": 80
+     "name": "Yue Chinese",
+     "from": 77,
+     "to": 79
+    },
+    {
+     "name": "Marathi",
+     "from": 41,
+     "to": 39
     }
    ]
   },
   {
    "label": "Every technology weighted equally",
-   "spearman": 0.9979,
-   "moved_10_in_top_300": 7,
+   "spearman": 0.9972,
+   "moved_10_in_top_300": 14,
    "largest": [
     {
-     "name": "Lower Sorbian",
-     "from": 206,
-     "to": 189
+     "name": "Ladin",
+     "from": 317,
+     "to": 295
     },
     {
-     "name": "Kölsch",
-     "from": 309,
-     "to": 292
+     "name": "Fulah",
+     "from": 160,
+     "to": 178
     },
     {
-     "name": "Tonga",
-     "from": 240,
-     "to": 225
+     "name": "North Ndebele",
+     "from": 265,
+     "to": 248
     },
     {
-     "name": "Cherokee",
-     "from": 279,
-     "to": 265
+     "name": "Bavarian",
+     "from": 261,
+     "to": 244
     },
     {
-     "name": "Shan",
-     "from": 178,
-     "to": 165
+     "name": "Moksha",
+     "from": 294,
+     "to": 281
     }
    ]
   }
@@ -132,23 +132,12 @@
   {
    "provider": "google",
    "services": 10,
-   "spearman": 0.9932,
-   "moved_10_in_top_300": 51,
+   "spearman": 0.9949,
+   "moved_10_in_top_300": 44,
    "largest": {
     "name": "Iban",
-    "from": 244,
-    "to": 325
-   }
-  },
-  {
-   "provider": "microsoft",
-   "services": 11,
-   "spearman": 0.9938,
-   "moved_10_in_top_300": 61,
-   "largest": {
-    "name": "Inuktitut",
-    "from": 211,
-    "to": 274
+    "from": 239,
+    "to": 299
    }
   },
   {
@@ -157,31 +146,42 @@
    "spearman": 1.0,
    "moved_10_in_top_300": 3,
    "largest": {
-    "name": "Farefare",
-    "from": 267,
-    "to": 323
+    "name": "Fanti",
+    "from": 244,
+    "to": 293
+   }
+  },
+  {
+   "provider": "microsoft",
+   "services": 11,
+   "spearman": 0.9954,
+   "moved_10_in_top_300": 54,
+   "largest": {
+    "name": "Inuktitut",
+    "from": 229,
+    "to": 278
    }
   },
   {
    "provider": "abbyy",
    "services": 1,
    "spearman": 0.9999,
-   "moved_10_in_top_300": 17,
+   "moved_10_in_top_300": 15,
    "largest": {
     "name": "Western Armenian",
-    "from": 269,
-    "to": 318
+    "from": 259,
+    "to": 293
    }
   },
   {
-   "provider": "assemblyai",
-   "services": 1,
-   "spearman": 1.0,
-   "moved_10_in_top_300": 1,
+   "provider": "sunbird",
+   "services": 3,
+   "spearman": 0.9999,
+   "moved_10_in_top_300": 6,
    "largest": {
-    "name": "Swiss German",
-    "from": 221,
-    "to": 263
+    "name": "Kipsigis",
+    "from": 231,
+    "to": 265
    }
   },
   {
@@ -191,52 +191,41 @@
    "moved_10_in_top_300": 1,
    "largest": {
     "name": "Western Mari",
-    "from": 251,
-    "to": 290
+    "from": 242,
+    "to": 274
    }
   },
   {
-   "provider": "sunbird",
-   "services": 3,
-   "spearman": 0.9999,
-   "moved_10_in_top_300": 7,
-   "largest": {
-    "name": "Bukusu",
-    "from": 297,
-    "to": 334
-   }
-  },
-  {
-   "provider": "baidu",
+   "provider": "assemblyai",
    "services": 1,
-   "spearman": 0.9999,
-   "moved_10_in_top_300": 11,
+   "spearman": 1.0,
+   "moved_10_in_top_300": 1,
    "largest": {
-    "name": "Walloon",
-    "from": 259,
-    "to": 294
+    "name": "Swiss German",
+    "from": 210,
+    "to": 241
    }
   },
   {
    "provider": "apple",
    "services": 9,
-   "spearman": 0.9989,
-   "moved_10_in_top_300": 11,
+   "spearman": 0.9983,
+   "moved_10_in_top_300": 5,
    "largest": {
     "name": "Wu Chinese",
-    "from": 236,
-    "to": 264
+    "from": 225,
+    "to": 255
    }
   },
   {
-   "provider": "alibaba",
-   "services": 4,
-   "spearman": 0.9999,
-   "moved_10_in_top_300": 12,
+   "provider": "baidu",
+   "services": 1,
+   "spearman": 1.0,
+   "moved_10_in_top_300": 11,
    "largest": {
-    "name": "Najdi Arabic",
-    "from": 209,
-    "to": 231
+    "name": "Rusyn",
+    "from": 279,
+    "to": 308
    }
   },
   {
@@ -246,41 +235,52 @@
    "moved_10_in_top_300": 1,
    "largest": {
     "name": "Kamba",
-    "from": 229,
-    "to": 250
+    "from": 230,
+    "to": 252
    }
   },
   {
-   "provider": "amazon",
-   "services": 7,
+   "provider": "alibaba",
+   "services": 4,
    "spearman": 1.0,
-   "moved_10_in_top_300": 4,
+   "moved_10_in_top_300": 12,
    "largest": {
-    "name": "Newari",
-    "from": 216,
-    "to": 235
+    "name": "Venetian",
+    "from": 180,
+    "to": 198
    }
   },
   {
    "provider": "bhashini",
    "services": 3,
    "spearman": 1.0,
-   "moved_10_in_top_300": 0,
+   "moved_10_in_top_300": 1,
    "largest": {
     "name": "Kashmiri",
-    "from": 137,
-    "to": 146
+    "from": 141,
+    "to": 152
    }
   },
   {
-   "provider": "mistral",
-   "services": 4,
+   "provider": "deepgram",
+   "services": 2,
    "spearman": 1.0,
    "moved_10_in_top_300": 0,
    "largest": {
-    "name": "Breton",
-    "from": 113,
-    "to": 119
+    "name": "Tamasheq",
+    "from": 286,
+    "to": 292
+   }
+  },
+  {
+   "provider": "intron",
+   "services": 2,
+   "spearman": 1.0,
+   "moved_10_in_top_300": 0,
+   "largest": {
+    "name": "Nigerian Fulfulde",
+    "from": 247,
+    "to": 252
    }
   },
   {
@@ -290,8 +290,30 @@
    "moved_10_in_top_300": 0,
    "largest": {
     "name": "Maori",
-    "from": 98,
-    "to": 103
+    "from": 99,
+    "to": 104
+   }
+  },
+  {
+   "provider": "amazon",
+   "services": 7,
+   "spearman": 1.0,
+   "moved_10_in_top_300": 0,
+   "largest": {
+    "name": "Dari",
+    "from": 72,
+    "to": 76
+   }
+  },
+  {
+   "provider": "mistral",
+   "services": 4,
+   "spearman": 1.0,
+   "moved_10_in_top_300": 0,
+   "largest": {
+    "name": "Nepali",
+    "from": 49,
+    "to": 53
    }
   },
   {
@@ -301,8 +323,8 @@
    "moved_10_in_top_300": 0,
    "largest": {
     "name": "Egyptian Arabic",
-    "from": 141,
-    "to": 146
+    "from": 138,
+    "to": 142
    }
   },
   {
@@ -311,9 +333,9 @@
    "spearman": 1.0,
    "moved_10_in_top_300": 0,
    "largest": {
-    "name": "Gagauz",
-    "from": 263,
-    "to": 259
+    "name": "Urdu",
+    "from": 39,
+    "to": 42
    }
   },
   {
@@ -322,31 +344,9 @@
    "spearman": 1.0,
    "moved_10_in_top_300": 0,
    "largest": {
-    "name": "Pangasinan",
-    "from": 195,
-    "to": 191
-   }
-  },
-  {
-   "provider": "deepgram",
-   "services": 2,
-   "spearman": 1.0,
-   "moved_10_in_top_300": 0,
-   "largest": {
-    "name": "Kabardian",
-    "from": 190,
-    "to": 194
-   }
-  },
-  {
-   "provider": "samsung",
-   "services": 3,
-   "spearman": 1.0,
-   "moved_10_in_top_300": 0,
-   "largest": {
-    "name": "Pangasinan",
-    "from": 195,
-    "to": 191
+    "name": "Limburgan",
+    "from": 187,
+    "to": 184
    }
   },
   {
@@ -355,9 +355,9 @@
    "spearman": 1.0,
    "moved_10_in_top_300": 0,
    "largest": {
-    "name": "Venetian",
-    "from": 184,
-    "to": 181
+    "name": "Pampanga",
+    "from": 260,
+    "to": 263
    }
   },
   {
@@ -372,25 +372,14 @@
    }
   },
   {
-   "provider": "intron",
-   "services": 2,
+   "provider": "samsung",
+   "services": 3,
    "spearman": 1.0,
    "moved_10_in_top_300": 0,
    "largest": {
-    "name": "Nigerian Fulfulde",
-    "from": 248,
-    "to": 251
-   }
-  },
-  {
-   "provider": "meta",
-   "services": 1,
-   "spearman": 1.0,
-   "moved_10_in_top_300": 0,
-   "largest": {
-    "name": "Mesopotamian Arabic",
-    "from": 228,
-    "to": 225
+    "name": "Limburgan",
+    "from": 187,
+    "to": 184
    }
   },
   {
@@ -416,14 +405,25 @@
    }
   },
   {
+   "provider": "meta",
+   "services": 1,
+   "spearman": 1.0,
+   "moved_10_in_top_300": 0,
+   "largest": {
+    "name": "Limburgan",
+    "from": 187,
+    "to": 185
+   }
+  },
+  {
    "provider": "lelapa",
    "services": 2,
    "spearman": 1.0,
    "moved_10_in_top_300": 0,
    "largest": {
     "name": "Zulu",
-    "from": 77,
-    "to": 77
+    "from": 76,
+    "to": 76
    }
   },
   {
@@ -433,8 +433,8 @@
    "moved_10_in_top_300": 0,
    "largest": {
     "name": "Zulu",
-    "from": 77,
-    "to": 77
+    "from": 76,
+    "to": 76
    }
   },
   {
@@ -444,8 +444,8 @@
    "moved_10_in_top_300": 0,
    "largest": {
     "name": "Zulu",
-    "from": 77,
-    "to": 77
+    "from": 76,
+    "to": 76
    }
   }
  ]

@@ -106,12 +106,15 @@ def tier(facts: dict[str, Record], tech: dict) -> float | None:
 
     Commercial services count by share, each weighted by its own depth. Without any,
     an open model alone scores the base 0.25. A technology with no commercial sources
-    counts its open tools instead. LLMs combine product
+    counts its open tools instead; one marked any_tool scores 1 when any tracked tool offers the
+    language. LLMs combine product
     availability with measured benchmark results (see tech_score).
     """
     consumer, open_, regional = tech.get("consumer", []), tech.get("open", []), tech.get("regional", [])
     if not any(i in facts for i in consumer + open_ + regional):
         return None
+    if tech.get("any_tool"):  # presence alone: any tracked tool, open or commercial (language identification)
+        return 1.0 if any(_on(facts.get(i)) for i in consumer + open_ + regional) else 0.0
     if not consumer:
         return presence(facts, tech, open_)
     p = presence(facts, tech, consumer, regional)

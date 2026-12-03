@@ -101,8 +101,10 @@ maker, in the last two years (`quality_max_age`), work as quality factors on the
 availability in the official app language lists, times a quality factor from those benchmarks: 0.5 + 0.5 × the
 measured quality, so a poor result halves the score and an unmeasured language counts in full (being
 measured never lowers a score). A language measured by a benchmark but in no app list counts at the
-0.25 base for availability. Language identification counts open models, and voice assistants and
-locale data count, at half weight: a voice assistant is built mostly from parts already scored in full
+0.25 base for availability. Language identification is scored as presence rather than share: full
+credit when any tracked identifier, open or commercial, recognises the language, since it's a building
+block inside other technologies and the commercial services cover far fewer languages than GlotLID.
+It, voice assistants and locale data count at half weight: a voice assistant is built mostly from parts already scored in full
 (speech-to-text, text-to-speech and, for the AI apps' voice modes, an LLM), so half weight credits the
 finished product without counting those twice; locale data is a prerequisite rather than a product.
 

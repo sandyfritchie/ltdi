@@ -34,6 +34,12 @@ class TierTests(unittest.TestCase):
         self.assertEqual(tier(fs(1), self.tech), 0.438)
         self.assertEqual(tier(fs(0), self.tech), 0.0)
 
+    def test_any_tool_counts_presence_not_share(self):
+        tech = {**self.tech, "any_tool": True}  # language identification
+        self.assertEqual(tier({"o": fact("o", 1), "a": fact("a", 0), "b": fact("b", 0)}, tech), 1.0)
+        self.assertEqual(tier({"a": fact("a", 1), "o": fact("o", 0)}, tech), 1.0)
+        self.assertEqual(tier({"a": fact("a", 0), "o": fact("o", 0)}, tech), 0.0)
+
     def test_any_service_beats_open_only(self):
         self.assertEqual(tier({"o": fact("o", 1), "a": fact("a", 0)}, self.tech), 0.25)
         self.assertGreater(tier({"a": fact("a", 1)}, self.tech), 0.25)
