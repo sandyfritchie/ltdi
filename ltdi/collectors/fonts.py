@@ -32,14 +32,13 @@ import logging
 import re
 import subprocess
 import unicodedata
-import urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .. import CACHE, DATA
 from ..crosswalk import to_ltdi
-from ..http import USER_AGENT
+from ..http import request
 from ..records import Record
 from ._common import ltdi_codes
 
@@ -83,10 +82,10 @@ def _download(repo: str, commit: str, paths: list[str], folder: Path) -> list[Pa
     def get(p: str) -> Path:
         out = folder / Path(p).name
         if not out.exists():
-            req = urllib.request.Request(RAW.format(repo=repo, commit=commit, path=p),
-                                         headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=300) as r:
-                out.write_bytes(r.read())
+            body, _ = request(RAW.format(repo=repo, commit=commit, path=p), timeout=300)
+            tmp = out.with_name(out.name + ".part")
+            tmp.write_bytes(body)
+            tmp.replace(out)
         return out
 
     with ThreadPoolExecutor(12) as pool:

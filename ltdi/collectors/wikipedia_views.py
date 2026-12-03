@@ -15,9 +15,8 @@ Run:  python -m ltdi.collectors wikipedia_views   (needs wikimedia.org; takes a 
 from __future__ import annotations
 
 import datetime as dt
-import urllib.error
 
-from ..http import fetch_json
+from ..http import FetchError, fetch_json
 from ..records import Record
 from ._common import ltdi_codes
 from .wikipedia import editions
@@ -46,7 +45,7 @@ def collect() -> list[Record]:
             url = API.format(wiki=wiki, start=start, end=end)
             try:
                 items = fetch_json(url)["items"]
-            except urllib.error.HTTPError as e:
+            except FetchError as e:
                 if e.code == 404:  # an edition too new or closed to have figures
                     continue
                 raise

@@ -31,7 +31,6 @@ import os
 import random
 import sys
 import time
-import urllib.request
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
@@ -39,7 +38,7 @@ from pathlib import Path
 
 from .. import CACHE, DATA
 from ..crosswalk import to_ltdi
-from ..http import USER_AGENT, fetch_json
+from ..http import fetch_json, request
 from .opus import API, LANGUAGES, MINED
 
 MODEL_REPO = "https://huggingface.co/cis-lmu/glotlid"
@@ -62,9 +61,8 @@ class RangeFile(io.RawIOBase):
 
     def __init__(self, url: str):
         self.url, self.pos = url, 0
-        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            self.size = int(r.headers["Content-Length"])
+        _, headers = request(url, method="HEAD", timeout=60)
+        self.size = int(headers["Content-Length"])
         self.fetched = 0
 
     def readable(self):
@@ -84,17 +82,7 @@ class RangeFile(io.RawIOBase):
         if self.pos >= self.size:
             return 0
         end = min(self.pos + len(b), self.size) - 1
-        req = urllib.request.Request(self.url, headers={"User-Agent": USER_AGENT,
-                                                         "Range": f"bytes={self.pos}-{end}"})
-        for attempt in range(6):
-            try:
-                with urllib.request.urlopen(req, timeout=300) as r:
-                    data = r.read()
-                break
-            except OSError:
-                if attempt == 5:
-                    raise
-                time.sleep(5 * 2 ** attempt)
+        data, _ = request(self.url, headers={"Range": f"bytes={self.pos}-{end}"}, timeout=300)
         n = len(data)
         b[:n] = data
         self.pos += n
@@ -134,8 +122,7 @@ def model():
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".part")
-        req = urllib.request.Request(MODEL_URL, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(req, timeout=600) as r, tmp.open("wb") as f:
+        with request(MODEL_URL, timeout=600, read=False) as r, tmp.open("wb") as f:
             while chunk := r.read(CHUNK):
                 f.write(chunk)
         tmp.rename(path)

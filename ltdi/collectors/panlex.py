@@ -22,14 +22,11 @@ from __future__ import annotations
 import io
 import json
 import re
-import time
-import urllib.error
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 from ..crosswalk import to_ltdi
 from ._common import ltdi_codes
-from ..http import USER_AGENT, note
+from ..http import note, request
 from ..records import Record
 
 DATASET = "cointegrated/panlex-meanings"
@@ -42,18 +39,12 @@ MIN_BYTES = 30_000
 
 
 def _retry(fn, url):
-    """Hugging Face limits anonymous downloads: on 429, wait as asked (or longer each time) and try again."""
-    for attempt in range(8):
-        try:
-            return fn(url)
-        except urllib.error.HTTPError as e:
-            if e.code != 429 or attempt == 7:
-                raise
-            time.sleep(max(int(e.headers.get("Retry-After") or 0), 30 * (attempt + 1)))
+    """Hugging Face limits anonymous downloads: request() waits as asked and tries again (8 times here)."""
+    return fn(url)
 
 
 def _open(url: str):
-    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": USER_AGENT}), timeout=300)
+    return request(url, timeout=300, read=False, tries=8)
 
 
 def files() -> list[dict]:

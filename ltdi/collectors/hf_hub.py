@@ -20,12 +20,11 @@ from __future__ import annotations
 import json
 import re
 import time
-import urllib.request
 from collections import defaultdict
 
 from .. import CACHE
 from ..crosswalk import to_ltdi
-from ..http import USER_AGENT
+from ..http import request
 from ..records import Record
 from ._common import ltdi_codes
 
@@ -39,16 +38,7 @@ def listing() -> dict[str, list[str]]:
         return json.loads(LISTING.read_text(encoding="utf-8"))
     out, url, pages = {}, API, 0
     while url:
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-        for attempt in range(5):
-            try:
-                with urllib.request.urlopen(req, timeout=180) as resp:
-                    body, headers = resp.read(), resp.headers
-                break
-            except urllib.error.HTTPError as e:
-                if e.code != 429 or attempt == 4:
-                    raise
-                time.sleep(60)
+        body, headers = request(url, timeout=180)  # retries rate limits and dropped connections
         for d in json.loads(body):
             tags = [t[9:] for t in d.get("tags", []) if t.startswith("language:")]
             if tags:

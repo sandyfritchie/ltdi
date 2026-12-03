@@ -7,14 +7,22 @@ bytes doesn't make old data look new. Bodies cached before .meta files existed t
 modification day.
 
 LTDI_REFRESH=1 (or python -m ltdi.collectors --refresh) downloads everything again;
-LTDI_MAX_CACHE_DAYS=N (--max-age N) re-downloads anything cached more than N days ago."""
+LTDI_MAX_CACHE_DAYS=N (--max-age N) re-downloads anything cached more than N days ago.
+
+Every request goes through request(): it retries what's usually passing (rate limits, server errors,
+timeouts, dropped connections, a body cut short) with growing waits, honouring Retry-After, and gives
+up with an error that names the URL. Collectors that stream or page (Hugging Face, OPUS, PanLex) use it
+directly; cached bodies are written to a temporary file first, so an interrupted run can't leave a
+truncated one behind."""
 
 from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import http.client
 import json
 import os
+import socket
 import time
 import urllib.error
 import urllib.request
@@ -22,6 +30,53 @@ import urllib.request
 from . import CACHE
 
 USER_AGENT = "ltdi-collector/0.1 (+https://github.com/sandyfritchie/ltdi)"
+RETRY_STATUS = {408, 425, 429, 500, 502, 503, 504}  # worth asking again
+TRIES = 6
+MAX_WAIT = 120  # seconds, for any one wait
+
+
+class FetchError(RuntimeError):
+    """A request that failed for good: the URL, how many tries and the last error; code is the HTTP status
+    (404, say), or None when the connection itself failed."""
+
+    def __init__(self, message: str, code: int | None = None):
+        super().__init__(message)
+        self.code = code
+
+
+def _wait(attempt: int, err: Exception | None) -> float:
+    after = 0
+    if isinstance(err, urllib.error.HTTPError):
+        try:
+            after = int(err.headers.get("Retry-After") or 0)
+        except ValueError:  # an HTTP date; the backoff will do
+            after = 0
+    return min(after or 5 * 2 ** attempt, MAX_WAIT)
+
+
+def request(url: str, *, method: str = "GET", headers: dict | None = None, timeout: float = 60,
+            read: bool = True, tries: int = TRIES):
+    """(body, headers) for url, or the open response when read=False (to stream it; the caller closes it).
+    Rate limits, server errors and dropped connections are retried; other HTTP errors (404, 403) aren't."""
+    req = urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT, **(headers or {})})
+    for attempt in range(tries):
+        try:
+            resp = urllib.request.urlopen(req, timeout=timeout)
+            if not read:
+                return resp
+            with resp:
+                return resp.read(), resp.headers
+        except urllib.error.HTTPError as e:
+            if e.code not in RETRY_STATUS or attempt == tries - 1:
+                raise FetchError(f"{method} {url}: HTTP {e.code} after {attempt + 1} tries", e.code) from e
+            err = e
+        except (urllib.error.URLError, http.client.IncompleteRead, http.client.RemoteDisconnected,
+                ConnectionError, socket.timeout, TimeoutError) as e:
+            if attempt == tries - 1:
+                raise FetchError(f"{method} {url}: {e} after {attempt + 1} tries") from e
+            err = e
+        time.sleep(_wait(attempt, err))
+    raise FetchError(f"{method} {url}: no tries")
 
 # What this run has used since the last reset(): url -> (sha256, download day)
 USED: dict[str, tuple[str, str]] = {}
@@ -67,18 +122,11 @@ def fetch(url: str, *, cache: bool = True) -> bytes:
         if not max_days or age <= int(max_days):
             USED[url] = (meta["sha256"], meta["fetched"])
             return body
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    for attempt in range(6):
-        try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                body = resp.read()
-            break
-        except urllib.error.HTTPError as e:  # rate limited: wait as asked, then try again
-            if e.code != 429 or attempt == 5:
-                raise
-            time.sleep(min(int(e.headers.get("Retry-After") or 0) or 5 * 2 ** attempt, 120))
+    body, _ = request(url)
     CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(body)
+    tmp = path.with_name(path.name + ".part")  # never a half-written body under the real name
+    tmp.write_bytes(body)
+    tmp.replace(path)
     meta = _write_meta(path, url, body, dt.date.today().isoformat())
     USED[url] = (meta["sha256"], meta["fetched"])
     return body

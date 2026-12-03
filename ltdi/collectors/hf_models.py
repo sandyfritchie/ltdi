@@ -32,7 +32,7 @@ from collections import defaultdict
 
 from .. import CACHE, http
 from ..crosswalk import to_ltdi
-from ..http import USER_AGENT
+from ..http import request
 from ..records import Record
 from ._common import ltdi_codes
 from .hf_hub import listing
@@ -46,20 +46,11 @@ SOURCE = "Hugging Face Hub"
 
 
 def _get(url: str):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    for attempt in range(6):
-        try:
-            with urllib.request.urlopen(req, timeout=120) as resp:
-                body, headers = resp.read(), resp.headers
-            left = re.search(r"r=(\d+);t=(\d+)", headers.get("RateLimit", ""))
-            if left and int(left.group(1)) < 5:  # wait out the window rather than hit 429
-                time.sleep(int(left.group(2)) + 1)
-            return json.loads(body), headers
-        except urllib.error.HTTPError as e:
-            if e.code != 429 or attempt == 5:
-                raise
-            time.sleep(int(e.headers.get("Retry-After") or 0) or 30 * (attempt + 1))
-    raise RuntimeError(url)
+    body, headers = request(url, timeout=120)  # retries rate limits and dropped connections
+    left = re.search(r"r=(\d+);t=(\d+)", headers.get("RateLimit", ""))
+    if left and int(left.group(1)) < 5:  # wait out the window rather than hit 429
+        time.sleep(int(left.group(2)) + 1)
+    return json.loads(body), headers
 
 
 def models_for(tag: str) -> list[list]:
