@@ -105,8 +105,8 @@ def tier(facts: dict[str, Record], tech: dict) -> float | None:
     """Presence score for a technology (see methodology.toml); None if nothing was collected.
 
     Commercial services count by share, each weighted by its own depth. Without any,
-    an open model alone scores the base 0.25. Technologies with no commercial sources
-    (language identification) count their open tools instead. LLMs combine product
+    an open model alone scores the base 0.25. A technology with no commercial sources
+    counts its open tools instead. LLMs combine product
     availability with measured benchmark results (see tech_score).
     """
     consumer, open_, regional = tech.get("consumer", []), tech.get("open", []), tech.get("regional", [])

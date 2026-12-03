@@ -307,3 +307,8 @@ Arabic (Levant),apc,"SwiftKey names the region's variety, not a country"
 "Chinese, Cantonese, Traditional",yue,Gboard
 "Chinese, Cantonese",yue,Amazon Transcribe
 Arabic (Gulf),afb,"Gboard names the region's variety, not a country"
+Gan,gan,Gan Chinese (Alibaba Cloud lists it among Chinese varieties)
+Mexican Spanish,es,
+Norsk,nb,"Adobe's OCR list names Norwegian in Norwegian; Norwegian is Bokmal elsewhere too"
+Serbian Cyrillic,sr,
+Serbian Latin,sr,

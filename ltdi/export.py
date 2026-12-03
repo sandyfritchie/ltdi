@@ -115,7 +115,7 @@ TABLES: dict[str, list[tuple[str, str, str]]] = {
 PROVIDERS = {"google": "Google", "microsoft": "Microsoft", "amazon": "Amazon", "openai": "OpenAI", "anthropic": "Anthropic",
              "apple": "Apple", "meta": "Meta", "deepl": "DeepL", "mistral": "Mistral AI", "alibaba": "Alibaba",
              "elevenlabs": "ElevenLabs", "deepgram": "Deepgram", "assemblyai": "AssemblyAI", "speechmatics": "Speechmatics",
-             "abbyy": "ABBYY", "cohere": "Cohere", "xai": "xAI", "samsung": "Samsung", "open": "Open source", "yandex": "Yandex",
+             "abbyy": "ABBYY", "adobe": "Adobe", "cohere": "Cohere", "grammarly": "Grammarly", "xai": "xAI", "samsung": "Samsung", "open": "Open source", "yandex": "Yandex",
              "baidu": "Baidu", "naver": "Naver", "sarvam": "Sarvam AI", "lelapa": "Lelapa AI", "ghananlp": "GhanaNLP",
              "sunbird": "Sunbird AI", "bhashini": "Bhashini", "intron": "Intron"}
 

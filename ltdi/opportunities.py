@@ -401,6 +401,7 @@ APPS = _consumer("llm")
 APPS_LISTED_ONLY = _consumer("llm", "listed_only")
 VA = _consumer("assistant")
 LID = _consumer("langid", "open")
+PROOF = _consumer("proofing")
 
 
 # Results that are the best of several models (collectors/llm_results.py), with the mark below which models lag:
@@ -712,12 +713,12 @@ def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None 
             0.5, ["belebele"], "Not in Belebele yet")
 
     # Spelling and grammar: nothing open either, but enough text for a word list
-    if "proof_office" in f and not _v(f, "proof_office") and not (_v(f, "proof_hunspell") or _v(f, "proof_languagetool")) \
-            and words >= 1e7:
+    if any(i in f for i in PROOF) and not any(_v(f, i) for i in PROOF) \
+            and not (_v(f, "proof_hunspell") or _v(f, "proof_languagetool")) and words >= 1e7:
         add("proof-build", "share", "proofing", "A spell-checker could be built from web text",
             f"No spell-checker was found in the sources tracked. The open web corpora tracked hold about {_words(words)} words, "
             "enough for a first word list.",
-            1.0, ["proof_office", "proof_hunspell", "web_text_words"], line("proofing"))
+            1.0, PROOF + ["proof_hunspell", "web_text_words"], line("proofing"))
 
     # Voice assistants: none yet, but speech recognition and a voice exist
     if any(i in f for i in VA) and not offered["assistant"] and offered["speech_input"] and offered["tts"]:

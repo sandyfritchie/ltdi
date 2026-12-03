@@ -23,7 +23,10 @@ FULL = dict(kb_gboard=1, kb_apple=1, kb_apple_features=4, asr_google=1, asr_azur
             llm_app_mistral=1, llm_app_qwen=1, asr_elevenlabs=1, asr_deepgram=1, asr_assemblyai=1,
             asr_speechmatics=1, tts_elevenlabs=1, tts_deepgram=1, asr_xai=1, tts_xai=1, mt_cohere=1,
             llm_app_cohere=1, ocr_abbyy=1, ocr_mistral=1, va_bixby=1, ui_android=1,
-            asr_youtube=1, tts_apple=1, mt_apple=1)
+            asr_youtube=1, tts_apple=1, mt_apple=1, asr_mistral=1, asr_alibaba=1, tts_mistral=1, tts_alibaba=1,
+            mt_samsung=1, llm_app_apple=1, llm_app_grok=1, llm_app_amazon=1, llm_app_samsung=1, ocr_amazon=1,
+            ocr_adobe=1, proof_google=1, proof_apple=1, proof_deepl=1, proof_grammarly=1, va_copilot_voice=1,
+            lid_amazon=1, lid_azure=1)
 
 
 class FindTests(unittest.TestCase):
@@ -36,9 +39,9 @@ class FindTests(unittest.TestCase):
 
     def test_tts_gap_is_always_a_share_card(self):
         none = {"tts_google": 0, "tts_azure": 0, "tts_amazon": 0, "tts_openai": 0, "tts_elevenlabs": 0, "tts_deepgram": 0, "tts_xai": 0,
-                "tts_apple": 0}
+                "tts_apple": 0, "tts_mistral": 0, "tts_alibaba": 0}
         self.assertTrue(any("text-to-speech" in t for t in titles(facts(**{**FULL, **none}), "share")))
-        self.assertIn("Text-to-speech is offered by 7 of 8 services sold worldwide", titles(facts(**{**FULL, "tts_amazon": 0}), "share"))
+        self.assertIn("Text-to-speech is offered by 9 of 10 services sold worldwide", titles(facts(**{**FULL, "tts_amazon": 0}), "share"))
         thin = facts(**{**FULL, **none, "cv_validated_hours": 3})  # thin speech data: the first voice, no separate data card
         self.assertIn("No text-to-speech voice found among those tracked", titles(thin, "share"))
         self.assertFalse(any("text-to-speech" in t.lower() for t in titles(thin, "collect")))
@@ -50,23 +53,26 @@ class FindTests(unittest.TestCase):
         self.assertFalse(any("open transcribed speech" in t for t in titles(rich, "collect")))
 
     def test_open_ocr_without_a_service_is_share(self):
-        fs = facts(**{**FULL, "ocr_google": 0, "ocr_azure": 0, "ocr_apple": 0, "ocr_abbyy": 0, "ocr_mistral": 0, "ocr_open_tesseract": 1})
+        fs = facts(**{**FULL, "ocr_google": 0, "ocr_azure": 0, "ocr_apple": 0, "ocr_abbyy": 0, "ocr_mistral": 0, "ocr_amazon": 0, "ocr_adobe": 0, "ocr_open_tesseract": 1})
         self.assertIn("An open text recognition model exists, but no service sold worldwide", titles(fs, "share"))
-        fs = facts(**{**FULL, "ocr_google": 0, "ocr_azure": 0, "ocr_apple": 0, "ocr_abbyy": 0, "ocr_mistral": 0, "ocr_open_tesseract": 0})
+        fs = facts(**{**FULL, "ocr_google": 0, "ocr_azure": 0, "ocr_apple": 0, "ocr_abbyy": 0, "ocr_mistral": 0, "ocr_amazon": 0, "ocr_adobe": 0, "ocr_open_tesseract": 0})
         self.assertIn("No text recognition found, open or commercial, in the services tracked", titles(fs, "collect"))
 
     def test_proofing_shares_open_dictionary_or_builds_from_text(self):
-        fs = facts(**{**FULL, "proof_office": 0, "proof_hunspell": 1})
+        none = {"proof_office": 0, "proof_google": 0, "proof_apple": 0, "proof_deepl": 0, "proof_grammarly": 0}
+        fs = facts(**{**FULL, **none, "proof_hunspell": 1})
         self.assertIn("An open spell-checker exists that more word processors could adopt", titles(fs, "share"))
-        fs = facts(**{**FULL, "proof_office": 0, "proof_hunspell": 0, "web_text_words": 5e7})
+        fs = facts(**{**FULL, **none, "proof_hunspell": 0, "web_text_words": 5e7})
         self.assertIn("A spell-checker could be built from web text", titles(fs))
 
     def test_assistant_follows_speech_and_voice(self):
-        no_va = {"va_google_assistant": 0, "va_siri": 0, "va_alexa": 0, "va_bixby": 0, "va_chatgpt_voice": 0, "va_claude_voice": 0}
+        no_va = {"va_google_assistant": 0, "va_siri": 0, "va_alexa": 0, "va_bixby": 0, "va_chatgpt_voice": 0, "va_claude_voice": 0,
+                 "va_copilot_voice": 0}
         fs = facts(**{**FULL, **no_va})
         self.assertIn("The building blocks for a voice assistant exist", titles(fs, "share"))
         self.assertEqual(titles(facts(**{**FULL, **no_va, "tts_google": 0, "tts_azure": 0, "tts_amazon": 0, "tts_openai": 0,
-                                                   "tts_elevenlabs": 0, "tts_deepgram": 0, "tts_xai": 0, "tts_apple": 0}), "share")
+                                                   "tts_elevenlabs": 0, "tts_deepgram": 0, "tts_xai": 0, "tts_apple": 0,
+                                                   "tts_mistral": 0, "tts_alibaba": 0}), "share")
                          .count("The building blocks for a voice assistant exist"), 0)
 
     def test_open_keyboard_without_a_platform_is_share(self):
@@ -75,7 +81,7 @@ class FindTests(unittest.TestCase):
 
     def test_benchmarked_language_missing_from_apps_is_share(self):
         fs = facts(**{**FULL, "llm_app_copilot": 0})
-        self.assertIn("Listed by 7 of 8 providers", titles(fs, "share"))
+        self.assertIn("Listed by 11 of 12 providers", titles(fs, "share"))
 
     def test_interface_from_volunteer_translation(self):
         fs = facts(**{**FULL, "ui_ios": 0, "ui_windows": 0, "ui_office": 0, "ui_android": 0, "ui_firefox": 1})
