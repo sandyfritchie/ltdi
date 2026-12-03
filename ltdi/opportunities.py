@@ -21,6 +21,7 @@ open resources, never companies.
 from __future__ import annotations
 
 import csv
+import functools
 import math
 from functools import lru_cache
 
@@ -214,7 +215,7 @@ COVERAGE = {
         lambda c: "No cloud text-to-speech voice found among those tracked, though open resources exist",
         lambda c: "None of the cloud services checked has a voice for this language. "
                   + ("An open text-to-speech model already speaks it. " if c["open"] else "")
-                  + f"Open datasets hold {_hours(c['hours'])} of speech data."),
+                  + f"Open datasets hold {_hours(c['hours'])} of speech data a voice could be built from."),
     "ui-platforms": ("interface", "some", "share",
         lambda c: f"The interface is translated on {c['n']} of {c['of']} platforms tracked",
         lambda c: "People can already use some phone and computer platforms in this language. Shared terminology "
@@ -341,6 +342,7 @@ def _effort_context(f: dict[str, Record]) -> dict:
     has["speech_input"] = has["speech_input"] and tested
     return {**has, "llm": any(usable(i) for i in OPEN_LLM),
             "hours": (_v(f, "cv_validated_hours") or 0) if hours is None else hours,
+            "tts_hours": max(0.0, ((_v(f, "cv_validated_hours") or 0) if hours is None else hours) - not_for_hours(f, "tts")),
             "words": _v(f, "web_text_words") or 0, "flores": bool(_v(f, "flores_plus")), "seed": bool(_v(f, "oldi_seed")),
             "belebele": bool(_v(f, "belebele")), "cldr": _v(f, "cldr_coverage") or 0,
             "editors": _v(f, "wikipedia_active_editors") or 0, "parallel": _v(f, "parallel_sentences") or 0}
@@ -359,7 +361,7 @@ EFFORT = {
     "asr-measure": lambda x: "M",
     "asr-improve": lambda x: "M" if x["hours"] >= 20 else "L",
     "asr-collect": lambda x: "M" if x["hours"] >= 5 else "L" if x["hours"] else "XL",
-    "tts-vendors": lambda x: "S" if x["tts"] else "M" if x["hours"] >= 10 else "L",
+    "tts-vendors": lambda x: "S" if x["tts"] else "M" if x["tts_hours"] >= 10 else "L",
     "tts-share": lambda x: "S" if x["tts"] else "M",
     "mt-vendors": lambda x: "S" if x["mt"] else "M",
     "llm-measure": lambda x: "S" if x["flores"] or x["belebele"] else "M",
@@ -377,7 +379,7 @@ EFFORT = {
     "wiki-community": lambda x: "M" if x["editors"] >= 10 else "L",
     "document": lambda x: "XL",
     "kb-first": lambda x: "M", "asr-first": lambda x: "M" if x["hours"] >= 20 else "L" if x["hours"] else "XL",
-    "tts-first": lambda x: "M" if x["hours"] >= 10 else "L", "mt-first": lambda x: "M" if x["parallel"] >= 1e5 else "L",
+    "tts-first": lambda x: "M" if x["tts_hours"] >= 10 else "L", "mt-first": lambda x: "M" if x["parallel"] >= 1e5 else "L",
     "llm-first": lambda x: "M" if x["words"] >= 1e9 else "L" if x["words"] >= 1e7 else "XL", "va-first": _assistant,
     "mt-variety": lambda x: "M", "llm-variety": lambda x: "M",
 }
@@ -531,6 +533,7 @@ def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None 
 
     cv = _v(f, "open_speech_hours")
     cv = (_v(f, "cv_validated_hours") or 0) if cv is None else cv
+    tts_cv = max(0.0, cv - not_for_hours(f, "tts"))  # what a voice can be built from (resources.csv not_for)
     n_sets = len(speech_sets) + (1 if _v(f, "cv_validated_hours") else 0)
     sets = f"across {n_sets} open dataset{'s' if n_sets != 1 else ''}"
     words = _v(f, "web_text_words") or 0
@@ -579,7 +582,7 @@ def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None 
         have, none = {
             "speech_input": ([op and "an open model", cv and f"{_hours(cv)} of speech data"],
                              "no open model or speech data found"),
-            "tts": ([op and "open text-to-speech", cv and f"{_hours(cv)} of speech data"], "no open text-to-speech or speech data found"),
+            "tts": ([op and "open text-to-speech", tts_cv and f"{_hours(tts_cv)} of speech data"], "no open text-to-speech or speech data found"),
             "keyboard": ([op and "open layouts"], "no open layout found"),
             "mt": ([op and "an open model", parallel and f"{_words(parallel)} sentence pairs"],
                    "no open model or parallel text found"),
@@ -629,9 +632,10 @@ def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None 
         # regional providers count together as one more service where one offers the language, as in
         # the scores (score.tech_score): a language only they offer has some services, not none
         reg = int(any(_v(f, i) for i in t.get("regional", [])))
-        c = {"n": n, "of": len(cons), "open": has_open, "hours": cv, "sets": sets, "reg": reg}
+        hrs = tts_cv if name == "tts" else cv
+        c = {"n": n, "of": len(cons), "open": has_open, "hours": hrs, "sets": sets, "reg": reg}
         when = ("some" if n < len(cons) else None) if n or reg else \
-            "open" if has_open or cv >= OPEN_HOURS.get(name, math.inf) else "none"
+            "open" if has_open or hrs >= OPEN_HOURS.get(name, math.inf) else "none"
         for key, (tech, w, type_, title, detail) in COVERAGE.items():
             if tech == name and w == when and (has_text or key not in TEXT_RULES) and \
                     (key != "kb-none" or _v(f, "script_encoded")):
@@ -1004,6 +1008,18 @@ def resources() -> dict[str, dict]:
         return {r["indicator"]: r for r in csv.DictReader(f)}
 
 
+def not_for_hours(f: dict[str, Record], tech: str) -> float:
+    """Open speech hours a technology can't build from (resources.csv not_for): for text-to-speech, sets
+    whose terms rule it out (Swivuriso) and crowd-recorded sets (many voices on their own devices)."""
+    return math.fsum(_v(f, i) or 0 for i in _not_for(tech))
+
+
+@functools.cache
+def _not_for(tech: str) -> tuple[str, ...]:
+    return tuple(i for i, r in resources().items()
+                 if tech in r.get("not_for", "").split() and (i.startswith("speech_") or i.startswith("cv_")))
+
+
 def _abbr(n: float) -> str:
     """275M, 10K, 1.2B: compact counts for the starter kit"""
     for size, unit in ((1e9, "B"), (1e6, "M"), (1e3, "K")):
@@ -1038,7 +1054,7 @@ def starter_kit(o: dict, facts: dict[str, Record]) -> list[dict]:
     return [{"indicator": i, "name": res[i]["name"], "what": res[i]["what"], "licence": res[i]["licence"],
              "commercial": res[i].get("commercial", ""),
              "link": res[i]["link"], "size": _size(facts[i])} for i in o["starter"] if i in res and i in facts
-            and o.get("technology") not in res[i].get("not_for", "").split()]  # its terms rule out that use (TTS)
+            and o.get("technology") not in res[i].get("not_for", "").split()]  # its terms or recordings rule out that use
 
 
 def explain(lang: dict, o: dict, facts: dict[str, Record]) -> str:

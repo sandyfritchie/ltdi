@@ -314,8 +314,12 @@ already offering it, the hours by kind and the shortfall.
 Switches and menus: **Include varieties of major languages** (off by default) counts spoken varieties
 whose speakers mostly write a standard language (`config/written_standards.csv`); **Commercially
 usable data and models only** counts only open data and models whose licence permits commercial use
-(`commercial` in `config/resources.csv`). A dataset whose terms rule out a technology isn't counted for
-it, here or in starter kits (`not_for`: Swivuriso's terms exclude text-to-speech). Omnilingual ASR's published error rates aren't
+(`commercial` in `config/resources.csv`). A dataset whose terms rule out a technology, or that is unsuited to it, isn't counted for
+it, here, in opportunities or in starter kits (`not_for`): Swivuriso's terms exclude text-to-speech, and
+crowd-recorded speech (Common Voice, Kathbath, IndicVoices, Vaani, NaijaVoices, WAXAL's natural speech,
+the Omnilingual ASR Corpus, African Next Voices, Digital Umuganda's AfriVoice, NCHLT and SPRING-INX:
+many voices recorded on their own devices) counts for speech-to-text but not towards building a voice,
+which needs clean recordings of one speaker. Omnilingual ASR's published error rates aren't
 shown: each is measured on held-out data from that language's own training sources, for most small
 languages a few readers of Bible recordings, so they read far better than the model does on everyday
 speech. For speech, ticks mark the languages in FLEURS and those in FLORES+ (`ltdi/collectors/flores_plus.py`), the text FLEURS speakers read aloud. The CSV adds **readiness**, the ingredients a team would look for before
