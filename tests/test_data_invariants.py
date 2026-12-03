@@ -57,3 +57,11 @@ def test_every_language_has_every_data_indicator():
         have.setdefault(r.indicator, set()).add(r.language)
     missing = {i: len(codes) - len(have.get(i, set())) for i in load_config()["dimensions"]["data"]["indicators"]}
     assert not any(missing.values()), {i: n for i, n in missing.items() if n}
+
+
+def test_every_starter_resource_is_described():
+    """A starter-kit item without a row in config/resources.csv is silently left out of every kit."""
+    from ltdi.opportunities import RULES, resources
+    res = resources()
+    missing = sorted({i for r in RULES.values() for i in r.get("starter", []) if i not in res})
+    assert not missing, missing
