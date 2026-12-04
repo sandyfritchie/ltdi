@@ -267,6 +267,9 @@ function showValue(f) {
   if (/^benchmarks of \d+$/.test(f.unit)) return `${v} of ${f.unit.split(' ').pop()}`;
   return v;
 }
+// An opportunity's effort as a bar: a quarter for Small, the whole length for Very large
+const EFFORT = { S: [0.25, 'Small'], M: [0.5, 'Medium'], L: [0.75, 'Large'], XL: [1, 'Very large'] };
+const effortBar = size => { const [v, name] = EFFORT[size] || [0, '']; return `<div class="bar effort" title="${name} effort, from what's openly available"><i style="width:${v * 100}%"></i></div>`; };
 const bar = (v, color) => `<div class="bar"><i style="width:${(v * 100).toFixed(1)}%;${color ? `background:var(${color})` : ''}"></i></div>`;
 // for other modules, which can read these bindings but not assign them
 function setNavFilter(v) { navFilter = v; }
@@ -446,7 +449,7 @@ const reopenCountries = wrap => { const d = $(`#${wrap} details`); if (!d) retur
 // above it where the list spans languages
 function oppItem(o, l, showLang) {
   return `<a class="otile" href="#opp-${o.id}" title="${esc(o.title)}">
-    <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span>${showLang ? `<span class="olang">${esc(l.name)}</span>` : ''}<b>${esc(o.short || o.title)}</b>${o.fact ? `<small>${esc(o.fact)}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}</a>`;
+    <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span>${showLang ? `<span class="olang">${esc(l.name)}</span>` : ''}<b>${esc(o.short || o.title)}</b>${o.fact ? `<small>${esc(o.fact)}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}${effortBar(o.size)}</a>`;
 }
 
 // Grouped by language, each language where its best opportunity ranks; languages whose one opportunity is
@@ -921,7 +924,6 @@ document.head.insertAdjacentHTML('beforeend', `<style>${Object.keys(PROV).map(k 
 // what's open on a language page: kept while the page redraws, reset on another language
 let provFocus = null, provsOpen = false, openFor = null;
 const techOpen = new Set();  // the technologies whose services are shown
-const dimOpen = new Set();  // the panels (tech, data) whose breakdown is shown
 const ROLE_OF = Object.fromEntries(DATA.services.map(s => [s.id, s.role]));
 const DEPTH_OF = Object.fromEntries(DATA.services.filter(s => s.depth).map(s => [s.id, s.depth]));
 // A published quality measure that discounts a service where it's poor (services.csv: quality)
@@ -1196,25 +1198,21 @@ function provList(l, key, facts, vfacts, wname) {
   if (!body && !speech) return '';
   return `<details class="prov"><summary>${TW}<span class="dd-title">Sources, dates and notes</span> <span class="muted">· ${n}</span></summary>${body}${speech}</details>`;
 }
-// the share card's icons (technology) and headline figures (data), beside the panel title
-const SUM_FIGS = [['web_text_words', 'words', 'word'], ['parallel_sentences', 'sentence pairs', 'sentence pair'],
-  ['wikipedia_articles', 'articles', 'article'], ['open_speech_hours', 'hours', 'hour']];
-function compact(v) {
-  if (v < 1) return v.toFixed(1);
-  v = Number(v.toPrecision(2));
-  for (const [n, u] of [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K'], [1, '']])
-    if (v >= n) return (v / n < 10 ? (v / n).toFixed(1).replace(/\.0$/, '') : (v / n).toFixed(0)) + u;
-}
-function headSum(l, key, facts) {
-  if (key === 'tech') {  // every technology, as on the ranking: offered, open only, or none found
-    return `<span class="hsum">${Object.entries(CFG.tech.technologies).map(([k, t]) => {
-      const st = ['full', 'part'].includes(l.levels[k]) ? 'c' : l.levels[k] === 'open' ? 'o' : 'x';
-      const what = `${t.label}: ${st === 'c' ? 'offered' : st === 'o' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
-      return `<span class="hti ${st}" title="${esc(what)}">${TICON[k] || ''}<span class="sr">${esc(what)}</span></span>`;
-    }).join('')}</span>`;
+// A technology tile's one line: how many of the worldwide services tracked offer the language, as the opportunity
+// cards count them, and whether services covering some regions do; failing that, an open model; or what CLDR and
+// the identifiers show
+const SVC_NOUN = { keyboard: 'keyboards', llm: 'providers', assistant: 'assistants', interface: 'platforms' };
+function techStatus(l, tk, t, facts, via) {
+  const on = id => { const f = facts[id] || (via && via[id]); return !!f && (f.unit === 'bool' ? !!f.value : true); };
+  if (t.indicator) {  // locale data: CLDR's coverage level
+    const f = facts[t.indicator] || (via && via[t.indicator]), lv = f ? Math.round(f.value) : 0;
+    return CLDR_LEVEL[lv];
   }
-  const f = SUM_FIGS.filter(([k]) => facts[k] && facts[k].value > 0);
-  return f.length ? `<span class="hsum">${f.map(([k, many, one]) => `<span class="hfig"><b>${compact(facts[k].value)}</b> ${facts[k].value === 1 ? one : many}</span>`).join('')}</span>` : '';
+  if (t.any_tool) return [...(t.consumer || []), ...(t.open || []), ...(t.regional || [])].some(on) ? 'Recognised' : 'Not recognised';
+  const cons = t.consumer || [];
+  const n = cons.filter(on).length, reg = (t.regional || []).some(on);
+  if (n) return `${n} of ${cons.length} ${SVC_NOUN[tk] || 'services'}${reg ? ' + regional' : ''}`;
+  return reg ? 'Regional services only' : (t.open || []).some(on) ? 'Open model only' : 'None found';
 }
 function dimPanel(l, key, color) {
   const d = l.dimensions[key], facts = DATA.facts[l.code] || {}, cfg = CFG[key];
@@ -1225,23 +1223,26 @@ function dimPanel(l, key, color) {
     const onPage = new Set(Object.entries(cfg.technologies).flatMap(([tk, t]) => t.indicator ? [] : techIds(t, tk, facts)).map(id => (SVC[id] || [])[2]));
     const provs = `<details class="provs"${provsOpen ? ' open' : ''}><summary>${TW}<span class="dd-title">Providers</span></summary><div class="provkey" role="group" aria-label="Highlight a provider"><span>Highlight</span>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
       `<button class="chip prov" id="pv-${k}" data-pv="${k}" aria-pressed="${provFocus === k}" style="--p:var(--prov-${k})"><i></i>${esc(PROV[k])}</button>`).join('')}</div></details>`;
-    const rows = [];
+    const tiles = [], details = [];
     for (const [tk, t] of Object.entries(cfg.technologies)) {
-      const s = d.indicators[tk], sv = s == null ? 'not measured' : s.toFixed(2);
-      const ids = t.indicator ? [] : techIds(t, tk, facts), tile = id => svcTile(id, facts, (t.open || []).includes(id), vfacts, wname, w && (DATA.config.written_standard?.partial || {})[tk] ? w._offers : null);
+      const s = d.indicators[tk], sv = s == null ? '–' : s.toFixed(2);
+      const partial = w && (DATA.config.written_standard?.partial || {})[tk];
+      const ids = t.indicator ? [] : techIds(t, tk, facts), tile = id => svcTile(id, facts, (t.open || []).includes(id), vfacts, wname, partial ? w._offers : null);
       const bench = ids.filter(id => MEASURED_IDS.has(id) && facts[id]);
-      const tiles = t.indicator ? localeTile(facts[t.indicator], vfacts && vfacts[t.indicator], wname)
+      const svcs = t.indicator ? localeTile(facts[t.indicator], vfacts && vfacts[t.indicator], wname)
         : ids.filter(id => !bench.includes(id)).map(tile).join('');
-      // the score and bar always shown; the services it rests on behind the triangle
-      const row = `<details class="techrow" data-tk="${tk}"${techOpen.has(tk) ? ' open' : ''}><summary>
-        <div class="tech-h">${TW}${TICON[tk] || ''}<b>${esc(t.label)}</b><span class="ind-val">${sv}</span></div>
-        ${s == null ? '' : bar(s)}</summary>
-        ${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${tiles}</div>${bench.length ? `<p class="prov-sub">Benchmark results</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</details>`;
-      rows.push(row);
+      const open = techOpen.has(tk);
+      // the tile: what's offered, the score and its bar; a click shows the services it rests on, below the grid
+      tiles.push(`<button type="button" class="dtile" data-tk="${tk}" aria-expanded="${open}" aria-controls="td-${tk}">
+        <span class="dt-h">${TICON[tk] || ''}<b>${esc(t.label)}</b></span>
+        <span class="dt-s"><small>${esc(techStatus(l, tk, t, facts, partial ? null : vfacts))}</small><span class="dt-v">${sv}</span></span>${s == null ? '' : bar(s)}</button>`);
+      details.push(`<div class="tdetail" id="td-${tk}" data-tk="${tk}"${open ? '' : ' hidden'}>
+        <div class="tech-h">${TICON[tk] || ''}<b>${esc(t.label)}</b><span class="dt-v">${sv}</span></div>
+        ${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmark results</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</div>`);
     }
-    body += rows.join('') + provs;
+    body += `<div class="dgrid">${tiles.join('')}</div><div class="tdetails">${details.join('')}</div>` + provs;
   } else {
-    body += '<div class="inds">';
+    body += '<div class="dgrid">';
     const inds = Object.entries(cfg.indicators);
     for (const [ik, spec] of inds) {
       const f = facts[ik], n = d.indicators[ik];
@@ -1254,19 +1255,18 @@ function dimPanel(l, key, color) {
         ? `<div class="missing" title="${esc(nb.note)}">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
       const vf = vfacts && vfacts[ik], vn = vd && vd.indicators[ik];
       const vline = vf && vn != null && vn !== n ? `<div class="thru-line">Through <a href="${LH(w.code)}">${esc(wname)}</a>: ${esc(showValue(vf))}</div>` : '';
-      body += `<div class="ind"><div class="ind-top"><b>${lab}</b><span class="ind-val">${esc(showValue(f))}</span></div>${vline}
-        ${n == null ? '' : bar(n)}${narrow}</div>`;
+      body += `<div class="dtile"><span class="dt-l">${lab}</span><b class="dt-n">${esc(showValue(f))}</b>${vline}${narrow}
+        ${n == null ? '' : bar(n)}</div>`;
     }
     const ms = facts.massive_utterances;
-    if (ms && ms.value) body += `<div class="ind"><div class="ind-top"><b><a class="indlink" href="${esc(ms.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(`${ms.source}: ${ms.note || ''}`)}">Voice assistant data</a></b>
-        <span class="ind-val">${big(ms.value)} requests</span></div><div class="missing">Not scored.</div></div>`;
+    if (ms && ms.value) body += `<div class="dtile"><span class="dt-l"><a class="indlink" href="${esc(ms.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(`${ms.source}: ${ms.note || ''}`)}">Voice assistant data</a></span>
+        <b class="dt-n">${big(ms.value)} requests</b><div class="missing">Not scored.</div></div>`;
     body += '</div>';
   }
   body += provList(l, key, facts, vfacts, wname);
-  // at first a single bar with "See breakdown"; the breakdown (and, for technology, Expand all and Hide all) behind it
-  const open = dimOpen.has(key);
-  return `<section class="dim wide${open ? ' open' : ''}${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && body.includes(`id="pv-${provFocus}"`) ? ' focus-' + provFocus : ''}" style="--c:var(${color})"><div class="dim-top"><h3>${esc(CFG[key].label)}${headSum(l, key, facts)}<span class="h3r">${key === 'tech' ? '<span class="xall"><button type="button" class="chip" data-xall="1">Expand all</button><button type="button" class="chip" data-xall="0">Hide all</button></span>' : ''}<button type="button" class="chip bdbtn" data-bd="${key}" aria-expanded="${open}" aria-controls="bd-${key}">${open ? 'Hide breakdown' : 'See breakdown'}</button><span class="hs">${d.score.toFixed(2)}</span></span></h3>${bar(d.score)}</div>
-    <div class="dim-body" id="bd-${key}">${vd && vd.score !== d.score ? `<div class="thru-dim">${esc(wname)}’s written resources counted in: ${vd.score.toFixed(2)}</div>` : ''}${d.raw < d.score ? `<div class="thru-dim">${d.raw.toFixed(3)} before the floor of ${DATA.config.meta.floor}</div>` : ''}${body}</div></section>`;
+  // the panel's score and bar, then a tile for each technology or measure, five across at full width
+  return `<section class="dim wide${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && body.includes(`id="pv-${provFocus}"`) ? ' focus-' + provFocus : ''}" style="--c:var(${color})"><div class="dim-top"><h3>${esc(CFG[key].label)}<span class="hs">${d.score.toFixed(2)}</span></h3>${bar(d.score)}</div>
+    <div class="dim-body">${vd && vd.score !== d.score ? `<div class="thru-dim">${esc(wname)}’s written resources counted in: ${vd.score.toFixed(2)}</div>` : ''}${d.raw < d.score ? `<div class="thru-dim">${d.raw.toFixed(3)} before the floor of ${DATA.config.meta.floor}</div>` : ''}${body}</div></section>`;
 }
 
 // The World Bank's internet-use page for the countries the figures are weighted by (named in the note)
@@ -1462,14 +1462,14 @@ function whereLine(l, all) {
 function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
   const card = o => `<a class="otile" href="#opp-${o.id}">
-      <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span><b>${esc(o.short || o.title)}</b>${o.fact ? `<small>${esc(o.fact)}</small>` : ''}</a>`;
+      <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span><b>${esc(o.short || o.title)}</b>${o.fact ? `<small>${esc(o.fact)}</small>` : ''}${effortBar(o.size)}</a>`;
   return `<section class="dim wide opps-panel" style="--c:var(--opp)">
     <h3>Opportunities</h3>
-    ${os.length ? `<div class="otiles">${os.map(card).join('')}</div>`
+    ${os.length ? `<div class="otiles dgrid">${os.map(card).join('')}</div>`
       : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</section>`;
 }
 async function language(code) {
-  if (code !== openFor) { provFocus = null; provsOpen = false; techOpen.clear(); dimOpen.clear(); openFor = code; }
+  if (code !== openFor) { provFocus = null; provsOpen = false; techOpen.clear(); openFor = code; }
   const l = BY[code];
   if (!l) return ranking();
   const r = curRoute();
@@ -1499,13 +1499,6 @@ async function language(code) {
   const offl = $('#offl');
   if (offl) { const all = offList(l); offl.onclick = e => { const b = e.target.closest('[data-more]'); if (b) offl.innerHTML = offLine(all, b.dataset.more === '1'); }; }
   bindTechPanel();
-  // the button, or a click anywhere else in the panel's top (its title, score and bar), opens or closes the breakdown
-  $('#view').querySelectorAll('.dim-top').forEach(top => top.onclick = e => {
-    if (e.target.closest('button:not(.bdbtn)')) return;  // Expand all and Hide all do their own thing
-    const b = top.querySelector('.bdbtn'), sec = top.closest('section.dim'), open = !sec.classList.contains('open');
-    sec.classList.toggle('open', open); open ? dimOpen.add(b.dataset.bd) : dimOpen.delete(b.dataset.bd);
-    b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Hide breakdown' : 'See breakdown';
-  });
   $('#view').querySelectorAll('[data-pv]').forEach(b => b.onclick = () => {
     provFocus = provFocus === b.dataset.pv ? null : b.dataset.pv;
     const sec = $('section.dim.techdim');
@@ -1520,19 +1513,14 @@ async function language(code) {
 function bindTechPanel() {
   const sec = $('section.dim.techdim');
   if (!sec) return;
-  const all = () => [...sec.querySelectorAll('details.techrow, details.provs, details.prov')];
-  const expandable = () => all().filter(d => !d.classList.contains('prov'));  // Expand all leaves the sources closed
-  const sync = () => {
-    sec.querySelector('[data-xall="1"]').disabled = expandable().every(d => d.open);
-    sec.querySelector('[data-xall="0"]').disabled = !all().some(d => d.open);
-  };
-  for (const d of all()) d.addEventListener('toggle', () => {
-    if (d.classList.contains('techrow')) d.open ? techOpen.add(d.dataset.tk) : techOpen.delete(d.dataset.tk);
-    else if (d.classList.contains('provs')) provsOpen = d.open;
-    sync();
+  // a technology's tile shows or hides its services below the grid (remembered while the page is open)
+  sec.querySelectorAll('.dtile[data-tk]').forEach(b => b.onclick = () => {
+    const tk = b.dataset.tk, open = !techOpen.has(tk), det = sec.querySelector(`#td-${tk}`);
+    open ? techOpen.add(tk) : techOpen.delete(tk);
+    b.setAttribute('aria-expanded', String(open)); det.hidden = !open;
   });
-  sec.querySelectorAll('[data-xall]').forEach(b => b.onclick = () => { const o = b.dataset.xall === '1'; for (const d of o ? expandable() : all()) d.open = o; });
-  sync();
+  const provs = sec.querySelector('details.provs');
+  if (provs) provs.addEventListener('toggle', () => { provsOpen = provs.open; });
 }
 
 

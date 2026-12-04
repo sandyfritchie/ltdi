@@ -1,6 +1,6 @@
 // ---------------------------------------------------------- opportunities
 import {
-  $, BY, CFG, DATA, L, LANGS, LH, REGION_OF, TOP, countryPool, curRoute, curView, dict, esc, go, navBox, need,
+  $, BY, CFG, DATA, L, LANGS, LH, REGION_OF, TOP, countryPool, curRoute, curView, dict, effortBar, esc, go, navBox, need,
   people, showValue, tierOf, topOpps
 } from './core.js';
 import { TIER_KEYS, msel, pctBand, tierPicker, tierSel, wireMsel } from './ranking.js';
@@ -175,7 +175,7 @@ export const reopenCountries = wrap => { const d = $(`#${wrap} details`); if (!d
 // above it where the list spans languages
 function oppItem(o, l, showLang) {
   return `<a class="otile" href="#opp-${o.id}" title="${esc(o.title)}">
-    <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span>${showLang ? `<span class="olang">${esc(l.name)}</span>` : ''}<b>${esc(o.short || o.title)}</b>${o.fact ? `<small>${esc(o.fact)}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}</a>`;
+    <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span>${showLang ? `<span class="olang">${esc(l.name)}</span>` : ''}<b>${esc(o.short || o.title)}</b>${o.fact ? `<small>${esc(o.fact)}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}${effortBar(o.size)}</a>`;
 }
 
 // Grouped by language, each language where its best opportunity ranks; languages whose one opportunity is
