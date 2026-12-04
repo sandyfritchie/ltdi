@@ -1279,7 +1279,7 @@ function dimPanel(l, key, color) {
     body += tileRows('data', dtiles, 'More data');
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
-  return `<section class="dim wide${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" style="--c:var(${color})"><div class="dim-top"><h3>${esc(CFG[key].label)}${provMenu}<span class="hs">${d.score.toFixed(2)}</span></h3>${bar(d.score)}</div>
+  return `<section class="dim wide${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" style="--c:var(${color})"><div class="dim-top"><h3>${esc(CFG[key].label)}${key === 'tech' ? '<span class="xall"><button type="button" class="chip" data-xall="1">Show all</button><button type="button" class="chip" data-xall="0">Hide all</button></span>' : ''}${provMenu}<span class="hs">${d.score.toFixed(2)}</span></h3>${bar(d.score)}</div>
     <div class="dim-body">${vd && vd.score !== d.score ? `<div class="thru-dim">${esc(wname)}’s written resources counted in: ${vd.score.toFixed(2)}</div>` : ''}${d.raw < d.score ? `<div class="thru-dim">${d.raw.toFixed(3)} before the floor of ${DATA.config.meta.floor}</div>` : ''}${body}</div></section>`;
 }
 
@@ -1530,10 +1530,16 @@ function bindTechPanel() {
   const sec = $('section.dim.techdim');
   if (!sec) return;
   // a technology's tile opens, with its services, or closes again (remembered while the page is open)
-  sec.querySelectorAll('.dtile.tk > .dt-btn').forEach(b => b.onclick = () => {
-    const t = b.parentElement, tk = t.dataset.tk, open = !techOpen.has(tk);
-    open ? techOpen.add(tk) : techOpen.delete(tk);
-    t.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); t.querySelector('.dt-body').hidden = !open;
+  const setOpen = (t, open) => {
+    open ? techOpen.add(t.dataset.tk) : techOpen.delete(t.dataset.tk);
+    t.classList.toggle('open', open); t.querySelector('.dt-btn').setAttribute('aria-expanded', String(open)); t.querySelector('.dt-body').hidden = !open;
+  };
+  sec.querySelectorAll('.dtile.tk > .dt-btn').forEach(b => b.onclick = () => setOpen(b.parentElement, !techOpen.has(b.parentElement.dataset.tk)));
+  // Show all opens every technology, those under More technologies too; Hide all closes them again
+  sec.querySelectorAll('[data-xall]').forEach(b => b.onclick = () => {
+    const open = b.dataset.xall === '1', more = sec.querySelector('details.more');
+    sec.querySelectorAll('.dtile.tk').forEach(t => setOpen(t, open));
+    if (more) more.open = open;
   });
 }
 
