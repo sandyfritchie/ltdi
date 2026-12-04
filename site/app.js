@@ -924,6 +924,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>${Object.keys(PROV).map(k 
 // what's open on a language page: kept while the page redraws, reset on another language
 let provFocus = null, provsOpen = false, openFor = null;
 const techOpen = new Set();  // the technologies whose services are shown
+const moreOpen = new Set();  // the panels (tech, data, opps) whose tiles past the first row are shown
 const ROLE_OF = Object.fromEntries(DATA.services.map(s => [s.id, s.role]));
 const DEPTH_OF = Object.fromEntries(DATA.services.filter(s => s.depth).map(s => [s.id, s.depth]));
 // A published quality measure that discounts a service where it's poor (services.csv: quality)
@@ -1198,6 +1199,15 @@ function provList(l, key, facts, vfacts, wname) {
   if (!body && !speech) return '';
   return `<details class="prov"><summary>${TW}<span class="dd-title">Sources, dates and notes</span> <span class="muted">· ${n}</span></summary>${body}${speech}</details>`;
 }
+// A panel's tiles: the first row of five shown, the rest behind a drop-down like the panel's others
+const ROW = 5;
+function tileRows(key, tiles, what, cls = 'dgrid') {
+  const more = tiles.slice(ROW);
+  return `<div class="${cls}">${tiles.slice(0, ROW).join('')}</div>${more.length ? `<details class="more" data-more-of="${key}"${moreOpen.has(key) ? ' open' : ''}><summary>${TW}<span class="dd-title">${esc(what)}</span> <span class="muted">· ${more.length}</span></summary>
+    <div class="${cls}">${more.join('')}</div></details>` : ''}`;
+}
+// the data tiles' order: the five headline measures first
+const DATA_FIRST = ['web_text_words', 'parallel_sentences', 'wikipedia_articles', 'open_speech_hours', 'lexicon_panlex'];
 // A technology tile's one line: how many of the worldwide services tracked offer the language, as the opportunity
 // cards count them, and whether services covering some regions do; failing that, an open model; or what CLDR and
 // the identifiers show
@@ -1240,10 +1250,11 @@ function dimPanel(l, key, color) {
         <div class="tech-h">${TICON[tk] || ''}<b>${esc(t.label)}</b><span class="dt-v">${sv}</span></div>
         ${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmark results</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</div>`);
     }
-    body += `<div class="dgrid">${tiles.join('')}</div><div class="tdetails">${details.join('')}</div>` + provs;
+    body += tileRows('tech', tiles, 'More technologies') + `<div class="tdetails">${details.join('')}</div>` + provs;
   } else {
-    body += '<div class="dgrid">';
-    const inds = Object.entries(cfg.indicators);
+    const dtiles = [];
+    const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };
+    const inds = Object.entries(cfg.indicators).sort(([a], [b]) => rank(a) - rank(b));
     for (const [ik, spec] of inds) {
       const f = facts[ik], n = d.indicators[ik];
       const hover = f ? [f.source, 'Retrieved ' + fmtDay(f.retrieved), f.note].filter(Boolean).join('\n') : '';
@@ -1255,13 +1266,13 @@ function dimPanel(l, key, color) {
         ? `<div class="missing" title="${esc(nb.note)}">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
       const vf = vfacts && vfacts[ik], vn = vd && vd.indicators[ik];
       const vline = vf && vn != null && vn !== n ? `<div class="thru-line">Through <a href="${LH(w.code)}">${esc(wname)}</a>: ${esc(showValue(vf))}</div>` : '';
-      body += `<div class="dtile"><span class="dt-l">${lab}</span><b class="dt-n">${esc(showValue(f))}</b>${vline}${narrow}
-        ${n == null ? '' : bar(n)}</div>`;
+      dtiles.push(`<div class="dtile"><span class="dt-l">${lab}</span><b class="dt-n">${esc(showValue(f))}</b>${vline}${narrow}
+        ${n == null ? '' : bar(n)}</div>`);
     }
     const ms = facts.massive_utterances;
-    if (ms && ms.value) body += `<div class="dtile"><span class="dt-l"><a class="indlink" href="${esc(ms.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(`${ms.source}: ${ms.note || ''}`)}">Voice assistant data</a></span>
-        <b class="dt-n">${big(ms.value)} requests</b><div class="missing">Not scored.</div></div>`;
-    body += '</div>';
+    if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-l"><a class="indlink" href="${esc(ms.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(`${ms.source}: ${ms.note || ''}`)}">Voice assistant data</a></span>
+        <b class="dt-n">${big(ms.value)} requests</b><div class="missing">Not scored.</div></div>`);
+    body += tileRows('data', dtiles, 'More data');
   }
   body += provList(l, key, facts, vfacts, wname);
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
@@ -1465,11 +1476,11 @@ function oppPanel(l) {
       <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span><b>${esc(o.short || o.title)}</b>${o.fact ? `<small>${esc(o.fact)}</small>` : ''}${effortBar(o.size)}</a>`;
   return `<section class="dim wide opps-panel" style="--c:var(--opp)">
     <h3>Opportunities</h3>
-    ${os.length ? `<div class="otiles dgrid">${os.map(card).join('')}</div>`
+    ${os.length ? tileRows('opps', os.map(card), 'More opportunities', 'otiles dgrid')
       : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</section>`;
 }
 async function language(code) {
-  if (code !== openFor) { provFocus = null; provsOpen = false; techOpen.clear(); openFor = code; }
+  if (code !== openFor) { provFocus = null; provsOpen = false; techOpen.clear(); moreOpen.clear(); openFor = code; }
   const l = BY[code];
   if (!l) return ranking();
   const r = curRoute();
@@ -1499,6 +1510,7 @@ async function language(code) {
   const offl = $('#offl');
   if (offl) { const all = offList(l); offl.onclick = e => { const b = e.target.closest('[data-more]'); if (b) offl.innerHTML = offLine(all, b.dataset.more === '1'); }; }
   bindTechPanel();
+  $('#view').querySelectorAll('details.more').forEach(d => d.addEventListener('toggle', () => { d.open ? moreOpen.add(d.dataset.moreOf) : moreOpen.delete(d.dataset.moreOf); }));
   $('#view').querySelectorAll('[data-pv]').forEach(b => b.onclick = () => {
     provFocus = provFocus === b.dataset.pv ? null : b.dataset.pv;
     const sec = $('section.dim.techdim');

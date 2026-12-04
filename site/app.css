@@ -566,6 +566,10 @@ button.dtile[aria-expanded="true"] { background: color-mix(in srgb, var(--c) 7%,
 .dt-l { font-size: 13px; color: var(--muted); }
 .dt-n { font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
 .tdetails:not(:has(.tdetail:not([hidden]))) { display: none; }
+details.more { margin-top: 12px; }
+details.more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > .dgrid { margin-top: 10px; }
 .tdetail { border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 14px; }
 .tdetail .tech-h b { font-size: 16px; }
 .tdetail .tiles { margin-top: 10px; }
