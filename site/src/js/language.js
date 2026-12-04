@@ -337,7 +337,7 @@ function dimPanel(l, key, color) {
     const onPage = new Set(Object.entries(cfg.technologies).flatMap(([tk, t]) => t.indicator ? [] : techIds(t, tk, facts)).map(id => (SVC[id] || [])[2]));
     const provs = `<details class="provs"${provsOpen ? ' open' : ''}><summary>${TW}<span class="dd-title">Providers</span></summary><div class="provkey" role="group" aria-label="Highlight a provider"><span>Highlight</span>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
       `<button class="chip prov" id="pv-${k}" data-pv="${k}" aria-pressed="${provFocus === k}" style="--p:var(--prov-${k})"><i></i>${esc(PROV[k])}</button>`).join('')}</div></details>`;
-    const tiles = [], details = [];
+    const tiles = [];
     for (const [tk, t] of Object.entries(cfg.technologies)) {
       const s = d.indicators[tk], sv = s == null ? '–' : s.toFixed(2);
       const partial = w && (DATA.config.written_standard?.partial || {})[tk];
@@ -346,15 +346,15 @@ function dimPanel(l, key, color) {
       const svcs = t.indicator ? localeTile(facts[t.indicator], vfacts && vfacts[t.indicator], wname)
         : ids.filter(id => !bench.includes(id)).map(tile).join('');
       const open = techOpen.has(tk);
-      // the tile: what's offered, the score and its bar; a click shows the services it rests on, below the grid
-      tiles.push(`<button type="button" class="dtile" data-tk="${tk}" aria-expanded="${open}" aria-controls="td-${tk}">
+      // the tile: what's offered, the score and its bar; a click opens it across its grid's first row, with the
+      // services it rests on, and the other tiles move down beneath it
+      tiles.push(`<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
+        <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-${tk}">
         <span class="dt-h">${TICON[tk] || ''}<b>${esc(t.label)}</b></span>
-        <span class="dt-s"><small>${esc(techStatus(l, tk, t, facts, partial ? null : vfacts))}</small><span class="dt-v">${sv}</span></span>${s == null ? '' : bar(s)}</button>`);
-      details.push(`<div class="tdetail" id="td-${tk}" data-tk="${tk}"${open ? '' : ' hidden'}>
-        <div class="tech-h">${TICON[tk] || ''}<b>${esc(t.label)}</b><span class="dt-v">${sv}</span></div>
-        ${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmark results</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</div>`);
+        <span class="dt-s"><small>${esc(techStatus(l, tk, t, facts, partial ? null : vfacts))}</small><span class="dt-v">${sv}</span></span>${s == null ? '' : bar(s)}</button>
+        <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmark results</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</div></div>`);
     }
-    body += tileRows('tech', tiles, 'More technologies') + `<div class="tdetails">${details.join('')}</div>` + provs;
+    body += tileRows('tech', tiles, 'More technologies') + provs;
   } else {
     const dtiles = [];
     const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };
@@ -629,11 +629,11 @@ export async function language(code) {
 function bindTechPanel() {
   const sec = $('section.dim.techdim');
   if (!sec) return;
-  // a technology's tile shows or hides its services below the grid (remembered while the page is open)
-  sec.querySelectorAll('.dtile[data-tk]').forEach(b => b.onclick = () => {
-    const tk = b.dataset.tk, open = !techOpen.has(tk), det = sec.querySelector(`#td-${tk}`);
+  // a technology's tile opens, with its services, or closes again (remembered while the page is open)
+  sec.querySelectorAll('.dtile.tk > .dt-btn').forEach(b => b.onclick = () => {
+    const t = b.parentElement, tk = t.dataset.tk, open = !techOpen.has(tk);
     open ? techOpen.add(tk) : techOpen.delete(tk);
-    b.setAttribute('aria-expanded', String(open)); det.hidden = !open;
+    t.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); t.querySelector('.dt-body').hidden = !open;
   });
   const provs = sec.querySelector('details.provs');
   if (provs) provs.addEventListener('toggle', () => { provsOpen = provs.open; });

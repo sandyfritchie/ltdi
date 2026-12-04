@@ -433,7 +433,7 @@ a.indlink:hover { color: var(--accent); }
 .dim > .dim-top { margin-bottom: 16px; }
 .dim.wide { grid-column: 1 / -1; }
 details.provs > summary::-webkit-details-marker, details.prov > summary::-webkit-details-marker { display: none; }
-.tdetail .tech-help { margin: 10px 0 0; font-size: 13px; color: var(--muted); max-width: 80ch; }
+.dt-body .tech-help { margin: 10px 0 0; font-size: 13px; color: var(--muted); max-width: 80ch; }
 .tech-h { display: flex; align-items: center; gap: 8px; }
 /* the disclosure triangle on every drop-down in the panels: points right when closed, down when open */
 .tw { flex: none; width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent var(--muted);
@@ -484,9 +484,18 @@ a.tile:hover { border-color: var(--muted); }
 .dtile > .bar { margin-top: auto; }
 .dtile > :nth-last-child(2) { margin-bottom: 8px; }
 .dtile .bar i { background: var(--c); }
-button.dtile { cursor: pointer; }
-button.dtile:hover, button.dtile[aria-expanded="true"] { border-color: var(--c); }
-button.dtile[aria-expanded="true"] { background: color-mix(in srgb, var(--c) 7%, var(--surface)); }
+/* a technology's tile is a button over its services: opened, it spans its grid's first row, the others beneath */
+.dtile.tk { padding: 0; }
+.dtile.tk > .dt-btn { margin-bottom: 0; }
+.dt-btn { display: flex; flex-direction: column; gap: 3px; flex: 1; width: 100%; padding: 10px 12px 12px; border: 0; border-radius: 6px;
+  background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.dt-btn > .bar { margin-top: auto; }
+.dt-btn > :nth-last-child(2) { margin-bottom: 8px; }
+.dtile.tk:hover, .dtile.tk.open { border-color: var(--c); }
+.dtile.tk.open { grid-column: 1 / -1; order: -1; }
+.dtile.tk.open > .dt-btn { flex: none; background: color-mix(in srgb, var(--c) 7%, var(--surface)); border-radius: 6px 6px 0 0; }
+.dt-body { padding: 0 12px 12px; }
+.dt-body .tiles { margin-top: 12px; }
 .dt-h { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .dt-h b { font-weight: 600; font-size: 14px; min-width: 0; }
 .dt-s { display: flex; align-items: baseline; gap: 8px; }
@@ -495,14 +504,10 @@ button.dtile[aria-expanded="true"] { background: color-mix(in srgb, var(--c) 7%,
 .dtile .ticon { width: 18px; height: 18px; }
 .dt-l { font-size: 13px; color: var(--muted); }
 .dt-n { font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
-.tdetails:not(:has(.tdetail:not([hidden]))) { display: none; }
 details.more { margin-top: 12px; }
 details.more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
 details.more > summary::-webkit-details-marker { display: none; }
 details.more > .dgrid { margin-top: 10px; }
-.tdetail { border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 14px; }
-.tdetail .tech-h b { font-size: 16px; }
-.tdetail .tiles { margin-top: 10px; }
 .otile > .bar.effort { margin-top: auto; flex: none; }
 .otile > :nth-last-child(2) { margin-bottom: 8px; }
 .otile .bar.effort i { background: var(--c); }
