@@ -922,7 +922,7 @@ const PROV_ORDER = Object.keys(PROV);
 document.head.insertAdjacentHTML('beforeend', `<style>${Object.keys(PROV).map(k =>
   `section.focus-${k} .tile[data-prov]:not([data-prov="${k}"]) { opacity: .3; }`).join('\n')}</style>`);
 // what's open on a language page: kept while the page redraws, reset on another language
-let provFocus = null, provsOpen = false, openFor = null;
+let provFocus = null, openFor = null;
 const techOpen = new Set();  // the technologies whose services are shown
 const moreOpen = new Set();  // the panels (tech, data, opps) whose tiles past the first row are shown
 const ROLE_OF = Object.fromEntries(DATA.services.map(s => [s.id, s.role]));
@@ -1227,12 +1227,12 @@ function techStatus(l, tk, t, facts, via) {
 function dimPanel(l, key, color) {
   const d = l.dimensions[key], facts = DATA.facts[l.code] || {}, cfg = CFG[key];
   const vfacts = (DATA.via || {})[l.code], vd = l.via_dims && l.via_dims[key], w = BY[l.written_in], wname = w ? w.name : '';
-  let body = '';
+  let body = '', provMenu = '';
   if (key === 'tech') {
-    // a chip for each provider with a tile on the page
+    // a menu of the providers with a tile on the page, as on the other views: choosing one highlights its tiles
     const onPage = new Set(Object.entries(cfg.technologies).flatMap(([tk, t]) => t.indicator ? [] : techIds(t, tk, facts)).map(id => (SVC[id] || [])[2]));
-    const provs = `<details class="provs"${provsOpen ? ' open' : ''}><summary>${TW}<span class="dd-title">Providers</span></summary><div class="provkey" role="group" aria-label="Highlight a provider"><span>Highlight</span>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
-      `<button class="chip prov" id="pv-${k}" data-pv="${k}" aria-pressed="${provFocus === k}" style="--p:var(--prov-${k})"><i></i>${esc(PROV[k])}</button>`).join('')}</div></details>`;
+    provMenu = `<select id="lpsel" aria-label="Highlight a provider"><option value="">All providers</option>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
+      `<option value="${k}"${provFocus === k ? ' selected' : ''}>${esc(PROV[k])}</option>`).join('')}</select>`;
     const tiles = [];
     for (const [tk, t] of Object.entries(cfg.technologies)) {
       const s = d.indicators[tk], sv = s == null ? '–' : s.toFixed(2);
@@ -1250,7 +1250,7 @@ function dimPanel(l, key, color) {
         <span class="dt-s"><small>${esc(techStatus(l, tk, t, facts, partial ? null : vfacts))}</small><span class="dt-v">${sv}</span></span>${s == null ? '' : bar(s)}</button>
         <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmark results</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</div></div>`);
     }
-    body += tileRows('tech', tiles, 'More technologies') + provs;
+    body += tileRows('tech', tiles, 'More technologies');
   } else {
     const dtiles = [];
     const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };
@@ -1276,7 +1276,7 @@ function dimPanel(l, key, color) {
   }
   body += provList(l, key, facts, vfacts, wname);
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
-  return `<section class="dim wide${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && body.includes(`id="pv-${provFocus}"`) ? ' focus-' + provFocus : ''}" style="--c:var(${color})"><div class="dim-top"><h3>${esc(CFG[key].label)}<span class="hs">${d.score.toFixed(2)}</span></h3>${bar(d.score)}</div>
+  return `<section class="dim wide${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" style="--c:var(${color})"><div class="dim-top"><h3>${esc(CFG[key].label)}${provMenu}<span class="hs">${d.score.toFixed(2)}</span></h3>${bar(d.score)}</div>
     <div class="dim-body">${vd && vd.score !== d.score ? `<div class="thru-dim">${esc(wname)}’s written resources counted in: ${vd.score.toFixed(2)}</div>` : ''}${d.raw < d.score ? `<div class="thru-dim">${d.raw.toFixed(3)} before the floor of ${DATA.config.meta.floor}</div>` : ''}${body}</div></section>`;
 }
 
@@ -1480,7 +1480,7 @@ function oppPanel(l) {
       : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</section>`;
 }
 async function language(code) {
-  if (code !== openFor) { provFocus = null; provsOpen = false; techOpen.clear(); moreOpen.clear(); openFor = code; }
+  if (code !== openFor) { provFocus = null; techOpen.clear(); moreOpen.clear(); openFor = code; }
   const l = BY[code];
   if (!l) return ranking();
   const r = curRoute();
@@ -1511,12 +1511,12 @@ async function language(code) {
   if (offl) { const all = offList(l); offl.onclick = e => { const b = e.target.closest('[data-more]'); if (b) offl.innerHTML = offLine(all, b.dataset.more === '1'); }; }
   bindTechPanel();
   $('#view').querySelectorAll('details.more').forEach(d => d.addEventListener('toggle', () => { d.open ? moreOpen.add(d.dataset.moreOf) : moreOpen.delete(d.dataset.moreOf); }));
-  $('#view').querySelectorAll('[data-pv]').forEach(b => b.onclick = () => {
-    provFocus = provFocus === b.dataset.pv ? null : b.dataset.pv;
+  const lpsel = $('#lpsel');
+  if (lpsel) lpsel.onchange = () => {
+    provFocus = lpsel.value || null;
     const sec = $('section.dim.techdim');
     sec.className = sec.className.replace(/ focus-\w+/g, '') + (provFocus ? ' focus-' + provFocus : '');
-    $('#view').querySelectorAll('[data-pv]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.pv === provFocus)));
-  });
+  };
   navBox('go', 'Find another language');
 }
 
@@ -1531,8 +1531,6 @@ function bindTechPanel() {
     open ? techOpen.add(tk) : techOpen.delete(tk);
     t.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); t.querySelector('.dt-body').hidden = !open;
   });
-  const provs = sec.querySelector('details.provs');
-  if (provs) provs.addEventListener('toggle', () => { provsOpen = provs.open; });
 }
 
 
