@@ -27,7 +27,10 @@ export function go(h) {
 export const REGION_OF = { A: 'Africa', S: 'South Asia', R: 'Rest of Asia', E: 'Europe', M: 'Americas', O: 'Oceania' };
 // Extinct languages keep their pages and turn up in search, but are left out of the ranking, totals,
 // charts and map (LANGS) unless chosen in the ranking's endangerment drop-down
-export const ALL = DATA.languages, BY = Object.fromEntries(ALL.map(l => [l.code, l]));
+// Tables an address indexes into have no prototype, so a name like "constructor" or "toString" in an
+// address finds nothing rather than one of Object's own methods
+export const dict = entries => Object.assign(Object.create(null), Object.fromEntries(entries));
+export const ALL = DATA.languages, BY = dict(ALL.map(l => [l.code, l]));
 export const LANGS = ALL.filter(l => !l.extinct);
 export const CFG = DATA.config.dimensions, L = DATA.labels;
 export const numWord = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || String(n);

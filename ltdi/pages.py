@@ -193,8 +193,9 @@ def view_pages(scores: dict, n_ranked: int) -> list[tuple[str, str, str, str]]:
              "<p>Each language is scored from 0 to 1 on two dimensions: data (web text, parallel text with English, "
              "open speech, Wikipedia and treebanks) and technology (keyboards, speech-to-text, text-to-speech, "
              "translation, LLMs, text recognition, spelling and grammar, interfaces, voice assistants, language "
-             "identification and locale data, each scored by the share of the services tracked that offer the "
-             "language). The two are combined with a geometric mean, so a gap in either pulls the score down.</p>"
+             "identification and locale data: most by the share of the services tracked that offer the language, "
+             "language identification by whether any tracked tool recognises it, and locale data by its CLDR "
+             "coverage). The two are combined with a geometric mean, so a gap in either pulls the score down.</p>"
              f"<p>This page needs JavaScript for the full methodology. The scores for edition {escape(ed)} are a {csv_link} "
              '(CC BY-SA 4.0), and the code and data are on <a href="https://github.com/sandyfritchie/ltdi">GitHub</a>.</p>'
              "</div></noscript>")
@@ -202,7 +203,7 @@ def view_pages(scores: dict, n_ranked: int) -> list[tuple[str, str, str, str]]:
     # would reach in five years, varieties of a written standard left out (the view's switch is off), the
     # languages with only a documentation card at the end, and each with all its cards
     opps = [(o.get("priority_5y") or o.get("priority") or 0, l, o) for l in scores["languages"]
-            if not l.get("written_in") for o in l.get("opportunities") or []]
+            if not (l.get("written_in") and not l.get("shares_written")) for o in l.get("opportunities") or []]
     opps.sort(key=lambda x: (-x[0], x[1]["code"], x[2].get("key", "")))
     groups: dict[str, tuple[dict, list]] = {}
     for _, l, o in opps:
@@ -219,6 +220,16 @@ def view_pages(scores: dict, n_ranked: int) -> list[tuple[str, str, str, str]]:
            "starter kit.</p></div></noscript>")
     return [("about", "About · Language Technology Development Index", about_desc, about),
             ("opportunities", "Opportunities · Language Technology Development Index", opp_desc, opp)]
+
+
+def language_page(l: dict, home: str, cfg: dict, n_ranked: int) -> str:
+    """One language's page: the app's page with its own title, description, preview and summary."""
+    title, desc, static = describe(l, cfg, n_ranked)
+    image = (f"{SITE_URL}/og/{l['code']}.png", f"{l['name']}: LTDI {l['ltdi']:.3f}, rank {l['rank']:,} of {n_ranked:,}") if has_card(l) else None
+    page = _meta(home, title, desc, f"{SITE_URL}/language/{l['code']}", static, image)
+    if l.get("extinct"):  # kept for links and search on the site, but not offered to search engines
+        page = page.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
+    return page
 
 
 def write_language_pages() -> int:
@@ -240,15 +251,9 @@ def write_language_pages() -> int:
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     for l in scores["languages"]:
-        url = f"{SITE_URL}/language/{l['code']}"
-        title, desc, static = describe(l, cfg, n_ranked)
-        image = (f"{SITE_URL}/og/{l['code']}.png", f"{l['name']}: LTDI {l['ltdi']:.3f}, rank {l['rank']:,} of {n_ranked:,}") if has_card(l) else None
-        page = _meta(home, title, desc, url, static, image)
-        if l.get("extinct"):  # kept for links and search on the site, but not offered to search engines
-            page = page.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
-        (out / f"{l['code']}.html").write_text(page, encoding="utf-8")
+        (out / f"{l['code']}.html").write_text(language_page(l, home, cfg, n_ranked), encoding="utf-8")
         if not l.get("extinct"):
-            urls.append(url)
+            urls.append(f"{SITE_URL}/language/{l['code']}")
     ed = scores["edition"]
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

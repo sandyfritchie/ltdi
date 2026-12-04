@@ -54,6 +54,7 @@ def _names(s: str) -> list[str]:
 
 
 def collect() -> list[Record]:
+    UNRESOLVED.clear()  # this collector's own unplaced names
     out = []
     save_entries({"llm_app_chatgpt": len(set(_names(CHATGPT_LANGS))), "tts_openai": len(set(_names(TTS_LANGS))),
                   "va_chatgpt_voice": len(set(_names(VOICE_LANGS)))})

@@ -190,6 +190,12 @@ def coverage(facts: dict[str, Record], cfg: dict, ltdi: float | None = None) -> 
             continue
         cons, opn, meas = t.get("consumer", []), t.get("open", []), list(t.get("measured", {}))
         reg = t.get("regional", [])
+        if t.get("any_tool"):  # presence alone (language identification): any tracked tool covers it in full
+            on = any(_on(facts.get(i)) for i in cons + opn + reg)
+            levels[name], under[name] = ("full", "w") if on else ("none", "a")
+            if not on and (t.get("group") != "more" or t.get("gap")):
+                gaps[name] = "none"
+            continue
         src = stated(facts, t, cons or opn)
         r = int(any(facts.get(i) and facts[i].value for i in reg))  # regional providers: one more service, when present
         n = sum(1 for i in src if facts.get(i) and facts[i].value) + r

@@ -7,7 +7,8 @@ const fs = require('fs');
 const BASE = process.env.SITE || 'http://localhost:8765';
 const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const VIEWS = ['/', '/#map', '/#charts', '/#opportunities', '/#plan', '/#compare', '/#compare?m=t&p=apple', '/#plan?t=mt&from=none&s=ready', '/#shortlist?codes=yo,ha',
-  '/#about', '/#providers', '/#download', '/language/yo', '/language/en', '/language/cop', '/#opportunities-yo', '/language/xx'];
+  '/#about', '/#providers', '/#download', '/language/yo', '/language/en', '/language/cop', '/#opportunities-yo', '/language/xx',
+  '/about', '/opportunities', '/#map?r=Africa', '/#opp-yo-llm-apps', '/#plan?s=toString', '/#opportunities-constructor'];
 const fail = [];
 
 (async () => {
@@ -77,6 +78,30 @@ const fail = [];
   await p.goto(BASE + '/language/arz'); await p.waitForTimeout(1000); await p.evaluate(() => window.__same = 1);
   await p.click('#view a[href="/language/ar"]:visible'); await p.waitForTimeout(800);  // a spoken variety links to its written standard
   if (!(await p.evaluate(() => window.__same === 1 && location.pathname.startsWith('/language/')))) fail.push('a language link reloaded the page or went elsewhere');
+  // a filtered Map address draws the map (it waited for a plain #map before)
+  await p.goto(BASE + '/#map?r=Africa'); await p.waitForTimeout(3000);
+  if (await p.$('#mapwait') || !(await p.$('#worldmap'))) fail.push('/#map?r=Africa: the map never drew');
+  // Opportunities: the effort menu keeps only cards of that size
+  await p.goto(BASE + '/#opportunities'); await p.waitForTimeout(2000);
+  await p.selectOption('#efsel', 'S'); await p.waitForTimeout(1000);
+  const sizes = await p.$$eval('.otile .osize', e => [...new Set(e.map(x => x.textContent))]);
+  if (sizes.join() !== 'S') fail.push(`effort menu: Small effort shows ${sizes.join(', ') || 'nothing'}`);
+  // Plan: a pasted list applies as it's typed, and the box keeps its focus
+  await p.goto(BASE + '/#plan?t=speech_input&from=list'); await p.waitForTimeout(1200);
+  await p.click('#pl-codes'); await p.keyboard.type('en, fr, hi'); await p.waitForTimeout(800);
+  const [rec, focus] = await p.evaluate(() => [document.querySelector('#pl-rec').textContent, document.activeElement.id]);
+  if (!rec.startsWith('3 recognised') || focus !== 'pl-codes') fail.push(`Plan's pasted list: "${rec}", focus on ${focus}`);
+  // Back and Forward show what their addresses say, filters included: a filter set, kept on the next tab,
+  // then cleared there; Back brings it back, Forward clears it again
+  await p.goto(BASE + '/#ranking?r=Africa'); await p.waitForTimeout(1500);
+  await p.click('#tab-charts'); await p.waitForTimeout(1500);
+  await p.evaluate(() => document.querySelector('#view .reset').click()); await p.waitForTimeout(1000);
+  await p.goBack(); await p.waitForTimeout(1200);
+  const back = await p.evaluate(() => [location.hash, document.querySelector('#nfilters').textContent].join(' '));
+  if (back !== '#ranking?r=Africa 1') fail.push(`Back to the filtered Ranking: ${back}`);
+  await p.goForward(); await p.waitForTimeout(1200);
+  const [addr, n] = await p.evaluate(() => [location.hash, document.querySelector('#nfilters').textContent]);
+  if (addr !== '#charts' || n !== '0') fail.push(`Back then Forward to #charts: at ${addr} with ${n} filters`);
   await p.close();
   // accessibility, both themes
   for (const scheme of ['light', 'dark']) for (const v of ['/', '/#map', '/#charts', '/#opportunities', '/#plan', '/#compare', '/#about', '/#providers', '/language/yo', '/language/xx']) {

@@ -24,7 +24,9 @@ jobs:
           python-version: "3.11"
       - name: Download
         run: python -m ltdi.collectors.mobile_os --fetch
+      - name: Turn the download into per-language records
+        run: python -m ltdi.collectors mobile_os
       - uses: ./.github/actions/rebuild
         with:
-          add: data/sources/mobile_os.csv
+          add: data/sources/mobile_os.csv data/records/mobile_os.csv
           message: "Mobile OS: StatCounter shares from run ${{ github.run_id }}"

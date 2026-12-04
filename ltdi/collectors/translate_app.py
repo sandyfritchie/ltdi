@@ -279,6 +279,7 @@ Zulu"""
 
 
 def collect() -> list[Record]:
+    UNRESOLVED.clear()  # this collector's own unplaced names
     menu = [n for n in MENU.split("\n") if n.strip()]
     save_entries({"mt_google": len(menu)})
     have = named([ALIASES.get(n, n) for n in menu if n not in ("Marwadi", "Zapotec")], "mt_google")

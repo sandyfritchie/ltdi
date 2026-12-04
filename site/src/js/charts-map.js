@@ -113,7 +113,7 @@ export function loadGeo() {
   return geoLoading ??= getJSON(window.LTDI_MAP_URL).then(g => {
     GEO = g; AREAS = g && g.areas; OFFICIAL_AREA = new Set((AREAS && AREAS.official) || []);
     const h = curRoute(), m = h.match(/^lang-([a-z0-9]+)$/);
-    if (h === 'map' && document.getElementById('mapwait')) mapPage();
+    if (curView() === 'map' && document.getElementById('mapwait')) mapPage();
     else if (m && BY[m[1]] && document.getElementById('minimap')) {  // fill in the small map, in the space kept for it
       document.getElementById('minimap').outerHTML = miniMap(BY[m[1]]); bindMiniMap(BY[m[1]]);
     }
@@ -472,6 +472,8 @@ function sizeMiniMap() {
   const a = document.getElementById('minimap'), head = a && a.closest('.lhead');
   if (!a) return;
   const main = head.querySelector('.lmain'), score = head.querySelector('.lscore');
+  // on a phone the header is one column (styles.css, max-width 669px) and the map takes the column's width
+  if (getComputedStyle(main).display === 'contents') { a.style.width = ''; return; }
   for (let i = 0; i < 3; i++) {  // its width changes the facts' wrapping, and so their height: settle
     if (score.offsetTop > main.offsetTop + 4) { a.style.width = ''; return; }  // wrapped below the facts
     const room = main.offsetHeight - (score.offsetHeight - a.offsetHeight);
@@ -549,8 +551,10 @@ export function charts() {
   // 1. Coverage now (for one provider: its own services only)
   const P = provider !== 'All', pn = P ? PROV_ALL[provider] : '';
   const LV = P ? (provider === 'open' ? OPEN_PLEVELS : PLEVELS) : LEVELS;
-  // the same key for one provider as for all, so choosing one moves nothing (tests/browser/smoke.js)
-  const legendOrd = LEVELS.map(([lv, lab]) => `<span><i class="sw" style="background:var(--ord-${lv})"></i>${esc(lab)}</span>`).join('');
+  // the key for all providers and the key for one, in the same place, the one not in use hidden: the box is
+  // the size of the larger, so choosing a provider moves nothing (tests/browser/smoke.js)
+  const keySet = (L, on) => `<div class="lgset"${on ? '' : ' aria-hidden="true"'}>${L.map(([lv, lab]) => `<span><i class="sw" style="background:var(--ord-${lv})"></i>${esc(lab)}</span>`).join('')}</div>`;
+  const legendOrd = keySet(LEVELS, !P) + keySet(P ? LV : PLEVELS, P);
   // every technology keeps its row; one the provider has no service for is greyed out
   const rows = techs.map(([k, t]) => [k, t, P ? mainIds(t, provider) : null]).map(([k, t, ids]) => {
     const off = P && !ids.length;
@@ -659,8 +663,8 @@ export function charts() {
       : `<p class="note">No history collected yet for ${esc(provSvcs(provider, pn))}.</p>`;
   }
   const table2 = H ? `<div class="tablebox"><table><thead><tr><th>Kind of support</th>${H.periods.filter(p => p.endsWith('-12')).map(p => `<th class="num">${p.slice(0, 4)}</th>`).join('')}</tr></thead>
-    <tbody>${Object.entries(H.series).filter(([k]) => provider === 'All' || SERIES_PROV[k] === provider).map(([k, lab]) => `<tr><td>${esc(lab)}</td>${H.periods.map((p, pi) => [p, pi]).filter(([p]) => p.endsWith('-12')).map(([, pi]) => { const col = H.values[k] || {}; let n = 0, any = false;
-      for (const l of langs) { const c = (col[l.code] || '')[pi]; if (c === '1') { n++; any = true; } else if (c === '0') any = true; }
+    <tbody>${Object.entries(H.series).filter(([k]) => provider === 'All' || SERIES_PROV[k] === provider).map(([k, lab]) => `<tr><td>${esc(lab)}</td>${H.periods.map((p, pi) => [p, pi]).filter(([p]) => p.endsWith('-12')).map(([, pi]) => { let n = 0, any = false;
+      for (const l of langs) { const c = hstr(k, l.code)[pi]; if (c === '1') { n++; any = true; } else if (c === '0') any = true; }
       return `<td class="num">${any ? n : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '';
 
   // 3. LTDI by region: dot strip
@@ -696,8 +700,9 @@ export function charts() {
       const rad = crowd ? 3 : 6.5;
       dots.forEach(d => STRIP.push({ x: d.x, y: d.y, r: rad, l: d.l, tip: () => tipOf(d.l) }));
       // the mean, and the mean weighted by speakers: the score of the average speaker's language
-      const mean = ls.reduce((n, l) => n + sval(l), 0) / ls.length, spk = ls.reduce((n, l) => n + (l.speakers || 0), 0);
-      const wmean = spk ? ls.reduce((n, l) => n + (l.speakers || 0) * sval(l), 0) / spk : null;
+      // (speakers in the countries chosen, as elsewhere on the page)
+      const mean = ls.reduce((n, l) => n + sval(l), 0) / ls.length, spk = ls.reduce((n, l) => n + (vSpk(l) || 0), 0);
+      const wmean = spk ? ls.reduce((n, l) => n + (vSpk(l) || 0) * sval(l), 0) / spk : null;
       stripRows.push([r, ls.length, mean, wmean, hiName, loName]);
       return `<text x="0" y="${cy + 4}" fill="var(--ink)" font-size="13" font-weight="600">${esc(r)}</text>
         ${[...Array(crowd ? 8 : 1).keys()].map(g => `<path d="${dots.filter((d, k) => !crowd || k % 8 === g).map(d => `M${(d.x - rad).toFixed(1)},${d.y}a${rad},${rad} 0 1,0 ${2 * rad},0a${rad},${rad} 0 1,0 ${-2 * rad},0`).join('')}" fill="var(--accent)" fill-opacity="${crowd ? 0.45 : 0.85}" stroke="var(--surface)" stroke-width="${crowd ? 0 : 2}"/>`).join('')}

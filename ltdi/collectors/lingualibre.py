@@ -41,14 +41,7 @@ NAME = re.compile(r"^File:LL-Q\d+ \(([^)]+)\)-(.+?)-(.+)\.(?:wav|ogg|flac|mp3|we
 
 def api(params: dict) -> dict:
     url = COMMONS + "?" + urllib.parse.urlencode(params | {"format": "json", "formatversion": 2})
-    for attempt in range(5):
-        try:
-            return json.loads(fetch(url, cache=False))
-        except Exception as e:
-            if attempt == 4:
-                raise
-            print(f"    retrying: {e}", flush=True)
-            time.sleep(5 * 2 ** attempt)
+    return json.loads(fetch(url, cache=False))  # fetch retries what's worth retrying
 
 
 def categories() -> dict[str, int]:

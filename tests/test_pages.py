@@ -61,11 +61,11 @@ class PageTests(unittest.TestCase):
         self.assertNotIn("Wu", st)  # varieties of a written standard are off when the view opens
 
     def test_extinct_pages_not_indexed(self):
-        from ltdi.pages import SITE
-        la = SITE / "language" / "la.html"
-        if la.exists():  # written by the build
-            self.assertIn('<meta name="robots" content="noindex">', la.read_text(encoding="utf-8"))
-            self.assertNotIn("noindex", (SITE / "language" / "yo.html").read_text(encoding="utf-8"))
+        from ltdi.pages import language_page
+        small = {**LANG, "speakers": 1000}  # no preview card, so the test's home page needs no og:image
+        self.assertNotIn("noindex", language_page(small, HOME, CFG, 6818))
+        la = language_page({**small, "code": "la", "name": "Latin", "extinct": True}, HOME, CFG, 6818)
+        self.assertIn('<meta name="robots" content="noindex">\n<title>', la)
 
 
 if __name__ == "__main__":

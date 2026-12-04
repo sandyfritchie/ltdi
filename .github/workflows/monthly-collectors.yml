@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install the test runner
-        run: pip install pytest
+        run: pip install pytest jsonschema
       - name: Collect
         run: python -m ltdi.collectors --monthly
       - name: Where to get each dataset, language by language (for the database download)

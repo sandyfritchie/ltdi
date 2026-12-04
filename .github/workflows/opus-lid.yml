@@ -65,7 +65,9 @@ jobs:
           merge-multiple: true
       - name: Merge
         run: python -m ltdi.collectors.opus_lid --merge shard-*.csv
+      - name: Recount OPUS with the new language checks
+        run: python -m ltdi.collectors opus
       - uses: ./.github/actions/rebuild
         with:
-          add: data/opus_lid.csv
+          add: data/opus_lid.csv data/records/opus.csv
           message: "OPUS language check: results from run ${{ github.run_id }}"

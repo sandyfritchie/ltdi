@@ -96,7 +96,7 @@
   --t-vh: #1c5cab; --t-h: #4b8fd9; --t-m: #9cc4f0; --t-lc: #f2b27a; --t-lk: #eb9858; --t-lo: #e07b36; --t-ld: #b4481a; --t-ln: #b9c1bd;
   --t-l: #c4501d; --t-none: #ffffff; --t-none-edge: #9aa5a0; --t-none-op: 0.95; --land: #e2e7e5;
   /* provider stripes: pastels chosen to stay apart from each other and the indigo accent; not brand colours */
-  --prov-anthropic: #8fd3f5; --prov-apple: #3fb59a; --prov-openai: #5f6b77; --prov-microsoft: #f5d86a; --prov-meta: #f08c45; --prov-google: #d9505e; --prov-deepl: #f1a3c8; --prov-mistral: #3d6fd1; --prov-elevenlabs: #b03a7a; --prov-deepgram: #13a6b8; --prov-assemblyai: #5c8f2e; --prov-speechmatics: #2e4a7d; --prov-abbyy: #9c2f2f; --prov-cohere: #39594d; --prov-xai: #4b3f72; --prov-samsung: #1428a0; --prov-alibaba: #a8663a; --prov-amazon: #8fcf5a; --prov-open: #c3b28f; --prov-baidu: #6f7fe0; --prov-bhashini: #e07b9b; --prov-ghananlp: #c9a227; --prov-intron: #7a4f9e; --prov-lelapa: #2f8f6f; --prov-naver: #03c75a; --prov-sarvam: #ff7a59; --prov-sunbird: #9b7fd1; --prov-yandex: #fc3f1d;
+  --prov-anthropic: #8fd3f5; --prov-apple: #3fb59a; --prov-openai: #5f6b77; --prov-microsoft: #f5d86a; --prov-meta: #f08c45; --prov-google: #d9505e; --prov-deepl: #f1a3c8; --prov-grammarly: #8a3ffc; --prov-mistral: #3d6fd1; --prov-elevenlabs: #b03a7a; --prov-deepgram: #13a6b8; --prov-assemblyai: #5c8f2e; --prov-speechmatics: #2e4a7d; --prov-abbyy: #9c2f2f; --prov-cohere: #39594d; --prov-xai: #4b3f72; --prov-samsung: #1428a0; --prov-alibaba: #a8663a; --prov-amazon: #8fcf5a; --prov-open: #c3b28f; --prov-baidu: #6f7fe0; --prov-bhashini: #e07b9b; --prov-ghananlp: #c9a227; --prov-intron: #7a4f9e; --prov-lelapa: #2f8f6f; --prov-naver: #03c75a; --prov-sarvam: #ff7a59; --prov-sunbird: #9b7fd1; --prov-yandex: #fc3f1d;
   --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -260,6 +260,9 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 @media (max-width: 640px) { .rsum { padding: 12px 14px; } .rsum-totals b { font-size: 20px; } }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend.ord { display: grid; }  /* two keys in one place (Charts: all providers, or one): the one not in use hidden */
+.legend.ord > .lgset { grid-area: 1 / 1; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.legend.ord > .lgset[aria-hidden="true"] { visibility: hidden; }
 .sw { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
 
 .tablebox { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; }
@@ -756,7 +759,8 @@ details.method summary { cursor: pointer; font: 700 15px var(--font-display); fo
 /* Compare: a column per provider or technology, all the same width */
 /* columns keep their widths as others are added: the table grows to the right, and scrolls once it's wider
    than the page */
-.cmptab { min-width: 0; width: auto; table-layout: auto; } .plantab.cmptab th, .plantab.cmptab td { white-space: nowrap; }
+.cmptab { min-width: 0; width: auto; table-layout: auto; }
+.tablebox:has(> .cmptab) { width: fit-content; max-width: 100%; }  /* a narrow comparison doesn't leave its box half empty */ .plantab.cmptab th, .plantab.cmptab td { white-space: nowrap; }
 .cmptab .pc-n { min-width: 2.75rem; } .cmptab .pc-lang { min-width: 10rem; } .cmptab .pc-code { min-width: 3rem; }  /* as on Plan */
 .cmptab .cm-spk { width: 5rem; min-width: 5rem; } .cmptab .cm-col { width: 6rem; min-width: 6rem; max-width: 6rem; }
 .cmptab td.pc-ln a { display: block; max-width: 10rem; overflow: hidden; text-overflow: ellipsis; }  /* long names end in …, in full on hover */
@@ -782,3 +786,21 @@ details.method summary { cursor: pointer; font: 700 15px var(--font-display); fo
 .plantab th { white-space: normal; vertical-align: bottom; line-height: 1.3; } .plantab .small, .muted.small { font-size: 12.5px; } .plantab .muted { color: var(--muted); }
 .panel-h { font: 700 20px var(--font-display); font-stretch: 85%; margin: 28px 0 10px; }
 @media (max-width: 520px) { .opp { grid-template-columns: 1fr; } .opp .prio { grid-row: auto; text-align: left; } .opp .prio small { display: inline; margin-left: 6px; } }
+
+/* Printing (or saving as PDF) a language's page, a Plan table or any view: the content only, without the
+   menus, filters and buttons, wide tables printed whole, and the colours kept */
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  .skip, nav.tabs, .navsearch, #side, .side, .controls, .viewbar, #tip, button:not(.sort), .chip, .more, .slbtn, .reset, .switch { display: none !important; }
+  button.sort { pointer-events: none; }  /* column headings stay, as text */
+  .withside, .sidemain { display: block; margin: 0; padding: 0; }
+  .tablebox { overflow: visible; border: 0; background: none; }
+  .plantab :is(th.pc-lang, td.pc-ln) { position: static; box-shadow: none; }
+  table { width: 100%; }
+  .plantab th { font-size: 9px; }  /* narrow headings, so the columns fit a page */
+  @page { margin: 10mm; }
+  tr, .ind, .otile, .ogroup, figure, svg { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}

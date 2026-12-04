@@ -262,6 +262,7 @@ def save_entries(entries: dict[str, int]) -> None:
 
 
 def collect() -> list[Record]:
+    UNRESOLVED.clear()  # this collector's own unplaced names
     found: dict[str, dict[str, float]] = defaultdict(dict)
     notes: dict[str, dict[str, str]] = defaultdict(dict)
     # names that collectors run before this one read through named() aren't this collector's lists' entries

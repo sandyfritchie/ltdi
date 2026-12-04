@@ -47,7 +47,7 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
     cfg = scores["config"]
     meta = {"api_version": API_VERSION, "edition": scores["edition"],
             "methodology_version": cfg["meta"].get("methodology_version"), "schema": f"{BASE}/schema.json"}
-    about = {"licence": "CC BY-SA 4.0", "documentation": f"{SITE_URL}/#about",
+    about = {"licence": "CC BY-SA 4.0", "documentation": f"{SITE_URL}/about",
              "cite": f"Ritchie, Sandy ({scores['edition'][:4]}). Language Technology Development Index (LTDI), edition {scores['edition']}. {SITE_URL}",
              "stability": "Within v1, fields are only added, never renamed or removed, and their meanings don't change. "
                           "Values change with each edition; a change of method raises methodology_version. "
@@ -77,7 +77,7 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
     usual = {i: c.most_common(1)[0][0] for i, c in notes.items()}
 
     def fact(code: str, f: dict, i: str) -> dict:
-        url = re.sub(rf"(?<=[=:&/#]){re.escape(code)}(?=$|[/&#?])", "{lang}", f["url"])
+        url = re.sub(rf"(?<=[=:&/#]){re.escape(code)}(?=$|[/&#?.])", "{lang}", f["url"])  # yo.wikipedia.org too
         sid = sources.setdefault((f["source"], url, f["retrieved"], f["method"]), len(sources))
         return {"value": f["value"], "source": sid, **({"note": f["note"]} if f["note"] and f["note"] != usual[i] else {})}
 
@@ -101,9 +101,10 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
             "locales": [f"{code}-{s.title()}-{c['code'].upper()}" for c in l["countries"]
                         if not c.get("census_only") and c["code"] not in NOT_PLACES | PARTS
                         for s in (c.get("scripts") or (l.get("scripts") or [])[:1])],
-            "official_in": {c: STATUS_LABEL[st] for c, st in sorted(off.get(code, {}).items())},
+            # countries only, as in countries and locales: no uninhabited territories or parts of a country
+            "official_in": {c: STATUS_LABEL[st] for c, st in sorted(off.get(code, {}).items()) if c not in NOT_PLACES | PARTS},
             "literacy": {c["code"]: {"adults": clit.get(c["code"]), **({"in_language": lit[code][c["code"]]} if c["code"] in lit.get(code, {}) else {})}
-                         for c in l["countries"] if not c.get("census_only") and c["code"] in clit},
+                         for c in l["countries"] if not c.get("census_only") and c["code"] in clit and c["code"] not in NOT_PLACES | PARTS},
             "organisations": for_language(set(l["offers"]), fs, label),
             "engineering_flags": flags.get(code, {}).get("flags", []),
             **({"lookalike_letters": flags[code]["lookalikes"]} if "lookalikes" in flags.get(code, {}) else {}),
@@ -139,8 +140,10 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
         {k: v for k, v in s.items() if v not in ("", None)} for s in scores["services"]]}), encoding="utf-8")
     (out / "indicators.json").write_text(_dump({**meta, "indicators": {
         i: {"unit": units[i], **({"note": usual[i]} if usual[i] else {})} for i in sorted(units)}}), encoding="utf-8")
-    (out / "sources.json").write_text(_dump({**meta, "note": "A source's url may contain {lang}: replace it with the language's code.",
-        "sources": [{"id": i, "name": k[0], "url": k[1], "retrieved": k[2], "method": k[3]} for k, i in sources.items()]}),
+    (out / "sources.json").write_text(_dump({**meta, "note": "A source's url may contain {lang}: replace it with the language's code. "
+        "A value drawn from several pages has each in urls; url then holds them all, separated by spaces.",
+        "sources": [{"id": i, "name": k[0], "url": k[1], **({"urls": k[1].split()} if " " in (k[1] or "") else {}),
+                     "retrieved": k[2], "method": k[3]} for k, i in sources.items()]}),
         encoding="utf-8")
     # all the language files in one (mtime 0: the same bytes for the same data)
     with gzip.GzipFile(out / "languages.ndjson.gz", "wb", mtime=0) as z:

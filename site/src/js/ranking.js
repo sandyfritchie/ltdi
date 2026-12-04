@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------- ranking
 import {
-  $, BY, CFG, DATA, DIMS, LANGS, LH, TOP, bar, countryPool, esc, go, navBox, need, people, rawText, setNavFilter,
-  tierChip, tierOf, topOpps
+  $, BY, CFG, DATA, DIMS, LANGS, LH, TOP, bar, countryPool, dict, esc, go, navBox, need, people, rawText,
+  setNavFilter, tierChip, tierOf, topOpps
 } from './core.js';
 import {
   REGIONS, countryPicker, countrySel, inView, narrowed, prio, pruneCountries, rankLabel, rankTitle, regionPicker,
@@ -22,7 +22,7 @@ export const END_SOURCE = { linguameta: 'from LinguaMeta', glottolog: 'from Glot
 export const endKey = l => l.extinct ? 'extinct' : l.endangerment || 'none';
 // Tiers ([tiers] in the methodology): score cut-offs for the top three, then stages by what's recorded
 export const TIER_KEYS = [...DATA.config.tiers.cutoffs.map(([k, t]) => [k, t]), ...DATA.config.tiers.stages];
-export const TIER_LABEL = Object.fromEntries(TIER_KEYS);
+export const TIER_LABEL = dict(TIER_KEYS);
 // what each tier means, on hover: the score range for the top three, what's recorded for the stages
 export const TIER_DESC = Object.fromEntries([...DATA.config.tiers.cutoffs.map(([k, t, c], i, a) => [k, `${t}: LTDI ${c.toFixed(2)}${i ? `–${a[i - 1][2].toFixed(2)}` : ' and above'}`]),
   ...DATA.config.tiers.stages.map(([k, t, d]) => [k, `${t}: ${d.charAt(0).toLowerCase() + d.slice(1)}`])]);

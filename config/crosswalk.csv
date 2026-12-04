@@ -11,6 +11,8 @@ cmn-hans,cmn,
 cmn-hant,cmn,
 zh-hk,yue,Hong Kong Chinese speech data and voices are Cantonese
 zh-mo,yue,
+zh-hant-hk,yue,"The same locale as zh-HK, with its script named"
+zh-hant-mo,yue,
 ara,ar,
 pa-in,pa,Gurmukhi Punjabi
 pa-pk,pnb,Shahmukhi Punjabi is Western Punjabi

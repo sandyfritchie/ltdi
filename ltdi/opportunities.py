@@ -97,7 +97,7 @@ RULES = {
     "tts-first": {"teams": ["tts"], "starter": ["tts_open_mms", "cv_validated_hours", "cldr_coverage"],
         "missing": "Studio-quality recordings from one or two voice talents, plus rules for reading numbers and "
                    "dates aloud."},
-    "mt-first": {"teams": ["translation"], "starter": ["parallel_sentences", "oldi_seed", "mt_open_nllb", "flores_plus", "wikipedia_articles"],
+    "mt-first": {"teams": ["translation"], "starter": ["parallel_sentences", "oldi_seed", "mt_open_madlad", "mt_open_nllb", "flores_plus", "wikipedia_articles"],
         "missing": "Sentence pairs with a major language to train on, and a test set such as FLORES+ to measure "
                    "quality."},
     "llm-first": {"teams": ["llm", "data"], "starter": ["llm_open_aya", "web_text_words", "wikipedia_articles", "flores_plus"],
@@ -106,9 +106,9 @@ RULES = {
     "va-first": {"teams": ["assistants", "speech", "llm"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "tts_open_mms"],
         "missing": "Speech-to-text, text-to-speech and an LLM that work in the language, then spoken-command data "
                    "(how people actually phrase requests) and local content such as names, places and services."},
-    "mt-vendors": {"teams": ["translation"], "starter": ["mt_open_nllb", "oldi_seed", "flores_plus", "wikipedia_articles"],
-        "missing": "Launches in the remaining services. The open model's licence is non-commercial, so a product "
-                   "needs its own training data; FLORES+ gives a shared yardstick for quality."},
+    "mt-vendors": {"teams": ["translation"], "starter": ["mt_open_madlad", "mt_open_nllb", "oldi_seed", "flores_plus", "wikipedia_articles"],
+        "missing": "Launches in the remaining services. NLLB-200's licence is non-commercial; MADLAD-400's (Apache 2.0) "
+                   "allows a product to build on it where it covers the language. FLORES+ gives a shared yardstick for quality."},
     "llm-measure": {"teams": ["evaluation", "llm"], "starter": ["flores_plus", "belebele", "web_text_words"],
         "missing": "Professionally translated benchmark items, for example a Global-MMLU or MMMLU edition, and "
                    "published results for leading models."},
@@ -148,6 +148,8 @@ RULES = {
     "ocr-collect": {"teams": ["ocr", "data", "funding"], "starter": ["web_text_words", "cldr_coverage"],
         "missing": "A few thousand scanned or photographed pages with transcriptions, under an open licence. "
                    "Text rendered in common fonts can bootstrap a first model."},
+    "proof-vendors": {"teams": ["proofing"], "starter": ["proof_hunspell", "proof_languagetool", "web_text_words"],
+        "missing": "Launches in the remaining writing tools, with a word list and grammar rules checked by speakers."},
     "proof-share": {"teams": ["proofing"], "starter": ["proof_hunspell", "proof_languagetool"],
         "missing": "Checking the open dictionary's licence and quality with native speakers, then packaging it "
                    "for the office suites and phone keyboards."},
@@ -221,8 +223,8 @@ COVERAGE = {
         lambda c: "People can already use some phone and computer platforms in this language. Shared terminology "
                   "would make the remaining ones faster to translate."),
     "ui-community": ("interface", "open", "share",
-        lambda c: "Volunteers translate an open browser, but no platform tracked",
-        lambda c: "A volunteer community already maintains a full browser translation, with terminology a platform "
+        lambda c: f"Volunteers translate {_and(c['open_names'])}, but no platform tracked",
+        lambda c: f"A volunteer community already translates {_and(c['open_names'])}, with terminology a platform "
                   "could build on."),
     "ui-none": ("interface", "none", "share",
         lambda c: "Not found as an interface language on the platforms and open projects tracked",
@@ -238,10 +240,14 @@ COVERAGE = {
     "ocr-collect": ("ocr", "none", "collect",
         lambda c: "No text recognition found, open or commercial, in the services tracked",
         lambda c: "Without text recognition, printed books, signs and forms can't be read by phone cameras or digitised at scale."),
+    "proof-vendors": ("proofing", "some", "share",
+        lambda c: f"Spelling and grammar checking is offered by {c['n']} of {c['of']} writing tools tracked",
+        lambda c: "Some writing tools already check this language"
+                  + (", and an open spell-checker covers it." if c["open"] else ".")),
     "proof-share": ("proofing", "open", "share",
-        lambda c: "An open spell-checker exists that more word processors could adopt",
-        lambda c: "An open dictionary or grammar checker covers this language, but the most widely used word "
-                  "processors don't check it yet."),
+        lambda c: "An open spell-checker exists that more writing tools could adopt",
+        lambda c: "An open dictionary or grammar checker covers this language, but none of the widely used "
+                  "writing tools tracked checks it yet."),
     "va-vendors": ("assistant", "some", "share",
         lambda c: f"{c['n']} of {c['of']} voice assistants tracked understand this language",
         lambda c: "One assistant already works in this language, so speech-to-text, text-to-speech and language "
@@ -261,7 +267,7 @@ SHORT = {
     "cldr": "Complete its CLDR locale", "text-collect": "Collect more text", "ui-platforms": "Translate more interfaces",
     "ui-community": "Bring the interface translation to every platform", "ui-none": "Translate an interface",
     "ocr-vendors": "Bring text recognition to every platform", "ocr-open": "Bring text recognition to every platform", "ocr-collect": "Build text recognition",
-    "proof-share": "Bring the spell-checker to every platform", "proof-build": "Build a spell-checker", "va-vendors": "Bring a voice assistant to every platform",
+    "proof-vendors": "Bring the spell-checker to every platform", "proof-share": "Bring the spell-checker to every platform", "proof-build": "Build a spell-checker", "va-vendors": "Bring a voice assistant to every platform",
     "va-ready": "Build the first voice assistant", "va-none": "Build the first voice assistant", "llm-none": "Build the first LLM",
     "lid-none": "Add it to language identifiers",
     "wiki-community": "Grow Wikipedia editing", "document": "Start documenting it",
@@ -340,7 +346,7 @@ def _effort_context(f: dict[str, Record]) -> dict:
     hours = _v(f, "open_speech_hours")
     tested = bool(_v(f, "speech_fleurs")) or (hours or 0) >= 50
     has["speech_input"] = has["speech_input"] and tested
-    return {**has, "llm": any(usable(i) for i in OPEN_LLM),
+    return {**has, "llm": any(usable(i) for i in OPEN_LLM), "proof": any(_v(f, i) for i in ("proof_hunspell", "proof_languagetool")),
             "hours": (_v(f, "cv_validated_hours") or 0) if hours is None else hours,
             "tts_hours": max(0.0, ((_v(f, "cv_validated_hours") or 0) if hours is None else hours) - not_for_hours(f, "tts")),
             "words": _v(f, "web_text_words") or 0, "flores": bool(_v(f, "flores_plus")), "seed": bool(_v(f, "oldi_seed")),
@@ -372,7 +378,7 @@ EFFORT = {
     "text-collect": lambda x: "M" if x["words"] >= 1e6 else "L" if x["words"] else "XL",
     "ui-platforms": lambda x: "M", "ui-community": lambda x: "S", "ui-none": lambda x: "L",
     "ocr-vendors": lambda x: "S" if x["ocr"] else "M", "ocr-open": lambda x: "S", "ocr-collect": lambda x: "L",
-    "proof-share": lambda x: "S", "proof-build": lambda x: "M",
+    "proof-vendors": lambda x: "S" if x["proof"] else "M", "proof-share": lambda x: "S", "proof-build": lambda x: "M",
     "va-vendors": _assistant, "va-ready": _assistant, "va-none": _assistant,
     "llm-none": lambda x: "S" if x["llm"] else "M" if x["words"] >= 1e9 else "L" if x["words"] >= 1e7 else "XL",
     "lid-none": lambda x: "S",
@@ -402,7 +408,8 @@ SERVICE_NAMES = {sv["id"]: sv["name"] for sv in services()}
 APPS = _consumer("llm")
 APPS_LISTED_ONLY = _consumer("llm", "listed_only")
 VA = _consumer("assistant")
-LID = _consumer("langid", "open")
+# every identifier tracked, open or commercial: language identification scores presence (any_tool)
+LID = [i for k in ("consumer", "regional", "open") for i in load_config()["dimensions"]["tech"]["technologies"]["langid"].get(k, [])]
 PROOF = _consumer("proofing")
 
 
@@ -510,7 +517,9 @@ class _Lang:
         self.x = _effort_context(f)
         self.tech_cfg = load_config()["dimensions"]["tech"]["technologies"]
         # Open speech datasets for this language, largest first; they replace Common Voice in starter kits
-        self.speech_sets = sorted((i for i in f if i.startswith("speech_") and _v(f, i)), key=lambda i: -f[i].value)
+        # (not FLEURS, a test set kept out of training, as open_speech_hours leaves it out)
+        self.speech_sets = sorted((i for i in f if i.startswith("speech_") and i != "speech_fleurs" and _v(f, i)),
+                                  key=lambda i: -f[i].value)
         cv = _v(f, "open_speech_hours")
         self.cv = (_v(f, "cv_validated_hours") or 0) if cv is None else cv
         self.tts_cv = max(0.0, self.cv - not_for_hours(f, "tts"))  # what a voice can be built from (resources.csv not_for)
@@ -529,8 +538,11 @@ class _Lang:
     def v(self, i: str):
         return _v(self.f, i)
 
-    def expand(self, starter: list[str]) -> list[str]:
-        return [x for i in starter for x in ([*self.speech_sets[:3], i] if i == "cv_validated_hours" else [i])]
+    def expand(self, starter: list[str], tech: str = "") -> list[str]:
+        """The rule's starter kit, Common Voice joined by the language's three largest other speech sets
+        the technology can build from (resources.csv not_for)"""
+        sets = [i for i in self.speech_sets if i not in _not_for(tech)][:3]
+        return [x for i in starter for x in ([*sets, i] if i == "cv_validated_hours" else [i]) if x not in _not_for(tech)]
 
     def add(self, key, type_, tech, title, detail, gap, evidence, fact=""):
         """fact: the one figure that matters, for the compact card on a language's page (with SHORT[key])"""
@@ -544,7 +556,7 @@ class _Lang:
                              "gap": round(min(1.0, gap), 3), "evidence": [e for e in evidence if e in self.f],
                              "checked": list(dict.fromkeys(evidence)),  # every source checked, found or not
                              "teams": rule["teams"], "missing": rule["missing"], "size": EFFORT[key](self.x),
-                             "starter": [i for i in self.expand(rule["starter"]) if self.v(i)]})
+                             "starter": [i for i in self.expand(rule["starter"], tech) if self.v(i)]})
 
     def exists(self, name: str) -> str:
         """What exists: how many of the services tracked offer it"""
@@ -558,8 +570,9 @@ class _Lang:
 
     def available(self, name: str, skip_open: bool = False) -> str:
         """What's available to build from: open models and data (skip_open: the data only, for line)"""
-        x, cv, tts_cv, words, parallel = self.x, self.cv, self.tts_cv, self.words, self.parallel
+        cv, tts_cv, words, parallel = self.cv, self.tts_cv, self.words, self.parallel
         op = not skip_open and any(self.v(i) for i in self.tech_cfg.get(name, {}).get("open", []))
+        names = self.open_names(name)  # the technology's open tools, by name (whenever op is true, at least one)
         have, none = {
             "speech_input": ([op and "an open model", cv and f"{_hours(cv)} of speech data"],
                              "no open model or speech data found"),
@@ -570,10 +583,11 @@ class _Lang:
             "ocr": ([op and "an open model"], "no open model found"),
             "proofing": ([op and "an open spell-checker", words and f"{_words(words)} words of web text"],
                          "no open spell-checker or text found"),
-            "interface": ([op and "a volunteer browser translation"], "no volunteer translation found"),
-            "assistant": ([_and([p for p, ok in (("speech-to-text", x["speech_input"]), ("text-to-speech", x["tts"]),
-                                                 ("an LLM", x["llm"])) if ok]) if (x["speech_input"] or x["tts"] or x["llm"])
-                           else ""], "no open speech-to-text, text-to-speech or LLM found"),
+            "interface": ([op and f"a volunteer translation of {_and(names)}"], "no volunteer translation found"),
+            # each part as the other cards count it: any open model, shippable or not
+            "assistant": ([p for p, ok in (("open speech-to-text", self.open_names("speech_input")), ("open text-to-speech", self.open_names("tts")),
+                                           ("an open LLM", any(self.v(i) for i in OPEN_LLM))) if ok],
+                          "no open speech-to-text, text-to-speech or LLM found"),
             "llm": ([words and f"{_words(words)} words of web text"], "no web text found"),
             "langid": ([words and f"{_words(words)} words of web text"], "no web text found"),
         }[name]
@@ -583,8 +597,6 @@ class _Lang:
         if not have:
             return none
         out = _and(have) + " available"
-        if name == "assistant":
-            out = "open " + out
         if name == "llm":
             out += " to train a model"
         return out
@@ -650,7 +662,7 @@ def _rules_coverage(c: _Lang) -> None:
         # the scores (score.tech_score): a language only they offer has some services, not none
         reg = int(any(_v(f, i) for i in t.get("regional", [])))
         hrs = c.tts_cv if name == "tts" else c.cv
-        ctx = {"n": n, "of": len(cons), "open": has_open, "hours": hrs, "sets": c.sets, "reg": reg}
+        ctx = {"n": n, "of": len(cons), "open": has_open, "hours": hrs, "sets": c.sets, "reg": reg, "open_names": c.open_names(name)}
         when = ("some" if n < len(cons) else None) if n or reg else \
             "open" if has_open or hrs >= OPEN_HOURS.get(name, math.inf) else "none"
         for key, (tech, w, type_, title, detail) in COVERAGE.items():
@@ -770,12 +782,12 @@ def _rules_assistant(c: _Lang) -> None:
 
 
 def _rules_langid(c: _Lang) -> None:
-    """Language identification (open tools only)"""
+    """Language identification: no identifier tracked, open or commercial, recognises it"""
     if any(i in c.f for i in LID) and not any(c.v(i) for i in LID) and c.words:
-        c.add("lid-none", "share", "langid", "Not recognised by the open language identifiers tracked",
+        c.add("lid-none", "share", "langid", "Not recognised by the language identifiers tracked",
               "Web-scale data collection starts by identifying each page's language, so text in this language "
               "is lost from open datasets.",
-              1.0, LID + ["web_text_words"], f"Not identified by any of the {len(LID)} open identifiers tracked, {c.available('langid')}")
+              1.0, LID + ["web_text_words"], f"Not identified by any of the {len(LID)} identifiers tracked, {c.available('langid')}")
 
 
 def _rules_locale(c: _Lang) -> None:
@@ -953,7 +965,7 @@ def _steps_proof(c: _Lang, key: str) -> list[list[str]]:
         s.append(["Build a word list", f"From web text ({_words(c.words)} words found) and dictionaries, checked by speakers."
                   if c.words else "From dictionaries and texts, checked by speakers."])
         s.append(["Publish it as an open dictionary", "In the Hunspell format word processors and browsers read."])
-    s.append(c.launch("proofing", "word processors"))
+    s.append(c.launch("proofing", "writing tools"))
     return s
 
 

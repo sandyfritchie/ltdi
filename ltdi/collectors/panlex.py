@@ -26,7 +26,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from ..crosswalk import to_ltdi
 from ._common import ltdi_codes
-from ..http import note, request
+from ..http import note, stream
 from ..records import Record
 
 DATASET = "cointegrated/panlex-meanings"
@@ -38,22 +38,17 @@ SOURCE = "PanLex (2024-03-01 dump)"
 MIN_BYTES = 30_000
 
 
-def _retry(fn, url):
-    """Hugging Face limits anonymous downloads: request() waits as asked and tries again (8 times here)."""
-    return fn(url)
-
-
-def _open(url: str):
-    return request(url, timeout=300, read=False, tries=8)
+# Hugging Face limits anonymous downloads: stream() waits as asked and tries again (8 times here), and
+# starts a file again when the connection drops partway through it
+TRIES = 8
 
 
 def files() -> list[dict]:
     out, url = [], TREE
     while url:
-        def page(u):
-            with _open(u) as r:
-                return json.load(r), re.search(r'<([^>]+)>;\s*rel="next"', r.headers.get("link") or "")
-        got, m = _retry(page, url)
+        def page(r):
+            return json.load(r), re.search(r'<([^>]+)>;\s*rel="next"', r.headers.get("link") or "")
+        got, m = stream(url, page, tries=TRIES)
         out += got
         url = m.group(1) if m else None
     return [f for f in out if f["path"].endswith(".tsv")]
@@ -61,22 +56,21 @@ def files() -> list[dict]:
 
 def count(name: str) -> tuple[str, int, int, list[str]]:
     """One language's file: (its ISO 639-3 code, distinct expressions, rows, its varieties' PanLex ids)."""
-    return _retry(lambda url: _count(name, url), FILE.format(name=name))
+    return stream(FILE.format(name=name), lambda r: _count(name, r), tries=TRIES)
 
 
-def _count(name: str, url: str) -> tuple[str, int, int, list[str]]:
+def _count(name: str, r) -> tuple[str, int, int, list[str]]:
     exprs, rows, uids = set(), 0, set()
-    with _open(url) as r:
-        lines = io.TextIOWrapper(r, encoding="utf-8")
-        head = next(lines).rstrip("\n").split("\t")
-        it, iu = head.index("txt"), head.index("langvar_uid")
-        for line in lines:
-            parts = line.rstrip("\n").split("\t")
-            if len(parts) <= max(it, iu):
-                continue
-            rows += 1
-            exprs.add(parts[it])
-            uids.add(parts[iu])
+    lines = io.TextIOWrapper(r, encoding="utf-8")
+    head = next(lines).rstrip("\n").split("\t")
+    it, iu = head.index("txt"), head.index("langvar_uid")
+    for line in lines:
+        parts = line.rstrip("\n").split("\t")
+        if len(parts) <= max(it, iu):
+            continue
+        rows += 1
+        exprs.add(parts[it])
+        uids.add(parts[iu])
     return name.removesuffix(".tsv"), len(exprs), rows, sorted(uids)
 
 

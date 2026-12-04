@@ -65,3 +65,21 @@ def test_every_starter_resource_is_described():
     res = resources()
     missing = sorted({i for r in RULES.values() for i in r.get("starter", []) if i not in res})
     assert not missing, missing
+
+
+def test_every_provider_has_a_name_and_a_colour():
+    """A provider in config/services.csv needs a name on the site (language.js PROV) and in the download
+    (export.py PROVIDERS), and a colour in the stylesheet's main palette (--prov-<id>; the dark themes
+    restate only the colours they change), or its tiles and swatches go blank."""
+    import re
+    from pathlib import Path
+    from ltdi.export import PROVIDERS
+    root = Path(__file__).resolve().parent.parent
+    js = (root / "site/src/js/language.js").read_text(encoding="utf-8")
+    prov_js = set(re.findall(r"(\w+): '", js[js.index("export const PROV ="):js.index("export const PROV_ALL")])) | {"open"}
+    css = (root / "site/src/styles.css").read_text(encoding="utf-8")
+    palette = set(re.findall(r"--prov-(\w+):", next(line for line in css.splitlines() if "--prov-google:" in line)))
+    for p in {s["provider"] for s in services() if s["provider"]}:
+        assert p in prov_js, f"{p}: add it to PROV in site/src/js/language.js"
+        assert p in PROVIDERS, f"{p}: add it to PROVIDERS in ltdi/export.py"
+        assert p in palette, f"{p}: add --prov-{p} to the first palette in site/src/styles.css"

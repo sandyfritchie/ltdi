@@ -1,6 +1,7 @@
 // A language address that isn't a code the Index uses: its ISO 639-3 code, name, own name or another name
 import {
-  $, ALL, BY, HIST, LH, PATHS, VIEW_PATH, curRoute, curView, esc, go, histData, markScrollables, navBox, tierChip
+  $, ALL, BY, HIST, LH, PATHS, VIEW_PATH, curRoute, curView, dict, esc, go, histData, markScrollables, navBox,
+  tierChip
 } from './core.js';
 import {
   COUNTRY_NAMES, REGIONS, countrySel, oppDetail, opportunities, pruneCountries, regionSel
@@ -65,6 +66,8 @@ function countView() {
 let depth = 0, routed = false;
 export function route() {
   const st = history.state;
+  // an entry already visited (Back, Forward, a reload) or the visit's first page: its address is the whole story
+  const revisit = !!(st && st.depth != null) || !routed;
   if (st && st.depth != null) depth = st.depth;
   else { depth = routed ? depth + 1 : 0; history.replaceState({ ...(st || {}), depth }, ''); }
   const wasRouted = routed;
@@ -85,7 +88,7 @@ export function route() {
   const full = missing !== undefined ? '' : curRoute(), base = full.split('?')[0];
   // the views with filters in their address: the view's name alone below, the filters set from the rest
   const h = base in FILTER_VIEWS ? base : full;
-  if (base in FILTER_VIEWS) filtersFromHash(full);
+  if (base in FILTER_VIEWS) filtersFromHash(full, 'c', true, revisit);
   let m;
   if (h !== 'map') { setMapFocus(null); setMapView(null); }
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
@@ -159,7 +162,7 @@ document.addEventListener('scroll', e => {
 }, { capture: true, passive: true });
 // The filters in the address, so a view can be bookmarked or sent as it is: #ranking?r=Africa&tier=lk,lo
 // (regions, countries, tiers, and the provider where the view has one; the same names as Plan's)
-const FILTER_VIEWS = { ranking: true, '': true, charts: true, opportunities: true, map: false };  // view: has a provider menu
+const FILTER_VIEWS = dict([['ranking', true], ['', true], ['charts', true], ['opportunities', true], ['map', false]]);  // view: has a provider menu
 export function filterParams(withProvider, country = 'c') {
   const q = new URLSearchParams();
   if (regionSel.size) q.set('r', [...regionSel].join('|'));
@@ -168,10 +171,12 @@ export function filterParams(withProvider, country = 'c') {
   if (withProvider && provider !== 'All') q.set('p', provider);
   return q;
 }
-// An address with filters sets them all (one left out is off); a bare tab (#map) keeps those already chosen
-export function filtersFromHash(h, country = 'c', withProvider = true) {
+// An address with filters sets them all (one left out is off); a bare tab (#map) keeps those already chosen,
+// unless the address is the whole story (full): Back and Forward, the first page of a visit, or a shared link
+// with its own settings, which show exactly what their address says
+export function filtersFromHash(h, country = 'c', withProvider = true, full = false) {
   const q = new URLSearchParams(h.split('?')[1] || '');
-  if (!['r', country, 'tier', 'p'].some(k => q.has(k))) return;
+  if (!full && !['r', country, 'tier', 'p'].some(k => q.has(k))) return;
   regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
   countrySel.clear(); (q.get(country) || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
   pruneCountries();

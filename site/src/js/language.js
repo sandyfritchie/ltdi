@@ -1,6 +1,6 @@
 // --------------------------------------------------------------- language
 import {
-  $, BY, CFG, DATA, DIMS, LANGS, LH, RES, bar, big, curRoute, esc, navBox, need, people, rawText, showValue,
+  $, BY, CFG, DATA, DIMS, LANGS, LH, RES, bar, big, curRoute, dict, esc, navBox, need, people, rawText, showValue,
   tierChip, tierOf
 } from './core.js';
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
@@ -13,12 +13,12 @@ import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
 // a kind with a qualifier ("Open model, languages its paper evaluates"): the tile shows what comes before the comma,
 // the sources table's notes the rest
 const kindParts = k => { const i = k.search(/, [a-z]/); return i < 0 ? [k, ''] : [k.slice(0, i), k.slice(i + 2)]; };  // not "MMMLU, 2025"
-export const SVC = Object.fromEntries(DATA.services.map(s => [s.id, [s.name, kindParts(s.kind)[0], s.provider, kindParts(s.kind)[1]]]));
+export const SVC = dict(DATA.services.map(s => [s.id, [s.name, kindParts(s.kind)[0], s.provider, kindParts(s.kind)[1]]]));
 // benchmark results, shown in their own row under a technology's services, with the result in place of a tick
 const MEASURED_IDS = new Set(DATA.services.filter(s => s.role === 'measured').map(s => s.id));
 const result = f => f.unit === 'chrF' ? `${Math.round(f.value)} chrF` : f.unit === 'accuracy' ? `${Math.round(f.value * 100)}%` : f.unit === '% of English' ? `${Math.round(f.value)}% of English` : '';
 // Providers in alphabetical order, open source last; tiles, menus and keys all follow it
-export const PROV = Object.fromEntries([...Object.entries({ google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', adobe: 'Adobe', cohere: 'Cohere', grammarly: 'Grammarly', xai: 'xAI', samsung: 'Samsung' ,  yandex: 'Yandex', baidu: 'Baidu', naver: 'Naver', sarvam: 'Sarvam AI', lelapa: 'Lelapa AI', ghananlp: 'GhanaNLP', sunbird: 'Sunbird AI', bhashini: 'Bhashini', intron: 'Intron'  })]
+export const PROV = dict([...Object.entries({ google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', cohere: 'Cohere', grammarly: 'Grammarly', xai: 'xAI', samsung: 'Samsung' ,  yandex: 'Yandex', baidu: 'Baidu', naver: 'Naver', sarvam: 'Sarvam AI', lelapa: 'Lelapa AI', ghananlp: 'GhanaNLP', sunbird: 'Sunbird AI', bhashini: 'Bhashini', intron: 'Intron'  })]
   .sort((a, b) => a[1].localeCompare(b[1], 'en', { sensitivity: 'base' })).concat([['open', 'Open source']]));
 export const PROV_ALL = PROV;
 export const PROV_ORDER = Object.keys(PROV);
@@ -53,8 +53,8 @@ const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_g
 export const notFor = (i, t) => ((RES[i] || {}).not_for || '').split(' ').includes(t);
 export function readiness(l, t, o = { com: false, q: 'all' }) {
   const has = id => l._offers.has(id) && !(o.com && RES[id] && RES[id].commercial === 'no');
-  const fl = k => (l.rk || '').includes(k), ww = l.ww || 0, qv = l.qv || {};
-  const barred = Object.entries(l.sd || {}).reduce((n, [i, v]) => n + (notFor(i, t) ? v : 0), 0);
+  const fl = k => (l.rk || '').includes(k), ww = l.ww || 0;
+  const barred = Object.entries(l.sd || {}).reduce((n, [i, v]) => n + (notFor(i, t) && !(o.com && (RES[i] || {}).commercial !== 'yes') ? v : 0), 0);
   const hours = ((o.com ? l.shc : l.sh) || 0) - barred >= 10, use = o.com ? 'commercially usable ' : 'open ';
   const asrModel = ['asr_open_whisper', 'asr_open_mms', 'asr_open_omnilingual'].some(has);
   const voice = has('tts_open_mms');
@@ -62,13 +62,11 @@ export function readiness(l, t, o = { com: false, q: 'all' }) {
   const unicode = ['Its script is in Unicode', fl('u')], cldr = ['Locale data in CLDR', fl('l')], text1m = ok => ['A million words of web text' + ok, ww >= 1e6];
   const list = {
     speech_input: [[`10 hours or more of ${use}speech data`, hours], ['An open speech-to-text model' + (o.com ? ' licensed for commercial use' : ''), asrModel],
-      ['A published error rate on FLEURS', qv.asr_whisper_fleurs_wer != null && qualityOK('asr_open_whisper', o.q)],
       ['A public test set (FLEURS or Common Voice)', fl('f') || fl('c')], text1m(', for a language model')],
     tts: [[`10 hours or more of ${use}speech data`, hours], ['Open text-to-speech' + (o.com ? ' licensed for commercial use' : ''), voice],
       ['A keyboard to type text with', KB_ALL.some(id => l._offers.has(id))], text1m(', for text normalisation')],
     mt: [['100,000 sentence pairs with English', (l.ps || 0) >= 1e5], ['The FLORES+ evaluation set', fl('F')],
-      ['An open translation model' + (o.com ? ' licensed for commercial use' : ''), has('mt_open_nllb') || has('mt_open_madlad')],
-      ['A published quality score', (qv.mt_nllb_flores_chrf != null && qualityOK('mt_open_nllb', o.q)) || (qv.mt_google_flores_chrf != null && qualityOK('mt_google', o.q))]],
+      ['An open translation model' + (o.com ? ' licensed for commercial use' : ''), has('mt_open_nllb') || has('mt_open_madlad')]],
     llm: [['100 million words of web text', ww >= 1e8], ['Covered by a public benchmark', fl('b')], ['A published LLM result', llmResult]],
     keyboard: [unicode, ['An open keyboard layout (Keyman)', has('kb_open_keyman')], ['A spell-check dictionary or a million words of text', has('proof_hunspell') || ww >= 1e6],
       ['A word-frequency list, for predictions (Corpus Crawler)', fl('w')], cldr],
@@ -216,7 +214,11 @@ function speechDetail(l, facts) {
 // (the same details are on hover over each value, which touch and keyboard users can't reach)
 export const fmtDay = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return d; } };
 // One row of the sources table: what, any figure or detail, its source(s), when retrieved, and notes
-const srcLink = f => { const u = (f.url || '').split(' ')[0]; return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(f.source)}</a>` : esc(f.source); };
+// a value drawn from several pages lists each: the source's name links the first, the others follow by address
+const shortUrl = u => { const m = u.match(/^https?:\/\/(?:www\.)?([^/]+)(?:\/.*\/([^/?#]+))?/); return m ? m[1] + (m[2] ? `/…/${m[2]}` : '') : u; };
+const srcLink = f => { const [u, ...more] = (f.url || '').split(' ').filter(Boolean);
+  return !u ? esc(f.source) : `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(f.source)}</a>`
+    + more.map(x => `<br><a class="small" href="${esc(x)}" target="_blank" rel="noopener">${esc(shortUrl(x))}</a>`).join(''); };
 function provRow(label, f, o = {}) {
   const more = (o.extra || []).filter(g => g && g.source && g.source !== f.source);
   return `<tr><td><b>${esc(label)}</b>${o.thru ? ` <span class="muted">through ${esc(o.thru)}</span>` : ''}</td>
@@ -430,7 +432,8 @@ const FLAG_SHORT = { r: 'Right to left', s: 'Complex shaping', w: 'No spaces bet
 let groupLangs = null;
 function relatives(l) {
   if (!groupLangs) { groupLangs = new Map(); for (const x of LANGS) for (const g of x._gp) (groupLangs.get(g) || groupLangs.set(g, []).get(g)).push(x); }
-  for (let d = l._gp.length - 1; d >= Math.min(1, l._gp.length - 1); d--) {
+  // the closest group with a better-supported member, up to the whole family where it's small (KIN_MAX)
+  for (let d = l._gp.length - 1; d >= 0; d--) {
     const all = groupLangs.get(l._gp[d]) || [];
     if (all.length > KIN_MAX) break;
     const r = all.filter(x => x !== l && x.ltdi > l.ltdi).sort((a, b) => b.ltdi - a.ltdi).slice(0, 3);

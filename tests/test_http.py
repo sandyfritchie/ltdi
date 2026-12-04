@@ -108,3 +108,28 @@ def test_request_gives_up_after_its_tries(monkeypatch):
     finally:
         srv.shutdown()
     assert e.value.code == 502 and len(seen) == 3
+
+
+def test_stream_starts_again_when_the_body_is_cut_short(monkeypatch):
+    monkeypatch.setattr(http.time, "sleep", lambda s: None)
+    seen = []
+
+    class H(BaseHTTPRequestHandler):
+        def do_GET(self):
+            seen.append(1)
+            body = b"0123456789"
+            self.send_response(200)
+            self.send_header("Content-Length", "10")
+            self.end_headers()
+            self.wfile.write(body if len(seen) > 1 else body[:4])  # the first answer stops partway
+
+        def log_message(self, *a):
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        got = http.stream(f"http://127.0.0.1:{srv.server_port}/big", lambda r: r.read())
+    finally:
+        srv.shutdown()
+    assert got == b"0123456789" and len(seen) == 2

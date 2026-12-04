@@ -39,10 +39,11 @@ def _table() -> dict[str, str]:
                 rank = (2 if n.get("is_canonical") else 1, pop)
                 if key not in best or rank > best[key][0]:
                     best[key] = (rank, code)
-    table = {k: c for k, (_, c) in best.items()}
+    table = {k: c for k, (_, c) in best.items() if k}  # a name with no Latin letters normalises to nothing
     with open(ROOT / "config" / "language_names.csv", encoding="utf-8") as f:
         for row in csv.DictReader(f):
-            table[norm(row["name"])] = row["ltdi"] if row["ltdi"] != "-" else ""
+            if norm(row["name"]):
+                table[norm(row["name"])] = row["ltdi"] if row["ltdi"] != "-" else ""
     return table
 
 
@@ -56,6 +57,8 @@ def resolve(name: str) -> str | None:
         tries += [f"{tail} {head}", head]
     for n in tries:
         key = norm(n)
+        if not key:  # no Latin letters or digits ("日本語", "—"): nothing to look up
+            continue
         if key in t:
             return t[key]
         base = norm(re.sub(r"\(.*?\)|\[.*?\]", " ", n))

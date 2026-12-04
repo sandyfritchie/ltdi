@@ -43,7 +43,7 @@ function cmpHash() {
 }
 export function cmpFromHash(h) {
   const q = new URLSearchParams(h.split('?')[1] || '');
-  filtersFromHash(h, 'ctry', false);
+  filtersFromHash(h, 'ctry', false, q.has('m'));  // a link with its settings (m=...) sets the filters too
   cmp.diff = q.get('d') === '1';
   if (q.get('m') === 't') {
     cmp.m = 't';

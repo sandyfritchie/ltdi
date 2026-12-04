@@ -5,8 +5,8 @@
 // (#plan?t=...&from=...), so a plan can be shared.
 import { $, ALL, BY, CFG, DATA, LANGS, LH, RES, big, curRoute, esc, markScrollables, people, tierOf } from './core.js';
 import {
-  COUNTRY_NAMES, REGIONS, countryIn, countryPicker, countrySel, inCountry, inRegion, narrowed, pruneCountries,
-  regionPicker, regionSel, reopen, reopenCountries, setCountryQuery, vSpk, wireCountries
+  COUNTRY_NAMES, REGIONS, countryIn, countryPicker, countrySel, inCountry, inRegion, pruneCountries,
+  regionPicker, regionSel, reopen, reopenCountries, setCountryQuery, vOn, vOnline5, wireCountries
 } from './opportunities.js';
 import { TIER_KEYS, TIER_LABEL, pctBand, tierPicker, tierSel, wireMsel } from './ranking.js';
 import { PROV_ORDER, SVC, branchName, famName, flagLabels, notFor, readiness } from './language.js';
@@ -29,8 +29,9 @@ const hShort = h => h >= 10 ? Math.round(h).toLocaleString() : (+h).toFixed(1).r
 // Open speech hours by kind ([read, spontaneous, media, test set]), following the
 // commercial-use switch; training hours leave out benchmarks, which should stay out of training
 // minus the hours of datasets whose terms rule out the technology's use (language.js: notFor)
-const withoutBarred = (l, k) => { k = [...k];
-  for (const [i, v] of Object.entries(l.sd || {})) if (notFor(i, plan.t) && DATA.speech_kind[i] != null) k[DATA.speech_kind[i]] = Math.max(0, k[DATA.speech_kind[i]] - v);
+// (com: hours that count only datasets licensed for commercial use, so only those are taken off)
+const withoutBarred = (l, k, com = plan.com) => { k = [...k];
+  for (const [i, v] of Object.entries(l.sd || {})) if (notFor(i, plan.t) && DATA.speech_kind[i] != null && !(com && (RES[i] || {}).commercial !== 'yes')) k[DATA.speech_kind[i]] = Math.max(0, k[DATA.speech_kind[i]] - v);
   return k; };
 const speechKinds = l => withoutBarred(l, (plan.com ? l.skc || l.sk : l.sk) || (l.sh ? [l.sh, 0, 0, 0] : [0, 0, 0, 0]));
 const trainHours = k => k[0] + k[1] + k[2];
@@ -39,7 +40,7 @@ const inFlores = l => (l.rk || '').includes('F');  // in FLORES+
 // count only data licensed for commercial use, leaving out test sets and data unsuited to the technology
 // (YODAS2 and Swivuriso, for voices); a voice is judged by listening, so it needs no recorded test set.
 const flag = (l, k) => (l.rk || '').includes(k);
-const usableTrain = l => trainHours(withoutBarred(l, l.skc || l.sk || [0, 0, 0, 0]));
+const usableTrain = l => trainHours(withoutBarred(l, l.skc || l.sk || [0, 0, 0, 0], true));
 const READY = {
   speech_input: [l => usableTrain(l) >= 100 && (flag(l, 'f') || flag(l, 'c')),
     '100 hours or more of speech data licensed for commercial use, not counting test sets, and a public test set (FLEURS or Common Voice)'],
@@ -70,7 +71,7 @@ export function planFromHash(h) {
   if (q.has('codes') || full) plan.codes = q.get('codes') || '';
   if (q.has('ex') || full) plan.ex = q.get('ex') !== '0';
   if (q.has('com') || full) plan.com = q.get('com') === '1';
-  plan.s = q.get('s') in PLAN_SORTS ? q.get('s') : 'reach'; plan.d = q.get('d') === 'asc' ? 1 : q.get('d') === 'desc' ? -1 : 0;
+  plan.s = Object.hasOwn(PLAN_SORTS, q.get('s')) ? q.get('s') : 'reach'; plan.d = q.get('d') === 'asc' ? 1 : q.get('d') === 'desc' ? -1 : 0;
   plan.q = 'all';
   if (q.has('r') || full) { regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r)); }
   if (q.has('c') || full) { countrySel.clear(); (q.get('c') || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c)); }
@@ -109,8 +110,8 @@ function planParse(text) {
 }
 function planRows() {
   const T = CFG.tech.technologies[plan.t], voice = PLAN_VOICE.has(plan.t);
-  const scale = l => !narrowed() ? 1 : l.speakers ? (vSpk(l) || 0) / l.speakers : 0;
-  const reach5 = l => (l.o5 || 0) * scale(l), reachNow = l => (l.online || 0) * scale(l);
+  // in the countries chosen: each country's own internet use, now and projected (opportunities.js: vOn, vOnline5)
+  const reach5 = l => vOnline5(l)[0], reachNow = l => vOn(l) || 0;
   let supported = new Set(), unknown = [], baseName = '';
   if (plan.from.startsWith('svc:')) {
     const id = plan.from.slice(4);
@@ -153,7 +154,7 @@ function planCells(r, T, sl = false) {
   if (PLAN_VOICE.has(plan.t)) {
     kinds = speechKinds(l); have = trainHours(kinds);
     const parts = kinds.map((h, i) => h >= 0.05 ? `${hShort(h)} h ${SPEECH_KIND_LABELS[i]}` : '').filter(Boolean);
-    const usable = !plan.com && l.skc ? trainHours(withoutBarred(l, l.skc)) : null;
+    const usable = !plan.com && l.skc ? trainHours(withoutBarred(l, l.skc, true)) : null;
     data = parts.length ? parts.join(' · ') + (usable != null ? ` (${hShort(usable)} h of the training data usable commercially)` : '') : '—';
   } else if (plan.t === 'mt') { have = l.ps || 0; data = l.ps ? big(l.ps) + ' sentence pairs' : '—'; }
   else { have = l.ww || 0; data = l.ww ? big(l.ww) + ' words of web text' : '—'; }
@@ -227,7 +228,7 @@ export function slFromHash(h) {
   if (q.get('t') && PLAN_TECHS.includes(q.get('t'))) plan.t = q.get('t');
   plan.com = q.get('com') === '1';
   plan.q = 'all';
-  plan.s = q.get('s') in PLAN_SORTS ? q.get('s') : 'reach'; plan.d = q.get('d') === 'asc' ? 1 : q.get('d') === 'desc' ? -1 : 0;
+  plan.s = Object.hasOwn(PLAN_SORTS, q.get('s')) ? q.get('s') : 'reach'; plan.d = q.get('d') === 'asc' ? 1 : q.get('d') === 'desc' ? -1 : 0;
 }
 function shortlistRows() {
   const T = CFG.tech.technologies[plan.t], voice = PLAN_VOICE.has(plan.t), o = { com: plan.com, q: plan.q };
@@ -321,7 +322,7 @@ function planHead(T, P, who, scopeName, sl) {
 }
 function planRow(r, i, T, sl) {
   const c = planCells(r, T, sl), l = r.l, voice = PLAN_VOICE.has(plan.t);
-  const share = l.o5s || 0;
+  const share = sl ? l.o5s || 0 : vOnline5(l)[1];  // the shortlist has no country filter
   const onCell = `${people(r.r5)}${share ? ` <span class="pct p${pctBand(share)}">(${Math.round(share * 100)}%)</span>` : ''}`;
   const h = v => v >= 0.05 ? hShort(v) : '—';
   const tip = k => { const t = speechSources(l, k); return t ? ` title="${esc(t)}"` : ''; };
@@ -388,7 +389,7 @@ export function planPage() {
   if (ta) {
     let timer;
     ta.oninput = () => { clearTimeout(timer); timer = setTimeout(() => {
-      if (ta.value === plan.codes) return;
+      if (!ta.isConnected || ta.value === plan.codes) return;  // moved on to another view, or nothing changed
       plan.codes = ta.value; plan.n = 100; history.replaceState(history.state, '', planHash());
       const Q = planRows();
       $('#pl-rec').innerHTML = planRecognised(Q);

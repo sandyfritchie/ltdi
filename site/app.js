@@ -24,7 +24,10 @@ function go(h) {
 const REGION_OF = { A: 'Africa', S: 'South Asia', R: 'Rest of Asia', E: 'Europe', M: 'Americas', O: 'Oceania' };
 // Extinct languages keep their pages and turn up in search, but are left out of the ranking, totals,
 // charts and map (LANGS) unless chosen in the ranking's endangerment drop-down
-const ALL = DATA.languages, BY = Object.fromEntries(ALL.map(l => [l.code, l]));
+// Tables an address indexes into have no prototype, so a name like "constructor" or "toString" in an
+// address finds nothing rather than one of Object's own methods
+const dict = entries => Object.assign(Object.create(null), Object.fromEntries(entries));
+const ALL = DATA.languages, BY = dict(ALL.map(l => [l.code, l]));
 const LANGS = ALL.filter(l => !l.extinct);
 const CFG = DATA.config.dimensions, L = DATA.labels;
 const numWord = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || String(n);
@@ -296,7 +299,7 @@ let countryQuery = '';  // what's typed in the country drop-down's search box
 const inCountry = l => !countrySel.size || [...countrySel].some(c => l._cc.has(c));
 // region, country and tier together (the tier set is shared by every page)
 const inView = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0]));
-const COUNTRY_NAMES = DATA.country_names || {};
+const COUNTRY_NAMES = dict(Object.entries(DATA.country_names || {}));
 // A rank, with "=" where languages share a score (and so a rank): "=1,914"
 // Where the rank falls in 90% of re-scorings with other reasonable weights, goalposts and floors (ltdi.sensitivity)
 const rangeText = l => l.rr && l.rr[0] !== l.rr[1] ? `${l.rr[0].toLocaleString()}–${l.rr[1].toLocaleString()}` : '';
@@ -327,6 +330,22 @@ function vOn(l) {
   if (k === null) return l.online;
   const on = k.reduce((n, [c, x]) => n + x * (COUNTRY_ONLINE[c] ?? rate ?? 0), 0);
   return on || (rate == null ? null : 0);
+}
+// In five years, in the countries chosen (Plan): [people online, the share of the speakers there that is],
+// each country's projected internet use and population growth (data/countries.csv), as the connectivity
+// collector works it out for the whole language; the language's own figures where a country has none
+const COUNTRY_ONLINE_5Y = DATA.country_online_5y || {}, COUNTRY_GROWTH_5Y = DATA.country_growth_5y || {};
+function vOnline5(l) {
+  const growth = l.speakers && l.o5 && l.o5s ? l.o5 / (l.speakers * l.o5s) : 1;
+  if (!narrowed()) return [l.o5 || 0, l.o5s || 0];
+  const k = inViewCounts(l);
+  if (k === null) return [l.o5 || 0, l.o5s || 0];
+  let on = 0, people = 0, spk = 0;
+  for (const [c, x] of k) {
+    const share = COUNTRY_ONLINE_5Y[c] ?? l.o5s ?? 0;
+    on += x * share; people += x * share * (COUNTRY_GROWTH_5Y[c] ?? growth); spk += x;
+  }
+  return [people, spk ? on / spk : 0];
 }
 const COUNTRY_N = {};  // languages listed for each country
 for (const l of LANGS) for (const c of l._cc) COUNTRY_N[c] = (COUNTRY_N[c] || 0) + 1;
@@ -475,25 +494,25 @@ async function opportunities(lang) {
   const tcount = Object.fromEntries(Object.keys(TEAMS).map(k => [k, forTeams.filter(x => x.o.teams.includes(k)).length]));
   const ecount = Object.fromEntries(Object.keys(EFFORTS).map(k => [k, forEfforts.filter(x => x.o.size === k).length]));
   const groups = oppGroups(byTeam), shown = groups.slice(0, shownGroups);
-  const filtered = regionSel.size || ((tierSel.size || countrySel.size) && !focus);
+  const filtered = (regionSel.size || tierSel.size || countrySel.size) && !focus;
   $('#view').innerHTML = `
-    <div class="controls">
-      ${focus ? '' : `<span id="orwrap">${regionPicker()}</span><span id="octrywrap">${countryPicker()}</span><span id="otierwrap">${tierPicker()}</span>`}
+    ${focus ? '' : `<div class="controls">
+      <span id="orwrap">${regionPicker()}</span><span id="octrywrap">${countryPicker()}</span><span id="otierwrap">${tierPicker()}</span>
       <button type="button" class="reset" id="oresetf"${filtered ? '' : ' hidden'}>Reset filters</button>
-    </div>
+    </div>`}
     <div class="viewbar">
       ${providerSelect('opsel')}
       <select id="tmsel" aria-label="What your team works on"><option value="all">Every team (${forTeams.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k] || team === k).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
       <select id="efsel" aria-label="Effort"><option value="all">Any effort (${forEfforts.length.toLocaleString()})</option>${Object.entries(EFFORTS).map(([k, t]) => `<option value="${k}"${effort === k ? ' selected' : ''}>${t} (${ecount[k].toLocaleString()})</option>`).join('')}</select>
       <label class="switch"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
     </div>
-    ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${all.length} opportunities</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : '<h2 class="sronly">Opportunities</h2>'}
+    ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${byTeam.length} ${byTeam.length === 1 ? 'opportunity' : 'opportunities'}</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : '<h2 class="sronly">Opportunities</h2>'}
     ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">Nothing matches these filters.</p>'}
     ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
   $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#tmsel').onchange = e => { team = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#efsel').onchange = e => { effort = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
-  $('#oresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); shownGroups = GROUPS_SHOWN; docAll = false;
+  if ($('#oresetf')) $('#oresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); shownGroups = GROUPS_SHOWN; docAll = false;
     opportunities(lang); };
   if ($('#orwrap')) wireMsel('orwrap', regionPicker, regionSel, REGIONS.length, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen('orwrap'); });
   if ($('#octrywrap')) wireCountries('octrywrap', async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopenCountries('octrywrap'); });
@@ -545,7 +564,7 @@ async function oppDetail(id) {
   const kit = o.kit.length ? `<div class="tablebox"><table class="otab">
       <thead><tr><th>Resource</th><th>What it is</th><th>Quantity/Availability</th><th>Licence</th><th>Commercial use</th></tr></thead>
       <tbody>${kitGroups(o.kit).map(([g, ks], _, all) => (all.length > 1 ? `<tr class="kgroup"><th colspan="5" scope="colgroup">${esc(g)}</th></tr>` : '')
-        + ks.map(k => `<tr><td><a href="${esc(k.link)}" target="_blank" rel="noopener">${esc(k.name)}</a></td><td>${esc(k.what)}</td><td class="nw">${esc(k.size)}</td><td class="nw">${esc(k.licence || '—')}</td><td class="nw">${esc(COMMERCIAL[k.commercial] || '—')}</td></tr>`).join('')).join('')}</tbody></table></div>`
+        + ks.map(k => `<tr><td><a href="${esc(k.link)}" target="_blank" rel="noopener">${esc(k.name)}</a></td><td>${esc(k.what)}</td><td class="nw">${esc(k.size)}</td><td class="nw">${esc(k.licence || '—')}</td><td class="nw${k.commercial === 'yes' ? ' yn-yes' : k.commercial === 'no' ? ' yn-no' : ''}">${esc(COMMERCIAL[k.commercial] || '—')}</td></tr>`).join('')).join('')}</tbody></table></div>`
     : '<p class="note">No open resources found yet in the sources tracked.</p>';
   const countries = l.reach_by_country.length ? `<div class="tablebox"><table class="otab opp-reach">
       <thead><tr><th>Country</th><th class="num">Speakers</th><th class="num">Online</th><th class="num">Online in 5 yrs</th></tr></thead>
@@ -603,7 +622,7 @@ const END_SOURCE = { linguameta: 'from LinguaMeta', glottolog: 'from Glottolog 5
 const endKey = l => l.extinct ? 'extinct' : l.endangerment || 'none';
 // Tiers ([tiers] in the methodology): score cut-offs for the top three, then stages by what's recorded
 const TIER_KEYS = [...DATA.config.tiers.cutoffs.map(([k, t]) => [k, t]), ...DATA.config.tiers.stages];
-const TIER_LABEL = Object.fromEntries(TIER_KEYS);
+const TIER_LABEL = dict(TIER_KEYS);
 // what each tier means, on hover: the score range for the top three, what's recorded for the stages
 const TIER_DESC = Object.fromEntries([...DATA.config.tiers.cutoffs.map(([k, t, c], i, a) => [k, `${t}: LTDI ${c.toFixed(2)}${i ? `–${a[i - 1][2].toFixed(2)}` : ' and above'}`]),
   ...DATA.config.tiers.stages.map(([k, t, d]) => [k, `${t}: ${d.charAt(0).toLowerCase() + d.slice(1)}`])]);
@@ -887,12 +906,12 @@ function ranking() {
 // a kind with a qualifier ("Open model, languages its paper evaluates"): the tile shows what comes before the comma,
 // the sources table's notes the rest
 const kindParts = k => { const i = k.search(/, [a-z]/); return i < 0 ? [k, ''] : [k.slice(0, i), k.slice(i + 2)]; };  // not "MMMLU, 2025"
-const SVC = Object.fromEntries(DATA.services.map(s => [s.id, [s.name, kindParts(s.kind)[0], s.provider, kindParts(s.kind)[1]]]));
+const SVC = dict(DATA.services.map(s => [s.id, [s.name, kindParts(s.kind)[0], s.provider, kindParts(s.kind)[1]]]));
 // benchmark results, shown in their own row under a technology's services, with the result in place of a tick
 const MEASURED_IDS = new Set(DATA.services.filter(s => s.role === 'measured').map(s => s.id));
 const result = f => f.unit === 'chrF' ? `${Math.round(f.value)} chrF` : f.unit === 'accuracy' ? `${Math.round(f.value * 100)}%` : f.unit === '% of English' ? `${Math.round(f.value)}% of English` : '';
 // Providers in alphabetical order, open source last; tiles, menus and keys all follow it
-const PROV = Object.fromEntries([...Object.entries({ google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', adobe: 'Adobe', cohere: 'Cohere', grammarly: 'Grammarly', xai: 'xAI', samsung: 'Samsung' ,  yandex: 'Yandex', baidu: 'Baidu', naver: 'Naver', sarvam: 'Sarvam AI', lelapa: 'Lelapa AI', ghananlp: 'GhanaNLP', sunbird: 'Sunbird AI', bhashini: 'Bhashini', intron: 'Intron'  })]
+const PROV = dict([...Object.entries({ google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', cohere: 'Cohere', grammarly: 'Grammarly', xai: 'xAI', samsung: 'Samsung' ,  yandex: 'Yandex', baidu: 'Baidu', naver: 'Naver', sarvam: 'Sarvam AI', lelapa: 'Lelapa AI', ghananlp: 'GhanaNLP', sunbird: 'Sunbird AI', bhashini: 'Bhashini', intron: 'Intron'  })]
   .sort((a, b) => a[1].localeCompare(b[1], 'en', { sensitivity: 'base' })).concat([['open', 'Open source']]));
 const PROV_ALL = PROV;
 const PROV_ORDER = Object.keys(PROV);
@@ -927,8 +946,8 @@ const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_g
 const notFor = (i, t) => ((RES[i] || {}).not_for || '').split(' ').includes(t);
 function readiness(l, t, o = { com: false, q: 'all' }) {
   const has = id => l._offers.has(id) && !(o.com && RES[id] && RES[id].commercial === 'no');
-  const fl = k => (l.rk || '').includes(k), ww = l.ww || 0, qv = l.qv || {};
-  const barred = Object.entries(l.sd || {}).reduce((n, [i, v]) => n + (notFor(i, t) ? v : 0), 0);
+  const fl = k => (l.rk || '').includes(k), ww = l.ww || 0;
+  const barred = Object.entries(l.sd || {}).reduce((n, [i, v]) => n + (notFor(i, t) && !(o.com && (RES[i] || {}).commercial !== 'yes') ? v : 0), 0);
   const hours = ((o.com ? l.shc : l.sh) || 0) - barred >= 10, use = o.com ? 'commercially usable ' : 'open ';
   const asrModel = ['asr_open_whisper', 'asr_open_mms', 'asr_open_omnilingual'].some(has);
   const voice = has('tts_open_mms');
@@ -936,13 +955,11 @@ function readiness(l, t, o = { com: false, q: 'all' }) {
   const unicode = ['Its script is in Unicode', fl('u')], cldr = ['Locale data in CLDR', fl('l')], text1m = ok => ['A million words of web text' + ok, ww >= 1e6];
   const list = {
     speech_input: [[`10 hours or more of ${use}speech data`, hours], ['An open speech-to-text model' + (o.com ? ' licensed for commercial use' : ''), asrModel],
-      ['A published error rate on FLEURS', qv.asr_whisper_fleurs_wer != null && qualityOK('asr_open_whisper', o.q)],
       ['A public test set (FLEURS or Common Voice)', fl('f') || fl('c')], text1m(', for a language model')],
     tts: [[`10 hours or more of ${use}speech data`, hours], ['Open text-to-speech' + (o.com ? ' licensed for commercial use' : ''), voice],
       ['A keyboard to type text with', KB_ALL.some(id => l._offers.has(id))], text1m(', for text normalisation')],
     mt: [['100,000 sentence pairs with English', (l.ps || 0) >= 1e5], ['The FLORES+ evaluation set', fl('F')],
-      ['An open translation model' + (o.com ? ' licensed for commercial use' : ''), has('mt_open_nllb') || has('mt_open_madlad')],
-      ['A published quality score', (qv.mt_nllb_flores_chrf != null && qualityOK('mt_open_nllb', o.q)) || (qv.mt_google_flores_chrf != null && qualityOK('mt_google', o.q))]],
+      ['An open translation model' + (o.com ? ' licensed for commercial use' : ''), has('mt_open_nllb') || has('mt_open_madlad')]],
     llm: [['100 million words of web text', ww >= 1e8], ['Covered by a public benchmark', fl('b')], ['A published LLM result', llmResult]],
     keyboard: [unicode, ['An open keyboard layout (Keyman)', has('kb_open_keyman')], ['A spell-check dictionary or a million words of text', has('proof_hunspell') || ww >= 1e6],
       ['A word-frequency list, for predictions (Corpus Crawler)', fl('w')], cldr],
@@ -1090,7 +1107,11 @@ function speechDetail(l, facts) {
 // (the same details are on hover over each value, which touch and keyboard users can't reach)
 const fmtDay = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return d; } };
 // One row of the sources table: what, any figure or detail, its source(s), when retrieved, and notes
-const srcLink = f => { const u = (f.url || '').split(' ')[0]; return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(f.source)}</a>` : esc(f.source); };
+// a value drawn from several pages lists each: the source's name links the first, the others follow by address
+const shortUrl = u => { const m = u.match(/^https?:\/\/(?:www\.)?([^/]+)(?:\/.*\/([^/?#]+))?/); return m ? m[1] + (m[2] ? `/…/${m[2]}` : '') : u; };
+const srcLink = f => { const [u, ...more] = (f.url || '').split(' ').filter(Boolean);
+  return !u ? esc(f.source) : `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(f.source)}</a>`
+    + more.map(x => `<br><a class="small" href="${esc(x)}" target="_blank" rel="noopener">${esc(shortUrl(x))}</a>`).join(''); };
 function provRow(label, f, o = {}) {
   const more = (o.extra || []).filter(g => g && g.source && g.source !== f.source);
   return `<tr><td><b>${esc(label)}</b>${o.thru ? ` <span class="muted">through ${esc(o.thru)}</span>` : ''}</td>
@@ -1304,7 +1325,8 @@ const FLAG_SHORT = { r: 'Right to left', s: 'Complex shaping', w: 'No spaces bet
 let groupLangs = null;
 function relatives(l) {
   if (!groupLangs) { groupLangs = new Map(); for (const x of LANGS) for (const g of x._gp) (groupLangs.get(g) || groupLangs.set(g, []).get(g)).push(x); }
-  for (let d = l._gp.length - 1; d >= Math.min(1, l._gp.length - 1); d--) {
+  // the closest group with a better-supported member, up to the whole family where it's small (KIN_MAX)
+  for (let d = l._gp.length - 1; d >= 0; d--) {
     const all = groupLangs.get(l._gp[d]) || [];
     if (all.length > KIN_MAX) break;
     const r = all.filter(x => x !== l && x.ltdi > l.ltdi).sort((a, b) => b.ltdi - a.ltdi).slice(0, 3);
@@ -1621,7 +1643,7 @@ function loadGeo() {
   return geoLoading ??= getJSON(window.LTDI_MAP_URL).then(g => {
     GEO = g; AREAS = g && g.areas; OFFICIAL_AREA = new Set((AREAS && AREAS.official) || []);
     const h = curRoute(), m = h.match(/^lang-([a-z0-9]+)$/);
-    if (h === 'map' && document.getElementById('mapwait')) mapPage();
+    if (curView() === 'map' && document.getElementById('mapwait')) mapPage();
     else if (m && BY[m[1]] && document.getElementById('minimap')) {  // fill in the small map, in the space kept for it
       document.getElementById('minimap').outerHTML = miniMap(BY[m[1]]); bindMiniMap(BY[m[1]]);
     }
@@ -1980,6 +2002,8 @@ function sizeMiniMap() {
   const a = document.getElementById('minimap'), head = a && a.closest('.lhead');
   if (!a) return;
   const main = head.querySelector('.lmain'), score = head.querySelector('.lscore');
+  // on a phone the header is one column (styles.css, max-width 669px) and the map takes the column's width
+  if (getComputedStyle(main).display === 'contents') { a.style.width = ''; return; }
   for (let i = 0; i < 3; i++) {  // its width changes the facts' wrapping, and so their height: settle
     if (score.offsetTop > main.offsetTop + 4) { a.style.width = ''; return; }  // wrapped below the facts
     const room = main.offsetHeight - (score.offsetHeight - a.offsetHeight);
@@ -2057,8 +2081,10 @@ function charts() {
   // 1. Coverage now (for one provider: its own services only)
   const P = provider !== 'All', pn = P ? PROV_ALL[provider] : '';
   const LV = P ? (provider === 'open' ? OPEN_PLEVELS : PLEVELS) : LEVELS;
-  // the same key for one provider as for all, so choosing one moves nothing (tests/browser/smoke.js)
-  const legendOrd = LEVELS.map(([lv, lab]) => `<span><i class="sw" style="background:var(--ord-${lv})"></i>${esc(lab)}</span>`).join('');
+  // the key for all providers and the key for one, in the same place, the one not in use hidden: the box is
+  // the size of the larger, so choosing a provider moves nothing (tests/browser/smoke.js)
+  const keySet = (L, on) => `<div class="lgset"${on ? '' : ' aria-hidden="true"'}>${L.map(([lv, lab]) => `<span><i class="sw" style="background:var(--ord-${lv})"></i>${esc(lab)}</span>`).join('')}</div>`;
+  const legendOrd = keySet(LEVELS, !P) + keySet(P ? LV : PLEVELS, P);
   // every technology keeps its row; one the provider has no service for is greyed out
   const rows = techs.map(([k, t]) => [k, t, P ? mainIds(t, provider) : null]).map(([k, t, ids]) => {
     const off = P && !ids.length;
@@ -2167,8 +2193,8 @@ function charts() {
       : `<p class="note">No history collected yet for ${esc(provSvcs(provider, pn))}.</p>`;
   }
   const table2 = H ? `<div class="tablebox"><table><thead><tr><th>Kind of support</th>${H.periods.filter(p => p.endsWith('-12')).map(p => `<th class="num">${p.slice(0, 4)}</th>`).join('')}</tr></thead>
-    <tbody>${Object.entries(H.series).filter(([k]) => provider === 'All' || SERIES_PROV[k] === provider).map(([k, lab]) => `<tr><td>${esc(lab)}</td>${H.periods.map((p, pi) => [p, pi]).filter(([p]) => p.endsWith('-12')).map(([, pi]) => { const col = H.values[k] || {}; let n = 0, any = false;
-      for (const l of langs) { const c = (col[l.code] || '')[pi]; if (c === '1') { n++; any = true; } else if (c === '0') any = true; }
+    <tbody>${Object.entries(H.series).filter(([k]) => provider === 'All' || SERIES_PROV[k] === provider).map(([k, lab]) => `<tr><td>${esc(lab)}</td>${H.periods.map((p, pi) => [p, pi]).filter(([p]) => p.endsWith('-12')).map(([, pi]) => { let n = 0, any = false;
+      for (const l of langs) { const c = hstr(k, l.code)[pi]; if (c === '1') { n++; any = true; } else if (c === '0') any = true; }
       return `<td class="num">${any ? n : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '';
 
   // 3. LTDI by region: dot strip
@@ -2204,8 +2230,9 @@ function charts() {
       const rad = crowd ? 3 : 6.5;
       dots.forEach(d => STRIP.push({ x: d.x, y: d.y, r: rad, l: d.l, tip: () => tipOf(d.l) }));
       // the mean, and the mean weighted by speakers: the score of the average speaker's language
-      const mean = ls.reduce((n, l) => n + sval(l), 0) / ls.length, spk = ls.reduce((n, l) => n + (l.speakers || 0), 0);
-      const wmean = spk ? ls.reduce((n, l) => n + (l.speakers || 0) * sval(l), 0) / spk : null;
+      // (speakers in the countries chosen, as elsewhere on the page)
+      const mean = ls.reduce((n, l) => n + sval(l), 0) / ls.length, spk = ls.reduce((n, l) => n + (vSpk(l) || 0), 0);
+      const wmean = spk ? ls.reduce((n, l) => n + (vSpk(l) || 0) * sval(l), 0) / spk : null;
       stripRows.push([r, ls.length, mean, wmean, hiName, loName]);
       return `<text x="0" y="${cy + 4}" fill="var(--ink)" font-size="13" font-weight="600">${esc(r)}</text>
         ${[...Array(crowd ? 8 : 1).keys()].map(g => `<path d="${dots.filter((d, k) => !crowd || k % 8 === g).map(d => `M${(d.x - rad).toFixed(1)},${d.y}a${rad},${rad} 0 1,0 ${2 * rad},0a${rad},${rad} 0 1,0 ${-2 * rad},0`).join('')}" fill="var(--accent)" fill-opacity="${crowd ? 0.45 : 0.85}" stroke="var(--surface)" stroke-width="${crowd ? 0 : 2}"/>`).join('')}
@@ -2367,7 +2394,7 @@ function providersPage() {
     <p>The Index counts what providers document, so a product whose languages aren't written down anywhere can't be counted, however widely it ships. Where no list exists, the Index uses the nearest official source: Android's languages are read from the translations in the Android Open Source Project, and Meta AI's from Llama 4's model card.</p>
     <h3>Published quality</h3>
     <p>Where a service's accuracy for a language has been measured independently of its provider, in the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years, the measurement scales the service's credit, from half for poor results to full for good ones. Figures a company publishes about its own service are shown on each language's page but don't change scores, so publishing accuracy never costs a company anything, and figures older than ${numWord(DATA.config.dimensions.tech.quality_max_age)} years are left out.</p>
-    <p>For LLMs, the count is the languages each provider documents, from its official list: for some providers the languages of its chat app's interface, for others the languages its model supports, as each publishes them (the table below says which). A language-setting list names the languages an app's interface is translated into, and both companies that publish one say their assistants can be used in others too, so a language missing from it isn't counted against the app: it counts where it names a language and is left out where it doesn't. A model may also work, unevenly, in languages its company doesn't list; the Index counts what each company commits to, the one thing it can check the same way for every company.</p>
+    <p>For LLMs, the count is the languages each provider documents, from its official list: for some providers the languages of its chat app's interface, for others the languages its model supports, as each publishes them (the table below says which). A language-setting list names the languages an app's interface is translated into (ChatGPT's, Claude's and Grok's App Store listing), and OpenAI and Anthropic say their assistants can be used in others too, so a language missing from such a list isn't counted against the app: it counts where it names a language and is left out where it doesn't. A model may also work, unevenly, in languages its company doesn't list; the Index counts what each company commits to, the one thing it can check the same way for every company.</p>
     <h3>Which providers count, and how</h3>
     <p>A service counts as worldwide when its provider offers it worldwide, rather than mainly in some countries or regions, and publishes a list of the languages it supports. Every such service the Index has found is tracked; if one is missing, say so (below) and it will be added from the next edition.</p>
     <p>For each technology, a language is widely available when at least half of the worldwide services tracked offer it, or at least ${numWord(DATA.config.dimensions.tech.full_min)} of them do; the second test keeps the bar from rising each time another service is tracked. A widely available language counts as well served if it's comfortably Medium or above overall, with an LTDI of at least ${DATA.config.dimensions.tech.served_min}. Below that it also has to have the open data the technology is built from (for speech, at least 1,000 hours of open transcribed speech; for translation, a million sentence pairs; for LLMs, a billion words of web text), with no independent measurement in the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years showing poor accuracy for it. Every other language is underrepresented for that technology, so being listed by several companies doesn't by itself take a language off that list. Services covering only some regions count together as one extra service where any of them offers a language. Open models count for less than commercial services, and never as a worldwide service.</p>
@@ -2504,7 +2531,7 @@ function about() {
     <h3>The Plan tab's columns</h3>
     <p>Online in 5 yrs is the number of a language's speakers expected to be online in five years, with their share of its speakers. Countries are ISO 3166 codes, most speakers first, leaving out countries where only immigrant communities speak it, so the code, script and a country give a locale (pnb-Arab-PK).</p>
     <p>Open models are those listed for the language; † marks a licence that doesn't permit commercial use, and the commercial-use switch leaves them out. Their makers publish quality figures, each on their own test data, which say too little to compare languages by, so they aren't shown.</p>
-    <p>Speech is counted in hours of speech data in the open datasets tracked, in three kinds. Read: Common Voice, Kathbath, NaijaVoices, Multilingual LibriSpeech, NCHLT Speech, WAXAL's studio recordings, Bloom Library, OpenSLR's read speech, the scripted parts of AfriVoices-KE, WaZoBiaSpeech and AfriVoice, and read speech shared on the Mozilla Data Collective (BibleTTS, Digital Divide Data and others). Spontaneous, people speaking in their own words: Common Voice Spontaneous Speech, WAXAL, AfriVoice, WaZoBiaSpeech, Swivuriso, AfriVoices-KE, RobotsMali's Bambara, the Omnilingual ASR Corpus, IndicVoices, SPRING-INX, Vaani, OpenSLR's unscripted speech, and conversation shared on the Mozilla Data Collective. Media: Shrutilipi's radio news, OpenSLR's broadcast news, VoxPopuli's European Parliament speeches, and YouTube videos with their uploaders' subtitles in YODAS2, counted by the share of a sample of subtitles that is in the language. Total hours adds the three. A tick under Test set means the language is one of the 102 in FLEURS, Google's public test set of about 12 hours of read speech a language; it stays out of training, so it doesn't count towards the data target.</p>
+    <p>Speech is counted in hours of speech data in the open datasets tracked, in three kinds. Read: Common Voice, Kathbath, NaijaVoices, Multilingual LibriSpeech, NCHLT Speech, WAXAL's studio recordings, Bloom Library, OpenSLR's read speech, the scripted parts of AfriVoices-KE, WaZoBiaSpeech and AfriVoice, and read speech shared on the Mozilla Data Collective (BibleTTS, Digital Divide Data and others). Spontaneous, people speaking in their own words: Common Voice Spontaneous Speech, WAXAL, AfriVoice, WaZoBiaSpeech, Swivuriso, AfriVoices-KE, RobotsMali's Bambara, the Omnilingual ASR Corpus, IndicVoices, SPRING-INX, Vaani, OpenSLR's unscripted speech, and conversation shared on the Mozilla Data Collective. Media: Shrutilipi's radio news, OpenSLR's broadcast news, VoxPopuli's European Parliament speeches, and YouTube videos with their uploaders' subtitles in YODAS2, counted by the share of a sample of subtitles that is in the language. Total hours adds the three. A tick under In FLEURS means the language is one of the 102 in FLEURS, Google's public test set of about 12 hours of read speech a language; it stays out of training, so it doesn't count towards the data target.</p>
     <p>Sentence pairs with English are those in OPUS, plus those professionally translated for Google's SMOL and GATITOS. Words of web text are those in FineWeb-2, or MADLAD-400 or HPLT 3.0 where one holds more. Short of the target is how many more are needed to reach a million sentence pairs, or 100 million words of web text. With the commercial-use switch on, only speech datasets whose licence permits commercial use are counted; OPUS corpora carry their own licences, which aren't checked.</p>
     <p>Ready to build marks languages with enough data to build from and a public test set to measure the result by. Speech-to-text: 100 hours or more of speech licensed for commercial use, not counting test sets, and FLEURS or Common Voice's test split. Text-to-speech: 10 hours or more of speech licensed for commercial use and suited to voices; a voice is judged by listening, so no recorded test set is needed. Translation: 100,000 sentence pairs with English and FLORES+. LLMs: 100 million words of web text and Belebele or FLORES+. Sorting by it puts these languages first, each group by reach.</p>
     <p>The CSV adds each language's readiness and the commercial services that offer it.</p>
@@ -2597,8 +2624,9 @@ const hShort = h => h >= 10 ? Math.round(h).toLocaleString() : (+h).toFixed(1).r
 // Open speech hours by kind ([read, spontaneous, media, test set]), following the
 // commercial-use switch; training hours leave out benchmarks, which should stay out of training
 // minus the hours of datasets whose terms rule out the technology's use (language.js: notFor)
-const withoutBarred = (l, k) => { k = [...k];
-  for (const [i, v] of Object.entries(l.sd || {})) if (notFor(i, plan.t) && DATA.speech_kind[i] != null) k[DATA.speech_kind[i]] = Math.max(0, k[DATA.speech_kind[i]] - v);
+// (com: hours that count only datasets licensed for commercial use, so only those are taken off)
+const withoutBarred = (l, k, com = plan.com) => { k = [...k];
+  for (const [i, v] of Object.entries(l.sd || {})) if (notFor(i, plan.t) && DATA.speech_kind[i] != null && !(com && (RES[i] || {}).commercial !== 'yes')) k[DATA.speech_kind[i]] = Math.max(0, k[DATA.speech_kind[i]] - v);
   return k; };
 const speechKinds = l => withoutBarred(l, (plan.com ? l.skc || l.sk : l.sk) || (l.sh ? [l.sh, 0, 0, 0] : [0, 0, 0, 0]));
 const trainHours = k => k[0] + k[1] + k[2];
@@ -2607,7 +2635,7 @@ const inFlores = l => (l.rk || '').includes('F');  // in FLORES+
 // count only data licensed for commercial use, leaving out test sets and data unsuited to the technology
 // (YODAS2 and Swivuriso, for voices); a voice is judged by listening, so it needs no recorded test set.
 const flag = (l, k) => (l.rk || '').includes(k);
-const usableTrain = l => trainHours(withoutBarred(l, l.skc || l.sk || [0, 0, 0, 0]));
+const usableTrain = l => trainHours(withoutBarred(l, l.skc || l.sk || [0, 0, 0, 0], true));
 const READY = {
   speech_input: [l => usableTrain(l) >= 100 && (flag(l, 'f') || flag(l, 'c')),
     '100 hours or more of speech data licensed for commercial use, not counting test sets, and a public test set (FLEURS or Common Voice)'],
@@ -2638,7 +2666,7 @@ function planFromHash(h) {
   if (q.has('codes') || full) plan.codes = q.get('codes') || '';
   if (q.has('ex') || full) plan.ex = q.get('ex') !== '0';
   if (q.has('com') || full) plan.com = q.get('com') === '1';
-  plan.s = q.get('s') in PLAN_SORTS ? q.get('s') : 'reach'; plan.d = q.get('d') === 'asc' ? 1 : q.get('d') === 'desc' ? -1 : 0;
+  plan.s = Object.hasOwn(PLAN_SORTS, q.get('s')) ? q.get('s') : 'reach'; plan.d = q.get('d') === 'asc' ? 1 : q.get('d') === 'desc' ? -1 : 0;
   plan.q = 'all';
   if (q.has('r') || full) { regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r)); }
   if (q.has('c') || full) { countrySel.clear(); (q.get('c') || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c)); }
@@ -2677,8 +2705,8 @@ function planParse(text) {
 }
 function planRows() {
   const T = CFG.tech.technologies[plan.t], voice = PLAN_VOICE.has(plan.t);
-  const scale = l => !narrowed() ? 1 : l.speakers ? (vSpk(l) || 0) / l.speakers : 0;
-  const reach5 = l => (l.o5 || 0) * scale(l), reachNow = l => (l.online || 0) * scale(l);
+  // in the countries chosen: each country's own internet use, now and projected (opportunities.js: vOn, vOnline5)
+  const reach5 = l => vOnline5(l)[0], reachNow = l => vOn(l) || 0;
   let supported = new Set(), unknown = [], baseName = '';
   if (plan.from.startsWith('svc:')) {
     const id = plan.from.slice(4);
@@ -2721,7 +2749,7 @@ function planCells(r, T, sl = false) {
   if (PLAN_VOICE.has(plan.t)) {
     kinds = speechKinds(l); have = trainHours(kinds);
     const parts = kinds.map((h, i) => h >= 0.05 ? `${hShort(h)} h ${SPEECH_KIND_LABELS[i]}` : '').filter(Boolean);
-    const usable = !plan.com && l.skc ? trainHours(withoutBarred(l, l.skc)) : null;
+    const usable = !plan.com && l.skc ? trainHours(withoutBarred(l, l.skc, true)) : null;
     data = parts.length ? parts.join(' · ') + (usable != null ? ` (${hShort(usable)} h of the training data usable commercially)` : '') : '—';
   } else if (plan.t === 'mt') { have = l.ps || 0; data = l.ps ? big(l.ps) + ' sentence pairs' : '—'; }
   else { have = l.ww || 0; data = l.ww ? big(l.ww) + ' words of web text' : '—'; }
@@ -2795,7 +2823,7 @@ function slFromHash(h) {
   if (q.get('t') && PLAN_TECHS.includes(q.get('t'))) plan.t = q.get('t');
   plan.com = q.get('com') === '1';
   plan.q = 'all';
-  plan.s = q.get('s') in PLAN_SORTS ? q.get('s') : 'reach'; plan.d = q.get('d') === 'asc' ? 1 : q.get('d') === 'desc' ? -1 : 0;
+  plan.s = Object.hasOwn(PLAN_SORTS, q.get('s')) ? q.get('s') : 'reach'; plan.d = q.get('d') === 'asc' ? 1 : q.get('d') === 'desc' ? -1 : 0;
 }
 function shortlistRows() {
   const T = CFG.tech.technologies[plan.t], voice = PLAN_VOICE.has(plan.t), o = { com: plan.com, q: plan.q };
@@ -2889,7 +2917,7 @@ function planHead(T, P, who, scopeName, sl) {
 }
 function planRow(r, i, T, sl) {
   const c = planCells(r, T, sl), l = r.l, voice = PLAN_VOICE.has(plan.t);
-  const share = l.o5s || 0;
+  const share = sl ? l.o5s || 0 : vOnline5(l)[1];  // the shortlist has no country filter
   const onCell = `${people(r.r5)}${share ? ` <span class="pct p${pctBand(share)}">(${Math.round(share * 100)}%)</span>` : ''}`;
   const h = v => v >= 0.05 ? hShort(v) : '—';
   const tip = k => { const t = speechSources(l, k); return t ? ` title="${esc(t)}"` : ''; };
@@ -2956,7 +2984,7 @@ function planPage() {
   if (ta) {
     let timer;
     ta.oninput = () => { clearTimeout(timer); timer = setTimeout(() => {
-      if (ta.value === plan.codes) return;
+      if (!ta.isConnected || ta.value === plan.codes) return;  // moved on to another view, or nothing changed
       plan.codes = ta.value; plan.n = 100; history.replaceState(history.state, '', planHash());
       const Q = planRows();
       $('#pl-rec').innerHTML = planRecognised(Q);
@@ -3005,7 +3033,7 @@ function cmpHash() {
 }
 function cmpFromHash(h) {
   const q = new URLSearchParams(h.split('?')[1] || '');
-  filtersFromHash(h, 'ctry', false);
+  filtersFromHash(h, 'ctry', false, q.has('m'));  // a link with its settings (m=...) sets the filters too
   cmp.diff = q.get('d') === '1';
   if (q.get('m') === 't') {
     cmp.m = 't';
@@ -3155,6 +3183,8 @@ function countView() {
 let depth = 0, routed = false;
 function route() {
   const st = history.state;
+  // an entry already visited (Back, Forward, a reload) or the visit's first page: its address is the whole story
+  const revisit = !!(st && st.depth != null) || !routed;
   if (st && st.depth != null) depth = st.depth;
   else { depth = routed ? depth + 1 : 0; history.replaceState({ ...(st || {}), depth }, ''); }
   const wasRouted = routed;
@@ -3175,7 +3205,7 @@ function route() {
   const full = missing !== undefined ? '' : curRoute(), base = full.split('?')[0];
   // the views with filters in their address: the view's name alone below, the filters set from the rest
   const h = base in FILTER_VIEWS ? base : full;
-  if (base in FILTER_VIEWS) filtersFromHash(full);
+  if (base in FILTER_VIEWS) filtersFromHash(full, 'c', true, revisit);
   let m;
   if (h !== 'map') { setMapFocus(null); setMapView(null); }
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
@@ -3249,7 +3279,7 @@ document.addEventListener('scroll', e => {
 }, { capture: true, passive: true });
 // The filters in the address, so a view can be bookmarked or sent as it is: #ranking?r=Africa&tier=lk,lo
 // (regions, countries, tiers, and the provider where the view has one; the same names as Plan's)
-const FILTER_VIEWS = { ranking: true, '': true, charts: true, opportunities: true, map: false };  // view: has a provider menu
+const FILTER_VIEWS = dict([['ranking', true], ['', true], ['charts', true], ['opportunities', true], ['map', false]]);  // view: has a provider menu
 function filterParams(withProvider, country = 'c') {
   const q = new URLSearchParams();
   if (regionSel.size) q.set('r', [...regionSel].join('|'));
@@ -3258,10 +3288,12 @@ function filterParams(withProvider, country = 'c') {
   if (withProvider && provider !== 'All') q.set('p', provider);
   return q;
 }
-// An address with filters sets them all (one left out is off); a bare tab (#map) keeps those already chosen
-function filtersFromHash(h, country = 'c', withProvider = true) {
+// An address with filters sets them all (one left out is off); a bare tab (#map) keeps those already chosen,
+// unless the address is the whole story (full): Back and Forward, the first page of a visit, or a shared link
+// with its own settings, which show exactly what their address says
+function filtersFromHash(h, country = 'c', withProvider = true, full = false) {
   const q = new URLSearchParams(h.split('?')[1] || '');
-  if (!['r', country, 'tier', 'p'].some(k => q.has(k))) return;
+  if (!full && !['r', country, 'tier', 'p'].some(k => q.has(k))) return;
   regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
   countrySel.clear(); (q.get(country) || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
   pruneCountries();

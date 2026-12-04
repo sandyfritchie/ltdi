@@ -25,7 +25,7 @@ FULL = dict(kb_gboard=1, kb_apple=1, kb_apple_features=4, asr_google=1, asr_azur
             llm_app_cohere=1, ocr_abbyy=1, ocr_mistral=1, va_bixby=1, ui_android=1,
             asr_youtube=1, tts_apple=1, mt_apple=1, asr_mistral=1, asr_alibaba=1, tts_mistral=1, tts_alibaba=1,
             mt_samsung=1, llm_app_apple=1, llm_app_grok=1, llm_app_amazon=1, llm_app_samsung=1, ocr_amazon=1,
-            ocr_adobe=1, proof_google=1, proof_apple=1, proof_deepl=1, proof_grammarly=1, va_copilot_voice=1,
+            proof_google=1, proof_apple=1, proof_deepl=1, proof_grammarly=1, va_copilot_voice=1,
             lid_amazon=1, lid_azure=1)
 
 
@@ -53,15 +53,15 @@ class FindTests(unittest.TestCase):
         self.assertFalse(any("open transcribed speech" in t for t in titles(rich, "collect")))
 
     def test_open_ocr_without_a_service_is_share(self):
-        fs = facts(**{**FULL, "ocr_google": 0, "ocr_azure": 0, "ocr_apple": 0, "ocr_abbyy": 0, "ocr_mistral": 0, "ocr_amazon": 0, "ocr_adobe": 0, "ocr_open_tesseract": 1})
+        fs = facts(**{**FULL, "ocr_google": 0, "ocr_azure": 0, "ocr_apple": 0, "ocr_abbyy": 0, "ocr_mistral": 0, "ocr_amazon": 0, "ocr_open_tesseract": 1})
         self.assertIn("An open text recognition model exists, but no service sold worldwide", titles(fs, "share"))
-        fs = facts(**{**FULL, "ocr_google": 0, "ocr_azure": 0, "ocr_apple": 0, "ocr_abbyy": 0, "ocr_mistral": 0, "ocr_amazon": 0, "ocr_adobe": 0, "ocr_open_tesseract": 0})
+        fs = facts(**{**FULL, "ocr_google": 0, "ocr_azure": 0, "ocr_apple": 0, "ocr_abbyy": 0, "ocr_mistral": 0, "ocr_amazon": 0, "ocr_open_tesseract": 0})
         self.assertIn("No text recognition found, open or commercial, in the services tracked", titles(fs, "collect"))
 
     def test_proofing_shares_open_dictionary_or_builds_from_text(self):
         none = {"proof_office": 0, "proof_google": 0, "proof_apple": 0, "proof_deepl": 0, "proof_grammarly": 0}
         fs = facts(**{**FULL, **none, "proof_hunspell": 1})
-        self.assertIn("An open spell-checker exists that more word processors could adopt", titles(fs, "share"))
+        self.assertIn("An open spell-checker exists that more writing tools could adopt", titles(fs, "share"))
         fs = facts(**{**FULL, **none, "proof_hunspell": 0, "web_text_words": 5e7})
         self.assertIn("A spell-checker could be built from web text", titles(fs))
 
@@ -85,7 +85,7 @@ class FindTests(unittest.TestCase):
 
     def test_interface_from_volunteer_translation(self):
         fs = facts(**{**FULL, "ui_ios": 0, "ui_windows": 0, "ui_office": 0, "ui_android": 0, "ui_firefox": 1})
-        self.assertIn("Volunteers translate an open browser, but no platform tracked", titles(fs, "share"))
+        self.assertIn("Volunteers translate Firefox, but no platform tracked", titles(fs, "share"))
 
     def test_unmeasured_llm_joins_the_llm_card(self):
         fs = facts(**{k: v for k, v in FULL.items() if k not in ("llm_global_mmlu_rel", "llm_app_copilot")})

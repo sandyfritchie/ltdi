@@ -23,7 +23,7 @@ class CorpusCrawlerTests(unittest.TestCase):
 
 class PanLexTests(unittest.TestCase):
     def test_counts_distinct_expressions(self):
-        with mock.patch.object(panlex, "_open", return_value=io.BytesIO(TSV.encode())):
+        with mock.patch.object(panlex, "stream", side_effect=lambda url, consume, **kw: consume(io.BytesIO(TSV.encode()))):
             self.assertEqual(panlex.count("yor.tsv"), ("yor", 2, 3, ["yor-000"]))
 
 

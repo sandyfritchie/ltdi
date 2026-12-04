@@ -8,6 +8,7 @@ def test_chinese_labels():
     assert to_ltdi("zh-Hant") == "cmn"
     assert to_ltdi("zh-HK") == "yue"       # Hong Kong: Cantonese
     assert to_ltdi("zh-HK", speech=True) == "yue"
+    assert to_ltdi("zh-Hant-HK") == to_ltdi("zh-Hant-MO") == "yue"  # the same locales with their script named
 
 
 def test_speech_and_text_locales():
@@ -34,7 +35,7 @@ def test_longer_tags_fall_back_through_shorter_ones():
     assert to_ltdi("pa-Arab-IN") == "pnb"  # Shahmukhi wherever it's used: Western Punjabi
     assert to_ltdi("ku-Arab-IR") == "ckb"
     assert to_ltdi("az-Arab-IR") == "azb"
-    assert to_ltdi("zh-Hant-HK") == "cmn"  # the script names it before the region does
+    assert to_ltdi("zh-Hant-TW") == "cmn"  # the script names it before the region does
     assert to_ltdi("sr-Latn-RS") == "sr" and to_ltdi("en-US") == "en"
     assert to_ltdi("zh-yue") == "yue"      # grandfathered tag for Cantonese
 

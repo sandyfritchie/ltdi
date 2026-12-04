@@ -11,9 +11,10 @@ LTDI_MAX_CACHE_DAYS=N (--max-age N) re-downloads anything cached more than N day
 
 Every request goes through request(): it retries what's usually passing (rate limits, server errors,
 timeouts, dropped connections, a body cut short) with growing waits, honouring Retry-After, and gives
-up with an error that names the URL. Collectors that stream or page (Hugging Face, OPUS, PanLex) use it
-directly; cached bodies are written to a temporary file first, so an interrupted run can't leave a
-truncated one behind."""
+up with an error that names the URL. Collectors that page (Hugging Face) use it directly; those that
+stream a large body (PanLex, the OPUS language check's model) use stream(), which starts the whole read
+again when the connection drops partway. Cached bodies are written to a temporary file first, so an
+interrupted run can't leave a truncated one behind."""
 
 from __future__ import annotations
 
@@ -23,6 +24,8 @@ import http.client
 import json
 import os
 import socket
+import ssl
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -46,12 +49,16 @@ class FetchError(RuntimeError):
 
 def _wait(attempt: int, err: Exception | None) -> float:
     after = 0
-    if isinstance(err, urllib.error.HTTPError):
+    if isinstance(err, urllib.error.HTTPError) and err.headers is not None:
         try:
-            after = int(err.headers.get("Retry-After") or 0)
+            after = max(0, int(err.headers.get("Retry-After") or 0))
         except ValueError:  # an HTTP date; the backoff will do
             after = 0
     return min(after or 5 * 2 ** attempt, MAX_WAIT)
+
+
+# Worth trying again: a dropped or reset connection, a body cut short, a timeout, a TLS hiccup
+TRANSIENT = (urllib.error.URLError, http.client.HTTPException, ConnectionError, socket.timeout, TimeoutError, ssl.SSLError)
 
 
 def request(url: str, *, method: str = "GET", headers: dict | None = None, timeout: float = 60,
@@ -67,16 +74,30 @@ def request(url: str, *, method: str = "GET", headers: dict | None = None, timeo
             with resp:
                 return resp.read(), resp.headers
         except urllib.error.HTTPError as e:
+            e.close()
             if e.code not in RETRY_STATUS or attempt == tries - 1:
                 raise FetchError(f"{method} {url}: HTTP {e.code} after {attempt + 1} tries", e.code) from e
             err = e
-        except (urllib.error.URLError, http.client.IncompleteRead, http.client.RemoteDisconnected,
-                ConnectionError, socket.timeout, TimeoutError) as e:
+        except TRANSIENT as e:
             if attempt == tries - 1:
                 raise FetchError(f"{method} {url}: {e} after {attempt + 1} tries") from e
             err = e
         time.sleep(_wait(attempt, err))
     raise FetchError(f"{method} {url}: no tries")
+
+
+def stream(url: str, consume, *, timeout: float = 300, tries: int = TRIES, **kw):
+    """consume(response) for url's body read as it arrives; when the connection drops partway (a reset,
+    a body cut short), the whole read starts again, up to tries times. consume must start afresh each time."""
+    for attempt in range(tries):
+        try:
+            with request(url, timeout=timeout, read=False, tries=tries, **kw) as r:
+                return consume(r)
+        except TRANSIENT as e:
+            if attempt == tries - 1:
+                raise FetchError(f"GET {url}: {e} partway through, after {attempt + 1} tries") from e
+            time.sleep(_wait(attempt, e))
+    raise FetchError(f"GET {url}: no tries")
 
 # What this run has used since the last reset(): url -> (sha256, download day)
 USED: dict[str, tuple[str, str]] = {}
@@ -124,7 +145,8 @@ def fetch(url: str, *, cache: bool = True) -> bytes:
             return body
     body, _ = request(url)
     CACHE.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".part")  # never a half-written body under the real name
+    # never a half-written body under the real name; one temporary name per thread, for collectors that fetch in parallel
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.part")
     tmp.write_bytes(body)
     tmp.replace(path)
     meta = _write_meta(path, url, body, dt.date.today().isoformat())

@@ -75,15 +75,19 @@ def yodas(codes: set[str]) -> dict[str, float]:
         n = int(n)
         if not n:
             continue
-        picks = sorted({round(i * (n - 1) / max(1, SAMPLE - 1)) for i in range(min(n, SAMPLE))})
-        secs = 0.0
+        # up to SAMPLE shards spread evenly from first to last (all of them when there are fewer)
+        k = min(n, SAMPLE)
+        picks = sorted({round(i * (n - 1) / max(1, k - 1)) for i in range(k)})
+        secs, read = 0.0, 0
         for i in picks:
             try:
                 text = fetch_text(YODAS_DUR.format(subset=subset, shard=i))
             except Exception:
                 continue
             secs += sum(float(line.split()[-1]) for line in text.splitlines() if line.strip())
-        hours[code] = hours.get(code, 0) + secs / 3600 * n / len(picks)
+            read += 1
+        if read:  # scaled up from the shards actually read
+            hours[code] = hours.get(code, 0) + secs / 3600 * n / read
     return hours
 
 

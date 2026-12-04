@@ -24,7 +24,9 @@ jobs:
       - run: pip install openpyxl
       - name: Download
         run: python -m ltdi.collectors.census_languages --fetch
+      - name: Turn the downloads into the census table
+        run: python -m ltdi.collectors.census_languages
       - uses: ./.github/actions/rebuild
         with:
-          add: data/sources/
+          add: data/sources/ data/census_languages.csv
           message: "Census languages: sources from run ${{ github.run_id }}"

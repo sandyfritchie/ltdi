@@ -30,7 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 UA = "ltdi-collector/0.1 (+https://github.com/sandyfritchie/ltdi)"
 FILES = ["config/resources.csv", "config/organisations.csv", "config/speech_datasets.csv", "config/services.csv",
-         "config/openslr_archives.csv", "data/dataset_access.csv", "data/mdc_datasets.csv", "data/licensed_speech.csv"]
+         "config/openslr_archives.csv", "data/dataset_access.csv", "data/mdc_datasets.csv", "data/licensed_speech.csv", "data/manual/vendors.lists.csv"]
 URL = re.compile(r"https?://[^\s,;\"')<>|]+")
 # Per-language URLs of one shape: a sample shows whether the shape still works
 SAMPLED = re.compile(r"huggingface\.co/(datasets|models)\?|vocab\.panlex\.org|opus\.nlpl\.eu/results|pageviews\.wmcloud|"
@@ -72,20 +72,21 @@ _locks: dict[str, threading.Semaphore] = defaultdict(lambda: threading.Semaphore
 def check(url: str) -> tuple[int, str, str]:
     host = re.sub(r"^https?://", "", url).split("/")[0]
     ctx = ssl.create_default_context()
+    method = "HEAD" if DOWNLOADS.search(url) else "GET"
     for attempt in range(3):
         with _locks[host]:
             headers = {"User-Agent": UA, "Accept": "*/*"}
             if host == "huggingface.co" and os.environ.get("HF_TOKEN"):
                 headers["Authorization"] = f"Bearer {os.environ['HF_TOKEN']}"
-            req = urllib.request.Request(url, headers=headers,
-                                         method="HEAD" if DOWNLOADS.search(url) else "GET")
+            req = urllib.request.Request(url, headers=headers, method=method)
             try:
                 with urllib.request.urlopen(req, timeout=40, context=ctx) as r:
                     if req.get_method() == "GET":
                         r.read(4096)
                     return r.status, r.geturl(), ""
             except urllib.error.HTTPError as e:
-                if e.code == 405 and req.get_method() == "HEAD":
+                if e.code == 405 and method == "HEAD":  # HEAD not allowed: ask with GET instead
+                    method = "GET"
                     continue
                 if e.code in (429, 502, 503, 504) and attempt < 2:
                     time.sleep(30 * (attempt + 1))

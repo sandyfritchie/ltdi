@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import csv
 import json
-import re
 from functools import lru_cache
 
 from . import CONFIG, DATA

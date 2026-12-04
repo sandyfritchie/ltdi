@@ -39,7 +39,7 @@ const mods = {};
 for (const f of order) {
   const src = fs.readFileSync(path.join(dir, f), 'utf8');
   const ast = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'module', ranges: true });
-  const scope = eslintScope.analyze(ast, { ecmaVersion: 2022, sourceType: 'module' }).acquire(ast);  // the module scope
+  const scope = eslintScope.analyze(ast, { ecmaVersion: 2022, sourceType: 'module' }).acquire(ast, true);  // the module scope (inside the global one)
   const exported = new Set();
   for (const st of ast.body) {
     if (st.type === 'ImportDeclaration' && !st.specifiers.every(s => s.type === 'ImportSpecifier' && s.imported.name === s.local.name))

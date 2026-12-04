@@ -48,6 +48,13 @@ def stale(days: int, today: dt.date) -> list[dict]:
                 if key not in lists:
                     lists[key] = {"indicator": r["indicator"], "source": r["source"], "url": r["url"],
                                   "retrieved": r["retrieved"], "collector": f"ltdi/collectors/{path.stem}.py"}
+    # lists kept by hand in data/manual/ (benchmark results read from a page, say), by their own retrieved dates
+    for path in sorted((ROOT / "data" / "manual").glob("*.csv")):
+        with path.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("retrieved") and r.get("url"):
+                    lists.setdefault((r["indicator"], r["url"]), {"indicator": r["indicator"], "source": r["source"], "url": r["url"],
+                                                                  "retrieved": r["retrieved"], "collector": f"data/manual/{path.name}"})
     out = []
     for x in lists.values():
         age = (today - dt.date.fromisoformat(x["retrieved"])).days

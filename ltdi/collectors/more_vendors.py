@@ -15,7 +15,6 @@ for it, not only the first one tracked. Each is read from its provider's own pag
   Amazon      Textract's text detection languages (its Category 3, which DetectDocumentText uses), the
               15 languages Amazon Nova is optimized for (it accepts 200 but names only these), and
               Comprehend's language detection
-  Adobe       Acrobat's OCR languages
   Samsung     Galaxy AI: Writing Assist (an LLM writing tool, like Apple Intelligence's Writing Tools),
               from its Galaxy AI page, and the translating features (Live Translate, Interpreter), from
               its October 2026 announcement
@@ -33,7 +32,7 @@ from __future__ import annotations
 import base64
 import re
 
-from ..htmltables import tables, text as page_text
+from ..htmltables import text as page_text
 from ..http import fetch
 from ..records import Record
 from ._common import ltdi_codes
@@ -50,7 +49,6 @@ ALIBABA_TTS = "https://www.alibabacloud.com/help/en/model-studio/tts-model"
 TEXTRACT = "https://docs.aws.amazon.com/textract/latest/dg/supported-languages.md"
 NOVA = "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.md"
 COMPREHEND = "https://docs.aws.amazon.com/comprehend/latest/dg/how-languages.md"
-ADOBE = "https://helpx.adobe.com/acrobat/web/share-review-and-export/export-and-print/ocr-supported-languages.html"
 GALAXY_AI = "https://www.samsung.com/sa_en/galaxy-ai/"
 # Samsung's October 2026 announcement (docs_vendors.py reads Bixby's languages from it): the translating
 # features' languages, newer than the Galaxy AI page's
@@ -72,7 +70,6 @@ META = {  # indicator: (source, url, fewest languages a healthy read gives)
     "llm_app_samsung": ("Samsung Galaxy AI Writing Assist", GALAXY_AI, 25),
     "mt_samsung": ("Samsung Galaxy AI Live Translate and Interpreter", GALAXY_NEWS, 15),
     "ocr_amazon": ("Amazon Textract text detection", TEXTRACT, 30),
-    "ocr_adobe": ("Adobe Acrobat OCR languages", ADOBE, 10),
     "va_copilot_voice": ("Microsoft Copilot Voice languages", COPILOT, 40),
     "lid_amazon": ("Amazon Comprehend language detection", COMPREHEND, 80),
     "lid_azure": ("Azure AI Language language detection", AZURE_LID, 80),
@@ -123,6 +120,7 @@ def apple_section(url: str, section: str) -> list[str]:
     h = text(url)
     i = h.index(f'<section id="{section}"')
     j = h.find("<section", i + 10)
+    j = len(h) if j == -1 else j  # the last section runs to the end of the page
     items = [re.sub(r"<[^>]+>", "", li).strip() for li in re.findall(r"(?s)<li[^>]*>(.*?)</li>", h[i:j])]
     # "Chinese (Simplified) - not available in China mainland"
     return [re.sub(r"\s+[-–]\s+.*$", "", i) for i in items if i]
@@ -214,11 +212,6 @@ def comprehend() -> tuple[set[str], int]:
     return out, len(pairs)
 
 
-def adobe() -> list[str]:
-    cells = [c for t in tables(text(ADOBE)) if t["heading"].startswith("Supported languages") for r in t["rows"] for c in r]
-    return [c.strip() for c in cells if c.strip()]
-
-
 def galaxy_ai(feature: str) -> list[str]:
     m = re.search(re.escape(feature) + r" supported languages:\s*([^\n]+)", lines(GALAXY_AI))
     return split(m.group(1)) if m else []
@@ -250,6 +243,7 @@ def grok() -> list[str]:
 
 def collect() -> list[Record]:
     _read.clear()
+    UNRESOLVED.clear()  # what this collector couldn't place, not what an earlier one in the same run couldn't
     found, entries = {}, {}
 
     def by_names(ind, names, speech=False):
@@ -261,7 +255,7 @@ def collect() -> list[Record]:
     by_names("proof_grammarly", grammarly())
     stt, tts = voxtral()
     for ind, pairs in (("asr_mistral", stt), ("tts_mistral", tts)):
-        found[ind] = {c for n, cc in pairs if (c := code(cc.replace("_", "-"), True, n) or next(iter(named([n], ind)), None))}
+        found[ind] = {c for n, cc in pairs if (c := code(cc.replace("_", "-"), True, n) or next(iter(named([n], ind, speech=True)), None))}
         entries[ind] = len(pairs)
     found["asr_alibaba"], entries["asr_alibaba"] = alibaba(ALIBABA_ASR, "Models and languages", "Thank you!", "asr_alibaba")
     found["tts_alibaba"], entries["tts_alibaba"] = alibaba(ALIBABA_TTS, "Languages and dialects \n", "Thank you!", "tts_alibaba")
@@ -271,7 +265,6 @@ def collect() -> list[Record]:
     by_names("llm_app_samsung", galaxy_ai("Writing Assist"))
     by_names("mt_samsung", galaxy_translation())
     by_names("ocr_amazon", textract())
-    by_names("ocr_adobe", adobe())
     by_names("va_copilot_voice", between(
         COPILOT, "The following spoken languages are supported for voice conversations with Copilot in a personal Microsoft account.",
         "What causes an unsupported-language error?"), speech=True)

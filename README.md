@@ -20,7 +20,7 @@ LTDI data derived from it carries the same licence (see [Licence](#licence)).
 
 ## Status
 
-Every language in LinguaMeta (7,452 after macrolanguage rules), 11 technologies, 93 services and 167
+Every language in LinguaMeta (7,452 after macrolanguage rules), 11 technologies, 112 services and 195
 indicators, scored end to end with a static site. Commercial coverage is read from each
 provider's published language lists; data from FineWeb-2, OPUS, Universal Dependencies, Wikipedia,
 open speech datasets, the Hugging Face Hub and public benchmarks.
@@ -157,7 +157,7 @@ any name it can't resolve.
 | Tech | Translation | Google Translate (its language menu, read by hand: `ltdi/collectors/translate_app.py`), Azure Translator, DeepL, Amazon Translate, Apple Translate (the Translate app), Alibaba Cloud Qwen-MT, Cohere Command A Translate (`ltdi/collectors/docs_vendors.py`), Samsung Galaxy AI's Live Translate and Interpreter (`ltdi/collectors/more_vendors.py`); NLLB-200 and MADLAD-400 MT (open; MADLAD-400 only for the languages its paper evaluates that are in MADLAD-400, `ltdi/collectors/open_tools.py`); depth: DeepL and Azure Translator per-language features | automated |
 | Tech | LLMs | Availability: the Gemini, Copilot (its text languages and its Copilot Voice languages), ChatGPT, Claude and Grok app language lists (ChatGPT's and Claude's are the languages of the app's language setting, and Grok's those of its App Store listing, so they count where they name a language and are left out where they don't: `listed_only` in methodology.toml), Apple Intelligence's and Samsung Galaxy AI's writing tools (Writing Tools, Writing Assist), and the model language lists of Meta AI (Llama 4), Mistral AI, Qwen (Qwen3), Cohere (Command A+, labelled "Model language list" on language pages; `ltdi/collectors/docs_vendors.py`) and Amazon Nova (the 15 languages it is optimized for; it accepts 200 but names only these; `ltdi/collectors/more_vendors.py`), and Cohere Labs' open-weight Tiny Aya as an open model (Gemma 4, Muse Glimmer and DeepSeek publish no list of languages, so they're left out); ChatGPT's transcribed by hand from OpenAI's help page (`ltdi/collectors/openai_docs.py`), the other four from each company's page (`ltdi/collectors/llm_lists.py`). Quality, scored: AfroBench's GPT-4o and Gemini 1.5 Pro translation from English into 56 African languages (FLORES-200 chrF, scaled from 25 to 50; at or above the top of the scale a result counts in full), and Global PIQA (2026), the best of Gemini 3.1 Pro, GPT-5.4 and Claude Sonnet 4.6 in 111 languages, as "Frontier models" (accuracy, scaled from 70% to 90%; chance is 50%; `ltdi/collectors/llm_results.py`). Shown in their own row on language pages, with the result, but not scored: Anthropic's Global-MMLU for Claude Fable 5.2 and OpenAI's MMMLU for o3, which the companies measured themselves; and, for languages Global PIQA doesn't cover, MMLU-ProX (2025), the best of the published models (mostly open ones), as "Published models" | automated; Anthropic's scores read by hand |
 | Tech | Interface language | iOS system languages, Android system translations (the Android Open Source Project's framework resources, since Google publishes no list; `ltdi/collectors/docs_vendors.py`), Windows display languages, Microsoft 365 display languages; Firefox (open, volunteer-translated); MediaWiki (Wikipedia's software; open, translated on translatewiki.net), counted where at least 100 of its core interface messages were translated or updated in the past year, or 90% are translated (`ltdi/collectors/mediawiki.py`; translatewiki.net's own statistics can't be read by a script); depth: full or partial translation on Windows and Microsoft 365 | automated |
-| Tech | Text recognition (OCR) | Google Cloud Vision, Azure AI Vision, iOS Live Text, ABBYY FineReader, Mistral OCR (`ltdi/collectors/docs_vendors.py`), Amazon Textract (its text detection languages), Adobe Acrobat (`ltdi/collectors/more_vendors.py`); Tesseract (open); depth: Google's supported vs experimental, Azure handwriting | automated |
+| Tech | Text recognition (OCR) | Google Cloud Vision, Azure AI Vision, iOS Live Text, ABBYY FineReader, Mistral OCR (`ltdi/collectors/docs_vendors.py`), Amazon Textract (its text detection languages, `ltdi/collectors/more_vendors.py`); Tesseract (open); depth: Google's supported vs experimental, Azure handwriting | automated |
 | Tech | Spelling and grammar | Microsoft 365 proofing tools, Google Chrome's spell checker (the dictionaries Chromium ships; Google Docs' spelling and grammar suggestions cover six of its languages), Apple's spelling correction on macOS, DeepL Write, Grammarly (`ltdi/collectors/more_vendors.py` and `deepl.py`); LibreOffice Hunspell dictionaries and LanguageTool (open) | automated |
 | Checklists only | Word-frequency lists (not scored: the web text behind them is mostly what FineWeb-2 measures) | Corpus Crawler's language table (pinned), linking each language's list; shown in the keyboard and spelling readiness checklists and on language pages (`ltdi/collectors/corpuscrawler.py`) | automated |
 | Tech | Voice assistant (half weight) | Each company's assistant, old and new generations together: Google Assistant / Gemini for Home (speakers and displays; Gemini for Home's early-access languages are read from Google's help page), Siri, and Alexa / Alexa+ (Alexa's skills languages; Amazon publishes no language list for Alexa+, so Alexa+'s are those named in Amazon's launch announcements, or a country's main language where only the country is named; checked November 2026), Samsung's Bixby (the languages in Samsung's October 2026 announcement, `ltdi/collectors/docs_vendors.py`), and the AI apps' voice modes, ChatGPT Voice and Claude voice mode (each app's voice language setting, read from the app in November 2026, since neither company publishes a list) and Copilot Voice (Microsoft's list of its spoken languages; Gemini Live, Meta AI's voice and Grok's voice mode publish none) | automated, and read by hand |
@@ -322,8 +322,8 @@ both, since voices are now often trained on many speakers' recordings. Omnilingu
 shown: each is measured on held-out data from that language's own training sources, for most small
 languages a few readers of Bible recordings, so they read far better than the model does on everyday
 speech. For speech, ticks mark the languages in FLEURS and those in FLORES+ (`ltdi/collectors/flores_plus.py`), the text FLEURS speakers read aloud. The CSV adds **readiness**, the ingredients a team would look for before
-building (transcribed speech, an open model, a published error rate, a public test set and text for a
-language model, for speech-to-text). **Ready to build** marks the languages with enough data to build
+building (transcribed speech, an open model, a public test set and text for a language model, for
+speech-to-text). **Ready to build** marks the languages with enough data to build
 from and a public test set: for speech-to-text, 100 hours or more of commercially licensed speech
 (test sets aside) and FLEURS or Common Voice; for text-to-speech, 10 hours of commercially licensed
 speech suited to voices (judged by listening, so no recorded test set); for translation, 100,000
@@ -470,7 +470,8 @@ is S where an open model covers the language, M where only open data does (for t
 of speech a voice can be built from, so not YODAS2's YouTube audio), and L otherwise. An open
 model counts only where a company could ship it: its licence allows commercial use (not NLLB-200, MMS or
 Tiny Aya), it isn't formant synthesis (eSpeak NG), and for speech-to-text the language is in FLEURS or
-has 50 hours of open speech;
+has 50 hours of open speech. No open voice tracked meets that bar (MMS-TTS is non-commercial and eSpeak
+NG is formant synthesis), so shipping text-to-speech is M at best, and a voice assistant L;
 collecting speech is M with 5 hours or more of open speech, L with less and XL with none. A voice
 assistant joins speech-to-text, an LLM and text-to-speech: M where open models for all three cover
 the language, L for two and XL for one or none. Open LLMs are those whose makers publish a list of
@@ -486,13 +487,14 @@ languages whose opportunities would reach most people first, and those with only
 together at the end. Scoring prints
 how many cards each rule produced.
 
-Potential users can be counted three ways (the site lets you switch):
+Each opportunity carries a priority for three ways of counting potential users (the site ranks by
+users in five years):
 
 - **All speakers**, from LinguaMeta.
 - **Users today**: speakers online, from World Bank internet-use data weighted by
-  LinguaMeta's per-country speaker counts. Voice technologies count everyone
-  online; text technologies count only those who can also read and write text on
-  a phone (Global Findex), falling back to adult literacy.
+  LinguaMeta's per-country speaker counts, for voice and text technologies alike
+  (an estimate of who can also text, from Global Findex, was dropped: too few
+  countries are surveyed).
 - **Users in five years** (default): internet use projected on its recent trend
   (at most 4 points a year, slowing near saturation) times population growth,
   with a momentum boost of 1 + log2(growth in users) / 2, capped at 2.

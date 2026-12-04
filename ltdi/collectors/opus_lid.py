@@ -38,7 +38,7 @@ from pathlib import Path
 
 from .. import CACHE, DATA
 from ..crosswalk import to_ltdi
-from ..http import fetch_json, request
+from ..http import fetch_json, request, stream
 from .opus import API, LANGUAGES, MINED
 
 MODEL_REPO = "https://huggingface.co/cis-lmu/glotlid"
@@ -122,10 +122,13 @@ def model():
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".part")
-        with request(MODEL_URL, timeout=600, read=False) as r, tmp.open("wb") as f:
-            while chunk := r.read(CHUNK):
-                f.write(chunk)
-        tmp.rename(path)
+
+        def save(r):  # from the start each time stream() tries
+            with tmp.open("wb") as f:
+                while chunk := r.read(CHUNK):
+                    f.write(chunk)
+        stream(MODEL_URL, save, timeout=600)
+        tmp.replace(path)
     return fasttext.load_model(str(path))
 
 

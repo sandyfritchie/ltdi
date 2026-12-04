@@ -269,6 +269,22 @@ def country_online() -> dict[str, float]:
     return {c: v for c, (_, v) in latest.items()}
 
 
+def country_online_5y() -> tuple[dict[str, float], dict[str, float]]:
+    """({country: share using the internet five years on, as projected by the connectivity collector},
+    {country: population growth over those five years}), so Plan counts the people a language would
+    reach in five years in the countries a filter chooses, as the collector does for each language."""
+    path = DATA / "countries.csv"
+    online, growth = {}, {}
+    if path.exists():
+        with path.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["indicator"] == "internet_5y" and r["value"]:
+                    online[r["country"]] = round(float(r["value"]) / 100, 3)
+                elif r["indicator"] == "pop_growth" and r["value"]:
+                    growth[r["country"]] = round((1 + float(r["value"]) / 100) ** 5, 3)
+    return online, growth
+
+
 def _dump(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
@@ -432,6 +448,7 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
     country_names = {c["code"]: c["name"] for l in scores["languages"] for c in l["countries"] if c["code"] not in NOT_PLACES}
     index |= {"country_regions": {c: REGION_CODE[r] for c, r in country_region.items() if r in REGION_CODE},
               "country_online": country_online()}
+    index["country_online_5y"], index["country_growth_5y"] = country_online_5y()
     from .demand import country_literacy
     # each country's most widely spoken language (not counting census-only immigrant languages), for literacy
     most = {}
@@ -566,10 +583,11 @@ def speech_by_kind(facts: dict, resources: dict, commercial: bool = False) -> li
 
 
 def usable_hours(facts: dict, resources: dict) -> float:
-    """Open transcribed speech whose licence permits commercial use (resources.csv: commercial = yes)."""
+    """Open transcribed speech whose licence permits commercial use (resources.csv: commercial = yes),
+    leaving out test sets (FLEURS), as open_speech_hours does."""
     return math.fsum(f["value"] for i, f in facts.items()  # fsum: the same result on every Python version
                      if (i.startswith("speech_") or i in ("cv_validated_hours", "cv_spontaneous_hours"))
-                     and resources.get(i, {}).get("commercial") == "yes")
+                     and SPEECH_KIND.get(i) != "benchmark" and resources.get(i, {}).get("commercial") == "yes")
 
 
 def planner_fields(l: dict, facts: dict, resources: dict) -> dict:
@@ -585,10 +603,12 @@ def planner_fields(l: dict, facts: dict, resources: dict) -> dict:
         out["o5s"] = round(v("reach_voice_share_5y"), 3)  # the share of its speakers that is, for the Plan table
     if v("open_speech_hours"):
         out["sh"] = round(v("open_speech_hours"), 1)
-        out["shc"] = round(usable_hours(facts, resources), 1)
+        # never more than the total, which counts a clip shared by two datasets once
+        out["shc"] = round(min(usable_hours(facts, resources), v("open_speech_hours")), 1)
         out["sk"] = speech_by_kind(facts, resources)  # [read, spontaneous, broadcast, benchmark]
-        if out["shc"] < out["sh"]:
-            out["skc"] = speech_by_kind(facts, resources, commercial=True)
+        skc = speech_by_kind(facts, resources, commercial=True)
+        if sum(skc[:3]) < sum(out["sk"][:3]) - 0.05:  # some training data isn't licensed for commercial use
+            out["skc"] = skc
         # each dataset's hours, for the Plan table's hover text
         out["sd"] = {i: round(f["value"], 1) for i, f in facts.items() if i in SPEECH_KIND and (f["value"] or 0) >= 0.05}
     if v("web_text_words"):
