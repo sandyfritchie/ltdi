@@ -259,11 +259,14 @@ const markKey = used => [used.includes(MARKS.own) ? `${MARKS.own} Measured by it
   used.includes('W') ? 'WER = word error rate' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
 // a disclosure triangle, drawn the same for every drop-down in the panels
 export const TW = '<span class="tw" aria-hidden="true"></span>';
-function provList(l, key, facts, vfacts, wname) {
+// Every source on the page in one table, at its foot: a group for each technology, then the data measures,
+// so a name isn't repeated on every line; open speech in detail after it
+function sourcesPanel(l) {
+  const facts = DATA.facts[l.code] || {}, vfacts = (DATA.via || {})[l.code], w = BY[l.written_in], wname = w ? w.name : '';
   let body = '', n = 0, marks = '';
   const head = cols => `<thead><tr>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>`;
-  if (key === 'tech') {  // a table, grouped by technology, so its name isn't repeated on every line
-    const groups = [];
+  const groups = [];
+  {
     for (const [tk, t] of Object.entries(CFG.tech.technologies)) {
       const rows = [];
       const add = (fs, thru) => {
@@ -284,24 +287,25 @@ function provList(l, key, facts, vfacts, wname) {
       if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${TICON[tk] || ''}${esc(t.label)}</th></tr>${rows.join('')}</tbody>`);
       n += rows.length;
     }
-    if (groups.length) body = `<div class="ptable"><table>${head(['Service', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
-  } else {
+  }
+  {  // the data measures, each with its value as the detail
     const rows = [];
     const add = (label, id) => {
-      if (facts[id]) rows.push(provRow(label, facts[id]));
-      if (vfacts && vfacts[id] && vfacts[id] !== facts[id]) rows.push(provRow(label, vfacts[id], { thru: wname }));
+      if (facts[id]) rows.push(provRow(label, facts[id], { detailCol: true, detail: esc(showValue(facts[id])) }));
+      if (vfacts && vfacts[id] && vfacts[id] !== facts[id]) rows.push(provRow(label, vfacts[id], { thru: wname, detailCol: true, detail: esc(showValue(vfacts[id])) }));
     };
-    for (const [ik, spec] of Object.entries(CFG[key].indicators)) {
+    for (const [ik, spec] of Object.entries(CFG.data.indicators)) {
       add(spec.label, ik);
       if (spec.narrowed_by) add(spec.label + ' · Bible-site share', spec.narrowed_by);
     }
-    if (key === 'data') add('Word-frequency list (not scored; in the keyboard and spelling checklists)', 'wordlist_corpuscrawler');
-    n = rows.length;
-    if (rows.length) body = `<div class="ptable"><table>${head(['Indicator', 'Source', 'Retrieved', 'Notes'])}<tbody>${rows.join('')}</tbody></table></div>`;
+    add('Word-frequency list (not scored; in the keyboard and spelling checklists)', 'wordlist_corpuscrawler');
+    if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${esc(CFG.data.label)}</th></tr>${rows.join('')}</tbody>`);
+    n += rows.length;
   }
-  const speech = key === 'data' ? speechDetail(l, facts) : '';
+  if (groups.length) body = `<div class="ptable"><table>${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
+  const speech = speechDetail(l, facts);
   if (!body && !speech) return '';
-  return `<details class="prov"><summary>${TW}<span class="dd-title">Sources, dates and notes</span> <span class="muted">· ${n}</span></summary>${body}${speech}</details>`;
+  return `<section class="srcpanel"><details class="prov"><summary>${TW}<span class="dd-title">Sources, dates and notes</span> <span class="muted">· ${n}</span></summary>${body}${speech}</details></section>`;
 }
 // A panel's tiles: the first row of five shown, the rest behind a drop-down like the panel's others
 const ROW = 5;
@@ -378,7 +382,6 @@ function dimPanel(l, key, color) {
         <b class="dt-n">${big(ms.value)} requests</b><div class="missing">Not scored.</div></div>`);
     body += tileRows('data', dtiles, 'More data');
   }
-  body += provList(l, key, facts, vfacts, wname);
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
   return `<section class="dim wide${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" style="--c:var(${color})"><div class="dim-top"><h3>${esc(CFG[key].label)}${provMenu}<span class="hs">${d.score.toFixed(2)}</span></h3>${bar(d.score)}</div>
     <div class="dim-body">${vd && vd.score !== d.score ? `<div class="thru-dim">${esc(wname)}’s written resources counted in: ${vd.score.toFixed(2)}</div>` : ''}${d.raw < d.score ? `<div class="thru-dim">${d.raw.toFixed(3)} before the floor of ${DATA.config.meta.floor}</div>` : ''}${body}</div></section>`;
@@ -605,6 +608,7 @@ export async function language(code) {
     </div>
     <div class="dims">${['tech', 'data'].map(k => dimPanel(l, k, DIMS.find(d => d[0] === k)[2])).join('')}</div>
     ${oppPanel(l)}
+    ${sourcesPanel(l)}
     <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">send a correction on GitHub</a>.</p>`;
   bindMiniMap(l);
   bindHear();

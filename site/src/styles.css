@@ -367,6 +367,9 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .thru-line { font-size: 12px; color: var(--muted); margin-top: -2px; }
 .email { font-family: var(--font-mono); font-size: .92em; user-select: all; }
 details.prov { margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 10px; font-size: 13px; }
+/* a language page's sources: one small grey panel under Opportunities */
+.srcpanel { margin: 16px 0 0; padding: 10px 16px; border-radius: 8px; background: color-mix(in srgb, var(--ink) 5%, var(--bg)); }
+.srcpanel > details.prov { margin: 0; border: 0; padding: 0; }
 details.prov summary { cursor: pointer; }
 /* open transcribed speech in detail, under its own heading inside "Sources, dates and notes" */
 .prov-speech { margin-top: 18px; }
