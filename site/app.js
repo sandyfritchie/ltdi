@@ -1146,7 +1146,8 @@ const NOTE_RULES = [
   [/^(HPLT 3\.0|MADLAD-400) holds more than .*?, so it's used instead(; its words are estimated from its characters.*)?$/, (_, s, est) => `${s}, the largest source` + (est ? '; words estimated from characters' : '')],
   [/^English is not in FineWeb-2; FineWeb \(English\) holds ~15T tokens\. Recorded at a nominal 1T words.*$/, 'Not in FineWeb-2; FineWeb’s ~15T tokens recorded as 1T words'],
   [/^Active in the past year\. ([\d,]+) interface messages translated or updated in the year to [\d-]+; (\d+%) of MediaWiki's interface translated.*$/, '$2 translated; $1 messages updated in the past year'],
-  [/^Read from the (.+?) on \d+ \w+ \d{4}: ([\d,]+ (?:entries|languages))\..*$/, 'From the $1: $2'],
+  [/^Read from the (.+?) on \d+ \w+ \d{4}: ([\d,]+ (?:entries|languages))\..*$/, (_, w, n) =>
+    `From ${w.replace(/^.*?\b((?:web )?app)'s /, '$1 ').replace(/\blanguage /i, '').toLowerCase()}: ${n}`],
   [/^([\d,]+) articles listed; counted up to ([\d,]+) per active editor, since most beyond that are bot-generated$/, '$1 listed; up to $2 per active editor counted, as the rest are mostly bots'],
   [/^FineWeb-2's share of the documents from Bible-related sites, standing in for HPLT 3\.0's, which isn't published$/, 'FineWeb-2’s, as HPLT 3.0 publishes none'],
   [/^FineWeb-2's share of the documents from Bible-related sites.*$/, 'Share of documents from Bible sites'],
@@ -1181,13 +1182,31 @@ const fmtDay = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString(
 // One row of the sources table: what, any figure or detail, its source(s), when retrieved, and notes
 // a value drawn from several pages lists each: the source's name links the first, the others follow by address
 const shortUrl = u => { const m = u.match(/^https?:\/\/(?:www\.)?([^/]+)(?:\/.*\/([^/?#]+))?/); return m ? m[1] + (m[2] ? `/…/${m[2]}` : '') : u; };
-const srcLink = f => { const [u, ...more] = (f.url || '').split(' ').filter(Boolean);
-  return !u ? esc(f.source) : `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(f.source)}</a>`
+// A source's name without what the row already says: the item's name and its provider's ("Google Translate's
+// language menu" on the Google Translate row is "Language menu"); the full name where nothing would be left
+const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function srcText(src, label, prov) {
+  const names = [label, prov && PROV_ALL[prov], prov && (PROV_ALL[prov] || '').split(' ')[0]].filter(Boolean);
+  let t = src;
+  for (let again = true; again;) {
+    again = false;
+    for (const n of names) {
+      const m = t.match(new RegExp(`^${reEsc(n)}(?:'s)?(?:\\s+|$)`, 'i'));
+      if (m && !/^\d/.test(t.slice(m[0].length))) { t = t.slice(m[0].length); again = true; }
+    }
+  }
+  for (const n of names) t = t.replace(new RegExp(`\\s*\\(${reEsc(n)}\\)`, 'i'), '');
+  t = t.replace(/^\((.*)\)$/, '$1').trim();
+  return t.length < 4 || t === src ? src : t[0].toUpperCase() + t.slice(1);
+}
+const srcLink = (f, label, prov) => { const [u, ...more] = (f.url || '').split(' ').filter(Boolean);
+  const name = label ? srcText(f.source, label, prov) : f.source;
+  return !u ? esc(name) : `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(name)}</a>`
     + more.map(x => `<br><a class="small" href="${esc(x)}" target="_blank" rel="noopener">${esc(shortUrl(x))}</a>`).join(''); };
 function provRow(label, f, o = {}) {
   const more = (o.extra || []).filter(g => g && g.source && g.source !== f.source);
   return `<tr><td><b>${esc(label)}</b>${o.thru ? ` <span class="muted">through ${esc(o.thru)}</span>` : ''}</td>
-    <td>${[f, ...more].map(srcLink).join('<br>')}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td>${o.detailCol ? `<td class="det">${o.detail || ''}</td>` : ''}<td>${esc(brevity([...new Set((o.notes || [f.note]).filter(Boolean))].join(' ')))}</td></tr>`;
+    <td>${[f, ...more].map(g => srcLink(g, label, o.prov)).join('<br>')}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td>${o.detailCol ? `<td class="det">${o.detail || ''}</td>` : ''}<td>${esc(brevity([...new Set((o.notes || [f.note]).filter(Boolean))].join(' ')))}</td></tr>`;
 }
 // Who measured a quality figure, as marks on it: * by its makers, † on test data that isn't public (a key under the table)
 const MARKS = { own: '*', hidden: '\u2020' };
@@ -1245,7 +1264,7 @@ function sourcesPanel(l) {
           if (!f || (thru && f === facts[id])) continue;
           const x = svcFacts(id, fs);
           marks += x.marks + (/WER/.test(x.detail) ? 'W' : '');
-          rows.push(provRow((SVC[id] || [])[0] || DATA.labels[id] || id, f, { thru, detailCol: true, detail: x.detail, notes: x.notes, extra: x.extra }));
+          rows.push(provRow((SVC[id] || [])[0] || DATA.labels[id] || id, f, { thru, detailCol: true, detail: x.detail, notes: x.notes, extra: x.extra, prov: (SVC[id] || [])[2] }));
         }
       };
       add(facts); if (vfacts) add(vfacts, wname);
