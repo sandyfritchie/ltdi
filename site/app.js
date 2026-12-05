@@ -1544,8 +1544,9 @@ function peoplePanel(l) {
   if (sp && f.reach_voice_share_5y) stats.push([people(sp * f.reach_voice_share_5y.value * g), 'in five years']);
   const wp = f.wikipedia_pageviews && f.wikipedia_pageviews.value;
   const pie = f.mobile_android_share && f.mobile_ios_share ? osPie(f.mobile_android_share.value, f.mobile_ios_share.value) : '';
-  return `<section class="ipanel ppl"><div class="pstats">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div>
-    ${pie || wp ? `<div class="prow">${pie}${wp ? `<div class="pstat"><b class="pv p${pvBand(wp)}">${big(wp)}</b><span>Wikipedia page views</span></div>` : ''}</div>` : ''}</section>`;
+  // one grid: the figures across the top, the pie under the first two, the page views under the third
+  return `<section class="ipanel ppl"><div class="pgrid">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}
+    ${pie ? `<div class="ppie">${pie}</div>` : ''}${wp ? `<div class="pstat pwiki"><b class="pv p${pvBand(wp)}">${big(wp)}</b><span>Wikipedia page views</span></div>` : ''}</div></section>`;
 }
 // The second: a sentence written in it and a few words spoken
 function voicePanel(l) {
