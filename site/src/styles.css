@@ -336,11 +336,11 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .lhead .lscore { flex: none; align-self: flex-start; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
 @media (max-width: 669px) {  /* where the score would otherwise drop below everything */
   .lhead.lang { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 0 14px; }
-  .lhead.lang :is(.lmain, .lscore, .mapcol) { display: contents; }
+  .lhead.lang :is(.lmain, .lscore, .mapcol, .lsc-top) { display: contents; }
   .lhead.lang .lmain > * { grid-column: 1 / -1; order: 2; }
   .lhead.lang .lmain > h2 { order: 0; }
-  .lhead.lang .big { order: 1; margin-top: 12px; }
-  .lhead.lang .lsub { order: 1; justify-content: flex-start; }
+  .lhead.lang .big { order: 1; margin-top: 12px; grid-column: 1; grid-row: 2; }
+  .lhead.lang .lsub { order: 1; justify-content: flex-start; grid-column: 2; grid-row: 2; align-self: center; margin-top: 12px; }
   .lhead.lang .lrk { align-items: flex-start; text-align: left; }
   .lhead.lang .lnotes { order: 1; grid-column: 1 / -1; align-items: flex-start; text-align: left; margin-top: 8px; }
   .lhead.lang .minimap { order: 3; grid-column: 1 / -1; justify-self: start; }
@@ -357,6 +357,11 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .lhead h2 { font: 800 clamp(28px, 4.5vw, 42px)/1.05 var(--font-display); font-stretch: 80%; margin: 0; }
 .lhead h2 .auto { font-size: 20px; }
 .big { font: 800 52px/1 var(--font-display); font-stretch: 80%; }
+/* a language's score: the size of its name and on its line, with the tier and rank stacked to its left, no taller than it */
+.lhead.lang .big { font: 800 clamp(28px, 4.5vw, 42px)/1.05 var(--font-display); font-stretch: 80%; }
+.lsc-top { display: flex; align-items: center; gap: 10px; }
+.lsc-top .lrk { gap: 2px; }
+.lsc-top .lrank { margin-top: 0; line-height: 1.2; }
 .lrank { margin-top: 6px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .lmain a.uni { font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--muted); margin-inline-start: 2px; }
 .lmain a.uni.no { color: var(--ink); }
