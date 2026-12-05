@@ -380,15 +380,15 @@ function dimPanel(l, key, color) {
     const inds = Object.entries(cfg.indicators).sort(([a], [b]) => rank(a) - rank(b));
     for (const [ik, spec] of inds) {
       const f = facts[ik], n = d.indicators[ik];
-      const hover = f ? [f.source, 'Retrieved ' + fmtDay(f.retrieved), f.note].filter(Boolean).join('\n') : '';
       // web text comes from FineWeb-2, MADLAD-400 or HPLT 3.0, whichever holds most: the label names the one counted
       const name = ik === 'web_text_words' && f && f.source && ik in facts && f.source !== 'FineWeb' ? `Web text (${f.source.replace(' (clean)', '')} words)` : spec.label;
       // on one line: the label without its bracketed source or unit, which the link's page gives
       const short = name.replace(/ \(.*\)$/, '').replace(' covering the language', '');
-      const lab = f ? `<a class="indlink" href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">${esc(short)}</a>` : esc(short);
+      // the whole tile links to the source: the label's link reaches across it (.dt-link)
+      const lab = f ? `<a class="dt-link" href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener">${esc(short)}</a>` : esc(short);
       const nb = spec.narrowed_by && facts[spec.narrowed_by];  // e.g. how much of the web text is from Bible sites
       const narrow = nb && nb.value >= 0.1 && f && f.value
-        ? `<div class="missing" title="${esc(nb.note)}">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
+        ? `<div class="missing">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
       const vf = vfacts && vfacts[ik], vn = vd && vd.indicators[ik];
       const vline = vf && vn != null && vn !== n ? `<div class="thru-line">Through <a href="${LH(w.code)}">${esc(wname)}</a>: ${esc(tileValue(vf))}</div>` : '';
       dtiles.push(`<div class="dtile"><span class="dt-h">${DICON[ik] || ''}<b>${esc(tileValue(f))}</b></span><small>${lab}</small>${vline}${narrow}
@@ -396,7 +396,7 @@ function dimPanel(l, key, color) {
     }
     const ms = facts.massive_utterances;
     if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.massive_utterances}<b>${big(ms.value)} requests</b></span>
-        <small><a class="indlink" href="${esc(ms.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(`${ms.source}: ${ms.note || ''}`)}">Voice assistant data</a></small><div class="missing">Not scored.</div></div>`);
+        <small><a class="dt-link" href="${esc(ms.url.split(' ')[0])}" target="_blank" rel="noopener">Voice assistant data</a></small><div class="missing">Not scored.</div></div>`);
     body += tileRows('data', dtiles, 'More');
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
