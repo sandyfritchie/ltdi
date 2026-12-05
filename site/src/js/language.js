@@ -247,18 +247,33 @@ const NOTE_RULES = [
   // parallel text: the corpora, how much is web-mined, and the professionally translated pairs
   [/^(\d+ corpora)(?:; (\d+% web-mined))?(?:; [\d,]+ pairs listed)?(?:; checked web-mined [^;]*)?(?:; plus ([\d,]+) pairs professionally translated for Google's SMOL and GATITOS \([^)]*\))?(?:; OPUS codes .*)?$/,
     (_, c, w, p) => [c, w, p && `${p} pairs from SMOL and GATITOS`].filter(Boolean).join('; ')],
-  [/^(HPLT 3\.0|MADLAD-400) holds more than .*?, so it's used instead(; its words are estimated from its characters.*)?$/, (_, s, est) => `${s}, the largest source` + (est ? '; words estimated from characters' : '')],
+  [/^(HPLT 3\.0|MADLAD-400) holds more than .*?, so it's used instead(; its words are estimated from its characters.*)?$/, (_, s, est) => 'Largest source' + (est ? '; words estimated from characters' : '')],
   [/^English is not in FineWeb-2; FineWeb \(English\) holds ~15T tokens\. Recorded at a nominal 1T words.*$/, 'Not in FineWeb-2; FineWeb’s ~15T tokens recorded as 1T words'],
   [/^Active in the past year\. ([\d,]+) interface messages translated or updated in the year to [\d-]+; (\d+%) of MediaWiki's interface translated.*$/, '$2 translated; $1 messages updated in the past year'],
-  [/^Read from the (.+?) on \d+ \w+ \d{4}: ([\d,]+ (?:entries|languages))\..*$/, (_, w, n) =>
-    `From ${w.replace(/^.*?\b((?:web )?app)'s /, '$1 ').replace(/\blanguage /i, '').toLowerCase()}: ${n}`],
+  [/^Read from the (.+?) on \d+ \w+ \d{4}: ([\d,]+ (?:entries|languages))\..*$/, '$2'],  // the link says where
   [/^([\d,]+) articles listed; counted up to ([\d,]+) per active editor, since most beyond that are bot-generated$/, '$1 listed; up to $2 per active editor counted, as the rest are mostly bots'],
   [/^FineWeb-2's share of the documents from Bible-related sites, standing in for HPLT 3\.0's, which isn't published$/, 'FineWeb-2’s, as HPLT 3.0 publishes none'],
   [/^FineWeb-2's share of the documents from Bible-related sites.*$/, 'Share of documents from Bible sites'],
   [/^Word list for .*?, from (.+?) tokens of crawled web text$/, 'From $1 tokens of web text'],
-  [/^([\d,]+) datasets; ([\d,]+) tagged with more than 20 languages, counted in part.*$/, '$1 datasets, $2 of them with 20+ languages (counted in part)'],
+  [/^([\d,]+) datasets; ([\d,]+) tagged with more than 20 languages, counted in part.*$/, '$2 of $1 with 20+ languages, counted in part'],
   [/^[\d,]+ expressions in ([\d,]+) entries \(an expression with one of its meanings\), in (\d+ variet(?:y|ies))$/, '$1 entries in $2'],
   [/ ?Test set: .*$/, ''],
+  [/Counted from [^.;]+[.;]?\s*/g, ''],  // the row says "through" the standard already
+  [/^(\w+)-choice .*?: (\d+% is chance)$/, '$1-choice; $2'],
+  [/^Zero-shot Global-MMLU score as a percentage of the model's English score.*$/, 'Relative to its English score'],
+  [/^Translation from English on FLORES-200 \(chrF, best of three prompts\): about 50 or more reads well, under 30 is often hard to use$/, '50+ reads well; under 30 is hard to use'],
+  [/^Absolute accuracy$/, ''], [/^English: the original MMLU, which MMMLU translates$/, 'The original MMLU'],
+  [/^Registered users with an edit in the last 30 days$/, 'Edited in the last 30 days'],
+  [/^Train split, all scripts summed$/, 'All scripts'],
+  [/^Language interface pack: partly translated, over a base language$/, 'Interface pack over a base language'],
+  [/^Partial: some apps and menus stay in another language$/, 'Some menus stay in another language'],
+  [/^\d+ modern, \d+ moderate, \d+ basic, \d+ not in CLDR$/, ''], [/^None counted$/, ''], [/^None of the four$/, ''],
+  [/^From the MADLAD-400 auditors' notes on a sample: /, 'Auditors’ sample: '],
+  [/ aligned with (?:their )?transcripts/, ''], [/, transcribed;/, ';'], [/^Audiobooks \(training hours\)/, 'Audiobooks'],
+  [/^Manually transcribed monologues and conversations \(IIT Madras SPRING Lab[^)]*\)/, 'Monologues and conversations (IIT Madras)'],
+  [/^Studio recordings of single speakers reading phonetically balanced scripts/, 'Studio recordings, single speakers'],
+  [/^Unscripted speech, with human transcripts \(([^)]*) and ([^)]*)\)/, 'Unscripted speech ($1, $2)'],
+  [/; non-commercial licence;/, ';'],
   // speech datasets
   [/^Video hours with manually uploaded subtitles; (.+?)\. \d+% of a sample of its subtitle text is in the language \([^)]*\), so ([\d,]+) of ([\d,]+) hours are counted$/, 'Videos with uploaded subtitles; $1; $2 of $3 hours in the language'],
   [/^Video hours with manually uploaded subtitles/, 'Videos with uploaded subtitles'],
@@ -268,7 +283,7 @@ const NOTE_RULES = [
   [/, for the Department of Arts and Culture\)/, ')'],
   [/ \((?:MDC [^)]*|Mozilla Data Collective)\)/g, ''],
   [/ (\d+)\.0 h\b/g, ' $1 h'],
-  [/gated: accept its terms on Hugging Face/, 'gated on Hugging Face'],
+  [/gated: accept its terms on Hugging Face/, 'gated'],
 ];
 // clauses that explain method rather than inform
 const NOTE_DROP = [/^hours (?:measured|from)\b/, /^the NCHLT-clean release/, /^releases? .* as its download page gives them$/, /^available from /];
@@ -277,7 +292,8 @@ function brevity(note) {
   let s = note;
   for (const [re, to] of NOTE_RULES) s = s.replace(re, to);
   s = s.split('; ').filter(c => !NOTE_DROP.some(re => re.test(c))).join('; ');
-  if (/^[^;:]+ [\d,]+(, [^;:]+ [\d,]+){2,}$/.test(s)) s = top3(s);  // a list of datasets with their hours: the largest three
+  if (/^[^;:]+ [\d,]+(, [^;:]+ [\d,]+){2,}$/.test(s)) s = top3(s);
+  s = s.replace(/^[\s;.]+|[\s;]+$/g, '');  // a list of datasets with their hours: the largest three
   return s;
 }
 // Every value's source, retrieval date and note, in a list that opens by click, tap or keyboard
@@ -286,31 +302,35 @@ export const fmtDay = d => { try { return new Date(d + 'T12:00:00').toLocaleDate
 // One row of the sources table: what, any figure or detail, its source(s), when retrieved, and notes
 // a value drawn from several pages lists each: the source's name links the first, the others follow by address
 const shortUrl = u => { const m = u.match(/^https?:\/\/(?:www\.)?([^/]+)(?:\/.*\/([^/?#]+))?/); return m ? m[1] + (m[2] ? `/…/${m[2]}` : '') : u; };
-// A source's name without what the row already says: the item's name and its provider's ("Google Translate's
-// language menu" on the Google Translate row is "Language menu"); the full name where nothing would be left
-const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-function srcText(src, label, prov) {
-  const names = [label, prov && PROV_ALL[prov], prov && (PROV_ALL[prov] || '').split(' ')[0]].filter(Boolean);
-  let t = src;
-  for (let again = true; again;) {
-    again = false;
-    for (const n of names) {
-      const m = t.match(new RegExp(`^${reEsc(n)}(?:'s)?(?:\\s+|$)`, 'i'));
-      if (m && !/^\d/.test(t.slice(m[0].length))) { t = t.slice(m[0].length); again = true; }
-    }
-  }
-  for (const n of names) t = t.replace(new RegExp(`\\s*\\(${reEsc(n)}\\)`, 'i'), '');
-  t = t.replace(/^\((.*)\)$/, '$1').trim();
-  return t.length < 4 || t === src ? src : t[0].toUpperCase() + t.slice(1);
-}
-const srcLink = (f, label, prov) => { const [u, ...more] = (f.url || '').split(' ').filter(Boolean);
-  const name = label ? srcText(f.source, label, prov) : f.source;
-  return !u ? esc(name) : `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(name)}</a>`
-    + more.map(x => `<br><a class="small" href="${esc(x)}" target="_blank" rel="noopener">${esc(shortUrl(x))}</a>`).join(''); };
+// A source's link in a word or two: the row names the item and provider, so a service's page is just its
+// Languages page unless it's something more particular; data sources keep their names
+const SRC_LINK = { 'Apple iOS QuickType keyboard features': 'Features', 'Azure Translator language features': 'Features',
+  'Azure speech to text features': 'Features', 'DeepL language features': 'Features', 'Google Cloud TTS voice types': 'Voice types',
+  "AssemblyAI's published word error rate band": 'Error rates', "ElevenLabs's published word error rate band": 'Error rates',
+  'Apple iOS VoiceOver voices': 'Voices', 'eSpeak NG voices': 'Voices', 'Keyman keyboards': 'Keyboards',
+  'Azure AI Vision OCR (handwriting)': 'Handwriting', 'Azure AI Vision OCR (printed text)': 'Printed text',
+  "Google Translate's language menu": 'Language menu', "Claude app's language setting": 'App setting',
+  "Claude voice mode's language setting": 'Voice setting', "ChatGPT Voice's language setting": 'Voice setting',
+  'Grok app languages (App Store)': 'App Store', 'Bhashini (ULCA model registry)': 'Model registry',
+  "Google Chrome spell check (Chromium's dictionaries)": 'Dictionaries', 'LibreOffice spelling dictionaries (Hunspell)': 'Dictionaries',
+  'Firefox interface translations': 'Translations', 'MediaWiki interface translations (translatewiki.net)': 'translatewiki.net',
+  'Android system translations (AOSP framework resources)': 'Translations',
+  'Anthropic multilingual support (Claude Fable 5.2, Global-MMLU)': 'Global-MMLU', 'OpenAI MMMLU (o3-high)': 'MMMLU', 'OpenAI MMLU (o3-high)': 'MMLU',
+  'Unicode CLDR': 'Coverage', 'MADLAD-400 (clean)': 'MADLAD-400', 'Universal Dependencies 2.19': 'Universal Dependencies',
+  'Open speech datasets': 'Datasets', 'PanLex (2024-03-01 dump)': 'PanLex', 'Public benchmarks': 'Benchmarks',
+  'Corpus Crawler word-frequency lists': 'Corpus Crawler' };
+const srcText = (src, prov) => SRC_LINK[src] || (/^(?:Global PIQA|MMLU-ProX|AfroBench): /.test(src) ? src.split(':')[0] : prov ? 'Languages' : src);
+// a row's links, each address once: a source's first page under its short name, its others under their last part
+const host = u => (u.match(/^https?:\/\/(?:www\.)?([^/]+)/) || [, u])[1];
+const lastPart = u => { const p = (u.match(/\/([^/?#]+)\/?(?:[?#].*)?$/) || [, host(u)])[1]; return /^\d+$/.test(p) ? 'More' : p.length > 16 ? p.slice(0, 15) + '…' : p; };
+const srcLinks = (fs, prov) => { const seen = new Set(), out = [];
+  for (const f of fs) (f.url || '').split(' ').filter(Boolean).forEach((u, i) => { if (seen.has(u)) return; seen.add(u);
+    out.push(`<a${i ? ' class="small"' : ''} href="${esc(u)}" target="_blank" rel="noopener">${esc(!i ? srcText(f.source, prov) : host(u) !== host(out.first) ? host(u) : lastPart(u))}</a>`); if (!out.first) out.first = u; });
+  return out.length ? out.join('<br>') : esc(srcText(fs[0].source, prov)); };
 function provRow(label, f, o = {}) {
   const more = (o.extra || []).filter(g => g && g.source && g.source !== f.source);
-  return `<tr><td><b>${esc(label)}</b>${o.thru ? ` <span class="muted">through ${esc(o.thru)}</span>` : ''}</td>
-    <td>${[f, ...more].map(g => srcLink(g, label, o.prov)).join('<br>')}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td>${o.detailCol ? `<td class="det">${o.detail || ''}</td>` : ''}<td>${esc(brevity([...new Set((o.notes || [f.note]).filter(Boolean))].join(' ')))}</td></tr>`;
+  return `<tr><td><b>${esc(label.replace(/ \([^)]*\)/g, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'Hugging Face datasets'))}</b>${o.thru ? ` <span class="muted">through ${esc(o.thru)}</span>` : ''}</td>
+    <td>${srcLinks([f, ...more], o.prov)}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td>${o.detailCol ? `<td class="det">${o.detail || ''}</td>` : ''}<td>${esc(brevity([...new Set((o.notes || [f.note]).filter(Boolean))].join(' ')))}</td></tr>`;
 }
 // Who measured a quality figure, as marks on it: * by its makers, † on test data that isn't public (a key under the table)
 const MARKS = { own: '*', hidden: '\u2020' };
