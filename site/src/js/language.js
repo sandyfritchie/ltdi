@@ -4,7 +4,7 @@ import {
   tierChip, tierOf
 } from './core.js';
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
-import { END_LABEL, END_SOURCE, endKey, ranking } from './ranking.js';
+import { END_LABEL, endKey, ranking } from './ranking.js';
 import { bindMiniMap, miniMap } from './charts-map.js';
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
 
@@ -265,6 +265,8 @@ const NOTE_RULES = [
   [/^Absolute accuracy$/, ''], [/^English: the original MMLU, which MMMLU translates$/, 'The original MMLU'],
   [/^Registered users with an edit in the last 30 days$/, 'Edited in the last 30 days'],
   [/^Train split, all scripts summed$/, 'All scripts'],
+  [/^Speakers who use the internet\. /, ''], [/^Internet use projected 5 years ahead on its recent trend\. /, ''],
+  [/^Mobile page views, (\d{4}-\d\d) to (\d{4}-\d\d), weighted/, '$1 to $2, weighted'], [/, by people; editions: .*$/, ''],
   [/^Language interface pack: partly translated, over a base language$/, 'Interface pack over a base language'],
   [/^Partial: some apps and menus stay in another language$/, 'Some menus stay in another language'],
   [/^\d+ modern, \d+ moderate, \d+ basic, \d+ not in CLDR$/, ''], [/^None counted$/, ''], [/^None of the four$/, ''],
@@ -318,7 +320,7 @@ const SRC_LINK = { 'Apple iOS QuickType keyboard features': 'Features', 'Azure T
   'Anthropic multilingual support (Claude Fable 5.2, Global-MMLU)': 'Global-MMLU', 'OpenAI MMMLU (o3-high)': 'MMMLU', 'OpenAI MMLU (o3-high)': 'MMLU',
   'Unicode CLDR': 'Coverage', 'MADLAD-400 (clean)': 'MADLAD-400', 'Universal Dependencies 2.19': 'Universal Dependencies',
   'Open speech datasets': 'Datasets', 'PanLex (2024-03-01 dump)': 'PanLex', 'Public benchmarks': 'Benchmarks',
-  'Corpus Crawler word-frequency lists': 'Corpus Crawler' };
+  'Corpus Crawler word-frequency lists': 'Corpus Crawler', 'StatCounter Global Stats': 'StatCounter', 'Wikimedia pageviews': 'Pageviews' };
 const srcText = (src, prov) => SRC_LINK[src] || (/^(?:Global PIQA|MMLU-ProX|AfroBench): /.test(src) ? src.split(':')[0] : prov ? 'Languages' : src);
 // a row's links, each address once: a source's first page under its short name, its others under their last part
 const host = u => (u.match(/^https?:\/\/(?:www\.)?([^/]+)/) || [, u])[1];
@@ -408,6 +410,12 @@ function sourcesPanel(l) {
     add('Word-frequency list (not scored; in the keyboard and spelling checklists)', 'wordlist_corpuscrawler');
     if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${esc(CFG.data.label)}</th></tr>${rows.join('')}</tbody>`);
   }
+  {  // the people figures at the top of the page
+    const rows = [['Online today', 'reach_voice_share'], ['Online in five years', 'reach_voice_share_5y'], ['iOS share of mobile', 'mobile_ios_share'],
+      ['Wikipedia page views', 'wikipedia_pageviews']].filter(([, id]) => facts[id]).map(([label, id]) => provRow(label, facts[id], { detailCol: true,
+        detail: esc(facts[id].unit === 'share' ? `${Math.round(facts[id].value * 100)}%` : big(facts[id].value)) }));
+    if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">People</th></tr>${rows.join('')}</tbody>`);
+  }
   if (groups.length) body = `<div class="ptable"><table class="pt-main">${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
   const speech = speechDetail(l, facts);
   if (!body && !speech) return '';
@@ -495,52 +503,6 @@ function dimPanel(l, key, color) {
     <div class="dim-body">${vd && vd.score !== d.score ? `<div class="thru-dim">${esc(wname)}’s written resources counted in: ${vd.score.toFixed(2)}</div>` : ''}${d.raw < d.score ? `<div class="thru-dim">${d.raw.toFixed(3)} before the floor of ${DATA.config.meta.floor}</div>` : ''}${body}</div></section>`;
 }
 
-// The World Bank's internet-use page for the countries the figures are weighted by (named in the note)
-function wbLink(f) {
-  const cs = ((f.note || '').split(': ')[1] || '').replace('\u2026', '').split(', ').filter(c => /^[A-Z]{2}$/.test(c));
-  return cs.length ? `${f.url}?locations=${cs.join('-')}` : f.url;
-}
-// The StatCounter link opens the country with most speakers online, first in the note's list
-function statTitle(f) {
-  const c = ((f.note || '').split(': ')[1] || '').split(', ')[0].toLowerCase();
-  return `StatCounter's figures for ${COUNTRY_NAMES[c] || c.toUpperCase()}`;
-}
-// The people: speakers, how many are online now and in five years (World Bank internet use), and the mobile
-// operating systems where it's spoken (StatCounter)
-function peopleRow(l) {
-  const f = DATA.facts[l.code] || {}, sp = l.speakers || 0;
-  const n = k => f[k] ? sp * f[k].value : null, g = f.speaker_growth_5y ? f.speaker_growth_5y.value : 1;
-  const wb = f.reach_voice_share && sp;
-  return `<div class="facts">
-    <span>${sp ? `Speakers <b>${people(sp)}</b>` : 'Speakers not recorded'}</span>
-    ${wb ? `<span title="${esc(f.reach_voice_share.note)}">Online today <b>${people(n('reach_voice_share'))}</b></span>
-    <span title="${esc(f.reach_voice_share_5y ? f.reach_voice_share_5y.note : '')}">Online in five years <b>${people(n('reach_voice_share_5y') * g)}</b></span>
-    <a href="${esc(wbLink(f.reach_voice_share))}" target="_blank" rel="noopener">World Bank data</a>` : ''}
-    ${f.mobile_android_share && f.mobile_ios_share ? `<span class="fgroup"><span title="${esc(f.mobile_ios_share.note)}">Mobile <b>${Math.round(f.mobile_android_share.value * 100)}% Android · ${Math.round(f.mobile_ios_share.value * 100)}% iOS</b></span>
-    <a href="${esc(f.mobile_ios_share.url)}" target="_blank" rel="noopener" title="${esc(statTitle(f.mobile_ios_share))}">StatCounter data</a></span>` : ''}</div>`;
-}
-// Its official status by country, most speakers first: "Mexico (in practice)", "India (in a region)"
-function offList(l) {
-  const spk = c => l._cs[c] || 0;
-  return Object.entries(l._of).sort((a, b) => spk(b[0]) - spk(a[0]))
-    .map(([c, st]) => `${COUNTRY_NAMES[c] || c.toUpperCase()}${st === 'o' ? '' : st === 'd' ? ' (in practice)' : ' (in a region)'}`);
-}
-// Where it's spoken: countries, official status, endangerment, adult literacy
-function placeRow(l) {
-  // official status, most speakers first, like the countries; adult literacy in up to three countries where it's
-  // the most widely spoken language: CLDR's rate for the language there where recorded, else the country's
-  const off = offList(l);
-  const lit = litList(l);
-  const wp = (DATA.facts[l.code] || {}).wikipedia_pageviews;
-  const end = endKey(l);
-  return `<div class="facts">
-    <span><span id="where">${whereLine(l, false)}</span>${censusInfo(l)}</span>
-    ${l.extinct ? '' : `<span title="Unicode CLDR territory data: official, official in practice, or official in a region.">${off.length ? `<span id="offl">${offLine(off, false)}</span>` : 'Not official in any country'}</span>`}
-    ${!['none', 'not_endangered'].includes(end) ? `<span title="${end === 'revitalizing' ? `Listed as extinct or dormant in ${l.endangerment_source === 'glottolog' ? 'Glottolog' : 'LinguaMeta'}, but with speakers recorded today, often through revival` : `UNESCO's endangerment scale, ${esc(END_SOURCE[l.endangerment_source] || 'from LinguaMeta')}`}">Endangerment <b>${esc(END_LABEL[end])}</b></span>` : ''}
-    ${lit.length ? `<span title="Unicode CLDR territory data" id="litl">${litLine(lit, false)}</span>` : ''}
-    ${wp && wp.value ? `<span>Wikipedia page views <b>${big(wp.value)}</b> a year</span>` : ''}
-    ${l.sample || !l.script_names.length ? '' : `<span>${l.script_names.length > 1 ? 'Scripts' : 'Script'} <b>${esc(l.script_names.join(', '))}</b>${unicodeNote(l)}${writtenInfo(l)}</span>`}</div>`;
-}
 // Its codes, each linking to where it's defined or described: a small box beside the endonym
 // Its family (Glottolog), the nearest relatives with more support (a start for transfer learning: up to
 // three, from the smallest group of its family that has any and no more than 100 languages, so not
@@ -559,17 +521,6 @@ function relatives(l) {
     if (r.length) return { group: GN[l._gp[d]][1], r };
   }
   return null;
-}
-function kinRow(l) {
-  const fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), rel = l.extinct ? null : relatives(l);
-  const flag = f => { const [, label] = DATA.flags[f] || [, f], short = FLAG_SHORT[f] || label;
-    const look = f === 'l' && l.lookalikes && l.lookalikes.length ? ': ' + l.lookalikes.map(([used, for_]) => `${used} for ${for_}`).join(', ') : '';
-    return `<b title="${esc(label + look)}">${esc(short)}${look ? ` (${esc(look.slice(2))})` : ''}</b>`; };
-  const parts = [
-    fam && `<span${path ? ` title="${esc(path)}"` : ''}>Family <b>${esc(fam)}</b></span>`,
-    rel && `<span title="${esc(`In Glottolog's ${rel.group} group`)}">Relatives with more support ${rel.r.map(x => `<a href="${LH(x.code)}">${esc(x.name)}</a>`).join(', ')}</span>`,
-    l._fx.length && `<span>Engineering ${l._fx.map(flag).join(', ')}</span>`].filter(Boolean);
-  return parts.length ? `<div class="facts">${parts.join('')}</div>` : '';
 }
 function codesRow(l) {
   // no labels: each says what it is on hover
@@ -663,25 +614,79 @@ function litList(l) {
     .map(c => [c, l.literacy && l.literacy[c] != null ? l.literacy[c] : DATA.country_literacy[c]]).filter(([, v]) => v != null)
     .map(([c, v]) => `<b>${Math.round(v)}%</b> (${esc(COUNTRY_NAMES[c] || c.toUpperCase())})`);
 }
-// the first three, the rest behind "and N more", as in offLine
+// the first three, the rest behind "and N more", as the countries
 function litLine(lit, all) {
   const n = lit.length - 3;
   if (n <= 1) return `Adult literacy ${lit.join(' ')}`;
   return all ? `Adult literacy ${lit.join(' ')} <button class="linkish" data-more="0">less</button>`
              : `Adult literacy ${lit.slice(0, 3).join(' ')} <button class="linkish" data-more="1">and ${n} more</button>`;
 }
-// Official in: the first three, the rest behind "and N more", as in whereLine (a fourth is named, not "and 1 more")
-function offLine(off, all) {
-  const n = off.length - 3;
-  if (n <= 1) return `Official in <b>${esc(off.join(', '))}</b>`;
-  return all ? `Official in <b>${esc(off.join(', '))}</b> <button class="linkish" data-more="0">less</button>`
-             : `Official in <b>${esc(off.slice(0, 3).join(', '))}</b> <button class="linkish" data-more="1">and ${n} more</button>`;
+// The facts not in the three panels below: endangerment, adult literacy, relatives with more support, what
+// makes it harder to build for, and its script where there's no writing sample to name it
+function restRow(l) {
+  const lit = litList(l), end = endKey(l), rel = l.extinct ? null : relatives(l);
+  const flag = f => { const [, label] = DATA.flags[f] || [, f], short = FLAG_SHORT[f] || label;
+    const look = f === 'l' && l.lookalikes && l.lookalikes.length ? ': ' + l.lookalikes.map(([used, for_]) => `${used} for ${for_}`).join(', ') : '';
+    return `<b>${esc(short)}${look ? ` (${esc(look.slice(2))})` : ''}</b>`; };
+  const parts = [
+    !['none', 'not_endangered'].includes(end) && `<span>Endangerment <b>${esc(END_LABEL[end])}</b></span>`,
+    lit.length && `<span id="litl">${litLine(lit, false)}</span>`,
+    rel && `<span>Relatives with more support ${rel.r.map(x => `<a href="${LH(x.code)}">${esc(x.name)}</a>`).join(', ')}</span>`,
+    l._fx.length && `<span>Engineering ${l._fx.map(flag).join(', ')}</span>`,
+    !l.sample && l.script_names.length && `<span>${l.script_names.length > 1 ? 'Scripts' : 'Script'} <b>${esc(l.script_names.join(', '))}</b>${unicodeNote(l)}${writtenInfo(l)}</span>`].filter(Boolean);
+  return parts.length ? `<div class="facts">${parts.join('')}</div>` : '';
 }
-function whereLine(l, all) {
-  const cs = l.countries, n = cs.length - 3;
-  if (n <= 1) return `Mainly in <b>${cs.map(esc).join(', ')}</b>`;  // a fourth country is named, not "and 1 more"
-  return all ? `Mainly in <b>${cs.map(esc).join(', ')}</b> <button class="linkish" data-more="0">less</button>`
-             : `Mainly in <b>${cs.slice(0, 3).map(esc).join(', ')}</b> <button class="linkish" data-more="1">and ${n} more</button>`;
+// The first panel: its speakers, how many are online now and in five years (World Bank internet use), the
+// mobile systems they use (StatCounter) and Wikipedia's page views in it
+const PV_BANDS = [15e6, 4e6, 1.5e6];  // page views a year: about the quartiles of the languages with a Wikipedia
+const pvBand = v => v >= PV_BANDS[0] ? 4 : v >= PV_BANDS[1] ? 3 : v >= PV_BANDS[2] ? 2 : 1;
+function osPie(android, ios) {
+  const t = android + ios, a = android / t, R = 30, C = 40;
+  const pt = (frac, r) => [C + r * Math.sin(2 * Math.PI * frac), C - r * Math.cos(2 * Math.PI * frac)];
+  const seg = (from, to, cls) => { if (to - from >= 1) return `<circle class="${cls}" cx="${C}" cy="${C}" r="${R}"/>`;
+    const [x0, y0] = pt(from, R), [x1, y1] = pt(to, R);
+    return `<path class="${cls}" d="M${C},${C}L${x0.toFixed(2)},${y0.toFixed(2)}A${R},${R} 0 ${to - from > 0.5 ? 1 : 0} 1 ${x1.toFixed(2)},${y1.toFixed(2)}Z"/>`; };
+  // each share in its segment, or just outside it where the segment is too thin to hold it
+  const lab = (from, to, cls) => { const f = to - from; if (f < 0.005) return '';
+    const [x, y] = pt((from + to) / 2, f < 0.18 ? R + 12 : R * 0.6);
+    return `<text class="${f < 0.18 ? 'out' : cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${Math.round(f * 100)}%</text>`; };
+  return `<div class="ospie"><svg viewBox="-14 -14 108 108" role="img" aria-label="Mobile: ${Math.round(a * 100)}% Android, ${Math.round((1 - a) * 100)}% iOS">
+    ${seg(0, 1 - a, 'ios')}${seg(1 - a, 1, 'and')}${lab(0, 1 - a, 'ios')}${lab(1 - a, 1, 'and')}</svg>
+    <div class="oskey"><span><i class="ios"></i>iOS</span><span><i class="and"></i>Android</span></div></div>`;
+}
+function peoplePanel(l) {
+  const f = DATA.facts[l.code] || {}, sp = l.speakers || 0, g = f.speaker_growth_5y ? f.speaker_growth_5y.value : 1;
+  const stats = [[sp ? people(sp) : '—', 'speakers']];
+  if (sp && f.reach_voice_share) stats.push([people(sp * f.reach_voice_share.value), 'online']);
+  if (sp && f.reach_voice_share_5y) stats.push([people(sp * f.reach_voice_share_5y.value * g), 'in five years']);
+  const wp = f.wikipedia_pageviews && f.wikipedia_pageviews.value;
+  const pie = f.mobile_android_share && f.mobile_ios_share ? osPie(f.mobile_android_share.value, f.mobile_ios_share.value) : '';
+  return `<section class="ipanel ppl"><div class="pstats">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div>
+    ${pie || wp ? `<div class="prow">${pie}${wp ? `<div class="pstat"><b class="pv p${pvBand(wp)}">${big(wp)}</b><span>Wikipedia page views</span></div>` : ''}</div>` : ''}</section>`;
+}
+// The second: a sentence written in it and a few words spoken
+function voicePanel(l) {
+  const body = sampleBlock(l) + hearBlock(l);
+  return body ? `<section class="ipanel voice">${body}</section>` : '';
+}
+// The third: where it's spoken, on the small map and as a list of countries (most speakers first, official
+// where it is, in any part of the country), and its family
+const CTRY_SHOWN = 6;
+function countryNames(l) {
+  const cs = Object.keys(l._cs || {}).sort((a, b) => (l._cs[b] || 0) - (l._cs[a] || 0));
+  return cs.length ? cs.map(c => `${COUNTRY_NAMES[c] || c.toUpperCase()}${l._of && l._of[c] ? ' (official)' : ''}`) : l.countries;
+}
+function countryLine(names, all) {
+  const n = names.length - CTRY_SHOWN;
+  if (n <= 1) return esc(names.join(', '));
+  return all ? `${esc(names.join(', '))} <button class="linkish" data-more="0">less</button>`
+             : `${esc(names.slice(0, CTRY_SHOWN).join(', '))} <button class="linkish" data-more="1">and ${n} more</button>`;
+}
+function placePanel(l) {
+  const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › ');
+  return `<section class="ipanel place">${miniMap(l)}
+    ${names.length ? `<div class="pfact"><span class="plab">Countries${censusInfo(l)}</span><span id="ctry">${countryLine(names, false)}</span></div>` : ''}
+    ${fam ? `<div class="pfact"><span class="plab">Family</span><span${path ? ` title="${esc(path)}"` : ''}>${esc(fam)}</span></div>` : ''}</section>`;
 }
 // Opportunities as a panel of compact cards, like the services on the technology panel: what to do, the one figure
 // that matters, a link to the starter kit; coloured by kind of action, highest priority first
@@ -740,27 +745,23 @@ export async function language(code) {
   $('#view').innerHTML = `
     <div class="lhead lang">
       <div class="lmain"><h2>${esc(l.name)} <span class="auto">${esc(l.autonym !== l.name ? l.autonym : '')}</span> ${codesRow(l)}${l.note ? infoTip('About this language', esc(l.note)) : ''}</h2>
-        ${peopleRow(l)}
-        ${placeRow(l)}
-        ${kinRow(l)}
-        ${sampleBlock(l)}
-        ${hearBlock(l)}
+        ${restRow(l)}
       </div>
       <div class="lscore"><div class="lsc-top"><div class="lsub"><div class="lrk"><div class="lrank"${l.tied ? ` title="Tied with ${l.tied.toLocaleString()} ${l.tied === 1 ? 'other language' : 'other languages'}"` : ''}>${!l.rank ? 'Extinct · not ranked' : `${l.tied ? '=' : ''}#${l.rank.toLocaleString()} of ${LANGS.length.toLocaleString()}`}</div>
           ${tierChip(l)}</div></div><div class="big">${l.ltdi.toFixed(3)}</div></div>
-        <div class="mapcol"><div class="lnotes">${scoreNotes(l)}</div>${miniMap(l)}</div></div>
+        <div class="lnotes">${scoreNotes(l)}</div></div>
     </div>
+    <div class="ipanels">${peoplePanel(l)}${voicePanel(l)}${placePanel(l)}</div>
     <div class="dims">${['tech', 'data'].map(k => dimPanel(l, k, DIMS.find(d => d[0] === k)[2])).join('')}</div>
     ${oppPanel(l)}
     ${sourcesPanel(l)}
     <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">send a correction on GitHub</a>.</p>`;
   bindMiniMap(l);
   bindHear();
-  $('#where').onclick = e => { const b = e.target.closest('[data-more]'); if (b) $('#where').innerHTML = whereLine(l, b.dataset.more === '1'); };
+  const ctry = $('#ctry');
+  if (ctry) { const names = countryNames(l); ctry.onclick = e => { const b = e.target.closest('[data-more]'); if (b) ctry.innerHTML = countryLine(names, b.dataset.more === '1'); }; }
   const litl = $('#litl');
   if (litl) { const all = litList(l); litl.onclick = e => { const b = e.target.closest('[data-more]'); if (b) litl.innerHTML = litLine(all, b.dataset.more === '1'); }; }
-  const offl = $('#offl');
-  if (offl) { const all = offList(l); offl.onclick = e => { const b = e.target.closest('[data-more]'); if (b) offl.innerHTML = offLine(all, b.dataset.more === '1'); }; }
   bindTechPanel();
   $('#view').querySelectorAll('details.more').forEach(d => d.addEventListener('toggle', () => { d.open ? moreOpen.add(d.dataset.moreOf) : moreOpen.delete(d.dataset.moreOf); }));
   const lpsel = $('#lpsel');

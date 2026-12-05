@@ -406,15 +406,37 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .lhead .lscore { flex: none; align-self: flex-start; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
 @media (max-width: 669px) {  /* where the score would otherwise drop below everything */
   .lhead.lang { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 0 14px; }
-  .lhead.lang :is(.lmain, .lscore, .mapcol, .lsc-top) { display: contents; }
+  .lhead.lang :is(.lmain, .lscore, .lsc-top) { display: contents; }
   .lhead.lang .lmain > * { grid-column: 1 / -1; order: 2; }
   .lhead.lang .lmain > h2 { order: 0; }
   .lhead.lang .big { order: 1; margin-top: 12px; grid-column: 1; grid-row: 2; }
   .lhead.lang .lsub { order: 1; justify-content: flex-start; grid-column: 2; grid-row: 2; align-self: center; margin-top: 12px; }
   .lhead.lang .lrk { align-items: flex-start; text-align: left; }
   .lhead.lang .lnotes { order: 1; grid-column: 1 / -1; align-items: flex-start; text-align: left; margin-top: 8px; }
-  .lhead.lang .minimap { order: 3; grid-column: 1 / -1; justify-self: start; }
 }
+/* a language's page: three panels under its name. Its people (figures, a pie of the phones they use, Wikipedia's
+   page views), its voice (a sentence written, a few words spoken) and its place (the small map, countries, family) */
+.ipanels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+.ipanel { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px; min-width: 0; }
+.pstats { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 8px; }
+.pstat { display: flex; flex-direction: column; }
+.pstat b { font: 800 26px/1.1 var(--font-display); font-stretch: 80%; font-variant-numeric: tabular-nums; }
+.pstat span { font-size: 12px; color: var(--muted); }
+.prow { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; }
+.pstat .pv.p4 { color: var(--pct-4); } .pstat .pv.p3 { color: var(--pct-3); } .pstat .pv.p2 { color: var(--pct-2); } .pstat .pv.p1 { color: var(--pct-1); }
+.ospie { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.ospie svg { width: 108px; height: 108px; display: block; }
+.ospie .and { fill: var(--ord-full); } .ospie .ios { fill: var(--ord-open); }
+.ospie text { font: 600 10px var(--font-body); text-anchor: middle; dominant-baseline: central; }
+.ospie text.and { fill: var(--on-full); } .ospie text.ios { fill: var(--on-open); } .ospie text.out { fill: var(--ink); }
+.oskey { display: flex; gap: 10px; font-size: 12px; color: var(--muted); }
+.oskey span { display: inline-flex; align-items: center; gap: 4px; }
+.oskey i { width: 9px; height: 9px; border-radius: 2px; }
+.oskey i.and { background: var(--ord-full); } .oskey i.ios { background: var(--ord-open); }
+.ipanel.voice .sample { margin: 0; }
+.ipanel.place .minimap { width: 100%; margin: 0 0 10px; }
+.pfact { display: flex; flex-direction: column; font-size: 14px; margin-top: 8px; }
+.pfact .plab { font-size: 12px; color: var(--muted); }
 /* a language's page: where it's spoken, a small map that opens the Map tab */
 .minimap { display: block; width: 240px; max-width: 100%; flex: none; aspect-ratio: 1 / 0.62; margin-top: 14px; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--surface); }
 .minimap:hover { border-color: var(--muted); }

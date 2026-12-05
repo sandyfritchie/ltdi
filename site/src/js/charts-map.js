@@ -454,8 +454,7 @@ export function miniMap(l) {
   const area = AREAS && AREAS.paths[l.code], p = GEO.points.find(q => q[0] === l.code);
   if (!area && !p) return '';
   const col = `var(${TIERC[tierOf(l)[0]]})`, land = GEO.basemap.path;
-  const src = area ? (OFFICIAL_AREA.has(l.code) ? 'Countries where it’s an official language (Wikipedia, via Glottography)' : 'Where it’s spoken (Asher & Moseley’s atlas, via Glottography)') : 'Its location (LinguaMeta)';
-  return `<a class="minimap" id="minimap" href="#map" title="${esc(src)}. Select to open on the map" aria-label="${esc(l.name)} on the map">
+  return `<a class="minimap" id="minimap" href="#map" aria-label="${esc(l.name)} on the map">
     <svg viewBox="0 0 ${GEO.basemap.width} ${GEO.basemap.width * MINI_ASPECT}" aria-hidden="true">
       <defs><filter id="msoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="msoftblur" stdDeviation="1"/></filter></defs>
       <path class="land" d="${land}"/>
@@ -470,7 +469,7 @@ export function miniMap(l) {
 const MINI_MIN = 240, MINI_MAX = 420;
 function sizeMiniMap() {
   const a = document.getElementById('minimap'), head = a && a.closest('.lhead');
-  if (!a) return;
+  if (!a || !head) return;  // on a language's page it fills its panel's width (styles.css)
   const main = head.querySelector('.lmain'), score = head.querySelector('.lscore');
   // on a phone the header is one column (styles.css, max-width 669px) and the map takes the column's width
   if (getComputedStyle(main).display === 'contents') { a.style.width = ''; return; }
