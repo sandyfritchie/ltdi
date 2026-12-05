@@ -1531,7 +1531,7 @@ function oppPanel(l) {
   const card = o => `<a class="otile" href="#opp-${o.id}">
       <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span><span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${effortBar(o.size)}</a>`;
   return `<section class="dim wide opps-panel" style="--c:var(--opp)">
-    <h3>Opportunities</h3>
+    <h3>Opportunities${os.length ? `<span class="hs">${os.length}</span>` : ''}</h3>
     ${os.length ? tileRows('opps', os.map(card), 'More opportunities', 'otiles dgrid')
       : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</section>`;
 }
