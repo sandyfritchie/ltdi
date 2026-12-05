@@ -425,7 +425,11 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .minimap .mdot { stroke: var(--surface); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 .minimap .mring { fill: none; stroke: var(--ink); stroke-width: 2px; vector-effect: non-scaling-stroke; }
 .lhead h2 { font: 800 clamp(28px, 4.5vw, 42px)/1.05 var(--font-display); font-stretch: 80%; margin: 0; }
-.lhead h2 .auto { font-size: 20px; }
+/* a language's name, then its own name stacked over its codes, as the rank over the tier by the score: no taller than the name */
+.lhead.lang h2 { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; row-gap: 6px; }
+.lhead h2 .hstack { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.lhead h2 .auto { font: 400 18px/20px var(--font-body); font-stretch: normal; color: var(--ink); white-space: nowrap; }
+.lhead h2 .hstack .codes { margin-inline-start: 0; padding-block: 2px; }
 .big { font: 800 52px/1 var(--font-display); font-stretch: 80%; }
 /* a language's score: the size of its name and on its line, with the tier and rank stacked to its left, no taller than it */
 .lhead.lang .big { font: 800 clamp(28px, 4.5vw, 42px)/1.05 var(--font-display); font-stretch: 80%; }
