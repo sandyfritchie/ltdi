@@ -639,6 +639,7 @@ nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--
 .opps-panel .otile .dt-h b { padding-inline-end: 0; }
 .opps-panel .otile .osize { position: static; margin-left: auto; font: 600 13px/1.5 var(--font-body); color: var(--c); }
 .opps-panel .otile .ticon { width: 18px; height: 18px; }
+.opps-panel a.otile:hover b { text-decoration: none; }
 .otile .olang { font-size: 12px; font-weight: 600; color: var(--opp-ink); padding-inline-end: 26px; }
 .opp-list { margin-top: 14px; display: grid; gap: 18px; }
 .opp-list .otiles { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
