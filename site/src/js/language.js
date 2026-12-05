@@ -219,7 +219,7 @@ function speechSets(l, facts) {
     const name = u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(R.name || f.source)}</a>` : esc(R.name || f.source);
     return `<tr><td>${name}</td><td class="num">${esc(fmtH(h))}${mk ? `<sup class="mk">${mk}</sup>` : ''}</td><td class="nw">${esc(COMMERCIAL[R.commercial] || '')}</td><td>${esc(f.note || '')}</td></tr>`;
   });
-  return `<p class="prov-sub">Where these hours come from</p>${ptable(['Dataset', 'Hours', 'Commercial use', 'Notes'], rows)}
+  return `${ptable(['Dataset', 'Hours', 'Commercial use', 'Notes'], rows)}
     <p class="mkey"><span>Hours as each dataset\u2019s makers publish them${used.size ? `, except: ${[...used].map(m => `${m} ${SPEECH_KEY[m]}`).join('; ')}` : ''}.</span></p>`;
 }
 // Open transcribed speech in detail, under its own heading in "Sources, dates and notes": how much is licensed for
@@ -232,7 +232,7 @@ function speechDetail(l, facts) {
     ? `<p class="prov-sub">Not counted, as it isn\u2019t open data</p>${ptable(['Dataset', 'Hours', 'Access', 'Notes'], licensedShown(l.licensed).map(([name, steward, task, h, licence, paid, url, where]) =>
       `<tr><td><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${paid === 'yes' ? 'For a fee' : 'Data licence'}</td><td>${esc([steward, task, licence && licence[0].toLowerCase() + licence.slice(1), where && where !== 'the Mozilla Data Collective' ? `from ${where}` : 'on the Mozilla Data Collective'].filter(Boolean).join('; '))}</td></tr>`))}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more, listed in the database download</span></p>` : ''}` : '';
   if (!sets && !usable && !lic) return '';
-  return `<div class="prov-speech"><h4>Speech data</h4>${usable}${sets}${lic}</div>`;
+  return `<div class="prov-speech"><h4>${DICON.open_speech_hours}Speech data</h4>${usable}${sets}${lic}</div>`;  // its heading as the table's groups
 }
 // Every value's source, retrieval date and note, in a list that opens by click, tap or keyboard
 // (the same details are on hover over each value, which touch and keyboard users can't reach)

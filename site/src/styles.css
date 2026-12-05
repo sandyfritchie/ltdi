@@ -372,9 +372,11 @@ details.prov { margin-top: 14px; border-top: 1px solid var(--rule); padding-top:
 .srcpanel > details.prov { margin: 0; border: 0; padding: 0; }
 details.prov summary { cursor: pointer; }
 /* open transcribed speech in detail, under its own heading inside "Sources, dates and notes" */
-.prov-speech { margin-top: 18px; }
+.prov-speech { margin-top: 4px; }
 .prov-speech > p { max-width: 80ch; }
-.prov-speech h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.prov-speech h4 { margin: 0 0 6px; padding: 14px 0 5px; border-bottom: 1px solid var(--muted); font: 600 14px/1.2 var(--font-mono);
+  text-transform: uppercase; letter-spacing: .06em; color: var(--ink); }  /* as the sources table's group headings */
+.prov-speech h4 .ticon { width: 16px; height: 16px; vertical-align: -3px; margin-inline-end: 6px; }
 .prov-speech p { margin: 6px 0 0; }
 .prov-speech .prov-sub { margin-top: 10px; color: var(--muted); font-weight: 600; }
 details.prov > summary .muted { font-size: 14px; color: var(--muted); }
