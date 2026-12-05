@@ -373,7 +373,7 @@ function dimPanel(l, key, color) {
         <small>${esc(techStatus(l, tk, t, facts, partial ? null : vfacts))}</small>${s == null ? '' : bar(s)}</button>
         <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</div></div>`);
     }
-    body += tileRows('tech', tiles, 'More technologies');
+    body += tileRows('tech', tiles, 'More');
   } else {
     const dtiles = [];
     const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };
@@ -397,7 +397,7 @@ function dimPanel(l, key, color) {
     const ms = facts.massive_utterances;
     if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.massive_utterances}<b>${big(ms.value)} requests</b></span>
         <small><a class="indlink" href="${esc(ms.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(`${ms.source}: ${ms.note || ''}`)}">Voice assistant data</a></small><div class="missing">Not scored.</div></div>`);
-    body += tileRows('data', dtiles, 'More data');
+    body += tileRows('data', dtiles, 'More');
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
   return `<section class="dim wide${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" style="--c:var(${color})"><div class="dim-top"><h3>${esc(CFG[key].label)}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(cfg.technologies).length ? 'Hide all' : 'Show all'}</button>` : ''}${provMenu}<span class="hs">${d.score.toFixed(2)}</span></h3></div>
@@ -636,7 +636,7 @@ function oppPanel(l) {
       <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span><span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${effortBar(o.size)}</a>`;
   return `<section class="dim wide opps-panel" style="--c:var(--opp)">
     <h3>Opportunities${os.length ? `<span class="hs">${os.length}</span>` : ''}</h3>
-    ${os.length ? tileRows('opps', os.map(card), 'More opportunities', 'otiles dgrid')
+    ${os.length ? tileRows('opps', os.map(card), 'More', 'otiles dgrid')
       : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</section>`;
 }
 export async function language(code) {
