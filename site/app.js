@@ -1341,7 +1341,7 @@ function dimPanel(l, key, color) {
   if (key === 'tech') {
     // a menu of the providers with a tile on the page, as on the other views: choosing one highlights its tiles
     const onPage = new Set(Object.entries(cfg.technologies).flatMap(([tk, t]) => t.indicator ? [] : techIds(t, tk, facts)).map(id => (SVC[id] || [])[2]));
-    provMenu = `<select id="lpsel" aria-label="Highlight a provider"><option value="">All providers</option>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
+    provMenu = `<select id="lpsel" aria-label="Highlight a provider"${techOpen.size === Object.keys(cfg.technologies).length ? '' : ' style="visibility:hidden"'}><option value="">All providers</option>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
       `<option value="${k}"${provFocus === k ? ' selected' : ''}>${esc(PROV[k])}</option>`).join('')}</select>`;
     const tiles = [];
     for (const [tk, t] of Object.entries(cfg.technologies)) {
@@ -1387,7 +1387,7 @@ function dimPanel(l, key, color) {
     body += tileRows('data', dtiles, 'More');
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
-  return `<section class="dim wide${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" style="--c:var(${color})"><div class="dim-top"><h3>${esc(CFG[key].label)}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(cfg.technologies).length ? 'Hide all' : 'Show all'}</button>` : ''}${provMenu}<span class="hs">${d.score.toFixed(2)}</span></h3></div>
+  return `<section class="dim wide${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" style="--c:var(${color})"><div class="dim-top"><h3>${esc(CFG[key].label)}${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(cfg.technologies).length ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></h3></div>
     <div class="dim-body">${vd && vd.score !== d.score ? `<div class="thru-dim">${esc(wname)}’s written resources counted in: ${vd.score.toFixed(2)}</div>` : ''}${d.raw < d.score ? `<div class="thru-dim">${d.raw.toFixed(3)} before the floor of ${DATA.config.meta.floor}</div>` : ''}${body}</div></section>`;
 }
 
@@ -1676,7 +1676,13 @@ function bindTechPanel() {
   // a technology's tile opens, with its services, or closes again (remembered while the page is open)
   // one button: Show all while any technology is closed, Hide all once every one is open
   const xall = sec.querySelector('[data-xall]'), tiles = [...sec.querySelectorAll('.dtile.tk')];
-  const label = () => { if (xall) xall.textContent = tiles.every(t => techOpen.has(t.dataset.tk)) ? 'Hide all' : 'Show all'; };
+  // the provider menu only once every technology is open, as only then does it show much; it keeps its
+  // place while hidden, and a highlight it set goes with it
+  const menu = sec.querySelector('#lpsel');
+  const label = () => { const all = tiles.every(t => techOpen.has(t.dataset.tk));
+    if (xall) xall.textContent = all ? 'Hide all' : 'Show all';
+    if (menu) { menu.style.visibility = all ? '' : 'hidden';
+      if (!all && menu.value) { menu.value = ''; menu.dispatchEvent(new Event('change')); } } };
   const setOpen = (t, open) => {
     open ? techOpen.add(t.dataset.tk) : techOpen.delete(t.dataset.tk);
     t.classList.toggle('open', open); t.querySelector('.dt-btn').setAttribute('aria-expanded', String(open)); t.querySelector('.dt-body').hidden = !open;
@@ -1689,6 +1695,7 @@ function bindTechPanel() {
     if (more) more.open = open;
     label();
   };
+  label();
 }
 
 

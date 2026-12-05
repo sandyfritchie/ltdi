@@ -509,9 +509,9 @@ a.indlink:hover { color: var(--accent); }
 .dim h3 { flex-wrap: wrap; min-height: 37px; align-content: center; }  /* as tall as the tech panel's, with its menu */
 .dim h3 .hs { font-size: 24px; color: var(--c); }
 /* the technology panel's provider menu, left of the score, as wide as the other views' menus */
-.dim h3 .xall { margin-left: auto; align-self: center; min-width: 6.5em; text-align: center; font: 14px var(--font-body); }  /* one width for both labels */
-.dim h3 #lpsel { align-self: center; width: 13em; max-width: 100%; font: 15px var(--font-body); }
-@media (max-width: 640px) { .dim h3 .xall { order: 3; margin-left: 0; } .dim h3 #lpsel { order: 4; width: 100%; } }
+.dim h3 .xall { align-self: center; min-width: 6.5em; text-align: center; font: 14px var(--font-body); }  /* one width for both labels */
+.dim h3 #lpsel { margin-left: auto; align-self: center; width: 13em; max-width: 100%; font: 15px var(--font-body); }
+@media (max-width: 640px) { .dim h3 .xall { order: 3; } .dim h3 #lpsel { order: 4; margin-left: 0; width: 100%; } }  /* on phones the button first, the menu (hidden until Show all) beneath it */
 .dim.wide { grid-column: 1 / -1; }
 details.prov > summary::-webkit-details-marker { display: none; }
 .dt-body .tech-help { margin: 10px 0 0; font-size: 13px; color: var(--muted); max-width: 80ch; }
