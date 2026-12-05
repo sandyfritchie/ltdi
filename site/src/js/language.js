@@ -577,11 +577,25 @@ function whereLine(l, all) {
 }
 // Opportunities as a panel of compact cards, like the services on the technology panel: what to do, the one figure
 // that matters, a link to the starter kit; coloured by kind of action, highest priority first
+// A tile's line: the fact's first clause, just the figure ("Offered by 2 of 6 services" -> "2 of 6 services",
+// "Only 1 open source model and 11 hours of speech data available" -> "1 open model, 11 hours of speech")
+const ABBR = { thousand: 'K', million: 'M', billion: 'B' };
+function brief(fact) {
+  let s = fact.split(', ')[0];
+  const none = s.match(/^Not (?:\w+ by|on) (?:any of )?the (one|\d+) (\w+) tracked$/);
+  if (none) return none[1] === 'one' ? 'Not offered yet' : `None of ${none[1]} ${none[2]}`;
+  s = s.replace(/^(?:Offered by|Listed by|On) /, '').replace(/^regional/, 'Regional').replace(/^Only /, '')
+    .replace(/ available$/, '').replace(/open source /g, 'open ').replace(/ and \d[\d,]* Wikipedia articles$/, '')
+    .replace(/ (thousand|million|billion)\b/g, (_, u) => ABBR[u]).replace(/ of speech data/, ' of speech')
+    .replace(/^(\d+) active editors$/, '$1 Wikipedia editors');
+  return s.includes(' and ') ? s.replace(/ and (?=\d)/, ', ').replace(/ of web text$/, '') : s;
+}
+
 function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
-  // the technology's icon by the title, as on the technology tiles; the fact's first clause only
+  // the technology's icon by the title, as on the technology tiles; the figure only
   const card = o => `<a class="otile" href="#opp-${o.id}">
-      <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span><span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b></span>${o.fact ? `<small>${esc(o.fact.split(', ')[0])}</small>` : ''}${effortBar(o.size)}</a>`;
+      <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span><span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${effortBar(o.size)}</a>`;
   return `<section class="dim wide opps-panel" style="--c:var(--opp)">
     <h3>Opportunities</h3>
     ${os.length ? tileRows('opps', os.map(card), 'More opportunities', 'otiles dgrid')

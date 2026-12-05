@@ -257,32 +257,31 @@ OPEN_HOURS = {"speech_input": 20, "tts": 10}  # this much open speech also count
 
 # The compact form shown on a language's page: what to do, in a few words, and the one figure that matters
 SHORT = {
-    "kb-platform": "Bring the keyboard to every platform", "kb-open": "Bring the keyboard to every platform",
-    "kb-none": "Design a keyboard layout",
-    "kb-features": "Add predictive text", "asr-vendors": "Bring speech-to-text to every platform", "asr-none": "Build the first speech-to-text model",
+    "kb-platform": "More keyboards", "kb-open": "More keyboards", "kb-none": "Design a keyboard",
+    "kb-features": "Add predictive text", "asr-vendors": "More speech-to-text", "asr-none": "Build speech-to-text",
     "asr-measure": "Measure speech-to-text", "asr-improve": "Improve speech-to-text",
-    "asr-collect": "Collect speech data", "tts-vendors": "Bring text-to-speech to every platform", "tts-share": "Build the first text-to-speech voice",
-    "mt-vendors": "Bring translation to every platform", "llm-measure": "Benchmark LLMs",
-    "llm-apps": "Get it listed by LLM providers", "llm-improve": "Improve LLMs", "llm-reading": "Add it to Belebele",
-    "cldr": "Complete its CLDR locale", "text-collect": "Collect more text", "ui-platforms": "Translate more interfaces",
-    "ui-community": "Bring the interface translation to every platform", "ui-none": "Translate an interface",
-    "ocr-vendors": "Bring text recognition to every platform", "ocr-open": "Bring text recognition to every platform", "ocr-collect": "Build text recognition",
-    "proof-vendors": "Bring the spell-checker to every platform", "proof-share": "Bring the spell-checker to every platform", "proof-build": "Build a spell-checker", "va-vendors": "Bring a voice assistant to every platform",
-    "va-ready": "Build the first voice assistant", "va-none": "Build the first voice assistant", "llm-none": "Build the first LLM",
-    "lid-none": "Add it to language identifiers",
-    "wiki-community": "Grow Wikipedia editing", "document": "Start documenting it",
-    "kb-first": "Design a keyboard layout", "asr-first": "Build the first speech-to-text model",
-    "tts-first": "Build the first text-to-speech voice", "mt-first": "Build the first translation model",
-    "llm-first": "Build the first LLM", "va-first": "Build the first voice assistant",
-    "mt-variety": "Adapt translation to this variety", "llm-variety": "Adapt LLMs to this variety",
+    "asr-collect": "Collect speech data", "tts-vendors": "More text-to-speech", "tts-share": "Build a voice",
+    "mt-vendors": "More translation", "llm-measure": "Benchmark LLMs",
+    "llm-apps": "Get listed by LLMs", "llm-improve": "Improve LLMs", "llm-reading": "Add it to Belebele",
+    "cldr": "Complete CLDR", "text-collect": "Collect text", "ui-platforms": "Translate interfaces",
+    "ui-community": "More interfaces", "ui-none": "Translate an interface",
+    "ocr-vendors": "More text recognition", "ocr-open": "More text recognition", "ocr-collect": "Build text recognition",
+    "proof-vendors": "More spell-checkers", "proof-share": "More spell-checkers", "proof-build": "Build a spell-checker",
+    "va-vendors": "More assistants", "va-ready": "Build an assistant", "va-none": "Build an assistant", "llm-none": "Build an LLM",
+    "lid-none": "Add to language ID",
+    "wiki-community": "Grow Wikipedia", "document": "Document it",
+    "kb-first": "Design a keyboard", "asr-first": "Build speech-to-text",
+    "tts-first": "Build a voice", "mt-first": "Build translation",
+    "llm-first": "Build an LLM", "va-first": "Build an assistant",
+    "mt-variety": "Adapt translation", "llm-variety": "Adapt LLMs",
 }
 # Data cards whose title states the gap ("Only 13 hours of open speech data found")
 TITLE_GAP = {"asr-collect", "text-collect", "wiki-community", "ocr-collect"}
 
 # Where an open model already exists, the step is bringing it to every platform, not building the first
-SHORT_OPEN = {"asr-none": ("speech_input", "Bring speech-to-text to every platform"),
-              "tts-share": ("tts", "Bring text-to-speech to every platform"),
-              "llm-none": ("llm", "Bring an LLM to every platform")}
+SHORT_OPEN = {"asr-none": ("speech_input", "More speech-to-text"),
+              "tts-share": ("tts", "More text-to-speech"),
+              "llm-none": ("llm", "More LLMs")}
 
 
 # Effort, as a T-shirt size, from what the open world already offers for the language: open models,
