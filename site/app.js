@@ -1041,6 +1041,9 @@ const regionalOn = (t, facts) => (t.regional || []).filter(id => facts[id] && fa
 // standard's services: the tile stays off, and says the standard is available there
 // Shorter names on the provider tiles, so each fits on one line (the provider is named above it)
 const TILE_NAME = { va_google_assistant: 'Assistant', va_claude_voice: 'Voice mode', lid_azure: 'Azure Language', ocr_abbyy: 'FineReader' };
+// and shorter descriptions: no bracketed detail, benchmark year or long product name (all in the sources below)
+const tileKind = k => k.replace(/ \(.*\)$/, '').replace(/, \d{4}$/, '').replace('Open model language list', 'Model language list')
+  .replace('Live Translate and Interpreter', 'Live Translate').replace('AfroBench translation', 'AfroBench');
 function svcTile(id, own, open, via, wname, stdOn) {
   // a spoken variety: where it isn't offered itself but its written standard is, the tile shows that
   const ownOn = own[id] && (own[id].unit === 'bool' ? !!own[id].value : true);
@@ -1049,12 +1052,13 @@ function svcTile(id, own, open, via, wname, stdOn) {
   const f = facts[id];
   let [name, kind, prov] = SVC[id] || [id, '', ''];
   if (TILE_NAME[id]) name = TILE_NAME[id];
+  kind = tileKind(kind);
   // a benchmark's best result across several providers' models: the tile names the model ("Global PIQA: GPT-5.4 (2026)")
   const best = !prov && f && MEASURED_IDS.has(id) && (f.source || '').match(/^[^:]+: (.+) \(\d{4}\)$/);
   if (best) name = best[1];
   const pv = prov ? ` data-prov="${prov}" style="--p:var(--prov-${prov})"` : '';
   const by = prov ? `<span class="by">${esc(PROV_ALL[prov] || prov)}</span>` : best ? '<span class="by">Best result</span>' : '';
-  if (!f) return `<div class="tile off"${pv}><span class="mark" aria-hidden="true">–</span><div>${by}<b>${esc(name)}</b><small>${esc(kind)} · not benchmarked</small></div></div>`;
+  if (!f) return `<div class="tile off"${pv}><span class="mark" aria-hidden="true">–</span><div>${by}<b>${esc(name)}</b><small>Not in ${esc(kind)}</small></div></div>`;
   const on = f.unit === 'bool' ? !!f.value : true;
   const lo = !on && LISTED_ONLY.has(id);  // an app's language setting: absence isn't a gap
   const measured = ['% of English', 'accuracy', 'chrF'].includes(f.unit);
@@ -1064,7 +1068,7 @@ function svcTile(id, own, open, via, wname, stdOn) {
   const res = measured && on ? result(f) : '';
   return `<a class="tile ${thru ? 'thru' : res ? 'res' : on ? 'on' : 'off'}"${pv} href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
     ${res ? '' : `<span class="mark" aria-hidden="true">${thru ? '↳' : on ? '✓' : '–'}</span>`}
-    <div>${by}<b>${esc(name)}</b>${res ? `<span class="res-v">${esc(res)}</span>` : ''}<small>${lo ? `Not in ${esc(kind[0].toLowerCase() + kind.slice(1))}` : esc(kind)}</small>${detail ? `<span class="det">${esc(detail)}</span>` : ''}</div></a>`;
+    <div>${by}<b>${esc(name)}</b>${res ? `<span class="res-v">${esc(res)}</span>` : ''}<small>${lo ? 'Not in app settings' : esc(kind)}</small>${detail ? `<span class="det">${esc(detail)}</span>` : ''}</div></a>`;
 }
 
 // A technology's services, in tile order: providers alphabetically (those covering some regions where they offer it), open source,
@@ -1082,12 +1086,12 @@ const CLDR_LEVEL = ['Not in CLDR', 'Basic coverage', 'Moderate coverage', 'Moder
 function localeTile(f, vf, wname) {
   const thru = vf && (!f || vf.value > f.value);
   const g = thru ? vf : f;
-  if (!g) return `<div class="tile off"><span class="mark" aria-hidden="true">–</span><div><span class="by">Unicode CLDR</span><b>Locale data</b><small>Dates, numbers, names · <span class="vis">Not in CLDR</span></small></div></div>`;
+  if (!g) return `<div class="tile off"><span class="mark" aria-hidden="true">–</span><div><span class="by">Unicode CLDR</span><b>Locale data</b><small><span class="vis">Not in CLDR</span></small></div></div>`;
   const lv = Math.round(g.value), det = thru ? `Through ${wname}` : '';
   const below = !lv && /below basic/.test(g.note);
   return `<a class="tile ${thru ? 'thru' : lv ? 'on' : 'off'}" href="${esc(g.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc([g.source, g.note].filter(Boolean).join('\n'))}">
     <span class="mark" aria-hidden="true">${thru ? '↳' : lv ? '✓' : '–'}</span>
-    <div><span class="by">Unicode CLDR</span><b>Locale data</b><small>Dates, numbers, names${lv ? '' : ` · <span class="vis">${below ? 'Below basic' : 'Not in CLDR'}</span>`}</small>${det ? `<span class="det">${esc(det)}</span>` : ''}</div></a>`;
+    <div><span class="by">Unicode CLDR</span><b>Locale data</b><small>${lv ? 'Dates and numbers' : `<span class="vis">${below ? 'Below basic' : 'Not in CLDR'}</span>`}</small>${det ? `<span class="det">${esc(det)}</span>` : ''}</div></a>`;
 }
 // Commercial use: what each open resource's licence permits (resources.csv: yes, no, varies)
 const fmtHours = h => h >= 10 ? `${Math.round(h).toLocaleString()} hours` : `${(+h).toFixed(1)} hours`;
