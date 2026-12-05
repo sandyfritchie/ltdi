@@ -430,7 +430,7 @@ a.indlink:hover { color: var(--accent); }
 @media (max-width: 860px) { .dims { grid-template-columns: 1fr; } }
 .dim { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; min-width: 0; border-top: 4px solid var(--c); }
 .dim h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 12px; font: 700 18px var(--font-display); font-stretch: 88%; }  /* as every panel's heading */
-.dim h3 { flex-wrap: wrap; }
+.dim h3 { flex-wrap: wrap; min-height: 37px; align-content: center; }  /* as tall as the tech panel's, with its menu */
 .dim h3 .hs { font-size: 24px; color: var(--c); }
 /* the technology panel's provider menu, left of the score, as wide as the other views' menus */
 .dim h3 .xall { margin-left: auto; align-self: center; min-width: 6.5em; text-align: center; font: 14px var(--font-body); }  /* one width for both labels */
@@ -556,12 +556,13 @@ nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--
   border-left: 4px solid var(--c); border-radius: 6px; background: color-mix(in srgb, var(--c) 7%, var(--surface)); }
 .otile b { font-weight: 600; font-size: 14px; padding-inline-end: 26px; }
 .otile .osize { position: absolute; top: 8px; right: 10px; font: 600 11px var(--font-mono); color: var(--muted); }
-.opps-panel .otile .osize { color: var(--c); }
 .otile small { font-size: 12px; color: var(--muted); }
-.opps-panel .otile { border-left-width: 1px; border-left-color: var(--rule); }
-.otile .dt-h { align-items: flex-start; padding-inline-end: 18px; }
-.otile .dt-h b { padding-inline-end: 0; }
-.otile .dt-h .ticon { width: 18px; height: 18px; flex: none; color: var(--c); }
+/* On a language's page, an opportunity tile is laid out as the technology and data tiles beside it: the same
+   padding and spacing, the title row with its icon, and the effort letter where they have their score */
+.opps-panel .otile { gap: 3px; padding: 10px 12px 12px; border-left-width: 1px; border-left-color: var(--rule); }
+.opps-panel .otile .dt-h b { padding-inline-end: 0; }
+.opps-panel .otile .osize { position: static; margin-left: auto; font: 600 13px/1.5 var(--font-body); color: var(--c); }
+.opps-panel .otile .ticon { width: 18px; height: 18px; }
 .otile .olang { font-size: 12px; font-weight: 600; color: var(--opp-ink); padding-inline-end: 26px; }
 .opp-list { margin-top: 14px; display: grid; gap: 18px; }
 .opp-list .otiles { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }

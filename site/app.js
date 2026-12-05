@@ -1529,7 +1529,7 @@ function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
   // the technology's icon by the title, as on the technology tiles; the figure only
   const card = o => `<a class="otile" href="#opp-${o.id}">
-      <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span><span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${effortBar(o.size)}</a>`;
+      <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${effortBar(o.size)}</a>`;
   return `<section class="dim wide opps-panel" style="--c:var(--opp)">
     <h3>Opportunities${os.length ? `<span class="hs">${os.length}</span>` : ''}</h3>
     ${os.length ? tileRows('opps', os.map(card), 'More', 'otiles dgrid')
