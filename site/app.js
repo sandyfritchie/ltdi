@@ -1102,7 +1102,7 @@ const COMMERCIAL = { yes: 'Permitted', no: 'Not permitted', varies: 'Varies' };
 // How each speech dataset's hours were obtained (the record's method; ltdi/collectors/speech.py), as a mark on the
 // hours: none where its makers publish them (or the Mozilla Data Collective lists them), a key under the table
 const SPEECH_MARK = { measured: '*', sampled: '\u2020' };
-const SPEECH_KEY = { '*': 'measured from its audio, clip by clip', '\u2020': 'measured from a sample of its clips and scaled to the whole' };
+const SPEECH_KEY = { '*': 'measured from the audio', '\u2020': 'scaled from a sample of clips' };
 const fmtH = h => h >= 10 ? Math.round(h).toLocaleString() : (+h).toFixed(1);
 const ptable = (cols, rows) => `<div class="ptable"><table><thead><tr>${cols.map(c => `<th scope="col"${c === 'Hours' ? ' class="num"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 function speechSets(l, facts) {
@@ -1116,17 +1116,23 @@ function speechSets(l, facts) {
     return `<tr><td>${name}</td><td class="num">${esc(fmtH(h))}${mk ? `<sup class="mk">${mk}</sup>` : ''}</td><td class="nw">${esc(COMMERCIAL[R.commercial] || '')}</td><td>${esc(f.note || '')}</td></tr>`;
   });
   return `${ptable(['Dataset', 'Hours', 'Commercial use', 'Notes'], rows)}
-    <p class="mkey"><span>Hours as each dataset\u2019s makers publish them${used.size ? `, except: ${[...used].map(m => `${m} ${SPEECH_KEY[m]}`).join('; ')}` : ''}.</span></p>`;
+    ${used.size ? `<p class="mkey"><span>${[...used].map(m => `${m} ${SPEECH_KEY[m]}`).join('; ')}</span></p>` : ''}`;
 }
 // Open transcribed speech in detail, under its own heading in "Sources": how much is licensed for
 // commercial use, the datasets the hours come from, and licensed corpora that are listed but not counted
+// A licensed corpus's row, without the repetition in its catalogue entry: the price (for non-members) as its
+// access, and as notes the task, the steward where it isn't the distributor, and the distributor
+const DIST = { 'the Linguistic Data Consortium': 'LDC', 'the Mozilla Data Collective': 'MDC' };
+const licPrice = lc => { const m = (lc || '').match(/non-members (\$[\d,]+)(?:\.00)?/) || (lc || '').match(/(NT\$[\d,]+(?: an? \w+)?)/); return m ? m[1] : ''; };
+const licNotes = (steward, task, where) => { const d = DIST[where] || where;
+  return [task && task[0].toUpperCase() + task.slice(1), steward && !/^(Linguistic Data Consortium|MDC Datasets)$/.test(steward) ? steward : '', d].filter(Boolean).join('; '); };
 function speechDetail(l, facts) {
   const sets = speechSets(l, facts);
   const usable = l.sh && l.shc < l.sh
     ? `<p>${l.shc >= 0.05 ? `${fmtHours(l.shc)} of the ${fmtHours(l.sh)} are licensed for commercial use.` : `None of the ${fmtHours(l.sh)} are licensed for commercial use.`}</p>` : '';
   const lic = l.licensed && l.licensed.length
-    ? `<p class="prov-sub">Not counted, as it isn\u2019t open data</p>${ptable(['Dataset', 'Hours', 'Access', 'Notes'], licensedShown(l.licensed).map(([name, steward, task, h, licence, paid, url, where]) =>
-      `<tr><td><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${paid === 'yes' ? 'For a fee' : 'Data licence'}</td><td>${esc([steward, task, licence && licence[0].toLowerCase() + licence.slice(1), where && where !== 'the Mozilla Data Collective' ? `from ${where}` : 'on the Mozilla Data Collective'].filter(Boolean).join('; '))}</td></tr>`))}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more, listed in the database download</span></p>` : ''}` : '';
+    ? `<p class="prov-sub">Non-open data</p>${ptable(['Dataset', 'Hours', 'Access', 'Notes'], licensedShown(l.licensed).map(([name, steward, task, h, licence, paid, url, where]) =>
+      `<tr><td><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${esc(licPrice(licence) || (paid === 'yes' ? 'For a fee' : 'Data licence'))}</td><td>${esc(licNotes(steward, task, where))}</td></tr>`))}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more, listed in the database download</span></p>` : ''}` : '';
   if (!sets && !usable && !lic) return '';
   return `<div class="prov-speech"><h4>Speech data</h4>${usable}${sets}${lic}</div>`;  // its heading as the table's groups
 }
