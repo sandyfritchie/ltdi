@@ -104,6 +104,19 @@ export const TICON = {
   data: ICON('<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/>'),
   locale: ICON('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8.5 3v4M15.5 3v4M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 16.5h2M11 16.5h2"/>'),
 };
+// The data tiles' icons, one for each kind of data
+const DICON = {
+  web_text_words: ICON('<path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 11.5h7M9 14.5h7M9 17.5h4.5"/>'),
+  parallel_sentences: ICON('<path d="M8.5 7V3H16l4 4v10h-4"/><path d="M4 7h7.5l4 4v10H4z"/><path d="M7 14h5.5M7 17h5.5"/>'),
+  ud_treebank_words: ICON('<circle cx="12" cy="5" r="2"/><circle cx="5.5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="18.5" cy="19" r="2"/><path d="M12 7v10M11 6.8L6.4 17.2M13 6.8l4.6 10.4"/>'),
+  wikipedia_articles: ICON('<rect x="4" y="3.5" width="16" height="17" rx="1.5"/><rect x="7" y="7" width="4.5" height="4.5"/><path d="M14 7.5h3M14 10.5h3M7 14.5h10M7 17.5h7"/>'),
+  wikipedia_active_editors: ICON('<circle cx="9" cy="8" r="3.5"/><path d="M3 20.5c0-3.3 2.7-6 6-6 1.3 0 2.4.4 3.4 1"/><path d="M14 20.5l.5-2.5 5-5 2 2-5 5z"/>'),
+  open_speech_hours: ICON('<path d="M4 5h16v10.5H9l-4 3.5v-3.5H4z"/><path d="M8.5 10.2v.1M10.5 8.8v3M12.5 7.5v5.5M14.5 8.8v3M16.5 10.2v.1"/>'),
+  lexicon_panlex: ICON('<path d="M5 19V5.5A2 2 0 0 1 7 3.5h12v13H7a2 2 0 0 0-2 2.5 2 2 0 0 0 2 1.5h12"/><path d="M9.5 12l2.5-5.5 2.5 5.5M10.4 10h3.2"/>'),
+  hf_datasets: TICON.data,
+  eval_benchmarks: ICON('<rect x="5" y="4.5" width="14" height="16.5" rx="1.5"/><path d="M9 3h6v3H9z"/><path d="M9 13.5l2 2 4-4.5"/>'),
+  massive_utterances: TICON.assistant,
+};
 function depthText(f, ind) {
   if (!f) return '';
   if (f.unit === '% WER') return f.value >= 100 ? 'No published error rate' : `${Math.round(f.value)}% word error rate`;
@@ -374,12 +387,12 @@ function dimPanel(l, key, color) {
         ? `<div class="missing" title="${esc(nb.note)}">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
       const vf = vfacts && vfacts[ik], vn = vd && vd.indicators[ik];
       const vline = vf && vn != null && vn !== n ? `<div class="thru-line">Through <a href="${LH(w.code)}">${esc(wname)}</a>: ${esc(showValue(vf))}</div>` : '';
-      dtiles.push(`<div class="dtile"><span class="dt-l">${lab}</span><b class="dt-n">${esc(showValue(f))}</b>${vline}${narrow}
+      dtiles.push(`<div class="dtile"><span class="dt-h">${DICON[ik] || ''}<b>${esc(showValue(f))}</b></span><small>${lab}</small>${vline}${narrow}
         ${n == null ? '' : bar(n)}</div>`);
     }
     const ms = facts.massive_utterances;
-    if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-l"><a class="indlink" href="${esc(ms.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(`${ms.source}: ${ms.note || ''}`)}">Voice assistant data</a></span>
-        <b class="dt-n">${big(ms.value)} requests</b><div class="missing">Not scored.</div></div>`);
+    if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.massive_utterances}<b>${big(ms.value)} requests</b></span>
+        <small><a class="indlink" href="${esc(ms.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(`${ms.source}: ${ms.note || ''}`)}">Voice assistant data</a></small><div class="missing">Not scored.</div></div>`);
     body += tileRows('data', dtiles, 'More data');
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
