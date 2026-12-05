@@ -559,6 +559,9 @@ nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--
 .otile b { font-weight: 600; font-size: 14px; padding-inline-end: 26px; }
 .otile .osize { position: absolute; top: 8px; right: 10px; font: 600 11px var(--font-mono); color: var(--muted); }
 .otile small { font-size: 12px; color: var(--muted); }
+.otile .dt-h { align-items: flex-start; padding-inline-end: 22px; }
+.otile .dt-h b { padding-inline-end: 0; }
+.otile .dt-h .ticon { width: 18px; height: 18px; flex: none; color: var(--c); }
 .otile .olang { font-size: 12px; font-weight: 600; color: var(--opp-ink); padding-inline-end: 26px; }
 .opp-list { margin-top: 14px; display: grid; gap: 18px; }
 .opp-list .otiles { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }

@@ -997,6 +997,7 @@ const TICON = {
   proofing: ICON('<path d="M4 15l3.5-9L11 15M5.3 12h4.4"/><path d="M13 14.5l2.5 2.5 5-6"/>'),
   assistant: ICON('<path d="M12 3.5l1.6 3.9 3.9 1.6-3.9 1.6L12 14.5l-1.6-3.9L6.5 9l3.9-1.6z"/><path d="M5 17.5c1.5 1.8 4 3 7 3s5.5-1.2 7-3"/>'),
   langid: ICON('<circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8L20 20M8 11h6M11 8v6"/>'),
+  data: ICON('<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/>'),
   locale: ICON('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8.5 3v4M15.5 3v4M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 16.5h2M11 16.5h2"/>'),
 };
 function depthText(f, ind) {
@@ -1474,8 +1475,9 @@ function whereLine(l, all) {
 // that matters, a link to the starter kit; coloured by kind of action, highest priority first
 function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
+  // the technology's icon by the title, as on the technology tiles; the fact's first clause only
   const card = o => `<a class="otile" href="#opp-${o.id}">
-      <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span><b>${esc(o.short || o.title)}</b>${o.fact ? `<small>${esc(o.fact)}</small>` : ''}${effortBar(o.size)}</a>`;
+      <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span><span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b></span>${o.fact ? `<small>${esc(o.fact.split(', ')[0])}</small>` : ''}${effortBar(o.size)}</a>`;
   return `<section class="dim wide opps-panel" style="--c:var(--opp)">
     <h3>Opportunities</h3>
     ${os.length ? tileRows('opps', os.map(card), 'More opportunities', 'otiles dgrid')
