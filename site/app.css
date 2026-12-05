@@ -515,6 +515,7 @@ details.prov > summary::-webkit-details-marker { display: none; }
   transition: transform .15s; margin-inline-end: 2px; }
 details[open] > summary .tw, details[open] > summary > .tech-h > .tw { transform: rotate(90deg); }
 .dd-title { font-weight: 600; font-size: 16px; color: var(--ink); }
+details.more .dd-title, .srcpanel .dd-title { font-size: 14px; color: var(--muted); }
 details.prov > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
 .tech-h b { font-weight: 600; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
