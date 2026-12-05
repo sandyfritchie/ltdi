@@ -1160,7 +1160,7 @@ const TW = '<span class="tw" aria-hidden="true"></span>';
 // so a name isn't repeated on every line; open speech in detail after it
 function sourcesPanel(l) {
   const facts = DATA.facts[l.code] || {}, vfacts = (DATA.via || {})[l.code], w = BY[l.written_in], wname = w ? w.name : '';
-  let body = '', n = 0, marks = '';
+  let body = '', marks = '';
   const head = cols => `<thead><tr>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>`;
   const groups = [];
   {
@@ -1182,7 +1182,6 @@ function sourcesPanel(l) {
       };
       add(facts); if (vfacts) add(vfacts, wname);
       if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${TICON[tk] || ''}${esc(t.label)}</th></tr>${rows.join('')}</tbody>`);
-      n += rows.length;
     }
   }
   {  // the data measures, each with its value as the detail
@@ -1197,18 +1196,17 @@ function sourcesPanel(l) {
     }
     add('Word-frequency list (not scored; in the keyboard and spelling checklists)', 'wordlist_corpuscrawler');
     if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${esc(CFG.data.label)}</th></tr>${rows.join('')}</tbody>`);
-    n += rows.length;
   }
   if (groups.length) body = `<div class="ptable"><table>${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
   const speech = speechDetail(l, facts);
   if (!body && !speech) return '';
-  return `<section class="srcpanel"><details class="prov"><summary>${TW}<span class="dd-title">Sources, dates and notes</span> <span class="muted">· ${n}</span></summary>${body}${speech}</details></section>`;
+  return `<section class="srcpanel"><details class="prov"><summary>${TW}<span class="dd-title">Sources, dates and notes</span></summary>${body}${speech}</details></section>`;
 }
 // A panel's tiles: the first row of five shown, the rest behind a drop-down like the panel's others
 const ROW = 5;
 function tileRows(key, tiles, what, cls = 'dgrid') {
   const more = tiles.slice(ROW);
-  return `<div class="${cls}">${tiles.slice(0, ROW).join('')}</div>${more.length ? `<details class="more" data-more-of="${key}"${moreOpen.has(key) ? ' open' : ''}><summary>${TW}<span class="dd-title">${esc(what)}</span> <span class="muted">· ${more.length}</span></summary>
+  return `<div class="${cls}">${tiles.slice(0, ROW).join('')}</div>${more.length ? `<details class="more" data-more-of="${key}"${moreOpen.has(key) ? ' open' : ''}><summary>${TW}<span class="dd-title">${esc(what)}</span></summary>
     <div class="${cls}">${more.join('')}</div></details>` : ''}`;
 }
 // the data tiles' order: the five headline measures first
