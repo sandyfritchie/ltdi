@@ -538,7 +538,7 @@ a.tile:hover { border-color: var(--muted); }
 .tile.off { border-style: dashed; color: var(--muted); }
 .tile.off .mark { border: 1.5px solid var(--rule); color: var(--muted); }
 .tile .res-v { display: block; font: 700 13px var(--font-body); color: var(--c); }
-.tile[data-prov] { border-left: 4px solid var(--p); }
+.tile[data-prov] { background: color-mix(in srgb, var(--p) 7%, var(--surface)); }  /* a faint shade of the provider's colour */
 .tile .by { display: block; font: 600 10px/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .tile { transition: opacity .15s; }
 .tile.off b { color: var(--muted); }
