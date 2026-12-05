@@ -200,7 +200,6 @@ weight = 1
 
 [dimensions.tech.technologies.llm]
 label = "LLMs"
-help = "{name} is listed as supported here if the provider documents it in its official list for its chat app or model. LLMs may also work, unevenly, in languages the providers don't list as officially supported."
 # Availability in the official language lists (the Gemini, Copilot, ChatGPT, Claude
 # and Grok apps; Apple Intelligence's and Galaxy AI's writing tools; Meta AI's Llama 4,
 # Mistral's, Qwen3's, Command A+'s and Amazon Nova's model lists; Cohere Labs' open
