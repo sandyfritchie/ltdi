@@ -1000,6 +1000,8 @@ const TICON = {
   data: ICON('<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/>'),
   locale: ICON('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8.5 3v4M15.5 3v4M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 16.5h2M11 16.5h2"/>'),
 };
+// A data tile's figure, its unit in full (21.3 hours, not 21.3 h)
+const tileValue = f => showValue(f).replace(/ h$/, ' hours');
 // The data tiles' icons, one for each kind of data
 const DICON = {
   web_text_words: ICON('<path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 11.5h7M9 14.5h7M9 17.5h4.5"/>'),
@@ -1284,8 +1286,8 @@ function dimPanel(l, key, color) {
       const narrow = nb && nb.value >= 0.1 && f && f.value
         ? `<div class="missing" title="${esc(nb.note)}">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
       const vf = vfacts && vfacts[ik], vn = vd && vd.indicators[ik];
-      const vline = vf && vn != null && vn !== n ? `<div class="thru-line">Through <a href="${LH(w.code)}">${esc(wname)}</a>: ${esc(showValue(vf))}</div>` : '';
-      dtiles.push(`<div class="dtile"><span class="dt-h">${DICON[ik] || ''}<b>${esc(showValue(f))}</b></span><small>${lab}</small>${vline}${narrow}
+      const vline = vf && vn != null && vn !== n ? `<div class="thru-line">Through <a href="${LH(w.code)}">${esc(wname)}</a>: ${esc(tileValue(vf))}</div>` : '';
+      dtiles.push(`<div class="dtile"><span class="dt-h">${DICON[ik] || ''}<b>${esc(tileValue(f))}</b></span><small>${lab}</small>${vline}${narrow}
         ${n == null ? '' : bar(n)}</div>`);
     }
     const ms = facts.massive_utterances;
