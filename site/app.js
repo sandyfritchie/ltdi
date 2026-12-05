@@ -1437,7 +1437,7 @@ function sampleBlock(l) {
   const italic = ['Latn', 'Cyrl', 'Grek'].includes(script);  // scripts with an italic style
   return `<figure class="sample">
     <blockquote lang="${esc(tag)}" dir="${dir === 'rtl' ? 'rtl' : 'ltr'}"${italic ? ' class="it"' : ''}>${esc(text)}</blockquote>
-    <figcaption title="${l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.'}">Article 1 of the Universal Declaration of Human Rights, written in <a href="${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(f)}.xml" target="_blank" rel="noopener" title="${esc(`UDHR in XML: ${name}`)}">${esc(l.name)}</a> (${esc(sname || script)} script)${unicodeNote(l)}${writtenInfo(l)}</figcaption>
+    <figcaption title="${l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.'}">Article 1 of the Universal Declaration of Human Rights, written in <a href="${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(f)}.xml" target="_blank" rel="noopener" title="${esc(`UDHR in XML: ${name}`)}">${esc(l.name)}</a></figcaption>
   </figure>`;
 }
 // Hear the language: a few words spoken by one speaker, from Lingua Libre (Wikimedia Commons, CC BY-SA)
@@ -1504,19 +1504,14 @@ function litLine(lit, all) {
   return all ? `Adult literacy ${lit.join(' ')} <button class="linkish" data-more="0">less</button>`
              : `Adult literacy ${lit.slice(0, 3).join(' ')} <button class="linkish" data-more="1">and ${n} more</button>`;
 }
-// The facts not in the three panels below: endangerment, adult literacy, relatives with more support, what
-// makes it harder to build for, and its script where there's no writing sample to name it
+// The facts not in the panels below: endangerment, adult literacy and relatives with more support
 function restRow(l) {
   const lit = litList(l), end = endKey(l), rel = l.extinct ? null : relatives(l);
-  const flag = f => { const [, label] = DATA.flags[f] || [, f], short = FLAG_SHORT[f] || label;
-    const look = f === 'l' && l.lookalikes && l.lookalikes.length ? ': ' + l.lookalikes.map(([used, for_]) => `${used} for ${for_}`).join(', ') : '';
-    return `<b>${esc(short)}${look ? ` (${esc(look.slice(2))})` : ''}</b>`; };
   const parts = [
     !['none', 'not_endangered'].includes(end) && `<span>Endangerment <b>${esc(END_LABEL[end])}</b></span>`,
     lit.length && `<span id="litl">${litLine(lit, false)}</span>`,
     rel && `<span>Relatives with more support ${rel.r.map(x => `<a href="${LH(x.code)}">${esc(x.name)}</a>`).join(', ')}</span>`,
-    l._fx.length && `<span>Engineering ${l._fx.map(flag).join(', ')}</span>`,
-    !l.sample && l.script_names.length && `<span>${l.script_names.length > 1 ? 'Scripts' : 'Script'} <b>${esc(l.script_names.join(', '))}</b>${unicodeNote(l)}${writtenInfo(l)}</span>`].filter(Boolean);
+].filter(Boolean);
   return parts.length ? `<div class="facts">${parts.join('')}</div>` : '';
 }
 // Across the top, in the tech panel's five columns: its speakers, how many are online now and in five years
@@ -1531,10 +1526,55 @@ function peoplePanel(l) {
     wp && [big(wp), 'Wikipedia page views']].filter(Boolean);
   return `<section class="ipanel ppl"><div class="dgrid">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
-// The second: a sentence written in it and a few words spoken
+// The second: its writing. The script as a heading; a sentence written in it; what makes the script harder to
+// build for, each shown in that sentence where it can be; and a few words spoken
+const FX_ICON = {
+  r: ICON('<path d="M20 12H5M11 6l-6 6 6 6"/>'),
+  s: ICON('<path d="M4 17c2-6 4-9 6-9s2 4 4 4 3-3 6-6"/><circle cx="10" cy="8" r="1"/>'),
+  w: ICON('<path d="M4 11v4h16v-4"/>'),
+  i: TICON.keyboard,
+  m: ICON('<path d="M4 18l4-11 4 11M5.5 14h5M14 7h6l-6 11h6"/>'),
+  l: ICON('<circle cx="8" cy="13" r="4"/><circle cx="16" cy="13" r="4"/><path d="M12 13h0"/>'),
+};
+const VIRAMA = /[्্੍્୍்్್്්္្᩠]/;
+// a short word from the sample, its letters apart and then as written: what shaping does to them
+function shapedWord(text, rtl) {
+  const toks = text.split(/[\s　.,;:!?،؛、。()«»"“”'‘’၊။।॥-]+/).filter(Boolean).slice(0, 30);
+  const cps = t => [...t], letters = t => cps(t).every(c => /\p{L}|\p{M}/u.test(c));
+  const fits = t => letters(t) && cps(t).length >= 3 && cps(t).length <= 6;
+  // joining scripts (right to left) show it best in a word without vowel marks; the others, in one with them
+  let w = rtl ? toks.find(t => fits(t) && !/\p{M}/u.test(t)) || toks.find(fits) : toks.find(t => fits(t) && /\p{M}/u.test(t)) || toks.find(fits);
+  if (!w && toks[0] && letters(toks[0])) {  // no short word: the start of the first, cut between clusters
+    const c = cps(toks[0]);
+    for (let i = 3; i <= Math.min(7, c.length - 1); i++) if (/\p{L}/u.test(c[i]) && !/\p{M}/u.test(c[i]) && !VIRAMA.test(c[i - 1])) { w = c.slice(0, i).join(''); break; }
+  }
+  return w ? [cps(w).map(c => /\p{M}/u.test(c) ? '◌' + c : c).join(' '), w] : null;
+}
+// the start of a text, about n characters long, not cutting a letter from its marks
+function clip(text, n) {
+  const c = [...text]; let i = Math.min(n, c.length);
+  while (i < c.length && (/\p{M}/u.test(c[i]) || VIRAMA.test(c[i - 1]))) i++;
+  return c.slice(0, i).join('');
+}
+function fxChips(l) {
+  const [text, tag, dir] = l.sample || [];
+  const ex = (s, cls = '') => `<span class="fx-ex${cls}"${tag ? ` lang="${esc(tag)}"` : ''}${dir === 'rtl' ? ' dir="rtl"' : ''}>${esc(s)}</span>`;
+  const chip = (f, label, example = '') => `<span class="fx">${FX_ICON[f] || ''}<span class="fx-l">${esc(label)}</span>${example}</span>`;
+  return l._fx.map(f => {
+    if (f === 's') { const w = text && shapedWord(text, dir === 'rtl'); return chip(f, FLAG_SHORT.s, w ? `${ex(w[0])}<span class="fx-to">→</span>${ex(w[1])}` : ''); }
+    if (f === 'w') return chip(f, FLAG_SHORT.w, text ? ex(clip(text.trim(), 10) + '…') : '');
+    if (f === 'm') return chip(f, l.script_names.length > 1 ? `Also ${l.script_names.slice(1).join(', ')}` : FLAG_SHORT.m);
+    if (f === 'l' && l.lookalikes && l.lookalikes.length) return chip(f, FLAG_SHORT.l, l.lookalikes.slice(0, 3).map(([used, for_]) => `<span class="fx-ex">${esc(used)}</span><span class="fx-to">for</span><span class="fx-ex">${esc(for_)}</span>`).join(' '));
+    if (f === 'i') return chip(f, 'Typed with an input method');
+    return chip(f, FLAG_SHORT[f] || f);
+  }).join('');
+}
 function voicePanel(l) {
-  const body = sampleBlock(l) + hearBlock(l);
-  return body ? `<section class="ipanel voice">${body}</section>` : '';
+  const script = l.sample ? (l.sample[6] || l.sample[5]) : l.script_names[0];
+  const head = script ? `<h3 class="ws-h">${esc(script)} script${unicodeNote(l)}${writtenInfo(l)}</h3>` : '';
+  const fx = l._fx.length ? `<div class="fxs">${fxChips(l)}</div>` : '';
+  const body = sampleBlock(l) + fx + hearBlock(l);
+  return body || head ? `<section class="ipanel voice">${head}${body}</section>` : '';
 }
 // The third: where it's spoken, on the small map and as a list of countries (most speakers first, official
 // where it is, in any part of the country), with its family beside them
