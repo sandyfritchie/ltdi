@@ -166,7 +166,7 @@ function svcTile(id, own, open, via, wname, stdOn) {
   const on = f.unit === 'bool' ? !!f.value : true;
   const lo = !on && LISTED_ONLY.has(id);  // an app's language setting: absence isn't a gap
   const measured = ['% of English', 'accuracy', 'chrF'].includes(f.unit);
-  // figures, features and levels are in "Sources, dates and notes", not on the tile; hover still has the source
+  // figures, features and levels are in "Sources", not on the tile; hover still has the source
   const hover = [f.source, lo ? 'Not in the app\u2019s language setting. The provider says the assistant can be used in other languages too, so the Index leaves this out rather than counting it as missing.' : ''].filter(Boolean).join('\n');
   const detail = thru ? `Through ${wname}` : !on && stdOn && stdOn.has(id) ? `${wname} is available` : '';
   const res = measured && on ? result(f) : '';
@@ -222,7 +222,7 @@ function speechSets(l, facts) {
   return `${ptable(['Dataset', 'Hours', 'Commercial use', 'Notes'], rows)}
     <p class="mkey"><span>Hours as each dataset\u2019s makers publish them${used.size ? `, except: ${[...used].map(m => `${m} ${SPEECH_KEY[m]}`).join('; ')}` : ''}.</span></p>`;
 }
-// Open transcribed speech in detail, under its own heading in "Sources, dates and notes": how much is licensed for
+// Open transcribed speech in detail, under its own heading in "Sources": how much is licensed for
 // commercial use, the datasets the hours come from, and licensed corpora that are listed but not counted
 function speechDetail(l, facts) {
   const sets = speechSets(l, facts);
@@ -232,7 +232,7 @@ function speechDetail(l, facts) {
     ? `<p class="prov-sub">Not counted, as it isn\u2019t open data</p>${ptable(['Dataset', 'Hours', 'Access', 'Notes'], licensedShown(l.licensed).map(([name, steward, task, h, licence, paid, url, where]) =>
       `<tr><td><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${paid === 'yes' ? 'For a fee' : 'Data licence'}</td><td>${esc([steward, task, licence && licence[0].toLowerCase() + licence.slice(1), where && where !== 'the Mozilla Data Collective' ? `from ${where}` : 'on the Mozilla Data Collective'].filter(Boolean).join('; '))}</td></tr>`))}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more, listed in the database download</span></p>` : ''}` : '';
   if (!sets && !usable && !lic) return '';
-  return `<div class="prov-speech"><h4>${DICON.open_speech_hours}Speech data</h4>${usable}${sets}${lic}</div>`;  // its heading as the table's groups
+  return `<div class="prov-speech"><h4>Speech data</h4>${usable}${sets}${lic}</div>`;  // its heading as the table's groups
 }
 // Every value's source, retrieval date and note, in a list that opens by click, tap or keyboard
 // (the same details are on hover over each value, which touch and keyboard users can't reach)
@@ -308,7 +308,7 @@ function sourcesPanel(l) {
         }
       };
       add(facts); if (vfacts) add(vfacts, wname);
-      if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${TICON[tk] || ''}${esc(t.label)}</th></tr>${rows.join('')}</tbody>`);
+      if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${esc(t.label)}</th></tr>${rows.join('')}</tbody>`);
     }
   }
   {  // the data measures, each with its value as the detail
@@ -327,7 +327,7 @@ function sourcesPanel(l) {
   if (groups.length) body = `<div class="ptable"><table>${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
   const speech = speechDetail(l, facts);
   if (!body && !speech) return '';
-  return `<section class="srcpanel"><details class="prov"><summary>${TW}<span class="dd-title">Sources, dates and notes</span></summary>${body}${speech}</details></section>`;
+  return `<section class="srcpanel"><details class="prov"><summary>${TW}<span class="dd-title">Sources</span></summary>${body}${speech}</details></section>`;
 }
 // A panel's tiles: the first row of five shown, the rest behind a drop-down like the panel's others
 const ROW = 5;

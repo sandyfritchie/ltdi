@@ -1062,7 +1062,7 @@ function svcTile(id, own, open, via, wname, stdOn) {
   const on = f.unit === 'bool' ? !!f.value : true;
   const lo = !on && LISTED_ONLY.has(id);  // an app's language setting: absence isn't a gap
   const measured = ['% of English', 'accuracy', 'chrF'].includes(f.unit);
-  // figures, features and levels are in "Sources, dates and notes", not on the tile; hover still has the source
+  // figures, features and levels are in "Sources", not on the tile; hover still has the source
   const hover = [f.source, lo ? 'Not in the app\u2019s language setting. The provider says the assistant can be used in other languages too, so the Index leaves this out rather than counting it as missing.' : ''].filter(Boolean).join('\n');
   const detail = thru ? `Through ${wname}` : !on && stdOn && stdOn.has(id) ? `${wname} is available` : '';
   const res = measured && on ? result(f) : '';
@@ -1118,7 +1118,7 @@ function speechSets(l, facts) {
   return `${ptable(['Dataset', 'Hours', 'Commercial use', 'Notes'], rows)}
     <p class="mkey"><span>Hours as each dataset\u2019s makers publish them${used.size ? `, except: ${[...used].map(m => `${m} ${SPEECH_KEY[m]}`).join('; ')}` : ''}.</span></p>`;
 }
-// Open transcribed speech in detail, under its own heading in "Sources, dates and notes": how much is licensed for
+// Open transcribed speech in detail, under its own heading in "Sources": how much is licensed for
 // commercial use, the datasets the hours come from, and licensed corpora that are listed but not counted
 function speechDetail(l, facts) {
   const sets = speechSets(l, facts);
@@ -1128,7 +1128,7 @@ function speechDetail(l, facts) {
     ? `<p class="prov-sub">Not counted, as it isn\u2019t open data</p>${ptable(['Dataset', 'Hours', 'Access', 'Notes'], licensedShown(l.licensed).map(([name, steward, task, h, licence, paid, url, where]) =>
       `<tr><td><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${paid === 'yes' ? 'For a fee' : 'Data licence'}</td><td>${esc([steward, task, licence && licence[0].toLowerCase() + licence.slice(1), where && where !== 'the Mozilla Data Collective' ? `from ${where}` : 'on the Mozilla Data Collective'].filter(Boolean).join('; '))}</td></tr>`))}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more, listed in the database download</span></p>` : ''}` : '';
   if (!sets && !usable && !lic) return '';
-  return `<div class="prov-speech"><h4>${DICON.open_speech_hours}Speech data</h4>${usable}${sets}${lic}</div>`;  // its heading as the table's groups
+  return `<div class="prov-speech"><h4>Speech data</h4>${usable}${sets}${lic}</div>`;  // its heading as the table's groups
 }
 // Every value's source, retrieval date and note, in a list that opens by click, tap or keyboard
 // (the same details are on hover over each value, which touch and keyboard users can't reach)
@@ -1204,7 +1204,7 @@ function sourcesPanel(l) {
         }
       };
       add(facts); if (vfacts) add(vfacts, wname);
-      if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${TICON[tk] || ''}${esc(t.label)}</th></tr>${rows.join('')}</tbody>`);
+      if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${esc(t.label)}</th></tr>${rows.join('')}</tbody>`);
     }
   }
   {  // the data measures, each with its value as the detail
@@ -1223,7 +1223,7 @@ function sourcesPanel(l) {
   if (groups.length) body = `<div class="ptable"><table>${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
   const speech = speechDetail(l, facts);
   if (!body && !speech) return '';
-  return `<section class="srcpanel"><details class="prov"><summary>${TW}<span class="dd-title">Sources, dates and notes</span></summary>${body}${speech}</details></section>`;
+  return `<section class="srcpanel"><details class="prov"><summary>${TW}<span class="dd-title">Sources</span></summary>${body}${speech}</details></section>`;
 }
 // A panel's tiles: the first row of five shown, the rest behind a drop-down like the panel's others
 const ROW = 5;
@@ -2624,7 +2624,7 @@ function about() {
     <ul>
       <li>Web-crawled text for underrepresented languages is often not in the language at all (Kreutzer et al., 2022). FineWeb-2 filters by language identification, MADLAD-400's authors checked a sample of every language by hand, and HPLT 3.0's language labels aren't audited, so the Index checks a sample of each of its languages with GlotLID and counts only the share in the language (it counts whichever of the three holds most for a language, never more than one); text mostly from Bible sites counts for less; OPUS's web-mined corpora are checked by language identification on a random sample, which catches the wrong language but not poor translations, so OPUS counts are an upper bound. Google's SMOL and GATITOS, translated by professionals for languages with little else, count in full.</li>
       <li>Wikipedia article counts include bot-generated stubs, so articles count only up to a limit per active editor. Hugging Face datasets are counted by their language tags, and datasets tagged with dozens of languages count in part.</li>
-      <li>Open speech hours add up datasets of very different kinds: read speech, crowd-sourced recordings and video with uploaded subtitles. An hour of one person reading the Bible in a studio counts the same as an hour of many people talking about their day. Towards building a voice, YODAS2's YouTube audio doesn't count, since it often has music and sound effects under the speech and subtitles that don't match it. Each language's page lists where its hours come from, under Sources, dates and notes, and how each figure was obtained: measured from the audio, as the makers publish it, or read from a listing. Only transcripts made or corrected by people count: hours transcribed by a model (GigaSpeech 2, WenetSpeech, YouTube's automatic captions, model-labelled sets) are left out. Datasets shared on the Mozilla Data Collective count with the hours each states, and only where they're free to download under an open or non-commercial licence; those sold for a fee or under a data licence agreement are listed on each language's page but not counted, as are corpora sold by other distributors, such as the Linguistic Data Consortium and ACLCLP.</li>
+      <li>Open speech hours add up datasets of very different kinds: read speech, crowd-sourced recordings and video with uploaded subtitles. An hour of one person reading the Bible in a studio counts the same as an hour of many people talking about their day. Towards building a voice, YODAS2's YouTube audio doesn't count, since it often has music and sound effects under the speech and subtitles that don't match it. Each language's page lists where its hours come from, under Sources, and how each figure was obtained: measured from the audio, as the makers publish it, or read from a listing. Only transcripts made or corrected by people count: hours transcribed by a model (GigaSpeech 2, WenetSpeech, YouTube's automatic captions, model-labelled sets) are left out. Datasets shared on the Mozilla Data Collective count with the hours each states, and only where they're free to download under an open or non-commercial licence; those sold for a fee or under a data licence agreement are listed on each language's page but not counted, as are corpora sold by other distributors, such as the Linguistic Data Consortium and ACLCLP.</li>
       <li>Font support is checked but not scored: Noto displays nearly every language whose letters are known.</li>
     </ul>
     <h4>Technology</h4>

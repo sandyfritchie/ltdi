@@ -376,7 +376,6 @@ details.prov summary { cursor: pointer; }
 .prov-speech > p { max-width: 80ch; }
 .prov-speech h4 { margin: 0 0 6px; padding: 14px 0 5px; border-bottom: 1px solid var(--muted); font: 600 14px/1.2 var(--font-mono);
   text-transform: uppercase; letter-spacing: .06em; color: var(--ink); }  /* as the sources table's group headings */
-.prov-speech h4 .ticon { width: 16px; height: 16px; vertical-align: -3px; margin-inline-end: 6px; }
 .prov-speech p { margin: 6px 0 0; }
 .prov-speech .prov-sub { margin-top: 10px; color: var(--muted); font-weight: 600; }
 details.prov > summary .muted { font-size: 14px; color: var(--muted); }
@@ -391,7 +390,6 @@ details.prov > summary .muted { font-size: 14px; color: var(--muted); }
 .ptable td.det { min-width: 9em; }
 .ptable .num { text-align: end; padding-inline-end: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ptable tr.pg th { padding-top: 14px; font-size: 14px; font-weight: 600; color: var(--ink); border-bottom-color: var(--muted); }
-.ptable tr.pg .ticon { width: 16px; height: 16px; vertical-align: -3px; margin-inline-end: 6px; }
 sup.mk { font-size: 11px; color: var(--muted); margin-inline-start: 1px; }
 .mkey { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; color: var(--muted); }
 details.prov ul { margin: 8px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; max-width: 80ch; }
