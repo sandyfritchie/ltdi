@@ -629,7 +629,7 @@ nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--
 .otile small { font-size: 12px; color: var(--muted); }
 /* On a language's page, an opportunity tile is laid out as the technology and data tiles beside it: the same
    padding and spacing, the title row with its icon, and the effort letter where they have their score */
-.opps-panel .otile { gap: 3px; padding: 10px 12px 12px; border-left-width: 1px; border-left-color: var(--rule); }
+.opps-panel .otile { gap: 3px; padding: 10px 12px 12px; border-left-width: 1px; border-left-color: var(--rule); background: var(--surface); }
 .opps-panel .otile .dt-h b { padding-inline-end: 0; }
 .opps-panel .otile .osize { position: static; margin-left: auto; font: 600 13px/1.5 var(--font-body); color: var(--c); }
 .opps-panel .otile .ticon { width: 18px; height: 18px; }
