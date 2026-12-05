@@ -143,6 +143,8 @@ const LISTED_ONLY = new Set(Object.values(DATA.config.dimensions.tech.technologi
 const regionalOn = (t, facts) => (t.regional || []).filter(id => facts[id] && facts[id].value);
 // stdOn: for a technology a variety's speakers can use in their standard only in part (text-to-speech), the
 // standard's services: the tile stays off, and says the standard is available there
+// Shorter names on the provider tiles, so each fits on one line (the provider is named above it)
+const TILE_NAME = { va_google_assistant: 'Assistant', va_claude_voice: 'Voice mode', lid_azure: 'Azure Language', ocr_abbyy: 'FineReader' };
 function svcTile(id, own, open, via, wname, stdOn) {
   // a spoken variety: where it isn't offered itself but its written standard is, the tile shows that
   const ownOn = own[id] && (own[id].unit === 'bool' ? !!own[id].value : true);
@@ -150,6 +152,7 @@ function svcTile(id, own, open, via, wname, stdOn) {
   const facts = thru ? { ...own, ...via } : own;
   const f = facts[id];
   let [name, kind, prov] = SVC[id] || [id, '', ''];
+  if (TILE_NAME[id]) name = TILE_NAME[id];
   // a benchmark's best result across several providers' models: the tile names the model ("Global PIQA: GPT-5.4 (2026)")
   const best = !prov && f && MEASURED_IDS.has(id) && (f.source || '').match(/^[^:]+: (.+) \(\d{4}\)$/);
   if (best) name = best[1];
