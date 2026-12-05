@@ -1104,7 +1104,7 @@ const COMMERCIAL = { yes: 'Permitted', no: 'Not permitted', varies: 'Varies' };
 const SPEECH_MARK = { measured: '*', sampled: '\u2020' };
 const SPEECH_KEY = { '*': 'measured from the audio', '\u2020': 'scaled from a sample of clips' };
 const fmtH = h => h >= 10 ? Math.round(h).toLocaleString() : (+h).toFixed(1);
-const ptable = (cols, rows) => `<div class="ptable"><table><thead><tr>${cols.map(c => `<th scope="col"${c === 'Hours' ? ' class="num"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+const ptable = (cols, rows, cls = '') => `<div class="ptable"><table${cls ? ` class="${cls}"` : ''}><thead><tr>${cols.map(c => `<th scope="col"${c === 'Hours' ? ' class="num"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 function speechSets(l, facts) {
   const sets = Object.entries(l.sd || {}).filter(([i]) => facts[i]).sort((a, b) => b[1] - a[1]);
   if (!sets.length) return '';
@@ -1113,9 +1113,9 @@ function speechSets(l, facts) {
     const f = facts[i], R = RES[i] || {}, u = (f.url || '').split(' ')[0], mk = SPEECH_MARK[f.method] || '';
     if (mk) used.add(mk);
     const name = u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(R.name || f.source)}</a>` : esc(R.name || f.source);
-    return `<tr><td>${name}</td><td class="num">${esc(fmtH(h))}${mk ? `<sup class="mk">${mk}</sup>` : ''}</td><td class="nw">${esc(COMMERCIAL[R.commercial] || '')}</td><td>${esc(f.note || '')}</td></tr>`;
+    return `<tr><td>${name}</td><td class="num">${esc(fmtH(h))}${mk ? `<sup class="mk">${mk}</sup>` : ''}</td><td class="nw">${esc(COMMERCIAL[R.commercial] || '')}</td><td>${esc(brevity(f.note))}</td></tr>`;
   });
-  return `${ptable(['Dataset', 'Hours', 'Commercial use', 'Notes'], rows)}
+  return `${ptable(['Dataset', 'Hours', 'Commercial use', 'Notes'], rows, 'pt-speech')}
     ${used.size ? `<p class="mkey"><span>${[...used].map(m => `${m} ${SPEECH_KEY[m]}`).join('; ')}</span></p>` : ''}`;
 }
 // Open transcribed speech in detail, under its own heading in "Sources": how much is licensed for
@@ -1132,9 +1132,48 @@ function speechDetail(l, facts) {
     ? `<p>${l.shc >= 0.05 ? `${fmtHours(l.shc)} of the ${fmtHours(l.sh)} are licensed for commercial use.` : `None of the ${fmtHours(l.sh)} are licensed for commercial use.`}</p>` : '';
   const lic = l.licensed && l.licensed.length
     ? `<p class="prov-sub">Non-open data</p>${ptable(['Dataset', 'Hours', 'Access', 'Notes'], licensedShown(l.licensed).map(([name, steward, task, h, licence, paid, url, where]) =>
-      `<tr><td><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${esc(licPrice(licence) || (paid === 'yes' ? 'For a fee' : 'Data licence'))}</td><td>${esc(licNotes(steward, task, where))}</td></tr>`))}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more, listed in the database download</span></p>` : ''}` : '';
+      `<tr><td><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${esc(licPrice(licence) || (paid === 'yes' ? 'For a fee' : 'Data licence'))}</td><td>${esc(licNotes(steward, task, where))}</td></tr>`), 'pt-speech')}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more, listed in the database download</span></p>` : ''}` : '';
   if (!sets && !usable && !lic) return '';
   return `<div class="prov-speech"><h4>Speech data</h4>${usable}${sets}${lic}</div>`;  // its heading as the table's groups
+}
+// Notes in the sources tables, kept to what a reader wants: what it is, the figures that matter, the licence
+const top3 = s => { const xs = s.split(', ').map(x => x.match(/^(.+) ([\d,]+)$/)).filter(Boolean); if (xs.length < 2) return s;
+  const n = xs.length - 3; return xs.slice(0, 3).map(m => `${m[1]} ${m[2]}`).join(', ') + (n > 0 ? ` and ${n} more` : ''); };
+const NOTE_RULES = [
+  // parallel text: the corpora, how much is web-mined, and the professionally translated pairs
+  [/^(\d+ corpora)(?:; (\d+% web-mined))?(?:; [\d,]+ pairs listed)?(?:; checked web-mined [^;]*)?(?:; plus ([\d,]+) pairs professionally translated for Google's SMOL and GATITOS \([^)]*\))?(?:; OPUS codes .*)?$/,
+    (_, c, w, p) => [c, w, p && `${p} pairs from SMOL and GATITOS`].filter(Boolean).join('; ')],
+  [/^(HPLT 3\.0|MADLAD-400) holds more than .*?, so it's used instead(; its words are estimated from its characters.*)?$/, (_, s, est) => `${s}, the largest source` + (est ? '; words estimated from characters' : '')],
+  [/^English is not in FineWeb-2; FineWeb \(English\) holds ~15T tokens\. Recorded at a nominal 1T words.*$/, 'Not in FineWeb-2; FineWeb’s ~15T tokens recorded as 1T words'],
+  [/^Active in the past year\. ([\d,]+) interface messages translated or updated in the year to [\d-]+; (\d+%) of MediaWiki's interface translated.*$/, '$2 translated; $1 messages updated in the past year'],
+  [/^Read from the (.+?) on \d+ \w+ \d{4}: ([\d,]+ (?:entries|languages))\..*$/, 'From the $1: $2'],
+  [/^([\d,]+) articles listed; counted up to ([\d,]+) per active editor, since most beyond that are bot-generated$/, '$1 listed; up to $2 per active editor counted, as the rest are mostly bots'],
+  [/^FineWeb-2's share of the documents from Bible-related sites, standing in for HPLT 3\.0's, which isn't published$/, 'FineWeb-2’s, as HPLT 3.0 publishes none'],
+  [/^FineWeb-2's share of the documents from Bible-related sites.*$/, 'Share of documents from Bible sites'],
+  [/^Word list for .*?, from (.+?) tokens of crawled web text$/, 'From $1 tokens of web text'],
+  [/^([\d,]+) datasets; ([\d,]+) tagged with more than 20 languages, counted in part.*$/, '$1 datasets, $2 of them with 20+ languages (counted in part)'],
+  [/^[\d,]+ expressions in ([\d,]+) entries \(an expression with one of its meanings\), in (\d+ variet(?:y|ies))$/, '$1 entries in $2'],
+  [/ ?Test set: .*$/, ''],
+  // speech datasets
+  [/^Video hours with manually uploaded subtitles; (.+?)\. \d+% of a sample of its subtitle text is in the language \([^)]*\), so ([\d,]+) of ([\d,]+) hours are counted$/, 'Videos with uploaded subtitles; $1; $2 of $3 hours in the language'],
+  [/^Video hours with manually uploaded subtitles/, 'Videos with uploaded subtitles'],
+  [/^Read speech aligned with the text of illustrated books from bloomlibrary\.org \(SIL\)/, 'Read speech from illustrated books'],
+  [/^Transcribed hours \([^)]+\), from the dataset card's per-language table(?:, of about [\d,]+ transcribed hours overall)?/, 'Transcribed speech'],
+  [/: the card's total split [^;]*/, ''],
+  [/, for the Department of Arts and Culture\)/, ')'],
+  [/ \((?:MDC [^)]*|Mozilla Data Collective)\)/g, ''],
+  [/ (\d+)\.0 h\b/g, ' $1 h'],
+  [/gated: accept its terms on Hugging Face/, 'gated on Hugging Face'],
+];
+// clauses that explain method rather than inform
+const NOTE_DROP = [/^hours (?:measured|from)\b/, /^the NCHLT-clean release/, /^releases? .* as its download page gives them$/, /^available from /];
+function brevity(note) {
+  if (!note) return '';
+  let s = note;
+  for (const [re, to] of NOTE_RULES) s = s.replace(re, to);
+  s = s.split('; ').filter(c => !NOTE_DROP.some(re => re.test(c))).join('; ');
+  if (/^[^;:]+ [\d,]+(, [^;:]+ [\d,]+){2,}$/.test(s)) s = top3(s);  // a list of datasets with their hours: the largest three
+  return s;
 }
 // Every value's source, retrieval date and note, in a list that opens by click, tap or keyboard
 // (the same details are on hover over each value, which touch and keyboard users can't reach)
@@ -1148,7 +1187,7 @@ const srcLink = f => { const [u, ...more] = (f.url || '').split(' ').filter(Bool
 function provRow(label, f, o = {}) {
   const more = (o.extra || []).filter(g => g && g.source && g.source !== f.source);
   return `<tr><td><b>${esc(label)}</b>${o.thru ? ` <span class="muted">through ${esc(o.thru)}</span>` : ''}</td>
-    <td>${[f, ...more].map(srcLink).join('<br>')}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td>${o.detailCol ? `<td class="det">${o.detail || ''}</td>` : ''}<td>${esc([...new Set((o.notes || [f.note]).filter(Boolean))].join(' '))}</td></tr>`;
+    <td>${[f, ...more].map(srcLink).join('<br>')}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td>${o.detailCol ? `<td class="det">${o.detail || ''}</td>` : ''}<td>${esc(brevity([...new Set((o.notes || [f.note]).filter(Boolean))].join(' ')))}</td></tr>`;
 }
 // Who measured a quality figure, as marks on it: * by its makers, † on test data that isn't public (a key under the table)
 const MARKS = { own: '*', hidden: '\u2020' };
@@ -1226,7 +1265,7 @@ function sourcesPanel(l) {
     add('Word-frequency list (not scored; in the keyboard and spelling checklists)', 'wordlist_corpuscrawler');
     if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${esc(CFG.data.label)}</th></tr>${rows.join('')}</tbody>`);
   }
-  if (groups.length) body = `<div class="ptable"><table>${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
+  if (groups.length) body = `<div class="ptable"><table class="pt-main">${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
   const speech = speechDetail(l, facts);
   if (!body && !speech) return '';
   return `<section class="srcpanel"><details class="prov"><summary>${TW}<span class="dd-title">Sources</span></summary>${body}${speech}</details></section>`;

@@ -454,6 +454,12 @@ details.prov > summary .muted { font-size: 14px; color: var(--muted); }
 .ptable table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 13px; }
 .ptable th, .ptable td { text-align: start; vertical-align: top; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
 .ptable thead th { font-weight: 600; color: var(--muted); }
+/* the sources tables' columns: room for the source, notes kept short; the two speech tables line up */
+.ptable table.pt-main, .ptable table.pt-speech { table-layout: fixed; }
+.pt-main th:nth-child(1) { width: 19%; } .pt-main th:nth-child(2) { width: 25%; } .pt-main th:nth-child(3) { width: 11%; }
+.pt-main th:nth-child(4) { width: 14%; } .pt-main th:nth-child(5) { width: 31%; }
+.pt-speech th:nth-child(1) { width: 36%; } .pt-speech th:nth-child(2) { width: 8%; } .pt-speech th:nth-child(3) { width: 14%; }
+.pt-speech th:nth-child(4) { width: 42%; }
 .ptable td:first-child { min-width: 9em; }
 .ptable td b { font-weight: 600; }
 .ptable .nw { white-space: nowrap; }
