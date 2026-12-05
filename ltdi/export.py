@@ -53,6 +53,10 @@ TABLES: dict[str, list[tuple[str, str, str]]] = {
         ("written_standard", "string", "For a spoken variety: the code of the standard its speakers write"),
         ("members", "string", "For a macrolanguage: its member languages' codes, separated by ;"),
         ("other_names", "string", "Other names, separated by ;"), ("extinct", "boolean", "No first-language speakers"),
+        ("engineering", "string", "What makes its writing cost more to build for, separated by ;: rtl (right to left), shaping "
+         "(letters change form with their neighbours), nospace (no spaces between words), ime (typed with an input method), "
+         "scripts (written in more than one), lookalike (its web text uses look-alike letters from another script)"),
+        ("lookalike_letters", "string", "For lookalike: each letter used and the one it stands in for, as used>for, separated by ;"),
     ],
     "technologies": [
         ("id", "string", "Technology id"), ("name", "string", "Name"),
@@ -169,7 +173,9 @@ def _csv_rows(path: Path) -> list[dict]:
 def build(scores: dict) -> dict[str, list[dict]]:
     from .build_site import SPEECH_KIND  # the speech datasets' kinds, as the Plan tab uses them
 
+    from .engineering import all_flags
     langs = {l["code"]: l for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
+    eng = all_flags(scores["languages"])
     facts: dict[str, dict] = scores["facts"]
     res = scores["resources"]
     orgs = {r["id"]: r for r in _csv_rows(CONFIG / "organisations.csv")}
@@ -186,7 +192,9 @@ def build(scores: dict) -> dict[str, list[dict]]:
             "region": l.get("region") or "", "countries": ";".join(c["code"].upper() for c in l.get("countries") or []),
             "scripts": ";".join(s.title() for s in l.get("scripts") or []), "endangerment": l.get("endangerment") or "",
             "written_standard": l.get("written_in") or "", "members": ";".join(l.get("members") or []),
-            "other_names": ";".join(m.get("alt_names") or l.get("alt_names") or []), "extinct": bool(l.get("extinct"))})
+            "other_names": ";".join(m.get("alt_names") or l.get("alt_names") or []), "extinct": bool(l.get("extinct")),
+            "engineering": ";".join(eng.get(l["code"], {}).get("flags", [])),
+            "lookalike_letters": ";".join(f"{a}>{b}" for a, b in eng.get(l["code"], {}).get("lookalikes", []))})
 
     listed_only = set()
     for t, spec in techs.items():
