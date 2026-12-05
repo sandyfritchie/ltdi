@@ -346,7 +346,10 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 }
 /* a language's page: under its name, five figures about its people (speakers, online now and in five years,
    phones, Wikipedia page views), then two panels: its voice (a sentence written, a few words spoken) and its place (map, countries, family) */
-.ipanels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.ipanels { display: grid; gap: 16px; margin-top: 16px;
+  /* three fifths and two: the gap between the panels centred on the one between the third and fourth tiles below,
+     whose columns are (width - 2 x 17px panel edge - 4 x 8px gaps) / 5 */
+  grid-template-columns: calc((100% - 66px) * 3 / 5 + 29px) minmax(0, 1fr); }
 .ipanels:not(:has(.voice)) .place { grid-column: 1 / -1; }  /* no sample: the map panel across */
 @media (max-width: 760px) { .ipanels { grid-template-columns: minmax(0, 1fr); } }
 .ipanel { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px; min-width: 0; }
