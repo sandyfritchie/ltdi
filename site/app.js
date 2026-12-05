@@ -1519,21 +1519,17 @@ function restRow(l) {
     !l.sample && l.script_names.length && `<span>${l.script_names.length > 1 ? 'Scripts' : 'Script'} <b>${esc(l.script_names.join(', '))}</b>${unicodeNote(l)}${writtenInfo(l)}</span>`].filter(Boolean);
   return parts.length ? `<div class="facts">${parts.join('')}</div>` : '';
 }
-// Across the top: its speakers, how many are online now and in five years (World Bank internet use), the
-// mobile systems they use (StatCounter) and Wikipedia's page views in it, each a figure over its label
-const PV_BANDS = [15e6, 4e6, 1.5e6];  // page views a year: about the quartiles of the languages with a Wikipedia
-const pvBand = v => v >= PV_BANDS[0] ? 4 : v >= PV_BANDS[1] ? 3 : v >= PV_BANDS[2] ? 2 : 1;
+// Across the top, in the tech panel's five columns: its speakers, how many are online now and in five years
+// (World Bank internet use), the mobile systems they use (StatCounter) and Wikipedia's page views in it
 function peoplePanel(l) {
   const f = DATA.facts[l.code] || {}, sp = l.speakers || 0, g = f.speaker_growth_5y ? f.speaker_growth_5y.value : 1;
-  const pct = v => `${Math.round(v * 100)}%`;
-  const wp = f.wikipedia_pageviews && f.wikipedia_pageviews.value;
+  const pct = v => `${Math.round(v * 100)}%`, wp = f.wikipedia_pageviews && f.wikipedia_pageviews.value;
   const stats = [[sp ? people(sp) : '—', 'speakers'],
     sp && f.reach_voice_share && [people(sp * f.reach_voice_share.value), 'online'],
     sp && f.reach_voice_share_5y && [people(sp * f.reach_voice_share_5y.value * g), 'online in five years'],
-    f.mobile_android_share && [pct(f.mobile_android_share.value), 'Android'],
-    f.mobile_ios_share && [pct(f.mobile_ios_share.value), 'iOS'],
-    wp && [big(wp), 'Wikipedia page views', ` class="pv p${pvBand(wp)}"`]].filter(Boolean);
-  return `<section class="ipanel ppl">${stats.map(([n, lab, cls]) => `<div class="pstat"><b${cls || ''}>${n}</b><span>${lab}</span></div>`).join('')}</section>`;
+    f.mobile_android_share && f.mobile_ios_share && [`${pct(f.mobile_android_share.value)} / ${pct(f.mobile_ios_share.value)}`, 'Android / iOS'],
+    wp && [big(wp), 'Wikipedia page views']].filter(Boolean);
+  return `<section class="ipanel ppl"><div class="dgrid">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
 // The second: a sentence written in it and a few words spoken
 function voicePanel(l) {

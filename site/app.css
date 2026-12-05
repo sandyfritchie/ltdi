@@ -414,18 +414,18 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
   .lhead.lang .lrk { align-items: flex-start; text-align: left; }
   .lhead.lang .lnotes { order: 1; grid-column: 1 / -1; align-items: flex-start; text-align: left; margin-top: 8px; }
 }
-/* a language's page: under its name, a row of figures about its people (speakers, online, phones, Wikipedia
-   page views), then two panels: its voice (a sentence written, a few words spoken) and its place (map, countries, family) */
+/* a language's page: under its name, five figures about its people (speakers, online now and in five years,
+   phones, Wikipedia page views), then two panels: its voice (a sentence written, a few words spoken) and its place (map, countries, family) */
 .ipanels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .ipanels:not(:has(.voice)) .place { grid-column: 1 / -1; }  /* no sample: the map panel across */
 @media (max-width: 760px) { .ipanels { grid-template-columns: minmax(0, 1fr); } }
 .ipanel { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px; min-width: 0; }
-.ipanel.ppl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 16px; }
-@media (max-width: 760px) { .ipanel.ppl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.pstat { display: flex; flex-direction: column; min-width: 0; }
+/* the figures sit in the tiles' columns below, each set in as far as a tile's text */
+.ipanel.ppl { grid-column: 1 / -1; }
+.ipanel.ppl .dgrid { row-gap: 12px; }
+.pstat { display: flex; flex-direction: column; min-width: 0; padding-inline: 13px; }
 .pstat b { font: 800 30px/1.1 var(--font-display); font-stretch: 80%; font-variant-numeric: tabular-nums; }
 .pstat span { font-size: 13px; color: var(--muted); }
-.pstat .pv.p4 { color: var(--pct-4); } .pstat .pv.p3 { color: var(--pct-3); } .pstat .pv.p2 { color: var(--pct-2); } .pstat .pv.p1 { color: var(--pct-1); }
 @media (max-width: 420px) { .pstat b { font-size: 24px; } .pstat span { font-size: 12px; } }
 .ipanel.voice .sample { margin: 0; }
 /* the map takes whatever height the row leaves it (cropped to fit, centred on the language), so neither panel has a gap at its foot */
