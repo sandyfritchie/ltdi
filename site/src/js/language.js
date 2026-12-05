@@ -17,7 +17,7 @@ export const SVC = dict(DATA.services.map(s => [s.id, [s.name, kindParts(s.kind)
 // benchmark results, shown in their own row under a technology's services, with the result in place of a tick
 const MEASURED_IDS = new Set(DATA.services.filter(s => s.role === 'measured').map(s => s.id));
 // a benchmark tile's figure, on its own line under the model's name
-const result = f => f.unit === 'chrF' ? `${Math.round(f.value)} chrF` : f.unit === 'accuracy' ? `${Math.round(f.value * 100)}%` : f.unit === '% of English' ? `${Math.round(f.value)}% of English` : '';
+const result = f => f.unit === 'chrF' ? `${Math.round(f.value)} chrF` : f.unit === 'accuracy' ? `${Math.round(f.value * 100)}%` : f.unit === '% of English' ? `${Math.round(f.value)}% of EN` : '';  // short, to share a line with the benchmark's name
 // Providers in alphabetical order, open source last; tiles, menus and keys all follow it
 export const PROV = dict([...Object.entries({ google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', cohere: 'Cohere', grammarly: 'Grammarly', xai: 'xAI', samsung: 'Samsung' ,  yandex: 'Yandex', baidu: 'Baidu', naver: 'Naver', sarvam: 'Sarvam AI', lelapa: 'Lelapa AI', ghananlp: 'GhanaNLP', sunbird: 'Sunbird AI', bhashini: 'Bhashini', intron: 'Intron'  })]
   .sort((a, b) => a[1].localeCompare(b[1], 'en', { sensitivity: 'base' })).concat([['open', 'Open source']]));
@@ -172,7 +172,7 @@ function svcTile(id, own, open, via, wname, stdOn) {
   const res = measured && on ? result(f) : '';
   return `<a class="tile ${thru ? 'thru' : res ? 'res' : on ? 'on' : 'off'}"${pv} href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
     ${res ? '' : `<span class="mark" aria-hidden="true">${thru ? '↳' : on ? '✓' : '–'}</span>`}
-    <div>${by}<b>${esc(name)}</b>${res ? `<span class="res-v">${esc(res)}</span>` : ''}<small>${lo ? 'Not in app settings' : esc(kind)}</small>${detail ? `<span class="det">${esc(detail)}</span>` : ''}</div></a>`;
+    <div>${by}<b>${esc(name)}</b>${res ? `<span class="res-l"><span class="res-v">${esc(res)}</span><small>${esc(kind)}</small></span>` : `<small>${lo ? 'Not in app settings' : esc(kind)}</small>`}${detail ? `<span class="det">${esc(detail)}</span>` : ''}</div></a>`;
 }
 
 // A technology's services, in tile order: providers alphabetically (those covering some regions where they offer it), open source,
