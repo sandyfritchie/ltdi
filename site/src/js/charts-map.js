@@ -449,13 +449,13 @@ export function miniMap(l) {
   if (l.extinct || NOMAP.has(l.code)) return '';
   if (!GEO) {  // the map's file is still on its way: keep the small map's space (the basemap is 1000 wide)
     loadGeo();
-    return `<a class="minimap" id="minimap" href="#map" aria-label="${esc(l.name)} on the map"><svg viewBox="0 0 1000 ${1000 * MINI_ASPECT}" aria-hidden="true"></svg></a>`;
+    return `<a class="minimap" id="minimap" href="#map" aria-label="${esc(l.name)} on the map"><svg viewBox="0 0 1000 ${1000 * MINI_ASPECT}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></a>`;
   }
   const area = AREAS && AREAS.paths[l.code], p = GEO.points.find(q => q[0] === l.code);
   if (!area && !p) return '';
   const col = `var(${TIERC[tierOf(l)[0]]})`, land = GEO.basemap.path;
   return `<a class="minimap" id="minimap" href="#map" aria-label="${esc(l.name)} on the map">
-    <svg viewBox="0 0 ${GEO.basemap.width} ${GEO.basemap.width * MINI_ASPECT}" aria-hidden="true">
+    <svg viewBox="0 0 ${GEO.basemap.width} ${GEO.basemap.width * MINI_ASPECT}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs><filter id="msoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="msoftblur" stdDeviation="1"/></filter></defs>
       <path class="land" d="${land}"/>
       ${area ? `<path class="marea" d="${area}" fill="${col}" filter="url(#msoft)"/>` : ''}

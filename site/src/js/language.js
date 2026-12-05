@@ -567,19 +567,6 @@ function bindHear() {
     hearAudio.play().catch(() => b.classList.remove('playing'));
   });
 }
-// Where its speakers in a country are counted from a census (immigrant languages LinguaMeta doesn't
-// list there): which countries, and the source
-function censusInfo(l) {
-  const cs = (l.census || []).filter(c => l.countries.includes(c[0]));  // only the countries the line shows
-  if (!cs.length) return '';
-  const year = c => (c[1].match(/(\d{4}(?:-\d{4})?)/) || [])[1];
-  // the agency: the UN's tables, the American Community Survey, or a census office's own (config/census_extra.csv)
-  const agency = c => c[1].startsWith('UN') ? 'UN Statistics Division' : /American Community|Census Bureau/.test(c[1]) ? 'US Census Bureau' : c[1].split(',')[0];
-  const src = [...new Map(cs.map(c => [c[2], agency(c)])).entries()];
-  return infoTip('Where these countries come from', `Countries and speaker numbers for the following ${cs.length > 1 ? 'countries come from national censuses' : 'country come from its national census'}:
-    ${cs.map(c => `${esc(c[0])}${year(c) ? ` (${year(c).replace('-', '–')})` : ''}`).join(', ')}.
-    <span class="info-src">${src.map(([u, n]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</span>`);
-}
 // Whether the main script is encoded in Unicode: reported, not scored
 function unicodeNote(l) {
   const f = (DATA.facts[l.code] || {}).script_encoded;
@@ -670,11 +657,13 @@ function voicePanel(l) {
   return body ? `<section class="ipanel voice">${body}</section>` : '';
 }
 // The third: where it's spoken, on the small map and as a list of countries (most speakers first, official
-// where it is, in any part of the country), and its family
+// where it is, in any part of the country), with its family beside them
 const CTRY_SHOWN = 6;
+// the countries where it's spoken natively (LinguaMeta's), not those that census counts of immigrants add
+let CODE_OF = null;
 function countryNames(l) {
-  const cs = Object.keys(l._cs || {}).sort((a, b) => (l._cs[b] || 0) - (l._cs[a] || 0));
-  return cs.length ? cs.map(c => `${COUNTRY_NAMES[c] || c.toUpperCase()}${l._of && l._of[c] ? ' (official)' : ''}`) : l.countries;
+  CODE_OF = CODE_OF || Object.fromEntries(Object.entries(COUNTRY_NAMES).map(([c, n]) => [n, c]));
+  return l.countries.map(n => `${n}${l._of && l._of[CODE_OF[n]] ? ' (official)' : ''}`);
 }
 function countryLine(names, all) {
   const n = names.length - CTRY_SHOWN;
@@ -685,8 +674,8 @@ function countryLine(names, all) {
 function placePanel(l) {
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › ');
   return `<section class="ipanel place">${miniMap(l)}
-    ${names.length ? `<div class="pfact"><span class="plab">Countries${censusInfo(l)}</span><span id="ctry">${countryLine(names, false)}</span></div>` : ''}
-    ${fam ? `<div class="pfact"><span class="plab">Family</span><span${path ? ` title="${esc(path)}"` : ''}>${esc(fam)}</span></div>` : ''}</section>`;
+    <div class="pfacts">${names.length ? `<div class="pfact"><span class="plab">Countries</span><span id="ctry">${countryLine(names, false)}</span></div>` : ''}
+    ${fam ? `<div class="pfact"><span class="plab">Family</span><span${path ? ` title="${esc(path)}"` : ''}>${esc(fam)}</span></div>` : ''}</div></section>`;
 }
 // Opportunities as a panel of compact cards, like the services on the technology panel: what to do, the one figure
 // that matters, a link to the starter kit; coloured by kind of action, highest priority first
