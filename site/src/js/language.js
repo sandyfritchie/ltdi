@@ -623,34 +623,21 @@ function restRow(l) {
     !l.sample && l.script_names.length && `<span>${l.script_names.length > 1 ? 'Scripts' : 'Script'} <b>${esc(l.script_names.join(', '))}</b>${unicodeNote(l)}${writtenInfo(l)}</span>`].filter(Boolean);
   return parts.length ? `<div class="facts">${parts.join('')}</div>` : '';
 }
-// The first panel: its speakers, how many are online now and in five years (World Bank internet use), the
-// mobile systems they use (StatCounter) and Wikipedia's page views in it
+// Across the top: its speakers, how many are online now and in five years (World Bank internet use), the
+// mobile systems they use (StatCounter) and Wikipedia's page views in it, each a figure over its label
 const PV_BANDS = [15e6, 4e6, 1.5e6];  // page views a year: about the quartiles of the languages with a Wikipedia
 const pvBand = v => v >= PV_BANDS[0] ? 4 : v >= PV_BANDS[1] ? 3 : v >= PV_BANDS[2] ? 2 : 1;
-function osPie(android, ios) {
-  const t = android + ios, a = android / t, R = 30, C = 40;
-  const pt = (frac, r) => [C + r * Math.sin(2 * Math.PI * frac), C - r * Math.cos(2 * Math.PI * frac)];
-  const seg = (from, to, cls) => { if (to - from >= 1) return `<circle class="${cls}" cx="${C}" cy="${C}" r="${R}"/>`;
-    const [x0, y0] = pt(from, R), [x1, y1] = pt(to, R);
-    return `<path class="${cls}" d="M${C},${C}L${x0.toFixed(2)},${y0.toFixed(2)}A${R},${R} 0 ${to - from > 0.5 ? 1 : 0} 1 ${x1.toFixed(2)},${y1.toFixed(2)}Z"/>`; };
-  // each share in its segment, or just outside it where the segment is too thin to hold it
-  const lab = (from, to, cls) => { const f = to - from; if (f < 0.005) return '';
-    const [x, y] = pt((from + to) / 2, f < 0.18 ? R + 12 : R * 0.6);
-    return `<text class="${f < 0.18 ? 'out' : cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${Math.round(f * 100)}%</text>`; };
-  return `<div class="ospie"><svg viewBox="-14 -14 108 108" role="img" aria-label="Mobile: ${Math.round(a * 100)}% Android, ${Math.round((1 - a) * 100)}% iOS">
-    ${seg(0, 1 - a, 'ios')}${seg(1 - a, 1, 'and')}${lab(0, 1 - a, 'ios')}${lab(1 - a, 1, 'and')}</svg>
-    <div class="oskey"><span><i class="ios"></i>iOS</span><span><i class="and"></i>Android</span></div></div>`;
-}
 function peoplePanel(l) {
   const f = DATA.facts[l.code] || {}, sp = l.speakers || 0, g = f.speaker_growth_5y ? f.speaker_growth_5y.value : 1;
-  const stats = [[sp ? people(sp) : '—', 'speakers']];
-  if (sp && f.reach_voice_share) stats.push([people(sp * f.reach_voice_share.value), 'online']);
-  if (sp && f.reach_voice_share_5y) stats.push([people(sp * f.reach_voice_share_5y.value * g), 'in five years']);
+  const pct = v => `${Math.round(v * 100)}%`;
   const wp = f.wikipedia_pageviews && f.wikipedia_pageviews.value;
-  const pie = f.mobile_android_share && f.mobile_ios_share ? osPie(f.mobile_android_share.value, f.mobile_ios_share.value) : '';
-  // one grid: the figures across the top, the pie under the first two, the page views under the third
-  return `<section class="ipanel ppl"><div class="pgrid">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}
-    ${pie ? `<div class="ppie">${pie}</div>` : ''}${wp ? `<div class="pstat pwiki"><b class="pv p${pvBand(wp)}">${big(wp)}</b><span>Wikipedia page views</span></div>` : ''}</div></section>`;
+  const stats = [[sp ? people(sp) : '—', 'speakers'],
+    sp && f.reach_voice_share && [people(sp * f.reach_voice_share.value), 'online'],
+    sp && f.reach_voice_share_5y && [people(sp * f.reach_voice_share_5y.value * g), 'online in five years'],
+    f.mobile_android_share && [pct(f.mobile_android_share.value), 'Android'],
+    f.mobile_ios_share && [pct(f.mobile_ios_share.value), 'iOS'],
+    wp && [big(wp), 'Wikipedia page views', ` class="pv p${pvBand(wp)}"`]].filter(Boolean);
+  return `<section class="ipanel ppl">${stats.map(([n, lab, cls]) => `<div class="pstat"><b${cls || ''}>${n}</b><span>${lab}</span></div>`).join('')}</section>`;
 }
 // The second: a sentence written in it and a few words spoken
 function voicePanel(l) {
