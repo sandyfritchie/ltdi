@@ -1473,18 +1473,39 @@ function whereLine(l, all) {
 }
 // Opportunities as a panel of compact cards, like the services on the technology panel: what to do, the one figure
 // that matters, a link to the starter kit; coloured by kind of action, highest priority first
-// A tile's line: the fact's first clause, just the figure ("Offered by 2 of 6 services" -> "2 of 6 services",
-// "Only 1 open source model and 11 hours of speech data available" -> "1 open model, 11 hours of speech")
+// A tile's line: what's offered, then what's available to build from, in a few words
+// ("Offered by 2 of 8 services, 459 thousand sentence pairs available" -> "2 of 8 services, 459K sentence pairs")
 const ABBR = { thousand: 'K', million: 'M', billion: 'B' };
+const kilo = n => n >= 1e6 ? `${Math.round(n / 1e6)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(n);
+const num = s => s.replace(/ (thousand|million|billion)\b/g, (_, u) => ABBR[u]);
+// what's available: the data if there is any, otherwise the open tools
+function avail(s) {
+  s = num(s.replace(/ (?:available(?: to train a model)?|found)$/, ''));
+  const data = [s.match(/([\d.,]+) hours of speech data/), s.match(/([\d.,]+[KMB]?) words of web text/), s.match(/([\d.,]+[KMB]?) sentence pairs/)];
+  if (data[0]) return `${data[0][1]}h of speech`;
+  if (data[1]) return `${data[1][1]} words`;
+  if (data[2]) return `${data[2][1]} sentence pairs`;
+  if (/speech-to-text|LLM/.test(s)) {  // a voice assistant's parts
+    const n = (s.match(/open/g) || []).length;
+    return s.startsWith('no ') ? 'no open parts' : `${n} open part${n === 1 ? '' : 's'}`;
+  }
+  if (/volunteer/.test(s)) return s.startsWith('no ') ? '0 by volunteers' : `${s.split(' and ').length} by volunteers`;
+  if (s.startsWith('no ')) return { speech_input: 'no open speech', tts: 'no open speech', mt: 'no sentence pairs', proofing: 'no web text', llm: 'no web text', langid: 'no web text' }[s.match(/speech data/) ? 'speech_input' : s.match(/parallel/) ? 'mt' : s.match(/text found|text$/) ? 'llm' : ''] || s.replace(/^no (.+?)( or .*)?$/, 'no $1');
+  return s.replace(/^an? /, '').replace('open text-to-speech', 'open voice');
+}
 function brief(fact) {
-  let s = fact.split(', ')[0];
-  const none = s.match(/^Not (?:\w+ by|on) (?:any of )?the (one|\d+) (\w+) tracked$/);
-  if (none) return none[1] === 'one' ? 'Not offered yet' : `None of ${none[1]} ${none[2]}`;
-  s = s.replace(/^(?:Offered by|Listed by|On) /, '').replace(/^regional/, 'Regional').replace(/^Only /, '')
-    .replace(/ available$/, '').replace(/open source /g, 'open ').replace(/ and \d[\d,]* Wikipedia articles$/, '')
-    .replace(/ (thousand|million|billion)\b/g, (_, u) => ABBR[u]).replace(/ of speech data/, ' of speech')
-    .replace(/^(\d+) active editors$/, '$1 Wikipedia editors');
-  return s.includes(' and ') ? s.replace(/ and (?=\d)/, ', ').replace(/ of web text$/, '') : s;
+  const [first, rest] = [fact.split(', ')[0], fact.split(', ').slice(1).join(', ')];
+  let m;
+  if ((m = first.match(/^Only (\d+) (?:open source )?(.+?)(?: and (.+))? available$/)))
+    return `${m[1]} ${/volunteer/.test(m[2]) ? m[2] : 'open ' + m[2]}` + (m[3] ? `, ${avail(m[3])}` : '');
+  if ((m = first.match(/^(.+?) words of web text(?: and ([\d,]+) Wikipedia articles)? available$/)))
+    return m[2] ? `${num(m[1])} words, ${kilo(+m[2].replace(/,/g, ''))} articles` : `${num(m[1])} words of web text`;
+  if ((m = fact.match(/^(\d+) active editors, ([\d,]+) articles$/))) return `${m[1]} editors, ${kilo(+m[2].replace(/,/g, ''))} articles`;
+  let head = first;
+  if ((m = first.match(/^Not (?:\w+ by|on) (?:any of )?the (one|\d+) (\w+) tracked$/))) head = m[1] === 'one' ? '0 of 1 service' : `0 of ${m[1]} ${m[2]}`;
+  else head = first.replace(/^(?:Offered by|Listed by|On) /, '').replace(/^regional providers only$/, 'Regional only')
+    .replace(/ keyboard features$/, ' features').replace(/ accuracy on /, ' on ');
+  return rest ? `${head}, ${avail(rest)}` : head;
 }
 
 function oppPanel(l) {
