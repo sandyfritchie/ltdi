@@ -746,8 +746,8 @@ export async function language(code) {
         ${sampleBlock(l)}
         ${hearBlock(l)}
       </div>
-      <div class="lscore"><div class="lsc-top"><div class="lsub"><div class="lrk">${tierChip(l)}
-          <div class="lrank"${l.tied ? ` title="Tied with ${l.tied.toLocaleString()} ${l.tied === 1 ? 'other language' : 'other languages'}"` : ''}>${!l.rank ? 'Extinct · not ranked' : `${l.tied ? '=' : ''}${l.rank.toLocaleString()} of ${LANGS.length.toLocaleString()}`}</div></div></div><div class="big">${l.ltdi.toFixed(3)}</div></div>
+      <div class="lscore"><div class="lsc-top"><div class="lsub"><div class="lrk"><div class="lrank"${l.tied ? ` title="Tied with ${l.tied.toLocaleString()} ${l.tied === 1 ? 'other language' : 'other languages'}"` : ''}>${!l.rank ? 'Extinct · not ranked' : `${l.tied ? '=' : ''}#${l.rank.toLocaleString()} of ${LANGS.length.toLocaleString()}`}</div>
+          ${tierChip(l)}</div></div><div class="big">${l.ltdi.toFixed(3)}</div></div>
         <div class="mapcol"><div class="lnotes">${scoreNotes(l)}</div>${miniMap(l)}</div></div>
     </div>
     <div class="dims">${['tech', 'data'].map(k => dimPanel(l, k, DIMS.find(d => d[0] === k)[2])).join('')}</div>
