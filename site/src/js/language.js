@@ -350,12 +350,12 @@ function dimPanel(l, key, color) {
       const svcs = t.indicator ? localeTile(facts[t.indicator], vfacts && vfacts[t.indicator], wname)
         : ids.filter(id => !bench.includes(id)).map(tile).join('');
       const open = techOpen.has(tk);
-      // the tile: what's offered, the score and its bar; a click opens it across its grid's first row, with the
+      // the tile: the score top right, what's offered and the bar; a click opens it across its grid's first row, with the
       // services it rests on, and the other tiles move down beneath it
       tiles.push(`<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
         <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-${tk}">
-        <span class="dt-h">${TICON[tk] || ''}<b>${esc(t.label)}</b></span>
-        <span class="dt-s"><small>${esc(techStatus(l, tk, t, facts, partial ? null : vfacts))}</small><span class="dt-v">${sv}</span></span>${s == null ? '' : bar(s)}</button>
+        <span class="dt-h">${TICON[tk] || ''}<b>${esc(t.label)}</b><span class="dt-v">${sv}</span></span>
+        <small>${esc(techStatus(l, tk, t, facts, partial ? null : vfacts))}</small>${s == null ? '' : bar(s)}</button>
         <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</div></div>`);
     }
     body += tileRows('tech', tiles, 'More technologies');
