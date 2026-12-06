@@ -99,6 +99,12 @@ def udhr_samples() -> dict[str, list[list[str]]]:
     for r in csv.DictReader(path.open(encoding="utf-8")):
         out.setdefault(r["language"], []).append([r["text"], r["bcp47"], r["dir"], r["name"], r["f"], r["script"],
                                                   names.get(r["script"].lower(), r["script"]), r.get("latin") or ""])
+    # Texts from elsewhere for languages with a recording of Article 1 that UDHR in XML has no text for
+    extra = CONFIG / "udhr_texts.csv"
+    for r in csv.DictReader(extra.open(encoding="utf-8")) if extra.exists() else []:
+        if r["language"] not in out:
+            out[r["language"]] = [[r["text"], r["bcp47"], r["dir"], r["name"], r["url"], r["script"],
+                                   names.get(r["script"].lower(), r["script"]), r["latin"], r["source"]]]
     return out
 
 
@@ -166,7 +172,7 @@ def coverage(scores: dict) -> dict:
         ["Location on the map (LinguaMeta)", len(codes & geo_points)],
         ["Area on the map (Glottography)", len(codes & set(areas))],
         ["Speakers in another country from its census (UN Statistics Division, US Census Bureau)", len(codes & census)],
-        ["Writing sample: Article 1 of the UDHR (UDHR in XML)", len(udhr_samples())],
+        ["Writing sample: Article 1 of the UDHR (UDHR in XML; Wikisource where it has none)", len(udhr_samples())],
         ["Article 1 of the UDHR read aloud (Wikimedia Commons)", len(codes & set(udhr_audio()))],
     ]
     return {"n": len(codes), "meta": meta,

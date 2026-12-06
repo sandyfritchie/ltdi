@@ -412,7 +412,7 @@ function sourcesPanel(l) {
       detail: esc(facts[id].unit === 'share' ? `${Math.round(facts[id].value * 100)}%` : big(facts[id].value)) }));
   if ((l.samples || []).some(sm => sm[7])) info.push(`<tr><td><b>Transliteration</b></td><td><a href="https://unicode-org.github.io/icu/userguide/transforms/general/" target="_blank" rel="noopener">ICU transforms</a></td>
     <td></td><td class="det"></td><td>CLDR's romanisation rules</td></tr>`);
-  for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml" target="_blank" rel="noopener">UDHR in XML</a></td>
+  for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${sm[8] ? esc(sm[4]) : `${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml`}" target="_blank" rel="noopener">${esc(sm[8] || 'UDHR in XML')}</a></td>
     <td></td><td class="det">Article 1</td><td>${esc(sm[3])}</td></tr>`);
   if (l.hear && l.hear.mp3) info.push(`<tr><td><b>Recording</b></td><td><a href="${esc(l.hear.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></td>
     <td></td><td class="det">Article 1</td><td>${esc(l.hear.licence || '')}</td></tr>`);

@@ -70,6 +70,7 @@ only small builds work, because then the detail is embedded.
 | `config/language_overrides.csv` | Names, region overrides, map origins and notes for particular languages |
 | `config/sil_scripts.csv` | Scripts added from SIL's Writing Systems Technical Resources: in use, current, in a country the language is spoken in, with a CLDR or SLDR locale |
 | `config/script_behaviours.csv` | Each script's behaviours and word spacing from SIL (tools/script_types.py), for the download |
+| `config/udhr_texts.csv` | Article 1 from elsewhere (Wikisource) for a language with a recording of it but no text in UDHR in XML, with an ICU transliteration |
 | `config/autonyms.csv` | Endonyms in the language's main script, each from CLDR or the language's Wikipedia article, where LinguaMeta's is in another script or a romanisation |
 | `config/script_types.csv` | Each script's type (abugida, abjad, syllabary...) from SIL's Writing Systems Technical Resources (CC BY-SA 4.0), named on language pages; Latin and Cyrillic left out |
 | `config/macrolanguages.csv` | Which macrolanguages are scored as one language, which members they absorb, and where macrolanguage labels go otherwise |
