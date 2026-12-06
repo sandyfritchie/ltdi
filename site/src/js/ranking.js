@@ -150,7 +150,6 @@ function gapsCell(l) {
 // (summed per language, so people who speak several are counted in each)
 export const pctBand = r => r >= 0.75 ? 4 : r >= 0.5 ? 3 : r >= 0.25 ? 2 : 1;  // share online, for colour
 const GAP_SHORT = { speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'LLMs', keyboard: 'Keyboards', assistant: 'Voice assistant' };
-const GAP_TITLE = { llm: "Speakers whose language is in no major LLM provider's official language list (models may still answer in it)" };
 const GAP_GROUPS = [['Text', ['keyboard', 'mt']], ['Speech', ['speech_input', 'tts']], ['AI', ['llm', 'assistant']]];
 function rankSummary(ls) {
   const sum = f => ls.reduce((n, l) => n + (f(l) || 0), 0);
@@ -168,7 +167,7 @@ function rankSummary(ls) {
   // alone still counts), the same definition as the Gaps column and the Charts bars' last two segments
   const gapItem = k => {
     const t = CFG.tech.technologies[k], n = sum(l => l.gaps[k] ? vSpk(l) : 0);
-    return `<span class="rgap" title="${esc(GAP_TITLE[k] || `Speakers whose language has no commercial ${t.label.toLowerCase()} service`)}">
+    return `<span class="rgap">
       <span class="pv-i off">${TICON[k]}</span><b>${n ? people(n) : '0'}</b><small>${esc(GAP_SHORT[k] || t.label)}</small></span>`;
   };
   const gaps = GAP_GROUPS.map(([g, ks]) => `<div class="rgcol" aria-label="${g}">${ks.map(gapItem).join('')}</div>`).join('');
