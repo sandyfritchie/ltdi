@@ -618,14 +618,14 @@ function scoreNotes(l) {
   return out.join('');
 }
 // Across the top, in the tech panel's five columns: its speakers, how many are online
-// (World Bank internet use), the mobile systems they use (StatCounter) and Wikipedia's page views in it
+// (World Bank internet use), Wikipedia's page views in it over the last 12 months and the mobile systems they use (StatCounter)
 function peoplePanel(l) {
   const f = DATA.facts[l.code] || {}, sp = l.speakers || 0;
   const pct = v => `${Math.round(v * 100)}%`, wp = f.wikipedia_pageviews && f.wikipedia_pageviews.value;
   const stats = [[sp ? people(sp) : '—', 'speakers'],
     sp && f.reach_voice_share && [people(sp * f.reach_voice_share.value), 'online'],
-    f.mobile_android_share && f.mobile_ios_share && [`${pct(f.mobile_android_share.value)} / ${pct(f.mobile_ios_share.value)}`, 'Android / iOS'],
-    wp && [big(wp), 'Wikipedia page views']].filter(Boolean);
+    wp && [big(wp), 'Wikipedia page views a year'],
+    f.mobile_android_share && f.mobile_ios_share && [`${pct(f.mobile_android_share.value)} / ${pct(f.mobile_ios_share.value)}`, 'Android / iOS']].filter(Boolean);
   return `<section class="ipanel ppl"><div class="dgrid">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
 // The second: its writing. The script as a heading over a sentence written in it; a few words spoken
