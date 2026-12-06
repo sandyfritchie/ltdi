@@ -1404,11 +1404,11 @@ function sampleBlock(l) {
   if (!l.samples) return '';
   const multi = l._sc.length > 1;
   // the first says what it is, the rest just their script: "Article 1 of the Universal Declaration of Human Rights,
-  // in Simplified Han", "In Traditional Han"
+  // in Simplified Han script", "In Traditional Han script"
   return l.samples.map(([text, tag, dir, name, f, script, sname], i) => {
     const tagged = multi || (l._sc.length && !sameScript(script, l._sc[0]));  // its script, where it isn't the only one
     const sn = esc(scriptName(sname || script));
-    const caption = i ? `In ${sn}` : `Article 1 of the Universal Declaration of Human Rights${tagged ? `, in ${sn}` : ''}`;
+    const caption = i ? `In ${sn} script` : `Article 1 of the Universal Declaration of Human Rights${tagged ? `, in ${sn} script` : ''}`;
     const italic = ['Latn', 'Cyrl', 'Grek'].includes(script);  // scripts with an italic style
     return `<figure class="sample">
     <blockquote lang="${esc(tag)}" dir="${dir === 'rtl' ? 'rtl' : 'ltr'}"${italic ? ' class="it"' : ''}>${esc(text)}</blockquote>
@@ -1461,7 +1461,7 @@ function peoplePanel(l) {
   return `<section class="ipanel ppl"><div class="dgrid">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
 // The second: its writing. The script as a heading over a sentence written in it; a few words spoken
-// "Writing system Devanagari (abugida)": the type from SIL, with a line on what it means on hover; none for
+// "Script Devanagari (abugida)": the type from SIL, with a line on what it means on hover; none for
 // Latin and Cyrillic, the alphabets of thousands of languages
 const SCRIPT_TYPE = {
   abugida: 'In abugidas, each letter represents a consonant with a built-in vowel, which diacritics change or remove.',
@@ -1490,7 +1490,7 @@ function writingSystem(l) {
     : list.map(([, n], i) => `${esc(scriptName(n))}${types[i] ? ` (${esc(types[i])})` : ''}`).join(', ');
   return `${names}${tips ? `<span class="qtip" tabindex="0" aria-label="${esc(tips)}">?<span class="qbox" role="tooltip">${esc(tips)}</span></span>` : ''}`;
 }
-const wsLabel = l => l._sc.length > 1 ? 'Writing systems' : 'Writing system';
+const wsLabel = l => l._sc.length > 1 ? 'Scripts' : 'Script';
 function voicePanel(l) {
   const ws = writingSystem(l);
   const head = ws ? `<h3 class="ws-h"><span class="ws-l">${wsLabel(l)}</span> ${ws}</h3>` : '';
