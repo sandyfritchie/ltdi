@@ -1,0 +1,216 @@
+# From SIL's Writing Systems Technical Resources (writingsystems.info, CC BY-SA 4.0), silnrsi/wstr at 1ba3a45218aa; written by tools/script_types.py
+script,type,name
+adlm,alphabet,Adlam
+afak,syllabary,Afaka
+aghb,alphabet,Caucasian Albanian
+ahom,abugida,Ahom
+arab,abjad,Arabic
+aran,abjad,Arabic (Nastaliq variant)
+armi,abjad,Imperial Aramaic
+armn,alphabet,Armenian
+avst,alphabet,Avestan
+bali,abugida,Balinese
+bamu,syllabary,Bamum
+bass,alphabet,Bassa Vah
+batk,abugida,Batak
+beng,abugida,Bengali (Bangla)
+berf,alphabet,Beria Erfe
+bhks,abugida,Bhaiksuki
+blis,logo-syllabary,Blissymbols
+bopo,syllabary,Bopomofo
+brah,abugida,Brahmi
+brai,alphabet,Braille
+bugi,abugida,Buginese
+buhd,abugida,Buhid
+cakm,abugida,Chakma
+cans,syllabary,Unified Canadian Aboriginal Syllabics
+cari,alphabet,Carian
+cham,abugida,Cham
+cher,syllabary,Cherokee
+chis,alphabet,Chisoi
+chrs,abjad,Chorasmian
+cirt,alphabet,Cirth
+copt,alphabet,Coptic
+cpmn,syllabary,Cypro-Minoan
+cprt,syllabary,Cypriot syllabary
+cyrs,alphabet,Cyrillic (Old Church Slavonic variant)
+deva,abugida,Devanagari (Nagari)
+diak,abugida,Dives Akuru
+dogr,abugida,Dogra
+dsrt,alphabet,Deseret (Mormon)
+dupl,alphabet,"Duployan shorthand, Duployan stenography"
+egyd,logo-syllabary,Egyptian demotic
+egyh,logo-syllabary,Egyptian hieratic
+egyp,logo-syllabary,Egyptian hieroglyphs
+elba,alphabet,Elbasan
+elym,abjad,Elymaic
+ethi,syllabary,Ethiopic (Geʻez)
+gara,alphabet,Garay
+geok,alphabet,Khutsuri (Asomtavruli and Nuskhuri)
+geor,alphabet,Georgian (Mkhedruli and Mtavruli)
+glag,alphabet,Glagolitic
+gong,abugida,Gunjala Gondi
+gonm,abugida,Masaram Gondi
+goth,alphabet,Gothic
+gran,abugida,Grantha
+grek,alphabet,Greek
+gujr,abugida,Gujarati
+gukh,abugida,Gurung Khema
+guru,abugida,Gurmukhi
+hanb,logo-syllabary,Han with Bopomofo (alias for Hant + Bopo)
+hang,featural,"Hangul (Hangŭl, Hangeul)"
+hani,logo-syllabary,"Han (Hanzi, Kanji, Hanja)"
+hano,abugida,Hanunoo (Hanunóo)
+hans,logo-syllabary,Han (Simplified variant)
+hant,logo-syllabary,Han (Traditional variant)
+hatr,abjad,Hatran
+hebr,abjad,Hebrew
+hira,syllabary,Hiragana
+hluw,logo-syllabary,"Anatolian Hieroglyphs (Luwian Hieroglyphs, Hittite Hieroglyphs)"
+hmng,alphabet,Pahawh Hmong
+hmnp,alphabet,Nyiakeng Puachue Hmong
+hntl,logo-syllabary,Han (Traditional variant) with Latin (alias for Hant + Latn)
+hrkt,syllabary,Japanese syllabaries (alias for Hiragana + Katakana)
+hung,alphabet,Old Hungarian (Hungarian Runic)
+inds,logo-syllabary,Indus (Harappan)
+ital,alphabet,"Old Italic (Etruscan, Oscan, etc.)"
+jamo,featural,Jamo (alias for Jamo subset of Hangul)
+java,abugida,Javanese
+jpan,logo-syllabary,Japanese (alias for Han + Hiragana + Katakana)
+jurc,logo-syllabary,Jurchen
+kali,alphabet,Kayah Li
+kana,syllabary,Katakana
+kawi,abugida,Kawi
+khar,abugida,Kharoshthi
+khmr,abugida,Khmer
+khoj,abugida,Khojki
+kitl,logo-syllabary,Khitan Large script
+kits,logo-syllabary,Khitan Small script
+knda,abugida,Kannada
+kore,logo-syllabary,Korean (alias for Hangul + Han)
+kpel,syllabary,Kpelle
+krai,abugida,Kirat Rai
+kthi,abugida,Kaithi
+lana,abugida,Tai Tham (Lanna)
+laoo,abugida,Lao
+latf,alphabet,Latin (Fraktur variant)
+latg,alphabet,Latin (Gaelic variant)
+leke,abugida,Leke
+lepc,abugida,Lepcha (Róng)
+limb,abugida,Limbu
+lina,logo-syllabary,Linear A
+linb,syllabary,Linear B
+lisu,alphabet,Lisu (Fraser)
+loma,syllabary,Loma
+lyci,alphabet,Lycian
+lydi,alphabet,Lydian
+mahj,alphabet,Mahajani
+maka,abugida,Makasar
+mand,alphabet,"Mandaic, Mandaean"
+mani,abjad,Manichaean
+marc,abugida,Marchen
+maya,logo-syllabary,Mayan hieroglyphs
+medf,alphabet,"Medefaidrin (Oberi Okaime, Oberi Ɔkaimɛ)"
+mend,syllabary,Mende Kikakui
+merc,alphabet,Meroitic Cursive
+mero,alphabet,Meroitic Hieroglyphs
+mlym,abugida,Malayalam
+modi,abugida,"Modi, Moḍī"
+mong,alphabet,Mongolian
+moon,alphabet,"Moon (Moon code, Moon script, Moon type)"
+mroo,alphabet,"Mro, Mru"
+mtei,abugida,"Meitei Mayek (Meithei, Meetei)"
+mult,abjad,Multani
+mymr,abugida,Myanmar (Burmese)
+nagm,alphabet,Nag Mundari
+nand,abugida,Nandinagari
+narb,abjad,Old North Arabian (Ancient North Arabian)
+nbat,abjad,Nabataean
+newa,abugida,"Newa, Newar, Newari, Nepāla lipi"
+nkgb,syllabary,"Naxi Geba (na²¹ɕi³³ gʌ²¹ba²¹, 'Na-'Khi ²Ggŏ-¹baw, Nakhi Geba)"
+nkoo,alphabet,N’Ko
+nshu,logo-syllabary,Nüshu
+ogam,alphabet,Ogham
+olck,alphabet,"Ol Chiki (Ol Cemet’, Ol, Santali)"
+onao,alphabet,Ol Onal
+orkh,alphabet,"Old Turkic, Orkhon Runic"
+orya,abugida,Oriya (Odia)
+osge,alphabet,Osage
+osma,alphabet,Osmanya
+ougr,abjad,Old Uyghur
+palm,abjad,Palmyrene
+pauc,alphabet,Pau Cin Hau
+pcun,logo-syllabary,Proto-Cuneiform
+pelm,logo-syllabary,Proto-Elamite
+perm,alphabet,Old Permic
+phag,abugida,Phags-pa
+phli,abjad,Inscriptional Pahlavi
+phlp,abjad,Psalter Pahlavi
+phlv,abjad,Book Pahlavi
+phnx,abjad,Phoenician
+piqd,alphabet,Klingon (KLI pIqaD)
+plrd,syllabary,Miao (Pollard)
+prti,abjad,Inscriptional Parthian
+psin,logo-syllabary,Proto-Sinaitic
+ranj,abugida,Ranjana
+rjng,abugida,"Rejang (Redjang, Kaganga)"
+rohg,alphabet,Hanifi Rohingya
+roro,logo-syllabary,Rongorongo
+runr,alphabet,Runic
+samr,abjad,Samaritan
+sara,abugida,Sarati
+sarb,abjad,Old South Arabian
+saur,abugida,Saurashtra
+seal,logo-syllabary,(Small) Seal
+sgnw,featural,SignWriting
+shaw,alphabet,Shavian (Shaw)
+shrd,abugida,"Sharada, Śāradā"
+shui,logo-syllabary,Shuishu
+sidd,abugida,"Siddham, Siddhaṃ, Siddhamātṛkā"
+sidt,alphabet,Sidetic
+sind,abugida,"Khudawadi, Sindhi"
+sinh,abugida,Sinhala
+sogd,abjad,Sogdian
+sogo,abjad,Old Sogdian
+sora,abugida,Sora Sompeng
+soyo,abugida,Soyombo
+sund,abugida,Sundanese
+sunu,alphabet,Sunuwar
+sylo,abugida,Syloti Nagri
+syrc,abjad,Syriac
+syre,abjad,Syriac (Estrangelo variant)
+syrj,abjad,Syriac (Western variant)
+syrn,abjad,Syriac (Eastern variant)
+tagb,abugida,Tagbanwa
+takr,abugida,"Takri, Ṭākrī, Ṭāṅkrī"
+tale,abugida,Tai Le
+talu,abugida,New Tai Lue
+taml,abugida,Tamil
+tang,logo-syllabary,Tangut
+tavt,abugida,Tai Viet
+tayo,abugida,Tai Yo
+telu,abugida,Telugu
+teng,abugida,Tengwar
+tfng,alphabet,Tifinagh (Berber)
+tglg,abugida,"Tagalog (Baybayin, Alibata)"
+thaa,alphabet,Thaana
+thai,abugida,Thai
+tibt,abugida,Tibetan
+tirh,abugida,Tirhuta
+tnsa,alphabet,Tangsa
+todr,alphabet,Todhri
+tols,alphabet,Tolong Siki
+toto,alphabet,Toto
+tutg,abugida,Tulu-Tigalari
+ugar,alphabet,Ugaritic
+vaii,syllabary,Vai
+visp,featural,Visible Speech
+vith,alphabet,Vithkuqi
+wara,alphabet,Warang Citi (Varang Kshiti)
+wcho,alphabet,Wancho
+wole,syllabary,Woleai
+xpeo,alphabet,Old Persian
+xsux,logo-syllabary,"Cuneiform, Sumero-Akkadian"
+yezi,alphabet,Yezidi
+yiii,syllabary,Yi
+zanb,abugida,Zanabazar Square

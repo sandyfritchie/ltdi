@@ -460,6 +460,9 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
     index["gnodes"] = [[g, gnames.get(g, g)] for g in sorted(node_id, key=node_id.get)]
     from .engineering import FLAGS
     index["flags"] = {FLAG_LETTER[k]: [k, v] for k, v in FLAGS.items()}
+    # each script's type (abugida, abjad...), from SIL (config/script_types.csv, tools/script_types.py): Latin and Cyrillic not
+    index["script_types"] = {r["script"]: r["type"] for r in csv.DictReader(
+        (x for x in (CONFIG / "script_types.csv").open(encoding="utf-8") if not x.startswith("#")))}
     index["speech_kind"] = {i: SPEECH_KINDS.index(k) for i, k in SPEECH_KIND.items()}
     index |= {"opp_usual": opp_usual, "history": hist, "languages": langs, "top_opportunities": top, "country_names": country_names,
               "units": units,

@@ -1450,9 +1450,26 @@ function peoplePanel(l) {
   return `<section class="ipanel ppl"><div class="dgrid">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
 // The second: its writing. The script as a heading over a sentence written in it; a few words spoken
+// "Writing system: Devanagari (abugida)": the type from SIL, with a line on what it means on hover; none for
+// Latin and Cyrillic, the alphabets of thousands of languages
+const SCRIPT_TYPE = {
+  abugida: 'Each letter is a consonant with a vowel built in; marks change or remove the vowel.',
+  abjad: 'Letters write the consonants; vowels are left out or added as marks.',
+  alphabet: 'Letters write both consonants and vowels.',
+  syllabary: 'Each character writes a whole syllable.',
+  'logo-syllabary': 'Characters write words or parts of words, and some also sounds.',
+  featural: 'Letter shapes show how each sound is made.',
+};
+function writingSystem(l) {
+  const code = (l.sample ? l.sample[5] : l._sc[0] || '').toLowerCase();
+  const name = l.sample ? l.sample[6] || l.sample[5] : l.script_names[0];
+  if (!name) return '';
+  const type = (DATA.script_types || {})[code], tip = SCRIPT_TYPE[type];
+  return `${esc(name)}${type ? ` (${esc(type)})` : ''}${tip ? `<span class="qtip" tabindex="0" aria-label="${esc(tip)}">?<span class="qbox" role="tooltip">${esc(tip)}</span></span>` : ''}`;
+}
 function voicePanel(l) {
-  const script = l.sample ? (l.sample[6] || l.sample[5]) : l.script_names[0];
-  const head = script ? `<h3 class="ws-h">${esc(script)} script</h3>` : '';
+  const ws = writingSystem(l);
+  const head = ws ? `<h3 class="ws-h"><span class="ws-l">Writing system:</span> ${ws}</h3>` : '';
   const body = sampleBlock(l) + hearBlock(l);
   return body ? `<section class="ipanel voice">${head}${body}</section>` : '';  // without either, the script is a fact by the map
 }
@@ -1475,7 +1492,7 @@ function placePanel(l) {
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
   return `<section class="ipanel place">${miniMap(l)}
     <div class="pfacts">${names.length ? `<div class="pfact"><span class="plab">Countries</span><span id="ctry">${countryLine(names, false)}</span></div>` : ''}
-    ${!l.sample && !hearBlock(l) && l.script_names.length ? `<div class="pfact"><span class="plab">${l.script_names.length > 1 ? 'Scripts' : 'Script'}</span><span>${esc(l.script_names.join(', '))}</span></div>` : ''}
+    ${!l.sample && !hearBlock(l) && l.script_names.length ? `<div class="pfact"><span class="plab">Writing system</span><span>${writingSystem(l)}</span></div>` : ''}
     ${fam ? `<div class="pfact"><span class="plab">Family</span><span${path ? ` title="${esc(path)}"` : ''}>${esc(fam)}</span></div>` : ''}
     ${!['none', 'not_endangered'].includes(end) ? `<div class="pfact"><span class="plab">Endangerment</span><span>${esc(END_LABEL[end])}</span></div>` : ''}</div></section>`;
 }
@@ -2652,7 +2669,7 @@ function about() {
     <h3>Data for your own tools</h3>
     <p>Each language is also a JSON file at a stable address, such as <span class="code">https://langtechindex.org/api/v1/languages/yo.json</span>, with its scores, the technologies and services that cover it, every recorded value with its source, its countries and locales, family, engineering flags and opportunities. <span class="code">api/v1/index.json</span> lists every language, <span class="code">api/v1/languages.ndjson.gz</span> has all of them in one file, <span class="code">api/v1/lookup.json</span> finds a language by its ISO 639-3 code, Glottocode or name, and <span class="code">api/v1/schema.json</span> describes the files. Within version 1, fields are only added, never renamed or removed; values change with each edition, and a change of method raises the methodology version. Anything that would break a reader goes to version 2, with version 1 kept beside it for at least one edition.</p>
     <h3>Sources and credits</h3>
-    <p>Language metadata from LinguaMeta, with scripts from <a href="https://github.com/WPoelman/qwanqwa" target="_blank" rel="noopener">QQ</a> (CC BY-SA 4.0, so data derived from it carries the same licence), endangerment from Glottolog where LinguaMeta gives none, and speaker counts from Wikipedia where neither does. Census figures from the UN Statistics Division, the US Census Bureau and national statistics offices; connectivity from the World Bank. Language areas from <a href="https://glottography.github.io" target="_blank" rel="noopener">Glottography</a> (CC BY 4.0); map from Natural Earth. Writing samples from <a href="https://github.com/eric-muller/udhr" target="_blank" rel="noopener">UDHR in XML</a>; spoken words from <a href="https://lingualibre.org" target="_blank" rel="noopener">Lingua Libre</a>, recorded by volunteers and shared on Wikimedia Commons under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Every other value names its source on the language's page. The method builds on van Esch, Ritchie et al. (2024), <a href="https://aclanthology.org/2024.lrec-main.331/" target="_blank" rel="noopener">Connecting Language Technologies with Rich, Diverse Data Sources Covering Thousands of Languages</a>.</p>
+    <p>Language metadata from LinguaMeta, with scripts from <a href="https://github.com/WPoelman/qwanqwa" target="_blank" rel="noopener">QQ</a> (CC BY-SA 4.0, so data derived from it carries the same licence), endangerment from Glottolog where LinguaMeta gives none, and speaker counts from Wikipedia where neither does. Census figures from the UN Statistics Division, the US Census Bureau and national statistics offices; connectivity from the World Bank. Language areas from <a href="https://glottography.github.io" target="_blank" rel="noopener">Glottography</a> (CC BY 4.0); map from Natural Earth. Writing samples from <a href="https://github.com/eric-muller/udhr" target="_blank" rel="noopener">UDHR in XML</a>, and each script's type from SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a> (CC BY-SA 4.0); spoken words from <a href="https://lingualibre.org" target="_blank" rel="noopener">Lingua Libre</a>, recorded by volunteers and shared on Wikimedia Commons under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Every other value names its source on the language's page. The method builds on van Esch, Ritchie et al. (2024), <a href="https://aclanthology.org/2024.lrec-main.331/" target="_blank" rel="noopener">Connecting Language Technologies with Rich, Diverse Data Sources Covering Thousands of Languages</a>.</p>
   </article>`;
 }
 

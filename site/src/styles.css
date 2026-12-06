@@ -363,6 +363,14 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .ipanel.voice .sample { margin: 0; }
 /* the writing panel: its script as a heading, in line with the sentence under it */
 .ws-h { padding-inline-start: 30px; min-height: 26px; line-height: 26px; font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+.ws-h .ws-l { font-weight: 400; color: var(--muted); }
+/* a question mark with a line of explanation on hover or focus, floating over the page so nothing moves */
+.qtip { position: relative; display: inline-grid; place-items: center; width: 15px; height: 15px; margin-inline-start: 5px; vertical-align: 1px;
+  border: 1px solid var(--muted); border-radius: 50%; font: 600 10px/1 var(--font-body); color: var(--muted); cursor: help; }
+.qtip .qbox { display: none; position: absolute; z-index: 20; inset-inline-start: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
+  width: max-content; max-width: 240px; padding: 6px 9px; border-radius: 6px; background: var(--ink); color: var(--surface);
+  font: 400 12px/1.4 var(--font-body); text-align: start; white-space: normal; box-shadow: 0 2px 8px rgb(0 0 0 / .2); }
+.qtip:hover .qbox, .qtip:focus .qbox { display: block; }
 /* the map takes whatever height the row leaves it (cropped to fit, centred on the language), so neither panel has a gap at its foot */
 .ipanel.place { display: flex; flex-direction: column; }
 .ipanel.place .minimap { width: 100%; flex: 1 1 0; min-height: 150px; aspect-ratio: auto; margin: 0 0 10px; }

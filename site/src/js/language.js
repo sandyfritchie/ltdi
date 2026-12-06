@@ -554,9 +554,26 @@ function peoplePanel(l) {
   return `<section class="ipanel ppl"><div class="dgrid">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
 // The second: its writing. The script as a heading over a sentence written in it; a few words spoken
+// "Writing system: Devanagari (abugida)": the type from SIL, with a line on what it means on hover; none for
+// Latin and Cyrillic, the alphabets of thousands of languages
+const SCRIPT_TYPE = {
+  abugida: 'Each letter is a consonant with a vowel built in; marks change or remove the vowel.',
+  abjad: 'Letters write the consonants; vowels are left out or added as marks.',
+  alphabet: 'Letters write both consonants and vowels.',
+  syllabary: 'Each character writes a whole syllable.',
+  'logo-syllabary': 'Characters write words or parts of words, and some also sounds.',
+  featural: 'Letter shapes show how each sound is made.',
+};
+function writingSystem(l) {
+  const code = (l.sample ? l.sample[5] : l._sc[0] || '').toLowerCase();
+  const name = l.sample ? l.sample[6] || l.sample[5] : l.script_names[0];
+  if (!name) return '';
+  const type = (DATA.script_types || {})[code], tip = SCRIPT_TYPE[type];
+  return `${esc(name)}${type ? ` (${esc(type)})` : ''}${tip ? `<span class="qtip" tabindex="0" aria-label="${esc(tip)}">?<span class="qbox" role="tooltip">${esc(tip)}</span></span>` : ''}`;
+}
 function voicePanel(l) {
-  const script = l.sample ? (l.sample[6] || l.sample[5]) : l.script_names[0];
-  const head = script ? `<h3 class="ws-h">${esc(script)} script</h3>` : '';
+  const ws = writingSystem(l);
+  const head = ws ? `<h3 class="ws-h"><span class="ws-l">Writing system:</span> ${ws}</h3>` : '';
   const body = sampleBlock(l) + hearBlock(l);
   return body ? `<section class="ipanel voice">${head}${body}</section>` : '';  // without either, the script is a fact by the map
 }
@@ -579,7 +596,7 @@ function placePanel(l) {
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
   return `<section class="ipanel place">${miniMap(l)}
     <div class="pfacts">${names.length ? `<div class="pfact"><span class="plab">Countries</span><span id="ctry">${countryLine(names, false)}</span></div>` : ''}
-    ${!l.sample && !hearBlock(l) && l.script_names.length ? `<div class="pfact"><span class="plab">${l.script_names.length > 1 ? 'Scripts' : 'Script'}</span><span>${esc(l.script_names.join(', '))}</span></div>` : ''}
+    ${!l.sample && !hearBlock(l) && l.script_names.length ? `<div class="pfact"><span class="plab">Writing system</span><span>${writingSystem(l)}</span></div>` : ''}
     ${fam ? `<div class="pfact"><span class="plab">Family</span><span${path ? ` title="${esc(path)}"` : ''}>${esc(fam)}</span></div>` : ''}
     ${!['none', 'not_endangered'].includes(end) ? `<div class="pfact"><span class="plab">Endangerment</span><span>${esc(END_LABEL[end])}</span></div>` : ''}</div></section>`;
 }

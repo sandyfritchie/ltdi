@@ -40,6 +40,7 @@ python -m ltdi.geo             # map: a point for every LinguaMeta language + Na
 python -m ltdi.areas           # map's tier view: Glottography language areas, projected and simplified
 python -m ltdi.collectors.census_languages  # census languages by country -> data/census_languages.csv
 python -m ltdi.collectors.udhr # Article 1 of the UDHR for each language's page -> data/udhr_article1.csv
+python tools/script_types.py /path/to/silnrsi/wstr  # each script's type (abugida, abjad...) from SIL's Writing Systems Technical Resources -> config/script_types.csv
 python -m ltdi.collectors.lingualibre  # a few spoken words per language (GitHub Actions) -> data/lingualibre.csv
 python -m ltdi.score           # records + config/methodology.toml -> data/scores.json, data/editions/<edition>.csv
 python -m ltdi.sensitivity     # rank ranges under 1,000 alternative methods -> data/sensitivity.csv
@@ -67,6 +68,7 @@ only small builds work, because then the detail is embedded.
 | Path | What it is |
 | --- | --- |
 | `config/language_overrides.csv` | Names, region overrides, map origins and notes for particular languages |
+| `config/script_types.csv` | Each script's type (abugida, abjad, syllabary...) from SIL's Writing Systems Technical Resources (CC BY-SA 4.0), named on language pages; Latin and Cyrillic left out |
 | `config/macrolanguages.csv` | Which macrolanguages are scored as one language, which members they absorb, and where macrolanguage labels go otherwise |
 | `config/crosswalk.csv` | Source language codes → LTDI codes where the standard resolution gets them wrong |
 | `config/written_standards.csv` | Spoken varieties and the standard language their speakers write |
