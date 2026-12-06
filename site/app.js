@@ -932,7 +932,7 @@ const DEPTH_OF = Object.fromEntries(DATA.services.filter(s => s.depth).map(s => 
 const QUALITY_OF = Object.fromEntries(DATA.services.filter(s => s.quality).map(s => [s.id, s]));
 // Who measured each published quality figure, and on what (services.csv: quality_by, test_set, test_size, test_public)
 const TEST_OF = Object.fromEntries(DATA.services.filter(s => s.test_set).map(s => [s.id, s]));
-// Families (Glottolog): the groups above each language, and the nearest relatives with more support
+// Families (Glottolog): the groups above each language
 const GN = DATA.gnodes, GN_BY = Object.fromEntries(GN.map(([g], i) => [g, i]));
 const famName = l => l._gp.length ? GN[l._gp[0]][1] : l.giso ? 'Isolate' : '';
 const branchName = l => l._gp.length > 1 ? GN[l._gp[l._gp.length - 1]][1] : '';
@@ -1400,23 +1400,6 @@ function dimPanel(l, key, color) {
 }
 
 // Its codes, each linking to where it's defined or described: a small box beside the endonym
-// Its family (Glottolog), the nearest relatives with more support (a start for transfer learning: up to
-// three, from the smallest group of its family that has any and no more than 100 languages, so not
-// distant cousins in a family of thousands; highest score first), and what makes it harder to build
-// for (ltdi.engineering), with any look-alike letters its web text uses
-const KIN_MAX = 100;
-let groupLangs = null;
-function relatives(l) {
-  if (!groupLangs) { groupLangs = new Map(); for (const x of LANGS) for (const g of x._gp) (groupLangs.get(g) || groupLangs.set(g, []).get(g)).push(x); }
-  // the closest group with a better-supported member, up to the whole family where it's small (KIN_MAX)
-  for (let d = l._gp.length - 1; d >= 0; d--) {
-    const all = groupLangs.get(l._gp[d]) || [];
-    if (all.length > KIN_MAX) break;
-    const r = all.filter(x => x !== l && x.ltdi > l.ltdi).sort((a, b) => b.ltdi - a.ltdi).slice(0, 3);
-    if (r.length) return { group: GN[l._gp[d]][1], r };
-  }
-  return null;
-}
 function codesRow(l) {
   // no labels: each says what it is on hover
   const code = (title, href, text) => `<a class="code" href="${href}" target="_blank" rel="noopener" title="${title}">${esc(text)}</a>`;
@@ -1488,15 +1471,6 @@ function scoreNotes(l) {
   }
   return out.join('');
 }
-// The facts not in the panels below: endangerment and relatives with more support
-function restRow(l) {
-  const end = endKey(l), rel = l.extinct ? null : relatives(l);
-  const parts = [
-    !['none', 'not_endangered'].includes(end) && `<span>Endangerment <b>${esc(END_LABEL[end])}</b></span>`,
-    rel && `<span>Relatives with more support ${rel.r.map(x => `<a href="${LH(x.code)}">${esc(x.name)}</a>`).join(', ')}</span>`,
-].filter(Boolean);
-  return parts.length ? `<div class="facts">${parts.join('')}</div>` : '';
-}
 // Across the top, in the tech panel's five columns: its speakers, how many are online now and in five years
 // (World Bank internet use), the mobile systems they use (StatCounter) and Wikipedia's page views in it
 function peoplePanel(l) {
@@ -1509,17 +1483,15 @@ function peoplePanel(l) {
     wp && [big(wp), 'Wikipedia page views']].filter(Boolean);
   return `<section class="ipanel ppl"><div class="dgrid">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
-// The second: its writing. The script as a heading, by a pen and paper as the quote and the speaker; a sentence
-// written in it; a few words spoken
-const PEN = ICON('<path d="M13 4H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/><path d="M8 16h3"/><path d="M18.5 3.5a1.8 1.8 0 0 1 2.5 2.5l-7.5 7.5-3.5 1 1-3.5z"/>');
+// The second: its writing. The script as a heading over a sentence written in it; a few words spoken
 function voicePanel(l) {
   const script = l.sample ? (l.sample[6] || l.sample[5]) : l.script_names[0];
-  const head = script ? `<h3 class="ws-h">${PEN}${esc(script)} script${unicodeNote(l)}${writtenInfo(l)}</h3>` : '';
+  const head = script ? `<h3 class="ws-h">${esc(script)} script${unicodeNote(l)}${writtenInfo(l)}</h3>` : '';
   const body = sampleBlock(l) + hearBlock(l);
-  return body || head ? `<section class="ipanel voice">${head}${body}</section>` : '';
+  return body ? `<section class="ipanel voice">${head}${body}</section>` : '';  // without either, the script is a fact by the map
 }
 // The third: where it's spoken, on the small map and as a list of countries (most speakers first, official
-// where it is, in any part of the country), with its family beside them
+// where it is, in any part of the country), with its family and any endangerment beside them
 const CTRY_SHOWN = 6;
 // the countries where it's spoken natively (LinguaMeta's), not those that census counts of immigrants add
 let CODE_OF = null;
@@ -1534,10 +1506,12 @@ function countryLine(names, all) {
              : `${esc(names.slice(0, CTRY_SHOWN).join(', '))} <button class="linkish" data-more="1">and ${n} more</button>`;
 }
 function placePanel(l) {
-  const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › ');
+  const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
   return `<section class="ipanel place">${miniMap(l)}
     <div class="pfacts">${names.length ? `<div class="pfact"><span class="plab">Countries</span><span id="ctry">${countryLine(names, false)}</span></div>` : ''}
-    ${fam ? `<div class="pfact"><span class="plab">Family</span><span${path ? ` title="${esc(path)}"` : ''}>${esc(fam)}</span></div>` : ''}</div></section>`;
+    ${!l.sample && !hearBlock(l) && l.script_names.length ? `<div class="pfact"><span class="plab">${l.script_names.length > 1 ? 'Scripts' : 'Script'}</span><span>${esc(l.script_names.join(', '))}${unicodeNote(l)}${writtenInfo(l)}</span></div>` : ''}
+    ${fam ? `<div class="pfact"><span class="plab">Family</span><span${path ? ` title="${esc(path)}"` : ''}>${esc(fam)}</span></div>` : ''}
+    ${!['none', 'not_endangered'].includes(end) ? `<div class="pfact"><span class="plab">Endangerment</span><span>${esc(END_LABEL[end])}</span></div>` : ''}</div></section>`;
 }
 // Opportunities as a panel of compact cards, like the services on the technology panel: what to do, the one figure
 // that matters, a link to the starter kit; coloured by kind of action, highest priority first
@@ -1596,7 +1570,6 @@ async function language(code) {
   $('#view').innerHTML = `
     <div class="lhead lang">
       <div class="lmain"><h2>${esc(l.name)} <span class="auto">${esc(l.autonym !== l.name ? l.autonym : '')}</span> ${codesRow(l)}${l.note ? infoTip('About this language', esc(l.note)) : ''}</h2>
-        ${restRow(l)}
       </div>
       <div class="lscore"><div class="lsc-top"><div class="lsub"><div class="lrk"><div class="lrank"${l.tied ? ` title="Tied with ${l.tied.toLocaleString()} ${l.tied === 1 ? 'other language' : 'other languages'}"` : ''}>${!l.rank ? 'Extinct · not ranked' : `${l.tied ? '=' : ''}#${l.rank.toLocaleString()} of ${LANGS.length.toLocaleString()}`}</div>
           ${tierChip(l)}</div></div><div class="big">${l.ltdi.toFixed(3)}</div></div>

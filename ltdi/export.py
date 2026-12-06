@@ -57,6 +57,8 @@ TABLES: dict[str, list[tuple[str, str, str]]] = {
          "(letters change form with their neighbours), nospace (no spaces between words), ime (typed with an input method), "
          "scripts (written in more than one), lookalike (its web text uses look-alike letters from another script)"),
         ("lookalike_letters", "string", "For lookalike: each letter used and the one it stands in for, as used>for, separated by ;"),
+        ("better_supported_relatives", "string", "Up to three related languages with a higher score, best first, from the closest "
+         "Glottolog group that has any (groups of up to 100 languages), separated by ;"),
     ],
     "technologies": [
         ("id", "string", "Technology id"), ("name", "string", "Name"),
@@ -170,12 +172,40 @@ def _csv_rows(path: Path) -> list[dict]:
         return list(csv.DictReader(l for l in f if not l.startswith("#")))
 
 
+KIN_MAX = 100  # the largest Glottolog group looked in for relatives, as the site's language pages did
+
+
+def relatives(languages: list[dict]) -> dict[str, list[str]]:
+    """{code: up to three better-scored relatives}: from the closest group that has any, up to KIN_MAX languages."""
+    from .families import paths
+    gp, _ = paths(languages)
+    score = {l["code"]: l["ltdi"] for l in languages}
+    members: dict[str, list[str]] = {}
+    for code, p in gp.items():
+        for g in p:
+            members.setdefault(g, []).append(code)
+    out = {}
+    for l in languages:
+        if l.get("extinct") or l["code"] not in gp:
+            continue
+        for g in reversed(gp[l["code"]]):
+            group = members[g]
+            if len(group) > KIN_MAX:
+                break
+            better = sorted((c for c in group if c != l["code"] and score[c] > l["ltdi"]), key=lambda c: -score[c])[:3]
+            if better:
+                out[l["code"]] = better
+                break
+    return out
+
+
 def build(scores: dict) -> dict[str, list[dict]]:
     from .build_site import SPEECH_KIND  # the speech datasets' kinds, as the Plan tab uses them
 
     from .engineering import all_flags
     langs = {l["code"]: l for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
     eng = all_flags(scores["languages"])
+    rel = relatives(scores["languages"])
     facts: dict[str, dict] = scores["facts"]
     res = scores["resources"]
     orgs = {r["id"]: r for r in _csv_rows(CONFIG / "organisations.csv")}
@@ -194,7 +224,8 @@ def build(scores: dict) -> dict[str, list[dict]]:
             "written_standard": l.get("written_in") or "", "members": ";".join(l.get("members") or []),
             "other_names": ";".join(m.get("alt_names") or l.get("alt_names") or []), "extinct": bool(l.get("extinct")),
             "engineering": ";".join(eng.get(l["code"], {}).get("flags", [])),
-            "lookalike_letters": ";".join(f"{a}>{b}" for a, b in eng.get(l["code"], {}).get("lookalikes", []))})
+            "lookalike_letters": ";".join(f"{a}>{b}" for a, b in eng.get(l["code"], {}).get("lookalikes", [])),
+            "better_supported_relatives": ";".join(rel.get(l["code"], []))})
 
     listed_only = set()
     for t, spec in techs.items():
