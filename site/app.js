@@ -1310,6 +1310,8 @@ function sourcesPanel(l) {
     <td></td><td class="det"></td><td>CLDR's romanisation rules</td></tr>`);
   for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml" target="_blank" rel="noopener">UDHR in XML</a></td>
     <td></td><td class="det">Article 1</td><td>${esc(sm[3])}</td></tr>`);
+  if (l.hear && l.hear.mp3) info.push(`<tr><td><b>Recording</b></td><td><a href="${esc(l.hear.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></td>
+    <td></td><td class="det">Article 1</td><td>${esc(l.hear.licence || '')}</td></tr>`);
   const infoTable = info.length ? `<div class="prov-speech"><h4>Language information</h4><div class="ptable"><table class="pt-main">${PT_COLS}<tbody>${info.join('')}</tbody></table></div></div>` : '';
   if (groups.length) body = `<div class="ptable"><table class="pt-main">${PT_COLS}${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
   const speech = speechDetail(l, facts);
@@ -1427,16 +1429,15 @@ function sampleBlock(l) {
   </figure>`;
   }).join('');
 }
-// Hear the language: a few words spoken by one speaker, from Lingua Libre (Wikimedia Commons, CC BY-SA)
+// Hear the language: Article 1 of the Universal Declaration of Human Rights read aloud, from Wikimedia Commons
 function hearBlock(l) {
   const h = l.hear;
-  if (!h || !h.clips.length) return '';
-  const an = /^[AEIOU]/.test(l.name) ? 'an' : 'a';
-  const clip = ([word, gloss, src]) => `<button type="button" class="clip" data-src="${esc(src)}" aria-label="Play ${esc(word)}"${gloss ? ` title="${esc(gloss)}"` : ''}>
-      <span class="ico" aria-hidden="true"></span><span lang="${esc(l.code)}">${esc(word)}</span>${gloss && gloss.length <= 28 ? `<small>${esc(gloss)}</small>` : ''}</button>`;
-  return `<div class="hear" role="group" aria-label="Hear ${an} ${esc(l.name)} speaker say">${TICON.tts}
-    <div class="clips">${h.clips.map(clip).join('')}</div>
-    <div class="hear-src">Recorded by <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(h.clips[0][3])}" target="_blank" rel="noopener">${esc(h.speaker)}</a> for <a href="https://lingualibre.org" target="_blank" rel="noopener">Lingua Libre</a></div></div>`;
+  if (!h || !h.mp3) return '';
+  const who = h.artist && !/^(unknown|anonymous)/i.test(h.artist) ? `Read by <a href="${esc(h.page)}" target="_blank" rel="noopener">${esc(h.artist)}</a>`
+    : `<a href="${esc(h.page)}" target="_blank" rel="noopener">Recording</a>`;
+  return `<div class="hear" role="group" aria-label="Hear Article 1 read aloud">${TICON.tts}
+    <div class="clips"><button type="button" class="clip" data-src="${esc(h.mp3)}"><span class="ico" aria-hidden="true"></span><span>Listen</span></button></div>
+    <div class="hear-src">${who} on Wikimedia Commons</div></div>`;
 }
 let hearAudio = null;
 function bindHear() {
@@ -2695,7 +2696,7 @@ function about() {
       <li>The share of land in each tier counts, in each place, the best-covered language spoken there, so it shows where people can find some technology in a language they speak, not that everyone there can.</li>
     </ul>
     <h4>Language pages</h4>
-    <ul><li>The writing sample is Article 1 of the Universal Declaration of Human Rights where there's a translation; the spoken words are volunteers' recordings for Lingua Libre, chosen automatically, so a name or an unusual word sometimes gets through.</li></ul>
+    <ul><li>The writing sample is Article 1 of the Universal Declaration of Human Rights where there's a translation; the recording is the same article read aloud, from Wikimedia Commons, where there's one.</li></ul>
     <h4>Opportunities</h4>
     <ul><li>Opportunities are gaps in the sources tracked here, ranked by the impact on the community if the technology existed: how many people could use it, how big the gap is and the technology's weight in the index. Each also has an effort size, S to XL, from the open models, data and test sets available for the language. The sizes are rough guides, not estimates, and a gap may already be filled by something no source here records.</li>
       <li>The Plan tab ranks the languages a product doesn't yet support by the people they'd reach online in five years. That's an estimate from LinguaMeta's speaker counts and national connectivity averages, so it favours large languages and overstates reach in rural areas; it says nothing about demand, cost or competition. "Commercially usable" follows each dataset's and model's published licence, and isn't legal advice.</li>
@@ -2718,7 +2719,7 @@ function about() {
     <h3>Data for your own tools</h3>
     <p>Each language is also a JSON file at a stable address, such as <span class="code">https://langtechindex.org/api/v1/languages/yo.json</span>, with its scores, the technologies and services that cover it, every recorded value with its source, its countries and locales, family, engineering flags and opportunities. <span class="code">api/v1/index.json</span> lists every language, <span class="code">api/v1/languages.ndjson.gz</span> has all of them in one file, <span class="code">api/v1/lookup.json</span> finds a language by its ISO 639-3 code, Glottocode or name, and <span class="code">api/v1/schema.json</span> describes the files. Within version 1, fields are only added, never renamed or removed; values change with each edition, and a change of method raises the methodology version. Anything that would break a reader goes to version 2, with version 1 kept beside it for at least one edition.</p>
     <h3>Sources and credits</h3>
-    <p>Language metadata from LinguaMeta, with scripts from <a href="https://github.com/WPoelman/qwanqwa" target="_blank" rel="noopener">QQ</a> (CC BY-SA 4.0, so data derived from it carries the same licence), endangerment from Glottolog where LinguaMeta gives none, and speaker counts from Wikipedia where neither does. Census figures from the UN Statistics Division, the US Census Bureau and national statistics offices; connectivity from the World Bank. Language areas from <a href="https://glottography.github.io" target="_blank" rel="noopener">Glottography</a> (CC BY 4.0); map from Natural Earth. Writing samples from <a href="https://github.com/eric-muller/udhr" target="_blank" rel="noopener">UDHR in XML</a>, and each script's type from SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a> (CC BY-SA 4.0); spoken words from <a href="https://lingualibre.org" target="_blank" rel="noopener">Lingua Libre</a>, recorded by volunteers and shared on Wikimedia Commons under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Every other value names its source on the language's page. The method builds on van Esch, Ritchie et al. (2024), <a href="https://aclanthology.org/2024.lrec-main.331/" target="_blank" rel="noopener">Connecting Language Technologies with Rich, Diverse Data Sources Covering Thousands of Languages</a>.</p>
+    <p>Language metadata from LinguaMeta, with scripts from <a href="https://github.com/WPoelman/qwanqwa" target="_blank" rel="noopener">QQ</a> (CC BY-SA 4.0, so data derived from it carries the same licence), endangerment from Glottolog where LinguaMeta gives none, and speaker counts from Wikipedia where neither does. Census figures from the UN Statistics Division, the US Census Bureau and national statistics offices; connectivity from the World Bank. Language areas from <a href="https://glottography.github.io" target="_blank" rel="noopener">Glottography</a> (CC BY 4.0); map from Natural Earth. Writing samples from <a href="https://github.com/eric-muller/udhr" target="_blank" rel="noopener">UDHR in XML</a>, and each script's type from SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a> (CC BY-SA 4.0); recordings of Article 1 from <a href="https://commons.wikimedia.org/wiki/Category:Audio_recordings_of_Article_1_of_the_Universal_Declaration_of_Human_Rights" target="_blank" rel="noopener">Wikimedia Commons</a>, many read for LibriVox, under the licence each language page gives. Every other value names its source on the language's page. The method builds on van Esch, Ritchie et al. (2024), <a href="https://aclanthology.org/2024.lrec-main.331/" target="_blank" rel="noopener">Connecting Language Technologies with Rich, Diverse Data Sources Covering Thousands of Languages</a>.</p>
   </article>`;
 }
 

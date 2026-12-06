@@ -102,18 +102,15 @@ def udhr_samples() -> dict[str, list[list[str]]]:
     return out
 
 
-def lingualibre_clips() -> dict[str, dict]:
-    """{language: {"speaker", "clips": [[word, English gloss, MP3 URL, Commons file], ...]}}: a few words
-    spoken by one speaker, from Lingua Libre (data/lingualibre.csv, ltdi.collectors.lingualibre)."""
-    path = DATA / "lingualibre.csv"
-    out: dict[str, dict] = {}
+def udhr_audio() -> dict[str, dict]:
+    """{language: {"mp3", "artist", "page", "licence", "seconds"}}: Article 1 of the Universal Declaration of Human
+    Rights read aloud, from Wikimedia Commons (data/udhr_audio.csv, ltdi.collectors.udhr_audio)."""
+    path = DATA / "udhr_audio.csv"
     if not path.exists():
-        return out
-    for r in csv.DictReader(path.open(encoding="utf-8")):
-        if r["mp3"]:
-            h = out.setdefault(r["language"], {"speaker": r["speaker"], "clips": []})
-            h["clips"].append([r["transcription"], r["gloss"], r["mp3"], r["file"]])
-    return out
+        return {}
+    return {r["language"]: {"mp3": r["mp3"], "artist": r["artist"], "page": r["page"], "licence": r["licence"],
+                            "seconds": float(r["seconds"] or 0)}
+            for r in csv.DictReader(path.open(encoding="utf-8")) if r["mp3"]}
 
 
 def coverage(scores: dict) -> dict:
@@ -160,8 +157,6 @@ def coverage(scores: dict) -> dict:
     areas = json.loads((DATA / "areas.json").read_text(encoding="utf-8"))["paths"] if (DATA / "areas.json").exists() else {}
     census = {r["language"] for r in csv.DictReader((DATA / "census_languages.csv").open(encoding="utf-8"))} \
         if (DATA / "census_languages.csv").exists() else set()
-    lingualibre = {r["language"] for r in csv.DictReader((DATA / "lingualibre.csv").open(encoding="utf-8"))} \
-        if (DATA / "lingualibre.csv").exists() else set()
     meta = [
         ["Speaker count (LinguaMeta; Wikipedia where it has none)", sum(1 for l in ranked if l.get("speakers"))],
         ["Script (LinguaMeta; QQ where it has none)", sum(1 for l in ranked if l.get("script_names"))],
@@ -172,7 +167,7 @@ def coverage(scores: dict) -> dict:
         ["Area on the map (Glottography)", len(codes & set(areas))],
         ["Speakers in another country from its census (UN Statistics Division, US Census Bureau)", len(codes & census)],
         ["Writing sample: Article 1 of the UDHR (UDHR in XML)", len(udhr_samples())],
-        ["Spoken words (Lingua Libre)", len(codes & lingualibre)],
+        ["Article 1 of the UDHR read aloud (Wikimedia Commons)", len(codes & set(udhr_audio()))],
     ]
     return {"n": len(codes), "meta": meta,
             "data": [[i["label"], count[k]] for k, i in dims["data"]["indicators"].items()],
@@ -706,7 +701,7 @@ def main() -> None:
     for code, sample in udhr_samples().items():
         if code in details:
             details[code]["samples"] = sample
-    for code, hear in lingualibre_clips().items():
+    for code, hear in udhr_audio().items():
         if code in details:
             details[code]["hear"] = hear
     out = SITE / "data" / "lang"

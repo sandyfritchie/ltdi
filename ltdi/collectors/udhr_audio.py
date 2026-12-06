@@ -93,7 +93,7 @@ def info(titles: list[str]) -> dict[str, dict]:
             vi = (p.get("videoinfo") or [{}])[0]
             meta = ((p.get("imageinfo") or [{}])[0]).get("extmetadata", {})
             mp3 = next((x["src"] for x in vi.get("derivatives", []) if x.get("type", "").startswith("audio/mpeg")), None)
-            artist = re.sub(r"<[^>]+>", "", html.unescape(meta.get("Artist", {}).get("value", ""))).strip()
+            artist = clean_artist(meta.get("Artist", {}).get("value", ""))
             out[p["title"]] = {"mp3": mp3 or vi.get("url", ""), "seconds": vi.get("duration"),
                                "licence": meta.get("LicenseShortName", {}).get("value", ""), "artist": artist[:80],
                                "categories": [c["title"][9:] for c in p.get("categories", [])]}
@@ -127,6 +127,14 @@ UDHR_INDEX = "https://raw.githubusercontent.com/eric-muller/udhr/588b3f4b2d0467a
 SPECIAL = {"wal": "wa", "grc": "el", "ori": "or", "cze": "cs", "chi": "zh", "fil": "fil"}
 UNSURE = {"bra", "far", "bal", "lat"}
 _OHCHR: dict[str, str] = {}
+
+
+def clean_artist(value: str) -> str:
+    """The reader's name from Commons' Artist field: without tags, links or wiki link brackets, several on one line."""
+    text = re.sub(r"<[^>]+>", "", html.unescape(value))
+    text = re.sub(r"https?://\S+|[\[\]]", " ", text)
+    names = [n.strip() for n in re.split(r"\s*\n\s*", text) if n.strip()]
+    return " and ".join(names) if len(names) == 2 else ", ".join(names)
 
 
 def ohchr() -> dict[str, str]:

@@ -41,7 +41,7 @@ python -m ltdi.areas           # map's tier view: Glottography language areas, p
 python -m ltdi.collectors.census_languages  # census languages by country -> data/census_languages.csv
 python -m ltdi.collectors.udhr # Article 1 of the UDHR for each language's page, transliterated where ICU can (pip install PyICU) -> data/udhr_article1.csv
 python tools/script_types.py /path/to/silnrsi/wstr  # each script's type (abugida, abjad...) from SIL's Writing Systems Technical Resources -> config/script_types.csv
-python -m ltdi.collectors.lingualibre  # a few spoken words per language (GitHub Actions) -> data/lingualibre.csv
+python -m ltdi.collectors.udhr_audio   # Article 1 read aloud (GitHub Actions) -> data/udhr_audio.csv
 python -m ltdi.score           # records + config/methodology.toml -> data/scores.json, data/editions/<edition>.csv
 python -m ltdi.sensitivity     # rank ranges under 1,000 alternative methods -> data/sensitivity.csv
 python tools/validate.py       # compare with Joshi et al. and SIL's DLS levels -> data/validation.json
@@ -257,13 +257,12 @@ complete" texts (stage 4) are used. Where several texts map to one language (dia
 orthographies), the one shown is in the language's main script, then tagged for the language itself rather
 than a variety, then the plainest. It isn't scored.
 
-Where Lingua Libre has recordings, the page also plays a few words spoken by one speaker
-(`ltdi/collectors/lingualibre.py`, run on GitHub Actions since Wikimedia's sites aren't reachable from every
-network). Lingua Libre is Wikimedia's project for recording speakers saying words and sentences from lists;
-the files are on Wikimedia Commons under CC BY-SA 4.0 and are played from there (Commons' MP3 versions), with
-the speaker credited. Words with an English gloss (from the Wikidata lexemes many are recorded from) come
-first, then everyday words rather than names, all from the speaker with most of them. Most languages' words
-have no gloss, and the recordings are of words, not of the UDHR text.
+Where Wikimedia Commons has a recording of Article 1 being read, the page plays it
+(`ltdi/collectors/udhr_audio.py`, run on GitHub Actions since Wikimedia's sites aren't reachable from every
+network). Most were read for LibriVox's UDHR project and are in the public domain; the rest carry the licence
+Commons gives, shown on the page with the reader. The language comes from the file's Commons categories or the
+code in its name (LibriVox uses the codes the UN's human rights office gives its translations, which UDHR in
+XML's index maps to ISO 639-3). Where a language has several, the shortest whole reading of Article 1 is used.
 
 ## About page
 

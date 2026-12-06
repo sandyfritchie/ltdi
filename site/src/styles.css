@@ -321,7 +321,7 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .sample blockquote[dir="rtl"]::before { transform: scaleX(-1); }
 .sample .translit { margin: 3px 0 0; padding-inline-start: 30px; font-size: 13px; line-height: 1.45; color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
 .sample figcaption { margin-top: 4px; padding-inline-start: 30px; font-size: 12px; color: var(--muted); }
-/* a few words spoken by a speaker (Lingua Libre) */
+/* Article 1 read aloud (Wikimedia Commons) */
 .hear { position: relative; margin: 12px 0 0; padding-inline-start: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13px; }
 /* a speaker, in the writing colour, as the quotation mark above it: writing, then speech */
 .hear > .ticon { position: absolute; inset-inline-start: -2px; top: 2px; width: 26px; height: 26px; color: var(--writing); stroke-width: 2.4; }

@@ -414,6 +414,8 @@ function sourcesPanel(l) {
     <td></td><td class="det"></td><td>CLDR's romanisation rules</td></tr>`);
   for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml" target="_blank" rel="noopener">UDHR in XML</a></td>
     <td></td><td class="det">Article 1</td><td>${esc(sm[3])}</td></tr>`);
+  if (l.hear && l.hear.mp3) info.push(`<tr><td><b>Recording</b></td><td><a href="${esc(l.hear.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></td>
+    <td></td><td class="det">Article 1</td><td>${esc(l.hear.licence || '')}</td></tr>`);
   const infoTable = info.length ? `<div class="prov-speech"><h4>Language information</h4><div class="ptable"><table class="pt-main">${PT_COLS}<tbody>${info.join('')}</tbody></table></div></div>` : '';
   if (groups.length) body = `<div class="ptable"><table class="pt-main">${PT_COLS}${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
   const speech = speechDetail(l, facts);
@@ -531,16 +533,15 @@ function sampleBlock(l) {
   </figure>`;
   }).join('');
 }
-// Hear the language: a few words spoken by one speaker, from Lingua Libre (Wikimedia Commons, CC BY-SA)
+// Hear the language: Article 1 of the Universal Declaration of Human Rights read aloud, from Wikimedia Commons
 function hearBlock(l) {
   const h = l.hear;
-  if (!h || !h.clips.length) return '';
-  const an = /^[AEIOU]/.test(l.name) ? 'an' : 'a';
-  const clip = ([word, gloss, src]) => `<button type="button" class="clip" data-src="${esc(src)}" aria-label="Play ${esc(word)}"${gloss ? ` title="${esc(gloss)}"` : ''}>
-      <span class="ico" aria-hidden="true"></span><span lang="${esc(l.code)}">${esc(word)}</span>${gloss && gloss.length <= 28 ? `<small>${esc(gloss)}</small>` : ''}</button>`;
-  return `<div class="hear" role="group" aria-label="Hear ${an} ${esc(l.name)} speaker say">${TICON.tts}
-    <div class="clips">${h.clips.map(clip).join('')}</div>
-    <div class="hear-src">Recorded by <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(h.clips[0][3])}" target="_blank" rel="noopener">${esc(h.speaker)}</a> for <a href="https://lingualibre.org" target="_blank" rel="noopener">Lingua Libre</a></div></div>`;
+  if (!h || !h.mp3) return '';
+  const who = h.artist && !/^(unknown|anonymous)/i.test(h.artist) ? `Read by <a href="${esc(h.page)}" target="_blank" rel="noopener">${esc(h.artist)}</a>`
+    : `<a href="${esc(h.page)}" target="_blank" rel="noopener">Recording</a>`;
+  return `<div class="hear" role="group" aria-label="Hear Article 1 read aloud">${TICON.tts}
+    <div class="clips"><button type="button" class="clip" data-src="${esc(h.mp3)}"><span class="ico" aria-hidden="true"></span><span>Listen</span></button></div>
+    <div class="hear-src">${who} on Wikimedia Commons</div></div>`;
 }
 export let hearAudio = null;
 function bindHear() {
