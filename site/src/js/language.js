@@ -362,6 +362,8 @@ const markKey = used => [used.includes(MARKS.own) ? `${MARKS.own} Measured by it
 export const TW = '<span class="tw" aria-hidden="true"></span>';
 // Every source on the page in one table, at its foot: a group for each technology, then the data measures,
 // so a name isn't repeated on every line; open speech in detail after it
+// the sources tables' columns, the same in each so they line up
+const PT_COLS = `<colgroup>${[20, 15, 11, 15, 39].map(w => `<col style="width:${w}%">`).join('')}</colgroup>`;
 function sourcesPanel(l) {
   const facts = DATA.facts[l.code] || {};
   let body = '', marks = '';
@@ -395,16 +397,17 @@ function sourcesPanel(l) {
     add('Word-frequency list (not scored; in the keyboard and spelling checklists)', 'wordlist_corpuscrawler');
     if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${esc(CFG.data.label)}</th></tr>${rows.join('')}</tbody>`);
   }
-  {  // the people figures at the top of the page
-    const rows = [['Online today', 'reach_voice_share'], ['Online in five years', 'reach_voice_share_5y'], ['iOS share of mobile', 'mobile_ios_share'],
-      ['Wikipedia page views', 'wikipedia_pageviews']].filter(([, id]) => facts[id]).map(([label, id]) => provRow(label, facts[id], { detailCol: true,
-        detail: esc(facts[id].unit === 'share' ? `${Math.round(facts[id].value * 100)}%` : big(facts[id].value)) }));
-    if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">People</th></tr>${rows.join('')}</tbody>`);
-  }
-  if (groups.length) body = `<div class="ptable"><table class="pt-main">${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
+  // after the speech data, the sources of the figures and the sentence at the top of the page, in the same columns
+  const info = [['Online today', 'reach_voice_share'], ['Online in five years', 'reach_voice_share_5y'], ['iOS share of mobile', 'mobile_ios_share'],
+    ['Wikipedia page views', 'wikipedia_pageviews']].filter(([, id]) => facts[id]).map(([label, id]) => provRow(label, facts[id], { detailCol: true,
+      detail: esc(facts[id].unit === 'share' ? `${Math.round(facts[id].value * 100)}%` : big(facts[id].value)) }));
+  if (l.sample) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(l.sample[4])}.xml" target="_blank" rel="noopener">UDHR in XML</a></td>
+    <td></td><td class="det">Article 1</td><td>${esc(l.sample[3])}</td></tr>`);
+  const infoTable = info.length ? `<div class="prov-speech"><h4>Language information</h4><div class="ptable"><table class="pt-main">${PT_COLS}<tbody>${info.join('')}</tbody></table></div></div>` : '';
+  if (groups.length) body = `<div class="ptable"><table class="pt-main">${PT_COLS}${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
   const speech = speechDetail(l, facts);
-  if (!body && !speech) return '';
-  return `<section class="srcpanel"><details class="prov"><summary>${TW}<span class="dd-title">Sources</span></summary>${body}${speech}</details></section>`;
+  if (!body && !speech && !infoTable) return '';
+  return `<section class="srcpanel"><details class="prov"><summary>${TW}<span class="dd-title">Sources</span></summary>${body}${speech}${infoTable}</details></section>`;
 }
 // A panel's tiles: the first row of five shown, the rest behind a drop-down like the panel's others
 const ROW = 5;
@@ -506,7 +509,7 @@ function sampleBlock(l) {
   const italic = ['Latn', 'Cyrl', 'Grek'].includes(script);  // scripts with an italic style
   return `<figure class="sample">
     <blockquote lang="${esc(tag)}" dir="${dir === 'rtl' ? 'rtl' : 'ltr'}"${italic ? ' class="it"' : ''}>${esc(text)}</blockquote>
-    <figcaption title="${l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.'}"><a href="${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(f)}.xml" target="_blank" rel="noopener">Article 1 of the Universal Declaration of Human Rights</a></figcaption>
+    <figcaption title="${l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.'}">Article 1 of the Universal Declaration of Human Rights</figcaption>
   </figure>`;
 }
 // Hear the language: a few words spoken by one speaker, from Lingua Libre (Wikimedia Commons, CC BY-SA)
