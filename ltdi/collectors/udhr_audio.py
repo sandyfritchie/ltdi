@@ -50,9 +50,27 @@ def members(cat: str, kind: str) -> list[str]:
         cont = d["continue"]
 
 
+def search(query: str, ns: int) -> list[str]:
+    out, cont = [], {}
+    while len(out) < 2000:
+        d = api({"action": "query", "list": "search", "srsearch": query, "srnamespace": ns, "srlimit": 500} | cont)
+        out += [r["title"] for r in d.get("query", {}).get("search", [])]
+        if "continue" not in d:
+            break
+        cont = d["continue"]
+    return out
+
+
 def all_files() -> list[str]:
-    """The files in the category and its subcategories (two levels down)"""
-    seen, files, todo = set(), [], [(c, 0) for c in CATEGORIES]
+    """The files in the categories of Article 1 recordings and their subcategories (two levels down), and audio
+    files whose names or descriptions say they're Article 1 of the Declaration"""
+    cats = CATEGORIES + [c for c in search('"Universal Declaration of Human Rights"', 14)
+                         if re.search(r"article 1\b|audio|recording|spoken", c, re.I)]
+    print("categories:", cats, flush=True)
+    found = [t for t in search('"Universal Declaration of Human Rights" "Article 1" filemime:audio', 6)
+             + search('UDHR "Article 1" filemime:audio', 6) + search('"Human Rights" "Article 1" filemime:audio', 6)]
+    print(f"{len(found)} audio files found by search", flush=True)
+    seen, files, todo = set(), list(found), [(c, 0) for c in cats]
     while todo:
         cat, depth = todo.pop()
         if cat in seen:
