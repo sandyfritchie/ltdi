@@ -193,6 +193,11 @@ READERS = {"Universal Declaration of Human Rights - ita - dan - Art1.ogg": "Dani
 SKIP = {"UDHR-DBS-BN.ogg"}
 
 
+def librivox_art1(name: str) -> bool:
+    """A LibriVox reader's cut of Article 1: "Universal Declaration of Human Rights - spn - krs - Art1.ogg"."""
+    return name.startswith("Universal Declaration of Human Rights") and bool(re.search(r"\bArt(icle)? ?1\b", name, re.I))
+
+
 BARS = 72  # the waveform's bars on the page
 
 
@@ -237,7 +242,8 @@ def main(argv=None):
         by_lang.setdefault(code, []).append({"language": code, "file": t[5:], "mp3": m["mp3"], "seconds": round(secs, 1),
                                              "licence": m.get("licence", ""), "artist": READERS.get(t[5:], m.get("artist", "")), "how": how,
                                              "page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(t.replace(" ", "_"))})
-    rows = [min(v, key=lambda r: r["seconds"]) for _, v in sorted(by_lang.items())]
+    # LibriVox's cuts of Article 1 first (read for its UDHR project, in the public domain), then the shortest
+    rows = [min(v, key=lambda r: (not librivox_art1(r["file"]), r["seconds"])) for _, v in sorted(by_lang.items())]
     for r in rows:
         r["peaks"] = peaks(r["mp3"])
     with OUT.open("w", encoding="utf-8", newline="") as f:
