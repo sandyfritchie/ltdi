@@ -94,8 +94,8 @@ flores200,https://raw.githubusercontent.com/facebookresearch/flores/a6c830c6e105
 flores_plus,https://huggingface.co/api/datasets/openlanguagedata/flores_plus/tree/286d1e920e5ad8cf3a5bbbb5baac111d13d082de/dev,95755e7054ac85efccd2ce8555e169891eebb04332314e8e5afc69739b742510,2026-12-01
 flores_plus,https://huggingface.co/api/datasets/openlanguagedata/flores_plus/tree/286d1e920e5ad8cf3a5bbbb5baac111d13d082de/devtest,e45e7dbea241c075024c0960efec3986ae3cfe648fbef289001ff451acfc3802,2026-12-01
 hf_models,https://huggingface.co/api/models,7693 language tags,2026-11-18
-llm_results,https://raw.githubusercontent.com/mmluprox/mmluprox.github.io/ce9b9aba794613e3796d5eeb34c6f9a6d2c2074f/index.html,59db1c55208937b1cdd4bf016f6d5e83ed17cbeef1fd33e47e134ec534efbbfa,2026-11-29
-llm_results,https://raw.githubusercontent.com/mrlbenchmarks/global-piqa/bc0400baa847beb058862e161a6bdf040a7d9967/eval_results/results_per_language.csv,ebd3012a9b3182f22832628a6fbc6958614673d2c8a47e783384189462cc22b8,2026-11-29
+llm_results,https://raw.githubusercontent.com/mmluprox/mmluprox.github.io/ce9b9aba794613e3796d5eeb34c6f9a6d2c2074f/index.html,59db1c55208937b1cdd4bf016f6d5e83ed17cbeef1fd33e47e134ec534efbbfa,2026-12-05
+llm_results,https://raw.githubusercontent.com/mrlbenchmarks/global-piqa/bc0400baa847beb058862e161a6bdf040a7d9967/eval_results/results_per_language.csv,ebd3012a9b3182f22832628a6fbc6958614673d2c8a47e783384189462cc22b8,2026-12-05
 massive,https://huggingface.co/datasets/AmazonScience/massive/raw/main/README.md,9a74b2298db2cb509eb39725612ef5d5b9eb99d59ef7c960ab01f58526051e3d,2026-11-27
 mdc,https://mozilladatacollective.com/api/datasets?limit=100&page=1,71292352ff2c5452e0b454a72e092e56aec10fb66a75f9f41237cbfca16f686e,2026-11-21
 mdc,https://mozilladatacollective.com/api/datasets?limit=100&page=10,14b0d9b18b348ae247e66ac586e7e27bb6e97c3e6d699f8e6a3aa0d27bcce5e8,2026-11-21
@@ -131,7 +131,7 @@ more_vendors,https://www.apple.com/ios/feature-availability/,41bf5c5dd39d4dbd401
 more_vendors,https://www.apple.com/macos/feature-availability/,2f82b9ef2d7793abccf8055b212a8b3efadab174f1b036dd210fc95f4c39b745,2026-12-02
 more_vendors,https://www.grammarly.com/languages,0867dd610e9cf9b2cc8b03fdc56c6bba7f895951794b98fcc2d574ad8cd6b751,2026-12-02
 more_vendors,https://www.samsung.com/sa_en/galaxy-ai/,b048c6078a4ca45f468277d0d063caa8feda0c46c53b09a8159a0c371ee0851e,2026-12-02
-mt_quality,https://github.com/cmu-llab/gpt_mt_benchmark@0326b5217cb998e63b8ee90e7830c37cce16eb9b,0326b5217cb998e63b8ee90e7830c37cce16eb9b,2026-11-12
+mt_quality,https://github.com/cmu-llab/gpt_mt_benchmark@0326b5217cb998e63b8ee90e7830c37cce16eb9b,0326b5217cb998e63b8ee90e7830c37cce16eb9b,2026-12-05
 oldi_seed,https://huggingface.co/api/datasets/openlanguagedata/oldi_seed/tree/ba216439cfc272bbc940c5ab1cec5556937604a3/seed,7fb4d68c4421b7804cf18465713e8348c068bb0a95741547e95b41a4763b13ef,2026-12-01
 omnilingual,https://raw.githubusercontent.com/facebookresearch/omnilingual-asr/81f51e224ce9e74b02cc2a3eaf21b2d91d743455/per_language_results_table_7B_llm_asr.csv,b0a3a09db02735b3ec878823b306c126081ada7000e949660e067e4091f02450,2026-11-12
 open_tools,https://github.com/LibreOffice/dictionaries@c0865a85eb67dc377f2cf8e8fe2c4fa9e53f0dcb,c0865a85eb67dc377f2cf8e8fe2c4fa9e53f0dcb,2026-11-08
@@ -1058,7 +1058,7 @@ opus,https://opus.nlpl.eu/opusapi/?source=en&target=zu&preprocessing=moses&versi
 opus,https://opus.nlpl.eu/opusapi/?source=en&target=zul&preprocessing=moses&version=latest,c60b29f91d7c1872fadd34fb2bf31b457a00a596fa5607ff6bccb5f7e7380215,2026-11-12
 opus,https://opus.nlpl.eu/opusapi/?source=en&target=zza&preprocessing=moses&version=latest,fd07994a3f7113b942b2bf7788a86a2f98596621b1020883f21abad5d26f095f,2026-11-12
 panlex,https://huggingface.co/datasets/cointegrated/panlex-meanings@0422f0e60f39a5ed9306ee637555789fdc5b5837,0422f0e60f39a5ed9306ee637555789fdc5b5837,2026-11-18
-scripts,https://raw.githubusercontent.com/unicode-org/cldr-json/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-core/scriptMetadata.json,d53106123bffd1063e202da195b1bc084371a744cdc4cf1bdca297127ad84acb,2026-11-08
+scripts,https://raw.githubusercontent.com/unicode-org/cldr-json/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-core/scriptMetadata.json,d53106123bffd1063e202da195b1bc084371a744cdc4cf1bdca297127ad84acb,2026-12-02
 speech,https://huggingface.co/datasets/espnet/yodas2/raw/main/meta.py,aee22a4121d66a8fe344b3a74f778248c16c7ac89c7c4314d520e7c5f3afa0b3,2026-11-08
 speech,https://huggingface.co/datasets/espnet/yodas2/resolve/main/data/aa000/duration/00000000.txt,588ebb1f7d6b1aba1f0b7593bd5a18a53629a432fb34bd8a230369bdd82e963b,2026-11-08
 speech,https://huggingface.co/datasets/espnet/yodas2/resolve/main/data/ab000/duration/00000000.txt,431c118d2a924eea399778c0dc0a035d74e253c6c40d7b4b387ec19e963c0123,2026-11-08

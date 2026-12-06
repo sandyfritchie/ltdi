@@ -645,9 +645,11 @@
   "speakers": 50000,
   "members": [],
   "scripts": [
+   "grek",
    "latn"
   ],
   "script_names": [
+   "Greek",
    "Latin"
   ],
   "countries": [
@@ -3505,10 +3507,10 @@
   "speakers": 400000,
   "members": [],
   "scripts": [
-   "latn"
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Arabic"
   ],
   "countries": [
    {
@@ -5393,10 +5395,10 @@
   "speakers": 1650,
   "members": [],
   "scripts": [
-   "latn"
+   "ethi"
   ],
   "script_names": [
-   "Latin"
+   "Ethiopic"
   ],
   "countries": [
    {
@@ -13914,10 +13916,10 @@
   "speakers": 7000,
   "members": [],
   "scripts": [
-   "latn"
+   "deva"
   ],
   "script_names": [
-   "Latin"
+   "Devanagari"
   ],
   "countries": [
    {
@@ -16685,10 +16687,10 @@
   "speakers": 490000,
   "members": [],
   "scripts": [
-   "latn"
+   "ethi"
   ],
   "script_names": [
-   "Latin"
+   "Ethiopic"
   ],
   "countries": [
    {
@@ -21347,10 +21349,10 @@
   "speakers": 200,
   "members": [],
   "scripts": [
-   "cyrl"
+   "latn"
   ],
   "script_names": [
-   "Cyrillic"
+   "Latin"
   ],
   "countries": [
    {
@@ -22339,9 +22341,11 @@
   "speakers": 2500000,
   "members": [],
   "scripts": [
+   "arab",
    "latn"
   ],
   "script_names": [
+   "Arabic",
    "Latin"
   ],
   "countries": [
@@ -23393,9 +23397,11 @@
   "speakers": 310000,
   "members": [],
   "scripts": [
+   "taml",
    "knda"
   ],
   "script_names": [
+   "Tamil",
    "Kannada"
   ],
   "countries": [
@@ -24270,12 +24276,12 @@
   "speakers": 2300000,
   "members": [],
   "scripts": [
-   "arab",
-   "deva"
+   "deva",
+   "arab"
   ],
   "script_names": [
-   "Arabic",
-   "Devanagari"
+   "Devanagari",
+   "Arabic"
   ],
   "countries": [
    {
@@ -24771,9 +24777,11 @@
   "speakers": 116000,
   "members": [],
   "scripts": [
+   "deva",
    "arab"
   ],
   "script_names": [
+   "Devanagari",
    "Arabic"
   ],
   "countries": [
@@ -28810,12 +28818,12 @@
   "speakers": 1440000,
   "members": [],
   "scripts": [
-   "laoo",
-   "tavt"
+   "tavt",
+   "laoo"
   ],
   "script_names": [
-   "Lao",
-   "Tai Viet"
+   "Tai Viet",
+   "Lao"
   ],
   "countries": [
    {
@@ -34586,10 +34594,10 @@
   "speakers": 39700,
   "members": [],
   "scripts": [
-   "latn"
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Arabic"
   ],
   "countries": [
    {
@@ -39647,9 +39655,11 @@
   "speakers": 200,
   "members": [],
   "scripts": [
+   "latn",
    "tagb"
   ],
   "script_names": [
+   "Latin",
    "Tagbanwa"
   ],
   "countries": [
@@ -43627,9 +43637,11 @@
   "speakers": 9500000,
   "members": [],
   "scripts": [
+   "hans",
    "latn"
   ],
   "script_names": [
+   "Han (Simplified)",
    "Latin"
   ],
   "countries": [
@@ -45088,9 +45100,11 @@
   "speakers": 105000,
   "members": [],
   "scripts": [
+   "latn",
    "hang"
   ],
   "script_names": [
+   "Latin",
    "Hangul"
   ],
   "countries": [
@@ -46805,10 +46819,10 @@
   "speakers": 15500,
   "members": [],
   "scripts": [
-   "tibt"
+   "latn"
   ],
   "script_names": [
-   "Tibetan"
+   "Latin"
   ],
   "countries": [
    {
@@ -47035,10 +47049,10 @@
   "speakers": 44,
   "members": [],
   "scripts": [
-   "latn"
+   "cyrl"
   ],
   "script_names": [
-   "Latin"
+   "Cyrillic"
   ],
   "countries": [
    {
@@ -47349,10 +47363,12 @@
   "speakers": 130000,
   "members": [],
   "scripts": [
-   "khmr"
+   "khmr",
+   "latn"
   ],
   "script_names": [
-   "Khmer"
+   "Khmer",
+   "Latin"
   ],
   "countries": [
    {
@@ -49250,9 +49266,11 @@
   "speakers": 2600000,
   "members": [],
   "scripts": [
+   "hans",
    "latn"
   ],
   "script_names": [
+   "Han (Simplified)",
    "Latin"
   ],
   "countries": [
@@ -49369,9 +49387,11 @@
    "cwd"
   ],
   "scripts": [
+   "cans",
    "latn"
   ],
   "script_names": [
+   "Unified Canadian Aboriginal Syllabics",
    "Latin"
   ],
   "countries": [
@@ -49626,10 +49646,12 @@
   "speakers": 580000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "cyrl"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Cyrillic"
   ],
   "countries": [
    {
@@ -53187,10 +53209,10 @@
   "speakers": 380000,
   "members": [],
   "scripts": [
-   "latn"
+   "deva"
   ],
   "script_names": [
-   "Latin"
+   "Devanagari"
   ],
   "countries": [
    {
@@ -56212,9 +56234,11 @@
   "speakers": 140000,
   "members": [],
   "scripts": [
+   "gujr",
    "deva"
   ],
   "script_names": [
+   "Gujarati",
    "Devanagari"
   ],
   "countries": [
@@ -56247,9 +56271,11 @@
   "speakers": 170000,
   "members": [],
   "scripts": [
+   "gujr",
    "deva"
   ],
   "script_names": [
+   "Gujarati",
    "Devanagari"
   ],
   "countries": [
@@ -61458,10 +61484,10 @@
   "speakers": 250000,
   "members": [],
   "scripts": [
-   "guru"
+   "gujr"
   ],
   "script_names": [
-   "Gurmukhi"
+   "Gujarati"
   ],
   "countries": [
    {
@@ -62851,12 +62877,12 @@
   "speakers": 2500000,
   "members": [],
   "scripts": [
-   "nkoo",
-   "latn"
+   "latn",
+   "nkoo"
   ],
   "script_names": [
-   "NKo",
-   "Latin"
+   "Latin",
+   "NKo"
   ],
   "countries": [],
   "region": null,
@@ -66112,10 +66138,10 @@
   "speakers": 69,
   "members": [],
   "scripts": [
-   "latn"
+   "cyrl"
   ],
   "script_names": [
-   "Latin"
+   "Cyrillic"
   ],
   "countries": [
    {
@@ -67399,12 +67425,12 @@
   "speakers": 2500,
   "members": [],
   "scripts": [
-   "cyrl",
-   "latn"
+   "latn",
+   "cyrl"
   ],
   "script_names": [
-   "Cyrillic",
-   "Latin"
+   "Latin",
+   "Cyrillic"
   ],
   "countries": [
    {
@@ -71131,10 +71157,12 @@
   "speakers": 2993600,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -73173,9 +73201,11 @@
   "speakers": 380000,
   "members": [],
   "scripts": [
+   "gujr",
    "deva"
   ],
   "script_names": [
+   "Gujarati",
    "Devanagari"
   ],
   "countries": [
@@ -83977,9 +84007,13 @@
   "speakers": 32000000,
   "members": [],
   "scripts": [
+   "hans",
+   "hant",
    "latn"
   ],
   "script_names": [
+   "Han (Simplified)",
+   "Han (Traditional)",
    "Latin"
   ],
   "countries": [
@@ -85394,10 +85428,12 @@
   "speakers": 380000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "deva"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Devanagari"
   ],
   "countries": [
    {
@@ -87468,10 +87504,12 @@
   "speakers": 1300000,
   "members": [],
   "scripts": [
-   "wara"
+   "wara",
+   "deva"
   ],
   "script_names": [
-   "Warang Citi"
+   "Warang Citi",
+   "Devanagari"
   ],
   "countries": [
    {
@@ -95344,9 +95382,11 @@
    "ikt"
   ],
   "scripts": [
+   "cans",
    "latn"
   ],
   "script_names": [
+   "Unified Canadian Aboriginal Syllabics",
    "Latin"
   ],
   "countries": [
@@ -96079,10 +96119,12 @@
   "speakers": 147500,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -104686,10 +104728,12 @@
   "speakers": 19000,
   "members": [],
   "scripts": [
-   "taml"
+   "taml",
+   "mlym"
   ],
   "script_names": [
-   "Tamil"
+   "Tamil",
+   "Malayalam"
   ],
   "countries": [
    {
@@ -105046,10 +105090,10 @@
   "speakers": 360000,
   "members": [],
   "scripts": [
-   "deva"
+   "telu"
   ],
   "script_names": [
-   "Devanagari"
+   "Telugu"
   ],
   "countries": [
    {
@@ -106633,12 +106677,12 @@
   "speakers": 550000,
   "members": [],
   "scripts": [
-   "lana",
-   "talu"
+   "talu",
+   "lana"
   ],
   "script_names": [
-   "Tai Tham (Lanna)",
-   "New Tai Lue"
+   "New Tai Lue",
+   "Tai Tham (Lanna)"
   ],
   "countries": [
    {
@@ -108608,10 +108652,10 @@
   "speakers": 1000,
   "members": [],
   "scripts": [
-   "cyrl"
+   "latn"
   ],
   "script_names": [
-   "Cyrillic"
+   "Latin"
   ],
   "countries": [
    {
@@ -109163,12 +109207,12 @@
   "speakers": 13200000,
   "members": [],
   "scripts": [
-   "arab",
-   "cyrl"
+   "cyrl",
+   "arab"
   ],
   "script_names": [
-   "Arabic",
-   "Cyrillic"
+   "Cyrillic",
+   "Arabic"
   ],
   "countries": [
    {
@@ -110794,9 +110838,11 @@
   "speakers": 5000,
   "members": [],
   "scripts": [
+   "latn",
    "arab"
   ],
   "script_names": [
+   "Latin",
    "Arabic"
   ],
   "countries": [
@@ -118205,12 +118251,12 @@
    "sdh"
   ],
   "scripts": [
-   "arab",
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Arabic",
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -118413,11 +118459,11 @@
   "members": [],
   "scripts": [
    "latn",
-   "tale"
+   "laoo"
   ],
   "script_names": [
    "Latin",
-   "Tai Le"
+   "Lao"
   ],
   "countries": [
    {
@@ -119773,9 +119819,11 @@
   "speakers": 370000,
   "members": [],
   "scripts": [
+   "latn",
    "rjng"
   ],
   "script_names": [
+   "Latin",
    "Rejang"
   ],
   "countries": [
@@ -121075,10 +121123,10 @@
   "speakers": 240000,
   "members": [],
   "scripts": [
-   "ethi"
+   "latn"
   ],
   "script_names": [
-   "Ethiopic"
+   "Latin"
   ],
   "countries": [
    {
@@ -121288,10 +121336,10 @@
   "speakers": 9300,
   "members": [],
   "scripts": [
-   "hans"
+   "mymr"
   ],
   "script_names": [
-   "Han (Simplified)"
+   "Myanmar"
   ],
   "countries": [
    {
@@ -128070,10 +128118,12 @@
   "speakers": 330000,
   "members": [],
   "scripts": [
-   "limb"
+   "limb",
+   "deva"
   ],
   "script_names": [
-   "Limbu"
+   "Limbu",
+   "Devanagari"
   ],
   "countries": [
    {
@@ -134415,10 +134465,10 @@
   "speakers": 8900,
   "members": [],
   "scripts": [
-   "khoj"
+   "arab"
   ],
   "script_names": [
-   "Khojki"
+   "Arabic"
   ],
   "countries": [
    {
@@ -135289,12 +135339,12 @@
   "speakers": 45000,
   "members": [],
   "scripts": [
-   "geor",
-   "latn"
+   "latn",
+   "geor"
   ],
   "script_names": [
-   "Georgian",
-   "Latin"
+   "Latin",
+   "Georgian"
   ],
   "countries": [
    {
@@ -147340,9 +147390,11 @@
   "speakers": 2200000,
   "members": [],
   "scripts": [
+   "hans",
    "latn"
   ],
   "script_names": [
+   "Han (Simplified)",
    "Latin"
   ],
   "countries": [
@@ -150552,9 +150604,11 @@
   "speakers": 550000,
   "members": [],
   "scripts": [
+   "latn",
    "beng"
   ],
   "script_names": [
+   "Latin",
    "Bengali"
   ],
   "countries": [
@@ -159628,10 +159682,10 @@
   "speakers": 10100,
   "members": [],
   "scripts": [
-   "deva"
+   "latn"
   ],
   "script_names": [
-   "Devanagari"
+   "Latin"
   ],
   "countries": [
    {
@@ -160161,10 +160215,10 @@
   "speakers": 3585,
   "members": [],
   "scripts": [
-   "beng"
+   "latn"
   ],
   "script_names": [
-   "Bengali"
+   "Latin"
   ],
   "countries": [
    {
@@ -165470,10 +165524,10 @@
   "speakers": 220000,
   "members": [],
   "scripts": [
-   "beng"
+   "latn"
   ],
   "script_names": [
-   "Bengali"
+   "Latin"
   ],
   "countries": [
    {
@@ -167567,10 +167621,10 @@
   "speakers": 3700,
   "members": [],
   "scripts": [
-   "beng"
+   "latn"
   ],
   "script_names": [
-   "Bengali"
+   "Latin"
   ],
   "countries": [
    {
@@ -168956,10 +169010,12 @@
   "speakers": 6600000,
   "members": [],
   "scripts": [
-   "thai"
+   "thai",
+   "lana"
   ],
   "script_names": [
-   "Thai"
+   "Thai",
+   "Tai Tham (Lanna)"
   ],
   "countries": [
    {
@@ -176172,10 +176228,12 @@
    "otw"
   ],
   "scripts": [
-   "latn"
+   "latn",
+   "cans"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Unified Canadian Aboriginal Syllabics"
   ],
   "countries": [
    {
@@ -196919,9 +196977,11 @@
   "speakers": 50000,
   "members": [],
   "scripts": [
+   "latn",
    "cyrl"
   ],
   "script_names": [
+   "Latin",
    "Cyrillic"
   ],
   "countries": [
@@ -196996,12 +197056,12 @@
   "speakers": 590000,
   "members": [],
   "scripts": [
-   "cyrl",
-   "latn"
+   "latn",
+   "cyrl"
   ],
   "script_names": [
-   "Cyrillic",
-   "Latin"
+   "Latin",
+   "Cyrillic"
   ],
   "countries": [
    {
@@ -197486,12 +197546,12 @@
   "speakers": 1220000,
   "members": [],
   "scripts": [
-   "beng",
-   "mymr"
+   "mymr",
+   "beng"
   ],
   "script_names": [
-   "Bengali",
-   "Myanmar"
+   "Myanmar",
+   "Bengali"
   ],
   "countries": [
    {
@@ -204142,9 +204202,11 @@
   "speakers": 80000,
   "members": [],
   "scripts": [
+   "cyrl",
    "latn"
   ],
   "script_names": [
+   "Cyrillic",
    "Latin"
   ],
   "countries": [
@@ -204863,9 +204925,13 @@
   "speakers": 3100000,
   "members": [],
   "scripts": [
+   "tfng",
+   "latn",
    "arab"
   ],
   "script_names": [
+   "Tifinagh (Berber)",
+   "Latin",
    "Arabic"
   ],
   "countries": [
@@ -205451,9 +205517,11 @@
   "speakers": 1400000,
   "members": [],
   "scripts": [
+   "latn",
    "arab"
   ],
   "script_names": [
+   "Latin",
    "Arabic"
   ],
   "countries": [
@@ -213753,12 +213821,12 @@
   "speakers": 220000,
   "members": [],
   "scripts": [
-   "ethi",
-   "latn"
+   "latn",
+   "ethi"
   ],
   "script_names": [
-   "Ethiopic",
-   "Latin"
+   "Latin",
+   "Ethiopic"
   ],
   "countries": [
    {
@@ -217104,9 +217172,11 @@
   "speakers": 60,
   "members": [],
   "scripts": [
+   "syrc",
    "latn"
   ],
   "script_names": [
+   "Syriac",
    "Latin"
   ],
   "countries": [
@@ -225328,10 +225398,12 @@
   "speakers": 24000,
   "members": [],
   "scripts": [
-   "cyrl"
+   "cyrl",
+   "latn"
   ],
   "script_names": [
-   "Cyrillic"
+   "Cyrillic",
+   "Latin"
   ],
   "countries": [
    {
@@ -230990,9 +231062,11 @@
   "speakers": 1000,
   "members": [],
   "scripts": [
+   "latn",
    "beng"
   ],
   "script_names": [
+   "Latin",
    "Bengali"
   ],
   "countries": [
@@ -232400,10 +232474,12 @@
   "speakers": 800000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "tfng"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Tifinagh (Berber)"
   ],
   "countries": [
    {
@@ -235974,10 +236050,12 @@
   "speakers": 3500000,
   "members": [],
   "scripts": [
-   "tfng"
+   "tfng",
+   "latn"
   ],
   "script_names": [
-   "Tifinagh (Berber)"
+   "Tifinagh (Berber)",
+   "Latin"
   ],
   "countries": [
    {
@@ -247736,9 +247814,11 @@
   "speakers": 65000,
   "members": [],
   "scripts": [
+   "latn",
    "arab"
   ],
   "script_names": [
+   "Latin",
    "Arabic"
   ],
   "countries": [
@@ -248157,10 +248237,10 @@
   "speakers": 14000,
   "members": [],
   "scripts": [
-   "latn"
+   "deva"
   ],
   "script_names": [
-   "Latin"
+   "Devanagari"
   ],
   "countries": [
    {
@@ -250378,12 +250458,12 @@
   "speakers": 300000,
   "members": [],
   "scripts": [
-   "deva",
-   "tulu"
+   "telu",
+   "deva"
   ],
   "script_names": [
-   "Devanagari",
-   "Tulu"
+   "Telugu",
+   "Devanagari"
   ],
   "countries": [
    {
@@ -262375,10 +262455,10 @@
   "speakers": 300000,
   "members": [],
   "scripts": [
-   "taml"
+   "telu"
   ],
   "script_names": [
-   "Tamil"
+   "Telugu"
   ],
   "countries": [
    {
@@ -269785,10 +269865,10 @@
   "speakers": 3480,
   "members": [],
   "scripts": [
-   "latn"
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Arabic"
   ],
   "countries": [
    {
@@ -269901,10 +269981,10 @@
   "speakers": 7800000,
   "members": [],
   "scripts": [
-   "latn"
+   "tfng"
   ],
   "script_names": [
-   "Latin"
+   "Tifinagh (Berber)"
   ],
   "countries": [
    {
