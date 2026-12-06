@@ -1399,16 +1399,20 @@ function codesRow(l) {
 // translations the UN human rights office collects, in one form), with the English for comparison
 const UDHR = 'https://github.com/eric-muller/udhr';
 const UDHR_COMMIT = '588b3f4b2d0467aff54842a4b926551b69d5a66a';
-// one for each of its scripts there's a text in, in the order of its writing systems, each captioned with its script
+// one for each of its scripts there's a text in, in the order of its writing systems
 function sampleBlock(l) {
   if (!l.samples) return '';
   const multi = l._sc.length > 1;
-  return l.samples.map(([text, tag, dir, name, f, script, sname]) => {
+  // the first says what it is, the rest just their script: "Article 1 of the Universal Declaration of Human Rights,
+  // in Simplified Han", "In Traditional Han"
+  return l.samples.map(([text, tag, dir, name, f, script, sname], i) => {
     const tagged = multi || (l._sc.length && !sameScript(script, l._sc[0]));  // its script, where it isn't the only one
+    const sn = esc(scriptName(sname || script));
+    const caption = i ? `In ${sn}` : `Article 1 of the Universal Declaration of Human Rights${tagged ? `, in ${sn}` : ''}`;
     const italic = ['Latn', 'Cyrl', 'Grek'].includes(script);  // scripts with an italic style
     return `<figure class="sample">
     <blockquote lang="${esc(tag)}" dir="${dir === 'rtl' ? 'rtl' : 'ltr'}"${italic ? ' class="it"' : ''}>${esc(text)}</blockquote>
-    <figcaption title="${l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.'}">Article 1 of the Universal Declaration of Human Rights${tagged ? ` (${esc(scriptName(sname || script))})` : ''}</figcaption>
+    <figcaption title="${l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.'}">${caption}</figcaption>
   </figure>`;
   }).join('');
 }
@@ -1472,13 +1476,19 @@ const scriptName = n => n.replace(/^(.+) \((.+)\)$/, '$2 $1');
 // the same script, counting Han for Simplified or Traditional Han
 const sameScript = (a, b) => a.toLowerCase() === b.toLowerCase() || (a === 'Hani' && /^Han[st]$/.test(b)) || (b === 'Hani' && /^Han[st]$/.test(a));
 // its scripts (all of them, in order), each with its type, and one ? for the types; the sample's where none is listed
+const TYPE_PLURAL = { abugida: 'abugidas', abjad: 'abjads', alphabet: 'alphabets', syllabary: 'syllabaries',
+  'logo-syllabary': 'logo-syllabaries', featural: 'featural scripts' };
 function writingSystem(l) {
   const list = l._sc.length ? l._sc.map((c, i) => [c, l.script_names[i] || c])
     : l.samples ? [[l.samples[0][5], l.samples[0][6] || l.samples[0][5]]] : [];
   if (!list.length) return '';
   const types = list.map(([c]) => (DATA.script_types || {})[c.toLowerCase()]);
   const tips = [...new Set(types.filter(t => SCRIPT_TYPE[t]))].map(t => SCRIPT_TYPE[t]).join(' ');
-  return `${list.map(([, n], i) => `${esc(scriptName(n))}${types[i] ? ` (${esc(types[i])})` : ''}`).join(', ')}${tips ? `<span class="qtip" tabindex="0" aria-label="${esc(tips)}">?<span class="qbox" role="tooltip">${esc(tips)}</span></span>` : ''}`;
+  // all of one type: the type once, after the last ("Simplified Han, Traditional Han (logo-syllabaries)")
+  const one = list.length > 1 && types[0] && types.every(t => t === types[0]);
+  const names = one ? `${list.map(([, n]) => esc(scriptName(n))).join(', ')} (${esc(TYPE_PLURAL[types[0]] || types[0])})`
+    : list.map(([, n], i) => `${esc(scriptName(n))}${types[i] ? ` (${esc(types[i])})` : ''}`).join(', ');
+  return `${names}${tips ? `<span class="qtip" tabindex="0" aria-label="${esc(tips)}">?<span class="qbox" role="tooltip">${esc(tips)}</span></span>` : ''}`;
 }
 const wsLabel = l => l._sc.length > 1 ? 'Writing systems' : 'Writing system';
 function voicePanel(l) {
