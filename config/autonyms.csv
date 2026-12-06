@@ -1,16 +1,29 @@
 # Endonyms in the language's main script, where LinguaMeta's is in another script or a romanisation:
-# from CLDR's name for the language in its own locale, or the native name in its Wikipedia article.
+# from CLDR's name for the language in its own locale, Wikipedia, or another named source. An empty
+# autonym leaves the language without one, where none in its main script was found.
 code,autonym,source,url
 aeb,تونسي,Wikipedia: Tunisian Arabic (infobox native name),https://en.wikipedia.org/wiki/Tunisian_Arabic
 awn,አውጚ,Wikipedia: Awngi language (infobox native name),https://en.wikipedia.org/wiki/Awngi_language
+bax,Shü Pamom,Wikipedia: Bamum language (lead),https://en.wikipedia.org/wiki/Bamum_language
 bbc,Hata Batak Toba,Wikipedia: Toba Batak language (infobox native name),https://en.wikipedia.org/wiki/Toba_Batak_language
+bej,تُبڈاوِ,Wikipedia: Beja language (infobox native name),https://en.wikipedia.org/wiki/Beja_language
+bfb,बरेली,Global Recordings Network (vernacular name),https://globalrecordings.net/en/language/7778
+bku,,"None in its main script in CLDR, Wikipedia or elsewhere found: left out",
+brh,براہوئی,Wikipedia: Brahui language (infobox native name),https://en.wikipedia.org/wiki/Brahui_language
 brx,बर’,Unicode CLDR (brx locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/brx/languages.json
 bug,Basa Ugi,Wikipedia: Buginese language (infobox native name),https://en.wikipedia.org/wiki/Buginese_language
 byn,Blin,Wikipedia: Bilen language (infobox native name),https://en.wikipedia.org/wiki/Bilen_language
+cdi,,"None in its main script in CLDR, Wikipedia or elsewhere found: left out",
 cdo,平話,Wikipedia: Eastern Min (infobox native name),https://en.wikipedia.org/wiki/Eastern_Min
 cja,چم,Wikipedia: Cham language (infobox native name),https://en.wikipedia.org/wiki/Cham_language
 cpx,莆仙語,Wikipedia: Pu–Xian Min (infobox native name),https://en.wikipedia.org/wiki/Pu–Xian_Min
+daq,,"None in its main script in CLDR, Wikipedia or elsewhere found: left out",
+dcc,دکنی,Wikipedia: Deccani language (infobox native name),https://en.wikipedia.org/wiki/Deccani_language
 esg,गोण्डि,Wikipedia: Gondi language (infobox native name),https://en.wikipedia.org/wiki/Gondi_language
+hif,Fiji Baat,Wikipedia: Fiji Hindi (text),https://en.wikipedia.org/wiki/Fiji_Hindi
+hnj,lug Moob,Wikipedia: Hmong language (infobox native name),https://en.wikipedia.org/wiki/Hmong_language
+hnn,Hanunó'o,Wikipedia: Hanunoo language (lead),https://en.wikipedia.org/wiki/Hanunoo_language
+hno,ہندکو,Wikipedia: Hindko (infobox native name),https://en.wikipedia.org/wiki/Hindko
 hoc,𑢹𑣉𑣉 𑣎𑣋𑣜,Wikipedia: Ho language (infobox native name),https://en.wikipedia.org/wiki/Ho_language
 ii,ꆈꌠꉙ,Unicode CLDR (ii locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/ii/languages.json
 kab,Taqbaylit,Unicode CLDR (kab locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/kab/languages.json
@@ -21,8 +34,10 @@ lzz,Lazuri,Wikipedia: Laz language (infobox native name),https://en.wikipedia.or
 mak,Basa Mangkasaraʼ,Wikipedia: Makassarese language (infobox native name),https://en.wikipedia.org/wiki/Makassarese_language
 mni,ꯃꯩꯇꯩꯂꯣꯟ,Wikipedia: Meitei language (infobox native name),https://en.wikipedia.org/wiki/Meitei_language
 mnp,閩北語,Wikipedia: Northern Min (infobox native name),https://en.wikipedia.org/wiki/Northern_Min
+nan,闽南语,Wikipedia: Southern Min (lead),https://en.wikipedia.org/wiki/Southern_Min
 nod,กำเมือง,Wikipedia: Lanna language (infobox native name),https://en.wikipedia.org/wiki/Lanna_language
 nog,ногай тили,Wikipedia: Nogai language (infobox native name),https://en.wikipedia.org/wiki/Nogai_language
+nsd,,"None in its main script in CLDR, Wikipedia or elsewhere found: left out",
 phu,พวน,Wikipedia: Phuan language (infobox native name),https://en.wikipedia.org/wiki/Phuan_language
 rej,Miling Hejang,Wikipedia: Rejang language (infobox native name),https://en.wikipedia.org/wiki/Rejang_language
 rhg,𐴌𐴟𐴇𐴝𐴙𐴚𐴒𐴙𐴝,Wikipedia: Rohingya language (infobox native name),https://en.wikipedia.org/wiki/Rohingya_language
@@ -33,6 +48,9 @@ shi,ⵜⴰⵛⵍⵃⵉⵜ,Unicode CLDR (shi-Tfng locale's name for the language)
 sjt,са̄мя кӣлл,Wikipedia: Ter Sámi (infobox native name),https://en.wikipedia.org/wiki/Ter_Sámi
 srb,𑃐𑃚𑃝,Wikipedia: Sora language (infobox native name),https://en.wikipedia.org/wiki/Sora_language
 swb,Shimaore,Wikipedia: Maore dialect (infobox native name),https://en.wikipedia.org/wiki/Maore_dialect
+tbw,,"None in its main script in CLDR, Wikipedia or elsewhere found: left out",
+tdb,पंचपरगनिया,Wikipedia: Kurmali language (infobox),https://en.wikipedia.org/wiki/Kurmali_language
 tly,تؤلشه زوؤن,Wikipedia: Talysh language (infobox native name),https://en.wikipedia.org/wiki/Talysh_language
 trp,Kokborok,Wikipedia: Kokborok (infobox native name),https://en.wikipedia.org/wiki/Kokborok
 tzm,ⵜⴰⵎⴰⵣⵉⵖⵜ,Wikipedia: Central Atlas Tamazight (infobox native name),https://en.wikipedia.org/wiki/Central_Atlas_Tamazight
+zdj,Shingazidja,Wikipedia: Comorian languages (text),https://en.wikipedia.org/wiki/Comorian_languages

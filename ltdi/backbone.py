@@ -369,9 +369,10 @@ def main() -> None:
         lang["name"] = row.get("name") or lang["name"] or code
         lang["note"] = row.get("note") or macros.get(code, {}).get("note") or ""
         apply_overrides(lang, row, locales)
-        if code in endonyms:
-            lang["autonym"] = endonyms[code]["autonym"]
-            lang["autonym_source"] = [endonyms[code]["source"], endonyms[code]["url"]]
+        if code in endonyms:  # an empty one: none in its main script was found
+            lang["autonym"] = endonyms[code]["autonym"] or None
+            if lang["autonym"]:
+                lang["autonym_source"] = [endonyms[code]["source"], endonyms[code]["url"]]
         if not lang["glottocode"] and members.get(code):
             # a macrolanguage scored as the language vendors mean by it takes that language's glottocode
             # (Azerbaijani North Azerbaijani's), the most-spoken one where it absorbs more than one

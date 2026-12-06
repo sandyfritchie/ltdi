@@ -19026,7 +19026,7 @@
  {
   "code": "bax",
   "name": "Bamun",
-  "autonym": "ꛀꛣꚧꚳ",
+  "autonym": "Shü Pamom",
   "iso_639_3": "bax",
   "glottocode": "bamu1253",
   "scope": "LANGUAGE",
@@ -19051,6 +19051,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bax.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Bamum language (lead)",
+   "https://en.wikipedia.org/wiki/Bamum_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -22346,7 +22350,7 @@
  {
   "code": "bej",
   "name": "Beja",
-  "autonym": "bijā",
+  "autonym": "تُبڈاوِ",
   "iso_639_3": "bej",
   "glottocode": "beja1238",
   "scope": "LANGUAGE",
@@ -22373,6 +22377,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bej.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Beja language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Beja_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -22924,7 +22932,7 @@
  {
   "code": "bfb",
   "name": "Pauri Bareli",
-  "autonym": "Bareli",
+  "autonym": "बरेली",
   "iso_639_3": "bfb",
   "glottocode": "paur1238",
   "scope": "LANGUAGE",
@@ -22949,6 +22957,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bfb.json",
   "note": "",
+  "autonym_source": [
+   "Global Recordings Network (vernacular name)",
+   "https://globalrecordings.net/en/language/7778"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -24561,12 +24573,12 @@
   "speakers": 710000,
   "members": [],
   "scripts": [
-   "cyrl",
-   "latn"
+   "latn",
+   "cyrl"
   ],
   "script_names": [
-   "Cyrillic",
-   "Latin"
+   "Latin",
+   "Cyrillic"
   ],
   "countries": [
    {
@@ -27921,7 +27933,7 @@
  {
   "code": "bku",
   "name": "Buhid",
-  "autonym": "ᝊᝓᝑᝒᝇ",
+  "autonym": null,
   "iso_639_3": "bku",
   "glottocode": "buhi1245",
   "scope": "LANGUAGE",
@@ -33627,7 +33639,7 @@
  {
   "code": "brh",
   "name": "Brahui",
-  "autonym": "Bráhuí",
+  "autonym": "براہوئی",
   "iso_639_3": "brh",
   "glottocode": "brah1256",
   "scope": "LANGUAGE",
@@ -33652,6 +33664,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/brh.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Brahui language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Brahui_language"
+  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -43518,7 +43534,7 @@
  {
   "code": "cdi",
   "name": "Chodri",
-  "autonym": "Chowdhary",
+  "autonym": null,
   "iso_639_3": "cdi",
   "glottocode": "chod1238",
   "scope": "LANGUAGE",
@@ -53242,7 +53258,7 @@
  {
   "code": "daq",
   "name": "Dandami Maria",
-  "autonym": "Madiya",
+  "autonym": null,
   "iso_639_3": "daq",
   "glottocode": "dand1238",
   "scope": "LANGUAGE",
@@ -54287,7 +54303,7 @@
  {
   "code": "dcc",
   "name": "Deccan",
-  "autonym": "Deccani",
+  "autonym": "دکنی",
   "iso_639_3": "dcc",
   "glottocode": "decc1239",
   "scope": "LANGUAGE",
@@ -54312,6 +54328,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/dcc.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Deccani language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Deccani_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -81478,9 +81498,11 @@
   "speakers": 161000,
   "members": [],
   "scripts": [
+   "latn",
    "ethi"
   ],
   "script_names": [
+   "Latin",
    "Ethiopic"
   ],
   "countries": [
@@ -85471,7 +85493,7 @@
  {
   "code": "hif",
   "name": "Fiji Hindi",
-  "autonym": "फ़िजी हिंदी",
+  "autonym": "Fiji Baat",
   "iso_639_3": "hif",
   "glottocode": "fiji1242",
   "scope": "LANGUAGE",
@@ -85498,6 +85520,10 @@
   "region": "Oceania",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/hif.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Fiji Hindi (text)",
+   "https://en.wikipedia.org/wiki/Fiji_Hindi"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -87243,7 +87269,7 @@
  {
   "code": "hnj",
   "name": "Hmong Njua",
-  "autonym": "𞄀𞄄𞄰𞄩𞄍𞄜𞄰",
+  "autonym": "lug Moob",
   "iso_639_3": "hnj",
   "glottocode": "hmon1264",
   "scope": "LANGUAGE",
@@ -87276,6 +87302,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/hnj.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Hmong language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Hmong_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -87291,7 +87321,7 @@
  {
   "code": "hnn",
   "name": "Hanunoo",
-  "autonym": "ᜱᜨᜳᜨᜳᜢ",
+  "autonym": "Hanunó'o",
   "iso_639_3": "hnn",
   "glottocode": "hanu1241",
   "scope": "LANGUAGE",
@@ -87318,6 +87348,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/hnn.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Hanunoo language (lead)",
+   "https://en.wikipedia.org/wiki/Hanunoo_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -87330,7 +87364,7 @@
  {
   "code": "hno",
   "name": "Northern Hindko",
-  "autonym": "Hindko",
+  "autonym": "ہندکو",
   "iso_639_3": "hno",
   "glottocode": "nort2662",
   "scope": "LANGUAGE",
@@ -87355,6 +87389,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/hno.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Hindko (infobox native name)",
+   "https://en.wikipedia.org/wiki/Hindko"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -115489,9 +115527,11 @@
   "speakers": 160000,
   "members": [],
   "scripts": [
+   "latn",
    "ethi"
   ],
   "script_names": [
+   "Latin",
    "Ethiopic"
   ],
   "countries": [
@@ -158492,7 +158532,7 @@
  {
   "code": "nan",
   "name": "Min Nan Chinese",
-  "autonym": "Min Nan",
+  "autonym": "闽南语",
   "iso_639_3": "nan",
   "glottocode": "minn1241",
   "scope": "LANGUAGE",
@@ -158527,6 +158567,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nan.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Southern Min (lead)",
+   "https://en.wikipedia.org/wiki/Southern_Min"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -171226,7 +171270,7 @@
  {
   "code": "nsd",
   "name": "Southern Nisu",
-  "autonym": "元金",
+  "autonym": null,
   "iso_639_3": "nsd",
   "glottocode": "sout2723",
   "scope": "LANGUAGE",
@@ -219513,7 +219557,7 @@
  {
   "code": "tbw",
   "name": "Tagbanwa",
-  "autonym": "ᝦᝪᝯ",
+  "autonym": null,
   "iso_639_3": "tbw",
   "glottocode": "tagb1258",
   "scope": "LANGUAGE",
@@ -220513,7 +220557,7 @@
  {
   "code": "tdb",
   "name": "Panchpargania",
-  "autonym": "কুড়মালি",
+  "autonym": "पंचपरगनिया",
   "iso_639_3": "tdb",
   "glottocode": "panc1246",
   "scope": "LANGUAGE",
@@ -220540,6 +220584,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tdb.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Kurmali language (infobox)",
+   "https://en.wikipedia.org/wiki/Kurmali_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -269875,7 +269923,7 @@
  {
   "code": "zdj",
   "name": "Ngazidja Comorian",
-  "autonym": "شِكُمُرِ",
+  "autonym": "Shingazidja",
   "iso_639_3": "zdj",
   "glottocode": "ngaz1238",
   "scope": "LANGUAGE",
@@ -269903,6 +269951,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/zdj.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Comorian languages (text)",
+   "https://en.wikipedia.org/wiki/Comorian_languages"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
