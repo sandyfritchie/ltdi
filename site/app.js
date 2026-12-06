@@ -946,6 +946,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>${Object.keys(PROV).map(k 
 // what's open on a language page: kept while the page redraws, reset on another language
 let provFocus = null, openFor = null;
 const techOpen = new Set();  // the technologies whose services are shown
+const panelOpen = new Set();  // the Technology, Data and Opportunities panels opened out from their tiles (kept between languages)
 const moreOpen = new Set();  // the panels (tech, data, opps) whose tiles past the first row are shown
 const ROLE_OF = Object.fromEntries(DATA.services.map(s => [s.id, s.role]));
 const DEPTH_OF = Object.fromEntries(DATA.services.filter(s => s.depth).map(s => [s.id, s.depth]));
@@ -1366,6 +1367,11 @@ function techStatus(l, tk, t, facts) {
   if (n) return `${n} of ${cons.length} ${SVC_NOUN[tk] || 'services'}${reg ? ' + regional' : ''}`;
   return reg ? 'Regional services only' : (t.open || []).some(on) ? 'Open model only' : 'None found';
 }
+// Technology, Data and Opportunities: three tiles side by side, each its figure (and for the first two the
+// score's bar); a click opens one out across the row into the full panel, and its title closes it again
+const panelFace = (title, fig, under, open) => `<button type="button" class="lp-face" data-toggle aria-expanded="false"${open ? ' hidden' : ''}>
+    <span class="lp-t">${esc(title)}</span><b class="lp-v">${fig}</b>${under || ''}</button>`;
+const panelTitle = title => `<button type="button" class="lp-close" data-toggle aria-expanded="true">${TW}<span>${esc(title)}</span></button>`;
 function dimPanel(l, key, color) {
   const d = l.dimensions[key], facts = DATA.facts[l.code] || {}, cfg = CFG[key];
   let body = '', provMenu = '';
@@ -1415,8 +1421,10 @@ function dimPanel(l, key, color) {
     body += tileRows('data', dtiles, 'More');
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
-  return `<section class="dim wide${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" style="--c:var(${color})"><div class="dim-top"><h3>${esc(CFG[key].label)}${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(cfg.technologies).length ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></h3></div>
-    <div class="dim-body">${body}</div></section>`;
+  const open = panelOpen.has(key);
+  return `<section class="dim lpanel${open ? ' open' : ''}${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" data-panel="${key}" style="--c:var(${color})">
+    ${panelFace(CFG[key].label, d.score.toFixed(2), bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><h3>${panelTitle(CFG[key].label)}${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(cfg.technologies).length ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></h3></div>
+    <div class="dim-body">${body}</div></div></section>`;
 }
 
 // Its codes, each linking to where it's defined or described: a small box beside the endonym
@@ -1599,10 +1607,12 @@ function oppPanel(l) {
   // the technology's icon by the title, as on the technology tiles; the figure only
   const card = o => `<a class="otile" href="#opp-${o.id}">
       <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${effortBar(o.size)}</a>`;
-  return `<section class="dim wide opps-panel" style="--c:var(--opp)">
-    <h3>Opportunities${os.length ? `<span class="hs">${os.length}</span>` : ''}</h3>
+  const open = panelOpen.has('opps');
+  return `<section class="dim lpanel opps-panel${open ? ' open' : ''}" data-panel="opps" style="--c:var(--opp)">
+    ${panelFace('Opportunities', os.length.toLocaleString(), '', open)}<div class="lp-full"${open ? '' : ' hidden'}>
+    <h3>${panelTitle('Opportunities')}${os.length ? `<span class="hs">${os.length}</span>` : ''}</h3>
     ${os.length ? tileRows('opps', os.map(card), 'More', 'otiles dgrid')
-      : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</section>`;
+      : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</div></section>`;
 }
 async function language(code) {
   if (code !== openFor) { provFocus = null; techOpen.clear(); moreOpen.clear(); openFor = code; }
@@ -1620,8 +1630,7 @@ async function language(code) {
         <div class="lnotes">${scoreNotes(l)}</div></div>
     </div>
     <div class="ipanels">${peoplePanel(l)}${voicePanel(l)}${placePanel(l)}</div>
-    <div class="dims">${['tech', 'data'].map(k => dimPanel(l, k, DIMS.find(d => d[0] === k)[2])).join('')}</div>
-    ${oppPanel(l)}
+    <div class="lpanels">${['tech', 'data'].map(k => dimPanel(l, k, DIMS.find(d => d[0] === k)[2])).join('')}${oppPanel(l)}</div>
     ${sourcesPanel(l)}
     <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">send a correction on GitHub</a>.</p>`;
   bindMiniMap(l);
@@ -1629,6 +1638,13 @@ async function language(code) {
   const ctry = $('#ctry');
   if (ctry) { const names = countryNames(l); ctry.onclick = e => { const b = e.target.closest('[data-more]'); if (b) ctry.innerHTML = countryLine(names, b.dataset.more === '1'); }; }
   bindTechPanel();
+  $('#view').querySelectorAll('.lpanel [data-toggle]').forEach(b => b.onclick = () => {
+    const sec = b.closest('.lpanel'), key = sec.dataset.panel, open = !panelOpen.has(key);
+    open ? panelOpen.add(key) : panelOpen.delete(key);
+    sec.classList.toggle('open', open);
+    sec.querySelector('.lp-face').hidden = open; sec.querySelector('.lp-full').hidden = !open;
+    (open ? sec.querySelector('.lp-close') : sec.querySelector('.lp-face')).focus();
+  });
   $('#view').querySelectorAll('details.more').forEach(d => d.addEventListener('toggle', () => { d.open ? moreOpen.add(d.dataset.moreOf) : moreOpen.delete(d.dataset.moreOf); }));
   const lpsel = $('#lpsel');
   if (lpsel) lpsel.onchange = () => {

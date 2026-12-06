@@ -543,6 +543,21 @@ a.indlink:hover { color: var(--accent); }
 .dim h3 #lpsel { margin-left: auto; align-self: center; width: 13em; max-width: 100%; font: 15px var(--font-body); }
 @media (max-width: 640px) { .dim h3 .xall { order: 3; } .dim h3 #lpsel { order: 4; margin-left: 0; width: 100%; } }  /* on phones the button first, the menu (hidden until Show all) beneath it */
 .dim.wide { grid-column: 1 / -1; }
+/* the language page's Technology, Data and Opportunities: three tiles in a row, each opening out across it into its panel */
+.lpanels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 16px; margin-top: 16px; }
+.lpanel.open { grid-column: 1 / -1; }
+.lpanel:not(.open) { display: flex; padding: 0; }
+.lpanel:not(.open):hover { border-color: var(--c); }
+.lp-face { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 12px 16px 14px;
+  background: none; border: 0; border-radius: 8px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.lp-face[hidden] { display: none; }
+.lp-face .lp-t { font: 700 18px var(--font-display); font-stretch: 88%; }
+.lp-face .lp-v { font: 700 34px/1.1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--c); }
+.lp-face .bar { align-self: stretch; margin-top: auto; }
+.lp-face .bar i { background: var(--c); }
+.lp-close { display: inline-flex; align-items: center; gap: 8px; padding: 0; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
+.lp-close .tw { transform: rotate(90deg); }
+@media (max-width: 640px) { .lpanels { gap: 10px; } .lp-face { padding: 10px 10px 12px; } .lp-face .lp-t { font-size: 15px; } .lp-face .lp-v { font-size: 26px; } }
 details.prov > summary::-webkit-details-marker { display: none; }
 .dt-body .tech-help { margin: 10px 0 0; font-size: 13px; color: var(--muted); max-width: 80ch; }
 .tech-h { display: flex; align-items: center; gap: 8px; }
@@ -649,7 +664,7 @@ nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--
 
 /* Opportunities */
 /* the language page's opportunities: compact cards coloured by kind of action */
-.opps-panel { margin-top: 16px; }  /* as the gap between the panels above */
+
 .osrc { margin: 28px 0 10px; }
 .osrc > summary { list-style: none; display: flex; align-items: center; gap: 8px; cursor: pointer; margin-bottom: 10px; }
 .osrc > summary .panel-h { margin: 0; }
