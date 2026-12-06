@@ -178396,10 +178396,12 @@
   "speakers": 20000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "cans"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Canadian Syllabics"
   ],
   "countries": [
    {
@@ -181529,10 +181531,12 @@
   "speakers": null,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "osge"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Osage"
   ],
   "countries": [
    {
