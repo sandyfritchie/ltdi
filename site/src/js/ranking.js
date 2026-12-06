@@ -174,7 +174,7 @@ function rankSummary(ls) {
   const gaps = GAP_GROUPS.map(([g, ks]) => `<div class="rgcol" aria-label="${g}">${ks.map(gapItem).join('')}</div>`).join('');
   return `
     <div class="rsum-totals">
-      <div class="rs-lang"><div class="eyebrow">Languages</div><b>${ls.length.toLocaleString()}</b></div>
+      <div><div class="eyebrow">Languages</div><b>${ls.length.toLocaleString()}</b></div>
       <div><div class="eyebrow">People</div><b>${people(ppl)}</b></div>
       <div><div class="eyebrow">Online</div><b>${people(on)}</b></div>
     </div>
