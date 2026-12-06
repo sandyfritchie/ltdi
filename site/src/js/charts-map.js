@@ -481,31 +481,41 @@ function sizeMiniMap() {
     a.style.width = w + 'px';
   }
 }
-addEventListener('resize', () => { cancelAnimationFrame(sizeMiniMap.raf); sizeMiniMap.raf = requestAnimationFrame(sizeMiniMap); });
+addEventListener('resize', () => { cancelAnimationFrame(sizeMiniMap.raf); sizeMiniMap.raf = requestAnimationFrame(() => { sizeMiniMap(); frameMiniMap(); }); });
 export function bindMiniMap(l) {
   const a = document.getElementById('minimap'), svg = a && a.querySelector('svg');
   if (!svg) return;
   sizeMiniMap();
   if (!GEO) return;
+  frameMiniMap();
+  const svgw = +svg.getAttribute('viewBox').split(' ')[2], { width: W } = GEO.basemap;
+  if (svgw < W / 3) loadMiniBorders().then(all => {
+    if (all && svg.isConnected) svg.querySelectorAll('.land, .mborders').forEach(e => e.setAttribute('d', all));
+  });
+  a.onclick = e => { e.preventDefault(); mapFocus = l.code; mapFocusFresh = true; go('map'); };
+}
+// Frame the language's area (or dot) in the small map, at the map's shape on screen, so it sits in the middle
+function frameMiniMap() {
+  const svg = document.querySelector('#minimap svg');
+  if (!svg || !GEO) return;
+  const r = svg.getBoundingClientRect(), asp = r.width && r.height ? r.height / r.width : MINI_ASPECT;
   const { width: W, height: H } = GEO.basemap, area = svg.querySelector('.marea'), dot = svg.querySelector('.mdot');
   let cx, cy, w, small = true;
   if (area) {
-    const b = area.getBBox(), size = Math.max(b.width, b.height / MINI_ASPECT);
+    const b = area.getBBox(), size = Math.max(b.width, b.height / asp);
     cx = b.x + b.width / 2; cy = b.y + b.height / 2;
-    w = Math.min(W, Math.max(W / 8, size * 2.5)); small = size < w / 12;
+    w = Math.min(W, Math.max(W / 8, size * 2.5));
+    // near the map's left or right edge, zoom in rather than slide the area off the middle
+    if (w < W) w = Math.max(Math.min(w, 2 * Math.min(cx, W - cx)), b.width * 1.15);
+    small = size < w / 12;
   } else { cx = +dot.getAttribute('cx'); cy = +dot.getAttribute('cy'); w = W / 7; }
-  const h = w * MINI_ASPECT;
-  const x = w < W ? Math.min(W - w, Math.max(0, cx - w / 2)) : 0, y = h < H ? Math.min(H - h, Math.max(0, cy - h / 2)) : (H - h) / 2;
+  const h = w * asp;
+  const x = w < W ? Math.min(W - w, Math.max(0, cx - w / 2)) : (W - w) / 2, y = h < H ? Math.min(H - h, Math.max(0, cy - h / 2)) : (H - h) / 2;
   svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
   document.getElementById('msoftblur').setAttribute('stdDeviation', (w / 250).toFixed(3));
   if (dot) dot.setAttribute('r', (w * 0.014).toFixed(3));
   const ring = svg.querySelector('.mring');
   ring.setAttribute('cx', cx); ring.setAttribute('cy', cy); ring.setAttribute('r', small ? (w * 0.06).toFixed(3) : 0);
-  // zoomed in: the detailed coasts and borders, simplified to what the small map can show (fetched once)
-  if (w < W / 3) loadMiniBorders().then(all => {
-    if (all && svg.isConnected) svg.querySelectorAll('.land, .mborders').forEach(e => e.setAttribute('d', all));
-  });
-  a.onclick = e => { e.preventDefault(); mapFocus = l.code; mapFocusFresh = true; go('map'); };
 }
 
 // Keep the filters at the top of the window once they scroll up there. Done in script rather than
