@@ -506,7 +506,7 @@ function sampleBlock(l) {
   const italic = ['Latn', 'Cyrl', 'Grek'].includes(script);  // scripts with an italic style
   return `<figure class="sample">
     <blockquote lang="${esc(tag)}" dir="${dir === 'rtl' ? 'rtl' : 'ltr'}"${italic ? ' class="it"' : ''}>${esc(text)}</blockquote>
-    <figcaption title="${l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.'}">Article 1 of the Universal Declaration of Human Rights, written in <a href="${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(f)}.xml" target="_blank" rel="noopener" title="${esc(`UDHR in XML: ${name}`)}">${esc(l.name)}</a></figcaption>
+    <figcaption title="${l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.'}"><a href="${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(f)}.xml" target="_blank" rel="noopener">Article 1 of the Universal Declaration of Human Rights</a></figcaption>
   </figure>`;
 }
 // Hear the language: a few words spoken by one speaker, from Lingua Libre (Wikimedia Commons, CC BY-SA)
@@ -554,15 +554,15 @@ function peoplePanel(l) {
   return `<section class="ipanel ppl"><div class="dgrid">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
 // The second: its writing. The script as a heading over a sentence written in it; a few words spoken
-// "Writing system: Devanagari (abugida)": the type from SIL, with a line on what it means on hover; none for
+// "Writing system Devanagari (abugida)": the type from SIL, with a line on what it means on hover; none for
 // Latin and Cyrillic, the alphabets of thousands of languages
 const SCRIPT_TYPE = {
-  abugida: 'Each letter is a consonant with a vowel built in; marks change or remove the vowel.',
-  abjad: 'Letters write the consonants; vowels are left out or added as marks.',
-  alphabet: 'Letters write both consonants and vowels.',
-  syllabary: 'Each character writes a whole syllable.',
-  'logo-syllabary': 'Characters write words or parts of words, and some also sounds.',
-  featural: 'Letter shapes show how each sound is made.',
+  abugida: 'In abugidas, each letter represents a consonant with a built-in vowel, which diacritics change or remove.',
+  abjad: 'In abjads, letters represent consonants; vowels are left out or shown with diacritics.',
+  alphabet: 'In alphabets, letters represent both consonants and vowels.',
+  syllabary: 'In syllabaries, each character represents a whole syllable.',
+  'logo-syllabary': 'In logo-syllabaries, characters represent words or parts of words, and some also represent sounds.',
+  featural: 'In featural scripts, the shapes of letters represent how each sound is made.',
 };
 function writingSystem(l) {
   const code = (l.sample ? l.sample[5] : l._sc[0] || '').toLowerCase();
@@ -573,7 +573,7 @@ function writingSystem(l) {
 }
 function voicePanel(l) {
   const ws = writingSystem(l);
-  const head = ws ? `<h3 class="ws-h"><span class="ws-l">Writing system:</span> ${ws}</h3>` : '';
+  const head = ws ? `<h3 class="ws-h"><span class="ws-l">Writing system</span> ${ws}</h3>` : '';
   const body = sampleBlock(l) + hearBlock(l);
   return body ? `<section class="ipanel voice">${head}${body}</section>` : '';  // without either, the script is a fact by the map
 }
