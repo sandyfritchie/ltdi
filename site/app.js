@@ -1500,17 +1500,21 @@ function voicePanel(l) {
 // The third: where it's spoken, on the small map and as a list of countries (most speakers first, official
 // where it is, in any part of the country), with its family and any endangerment beside them
 const CTRY_SHOWN = 6;
-// the countries where it's spoken natively (LinguaMeta's), not those that census counts of immigrants add
+// the countries where it's spoken natively (LinguaMeta's), not those that census counts of immigrants add; official ones first
 let CODE_OF = null;
 function countryNames(l) {
   CODE_OF = CODE_OF || Object.fromEntries(Object.entries(COUNTRY_NAMES).map(([c, n]) => [n, c]));
-  return l.countries.map(n => `${n}${l._of && l._of[CODE_OF[n]] ? ' (official)' : ''}`);
+  const off = n => l._of && l._of[CODE_OF[n]];
+  return { off: l.countries.filter(off), rest: l.countries.filter(n => !off(n)), length: l.countries.length };
 }
+// "Official in Serbia, Montenegro; also Germany, Austria", each group most speakers first
 function countryLine(names, all) {
-  const n = names.length - CTRY_SHOWN;
-  if (n <= 1) return esc(names.join(', '));
-  return all ? `${esc(names.join(', '))} <button class="linkish" data-more="0">less</button>`
-             : `${esc(names.slice(0, CTRY_SHOWN).join(', '))} <button class="linkish" data-more="1">and ${n} more</button>`;
+  const n = names.length - CTRY_SHOWN, cut = all || n <= 1 ? Infinity : CTRY_SHOWN;
+  const off = names.off.slice(0, cut), rest = names.rest.slice(0, Math.max(0, cut - off.length));
+  const text = [off.length ? `Official in ${off.join(', ')}` : '', rest.length ? `${off.length ? 'also ' : ''}${rest.join(', ')}` : ''].filter(Boolean).join('; ');
+  if (n <= 1) return esc(text);
+  return all ? `${esc(text)} <button class="linkish" data-more="0">less</button>`
+             : `${esc(text)} <button class="linkish" data-more="1">and ${n} more</button>`;
 }
 function placePanel(l) {
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
