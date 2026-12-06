@@ -431,6 +431,7 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .pstat span { font-size: 13px; color: var(--muted); }
 @media (max-width: 420px) { .pstat b { font-size: 24px; } .pstat span { font-size: 12px; } }
 .ipanel.voice .sample { margin: 0; }
+.ipanel.voice .sample + .sample { margin-top: 14px; }
 /* the writing panel: its script as a heading, in line with the sentence under it */
 .ws-h { padding-inline-start: 30px; min-height: 26px; line-height: 26px; font-size: 14px; font-weight: 600; margin: 0 0 6px; }
 .ws-h .ws-l { font-weight: 400; color: var(--muted); }

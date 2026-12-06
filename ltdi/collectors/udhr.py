@@ -7,7 +7,8 @@ from a pinned commit. Not an indicator: the site shows the text on each language
 
 Where several texts map to one language (dialects, scripts, older orthographies), the one kept is in
 the language's main script, then tagged for the language itself rather than a variety of it, then
-with the plainest tag.
+with the plainest tag. A language written in more than one script keeps one text for each of its
+scripts there's a text in, in the order of its scripts.
 
   python -m ltdi.collectors.udhr   -> data/udhr_article1.csv
 """
@@ -56,18 +57,24 @@ def main(argv=None):
         code = to_ltdi(e["iso639-3"]) or to_ltdi(e.get("bcp47", ""))
         if code not in langs:
             continue
-        main_script = (langs[code].get("scripts") or [""])[0].lower()
+        scripts = [x.lower() for x in langs[code].get("scripts") or []]
+        main_script = (scripts or [""])[0]
         script = e.get("iso15924", "").lower()
+        # more than one script: a text for each of them (key[1]); otherwise one text
+        key = (code, script if len(scripts) > 1 and script in scripts else "")
         rank = (script != main_script and not (script == "hani" and main_script in ("hans", "hant")),  # its own script first
                 e["iso639-3"] != (langs[code].get("iso_639_3") or code),  # the language, not a variety
                 "old" in e.get("n", "").lower(),                     # "old orthography"
                 e.get("bcp47", "").count("-"),                       # plainest tag
                 bool(re.search(r"\(|\d", e.get("n", ""))),           # "(2)", "(008)": a second text
                 e["f"])
-        if code not in best or rank < best[code][0]:
-            best[code] = (rank, e)
+        if key not in best or rank < best[key][0]:
+            best[key] = (rank, e)
+    # a text in another script only where there's none in the language's own
+    best = {k: v for k, v in best.items() if k[1] or not any(o[0] == k[0] and o[1] for o in best)}
+    order = lambda k: (k[0], ([x.lower() for x in langs[k[0]].get("scripts") or []] + [k[1]]).index(k[1]))
     rows = []
-    for code, (_, e) in sorted(best.items()):
+    for (code, _), (_, e) in sorted(best.items(), key=lambda kv: order(kv[0])):
         try:
             text = article1(e["f"])
         except Exception as err:  # one unreadable file shouldn't stop the rest
@@ -80,7 +87,7 @@ def main(argv=None):
         w = csv.DictWriter(fh, FIELDS)
         w.writeheader()
         w.writerows(rows)
-    print(f"wrote {OUT}: Article 1 for {len(rows)} languages")
+    print(f"wrote {OUT}: Article 1 for {len({r['language'] for r in rows})} languages, {len(rows)} texts")
 
 
 if __name__ == "__main__":

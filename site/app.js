@@ -119,7 +119,7 @@ async function need(...codes) {
     if (d.via) { (DATA.via ||= {})[c] = decode(d.via.facts); l.via_dims = d.via.dimensions; }
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
                        glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, written_in: d.written_in, shares_written: d.shares_written,
-                       script_source: d.script_source, endangerment_source: d.endangerment_source, joshi: d.joshi, ud: d.ud, census: d.census, sample: d.sample, hear: d.hear, evidence: d.evidence, licensed: d.licensed, lookalikes: d.lookalikes, literacy: d.literacy });
+                       script_source: d.script_source, endangerment_source: d.endangerment_source, joshi: d.joshi, ud: d.ud, census: d.census, samples: d.samples, hear: d.hear, evidence: d.evidence, licensed: d.licensed, lookalikes: d.lookalikes, literacy: d.literacy });
     // each opportunity's fields as most languages have them (DATA.opp_usual), then its own
     l.opportunities = d.opportunities.map(own => { const o = { ...(DATA.opp_usual || {})[own.key], ...own };
       if (o.checked === '=') o.checked = o.evidence;
@@ -1297,8 +1297,8 @@ function sourcesPanel(l) {
   const info = [['Online today', 'reach_voice_share'], ['Online in five years', 'reach_voice_share_5y'], ['iOS share of mobile', 'mobile_ios_share'],
     ['Wikipedia page views', 'wikipedia_pageviews']].filter(([, id]) => facts[id]).map(([label, id]) => provRow(label, facts[id], { detailCol: true,
       detail: esc(facts[id].unit === 'share' ? `${Math.round(facts[id].value * 100)}%` : big(facts[id].value)) }));
-  if (l.sample) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(l.sample[4])}.xml" target="_blank" rel="noopener">UDHR in XML</a></td>
-    <td></td><td class="det">Article 1</td><td>${esc(l.sample[3])}</td></tr>`);
+  for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml" target="_blank" rel="noopener">UDHR in XML</a></td>
+    <td></td><td class="det">Article 1</td><td>${esc(sm[3])}</td></tr>`);
   const infoTable = info.length ? `<div class="prov-speech"><h4>Language information</h4><div class="ptable"><table class="pt-main">${PT_COLS}<tbody>${info.join('')}</tbody></table></div></div>` : '';
   if (groups.length) body = `<div class="ptable"><table class="pt-main">${PT_COLS}${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
   const speech = speechDetail(l, facts);
@@ -1399,14 +1399,17 @@ function codesRow(l) {
 // translations the UN human rights office collects, in one form), with the English for comparison
 const UDHR = 'https://github.com/eric-muller/udhr';
 const UDHR_COMMIT = '588b3f4b2d0467aff54842a4b926551b69d5a66a';
+// one for each of its scripts there's a text in, in the order of its writing systems, each captioned with its script
 function sampleBlock(l) {
-  if (!l.sample) return '';
-  const [text, tag, dir, name, f, script, sname] = l.sample;
-  const italic = ['Latn', 'Cyrl', 'Grek'].includes(script);  // scripts with an italic style
-  return `<figure class="sample">
+  if (!l.samples) return '';
+  const multi = l._sc.length > 1;
+  return l.samples.map(([text, tag, dir, name, f, script, sname]) => {
+    const italic = ['Latn', 'Cyrl', 'Grek'].includes(script);  // scripts with an italic style
+    return `<figure class="sample">
     <blockquote lang="${esc(tag)}" dir="${dir === 'rtl' ? 'rtl' : 'ltr'}"${italic ? ' class="it"' : ''}>${esc(text)}</blockquote>
-    <figcaption title="${l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.'}">Article 1 of the Universal Declaration of Human Rights</figcaption>
+    <figcaption title="${l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.'}">Article 1 of the Universal Declaration of Human Rights${multi ? ` (${esc(scriptName(sname || script))})` : ''}</figcaption>
   </figure>`;
+  }).join('');
 }
 // Hear the language: a few words spoken by one speaker, from Lingua Libre (Wikimedia Commons, CC BY-SA)
 function hearBlock(l) {
@@ -1463,16 +1466,21 @@ const SCRIPT_TYPE = {
   'logo-syllabary': 'In logo-syllabaries, characters represent words or parts of words, and some also represent sounds.',
   featural: 'In featural scripts, the shapes of letters represent how each sound is made.',
 };
+// "Han (Simplified)" as "Simplified Han", so it reads in brackets
+const scriptName = n => n.replace(/^(.+) \((.+)\)$/, '$2 $1');
+// its scripts (all of them, in order, where it has more than one), each with its type, and one ? for the types
 function writingSystem(l) {
-  const code = (l.sample ? l.sample[5] : l._sc[0] || '').toLowerCase();
-  const name = l.sample ? l.sample[6] || l.sample[5] : l.script_names[0];
-  if (!name) return '';
-  const type = (DATA.script_types || {})[code], tip = SCRIPT_TYPE[type];
-  return `${esc(name)}${type ? ` (${esc(type)})` : ''}${tip ? `<span class="qtip" tabindex="0" aria-label="${esc(tip)}">?<span class="qbox" role="tooltip">${esc(tip)}</span></span>` : ''}`;
+  const one = l.samples ? [[l.samples[0][5], l.samples[0][6] || l.samples[0][5]]] : [[l._sc[0] || '', l.script_names[0]]];
+  const list = l._sc.length > 1 ? l._sc.map((c, i) => [c, l.script_names[i] || c]) : one;
+  if (!list[0][1]) return '';
+  const types = list.map(([c]) => (DATA.script_types || {})[c.toLowerCase()]);
+  const tips = [...new Set(types.filter(t => SCRIPT_TYPE[t]))].map(t => SCRIPT_TYPE[t]).join(' ');
+  return `${list.map(([, n], i) => `${esc(scriptName(n))}${types[i] ? ` (${esc(types[i])})` : ''}`).join(', ')}${tips ? `<span class="qtip" tabindex="0" aria-label="${esc(tips)}">?<span class="qbox" role="tooltip">${esc(tips)}</span></span>` : ''}`;
 }
+const wsLabel = l => l._sc.length > 1 ? 'Writing systems' : 'Writing system';
 function voicePanel(l) {
   const ws = writingSystem(l);
-  const head = ws ? `<h3 class="ws-h"><span class="ws-l">Writing system</span> ${ws}</h3>` : '';
+  const head = ws ? `<h3 class="ws-h"><span class="ws-l">${wsLabel(l)}</span> ${ws}</h3>` : '';
   const body = sampleBlock(l) + hearBlock(l);
   return body ? `<section class="ipanel voice">${head}${body}</section>` : '';  // without either, the script is a fact by the map
 }
@@ -1495,7 +1503,7 @@ function placePanel(l) {
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
   return `<section class="ipanel place">${miniMap(l)}
     <div class="pfacts">${names.length ? `<div class="pfact"><span class="plab">Countries</span><span id="ctry">${countryLine(names, false)}</span></div>` : ''}
-    ${!l.sample && !hearBlock(l) && l.script_names.length ? `<div class="pfact"><span class="plab">Writing system</span><span>${writingSystem(l)}</span></div>` : ''}
+    ${!l.samples && !hearBlock(l) && l.script_names.length ? `<div class="pfact"><span class="plab">${wsLabel(l)}</span><span>${writingSystem(l)}</span></div>` : ''}
     ${fam ? `<div class="pfact"><span class="plab">Family</span><span${path ? ` title="${esc(path)}"` : ''}>${esc(fam)}</span></div>` : ''}
     ${!['none', 'not_endangered'].includes(end) ? `<div class="pfact"><span class="plab">Endangerment</span><span>${esc(END_LABEL[end])}</span></div>` : ''}</div></section>`;
 }

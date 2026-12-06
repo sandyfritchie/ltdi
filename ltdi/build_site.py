@@ -85,17 +85,20 @@ def add_census(scores: dict) -> None:
         by[code]["census"] = [c[:3] for c in sorted(by[code]["census"], key=lambda c: -c[3])]
 
 
-def udhr_samples() -> dict[str, list[str]]:
-    """{language: [text, BCP 47 tag, direction, the text's name, its file, script, the script's name]}: Article 1
-    of the Universal Declaration of Human Rights (data/udhr_article1.csv, ltdi.collectors.udhr), shown on its page."""
+def udhr_samples() -> dict[str, list[list[str]]]:
+    """{language: [[text, BCP 47 tag, direction, the text's name, its file, script, the script's name], ...]}: Article 1
+    of the Universal Declaration of Human Rights (data/udhr_article1.csv, ltdi.collectors.udhr), shown on its page;
+    one for each of its scripts there's a text in, in the order of its scripts."""
     from .backbone import script_names
     path = DATA / "udhr_article1.csv"
     if not path.exists():
         return {}
     names = {k.lower(): v for k, v in script_names().items()}
-    return {r["language"]: [r["text"], r["bcp47"], r["dir"], r["name"], r["f"], r["script"],
-                            names.get(r["script"].lower(), r["script"])]
-            for r in csv.DictReader(path.open(encoding="utf-8"))}
+    out: dict[str, list[list[str]]] = {}
+    for r in csv.DictReader(path.open(encoding="utf-8")):
+        out.setdefault(r["language"], []).append([r["text"], r["bcp47"], r["dir"], r["name"], r["f"], r["script"],
+                                                  names.get(r["script"].lower(), r["script"])])
+    return out
 
 
 def lingualibre_clips() -> dict[str, dict]:
@@ -150,9 +153,6 @@ def coverage(scores: dict) -> dict:
         anyc = sum(1 for l in ranked if l["levels"].get(key, "none") != "none")
         tech.append([t["label"], anyc, sorted(rows, key=lambda r: -r[3])])
 
-    def rows_of(path: str) -> int:
-        p = DATA / path
-        return sum(1 for _ in csv.DictReader(p.open(encoding="utf-8"))) if p.exists() else 0
     geo_points = set()
     if (DATA / "world_languages.json").exists():
         geo_points = {p[0] for p in json.loads((DATA / "world_languages.json").read_text(encoding="utf-8"))}
@@ -169,7 +169,7 @@ def coverage(scores: dict) -> dict:
         ["Location on the map (LinguaMeta)", len(codes & geo_points)],
         ["Area on the map (Glottography)", len(codes & set(areas))],
         ["Speakers in another country from its census (UN Statistics Division, US Census Bureau)", len(codes & census)],
-        ["Writing sample: Article 1 of the UDHR (UDHR in XML)", rows_of("udhr_article1.csv")],
+        ["Writing sample: Article 1 of the UDHR (UDHR in XML)", len(udhr_samples())],
         ["Spoken words (Lingua Libre)", len(codes & lingualibre)],
     ]
     return {"n": len(codes), "meta": meta,
@@ -700,7 +700,7 @@ def main() -> None:
         index["validation"] = json.loads((DATA / "validation.json").read_text(encoding="utf-8"))
     for code, sample in udhr_samples().items():
         if code in details:
-            details[code]["sample"] = sample
+            details[code]["samples"] = sample
     for code, hear in lingualibre_clips().items():
         if code in details:
             details[code]["hear"] = hear
