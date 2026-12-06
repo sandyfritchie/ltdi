@@ -86,7 +86,8 @@ def add_census(scores: dict) -> None:
 
 
 def udhr_samples() -> dict[str, list[list[str]]]:
-    """{language: [[text, BCP 47 tag, direction, the text's name, its file, script, the script's name], ...]}: Article 1
+    """{language: [[text, BCP 47 tag, direction, the text's name, its file, script, the script's name, a Latin
+    transliteration or ""], ...]}: Article 1
     of the Universal Declaration of Human Rights (data/udhr_article1.csv, ltdi.collectors.udhr), shown on its page;
     one for each of its scripts there's a text in, in the order of its scripts."""
     from .backbone import script_names
@@ -97,7 +98,7 @@ def udhr_samples() -> dict[str, list[list[str]]]:
     out: dict[str, list[list[str]]] = {}
     for r in csv.DictReader(path.open(encoding="utf-8")):
         out.setdefault(r["language"], []).append([r["text"], r["bcp47"], r["dir"], r["name"], r["f"], r["script"],
-                                                  names.get(r["script"].lower(), r["script"])])
+                                                  names.get(r["script"].lower(), r["script"]), r.get("latin") or ""])
     return out
 
 

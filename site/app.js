@@ -1297,6 +1297,8 @@ function sourcesPanel(l) {
   const info = [['Online today', 'reach_voice_share'], ['Online in five years', 'reach_voice_share_5y'], ['iOS share of mobile', 'mobile_ios_share'],
     ['Wikipedia page views', 'wikipedia_pageviews']].filter(([, id]) => facts[id]).map(([label, id]) => provRow(label, facts[id], { detailCol: true,
       detail: esc(facts[id].unit === 'share' ? `${Math.round(facts[id].value * 100)}%` : big(facts[id].value)) }));
+  if ((l.samples || []).some(sm => sm[7])) info.push(`<tr><td><b>Transliteration</b></td><td><a href="https://unicode-org.github.io/icu/userguide/transforms/general/" target="_blank" rel="noopener">ICU transforms</a></td>
+    <td></td><td class="det"></td><td>CLDR's romanisation rules</td></tr>`);
   for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml" target="_blank" rel="noopener">UDHR in XML</a></td>
     <td></td><td class="det">Article 1</td><td>${esc(sm[3])}</td></tr>`);
   const infoTable = info.length ? `<div class="prov-speech"><h4>Language information</h4><div class="ptable"><table class="pt-main">${PT_COLS}<tbody>${info.join('')}</tbody></table></div></div>` : '';
@@ -1405,13 +1407,14 @@ function sampleBlock(l) {
   const multi = l._sc.length > 1;
   // the first says what it is, the rest just their script: "Article 1 of the Universal Declaration of Human Rights,
   // in Simplified Han script", "In Traditional Han script"
-  return l.samples.map(([text, tag, dir, name, f, script, sname], i) => {
+  return l.samples.map(([text, tag, dir, name, f, script, sname, latin], i) => {
     const tagged = multi || (l._sc.length && !sameScript(script, l._sc[0]));  // its script, where it isn't the only one
     const sn = esc(scriptName(sname || script));
     const caption = i ? `In ${sn} script` : `Article 1 of the Universal Declaration of Human Rights${tagged ? `, in ${sn} script` : ''}`;
     const italic = ['Latn', 'Cyrl', 'Grek'].includes(script);  // scripts with an italic style
     return `<figure class="sample">
     <blockquote lang="${esc(tag)}" dir="${dir === 'rtl' ? 'rtl' : 'ltr'}"${italic ? ' class="it"' : ''}>${esc(text)}</blockquote>
+    ${latin && latin !== (l.samples[i - 1] || [])[7] ? `<p class="translit" lang="${esc(tag.split('-')[0])}-Latn">${esc(latin)}</p>` : ''}
     <figcaption title="${l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.'}">${caption}</figcaption>
   </figure>`;
   }).join('');

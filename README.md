@@ -39,7 +39,7 @@ python -m ltdi.collectors.history     # coverage history -> data/history.csv (cl
 python -m ltdi.geo             # map: a point for every LinguaMeta language + Natural Earth basemap
 python -m ltdi.areas           # map's tier view: Glottography language areas, projected and simplified
 python -m ltdi.collectors.census_languages  # census languages by country -> data/census_languages.csv
-python -m ltdi.collectors.udhr # Article 1 of the UDHR for each language's page -> data/udhr_article1.csv
+python -m ltdi.collectors.udhr # Article 1 of the UDHR for each language's page, transliterated where ICU can (pip install PyICU) -> data/udhr_article1.csv
 python tools/script_types.py /path/to/silnrsi/wstr  # each script's type (abugida, abjad...) from SIL's Writing Systems Technical Resources -> config/script_types.csv
 python -m ltdi.collectors.lingualibre  # a few spoken words per language (GitHub Actions) -> data/lingualibre.csv
 python -m ltdi.score           # records + config/methodology.toml -> data/scores.json, data/editions/<edition>.csv

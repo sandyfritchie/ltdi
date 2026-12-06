@@ -31,7 +31,38 @@ COMMIT = "588b3f4b2d0467aff54842a4b926551b69d5a66a"  # 28 July 2026
 RAW = f"https://raw.githubusercontent.com/{REPO}/{COMMIT}/data/udhr"
 OUT = DATA / "udhr_article1.csv"
 NS = "{http://efele.net/udhr}"
-FIELDS = ["language", "f", "bcp47", "script", "dir", "name", "text"]
+FIELDS = ["language", "f", "bcp47", "script", "dir", "name", "text", "latin"]
+
+# A Latin transliteration for Latin-script readers, by ICU's transforms (CLDR's rules; pip install PyICU): BGN/PCGN
+# romanisation where CLDR has it for the language, ISO 15919 for the Indic scripts, Pinyin for Mandarin, and
+# ICU's general rules for the rest. Left out
+# where rules can't do it well: scripts that leave out vowels (Arabic, Hebrew, Syriac), scripts without spaces
+# between words (Thai, Lao, Khmer, Burmese), Han in languages other than Mandarin, Japanese, and any script ICU
+# doesn't cover (any letter left unconverted), and where the language's own Latin-script text is shown.
+TRANSLIT_BY_LANG = {"ru": "Russian-Latin/BGN", "uk": "Ukrainian-Latin/BGN", "be": "Belarusian-Latin/BGN",
+                    "bg": "Bulgarian-Latin/BGN", "mk": "Macedonian-Latin/BGN", "sr": "Serbian-Latin/BGN",
+                    "kk": "Kazakh-Latin/BGN", "ky": "Kirghiz-Latin/BGN", "mn": "Mongolian-Latin/BGN",
+                    "uz": "Uzbek-Latin/BGN", "tk": "Turkmen-Latin/BGN", "az": "Azerbaijani-Latin/BGN",
+                    "am": "Amharic-Latin/BGN", "dv": "Maldivian-Latin/BGN", "hy": "Armenian-Latin/BGN",
+                    "ka": "Georgian-Latin/BGN"}
+TRANSLIT_SKIP = {"Latn", "Arab", "Hebr", "Syrc", "Thai", "Laoo", "Khmr", "Mymr", "Jpan"}
+
+
+def transliterate(language: str, script: str, text: str) -> str:
+    if script in TRANSLIT_SKIP or (script in ("Hans", "Hant", "Hani") and language != "cmn"):
+        return ""
+    import unicodedata
+    import icu
+    t = icu.Transliterator.createInstance(TRANSLIT_BY_LANG.get(language, "Any-Latin"))
+    if script == "Ethi":  # Ethiopic word space and full stop
+        text = text.replace("፡", " ").replace("።", ".").replace("፣", ",")
+    out = t.transliterate(text).replace("，", ", ").replace("。", ". ").replace("；", "; ").replace("：", ": ")
+    out = re.sub(r"\s+", " ", out.replace("·", "")).strip()  # BGN's mark between letters read separately
+    out = re.sub(r"\s+([.,;:!?])", r"\1", out)  # the danda's space
+    from fontTools import unicodedata as fud
+    if any(unicodedata.category(c).startswith("L") and fud.script(c) not in ("Latn", "Zyyy", "Zinh") for c in out):
+        return ""  # letters ICU couldn't convert
+    return out
 # texts filed under a language they aren't in (checked by comparing every text with every other, and with
 # two language identifiers): left out, so the language's next text, if any, is used
 WRONG = {
@@ -82,6 +113,7 @@ def main(argv=None):
     # a text in another script only where there's none in the language's own
     best = {k: v for k, v in best.items() if k[1] or not any(o[0] == k[0] and o[1] for o in best)}
     order = lambda k: (k[0], ([x.lower() for x in langs[k[0]].get("scripts") or []] + [k[1]]).index(k[1]))
+    latin_text = {code for (code, _), (_, e) in best.items() if e.get("iso15924") == "Latn"}
     rows = []
     for (code, _), (_, e) in sorted(best.items(), key=lambda kv: order(kv[0])):
         try:
@@ -91,7 +123,9 @@ def main(argv=None):
             continue
         if text:
             rows.append({"language": code, "f": e["f"], "bcp47": e.get("bcp47", ""), "script": e.get("iso15924", ""),
-                         "dir": e.get("dir", "ltr"), "name": html.unescape(e.get("n", "")), "text": text})
+                         "dir": e.get("dir", "ltr"), "name": html.unescape(e.get("n", "")), "text": text,
+                         # none where the language's own Latin-script text is shown beside it (Serbian, Uzbek)
+                         "latin": "" if code in latin_text else transliterate(code, e.get("iso15924", ""), text)})
     with OUT.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, FIELDS)
         w.writeheader()
