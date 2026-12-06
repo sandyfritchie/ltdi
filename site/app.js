@@ -779,8 +779,6 @@ function gapsCell(l) {
 const pctBand = r => r >= 0.75 ? 4 : r >= 0.5 ? 3 : r >= 0.25 ? 2 : 1;  // share online, for colour
 const GAP_SHORT = { speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'LLMs', keyboard: 'Keyboards', assistant: 'Voice assistant' };
 const GAP_TITLE = { llm: "Speakers whose language is in no major LLM provider's official language list (models may still answer in it)" };
-// technologies counted through a spoken variety's written standard ([written_standard] in the methodology)
-const WRITTEN_TECH = new Set(DATA.config.written_standard ? DATA.config.written_standard.technologies : []);
 const GAP_GROUPS = [['Text', ['keyboard', 'mt']], ['Speech', ['speech_input', 'tts']], ['AI', ['llm', 'assistant']]];
 function rankSummary(ls) {
   const sum = f => ls.reduce((n, l) => n + (f(l) || 0), 0);
@@ -798,13 +796,13 @@ function rankSummary(ls) {
   // alone still counts), the same definition as the Gaps column and the Charts bars' last two segments
   const gapItem = k => {
     const t = CFG.tech.technologies[k], n = sum(l => l.gaps[k] ? vSpk(l) : 0);
-    return `<span class="rgap" title="${esc(GAP_TITLE[k] || `Speakers whose language has no commercial ${t.label.toLowerCase()} service`)}${WRITTEN_TECH.has(k) ? '. Spoken varieties count through the standard language their speakers write' : ''}">
+    return `<span class="rgap" title="${esc(GAP_TITLE[k] || `Speakers whose language has no commercial ${t.label.toLowerCase()} service`)}">
       <span class="pv-i off">${TICON[k]}</span><b>${n ? people(n) : '0'}</b><small>${esc(GAP_SHORT[k] || t.label)}</small></span>`;
   };
   const gaps = GAP_GROUPS.map(([g, ks]) => `<div class="rgcol" aria-label="${g}">${ks.map(gapItem).join('')}</div>`).join('');
   return `
     <div class="rsum-totals">
-      <div><div class="eyebrow">Languages</div><b>${ls.length.toLocaleString()}</b></div>
+      <div class="rs-lang"><div class="eyebrow">Languages</div><b>${ls.length.toLocaleString()}</b></div>
       <div><div class="eyebrow">People</div><b>${people(ppl)}</b></div>
       <div><div class="eyebrow">Online</div><b>${people(on)}</b></div>
     </div>
@@ -814,7 +812,7 @@ function rankSummary(ls) {
       <div class="tbar-key">${tiers.map(t => `<span${TIER_DESC[t] ? ` title="${esc(TIER_DESC[t])}"` : ''}><i style="background:var(${TIERC[t]})"></i>${label[t]}</span>`).join('')}</div>
     </div>
     <div class="rsum-gaps">
-      <div class="eyebrow" title="No commercial service found; an open model alone doesn't count. Text technologies count spoken varieties through the standard language their speakers write">Speakers of languages with no commercial service</div>
+      <div class="eyebrow" title="No commercial service found; an open model alone doesn't count">Speakers with no commercial service</div>
       <div class="rgaps">${gaps}</div>
     </div>
 `;

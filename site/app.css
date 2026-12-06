@@ -236,9 +236,10 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 .rsum { display: grid; grid-template-columns: auto minmax(260px, 1fr) auto; gap: 14px 28px; align-items: start;
   background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; margin: 0 0 14px; }  /* as every panel */
 .rsum .eyebrow { margin-bottom: 6px; }
-.rsum-totals { display: grid; grid-template-columns: 4.6em 5.6em 5.6em; column-gap: 20px; justify-content: start; }  /* fixed, so typing a search doesn't shift them */
+.rsum-totals { display: grid; grid-template-columns: 6.4em 6.4em; gap: 14px 20px; justify-content: start; }
+.rsum-totals .rs-lang { grid-column: 1 / -1; }  /* fixed, so typing a search doesn't shift them */
 .rsum-totals > div { white-space: nowrap; }
-.rsum-totals b { font: 700 24px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.rsum-totals b { font: 700 32px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
 .tbar-row { display: grid; grid-template-columns: 5.6em 1fr; align-items: center; gap: 8px; font-size: 13px; margin: 3px 0; }
 .tbar-k { color: var(--muted); }
 .tbar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; background: var(--rule); }
@@ -254,8 +255,8 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 .rsum-wrap { container-type: inline-size; }
 /* lay out by the panel's own width: three columns when they fit, then two, then one */
 @container (max-width: 960px) { .rsum { grid-template-columns: auto minmax(220px, 1fr); } .rsum-gaps { grid-column: 1 / -1; } }
-@container (max-width: 660px) { .rsum { grid-template-columns: 1fr; } .rsum-totals, .rgaps { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; } }
-@media (max-width: 640px) { .rsum { padding: 12px 14px; } .rsum-totals b { font-size: 20px; } }
+@container (max-width: 660px) { .rsum { grid-template-columns: 1fr; } .rsum-totals, .rgaps { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; } .rsum-totals .rs-lang { grid-column: auto; } }
+@media (max-width: 640px) { .rsum { padding: 12px 14px; } .rsum-totals b { font-size: 22px; } }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend.ord { display: grid; }  /* two keys in one place (Charts: all providers, or one): the one not in use hidden */
