@@ -3472,10 +3472,12 @@
   "speakers": 12540000,
   "members": [],
   "scripts": [
-   "arab"
+   "arab",
+   "latn"
   ],
   "script_names": [
-   "Arabic"
+   "Arabic",
+   "Latin"
   ],
   "countries": [
    {
@@ -6669,10 +6671,12 @@
   "speakers": 240000,
   "members": [],
   "scripts": [
-   "ethi"
+   "ethi",
+   "latn"
   ],
   "script_names": [
-   "Ethiopic"
+   "Ethiopic",
+   "Latin"
   ],
   "countries": [
    {
@@ -11471,10 +11475,12 @@
   "speakers": 37000000,
   "members": [],
   "scripts": [
-   "arab"
+   "arab",
+   "latn"
   ],
   "script_names": [
-   "Arabic"
+   "Arabic",
+   "Latin"
   ],
   "countries": [
    {
@@ -21023,10 +21029,12 @@
   "speakers": 350000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "ethi"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Ethiopic"
   ],
   "countries": [
    {
@@ -27119,10 +27127,12 @@
   "speakers": 83300,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "ethi"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Ethiopic"
   ],
   "countries": [
    {
@@ -29341,11 +29351,13 @@
   "members": [],
   "scripts": [
    "tavt",
-   "laoo"
+   "laoo",
+   "latn"
   ],
   "script_names": [
    "Tai Viet",
-   "Lao"
+   "Lao",
+   "Latin"
   ],
   "countries": [
    {
@@ -29566,10 +29578,12 @@
   "speakers": 9000000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "nkoo"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "NKo"
   ],
   "countries": [
    {
@@ -32183,10 +32197,12 @@
   "speakers": 230000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -34894,10 +34910,12 @@
   "speakers": 3800000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "cyrl"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Cyrillic"
   ],
   "countries": [
    {
@@ -34912,6 +34930,22 @@
   "region": "Europe",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bs.json",
   "note": "",
+  "autonyms": [
+   [
+    "latn",
+    "bosanski"
+   ],
+   [
+    "cyrl",
+    "босански"
+   ]
+  ],
+  "autonyms_source": {
+   "cyrl": [
+    "Unicode CLDR (bs-Cyrl locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/bs-Cyrl/languages.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "review",
@@ -41275,10 +41309,12 @@
   "speakers": 170000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -50765,10 +50801,12 @@
   "speakers": 13000,
   "members": [],
   "scripts": [
-   "cans"
+   "cans",
+   "latn"
   ],
   "script_names": [
-   "Canadian Syllabics"
+   "Canadian Syllabics",
+   "Latin"
   ],
   "countries": [
    {
@@ -61694,10 +61732,12 @@
   "speakers": 980000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "ethi"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Ethiopic"
   ],
   "countries": [
    {
@@ -63591,10 +63631,12 @@
   "speakers": 530000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "ethi"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Ethiopic"
   ],
   "countries": [
    {
@@ -64032,10 +64074,12 @@
   "speakers": 410000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -70371,10 +70415,12 @@
    "fuv"
   ],
   "scripts": [
-   "latn"
+   "latn",
+   "adlm"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Adlam"
   ],
   "countries": [
    {
@@ -70397,6 +70443,22 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ff.json",
   "note": "",
+  "autonyms": [
+   [
+    "latn",
+    "Fulfulde"
+   ],
+   [
+    "adlm",
+    "𞤆𞤵𞤤𞤢𞤪"
+   ]
+  ],
+  "autonyms_source": {
+   "adlm": [
+    "Unicode CLDR (ff-Adlm locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/ff-Adlm/languages.json"
+   ]
+  },
   "extinct": false,
   "endangerment": null,
   "joshi": 1,
@@ -70451,10 +70513,12 @@
   "speakers": 1500000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -72633,10 +72697,12 @@
   "speakers": 3000000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -73018,10 +73084,12 @@
   "speakers": 14000000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -79569,10 +79637,12 @@
   "speakers": 1100000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "ethi"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Ethiopic"
   ],
   "countries": [
    {
@@ -80669,10 +80739,12 @@
   "speakers": 390000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "ethi"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Ethiopic"
   ],
   "countries": [
    {
@@ -85194,10 +85266,12 @@
   "speakers": 28250000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -86828,10 +86902,12 @@
   "speakers": 544000000,
   "members": [],
   "scripts": [
-   "deva"
+   "deva",
+   "latn"
   ],
   "script_names": [
-   "Devanagari"
+   "Devanagari",
+   "Latin"
   ],
   "countries": [
    {
@@ -86846,6 +86922,22 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/hi.json",
   "note": "",
+  "autonyms": [
+   [
+    "deva",
+    "हिन्दी"
+   ],
+   [
+    "latn",
+    "Hindi"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Unicode CLDR (hi-Latn locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/hi-Latn/languages.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -88513,10 +88605,12 @@
   "speakers": 250000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "plrd"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Miao (Pollard)"
   ],
   "countries": [
    {
@@ -102468,10 +102562,12 @@
   "speakers": 3400000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "tfng"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Tifinagh"
   ],
   "countries": [
    {
@@ -103710,10 +103806,12 @@
   "speakers": 830000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "ethi"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Ethiopic"
   ],
   "countries": [
    {
@@ -105238,10 +105336,12 @@
   "speakers": 290000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -118437,10 +118537,12 @@
   "speakers": 5400000,
   "members": [],
   "scripts": [
-   "arab"
+   "arab",
+   "deva"
   ],
   "script_names": [
-   "Arabic"
+   "Arabic",
+   "Devanagari"
   ],
   "countries": [
    {
@@ -118455,6 +118557,22 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ks.json",
   "note": "",
+  "autonyms": [
+   [
+    "arab",
+    "كٲشُر"
+   ],
+   [
+    "deva",
+    "कॉशुर"
+   ]
+  ],
+  "autonyms_source": {
+   "deva": [
+    "Unicode CLDR (ks-Deva locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/ks-Deva/languages.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -119446,10 +119564,12 @@
   "speakers": 890000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "ethi"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Ethiopic"
   ],
   "countries": [
    {
@@ -123255,10 +123375,12 @@
   "speakers": 240000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "ethi"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Ethiopic"
   ],
   "countries": [
    {
@@ -123807,10 +123929,14 @@
   "speakers": 160000,
   "members": [],
   "scripts": [
-   "orya"
+   "orya",
+   "latn",
+   "telu"
   ],
   "script_names": [
-   "Oriya"
+   "Oriya",
+   "Latin",
+   "Telugu"
   ],
   "countries": [
    {
@@ -123825,6 +123951,30 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kxv.json",
   "note": "",
+  "autonyms": [
+   [
+    "orya",
+    "କୁଭି"
+   ],
+   [
+    "latn",
+    "kuvi"
+   ],
+   [
+    "telu",
+    "కువి"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Unicode CLDR (kxv-Latn locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/kxv-Latn/languages.json"
+   ],
+   "telu": [
+    "Unicode CLDR (kxv-Telu locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/kxv-Telu/languages.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -124740,10 +124890,12 @@
   "speakers": 150000,
   "members": [],
   "scripts": [
-   "kali"
+   "kali",
+   "latn"
   ],
   "script_names": [
-   "Kayah Li"
+   "Kayah Li",
+   "Latin"
   ],
   "countries": [
    {
@@ -129855,10 +130007,12 @@
   "speakers": null,
   "members": [],
   "scripts": [
-   "tibt"
+   "tibt",
+   "deva"
   ],
   "script_names": [
-   "Tibetan"
+   "Tibetan",
+   "Devanagari"
   ],
   "countries": [
    {
@@ -147532,10 +147686,12 @@
   "speakers": 42000000,
   "members": [],
   "scripts": [
-   "mlym"
+   "mlym",
+   "arab"
   ],
   "script_names": [
-   "Malayalam"
+   "Malayalam",
+   "Arabic"
   ],
   "countries": [
    {
@@ -159841,10 +159997,12 @@
   "speakers": 150000,
   "members": [],
   "scripts": [
-   "arab"
+   "arab",
+   "tfng"
   ],
   "script_names": [
-   "Arabic"
+   "Arabic",
+   "Tifinagh"
   ],
   "countries": [
    {
@@ -180219,10 +180377,12 @@
    "orc"
   ],
   "scripts": [
-   "latn"
+   "latn",
+   "ethi"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Ethiopic"
   ],
   "countries": [
    {
@@ -198995,11 +199155,13 @@
   "members": [],
   "scripts": [
    "rohg",
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
    "Hanifi Rohingya",
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -199125,10 +199287,14 @@
   "speakers": 1700000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab",
+   "tfng"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic",
+   "Tifinagh"
   ],
   "countries": [
    {
@@ -203781,10 +203947,12 @@
   "speakers": 240000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -208800,10 +208968,12 @@
   "speakers": 2300000,
   "members": [],
   "scripts": [
-   "arab"
+   "arab",
+   "latn"
   ],
   "script_names": [
-   "Arabic"
+   "Arabic",
+   "Latin"
   ],
   "countries": [
    {
@@ -208952,11 +209122,13 @@
   "members": [],
   "scripts": [
    "latn",
-   "arab"
+   "arab",
+   "tfng"
   ],
   "script_names": [
    "Latin",
-   "Arabic"
+   "Arabic",
+   "Tifinagh"
   ],
   "countries": [
    {
@@ -213278,10 +213450,12 @@
   "speakers": 1200000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -216264,10 +216438,12 @@
   "speakers": 1700000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -218733,10 +218909,12 @@
   "speakers": 47000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "ethi"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Ethiopic"
   ],
   "countries": [
    {
@@ -218811,10 +218989,12 @@
   "speakers": 1400000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -220686,10 +220866,12 @@
   "speakers": 8100000,
   "members": [],
   "scripts": [
-   "beng"
+   "beng",
+   "latn"
   ],
   "script_names": [
-   "Bengali"
+   "Bengali",
+   "Latin"
   ],
   "countries": [
    {
@@ -221951,10 +222133,12 @@
   "speakers": 500000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "tfng"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Tifinagh"
   ],
   "countries": [
    {
@@ -222625,10 +222809,12 @@
   "speakers": 10000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "tagb"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Tagbanwa"
   ],
   "countries": [
    {
@@ -228713,10 +228899,12 @@
   "speakers": 3900000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "cyrl"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Cyrillic"
   ],
   "countries": [
    {
@@ -235188,10 +235376,12 @@
   "speakers": 1200000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -238276,10 +238466,12 @@
   "speakers": 500000,
   "members": [],
   "scripts": [
-   "tavt"
+   "tavt",
+   "latn"
   ],
   "script_names": [
-   "Tai Viet"
+   "Tai Viet",
+   "Latin"
   ],
   "countries": [
    {
@@ -240587,10 +240779,12 @@
   "speakers": 6600,
   "members": [],
   "scripts": [
-   "cyrl"
+   "cyrl",
+   "latn"
   ],
   "script_names": [
-   "Cyrillic"
+   "Cyrillic",
+   "Latin"
   ],
   "countries": [
    {
@@ -244919,10 +245113,12 @@
   "speakers": 130000,
   "members": [],
   "scripts": [
-   "vaii"
+   "vaii",
+   "latn"
   ],
   "script_names": [
-   "Vai"
+   "Vai",
+   "Latin"
   ],
   "countries": [
    {
@@ -244937,6 +245133,22 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/vai.json",
   "note": "",
+  "autonyms": [
+   [
+    "vaii",
+    "ꕙꔤ"
+   ],
+   [
+    "latn",
+    "Vai"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Unicode CLDR (vai-Latn locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/vai-Latn/languages.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -248319,10 +248531,12 @@
   "speakers": 1900000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "ethi"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Ethiopic"
   ],
   "countries": [
    {
@@ -253263,10 +253477,12 @@
   "speakers": 11000000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -267965,10 +268181,12 @@
   "speakers": 110000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {
@@ -269730,10 +269948,12 @@
   "speakers": 28000000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "arab"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Arabic"
   ],
   "countries": [
    {

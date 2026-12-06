@@ -138,10 +138,20 @@ def depth(facts: dict[str, Record], tech: dict) -> float | None:
     return math.fsum(vals) / len(vals) if vals else None
 
 
+def indicator_level(facts: dict[str, Record], tech: dict) -> float | None:
+    """The level of a technology one measure stands for, raised to [also] level where its other source has the
+    language (locale data: SIL's SLDR, below CLDR's basic level); None if neither was collected."""
+    f, also = facts.get(tech["indicator"]), tech.get("also")
+    v = None if f is None else f.value
+    if also and _on(facts.get(also["indicator"])):
+        v = max(v or 0, also["level"])
+    return v
+
+
 def tech_score(facts: dict[str, Record], tech: dict) -> float | None:
     if "indicator" in tech:  # one measure stands for the technology (locale data: CLDR's coverage level)
-        f = facts.get(tech["indicator"])
-        return None if f is None else round(normalise(f.value, {"scale": "linear", **tech}), 3)
+        v = indicator_level(facts, tech)
+        return None if v is None else round(normalise(v, {"scale": "linear", **tech}), 3)
     t = tier(facts, tech) if tech.get("consumer") or tech.get("open") else None
     if "measured" in tech:
         # LLMs: availability in the official app language lists, discounted by measured benchmark quality
@@ -185,7 +195,7 @@ def coverage(facts: dict[str, Record], cfg: dict, ltdi: float | None = None) -> 
     tech_cfg = cfg["dimensions"]["tech"]
     for name, t in cfg["dimensions"]["tech"]["technologies"].items():
         if "indicator" in t:  # locale data: modern coverage is full, basic or moderate part
-            v = facts[t["indicator"]].value if t["indicator"] in facts else 0
+            v = indicator_level(facts, t) or 0
             levels[name] = "full" if v >= t["max"] else "part" if v > t["min"] else "none"
             continue
         cons, opn, meas = t.get("consumer", []), t.get("open", []), list(t.get("measured", {}))
@@ -301,7 +311,8 @@ def inherited(cfg: dict) -> set[str]:
         inds |= set(tech.get("consumer", [])) | set(tech.get("regional", [])) | set(tech.get("open", [])) \
             | set(tech.get("measured", {})) \
             | set(tech.get("depth", {})) | {q["indicator"] for q in tech.get("quality", {}).values()} \
-            | ({tech["indicator"]} if "indicator" in tech else set())
+            | ({tech["indicator"]} if "indicator" in tech else set()) \
+            | ({tech["also"]["indicator"]} if "also" in tech else set())
     return inds
 
 

@@ -103,6 +103,17 @@ def country_names() -> dict[str, str]:
 SCRIPT_SHORT = {"cans": "Canadian Syllabics", "tfng": "Tifinagh", "lana": "Tai Tham"}
 
 
+def sil_scripts() -> dict[str, list[str]]:
+    """config/sil_scripts.csv: scripts SIL lists as in use for a language where it has a locale, added after its own."""
+    out: dict[str, list[str]] = {}
+    path = CONFIG / "sil_scripts.csv"
+    if path.exists():
+        with path.open(encoding="utf-8") as f:
+            for r in csv.DictReader(x for x in f if not x.startswith("#")):
+                out.setdefault(r["code"], []).append(r["script"])
+    return out
+
+
 def autonyms() -> dict[str, dict]:
     """config/autonyms.csv: endonyms in the language's main script, each with its source (CLDR or Wikipedia),
     where LinguaMeta's is in another script or a romanisation."""
@@ -350,7 +361,7 @@ def main() -> None:
     locales = _locales()
     COUNTRY.update(country_names())
     SCRIPT.update(script_names())
-    recs, over, macros, endonyms = records(), overrides(), macrolanguages(), autonyms()
+    recs, over, macros, endonyms, more_scripts = records(), overrides(), macrolanguages(), autonyms(), sil_scripts()
     wiki = {}
     if (DATA / "wikipedia_speakers.csv").exists():
         with (DATA / "wikipedia_speakers.csv").open(encoding="utf-8") as f:
@@ -374,6 +385,9 @@ def main() -> None:
         lang["name"] = row.get("name") or lang["name"] or code
         lang["note"] = row.get("note") or macros.get(code, {}).get("note") or ""
         apply_overrides(lang, row, locales)
+        if lang["scripts"] and code in more_scripts:  # SIL's, after its own
+            lang["scripts"] = lang["scripts"] + [sc for sc in more_scripts[code] if sc not in lang["scripts"]]
+            lang["script_names"] = [SCRIPT.get(sc, sc.title()) for sc in lang["scripts"]]
         e = endonyms.get(code, {})
         if "source" in e:  # an empty one: none in its main script was found
             lang["autonym"] = e["autonym"] or None

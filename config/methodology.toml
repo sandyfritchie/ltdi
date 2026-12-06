@@ -263,6 +263,9 @@ indicator = "cldr_coverage"
 min = 0
 max = 3
 weight = 0.5
+# Without CLDR coverage, a locale with the language's character set in SIL's SLDR, which Keyman and other
+# SIL tools build on, counts as half of CLDR's basic level: few apps read SLDR directly.
+also = { indicator = "sldr_locale", level = 0.5 }
 
 # ------------------------------------------------------------------ tiers ---
 # Score cut-offs for the top three tiers; below them, stages by what's recorded

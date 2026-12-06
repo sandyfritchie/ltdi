@@ -1084,6 +1084,13 @@ function localeTile(g) {
     <span class="mark" aria-hidden="true">${lv ? '✓' : '–'}</span>
     <div><span class="by">Unicode CLDR</span><b>Locale data</b><small>${lv ? 'Dates and numbers' : `<span class="vis">${below ? 'Below basic' : 'Not in CLDR'}</span>`}</small></div></a>`;
 }
+// SIL's locale data (SLDR), shown where it has the language
+function sldrTile(g) {
+  if (!g || !g.value) return '';
+  return `<a class="tile on" href="${esc(g.url)}" target="_blank" rel="noopener" title="${esc([g.source, g.note].filter(Boolean).join('\n'))}">
+    <span class="mark" aria-hidden="true">✓</span>
+    <div><span class="by">SIL SLDR</span><b>Locale data</b><small>Character set</small></div></a>`;
+}
 // Commercial use: what each open resource's licence permits (resources.csv: yes, no, varies)
 const fmtHours = h => h >= 10 ? `${Math.round(h).toLocaleString()} hours` : `${(+h).toFixed(1)} hours`;
 // Licensed corpora shown on a page: the largest first (by hours where given), at most LICENSED_SHOWN
@@ -1205,7 +1212,7 @@ const SRC_LINK = { 'Apple iOS QuickType keyboard features': 'Features', 'Azure T
   'Firefox interface translations': 'Translations', 'MediaWiki interface translations (translatewiki.net)': 'translatewiki.net',
   'Android system translations (AOSP framework resources)': 'Translations',
   'Anthropic multilingual support (Claude Fable 5.2, Global-MMLU)': 'Global-MMLU', 'OpenAI MMMLU (o3-high)': 'MMMLU', 'OpenAI MMLU (o3-high)': 'MMLU',
-  'Unicode CLDR': 'Coverage', 'MADLAD-400 (clean)': 'MADLAD-400', 'Universal Dependencies 2.19': 'Universal Dependencies',
+  'Unicode CLDR': 'Coverage', 'SIL Locale Data Repository (SLDR)': 'Locale', 'MADLAD-400 (clean)': 'MADLAD-400', 'Universal Dependencies 2.19': 'Universal Dependencies',
   'Open speech datasets': 'Datasets', 'PanLex (2024-03-01 dump)': 'PanLex', 'Public benchmarks': 'Benchmarks',
   'Corpus Crawler word-frequency lists': 'Corpus Crawler', 'StatCounter Global Stats': 'StatCounter', 'Wikimedia pageviews': 'Pageviews' };
 const srcText = (src, prov) => SRC_LINK[src] || (/^(?:Global PIQA|MMLU-ProX|AfroBench): /.test(src) ? src.split(':')[0] : prov ? 'Languages' : src);
@@ -1271,6 +1278,8 @@ function sourcesPanel(l) {
       if (t.indicator) {
         const f = facts[t.indicator];
         if (f) rows.push(provRow('Unicode CLDR', f, { detailCol: true, detail: esc(CLDR_LEVEL[Math.round(f.value)] || '') }));
+        const g = t.also && facts[t.also.indicator];
+        if (g && g.value) rows.push(provRow('SIL SLDR', g, { detailCol: true, detail: 'Character set' }));
       } else for (const id of techIds(t, tk, facts)) {
         const f = facts[id];
         if (!f) continue;
@@ -1324,9 +1333,9 @@ const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', int
 const SVC_NOUN = { keyboard: 'keyboards', llm: 'providers', assistant: 'assistants', interface: 'platforms' };
 function techStatus(l, tk, t, facts) {
   const on = id => { const f = facts[id]; return !!f && (f.unit === 'bool' ? !!f.value : true); };
-  if (t.indicator) {  // locale data: CLDR's coverage level
+  if (t.indicator) {  // locale data: CLDR's coverage level, or SIL's locale data where CLDR has none
     const f = facts[t.indicator], lv = f ? Math.round(f.value) : 0;
-    return CLDR_LEVEL[lv];
+    return !lv && t.also && on(t.also.indicator) ? "In SIL's locale data" : CLDR_LEVEL[lv];
   }
   if (t.any_tool) return [...(t.consumer || []), ...(t.open || []), ...(t.regional || [])].some(on) ? 'Recognised' : 'Not recognised';
   const cons = t.consumer || [];
@@ -1347,7 +1356,7 @@ function dimPanel(l, key, color) {
       const s = d.indicators[tk], sv = s == null ? '–' : s.toFixed(2);
       const ids = t.indicator ? [] : techIds(t, tk, facts), tile = id => svcTile(id, facts);
       const bench = ids.filter(id => MEASURED_IDS.has(id) && facts[id]);
-      const svcs = t.indicator ? localeTile(facts[t.indicator])
+      const svcs = t.indicator ? localeTile(facts[t.indicator]) + (t.also ? sldrTile(facts[t.also.indicator]) : '')
         : ids.filter(id => !bench.includes(id)).map(tile).join('');
       const open = techOpen.has(tk);
       // the tile: the score top right, what's offered and the bar; a click opens it across its grid's first row, with the
@@ -2625,7 +2634,7 @@ function about() {
       <li><b>Change over time.</b> Where a source keeps a record, the Charts show how support has grown since 2019.</li>
     </ul>
     <h3>How a language is scored</h3>
-    <p>Each dimension averages a few indicators, each scaled from 0 to 1 between a floor and a goal (most on a logarithmic scale, so the first thousand sentences count for more than the millionth). The two are combined with a geometric mean, LTDI = √(data × technology), as in the UN's Human Development Index, so a gap in either pulls the score down: a language with excellent data but no keyboard can't score highly. A technology scores by the share of the services checked that list the language, weighted by how fully each does (features, voice types) and adjusted for quality only where it has been measured independently, with open models counting for less than commercial services. Because it's a share, adding a service that doesn't list a language lowers that language's score. Locale data (CLDR's dates, numbers and names, which software needs before it can support a language) counts as a technology, at half weight, since it's a prerequisite rather than a product. Voice assistants also count half, since an assistant is built mostly from speech-to-text, text-to-speech and language models, which are already counted. Language identification counts half too, and scores in full when any identifier tracked, open or commercial, recognises the language: it's a building block inside other technologies, and what matters is whether a language's text can be found at all. Whether a language's script is encoded in Unicode is reported but not scored, as nearly every recorded script is.</p>
+    <p>Each dimension averages a few indicators, each scaled from 0 to 1 between a floor and a goal (most on a logarithmic scale, so the first thousand sentences count for more than the millionth). The two are combined with a geometric mean, LTDI = √(data × technology), as in the UN's Human Development Index, so a gap in either pulls the score down: a language with excellent data but no keyboard can't score highly. A technology scores by the share of the services checked that list the language, weighted by how fully each does (features, voice types) and adjusted for quality only where it has been measured independently, with open models counting for less than commercial services. Because it's a share, adding a service that doesn't list a language lowers that language's score. Locale data (CLDR's dates, numbers and names, which software needs before it can support a language) counts as a technology, at half weight, since it's a prerequisite rather than a product; without CLDR coverage, a locale in SIL's own repository (SLDR) counts for half of CLDR's basic level. Voice assistants also count half, since an assistant is built mostly from speech-to-text, text-to-speech and language models, which are already counted. Language identification counts half too, and scores in full when any identifier tracked, open or commercial, recognises the language: it's a building block inside other technologies, and what matters is whether a language's text can be found at all. Whether a language's script is encoded in Unicode is reported but not scored, as nearly every recorded script is.</p>
     <p>Each dimension has a floor of ${DATA.config.meta.floor}, so a language with nothing recorded in one still has a score, but ranks use the unfloored values: any language with something recorded ranks above every language with nothing, and a language's page shows its score before the floor where the floor lifts it.</p>
     <p>The top three tiers are set by score: ${DATA.config.tiers.cutoffs.map(([, t, c]) => `${t} from ${c}`).join(', ')}. Below Medium, where scores are close together and small differences mean little, a language's tier says what's recorded for it: ${DATA.config.tiers.stages.map(([, t, d]) => `<b>${esc(t)}</b>, ${esc(d.charAt(0).toLowerCase() + d.slice(1))}`).join('; ')}. These stages say what exists, not how much, so they aren't ordered by score: a language with open tools only can outscore one with a single commercial service.</p>
     <p>A spoken variety whose speakers typically write a standard language (Swiss German, Kölsch and Egyptian Arabic, say) is scored and ranked on what exists for it alone. Its page also gives a second score counting the standard's written data and text technologies, which most of its speakers can use, and marks those values “through” the standard. Dari and Southern Pashto are the exceptions: their written form is the standard itself (Persian as written in Afghanistan, standard Pashto), which sources label as Persian and Pashto, so those resources count as their own.</p>

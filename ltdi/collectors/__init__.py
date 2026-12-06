@@ -14,7 +14,7 @@ from .. import DATA
 from ..crosswalk import to_ltdi
 from ..records import Record, write_records
 
-AUTOMATED = ["scripts", "cldr", "fineweb2", "common_voice", "flores200", "flores_plus", "oldi_seed", "belebele", "whisper", "deepl", "openai_mmmlu", "openai_docs", "llm_lists", "speech_vendors", "mdc", "docs_vendors", "mt_quality", "regional", "afrobench", "llm_results", "omnilingual", "open_tools", "mediawiki", "ud", "speech", "benchmarks", "opus", "connectivity", "mobile_os", "mms", "vendors", "more_vendors", "corpuscrawler", "massive", "translate_app"]
+AUTOMATED = ["scripts", "cldr", "sldr", "fineweb2", "common_voice", "flores200", "flores_plus", "oldi_seed", "belebele", "whisper", "deepl", "openai_mmmlu", "openai_docs", "llm_lists", "speech_vendors", "mdc", "docs_vendors", "mt_quality", "regional", "afrobench", "llm_results", "omnilingual", "open_tools", "mediawiki", "ud", "speech", "benchmarks", "opus", "connectivity", "mobile_os", "mms", "vendors", "more_vendors", "corpuscrawler", "massive", "translate_app"]
 # Slow ones (thousands of requests, the best part of an hour), run on the 3rd of each month by
 # .github/workflows/monthly-collectors.yml, or here with --monthly
 MONTHLY = ["hf_hub", "wikipedia", "hf_models", "wikipedia_views", "speech_vendors", "docs_vendors", "more_vendors", "mdc", "speech"]

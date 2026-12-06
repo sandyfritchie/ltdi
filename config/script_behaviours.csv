@@ -1,0 +1,228 @@
+# From SIL's Writing Systems Technical Resources (writingsystems.info, CC BY-SA 4.0), silnrsi/wstr at 1ba3a45218aa; written by tools/script_types.py
+script,behaviour,word_spaces,direction,status
+adlm,diacritics;contextual forms,between words,RTL,current
+afak,,discretionary,LTR,current
+aghb,,between words,LTR,historical
+ahom,diacritics,none,LTR,current
+arab,diacritics;contextual forms;complex positioning;required ligatures,between words,RTL bidirectional,current
+aran,diacritics;contextual forms;complex positioning;required ligatures,between words,RTL bidirectional,current
+armi,,discretionary,RTL,historical
+armn,diacritics;optional ligatures,between words,LTR,current
+avst,diacritics;optional ligatures,discretionary,RTL,historical
+bali,diacritics;contextual forms;reordering;split graphs,between words,LTR,current
+bamu,diacritics,between words,LTR,current
+bass,,,LTR,current
+batk,diacritics,none,vertical (LTR) and horizontal (LTR),current
+beng,diacritics;contextual forms;complex positioning;reordering;split graphs;required ligatures,between words,LTR,current
+berf,diacritics,between words,LTR,current
+bhks,,,LTR,historical
+blis,complex positioning,between words,LTR,historical
+bopo,,between words,LTR,current
+brah,diacritics;contextual forms;reordering;required ligatures,discretionary,LTR,historical
+brai,,discretionary,LTR,current
+bugi,diacritics,between phrases,LTR,current
+buhd,diacritics;optional ligatures,,LTR,current
+cakm,diacritics;contextual forms;complex positioning;optional ligatures,,LTR,current
+cans,diacritics,between words,LTR,current
+cari,,none,LTR,historical
+cham,diacritics;contextual forms;required ligatures,,LTR,current
+cher,,between words,LTR,current
+chis,diacritics,between words,LTR,current
+chrs,,,RTL,historical
+cirt,contextual forms,between words,LTR,fictional
+copt,diacritics,none,LTR,current
+cpmn,,,LTR,historical
+cprt,,none,RTL,historical
+cyrl,,between words,LTR,current
+cyrs,diacritics,between words,LTR,historical
+deva,diacritics;contextual forms;complex positioning;reordering;required ligatures,between words,LTR,current
+diak,diacritics;split graphs;required ligatures,,LTR,historical
+dogr,diacritics;contextual forms;complex positioning;reordering;required ligatures,between words,LTR,historical
+dsrt,diacritics,between words,LTR,historical
+dupl,diacritics;contextual forms,between words,LTR,current
+egyd,,none,RTL,historical
+egyh,,none,LTR,historical
+egyp,,none,LTR,historical
+elba,diacritics,between words,LTR,historical
+elym,,,RTL,historical
+ethi,diacritics;contextual forms,between words,LTR,current
+gara,contextual forms,between words,RTL,current
+geok,optional ligatures,between words,LTR,current
+geor,optional ligatures,between words,LTR,current
+glag,diacritics;required ligatures,between words,LTR,historical
+gong,diacritics;complex positioning;required ligatures,between words,LTR,current
+gonm,diacritics;contextual forms;complex positioning;required ligatures,,LTR,current
+goth,diacritics;split graphs;optional ligatures,discretionary,LTR,historical
+gran,diacritics;contextual forms;required ligatures,between words,LTR,current
+grek,diacritics;contextual forms;optional ligatures,between words,LTR,current
+gujr,diacritics;contextual forms;reordering;split graphs;required ligatures,between words,LTR,current
+gukh,,,LTR,current
+guru,diacritics;contextual forms;complex positioning;reordering;required ligatures,between words,LTR,current
+hanb,,none,,current
+hang,,between words,vertical (RTL) and horizontal (LTR),current
+hani,diacritics,none,vertical (RTL) and horizontal (LTR),current
+hano,diacritics;contextual forms;complex positioning;required ligatures,none,vertical (LTR),current
+hans,,none,vertical (RTL) and horizontal (LTR),current
+hant,,none,vertical (RTL) and horizontal (LTR),current
+hatr,,,RTL,historical
+hebr,diacritics;contextual forms;required ligatures,between words,RTL bidirectional,current
+hira,diacritics,discretionary,vertical (RTL) and horizontal (LTR),current
+hluw,,none,boustrophedon,historical
+hmng,diacritics;contextual forms;reordering,,LTR,current
+hmnp,diacritics,,LTR,current
+hntl,,,,current
+hrkt,,between words,LTR,current
+hung,required ligatures,,RTL,historical
+inds,,,RTL,historical
+ital,,,LTR,historical
+jamo,,between words,,current
+java,diacritics;contextual forms;complex positioning,none,LTR,current
+jpan,diacritics,discretionary,LTR,current
+jurc,,,vertical (LTR),historical
+kali,diacritics;complex positioning,between words,LTR,current
+kana,diacritics;optional ligatures,none,vertical (RTL) and horizontal (LTR),current
+kawi,,none,LTR,historical
+khar,diacritics,,RTL,historical
+khmr,diacritics;contextual forms;complex positioning;reordering;split graphs;required ligatures,none,LTR,current
+khoj,diacritics;contextual forms;required ligatures,,LTR,current
+kitl,,,vertical (LTR),historical
+kits,complex positioning,none,other,historical
+knda,diacritics;contextual forms;complex positioning;required ligatures,between words,LTR,current
+kore,,between words,LTR,current
+kpel,,,LTR,current
+krai,,between words,LTR,current
+kthi,diacritics;contextual forms;complex positioning;reordering;required ligatures,discretionary,LTR,current
+lana,diacritics;contextual forms;complex positioning;split graphs;required ligatures,between phrases,LTR,current
+laoo,diacritics;contextual forms;complex positioning;reordering;split graphs;required ligatures,between phrases,LTR,current
+latf,diacritics;required ligatures,between words,LTR,current
+latg,diacritics;optional ligatures,between words,LTR,historical
+latn,diacritics;complex positioning;optional ligatures,between words,LTR,current
+leke,diacritics,,LTR,current
+lepc,diacritics;contextual forms;complex positioning;reordering;required ligatures,,LTR,current
+limb,diacritics;contextual forms;split graphs;required ligatures,between words,LTR,current
+lina,diacritics,,LTR,historical
+linb,,,boustrophedon,historical
+lisu,diacritics,,LTR,current
+loma,,,LTR,current
+lyci,,none,LTR,historical
+lydi,,between words,RTL,historical
+mahj,,,LTR,historical
+maka,diacritics;complex positioning;reordering,discretionary,LTR,historical
+mand,diacritics;contextual forms;required ligatures,between words,RTL,historical
+mani,diacritics;contextual forms;required ligatures,between words,RTL,historical
+marc,diacritics;contextual forms;complex positioning;required ligatures,none,LTR,historical
+maya,,none,vertical (LTR),historical
+medf,contextual forms;optional ligatures,between words,LTR,current
+mend,diacritics;required ligatures,,RTL,current
+merc,required ligatures,none,RTL,historical
+mero,,,vertical (RTL),historical
+mlym,diacritics;contextual forms;complex positioning;reordering;split graphs;required ligatures,discretionary,LTR,current
+modi,diacritics;required ligatures,between words,LTR,current
+mong,diacritics;contextual forms,between words,vertical (LTR),current
+moon,,,LTR,current
+mroo,,between words,LTR,current
+mtei,diacritics;contextual forms;reordering,between words,LTR,current
+mult,,,,historical
+mymr,diacritics;contextual forms;complex positioning;reordering;split graphs;required ligatures,between phrases,LTR,current
+nagm,diacritics,between words,LTR,current
+nand,diacritics,between words,LTR,historical
+narb,diacritics,none,LTR,historical
+nbat,contextual forms;required ligatures,,RTL,historical
+newa,diacritics;contextual forms;reordering;required ligatures,between words,LTR,current
+nkdb,,,LTR,current
+nkgb,,,LTR,historical
+nkoo,diacritics,between words,RTL,current
+nshu,,,vertical (LTR),current
+ogam,,none,other,historical
+olck,diacritics,,LTR,current
+onao,diacritics,between words,LTR,current
+orkh,contextual forms,none,RTL,historical
+orya,diacritics;split graphs;required ligatures,between words,LTR,current
+osge,diacritics;complex positioning,between words,LTR,current
+osma,,,LTR,historical
+ougr,diacritics;complex positioning,between words,RTL,historical
+palm,,none,RTL,historical
+pauc,diacritics,between words,LTR,current
+pcun,,,LTR,historical
+pelm,,,RTL,historical
+perm,diacritics,,LTR,historical
+phag,diacritics,between words,vertical (RTL),historical
+phli,,between words,RTL,historical
+phlp,contextual forms,discretionary,RTL,historical
+phlv,diacritics,,RTL,historical
+phnx,contextual forms;optional ligatures,none,RTL,historical
+piqd,,,LTR,fictional
+plrd,diacritics;complex positioning,between words,LTR,current
+prti,required ligatures,between words,RTL,historical
+psin,,,,historical
+qaaa,diacritics,,,
+qabx,diacritics,,,
+ranj,diacritics;contextual forms;reordering;split graphs;required ligatures,between words,LTR,current
+rjng,diacritics,,LTR,current
+rohg,diacritics;complex positioning,,RTL,current
+roro,,,boustrophedon,historical
+runr,,none,LTR,historical
+samr,diacritics;contextual forms;complex positioning,none,RTL,current
+sara,diacritics,,other,fictional
+sarb,diacritics;optional ligatures,,RTL,historical
+saur,diacritics;optional ligatures,,LTR,current
+seal,,,,historical
+sgnw,diacritics;contextual forms;complex positioning;split graphs;required ligatures,,vertical (LTR) and horizontal (LTR),current
+shaw,required ligatures,between words,LTR,historical
+shrd,diacritics;reordering;split graphs;required ligatures,discretionary,LTR,current
+shui,,none,vertical (RTL) and horizontal (LTR),current
+sidd,diacritics;required ligatures,,LTR,historical
+sidt,,,RTL,historical
+sind,diacritics;complex positioning;reordering,none,LTR,historical
+sinh,diacritics;contextual forms;reordering;split graphs;required ligatures,between words,LTR,current
+sogd,diacritics;contextual forms;optional ligatures,,RTL,historical
+sogo,,between words,RTL,historical
+sora,,,LTR,current
+soyo,diacritics;complex positioning;required ligatures,,LTR,current
+sund,diacritics;reordering;optional ligatures,between words,LTR,current
+sunu,diacritics;contextual forms;required ligatures,between words,LTR,current
+sylo,diacritics;required ligatures,between words,LTR,current
+syrc,diacritics;contextual forms;complex positioning;optional ligatures,between words,RTL,current
+syre,diacritics;contextual forms,between words,RTL,historical
+syrj,diacritics;contextual forms,between words,RTL,current
+syrn,diacritics;contextual forms,between words,RTL,current
+tagb,diacritics,,LTR,current
+takr,diacritics,between words,LTR,historical
+tale,diacritics,between phrases,LTR,current
+talu,diacritics;reordering;split graphs;optional ligatures,,LTR,current
+taml,diacritics;contextual forms;complex positioning;reordering;split graphs;required ligatures,between words,LTR,current
+tang,,none,vertical (LTR),historical
+tavt,diacritics;contextual forms;complex positioning;reordering;split graphs;required ligatures,discretionary,LTR,current
+tayo,diacritics;complex positioning;required ligatures,,vertical (RTL),unclear
+telu,diacritics;contextual forms;complex positioning;required ligatures,between words,LTR,current
+teng,diacritics;optional ligatures,discretionary,LTR,fictional
+tfng,diacritics;contextual forms;optional ligatures,between words,,current
+tglg,diacritics,none,LTR,historical
+thaa,diacritics,discretionary,RTL bidirectional,current
+thai,diacritics;complex positioning;reordering;split graphs,discretionary,LTR,current
+tibt,diacritics;contextual forms;complex positioning;required ligatures,none,LTR,current
+tirh,,between words,LTR,current
+tnsa,diacritics,,LTR,current
+todr,diacritics,between words,LTR,historical
+tols,,,LTR,unclear
+toto,diacritics;complex positioning;reordering,between words,LTR,current
+tutg,diacritics;reordering;split graphs,,LTR,historical
+ugar,,none,LTR,historical
+vaii,diacritics;contextual forms;optional ligatures,none,LTR,current
+visp,,between words,LTR,historical
+vith,,between words,LTR,historical
+wara,,,LTR,current
+wcho,diacritics,between words,LTR,current
+wole,,discretionary,LTR,historical
+xpeo,diacritics,,LTR,historical
+xsux,,none,LTR,historical
+yezi,,,RTL,current
+yiii,diacritics;contextual forms,none,vertical (RTL) and horizontal (LTR),current
+zanb,diacritics;contextual forms;complex positioning;required ligatures,,LTR,historical
+zinh,,,,
+zmth,,,LTR,current
+zsye,,,,current
+zsym,,,,current
+zxxx,,,,
+zyyy,,,,
+zzzz,,,,

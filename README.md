@@ -68,6 +68,8 @@ only small builds work, because then the detail is embedded.
 | Path | What it is |
 | --- | --- |
 | `config/language_overrides.csv` | Names, region overrides, map origins and notes for particular languages |
+| `config/sil_scripts.csv` | Scripts added from SIL's Writing Systems Technical Resources: in use, current, in a country the language is spoken in, with a CLDR or SLDR locale |
+| `config/script_behaviours.csv` | Each script's behaviours and word spacing from SIL (tools/script_types.py), for the download |
 | `config/autonyms.csv` | Endonyms in the language's main script, each from CLDR or the language's Wikipedia article, where LinguaMeta's is in another script or a romanisation |
 | `config/script_types.csv` | Each script's type (abugida, abjad, syllabary...) from SIL's Writing Systems Technical Resources (CC BY-SA 4.0), named on language pages; Latin and Cyrillic left out |
 | `config/macrolanguages.csv` | Which macrolanguages are scored as one language, which members they absorb, and where macrolanguage labels go otherwise |
@@ -166,7 +168,7 @@ any name it can't resolve.
 | Tech | Voice assistant (half weight) | Each company's assistant, old and new generations together: Google Assistant / Gemini for Home (speakers and displays; Gemini for Home's early-access languages are read from Google's help page), Siri, and Alexa / Alexa+ (Alexa's skills languages; Amazon publishes no language list for Alexa+, so Alexa+'s are those named in Amazon's launch announcements, or a country's main language where only the country is named; checked November 2026), Samsung's Bixby (the languages in Samsung's October 2026 announcement, `ltdi/collectors/docs_vendors.py`), and the AI apps' voice modes, ChatGPT Voice and Claude voice mode (each app's voice language setting, read from the app in November 2026, since neither company publishes a list) and Copilot Voice (Microsoft's list of its spoken languages; Gemini Live, Meta AI's voice and Grok's voice mode publish none) | automated, and read by hand |
 | Tech | Services covering some regions | Translation: Yandex, Baidu, Naver Papago, Sarvam AI, Bhashini, Lelapa AI, GhanaNLP Khaya, Sunbird AI. Speech recognition: Yandex SpeechKit, Sarvam, Bhashini, Lelapa, Khaya, Sunbird, Intron. Text-to-speech: Yandex SpeechKit, Sarvam, Bhashini, Khaya, Sunbird, Intron | read by hand from each provider's language list (`ltdi/collectors/regional.py`) |
 | Tech | Language identification (half weight) | Amazon Comprehend and Azure AI Language language detection; GlotLID v3 and CLD3 (open) | automated |
-| Tech | Locale data (half weight) | Unicode CLDR coverage level: basic, moderate or modern | automated |
+| Tech | Locale data (half weight) | Unicode CLDR coverage level: basic, moderate or modern; without it, a locale with a character set in SIL's SLDR counts as half of basic | automated |
 
 ## Spoken varieties and their written standard
 

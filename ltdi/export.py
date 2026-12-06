@@ -57,6 +57,11 @@ TABLES: dict[str, list[tuple[str, str, str]]] = {
          "(letters change form with their neighbours), nospace (no spaces between words), ime (typed with an input method), "
          "scripts (written in more than one), lookalike (its web text uses look-alike letters from another script)"),
         ("lookalike_letters", "string", "For lookalike: each letter used and the one it stands in for, as used>for, separated by ;"),
+        ("script_behaviours", "string", "What its main script needs from fonts and text engines, from SIL's Writing Systems Technical "
+         "Resources, separated by ;: diacritics, contextual forms, complex positioning, reordering (letters drawn before "
+         "ones said first), split graphs (vowels written in parts around a consonant), required or optional ligatures"),
+        ("word_spaces", "string", "How its main script separates words, from SIL: between words, between phrases, "
+         "discretionary or none"),
         ("better_supported_relatives", "string", "Up to three related languages with a higher score, best first, from the closest "
          "Glottolog group that has any (groups of up to 100 languages), separated by ;"),
     ],
@@ -206,6 +211,7 @@ def build(scores: dict) -> dict[str, list[dict]]:
     langs = {l["code"]: l for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
     eng = all_flags(scores["languages"])
     rel = relatives(scores["languages"])
+    beh = {r["script"]: r for r in _csv_rows(CONFIG / "script_behaviours.csv")}  # SIL's, by script
     facts: dict[str, dict] = scores["facts"]
     res = scores["resources"]
     orgs = {r["id"]: r for r in _csv_rows(CONFIG / "organisations.csv")}
@@ -225,6 +231,8 @@ def build(scores: dict) -> dict[str, list[dict]]:
             "other_names": ";".join(m.get("alt_names") or l.get("alt_names") or []), "extinct": bool(l.get("extinct")),
             "engineering": ";".join(eng.get(l["code"], {}).get("flags", [])),
             "lookalike_letters": ";".join(f"{a}>{b}" for a, b in eng.get(l["code"], {}).get("lookalikes", [])),
+            "script_behaviours": beh.get(((l.get("scripts") or [""])[0]), {}).get("behaviour", ""),
+            "word_spaces": beh.get(((l.get("scripts") or [""])[0]), {}).get("word_spaces", ""),
             "better_supported_relatives": ";".join(rel.get(l["code"], []))})
 
     listed_only = set()

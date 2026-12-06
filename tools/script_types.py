@@ -1,4 +1,5 @@
-"""Each script's type (abugida, abjad, syllabary...) from SIL's Writing Systems Technical Resources -> config/script_types.csv
+"""Each script's type (abugida, abjad, syllabary...) from SIL's Writing Systems Technical Resources -> config/script_types.csv,
+and each script's behaviours (reordering, split vowels, ligatures, contextual forms...) -> config/script_behaviours.csv
 
     git clone --depth 1 https://github.com/silnrsi/wstr /tmp/wstr && python tools/script_types.py /tmp/wstr
 
@@ -38,6 +39,26 @@ def main(repo: str) -> None:
         w.writeheader()
         w.writerows(rows)
     print(f"wrote {out.relative_to(ROOT)}: {len(rows)} scripts")
+    # and every script's behaviours, for the download (config/script_behaviours.csv)
+    beh = []
+    for p in pages:
+        head = re.match(r"---\n(.*?)\n---", p.read_text(encoding="utf-8"), re.S)
+        props = dict(re.findall(r"(scrprop\w+):\s*(.*)", head.group(1))) if head else {}
+        code = props.get("scrpropcode", "").strip().lower()
+        if not code or code.startswith("x-"):
+            continue
+        clean = lambda v: "" if v.strip().lower() in ("", "unknown", "unspecified", "none") else v.strip()
+        beh.append({"script": code, "behaviour": ";".join(x.strip() for x in clean(props.get("scrpropbehavior", "")).split(",") if x.strip()),
+                    "word_spaces": clean(props.get("scrpropwspace", "")) or ("none" if props.get("scrpropwspace", "").strip() == "none" else ""),
+                    "direction": clean(props.get("scrpropdirection", "")), "status": clean(props.get("scrpropstatus", "")).lower()})
+    out = ROOT / "config" / "script_behaviours.csv"
+    with out.open("w", newline="", encoding="utf-8") as f:
+        f.write(f"# From SIL's Writing Systems Technical Resources (writingsystems.info, CC BY-SA 4.0), "
+                f"silnrsi/wstr at {commit[:12]}; written by tools/script_types.py\n")
+        w = csv.DictWriter(f, ["script", "behaviour", "word_spaces", "direction", "status"])
+        w.writeheader()
+        w.writerows(beh)
+    print(f"wrote {out.relative_to(ROOT)}: {len(beh)} scripts")
 
 
 if __name__ == "__main__":

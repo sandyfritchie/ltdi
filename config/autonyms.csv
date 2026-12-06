@@ -133,6 +133,7 @@ bqj,,Banjaal,Wikipedia: Bandial language (infobox native name),https://en.wikipe
 brh,,براہوئی,Wikipedia: Brahui language (infobox native name),https://en.wikipedia.org/wiki/Brahui_language
 brn,,Brúnkajk,Wikipedia: Boruca language (infobox native name),https://en.wikipedia.org/wiki/Boruca_language
 brx,,बर’,Unicode CLDR (brx locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/brx/languages.json
+bs,cyrl,босански,Unicode CLDR (bs-Cyrl locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/bs-Cyrl/languages.json
 bsg,,ئواچۮڵۀ چۯڠکۆمۊ,Wikipedia: Bashkardi language (infobox native name),https://en.wikipedia.org/wiki/Bashkardi_language
 bsn,,Jãnerã-Eduria Oca,Wikipedia: Barasana-Eduria language (infobox native name),https://en.wikipedia.org/wiki/Barasana-Eduria_language
 bst,,ባስኬ፟ት,Wikipedia: Basketo language (infobox native name),https://en.wikipedia.org/wiki/Basketo_language
@@ -274,6 +275,7 @@ eve,,эвэды торэн,Wikipedia: Even language (infobox native name),https:
 evn,,Эвэды̄ турэ̄н,Wikipedia: Evenki language (infobox native name),https://en.wikipedia.org/wiki/Evenki_language
 evn,latn,Evedyy tureen,Wikipedia: Evenki language,https://en.wikipedia.org/wiki/Evenki_language
 fam,,Awol Fam,Wikipedia: Fam language (infobox native name),https://en.wikipedia.org/wiki/Fam_language
+ff,adlm,𞤆𞤵𞤤𞤢𞤪,Unicode CLDR (ff-Adlm locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/ff-Adlm/languages.json
 fia,arab,نُـٰوبين,Wikipedia: Nobiin,https://en.wikipedia.org/wiki/Nobiin
 fpe,,Pichi,Wikipedia: Pichinglis (infobox native name),https://en.wikipedia.org/wiki/Pichinglis
 frd,,Vaidida,Wikipedia: Fordata language (infobox native name),https://en.wikipedia.org/wiki/Fordata_language
@@ -322,6 +324,7 @@ har,,ጌይ ሲናን,Wikipedia: Harari language (infobox native name),https://e
 has,,X̄a'islak̓ala,Wikipedia: Haisla language (infobox native name),https://en.wikipedia.org/wiki/Haisla_language
 hbn,,Ebang,Wikipedia: Heiban language (infobox native name),https://en.wikipedia.org/wiki/Heiban_language
 hch,,Wixárika Niukiyari,Wikipedia: Huichol language (infobox native name),https://en.wikipedia.org/wiki/Huichol_language
+hi,latn,Hindi,Unicode CLDR (hi-Latn locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/hi-Latn/languages.json
 hid,,hiraaciré’,Wikipedia: Hidatsa language (infobox native name),https://en.wikipedia.org/wiki/Hidatsa_language
 hif,,Fiji Baat,Wikipedia: Fiji Hindi (text),https://en.wikipedia.org/wiki/Fiji_Hindi
 hif,deva,फ़िजी हिंदी,Wikipedia: Fiji Hindi,https://en.wikipedia.org/wiki/Fiji_Hindi
@@ -424,6 +427,7 @@ kpt,,К̄ӀирлӀе мац̄Ӏи,Wikipedia: Karata-Tukita language (infobox na
 kpy,,чавʼчывэн,Wikipedia: Koryak language (infobox native name),https://en.wikipedia.org/wiki/Koryak_language
 kre,,panãra pẽẽ,Wikipedia: Panará language (infobox native name),https://en.wikipedia.org/wiki/Panar%C3%A1_language
 krk,,аӈӄалҕакку,Wikipedia: Kerek language (infobox native name),https://en.wikipedia.org/wiki/Kerek_language
+ks,deva,कॉशुर,Unicode CLDR (ks-Deva locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/ks-Deva/languages.json
 ksd,,Tinata Tuna,Wikipedia: Tolai language (infobox native name),https://en.wikipedia.org/wiki/Tolai_language
 ksk,,Kaáⁿze Íe,Wikipedia: Kansa language (infobox native name),https://en.wikipedia.org/wiki/Kansa_language
 ktl,,کورۏشی,Wikipedia: Koroshi dialect (infobox native name),https://en.wikipedia.org/wiki/Koroshi_dialect
@@ -439,6 +443,8 @@ kvh,,Wana Modo,Wikipedia: Komodo language (infobox native name),https://en.wikip
 kwi,,Awa Pit,Wikipedia: Awa Pit language (infobox native name),https://en.wikipedia.org/wiki/Awa_Pit_language
 kwk,,Kwak̓wala,Wikipedia: Kwakʼwala (infobox native name),https://en.wikipedia.org/wiki/Kwak%CA%BCwala
 kxo,,Kapixaná,Wikipedia: Kanoê language (infobox native name),https://en.wikipedia.org/wiki/Kano%C3%AA_language
+kxv,latn,kuvi,Unicode CLDR (kxv-Latn locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/kxv-Latn/languages.json
+kxv,telu,కువి,Unicode CLDR (kxv-Telu locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/kxv-Telu/languages.json
 kyh,,Araráhih,Wikipedia: Karuk language (infobox native name),https://en.wikipedia.org/wiki/Karuk_language
 kyv,,কেৱট,Wikipedia: Kewat language (infobox native name),https://en.wikipedia.org/wiki/Kewat_language
 kzg,,シマユミタ,Wikipedia: Kikai language (infobox native name),https://en.wikipedia.org/wiki/Kikai_language
@@ -840,6 +846,7 @@ urz,,Jupaú,Wikipedia: Uru-Eu-Wau-Wau dialect (infobox native name),https://en.w
 ush,,اُݜوجو,Wikipedia: Ushoji language (infobox native name),https://en.wikipedia.org/wiki/Ushoji_language
 usp,,Tz’unun Tziij,Wikipedia: Uspantek language (infobox native name),https://en.wikipedia.org/wiki/Uspantek_language
 uz,cyrl,ўзбекча,Unicode CLDR (uz-Cyrl locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/uz-Cyrl/languages.json
+vai,latn,Vai,Unicode CLDR (vai-Latn locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/vai-Latn/languages.json
 var,,"Warihó, Warihío",Wikipedia: Huarijio language (infobox native name),https://en.wikipedia.org/wiki/Huarijio_language
 vay,,वायु,Wikipedia: Vayu language (infobox native name),https://en.wikipedia.org/wiki/Vayu_language
 veo,,Mitsqanaqa'n,Wikipedia: Ventureño language (infobox native name),https://en.wikipedia.org/wiki/Venture%C3%B1o_language

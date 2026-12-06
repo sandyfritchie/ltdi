@@ -188,6 +188,13 @@ function localeTile(g) {
     <span class="mark" aria-hidden="true">${lv ? '✓' : '–'}</span>
     <div><span class="by">Unicode CLDR</span><b>Locale data</b><small>${lv ? 'Dates and numbers' : `<span class="vis">${below ? 'Below basic' : 'Not in CLDR'}</span>`}</small></div></a>`;
 }
+// SIL's locale data (SLDR), shown where it has the language
+function sldrTile(g) {
+  if (!g || !g.value) return '';
+  return `<a class="tile on" href="${esc(g.url)}" target="_blank" rel="noopener" title="${esc([g.source, g.note].filter(Boolean).join('\n'))}">
+    <span class="mark" aria-hidden="true">✓</span>
+    <div><span class="by">SIL SLDR</span><b>Locale data</b><small>Character set</small></div></a>`;
+}
 // Commercial use: what each open resource's licence permits (resources.csv: yes, no, varies)
 const fmtHours = h => h >= 10 ? `${Math.round(h).toLocaleString()} hours` : `${(+h).toFixed(1)} hours`;
 // Licensed corpora shown on a page: the largest first (by hours where given), at most LICENSED_SHOWN
@@ -309,7 +316,7 @@ const SRC_LINK = { 'Apple iOS QuickType keyboard features': 'Features', 'Azure T
   'Firefox interface translations': 'Translations', 'MediaWiki interface translations (translatewiki.net)': 'translatewiki.net',
   'Android system translations (AOSP framework resources)': 'Translations',
   'Anthropic multilingual support (Claude Fable 5.2, Global-MMLU)': 'Global-MMLU', 'OpenAI MMMLU (o3-high)': 'MMMLU', 'OpenAI MMLU (o3-high)': 'MMLU',
-  'Unicode CLDR': 'Coverage', 'MADLAD-400 (clean)': 'MADLAD-400', 'Universal Dependencies 2.19': 'Universal Dependencies',
+  'Unicode CLDR': 'Coverage', 'SIL Locale Data Repository (SLDR)': 'Locale', 'MADLAD-400 (clean)': 'MADLAD-400', 'Universal Dependencies 2.19': 'Universal Dependencies',
   'Open speech datasets': 'Datasets', 'PanLex (2024-03-01 dump)': 'PanLex', 'Public benchmarks': 'Benchmarks',
   'Corpus Crawler word-frequency lists': 'Corpus Crawler', 'StatCounter Global Stats': 'StatCounter', 'Wikimedia pageviews': 'Pageviews' };
 const srcText = (src, prov) => SRC_LINK[src] || (/^(?:Global PIQA|MMLU-ProX|AfroBench): /.test(src) ? src.split(':')[0] : prov ? 'Languages' : src);
@@ -375,6 +382,8 @@ function sourcesPanel(l) {
       if (t.indicator) {
         const f = facts[t.indicator];
         if (f) rows.push(provRow('Unicode CLDR', f, { detailCol: true, detail: esc(CLDR_LEVEL[Math.round(f.value)] || '') }));
+        const g = t.also && facts[t.also.indicator];
+        if (g && g.value) rows.push(provRow('SIL SLDR', g, { detailCol: true, detail: 'Character set' }));
       } else for (const id of techIds(t, tk, facts)) {
         const f = facts[id];
         if (!f) continue;
@@ -428,9 +437,9 @@ const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', int
 const SVC_NOUN = { keyboard: 'keyboards', llm: 'providers', assistant: 'assistants', interface: 'platforms' };
 function techStatus(l, tk, t, facts) {
   const on = id => { const f = facts[id]; return !!f && (f.unit === 'bool' ? !!f.value : true); };
-  if (t.indicator) {  // locale data: CLDR's coverage level
+  if (t.indicator) {  // locale data: CLDR's coverage level, or SIL's locale data where CLDR has none
     const f = facts[t.indicator], lv = f ? Math.round(f.value) : 0;
-    return CLDR_LEVEL[lv];
+    return !lv && t.also && on(t.also.indicator) ? "In SIL's locale data" : CLDR_LEVEL[lv];
   }
   if (t.any_tool) return [...(t.consumer || []), ...(t.open || []), ...(t.regional || [])].some(on) ? 'Recognised' : 'Not recognised';
   const cons = t.consumer || [];
@@ -451,7 +460,7 @@ function dimPanel(l, key, color) {
       const s = d.indicators[tk], sv = s == null ? '–' : s.toFixed(2);
       const ids = t.indicator ? [] : techIds(t, tk, facts), tile = id => svcTile(id, facts);
       const bench = ids.filter(id => MEASURED_IDS.has(id) && facts[id]);
-      const svcs = t.indicator ? localeTile(facts[t.indicator])
+      const svcs = t.indicator ? localeTile(facts[t.indicator]) + (t.also ? sldrTile(facts[t.also.indicator]) : '')
         : ids.filter(id => !bench.includes(id)).map(tile).join('');
       const open = techOpen.has(tk);
       // the tile: the score top right, what's offered and the bar; a click opens it across its grid's first row, with the

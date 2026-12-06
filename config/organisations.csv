@@ -12,6 +12,7 @@ asr_open_omnilingual,Meta AI,Company research lab,https://ai.meta.com/research/,
 speech_multilingual_librispeech,Meta AI,Company research lab,https://ai.meta.com/research/,https://www.openslr.org/94/
 asr_open_whisper,OpenAI,Company,https://openai.com/,https://github.com/openai/whisper
 cldr_coverage,Unicode Consortium,Standards body,https://cldr.unicode.org/,https://cldr.unicode.org/
+sldr_locale,SIL Global,Nonprofit,https://www.sil.org/,https://github.com/silnrsi/sldr
 ui_firefox,Mozilla's volunteer localisers,Volunteer community,https://pontoon.mozilla.org/,https://pontoon.mozilla.org/
 ocr_open_tesseract,Tesseract OCR project,Open-source project,https://github.com/tesseract-ocr,https://github.com/tesseract-ocr/tessdata_best
 proof_hunspell,LibreOffice community,Open-source project,https://www.libreoffice.org/,https://github.com/LibreOffice/dictionaries
