@@ -1037,18 +1037,12 @@ const ONLY_IF_MEASURED = new Set(['llm_afrobench_gpt4o', 'llm_afrobench_gemini',
 // language would be noise
 const LISTED_ONLY = new Set(Object.values(DATA.config.dimensions.tech.technologies).flatMap(t => t.listed_only || []));
 const regionalOn = (t, facts) => (t.regional || []).filter(id => facts[id] && facts[id].value);
-// stdOn: for a technology a variety's speakers can use in their standard only in part (text-to-speech), the
-// standard's services: the tile stays off, and says the standard is available there
 // Shorter names on the provider tiles, so each fits on one line (the provider is named above it)
 const TILE_NAME = { va_google_assistant: 'Assistant', va_claude_voice: 'Voice mode', lid_azure: 'Azure Language', ocr_abbyy: 'FineReader' };
 // and shorter descriptions: no bracketed detail, benchmark year or long product name (all in the sources below)
 const tileKind = k => k.replace(/ \(.*\)$/, '').replace(/, \d{4}$/, '').replace('Open model language list', 'Model language list')
   .replace('Live Translate and Interpreter', 'Live Translate').replace('AfroBench translation', 'AfroBench');
-function svcTile(id, own, open, via, wname, stdOn) {
-  // a spoken variety: where it isn't offered itself but its written standard is, the tile shows that
-  const ownOn = own[id] && (own[id].unit === 'bool' ? !!own[id].value : true);
-  const thru = !ownOn && via && via[id] && (via[id].unit === 'bool' ? !!via[id].value : true);
-  const facts = thru ? { ...own, ...via } : own;
+function svcTile(id, facts) {  // a language's own support only: a written standard's is on the standard's page
   const f = facts[id];
   let [name, kind, prov] = SVC[id] || [id, '', ''];
   if (TILE_NAME[id]) name = TILE_NAME[id];
@@ -1064,11 +1058,10 @@ function svcTile(id, own, open, via, wname, stdOn) {
   const measured = ['% of English', 'accuracy', 'chrF'].includes(f.unit);
   // figures, features and levels are in "Sources", not on the tile; hover still has the source
   const hover = [f.source, lo ? 'Not in the app\u2019s language setting. The provider says the assistant can be used in other languages too, so the Index leaves this out rather than counting it as missing.' : ''].filter(Boolean).join('\n');
-  const detail = thru ? `Through ${wname}` : !on && stdOn && stdOn.has(id) ? `${wname} is available` : '';
   const res = measured && on ? result(f) : '';
-  return `<a class="tile ${thru ? 'thru' : res ? 'res' : on ? 'on' : 'off'}"${pv} href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
-    ${res ? '' : `<span class="mark" aria-hidden="true">${thru ? '↳' : on ? '✓' : '–'}</span>`}
-    <div>${by}<b>${esc(name)}</b>${res ? `<span class="res-l"><span class="res-v">${esc(res)}</span><small>${esc(kind)}</small></span>` : `<small>${lo ? 'Not in app settings' : esc(kind)}</small>`}${detail ? `<span class="det">${esc(detail)}</span>` : ''}</div></a>`;
+  return `<a class="tile ${res ? 'res' : on ? 'on' : 'off'}"${pv} href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
+    ${res ? '' : `<span class="mark" aria-hidden="true">${on ? '✓' : '–'}</span>`}
+    <div>${by}<b>${esc(name)}</b>${res ? `<span class="res-l"><span class="res-v">${esc(res)}</span><small>${esc(kind)}</small></span>` : `<small>${lo ? 'Not in app settings' : esc(kind)}</small>`}</div></a>`;
 }
 
 // A technology's services, in tile order: providers alphabetically (those covering some regions where they offer it), open source,
@@ -1083,15 +1076,13 @@ function techIds(t, tk, facts) {
 }
 // Locale data: CLDR's coverage level, a tile of its own since no service offers it
 const CLDR_LEVEL = ['Not in CLDR', 'Basic coverage', 'Moderate coverage', 'Modern coverage'];
-function localeTile(f, vf, wname) {
-  const thru = vf && (!f || vf.value > f.value);
-  const g = thru ? vf : f;
+function localeTile(g) {
   if (!g) return `<div class="tile off"><span class="mark" aria-hidden="true">–</span><div><span class="by">Unicode CLDR</span><b>Locale data</b><small><span class="vis">Not in CLDR</span></small></div></div>`;
-  const lv = Math.round(g.value), det = thru ? `Through ${wname}` : '';
+  const lv = Math.round(g.value);
   const below = !lv && /below basic/.test(g.note);
-  return `<a class="tile ${thru ? 'thru' : lv ? 'on' : 'off'}" href="${esc(g.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc([g.source, g.note].filter(Boolean).join('\n'))}">
-    <span class="mark" aria-hidden="true">${thru ? '↳' : lv ? '✓' : '–'}</span>
-    <div><span class="by">Unicode CLDR</span><b>Locale data</b><small>${lv ? 'Dates and numbers' : `<span class="vis">${below ? 'Below basic' : 'Not in CLDR'}</span>`}</small>${det ? `<span class="det">${esc(det)}</span>` : ''}</div></a>`;
+  return `<a class="tile ${lv ? 'on' : 'off'}" href="${esc(g.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc([g.source, g.note].filter(Boolean).join('\n'))}">
+    <span class="mark" aria-hidden="true">${lv ? '✓' : '–'}</span>
+    <div><span class="by">Unicode CLDR</span><b>Locale data</b><small>${lv ? 'Dates and numbers' : `<span class="vis">${below ? 'Below basic' : 'Not in CLDR'}</span>`}</small></div></a>`;
 }
 // Commercial use: what each open resource's licence permits (resources.csv: yes, no, varies)
 const fmtHours = h => h >= 10 ? `${Math.round(h).toLocaleString()} hours` : `${(+h).toFixed(1)} hours`;
@@ -1227,7 +1218,7 @@ const srcLinks = (fs, prov) => { const seen = new Set(), out = [];
   return out.length ? out.join('<br>') : esc(srcText(fs[0].source, prov)); };
 function provRow(label, f, o = {}) {
   const more = (o.extra || []).filter(g => g && g.source && g.source !== f.source);
-  return `<tr><td><b>${esc(label.replace(/ \([^)]*\)/g, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'Hugging Face datasets'))}</b>${o.thru ? ` <span class="muted">through ${esc(o.thru)}</span>` : ''}</td>
+  return `<tr><td><b>${esc(label.replace(/ \([^)]*\)/g, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'Hugging Face datasets'))}</b></td>
     <td>${srcLinks([f, ...more], o.prov)}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td>${o.detailCol ? `<td class="det">${o.detail || ''}</td>` : ''}<td>${esc(brevity([...new Set((o.notes || [f.note]).filter(Boolean))].join(' ')))}</td></tr>`;
 }
 // Who measured a quality figure, as marks on it: * by its makers, † on test data that isn't public (a key under the table)
@@ -1268,28 +1259,23 @@ const TW = '<span class="tw" aria-hidden="true"></span>';
 // Every source on the page in one table, at its foot: a group for each technology, then the data measures,
 // so a name isn't repeated on every line; open speech in detail after it
 function sourcesPanel(l) {
-  const facts = DATA.facts[l.code] || {}, vfacts = (DATA.via || {})[l.code], w = BY[l.written_in], wname = w ? w.name : '';
+  const facts = DATA.facts[l.code] || {};
   let body = '', marks = '';
   const head = cols => `<thead><tr>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>`;
   const groups = [];
   {
     for (const [tk, t] of Object.entries(CFG.tech.technologies)) {
       const rows = [];
-      const add = (fs, thru) => {
-        if (t.indicator) {
-          const f = fs && fs[t.indicator];
-          if (f) rows.push(provRow('Unicode CLDR', f, { thru, detailCol: true, detail: esc(CLDR_LEVEL[Math.round(f.value)] || '') }));
-          return;
-        }
-        for (const id of techIds(t, tk, facts)) {
-          const f = fs && fs[id];
-          if (!f || (thru && f === facts[id])) continue;
-          const x = svcFacts(id, fs);
-          marks += x.marks + (/WER/.test(x.detail) ? 'W' : '');
-          rows.push(provRow((SVC[id] || [])[0] || DATA.labels[id] || id, f, { thru, detailCol: true, detail: x.detail, notes: x.notes, extra: x.extra, prov: (SVC[id] || [])[2] }));
-        }
-      };
-      add(facts); if (vfacts) add(vfacts, wname);
+      if (t.indicator) {
+        const f = facts[t.indicator];
+        if (f) rows.push(provRow('Unicode CLDR', f, { detailCol: true, detail: esc(CLDR_LEVEL[Math.round(f.value)] || '') }));
+      } else for (const id of techIds(t, tk, facts)) {
+        const f = facts[id];
+        if (!f) continue;
+        const x = svcFacts(id, facts);
+        marks += x.marks + (/WER/.test(x.detail) ? 'W' : '');
+        rows.push(provRow((SVC[id] || [])[0] || DATA.labels[id] || id, f, { detailCol: true, detail: x.detail, notes: x.notes, extra: x.extra, prov: (SVC[id] || [])[2] }));
+      }
       if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${esc(t.label)}</th></tr>${rows.join('')}</tbody>`);
     }
   }
@@ -1297,7 +1283,6 @@ function sourcesPanel(l) {
     const rows = [];
     const add = (label, id) => {
       if (facts[id]) rows.push(provRow(label, facts[id], { detailCol: true, detail: esc(showValue(facts[id])) }));
-      if (vfacts && vfacts[id] && vfacts[id] !== facts[id]) rows.push(provRow(label, vfacts[id], { thru: wname, detailCol: true, detail: esc(showValue(vfacts[id])) }));
     };
     for (const [ik, spec] of Object.entries(CFG.data.indicators)) {
       add(spec.label, ik);
@@ -1332,10 +1317,10 @@ const DATA_FIRST = ['web_text_words', 'parallel_sentences', 'wikipedia_articles'
 const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface' };
 // the identifiers show
 const SVC_NOUN = { keyboard: 'keyboards', llm: 'providers', assistant: 'assistants', interface: 'platforms' };
-function techStatus(l, tk, t, facts, via) {
-  const on = id => { const f = facts[id] || (via && via[id]); return !!f && (f.unit === 'bool' ? !!f.value : true); };
+function techStatus(l, tk, t, facts) {
+  const on = id => { const f = facts[id]; return !!f && (f.unit === 'bool' ? !!f.value : true); };
   if (t.indicator) {  // locale data: CLDR's coverage level
-    const f = facts[t.indicator] || (via && via[t.indicator]), lv = f ? Math.round(f.value) : 0;
+    const f = facts[t.indicator], lv = f ? Math.round(f.value) : 0;
     return CLDR_LEVEL[lv];
   }
   if (t.any_tool) return [...(t.consumer || []), ...(t.open || []), ...(t.regional || [])].some(on) ? 'Recognised' : 'Not recognised';
@@ -1346,7 +1331,6 @@ function techStatus(l, tk, t, facts, via) {
 }
 function dimPanel(l, key, color) {
   const d = l.dimensions[key], facts = DATA.facts[l.code] || {}, cfg = CFG[key];
-  const vfacts = (DATA.via || {})[l.code], w = BY[l.written_in], wname = w ? w.name : '';
   let body = '', provMenu = '';
   if (key === 'tech') {
     // a menu of the providers with a tile on the page, as on the other views: choosing one highlights its tiles
@@ -1356,10 +1340,9 @@ function dimPanel(l, key, color) {
     const tiles = [];
     for (const [tk, t] of Object.entries(cfg.technologies)) {
       const s = d.indicators[tk], sv = s == null ? '–' : s.toFixed(2);
-      const partial = w && (DATA.config.written_standard?.partial || {})[tk];
-      const ids = t.indicator ? [] : techIds(t, tk, facts), tile = id => svcTile(id, facts, (t.open || []).includes(id), vfacts, wname, partial ? w._offers : null);
+      const ids = t.indicator ? [] : techIds(t, tk, facts), tile = id => svcTile(id, facts);
       const bench = ids.filter(id => MEASURED_IDS.has(id) && facts[id]);
-      const svcs = t.indicator ? localeTile(facts[t.indicator], vfacts && vfacts[t.indicator], wname)
+      const svcs = t.indicator ? localeTile(facts[t.indicator])
         : ids.filter(id => !bench.includes(id)).map(tile).join('');
       const open = techOpen.has(tk);
       // the tile: the score top right, what's offered and the bar; a click opens it across its grid's first row, with the
@@ -1367,7 +1350,7 @@ function dimPanel(l, key, color) {
       tiles.push(`<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
         <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-${tk}">
         <span class="dt-h">${TICON[tk] || ''}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${sv}</span></span>
-        <small>${esc(techStatus(l, tk, t, facts, partial ? null : vfacts))}</small>${s == null ? '' : bar(s)}</button>
+        <small>${esc(techStatus(l, tk, t, facts))}</small>${s == null ? '' : bar(s)}</button>
         <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</div></div>`);
     }
     body += tileRows('tech', tiles, 'More');
@@ -1396,7 +1379,7 @@ function dimPanel(l, key, color) {
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
   return `<section class="dim wide${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" style="--c:var(${color})"><div class="dim-top"><h3>${esc(CFG[key].label)}${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(cfg.technologies).length ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></h3></div>
-    <div class="dim-body">${d.raw < d.score ? `<div class="thru-dim">${d.raw.toFixed(3)} before the floor of ${DATA.config.meta.floor}</div>` : ''}${body}</div></section>`;
+    <div class="dim-body">${body}</div></section>`;
 }
 
 // Its codes, each linking to where it's defined or described: a small box beside the endonym
