@@ -1,0 +1,145 @@
+"""Hear the language: Article 1 of the Universal Declaration of Human Rights, read aloud, from Wikimedia Commons.
+
+Wikimedia's Language samples project collects recordings of Article 1 in as many languages as possible on
+Commons (Category:Audio recordings of Article 1 of the Universal Declaration of Human Rights, under free
+licences; some cut from LibriVox's public-domain readings). The same text the language's page shows as its
+writing sample, so a reader hears what they see, with nothing chosen at random.
+
+Each file's language comes from its Commons categories ("German pronunciation", "Audio files in Swahili",
+"Welsh language"), else from the code its name starts with ("De-…", "cy-…"), else from a language name in
+its name. One recording per language: the shortest that's long enough to be the whole article.
+
+Runs on GitHub Actions (udhr-audio.yml), since Wikimedia's sites aren't reachable from every network:
+  python -m ltdi.collectors.udhr_audio   -> data/udhr_audio.csv
+"""
+
+from __future__ import annotations
+
+import csv
+import html
+import json
+import re
+import sys
+import time
+import urllib.parse
+
+from .. import DATA
+from ..crosswalk import to_ltdi
+from ..http import fetch
+
+COMMONS = "https://commons.wikimedia.org/w/api.php"
+CATEGORIES = ["Category:Audio recordings of Article 1 of the Universal Declaration of Human Rights",
+              "Category:Audiorecordings of Article 1 of the Universal Declaration of Human Rights"]
+OUT = DATA / "udhr_audio.csv"
+FIELDS = ["language", "file", "mp3", "seconds", "licence", "artist", "how", "page"]
+MIN_SECONDS, MAX_SECONDS = 6, 120  # Article 1 read aloud: about 10 to 40 seconds
+
+
+def api(params: dict) -> dict:
+    url = COMMONS + "?" + urllib.parse.urlencode(params | {"format": "json", "formatversion": 2})
+    return json.loads(fetch(url, cache=False))
+
+
+def members(cat: str, kind: str) -> list[str]:
+    out, cont = [], {}
+    while True:
+        d = api({"action": "query", "list": "categorymembers", "cmtitle": cat, "cmtype": kind, "cmlimit": 500} | cont)
+        out += [m["title"] for m in d.get("query", {}).get("categorymembers", [])]
+        if "continue" not in d:
+            return out
+        cont = d["continue"]
+
+
+def all_files() -> list[str]:
+    """The files in the category and its subcategories (two levels down)"""
+    seen, files, todo = set(), [], [(c, 0) for c in CATEGORIES]
+    while todo:
+        cat, depth = todo.pop()
+        if cat in seen:
+            continue
+        seen.add(cat)
+        files += members(cat, "file")
+        if depth < 2:
+            todo += [(c, depth + 1) for c in members(cat, "subcat")]
+    return sorted(set(files))
+
+
+def info(titles: list[str]) -> dict[str, dict]:
+    """{file: {"mp3", "seconds", "licence", "artist", "categories"}}"""
+    out = {}
+    for i in range(0, len(titles), 50):
+        d = api({"action": "query", "titles": "|".join(titles[i:i + 50]), "prop": "videoinfo|imageinfo|categories",
+                 "viprop": "derivatives|url|size", "iiprop": "extmetadata", "cllimit": "max",
+                 "iiextmetadatafilter": "LicenseShortName|Artist"})
+        for p in d["query"]["pages"]:
+            vi = (p.get("videoinfo") or [{}])[0]
+            meta = ((p.get("imageinfo") or [{}])[0]).get("extmetadata", {})
+            mp3 = next((x["src"] for x in vi.get("derivatives", []) if x.get("type", "").startswith("audio/mpeg")), None)
+            artist = re.sub(r"<[^>]+>", "", html.unescape(meta.get("Artist", {}).get("value", ""))).strip()
+            out[p["title"]] = {"mp3": mp3 or vi.get("url", ""), "seconds": vi.get("duration"),
+                               "licence": meta.get("LicenseShortName", {}).get("value", ""), "artist": artist[:80],
+                               "categories": [c["title"][9:] for c in p.get("categories", [])]}
+        time.sleep(0.5)
+    return out
+
+
+def namer() -> dict[str, str]:
+    """{lower-case English name: code} for the Index's languages, their main names before other names"""
+    langs = json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
+    out = {}
+    for l in langs:
+        for n in l.get("alt_names") or []:
+            out.setdefault(n.lower(), l["code"])
+    for l in langs:
+        out[l["name"].lower()] = l["code"]
+        out[re.sub(r" \(.*\)$", "", l["name"]).lower()] = l["code"]
+    return out
+
+
+CAT_LANG = [r"^(.+?) pronunciation$", r"^Audio files in (.+)$", r"^Spoken (.+)$", r"^(.+?) language$",
+            r"^Article 1 of the Universal Declaration of Human Rights in (.+)$", r"^(.+?) audio files$"]
+
+
+def language(title: str, cats: list[str], names: dict[str, str]) -> tuple[str | None, str]:
+    for c in cats:
+        for pat in CAT_LANG:
+            m = re.match(pat, c)
+            if m and m.group(1).lower() in names:
+                return names[m.group(1).lower()], f"category: {c}"
+    stem = title[5:].rsplit(".", 1)[0]
+    m = re.match(r"^([A-Za-z]{2,3})[-_ ]", stem)
+    if m and to_ltdi(m.group(1).lower()):
+        return to_ltdi(m.group(1).lower()), f"file name code: {m.group(1)}"
+    words = re.sub(r"[_\-().,]", " ", stem).lower()
+    hits = [n for n in names if len(n) > 3 and re.search(rf"\b{re.escape(n)}\b", words)]
+    if hits:
+        best = max(hits, key=len)
+        return names[best], f"file name: {best}"
+    return None, ""
+
+
+def main(argv=None):
+    files = all_files()
+    print(f"{len(files)} files", flush=True)
+    meta, names = info(files), namer()
+    by_lang: dict[str, list[dict]] = {}
+    for t in files:
+        m = meta.get(t, {})
+        code, how = language(t, m.get("categories", []), names)
+        secs = m.get("seconds")
+        print(f"  {t} -> {code or '?'} ({how or 'no language found'}; {secs and round(secs)}s; {m.get('licence')})", flush=True)
+        if not code or not m.get("mp3") or not secs or not MIN_SECONDS <= secs <= MAX_SECONDS:
+            continue
+        by_lang.setdefault(code, []).append({"language": code, "file": t[5:], "mp3": m["mp3"], "seconds": round(secs, 1),
+                                             "licence": m.get("licence", ""), "artist": m.get("artist", ""), "how": how,
+                                             "page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(t.replace(" ", "_"))})
+    rows = [min(v, key=lambda r: r["seconds"]) for _, v in sorted(by_lang.items())]
+    with OUT.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+    print(f"wrote {OUT}: Article 1 read aloud for {len(rows)} languages")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,28 @@
+# Finds a recording of Article 1 of the UDHR for each language (ltdi/collectors/udhr_audio.py), from
+# Wikimedia Commons, which isn't reachable from every network. Run by hand (Actions ->
+# UDHR audio -> Run workflow); it commits data/udhr_audio.csv, with the site
+# rebuilt, and publishes it (.github/actions/rebuild).
+name: UDHR audio
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write  # to start Publish site
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Find recordings
+        run: python -m ltdi.collectors.udhr_audio
+      - uses: ./.github/actions/rebuild
+        with:
+          add: data/udhr_audio.csv
+          message: "UDHR audio: recordings from run ${{ github.run_id }}"
