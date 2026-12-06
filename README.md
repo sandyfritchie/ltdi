@@ -243,7 +243,8 @@ filters but not the provider filter. Each language's page has a small map of its
 Areas are Glottography's digitisation of Asher & Moseley's *Atlas of the World's Languages* (2007,
 contemporary version), except where Glottography's digitisation of Wikipedia's list of official languages
 by country (2024) fits the language's countries clearly better (`ltdi/areas.py`): English, Swahili, Korean,
-Lao, Kyrgyz and Guarani. The fit is scored against LinguaMeta's countries and speakers, so a whole-country
+Lao, Kyrgyz and Guarani. French, Spanish, Portuguese and Arabic are always drawn that way too (the atlas draws
+Arabic's spoken varieties, not the standard language). The fit is scored against LinguaMeta's countries and speakers, so a whole-country
 area for a minority language (Hindi across India, Bolivia's 36 official languages across Bolivia) scores
 low and isn't used. Glottography's official-language data has no area for English in the Philippines.
 The basemap is Natural Earth (via world-atlas) in the Equal Earth projection.

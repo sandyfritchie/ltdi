@@ -43,8 +43,8 @@ OFFICIAL_FILE = "cldf/languages.geojson"
 SWITCH_MARGIN = 0.15  # F-score the official-language area must gain over the atlas's
 SWITCH_MIN = 0.3
 # always drawn across the countries where they're official, as on both maps the atlas draws them only where
-# they're the main language
-ALWAYS_OFFICIAL = {"en", "fr", "es", "pt"}
+# they're the main language (Arabic, the standard language, not at all: the atlas draws the spoken varieties)
+ALWAYS_OFFICIAL = {"en", "fr", "es", "pt", "ar"}
 TOLERANCE = 0.5  # pixels at the basemap's 1000-pixel width
 MIN_AREA = 0.3   # square pixels: smaller fragments are dropped
 
@@ -206,9 +206,9 @@ def main() -> None:
                       if r["indicator"] == "population" and r["value"]}
     chosen = {code: prepare(g) for code, g in atlas.items()}
     switched = []
-    for code in sorted(set(official) & set(atlas)):
+    for code in sorted(set(official) & (set(atlas) | ALWAYS_OFFICIAL)):
         alt = prepare(official[code]).buffer(0)
-        f_atlas = fit(langs[code], chosen[code].buffer(0), shapes, tree, ccodes, population)
+        f_atlas = fit(langs[code], chosen[code].buffer(0), shapes, tree, ccodes, population) if code in chosen else 0.0
         f_alt = fit(langs[code], alt, shapes, tree, ccodes, population)
         if code in ALWAYS_OFFICIAL or (f_alt >= SWITCH_MIN and f_alt > f_atlas + SWITCH_MARGIN):
             chosen[code] = alt
