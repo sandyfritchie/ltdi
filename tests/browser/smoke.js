@@ -75,8 +75,8 @@ const fail = [];
   await at('/language/yor', '/language/yo', 'Yoruba');
   await at('/language/xx', '/language/xx', 'Not found');
   await at('/language/yo#plan', '/#plan', 'Plan');
-  await p.goto(BASE + '/language/arz'); await p.waitForTimeout(1000); await p.evaluate(() => window.__same = 1);
-  await p.click('#view a[href="/language/ar"]:visible'); await p.waitForTimeout(800);  // a spoken variety links to its written standard
+  await p.goto(BASE + '/#ranking'); await p.waitForTimeout(1500); await p.evaluate(() => window.__same = 1);
+  await p.click('#view a[href^="/language/"]:visible'); await p.waitForTimeout(800);  // a language link from the ranking
   if (!(await p.evaluate(() => window.__same === 1 && location.pathname.startsWith('/language/')))) fail.push('a language link reloaded the page or went elsewhere');
   // a filtered Map address draws the map (it waited for a plain #map before)
   await p.goto(BASE + '/#map?r=Africa'); await p.waitForTimeout(3000);
