@@ -110,7 +110,12 @@ def autonyms() -> dict[str, dict]:
     if not path.exists():
         return {}
     with path.open(encoding="utf-8") as f:
-        return {r["code"]: r for r in csv.DictReader(x for x in f if not x.startswith("#"))}
+        rows = list(csv.DictReader(x for x in f if not x.startswith("#")))
+    out = {r["code"]: r for r in rows if not r.get("script")}
+    for r in rows:  # names in its other scripts
+        if r.get("script"):
+            out.setdefault(r["code"], {"code": r["code"], "autonym": None}).setdefault("others", {})[r["script"]] = r
+    return out
 
 
 def script_names() -> dict[str, str]:
@@ -369,10 +374,15 @@ def main() -> None:
         lang["name"] = row.get("name") or lang["name"] or code
         lang["note"] = row.get("note") or macros.get(code, {}).get("note") or ""
         apply_overrides(lang, row, locales)
-        if code in endonyms:  # an empty one: none in its main script was found
-            lang["autonym"] = endonyms[code]["autonym"] or None
+        e = endonyms.get(code, {})
+        if "source" in e:  # an empty one: none in its main script was found
+            lang["autonym"] = e["autonym"] or None
             if lang["autonym"]:
-                lang["autonym_source"] = [endonyms[code]["source"], endonyms[code]["url"]]
+                lang["autonym_source"] = [e["source"], e["url"]]
+        if lang["autonym"] and e.get("others"):  # and in its other scripts, in their order: српски · srpski
+            lang["autonyms"] = [[lang["scripts"][0], lang["autonym"]]] + [
+                [sc, e["others"][sc]["autonym"]] for sc in lang["scripts"][1:] if sc in e["others"]]
+            lang["autonyms_source"] = {sc: [e["others"][sc]["source"], e["others"][sc]["url"]] for sc, _ in lang["autonyms"][1:]}
         if not lang["glottocode"] and members.get(code):
             # a macrolanguage scored as the language vendors mean by it takes that language's glottocode
             # (Azerbaijani North Azerbaijani's), the most-spoken one where it absorbs more than one

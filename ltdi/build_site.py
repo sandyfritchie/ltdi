@@ -365,7 +365,7 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
                               **({"lookalikes": eng[l["code"]]["lookalikes"]} if "lookalikes" in eng.get(l["code"], {}) else {}),
                               **({"literacy": lit[l["code"]]} if l["code"] in lit else {}),
                               **{k: l.get(k) for k in PROFILE}}
-        langs.append({k: l.get(k) for k in SUMMARY} | {
+        langs.append({k: l.get(k) for k in SUMMARY} | ({"autonym": " · ".join(n for _, n in l["autonyms"])} if l.get("autonyms") else {}) | {
             "scores": {k: d["score"] for k, d in l["dimensions"].items()},
             # unfloored dimension scores, shown where the floor lifts a dimension (and used for the rank)
             "raw": {k: d["raw"] for k, d in l["dimensions"].items() if d["raw"] < d["score"]} or None,

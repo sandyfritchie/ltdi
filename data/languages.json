@@ -18390,6 +18390,22 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/az.json",
   "note": "Vendors' 'Azerbaijani' is North Azerbaijani. South Azerbaijani (azb) is separate.",
+  "autonyms": [
+   [
+    "latn",
+    "Azərbaycanca"
+   ],
+   [
+    "cyrl",
+    "азәрбајҹан"
+   ]
+  ],
+  "autonyms_source": {
+   "cyrl": [
+    "Unicode CLDR (az-Cyrl locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/az-Cyrl/languages.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "review",
@@ -22753,6 +22769,22 @@
    "Wikipedia: Beja language (infobox native name)",
    "https://en.wikipedia.org/wiki/Beja_language"
   ],
+  "autonyms": [
+   [
+    "arab",
+    "تُبڈاوِ"
+   ],
+   [
+    "latn",
+    "Bidhaawyeet"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Wikipedia: Beja language",
+    "https://en.wikipedia.org/wiki/Beja_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -23821,6 +23853,22 @@
    "Wikipedia: Badaga language (infobox native name)",
    "https://en.wikipedia.org/wiki/Badaga_language"
   ],
+  "autonyms": [
+   [
+    "taml",
+    "படக"
+   ],
+   [
+    "knda",
+    "ಬಡಗ"
+   ]
+  ],
+  "autonyms_source": {
+   "knda": [
+    "Wikipedia: Badaga language",
+    "https://en.wikipedia.org/wiki/Badaga_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -25217,6 +25265,22 @@
    "Wikipedia: Bhadarwahi language (infobox native name)",
    "https://en.wikipedia.org/wiki/Bhadarwahi_language"
   ],
+  "autonyms": [
+   [
+    "deva",
+    "भद्रवाही"
+   ],
+   [
+    "arab",
+    "بھدرواہی"
+   ]
+  ],
+  "autonyms_source": {
+   "arab": [
+    "Wikipedia: Bhadarwahi language",
+    "https://en.wikipedia.org/wiki/Bhadarwahi_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -40674,6 +40738,22 @@
    "Wikipedia: Bilen language (infobox native name)",
    "https://en.wikipedia.org/wiki/Bilen_language"
   ],
+  "autonyms": [
+   [
+    "latn",
+    "Blin"
+   ],
+   [
+    "ethi",
+    "ብሊን"
+   ]
+  ],
+  "autonyms_source": {
+   "ethi": [
+    "Wikipedia: Bilen language",
+    "https://en.wikipedia.org/wiki/Bilen_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -44295,6 +44375,22 @@
    "Wikipedia: Eastern Min (infobox native name)",
    "https://en.wikipedia.org/wiki/Eastern_Min"
   ],
+  "autonyms": [
+   [
+    "hans",
+    "平話"
+   ],
+   [
+    "latn",
+    "Mìng-dĕ̤ng-ngṳ̄"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "LinguaMeta",
+    "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/cdo.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -45581,6 +45677,22 @@
   "region": "Americas",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/chr.json",
   "note": "",
+  "autonyms": [
+   [
+    "cher",
+    "ᏣᎳᎩ"
+   ],
+   [
+    "latn",
+    "Tsalagi Gawonihisdi"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Wikipedia: Cherokee language",
+    "https://en.wikipedia.org/wiki/Cherokee_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -45814,6 +45926,22 @@
    "Wikipedia: Cia-Cia language (infobox native name)",
    "https://en.wikipedia.org/wiki/Cia-Cia_language"
   ],
+  "autonyms": [
+   [
+    "latn",
+    "Bahasa Ciacia"
+   ],
+   [
+    "hang",
+    "바하사 찌아찌아"
+   ]
+  ],
+  "autonyms_source": {
+   "hang": [
+    "Wikipedia: Cia-Cia language",
+    "https://en.wikipedia.org/wiki/Cia-Cia_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -46290,6 +46418,22 @@
    "Wikipedia: Cham language (infobox native name)",
    "https://en.wikipedia.org/wiki/Cham_language"
   ],
+  "autonyms": [
+   [
+    "arab",
+    "چم"
+   ],
+   [
+    "cham",
+    "ꨌꩌ"
+   ]
+  ],
+  "autonyms_source": {
+   "cham": [
+    "Wikipedia: Cham language",
+    "https://en.wikipedia.org/wiki/Cham_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -50086,6 +50230,22 @@
    "Wikipedia: Pu–Xian Min (infobox native name)",
    "https://en.wikipedia.org/wiki/Pu–Xian_Min"
   ],
+  "autonyms": [
+   [
+    "hans",
+    "莆仙語"
+   ],
+   [
+    "latn",
+    "Pó-sing-gṳ̂"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "LinguaMeta",
+    "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/cpx.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -50207,6 +50367,22 @@
   "region": "Americas",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/cr.json",
   "note": "",
+  "autonyms": [
+   [
+    "cans",
+    "ᓀᐦᐃᔭᐍᐏᐣ"
+   ],
+   [
+    "latn",
+    "nēhiyawēwin"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Wikipedia: Cree language",
+    "https://en.wikipedia.org/wiki/Cree_language"
+   ]
+  },
   "extinct": false,
   "endangerment": null,
   "joshi": 1,
@@ -50491,6 +50667,22 @@
   "region": "Europe",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/crh.json",
   "note": "580,000 speakers is Ethnologue's figure for 2001, as cited on Wikipedia, all placed in Ukraine for reach; communities in Uzbekistan, Romania, Bulgaria and Türkiye have no separate count.",
+  "autonyms": [
+   [
+    "latn",
+    "qırımtatar tili"
+   ],
+   [
+    "cyrl",
+    "къырымтатар тили"
+   ]
+  ],
+  "autonyms_source": {
+   "cyrl": [
+    "Wikipedia: Crimean Tatar language",
+    "https://en.wikipedia.org/wiki/Crimean_Tatar_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -50615,6 +50807,22 @@
    "Wikipedia: Plains Cree language (infobox native name)",
    "https://en.wikipedia.org/wiki/Plains_Cree_language"
   ],
+  "autonyms": [
+   [
+    "cans",
+    "ᓀᐦᐃᔭᐍᐏᐣ"
+   ],
+   [
+    "latn",
+    "nēhiyawēwin"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Wikipedia: Plains Cree language",
+    "https://en.wikipedia.org/wiki/Plains_Cree_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -53144,6 +53352,22 @@
    "Wikipedia: Woods Cree (infobox native name)",
    "https://en.wikipedia.org/wiki/Woods_Cree"
   ],
+  "autonyms": [
+   [
+    "cans",
+    "ᓀᐦᐃᖬᐍᐏᐣ"
+   ],
+   [
+    "latn",
+    "Nīhithawīwin"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Wikipedia: Woods Cree",
+    "https://en.wikipedia.org/wiki/Woods_Cree"
+   ]
+  },
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -63836,6 +64060,22 @@
   "region": null,
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/dyu.json",
   "note": "",
+  "autonyms": [
+   [
+    "latn",
+    "Julakan"
+   ],
+   [
+    "nkoo",
+    "ߖߎ߬ߟߊ߬ߞߊ߲"
+   ]
+  ],
+  "autonyms_source": {
+   "nkoo": [
+    "Wikipedia: Dyula language",
+    "https://en.wikipedia.org/wiki/Dyula_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -68441,6 +68681,22 @@
    "Wikipedia: Central Siberian Yupik language (infobox native name)",
    "https://en.wikipedia.org/wiki/Central_Siberian_Yupik_language"
   ],
+  "autonyms": [
+   [
+    "latn",
+    "Akuzipik"
+   ],
+   [
+    "cyrl",
+    "Юпик"
+   ]
+  ],
+  "autonyms_source": {
+   "cyrl": [
+    "Wikipedia: Central Siberian Yupik language",
+    "https://en.wikipedia.org/wiki/Central_Siberian_Yupik_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -69016,6 +69272,22 @@
    "Wikipedia: Evenki language (infobox native name)",
    "https://en.wikipedia.org/wiki/Evenki_language"
   ],
+  "autonyms": [
+   [
+    "cyrl",
+    "Эвэды̄ турэ̄н"
+   ],
+   [
+    "latn",
+    "Evedyy tureen"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Wikipedia: Evenki language",
+    "https://en.wikipedia.org/wiki/Evenki_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -70308,6 +70580,22 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/fia.json",
   "note": "",
+  "autonyms": [
+   [
+    "latn",
+    "Nòòbíí"
+   ],
+   [
+    "arab",
+    "نُـٰوبين"
+   ]
+  ],
+  "autonyms_source": {
+   "arab": [
+    "Wikipedia: Nobiin",
+    "https://en.wikipedia.org/wiki/Nobiin"
+   ]
+  },
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -79917,6 +80205,22 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/gno.json",
   "note": "",
+  "autonyms": [
+   [
+    "deva",
+    "गोंडी"
+   ],
+   [
+    "telu",
+    "గోణ్డి"
+   ]
+  ],
+  "autonyms_source": {
+   "telu": [
+    "Wikipedia: Gondi language",
+    "https://en.wikipedia.org/wiki/Gondi_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -80573,6 +80877,22 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/gom.json",
   "note": "",
+  "autonyms": [
+   [
+    "deva",
+    "कोंकणी"
+   ],
+   [
+    "latn",
+    "Konknni"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Wikipedia: Konkani language",
+    "https://en.wikipedia.org/wiki/Konkani_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -85160,7 +85480,7 @@
  {
   "code": "hak",
   "name": "Hakka Chinese",
-  "autonym": "客家話",
+  "autonym": "客家话",
   "iso_639_3": "hak",
   "glottocode": "hakk1236",
   "scope": "LANGUAGE",
@@ -85189,6 +85509,34 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/hak.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Hakka Chinese",
+   "https://en.wikipedia.org/wiki/Hakka_Chinese"
+  ],
+  "autonyms": [
+   [
+    "hans",
+    "客家话"
+   ],
+   [
+    "hant",
+    "客家話"
+   ],
+   [
+    "latn",
+    "Hak-kâ-va"
+   ]
+  ],
+  "autonyms_source": {
+   "hant": [
+    "LinguaMeta",
+    "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/hak.json"
+   ],
+   "latn": [
+    "Wikipedia: Hakka Chinese",
+    "https://en.wikipedia.org/wiki/Hakka_Chinese"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -86632,6 +86980,22 @@
    "Wikipedia: Fiji Hindi (text)",
    "https://en.wikipedia.org/wiki/Fiji_Hindi"
   ],
+  "autonyms": [
+   [
+    "latn",
+    "Fiji Baat"
+   ],
+   [
+    "deva",
+    "फ़िजी हिंदी"
+   ]
+  ],
+  "autonyms_source": {
+   "deva": [
+    "Wikipedia: Fiji Hindi",
+    "https://en.wikipedia.org/wiki/Fiji_Hindi"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -88460,6 +88824,22 @@
    "Wikipedia: Hanunoo language (lead)",
    "https://en.wikipedia.org/wiki/Hanunoo_language"
   ],
+  "autonyms": [
+   [
+    "latn",
+    "Hanunó'o"
+   ],
+   [
+    "hano",
+    "ᜱᜨᜳᜨᜳᜢ"
+   ]
+  ],
+  "autonyms_source": {
+   "hano": [
+    "Wikipedia: Hanunoo language",
+    "https://en.wikipedia.org/wiki/Hanunoo_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -88726,6 +89106,22 @@
    "Wikipedia: Ho language (infobox native name)",
    "https://en.wikipedia.org/wiki/Ho_language"
   ],
+  "autonyms": [
+   [
+    "wara",
+    "𑢹𑣉𑣉 𑣎𑣋𑣜"
+   ],
+   [
+    "deva",
+    "हो जागार"
+   ]
+  ],
+  "autonyms_source": {
+   "deva": [
+    "LinguaMeta",
+    "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/hoc.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -96708,6 +97104,22 @@
   "region": "Americas",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/iu.json",
   "note": "",
+  "autonyms": [
+   [
+    "cans",
+    "ᐃᓄᒃᑎᑐᑦ"
+   ],
+   [
+    "latn",
+    "inuktitut"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Wikipedia: Inuktitut",
+    "https://en.wikipedia.org/wiki/Inuktitut"
+   ]
+  },
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "glottolog",
@@ -102001,6 +102413,22 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kaa.json",
   "note": "",
+  "autonyms": [
+   [
+    "latn",
+    "Qaraqalpaq tili"
+   ],
+   [
+    "cyrl",
+    "Қарақалпақ тили"
+   ]
+  ],
+  "autonyms_source": {
+   "cyrl": [
+    "Wikipedia: Karakalpak language",
+    "https://en.wikipedia.org/wiki/Karakalpak_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -106162,6 +106590,22 @@
    "Wikipedia: Kanikkaran language (infobox native name)",
    "https://en.wikipedia.org/wiki/Kanikkaran_language"
   ],
+  "autonyms": [
+   [
+    "taml",
+    "கணிக்காரன்"
+   ],
+   [
+    "mlym",
+    "കണ്ണിക്കാരൻ"
+   ]
+  ],
+  "autonyms_source": {
+   "mlym": [
+    "Wikipedia: Kanikkaran language",
+    "https://en.wikipedia.org/wiki/Kanikkaran_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -108151,6 +108595,22 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/khb.json",
   "note": "",
+  "autonyms": [
+   [
+    "talu",
+    "ᦅᧄᦺᦑᦟᦹᧉ"
+   ],
+   [
+    "lana",
+    "ᨣᩤᩴᨴᩱ᩠ᨿᩃᩨᩢ"
+   ]
+  ],
+  "autonyms_source": {
+   "lana": [
+    "Wikipedia: Tai Lue language",
+    "https://en.wikipedia.org/wiki/Tai_Lue_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -110709,6 +111169,22 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kk.json",
   "note": "",
+  "autonyms": [
+   [
+    "cyrl",
+    "қазақ"
+   ],
+   [
+    "arab",
+    "قازاق ءتىلى"
+   ]
+  ],
+  "autonyms_source": {
+   "arab": [
+    "Unicode CLDR (kk-Arab locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/kk-Arab/languages.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -112364,6 +112840,22 @@
    "Wikipedia: Kalasha language (infobox native name)",
    "https://en.wikipedia.org/wiki/Kalasha_language"
   ],
+  "autonyms": [
+   [
+    "latn",
+    "Kal'as'amondr"
+   ],
+   [
+    "arab",
+    "کاࣇاشؕا موندر"
+   ]
+  ],
+  "autonyms_source": {
+   "arab": [
+    "Wikipedia: Kalasha language",
+    "https://en.wikipedia.org/wiki/Kalasha_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -119859,6 +120351,22 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ku.json",
   "note": "Vendors' 'Kurdish' is Kurmanji. Central Kurdish (ckb) is separate.",
+  "autonyms": [
+   [
+    "latn",
+    "Kurdî"
+   ],
+   [
+    "arab",
+    "کورمانجی"
+   ]
+  ],
+  "autonyms_source": {
+   "arab": [
+    "Wikipedia: Kurmanji",
+    "https://en.wikipedia.org/wiki/Kurmanji"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "review",
@@ -129782,6 +130290,22 @@
    "Wikipedia: Limbu language (infobox native name)",
    "https://en.wikipedia.org/wiki/Limbu_language"
   ],
+  "autonyms": [
+   [
+    "limb",
+    "ᤕᤠᤰᤌᤢᤱ ᤐᤠᤴ"
+   ],
+   [
+    "deva",
+    "याक्थुङ"
+   ]
+  ],
+  "autonyms_source": {
+   "deva": [
+    "LinguaMeta",
+    "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lif.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -132359,6 +132883,22 @@
    "Wikipedia: Lambadi (infobox native name)",
    "https://en.wikipedia.org/wiki/Lambadi"
   ],
+  "autonyms": [
+   [
+    "telu",
+    "లంబాణి"
+   ],
+   [
+    "deva",
+    "लम्बाडी"
+   ]
+  ],
+  "autonyms_source": {
+   "deva": [
+    "Wikipedia: Lambadi",
+    "https://en.wikipedia.org/wiki/Lambadi"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -137077,6 +137617,22 @@
    "Wikipedia: Laz language (infobox native name)",
    "https://en.wikipedia.org/wiki/Laz_language"
   ],
+  "autonyms": [
+   [
+    "latn",
+    "Lazuri"
+   ],
+   [
+    "geor",
+    "ლაზური"
+   ]
+  ],
+  "autonyms_source": {
+   "geor": [
+    "Wikipedia: Laz language",
+    "https://en.wikipedia.org/wiki/Laz_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -148705,6 +149261,22 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mn.json",
   "note": "Vendors' 'Mongolian' is Halh Mongolian.",
+  "autonyms": [
+   [
+    "cyrl",
+    "Монгол"
+   ],
+   [
+    "mong",
+    "ᠮᠣᠩᠭᠣᠯ ᠬᠡᠯᠡ"
+   ]
+  ],
+  "autonyms_source": {
+   "mong": [
+    "Wikipedia: Mongolian language",
+    "https://en.wikipedia.org/wiki/Mongolian_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "review",
@@ -149040,6 +149612,22 @@
    "Wikipedia: Meitei language (infobox native name)",
    "https://en.wikipedia.org/wiki/Meitei_language"
   ],
+  "autonyms": [
+   [
+    "mtei",
+    "ꯃꯩꯇꯩꯂꯣꯟ"
+   ],
+   [
+    "beng",
+    "মৈতৈলোন্"
+   ]
+  ],
+  "autonyms_source": {
+   "beng": [
+    "Unicode CLDR (mni-Beng locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/mni-Beng/languages.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -149130,6 +149718,22 @@
    "Wikipedia: Mandinka language (infobox native name)",
    "https://en.wikipedia.org/wiki/Mandinka_language"
   ],
+  "autonyms": [
+   [
+    "latn",
+    "Mandinka kaŋo"
+   ],
+   [
+    "arab",
+    "مَانْدِينْكَا كَانْجَوْ"
+   ]
+  ],
+  "autonyms_source": {
+   "arab": [
+    "Wikipedia: Mandinka language",
+    "https://en.wikipedia.org/wiki/Mandinka_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -149280,6 +149884,22 @@
    "Wikipedia: Northern Min (infobox native name)",
    "https://en.wikipedia.org/wiki/Northern_Min"
   ],
+  "autonyms": [
+   [
+    "hans",
+    "閩北語"
+   ],
+   [
+    "latn",
+    "Mâing-bă̤-ngṳ̌"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "LinguaMeta",
+    "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mnp.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -153269,11 +153889,11 @@
   ],
   "scripts": [
    "latn",
-   "thai"
+   "arab"
   ],
   "script_names": [
    "Latin",
-   "Thai"
+   "Arabic"
   ],
   "countries": [
    {
@@ -153320,6 +153940,22 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ms.json",
   "note": "Malay (ms) and the individual language Malay (zlm) are scored as one language: services, datasets and benchmarks list Malay under either code.",
+  "autonyms": [
+   [
+    "latn",
+    "Bahasa Melayu"
+   ],
+   [
+    "arab",
+    "بهاس ملايو"
+   ]
+  ],
+  "autonyms_source": {
+   "arab": [
+    "Wikipedia: Malay language",
+    "https://en.wikipedia.org/wiki/Malay_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "review",
@@ -160411,6 +161047,22 @@
    "Wikipedia: Southern Min (lead)",
    "https://en.wikipedia.org/wiki/Southern_Min"
   ],
+  "autonyms": [
+   [
+    "hans",
+    "闽南语"
+   ],
+   [
+    "hant",
+    "閩南語"
+   ]
+  ],
+  "autonyms_source": {
+   "hant": [
+    "Wikipedia: Southern Min",
+    "https://en.wikipedia.org/wiki/Southern_Min"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -171088,6 +171740,22 @@
    "Wikipedia: Lanna language (infobox native name)",
    "https://en.wikipedia.org/wiki/Lanna_language"
   ],
+  "autonyms": [
+   [
+    "thai",
+    "กำเมือง"
+   ],
+   [
+    "lana",
+    "ᨣᩴᩤᨾᩮᩬᩥᨦ"
+   ]
+  ],
+  "autonyms_source": {
+   "lana": [
+    "Wikipedia: Lanna language",
+    "https://en.wikipedia.org/wiki/Lanna_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -178378,6 +179046,22 @@
   "region": "Americas",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/oj.json",
   "note": "",
+  "autonyms": [
+   [
+    "latn",
+    "Anishinaabemowin"
+   ],
+   [
+    "cans",
+    "ᐊᓂᐦᔑᓈᐯᒧᐎᓐ"
+   ]
+  ],
+  "autonyms_source": {
+   "cans": [
+    "Wikipedia: Ojibwe language",
+    "https://en.wikipedia.org/wiki/Ojibwe_language"
+   ]
+  },
   "extinct": false,
   "endangerment": null,
   "joshi": null,
@@ -186477,6 +187161,22 @@
    "Wikipedia: Phuan language (infobox native name)",
    "https://en.wikipedia.org/wiki/Phuan_language"
   ],
+  "autonyms": [
+   [
+    "thai",
+    "พวน"
+   ],
+   [
+    "laoo",
+    "ພວນ"
+   ]
+  ],
+  "autonyms_source": {
+   "laoo": [
+    "Wikipedia: Phuan language",
+    "https://en.wikipedia.org/wiki/Phuan_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -198298,6 +198998,22 @@
    "Wikipedia: Rohingya language (infobox native name)",
    "https://en.wikipedia.org/wiki/Rohingya_language"
   ],
+  "autonyms": [
+   [
+    "rohg",
+    "𐴌𐴟𐴇𐴝𐴙𐴚𐴒𐴙𐴝"
+   ],
+   [
+    "latn",
+    "Ruáingga"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Wikipedia: Rohingya language",
+    "https://en.wikipedia.org/wiki/Rohingya_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -199610,6 +200326,22 @@
    "Wikipedia: Balkan Romani (infobox native name)",
    "https://en.wikipedia.org/wiki/Balkan_Romani"
   ],
+  "autonyms": [
+   [
+    "latn",
+    "Balkaniko Romanes"
+   ],
+   [
+    "cyrl",
+    "Романи"
+   ]
+  ],
+  "autonyms_source": {
+   "cyrl": [
+    "LinguaMeta",
+    "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/rmn.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -204812,6 +205544,22 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/sd.json",
   "note": "",
+  "autonyms": [
+   [
+    "arab",
+    "سنڌي"
+   ],
+   [
+    "deva",
+    "सिन्धी"
+   ]
+  ],
+  "autonyms_source": {
+   "deva": [
+    "Unicode CLDR (sd-Deva locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/sd-Deva/languages.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -206820,6 +207568,22 @@
    "Wikipedia: Shughni language (infobox native name)",
    "https://en.wikipedia.org/wiki/Shughni_language"
   ],
+  "autonyms": [
+   [
+    "cyrl",
+    "хуг̌ну̊ни зив"
+   ],
+   [
+    "latn",
+    "xuɣ̌nůni ziv"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Wikipedia: Shughni language",
+    "https://en.wikipedia.org/wiki/Shughni_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -207569,6 +208333,30 @@
    "Unicode CLDR (shi-Tfng locale's name for the language)",
    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/shi-Tfng/languages.json"
   ],
+  "autonyms": [
+   [
+    "tfng",
+    "ⵜⴰⵛⵍⵃⵉⵜ"
+   ],
+   [
+    "latn",
+    "Tashelḥiyt"
+   ],
+   [
+    "arab",
+    "تشلحيت"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Unicode CLDR (shi-Latn locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/shi-Latn/languages.json"
+   ],
+   "arab": [
+    "Wikipedia: Shilha language",
+    "https://en.wikipedia.org/wiki/Shilha_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -214875,6 +215663,22 @@
   "region": "Europe",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/sr.json",
   "note": "",
+  "autonyms": [
+   [
+    "cyrl",
+    "српски"
+   ],
+   [
+    "latn",
+    "srpski"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Unicode CLDR (sr-Latn locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/sr-Latn/languages.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "review",
@@ -223224,6 +224028,22 @@
    "Wikipedia: Kurmali language (infobox)",
    "https://en.wikipedia.org/wiki/Kurmali_language"
   ],
+  "autonyms": [
+   [
+    "deva",
+    "पंचपरगनिया"
+   ],
+   [
+    "beng",
+    "পঞ্চপরগনিয়া"
+   ]
+  ],
+  "autonyms_source": {
+   "beng": [
+    "Wikipedia: Kurmali language",
+    "https://en.wikipedia.org/wiki/Kurmali_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -228324,6 +229144,22 @@
    "Wikipedia: Tsakhur language (infobox native name)",
    "https://en.wikipedia.org/wiki/Tsakhur_language"
   ],
+  "autonyms": [
+   [
+    "cyrl",
+    "цӀаӀхна миз"
+   ],
+   [
+    "latn",
+    "ts'əxna miz"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "Wikipedia: Tsakhur language",
+    "https://en.wikipedia.org/wiki/Tsakhur_language"
+   ]
+  },
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -229375,6 +230211,22 @@
    "Wikipedia: Talysh language (infobox native name)",
    "https://en.wikipedia.org/wiki/Talysh_language"
   ],
+  "autonyms": [
+   [
+    "arab",
+    "تؤلشه زوؤن"
+   ],
+   [
+    "latn",
+    "Tolışə"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "LinguaMeta",
+    "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tly.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -233723,6 +234575,22 @@
    "Wikipedia: Kokborok (infobox native name)",
    "https://en.wikipedia.org/wiki/Kokborok"
   ],
+  "autonyms": [
+   [
+    "latn",
+    "Kokborok"
+   ],
+   [
+    "beng",
+    "ককবরক"
+   ]
+  ],
+  "autonyms_source": {
+   "beng": [
+    "LinguaMeta",
+    "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/trp.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -239122,6 +239990,22 @@
    "Wikipedia: Central Atlas Tamazight (infobox native name)",
    "https://en.wikipedia.org/wiki/Central_Atlas_Tamazight"
   ],
+  "autonyms": [
+   [
+    "tfng",
+    "ⵜⴰⵎⴰⵣⵉⵖⵜ"
+   ],
+   [
+    "latn",
+    "Tamaziɣt"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "LinguaMeta",
+    "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tzm.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "review",
@@ -243768,6 +244652,22 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/uz.json",
   "note": "Vendors' 'Uzbek' is Northern Uzbek.",
+  "autonyms": [
+   [
+    "latn",
+    "o‘zbek"
+   ],
+   [
+    "cyrl",
+    "ўзбекча"
+   ]
+  ],
+  "autonyms_source": {
+   "cyrl": [
+    "Unicode CLDR (uz-Cyrl locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/uz-Cyrl/languages.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "review",
@@ -270471,7 +271371,7 @@
  {
   "code": "yue",
   "name": "Yue Chinese",
-  "autonym": "廣東話",
+  "autonym": "粤语",
   "iso_639_3": "yue",
   "glottocode": "yuec1235",
   "scope": "LANGUAGE",
@@ -270514,6 +271414,26 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/yue.json",
   "note": "",
+  "autonym_source": [
+   "Unicode CLDR (yue-Hans locale's name for the language)",
+   "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/yue-Hans/languages.json"
+  ],
+  "autonyms": [
+   [
+    "hans",
+    "粤语"
+   ],
+   [
+    "hant",
+    "粵語"
+   ]
+  ],
+  "autonyms_source": {
+   "hant": [
+    "Unicode CLDR (yue locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/yue/languages.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -273211,6 +274131,22 @@
    "Wikipedia: Comorian languages (text)",
    "https://en.wikipedia.org/wiki/Comorian_languages"
   ],
+  "autonyms": [
+   [
+    "latn",
+    "Shingazidja"
+   ],
+   [
+    "arab",
+    "شِكُمُرِ"
+   ]
+  ],
+  "autonyms_source": {
+   "arab": [
+    "LinguaMeta",
+    "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/zdj.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",

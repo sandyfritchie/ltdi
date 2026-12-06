@@ -3234,7 +3234,7 @@ function resolveLang(raw) {
   if (BY[q]) return BY[q];
   if (BY[(DATA.absorbed || {})[q]]) return BY[DATA.absorbed[q]];  // a code scored under another (azj: Azerbaijani)
   const same = s => (s || '').toLowerCase() === q || (s || '').toLowerCase().replace(/-/g, ' ') === q.replace(/-/g, ' ');
-  return ALL.find(l => l.iso_639_3 === q) || ALL.find(l => same(l.name) || same(l.autonym)) || ALL.find(l => altNames(l).some(same)) || null;
+  return ALL.find(l => l.iso_639_3 === q) || ALL.find(l => same(l.name) || (l.autonym || '').split(' · ').some(same)) || ALL.find(l => altNames(l).some(same)) || null;
 }
 // Nothing at this address: say so, and suggest languages whose names or codes are close
 function notFound(raw) {
