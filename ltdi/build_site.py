@@ -115,7 +115,7 @@ def udhr_audio() -> dict[str, dict]:
     if not path.exists():
         return {}
     return {r["language"]: {"mp3": r["mp3"], "artist": r["artist"], "page": r["page"], "licence": r["licence"],
-                            "seconds": float(r["seconds"] or 0)}
+                            "seconds": float(r["seconds"] or 0), "peaks": r.get("peaks") or ""}
             for r in csv.DictReader(path.open(encoding="utf-8")) if r["mp3"]}
 
 

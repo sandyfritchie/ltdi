@@ -1461,27 +1461,68 @@ function sampleBlock(l) {
   </figure>`;
   }).join('');
 }
-// Hear the language: Article 1 of the Universal Declaration of Human Rights read aloud, from Wikimedia Commons
+// Hear the language: Article 1 of the Universal Declaration of Human Rights read aloud, from Wikimedia Commons, with
+// its waveform (ltdi.collectors.udhr_audio), coloured in as it plays; a click on the waveform goes to that point
+const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+function waveSvg(peaks) {
+  const vs = peaks ? [...peaks].map(c => parseInt(c, 36) / 35) : Array(72).fill(0.15), H = 32;
+  return `<svg viewBox="0 0 ${vs.length * 4} ${H}" preserveAspectRatio="none" aria-hidden="true">${vs.map((v, i) => {
+    const h = Math.max(2, v * H);
+    return `<rect x="${i * 4 + 0.7}" y="${((H - h) / 2).toFixed(1)}" width="2.6" height="${h.toFixed(1)}" rx="1.3"/>`;
+  }).join('')}</svg>`;
+}
 function hearBlock(l) {
   const h = l.hear;
   if (!h || !h.mp3) return '';
   const who = h.artist && !/^(unknown|anonymous)/i.test(h.artist) ? `Read by <a href="${esc(h.page)}" target="_blank" rel="noopener">${esc(h.artist)}</a>`
     : `<a href="${esc(h.page)}" target="_blank" rel="noopener">Recording</a>`;
-  return `<div class="hear" role="group" aria-label="Hear Article 1 read aloud">${TICON.tts}
-    <div class="clips"><button type="button" class="clip" data-src="${esc(h.mp3)}"><span class="ico" aria-hidden="true"></span><span>Listen</span></button></div>
+  const wave = waveSvg(h.peaks), secs = Math.round(h.seconds);
+  return `<div class="hear" role="group" aria-label="Hear Article 1 read aloud">
+    <div class="player" data-src="${esc(h.mp3)}" data-secs="${h.seconds}">
+      <button type="button" class="play" aria-label="Play"><span class="ico" aria-hidden="true"></span></button>
+      <div class="wave" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="${secs}" aria-valuenow="0" aria-valuetext="0:00 of ${mmss(secs)}">
+        <div class="w-base">${wave}</div><div class="w-done">${wave}</div></div>
+      <span class="ptime">${mmss(secs)}</span>
+    </div>
     <div class="hear-src">${who} on Wikimedia Commons</div></div>`;
 }
 let hearAudio = null;
 function bindHear() {
-  document.querySelectorAll('.hear .clip').forEach(b => b.onclick = () => {
-    const same = hearAudio && hearAudio.dataset.src === b.dataset.src && !hearAudio.paused;
-    if (hearAudio) { hearAudio.pause(); document.querySelectorAll('.hear .clip.playing').forEach(x => x.classList.remove('playing')); }
-    if (same) return;  // a second press stops it
-    hearAudio = new Audio(b.dataset.src); hearAudio.dataset.src = b.dataset.src;
-    b.classList.add('playing');
-    hearAudio.onended = hearAudio.onerror = () => b.classList.remove('playing');
-    hearAudio.play().catch(() => b.classList.remove('playing'));
-  });
+  const pl = document.querySelector('.hear .player');
+  if (!pl) return;
+  const btn = pl.querySelector('.play'), wave = pl.querySelector('.wave'), time = pl.querySelector('.ptime');
+  const total = +pl.dataset.secs;
+  let raf = 0;
+  const audio = () => {
+    if (!hearAudio || hearAudio.dataset.src !== pl.dataset.src) {
+      if (hearAudio) hearAudio.pause();
+      hearAudio = new Audio(pl.dataset.src); hearAudio.dataset.src = pl.dataset.src;
+      hearAudio.onplay = () => { pl.classList.add('playing'); btn.setAttribute('aria-label', 'Pause'); tick(); };
+      hearAudio.onpause = hearAudio.onended = hearAudio.onerror = () => { pl.classList.remove('playing'); btn.setAttribute('aria-label', 'Play'); cancelAnimationFrame(raf); show(); };
+      hearAudio.onended = () => { pl.classList.remove('playing'); btn.setAttribute('aria-label', 'Play'); cancelAnimationFrame(raf); hearAudio.currentTime = 0; show(0); };
+    }
+    return hearAudio;
+  };
+  const show = t => {
+    const a = hearAudio, d = (a && isFinite(a.duration) && a.duration) || total;
+    t ??= a ? a.currentTime : 0;
+    pl.style.setProperty('--p', `${Math.min(100, t / d * 100)}%`);
+    time.textContent = t > 0 ? mmss(t) : mmss(d);
+    wave.setAttribute('aria-valuenow', String(Math.round(t))); wave.setAttribute('aria-valuetext', `${mmss(t)} of ${mmss(d)}`);
+  };
+  const tick = () => { show(); raf = requestAnimationFrame(tick); };
+  btn.onclick = () => { const a = audio(); a.paused ? a.play().catch(() => {}) : a.pause(); };
+  const seek = t => { const a = audio(), d = (isFinite(a.duration) && a.duration) || total; a.currentTime = Math.max(0, Math.min(d, t)); show(a.currentTime); };
+  wave.onclick = e => {
+    const r = wave.getBoundingClientRect(), a = audio(), d = (isFinite(a.duration) && a.duration) || total;
+    seek((e.clientX - r.left) / r.width * d);
+    if (a.paused) a.play().catch(() => {});
+  };
+  wave.onkeydown = e => {
+    const step = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
+    if (step) { e.preventDefault(); seek((hearAudio ? hearAudio.currentTime : 0) + step); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); seek(e.key === 'Home' ? 0 : total); }
+  };
 }
 // Under the score: the score before the floor
 function scoreNotes(l) {
