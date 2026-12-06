@@ -1,6 +1,6 @@
 // --------------------------------------------------------------- language
 import {
-  $, BY, CFG, DATA, DIMS, LANGS, LH, RES, bar, big, curRoute, dict, effortBar, esc, navBox, need, people, rawText, showValue,
+  $, BY, CFG, DATA, DIMS, LANGS, RES, bar, big, curRoute, dict, effortBar, esc, navBox, need, people, rawText, showValue,
   tierChip
 } from './core.js';
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
@@ -432,6 +432,8 @@ function tileRows(key, tiles, what, cls = 'dgrid') {
 const DATA_FIRST = ['web_text_words', 'parallel_sentences', 'wikipedia_articles', 'open_speech_hours', 'lexicon_panlex'];
 // A technology tile's one line: how many of the worldwide services tracked offer the language, as the opportunity
 // cards count them, and whether services covering some regions do; failing that, an open model; or what CLDR and
+// Shorter names on the technology tiles, so each fits on one line beside its score
+const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface' };
 // the identifiers show
 const SVC_NOUN = { keyboard: 'keyboards', llm: 'providers', assistant: 'assistants', interface: 'platforms' };
 function techStatus(l, tk, t, facts, via) {
@@ -448,7 +450,7 @@ function techStatus(l, tk, t, facts, via) {
 }
 function dimPanel(l, key, color) {
   const d = l.dimensions[key], facts = DATA.facts[l.code] || {}, cfg = CFG[key];
-  const vfacts = (DATA.via || {})[l.code], vd = l.via_dims && l.via_dims[key], w = BY[l.written_in], wname = w ? w.name : '';
+  const vfacts = (DATA.via || {})[l.code], w = BY[l.written_in], wname = w ? w.name : '';
   let body = '', provMenu = '';
   if (key === 'tech') {
     // a menu of the providers with a tile on the page, as on the other views: choosing one highlights its tiles
@@ -468,7 +470,7 @@ function dimPanel(l, key, color) {
       // services it rests on, and the other tiles move down beneath it
       tiles.push(`<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
         <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-${tk}">
-        <span class="dt-h">${TICON[tk] || ''}<b>${esc(t.label)}</b><span class="dt-v">${sv}</span></span>
+        <span class="dt-h">${TICON[tk] || ''}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${sv}</span></span>
         <small>${esc(techStatus(l, tk, t, facts, partial ? null : vfacts))}</small>${s == null ? '' : bar(s)}</button>
         <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</div></div>`);
     }
@@ -488,9 +490,7 @@ function dimPanel(l, key, color) {
       const nb = spec.narrowed_by && facts[spec.narrowed_by];  // e.g. how much of the web text is from Bible sites
       const narrow = nb && nb.value >= 0.1 && f && f.value
         ? `<div class="missing">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
-      const vf = vfacts && vfacts[ik], vn = vd && vd.indicators[ik];
-      const vline = vf && vn != null && vn !== n ? `<div class="thru-line">Through <a href="${LH(w.code)}">${esc(wname)}</a>: ${esc(tileValue(vf))}</div>` : '';
-      dtiles.push(`<div class="dtile"><span class="dt-h">${DICON[ik] || ''}<b>${esc(tileValue(f))}</b></span><small>${lab}</small>${vline}${narrow}
+      dtiles.push(`<div class="dtile"><span class="dt-h">${DICON[ik] || ''}<b>${esc(tileValue(f))}</b></span><small>${lab}</small>${narrow}
         ${n == null ? '' : bar(n)}</div>`);
     }
     const ms = facts.massive_utterances;
