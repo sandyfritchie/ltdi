@@ -68,6 +68,7 @@ only small builds work, because then the detail is embedded.
 | Path | What it is |
 | --- | --- |
 | `config/language_overrides.csv` | Names, region overrides, map origins and notes for particular languages |
+| `config/autonyms.csv` | Endonyms in the language's main script, each from CLDR or the language's Wikipedia article, where LinguaMeta's is in another script or a romanisation |
 | `config/script_types.csv` | Each script's type (abugida, abjad, syllabary...) from SIL's Writing Systems Technical Resources (CC BY-SA 4.0), named on language pages; Latin and Cyrillic left out |
 | `config/macrolanguages.csv` | Which macrolanguages are scored as one language, which members they absorb, and where macrolanguage labels go otherwise |
 | `config/crosswalk.csv` | Source language codes → LTDI codes where the standard resolution gets them wrong |

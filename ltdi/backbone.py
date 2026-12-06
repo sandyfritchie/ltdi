@@ -103,6 +103,16 @@ def country_names() -> dict[str, str]:
 SCRIPT_SHORT = {"cans": "Canadian Syllabics", "tfng": "Tifinagh", "lana": "Tai Tham"}
 
 
+def autonyms() -> dict[str, dict]:
+    """config/autonyms.csv: endonyms in the language's main script, each with its source (CLDR or Wikipedia),
+    where LinguaMeta's is in another script or a romanisation."""
+    path = CONFIG / "autonyms.csv"
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8") as f:
+        return {r["code"]: r for r in csv.DictReader(x for x in f if not x.startswith("#"))}
+
+
 def script_names() -> dict[str, str]:
     """ISO 15924 code -> full name from LinguaMeta, e.g. latn -> Latin, hans -> Han (Simplified)."""
     data = fetch_json(f"{LINGUAMETA_RAW}/scripts.json")["script_map"]
@@ -335,7 +345,7 @@ def main() -> None:
     locales = _locales()
     COUNTRY.update(country_names())
     SCRIPT.update(script_names())
-    recs, over, macros = records(), overrides(), macrolanguages()
+    recs, over, macros, endonyms = records(), overrides(), macrolanguages(), autonyms()
     wiki = {}
     if (DATA / "wikipedia_speakers.csv").exists():
         with (DATA / "wikipedia_speakers.csv").open(encoding="utf-8") as f:
@@ -359,6 +369,9 @@ def main() -> None:
         lang["name"] = row.get("name") or lang["name"] or code
         lang["note"] = row.get("note") or macros.get(code, {}).get("note") or ""
         apply_overrides(lang, row, locales)
+        if code in endonyms:
+            lang["autonym"] = endonyms[code]["autonym"]
+            lang["autonym_source"] = [endonyms[code]["source"], endonyms[code]["url"]]
         if not lang["glottocode"] and members.get(code):
             # a macrolanguage scored as the language vendors mean by it takes that language's glottocode
             # (Azerbaijani North Azerbaijani's), the most-spoken one where it absorbs more than one

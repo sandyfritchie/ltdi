@@ -3425,7 +3425,7 @@
  {
   "code": "aeb",
   "name": "Tunisian Arabic",
-  "autonym": "Tounsi",
+  "autonym": "تونسي",
   "iso_639_3": "aeb",
   "glottocode": "tuni1259",
   "scope": "LANGUAGE",
@@ -3447,6 +3447,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/aeb.json",
   "note": "12.5 million is Ethnologue's figure (28th edition), as cited on Wikipedia.",
+  "autonym_source": [
+   "Wikipedia: Tunisian Arabic (infobox native name)",
+   "https://en.wikipedia.org/wiki/Tunisian_Arabic"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -16680,7 +16684,7 @@
  {
   "code": "awn",
   "name": "Awngi",
-  "autonym": "Awngi",
+  "autonym": "አውጚ",
   "iso_639_3": "awn",
   "glottocode": "awng1244",
   "scope": "LANGUAGE",
@@ -16705,6 +16709,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/awn.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Awngi language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Awngi_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -19162,7 +19170,7 @@
  {
   "code": "bbc",
   "name": "Batak Toba",
-  "autonym": "ᯅᯖᯂ᯲ ᯖᯬᯅ",
+  "autonym": "Hata Batak Toba",
   "iso_639_3": "bbc",
   "glottocode": "bata1289",
   "scope": "LANGUAGE",
@@ -19187,6 +19195,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bbc.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Toba Batak language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Toba_Batak_language"
+  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -27916,10 +27928,12 @@
   "speakers": 8000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "buhd"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Buhid"
   ],
   "countries": [
    {
@@ -34210,7 +34224,7 @@
  {
   "code": "brx",
   "name": "Bodo",
-  "autonym": "Bodo",
+  "autonym": "बर’",
   "iso_639_3": "brx",
   "glottocode": "bodo1269",
   "scope": "LANGUAGE",
@@ -34235,6 +34249,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/brx.json",
   "note": "",
+  "autonym_source": [
+   "Unicode CLDR (brx locale's name for the language)",
+   "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/brx/languages.json"
+  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -36305,7 +36323,7 @@
  {
   "code": "bug",
   "name": "Buginese",
-  "autonym": "ᨅᨔ ᨕᨘᨁᨗ",
+  "autonym": "Basa Ugi",
   "iso_639_3": "bug",
   "glottocode": "bugi1244",
   "scope": "LANGUAGE",
@@ -36330,6 +36348,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bug.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Buginese language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Buginese_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -40120,7 +40142,7 @@
  {
   "code": "byn",
   "name": "Bilin",
-  "autonym": "ብሊን",
+  "autonym": "Blin",
   "iso_639_3": "byn",
   "glottocode": "bili1260",
   "scope": "LANGUAGE",
@@ -40148,6 +40170,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/byn.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Bilen language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Bilen_language"
+  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -43630,7 +43656,7 @@
  {
   "code": "cdo",
   "name": "Min Dong Chinese",
-  "autonym": "Mìng-dĕ̤ng-ngṳ̄",
+  "autonym": "平話",
   "iso_639_3": "cdo",
   "glottocode": "mind1253",
   "scope": "LANGUAGE",
@@ -43657,6 +43683,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/cdo.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Eastern Min (infobox native name)",
+   "https://en.wikipedia.org/wiki/Eastern_Min"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -45557,17 +45587,19 @@
  {
   "code": "cja",
   "name": "Western Cham",
-  "autonym": "ꨌꩌ",
+  "autonym": "چم",
   "iso_639_3": "cja",
   "glottocode": "west2650",
   "scope": "LANGUAGE",
   "speakers": 270000,
   "members": [],
   "scripts": [
-   "arab"
+   "arab",
+   "cham"
   ],
   "script_names": [
-   "Arabic"
+   "Arabic",
+   "Cham"
   ],
   "countries": [
    {
@@ -45582,6 +45614,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/cja.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Cham language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Cham_language"
+  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -49259,7 +49295,7 @@
  {
   "code": "cpx",
   "name": "Pu-Xian Chinese",
-  "autonym": "Pó-sing-gṳ̂",
+  "autonym": "莆仙語",
   "iso_639_3": "cpx",
   "glottocode": "puxi1243",
   "scope": "LANGUAGE",
@@ -49286,6 +49322,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/cpx.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Pu–Xian Min (infobox native name)",
+   "https://en.wikipedia.org/wiki/Pu–Xian_Min"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -67189,7 +67229,7 @@
  {
   "code": "esg",
   "name": "Aheri Gondi",
-  "autonym": "గోండి",
+  "autonym": "गोण्डि",
   "iso_639_3": "esg",
   "glottocode": null,
   "scope": "LANGUAGE",
@@ -67214,6 +67254,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/esg.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Gondi language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Gondi_language"
+  ],
   "extinct": false,
   "endangerment": null,
   "joshi": null,
@@ -69288,9 +69332,11 @@
   "speakers": 380000,
   "members": [],
   "scripts": [
+   "latn",
    "arab"
   ],
   "script_names": [
+   "Latin",
    "Arabic"
   ],
   "countries": [
@@ -78822,12 +78868,12 @@
   "speakers": 2700000,
   "members": [],
   "scripts": [
-   "telu",
-   "deva"
+   "deva",
+   "telu"
   ],
   "script_names": [
-   "Telugu",
-   "Devanagari"
+   "Devanagari",
+   "Telugu"
   ],
   "countries": [
    {
@@ -79471,9 +79517,11 @@
   "speakers": 4200000,
   "members": [],
   "scripts": [
+   "deva",
    "latn"
   ],
   "script_names": [
+   "Devanagari",
    "Latin"
   ],
   "countries": [
@@ -80579,9 +80627,11 @@
   "speakers": 700000,
   "members": [],
   "scripts": [
+   "latn",
    "beng"
   ],
   "script_names": [
+   "Latin",
    "Bengali"
   ],
   "countries": [
@@ -87248,10 +87298,12 @@
   "speakers": 17000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "hano"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Hanunoo"
   ],
   "countries": [
    {
@@ -87497,7 +87549,7 @@
  {
   "code": "hoc",
   "name": "Ho",
-  "autonym": "हो जागार",
+  "autonym": "𑢹𑣉𑣉 𑣎𑣋𑣜",
   "iso_639_3": "hoc",
   "glottocode": "hooo1248",
   "scope": "LANGUAGE",
@@ -87524,6 +87576,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/hoc.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Ho language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Ho_language"
+  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -92088,7 +92144,7 @@
  {
   "code": "ii",
   "name": "Sichuan Yi",
-  "autonym": "Nuosuhxop",
+  "autonym": "ꆈꌠꉙ",
   "iso_639_3": "iii",
   "glottocode": "sich1238",
   "scope": "LANGUAGE",
@@ -92113,6 +92169,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ii.json",
   "note": "",
+  "autonym_source": [
+   "Unicode CLDR (ii locale's name for the language)",
+   "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/ii/languages.json"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -100631,7 +100691,7 @@
  {
   "code": "kab",
   "name": "Kabyle",
-  "autonym": "القبايل",
+  "autonym": "Taqbaylit",
   "iso_639_3": "kab",
   "glottocode": "kaby1243",
   "scope": "LANGUAGE",
@@ -100656,6 +100716,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kab.json",
   "note": "",
+  "autonym_source": [
+   "Unicode CLDR (kab locale's name for the language)",
+   "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/kab/languages.json"
+  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -112027,7 +112091,7 @@
  {
   "code": "kmz",
   "name": "Khorasani Turkish",
-  "autonym": "Xorasan Türkçesi",
+  "autonym": "خراسان توٚركیسی",
   "iso_639_3": "kmz",
   "glottocode": "khor1269",
   "scope": "LANGUAGE",
@@ -112052,6 +112116,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kmz.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Khorasani Turkic (infobox native name)",
+   "https://en.wikipedia.org/wiki/Khorasani_Turkic"
+  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -117374,10 +117442,10 @@
   "speakers": 890000,
   "members": [],
   "scripts": [
-   "ethi"
+   "latn"
   ],
   "script_names": [
-   "Ethiopic"
+   "Latin"
   ],
   "countries": [
    {
@@ -128111,7 +128179,7 @@
  {
   "code": "lif",
   "name": "Limbu",
-  "autonym": "याक्थुङ",
+  "autonym": "ᤕᤠᤰᤌᤢᤱ ᤐᤠᤴ",
   "iso_639_3": "lif",
   "glottocode": "limb1266",
   "scope": "LANGUAGE",
@@ -128138,6 +128206,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lif.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Limbu language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Limbu_language"
+  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -130664,17 +130736,19 @@
  {
   "code": "lmn",
   "name": "Lambadi",
-  "autonym": "लम्बाडी",
+  "autonym": "లంబాణి",
   "iso_639_3": "lmn",
   "glottocode": "lamb1269",
   "scope": "LANGUAGE",
   "speakers": 3600000,
   "members": [],
   "scripts": [
-   "telu"
+   "telu",
+   "deva"
   ],
   "script_names": [
-   "Telugu"
+   "Telugu",
+   "Devanagari"
   ],
   "countries": [
    {
@@ -130689,6 +130763,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lmn.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Lambadi (infobox native name)",
+   "https://en.wikipedia.org/wiki/Lambadi"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -135332,7 +135410,7 @@
  {
   "code": "lzz",
   "name": "Laz",
-  "autonym": "ლაზური",
+  "autonym": "Lazuri",
   "iso_639_3": "lzz",
   "glottocode": "lazz1240",
   "scope": "LANGUAGE",
@@ -135367,6 +135445,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lzz.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Laz language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Laz_language"
+  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -135686,7 +135768,7 @@
  {
   "code": "mak",
   "name": "Makasar",
-  "autonym": "ᨅᨔ ᨆᨀᨔᨑ",
+  "autonym": "Basa Mangkasaraʼ",
   "iso_639_3": "mak",
   "glottocode": "maka1311",
   "scope": "LANGUAGE",
@@ -135711,6 +135793,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mak.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Makassarese language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Makassarese_language"
+  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -147155,7 +147241,7 @@
  {
   "code": "mni",
   "name": "Meiteilon (Manipuri)",
-  "autonym": "Meitheiron",
+  "autonym": "ꯃꯩꯇꯩꯂꯣꯟ",
   "iso_639_3": "mni",
   "glottocode": "mani1292",
   "scope": "LANGUAGE",
@@ -147182,6 +147268,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mni.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Meitei language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Meitei_language"
+  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -147383,7 +147473,7 @@
  {
   "code": "mnp",
   "name": "Min Bei Chinese",
-  "autonym": "Mâing-bă̤-ngṳ̌",
+  "autonym": "閩北語",
   "iso_639_3": "mnp",
   "glottocode": "minb1244",
   "scope": "LANGUAGE",
@@ -147410,6 +147500,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mnp.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Northern Min (infobox native name)",
+   "https://en.wikipedia.org/wiki/Northern_Min"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -169003,7 +169097,7 @@
  {
   "code": "nod",
   "name": "Northern Thai",
-  "autonym": "ᨣᩴᩤᨾᩮᩬᩥᨦ",
+  "autonym": "กำเมือง",
   "iso_639_3": "nod",
   "glottocode": "nort2740",
   "scope": "LANGUAGE",
@@ -169030,6 +169124,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nod.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Lanna language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Lanna_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -169117,7 +169215,7 @@
  {
   "code": "nog",
   "name": "Nogai",
-  "autonym": "Nogayşa",
+  "autonym": "ногай тили",
   "iso_639_3": "nog",
   "glottocode": "noga1249",
   "scope": "LANGUAGE",
@@ -169142,6 +169240,10 @@
   "region": "Europe",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nog.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Nogai language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Nogai_language"
+  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -184140,17 +184242,19 @@
  {
   "code": "phu",
   "name": "Phuan",
-  "autonym": "ພວນ",
+  "autonym": "พวน",
   "iso_639_3": "phu",
   "glottocode": "phua1239",
   "scope": "LANGUAGE",
   "speakers": 300000,
   "members": [],
   "scripts": [
-   "thai"
+   "thai",
+   "laoo"
   ],
   "script_names": [
-   "Thai"
+   "Thai",
+   "Lao"
   ],
   "countries": [
    {
@@ -184165,6 +184269,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/phu.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Phuan language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Phuan_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -195258,7 +195366,7 @@
  {
   "code": "rej",
   "name": "Rejang",
-  "autonym": "ꤷꤼꥋ ꤺꤲ꥓",
+  "autonym": "Miling Hejang",
   "iso_639_3": "rej",
   "glottocode": "reja1240",
   "scope": "LANGUAGE",
@@ -195283,6 +195391,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/rej.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Rejang language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Rejang_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -195783,17 +195895,19 @@
  {
   "code": "rhg",
   "name": "Rohingya",
-  "autonym": "Ruáingga",
+  "autonym": "𐴌𐴟𐴇𐴝𐴙𐴚𐴒𐴙𐴝",
   "iso_639_3": "rhg",
   "glottocode": "rohi1238",
   "scope": "LANGUAGE",
   "speakers": 960000,
   "members": [],
   "scripts": [
-   "rohg"
+   "rohg",
+   "latn"
   ],
   "script_names": [
-   "Hanifi Rohingya"
+   "Hanifi Rohingya",
+   "Latin"
   ],
   "countries": [
    {
@@ -195808,6 +195922,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/rhg.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Rohingya language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Rohingya_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -197049,7 +197167,7 @@
  {
   "code": "rmn",
   "name": "Balkan Romani",
-  "autonym": "Романи",
+  "autonym": "Balkaniko Romanes",
   "iso_639_3": "rmn",
   "glottocode": "balk1252",
   "scope": "LANGUAGE",
@@ -197100,6 +197218,10 @@
   "region": "Europe",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/rmn.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Balkan Romani (infobox native name)",
+   "https://en.wikipedia.org/wiki/Balkan_Romani"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -200400,7 +200522,7 @@
  {
   "code": "sat",
   "name": "Santali",
-  "autonym": "সাঁওতালী",
+  "autonym": "ᱥᱟᱱᱛᱟᱲᱤ",
   "iso_639_3": "sat",
   "glottocode": "sant1410",
   "scope": "LANGUAGE",
@@ -200425,6 +200547,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/sat.json",
   "note": "",
+  "autonym_source": [
+   "Unicode CLDR (sat-Olck locale's name for the language)",
+   "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/sat-Olck/languages.json"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "review",
@@ -200618,7 +200744,7 @@
  {
   "code": "saz",
   "name": "Saurashtra",
-  "autonym": "ꢱꣃꢬꢵꢰ꣄ꢜ꣄ꢬ",
+  "autonym": "சௌராட்டிர மொழி",
   "iso_639_3": "saz",
   "glottocode": "saur1248",
   "scope": "LANGUAGE",
@@ -200643,6 +200769,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/saz.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Saurashtra language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Saurashtra_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -204918,7 +205048,7 @@
  {
   "code": "shi",
   "name": "Tachelhit",
-  "autonym": "Taclḥiyt",
+  "autonym": "ⵜⴰⵛⵍⵃⵉⵜ",
   "iso_639_3": "shi",
   "glottocode": "tach1250",
   "scope": "LANGUAGE",
@@ -204947,6 +205077,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/shi.json",
   "note": "",
+  "autonym_source": [
+   "Unicode CLDR (shi-Tfng locale's name for the language)",
+   "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/shi-Tfng/languages.json"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -206897,7 +207031,7 @@
  {
   "code": "sjt",
   "name": "Ter Sami",
-  "autonym": "saa´mekiil",
+  "autonym": "са̄мя кӣлл",
   "iso_639_3": "sjt",
   "glottocode": "ters1235",
   "scope": "LANGUAGE",
@@ -206922,6 +207056,10 @@
   "region": "Europe",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/sjt.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Ter Sámi (infobox native name)",
+   "https://en.wikipedia.org/wiki/Ter_Sámi"
+  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -212213,7 +212351,7 @@
  {
   "code": "srb",
   "name": "Sora",
-  "autonym": "Savara",
+  "autonym": "𑃐𑃚𑃝",
   "iso_639_3": "srb",
   "glottocode": "sora1254",
   "scope": "LANGUAGE",
@@ -212238,6 +212376,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/srb.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Sora language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Sora_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -215793,7 +215935,7 @@
  {
   "code": "swb",
   "name": "Maore Comorian",
-  "autonym": "شِمَوُوْرِيْ",
+  "autonym": "Shimaore",
   "iso_639_3": "swb",
   "glottocode": "maor1244",
   "scope": "LANGUAGE",
@@ -215826,6 +215968,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/swb.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Maore dialect (infobox native name)",
+   "https://en.wikipedia.org/wiki/Maore_dialect"
+  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -219374,10 +219520,12 @@
   "speakers": 10000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "tagb"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Tagbanwa"
   ],
   "countries": [
    {
@@ -220372,10 +220520,12 @@
   "speakers": 560000,
   "members": [],
   "scripts": [
-   "deva"
+   "deva",
+   "beng"
   ],
   "script_names": [
-   "Devanagari"
+   "Devanagari",
+   "Bengali"
   ],
   "countries": [
    {
@@ -226416,7 +226566,7 @@
  {
   "code": "tly",
   "name": "Talysh",
-  "autonym": "Tolışə",
+  "autonym": "تؤلشه زوؤن",
   "iso_639_3": "tly",
   "glottocode": "taly1247",
   "scope": "LANGUAGE",
@@ -226461,6 +226611,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tly.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Talysh language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Talysh_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -230726,17 +230880,19 @@
  {
   "code": "trp",
   "name": "Kok Borok",
-  "autonym": "ককবরক",
+  "autonym": "Kokborok",
   "iso_639_3": "trp",
   "glottocode": "kokb1239",
   "scope": "LANGUAGE",
   "speakers": 780000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "beng"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Bengali"
   ],
   "countries": [
    {
@@ -230751,6 +230907,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/trp.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Kokborok (infobox native name)",
+   "https://en.wikipedia.org/wiki/Kokborok"
+  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -236043,7 +236203,7 @@
  {
   "code": "tzm",
   "name": "Central Atlas Tamazight",
-  "autonym": "Tamaziɣt",
+  "autonym": "ⵜⴰⵎⴰⵣⵉⵖⵜ",
   "iso_639_3": "tzm",
   "glottocode": "cent2194",
   "scope": "LANGUAGE",
@@ -236070,6 +236230,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tzm.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Central Atlas Tamazight (infobox native name)",
+   "https://en.wikipedia.org/wiki/Central_Atlas_Tamazight"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "review",
@@ -248812,9 +248976,11 @@
   "speakers": 290000,
   "members": [],
   "scripts": [
+   "latn",
    "arab"
   ],
   "script_names": [
+   "Latin",
    "Arabic"
   ],
   "countries": [
