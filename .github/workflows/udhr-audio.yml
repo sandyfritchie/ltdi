@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: ffmpeg, for the waveforms
+        run: which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
       - name: Find recordings
         run: python -m ltdi.collectors.udhr_audio
       - uses: ./.github/actions/rebuild

@@ -19,6 +19,9 @@ import csv
 import html
 import json
 import re
+import shutil
+import struct
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -31,7 +34,7 @@ COMMONS = "https://commons.wikimedia.org/w/api.php"
 CATEGORIES = ["Category:Audio recordings of Article 1 of the Universal Declaration of Human Rights",
               "Category:Audiorecordings of Article 1 of the Universal Declaration of Human Rights"]
 OUT = DATA / "udhr_audio.csv"
-FIELDS = ["language", "file", "mp3", "seconds", "licence", "artist", "how", "page"]
+FIELDS = ["language", "file", "mp3", "seconds", "licence", "artist", "how", "page", "peaks"]
 MIN_SECONDS, MAX_SECONDS = 6, 120  # Article 1 read aloud: about 10 to 40 seconds
 
 
@@ -190,6 +193,33 @@ READERS = {"Universal Declaration of Human Rights - ita - dan - Art1.ogg": "Dani
 SKIP = {"UDHR-DBS-BN.ogg"}
 
 
+BARS = 72  # the waveform's bars on the page
+
+
+def peaks(url: str) -> str:
+    """The recording's loudness in BARS slices (each its RMS, as a share of the loudest), one base-36 digit
+    each ("1" quiet to "z" loudest), for the page's waveform; "" without ffmpeg or if it can't be decoded."""
+    if not shutil.which("ffmpeg"):
+        return ""
+    try:
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-ac", "1", "-ar", "4000", "-f", "s16le", "pipe:1"],
+                             input=fetch(url), capture_output=True, check=True, timeout=120).stdout
+    except (subprocess.SubprocessError, OSError) as e:
+        print(f"  no waveform for {url}: {e}", flush=True)
+        return ""
+    samples = struct.unpack(f"<{len(pcm) // 2}h", pcm[:len(pcm) // 2 * 2])
+    if len(samples) < BARS:
+        return ""
+    step = len(samples) / BARS
+    rms = []
+    for i in range(BARS):
+        chunk = samples[int(i * step):int((i + 1) * step)]
+        rms.append((sum(x * x for x in chunk) / len(chunk)) ** 0.5)
+    top = max(rms) or 1
+    digits = "0123456789abcdefghijklmnopqrstuvwxyz"
+    return "".join(digits[max(1, round(v / top * 35))] for v in rms)
+
+
 def main(argv=None):
     files = all_files()
     print(f"{len(files)} files", flush=True)
@@ -208,6 +238,8 @@ def main(argv=None):
                                              "licence": m.get("licence", ""), "artist": READERS.get(t[5:], m.get("artist", "")), "how": how,
                                              "page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(t.replace(" ", "_"))})
     rows = [min(v, key=lambda r: r["seconds"]) for _, v in sorted(by_lang.items())]
+    for r in rows:
+        r["peaks"] = peaks(r["mp3"])
     with OUT.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, FIELDS)
         w.writeheader()
