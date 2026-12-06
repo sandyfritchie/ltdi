@@ -118,16 +118,53 @@ CAT_LANG = [r"^(.+?) pronunciation$", r"^Audio files in (.+)$", r"^Spoken (.+)$"
             r"^Article 1 of the Universal Declaration of Human Rights in (.+)$", r"^(.+?) audio files$"]
 
 
+UDHR_INDEX = "https://raw.githubusercontent.com/eric-muller/udhr/588b3f4b2d0467aff54842a4b926551b69d5a66a/data/udhr/index.xml"
+# LibriVox's and the Language samples project's files are named "Universal Declaration of Human Rights - <code> -
+# <reader> - Art1": the code is usually the one the UN's human rights office gives the translation (frn French, kkn
+# Korean, pql Polish), which UDHR in XML's index records, else an ISO 639 code. A few are settled by hand: wal is
+# Walloon (read by the reader of the French and Latin), grc Modern Greek; bra, far, bal and lat can't be told apart
+# from other languages with those codes, so are left out.
+SPECIAL = {"wal": "wa", "grc": "el", "ori": "or", "cze": "cs", "chi": "zh", "fil": "fil"}
+UNSURE = {"bra", "far", "bal", "lat"}
+_OHCHR: dict[str, str] = {}
+
+
+def ohchr() -> dict[str, str]:
+    if not _OHCHR:
+        text = fetch(UDHR_INDEX).decode("utf-8")
+        for m in re.findall(r"<udhr ([^>]*)/>", text):
+            e = dict(re.findall(r"([\w:-]+)='([^']*)'", m))
+            if e.get("ohchr") and e.get("iso639-3") and not e["ohchr"].startswith("http"):
+                _OHCHR.setdefault(e["ohchr"], e["iso639-3"])
+    return _OHCHR
+
+
+def from_code(code: str) -> str | None:
+    code = code.lower()
+    if code in UNSURE:
+        return None
+    if code in SPECIAL:
+        return to_ltdi(SPECIAL[code]) or SPECIAL[code]
+    if code in ohchr():
+        return to_ltdi(ohchr()[code])
+    return to_ltdi(code)
+
+
 def language(title: str, cats: list[str], names: dict[str, str]) -> tuple[str | None, str]:
+    stem = title[5:].rsplit(".", 1)[0]
+    m = re.match(r"^Universal Declaration of Human Rights ?- ?([A-Za-z]{2,4})\b", stem)
+    if m:
+        code = from_code(m.group(1))
+        return (code, f"file name code: {m.group(1)}") if code else (None, f"unsure code: {m.group(1)}")
     for c in cats:
         for pat in CAT_LANG:
             m = re.match(pat, c)
             if m and m.group(1).lower() in names:
                 return names[m.group(1).lower()], f"category: {c}"
-    stem = title[5:].rsplit(".", 1)[0]
-    m = re.match(r"^([A-Za-z]{2,3})[-_ ]", stem)
-    if m and to_ltdi(m.group(1).lower()):
-        return to_ltdi(m.group(1).lower()), f"file name code: {m.group(1)}"
+    for pat in (r"^([A-Za-z]{2,3})[-_ ]", r"\(([a-z]{2,3})\)", r"[-_]([A-Za-z]{2,3})$"):
+        m = re.search(pat, stem)
+        if m and to_ltdi(m.group(1).lower()):
+            return to_ltdi(m.group(1).lower()), f"file name code: {m.group(1)}"
     words = re.sub(r"[_\-().,]", " ", stem).lower()
     hits = [n for n in names if len(n) > 3 and re.search(rf"\b{re.escape(n)}\b", words)]
     if hits:
