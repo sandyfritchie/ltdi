@@ -48172,7 +48172,7 @@
  {
   "code": "cmn",
   "name": "Mandarin Chinese",
-  "autonym": "官话",
+  "autonym": "汉语",
   "iso_639_3": "cmn",
   "glottocode": "mand1415",
   "scope": "LANGUAGE",
@@ -48223,6 +48223,26 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/cmn.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Standard Chinese (Hanyu, from its name 现代标准汉语 / 現代標準漢語)",
+   "https://en.wikipedia.org/wiki/Standard_Chinese"
+  ],
+  "autonyms": [
+   [
+    "hans",
+    "汉语"
+   ],
+   [
+    "hant",
+    "漢語"
+   ]
+  ],
+  "autonyms_source": {
+   "hant": [
+    "Wikipedia: Standard Chinese (Hanyu, from its name 现代标准汉语 / 現代標準漢語)",
+    "https://en.wikipedia.org/wiki/Standard_Chinese"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
