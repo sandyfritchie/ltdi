@@ -60,6 +60,57 @@ export function vOn(l) {
   const on = k.reduce((n, [c, x]) => n + x * (COUNTRY_ONLINE[c] ?? rate ?? 0), 0);
   return on || (rate == null ? null : 0);
 }
+// People rather than speakers: in each country, the speakers of the languages in view, but never more than
+// live there (or are online there). A language's speakers with no country figure are added as they are.
+const COUNTRY_POP = DATA.country_pop || {};
+const WORLD = Object.entries(COUNTRY_POP).reduce(([p, o], [c, n]) => [p + n, o + n * (COUNTRY_ONLINE[c] ?? 0)], [0, 0]);
+function spread(l) {  // [[country, speakers in view]], and the speakers in view with no country figure
+  if (narrowed()) { const k = inViewCounts(l); return k === null ? [[], l.speakers || 0] : [k, 0]; }
+  const known = Object.entries(l._cs).filter(([, n]) => n);
+  return [known, Math.max(0, (l.speakers || 0) - known.reduce((n, [, x]) => n + x, 0))];
+}
+export function peopleIn(ls) {
+  const sp = {}, on = {};
+  let people = 0, online = 0;
+  for (const l of ls) {
+    const [known, rest] = spread(l), rate = l.speakers && l.online ? l.online / l.speakers : 0;
+    people += rest; online += rest * rate;
+    for (const [c, x] of known) { sp[c] = (sp[c] || 0) + x; on[c] = (on[c] || 0) + x * (COUNTRY_ONLINE[c] ?? rate); }
+  }
+  for (const c in sp) {
+    const pop = COUNTRY_POP[c];
+    people += pop ? Math.min(sp[c], pop) : sp[c];
+    online += pop ? Math.min(on[c], pop * (COUNTRY_ONLINE[c] ?? 1)) : on[c];
+  }
+  // and never more than the world's (speakers with no country figure aren't capped above)
+  return [Math.min(people, WORLD[0]), Math.min(online, WORLD[1])];
+}
+// Estimated people with none of a technology in any language they speak: in each country, the share of
+// people who speak none of the languages that have it, taking who speaks what as unrelated (the chance of
+// speaking none is the product of each such language's share of the population), and at most the speakers
+// in view of languages without it.
+const NONE_SHARE = {};
+function noneShare(k) {
+  if (NONE_SHARE[k]) return NONE_SHARE[k];
+  const share = {};
+  for (const l of LANGS) if (!l.gaps[k]) for (const [c, x] of Object.entries(l._cs)) {
+    const pop = COUNTRY_POP[c];
+    if (x && pop) share[c] = (share[c] ?? 1) * (1 - Math.min(x, pop) / pop);
+  }
+  return NONE_SHARE[k] = share;
+}
+export function unservedIn(ls, k) {
+  const share = noneShare(k), sp = {};
+  let n = 0;
+  for (const l of ls) {
+    if (!l.gaps[k]) continue;
+    const [known, rest] = spread(l);
+    n += rest;
+    for (const [c, x] of known) sp[c] = (sp[c] || 0) + x;
+  }
+  for (const c in sp) { const pop = COUNTRY_POP[c]; n += pop ? Math.min(sp[c], pop * (share[c] ?? 1)) : sp[c]; }
+  return n;
+}
 // In five years, in the countries chosen (Plan): [people online, the share of the speakers there that is],
 // each country's projected internet use and population growth (data/countries.csv), as the connectivity
 // collector works it out for the whole language; the language's own figures where a country has none

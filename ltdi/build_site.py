@@ -272,6 +272,21 @@ def country_online() -> dict[str, float]:
     return {c: v for c, (_, v) in latest.items()}
 
 
+def country_pop() -> dict[str, int]:
+    """{country: latest population} (data/countries.csv, World Bank), so the home page counts people
+    rather than speakers: no more in a country than live there."""
+    path = DATA / "countries.csv"
+    latest: dict[str, tuple[int, int]] = {}
+    if path.exists():
+        with path.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["indicator"] == "population" and r["value"]:
+                    y = int(r["year"] or 0)
+                    if r["country"] not in latest or y > latest[r["country"]][0]:
+                        latest[r["country"]] = (y, int(float(r["value"])))
+    return {c: v for c, (_, v) in latest.items()}
+
+
 def country_online_5y() -> tuple[dict[str, float], dict[str, float]]:
     """({country: share using the internet five years on, as projected by the connectivity collector},
     {country: population growth over those five years}), so Plan counts the people a language would
@@ -450,7 +465,7 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
                                     "opportunity_types", "teams")} | {"rules": rules}
     country_names = {c["code"]: c["name"] for l in scores["languages"] for c in l["countries"] if c["code"] not in NOT_PLACES}
     index |= {"country_regions": {c: REGION_CODE[r] for c, r in country_region.items() if r in REGION_CODE},
-              "country_online": country_online()}
+              "country_online": country_online(), "country_pop": country_pop()}
     index["country_online_5y"], index["country_growth_5y"] = country_online_5y()
     from .demand import country_literacy
     # each country's most widely spoken language (not counting census-only immigrant languages), for literacy

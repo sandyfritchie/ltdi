@@ -334,6 +334,57 @@ function vOn(l) {
   const on = k.reduce((n, [c, x]) => n + x * (COUNTRY_ONLINE[c] ?? rate ?? 0), 0);
   return on || (rate == null ? null : 0);
 }
+// People rather than speakers: in each country, the speakers of the languages in view, but never more than
+// live there (or are online there). A language's speakers with no country figure are added as they are.
+const COUNTRY_POP = DATA.country_pop || {};
+const WORLD = Object.entries(COUNTRY_POP).reduce(([p, o], [c, n]) => [p + n, o + n * (COUNTRY_ONLINE[c] ?? 0)], [0, 0]);
+function spread(l) {  // [[country, speakers in view]], and the speakers in view with no country figure
+  if (narrowed()) { const k = inViewCounts(l); return k === null ? [[], l.speakers || 0] : [k, 0]; }
+  const known = Object.entries(l._cs).filter(([, n]) => n);
+  return [known, Math.max(0, (l.speakers || 0) - known.reduce((n, [, x]) => n + x, 0))];
+}
+function peopleIn(ls) {
+  const sp = {}, on = {};
+  let people = 0, online = 0;
+  for (const l of ls) {
+    const [known, rest] = spread(l), rate = l.speakers && l.online ? l.online / l.speakers : 0;
+    people += rest; online += rest * rate;
+    for (const [c, x] of known) { sp[c] = (sp[c] || 0) + x; on[c] = (on[c] || 0) + x * (COUNTRY_ONLINE[c] ?? rate); }
+  }
+  for (const c in sp) {
+    const pop = COUNTRY_POP[c];
+    people += pop ? Math.min(sp[c], pop) : sp[c];
+    online += pop ? Math.min(on[c], pop * (COUNTRY_ONLINE[c] ?? 1)) : on[c];
+  }
+  // and never more than the world's (speakers with no country figure aren't capped above)
+  return [Math.min(people, WORLD[0]), Math.min(online, WORLD[1])];
+}
+// Estimated people with none of a technology in any language they speak: in each country, the share of
+// people who speak none of the languages that have it, taking who speaks what as unrelated (the chance of
+// speaking none is the product of each such language's share of the population), and at most the speakers
+// in view of languages without it.
+const NONE_SHARE = {};
+function noneShare(k) {
+  if (NONE_SHARE[k]) return NONE_SHARE[k];
+  const share = {};
+  for (const l of LANGS) if (!l.gaps[k]) for (const [c, x] of Object.entries(l._cs)) {
+    const pop = COUNTRY_POP[c];
+    if (x && pop) share[c] = (share[c] ?? 1) * (1 - Math.min(x, pop) / pop);
+  }
+  return NONE_SHARE[k] = share;
+}
+function unservedIn(ls, k) {
+  const share = noneShare(k), sp = {};
+  let n = 0;
+  for (const l of ls) {
+    if (!l.gaps[k]) continue;
+    const [known, rest] = spread(l);
+    n += rest;
+    for (const [c, x] of known) sp[c] = (sp[c] || 0) + x;
+  }
+  for (const c in sp) { const pop = COUNTRY_POP[c]; n += pop ? Math.min(sp[c], pop * (share[c] ?? 1)) : sp[c]; }
+  return n;
+}
 // In five years, in the countries chosen (Plan): [people online, the share of the speakers there that is],
 // each country's projected internet use and population growth (data/countries.csv), as the connectivity
 // collector works it out for the whole language; the language's own figures where a country has none
@@ -748,18 +799,18 @@ function gapsCell(l) {
   }).join('')}</div>`;
 }
 
-// Totals for the languages in view: speakers and online (summed per language, so people who speak
-// several are counted in each), the share of languages and of speakers in each tier, and the
-// speakers whose language has no commercial service for each main technology
+// Totals for the languages in view: people and people online (peopleIn), the share of languages and of
+// speakers in each tier, and the estimated people with no commercial service for each main technology in
+// any language they speak (unservedIn)
 const pctBand = r => r >= 0.75 ? 4 : r >= 0.5 ? 3 : r >= 0.25 ? 2 : 1;  // share online, for colour
 const GAP_SHORT = { speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'LLMs', keyboard: 'Keyboards', assistant: 'Voice assistant' };
-const GAP_TITLE = { llm: "Speakers whose language is in no major LLM provider's official language list (models may still answer in it)" };
+const GAP_TITLE = { llm: "People estimated to speak no language in a major LLM provider's official language list (models may still answer in it)" };
 // technologies counted through a spoken variety's written standard ([written_standard] in the methodology)
 const WRITTEN_TECH = new Set(DATA.config.written_standard ? DATA.config.written_standard.technologies : []);
 const GAP_GROUPS = [['Text', ['keyboard', 'mt']], ['Speech', ['speech_input', 'tts']], ['AI', ['llm', 'assistant']]];
 function rankSummary(ls) {
   const sum = f => ls.reduce((n, l) => n + (f(l) || 0), 0);
-  const sp = sum(vSpk), on = sum(vOn);
+  const sp = sum(vSpk), [ppl, on] = peopleIn(ls);
   const tiers = TIER_KEYS.map(([k]) => k), label = TIER_LABEL;
   const by = Object.fromEntries(tiers.map(t => [t, { n: 0, sp: 0 }]));
   for (const l of ls) { const t = tierOf(l)[0]; by[t].n++; by[t].sp += vSpk(l) || 0; }
@@ -771,19 +822,17 @@ function rankSummary(ls) {
     }).join('')}</div></div>`;
   // Grouped by kind, two technologies each: no commercial service (an open model or benchmark
   // alone still counts), the same definition as the Gaps column and the Charts bars' last two segments
-  const noCommercial = (l, k) => !!l.gaps[k];
   const gapItem = k => {
-    const t = CFG.tech.technologies[k], n = sum(l => noCommercial(l, k) ? vSpk(l) : 0);
-    return `<span class="rgap" title="${esc(GAP_TITLE[k] || `Speakers whose language has no commercial ${t.label.toLowerCase()} service`)}${WRITTEN_TECH.has(k) ? '. Spoken varieties count through the standard language their speakers write' : ''}">
+    const t = CFG.tech.technologies[k], n = unservedIn(ls, k);
+    return `<span class="rgap" title="${esc(GAP_TITLE[k] || `People estimated to have no commercial ${t.label.toLowerCase()} service in any language they speak`)}${WRITTEN_TECH.has(k) ? '. Spoken varieties count through the standard language their speakers write' : ''}">
       <span class="pv-i off">${TICON[k]}</span><b>${n ? people(n) : '0'}</b><small>${esc(GAP_SHORT[k] || t.label)}</small></span>`;
   };
   const gaps = GAP_GROUPS.map(([g, ks]) => `<div class="rgcol" aria-label="${g}">${ks.map(gapItem).join('')}</div>`).join('');
   return `
     <div class="rsum-totals">
       <div><div class="eyebrow">Languages</div><b>${ls.length.toLocaleString()}</b></div>
-      <div title="Each language's speakers added up, so people who speak several languages are counted once for each"><div class="eyebrow">Speakers*</div><b>${people(sp)}</b><small class="rs-sum">summed</small></div>
-      <div title="Estimated speakers online today, added up the same way"><div class="eyebrow">Online*</div><b>${people(on)}</b><small class="rs-sum">summed</small></div>
-      <p class="rsum-note">* Each language's speakers added up, so people who speak several languages are counted in each, and the totals exceed the population.</p>
+      <div><div class="eyebrow">People</div><b>${people(ppl)}</b></div>
+      <div><div class="eyebrow">Online</div><b>${people(on)}</b></div>
     </div>
     <div class="rsum-tiers">
       <div class="eyebrow">Share by tier</div>
@@ -791,7 +840,7 @@ function rankSummary(ls) {
       <div class="tbar-key">${tiers.map(t => `<span${TIER_DESC[t] ? ` title="${esc(TIER_DESC[t])}"` : ''}><i style="background:var(${TIERC[t]})"></i>${label[t]}</span>`).join('')}</div>
     </div>
     <div class="rsum-gaps">
-      <div class="eyebrow" title="No commercial service found; an open model alone doesn't count. Text technologies count spoken varieties through the standard language their speakers write">Speakers with no commercial service found</div>
+      <div class="eyebrow" title="No commercial service found; an open model alone doesn't count. Text technologies count spoken varieties through the standard language their speakers write">Estimated people with no commercial service</div>
       <div class="rgaps">${gaps}</div>
     </div>
 `;

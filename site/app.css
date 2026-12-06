@@ -239,7 +239,6 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 .rsum-totals { display: grid; grid-template-columns: 4.6em 5.6em 5.6em; column-gap: 20px; justify-content: start; }  /* fixed, so typing a search doesn't shift them */
 .rsum-totals > div { white-space: nowrap; }
 .rsum-totals b { font: 700 24px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
-.rsum-totals .rs-sum { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
 .tbar-row { display: grid; grid-template-columns: 5.6em 1fr; align-items: center; gap: 8px; font-size: 13px; margin: 3px 0; }
 .tbar-k { color: var(--muted); }
 .tbar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; background: var(--rule); }
@@ -252,7 +251,6 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 .rgap { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 5px; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rgap small { grid-column: 1 / -1; font-size: 11px; color: var(--muted); }
 .rgap .ticon { width: 19px; height: 19px; }
-.rsum-note { grid-column: 1 / -1; width: 0; min-width: 100%; margin: 8px 0 0; font-size: 12px; line-height: 1.35; color: var(--muted); }  /* wraps to the numbers' width */
 .rsum-wrap { container-type: inline-size; }
 /* lay out by the panel's own width: three columns when they fit, then two, then one */
 @container (max-width: 960px) { .rsum { grid-template-columns: auto minmax(220px, 1fr); } .rsum-gaps { grid-column: 1 / -1; } }
