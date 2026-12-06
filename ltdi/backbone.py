@@ -99,10 +99,15 @@ def country_names() -> dict[str, str]:
     return {k.lower(): SHORT_NAMES.get(k, v) for k, v in t.items() if len(k) == 2 and "-alt-" not in k}
 
 
+# shorter names where LinguaMeta's are long
+SCRIPT_SHORT = {"cans": "Canadian Syllabics", "tfng": "Tifinagh", "lana": "Tai Tham"}
+
+
 def script_names() -> dict[str, str]:
     """ISO 15924 code -> full name from LinguaMeta, e.g. latn -> Latin, hans -> Han (Simplified)."""
     data = fetch_json(f"{LINGUAMETA_RAW}/scripts.json")["script_map"]
-    return {e["script"]["name"]: e["script"]["full_name"].replace(" variant)", ")") for e in data}
+    return {e["script"]["name"]: SCRIPT_SHORT.get(e["script"]["name"]) or e["script"]["full_name"].replace(" variant)", ")")
+            for e in data}
 
 
 # LinguaMeta's English names capitalise the letter after an apostrophe (Q'Anjob'Al, Mi'Kmaq, Brooke'S
