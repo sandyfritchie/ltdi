@@ -458,12 +458,9 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .lsc-top .lrk { gap: 2px; }
 .lsc-top .lrank { margin-top: 0; line-height: 1.2; }
 .lrank { margin-top: 6px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.lmain a.uni { font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--muted); margin-inline-start: 2px; }
-.lmain a.uni.no { color: var(--ink); }
 .snote { margin-top: 6px; font-size: 13px; color: var(--muted); }
 .snote b { color: var(--ink); font-weight: 700; }
 .tier.sm { font-size: 10px; padding: 2px 5px; vertical-align: 1px; }
-.thru-dim { margin: -4px 0 10px; font-size: 13px; color: var(--muted); }
 .thru-line { font-size: 12px; color: var(--muted); margin-top: -2px; }
 .email { font-family: var(--font-mono); font-size: .92em; user-select: all; }
 details.prov { margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 10px; font-size: 13px; }

@@ -1396,7 +1396,7 @@ function dimPanel(l, key, color) {
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
   return `<section class="dim wide${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" style="--c:var(${color})"><div class="dim-top"><h3>${esc(CFG[key].label)}${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(cfg.technologies).length ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></h3></div>
-    <div class="dim-body">${vd && vd.score !== d.score ? `<div class="thru-dim">${esc(wname)}’s written resources counted in: ${vd.score.toFixed(2)}</div>` : ''}${d.raw < d.score ? `<div class="thru-dim">${d.raw.toFixed(3)} before the floor of ${DATA.config.meta.floor}</div>` : ''}${body}</div></section>`;
+    <div class="dim-body">${d.raw < d.score ? `<div class="thru-dim">${d.raw.toFixed(3)} before the floor of ${DATA.config.meta.floor}</div>` : ''}${body}</div></section>`;
 }
 
 // Its codes, each linking to where it's defined or described: a small box beside the endonym
@@ -1445,26 +1445,9 @@ function bindHear() {
     hearAudio.play().catch(() => b.classList.remove('playing'));
   });
 }
-// Whether the main script is encoded in Unicode: reported, not scored
-function unicodeNote(l) {
-  const f = (DATA.facts[l.code] || {}).script_encoded;
-  if (!f || f.value || !l.script_names.length) return '';  // nearly every recorded script is: only the exceptions are noted
-  return ` <a class="uni no" href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc([f.source, f.note].filter(Boolean).join('\n'))}">not yet in Unicode</a>`;
-}
-// Spoken varieties counted from a written standard for writing and text
-function writtenInfo(l) {
-  if (!l.written_in || !BY[l.written_in]) return '';
-  const w = BY[l.written_in];
-  if (l.shares_written) return infoTip('How writing is counted', `${esc(l.name)} is written in the standard form of <a href="${LH(w.code)}">${esc(w.name)}</a>, and sources label that text and its tools as ${esc(w.name)}, so ${esc(w.name)}’s written data and text technologies count as ${esc(l.name)}’s. Speech data and technologies are counted separately.`);
-  return infoTip('How the standard is counted', `${esc(l.name)} speakers typically write the standard form of <a href="${LH(w.code)}">${esc(w.name)}</a>. The score and rank count only what exists for ${esc(l.name)} itself; a second score counts ${esc(w.name)}’s written data and text technologies too, as most speakers can use them. On this page, values marked “through ${esc(w.name)}” are ${esc(w.name)}’s.`);
-}
-// Under the score: a spoken variety's score through its written standard; the score before the floor
+// Under the score: the score before the floor
 function scoreNotes(l) {
-  const w = BY[l.written_in], out = [];
-  if (l.via && w) {
-    const [c, t] = tierOf(l.via[1]);
-    out.push(`<div class="snote" title="Counting ${esc(w.name)}’s written data and text technologies, which ${esc(l.name)} speakers can typically use. The rank is on ${esc(l.name)}’s own score.">Through <a href="${LH(w.code)}">${esc(w.name)}</a> <b>${l.via[0].toFixed(3)}</b> <span class="tier ${c} sm">${esc(t)}</span></div>`);
-  }
+  const out = [];
   if (l.raw && Object.values(l.raw).some(v => v > 0)) {
     const un = Math.sqrt(DIMS.reduce((p, [k]) => p * (k in l.raw ? l.raw[k] : l.scores[k]), 1));
     out.push(`<div class="snote" title="${esc(rawText(l))}. Ranks use the unfloored scores, so any recorded resource counts.">${un.toFixed(3)} before the floor</div>`);
@@ -1486,7 +1469,7 @@ function peoplePanel(l) {
 // The second: its writing. The script as a heading over a sentence written in it; a few words spoken
 function voicePanel(l) {
   const script = l.sample ? (l.sample[6] || l.sample[5]) : l.script_names[0];
-  const head = script ? `<h3 class="ws-h">${esc(script)} script${unicodeNote(l)}${writtenInfo(l)}</h3>` : '';
+  const head = script ? `<h3 class="ws-h">${esc(script)} script</h3>` : '';
   const body = sampleBlock(l) + hearBlock(l);
   return body ? `<section class="ipanel voice">${head}${body}</section>` : '';  // without either, the script is a fact by the map
 }
@@ -1509,7 +1492,7 @@ function placePanel(l) {
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
   return `<section class="ipanel place">${miniMap(l)}
     <div class="pfacts">${names.length ? `<div class="pfact"><span class="plab">Countries</span><span id="ctry">${countryLine(names, false)}</span></div>` : ''}
-    ${!l.sample && !hearBlock(l) && l.script_names.length ? `<div class="pfact"><span class="plab">${l.script_names.length > 1 ? 'Scripts' : 'Script'}</span><span>${esc(l.script_names.join(', '))}${unicodeNote(l)}${writtenInfo(l)}</span></div>` : ''}
+    ${!l.sample && !hearBlock(l) && l.script_names.length ? `<div class="pfact"><span class="plab">${l.script_names.length > 1 ? 'Scripts' : 'Script'}</span><span>${esc(l.script_names.join(', '))}</span></div>` : ''}
     ${fam ? `<div class="pfact"><span class="plab">Family</span><span${path ? ` title="${esc(path)}"` : ''}>${esc(fam)}</span></div>` : ''}
     ${!['none', 'not_endangered'].includes(end) ? `<div class="pfact"><span class="plab">Endangerment</span><span>${esc(END_LABEL[end])}</span></div>` : ''}</div></section>`;
 }
