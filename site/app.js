@@ -1367,11 +1367,15 @@ function techStatus(l, tk, t, facts) {
   if (n) return `${n} of ${cons.length} ${SVC_NOUN[tk] || 'services'}${reg ? ' + regional' : ''}`;
   return reg ? 'Regional services only' : (t.open || []).some(on) ? 'Open model only' : 'None found';
 }
-// Technology, Data and Opportunities: three tiles side by side, each its figure (and for the first two the
-// score's bar); a click opens one out across the row into the full panel, and its title closes it again
-const panelFace = (title, fig, under, open) => `<button type="button" class="lp-face" data-toggle aria-expanded="false"${open ? ' hidden' : ''}>
-    <span class="lp-t">${esc(title)}</span><b class="lp-v">${fig}</b>${under || ''}</button>`;
-const panelTitle = title => `<button type="button" class="lp-close" data-toggle aria-expanded="true">${TW}<span>${esc(title)}</span></button>`;
+// Technology, Data and Opportunities: three tiles side by side, each its figure top right and beneath, the score's
+// bar or the opportunities' technologies; a click opens one out across the row into the full panel, and a click on
+// its heading (but its menu and button) closes it again
+const panelFace = (title, fig, under, open) => `<button type="button" class="lp-face" aria-expanded="false"${open ? ' hidden' : ''}>
+    <span class="lp-top"><span class="lp-t">${esc(title)}</span><b class="lp-v">${fig}</b></span>${under || ''}</button>`;
+const panelTitle = title => `<button type="button" class="lp-close" aria-expanded="true">${esc(title)}</button>`;
+// each opportunity's technology, shaded by its effort: the lighter, the smaller
+const EFFORT_NAME = { S: 'Small', M: 'Medium', L: 'Large', XL: 'Very large' };
+const oppIcons = os => os.length ? `<span class="lp-icons">${os.map(o => `<span class="lp-ic e${esc(o.size)}" title="${esc(o.short || o.title)}: ${(EFFORT_NAME[o.size] || '').toLowerCase()} effort">${TICON[o.technology] || ''}</span>`).join('')}</span>` : '';
 function dimPanel(l, key, color) {
   const d = l.dimensions[key], facts = DATA.facts[l.code] || {}, cfg = CFG[key];
   let body = '', provMenu = '';
@@ -1423,7 +1427,7 @@ function dimPanel(l, key, color) {
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
   const open = panelOpen.has(key);
   return `<section class="dim lpanel${open ? ' open' : ''}${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" data-panel="${key}" style="--c:var(${color})">
-    ${panelFace(CFG[key].label, d.score.toFixed(2), bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><h3>${panelTitle(CFG[key].label)}${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(cfg.technologies).length ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></h3></div>
+    ${panelFace(CFG[key].label, d.score.toFixed(2), bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><h3 class="lp-head">${panelTitle(CFG[key].label)}${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(cfg.technologies).length ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></h3></div>
     <div class="dim-body">${body}</div></div></section>`;
 }
 
@@ -1609,8 +1613,8 @@ function oppPanel(l) {
       <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${effortBar(o.size)}</a>`;
   const open = panelOpen.has('opps');
   return `<section class="dim lpanel opps-panel${open ? ' open' : ''}" data-panel="opps" style="--c:var(--opp)">
-    ${panelFace('Opportunities', os.length.toLocaleString(), '', open)}<div class="lp-full"${open ? '' : ' hidden'}>
-    <h3>${panelTitle('Opportunities')}${os.length ? `<span class="hs">${os.length}</span>` : ''}</h3>
+    ${panelFace('Opportunities', os.length.toLocaleString(), oppIcons(os), open)}<div class="lp-full"${open ? '' : ' hidden'}>
+    <h3 class="lp-head">${panelTitle('Opportunities')}${os.length ? `<span class="hs">${os.length}</span>` : ''}</h3>
     ${os.length ? tileRows('opps', os.map(card), 'More', 'otiles dgrid')
       : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</div></section>`;
 }
@@ -1638,7 +1642,8 @@ async function language(code) {
   const ctry = $('#ctry');
   if (ctry) { const names = countryNames(l); ctry.onclick = e => { const b = e.target.closest('[data-more]'); if (b) ctry.innerHTML = countryLine(names, b.dataset.more === '1'); }; }
   bindTechPanel();
-  $('#view').querySelectorAll('.lpanel [data-toggle]').forEach(b => b.onclick = () => {
+  $('#view').querySelectorAll('.lpanel .lp-face, .lpanel .lp-head').forEach(b => b.onclick = e => {
+    if (e.target.closest('select, .xall')) return;  // the tech panel's provider menu and Show all
     const sec = b.closest('.lpanel'), key = sec.dataset.panel, open = !panelOpen.has(key);
     open ? panelOpen.add(key) : panelOpen.delete(key);
     sec.classList.toggle('open', open);
