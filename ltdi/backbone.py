@@ -354,6 +354,11 @@ def main() -> None:
         lang["name"] = row.get("name") or lang["name"] or code
         lang["note"] = row.get("note") or macros.get(code, {}).get("note") or ""
         apply_overrides(lang, row, locales)
+        if not lang["glottocode"] and members.get(code):
+            # a macrolanguage scored as the language vendors mean by it takes that language's glottocode
+            # (Azerbaijani North Azerbaijani's), the most-spoken one where it absorbs more than one
+            m = max(members[code], key=lambda m: recs.get(m, {}).get("total_population") or 0)
+            lang["glottocode"] = recs.get(m, {}).get("glottocode")
         if not lang["speakers"] and row.get("speakers") != "-" and code in wiki:
             add_wikipedia_count(lang, wiki[code])
         level, source = levels.get(code, ""), "review" if code in reviewed else "linguameta"

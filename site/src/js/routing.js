@@ -1,6 +1,6 @@
-// A language address that isn't a code the Index uses: its ISO 639-3 code, name, own name or another name
+// A language address that isn't a code the Index uses: its ISO 639-3 code, a code scored under it, name, own name or another name
 import {
-  $, ALL, BY, HIST, LH, PATHS, VIEW_PATH, curRoute, curView, dict, esc, go, histData, markScrollables, navBox,
+  $, ALL, BY, DATA, HIST, LH, PATHS, VIEW_PATH, curRoute, curView, dict, esc, go, histData, markScrollables, navBox,
   tierChip
 } from './core.js';
 import {
@@ -19,6 +19,7 @@ function resolveLang(raw) {
   try { q = decodeURIComponent(raw); } catch (e) { q = raw; }
   q = q.toLowerCase().replace(/[_+]/g, ' ').replace(/ language$/, '').trim();
   if (BY[q]) return BY[q];
+  if (BY[(DATA.absorbed || {})[q]]) return BY[DATA.absorbed[q]];  // a code scored under another (azj: Azerbaijani)
   const same = s => (s || '').toLowerCase() === q || (s || '').toLowerCase().replace(/-/g, ' ') === q.replace(/-/g, ' ');
   return ALL.find(l => l.iso_639_3 === q) || ALL.find(l => same(l.name) || same(l.autonym)) || ALL.find(l => altNames(l).some(same)) || null;
 }

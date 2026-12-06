@@ -12451,7 +12451,7 @@
   "name": "Arabic",
   "autonym": "العربية",
   "iso_639_3": "ara",
-  "glottocode": null,
+  "glottocode": "stan1318",
   "scope": "MACROLANGUAGE",
   "speakers": 346277000,
   "members": [
@@ -18009,58 +18009,39 @@
   "name": "Azerbaijani",
   "autonym": "Azərbaycanca",
   "iso_639_3": "aze",
-  "glottocode": null,
+  "glottocode": "nort2697",
   "scope": "MACROLANGUAGE",
-  "speakers": 29230000,
+  "speakers": 9461436,
   "members": [
    "azb",
    "azj"
   ],
   "scripts": [
-   "arab",
-   "cyrl",
-   "latn"
+   "latn",
+   "cyrl"
   ],
   "script_names": [
-   "Arabic",
-   "Cyrillic",
-   "Latin"
+   "Latin",
+   "Cyrillic"
   ],
   "countries": [
    {
-    "code": "ir",
-    "name": "Iran",
-    "speakers": 20000000,
-    "scripts": [
-     "arab"
-    ]
-   },
-   {
     "code": "az",
     "name": "Azerbaijan",
-    "speakers": 9100000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 9100000
    },
    {
     "code": "ru",
     "name": "Russia",
-    "speakers": 130000,
-    "scripts": [
-     "cyrl"
-    ]
+    "speakers": 130000
    },
    {
-    "code": "am",
-    "name": "Armenia",
-    "speakers": null,
-    "scripts": [
-     "cyrl"
-    ]
+    "code": "ge",
+    "name": "Georgia",
+    "speakers": 231436
    }
   ],
-  "region": "South Asia",
+  "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/az.json",
   "note": "Vendors' 'Azerbaijani' is North Azerbaijani. South Azerbaijani (azb) is separate.",
   "extinct": false,
@@ -67507,7 +67488,7 @@
   "name": "Estonian",
   "autonym": "eesti",
   "iso_639_3": "est",
-  "glottocode": null,
+  "glottocode": "esto1258",
   "scope": "MACROLANGUAGE",
   "speakers": 1200000,
   "members": [
@@ -68246,7 +68227,7 @@
   "name": "Persian",
   "autonym": "فارسی",
   "iso_639_3": "fas",
-  "glottocode": null,
+  "glottocode": "west2369",
   "scope": "MACROLANGUAGE",
   "speakers": 82000000,
   "members": [
@@ -78282,7 +78263,7 @@
   "name": "Guarani",
   "autonym": "avañeʼẽ",
   "iso_639_3": "grn",
-  "glottocode": null,
+  "glottocode": "para1311",
   "scope": "MACROLANGUAGE",
   "speakers": 5852000,
   "members": [
@@ -95355,7 +95336,7 @@
   "name": "Inuktitut",
   "autonym": "ᐃᓄᒃᑎᑐᑦ",
   "iso_639_3": "iku",
-  "glottocode": null,
+  "glottocode": "east2534",
   "scope": "MACROLANGUAGE",
   "speakers": 45000,
   "members": [
@@ -95383,7 +95364,7 @@
   "note": "",
   "extinct": false,
   "endangerment": "vulnerable",
-  "endangerment_source": "member",
+  "endangerment_source": "glottolog",
   "joshi": 1,
   "ud": false,
   "alt_names": [
@@ -105809,7 +105790,7 @@
   "name": "Kongo",
   "autonym": "Kikongo",
   "iso_639_3": "kon",
-  "glottocode": null,
+  "glottocode": "koon1244",
   "scope": "MACROLANGUAGE",
   "speakers": 8000000,
   "members": [
@@ -115461,7 +115442,7 @@
   "name": "Kanuri",
   "autonym": "Kànùrí",
   "iso_639_3": "kau",
-  "glottocode": null,
+  "glottocode": "cent2050",
   "scope": "MACROLANGUAGE",
   "speakers": 9600000,
   "members": [
@@ -115490,7 +115471,7 @@
   "note": "",
   "extinct": false,
   "endangerment": "not_endangered",
-  "endangerment_source": "member",
+  "endangerment_source": "glottolog",
   "joshi": null,
   "ud": false,
   "alt_names": [
@@ -140556,7 +140537,7 @@
   "name": "Malagasy",
   "autonym": "Malagasy",
   "iso_639_3": "mlg",
-  "glottocode": null,
+  "glottocode": "plat1254",
   "scope": "MACROLANGUAGE",
   "speakers": 24000000,
   "members": [
@@ -151269,7 +151250,7 @@
   "name": "Malay",
   "autonym": "Bahasa Melayu",
   "iso_639_3": "msa",
-  "glottocode": null,
+  "glottocode": "stan1306",
   "scope": "MACROLANGUAGE",
   "speakers": 34400000,
   "members": [
@@ -177322,7 +177303,7 @@
   "name": "Oromo",
   "autonym": "Afaan Oromoo",
   "iso_639_3": "orm",
-  "glottocode": null,
+  "glottocode": "west2721",
   "scope": "MACROLANGUAGE",
   "speakers": 42000000,
   "members": [
@@ -178684,7 +178665,7 @@
   "name": "Odia (Oriya)",
   "autonym": "ଓଡ଼ିଆ",
   "iso_639_3": "ori",
-  "glottocode": null,
+  "glottocode": "oriy1255",
   "scope": "MACROLANGUAGE",
   "speakers": 42000000,
   "members": [
@@ -191921,7 +191902,7 @@
   "name": "Quechua",
   "autonym": "Runa Simi",
   "iso_639_3": "que",
-  "glottocode": null,
+  "glottocode": "cusc1236",
   "scope": "MACROLANGUAGE",
   "speakers": 8500000,
   "members": [
@@ -215674,7 +215655,7 @@
   "name": "Swahili",
   "autonym": "Kiswahili",
   "iso_639_3": "swa",
-  "glottocode": null,
+  "glottocode": "swah1253",
   "scope": "MACROLANGUAGE",
   "speakers": 171000000,
   "members": [

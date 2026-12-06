@@ -464,6 +464,9 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
     index["script_types"] = {r["script"]: r["type"] for r in csv.DictReader(
         (x for x in (CONFIG / "script_types.csv").open(encoding="utf-8") if not x.startswith("#")))}
     index["speech_kind"] = {i: SPEECH_KINDS.index(k) for i, k in SPEECH_KIND.items()}
+    # codes of languages scored under another (North Azerbaijani azj under Azerbaijani az), so their addresses open it
+    from .backbone import absorbed_by
+    index["absorbed"] = {m: u for m, u in sorted(absorbed_by().items()) if m not in {l["code"] for l in langs}}
     index |= {"opp_usual": opp_usual, "history": hist, "languages": langs, "top_opportunities": top, "country_names": country_names,
               "units": units,
               "fact_defaults": {ind: json.loads(f) for ind, f in defaults.items()},

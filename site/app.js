@@ -3223,12 +3223,13 @@ function cmpPartTitle(l, [t, p]) {
   const ids = cmpIds(t, p);
   return ids.map(id => `${[SVC[id][0], SVC[id][1]].filter(Boolean).join(' ')}: ${l._own.has(id) ? 'offered' : 'not found'}`).join('\n');
 }
-// A language address that isn't a code the Index uses: its ISO 639-3 code, name, own name or another name
+// A language address that isn't a code the Index uses: its ISO 639-3 code, a code scored under it, name, own name or another name
 function resolveLang(raw) {
   let q;
   try { q = decodeURIComponent(raw); } catch (e) { q = raw; }
   q = q.toLowerCase().replace(/[_+]/g, ' ').replace(/ language$/, '').trim();
   if (BY[q]) return BY[q];
+  if (BY[(DATA.absorbed || {})[q]]) return BY[DATA.absorbed[q]];  // a code scored under another (azj: Azerbaijani)
   const same = s => (s || '').toLowerCase() === q || (s || '').toLowerCase().replace(/-/g, ' ') === q.replace(/-/g, ' ');
   return ALL.find(l => l.iso_639_3 === q) || ALL.find(l => same(l.name) || same(l.autonym)) || ALL.find(l => altNames(l).some(same)) || null;
 }

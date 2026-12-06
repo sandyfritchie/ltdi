@@ -12,7 +12,8 @@ Writes:
 A language's point is LinguaMeta's geolocation for its origin country where
 config/language_overrides.csv gives one, otherwise for the country with the most
 speakers. Macrolanguages are left out of the background layer (their members
-are plotted), except where they are scored languages.
+are plotted), except where they are scored languages (config/macrolanguages.csv or
+config/language_overrides.csv), which take a member's location where they have none.
 """
 
 from __future__ import annotations
@@ -301,6 +302,8 @@ def region_views() -> dict[str, dict]:
 def main() -> None:
     with (CONFIG / "language_overrides.csv").open(encoding="utf-8") as f:
         slice_rows = {r["code"]: r for r in csv.DictReader(f)}
+    with (CONFIG / "macrolanguages.csv").open(encoding="utf-8") as f:
+        scored_macros = {r["macro"] for r in csv.DictReader(f) if r["unit"] in ("macro", "unit")}
     data_dir = linguameta_dir()
     records = {}
     for path in sorted(data_dir.glob("*.json")):
@@ -313,7 +316,7 @@ def main() -> None:
     out = []
     for code, d in records.items():
         scope = d.get("language_scope", {}).get("scope")
-        if scope == "MACROLANGUAGE" and code not in slice_rows:
+        if scope == "MACROLANGUAGE" and code not in slice_rows and code not in scored_macros:
             continue
         origin = (slice_rows.get(code) or {}).get("origin") or None
         p = point(d, origin)
