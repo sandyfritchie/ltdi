@@ -267,9 +267,6 @@ function showValue(f) {
   if (/^benchmarks of \d+$/.test(f.unit)) return `${v} of ${f.unit.split(' ').pop()}`;
   return v;
 }
-// An opportunity's effort as a bar: a quarter for Small, the whole length for Very large
-const EFFORT = { S: [0.25, 'Small'], M: [0.5, 'Medium'], L: [0.75, 'Large'], XL: [1, 'Very large'] };
-const effortBar = size => { const [v, name] = EFFORT[size] || [0, '']; return `<div class="bar effort" title="${name} effort, from what's openly available"><i style="width:${v * 100}%"></i></div>`; };
 const bar = (v, color) => `<div class="bar"><i style="width:${(v * 100).toFixed(1)}%;${color ? `background:var(${color})` : ''}"></i></div>`;
 // for other modules, which can read these bindings but not assign them
 function setNavFilter(v) { navFilter = v; }
@@ -474,7 +471,7 @@ const reopenCountries = wrap => { const d = $(`#${wrap} details`); if (!d) retur
 // above it where the list spans languages
 function oppItem(o, l, showLang) {
   return `<a class="otile ocard" href="#opp-${o.id}" title="${esc(o.title)}">
-    ${showLang ? `<span class="olang">${esc(l.name)}</span>` : ''}<span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(o.fact)}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}${effortBar(o.size)}</a>`;
+    ${showLang ? `<span class="olang">${esc(l.name)}</span>` : ''}<span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}</a>`;
 }
 
 // Grouped by language, each language where its best opportunity ranks; languages whose one opportunity is
@@ -1650,7 +1647,7 @@ function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
   // the technology's icon by the title, as on the technology tiles; the figure only
   const card = o => `<a class="otile ocard" href="#opp-${o.id}">
-      <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${effortBar(o.size)}</a>`;
+      <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
   const open = panelOpen.has('opps');
   return `<section class="dim lpanel opps-panel${open ? ' open' : ''}" data-panel="opps" style="--c:var(--opp)">
     ${panelFace('Opportunities', os.length.toLocaleString(), oppIcons(os), open)}<div class="lp-full"${open ? '' : ' hidden'}>

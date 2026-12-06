@@ -538,7 +538,7 @@ a.tile:hover { border-color: var(--muted); }
 .ind-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .missing { font-size: 13px; color: var(--muted); font-style: italic; }
 /* The language page's panels: a tile for each technology, data measure or opportunity, five across at full width,
-   each with its bar along the foot (strength, or for an opportunity its effort) */
+   each with its bar along the foot (strength) */
 .dgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 960px) { .dgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }  /* below this five across leaves too little room for a title such as Speech-to-text */
 @media (max-width: 640px) { .dgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .otiles.dgrid { grid-template-columns: minmax(0, 1fr); } }
@@ -575,9 +575,6 @@ details.more { margin-top: 10px; }
 details.more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
 details.more > summary::-webkit-details-marker { display: none; }
 details.more > .dgrid { margin-top: 10px; }
-.otile > .bar.effort { margin-top: auto; flex: none; }
-.otile > :nth-last-child(2) { margin-bottom: 8px; }
-.otile .bar.effort i { background: var(--c); }
 
 /* Compare */
 .gap { font: 500 12px var(--font-mono); }
@@ -641,7 +638,7 @@ a.otile.ocard:hover b { text-decoration: none; }
 .ogroup .ogh a { color: var(--opp-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
 .ogroup .ogh a:hover { text-decoration-color: currentColor; }
 .ochips { display: flex; flex-wrap: wrap; gap: 6px; }
-.ochip { font-size: 13px; padding: 3px 9px; border: 1px solid var(--rule); border-left: 3px solid var(--c); border-radius: 6px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.ochip { font-size: 13px; padding: 3px 9px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--ink); text-decoration: none; }
 .ochip:hover { border-color: var(--c); }
 .ogh .ospk, .ochip .ospk { font-weight: 400; color: var(--muted); font-size: .9em; }
 a.otile { color: inherit; text-decoration: none; }

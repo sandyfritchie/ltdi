@@ -1,10 +1,10 @@
 // ---------------------------------------------------------- opportunities
 import {
-  $, BY, CFG, DATA, L, LANGS, LH, REGION_OF, TOP, countryPool, curRoute, curView, dict, effortBar, esc, go, navBox, need,
+  $, BY, CFG, DATA, L, LANGS, LH, REGION_OF, TOP, countryPool, curRoute, curView, dict, esc, go, navBox, need,
   people, showValue, tierOf, topOpps
 } from './core.js';
 import { TIER_KEYS, msel, pctBand, tierPicker, tierSel, wireMsel } from './ranking.js';
-import { COMMERCIAL, ROLE_OF, SVC, TICON, TW, fmtDay } from './language.js';
+import { COMMERCIAL, ROLE_OF, SVC, TICON, TW, brief, fmtDay } from './language.js';
 import { AREAS, GEO, onMap, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
 const WEIGHT = {
@@ -200,7 +200,7 @@ export const reopenCountries = wrap => { const d = $(`#${wrap} details`); if (!d
 // above it where the list spans languages
 function oppItem(o, l, showLang) {
   return `<a class="otile ocard" href="#opp-${o.id}" title="${esc(o.title)}">
-    ${showLang ? `<span class="olang">${esc(l.name)}</span>` : ''}<span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(o.fact)}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}${effortBar(o.size)}</a>`;
+    ${showLang ? `<span class="olang">${esc(l.name)}</span>` : ''}<span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}</a>`;
 }
 
 // Grouped by language, each language where its best opportunity ranks; languages whose one opportunity is

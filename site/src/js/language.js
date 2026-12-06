@@ -1,6 +1,6 @@
 // --------------------------------------------------------------- language
 import {
-  $, BY, CFG, DATA, DIMS, LANGS, RES, bar, big, curRoute, dict, effortBar, esc, navBox, need, people, rawText, showValue,
+  $, BY, CFG, DATA, DIMS, LANGS, RES, bar, big, curRoute, dict, esc, navBox, need, people, rawText, showValue,
   tierChip
 } from './core.js';
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
@@ -715,7 +715,7 @@ function avail(s) {
   if (s.startsWith('no ')) return { speech_input: 'no open speech', tts: 'no open speech', mt: 'no sentence pairs', proofing: 'no web text', llm: 'no web text', langid: 'no web text' }[s.match(/speech data/) ? 'speech_input' : s.match(/parallel/) ? 'mt' : s.match(/text found|text$/) ? 'llm' : ''] || s.replace(/^no (.+?)( or .*)?$/, 'no $1');
   return s.replace(/^an? /, '').replace('open text-to-speech', 'open voice');
 }
-function brief(fact) {
+export function brief(fact) {
   const [first, rest] = [fact.split(', ')[0], fact.split(', ').slice(1).join(', ')];
   let m;
   if ((m = first.match(/^Only (\d+) (?:open source )?(.+?)(?: and (.+))? available$/)))
@@ -734,7 +734,7 @@ function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
   // the technology's icon by the title, as on the technology tiles; the figure only
   const card = o => `<a class="otile ocard" href="#opp-${o.id}">
-      <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${effortBar(o.size)}</a>`;
+      <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
   const open = panelOpen.has('opps');
   return `<section class="dim lpanel opps-panel${open ? ' open' : ''}" data-panel="opps" style="--c:var(--opp)">
     ${panelFace('Opportunities', os.length.toLocaleString(), oppIcons(os), open)}<div class="lp-full"${open ? '' : ' hidden'}>

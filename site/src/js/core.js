@@ -270,9 +270,6 @@ export function showValue(f) {
   if (/^benchmarks of \d+$/.test(f.unit)) return `${v} of ${f.unit.split(' ').pop()}`;
   return v;
 }
-// An opportunity's effort as a bar: a quarter for Small, the whole length for Very large
-const EFFORT = { S: [0.25, 'Small'], M: [0.5, 'Medium'], L: [0.75, 'Large'], XL: [1, 'Very large'] };
-export const effortBar = size => { const [v, name] = EFFORT[size] || [0, '']; return `<div class="bar effort" title="${name} effort, from what's openly available"><i style="width:${v * 100}%"></i></div>`; };
 export const bar = (v, color) => `<div class="bar"><i style="width:${(v * 100).toFixed(1)}%;${color ? `background:var(${color})` : ''}"></i></div>`;
 // for other modules, which can read these bindings but not assign them
 export function setNavFilter(v) { navFilter = v; }
