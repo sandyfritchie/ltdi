@@ -359,6 +359,25 @@ function peopleIn(ls) {
   // and never more than the world's (speakers with no country figure aren't capped above)
   return [Math.min(people, WORLD[0]), Math.min(online, WORLD[1])];
 }
+// Estimated people by the tier of the best-served language in view that they speak: in each country, the
+// share who speak a language in a tier but none in a better one, taking who speaks what as unrelated
+// (as unservedIn). Speakers with no country figure count in their language's tier.
+function peopleByTier(ls, tier, tiers) {
+  const out = Object.fromEntries(tiers.map(t => [t, 0])), none = {};
+  for (const l of ls) {
+    const [known, rest] = spread(l), t = tier(l);
+    out[t] += rest;
+    for (const [c, x] of known) {
+      const pop = COUNTRY_POP[c];
+      if (pop) { const k = (none[c] ??= {}); k[t] = (k[t] ?? 1) * (1 - Math.min(x, pop) / pop); } else out[t] += x;
+    }
+  }
+  for (const c in none) {
+    let left = 1;
+    for (const t of tiers) { const after = left * (none[c][t] ?? 1); out[t] += COUNTRY_POP[c] * (left - after); left = after; }
+  }
+  return out;
+}
 // Estimated people with none of a technology in any language they speak: in each country, the share of
 // people who speak none of the languages that have it, taking who speaks what as unrelated (the chance of
 // speaking none is the product of each such language's share of the population), and at most the speakers
@@ -800,7 +819,7 @@ function gapsCell(l) {
 }
 
 // Totals for the languages in view: people and people online (peopleIn), the share of languages and of
-// speakers in each tier, and the estimated people with no commercial service for each main technology in
+// people (by the tier of the best-served language they speak, peopleByTier) in each tier, and the estimated people with no commercial service for each main technology in
 // any language they speak (unservedIn)
 const pctBand = r => r >= 0.75 ? 4 : r >= 0.5 ? 3 : r >= 0.25 ? 2 : 1;  // share online, for colour
 const GAP_SHORT = { speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'LLMs', keyboard: 'Keyboards', assistant: 'Voice assistant' };
@@ -809,16 +828,18 @@ const GAP_TITLE = { llm: "People estimated to speak no language in a major LLM p
 const WRITTEN_TECH = new Set(DATA.config.written_standard ? DATA.config.written_standard.technologies : []);
 const GAP_GROUPS = [['Text', ['keyboard', 'mt']], ['Speech', ['speech_input', 'tts']], ['AI', ['llm', 'assistant']]];
 function rankSummary(ls) {
-  const sum = f => ls.reduce((n, l) => n + (f(l) || 0), 0);
-  const sp = sum(vSpk), [ppl, on] = peopleIn(ls);
+  const [ppl, on] = peopleIn(ls);
   const tiers = TIER_KEYS.map(([k]) => k), label = TIER_LABEL;
-  const by = Object.fromEntries(tiers.map(t => [t, { n: 0, sp: 0 }]));
-  for (const l of ls) { const t = tierOf(l)[0]; by[t].n++; by[t].sp += vSpk(l) || 0; }
+  const by = Object.fromEntries(tiers.map(t => [t, { n: 0, pp: 0 }]));
+  for (const l of ls) by[tierOf(l)[0]].n++;
+  const pp = peopleByTier(ls, l => tierOf(l)[0], tiers);
+  for (const t of tiers) by[t].pp = pp[t];
+  const ppAll = tiers.reduce((n, t) => n + pp[t], 0);
   const pct = (x, of) => of ? x / of * 100 : 0;
   const fmtPct = v => v > 0 && v < 1 ? '<1%' : Math.round(v) + '%';
   const row = (name, key, total) => `<div class="tbar-row"><span class="tbar-k">${name}</span><div class="tbar">${tiers.map(t => {
       const v = pct(by[t][key], total);
-      return v ? `<i style="width:${v}%;background:var(${TIERC[t]})" title="${label[t]}: ${fmtPct(v)} of ${key === 'n' ? 'languages' : 'speakers'}\n${by[t].n.toLocaleString()} ${by[t].n === 1 ? 'language' : 'languages'} with ${people(by[t].sp)} speakers"></i>` : '';
+      return v ? `<i style="width:${v}%;background:var(${TIERC[t]})" title="${label[t]}: ${key === 'n' ? `${fmtPct(v)} of languages\n${by[t].n.toLocaleString()} ${by[t].n === 1 ? 'language' : 'languages'}` : `an estimated ${fmtPct(v)} of people\n${people(by[t].pp)}`}"></i>` : '';
     }).join('')}</div></div>`;
   // Grouped by kind, two technologies each: no commercial service (an open model or benchmark
   // alone still counts), the same definition as the Gaps column and the Charts bars' last two segments
@@ -836,7 +857,7 @@ function rankSummary(ls) {
     </div>
     <div class="rsum-tiers">
       <div class="eyebrow">Share by tier</div>
-      ${row('Languages', 'n', ls.length)}${row('Speakers', 'sp', sp)}
+      ${row('Languages', 'n', ls.length)}${row('People', 'pp', ppAll)}
       <div class="tbar-key">${tiers.map(t => `<span${TIER_DESC[t] ? ` title="${esc(TIER_DESC[t])}"` : ''}><i style="background:var(${TIERC[t]})"></i>${label[t]}</span>`).join('')}</div>
     </div>
     <div class="rsum-gaps">

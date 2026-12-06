@@ -85,6 +85,25 @@ export function peopleIn(ls) {
   // and never more than the world's (speakers with no country figure aren't capped above)
   return [Math.min(people, WORLD[0]), Math.min(online, WORLD[1])];
 }
+// Estimated people by the tier of the best-served language in view that they speak: in each country, the
+// share who speak a language in a tier but none in a better one, taking who speaks what as unrelated
+// (as unservedIn). Speakers with no country figure count in their language's tier.
+export function peopleByTier(ls, tier, tiers) {
+  const out = Object.fromEntries(tiers.map(t => [t, 0])), none = {};
+  for (const l of ls) {
+    const [known, rest] = spread(l), t = tier(l);
+    out[t] += rest;
+    for (const [c, x] of known) {
+      const pop = COUNTRY_POP[c];
+      if (pop) { const k = (none[c] ??= {}); k[t] = (k[t] ?? 1) * (1 - Math.min(x, pop) / pop); } else out[t] += x;
+    }
+  }
+  for (const c in none) {
+    let left = 1;
+    for (const t of tiers) { const after = left * (none[c][t] ?? 1); out[t] += COUNTRY_POP[c] * (left - after); left = after; }
+  }
+  return out;
+}
 // Estimated people with none of a technology in any language they speak: in each country, the share of
 // people who speak none of the languages that have it, taking who speaks what as unrelated (the chance of
 // speaking none is the product of each such language's share of the population), and at most the speakers
