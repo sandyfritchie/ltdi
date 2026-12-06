@@ -1,56 +1,884 @@
-# Endonyms in the language's main script, where LinguaMeta's is in another script or a romanisation:
-# from CLDR's name for the language in its own locale, Wikipedia, or another named source. An empty
+# Endonyms in the language's main script, where LinguaMeta has none or has one in another script or a
+# romanisation: from CLDR's name for the language in its own locale, the native name in the infobox of the
+# language's Wikipedia article (tools/find_autonyms.py finds candidates), or another named source. An empty
 # autonym leaves the language without one, where none in its main script was found.
 code,autonym,source,url
+aaf,ഏറനാടൻ ഭാഷ ا٘يرَناڊَن,Wikipedia: Eranadan language (infobox native name),https://en.wikipedia.org/wiki/Eranadan_language
+aap,Ugoroŋmo worondu,Wikipedia: Pará Arára language (infobox native name),https://en.wikipedia.org/wiki/Par%C3%A1_Ar%C3%A1ra_language
+aaq,Alənαpαtəwéwαkan,Wikipedia: Eastern Abenaki language (infobox native name),https://en.wikipedia.org/wiki/Eastern_Abenaki_language
+aas,Aasá,Wikipedia: Asa language (infobox native name),https://en.wikipedia.org/wiki/Asa_language
+aat,αρbε̰ρίσ̈τ,Wikipedia: Arvanitika (infobox native name),https://en.wikipedia.org/wiki/Arvanitika
+aca,Achawa,Wikipedia: Achagua language (infobox native name),https://en.wikipedia.org/wiki/Achagua_language
+acr,Achiʼ,Wikipedia: Achi language (infobox native name),https://en.wikipedia.org/wiki/Achi_language
+acu,Shiwiar chicham,Wikipedia: Achuar–Shiwiar language (infobox native name),https://en.wikipedia.org/wiki/Achuar%E2%80%93Shiwiar_language
+acv,ís siwa wó disi,Wikipedia: Achumawi language (infobox native name),https://en.wikipedia.org/wiki/Achumawi_language
+acz,ɡə-rəmɛ,Wikipedia: Acheron language (infobox native name),https://en.wikipedia.org/wiki/Acheron_language
 aeb,تونسي,Wikipedia: Tunisian Arabic (infobox native name),https://en.wikipedia.org/wiki/Tunisian_Arabic
+aem,Cmbrau,Wikipedia: Arem language (infobox native name),https://en.wikipedia.org/wiki/Arem_language
+aeq,آیر,Wikipedia: Aer language (infobox native name),https://en.wikipedia.org/wiki/Aer_language
+afn,Défàkà,Wikipedia: Defaka language (infobox native name),https://en.wikipedia.org/wiki/Defaka_language
+afo,Afu,Wikipedia: Eloyi language (infobox native name),https://en.wikipedia.org/wiki/Eloyi_language
+agj,ዐርጎባ,Wikipedia: Argobba language (infobox native name),https://en.wikipedia.org/wiki/Argobba_language
+agr,Awajún,Wikipedia: Awajún language (infobox native name),https://en.wikipedia.org/wiki/Awaj%C3%BAn_language
+agu,Qa'yol,Wikipedia: Awakatek language (infobox native name),https://en.wikipedia.org/wiki/Awakatek_language
+agx,агъул чӀал,Wikipedia: Aghul language (infobox native name),https://en.wikipedia.org/wiki/Aghul_language
+aho,𑜁𑜪𑜨 𑜄𑜩 𑜒𑜑𑜪𑜨,Wikipedia: Ahom language (infobox native name),https://en.wikipedia.org/wiki/Ahom_language
+aht,Koht’aene Kenaege',Wikipedia: Ahtna language (infobox native name),https://en.wikipedia.org/wiki/Ahtna_language
+aib,ئەينۇ,Wikipedia: Äynu language (infobox native name),https://en.wikipedia.org/wiki/%C3%84ynu_language
+aij,לשניד נשן,Wikipedia: Inter-Zab Jewish Neo-Aramaic (infobox native name),https://en.wikipedia.org/wiki/Inter-Zab_Jewish_Neo-Aramaic
+ain,アイヌ イタㇰ,Wikipedia: Ainu language (infobox native name),https://en.wikipedia.org/wiki/Ainu_language
+aio,(တႝ)ဢႝတွꩫ်,Wikipedia: Aiton language (infobox native name),https://en.wikipedia.org/wiki/Aiton_language
+ait,Ahopovo,Wikipedia: Arikem language (infobox native name),https://en.wikipedia.org/wiki/Arikem_language
+aiw,አፋን፡ኣሪ፡,Wikipedia: Aari language (infobox native name),https://en.wikipedia.org/wiki/Aari_language
+akr,sorosoro-ni Raki,Wikipedia: Araki language (infobox native name),https://en.wikipedia.org/wiki/Araki_language
+akv,Ашвaлъи мицIи,Wikipedia: Akhvakh language (infobox native name),https://en.wikipedia.org/wiki/Akhvakh_language
+aky,O-Kol,Wikipedia: Okol language (infobox native name),https://en.wikipedia.org/wiki/Okol_language
+akz,Albaamo innaaɬiilka,Wikipedia: Alabama language (infobox native name),https://en.wikipedia.org/wiki/Alabama_language
+alc,Kawésqar,Wikipedia: Kawésqar language (infobox native name),https://en.wikipedia.org/wiki/Kaw%C3%A9sqar_language
+ale,Unangam Tunuu,Wikipedia: Aleut language (infobox native name),https://en.wikipedia.org/wiki/Aleut_language
+all,"അള്ളാർ,ചാത്തൻ",Wikipedia: Allar language (infobox native name),https://en.wikipedia.org/wiki/Allar_language
+aln,gegnisht,Wikipedia: Gheg Albanian (infobox native name),https://en.wikipedia.org/wiki/Gheg_Albanian
+alq,Anicinâbemowin,Wikipedia: Algonquin language (infobox native name),https://en.wikipedia.org/wiki/Algonquin_language
+alr,алуталг’у,Wikipedia: Alyutor language (infobox native name),https://en.wikipedia.org/wiki/Alyutor_language
+ame,Yaneshac̈h,Wikipedia: Yaneshaʼ language (infobox native name),https://en.wikipedia.org/wiki/Yanesha%CA%BC_language
+amj,sìmí amdangtí,Wikipedia: Amdang language (infobox native name),https://en.wikipedia.org/wiki/Amdang_language
+amu,Ñomndaa,Wikipedia: Guerrero Amuzgo language (infobox native name),https://en.wikipedia.org/wiki/Guerrero_Amuzgo_language
+amw,ܣܪܝܘܢ (ܐܰܪܳܡܰܝ),Wikipedia: Western Neo-Aramaic (infobox native name),https://en.wikipedia.org/wiki/Western_Neo-Aramaic
+anb,Katsakáti,Wikipedia: Andoa language (infobox native name),https://en.wikipedia.org/wiki/Andoa_language
+ani,къӀаваннаб мицӀцӀи,Wikipedia: Andi language (infobox native name),https://en.wikipedia.org/wiki/Andi_language
+anl,Anu,Wikipedia: Anu-Hkongso language (infobox native name),https://en.wikipedia.org/wiki/Anu-Hkongso_language
+ano,Andoké,Wikipedia: Andoque language (infobox native name),https://en.wikipedia.org/wiki/Andoque_language
+anr,आंध,Wikipedia: Andh language (infobox native name),https://en.wikipedia.org/wiki/Andh_language
+anv,Anyah,Wikipedia: Denya language (infobox native name),https://en.wikipedia.org/wiki/Denya_language
+aoc,Ingarikó,Wikipedia: Pemon language (infobox native name),https://en.wikipedia.org/wiki/Pemon_language
+aoi,Amamalya Ayakwa,Wikipedia: Anindilyakwa language (infobox native name),https://en.wikipedia.org/wiki/Anindilyakwa_language
+apj,Abáachi mizaa,Wikipedia: Jicarilla language (infobox native name),https://en.wikipedia.org/wiki/Jicarilla_language
+apl,Ndé miizaa,Wikipedia: Lipan language (infobox native name),https://en.wikipedia.org/wiki/Lipan_language
+apm,Ndee bizaa,Wikipedia: Mescalero-Chiricahua language (infobox native name),https://en.wikipedia.org/wiki/Mescalero-Chiricahua_language
+apn,Panhĩ kapẽr,Wikipedia: Apinayé language (infobox native name),https://en.wikipedia.org/wiki/Apinay%C3%A9_language
+apu,Pupĩkaru Sãkire,Wikipedia: Apurinã language (infobox native name),https://en.wikipedia.org/wiki/Apurin%C3%A3_language
+apw,Ndee biyáti',Wikipedia: Western Apache language (infobox native name),https://en.wikipedia.org/wiki/Western_Apache_language
+aqc,аршаттен чӀат,Wikipedia: Archi language (infobox native name),https://en.wikipedia.org/wiki/Archi_language
+aqp,Ishakkoy,Wikipedia: Atakapa language (infobox native name),https://en.wikipedia.org/wiki/Atakapa_language
+aqt,Enenlhet,Wikipedia: Angaité language (infobox native name),https://en.wikipedia.org/wiki/Angait%C3%A9_language
+arh,Ikʉ,Wikipedia: Arhuaco language (infobox native name),https://en.wikipedia.org/wiki/Arhuaco_language
+arj,Kõ'neá,Wikipedia: Arapaso language (infobox native name),https://en.wikipedia.org/wiki/Arapaso_language
+arl,Tapweyokwaka,Wikipedia: Arabela language (infobox native name),https://en.wikipedia.org/wiki/Arabela_language
+aro,alaōna,Wikipedia: Araona language (infobox native name),https://en.wikipedia.org/wiki/Araona_language
+arp,Hinónoʼeitíít,Wikipedia: Arapaho language (infobox native name),https://en.wikipedia.org/wiki/Arapaho_language
+arr,Ramarama,Wikipedia: Karo language (Brazil) (infobox native name),https://en.wikipedia.org/wiki/Karo_language_%28Brazil%29
+ars,نجدي,Wikipedia: Najdi Arabic (infobox native name),https://en.wikipedia.org/wiki/Najdi_Arabic
+arw,Lokono Dian,Wikipedia: Lokono language (infobox native name),https://en.wikipedia.org/wiki/Lokono_language
+asb,Nakʰóda,Wikipedia: Assiniboine language (infobox native name),https://en.wikipedia.org/wiki/Assiniboine_language
+ash,Aʔɨwa,Wikipedia: Aewa language (infobox native name),https://en.wikipedia.org/wiki/Aewa_language
+asn,Awaeté,Wikipedia: Xingu Asurini language (infobox native name),https://en.wikipedia.org/wiki/Xingu_Asurini_language
+asr,असुर,Wikipedia: Asur language (infobox native name),https://en.wikipedia.org/wiki/Asur_language
+atc,Atsahuaca-Yamiaca,Wikipedia: Atsawaka language (infobox native name),https://en.wikipedia.org/wiki/Atsawaka_language
+atk,Inati,Wikipedia: Ati language (Philippines) (infobox native name),https://en.wikipedia.org/wiki/Ati_language_%28Philippines%29
+atr,Kinja Iara,Wikipedia: Waimiri-Atroarí language (infobox native name),https://en.wikipedia.org/wiki/Waimiri-Atroar%C3%AD_language
+ats,'ɔ'ɔ́ɔ́ɔ́naakíit'ɔ,Wikipedia: Gros Ventre language (infobox native name),https://en.wikipedia.org/wiki/Gros_Ventre_language
+atv,тӱндӱк алтай тили,Wikipedia: Northern Altai language (infobox native name),https://en.wikipedia.org/wiki/Northern_Altai_language
+atw,Atsugé,Wikipedia: Atsugewi language (infobox native name),https://en.wikipedia.org/wiki/Atsugewi_language
+auc,Wao Terero,Wikipedia: Wao Terero (infobox native name),https://en.wikipedia.org/wiki/Wao_Terero
+auj,Jlan n Awilen,Wikipedia: Awjila language (infobox native name),https://en.wikipedia.org/wiki/Awjila_language
+auq,Korur,Wikipedia: Anus language (infobox native name),https://en.wikipedia.org/wiki/Anus_language
+aut,Reo Tuha‘a pae,Wikipedia: Austral language (infobox native name),https://en.wikipedia.org/wiki/Austral_language
+avn,Sì-yà,Wikipedia: Avatime language (infobox native name),https://en.wikipedia.org/wiki/Avatime_language
+avv,Ãwa,Wikipedia: Avá-Canoeiro language (infobox native name),https://en.wikipedia.org/wiki/Av%C3%A1-Canoeiro_language
+awe,Awytyza ti’ingku,Wikipedia: Awetí language (infobox native name),https://en.wikipedia.org/wiki/Awet%C3%AD_language
 awn,አውጚ,Wikipedia: Awngi language (infobox native name),https://en.wikipedia.org/wiki/Awngi_language
+axl,Alenjerntarrpe,Wikipedia: Lower Arrernte language (infobox native name),https://en.wikipedia.org/wiki/Lower_Arrernte_language
+ayh,اللهجة الحضرمية,Wikipedia: Hadhrami Arabic (infobox native name),https://en.wikipedia.org/wiki/Hadhrami_Arabic
+bac,Basa Baduy,Wikipedia: Baduy language (infobox native name),https://en.wikipedia.org/wiki/Baduy_language
+bao,Bará,Wikipedia: Waimajã language (infobox native name),https://en.wikipedia.org/wiki/Waimaj%C3%A3_language
+bav,gháŋ vəŋóo,Wikipedia: Vengo language (infobox native name),https://en.wikipedia.org/wiki/Vengo_language
 bax,Shü Pamom,Wikipedia: Bamum language (lead),https://en.wikipedia.org/wiki/Bamum_language
 bbc,Hata Batak Toba,Wikipedia: Toba Batak language (infobox native name),https://en.wikipedia.org/wiki/Toba_Batak_language
+bbl,ბაცბა მოტტ,Wikipedia: Bats language (infobox native name),https://en.wikipedia.org/wiki/Bats_language
+bcm,Tsunari,Wikipedia: Bannoni language (infobox native name),https://en.wikipedia.org/wiki/Bannoni_language
+bdk,Budad mez,Wikipedia: Budukh language (infobox native name),https://en.wikipedia.org/wiki/Budukh_language
+bdm,Yedǝnami,Wikipedia: Yedina language (infobox native name),https://en.wikipedia.org/wiki/Yedina_language
+bdv,ବଡ଼ ପରଜା,Wikipedia: Bodo Parja language (infobox native name),https://en.wikipedia.org/wiki/Bodo_Parja_language
+bea,Dane-ẕaa Ẕáágéʔ,Wikipedia: Dane-zaa language (infobox native name),https://en.wikipedia.org/wiki/Dane-zaa_language
 bej,تُبڈاوِ,Wikipedia: Beja language (infobox native name),https://en.wikipedia.org/wiki/Beja_language
 bfb,बरेली,Global Recordings Network (vernacular name),https://globalrecordings.net/en/language/7778
-bku,,"None in its main script in CLDR, Wikipedia or elsewhere found: left out",
+bfm,Bafmeng,Wikipedia: Mmen language (infobox native name),https://en.wikipedia.org/wiki/Mmen_language
+bfq,படக,Wikipedia: Badaga language (infobox native name),https://en.wikipedia.org/wiki/Badaga_language
+bfu,𑚌𑚗𑚷𑚯,Wikipedia: Bunan language (infobox native name),https://en.wikipedia.org/wiki/Bunan_language
+bfw,ବଣ୍ଡା,Wikipedia: Bonda language (infobox native name),https://en.wikipedia.org/wiki/Bonda_language
+bgj,sɔ́ŋnə́ ŋgbáŋlɛ,Wikipedia: Bangolan language (infobox native name),https://en.wikipedia.org/wiki/Bangolan_language
+bhd,भद्रवाही,Wikipedia: Bhadarwahi language (infobox native name),https://en.wikipedia.org/wiki/Bhadarwahi_language
+bhh,Бухорӣ,Wikipedia: Bukharian language (infobox native name),https://en.wikipedia.org/wiki/Bukharian_language
+bht,भटियाली,Wikipedia: Bhateali (infobox native name),https://en.wikipedia.org/wiki/Bhateali
+bhw,wós Vyak,Wikipedia: Biak language (infobox native name),https://en.wikipedia.org/wiki/Biak_language
+biy,बिरहोर,Wikipedia: Birhor language (infobox native name),https://en.wikipedia.org/wiki/Birhor_language
+bjf,לשניד דינן,Wikipedia: Jewish Neo-Aramaic dialect of Barzani (infobox native name),https://en.wikipedia.org/wiki/Jewish_Neo-Aramaic_dialect_of_Barzani
+bkq,Kurâ,Wikipedia: Bakairi language (infobox native name),https://en.wikipedia.org/wiki/Bakairi_language
+bll,Tanêksąyaa,Wikipedia: Biloxi language (infobox native name),https://en.wikipedia.org/wiki/Biloxi_language
+blo,anii kagɩja,Unicode CLDR (blo locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/blo/languages.json
+blq,Paluai,Wikipedia: Baluan-Pam language (infobox native name),https://en.wikipedia.org/wiki/Baluan-Pam_language
+bmi,tàrà ɓármà,Wikipedia: Bagirmi language (infobox native name),https://en.wikipedia.org/wiki/Bagirmi_language
+bnp,Bakovi,Wikipedia: Bola language (Austronesian) (infobox native name),https://en.wikipedia.org/wiki/Bola_language_%28Austronesian%29
+boa,Meamuyna,Wikipedia: Bora language (infobox native name),https://en.wikipedia.org/wiki/Bora_language
+boh,Kiboma,Wikipedia: Boma language (infobox native name),https://en.wikipedia.org/wiki/Boma_language
+bor,Boe Wadáru,Wikipedia: Bororo language (infobox native name),https://en.wikipedia.org/wiki/Bororo_language
+bph,буйхалъи мицIцIи,Wikipedia: Botlikh language (infobox native name),https://en.wikipedia.org/wiki/Botlikh_language
+bpt,Eibole,Wikipedia: Barrow Point language (infobox native name),https://en.wikipedia.org/wiki/Barrow_Point_language
+bqj,Banjaal,Wikipedia: Bandial language (infobox native name),https://en.wikipedia.org/wiki/Bandial_language
 brh,براہوئی,Wikipedia: Brahui language (infobox native name),https://en.wikipedia.org/wiki/Brahui_language
+brn,Brúnkajk,Wikipedia: Boruca language (infobox native name),https://en.wikipedia.org/wiki/Boruca_language
 brx,बर’,Unicode CLDR (brx locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/brx/languages.json
+bsg,ئواچۮڵۀ چۯڠکۆمۊ,Wikipedia: Bashkardi language (infobox native name),https://en.wikipedia.org/wiki/Bashkardi_language
+bsn,Jãnerã-Eduria Oca,Wikipedia: Barasana-Eduria language (infobox native name),https://en.wikipedia.org/wiki/Barasana-Eduria_language
+bst,ባስኬ፟ት,Wikipedia: Basketo language (infobox native name),https://en.wikipedia.org/wiki/Basketo_language
+buc,bushi-majunga,Wikipedia: Bushi language (infobox native name),https://en.wikipedia.org/wiki/Bushi_language
 bug,Basa Ugi,Wikipedia: Buginese language (infobox native name),https://en.wikipedia.org/wiki/Buginese_language
 byn,Blin,Wikipedia: Bilen language (infobox native name),https://en.wikipedia.org/wiki/Bilen_language
+bzd,Su Uhtuk,Wikipedia: Bribri language (infobox native name),https://en.wikipedia.org/wiki/Bribri_language
+caa,"Ch'orti', Tcor ti’",Wikipedia: Chʼortiʼ language (infobox native name),https://en.wikipedia.org/wiki/Ch%CA%BCorti%CA%BC_language
+cac,Koti',Wikipedia: Chuj language (infobox native name),https://en.wikipedia.org/wiki/Chuj_language
+cae,Laalaa,Wikipedia: Laalaa language (infobox native name),https://en.wikipedia.org/wiki/Laalaa_language
+cag,nivaĉle,Wikipedia: Nivaclé language (infobox native name),https://en.wikipedia.org/wiki/Nivacl%C3%A9_language
+caq,"Pū, Pu",Wikipedia: Car language (infobox native name),https://en.wikipedia.org/wiki/Car_language
+car,Kariʼna auran,Wikipedia: Kalina language (infobox native name),https://en.wikipedia.org/wiki/Kalina_language
+cas,tsinsimik,Wikipedia: Mosetén–Chimane language (infobox native name),https://en.wikipedia.org/wiki/Moset%C3%A9n%E2%80%93Chimane_language
+caw,Machaj juyay,Wikipedia: Kallawaya language (infobox native name),https://en.wikipedia.org/wiki/Kallawaya_language
+cax,Bésɨro,Wikipedia: Bésɨro (infobox native name),https://en.wikipedia.org/wiki/B%C3%A9s%C9%A8ro
+cay,Gayogo̱honǫˀnéha꞉ˀ,Wikipedia: Cayuga language (infobox native name),https://en.wikipedia.org/wiki/Cayuga_language
+cbc,Mõxtã,Wikipedia: Carapana language (infobox native name),https://en.wikipedia.org/wiki/Carapana_language
+cbd,Tsahá,Wikipedia: Carijona language (infobox native name),https://en.wikipedia.org/wiki/Carijona_language
+cbg,Ette taara,Wikipedia: Chimila language (infobox native name),https://en.wikipedia.org/wiki/Chimila_language
+cbi,Chaʼpalaa,Wikipedia: Chaʼpalaa language (infobox native name),https://en.wikipedia.org/wiki/Cha%CA%BCpalaa_language
+cbn,ญัฮกุร,Wikipedia: Nyah Kur language (infobox native name),https://en.wikipedia.org/wiki/Nyah_Kur_language
+cbs,Hantxa Kuin,Wikipedia: Hãtxa Kuĩ (infobox native name),https://en.wikipedia.org/wiki/H%C3%A3txa_Ku%C4%A9
+cbt,Kanpunan,Wikipedia: Shawi language (infobox native name),https://en.wikipedia.org/wiki/Shawi_language
+cbu,Kadoazi koko,Wikipedia: Candoshi-Shapra language (infobox native name),https://en.wikipedia.org/wiki/Candoshi-Shapra_language
+cby,Yacumo,Wikipedia: Carabayo language (infobox native name),https://en.wikipedia.org/wiki/Carabayo_language
+ccc,Chamekolo,Wikipedia: Chamicuro language (infobox native name),https://en.wikipedia.org/wiki/Chamicuro_language
+ccd,Cupópia,Wikipedia: Cafundó language (infobox native name),https://en.wikipedia.org/wiki/Cafund%C3%B3_language
+ccl,Jangbari,Wikipedia: Kutchi-Swahili (infobox native name),https://en.wikipedia.org/wiki/Kutchi-Swahili
+cde,చెంచు,Wikipedia: Chenchu language (infobox native name),https://en.wikipedia.org/wiki/Chenchu_language
+cdf,Rem,Wikipedia: Chiru language (infobox native name),https://en.wikipedia.org/wiki/Chiru_language
 cdi,,"None in its main script in CLDR, Wikipedia or elsewhere found: left out",
+cdj,चुराही,Wikipedia: Churahi (infobox native name),https://en.wikipedia.org/wiki/Churahi
+cdm,च्योःबाङ्,Wikipedia: Chepang language (infobox native name),https://en.wikipedia.org/wiki/Chepang_language
 cdo,平話,Wikipedia: Eastern Min (infobox native name),https://en.wikipedia.org/wiki/Eastern_Min
+cdz,কোডা,Wikipedia: Koda language (infobox native name),https://en.wikipedia.org/wiki/Koda_language
+cea,Łəw̓ál̕məš,Wikipedia: Lower Chehalis language (infobox native name),https://en.wikipedia.org/wiki/Lower_Chehalis_language
+cet,bàsàrə̀n dà jàlààbè̩,Wikipedia: Jalaa language (infobox native name),https://en.wikipedia.org/wiki/Jalaa_language
+chc,Ye Iswąˀ,Wikipedia: Catawba language (infobox native name),https://en.wikipedia.org/wiki/Catawba_language
+chd,Slijuala xanuk,Wikipedia: Highland Oaxaca Chontal (infobox native name),https://en.wikipedia.org/wiki/Highland_Oaxaca_Chontal
+chf,Yokotʼan,Wikipedia: Chontal Maya language (infobox native name),https://en.wikipedia.org/wiki/Chontal_Maya_language
+chg,چغتای,Wikipedia: Chagatai language (infobox native name),https://en.wikipedia.org/wiki/Chagatai_language
+chh,Tsinúk,Wikipedia: Lower Chinook (infobox native name),https://en.wikipedia.org/wiki/Lower_Chinook
+chj,jújmi kíꞌ tsa kö ꞌwɨ̱̈ɨ̈,Wikipedia: Chinantec of Ojitlán (infobox native name),https://en.wikipedia.org/wiki/Chinantec_of_Ojitl%C3%A1n
+chk,Chuuk,Wikipedia: Chuukese language (infobox native name),https://en.wikipedia.org/wiki/Chuukese_language
+chl,'Ivillu'at,Wikipedia: Cahuilla language (infobox native name),https://en.wikipedia.org/wiki/Cahuilla_language
+chp,Dëne Sųłıné Yatıé,Wikipedia: Chipewyan language (infobox native name),https://en.wikipedia.org/wiki/Chipewyan_language
+cht,Seeptsá,Wikipedia: Cholón language (infobox native name),https://en.wikipedia.org/wiki/Chol%C3%B3n_language
+cia,Bahasa Ciacia,Wikipedia: Cia-Cia language (infobox native name),https://en.wikipedia.org/wiki/Cia-Cia_language
+cid,č'imariko,Wikipedia: Chimariko language (infobox native name),https://en.wikipedia.org/wiki/Chimariko_language
+cim,zimbar,Wikipedia: Cimbrian language (infobox native name),https://en.wikipedia.org/wiki/Cimbrian_language
 cja,چم,Wikipedia: Cham language (infobox native name),https://en.wikipedia.org/wiki/Cham_language
+cjh,q̓ʷay̓áyiɬq̓,Wikipedia: Upper Chehalis language (infobox native name),https://en.wikipedia.org/wiki/Upper_Chehalis_language
+cji,чамалалдуб мичӀчӀ,Wikipedia: Chamalal language (infobox native name),https://en.wikipedia.org/wiki/Chamalal_language
+cjs,шор тили,Wikipedia: Shor language (infobox native name),https://en.wikipedia.org/wiki/Shor_language
+cku,Kowassá꞉ti,Wikipedia: Koasati language (infobox native name),https://en.wikipedia.org/wiki/Koasati_language
+ckv,"kbaran, kebalan",Wikipedia: Kavalan language (infobox native name),https://en.wikipedia.org/wiki/Kavalan_language
+clm,nəxʷsƛ̕ay̕əmúcən,Wikipedia: Klallam language (infobox native name),https://en.wikipedia.org/wiki/Klallam_language
+cmm,Mihshikamiia,Wikipedia: Mitchigamea language (infobox native name),https://en.wikipedia.org/wiki/Mitchigamea_language
+cna,ཆངཐང་སཀད,Wikipedia: Changthang language (infobox native name),https://en.wikipedia.org/wiki/Changthang_language
+coa,Basa Pulu Kokos,Wikipedia: Cocos Malay (infobox native name),https://en.wikipedia.org/wiki/Cocos_Malay
+cob,Chikomuselteko,Wikipedia: Chicomuceltec language (infobox native name),https://en.wikipedia.org/wiki/Chicomuceltec_language
+coc,Kwikapa,Wikipedia: Cocopah language (infobox native name),https://en.wikipedia.org/wiki/Cocopah_language
+coe,Ko'reuaju,Wikipedia: Koreguaje language (infobox native name),https://en.wikipedia.org/wiki/Koreguaje_language
+cof,Tsa'fiki,Wikipedia: Tsafiki language (infobox native name),https://en.wikipedia.org/wiki/Tsafiki_language
+cog,ภาษาชอง,Wikipedia: Chong language (infobox native name),https://en.wikipedia.org/wiki/Chong_language
+coj,Laymón,Wikipedia: Cochimí language (infobox native name),https://en.wikipedia.org/wiki/Cochim%C3%AD_language
+col,Nxaʔamxcín,Wikipedia: Columbia-Moses language (infobox native name),https://en.wikipedia.org/wiki/Columbia-Moses_language
+com,Nʉmʉ Tekwapʉ̲,Wikipedia: Comanche language (infobox native name),https://en.wikipedia.org/wiki/Comanche_language
+con,Aʼingae,Wikipedia: Cofán language (infobox native name),https://en.wikipedia.org/wiki/Cof%C3%A1n_language
+coo,ʔayʔajuθəm,Wikipedia: Comox language (infobox native name),https://en.wikipedia.org/wiki/Comox_language
+cot,Poyenisati,Wikipedia: Caquinte language (infobox native name),https://en.wikipedia.org/wiki/Caquinte_language
+cow,ƛʼpúlmixq,Wikipedia: Cowlitz language (infobox native name),https://en.wikipedia.org/wiki/Cowlitz_language
+coz,Ngigua,Wikipedia: Chocho language (infobox native name),https://en.wikipedia.org/wiki/Chocho_language
 cpx,莆仙語,Wikipedia: Pu–Xian Min (infobox native name),https://en.wikipedia.org/wiki/Pu–Xian_Min
+crb,Kalhíphona,Wikipedia: Kalinago language (infobox native name),https://en.wikipedia.org/wiki/Kalinago_language
+crd,Snchitsu’umshtsn,Wikipedia: Coeur d'Alene language (infobox native name),https://en.wikipedia.org/wiki/Coeur_d%27Alene_language
+cri,forro,Wikipedia: Forro Creole (infobox native name),https://en.wikipedia.org/wiki/Forro_Creole
+crk,ᓀᐦᐃᔭᐍᐏᐣ,Wikipedia: Plains Cree language (infobox native name),https://en.wikipedia.org/wiki/Plains_Cree_language
+crm,ᐃᓕᓖᒧᐎᓐ,Wikipedia: Moose Cree language (infobox native name),https://en.wikipedia.org/wiki/Moose_Cree_language
+cro,Apsáalooke aliláau,Wikipedia: Crow language (infobox native name),https://en.wikipedia.org/wiki/Crow_language
+crv,Sanënyö,Wikipedia: Chaura language (infobox native name),https://en.wikipedia.org/wiki/Chaura_language
+csm,Saclan,Wikipedia: Central Sierra Miwok (infobox native name),https://en.wikipedia.org/wiki/Central_Sierra_Miwok
+csw,ᓀᐦᐃᓇᐍᐏᐣ,Unicode CLDR (csw locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/csw/languages.json
+csz,há·nis,Wikipedia: Hanis language (infobox native name),https://en.wikipedia.org/wiki/Hanis_language
+ctm,Sitimaxa,Wikipedia: Chitimacha language (infobox native name),https://en.wikipedia.org/wiki/Chitimacha_language
+ctz,Cha’ jna’a,Wikipedia: Zacatepec Chatino (infobox native name),https://en.wikipedia.org/wiki/Zacatepec_Chatino
+cub,pãmié,Wikipedia: Cubeo language (infobox native name),https://en.wikipedia.org/wiki/Cubeo_language
+cuj,Nomole,Wikipedia: Mashco Piro language (infobox native name),https://en.wikipedia.org/wiki/Mashco_Piro_language
+cuo,choto maimuru,Wikipedia: Cumanagoto language (infobox native name),https://en.wikipedia.org/wiki/Cumanagoto_language
+cup,Kupangaxwicham Peʼme̱melki,Wikipedia: Cupeño language (infobox native name),https://en.wikipedia.org/wiki/Cupe%C3%B1o_language
+cwd,ᓀᐦᐃᖬᐍᐏᐣ,Wikipedia: Woods Cree (infobox native name),https://en.wikipedia.org/wiki/Woods_Cree
+dal,numma guhooni,Wikipedia: Dahalo language (infobox native name),https://en.wikipedia.org/wiki/Dahalo_language
 daq,,"None in its main script in CLDR, Wikipedia or elsewhere found: left out",
+dba,Baŋgɛri-mɛ,Wikipedia: Bangime language (infobox native name),https://en.wikipedia.org/wiki/Bangime_language
 dcc,دکنی,Wikipedia: Deccani language (infobox native name),https://en.wikipedia.org/wiki/Deccani_language
+ddo,цезйас мец,Wikipedia: Tsez language (infobox native name),https://en.wikipedia.org/wiki/Tsez_language
+deh,دهواری,Wikipedia: Dehwari language (infobox native name),https://en.wikipedia.org/wiki/Dehwari_language
+der,দেউৰী,Wikipedia: Deori language (infobox native name),https://en.wikipedia.org/wiki/Deori_language
+des,Winá,Wikipedia: Desano language (infobox native name),https://en.wikipedia.org/wiki/Desano_language
+dgb,Bunɔɡɛ,Wikipedia: Budu Dogon (infobox native name),https://en.wikipedia.org/wiki/Budu_Dogon
+dgr,Tłı̨chǫ Yatıì,Wikipedia: Dogrib language (infobox native name),https://en.wikipedia.org/wiki/Dogrib_language
+dhi,धिमाल,Wikipedia: Dhimal language (infobox native name),https://en.wikipedia.org/wiki/Dhimal_language
+dis,Grao-Dima,Wikipedia: Dimasa language (infobox native name),https://en.wikipedia.org/wiki/Dimasa_language
+djk,Ndyukatongo,Wikipedia: Ndyuka language (infobox native name),https://en.wikipedia.org/wiki/Ndyuka_language
+djn,Djauan,Wikipedia: Jawoyn language (infobox native name),https://en.wikipedia.org/wiki/Jawoyn_language
+dlg,долган,Wikipedia: Dolgan language (infobox native name),https://en.wikipedia.org/wiki/Dolgan_language
+dnu,ထနော့,Wikipedia: Danau language (infobox native name),https://en.wikipedia.org/wiki/Danau_language
+drc,Piação do Ninhou,Wikipedia: Minderico language (infobox native name),https://en.wikipedia.org/wiki/Minderico_language
+drq,दुरा भुँ,Wikipedia: Dura language (infobox native name),https://en.wikipedia.org/wiki/Dura_language
+dru,Drekay,Wikipedia: Rukai language (infobox native name),https://en.wikipedia.org/wiki/Rukai_language
+dsh,Af Daasanach,Wikipedia: Daasanach language (infobox native name),https://en.wikipedia.org/wiki/Daasanach_language
+dtd,diitiidʔaaʔtx̣,Wikipedia: Ditidaht language (infobox native name),https://en.wikipedia.org/wiki/Ditidaht_language
+eko,Ekoti,Wikipedia: Koti language (infobox native name),https://en.wikipedia.org/wiki/Koti_language
+emm,Xat estok,Wikipedia: Mamulique language (infobox native name),https://en.wikipedia.org/wiki/Mamulique_language
+ems,"Sugt’stun, Alutiit’stun",Wikipedia: Alutiiq language (infobox native name),https://en.wikipedia.org/wiki/Alutiiq_language
+enh,сомату нау,Wikipedia: Tundra Enets language (infobox native name),https://en.wikipedia.org/wiki/Tundra_Enets_language
+enx,Énxet nempeywa,Wikipedia: Enxet language (infobox native name),https://en.wikipedia.org/wiki/Enxet_language
+era,எரவல்லன்,Wikipedia: Eravallan language (infobox native name),https://en.wikipedia.org/wiki/Eravallan_language
+ese,ese'ejja,Wikipedia: Ese Ejja language (infobox native name),https://en.wikipedia.org/wiki/Ese_Ejja_language
 esg,गोण्डि,Wikipedia: Gondi language (infobox native name),https://en.wikipedia.org/wiki/Gondi_language
+esq,Huelel,Wikipedia: Esselen language (infobox native name),https://en.wikipedia.org/wiki/Esselen_language
+ess,Akuzipik,Wikipedia: Central Siberian Yupik language (infobox native name),https://en.wikipedia.org/wiki/Central_Siberian_Yupik_language
+eve,эвэды торэн,Wikipedia: Even language (infobox native name),https://en.wikipedia.org/wiki/Even_language
+evn,Эвэды̄ турэ̄н,Wikipedia: Evenki language (infobox native name),https://en.wikipedia.org/wiki/Evenki_language
+fam,Awol Fam,Wikipedia: Fam language (infobox native name),https://en.wikipedia.org/wiki/Fam_language
+fpe,Pichi,Wikipedia: Pichinglis (infobox native name),https://en.wikipedia.org/wiki/Pichinglis
+frd,Vaidida,Wikipedia: Fordata language (infobox native name),https://en.wikipedia.org/wiki/Fordata_language
+fun,Yaa:thê,Wikipedia: Yatê (infobox native name),https://en.wikipedia.org/wiki/Yat%C3%AA
+gae,Walékhena,Wikipedia: Warekena Velha language (infobox native name),https://en.wikipedia.org/wiki/Warekena_Velha_language
+gaq,ଡିଡାୟୀ,Wikipedia: Gtaʼ language (infobox native name),https://en.wikipedia.org/wiki/Gta%CA%BC_language
+gbj,ଗଦବା,Wikipedia: Gutob language (infobox native name),https://en.wikipedia.org/wiki/Gutob_language
+gdm,yəw láàl,Wikipedia: Laal language (infobox native name),https://en.wikipedia.org/wiki/Laal_language
+gdo,ГъибдилIи мицци,Wikipedia: Godoberi language (infobox native name),https://en.wikipedia.org/wiki/Godoberi_language
+gei,Minyaifuin,Wikipedia: Gebe language (infobox native name),https://en.wikipedia.org/wiki/Gebe_language
+gfk,Gelik,Wikipedia: Patpatar language (infobox native name),https://en.wikipedia.org/wiki/Patpatar_language
+ggg,گُرگُلا,Wikipedia: Gurgula language (infobox native name),https://en.wikipedia.org/wiki/Gurgula_language
+ggk,Koongurrukuñ,Wikipedia: Kungarakany language (infobox native name),https://en.wikipedia.org/wiki/Kungarakany_language
+ghn,Ganoqa,Wikipedia: Ghanongga language (infobox native name),https://en.wikipedia.org/wiki/Ghanongga_language
+gin,гьинузас мец,Wikipedia: Hinuq language (infobox native name),https://en.wikipedia.org/wiki/Hinuq_language
+git,Gitxsanimaax,Wikipedia: Gitxsan language (infobox native name),https://en.wikipedia.org/wiki/Gitxsan_language
+gld,На̄най хэсэни,Wikipedia: Nanai language (infobox native name),https://en.wikipedia.org/wiki/Nanai_language
+gmr,Ngandatha,Wikipedia: Mirniny language (infobox native name),https://en.wikipedia.org/wiki/Mirniny_language
+gng,Gangam,Wikipedia: Ngangam language (infobox native name),https://en.wikipedia.org/wiki/Ngangam_language
+gnw,"Simba, Simba Guarani",Wikipedia: Western Bolivian Guarani (infobox native name),https://en.wikipedia.org/wiki/Western_Bolivian_Guarani
+goe,དགོང་འདུས་,Wikipedia: Gongduk language (infobox native name),https://en.wikipedia.org/wiki/Gongduk_language
+gov,gʋ̏ʋ̏,Wikipedia: Goo language (infobox native name),https://en.wikipedia.org/wiki/Goo_language
+gpn,Tayap mer,Wikipedia: Tayap language (infobox native name),https://en.wikipedia.org/wiki/Tayap_language
+gta,Goxeuvy ioty,Wikipedia: Guató language (infobox native name),https://en.wikipedia.org/wiki/Guat%C3%B3_language
+guh,Jiwi jume,Wikipedia: Guahibo language (infobox native name),https://en.wikipedia.org/wiki/Guahibo_language
+gui,Chawuncu,Wikipedia: Eastern Bolivian Guaraní dialect (infobox native name),https://en.wikipedia.org/wiki/Eastern_Bolivian_Guaran%C3%AD_dialect
+gum,Namtrik,Wikipedia: Guambiano language (infobox native name),https://en.wikipedia.org/wiki/Guambiano_language
+gun,ayvu,Wikipedia: Mbyá Guaraní dialect (infobox native name),https://en.wikipedia.org/wiki/Mby%C3%A1_Guaran%C3%AD_dialect
+guo,Jiw,Wikipedia: Guayabero language (infobox native name),https://en.wikipedia.org/wiki/Guayabero_language
+guq,Guayakí,Wikipedia: Aché language (infobox native name),https://en.wikipedia.org/wiki/Ach%C3%A9_language
+guu,Yąnomamɨ,Wikipedia: Yanomamö language (infobox native name),https://en.wikipedia.org/wiki/Yanomam%C3%B6_language
+gva,Vana peema,Wikipedia: Kaskihá language (infobox native name),https://en.wikipedia.org/wiki/Kaskih%C3%A1_language
+gvo,Ikó̱ló̱éhj,Wikipedia: Gavião of Jiparaná (infobox native name),https://en.wikipedia.org/wiki/Gavi%C3%A3o_of_Jiparan%C3%A1
+gwi,Dinjii Zhuʼ Ginjik,Wikipedia: Gwichʼin language (infobox native name),https://en.wikipedia.org/wiki/Gwich%CA%BCin_language
+gyo,ग्याल्सुस्दो,Wikipedia: Gyalsumdo language (infobox native name),https://en.wikipedia.org/wiki/Gyalsumdo_language
+gyr,Gwarayú,Wikipedia: Guarayu language (infobox native name),https://en.wikipedia.org/wiki/Guarayu_language
+gzi,اوزون گزی,Wikipedia: Gazi language (infobox native name),https://en.wikipedia.org/wiki/Gazi_language
+haa,Häł gołan,Wikipedia: Hän language (infobox native name),https://en.wikipedia.org/wiki/H%C3%A4n_language
+haj,হাজং,Wikipedia: Hajong language (infobox native name),https://en.wikipedia.org/wiki/Hajong_language
+har,ጌይ ሲናን,Wikipedia: Harari language (infobox native name),https://en.wikipedia.org/wiki/Harari_language
+has,X̄a'islak̓ala,Wikipedia: Haisla language (infobox native name),https://en.wikipedia.org/wiki/Haisla_language
+hbn,Ebang,Wikipedia: Heiban language (infobox native name),https://en.wikipedia.org/wiki/Heiban_language
+hch,Wixárika Niukiyari,Wikipedia: Huichol language (infobox native name),https://en.wikipedia.org/wiki/Huichol_language
+hid,hiraaciré’,Wikipedia: Hidatsa language (infobox native name),https://en.wikipedia.org/wiki/Hidatsa_language
 hif,Fiji Baat,Wikipedia: Fiji Hindi (text),https://en.wikipedia.org/wiki/Fiji_Hindi
 hnj,lug Moob,Wikipedia: Hmong language (infobox native name),https://en.wikipedia.org/wiki/Hmong_language
 hnn,Hanunó'o,Wikipedia: Hanunoo language (lead),https://en.wikipedia.org/wiki/Hanunoo_language
 hno,ہندکو,Wikipedia: Hindko (infobox native name),https://en.wikipedia.org/wiki/Hindko
 hoc,𑢹𑣉𑣉 𑣎𑣋𑣜,Wikipedia: Ho language (infobox native name),https://en.wikipedia.org/wiki/Ho_language
+hoi,Doogh Qinag,Wikipedia: Holikachuk language (infobox native name),https://en.wikipedia.org/wiki/Holikachuk_language
+hoo,Hɔlɔhɔlɔ,Wikipedia: Holoholo language (infobox native name),https://en.wikipedia.org/wiki/Holoholo_language
+hop,Hopilàvayi,Wikipedia: Hopi language (infobox native name),https://en.wikipedia.org/wiki/Hopi_language
+hto,Mɨnɨka,Wikipedia: Minica Huitoto language (infobox native name),https://en.wikipedia.org/wiki/Minica_Huitoto_language
+hts,Hazane,Wikipedia: Hadza language (infobox native name),https://en.wikipedia.org/wiki/Hadza_language
+huh,chesungun,Wikipedia: Huilliche language (infobox native name),https://en.wikipedia.org/wiki/Huilliche_language
+hup,Na꞉tinixwe Mixine꞉wheʼ,Wikipedia: Hupa language (infobox native name),https://en.wikipedia.org/wiki/Hupa_language
+hur,Halq̓eméylem,Wikipedia: Halkomelem (infobox native name),https://en.wikipedia.org/wiki/Halkomelem
+hus,Teenek,Wikipedia: Huastec language (infobox native name),https://en.wikipedia.org/wiki/Huastec_language
+huy,יהודיותא,Wikipedia: Trans-Zab Jewish Neo-Aramaic (infobox native name),https://en.wikipedia.org/wiki/Trans-Zab_Jewish_Neo-Aramaic
+huz,гьонкьос мыц,Wikipedia: Hunzib language (infobox native name),https://en.wikipedia.org/wiki/Hunzib_language
+hvc,"Langay, Langaj",Wikipedia: Haitian Vodoun Culture Language (infobox native name),https://en.wikipedia.org/wiki/Haitian_Vodoun_Culture_Language
+iai,Hwen iaai,Wikipedia: Iaai language (infobox native name),https://en.wikipedia.org/wiki/Iaai_language
+ihw,mŭk-dhang,Wikipedia: Bidhawal language (infobox native name),https://en.wikipedia.org/wiki/Bidhawal_language
 ii,ꆈꌠꉙ,Unicode CLDR (ii locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/ii/languages.json
+ikx,Icé-tód,Wikipedia: Ik language (infobox native name),https://en.wikipedia.org/wiki/Ik_language
+ili,İlı turkeşi,Wikipedia: Ili Turki language (infobox native name),https://en.wikipedia.org/wiki/Ili_Turki_language
+iml,miluk tɬiis,Wikipedia: Miluk language (infobox native name),https://en.wikipedia.org/wiki/Miluk_language
+iow,Báxoje-Jíwere-Nyútʼachi,Wikipedia: Chiwere language (infobox native name),https://en.wikipedia.org/wiki/Chiwere_language
+irh,Kasira,Wikipedia: Irarutu language (infobox native name),https://en.wikipedia.org/wiki/Irarutu_language
+irn,Manoki,Wikipedia: Irantxe language (infobox native name),https://en.wikipedia.org/wiki/Irantxe_language
+isi,Isibiri,Wikipedia: Nkem-Nkum language (infobox native name),https://en.wikipedia.org/wiki/Nkem-Nkum_language
+ist,"Eîstrioto, Lèngua Eîstriota",Wikipedia: Istriot (infobox native name),https://en.wikipedia.org/wiki/Istriot
+itl,итэнмэн,Wikipedia: Itelmen language (infobox native name),https://en.wikipedia.org/wiki/Itelmen_language
+ito,sihni padara,Wikipedia: Itonama language (infobox native name),https://en.wikipedia.org/wiki/Itonama_language
+itz,Itza',Wikipedia: Itzaʼ language (infobox native name),https://en.wikipedia.org/wiki/Itza%CA%BC_language
+ixc,Xjuani,Wikipedia: Ixcatec language (infobox native name),https://en.wikipedia.org/wiki/Ixcatec_language
+izh,ižoran keeli,Wikipedia: Ingrian language (infobox native name),https://en.wikipedia.org/wiki/Ingrian_language
+jac,'Abʼxubʼal,Wikipedia: Jakaltek language (infobox native name),https://en.wikipedia.org/wiki/Jakaltek_language
+jae,Jabêm,Wikipedia: Yabem language (infobox native name),https://en.wikipedia.org/wiki/Yabem_language
+jbt,Djeoromitxi,Wikipedia: Djeoromitxí language (infobox native name),https://en.wikipedia.org/wiki/Djeoromitx%C3%AD_language
+jdt,Жугьури,Wikipedia: Judeo-Tat (infobox native name),https://en.wikipedia.org/wiki/Judeo-Tat
+jgb,Lingbee,Wikipedia: Ngbee language (infobox native name),https://en.wikipedia.org/wiki/Ngbee_language
+jge,ყივრული,Wikipedia: Judaeo-Georgian (infobox native name),https://en.wikipedia.org/wiki/Judaeo-Georgian
+jic,Tolpan,Wikipedia: Tol language (infobox native name),https://en.wikipedia.org/wiki/Tol_language
+jig,Djingili,Wikipedia: Jingulu language (infobox native name),https://en.wikipedia.org/wiki/Jingulu_language
+jiv,Shiwar chicham,Wikipedia: Shuar language (infobox native name),https://en.wikipedia.org/wiki/Shuar_language
+jje,제줏말,Wikipedia: Jeju language (infobox native name),https://en.wikipedia.org/wiki/Jeju_language
+jml,जुम्ली खस,Wikipedia: Jumli language (infobox native name),https://en.wikipedia.org/wiki/Jumli_language
+jns,जौनसारी,Wikipedia: Jaunsari language (infobox native name),https://en.wikipedia.org/wiki/Jaunsari_language
+jua,Kawahíva,Wikipedia: Juma dialect (infobox native name),https://en.wikipedia.org/wiki/Juma_dialect
+jul,जिरीबे केचा,Wikipedia: Jirel language (infobox native name),https://en.wikipedia.org/wiki/Jirel_language
+jun,ଜୁଆଙ୍ଗ,Wikipedia: Juang language (infobox native name),https://en.wikipedia.org/wiki/Juang_language
+jur,Yudjá,Wikipedia: Juruna language (infobox native name),https://en.wikipedia.org/wiki/Juruna_language
+juy,ଜୁରାୟ୍,Wikipedia: Juray language (infobox native name),https://en.wikipedia.org/wiki/Juray_language
 kab,Taqbaylit,Unicode CLDR (kab locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/kab/languages.json
+kap,бежкьалас миц,Wikipedia: Bezhta language (infobox native name),https://en.wikipedia.org/wiki/Bezhta_language
+kbh,Kamintšá,Wikipedia: Kamëntšá language (infobox native name),https://en.wikipedia.org/wiki/Kam%C3%ABnt%C5%A1%C3%A1_language
+kbn,nzáà kã́rĩ́,Wikipedia: Kare language (Adamawa) (infobox native name),https://en.wikipedia.org/wiki/Kare_language_%28Adamawa%29
+kdn,Cikunda,Wikipedia: Kunda language (infobox native name),https://en.wikipedia.org/wiki/Kunda_language
+kdr,karaj tili,Wikipedia: Karaim language (infobox native name),https://en.wikipedia.org/wiki/Karaim_language
+ket,Остыганна ӄаʼ,Wikipedia: Ket language (infobox native name),https://en.wikipedia.org/wiki/Ket_language
+kev,கணிக்காரன்,Wikipedia: Kanikkaran language (infobox native name),https://en.wikipedia.org/wiki/Kanikkaran_language
+kfa,ಕೊಡವ ತಕ್ಕ್,Wikipedia: Kodava language (infobox native name),https://en.wikipedia.org/wiki/Kodava_language
+kfc,కొండ,Wikipedia: Konda language (Dravidian) (infobox native name),https://en.wikipedia.org/wiki/Konda_language_%28Dravidian%29
+kfe,கோத்தர்,Wikipedia: Kota language (India) (infobox native name),https://en.wikipedia.org/wiki/Kota_language_%28India%29
+kft,कंजरी کنجري,Wikipedia: Kanjari language (infobox native name),https://en.wikipedia.org/wiki/Kanjari_language
+kfu,कातकरी,Wikipedia: Katkari language (infobox native name),https://en.wikipedia.org/wiki/Katkari_language
+kfx,कुळूई,Wikipedia: Kullui (infobox native name),https://en.wikipedia.org/wiki/Kullui
+kgg,Gemehaq gipan,Wikipedia: Kusunda language (infobox native name),https://en.wikipedia.org/wiki/Kusunda_language
+kgk,Kayova,Wikipedia: Kaiwá language (infobox native name),https://en.wikipedia.org/wiki/Kaiw%C3%A1_language
+kgt,Sombə,Wikipedia: Somyev language (infobox native name),https://en.wikipedia.org/wiki/Somyev_language
+kgy,स्युबा,Wikipedia: Kyirong language (infobox native name),https://en.wikipedia.org/wiki/Kyirong_language
+khv,аᴴкьи́зас мыц,Wikipedia: Khwarshi language (infobox native name),https://en.wikipedia.org/wiki/Khwarshi_language
+kim,Тоъфа дыл,Wikipedia: Tofa language (infobox native name),https://en.wikipedia.org/wiki/Tofa_language
+kio,G̶áuid̶òᵰgyà,Wikipedia: Kiowa language (infobox native name),https://en.wikipedia.org/wiki/Kiowa_language
+kjb,Kanjobal,Wikipedia: Qʼanjobʼal language (infobox native name),https://en.wikipedia.org/wiki/Q%CA%BCanjob%CA%BCal_language
+kju,Kʼahšá:ya,Wikipedia: Kashaya language (infobox native name),https://en.wikipedia.org/wiki/Kashaya_language
+kkk,Ooe Kokota,Wikipedia: Kokota language (infobox native name),https://en.wikipedia.org/wiki/Kokota_language
+kkv,Bĕsa Kangéan,Wikipedia: Kangean language (infobox native name),https://en.wikipedia.org/wiki/Kangean_language
+kkz,Dene Zágéʼ,Wikipedia: Kaska language (infobox native name),https://en.wikipedia.org/wiki/Kaska_language
+kla,Maqlaqsyals,Wikipedia: Klamath language (infobox native name),https://en.wikipedia.org/wiki/Klamath_language
+klb,Koleeu ñaja',Wikipedia: Kiliwa language (infobox native name),https://en.wikipedia.org/wiki/Kiliwa_language
+klj,خلج,Wikipedia: Khalaj language (infobox native name),https://en.wikipedia.org/wiki/Khalaj_language
+klr,खालिङ,Wikipedia: Khaling language (infobox native name),https://en.wikipedia.org/wiki/Khaling_language
+kls,Kal'as'amondr,Wikipedia: Kalasha language (infobox native name),https://en.wikipedia.org/wiki/Kalasha_language
+kmv,Lanc-Patuá,Wikipedia: Karipúna French Creole (infobox native name),https://en.wikipedia.org/wiki/Karip%C3%BAna_French_Creole
 kmz,خراسان توٚركیسی,Wikipedia: Khorasani Turkic (infobox native name),https://en.wikipedia.org/wiki/Khorasani_Turkic
+knj,"Kuti', q'anub'al'",Wikipedia: Akatek language (infobox native name),https://en.wikipedia.org/wiki/Akatek_language
+knn,महाराष्ट्रीय कोकणी,Wikipedia: Maharashtri Konkani (infobox native name),https://en.wikipedia.org/wiki/Maharashtri_Konkani
+knt,Noke Vanna,Wikipedia: Katukina language (Panoan) (infobox native name),https://en.wikipedia.org/wiki/Katukina_language_%28Panoan%29
+kog,Kággaba,Wikipedia: Kogi language (infobox native name),https://en.wikipedia.org/wiki/Kogi_language
+kpj,Iny rybè,Wikipedia: Karajá language (infobox native name),https://en.wikipedia.org/wiki/Karaj%C3%A1_language
+kpt,К̄ӀирлӀе мац̄Ӏи,Wikipedia: Karata-Tukita language (infobox native name),https://en.wikipedia.org/wiki/Karata-Tukita_language
+kpy,чавʼчывэн,Wikipedia: Koryak language (infobox native name),https://en.wikipedia.org/wiki/Koryak_language
+kre,panãra pẽẽ,Wikipedia: Panará language (infobox native name),https://en.wikipedia.org/wiki/Panar%C3%A1_language
+krk,аӈӄалҕакку,Wikipedia: Kerek language (infobox native name),https://en.wikipedia.org/wiki/Kerek_language
+ksd,Tinata Tuna,Wikipedia: Tolai language (infobox native name),https://en.wikipedia.org/wiki/Tolai_language
+ksk,Kaáⁿze Íe,Wikipedia: Kansa language (infobox native name),https://en.wikipedia.org/wiki/Kansa_language
+ktl,کورۏشی,Wikipedia: Koroshi dialect (infobox native name),https://en.wikipedia.org/wiki/Koroshi_dialect
+ktq,Katabangan,Wikipedia: Katabangan language (infobox native name),https://en.wikipedia.org/wiki/Katabangan_language
+ktx,Kaxarari,Wikipedia: Kaxararí language (infobox native name),https://en.wikipedia.org/wiki/Kaxarar%C3%AD_language
+kuq,Jaũn Àvo,Wikipedia: Karipuna language (Panoan) (infobox native name),https://en.wikipedia.org/wiki/Karipuna_language_%28Panoan%29
+kut,Ktunaxa,Wikipedia: Kutenai language (infobox native name),https://en.wikipedia.org/wiki/Kutenai_language
+kuu,Dinakʼi,Wikipedia: Upper Kuskokwim language (infobox native name),https://en.wikipedia.org/wiki/Upper_Kuskokwim_language
+kuz,Likanantaí,Wikipedia: Kunza language (infobox native name),https://en.wikipedia.org/wiki/Kunza_language
+kva,багвалал мисӀсӀ,Wikipedia: Bagvalal language (infobox native name),https://en.wikipedia.org/wiki/Bagvalal_language
+kvh,Wana Modo,Wikipedia: Komodo language (infobox native name),https://en.wikipedia.org/wiki/Komodo_language
+kwi,Awa Pit,Wikipedia: Awa Pit language (infobox native name),https://en.wikipedia.org/wiki/Awa_Pit_language
+kwk,Kwak̓wala,Wikipedia: Kwakʼwala (infobox native name),https://en.wikipedia.org/wiki/Kwak%CA%BCwala
+kxo,Kapixaná,Wikipedia: Kanoê language (infobox native name),https://en.wikipedia.org/wiki/Kano%C3%AA_language
+kyh,Araráhih,Wikipedia: Karuk language (infobox native name),https://en.wikipedia.org/wiki/Karuk_language
+kyv,কেৱট,Wikipedia: Kewat language (infobox native name),https://en.wikipedia.org/wiki/Kewat_language
+kzg,シマユミタ,Wikipedia: Kikai language (infobox native name),https://en.wikipedia.org/wiki/Kikai_language
+lac,Jach-tʼaan,Wikipedia: Lacandon language (infobox native name),https://en.wikipedia.org/wiki/Lacandon_language
+lbz,Leerdil,Wikipedia: Lardil language (infobox native name),https://en.wikipedia.org/wiki/Lardil_language
+lec,Burua,Wikipedia: Leco language (infobox native name),https://en.wikipedia.org/wiki/Leco_language
+let,Amio-Gelimi,Wikipedia: Lesing-Gelimi language (infobox native name),https://en.wikipedia.org/wiki/Lesing-Gelimi_language
+lex,Literi Lagona,Wikipedia: Luang language (infobox native name),https://en.wikipedia.org/wiki/Luang_language
 lif,ᤕᤠᤰᤌᤢᤱ ᤐᤠᤴ,Wikipedia: Limbu language (infobox native name),https://en.wikipedia.org/wiki/Limbu_language
+lih,Lir,Wikipedia: Lihir language (infobox native name),https://en.wikipedia.org/wiki/Lihir_language
+lil,St̓át̓imcets,Wikipedia: Lillooet language (infobox native name),https://en.wikipedia.org/wiki/Lillooet_language
+lip,Sεkpεlé,Wikipedia: Likpe language (infobox native name),https://en.wikipedia.org/wiki/Likpe_language
+liq,Libixxiso,Wikipedia: Libido language (infobox native name),https://en.wikipedia.org/wiki/Libido_language
+lkh,ལ་ཁ་,Wikipedia: Lakha language (infobox native name),https://en.wikipedia.org/wiki/Lakha_language
 lmn,లంబాణి,Wikipedia: Lambadi (infobox native name),https://en.wikipedia.org/wiki/Lambadi
+lou,kouri-vini,Wikipedia: Louisiana Creole (infobox native name),https://en.wikipedia.org/wiki/Louisiana_Creole
+lsd,לשנא דני,Wikipedia: Jewish Neo-Aramaic dialect of Zakho (infobox native name),https://en.wikipedia.org/wiki/Jewish_Neo-Aramaic_dialect_of_Zakho
+lss,لاسي,Wikipedia: Lasi dialect (infobox native name),https://en.wikipedia.org/wiki/Lasi_dialect
+lud,"lyydin kielʹ, lʹyydʹikielʹ",Wikipedia: Ludic language (infobox native name),https://en.wikipedia.org/wiki/Ludic_language
+lui,Chamtéela,Wikipedia: Luiseño language (infobox native name),https://en.wikipedia.org/wiki/Luise%C3%B1o_language
+luk,ལུང་ནག་ན་ཁ་,Wikipedia: Lunana dialect (infobox native name),https://en.wikipedia.org/wiki/Lunana_dialect
+lul,Loluʼbo,Wikipedia: Oluʼbo language (infobox native name),https://en.wikipedia.org/wiki/Olu%CA%BCbo_language
+lut,dxʷləšucid,Wikipedia: Lushootseed (infobox native name),https://en.wikipedia.org/wiki/Lushootseed
+lya,ལ་ཡ་ཁ་,Wikipedia: Laya dialect (infobox native name),https://en.wikipedia.org/wiki/Laya_dialect
 lzz,Lazuri,Wikipedia: Laz language (infobox native name),https://en.wikipedia.org/wiki/Laz_language
+maj,Ndaxjò,Wikipedia: Jalapa Mazatec (infobox native name),https://en.wikipedia.org/wiki/Jalapa_Mazatec
 mak,Basa Mangkasaraʼ,Wikipedia: Makassarese language (infobox native name),https://en.wikipedia.org/wiki/Makassarese_language
+maq,nne nangui ngaxni,Wikipedia: Chiquihuitlán Mazatec (infobox native name),https://en.wikipedia.org/wiki/Chiquihuitl%C3%A1n_Mazatec
+mat,bot’una,Wikipedia: Matlatzinca language (infobox native name),https://en.wikipedia.org/wiki/Matlatzinca_language
+mav,Sateré,Wikipedia: Mawé language (infobox native name),https://en.wikipedia.org/wiki/Maw%C3%A9_language
+mbc,Macuší,Wikipedia: Macushi language (infobox native name),https://en.wikipedia.org/wiki/Macushi_language
+mbf,Bahasa-bahasa Melayu dagang dan kreol,Wikipedia: Malay trade and creole languages (infobox native name),https://en.wikipedia.org/wiki/Malay_trade_and_creole_languages
+mbl,Tikmũũn yĩy ax,Wikipedia: Maxakalí language (infobox native name),https://en.wikipedia.org/wiki/Maxakal%C3%AD_language
+mbn,Hitnü,Wikipedia: Macaguán language (infobox native name),https://en.wikipedia.org/wiki/Macagu%C3%A1n_language
+mbp,Dʉmʉna,Wikipedia: Damana language (infobox native name),https://en.wikipedia.org/wiki/Damana_language
+mbr,Nɨkák náu',Wikipedia: Nukak language (infobox native name),https://en.wikipedia.org/wiki/Nukak_language
+mby,મેમોની,Wikipedia: Memoni language (infobox native name),https://en.wikipedia.org/wiki/Memoni_language
+mca,Maká,Wikipedia: Maká language (infobox native name),https://en.wikipedia.org/wiki/Mak%C3%A1_language
+mcd,Arara,Wikipedia: Sharanawa language (infobox native name),https://en.wikipedia.org/wiki/Sharanawa_language
+mcm,Kristang,Wikipedia: Kristang language (infobox native name),https://en.wikipedia.org/wiki/Kristang_language
+mei,tìdn-áal,Wikipedia: Midob language (infobox native name),https://en.wikipedia.org/wiki/Midob_language
+mej,Meyakh,Wikipedia: Meyah language (infobox native name),https://en.wikipedia.org/wiki/Meyah_language
+mez,omāēqnomenēweqnaesen,Wikipedia: Menominee language (infobox native name),https://en.wikipedia.org/wiki/Menominee_language
+mfy,Yorem Noki,Wikipedia: Mayo language (infobox native name),https://en.wikipedia.org/wiki/Mayo_language
+mgt,mwakai,Wikipedia: Mwakai language (infobox native name),https://en.wikipedia.org/wiki/Mwakai_language
+mhc,Qatoʼk,Wikipedia: Mochoʼ language (infobox native name),https://en.wikipedia.org/wiki/Mocho%CA%BC_language
+mhd,Kimbugu,Wikipedia: Mbugu language (infobox native name),https://en.wikipedia.org/wiki/Mbugu_language
+mhj,مُغُلی,Wikipedia: Moghol language (infobox native name),https://en.wikipedia.org/wiki/Moghol_language
+mhq,Núu'etaa íroo,Wikipedia: Mandan language (infobox native name),https://en.wikipedia.org/wiki/Mandan_language
+mhs,li fuk Buru,Wikipedia: Buru language (infobox native name),https://en.wikipedia.org/wiki/Buru_language
+mia,myaamia,Wikipedia: Miami–Illinois language (infobox native name),https://en.wikipedia.org/wiki/Miami%E2%80%93Illinois_language
+mic,Miꞌkmawiꞌsimk,Wikipedia: Miꞌkmaq language (infobox native name),https://en.wikipedia.org/wiki/Mi%EA%9E%8Ckmaq_language
+mii,dehe dau,Wikipedia: Chigmecatitlán Mixtec (infobox native name),https://en.wikipedia.org/wiki/Chigmecatitl%C3%A1n_Mixtec
+miz,Ntudu tuhun davi,Wikipedia: Coatzospan Mixtec (infobox native name),https://en.wikipedia.org/wiki/Coatzospan_Mixtec
+mjd,Koyoom kʼawi,Wikipedia: Konkow language (infobox native name),https://en.wikipedia.org/wiki/Konkow_language
+mkb,माल पहाड़िया,Wikipedia: Mal Paharia language (infobox native name),https://en.wikipedia.org/wiki/Mal_Paharia_language
+mkl,Èdè Mɔ̄kɔ́lé,Wikipedia: Mokole language (Benin) (infobox native name),https://en.wikipedia.org/wiki/Mokole_language_%28Benin%29
+mkq,Saclan,Wikipedia: Bay Miwok language (infobox native name),https://en.wikipedia.org/wiki/Bay_Miwok_language
+mlv,M̄otlap,Wikipedia: Mwotlap language (infobox native name),https://en.wikipedia.org/wiki/Mwotlap_language
+mmh,Imiehünaku,Wikipedia: Mehinaku language (infobox native name),https://en.wikipedia.org/wiki/Mehinaku_language
+mmv,Neenoá,Wikipedia: Miriti-Tapuya language (infobox native name),https://en.wikipedia.org/wiki/Miriti-Tapuya_language
 mni,ꯃꯩꯇꯩꯂꯣꯟ,Wikipedia: Meitei language (infobox native name),https://en.wikipedia.org/wiki/Meitei_language
+mnj,منجاني ألڤزأن,Wikipedia: Munji language (infobox native name),https://en.wikipedia.org/wiki/Munji_language
+mnk,Mandinka kaŋo,Wikipedia: Mandinka language (infobox native name),https://en.wikipedia.org/wiki/Mandinka_language
 mnp,閩北語,Wikipedia: Northern Min (infobox native name),https://en.wikipedia.org/wiki/Northern_Min
+mnx,Sougb,Wikipedia: Sougb language (infobox native name),https://en.wikipedia.org/wiki/Sougb_language
+mod,Yamá,Wikipedia: Mobilian Jargon (infobox native name),https://en.wikipedia.org/wiki/Mobilian_Jargon
+mom,Mánekeme,Wikipedia: Mangue language (infobox native name),https://en.wikipedia.org/wiki/Mangue_language
+mop,Mopan,Wikipedia: Mopan language (infobox native name),https://en.wikipedia.org/wiki/Mopan_language
+mot,Barí ara,Wikipedia: Barí language (infobox native name),https://en.wikipedia.org/wiki/Bar%C3%AD_language
+mov,Hamakhav,Wikipedia: Mojave language (infobox native name),https://en.wikipedia.org/wiki/Mojave_language
+mox,Fagululu,Wikipedia: Molima language (infobox native name),https://en.wikipedia.org/wiki/Molima_language
+mpb,Nguluk Wanggarr,Wikipedia: MalakMalak language (infobox native name),https://en.wikipedia.org/wiki/MalakMalak_language
+mpq,matses,Wikipedia: Matis language (infobox native name),https://en.wikipedia.org/wiki/Matis_language
+mqp,Soow Huhelia,Wikipedia: Manipa language (infobox native name),https://en.wikipedia.org/wiki/Manipa_language
+mrc,Piipaash chuukwer,Wikipedia: Maricopa language (infobox native name),https://en.wikipedia.org/wiki/Maricopa_language
+mrm,N̄wërlap,Wikipedia: Mwerlap language (infobox native name),https://en.wikipedia.org/wiki/Mwerlap_language
+mro,𖩃𖩓𖩑,Wikipedia: Mru language (infobox native name),https://en.wikipedia.org/wiki/Mru_language
+msq,caaàc,Wikipedia: Caac language (infobox native name),https://en.wikipedia.org/wiki/Caac_language
+muv,முதுவன்,Wikipedia: Muthuvan language (infobox native name),https://en.wikipedia.org/wiki/Muthuvan_language
+mvi,宮古口,Wikipedia: Miyakoan language (infobox native name),https://en.wikipedia.org/wiki/Miyakoan_language
+mwf,Murrinhpatha,Wikipedia: Murrinh-patha language (infobox native name),https://en.wikipedia.org/wiki/Murrinh-patha_language
+mxm,Melamela,Wikipedia: Meramera language (infobox native name),https://en.wikipedia.org/wiki/Meramera_language
+myh,qʷi·qʷi·diččaq,Wikipedia: Makah language (infobox native name),https://en.wikipedia.org/wiki/Makah_language
+myp,xapaitíiso,Wikipedia: Pirahã language (infobox native name),https://en.wikipedia.org/wiki/Pirah%C3%A3_language
+myy,Masa ye,Wikipedia: Macuna language (infobox native name),https://en.wikipedia.org/wiki/Macuna_language
+mza,tu’unsavi,Wikipedia: Zacatepec Mixtec (infobox native name),https://en.wikipedia.org/wiki/Zacatepec_Mixtec
+mzh,Wiznay,Wikipedia: Wichí Lhamtés Güisnay (infobox native name),https://en.wikipedia.org/wiki/Wich%C3%AD_Lhamt%C3%A9s_G%C3%BCisnay
+mzp,Chosineɬ di' mowi:maj,Wikipedia: Movima language (infobox native name),https://en.wikipedia.org/wiki/Movima_language
+mzs,Patuá,Wikipedia: Macanese Patois (infobox native name),https://en.wikipedia.org/wiki/Macanese_Patois
+nak,Lakalai,Wikipedia: Nakanai language (infobox native name),https://en.wikipedia.org/wiki/Nakanai_language
 nan,闽南语,Wikipedia: Southern Min (lead),https://en.wikipedia.org/wiki/Southern_Min
+ncg,Nisg̱aʼa,Wikipedia: Nisgaʼa language (infobox native name),https://en.wikipedia.org/wiki/Nisga%CA%BCa_language
+ncz,Na·šceh,Wikipedia: Natchez language (infobox native name),https://en.wikipedia.org/wiki/Natchez_language
+neg,Неғида хэсэнин,Wikipedia: Negidal language (infobox native name),https://en.wikipedia.org/wiki/Negidal_language
+nez,niimiipuutímt,Wikipedia: Nez Perce language (infobox native name),https://en.wikipedia.org/wiki/Nez_Perce_language
+ngq,Dengurume,Wikipedia: Ngoreme language (infobox native name),https://en.wikipedia.org/wiki/Ngoreme_language
+nhc,Nawat,Wikipedia: Tabasco Nahuatl (infobox native name),https://en.wikipedia.org/wiki/Tabasco_Nahuatl
+nhg,Mösiehuali̱,Wikipedia: Tetelcingo Nahuatl (infobox native name),https://en.wikipedia.org/wiki/Tetelcingo_Nahuatl
+nie,lwaà,Wikipedia: Niellim language (infobox native name),https://en.wikipedia.org/wiki/Niellim_language
+nii,Ek Nii,Wikipedia: Nii language (infobox native name),https://en.wikipedia.org/wiki/Nii_language
+nio,няˮ сиәде,Wikipedia: Nganasan language (infobox native name),https://en.wikipedia.org/wiki/Nganasan_language
+nit,కొలామి,Wikipedia: Naiki language (infobox native name),https://en.wikipedia.org/wiki/Naiki_language
+niv,нивғгу диф,Wikipedia: Nivkh languages (infobox native name),https://en.wikipedia.org/wiki/Nivkh_languages
+nix,Oruhema,Wikipedia: Hema language (infobox native name),https://en.wikipedia.org/wiki/Hema_language
+niy,Ndruna,Wikipedia: Ngiti language (infobox native name),https://en.wikipedia.org/wiki/Ngiti_language
+nkf,Inpui chong,Wikipedia: Inpui language (infobox native name),https://en.wikipedia.org/wiki/Inpui_language
+nll,"निहाली, नहाली",Wikipedia: Nihali language (infobox native name),https://en.wikipedia.org/wiki/Nihali_language
+nmn,Taa ǂaan,Wikipedia: Taa language (infobox native name),https://en.wikipedia.org/wiki/Taa_language
+nmu,Májdy,Wikipedia: Maidu language (infobox native name),https://en.wikipedia.org/wiki/Maidu_language
+nnp,वांचो‎,Wikipedia: Wancho language (infobox native name),https://en.wikipedia.org/wiki/Wancho_language
 nod,กำเมือง,Wikipedia: Lanna language (infobox native name),https://en.wikipedia.org/wiki/Lanna_language
 nog,ногай тили,Wikipedia: Nogai language (infobox native name),https://en.wikipedia.org/wiki/Nogai_language
+nok,Lhéchelesem,Wikipedia: Nooksack language (infobox native name),https://en.wikipedia.org/wiki/Nooksack_language
+nol,Nomlāqa Bōda,Wikipedia: Nomlaki language (infobox native name),https://en.wikipedia.org/wiki/Nomlaki_language
+not,inato,Wikipedia: Nomatsiguenga language (infobox native name),https://en.wikipedia.org/wiki/Nomatsiguenga_language
+nsa,Lophomi,Wikipedia: Sangtam language (infobox native name),https://en.wikipedia.org/wiki/Sangtam_language
+nsb,ǀauo,Wikipedia: Lower Nossob language (infobox native name),https://en.wikipedia.org/wiki/Lower_Nossob_language
 nsd,,"None in its main script in CLDR, Wikipedia or elsewhere found: left out",
+nsk,ᓇᔅᑲᐱ,Wikipedia: Naskapi language (infobox native name),https://en.wikipedia.org/wiki/Naskapi_language
+nsq,Saclan,Wikipedia: Northern Sierra Miwok (infobox native name),https://en.wikipedia.org/wiki/Northern_Sierra_Miwok
+nuk,nuučaan̓uɫ,Wikipedia: Nuu-chah-nulth language (infobox native name),https://en.wikipedia.org/wiki/Nuu-chah-nulth_language
+nun,Anung,Wikipedia: Nung language (Sino-Tibetan) (infobox native name),https://en.wikipedia.org/wiki/Nung_language_%28Sino-Tibetan%29
+nuy,Wubuy,Wikipedia: Wubuy language (infobox native name),https://en.wikipedia.org/wiki/Wubuy_language
+nyp,Nyangia,Wikipedia: Nyang'i language (infobox native name),https://en.wikipedia.org/wiki/Nyang%27i_language
+oaa,Уилта кэсэни,Wikipedia: Uilta language (infobox native name),https://en.wikipedia.org/wiki/Uilta_language
+oac,Орочи кэсэни,Wikipedia: Oroch language (infobox native name),https://en.wikipedia.org/wiki/Oroch_language
+obi,tiłhini,Wikipedia: Obispeño language (infobox native name),https://en.wikipedia.org/wiki/Obispe%C3%B1o_language
+oca,Xáfahxajoh,Wikipedia: Ocaina language (infobox native name),https://en.wikipedia.org/wiki/Ocaina_language
+odk,اوڏڪِي,Wikipedia: Od language (infobox native name),https://en.wikipedia.org/wiki/Od_language
+ogc,Ọgbà,Wikipedia: Ogba language (infobox native name),https://en.wikipedia.org/wiki/Ogba_language
+ojs,ᐊᓂᔑᓂᓂᒧᐏᐣ,Wikipedia: Oji-Cree language (infobox native name),https://en.wikipedia.org/wiki/Oji-Cree_language
+oka,n̓səl̓xčin̓,Wikipedia: Okanagan language (infobox native name),https://en.wikipedia.org/wiki/Okanagan_language
+oks,ɔ̀kɔ́,Wikipedia: Oko language (infobox native name),https://en.wikipedia.org/wiki/Oko_language
+oma,Umoⁿhoⁿ,Wikipedia: Omaha–Ponca language (infobox native name),https://en.wikipedia.org/wiki/Omaha%E2%80%93Ponca_language
+omc,Muchic,Wikipedia: Mochica language (infobox native name),https://en.wikipedia.org/wiki/Mochica_language
+omg,umawa kumɪsa,Wikipedia: Omagua language (infobox native name),https://en.wikipedia.org/wiki/Omagua_language
+ona,Selkʼnamčan,Wikipedia: Selkʼnam language (infobox native name),https://en.wikipedia.org/wiki/Selk%CA%BCnam_language
+one,Ukwehuwehnéha,Wikipedia: Oneida language (infobox native name),https://en.wikipedia.org/wiki/Oneida_language
+ono,Onǫdaʼgegáʼ,Wikipedia: Onondaga language (infobox native name),https://en.wikipedia.org/wiki/Onondaga_language
+oon,ॳङे,Wikipedia: Onge language (infobox native name),https://en.wikipedia.org/wiki/Onge_language
+opt,Teguima,Wikipedia: Opata language (infobox native name),https://en.wikipedia.org/wiki/Opata_language
+ore,Máíhɨ̃ki,Wikipedia: Maijiki (infobox native name),https://en.wikipedia.org/wiki/Maijiki
+orh,ɔrɔtʃeen ulguur,Wikipedia: Oroqen language (infobox native name),https://en.wikipedia.org/wiki/Oroqen_language
+oru,اورموړی,Wikipedia: Ormuri (infobox native name),https://en.wikipedia.org/wiki/Ormuri
+orw,Oro Towati',Wikipedia: Oro Win language (infobox native name),https://en.wikipedia.org/wiki/Oro_Win_language
+oti,Otí,Wikipedia: Oti language (infobox native name),https://en.wikipedia.org/wiki/Oti_language
+otl,Ñųhų,Wikipedia: Tilapa Otomi (infobox native name),https://en.wikipedia.org/wiki/Tilapa_Otomi
+ott,Ñatho,Wikipedia: Temoaya Otomi (infobox native name),https://en.wikipedia.org/wiki/Temoaya_Otomi
+otz,Yųhmų,Wikipedia: Ixtenco Otomi (infobox native name),https://en.wikipedia.org/wiki/Ixtenco_Otomi
+ovd,"övdalsk, övdalską",Wikipedia: Övdalian (infobox native name),https://en.wikipedia.org/wiki/%C3%96vdalian
+oym,Wajãpi,Wikipedia: Wayampi language (infobox native name),https://en.wikipedia.org/wiki/Wayampi_language
+pab,Haliti-Paresi,Wikipedia: Paresi language (infobox native name),https://en.wikipedia.org/wiki/Paresi_language
+pad,Pamoari,Wikipedia: Paumarí language (infobox native name),https://en.wikipedia.org/wiki/Paumar%C3%AD_language
+pao,"Numu, nɨɨmɨ",Wikipedia: Northern Paiute language (infobox native name),https://en.wikipedia.org/wiki/Northern_Paiute_language
+paq,Парйа,Wikipedia: Parya language (infobox native name),https://en.wikipedia.org/wiki/Parya_language
+par,"Nümü nangkawih, Sosoni nangkawih",Wikipedia: Timbisha language (infobox native name),https://en.wikipedia.org/wiki/Timbisha_language
+pau,a tekoi er a Belau,Wikipedia: Palauan language (infobox native name),https://en.wikipedia.org/wiki/Palauan_language
+pav,wariʼ,Wikipedia: Wariʼ language (infobox native name),https://en.wikipedia.org/wiki/Wari%CA%BC_language
+paw,pâri pakûruʼ,Wikipedia: Pawnee language (infobox native name),https://en.wikipedia.org/wiki/Pawnee_language
+pbb,Nasa Yuwe,Wikipedia: Páez language (infobox native name),https://en.wikipedia.org/wiki/P%C3%A1ez_language
+pbg,Añunnükü,Wikipedia: Paraujano language (infobox native name),https://en.wikipedia.org/wiki/Paraujano_language
+pbh,Eʼñapa Woromaipu,Wikipedia: Panare language (infobox native name),https://en.wikipedia.org/wiki/Panare_language
+pbv,Ka Ktien Pnar,Wikipedia: Pnar language (infobox native name),https://en.wikipedia.org/wiki/Pnar_language
+pci,धुरुवा   Durua,Wikipedia: Duruwa language (infobox native name),https://en.wikipedia.org/wiki/Duruwa_language
+pdn,Fedan,Wikipedia: Podena language (infobox native name),https://en.wikipedia.org/wiki/Podena_language
+peb,Bahtssal,Wikipedia: Eastern Pomo language (infobox native name),https://en.wikipedia.org/wiki/Eastern_Pomo_language
+peg,ପେଙ୍ଗୋ,Wikipedia: Pengo language (infobox native name),https://en.wikipedia.org/wiki/Pengo_language
+pei,Úza̲’,Wikipedia: Chichimeca Jonaz language (infobox native name),https://en.wikipedia.org/wiki/Chichimeca_Jonaz_language
+pej,hilt̪in jano,Wikipedia: Northern Pomo language (infobox native name),https://en.wikipedia.org/wiki/Northern_Pomo_language
+pgg,पंगवाड़ी,Wikipedia: Pangwali language (infobox native name),https://en.wikipedia.org/wiki/Pangwali_language
+phd,फुदगी,Wikipedia: Phudagi language (infobox native name),https://en.wikipedia.org/wiki/Phudagi_language
+phk,(တႝ)ၸႃကေ,Wikipedia: Phake language (infobox native name),https://en.wikipedia.org/wiki/Phake_language
+phl,پالُولا,Wikipedia: Palula language (infobox native name),https://en.wikipedia.org/wiki/Palula_language
 phu,พวน,Wikipedia: Phuan language (infobox native name),https://en.wikipedia.org/wiki/Phuan_language
+phv,پهلڤانی,Wikipedia: Pahlavani language (infobox native name),https://en.wikipedia.org/wiki/Pahlavani_language
+pia,Oʼob Noʼok,Wikipedia: Pima Bajo language (infobox native name),https://en.wikipedia.org/wiki/Pima_Bajo_language
+pib,yinerɨ tokanɨ,Wikipedia: Yine language (infobox native name),https://en.wikipedia.org/wiki/Yine_language
+pim,Kikitowämak,Wikipedia: Powhatan language (infobox native name),https://en.wikipedia.org/wiki/Powhatan_language
+pio,Dzáse,Wikipedia: Piapoco language (infobox native name),https://en.wikipedia.org/wiki/Piapoco_language
+pir,Wahicjana,Wikipedia: Waʼikhana language (infobox native name),https://en.wikipedia.org/wiki/Wa%CA%BCikhana_language
+pkr,അട്ടപ്പാടി കുറുംബ,Wikipedia: Attapady Kurumba language (infobox native name),https://en.wikipedia.org/wiki/Attapady_Kurumba_language
+ple,Sara Lu'a,Wikipedia: Paluʼe language (infobox native name),https://en.wikipedia.org/wiki/Palu%CA%BCe_language
+plg,pit´laxá,Wikipedia: Pilagá language (infobox native name),https://en.wikipedia.org/wiki/Pilag%C3%A1_language
+plo,Yaak'awü,Wikipedia: Oluta Popoluca (infobox native name),https://en.wikipedia.org/wiki/Oluta_Popoluca
+pml,sabir,Wikipedia: Mediterranean Lingua Franca (infobox native name),https://en.wikipedia.org/wiki/Mediterranean_Lingua_Franca
+pmt,Reo Pa’umotu,Wikipedia: Tuamotuan language (infobox native name),https://en.wikipedia.org/wiki/Tuamotuan_language
+pnk,betea,Wikipedia: Paunaka language (infobox native name),https://en.wikipedia.org/wiki/Paunaka_language
+poh,Poqomchiiʼ,Wikipedia: Poqomchiʼ language (infobox native name),https://en.wikipedia.org/wiki/Poqomchi%CA%BC_language
+poq,Wää 'oot,Wikipedia: Texistepec language (infobox native name),https://en.wikipedia.org/wiki/Texistepec_language
+pos,yamay ajw,Wikipedia: Sayula Popoluca (infobox native name),https://en.wikipedia.org/wiki/Sayula_Popoluca
+pot,bodwéwadmimwen,Wikipedia: Potawatomi language (infobox native name),https://en.wikipedia.org/wiki/Potawatomi_language
+pox,Slüvensťă rec,Wikipedia: Polabian language (infobox native name),https://en.wikipedia.org/wiki/Polabian_language
+ppi,Akwa'ala,Wikipedia: Paipai language (infobox native name),https://en.wikipedia.org/wiki/Paipai_language
+ppl,Nāwat,Wikipedia: Nawat language (infobox native name),https://en.wikipedia.org/wiki/Nawat_language
+pqm,skicinuwatuwewakon,Wikipedia: Peskotomuhkati–Wolastoqey language (infobox native name),https://en.wikipedia.org/wiki/Peskotomuhkati%E2%80%93Wolastoqey_language
+pre,Lunguyê,Wikipedia: Principense Creole (infobox native name),https://en.wikipedia.org/wiki/Principense_Creole
+prr,Kwaytikindo,Wikipedia: Puri language (infobox native name),https://en.wikipedia.org/wiki/Puri_language
+psm,Guarasuñée,Wikipedia: Warázu language (infobox native name),https://en.wikipedia.org/wiki/War%C3%A1zu_language
+pto,Jo'é,Wikipedia: Zoʼé language (infobox native name),https://en.wikipedia.org/wiki/Zo%CA%BC%C3%A9_language
+pue,Günün a yajüch,Wikipedia: Gününa Küne language (infobox native name),https://en.wikipedia.org/wiki/G%C3%BCn%C3%BCna_K%C3%BCne_language
+pui,Wãnsöhöt,Wikipedia: Puinave language (infobox native name),https://en.wikipedia.org/wiki/Puinave_language
+pum,पुमा,Wikipedia: Puma language (infobox native name),https://en.wikipedia.org/wiki/Puma_language
+puq,Pukina juyai,Wikipedia: Puquina language (infobox native name),https://en.wikipedia.org/wiki/Puquina_language
+pwi,Wintun Tʼewe,Wikipedia: Patwin language (infobox native name),https://en.wikipedia.org/wiki/Patwin_language
+pwo,ဖျိၩ့,Wikipedia: Western Pwo language (infobox native name),https://en.wikipedia.org/wiki/Western_Pwo_language
+pyn,Ûdikuî,Wikipedia: Poyanawa language (infobox native name),https://en.wikipedia.org/wiki/Poyanawa_language
+qua,Ogáxpa,Wikipedia: Quapaw language (infobox native name),https://en.wikipedia.org/wiki/Quapaw_language
+qub,Wallaqa Runashimi,Wikipedia: Huallaga Quechua (infobox native name),https://en.wikipedia.org/wiki/Huallaga_Quechua
+qug,Quichua,Wikipedia: Chimborazo Highland Quichua (infobox native name),https://en.wikipedia.org/wiki/Chimborazo_Highland_Quichua
+qui,kʷòʔlí·yot̓ísk̓ʷa,Wikipedia: Quileute language (infobox native name),https://en.wikipedia.org/wiki/Quileute_language
+qum,Ri Qyolb’al,Wikipedia: Sipakapa language (infobox native name),https://en.wikipedia.org/wiki/Sipakapa_language
+qun,Kʷínaył,Wikipedia: Quinault language (infobox native name),https://en.wikipedia.org/wiki/Quinault_language
+quv,Tujaal Tziij,Wikipedia: Sakapultek language (infobox native name),https://en.wikipedia.org/wiki/Sakapultek_language
+rab,चाम्लिङ,Wikipedia: Chamling language (infobox native name),https://en.wikipedia.org/wiki/Chamling_language
+rap,Vānaŋa Rapa Nui,Wikipedia: Rapa Nui language (infobox native name),https://en.wikipedia.org/wiki/Rapa_Nui_language
+raw,Rvwàng,Wikipedia: Rawang language (infobox native name),https://en.wikipedia.org/wiki/Rawang_language
 rej,Miling Hejang,Wikipedia: Rejang language (infobox native name),https://en.wikipedia.org/wiki/Rejang_language
 rhg,𐴌𐴟𐴇𐴝𐴙𐴚𐴒𐴙𐴝,Wikipedia: Rohingya language (infobox native name),https://en.wikipedia.org/wiki/Rohingya_language
+rji,राजी,Wikipedia: Raji language (infobox native name),https://en.wikipedia.org/wiki/Raji_language
+rkb,erigpaksá,Wikipedia: Rikbaktsa language (infobox native name),https://en.wikipedia.org/wiki/Rikbaktsa_language
+rme,Pogadi Chib,Wikipedia: Angloromani (infobox native name),https://en.wikipedia.org/wiki/Angloromani
+rmi,Լոմավրեն,Wikipedia: Lomavren language (infobox native name),https://en.wikipedia.org/wiki/Lomavren_language
 rmn,Balkaniko Romanes,Wikipedia: Balkan Romani (infobox native name),https://en.wikipedia.org/wiki/Balkan_Romani
+rmo,Romanes,Wikipedia: Sinte Romani (infobox native name),https://en.wikipedia.org/wiki/Sinte_Romani
+rmw,Romnimus,Wikipedia: Welsh Romani language (infobox native name),https://en.wikipedia.org/wiki/Welsh_Romani_language
+rsk,руски язик,Wikipedia: Pannonian Rusyn (infobox native name),https://en.wikipedia.org/wiki/Pannonian_Rusyn
+rtm,Fäeag Rotuạm,Wikipedia: Rotuman language (infobox native name),https://en.wikipedia.org/wiki/Rotuman_language
+ruq,vlăhește,Wikipedia: Megleno-Romanian language (infobox native name),https://en.wikipedia.org/wiki/Megleno-Romanian_language
+rys,八重山物言,Wikipedia: Yaeyama language (infobox native name),https://en.wikipedia.org/wiki/Yaeyama_language
+sac,Meshkwahkihaki,Wikipedia: Fox language (infobox native name),https://en.wikipedia.org/wiki/Fox_language
+sad,Sàndàwé kì’ìng,Wikipedia: Sandawe language (infobox native name),https://en.wikipedia.org/wiki/Sandawe_language
+sam,ࠀࠓࠌࠉࠕ,Wikipedia: Samaritan Aramaic (infobox native name),https://en.wikipedia.org/wiki/Samaritan_Aramaic
 sat,ᱥᱟᱱᱛᱟᱲᱤ,Unicode CLDR (sat-Olck locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/sat-Olck/languages.json
 saz,சௌராட்டிர மொழி,Wikipedia: Saurashtra language (infobox native name),https://en.wikipedia.org/wiki/Saurashtra_language
+sbn,سنڌي ڀيل,Wikipedia: Sindhi Bhili (infobox native name),https://en.wikipedia.org/wiki/Sindhi_Bhili
+sdb,شەبەکی,Wikipedia: Shabaki language (infobox native name),https://en.wikipedia.org/wiki/Shabaki_language
+sdg,ساوي,Wikipedia: Sawi language (Dardic) (infobox native name),https://en.wikipedia.org/wiki/Sawi_language_%28Dardic%29
+sdn,gadduresu,Wikipedia: Gallurese (infobox native name),https://en.wikipedia.org/wiki/Gallurese
+sec,sháshíshalh-em,Wikipedia: Sechelt language (infobox native name),https://en.wikipedia.org/wiki/Sechelt_language
+see,Onödowaʼga꞉ʼ Gawë꞉noʼ,Wikipedia: Seneca language (infobox native name),https://en.wikipedia.org/wiki/Seneca_language
+sek,Tse'khene,Wikipedia: Sekani language (infobox native name),https://en.wikipedia.org/wiki/Sekani_language
+sen,Naani,Wikipedia: Nanerigé language (infobox native name),https://en.wikipedia.org/wiki/Nanerig%C3%A9_language
+ser,Maarrênga'twich,Wikipedia: Serrano language (infobox native name),https://en.wikipedia.org/wiki/Serrano_language
+sey,Paikoka,Wikipedia: Secoya language (infobox native name),https://en.wikipedia.org/wiki/Secoya_language
+sgh,хуг̌ну̊ни зив,Wikipedia: Shughni language (infobox native name),https://en.wikipedia.org/wiki/Shughni_language
+sgi,Nízɑɑ̀,Wikipedia: Nizaa language (infobox native name),https://en.wikipedia.org/wiki/Nizaa_language
+sgm,Chula,Wikipedia: Singa language (infobox native name),https://en.wikipedia.org/wiki/Singa_language
+sgr,سنگسری‎,Wikipedia: Sangsari language (infobox native name),https://en.wikipedia.org/wiki/Sangsari_language
+shd,کنڈل شاہی,Wikipedia: Kundal Shahi language (infobox native name),https://en.wikipedia.org/wiki/Kundal_Shahi_language
+shh,Sosoni' ta̲i̲kwappe,Wikipedia: Shoshoni language (infobox native name),https://en.wikipedia.org/wiki/Shoshoni_language
 shi,ⵜⴰⵛⵍⵃⵉⵜ,Unicode CLDR (shi-Tfng locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/shi-Tfng/languages.json
+shs,Secwepemctsín,Wikipedia: Shuswap language (infobox native name),https://en.wikipedia.org/wiki/Shuswap_language
+sif,Sɛmɛ,Wikipedia: Siamou language (infobox native name),https://en.wikipedia.org/wiki/Siamou_language
+sih,Sîshëë,Wikipedia: Zire language (infobox native name),https://en.wikipedia.org/wiki/Zire_language
+sis,Šáayušƛa,Wikipedia: Siuslaw language (infobox native name),https://en.wikipedia.org/wiki/Siuslaw_language
+siw,Motuna,Wikipedia: Motuna language (infobox native name),https://en.wikipedia.org/wiki/Motuna_language
+siy,زووآن ئ سیوندی,Wikipedia: Sivandi language (infobox native name),https://en.wikipedia.org/wiki/Sivandi_language
+sja,epérã pedée,Wikipedia: Eperara language (infobox native name),https://en.wikipedia.org/wiki/Eperara_language
+sjr,ep warwar anun dat,Wikipedia: Siar-Lak language (infobox native name),https://en.wikipedia.org/wiki/Siar-Lak_language
+sjs,Ccelḥa,Wikipedia: Senhaja de Srair language (infobox native name),https://en.wikipedia.org/wiki/Senhaja_de_Srair_language
 sjt,са̄мя кӣлл,Wikipedia: Ter Sámi (infobox native name),https://en.wikipedia.org/wiki/Ter_Sámi
+sjw,"saawanwaatoweewe, sâwanwâtowêwe",Wikipedia: Shawnee language (infobox native name),https://en.wikipedia.org/wiki/Shawnee_language
+skb,แถร̄ก,Wikipedia: Saek language (infobox native name),https://en.wikipedia.org/wiki/Saek_language
+skd,Yosemite,Wikipedia: Southern Sierra Miwok (infobox native name),https://en.wikipedia.org/wiki/Southern_Sierra_Miwok
+skf,Mequéns,Wikipedia: Mekéns language (infobox native name),https://en.wikipedia.org/wiki/Mek%C3%A9ns_language
+slh,xʷəlšucid,Wikipedia: Southern Lushootseed (infobox native name),https://en.wikipedia.org/wiki/Southern_Lushootseed
+slr,Salarcha,Wikipedia: Salar language (infobox native name),https://en.wikipedia.org/wiki/Salar_language
+sly,Basa Silajara,Wikipedia: Selayar language (infobox native name),https://en.wikipedia.org/wiki/Selayar_language
+smp,ࠏࠁࠓࠉࠕ,Wikipedia: Samaritan Hebrew (infobox native name),https://en.wikipedia.org/wiki/Samaritan_Hebrew
+snf,Serer-Noon,Wikipedia: Noon language (infobox native name),https://en.wikipedia.org/wiki/Noon_language
+snn,Gantëya coca,Wikipedia: Siona language (infobox native name),https://en.wikipedia.org/wiki/Siona_language
+spn,Sanapana payvoma,Wikipedia: Sanapaná language (infobox native name),https://en.wikipedia.org/wiki/Sanapan%C3%A1_language
+spq,español amazónico,Wikipedia: Amazonic Spanish (infobox native name),https://en.wikipedia.org/wiki/Amazonic_Spanish
+sps,Fa Saposa,Wikipedia: Saposa language (infobox native name),https://en.wikipedia.org/wiki/Saposa_language
+spy,Sebei,Wikipedia: Sabaot language (infobox native name),https://en.wikipedia.org/wiki/Sabaot_language
 srb,𑃐𑃚𑃝,Wikipedia: Sora language (infobox native name),https://en.wikipedia.org/wiki/Sora_language
+sri,Sʉraja,Wikipedia: Siriano language (infobox native name),https://en.wikipedia.org/wiki/Siriano_language
+srs,Tsúutʼínà Gunáhà,Wikipedia: Tsuutʼina language (infobox native name),https://en.wikipedia.org/wiki/Tsuut%CA%BCina_language
+sru,Paíter,Wikipedia: Surui language (infobox native name),https://en.wikipedia.org/wiki/Surui_language
+sta,Kisetla,Wikipedia: Settler Swahili (infobox native name),https://en.wikipedia.org/wiki/Settler_Swahili
+suy,Khĩsêtjê kapẽrẽ,Wikipedia: Kĩsêdjê language (infobox native name),https://en.wikipedia.org/wiki/K%C4%A9s%C3%AAdj%C3%AA_language
+suz,"सुनुवार, कोइँच, किराँती-कोइँच, मुखिया",Wikipedia: Sunwar language (infobox native name),https://en.wikipedia.org/wiki/Sunwar_language
+sva,ლუშნუ ნინ,Wikipedia: Svan language (infobox native name),https://en.wikipedia.org/wiki/Svan_language
+svm,"na-našu, na-našo",Wikipedia: Slavomolisano (infobox native name),https://en.wikipedia.org/wiki/Slavomolisano
 swb,Shimaore,Wikipedia: Maore dialect (infobox native name),https://en.wikipedia.org/wiki/Maore_dialect
-tbw,,"None in its main script in CLDR, Wikipedia or elsewhere found: left out",
+swr,Sarwar Use,Wikipedia: Saweru language (infobox native name),https://en.wikipedia.org/wiki/Saweru_language
+swx,ari jati,Wikipedia: Zuruahá language (infobox native name),https://en.wikipedia.org/wiki/Zuruah%C3%A1_language
+syn,ܣܢܝܐ,Wikipedia: Christian Neo-Aramaic dialect of Senaya (infobox native name),https://en.wikipedia.org/wiki/Christian_Neo-Aramaic_dialect_of_Senaya
+syw,स्युबा,Wikipedia: Kagate language (infobox native name),https://en.wikipedia.org/wiki/Kagate_language
+syx,Osamayi,Wikipedia: Samay language (infobox native name),https://en.wikipedia.org/wiki/Samay_language
+szn,Li Sua,Wikipedia: Sula language (infobox native name),https://en.wikipedia.org/wiki/Sula_language
+taa,Menhti Kenaga,Wikipedia: Lower Tanana language (infobox native name),https://en.wikipedia.org/wiki/Lower_Tanana_language
+tae,Taɾia yaɾupe,Wikipedia: Tariana language (infobox native name),https://en.wikipedia.org/wiki/Tariana_language
+taf,apyãwa,Wikipedia: Tapirapé language (infobox native name),https://en.wikipedia.org/wiki/Tapirap%C3%A9_language
+tag,ŋɔ̧́ɡɔ̧́lɛ̧́,Wikipedia: Tagoi language (infobox native name),https://en.wikipedia.org/wiki/Tagoi_language
+tao,ciciring no Tao,Wikipedia: Yami language (infobox native name),https://en.wikipedia.org/wiki/Yami_language
+tau,Nee'aanèegn',Wikipedia: Upper Tanana language (infobox native name),https://en.wikipedia.org/wiki/Upper_Tanana_language
+tav,Wa’ikhana,Wikipedia: Tatuyo language (infobox native name),https://en.wikipedia.org/wiki/Tatuyo_language
+taw,Ti,Wikipedia: Tai language (New Guinea) (infobox native name),https://en.wikipedia.org/wiki/Tai_language_%28New_Guinea%29
+tca,Duüxügu,Wikipedia: Ticuna language (infobox native name),https://en.wikipedia.org/wiki/Ticuna_language
+tcb,Neeʼaanděgʼ,Wikipedia: Tanacross language (infobox native name),https://en.wikipedia.org/wiki/Tanacross_language
+tce,Dän kʼè,Wikipedia: Southern Tutchone language (infobox native name),https://en.wikipedia.org/wiki/Southern_Tutchone_language
 tdb,पंचपरगनिया,Wikipedia: Kurmali language (infobox),https://en.wikipedia.org/wiki/Kurmali_language
+tdh,थुलुङ,Wikipedia: Thulung language (infobox native name),https://en.wikipedia.org/wiki/Thulung_language
+tdm,hodjasu dzudzu,Wikipedia: Taruma language (infobox native name),https://en.wikipedia.org/wiki/Taruma_language
+teh,aonekko ʼaʼien,Wikipedia: Tehuelche language (infobox native name),https://en.wikipedia.org/wiki/Tehuelche_language
+tfi,tɔfingbè,Wikipedia: Tofin language (infobox native name),https://en.wikipedia.org/wiki/Tofin_language
+tfn,"Denaʼina Qenaga, Denaʼinaqʼ",Wikipedia: Denaʼina language (infobox native name),https://en.wikipedia.org/wiki/Dena%CA%BCina_language
+tga,Kisagala,Wikipedia: Sagalla language (infobox native name),https://en.wikipedia.org/wiki/Sagalla_language
+tgx,Tā̀gish,Wikipedia: Tagish language (infobox native name),https://en.wikipedia.org/wiki/Tagish_language
+thm,พาซา โซ่ (ทะวืง),Wikipedia: Thavung language (infobox native name),https://en.wikipedia.org/wiki/Thavung_language
+thp,nɬeʔkepmxcín,Wikipedia: Thompson language (infobox native name),https://en.wikipedia.org/wiki/Thompson_language
+ths,थकाली,Wikipedia: Thakali language (infobox native name),https://en.wikipedia.org/wiki/Thakali_language
+tht,Tałtan ẕāke,Wikipedia: Tahltan language (infobox native name),https://en.wikipedia.org/wiki/Tahltan_language
+til,Hutyáyu,Wikipedia: Tillamook language (infobox native name),https://en.wikipedia.org/wiki/Tillamook_language
+tin,Идараб мицци,Wikipedia: Tindi language (infobox native name),https://en.wikipedia.org/wiki/Tindi_language
+tit,Tinigʷa,Wikipedia: Tinigua language (infobox native name),https://en.wikipedia.org/wiki/Tinigua_language
+tjl,တႆးလႅင်,Wikipedia: Tai Laing language (infobox native name),https://en.wikipedia.org/wiki/Tai_Laing_language
+tjw,Chaap Wuurong,Wikipedia: Djabwurrung language (infobox native name),https://en.wikipedia.org/wiki/Djabwurrung_language
+tkn,シマユミィタ,Wikipedia: Tokunoshima language (infobox native name),https://en.wikipedia.org/wiki/Tokunoshima_language
+tkr,цӀаӀхна миз,Wikipedia: Tsakhur language (infobox native name),https://en.wikipedia.org/wiki/Tsakhur_language
+tlx,Levei-Ndrehet,Wikipedia: Khehek language (infobox native name),https://en.wikipedia.org/wiki/Khehek_language
 tly,تؤلشه زوؤن,Wikipedia: Talysh language (infobox native name),https://en.wikipedia.org/wiki/Talysh_language
+tmz,Tamañkú,Wikipedia: Tamanaku language (infobox native name),https://en.wikipedia.org/wiki/Tamanaku_language
+tnc,Wejeñememajã oka,Wikipedia: Tanimuca-Retuarã language (infobox native name),https://en.wikipedia.org/wiki/Tanimuca-Retuar%C3%A3_language
+tnl,Netvaar,Wikipedia: Lenakel language (infobox native name),https://en.wikipedia.org/wiki/Lenakel_language
+tnv,𑄖𑄧𑄐𑄴𑄌𑄧𑄁𑄉𑄴𑄡,Wikipedia: Tanchangya language (infobox native name),https://en.wikipedia.org/wiki/Tanchangya_language
+tob,Qom la'aqtaqa,Wikipedia: Toba Qom language (infobox native name),https://en.wikipedia.org/wiki/Toba_Qom_language
+toj,Tojol abʼal,Wikipedia: Tojolabʼal language (infobox native name),https://en.wikipedia.org/wiki/Tojolab%CA%BCal_language
+tpp,Lhichiwin,Wikipedia: Pisaflores Tepehua (infobox native name),https://en.wikipedia.org/wiki/Pisaflores_Tepehua
+tpt,Lhiimaasipijni,Wikipedia: Tlachichilco Tepehua (infobox native name),https://en.wikipedia.org/wiki/Tlachichilco_Tepehua
+tpy,ho kod ke,Wikipedia: Trumai language (infobox native name),https://en.wikipedia.org/wiki/Trumai_language
+tpz,Vasuii,Wikipedia: Tinputz language (infobox native name),https://en.wikipedia.org/wiki/Tinputz_language
+trc,xnaꞌánj nu̱ꞌ,Wikipedia: Copala Triqui (infobox native name),https://en.wikipedia.org/wiki/Copala_Triqui
+trg,לשן דידן,Wikipedia: Jewish Neo-Aramaic dialect of Urmia (infobox native name),https://en.wikipedia.org/wiki/Jewish_Neo-Aramaic_dialect_of_Urmia
+tri,tarëno ijomi,Wikipedia: Tiriyó language (infobox native name),https://en.wikipedia.org/wiki/Tiriy%C3%B3_language
 trp,Kokborok,Wikipedia: Kokborok (infobox native name),https://en.wikipedia.org/wiki/Kokborok
+tsd,τσακώνικα,Wikipedia: Tsakonian Greek (infobox native name),https://en.wikipedia.org/wiki/Tsakonian_Greek
+tsi,Sm'algya̱x,Wikipedia: Coast Tsimshian dialect (infobox native name),https://en.wikipedia.org/wiki/Coast_Tsimshian_dialect
+tsu,eʼe no cou,Wikipedia: Tsou language (infobox native name),https://en.wikipedia.org/wiki/Tsou_language
+tta,Yesá:sahį́,Wikipedia: Tutelo language (infobox native name),https://en.wikipedia.org/wiki/Tutelo_language
+ttc,Bʼaʼaj,Wikipedia: Tektitek language (infobox native name),https://en.wikipedia.org/wiki/Tektitek_language
+tti,Yotafa,Wikipedia: Tobati language (infobox native name),https://en.wikipedia.org/wiki/Tobati_language
+ttk,namtrik,Wikipedia: Totoro language (infobox native name),https://en.wikipedia.org/wiki/Totoro_language
+ttm,Dän kʼí,Wikipedia: Northern Tutchone language (infobox native name),https://en.wikipedia.org/wiki/Northern_Tutchone_language
+tub,Pahkaʼanil,Wikipedia: Tübatulabal language (infobox native name),https://en.wikipedia.org/wiki/T%C3%BCbatulabal_language
+tue,Docapúaraye,Wikipedia: Tuyuca language (infobox native name),https://en.wikipedia.org/wiki/Tuyuca_language
+tui,jäāk Tüpürï,Wikipedia: Tupuri language (infobox native name),https://en.wikipedia.org/wiki/Tupuri_language
+tuo,yeʼpâ-masa yee uúku͂sehé,Wikipedia: Tucano language (infobox native name),https://en.wikipedia.org/wiki/Tucano_language
+tus,Skarù·ręˀkyéhaˀ,Wikipedia: Tuscarora language (infobox native name),https://en.wikipedia.org/wiki/Tuscarora_language
+twa,tuwaduq,Wikipedia: Twana language (infobox native name),https://en.wikipedia.org/wiki/Twana_language
+txc,Wetaŀ,Wikipedia: Tsetsaut language (infobox native name),https://en.wikipedia.org/wiki/Tsetsaut_language
+txi,Txikāo,Wikipedia: Ikpeng language (infobox native name),https://en.wikipedia.org/wiki/Ikpeng_language
+txo,টোটো,Wikipedia: Toto language (infobox native name),https://en.wikipedia.org/wiki/Toto_language
+txu,Mẽbêngôkre kabẽn,Wikipedia: Kayapo language (infobox native name),https://en.wikipedia.org/wiki/Kayapo_language
+tzj,Tzʼutujiil,Wikipedia: Tzʼutujil language (infobox native name),https://en.wikipedia.org/wiki/Tz%CA%BCutujil_language
 tzm,ⵜⴰⵎⴰⵣⵉⵖⵜ,Wikipedia: Central Atlas Tamazight (infobox native name),https://en.wikipedia.org/wiki/Central_Atlas_Tamazight
+tzo,Batsʼi kʼop,Wikipedia: Tzotzil language (infobox native name),https://en.wikipedia.org/wiki/Tzotzil_language
+uby,tuex̂ıbze,Wikipedia: Ubykh language (infobox native name),https://en.wikipedia.org/wiki/Ubykh_language
+ude,Удиэ кэйэни,Wikipedia: Udege language (infobox native name),https://en.wikipedia.org/wiki/Udege_language
+udi,удин муз,Wikipedia: Udi language (infobox native name),https://en.wikipedia.org/wiki/Udi_language
+ulc,Нāнʼи хэсэни,Wikipedia: Ulch language (infobox native name),https://en.wikipedia.org/wiki/Ulch_language
+uli,Yulidiy,Wikipedia: Ulithian language (infobox native name),https://en.wikipedia.org/wiki/Ulithian_language
+uma,"Tamalúut, Imatalamłaamí Sɨ́nwit",Wikipedia: Umatilla language (infobox native name),https://en.wikipedia.org/wiki/Umatilla_language
+umu,Huluníixsuwaakan,Wikipedia: Munsee language (infobox native name),https://en.wikipedia.org/wiki/Munsee_language
+unk,Salumã,Wikipedia: Enawene Nawe language (infobox native name),https://en.wikipedia.org/wiki/Enawene_Nawe_language
+unm,Wënami èlixsuwakàn,Wikipedia: Unami language (infobox native name),https://en.wikipedia.org/wiki/Unami_language
+unn,Kannai,Wikipedia: Gunaikurnai language (infobox native name),https://en.wikipedia.org/wiki/Gunaikurnai_language
+ura,kachá,Wikipedia: Urarina language (infobox native name),https://en.wikipedia.org/wiki/Urarina_language
+ure,Uchumataqu,Wikipedia: Uru language (infobox native name),https://en.wikipedia.org/wiki/Uru_language
+urf,Injinoo Ikya,Wikipedia: Uradhi language (infobox native name),https://en.wikipedia.org/wiki/Uradhi_language
+urk,อูรักลาโวยจ,Wikipedia: Urak Lawoiʼ language (infobox native name),https://en.wikipedia.org/wiki/Urak_Lawoi%CA%BC_language
+urz,Jupaú,Wikipedia: Uru-Eu-Wau-Wau dialect (infobox native name),https://en.wikipedia.org/wiki/Uru-Eu-Wau-Wau_dialect
+ush,اُݜوجو,Wikipedia: Ushoji language (infobox native name),https://en.wikipedia.org/wiki/Ushoji_language
+usp,Tz’unun Tziij,Wikipedia: Uspantek language (infobox native name),https://en.wikipedia.org/wiki/Uspantek_language
+var,"Warihó, Warihío",Wikipedia: Huarijio language (infobox native name),https://en.wikipedia.org/wiki/Huarijio_language
+vay,वायु,Wikipedia: Vayu language (infobox native name),https://en.wikipedia.org/wiki/Vayu_language
+veo,Mitsqanaqa'n,Wikipedia: Ventureño language (infobox native name),https://en.wikipedia.org/wiki/Venture%C3%B1o_language
+vmb,Mbabaɽam,Wikipedia: Mbabaram language (infobox native name),https://en.wikipedia.org/wiki/Mbabaram_language
+vmg,Vinitiri,Wikipedia: Lungalunga language (infobox native name),https://en.wikipedia.org/wiki/Lungalunga_language
+vmh,مراغى پگڠەرۉب,Wikipedia: Maraghei dialect (infobox native name),https://en.wikipedia.org/wiki/Maraghei_dialect
+wac,Kiksht,Wikipedia: Upper Chinook language (infobox native name),https://en.wikipedia.org/wiki/Upper_Chinook_language
+wam,Massachusee unnontꝏwaonk,Wikipedia: Massachusett language (infobox native name),https://en.wikipedia.org/wiki/Massachusett_language
+was,wá·šiw ʔítlu,Wikipedia: Washo language (infobox native name),https://en.wikipedia.org/wiki/Washo_language
+wat,Kaokao,Wikipedia: Kaninuwa language (infobox native name),https://en.wikipedia.org/wiki/Kaninuwa_language
+wbi,Ekivwanji,Wikipedia: Vwanji language (infobox native name),https://en.wikipedia.org/wiki/Vwanji_language
+wca,Yąnomamɨ,Wikipedia: Yanomám language (infobox native name),https://en.wikipedia.org/wiki/Yanom%C3%A1m_language
+wgo,galí Ambél,Wikipedia: Ambel language (infobox native name),https://en.wikipedia.org/wiki/Ambel_language
+wic,Kirikirʔi꞉s,Wikipedia: Wichita language (infobox native name),https://en.wikipedia.org/wiki/Wichita_language
+win,Hoocą́k hoit'éra,Wikipedia: Ho-Chunk language (infobox native name),https://en.wikipedia.org/wiki/Ho-Chunk_language
+wiv,Mudua,Wikipedia: Vitu language (infobox native name),https://en.wikipedia.org/wiki/Vitu_language
+wiy,Soulatluk,Wikipedia: Wiyot language (infobox native name),https://en.wikipedia.org/wiki/Wiyot_language
+wkd,Mo,Wikipedia: Wakde language (infobox native name),https://en.wikipedia.org/wiki/Wakde_language
+wme,वाम्बुले,Wikipedia: Wambule language (infobox native name),https://en.wikipedia.org/wiki/Wambule_language
+wnd,Waɳʈaraŋ,Wikipedia: Warndarrang language (infobox native name),https://en.wikipedia.org/wiki/Warndarrang_language
+wny,wańi,Wikipedia: Waanyi language (infobox native name),https://en.wikipedia.org/wiki/Waanyi_language
+woa,Nguluk Angguwe,Wikipedia: Tyeraity language (infobox native name),https://en.wikipedia.org/wiki/Tyeraity_language
+wsa,Waremboivoro,Wikipedia: Warembori language (infobox native name),https://en.wikipedia.org/wiki/Warembori_language
+wyr,wayoro emẽto,Wikipedia: Wayoró language (infobox native name),https://en.wikipedia.org/wiki/Wayor%C3%B3_language
+xaj,Ararandeūara,Wikipedia: Ararandewára language (infobox native name),https://en.wikipedia.org/wiki/Ararandew%C3%A1ra_language
+xam,ǀXam-ka ǃei,Wikipedia: ǀXam language (infobox native name),https://en.wikipedia.org/wiki/%C7%80Xam_language
+xan,ኽምጣጘ‎,Wikipedia: Xamtanga language (infobox native name),https://en.wikipedia.org/wiki/Xamtanga_language
+xav,Aʼuwẽ,Wikipedia: Xavante language (infobox native name),https://en.wikipedia.org/wiki/Xavante_language
+xaw,Nɨwɨ'abigidɨ,Wikipedia: Kawaiisu language (infobox native name),https://en.wikipedia.org/wiki/Kawaiisu_language
+xch,Aqoʞúlo,Wikipedia: Chemakum language (infobox native name),https://en.wikipedia.org/wiki/Chemakum_language
+xdq,хайдакьан кув,Wikipedia: Kaitag language (infobox native name),https://en.wikipedia.org/wiki/Kaitag_language
+xeg,giǁkxi꞉gwi,Wikipedia: ǁXegwi language (infobox native name),https://en.wikipedia.org/wiki/%C7%81Xegwi_language
+xer,Akwẽ,Wikipedia: Xerénte language (infobox native name),https://en.wikipedia.org/wiki/Xer%C3%A9nte_language
+xgf,eyooshiraaw,Wikipedia: Tongva language (infobox native name),https://en.wikipedia.org/wiki/Tongva_language
+xir,Bahwana,Wikipedia: Bahuana language (infobox native name),https://en.wikipedia.org/wiki/Bahuana_language
+xjb,Mibanah,Wikipedia: Yugambeh language (infobox native name),https://en.wikipedia.org/wiki/Yugambeh_language
+xkl,Bakung,Wikipedia: Mainstream Kenyah language (infobox native name),https://en.wikipedia.org/wiki/Mainstream_Kenyah_language
+xkr,Krẽká,Wikipedia: Xakriabá language (infobox native name),https://en.wikipedia.org/wiki/Xakriab%C3%A1_language
+xnu,Mundjan,Wikipedia: Nunukul language (infobox native name),https://en.wikipedia.org/wiki/Nunukul_language
+xok,šokléng,Wikipedia: Xokleng language (infobox native name),https://en.wikipedia.org/wiki/Xokleng_language
+xoo,Brobo,Wikipedia: Xukuru language (infobox native name),https://en.wikipedia.org/wiki/Xukuru_language
+xor,dsalala,Wikipedia: Korubo language (infobox native name),https://en.wikipedia.org/wiki/Korubo_language
+xpm,"Gebéŋ-aj, Gebèng-ai",Wikipedia: Pumpokol language (infobox native name),https://en.wikipedia.org/wiki/Pumpokol_language
+xpo,Naguál,Wikipedia: Pochutec language (infobox native name),https://en.wikipedia.org/wiki/Pochutec_language
+xpq,Mohiks-Piqut Uyôtowáwôk,Wikipedia: Mohegan-Pequot language (infobox native name),https://en.wikipedia.org/wiki/Mohegan-Pequot_language
+xra,Mehĩ jarkwa,Wikipedia: Krahô dialect (infobox native name),https://en.wikipedia.org/wiki/Krah%C3%B4_dialect
+xrn,Ar,Wikipedia: Arin language (infobox native name),https://en.wikipedia.org/wiki/Arin_language
+xsm,kasɩm,Wikipedia: Kasena language (infobox native name),https://en.wikipedia.org/wiki/Kasena_language
+xss,kottuen,Wikipedia: Assan language (infobox native name),https://en.wikipedia.org/wiki/Assan_language
+xsu,Sanöma,Wikipedia: Sanöma language (infobox native name),https://en.wikipedia.org/wiki/San%C3%B6ma_language
+xug,山原言葉,Wikipedia: Kunigami language (infobox native name),https://en.wikipedia.org/wiki/Kunigami_language
+xuj,ஜென்னு குரும்பா,Wikipedia: Jenu Kurumba language (infobox native name),https://en.wikipedia.org/wiki/Jenu_Kurumba_language
+xuo,Koh,Wikipedia: Kuo language (infobox native name),https://en.wikipedia.org/wiki/Kuo_language
+xwa,Tsẽtsitswa,Wikipedia: Kwaza language (infobox native name),https://en.wikipedia.org/wiki/Kwaza_language
+yad,Nijyamïï Nikyejaada,Wikipedia: Yagua language (infobox native name),https://en.wikipedia.org/wiki/Yagua_language
+yae,pũmɛ̃́ mãɛ̃́,Wikipedia: Pumé language (infobox native name),https://en.wikipedia.org/wiki/Pum%C3%A9_language
+yag,Háusi Kúta,Wikipedia: Yahgan language (infobox native name),https://en.wikipedia.org/wiki/Yahgan_language
+yai,Яғнобӣ зивок,Wikipedia: Yaghnobi language (infobox native name),https://en.wikipedia.org/wiki/Yaghnobi_language
+yaq,Yoem Noki,Wikipedia: Yaqui language (infobox native name),https://en.wikipedia.org/wiki/Yaqui_language
+yau,Jojodö tjįwęnę,Wikipedia: Hodï language (infobox native name),https://en.wikipedia.org/wiki/Hod%C3%AF_language
+ycl,Loxrlavu,Wikipedia: Lolopo language (infobox native name),https://en.wikipedia.org/wiki/Lolopo_language
+ydg,یدغا,Wikipedia: Yidgha language (infobox native name),https://en.wikipedia.org/wiki/Yidgha_language
+yej,יעואני גלוסא,Wikipedia: Yevanic (infobox native name),https://en.wikipedia.org/wiki/Yevanic
+yeu,ఎరుకల,Wikipedia: Yerukala language (infobox native name),https://en.wikipedia.org/wiki/Yerukala_language
+yey,Shiyɛyi,Wikipedia: Yeyi language (infobox native name),https://en.wikipedia.org/wiki/Yeyi_language
+ykg,Вадул аруу,Wikipedia: Tundra Yukaghir language (infobox native name),https://en.wikipedia.org/wiki/Tundra_Yukaghir_language
+yle,Yélî Dnye,Wikipedia: Yele language (infobox native name),https://en.wikipedia.org/wiki/Yele_language
+ymn,Sunum,Wikipedia: Yamna language (infobox native name),https://en.wikipedia.org/wiki/Yamna_language
+ynk,Нывуӄаӷмистун,Wikipedia: Naukan Yupik language (infobox native name),https://en.wikipedia.org/wiki/Naukan_Yupik_language
+ysc,jász,Wikipedia: Jassic Ossetian (infobox native name),https://en.wikipedia.org/wiki/Jassic_Ossetian
+ysr,Сиӷы́ных,Wikipedia: Sirenik language (infobox native name),https://en.wikipedia.org/wiki/Sirenik_language
+yuc,Tsoyaha,Wikipedia: Yuchi language (infobox native name),https://en.wikipedia.org/wiki/Yuchi_language
+yug,Дьуʼк,Wikipedia: Yugh language (infobox native name),https://en.wikipedia.org/wiki/Yugh_language
+yuk,Ukomnoʼm,Wikipedia: Northern Yukian language (infobox native name),https://en.wikipedia.org/wiki/Northern_Yukian_language
+yum,Kwatsáan Iiyáa,Wikipedia: Quechan language (infobox native name),https://en.wikipedia.org/wiki/Quechan_language
+yup,Yupka wonkü,Wikipedia: Yukpa language (infobox native name),https://en.wikipedia.org/wiki/Yukpa_language
+yur,Pueleeklaʼ,Wikipedia: Yurok language (infobox native name),https://en.wikipedia.org/wiki/Yurok_language
+yux,Одун ажуу,Wikipedia: Southern Yukaghir language (infobox native name),https://en.wikipedia.org/wiki/Southern_Yukaghir_language
+yuz,Yurújare,Wikipedia: Yuracaré language (infobox native name),https://en.wikipedia.org/wiki/Yuracar%C3%A9_language
+zab,Dizhsa,Wikipedia: Western Tlacolula Valley Zapotec (infobox native name),https://en.wikipedia.org/wiki/Western_Tlacolula_Valley_Zapotec
+zai,diidxazá,Wikipedia: Isthmus Zapotec (infobox native name),https://en.wikipedia.org/wiki/Isthmus_Zapotec
+zam,Diiste,Wikipedia: Miahuatlán Zapotec (infobox native name),https://en.wikipedia.org/wiki/Miahuatl%C3%A1n_Zapotec
+zaq,tizha',Wikipedia: Aloápam Zapotec (infobox native name),https://en.wikipedia.org/wiki/Alo%C3%A1pam_Zapotec
+zau,ཟངས་དཀར,Wikipedia: Zangskari language (infobox native name),https://en.wikipedia.org/wiki/Zangskari_language
+zav,Dižə'əxon,Wikipedia: Yatzachi Zapotec (infobox native name),https://en.wikipedia.org/wiki/Yatzachi_Zapotec
+zaw,Didxsaj,Wikipedia: Mitla Zapotec (infobox native name),https://en.wikipedia.org/wiki/Mitla_Zapotec
 zdj,Shingazidja,Wikipedia: Comorian languages (text),https://en.wikipedia.org/wiki/Comorian_languages
+zga,Ekikinga,Wikipedia: Kinga language (infobox native name),https://en.wikipedia.org/wiki/Kinga_language
+zin,Ecizinza,Wikipedia: Zinza language (infobox native name),https://en.wikipedia.org/wiki/Zinza_language
+zko,kottuen,Wikipedia: Kott language (infobox native name),https://en.wikipedia.org/wiki/Kott_language
+zkr,Meyor,Wikipedia: Zakhring language (infobox native name),https://en.wikipedia.org/wiki/Zakhring_language
+zku,Kaurna Warra,Wikipedia: Kaurna language (infobox native name),https://en.wikipedia.org/wiki/Kaurna_language
+zmg,Matige,Wikipedia: Marti Ke language (infobox native name),https://en.wikipedia.org/wiki/Marti_Ke_language
+zns,Pyik Mantsi,Wikipedia: Mantsi language (Nigeria) (infobox native name),https://en.wikipedia.org/wiki/Mantsi_language_%28Nigeria%29
+zoh,aŋpʉn tzaame,Wikipedia: Chimalapa Zoque (infobox native name),https://en.wikipedia.org/wiki/Chimalapa_Zoque
+zoq,Nuumte Oote,Wikipedia: Ayapa Zoque (infobox native name),https://en.wikipedia.org/wiki/Ayapa_Zoque
+zpa,Diitza,Wikipedia: Lachiguiri Zapotec (infobox native name),https://en.wikipedia.org/wiki/Lachiguiri_Zapotec
+zpc,Diꞌidzaꞌ xidzaꞌ,Wikipedia: Choápam Zapotec (infobox native name),https://en.wikipedia.org/wiki/Cho%C3%A1pam_Zapotec
+zpl,Dialu,Wikipedia: Lachixío Zapotec (infobox native name),https://en.wikipedia.org/wiki/Lachix%C3%ADo_Zapotec
+zpq,Diža'xon,Wikipedia: Zoogocho Zapotec (infobox native name),https://en.wikipedia.org/wiki/Zoogocho_Zapotec
+zrp,צרפתית,Wikipedia: Judeo-French (infobox native name),https://en.wikipedia.org/wiki/Judeo-French
+ztg,Diidz Zë,Wikipedia: Xanaguía Zapotec (infobox native name),https://en.wikipedia.org/wiki/Xanagu%C3%ADa_Zapotec
+zwa,ዛይኘ,Wikipedia: Zay language (infobox native name),https://en.wikipedia.org/wiki/Zay_language
