@@ -1530,14 +1530,13 @@ function scoreNotes(l) {
   }
   return out.join('');
 }
-// Across the top, in the tech panel's five columns: its speakers, how many are online now and in five years
+// Across the top, in the tech panel's five columns: its speakers, how many are online
 // (World Bank internet use), the mobile systems they use (StatCounter) and Wikipedia's page views in it
 function peoplePanel(l) {
-  const f = DATA.facts[l.code] || {}, sp = l.speakers || 0, g = f.speaker_growth_5y ? f.speaker_growth_5y.value : 1;
+  const f = DATA.facts[l.code] || {}, sp = l.speakers || 0;
   const pct = v => `${Math.round(v * 100)}%`, wp = f.wikipedia_pageviews && f.wikipedia_pageviews.value;
   const stats = [[sp ? people(sp) : '—', 'speakers'],
     sp && f.reach_voice_share && [people(sp * f.reach_voice_share.value), 'online'],
-    sp && f.reach_voice_share_5y && [people(sp * f.reach_voice_share_5y.value * g), 'online in five years'],
     f.mobile_android_share && f.mobile_ios_share && [`${pct(f.mobile_android_share.value)} / ${pct(f.mobile_ios_share.value)}`, 'Android / iOS'],
     wp && [big(wp), 'Wikipedia page views']].filter(Boolean);
   return `<section class="ipanel ppl"><div class="dgrid">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
