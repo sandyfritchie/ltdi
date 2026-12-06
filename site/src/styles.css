@@ -333,7 +333,7 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .player .wave rect { fill: currentColor; }
 .player .wave:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 .player .ptime { flex: none; min-width: 4ch; font: 13px var(--font-body); font-variant-numeric: tabular-nums; color: var(--muted); }
-.hear-src { flex-basis: 100%; font-size: 12px; color: var(--muted); }  /* the name level with the score, the small map under the score */
+.hear-src { flex-basis: 100%; padding-inline-start: 38px; font-size: 12px; color: var(--muted); }  /* level with the waveform */
 .lhead .lscore { flex: none; align-self: flex-start; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
 @media (max-width: 669px) {  /* where the score would otherwise drop below everything */
   .lhead.lang { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 0 14px; }
