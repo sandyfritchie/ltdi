@@ -181,6 +181,15 @@ def language(title: str, cats: list[str], names: dict[str, str]) -> tuple[str | 
     return None, ""
 
 
+# The reader, where Commons' Artist field credits more than the person reading Article 1: the Italian file credits
+# both LibriVox readers of the whole Declaration, but its name (dan) gives Daniele; the Tatar file credits the
+# recorder as well as the reciter its description names.
+READERS = {"Universal Declaration of Human Rights - ita - dan - Art1.ogg": "Daniele",
+           "Article 1 in Tatar.flac": "Bulat Şəymi"}
+# Files in a different form of the language: Dobhashi, the Persian- and Arabic-heavy literary Bengali of the past.
+SKIP = {"UDHR-DBS-BN.ogg"}
+
+
 def main(argv=None):
     files = all_files()
     print(f"{len(files)} files", flush=True)
@@ -191,10 +200,12 @@ def main(argv=None):
         code, how = language(t, m.get("categories", []), names)
         secs = m.get("seconds")
         print(f"  {t} -> {code or '?'} ({how or 'no language found'}; {secs and round(secs)}s; {m.get('licence')})", flush=True)
+        if t[5:] in SKIP:
+            continue
         if not code or not m.get("mp3") or not secs or not MIN_SECONDS <= secs <= MAX_SECONDS:
             continue
         by_lang.setdefault(code, []).append({"language": code, "file": t[5:], "mp3": m["mp3"], "seconds": round(secs, 1),
-                                             "licence": m.get("licence", ""), "artist": m.get("artist", ""), "how": how,
+                                             "licence": m.get("licence", ""), "artist": READERS.get(t[5:], m.get("artist", "")), "how": how,
                                              "page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(t.replace(" ", "_"))})
     rows = [min(v, key=lambda r: r["seconds"]) for _, v in sorted(by_lang.items())]
     with OUT.open("w", encoding="utf-8", newline="") as f:
