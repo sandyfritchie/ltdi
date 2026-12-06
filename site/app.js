@@ -1411,9 +1411,8 @@ function sampleBlock(l) {
     const tagged = multi || (l._sc.length && !sameScript(script, l._sc[0]));  // its script, where it isn't the only one
     const sn = esc(scriptName(sname || script));
     const caption = i ? `In ${sn} script` : `Article 1 of the Universal Declaration of Human Rights${tagged ? `, in ${sn} script` : ''}`;
-    const italic = script === 'Latn';  // Latin-script texts in italics, like their transliterations; other scripts upright
     return `<figure class="sample">
-    <blockquote lang="${esc(tag)}" dir="${dir === 'rtl' ? 'rtl' : 'ltr'}"${italic ? ' class="it"' : ''}>${esc(text)}</blockquote>
+    <blockquote lang="${esc(tag)}" dir="${dir === 'rtl' ? 'rtl' : 'ltr'}">${esc(text)}</blockquote>
     ${latin && latin !== (l.samples[i - 1] || [])[7] ? `<p class="translit" lang="${esc(tag.split('-')[0])}-Latn">${esc(latin)}</p>` : ''}
     <figcaption title="${l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.'}">${caption}</figcaption>
   </figure>`;
