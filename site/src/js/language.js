@@ -733,7 +733,7 @@ function brief(fact) {
 function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
   // the technology's icon by the title, as on the technology tiles; the figure only
-  const card = o => `<a class="otile" href="#opp-${o.id}">
+  const card = o => `<a class="otile ocard" href="#opp-${o.id}">
       <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${effortBar(o.size)}</a>`;
   const open = panelOpen.has('opps');
   return `<section class="dim lpanel opps-panel${open ? ' open' : ''}" data-panel="opps" style="--c:var(--opp)">

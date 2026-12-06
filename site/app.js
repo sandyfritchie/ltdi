@@ -473,8 +473,8 @@ const reopenCountries = wrap => { const d = $(`#${wrap} details`); if (!d) retur
 // One opportunity as on a language's page: the action, its one line and its size; the language named
 // above it where the list spans languages
 function oppItem(o, l, showLang) {
-  return `<a class="otile" href="#opp-${o.id}" title="${esc(o.title)}">
-    <span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span>${showLang ? `<span class="olang">${esc(l.name)}</span>` : ''}<b>${esc(o.short || o.title)}</b>${o.fact ? `<small>${esc(o.fact)}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}${effortBar(o.size)}</a>`;
+  return `<a class="otile ocard" href="#opp-${o.id}" title="${esc(o.title)}">
+    ${showLang ? `<span class="olang">${esc(l.name)}</span>` : ''}<span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(o.fact)}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}${effortBar(o.size)}</a>`;
 }
 
 // Grouped by language, each language where its best opportunity ranks; languages whose one opportunity is
@@ -1649,7 +1649,7 @@ function brief(fact) {
 function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
   // the technology's icon by the title, as on the technology tiles; the figure only
-  const card = o => `<a class="otile" href="#opp-${o.id}">
+  const card = o => `<a class="otile ocard" href="#opp-${o.id}">
       <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${effortBar(o.size)}</a>`;
   const open = panelOpen.has('opps');
   return `<section class="dim lpanel opps-panel${open ? ' open' : ''}" data-panel="opps" style="--c:var(--opp)">
