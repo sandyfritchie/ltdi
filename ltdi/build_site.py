@@ -164,6 +164,7 @@ def coverage(scores: dict) -> dict:
     meta = [
         ["Speaker count (LinguaMeta; Wikipedia where it has none)", sum(1 for l in ranked if l.get("speakers"))],
         ["Script (LinguaMeta; QQ where it has none)", sum(1 for l in ranked if l.get("script_names"))],
+        ["Endonym (LinguaMeta; CLDR or Wikipedia where it has none)", sum(1 for l in ranked if l.get("autonym"))],
         ["Script encoded in Unicode (reported, not scored)", count["script_encoded"]],
         ["Endangerment level (LinguaMeta; Glottolog where it has none)", sum(1 for l in ranked if l.get("endangerment"))],
         ["Location on the map (LinguaMeta)", len(codes & geo_points)],

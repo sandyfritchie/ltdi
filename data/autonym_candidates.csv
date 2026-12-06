@@ -1,0 +1,942 @@
+# Possible endonyms not yet used: Latin-script names from the native-name field of each language's English
+# Wikipedia infobox (tools/find_autonyms.py), not marked as being in the language. Many are right, but some are
+# dialect or village names, other peoples' names for the language, or family names, so each needs checking.
+# italic: Wikipedia sets it in italics, as it does names in another language. Most speakers first.
+code,name,speakers,candidate,italic,page
+fuv,Nigerian Fulfulde,14000000,Fulfulde Caka Naajeeriya,no,https://en.wikipedia.org/wiki/Nigerian_Fulfulde
+swc,Congo Swahili,9100000,Kingwana,no,https://en.wikipedia.org/wiki/Congo_Swahili
+fuc,Pulaar,3700000,Pulaar Pulaar Fuuta Tooro,no,https://en.wikipedia.org/wiki/Pulaar_language
+fuh,Western Niger Fulfulde,3084000,Gorgal Niiser Fulfulde,no,https://en.wikipedia.org/wiki/Western_Niger_Fulfulde
+fub,Adamawa Fulfulde,2993600,Fulfulde,no,https://en.wikipedia.org/wiki/Adamawa_Fulfulde
+fat,Fanti,1900000,Fante,yes,https://en.wikipedia.org/wiki/Fante_dialect
+fuq,Central-Eastern Niger Fulfulde,1600000,Lettugal Niiser Fulfulde,no,https://en.wikipedia.org/wiki/Central-Eastern_Niger_Fulfulde
+ttq,Tawallammat Tamajaq,800000,Tawəlləmmət,yes,https://en.wikipedia.org/wiki/Tawellemmet_language
+zhn,Nong Zhuang,600000,Kauqnuangz,yes,https://en.wikipedia.org/wiki/Nong_Zhuang_language
+mrg,Mising,550000,Plains Miri,no,https://en.wikipedia.org/wiki/Mising_language
+xdy,Malayic Dayak,520000,Delang–Kayong–Banana’,yes,https://en.wikipedia.org/wiki/Malayic_Dayak_languages
+bcp,Bali,500000,Dhibali,yes,https://en.wikipedia.org/wiki/Bali_language_%28DRC%29
+qxp,Puno Quechua,500000,Quechua Collao,no,https://en.wikipedia.org/wiki/Puno_Quechua
+shk,Shilluk,360000,Dhøg Cøllø,no,https://en.wikipedia.org/wiki/Shilluk_language
+xnj,Ngoni,310000,Chingoni,yes,https://en.wikipedia.org/wiki/Ngoni_language_%28Tanzania%29
+xnq,Ngoni,310000,Xingoni,yes,https://en.wikipedia.org/wiki/Ngoni_language_%28Mozambique%29
+luc,Aringa,300000,Ãrị̃ngã tị,no,https://en.wikipedia.org/wiki/Aringa_language
+swi,Sui,300000,Suī,no,https://en.wikipedia.org/wiki/Sui_language
+bde,Bade,250000,Gabaden,no,https://en.wikipedia.org/wiki/Bade_language
+kci,Kamantan,250000,Nghan,no,https://en.wikipedia.org/wiki/Ngyian_language
+mry,Mandaya,250000,Caraga,no,https://en.wikipedia.org/wiki/Mandaya_language
+pga,Sudanese Creole Arabic,250000,arabi juba,yes,https://en.wikipedia.org/wiki/Juba_Arabic
+rnd,Ruund,250000,Chiluwunda,yes,https://en.wikipedia.org/wiki/Ruund_language
+sfw,Sehwi,250000,Esahie,yes,https://en.wikipedia.org/wiki/Sehwi_language
+thz,Tayart Tamajeq,250000,Tayərt,yes,https://en.wikipedia.org/wiki/Air_Tamajeq_language
+nbu,Rongmei Naga,230000,Ruanglat,yes,https://en.wikipedia.org/wiki/Rongmei_language
+tog,Tonga,210000,ChiTonga,yes,https://en.wikipedia.org/wiki/Tonga_language_%28Malawi%29
+mkn,Kupang Malay,200000,Melayu Kupang,no,https://en.wikipedia.org/wiki/Kupang_Malay
+ogb,Ogbia,200000,Ogbinya,yes,https://en.wikipedia.org/wiki/Ogbia_language
+ogo,Khana,200000,Ogoni,no,https://en.wikipedia.org/wiki/Khana_language
+puu,Punu,200000,Yipunu,no,https://en.wikipedia.org/wiki/Punu_language
+yba,Yala,200000,Nkum,yes,https://en.wikipedia.org/wiki/Yala_language
+suw,Sumbwa,190000,Kisumbwa,yes,https://en.wikipedia.org/wiki/Sumbwa_language
+poy,Pogolo,180000,Chipogolo,no,https://en.wikipedia.org/wiki/Pogolo_language
+srv,Southern Sorsoganon,180000,Bisakol,yes,https://en.wikipedia.org/wiki/Southern_Sorsogon_language
+mlc,Cao Lan,170000,Man Cao-Lan,yes,https://en.wikipedia.org/wiki/Cao_Lan_language
+sxw,Saxwe Gbe,170000,Tsáphɛ,yes,https://en.wikipedia.org/wiki/Saxwe_language
+bfd,Bafut,160000,Bufe,yes,https://en.wikipedia.org/wiki/Fut_language
+ruc,Ruuli,160000,Luduuli,yes,https://en.wikipedia.org/wiki/Ruuli_language
+sbk,Safwa,160000,Cisafwa,no,https://en.wikipedia.org/wiki/Safwa_language
+zmp,Mpuono,160000,Mpuun,yes,https://en.wikipedia.org/wiki/Mbuun_language
+aig,Antigua And Barbuda Creole English,150000,Aanteegan an' Baabyuudan,yes,https://en.wikipedia.org/wiki/Antiguan_and_Barbudan_Creole
+daw,Davawenyo,150000,Matino,yes,https://en.wikipedia.org/wiki/Davaoe%C3%B1o_language
+ebr,Ebrié,150000,Cama,no,https://en.wikipedia.org/wiki/Ebri%C3%A9_language
+liw,Col,150000,Sindang,no,https://en.wikipedia.org/wiki/Col_language
+nmz,Nawdm,150000,Losso,no,https://en.wikipedia.org/wiki/Nawdm_language
+tbt,Tembo,150000,Chitembo,yes,https://en.wikipedia.org/wiki/Tembo_language
+ukw,Ukwuani-Aboh-Ndoni,150000,Ndoni,yes,https://en.wikipedia.org/wiki/Ukwuani-Aboh-Ndoni_language
+ymk,Makwe,147700,Kimakwe,yes,https://en.wikipedia.org/wiki/Makwe_language
+nnc,Nancere,144000,Nangjere,no,https://en.wikipedia.org/wiki/Nancere_language
+aha,Ahanta,140000,Anyinda,no,https://en.wikipedia.org/wiki/Ahanta_language
+bky,Bokyi,140000,Boki,no,https://en.wikipedia.org/wiki/Bokyi_language
+bln,Southern Catanduanes Bikol,140000,Virac,yes,https://en.wikipedia.org/wiki/Southern_Catanduanes_Bikol_language
+ego,Eggon,140000,Onumu Egon,yes,https://en.wikipedia.org/wiki/Eggon_language
+fmp,Fe'fe',140000,Ghə̀ǝ̄ fèʼéfěʼè,yes,https://en.wikipedia.org/wiki/Fe%CA%BCfe%CA%BC_language
+ixl,Ixil,140000,Ixhil,no,https://en.wikipedia.org/wiki/Ixil_language
+lok,Loko,140000,Landogo,no,https://en.wikipedia.org/wiki/Loko_language
+nmf,Tangkhul Naga,140000,Luhupa,yes,https://en.wikipedia.org/wiki/Tangkhul_language
+nzb,Njebi,140000,Yinjebi,no,https://en.wikipedia.org/wiki/Njebi_language
+pbo,Papel,140000,Oyum,no,https://en.wikipedia.org/wiki/Papel_language
+teg,Teke-Tege,140000,Tɛgɛ,yes,https://en.wikipedia.org/wiki/North_Teke_language
+wlx,Wali,140000,Waali,no,https://en.wikipedia.org/wiki/Wali_language_%28Gur%29
+tgw,Tagwana Senoufo,138000,Tagbana,yes,https://en.wikipedia.org/wiki/Tagwana_language
+bdt,Bokoto,130000,Ɓòkòtò,yes,https://en.wikipedia.org/wiki/Bokoto_language
+djm,Jamsay Dogon,130000,Dyamsay tegu,yes,https://en.wikipedia.org/wiki/Jamsai_Dogon
+keo,Kakwa,130000,Kakuwâ,no,https://en.wikipedia.org/wiki/Kakwa_language
+leh,Lenje,130000,Chilenje,no,https://en.wikipedia.org/wiki/Lenje_language
+ngp,Ngulu,130000,Kingulu,no,https://en.wikipedia.org/wiki/Ngulu_language
+tvd,Tsuvadi,130000,tsɨVaɗi,yes,https://en.wikipedia.org/wiki/Vadi_language
+brf,Bira,120000,Kibira,yes,https://en.wikipedia.org/wiki/Bira_language
+kjc,Coastal Konjo,120000,Konjo Ilau’,no,https://en.wikipedia.org/wiki/Coastal_Konjo_language
+lko,Khayo,120000,Olukhayo,yes,https://en.wikipedia.org/wiki/Khayo_language
+nlv,Orizaba Nahuatl,120000,Āwilisāpan Nāwatl,yes,https://en.wikipedia.org/wiki/Orizaba_Nahuatl
+sdj,Suundi,120000,Kisuundi,yes,https://en.wikipedia.org/wiki/Suundi_language
+lpx,Lopit,117000,Lodongie,no,https://en.wikipedia.org/wiki/Lopit_language
+bdu,Oroko,110000,Balondo,yes,https://en.wikipedia.org/wiki/Oroko_language
+bfo,Malba Birifor,110000,Bɩrfʋɔr,no,https://en.wikipedia.org/wiki/Northern_Birifor_language
+ibl,Ibaloi,110000,Ivadoy,yes,https://en.wikipedia.org/wiki/Ibaloi_language
+mdt,Mbere,110000,Mbete,no,https://en.wikipedia.org/wiki/Mbere_language
+yka,Yakan,110000,Bissā Yakan Bahasa Yakan,no,https://en.wikipedia.org/wiki/Yakan_language
+daj,Dar Fur Daju,107000,Bekke,no,https://en.wikipedia.org/wiki/Nyala_language_%28Sudan%29
+aae,Arbëreshë Albanian,100000,Arbërisht,no,https://en.wikipedia.org/wiki/Arb%C3%ABresh_language
+adj,Adioukrou,100000,Mↄjukru,no,https://en.wikipedia.org/wiki/Adjukru_language
+auh,Aushi,100000,Ikyaushi,yes,https://en.wikipedia.org/wiki/Aushi_language
+bkv,Bekwarra,100000,Ebekwara,yes,https://en.wikipedia.org/wiki/Bekwarra_language
+bol,Bole,100000,bòo pìkkà,no,https://en.wikipedia.org/wiki/Bole_language
+bzw,Basa,100000,ru-basa,yes,https://en.wikipedia.org/wiki/Basa-Benue_language
+dio,Dibo,100000,Ganagana,no,https://en.wikipedia.org/wiki/Dibo_language
+ekg,Ekari,100000,Mee,yes,https://en.wikipedia.org/wiki/Ekari_language
+juk,Wapan,100000,Jukun,no,https://en.wikipedia.org/wiki/Wapan_language
+ked,Kerewe,100000,Ekikerebe,yes,https://en.wikipedia.org/wiki/Kerewe_language
+lai,Lambya,100000,Ichilambya,yes,https://en.wikipedia.org/wiki/Lambya_language
+lej,Lengola,100000,Kilengola,yes,https://en.wikipedia.org/wiki/Lengola_language
+ljl,Li'o,100000,Sara Li'o,yes,https://en.wikipedia.org/wiki/Lio_language
+mbu,Mbula-Bwazza,100000,Ɓwázà,yes,https://en.wikipedia.org/wiki/Mbula-Bwazza_language
+mdq,Mbole,100000,Lombole,yes,https://en.wikipedia.org/wiki/Mbole_language
+nsm,Sumi Naga,100000,Sümi,yes,https://en.wikipedia.org/wiki/S%C3%BCmi_language
+nzm,Zeme Naga,100000,Zeliang,yes,https://en.wikipedia.org/wiki/Zeme_language
+phh,Phukha,100000,Phula,no,https://en.wikipedia.org/wiki/Phukha_language
+ruk,Che,100000,Kuce,yes,https://en.wikipedia.org/wiki/Ce_language
+tbi,Gaam,100000,Ingessana,no,https://en.wikipedia.org/wiki/Gaam_language
+ttr,Tera,100000,Nyimalti,no,https://en.wikipedia.org/wiki/Tera_language
+wmw,Mwani,100000,Kimwani,yes,https://en.wikipedia.org/wiki/Mwani_language
+yns,Yansi,100000,Eyansi,yes,https://en.wikipedia.org/wiki/Yansi_language
+tlj,Talinga-Bwisi,99000,OluBwisi,no,https://en.wikipedia.org/wiki/Talinga_language
+hmr,Hmar,98988,Hmar Țawng,yes,https://en.wikipedia.org/wiki/Hmar_language
+sed,Sedang,97520,Rơtéang,no,https://en.wikipedia.org/wiki/Sedang_language
+blf,Buol,96000,Apadu Vuolo,no,https://en.wikipedia.org/wiki/Buol_language
+shc,Sonde,96000,Kisoonde,yes,https://en.wikipedia.org/wiki/Sonde_language
+pbr,Pangwa,95000,Ekipangwa,yes,https://en.wikipedia.org/wiki/Pangwa_language
+pkb,Pokomo,95000,Kipfokomo,yes,https://en.wikipedia.org/wiki/Pokomo_language
+tbl,Tboli,95000,Tagabili,no,https://en.wikipedia.org/wiki/Tboli_language
+yun,Bena,95000,Ebəna,yes,https://en.wikipedia.org/wiki/Bena_language_%28Adamawa%29
+ptt,Enrekang,94500,Endekan,no,https://en.wikipedia.org/wiki/Enrekang_language
+rol,Romblomanon,94000,Ini,no,https://en.wikipedia.org/wiki/Romblomanon_language
+yim,Yimchungru Naga,92000,Yachumi,yes,https://en.wikipedia.org/wiki/Yimkhiungr%C3%BC_language
+dta,Daur,91000,Hailar,no,https://en.wikipedia.org/wiki/Dagur_language
+dri,C'lela,90000,C΄-Lélà,no,https://en.wikipedia.org/wiki/Lela_language
+myb,Mbay,90000,Sara Mbay,no,https://en.wikipedia.org/wiki/Mbay_language
+srm,Saramaccan,90000,Saamakatöngö,no,https://en.wikipedia.org/wiki/Saramaccan_language
+gcl,Grenadian Creole English,89200,patois,yes,https://en.wikipedia.org/wiki/Grenadian_Creole_English
+oku,Oku,87000,Kuɔ,yes,https://en.wikipedia.org/wiki/Oku_language
+reg,Kara,86000,Regi,no,https://en.wikipedia.org/wiki/Kara_language_%28Tanzania%29
+loc,Inonhan,85800,Loocnon,yes,https://en.wikipedia.org/wiki/Onhan_language
+kei,Kei,85000,Veveu Evav,yes,https://en.wikipedia.org/wiki/Kei_language
+xwe,Xwela Gbe,85000,Xwela,no,https://en.wikipedia.org/wiki/Pher%C3%A1_language
+nrb,Nara,81000,Nara-Bana,no,https://en.wikipedia.org/wiki/Nara_language
+byk,Biao,80000,标话 Kang Bau,no,https://en.wikipedia.org/wiki/Biao_language
+cuq,Cun,80000,仡隆语 Gelong,no,https://en.wikipedia.org/wiki/Cun_language
+mpa,Mpoto,80000,Chimpoto,yes,https://en.wikipedia.org/wiki/Mpoto_language
+top,Papantla Totonac,80000,Lowland Totonac,no,https://en.wikipedia.org/wiki/Papantla_Totonac
+kiv,Kimbu,78000,Kikimbu,yes,https://en.wikipedia.org/wiki/Kimbu_language
+ldb,DũYa,78000,Idṹ,yes,https://en.wikipedia.org/wiki/Idun_language
+cnu,Chenoua,76300,Haqbaylit̠,yes,https://en.wikipedia.org/wiki/Shenwa_language
+loe,Saluan,76000,Loinang,no,https://en.wikipedia.org/wiki/Saluan_language
+bno,Bantoanon,75000,Binantoanon,no,https://en.wikipedia.org/wiki/Bantoanon_language
+ztp,Loxicha Zapotec,75000,Diste,yes,https://en.wikipedia.org/wiki/Loxicha_Zapotec
+bvi,Belanda Viri,73000,Bviri,no,https://en.wikipedia.org/wiki/Belanda_Viri_language
+bfx,Bantayanon,72000,Binantayanon,yes,https://en.wikipedia.org/wiki/Bantayanon_language
+emp,Northern Emberá,72000,Cholo,yes,https://en.wikipedia.org/wiki/Northern_Ember%C3%A1_language
+ijs,Southeast Ijo,72000,Akassa,yes,https://en.wikipedia.org/wiki/Southeast_Ijo
+mgw,Matumbi,72000,Kimatuumbi,no,https://en.wikipedia.org/wiki/Matumbi_language
+dau,Dar Sila Daju,70100,Bokorike,no,https://en.wikipedia.org/wiki/Sila_language_%28Chad%29
+dbd,Dadiya,70000,Lodiya,no,https://en.wikipedia.org/wiki/Dadiya_language
+keu,Akebu,70000,Kebu,yes,https://en.wikipedia.org/wiki/Kebu_language
+mgd,Moru,70000,Kala Moru,no,https://en.wikipedia.org/wiki/Moru_language
+yes,Nyankpa,70000,nyankpá,yes,https://en.wikipedia.org/wiki/Nyankpa_language
+hmb,Humburi Senni Songhay,68000,humburi ciini,no,https://en.wikipedia.org/wiki/Humburi_Senni_language
+dec,Dagik,67000,Dhaduwa,no,https://en.wikipedia.org/wiki/Dagik_language
+bvb,Bube,66000,Bohobé,no,https://en.wikipedia.org/wiki/Bube_language
+gid,Gidar,65700,Kaɗa,no,https://en.wikipedia.org/wiki/Gidar_language
+blm,Beli,65000,Jur 'Bëlï,no,https://en.wikipedia.org/wiki/Beli_language_%28South_Sudan%29
+mfo,Mbe,65000,M̀bè,no,https://en.wikipedia.org/wiki/Mbe_language
+mgq,Malila,65000,Ishimalilia,yes,https://en.wikipedia.org/wiki/Malila_language
+xkv,Kgalagadi,65000,SheKgalagadi,yes,https://en.wikipedia.org/wiki/Kgalagadi_language
+pck,Paite Chin,64000,Paite,no,https://en.wikipedia.org/wiki/Paite_language
+cme,Cerma,63000,Kirma,no,https://en.wikipedia.org/wiki/Cerma_language
+mqx,Mamuju,63000,Basa Tomamunyu,no,https://en.wikipedia.org/wiki/Mamuju_language
+ndi,Samba Leko,62000,Samba Leekɔ,no,https://en.wikipedia.org/wiki/Chamba_Leko
+acn,Achang,60000,Ngachang အာချန်,yes,https://en.wikipedia.org/wiki/Achang_language
+daa,Dangaléat,60000,daŋla,no,https://en.wikipedia.org/wiki/Dangal%C3%A9at_language
+djc,Dar Daju Daju,60000,Daju Mongo,yes,https://en.wikipedia.org/wiki/Daju_Mongo_language
+kws,Kwese,60000,Kikwese,yes,https://en.wikipedia.org/wiki/Kwese_language
+mur,Murle,60000,Murleye,no,https://en.wikipedia.org/wiki/Murle_language
+nmc,Ngam,60000,Sara Ngam,no,https://en.wikipedia.org/wiki/Ngam_language
+nza,Tigon Mbembe,60000,Tigon,no,https://en.wikipedia.org/wiki/Tigon_language
+sea,Semai,60000,engrok Semai,no,https://en.wikipedia.org/wiki/Semai_language
+sev,Nyarafolo Senoufo,60000,Senari,yes,https://en.wikipedia.org/wiki/Nyarafolo_language
+slx,Salampasu,60000,Chisalampasu,yes,https://en.wikipedia.org/wiki/Salampasu_language
+tom,Tombulu,60000,Minahasa,no,https://en.wikipedia.org/wiki/Tombulu_language
+wja,Waja,60000,Wɪyáà,yes,https://en.wikipedia.org/wiki/Waja_language
+msk,Mansaka,58000,Minansaka,no,https://en.wikipedia.org/wiki/Mansaka_language
+cng,Northern Qiang,57800,Rrmearr,yes,https://en.wikipedia.org/wiki/Northern_Qiang_language
+byd,Benyadu',54000,Benyaduʼ,no,https://en.wikipedia.org/wiki/Nyadu%CA%BC_language
+ikz,Ikizu,53000,Ikikizu,yes,https://en.wikipedia.org/wiki/Ikizu_language
+jio,Jiamao,52300,Tai 台,no,https://en.wikipedia.org/wiki/Jiamao_language
+czt,Zotung Chin,52000,Zo,yes,https://en.wikipedia.org/wiki/Zotung_language
+smk,Bolinao,51000,Binu-Bolinao,yes,https://en.wikipedia.org/wiki/Bolinao_language
+mhk,Mungaka,50100,Mungaʼka,yes,https://en.wikipedia.org/wiki/Nga%CA%BCka_language
+cuu,Tai Ya,50000,Tai Cung,no,https://en.wikipedia.org/wiki/Tai_Ya_language
+ekr,Yace,50000,Yache,yes,https://en.wikipedia.org/wiki/Yace_language
+mbt,Matigsalug Manobo,50000,Tigwa,yes,https://en.wikipedia.org/wiki/Matigsalug_language
+neb,Toura,50000,Wɛɛn,yes,https://en.wikipedia.org/wiki/Tura_language
+njn,Liangmai Naga,50000,Lianglad,yes,https://en.wikipedia.org/wiki/Liangmai_language
+soe,Songomeno,50000,Ohendo,yes,https://en.wikipedia.org/wiki/Hendo_language
+sub,Suku,50000,Kisuku,yes,https://en.wikipedia.org/wiki/Suku_language
+wwa,Waama,50000,Yoabu,yes,https://en.wikipedia.org/wiki/Waama_language
+xnz,Kenzi,50000,Mattokki,no,https://en.wikipedia.org/wiki/Kenzi_language
+lef,Lelemi,49000,Lefana,no,https://en.wikipedia.org/wiki/Lelemi_language
+rub,Gungu,49000,Rugungu,yes,https://en.wikipedia.org/wiki/Gungu_language
+sdo,Bukar-Sadung Bidayuh,49000,Bidayŭh Bukar-Sadung,no,https://en.wikipedia.org/wiki/Bukar%E2%80%93Sadong_language
+lnd,Lundayeh,48000,Buri' Tau,no,https://en.wikipedia.org/wiki/Lun_Bawang_language
+suq,Tirmaga-Chai Suri,47000,Surma,no,https://en.wikipedia.org/wiki/Suri_language
+apt,Apatani,45000,tanw,yes,https://en.wikipedia.org/wiki/Apatani_language
+cdr,Cinda-Regi-Tiyal,45000,‘Yara,no,https://en.wikipedia.org/wiki/Cinda-Regi_language
+csk,Jola-Kasa,45000,Jóola-Kaasa,yes,https://en.wikipedia.org/wiki/Kasa_language
+hmt,Hamtai,45000,Kapau,no,https://en.wikipedia.org/wiki/Hamtai_language
+abt,Ambulas,44000,Ambelas,yes,https://en.wikipedia.org/wiki/Ambulas_language
+res,Reshe,44000,Tsureshe,yes,https://en.wikipedia.org/wiki/Reshe_language
+gqa,Ga'anda,43000,Kaandata,no,https://en.wikipedia.org/wiki/Ga%27anda_language
+lgz,Ligenza,43000,Ligendza,yes,https://en.wikipedia.org/wiki/Gendza_language
+nlj,Nyali,43000,Linyali,yes,https://en.wikipedia.org/wiki/Nyali_language
+kbo,Keliko,42000,Kẹ̃lị̃kọ́,no,https://en.wikipedia.org/wiki/Keliko_language
+mux,Bo-Ung,41000,Tembagla,no,https://en.wikipedia.org/wiki/Tembagla_language
+rwm,Amba,40100,Kwamba,yes,https://en.wikipedia.org/wiki/Amba_language_%28Bantu%29
+bbu,Kulung,40000,Kúkùlúŋ,no,https://en.wikipedia.org/wiki/Kulung_language_%28Jarawan%29
+etx,Eten,40000,Etien,yes,https://en.wikipedia.org/wiki/Eten_language
+geh,Hutterite German,40000,Hutterisch,yes,https://en.wikipedia.org/wiki/Hutterite_German
+iri,Rigwe,40000,Nkarigwe,yes,https://en.wikipedia.org/wiki/Rigwe_language
+krh,Kurama,40000,T'kurmi,yes,https://en.wikipedia.org/wiki/Kurama_language
+lmk,Lamkang,40000,Ksen,no,https://en.wikipedia.org/wiki/Lamkang_language
+ozm,Koonzime,40000,Koozime,no,https://en.wikipedia.org/wiki/Nzime_language
+vkk,Kaur,40000,Ka'ur,no,https://en.wikipedia.org/wiki/Kaur_language
+swj,Sira,39400,Eshira,yes,https://en.wikipedia.org/wiki/Shira_language
+bbk,Babanki,39000,Kəjòm,yes,https://en.wikipedia.org/wiki/Babanki_language
+bil,Bile,38000,Kun-Ɓíilé,no,https://en.wikipedia.org/wiki/Bile_language
+cou,Wamey,38000,Konyagi,yes,https://en.wikipedia.org/wiki/Wamey
+jle,Ngile,38000,Daloka,no,https://en.wikipedia.org/wiki/Ngile_language
+ade,Adele,37000,Gidire,yes,https://en.wikipedia.org/wiki/Adele_language
+djo,Jangkang,37000,Djongkang,no,https://en.wikipedia.org/wiki/Jangkang_language
+diu,Diriku,36000,Rumanyo,yes,https://en.wikipedia.org/wiki/Dciriku_language
+nka,Nkoya,36000,Shinkoya,yes,https://en.wikipedia.org/wiki/Nkoya_language
+sig,Paasaal,36000,Pasaale Sisaala,no,https://en.wikipedia.org/wiki/Paasaal_language
+tuz,Turka,36000,Tyurama,no,https://en.wikipedia.org/wiki/Turka_language
+bwo,Boro,35900,Borna,yes,https://en.wikipedia.org/wiki/Shinasha_language
+lme,Pévé,35000,Zime,yes,https://en.wikipedia.org/wiki/Peve_language
+mhw,Mbukushu,35000,Thimbukushu,no,https://en.wikipedia.org/wiki/Mbukushu_language
+nin,Ninzo,35000,Ninzam,no,https://en.wikipedia.org/wiki/Ninzo_language
+koq,Kota,34060,iKota,yes,https://en.wikipedia.org/wiki/Kota_language_%28Gabon%29
+ndp,Ndo,34000,Membitu,no,https://en.wikipedia.org/wiki/Ndo_language
+sby,Soli,34000,Chisoli,yes,https://en.wikipedia.org/wiki/Soli_language
+kwm,Kwambi,33000,Oshikwambi,no,https://en.wikipedia.org/wiki/Kwambi_dialect
+sys,Sinyar,33000,Shemya,no,https://en.wikipedia.org/wiki/Sinyar_language
+kwf,Kwara'ae,32000,Fiu,yes,https://en.wikipedia.org/wiki/Kwaraqae
+lnu,Longuda,32000,Nyà Núngúrá,yes,https://en.wikipedia.org/wiki/Longuda_language
+bvm,Bamunka,31000,Ŋgieməkɔʼkə,yes,https://en.wikipedia.org/wiki/Munka_language
+tic,Tira,31000,Lithiro,no,https://en.wikipedia.org/wiki/Tiro_language
+glw,Glavda,30800,Galvaxdaxa,yes,https://en.wikipedia.org/wiki/Glavda_language
+apg,Ampanang,30000,Behasa Ampanang,yes,https://en.wikipedia.org/wiki/Ampanang_language
+blz,Balantak,30000,Wurung Balantak,yes,https://en.wikipedia.org/wiki/Balantak_language
+dhm,Zemba,30000,Dhimba,yes,https://en.wikipedia.org/wiki/Zemba_language
+ekp,Ekpeye,30000,ẹkpeye,no,https://en.wikipedia.org/wiki/Ekpeye_language
+mor,Moro,30000,Dhimorong,no,https://en.wikipedia.org/wiki/Moro_language
+muo,Nyong,30000,Nyɔŋ Nyanga,yes,https://en.wikipedia.org/wiki/Nyong_language
+pbi,Parkwa,30000,Podoko,no,https://en.wikipedia.org/wiki/Parkwa_language
+png,Pangu,30000,Tə-rĩ,yes,https://en.wikipedia.org/wiki/Pongu_language
+qvc,Cajamarca Quechua,30000,Kashamarka Runashimi,yes,https://en.wikipedia.org/wiki/Cajamarca_Quechua
+rin,Nungu,30000,Rindiri,no,https://en.wikipedia.org/wiki/Nungu_language
+shj,Shatt,30000,Ikä Caning,no,https://en.wikipedia.org/wiki/Shatt_language
+smr,Simeulue,30000,Long Bano,yes,https://en.wikipedia.org/wiki/Simeulue_language
+snq,Sangu,30000,Isangu,yes,https://en.wikipedia.org/wiki/Sangu_language_%28Gabon%29
+tes,Tengger,30000,Basa Tengger ꦧꦱꦠꦼꦁꦒꦼꦂ,yes,https://en.wikipedia.org/wiki/Tenggerese_dialect
+wbj,Alagwa,30000,Alagwaisa,no,https://en.wikipedia.org/wiki/Alagwa_language
+zkd,Kadu,30000,Asak,no,https://en.wikipedia.org/wiki/Kadu_language
+piw,Pimbwe,29000,Cipimbwe,yes,https://en.wikipedia.org/wiki/Pimbwe_language
+xed,Hdi,29000,Xədi,yes,https://en.wikipedia.org/wiki/Hdi_language
+aug,Aguna,28000,Agunaco,yes,https://en.wikipedia.org/wiki/Aguna_language
+bqx,Baangi,28000,Cibaangi,yes,https://en.wikipedia.org/wiki/Baangi_language
+lbo,Laven,28000,Jruʔ,no,https://en.wikipedia.org/wiki/Jru%27_language
+mzw,Deg,28000,Mo,no,https://en.wikipedia.org/wiki/Deg_language
+pae,Pagibete,28000,Apagibete,yes,https://en.wikipedia.org/wiki/Pagibete_language
+sjl,Sajalong,28000,Dhammai,no,https://en.wikipedia.org/wiki/Miji_languages
+akp,Siwu,27000,Siwusi,yes,https://en.wikipedia.org/wiki/Siwu_language
+buo,Terei,27000,Buin,no,https://en.wikipedia.org/wiki/Terei_language
+mkx,Kinamiging Manobo,27000,Kinamigin,yes,https://en.wikipedia.org/wiki/Kamigin_language
+sbs,Subiya,27000,Chikuhane,no,https://en.wikipedia.org/wiki/Kuhane_language
+puo,Puoc,26570,Xinh Mun,yes,https://en.wikipedia.org/wiki/Ksingmul_language
+isn,Isanzu,26000,Kinyihanzu,yes,https://en.wikipedia.org/wiki/Isanzu_language
+poi,Highland Popoluca,26000,Nuntajɨyi,yes,https://en.wikipedia.org/wiki/Sierra_Popoluca_language
+bbw,Baba,25000,Supapyak’,yes,https://en.wikipedia.org/wiki/Baba_language
+btu,Batu,25000,Afi,no,https://en.wikipedia.org/wiki/Batu_language
+gah,Alekano,25000,Gahuku,no,https://en.wikipedia.org/wiki/Alekano_language
+grh,Gbiri-Niragu,25000,Gure-Kahugu,no,https://en.wikipedia.org/wiki/Gbiri-Niragu_language
+gwa,Mbato,25000,Nghlwa,no,https://en.wikipedia.org/wiki/Mbato_language
+kdm,Kagoma,25000,Gyong,no,https://en.wikipedia.org/wiki/Gyong_language
+pip,Pero,25000,Péerò,yes,https://en.wikipedia.org/wiki/Pero_language
+sch,Sakachep,25000,Khelma,yes,https://en.wikipedia.org/wiki/Sakachep_language
+soz,Temi,25000,Gitemi,no,https://en.wikipedia.org/wiki/Sonjo_language
+zil,Zialo,25000,Ziolo,no,https://en.wikipedia.org/wiki/Zialo_language
+mbm,Ombamba,24800,lembaama,no,https://en.wikipedia.org/wiki/Mbama_language
+dbu,Bondum Dom Dogon,24700,Bondum Dom,yes,https://en.wikipedia.org/wiki/Bondum_Dogon
+bff,Bofi,24000,Ɓòfì,yes,https://en.wikipedia.org/wiki/Bofi_language
+bwy,Cwi Bwamu,24000,Bwamu Twĩ,no,https://en.wikipedia.org/wiki/Cwi_Bwamu_language
+mgz,Mbugwe,24000,Keemboowɛ,yes,https://en.wikipedia.org/wiki/Mbugwe_language
+tii,Tiene,24000,Tende,no,https://en.wikipedia.org/wiki/Tiene_language
+wbh,Wanda,24000,Iciwanda,yes,https://en.wikipedia.org/wiki/Wanda_language
+bsc,Bassari,23000,oniyan,yes,https://en.wikipedia.org/wiki/Bassari_language
+lup,Lumbu,23000,Ilumbu,no,https://en.wikipedia.org/wiki/Lumbu_language
+tmw,Temuan,22700,Bahasak Temuan,no,https://en.wikipedia.org/wiki/Temuan_language
+lzn,Leinong Naga,22617,Htangan,yes,https://en.wikipedia.org/wiki/Lainong_language
+tsa,Tsaangi,22200,Icaangi,yes,https://en.wikipedia.org/wiki/Tsaangi_language
+mlk,Ilwana,22000,Kiwilwana,yes,https://en.wikipedia.org/wiki/Ilwana_language
+mtl,Montol,22000,Tɛɛl,no,https://en.wikipedia.org/wiki/Montol_language
+ngn,Ngwo,22000,Ngwɔ,no,https://en.wikipedia.org/wiki/Ngwo_language
+ttt,Muslim Tat,22000,zuhun tati,no,https://en.wikipedia.org/wiki/Tat_language_%28Caucasus%29
+wan,Wan,22000,Nwa,yes,https://en.wikipedia.org/wiki/Wan_language
+bot,Bongo,21000,Ndüü Böngö,no,https://en.wikipedia.org/wiki/Bongo_language
+esu,Central Yupik,21000,Yugtun,yes,https://en.wikipedia.org/wiki/Central_Alaskan_Yup%CA%BCik
+lwa,Lwalu,21000,Lwalwa,no,https://en.wikipedia.org/wiki/Lwalu_language
+pbp,Badyara,20510,Pajade,no,https://en.wikipedia.org/wiki/Badyara_language
+zim,Mesme,20100,Zime,yes,https://en.wikipedia.org/wiki/Mesme_language
+dak,Dakota,20000,Dakota Iapi,no,https://en.wikipedia.org/wiki/Dakota_language
+dos,Dogosé,20000,Doghose,no,https://en.wikipedia.org/wiki/Doghose_language
+enn,Engenni,20000,Ẹgẹnẹ,yes,https://en.wikipedia.org/wiki/Engenni_language
+evh,Uvbie,20000,Uvwie,no,https://en.wikipedia.org/wiki/Uvbie_language
+jen,Dza,20000,idzə,no,https://en.wikipedia.org/wiki/Jen_language
+kje,Kisar,20000,Yotowawa,yes,https://en.wikipedia.org/wiki/Kisar_language
+kna,Dera,20000,Kanakuru,no,https://en.wikipedia.org/wiki/Kanakuru_language
+kst,Winyé,20000,Kolsi,no,https://en.wikipedia.org/wiki/Winye_language
+lbk,Central Bontok,20000,Bontoc,no,https://en.wikipedia.org/wiki/Central_Bontok_language
+lrt,Larantuka Malay,20000,bahasa Nagi,yes,https://en.wikipedia.org/wiki/Larantuka_Malay
+mye,Myene,20000,Omyene,no,https://en.wikipedia.org/wiki/Myene_language
+ndd,Nde-Nsele-Nta,20000,Befon,no,https://en.wikipedia.org/wiki/Nde-Nsele-Nta_language
+ppk,Uma,20000,Pipikoro,yes,https://en.wikipedia.org/wiki/Uma_language
+quf,Lambayeque Quechua,20000,Inkawasi-Kañaris Runashimi,yes,https://en.wikipedia.org/wiki/Lambayeque_Quechua
+skh,Sikule,20000,Efulae Dau Batu,no,https://en.wikipedia.org/wiki/Sigulai_language
+une,Uneme,20000,uneme nnekua,no,https://en.wikipedia.org/wiki/Uneme_language
+xmg,Mengaka,20000,Eghap,no,https://en.wikipedia.org/wiki/Mengaka_language
+xsn,Sanga,20000,Isanga,yes,https://en.wikipedia.org/wiki/Sanga_language_%28Nigeria%29
+amo,Amo,19000,Timap,yes,https://en.wikipedia.org/wiki/Map_language
+dmb,Mombo Dogon,19000,Ejenge Dõ,yes,https://en.wikipedia.org/wiki/Mombo_Dogon
+hra,Hrangkhol,19000,Hrangkhawl,yes,https://en.wikipedia.org/wiki/Hrangkhol_language
+moi,Mboi,19000,Gena,no,https://en.wikipedia.org/wiki/Mboi_language
+ndy,Lutos,19000,Ruto,no,https://en.wikipedia.org/wiki/Lutos_language
+oso,Ososo,19000,Ọ̀sọ́sọ̀,no,https://en.wikipedia.org/wiki/Ososo_language
+tlu,Tulehu,19000,Souw Aman Teru,no,https://en.wikipedia.org/wiki/Tulehu_language
+mxj,Miju-Mishmi,18200,Miju,no,https://en.wikipedia.org/wiki/Miju_language
+dox,Bussa,18089,Mossittaata,yes,https://en.wikipedia.org/wiki/Bussa_language
+jow,Jowulu,18000,Jɔ,no,https://en.wikipedia.org/wiki/Jowulu_language
+jwi,Jwira-Pepesa,18000,Pepesa–Jwira,no,https://en.wikipedia.org/wiki/Jwira%E2%80%93Pepesa_language
+kcf,Ukaan,18000,Ikan,no,https://en.wikipedia.org/wiki/Ukaan_language
+kvf,Kabalai,18000,Kaba Lai,no,https://en.wikipedia.org/wiki/Kabalai_language
+ntr,Delo,18000,Deloo,no,https://en.wikipedia.org/wiki/Delo_language
+ren,Rengao,18000,Ro-Ngao,no,https://en.wikipedia.org/wiki/Rengao_language
+rnw,Rungwa,18000,Icilungwa,yes,https://en.wikipedia.org/wiki/Rungwa_language
+tsb,Tsamai,18000,Tsamako,yes,https://en.wikipedia.org/wiki/Tsamai_language
+krp,Korop,17640,Durop,no,https://en.wikipedia.org/wiki/Korop_language
+abz,Abui,17000,Abui tanga,yes,https://en.wikipedia.org/wiki/Abui_language
+bfj,Bafanji,17000,Chuufieʼ,yes,https://en.wikipedia.org/wiki/Fanji_language
+duu,Drung,17000,Tvrung kvt,no,https://en.wikipedia.org/wiki/Derung_language
+mxp,Tlahuitoltepec Mixe,17000,Ayuujk,yes,https://en.wikipedia.org/wiki/Tlahuitoltepec_Mixe
+pid,Piaroa,17000,De'aruwa,yes,https://en.wikipedia.org/wiki/Piaroa_language
+alf,Alege,16000,Surname,no,https://en.wikipedia.org/wiki/Alege_language
+bga,Gwamhi-Wuri,16000,Lyase-Ne,yes,https://en.wikipedia.org/wiki/Gwamhi-Wuri_language
+dbg,Dogul Dom Dogon,16000,Dogul Dom,yes,https://en.wikipedia.org/wiki/Dogul_Dogon
+fuu,Furu,16000,Bagero,no,https://en.wikipedia.org/wiki/Furu_language
+kvl,Kayaw,16000,Brek,yes,https://en.wikipedia.org/wiki/Kayaw_language
+ldp,Tso,16000,nyi tsó,yes,https://en.wikipedia.org/wiki/Tso_language
+ncx,Central Puebla Nahuatl,16000,Xochiltepec–Huatlatlauca Nahuatl,yes,https://en.wikipedia.org/wiki/Central_Puebla_Nahuatl
+nhd,Chiripá,16000,Ava,no,https://en.wikipedia.org/wiki/Ava_Guarani_dialect
+nlc,Nalca,16000,Mek Nalca,no,https://en.wikipedia.org/wiki/Nalca_language
+tdl,Sur,16000,kìsúr,yes,https://en.wikipedia.org/wiki/Sur%E2%80%93Myet_language
+ybl,Yukuben,16000,Uhumghikgi,yes,https://en.wikipedia.org/wiki/Yukuben_language
+bhy,Bhele,15000,Piri,yes,https://en.wikipedia.org/wiki/Bhele_language
+bnm,Batanga,15000,Noho,no,https://en.wikipedia.org/wiki/Tanga_language
+fwe,Fwe,15000,Chifwe,no,https://en.wikipedia.org/wiki/Fwe_language
+gou,Gavar,15000,Kortchi,no,https://en.wikipedia.org/wiki/Gawar_language
+grd,Guruntum-Mbaaru,15000,gùrdùŋ,yes,https://en.wikipedia.org/wiki/Guruntum_language
+isu,Isu,15000,Idzəŋi Isu,yes,https://en.wikipedia.org/wiki/Isu_language
+kmm,Kom,15000,Kom Rem,yes,https://en.wikipedia.org/wiki/Kom_language_%28India%29
+kpf,Komba,15000,Neng Den,no,https://en.wikipedia.org/wiki/Komba_language
+lfa,Lefa,15000,Ləfaʼ,no,https://en.wikipedia.org/wiki/Fa%CA%BC_language
+lmd,Lumun,15000,Kuku-Lumun,no,https://en.wikipedia.org/wiki/Lumun_language
+nfd,Ahwai,15000,indùn,yes,https://en.wikipedia.org/wiki/Ahwai_language
+pfe,Pere,15000,Peere,no,https://en.wikipedia.org/wiki/Kutin_language
+syk,Sukur,15000,Sakwun,no,https://en.wikipedia.org/wiki/Sukur_language
+tlp,Filomena Mata-Coahuitlán Totonac,15000,Coahuitlán Totonac,yes,https://en.wikipedia.org/wiki/Filomeno_Mata_Totonac
+gek,Ywom,14000,Gerka,no,https://en.wikipedia.org/wiki/Yiwom_language
+iyo,Mesaka,14000,Ugarə,no,https://en.wikipedia.org/wiki/Mesaka_language
+kjm,Kháng,14000,Mang U,yes,https://en.wikipedia.org/wiki/Kh%C3%A1ng_language
+kks,Giiwo,14000,Bu Giiwo,yes,https://en.wikipedia.org/wiki/Giiwo_language
+uhn,Damal,14000,Amung,no,https://en.wikipedia.org/wiki/Uhunduni_languages
+agh,Ngelima,13600,Angba,yes,https://en.wikipedia.org/wiki/Ngelima_language
+yul,Yulu,13500,Binga,no,https://en.wikipedia.org/wiki/Yulu_language
+kcm,Gula,13200,Tar Gula,yes,https://en.wikipedia.org/wiki/Tar_Gula_language
+bds,Burunge,13000,Burungaisoo,no,https://en.wikipedia.org/wiki/Burunge_language
+dil,Dilling,13000,Warki,no,https://en.wikipedia.org/wiki/Dilling_language
+doo,Dongo,13000,Ɗongoko,no,https://en.wikipedia.org/wiki/Dongo_language
+ikv,Iku-Gora-Ankwa,13000,Ekhwa,yes,https://en.wikipedia.org/wiki/Iku_language
+kkq,Kaeku,13000,Ikaiku,yes,https://en.wikipedia.org/wiki/Kaiku_language
+mlu,To'abaita,13000,Maluʼu,no,https://en.wikipedia.org/wiki/To%CA%BCabaita_language
+nou,Ewage-Notu,13000,Notu,yes,https://en.wikipedia.org/wiki/Ewage_language
+qux,Yauyos Quechua,13000,Huangáscar–Topará,no,https://en.wikipedia.org/wiki/Yauyos_Quechua
+teq,Temein,13000,Ronge,no,https://en.wikipedia.org/wiki/Temein_language
+won,Wongo,12700,Tukongo,no,https://en.wikipedia.org/wiki/Wongo_language
+mix,Mixtepec Mixtec,12200,Sà’án Sàvǐ ñà ñuù Xnúvíkó,yes,https://en.wikipedia.org/wiki/Mixtepec_Mixtec
+atq,Aralle-Tabulahan,12000,Ahalle,no,https://en.wikipedia.org/wiki/Aralle-Tabulahan_language
+bec,Iceve-Maci,12000,Iceve,yes,https://en.wikipedia.org/wiki/Iceve-Maci_language
+bqt,Bamukumbit,12000,Mankong,yes,https://en.wikipedia.org/wiki/Bamukumbit_language
+ibm,Agoi,12000,Ibami,yes,https://en.wikipedia.org/wiki/Agoi_language
+kdp,Kaningdon-Nindem,12000,Kaningkom-Nindem,yes,https://en.wikipedia.org/wiki/Ninkyob-Nindem_language
+knz,Kalamsé,12000,Sàmòmá,yes,https://en.wikipedia.org/wiki/Kalams%C3%A9_language
+lcl,Lisela,12000,Li Enyorot,no,https://en.wikipedia.org/wiki/Lisela_language
+moz,Mukulu,12000,Gergiko,no,https://en.wikipedia.org/wiki/Mokilko_language
+mqs,West Makian,12000,Jitine,yes,https://en.wikipedia.org/wiki/West_Makian_language
+ogu,Ogbronuagum,12000,Bukuma,no,https://en.wikipedia.org/wiki/Ogbronuagum_language
+tye,Kyanga,12000,Kyangganya,yes,https://en.wikipedia.org/wiki/Kyenga_language
+vmz,Mazatlán Mazatec,12000,Íénná,no,https://en.wikipedia.org/wiki/Mazatl%C3%A1n_Mazatec
+xte,Ketengban,12000,Oktengban,no,https://en.wikipedia.org/wiki/Ketengban_language
+bbq,Bamali,11000,Chopechop,yes,https://en.wikipedia.org/wiki/Bamali_language
+bve,Berau Malay,11000,basa Barrau,yes,https://en.wikipedia.org/wiki/Berau_Malay
+cfg,Como Karim,11000,Kiyu Ladthu,no,https://en.wikipedia.org/wiki/Como_Karim_language
+dbi,Doka,11000,Ejuele,no,https://en.wikipedia.org/wiki/Doka_language
+hna,Mina,11000,Besleri,no,https://en.wikipedia.org/wiki/Hina_language
+kuh,Kushi,11000,Fo Goji,yes,https://en.wikipedia.org/wiki/Goji_language
+tdv,Toro,11000,Turkwam,no,https://en.wikipedia.org/wiki/Toro_language
+vif,Vili,11000,Civili,no,https://en.wikipedia.org/wiki/Vili_language
+xem,Kembayan,11000,Mateq,no,https://en.wikipedia.org/wiki/Kembayan_language
+aot,Atong,10000,A·tong,no,https://en.wikipedia.org/wiki/Atong_language_%28Sino-Tibetan%29
+beu,Blagar,10000,pi abaŋ hur,yes,https://en.wikipedia.org/wiki/Blagar_language
+bhs,Buwal,10000,Gadala,yes,https://en.wikipedia.org/wiki/Buwal_language
+bka,Kyak,10000,Bambuka,no,https://en.wikipedia.org/wiki/Bambuka_language
+bma,Lame,10000,Tu-Gura,no,https://en.wikipedia.org/wiki/Lame_language
+emb,Embaloh,10000,Maloh,no,https://en.wikipedia.org/wiki/Embaloh_language
+jim,Jimi,10000,Jimjimən,no,https://en.wikipedia.org/wiki/Jimi_language_%28Cameroon%29
+kiz,Kisi,10000,Kikisi,yes,https://en.wikipedia.org/wiki/Kisi_language_%28Tanzania%29
+kni,Kanufi,10000,Anib,no,https://en.wikipedia.org/wiki/Kanufi_language
+knp,Kwanja,10000,Konja,no,https://en.wikipedia.org/wiki/Kwanja_language
+kot,Lagwan,10000,Logone,no,https://en.wikipedia.org/wiki/Lagwan_language
+kps,Tehit,10000,salo téhit,yes,https://en.wikipedia.org/wiki/Tehit_language
+kyt,Kayagar,10000,Wiyagar,no,https://en.wikipedia.org/wiki/Kayagar_language
+ldj,Lemoro,10000,Emoro,yes,https://en.wikipedia.org/wiki/Lemoro_language
+ldl,Kaan,10000,Libo,no,https://en.wikipedia.org/wiki/Kaan_language
+mew,Maaka,10000,Maagha,yes,https://en.wikipedia.org/wiki/Maaka_language
+nbo,Nkukoli,10000,Ekuri,no,https://en.wikipedia.org/wiki/Nkukoli_language
+otr,Otoro,10000,Ḏuṯuɽu,no,https://en.wikipedia.org/wiki/Otoro_language
+smt,Simte,10000,Kuki,no,https://en.wikipedia.org/wiki/Simte_language
+tbk,Calamian Tagbanwa,10000,Tinagbanwa,yes,https://en.wikipedia.org/wiki/Calamian_Tagbanwa_language
+ttb,Gaa,10000,Tiba,yes,https://en.wikipedia.org/wiki/G%C3%A3%C3%A3_language
+txa,Tombonuo,10000,Lobu · Mutangar Tombonuo,no,https://en.wikipedia.org/wiki/Tombonuwo_language
+ulb,Ulukwumi,10000,Olùkùmi,no,https://en.wikipedia.org/wiki/Ulukwumi_language
+usk,Usaghade,10000,Usak Edet,no,https://en.wikipedia.org/wiki/Usaghade_language
+zpo,Amatlán Zapotec,10000,Dizhze,yes,https://en.wikipedia.org/wiki/Amatl%C3%A1n_Zapotec
+oub,Glio-Oubi,9890,Glio,yes,https://en.wikipedia.org/wiki/Glio-Ubi_language
+llp,North Efate,9500,Nguna,no,https://en.wikipedia.org/wiki/North_Efate_language
+koe,Kacipo-Bale Suri,9100,Kacipo,yes,https://en.wikipedia.org/wiki/Baale_language
+ahi,Tiagbamrin Aizi,9000,Ahizi,yes,https://en.wikipedia.org/wiki/Tiagba_language
+bmu,Somba-Siawari,9000,Mindik,no,https://en.wikipedia.org/wiki/Burum_language
+dgs,Dogoso,9000,Black Dogose,no,https://en.wikipedia.org/wiki/Dogoso_language
+gea,Geruma,9000,Gyeermu,yes,https://en.wikipedia.org/wiki/Geruma_language
+tsv,Tsogo,9000,Ghetsogho,yes,https://en.wikipedia.org/wiki/Tsogo_language
+bkj,Pande,8870,Pande-Gongo,no,https://en.wikipedia.org/wiki/Pande_language
+mlr,Vame,8500,Pəlasla,no,https://en.wikipedia.org/wiki/Vame_language
+mlw,Moloko,8500,Məlokwo,yes,https://en.wikipedia.org/wiki/Moloko_language
+bwt,Bafaw-Balong,8400,Balong,no,https://en.wikipedia.org/wiki/Bafaw-Balong_language
+nyg,Nyindu,8400,Kinyindu,no,https://en.wikipedia.org/wiki/Nyindu_language
+stn,Owa,8400,Santa Ana,yes,https://en.wikipedia.org/wiki/Owa_language
+zmf,Mfinu,8400,Emfinu,no,https://en.wikipedia.org/wiki/Mfinu_language
+aog,Angoram,8200,Kanda,yes,https://en.wikipedia.org/wiki/Angoram_language
+ifm,Teke-Fuumu,8200,Wuumu,no,https://en.wikipedia.org/wiki/Fuumu_language
+nnu,Dwang,8200,Nchumunu,no,https://en.wikipedia.org/wiki/Dwang_language
+wnc,Wantoat,8200,Taap,yes,https://en.wikipedia.org/wiki/Wantoat_language
+pcn,Piti,8100,Bishi,no,https://en.wikipedia.org/wiki/Piti_language
+aoa,Angolar,8000,n'golá,yes,https://en.wikipedia.org/wiki/Angolar_Creole
+fer,Feroge,8000,Kaligi,no,https://en.wikipedia.org/wiki/Kaligi_language
+gmm,Gbaya-Mbodomo,8000,Mbódɔ̀mɔ̀,yes,https://en.wikipedia.org/wiki/Mbodomo_language
+ldo,Loo,8000,Shụŋọ,yes,https://en.wikipedia.org/wiki/Loo_language
+loi,Loma,8000,Lomakka,yes,https://en.wikipedia.org/wiki/Lomakka_language
+msy,Aruamu,8000,Aruamɨn Akam,yes,https://en.wikipedia.org/wiki/Aruamu_language
+plr,Palaka Senoufo,8000,Kpalaka,no,https://en.wikipedia.org/wiki/Palaka_language
+pnq,Pana,8000,Sama,no,https://en.wikipedia.org/wiki/Pana_language_%28Gur%29
+pqa,Pa'a,8000,Fucaka,yes,https://en.wikipedia.org/wiki/Pa%CA%BCa_language
+slu,Selaru,8000,tel Masylarkwe,no,https://en.wikipedia.org/wiki/Selaru_language
+sbj,Surbakhal,7900,Sourbakhal,no,https://en.wikipedia.org/wiki/Surbakhal_language
+asj,Sari,7600,Nsari,yes,https://en.wikipedia.org/wiki/Saari_language
+cry,Cori,7500,Kyoll,no,https://en.wikipedia.org/wiki/Kyoli_language
+lgq,Logba,7500,Ikpana,yes,https://en.wikipedia.org/wiki/Logba_language
+sor,Somrai,7400,Chibne,yes,https://en.wikipedia.org/wiki/Somrai_language
+mqc,Mangole,7300,Li Mangon,yes,https://en.wikipedia.org/wiki/Mangole_language
+nbb,Ndoe,7300,Nkpanjen,no,https://en.wikipedia.org/wiki/Ndoe_language
+soo,Songo,7100,Itsong,yes,https://en.wikipedia.org/wiki/Tsong_language
+aab,Alumu-Tesu,7000,Təsu,no,https://en.wikipedia.org/wiki/Alumu_language
+byj,Bina,7000,tìBin,yes,https://en.wikipedia.org/wiki/Bina_language
+kcr,Katla,7000,Kaalak,no,https://en.wikipedia.org/wiki/Katla_language
+kko,Karko,7000,Kakenbi,no,https://en.wikipedia.org/wiki/Karko_language_%28Sudan%29
+kwb,Kwa,7000,nyaa Báà,yes,https://en.wikipedia.org/wiki/Kwah_language
+lgl,Wala,7000,Langalanga,yes,https://en.wikipedia.org/wiki/Langalanga_language
+nca,Iyo,6900,Nahu,yes,https://en.wikipedia.org/wiki/Iyo_language
+mqa,Maba,6600,Bicoli,no,https://en.wikipedia.org/wiki/Maba_language_%28Indonesia%29
+ruy,Mala,6600,Tumala,yes,https://en.wikipedia.org/wiki/Mala_language_%28Nigeria%29
+sll,Salt-Yui,6500,Yui,no,https://en.wikipedia.org/wiki/Salt-Yui_language
+byx,Qaqet,6400,Baining,yes,https://en.wikipedia.org/wiki/Qaqet_language
+lgn,T'apo,6200,Tʼapo,yes,https://en.wikipedia.org/wiki/Opuo_language
+ziz,Zizilivakan,6200,Ulan Mazhilvən,yes,https://en.wikipedia.org/wiki/Zizilivakan_language
+bxp,Bebil,6000,Gbïgbïl,yes,https://en.wikipedia.org/wiki/Bebil_language
+erk,South Efate,6000,Fate,no,https://en.wikipedia.org/wiki/Nafsan_language
+jid,Bu,6000,Jida-Abu,yes,https://en.wikipedia.org/wiki/Bu_language
+keh,Keak,6000,Mevembet,no,https://en.wikipedia.org/wiki/Keak_language
+mjh,Mwera,6000,Nyasa,no,https://en.wikipedia.org/wiki/Mbamba_Bay_language
+mjs,Miship,6000,Chip,no,https://en.wikipedia.org/wiki/Miship_language
+mxf,Malgbe,6000,Gulfey,no,https://en.wikipedia.org/wiki/Malgbe_language
+pna,Punan Bah-Biau,6000,Bah-Biau,yes,https://en.wikipedia.org/wiki/Bah-Biau_Punan_language
+rao,Rao,6000,Rao Breri,yes,https://en.wikipedia.org/wiki/Rao_language
+tcs,Torres Strait Creole,6000,Yumplatok,yes,https://en.wikipedia.org/wiki/Torres_Strait_Creole
+xmd,Mbudum,6000,Mbədam,yes,https://en.wikipedia.org/wiki/Mbudum_language
+bvd,Baeggu,5900,Mbaenggu,no,https://en.wikipedia.org/wiki/Baeggu_language
+kty,Kango,5900,Likango,yes,https://en.wikipedia.org/wiki/Kango_language_%28Bas-U%C3%A9l%C3%A9_District%29
+bld,Bolango,5770,Bulanga-Uki,no,https://en.wikipedia.org/wiki/Bolango_language
+pbl,Mak,5700,LeeMak,yes,https://en.wikipedia.org/wiki/Mak_language_%28Adamawa%29
+mtg,Una,5600,Goliath,yes,https://en.wikipedia.org/wiki/Goliath_language
+ihp,Iha,5500,Matta,yes,https://en.wikipedia.org/wiki/Iha_language
+bng,Benga,5400,bɛŋga,yes,https://en.wikipedia.org/wiki/Benga_language
+agw,Kahua,5200,Anganiwai,yes,https://en.wikipedia.org/wiki/Kahua_language
+aqd,Ampari Dogon,5200,Nyambeeŋge,yes,https://en.wikipedia.org/wiki/Ampari_Dogon
+lbq,Wampar,5200,Dzob Wampar,no,https://en.wikipedia.org/wiki/Wampar_language
+ruz,Ruma,5100,Turuma,yes,https://en.wikipedia.org/wiki/Ruma_language
+ttv,Titan,5100,Manus,yes,https://en.wikipedia.org/wiki/Titan_language
+aal,Afade,5000,Afaɗə,yes,https://en.wikipedia.org/wiki/Afade_language
+bdc,Emberá-Baudó,5000,Êbêrâ 'Βe'dea,yes,https://en.wikipedia.org/wiki/Ember%C3%A1_Baud%C3%B3
+blx,Mag-Indi Ayta,5000,Mag-indi,yes,https://en.wikipedia.org/wiki/Indi_language
+bvj,Baan,5000,Ogoi,yes,https://en.wikipedia.org/wiki/Baan_language
+dmx,Dema,5000,vaDoma,no,https://en.wikipedia.org/wiki/Dema_language
+doh,Dong,5000,Donga,no,https://en.wikipedia.org/wiki/Dong_language_%28Nigeria%29
+eiv,Askopan,5000,Eivo,yes,https://en.wikipedia.org/wiki/Askopan_language
+fir,Firan,5000,Fəràn,yes,https://en.wikipedia.org/wiki/Firan_language
+gaw,Nobonob,5000,Garuh,no,https://en.wikipedia.org/wiki/Nobonob_language
+idc,Idon,5000,Ajiya,no,https://en.wikipedia.org/wiki/Idon_language
+kdx,Kam,5000,Àngwɔ̀m,yes,https://en.wikipedia.org/wiki/Nyingwom_language
+lan,Laru,5000,Shen,yes,https://en.wikipedia.org/wiki/Laru_language
+lop,Lopa,5000,Rerang,no,https://en.wikipedia.org/wiki/Lopa_language
+piy,Piya-Kwonci,5000,Ambandi,yes,https://en.wikipedia.org/wiki/Piya_language
+sqa,Shama-Sambuga,5000,Tushama,yes,https://en.wikipedia.org/wiki/Shama_language
+tnn,North Tanna,5000,Nɨnakə,no,https://en.wikipedia.org/wiki/North_Tanna_language
+tpg,Kula,5000,Tanglapui,no,https://en.wikipedia.org/wiki/Kula_language
+wad,Wamesa,5000,kavio Wamesa,yes,https://en.wikipedia.org/wiki/Wamesa_language
+wom,Wom,5000,Perema,yes,https://en.wikipedia.org/wiki/Perema_language
+wul,Silimo,5000,Wulik,no,https://en.wikipedia.org/wiki/Silimo_language
+fud,East Futuna,4800,Faka futuna,no,https://en.wikipedia.org/wiki/Futunan_language
+msj,Ma,4700,aMãlo,no,https://en.wikipedia.org/wiki/Ma_language
+npg,Ponyo-Gongwang Naga,4500,Ponyo-Gongwang,yes,https://en.wikipedia.org/wiki/Ponyo_language
+tlq,Tai Loi,4500,Mong Lue,no,https://en.wikipedia.org/wiki/Tai_Loi_language
+uar,Tairuma,4500,Uaripi,yes,https://en.wikipedia.org/wiki/Tairuma_language
+bny,Bintulu,4200,Vaie,no,https://en.wikipedia.org/wiki/Bintulu_language
+sgb,Mag-Antsi Ayta,4200,Mag-antsi,yes,https://en.wikipedia.org/wiki/Antsi_language
+tde,Tiranige Diga Dogon,4200,Tiranige dige,yes,https://en.wikipedia.org/wiki/Duleri_Dogon
+bbr,Girawa,4000,Bagasin,yes,https://en.wikipedia.org/wiki/Girawa_language
+buw,Bubi,4000,ɣè-βòβè,no,https://en.wikipedia.org/wiki/Vove_language
+bys,Burak,4000,Ɓúúrák,no,https://en.wikipedia.org/wiki/Burak_language
+kta,Katua,4000,Kơtua,no,https://en.wikipedia.org/wiki/Katua_language
+ntx,Tangkhul Naga,4000,Tangkhul,yes,https://en.wikipedia.org/wiki/Somra_language
+pai,Pe,4000,Pai,yes,https://en.wikipedia.org/wiki/Pe_language
+umn,Makyan Naga,4000,Paung Nyuan,yes,https://en.wikipedia.org/wiki/Makyam_language
+ztq,Quioquitani-Quierí Zapotec,4000,Quierí Zapotec Tiits Së,no,https://en.wikipedia.org/wiki/Quioquitani_Zapotec
+nvo,Nyokon,3900,Nyo'o,no,https://en.wikipedia.org/wiki/Nyokon_language
+mlp,Bargam,3800,Mugil,no,https://en.wikipedia.org/wiki/Bargam_language
+nmk,Namakura,3800,Namakir,no,https://en.wikipedia.org/wiki/Namakura_language
+tnm,Tabla,3800,Tanah Merah,no,https://en.wikipedia.org/wiki/Tabla_language
+kvw,Wersing,3700,Kolana,no,https://en.wikipedia.org/wiki/Wersing_language
+tvk,Southeast Ambrym,3700,Taveak,yes,https://en.wikipedia.org/wiki/Southeast_Ambrym_language
+xod,Kokoda,3700,Emeyode,no,https://en.wikipedia.org/wiki/Kokoda_language
+loh,Narim,3600,Laarim,no,https://en.wikipedia.org/wiki/Laarim_language
+okd,Okodia,3600,Akita,yes,https://en.wikipedia.org/wiki/Okodia_language
+bzv,Naami,3550,Yi Be Wu,yes,https://en.wikipedia.org/wiki/Bebe_language
+zmn,Mbangwe,3510,Mbaŋwe,yes,https://en.wikipedia.org/wiki/Mbangwe_language
+bvt,Bati,3500,Minakyesu,yes,https://en.wikipedia.org/wiki/Bati_language_%28Indonesia%29
+gdr,Wipi,3500,Gidra,no,https://en.wikipedia.org/wiki/Wipi_language
+khe,Korowai,3500,Kolufaup,no,https://en.wikipedia.org/wiki/Korowai_language
+lkj,Remun,3500,Milikin,no,https://en.wikipedia.org/wiki/Remun_language
+mxe,Mele-Fila,3500,Ifira-Mele,no,https://en.wikipedia.org/wiki/Mele-Fila_language
+shw,Shwai,3500,Shirumba,no,https://en.wikipedia.org/wiki/Shwai_language
+tcg,Tamagario,3500,Tamario,no,https://en.wikipedia.org/wiki/Tamagario_language
+tnk,Kwamera,3500,Nafe,no,https://en.wikipedia.org/wiki/Kwamera_language
+fad,Wagi,3400,Foran,no,https://en.wikipedia.org/wiki/Wagi_language
+nmb,Big Nambas,3400,Vʼënen Taut,yes,https://en.wikipedia.org/wiki/Big_Nambas_language
+bzn,Boano,3200,Sou Puan,yes,https://en.wikipedia.org/wiki/Boano_language_%28Maluku%29
+sbr,Sembakung Murut,3200,Tidong,yes,https://en.wikipedia.org/wiki/Sembakung_language
+bco,Kaluli,3100,Bosavi,yes,https://en.wikipedia.org/wiki/Kaluli_language
+aik,Ake,3000,Aike,yes,https://en.wikipedia.org/wiki/Ake_language
+bgu,Mbongno,3000,Kamkam,yes,https://en.wikipedia.org/wiki/Kamkam_language
+bzm,Bolondo,3000,Balondo,no,https://en.wikipedia.org/wiki/Londo_language
+cfd,Cara,3000,Teriya,no,https://en.wikipedia.org/wiki/Cara_language
+dtu,Tebul Ure Dogon,3000,Tebul Ure,yes,https://en.wikipedia.org/wiki/Tebul_Dogon
+eip,Eipomek,3000,Lik,yes,https://en.wikipedia.org/wiki/Eipo_language
+kbz,Duhwa,3000,Karfa,no,https://en.wikipedia.org/wiki/Duhwa_language
+kkd,Kinuku,3000,Tinu,yes,https://en.wikipedia.org/wiki/Kinuku_language
+kpa,Kutto,3000,Kupto,no,https://en.wikipedia.org/wiki/Kutto_language
+kpg,Kapingamarangi,3000,Kirinit,no,https://en.wikipedia.org/wiki/Kapingamarangi_language
+ktm,Kurti,3000,Ndrukul,no,https://en.wikipedia.org/wiki/Kurti_language
+mko,Mingang Doso,3000,Məŋgáŋ Dosó,yes,https://en.wikipedia.org/wiki/Mingang_Doso_language
+nbp,Nnam,3000,Ndem,no,https://en.wikipedia.org/wiki/Nnam_language
+ncl,Michoacán Nahuatl,3000,Pómaro Nahuatl,yes,https://en.wikipedia.org/wiki/Michoac%C3%A1n_Nahuatl
+ndn,Ngundi,3000,Ingundi,yes,https://en.wikipedia.org/wiki/Ngondi_language
+nzz,Nanga Dama Dogon,3000,Naŋa tegu,yes,https://en.wikipedia.org/wiki/Nanga_Dogon
+sde,Surubu,3000,TiVori,yes,https://en.wikipedia.org/wiki/Vori_language
+too,Xicotepec De Juárez Totonac,3000,Xicotepec Totonac,no,https://en.wikipedia.org/wiki/Xicotepec_Totonac
+tow,Jemez,3000,Towa,yes,https://en.wikipedia.org/wiki/Jemez_language
+tzx,Tabriak,3000,Karawari,no,https://en.wikipedia.org/wiki/Tabriak_language
+xom,Komo,3000,Go-kwom,no,https://en.wikipedia.org/wiki/Komo_language
+ybj,Hasha,3000,hàʃà,yes,https://en.wikipedia.org/wiki/Hasha_language
+dtt,Toro Tegu Dogon,2900,Tɔrɔ tegu,yes,https://en.wikipedia.org/wiki/Toro-tegu_Dogon
+lyn,Luyana,2900,Esiluyana,yes,https://en.wikipedia.org/wiki/Luyana_language
+taz,Tocho,2700,Tacho,no,https://en.wikipedia.org/wiki/Tocho_language
+cam,Cemuhî,2600,Wagap,no,https://en.wikipedia.org/wiki/C%C3%A8muh%C3%AE_language
+gar,Galeya,2600,Garea,no,https://en.wikipedia.org/wiki/Galeya_language
+six,Sumau,2600,Garia,yes,https://en.wikipedia.org/wiki/Sumau_language
+aah,Abu' Arapesh,2555,Ua,no,https://en.wikipedia.org/wiki/Abu%CA%BC_Arapesh_language
+agv,Remontado Dumagat,2500,Hatang-Kayi,yes,https://en.wikipedia.org/wiki/Hatang_Kayi_language
+ass,Ipulo,2500,Assumbo,yes,https://en.wikipedia.org/wiki/Ipulo_language
+dza,Tunzu,2500,Duguza,no,https://en.wikipedia.org/wiki/Tunzu_language
+fqs,Fas,2500,Momu,no,https://en.wikipedia.org/wiki/Fas_language
+gao,Gants,2500,Gaj,yes,https://en.wikipedia.org/wiki/Gants_language
+iws,Sepik Iwam,2500,Yawenian,no,https://en.wikipedia.org/wiki/Sepik_Iwam_language
+kqa,Mum,2500,Katiati,no,https://en.wikipedia.org/wiki/Mum_language
+kwe,Kwerba,2500,Sasawa,no,https://en.wikipedia.org/wiki/Kwerba_language
+uvh,Uri,2500,Erap,yes,https://en.wikipedia.org/wiki/Uri_language
+vbk,Southwestern Bontok,2470,Southwestern Bontoc,no,https://en.wikipedia.org/wiki/Southwestern_Bontoc
+apz,Safeyoka,2400,Ampale,yes,https://en.wikipedia.org/wiki/Safeyoka_language
+gdn,Umanakaina,2400,Gwedena,yes,https://en.wikipedia.org/wiki/Umanakaina_language
+geb,Kire,2400,Giri,no,https://en.wikipedia.org/wiki/Kire_language
+jbu,Jukun Takum,2400,Njikun,yes,https://en.wikipedia.org/wiki/Jukun_Takum_language
+kit,Agob,2400,Dabu,yes,https://en.wikipedia.org/wiki/Agob_languages
+mhl,Mauwake,2400,Ulingan,no,https://en.wikipedia.org/wiki/Mauwake_language
+nti,Natioro,2400,Koo’ra,no,https://en.wikipedia.org/wiki/Natioro_language
+pkp,Pukapuka,2400,Te Leo Wale,no,https://en.wikipedia.org/wiki/Pukapukan_language
+wok,Longto,2400,Voko,no,https://en.wikipedia.org/wiki/Voko_language
+yko,Yasa,2400,Iyasa,yes,https://en.wikipedia.org/wiki/Yasa_language
+hot,Hote,2300,Malê,no,https://en.wikipedia.org/wiki/Hote_language
+kkl,Kosarek Yale,2300,Mek Kosarek,no,https://en.wikipedia.org/wiki/Kosarek_language
+myf,Bambassi,2300,Mawes Aasse,no,https://en.wikipedia.org/wiki/Bambassi_language
+urw,Sop,2300,Sob,yes,https://en.wikipedia.org/wiki/Sop_language
+crq,Iyo'wujwa Chorote,2200,Iyoʼawujwaʼ,no,https://en.wikipedia.org/wiki/Iyo%CA%BCwujwa_Chorote
+eri,Ogea,2200,Erima,yes,https://en.wikipedia.org/wiki/Ogea_language
+gcc,Mali,2200,Gaktai,no,https://en.wikipedia.org/wiki/Mali_language
+kdk,Numèè,2200,Naa Numee,yes,https://en.wikipedia.org/wiki/Num%C3%A8%C3%A8_language
+ksr,Borong,2200,Kosorong,no,https://en.wikipedia.org/wiki/Borong_language
+soq,Kanasi,2200,Sona,no,https://en.wikipedia.org/wiki/Kanasi_language
+uve,West Uvean,2200,Fagauvea,no,https://en.wikipedia.org/wiki/West_Uvean_language
+zpn,Santa Inés Yatzechi Zapotec,2200,Zegache Zapotec,no,https://en.wikipedia.org/wiki/Yatzeche_Zapotec
+gai,Borei,2100,Gamei,no,https://en.wikipedia.org/wiki/Mbore_language
+ahm,Mobumrin Aizi,2000,Mobumrin,yes,https://en.wikipedia.org/wiki/Mobu_language
+anh,Nend,2000,Angaua,yes,https://en.wikipedia.org/wiki/Nend_language
+bcn,Bali,2000,Ị̀báalí,yes,https://en.wikipedia.org/wiki/Bali_language_%28Adamawa%29
+boj,Anjam,2000,Bom,no,https://en.wikipedia.org/wiki/Anjam_language
+cle,Lealao Chinantec,2000,Latani Chinantec,no,https://en.wikipedia.org/wiki/Lealao_Chinantec
+dby,Dibiyaso,2000,Bainapi,no,https://en.wikipedia.org/wiki/Dibiyaso_language
+duf,Dumbea,2000,Naa Dubea,no,https://en.wikipedia.org/wiki/Ndrumbea_language
+dym,Yanda Dom Dogon,2000,Yanda Dom,yes,https://en.wikipedia.org/wiki/Yanda_Dogon
+jmb,Zumbun,2000,Jimbin,yes,https://en.wikipedia.org/wiki/Zumbun_language
+juo,Jiba,2000,Jukun Wurkum,no,https://en.wikipedia.org/wiki/Jiba_language
+khl,Lusi,2000,Kaliai,no,https://en.wikipedia.org/wiki/Lusi_language
+kil,Kariya,2000,Vìnà Hə̀,yes,https://en.wikipedia.org/wiki/Kariya_language
+mae,Bo-Rukul,2000,Kap amaBɔ,yes,https://en.wikipedia.org/wiki/Barkul_language
+nmh,Monsang Naga,2000,Siirti,no,https://en.wikipedia.org/wiki/Monsang_language
+nuo,Nguôn,2000,Năm Nguyên Thiếng Nguồn,no,https://en.wikipedia.org/wiki/Ngu%E1%BB%93n_language
+tez,Tetserret,2000,Tətsərret,yes,https://en.wikipedia.org/wiki/Tetserret_language
+uiv,Iyive,2000,Yiive,no,https://en.wikipedia.org/wiki/Iyive_language
+yss,Yessan-Mayo,2000,Yamano,no,https://en.wikipedia.org/wiki/Yessan-Mayo_language
+mtp,Wichí Lhamtés Nocten,1900,Weenhayek,yes,https://en.wikipedia.org/wiki/Wich%C3%AD_Lhamt%C3%A9s_Nocten
+nkd,Koireng,1900,Koren,no,https://en.wikipedia.org/wiki/Koireng_language
+bmh,Kein,1800,Bemal,no,https://en.wikipedia.org/wiki/Kein_language
+bvo,Bolgo,1800,Bólɡònî,no,https://en.wikipedia.org/wiki/Bolgo_language
+ceg,Chamacoco,1800,Ishír,yes,https://en.wikipedia.org/wiki/Chamacoco_language
+dia,Dia,1800,Metru,yes,https://en.wikipedia.org/wiki/Dia_language
+hih,Pamosu,1800,Hinihon,no,https://en.wikipedia.org/wiki/Pamosu_language
+ycn,Yucuna,1800,Jukuna,no,https://en.wikipedia.org/wiki/Yucuna_language
+jal,Yalahatan,1700,Awaiya,yes,https://en.wikipedia.org/wiki/Yalahatan_language
+tsx,Mubami,1700,Tao,no,https://en.wikipedia.org/wiki/Mubami_language
+yuw,Yau,1700,Uruwa,yes,https://en.wikipedia.org/wiki/Yau_language_%28Trans%E2%80%93New_Guinea%29
+dah,Gwahatike,1600,Dahating,no,https://en.wikipedia.org/wiki/Gwahatike_language
+gmb,Gula'alaa,1600,Kwai,yes,https://en.wikipedia.org/wiki/Gula%CA%BCalaa_language
+irx,Kamberau,1600,Kamrau,yes,https://en.wikipedia.org/wiki/Kamberau_language
+meb,Ikobi,1570,Mena,no,https://en.wikipedia.org/wiki/Ikobi_language
+auk,Heyo,1500,Arinua,yes,https://en.wikipedia.org/wiki/Heyo_language
+bly,Notre,1500,Boulba,no,https://en.wikipedia.org/wiki/Notre_language
+mkj,Mokilese,1500,Mwoakilloa,no,https://en.wikipedia.org/wiki/Mokilese_language
+pzn,Jejara Naga,1500,Jaijairai,yes,https://en.wikipedia.org/wiki/Para_language
+urg,Urigina,1500,Kobuka,no,https://en.wikipedia.org/wiki/Urigina_language
+cnq,Chung,1400,Cung,no,https://en.wikipedia.org/wiki/Chung_language
+keg,Tese,1400,T̪ɛséʔ,no,https://en.wikipedia.org/wiki/Tese_language
+ngy,Tibea,1400,Tɨɓɛa,yes,https://en.wikipedia.org/wiki/Tibea_language
+ped,Mala,1400,Pay,no,https://en.wikipedia.org/wiki/Mala_language_%28Papua_New_Guinea%29
+rhp,Yahang,1400,Ruruhip,no,https://en.wikipedia.org/wiki/Yahang_language
+wnu,Usan,1400,Wanuma,yes,https://en.wikipedia.org/wiki/Usan_language
+mhn,Mócheno,1397,Bersntolerisch,yes,https://en.wikipedia.org/wiki/M%C3%B2cheno_language
+aup,Makayam,1300,Aturu,yes,https://en.wikipedia.org/wiki/Makayam_language
+dbw,Bankan Tey Dogon,1300,Walo-Kumbe,yes,https://en.wikipedia.org/wiki/Bankan_Tey_Dogon
+dmy,Demta,1300,Sowari,no,https://en.wikipedia.org/wiki/Demta_language
+kqg,Khe,1300,Kheso,no,https://en.wikipedia.org/wiki/Khe_language
+kql,Kyenele,1300,Miyak,no,https://en.wikipedia.org/wiki/Kyenele_language
+ksj,Uare,1300,Kwale,yes,https://en.wikipedia.org/wiki/Kwale_language
+ptv,Port Vato,1300,Daakie,no,https://en.wikipedia.org/wiki/Port_Vato_language
+sny,Saniyo-Hiyewe,1300,Hiowe,no,https://en.wikipedia.org/wiki/Sanio_language
+ttl,Totela,1220,Echitotela,yes,https://en.wikipedia.org/wiki/Totela_language
+abw,Pal,1200,Abasakur,yes,https://en.wikipedia.org/wiki/Pal_language
+buq,Brem,1200,Bunabun,no,https://en.wikipedia.org/wiki/Barem_language
+cap,Chipaya,1200,Chipay taqu,yes,https://en.wikipedia.org/wiki/Chipaya_language
+gua,Shiki,1200,Gubi,no,https://en.wikipedia.org/wiki/Shiki_language
+jni,Janji,1200,Tijanji,yes,https://en.wikipedia.org/wiki/Janji_language
+kbv,Dera,1200,Mangguar,no,https://en.wikipedia.org/wiki/Dera_language
+msf,Mekwei,1200,Mooi,no,https://en.wikipedia.org/wiki/Mekwei_language
+ner,Yahadian,1200,Yahadian-Mugim,yes,https://en.wikipedia.org/wiki/Yahadian_language
+bdw,Baham,1100,Patimuni,yes,https://en.wikipedia.org/wiki/Mbaham_language
+fni,Fania,1100,Kulaale,yes,https://en.wikipedia.org/wiki/Fania_language
+ran,Riantana,1100,Ndom-bana,yes,https://en.wikipedia.org/wiki/Riantana_language
+wnp,Wanap,1100,Kayik,no,https://en.wikipedia.org/wiki/Wanap_language
+kic,Kickapoo,1043,Metotheeneniaatoweeheni,yes,https://en.wikipedia.org/wiki/Kickapoo_language
+ago,Tainae,1000,Ivori,yes,https://en.wikipedia.org/wiki/Tainae_language
+aqm,Atohwaim,1000,Amathamit,yes,https://en.wikipedia.org/wiki/Atohwaim_language
+bkf,Beeke,1000,Ibeeke,yes,https://en.wikipedia.org/wiki/Beeke_language
+bnf,Masiwang,1000,Bonfia,no,https://en.wikipedia.org/wiki/Masiwang_language
+dem,Dem,1000,Lem,yes,https://en.wikipedia.org/wiki/Dem_language
+goi,Gobasi,1000,Go꞉bosi,yes,https://en.wikipedia.org/wiki/Gobasi_language
+jbj,Arandai,1000,Sebyar,no,https://en.wikipedia.org/wiki/Dombano_language
+kjx,Ramopa,1000,Keriaka,no,https://en.wikipedia.org/wiki/Ramopa_language
+kyz,Kayabí,1000,Kawaiwete,no,https://en.wikipedia.org/wiki/Kayabi_language
+kzo,Kaningi,1000,Lekaningi,yes,https://en.wikipedia.org/wiki/Kaning%27i_language
+mpk,Mbara,1000,G’kelendeg,no,https://en.wikipedia.org/wiki/Mbara_language_%28Chad%29
+msg,Moraid,1000,Moi Moraid,no,https://en.wikipedia.org/wiki/Moraid_language
+mtf,Murik,1000,Nor,no,https://en.wikipedia.org/wiki/Nor_language
+neo,Ná-Meo,1000,Mieu,yes,https://en.wikipedia.org/wiki/N%C3%A1-Meo_language
+nks,North Asmat,1000,Mumugu,no,https://en.wikipedia.org/wiki/North_Asmat_language
+oue,Oune,1000,Ounge,yes,https://en.wikipedia.org/wiki/Ounge_language
+tiq,Tiéfo,1000,cɛ̀fɔ́-mìì,yes,https://en.wikipedia.org/wiki/Tiefo_language
+yet,Yetfa,1000,Biksi,no,https://en.wikipedia.org/wiki/Biksi-Yetfa_language
+ena,Apali,980,Munga,no,https://en.wikipedia.org/wiki/Apali_language
+mwp,Kala Lagaw Ya,960,Mabuiag,no,https://en.wikipedia.org/wiki/Kalaw_Lagaw_Ya
+tyh,O'du,950,Ơ Đu,yes,https://en.wikipedia.org/wiki/O%CA%BCdu_language
+cks,Tayo,900,Patois de Saint-Louis,no,https://en.wikipedia.org/wiki/Tayo_Creole
+mmt,Malalamai,900,Bonga,no,https://en.wikipedia.org/wiki/Malalamai_language
+ylg,Yelogu,900,Kaunga,no,https://en.wikipedia.org/wiki/Yelogu_language
+tro,Tarao Naga,870,Taraotrong,yes,https://en.wikipedia.org/wiki/Tarao_language
+mcc,Bitur,860,Mutum,no,https://en.wikipedia.org/wiki/Bitur_language
+syo,Suoy,860,Su'ung,yes,https://en.wikipedia.org/wiki/Suoy_language
+lgt,Pahi,840,Lugitama,no,https://en.wikipedia.org/wiki/Pahi_language
+crt,Iyojwa'ja Chorote,800,Iyojwaʼajaʼ,no,https://en.wikipedia.org/wiki/Iyojwa%CA%BCja_Chorote
+drn,West Damar,800,Damar Batumerah,yes,https://en.wikipedia.org/wiki/West_Damar_language
+lji,Laiyolo,800,Loa’,no,https://en.wikipedia.org/wiki/Laiyolo_language
+lsr,Aruop,800,Lauisaranga,no,https://en.wikipedia.org/wiki/Srenge_language
+psn,Panasuan,800,To Panasean,yes,https://en.wikipedia.org/wiki/Panasuan_language
+szp,Suabo,800,Inanwatan,no,https://en.wikipedia.org/wiki/Suabo_language
+szv,Isu,800,Isuwu,yes,https://en.wikipedia.org/wiki/Suwu_language
+tgp,Tangoa,800,Movono,no,https://en.wikipedia.org/wiki/Tangoa_language
+urb,Urubú-Kaapor,800,Urubu,yes,https://en.wikipedia.org/wiki/Ka%CA%BCapor_language
+van,Valman,800,Koroko,no,https://en.wikipedia.org/wiki/Walman_language
+vkp,Korlai Creole Portuguese,800,Nou Ling,yes,https://en.wikipedia.org/wiki/Korlai_Portuguese_Creole
+xla,Kamula,800,Wawoi,no,https://en.wikipedia.org/wiki/Kamula_language
+kop,Waube,780,Waupe,yes,https://en.wikipedia.org/wiki/Waube_language
+kvz,Tsakwambo,780,Kotogüt,yes,https://en.wikipedia.org/wiki/Tsaukambo_language
+bio,Nai,750,Biaka,yes,https://en.wikipedia.org/wiki/Nai_language
+wtk,Watakataui,750,Waxei,yes,https://en.wikipedia.org/wiki/Watakataui_language
+klq,Rumu,700,Kairi,no,https://en.wikipedia.org/wiki/Rumu_language
+kzm,Kais,700,Kampong Baru,no,https://en.wikipedia.org/wiki/Kais_language
+mhz,Mor,700,mòra ríana,no,https://en.wikipedia.org/wiki/Mor_language_%28Austronesian%29
+mwb,Juwal,700,Muniwara,no,https://en.wikipedia.org/wiki/Juwal_language
+pnn,Pinai-Hagahai,700,Pinai,no,https://en.wikipedia.org/wiki/Hagahai_language
+pru,Puragi,700,Saga,no,https://en.wikipedia.org/wiki/Puragi_language
+skv,Skou,700,Tumawo,no,https://en.wikipedia.org/wiki/Skou_language
+snx,Sam,700,Songum,no,https://en.wikipedia.org/wiki/Sam_language
+wei,Kiunum,700,Weredai,yes,https://en.wikipedia.org/wiki/Were_language
+num,Niuafo'ou,690,Ko te lea faka Niuafoʻou,no,https://en.wikipedia.org/wiki/Niuafo%CA%BBou_language
+bfh,Blafe,670,Tonda,yes,https://en.wikipedia.org/wiki/Blafe_language
+aby,Aneme Wake,650,Abia,yes,https://en.wikipedia.org/wiki/Aneme_Wake_language
+mkr,Malas,650,Simbukanam,no,https://en.wikipedia.org/wiki/Manep_language
+spm,Akukem,650,Akɨghɨm,yes,https://en.wikipedia.org/wiki/Akukem_language
+mty,Nabi,620,Metan,no,https://en.wikipedia.org/wiki/Nabi_language
+abg,Abaga,600,Wagama,no,https://en.wikipedia.org/wiki/Abaga_language
+lni,Daantanai',600,Daantanaiʼ,no,https://en.wikipedia.org/wiki/Daantanai%CA%BC_language
+miw,Akoye,600,Lohiki,no,https://en.wikipedia.org/wiki/Akoye_language
+mrv,Mangareva,600,te reo magareva,no,https://en.wikipedia.org/wiki/Mangareva_language
+pta,Pai Tavytera,600,Ava,no,https://en.wikipedia.org/wiki/Pai_Tavytera_language
+ttw,Long Wat,600,Leboʼ Voʼ,no,https://en.wikipedia.org/wiki/Tutoh_language
+uka,Kaburi,600,Awe,no,https://en.wikipedia.org/wiki/Kaburi_language
+utp,Amba,590,Aba,yes,https://en.wikipedia.org/wiki/Amba_language_%28Solomon_Islands%29
+tcp,Tawr Chin,580,Laamtuk Thet Ruavan Thet,yes,https://en.wikipedia.org/wiki/Thor_language
+mkp,Moikodi,570,Doriri,no,https://en.wikipedia.org/wiki/Moikodi_language
+jma,Dima,550,Jimajima,no,https://en.wikipedia.org/wiki/Dima_language
+cta,Tataltepec Chatino,540,Lowland Chatino,no,https://en.wikipedia.org/wiki/Tataltepec_Chatino
+ert,Eritai,530,Aliki,yes,https://en.wikipedia.org/wiki/Eritai_language
+bnr,Butmas-Tur,520,Farafi,yes,https://en.wikipedia.org/wiki/Butmas_language
+mkc,Siliput,520,Maimai,yes,https://en.wikipedia.org/wiki/Siliput_language
+koz,Korak,510,Amako,no,https://en.wikipedia.org/wiki/Amako_language
+wtf,Watiwa,510,Dumpu,no,https://en.wikipedia.org/wiki/Watiwa_language
+alx,Amol,500,Alatil,yes,https://en.wikipedia.org/wiki/Mol_language
+aos,Taikat,500,Arso,yes,https://en.wikipedia.org/wiki/Taikat_language
+aqk,Aninka,500,Nka,no,https://en.wikipedia.org/wiki/Ninka_language
+dti,Ana Tinga Dogon,500,Ana Tiŋa,yes,https://en.wikipedia.org/wiki/Ana_Dogon
+jku,Labir,500,Jaku,no,https://en.wikipedia.org/wiki/Labir_language
+kly,Kalao,500,Kalaotoa,yes,https://en.wikipedia.org/wiki/Kalao_language
+kuc,Kwinsu,500,Ansudu,yes,https://en.wikipedia.org/wiki/Kwinsu_language
+quk,Chachapoyas Quechua,500,Amazonas Quechua,no,https://en.wikipedia.org/wiki/Chachapoyas_Quechua
+sbt,Kimki,500,Sukubatom,no,https://en.wikipedia.org/wiki/Kimki_language
+snz,Kou,500,Sinsauru,yes,https://en.wikipedia.org/wiki/Kou_language
+tcm,Tanahmerah,500,Tanah Merah,no,https://en.wikipedia.org/wiki/Sumuri_language
+bpk,Orowe,490,ʼÔrôê,no,https://en.wikipedia.org/wiki/Orowe_language
+amm,Ama,480,Sawiyanu,yes,https://en.wikipedia.org/wiki/Ama_language_%28New_Guinea%29
+itr,Iteri,480,Rocky Peak,no,https://en.wikipedia.org/wiki/Iteri_language
+mxo,Mbowe,460,Esimbowe,yes,https://en.wikipedia.org/wiki/Mbowe_language
+tua,Wiarumus,460,Mandi,no,https://en.wikipedia.org/wiki/Wiarumus_language
+frt,Fortsenal,450,Vara Kiai,no,https://en.wikipedia.org/wiki/Kiai_language
+wim,Wik-Mungkan,450,Wik-Mungknh,yes,https://en.wikipedia.org/wiki/Wik_Mungkan_language
+prw,Parawen,430,Para,yes,https://en.wikipedia.org/wiki/Parawen_language
+yro,Yaroamë,430,Jawari,yes,https://en.wikipedia.org/wiki/%E1%BB%B8aroam%C3%AB_language
+lce,Loncong,420,Sekak,yes,https://en.wikipedia.org/wiki/Loncong_language
+lnm,Langam,420,Pondi,no,https://en.wikipedia.org/wiki/Pondi_language
+cbv,Cacua,400,Kãkwã,yes,https://en.wikipedia.org/wiki/Kakua_language
+eli,Nding,400,Eliri,no,https://en.wikipedia.org/wiki/Nding_language
+gve,Duwet,400,Guwot,no,https://en.wikipedia.org/wiki/Duwet_language
+jel,Yelmek,400,Jab,yes,https://en.wikipedia.org/wiki/Yelmek_language
+jet,Manem,400,Jeti,no,https://en.wikipedia.org/wiki/Manem_language
+mbj,Nadëb,400,Nadaba,no,https://en.wikipedia.org/wiki/Nad%C3%ABb_language
+mmw,Emae,400,Fakamae,no,https://en.wikipedia.org/wiki/Emae_language
+myj,Mangayat,400,Buga,no,https://en.wikipedia.org/wiki/Mangaya_language
+mzt,Mintil,400,Mayah,no,https://en.wikipedia.org/wiki/Mintil_language
+sbf,Chabu,400,Mikeyir,yes,https://en.wikipedia.org/wiki/Shabo_language
+srk,Serudung Murut,400,Tidong,yes,https://en.wikipedia.org/wiki/Serudung_language
+tmj,Samarokena,400,Tamaja,no,https://en.wikipedia.org/wiki/Samarokena_language
+mph,Maung,370,Gun-Marung,no,https://en.wikipedia.org/wiki/Maung_language
+sov,Sonsorol,360,Ramari Dongosaro,yes,https://en.wikipedia.org/wiki/Sonsorolese
+agl,Fembe,350,Agala,yes,https://en.wikipedia.org/wiki/Fembe_language
+flh,Foau,350,Abawiri,yes,https://en.wikipedia.org/wiki/Abawiri
+gnt,Guntai,350,Warta Thuntai,yes,https://en.wikipedia.org/wiki/Guntai_language
+gop,Yeretuar,350,kra umari,no,https://en.wikipedia.org/wiki/Yeretuar_language
+jau,Yaur,350,rí hègùuré,no,https://en.wikipedia.org/wiki/Yaur_language
+tya,Tauya,350,Fo'upo,no,https://en.wikipedia.org/wiki/Tauya_language
+bzb,Andio,340,Masama,yes,https://en.wikipedia.org/wiki/Andio_language
+ele,Elepi,330,Elapi,no,https://en.wikipedia.org/wiki/Elepi_language
+siu,Sinagen,330,Galu,no,https://en.wikipedia.org/wiki/Sinagen_language
+btn,Ratagnon,310,Latagnon,no,https://en.wikipedia.org/wiki/Ratagnon_language
+nhv,Temascaltepec Nahuatl,310,San Mateo Almomoloa Temazcaltepēc nāhuatlahtōlli,yes,https://en.wikipedia.org/wiki/Temascaltepec_Nahuatl
+aek,Haeke,300,Haekic,yes,https://en.wikipedia.org/wiki/Haeke_language
+bsa,Abinomn,300,Baso,yes,https://en.wikipedia.org/wiki/Abinomn_language
+ruo,Istro Romanian,300,vlåški,yes,https://en.wikipedia.org/wiki/Istro-Romanian_language
+tbp,Taworta,300,Diebroud,no,https://en.wikipedia.org/wiki/Taworta_language
+tei,Torricelli,300,Aro–Mukweym–Orok,no,https://en.wikipedia.org/wiki/Aroic_languages
+wwo,Wetamut,300,Dōrig,no,https://en.wikipedia.org/wiki/Dorig_language
+xwr,Kwerba Mamberamo,300,Nopuk,yes,https://en.wikipedia.org/wiki/Kwerba_Mamberamo_language
+gvj,Guajá,280,Awá,no,https://en.wikipedia.org/wiki/Guaj%C3%A1_language
+anq,Jarawa,270,Aong ॳङ्,no,https://en.wikipedia.org/wiki/Jarawa_language_%28Andaman_Islands%29
+usu,Uya,270,Usu,yes,https://en.wikipedia.org/wiki/Uya_language
+bqq,Biritai,250,Aliki,no,https://en.wikipedia.org/wiki/Biritai_language
+cod,Cocama-Cocamilla,250,Kokáma,no,https://en.wikipedia.org/wiki/Cocama_language
+kiq,Kosadle,250,Kosare,no,https://en.wikipedia.org/wiki/Kosare_language
+kiy,Kirikiri,250,Faia,no,https://en.wikipedia.org/wiki/Kirikiri_language
+snu,Senggi,250,Viid,no,https://en.wikipedia.org/wiki/Viid_language
+wfg,Yafi,230,Zorop,no,https://en.wikipedia.org/wiki/Yafi_language
+dmu,Dubu,220,Tepi-Dubu,no,https://en.wikipedia.org/wiki/Tebi_language
+mmp,Siawi,220,Siafli,yes,https://en.wikipedia.org/wiki/Siawi_language
+kxn,Kanowit-Tanjong Melanau,200,Tanjong,yes,https://en.wikipedia.org/wiki/Kanowit_language
+pnh,Penrhyn,200,tongareva,yes,https://en.wikipedia.org/wiki/Penrhyn_language
+puc,Punan Merap,200,Mbraa,yes,https://en.wikipedia.org/wiki/Merap_language
+tql,Lehali,200,Loli,yes,https://en.wikipedia.org/wiki/Lehali_language
+zte,Elotepec Zapotec,200,Papabuco,no,https://en.wikipedia.org/wiki/Elotepec_Zapotec
+nwr,Nawaru,190,Sirio,no,https://en.wikipedia.org/wiki/Nawaru_language
+bdx,Budong-Budong,180,Tongkou,yes,https://en.wikipedia.org/wiki/Budong-Budong_language
+nud,Ngala,180,Sogap,no,https://en.wikipedia.org/wiki/Nggala_language
+agf,Arguni,150,Táfer,no,https://en.wikipedia.org/wiki/Arguni_language
+bmr,Muinane,150,Muìnánɨ,yes,https://en.wikipedia.org/wiki/Muinane_language
+kxq,Smärky Kanum,150,Kanum,no,https://en.wikipedia.org/wiki/Smerki_language
+ail,Aimele,140,Kware,yes,https://en.wikipedia.org/wiki/Aimele_language
+bcr,Babine,140,Nedut'en – Witsuwitʼen,yes,https://en.wikipedia.org/wiki/Babine-Witsuwit%CA%BCen_language
+afz,Obokuitai,120,Aliki,yes,https://en.wikipedia.org/wiki/Obokuitai_language
+bxq,Beele,120,Àɓéelé,yes,https://en.wikipedia.org/wiki/%C6%81eele_language
+mgf,Maklew,120,Makleunga,yes,https://en.wikipedia.org/wiki/Maklew_language
+bsx,Yangkam,100,Yàŋkàm,yes,https://en.wikipedia.org/wiki/Yangkam_language
+hux,Nüpode Huitoto,100,Nɨpóde,yes,https://en.wikipedia.org/wiki/N%C3%BCpode_Huitoto_language
+krz,Sota Kanum,100,Sota,no,https://en.wikipedia.org/wiki/Nggarna_language
+mcj,Mvanip,100,Magu,yes,https://en.wikipedia.org/wiki/Mvanip_language
+ocu,Atzingo Matlatzinca,100,Pjyɇkakjó,no,https://en.wikipedia.org/wiki/Ocuiltec_language
+sbw,Simba,100,Himbaka,yes,https://en.wikipedia.org/wiki/Himba_language
+ssj,Sausi,93,Wia,no,https://en.wikipedia.org/wiki/Sausi_language
+itx,Itik,80,Etik,no,https://en.wikipedia.org/wiki/Itik_language
+afi,Akrukay,75,Chini,yes,https://en.wikipedia.org/wiki/Akrukay_language
+ire,Iresim,70,gúà árínà,no,https://en.wikipedia.org/wiki/Yerisiam_language
+yev,Yapunda,60,Yeri,no,https://en.wikipedia.org/wiki/Yapunda_language
+mrx,Maremgi,55,Dineor,no,https://en.wikipedia.org/wiki/Dineor_language
+rmb,Rembarrnga,51,Rembarunga,no,https://en.wikipedia.org/wiki/Rembarrnga_language
+gkd,Magɨ,50,Magi,no,https://en.wikipedia.org/wiki/Mag%C9%A8_language
+omt,Omotik,50,Laamoot,no,https://en.wikipedia.org/wiki/Omotik_language
+bpw,Bo,40,Sorimi,yes,https://en.wikipedia.org/wiki/Bo_language_%28New_Guinea%29
+hir,Himarimã,40,Hi-Merima,yes,https://en.wikipedia.org/wiki/Himarim%C3%A3_language
+teu,Soo,30,Tepes,yes,https://en.wikipedia.org/wiki/Soo_language
+wrh,Wiradjuri,30,Wiradhuray,no,https://en.wikipedia.org/wiki/Wiradjuri_language
+mvs,Massep,25,Wotaf,no,https://en.wikipedia.org/wiki/Massep_language
+swo,Shanenawa,23,Xaninaua,no,https://en.wikipedia.org/wiki/Shanenawa_language
+tox,Tobian,22,Ramarih Hatohobei,yes,https://en.wikipedia.org/wiki/Tobian_language
+ulf,Usku,20,Afra,no,https://en.wikipedia.org/wiki/Usku_language
+lzl,Litzlitz,15,Naman,yes,https://en.wikipedia.org/wiki/Litzlitz_language
+tbe,Tanimbili,15,Tanibili,no,https://en.wikipedia.org/wiki/Tanimbili_language
+rey,Reyesano,12,Chirgua,no,https://en.wikipedia.org/wiki/Reyesano_language
+ari,Arikara,10,Sáhniš,yes,https://en.wikipedia.org/wiki/Arikara_language
+aua,Asumboa,10,Asubuo,yes,https://en.wikipedia.org/wiki/Asumbuo_language
+kqq,Krenak,10,Borum,no,https://en.wikipedia.org/wiki/Krenak_language
+sxr,Saaroa,10,kari tahlana Hlaʼaluana,yes,https://en.wikipedia.org/wiki/Saaroa_language
+kkm,Kiong,8,Akoiyang,no,https://en.wikipedia.org/wiki/Kiong_language
+wdj,Wadjiginy,5,Patjtjamalh,yes,https://en.wikipedia.org/wiki/Wadjiginy_language
+bdn,Baldemu,4,Baldare,yes,https://en.wikipedia.org/wiki/Baldemu_language
+vnk,Vano,4,Alavana,yes,https://en.wikipedia.org/wiki/Lovono_language
+xnb,Kanakanabu,4,kari Kanakanavu,yes,https://en.wikipedia.org/wiki/Kanakanavu_language
+olr,Olrat,3,Ōlrat,no,https://en.wikipedia.org/wiki/Olrat_language
+wgy,Warrgamay,3,Biyay,yes,https://en.wikipedia.org/wiki/Warrgamay_language
+noj,Nonuya,2,Nononotá,no,https://en.wikipedia.org/wiki/Nonuya_language
+tnx,Tanema,1,Tetawo,yes,https://en.wikipedia.org/wiki/Tanema_language
+acs,Acroá,,Acroá-Mirim,no,https://en.wikipedia.org/wiki/Acro%C3%A1_language
+apq,A-Pucikwar,,O-Puchikwar,yes,https://en.wikipedia.org/wiki/Opucikwar
+axg,Mato Grosso Arára,,Yugapkatã,no,https://en.wikipedia.org/wiki/Mato_Grosso_Ar%C3%A1ra_language
+bnb,Bookan,,Baukan Murut,yes,https://en.wikipedia.org/wiki/Bookan_language
+boi,Barbareño,,Šmuwič,yes,https://en.wikipedia.org/wiki/Barbare%C3%B1o_language
+brk,Birked,,Murgi Birked,no,https://en.wikipedia.org/wiki/Birgid_language
+bte,Gamo-Ningi,,tì-Gamo,yes,https://en.wikipedia.org/wiki/Gamo-Ningi_language
+bue,Beothuk,,Beothukan,no,https://en.wikipedia.org/wiki/Beothuk_language
+bxv,Berakou,,Babalia,no,https://en.wikipedia.org/wiki/Berakou_language
+cuy,Cuitlatec,,Uhpɨnéʔlu,no,https://en.wikipedia.org/wiki/Cuitlatec_language
+fgr,Fongoro,,Gele,no,https://en.wikipedia.org/wiki/Fongoro_language
+fly,Flaaitaal,,Isicamtho,yes,https://en.wikipedia.org/wiki/Tsotsitaal_and_Camtho
+gko,Kok-Nar,,Kuuk-Nhang,yes,https://en.wikipedia.org/wiki/Kok-Nar_language
+gwe,Gweno,,Kigweno,yes,https://en.wikipedia.org/wiki/Gweno_language
+huw,Hukumina,,Bambaa,no,https://en.wikipedia.org/wiki/Hukumina_language
+jor,Jorá,,Hora,no,https://en.wikipedia.org/wiki/Jor%C3%A1_language
+kbj,Kari,,Li-Kari-Li,yes,https://en.wikipedia.org/wiki/Kari_language
+kqu,Seroa,,ǃUi,no,https://en.wikipedia.org/wiki/Seroa
+ktw,Kato,,Cahto,no,https://en.wikipedia.org/wiki/Kato_language
+kve,Kalabakan,,Tidong,no,https://en.wikipedia.org/wiki/Kalabakan_language
+kwz,Kwadi,,ǃKwaǀtse,no,https://en.wikipedia.org/wiki/Kwadi_language
+lnh,Lanoh,,lanɔh,no,https://en.wikipedia.org/wiki/Lanoh_language
+mgj,Abureni,,Mini,yes,https://en.wikipedia.org/wiki/Abureni_language
+mje,Muskum,,Muzuk,no,https://en.wikipedia.org/wiki/Muskum_language
+ngv,Nagumi,,Ngong,no,https://en.wikipedia.org/wiki/Nagumi_language
+nmr,Nimbari,,Niam-Niam,no,https://en.wikipedia.org/wiki/Nimbari_language
+nwa,Nawathinehena,,Nawathi'nehena,no,https://en.wikipedia.org/wiki/Nawathinehena_language
+nyt,Nyawaygi,,Nywaigi,no,https://en.wikipedia.org/wiki/Nyawaygi_language
+nzd,Nzadi,,Indzéé,yes,https://en.wikipedia.org/wiki/Nzadi_language
+pld,Polari,,Palare,no,https://en.wikipedia.org/wiki/Polari
+rbp,Barababaraba,,Baraparapa,no,https://en.wikipedia.org/wiki/Barababaraba_dialect
+rem,Remo,,Môa Remo,no,https://en.wikipedia.org/wiki/M%C3%B4a_Remo_language
+sqh,Shau,,Lìsháù,yes,https://en.wikipedia.org/wiki/Shau_language
+tun,Tunica,,Luhchi Yoroni,yes,https://en.wikipedia.org/wiki/Tunica_language
+tvx,Taivoan,,Rara ka maka-Taivoan,no,https://en.wikipedia.org/wiki/Taivoan_language
+uam,Uamué,,Aticum,no,https://en.wikipedia.org/wiki/Uamu%C3%A9_language
+vkm,Kamakan,,Ezeshio,no,https://en.wikipedia.org/wiki/Kamak%C3%A3_language
+vor,Voro,,Yungur,no,https://en.wikipedia.org/wiki/Voro_language_%28Adamawa%29
+wep,Westphalien,,Westfäölsk,no,https://en.wikipedia.org/wiki/Westphalian_language
+wlg,Kunbarlang,,Warlang,yes,https://en.wikipedia.org/wiki/Kunbarlang_language
+wur,Wurrugu,,Popham Bay,no,https://en.wikipedia.org/wiki/Wurrugu_language
+xbg,Bunganditj,,Buwandik,no,https://en.wikipedia.org/wiki/Bungandidj_language
+xgw,Guwa,,Goa,no,https://en.wikipedia.org/wiki/Guwa_language
+xso,Solano,,Olelato,no,https://en.wikipedia.org/wiki/Solano_language
+zkk,Karankawa,,Keles,no,https://en.wikipedia.org/wiki/Karankawa_language
