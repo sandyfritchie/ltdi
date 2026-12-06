@@ -32,6 +32,15 @@ RAW = f"https://raw.githubusercontent.com/{REPO}/{COMMIT}/data/udhr"
 OUT = DATA / "udhr_article1.csv"
 NS = "{http://efele.net/udhr}"
 FIELDS = ["language", "f", "bcp47", "script", "dir", "name", "text"]
+# texts filed under a language they aren't in (checked by comparing every text with every other, and with
+# two language identifiers): left out, so the language's next text, if any, is used
+WRONG = {
+    "032": "South Azerbaijani: the text is Turkish",
+    "ckb": "Central Kurdish: the text is the Northern Kurdish (Kurmanji) one, word for word",
+    "kng": "Koongo: the text is the Kituba one, word for word (kng_AO is Koongo)",
+    "hsn": "Xiang Chinese: the Mandarin text with two characters changed",
+    "cjy": "Jinyu Chinese: the Mandarin text with two characters swapped",
+}
 
 
 def index() -> list[dict]:
@@ -52,7 +61,7 @@ def main(argv=None):
     langs = {l["code"]: l for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
     best: dict[str, tuple] = {}
     for e in index():
-        if e.get("stage") != "4" or e.get("iso639-3") in (None, "", "und"):
+        if e.get("stage") != "4" or e.get("iso639-3") in (None, "", "und") or e["f"] in WRONG:
             continue
         code = to_ltdi(e["iso639-3"]) or to_ltdi(e.get("bcp47", ""))
         if code not in langs:

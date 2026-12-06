@@ -508,10 +508,11 @@ function sampleBlock(l) {
   if (!l.samples) return '';
   const multi = l._sc.length > 1;
   return l.samples.map(([text, tag, dir, name, f, script, sname]) => {
+    const tagged = multi || (l._sc.length && !sameScript(script, l._sc[0]));  // its script, where it isn't the only one
     const italic = ['Latn', 'Cyrl', 'Grek'].includes(script);  // scripts with an italic style
     return `<figure class="sample">
     <blockquote lang="${esc(tag)}" dir="${dir === 'rtl' ? 'rtl' : 'ltr'}"${italic ? ' class="it"' : ''}>${esc(text)}</blockquote>
-    <figcaption title="${l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.'}">Article 1 of the Universal Declaration of Human Rights${multi ? ` (${esc(scriptName(sname || script))})` : ''}</figcaption>
+    <figcaption title="${l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.'}">Article 1 of the Universal Declaration of Human Rights${tagged ? ` (${esc(scriptName(sname || script))})` : ''}</figcaption>
   </figure>`;
   }).join('');
 }
@@ -572,11 +573,13 @@ const SCRIPT_TYPE = {
 };
 // "Han (Simplified)" as "Simplified Han", so it reads in brackets
 const scriptName = n => n.replace(/^(.+) \((.+)\)$/, '$2 $1');
-// its scripts (all of them, in order, where it has more than one), each with its type, and one ? for the types
+// the same script, counting Han for Simplified or Traditional Han
+const sameScript = (a, b) => a.toLowerCase() === b.toLowerCase() || (a === 'Hani' && /^Han[st]$/.test(b)) || (b === 'Hani' && /^Han[st]$/.test(a));
+// its scripts (all of them, in order), each with its type, and one ? for the types; the sample's where none is listed
 function writingSystem(l) {
-  const one = l.samples ? [[l.samples[0][5], l.samples[0][6] || l.samples[0][5]]] : [[l._sc[0] || '', l.script_names[0]]];
-  const list = l._sc.length > 1 ? l._sc.map((c, i) => [c, l.script_names[i] || c]) : one;
-  if (!list[0][1]) return '';
+  const list = l._sc.length ? l._sc.map((c, i) => [c, l.script_names[i] || c])
+    : l.samples ? [[l.samples[0][5], l.samples[0][6] || l.samples[0][5]]] : [];
+  if (!list.length) return '';
   const types = list.map(([c]) => (DATA.script_types || {})[c.toLowerCase()]);
   const tips = [...new Set(types.filter(t => SCRIPT_TYPE[t]))].map(t => SCRIPT_TYPE[t]).join(' ');
   return `${list.map(([, n], i) => `${esc(scriptName(n))}${types[i] ? ` (${esc(types[i])})` : ''}`).join(', ')}${tips ? `<span class="qtip" tabindex="0" aria-label="${esc(tips)}">?<span class="qbox" role="tooltip">${esc(tips)}</span></span>` : ''}`;
