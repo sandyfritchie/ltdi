@@ -2575,6 +2575,25 @@ deepl,code,zu,zu,code
 docs_vendors,code,af,af,code
 docs_vendors,code,am,am,code
 docs_vendors,code,ar,ar,code
+docs_vendors,code,ar-ae,ar,"code, shortened to ar"
+docs_vendors,code,ar-bh,ar,"code, shortened to ar"
+docs_vendors,code,ar-dz,ar,"code, shortened to ar"
+docs_vendors,code,ar-eg,ar,"code, shortened to ar"
+docs_vendors,code,ar-il,ar,"code, shortened to ar"
+docs_vendors,code,ar-iq,ar,"code, shortened to ar"
+docs_vendors,code,ar-jo,ar,"code, shortened to ar"
+docs_vendors,code,ar-kw,ar,"code, shortened to ar"
+docs_vendors,code,ar-lb,ar,"code, shortened to ar"
+docs_vendors,code,ar-ly,ar,"code, shortened to ar"
+docs_vendors,code,ar-ma,ar,"code, shortened to ar"
+docs_vendors,code,ar-mr,ar,"code, shortened to ar"
+docs_vendors,code,ar-om,ar,"code, shortened to ar"
+docs_vendors,code,ar-ps,ar,"code, shortened to ar"
+docs_vendors,code,ar-qa,ar,"code, shortened to ar"
+docs_vendors,code,ar-sd,ar,"code, shortened to ar"
+docs_vendors,code,ar-sy,ar,"code, shortened to ar"
+docs_vendors,code,ar-td,ar,"code, shortened to ar"
+docs_vendors,code,ar-tn,ar,"code, shortened to ar"
 docs_vendors,code,as,as,code
 docs_vendors,code,az,az,code
 docs_vendors,code,be,be,code
@@ -2590,6 +2609,7 @@ docs_vendors,code,es,es,code
 docs_vendors,code,et,et,code
 docs_vendors,code,eu,eu,code
 docs_vendors,code,fa,fa,code
+docs_vendors,code,fa-af,prs,crosswalk.csv
 docs_vendors,code,fi,fi,code
 docs_vendors,code,fil,fil,code
 docs_vendors,code,fr,fr,code
@@ -2862,6 +2882,52 @@ docs_vendors,name,Wolof,wo,name
 docs_vendors,name,Xhosa,xh,name
 docs_vendors,name,Yakut,sah,name
 docs_vendors,name,Zulu,zu,name
+docs_vendors,speech locale,ar,ar,code
+docs_vendors,speech locale,ar-AE,afb,crosswalk_speech.csv
+docs_vendors,speech locale,ar-EG,arz,crosswalk_speech.csv
+docs_vendors,speech locale,ar-SA,ar,"code, shortened to ar"
+docs_vendors,speech locale,bg,bg,code
+docs_vendors,speech locale,bn,bn,code
+docs_vendors,speech locale,bs,bs,code
+docs_vendors,speech locale,ca,ca,code
+docs_vendors,speech locale,cs,cs,code
+docs_vendors,speech locale,da,da,code
+docs_vendors,speech locale,de,de,code
+docs_vendors,speech locale,el,el,code
+docs_vendors,speech locale,en,en,code
+docs_vendors,speech locale,es,es,code
+docs_vendors,speech locale,es-ES,es,"code, shortened to es"
+docs_vendors,speech locale,es-MX,es,"code, shortened to es"
+docs_vendors,speech locale,fa,fa,code
+docs_vendors,speech locale,fi,fi,code
+docs_vendors,speech locale,fil,fil,code
+docs_vendors,speech locale,fr,fr,code
+docs_vendors,speech locale,hi,hi,code
+docs_vendors,speech locale,hr,hr,code
+docs_vendors,speech locale,hu,hu,code
+docs_vendors,speech locale,id,id,code
+docs_vendors,speech locale,it,it,code
+docs_vendors,speech locale,ja,ja,code
+docs_vendors,speech locale,ko,ko,code
+docs_vendors,speech locale,mk,mk,code
+docs_vendors,speech locale,ms,ms,code
+docs_vendors,speech locale,nb,nb,code
+docs_vendors,speech locale,nl,nl,code
+docs_vendors,speech locale,pl,pl,code
+docs_vendors,speech locale,pt,pt,code
+docs_vendors,speech locale,pt-BR,pt,"code, shortened to pt"
+docs_vendors,speech locale,pt-PT,pt,"code, shortened to pt"
+docs_vendors,speech locale,ro,ro,code
+docs_vendors,speech locale,ru,ru,code
+docs_vendors,speech locale,sk,sk,code
+docs_vendors,speech locale,sv,sv,code
+docs_vendors,speech locale,th,th,code
+docs_vendors,speech locale,tr,tr,code
+docs_vendors,speech locale,uk,uk,code
+docs_vendors,speech locale,ur,ur,code
+docs_vendors,speech locale,vi,vi,code
+docs_vendors,speech locale,yue,yue,code
+docs_vendors,speech locale,zh,cmn,crosswalk.csv
 fineweb2,code,aai,aai,code
 fineweb2,code,aak,aak,code
 fineweb2,code,aau,aau,code

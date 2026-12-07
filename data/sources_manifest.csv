@@ -51,8 +51,9 @@ deepl,https://raw.githubusercontent.com/DeepLcom/api-docs/4efb269d9fb1b7defc3c16
 docs_vendors,https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/?format=JSON,7f950ff594b14a2df7c718df38fdad03b66302104042a5037ef8e7c7e4011b93,2026-12-07
 docs_vendors,https://docs.abbyy.com/fine-reader/engine/specifications/predefined-languages.md,fcf2c317e3bf39eae9c7c068fea1c0d6ef11e6ef58005720c02d8f73b92c138a,2026-12-07
 docs_vendors,https://docs.cohere.com/docs/command-a-translate.md,37b60a657b036808298bd028ae081e1956dd245309f2c4a2762ff5ff2d1b0d9f,2026-12-07
-docs_vendors,https://docs.mistral.ai/resources/languages,0ec8a3b88798b0a1c4bcab63266b9ca605085e0eb3bc1c55b1d34cf1e3dcfdad,2026-12-07
+docs_vendors,https://docs.mistral.ai/resources/languages,a83ec72a62f7a24e8f7d91b1a618ed45544fc73fe5e1c19530e9312cbf5b0782,2026-12-07
 docs_vendors,https://docs.x.ai/developers/model-capabilities/audio/speech-to-text.md,77d16fdecbb2ce75e94f4d9094d4650a90a062c978d5586571500038151efdd7,2026-12-07
+docs_vendors,https://docs.x.ai/developers/model-capabilities/audio/text-to-speech.md,deb957ac7c5564141962ba54e2fdb891c7d70d29d5d674c971f189aa06e5a772,2026-12-07
 docs_vendors,https://huggingface.co/CohereLabs/command-a-plus-05-2026/raw/main/README.md,507c57ee705b109f326392c9687d9e14b2697b88790f3048ca86faf91fb58b02,2026-12-07
 docs_vendors,https://news.samsung.com/ca/samsung-expands-language-support-across-ai-experiences-on-galaxy,313b8c328ac204118e271dd79e05eddfbea39a17170ca3d738c23683d601dc30,2026-12-07
 fineweb2,https://raw.githubusercontent.com/huggingface/fineweb-2/d0defb24f193bb9a5a11b8b14524a03c4858e1b6/fineweb2-language-distribution.csv,0c6e6fbcef62cb034aff493187dee8d327c6bb2c08bb14a81a9c7221b091e0a5,2026-12-06
