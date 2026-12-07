@@ -658,6 +658,12 @@ network for the DLS sample); the About page shows the result.
 - **Lists can't silently shrink.** A collector run prints, for every indicator, the languages added
   and removed since the last run, and stops without writing if a list lost more than 5% of its
   languages or any of the 100 most-spoken, unless run with `--accept`.
+- **Scores can't silently jump.** Before a data workflow commits, `python -m ltdi.guard` compares the
+  new edition table with the last committed one and lists languages whose index score moved more than
+  0.10, whose tier moved two or more steps, or whose speakers (over a million) more than doubled or
+  halved, and whether more than 2% changed tier. A scheduled run that trips it stops there, unpublished,
+  and GitHub emails the failure, with the list in the run's summary; a run started by hand is taken as
+  reviewed and goes through.
 - **Tests.** Besides the scoring, opportunity and parser tests: checks on the committed records (no
   language with an indicator twice, every scored indicator and service collected, valid values and
   dates), monotonicity (adding a service or more data never lowers a score), crosswalk cases, the

@@ -23,6 +23,13 @@ runs:
         python -m ltdi.build_site
         python -m pytest tests -q --deselect tests/test_golden.py::test_top_50_and_sentinels_unchanged
         UPDATE_GOLDEN=1 python -m pytest tests/test_golden.py -q
+    # Hold a scheduled refresh whose scores or speaker counts move more than real change would (ltdi/guard.py):
+    # it stops here, unpublished, and GitHub emails the failure. A run started by hand is taken as reviewed.
+    - name: Change guard
+      shell: bash
+      env:
+        LTDI_ACCEPT: ${{ github.event_name == 'schedule' && '0' || '1' }}
+      run: python -m ltdi.guard
     - name: Commit and publish
       shell: bash
       env:

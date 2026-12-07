@@ -102,6 +102,10 @@ jobs:
         run: |
           python -m pytest tests -q --deselect tests/test_golden.py::test_top_50_and_sentinels_unchanged
           UPDATE_GOLDEN=1 python -m pytest tests/test_golden.py -q
+      - name: Change guard (a scheduled run that moves scores or speakers too far stops here, unpublished; ltdi/guard.py)
+        env:
+          LTDI_ACCEPT: ${{ github.event_name == 'schedule' && '0' || '1' }}
+        run: python -m ltdi.guard
       - name: Commit and publish
         env:
           GH_TOKEN: ${{ github.token }}
