@@ -119,7 +119,7 @@ export async function need(...codes) {
     DATA.facts[c] = decode({ ...facts, ...d.facts });
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
                        glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source,
-                       samples: d.samples, hear: d.hear, licensed: d.licensed });
+                       samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [] });
     // each opportunity's fields as most languages have them (DATA.opp_usual), then its own
     l.opportunities = d.opportunities.map(own => { const o = { ...(DATA.opp_usual || {})[own.key], ...own };
       if (o.checked === '=') o.checked = o.evidence;
@@ -267,6 +267,15 @@ export function showValue(f) {
   if (/^benchmarks of \d+$/.test(f.unit)) return `${v} of ${f.unit.split(' ').pop()}`;
   return v;
 }
+// A table as CSV text, and a file saved from text
+export const csvText = rows => rows.map(r => r.map(v => /[",\n]/.test(v = String(v ?? '')) ? `"${v.replace(/"/g, '""')}"` : v).join(',')).join('\n') + '\n';
+export function download(text, name, type = 'text/csv') {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 0);
+}
+// At the foot of a page's Sources: the language's JSON file and the whole database
+export const dataLinks = code => `<p class="note srclinks"><a href="${PATHS ? '' : 'https://langtechindex.org'}/api/v1/languages/${code}.json">JSON API</a> · <a href="#download">Full database</a></p>`;
 export const bar = (v, color) => `<div class="bar"><i style="width:${(v * 100).toFixed(1)}%;${color ? `background:var(${color})` : ''}"></i></div>`;
 // for other modules, which can read these bindings but not assign them
 export function setNavFilter(v) { navFilter = v; }

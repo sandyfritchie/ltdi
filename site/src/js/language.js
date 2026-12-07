@@ -1,12 +1,13 @@
 // --------------------------------------------------------------- language
 import {
-  $, BY, CFG, DATA, DIMS, LANGS, RES, abbrev, bar, big, curRoute, dict, esc, navBox, need, people, rawText, showValue,
+  $, BY, CFG, DATA, DIMS, LANGS, RES, abbrev, bar, big, curRoute, dataLinks, dict, esc, navBox, need, people, rawText, showValue,
   tierChip
 } from './core.js';
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
 import { END_LABEL, endKey, ranking } from './ranking.js';
 import { bindMiniMap, miniMap } from './charts-map.js';
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
+import { slButton } from './plan-shortlist.js';
 
 // Service tiles on the technology panel: plain names (no logos), status, and what each offers
 // Service names, kinds and providers come from config/services.csv
@@ -422,7 +423,7 @@ function sourcesPanel(l) {
   if (groups.length) body = `<div class="ptable"><table class="pt-main">${PT_COLS}${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
   const speech = speechDetail(l, facts);
   if (!body && !speech && !infoTable) return '';
-  return `<section class="srcpanel"><details class="prov"><summary>${TW}<span class="dd-title">Sources</span></summary>${body}${speech}${infoTable}</details></section>`;
+  return `<section class="srcpanel"><details class="prov"><summary>${TW}<span class="dd-title">Sources</span></summary>${body}${speech}${infoTable}${dataLinks(l.code)}</details></section>`;
 }
 // A panel's tiles: the first row of five shown, the rest behind a drop-down like the panel's others
 const ROW = 5;
@@ -772,7 +773,7 @@ export async function language(code) {
   if (curRoute() !== r) return;  // moved on to another view while the language's file loaded
   $('#view').innerHTML = `
     <div class="lhead lang">
-      <div class="lmain"><h2>${esc(l.name)} <span class="auto">${esc(l.autonym !== l.name ? l.autonym : '')}</span> ${codesRow(l)}${l.note ? infoTip('About this language', esc(l.note)) : ''}</h2>
+      <div class="lmain"><h2>${esc(l.name)} <span class="auto">${esc(l.autonym !== l.name ? l.autonym : '')}</span> ${codesRow(l)}${l.note ? infoTip('About this language', esc(l.note)) : ''}${slButton(l).replace('class="slbtn"', 'class="slbtn inl"')}</h2>
       </div>
       <div class="lscore"><div class="lsc-top"><div class="lsub"><div class="lrk"><div class="lrank"${l.tied ? ` title="Tied with ${l.tied.toLocaleString()} ${l.tied === 1 ? 'other language' : 'other languages'}"` : ''}>${!l.rank ? 'Extinct · not ranked' : `${l.tied ? '=' : ''}#${l.rank.toLocaleString()} of ${LANGS.length.toLocaleString()}`}</div>
           ${tierChip(l)}</div></div><div class="big">${l.ltdi.toFixed(3)}</div></div>

@@ -4,7 +4,7 @@ import {
   tierChip
 } from './core.js';
 import {
-  COUNTRY_NAMES, REGIONS, countrySel, oppDetail, oppFromHash, oppParams, opportunities, pruneCountries, regionSel
+  COUNTRY_NAMES, REGIONS, countrySel, famScriptFromParams, famScriptParams, famSel, oppDetail, oppFromHash, oppParams, scriptSel, opportunities, pruneCountries, regionSel
 } from './opportunities.js';
 import { TIER_LABEL, altNames, ranking, tierSel } from './ranking.js';
 import { PROV, hearAudio, language } from './language.js';
@@ -170,6 +170,7 @@ export function filterParams(withProvider, country = 'c') {
   if (regionSel.size) q.set('r', [...regionSel].join('|'));
   if (countrySel.size) q.set(country, [...countrySel].join(','));
   if (tierSel.size) q.set('tier', [...tierSel].join(','));
+  famScriptParams(q);
   if (withProvider && provider !== 'All') q.set('p', provider);
   return q;
 }
@@ -178,11 +179,12 @@ export function filterParams(withProvider, country = 'c') {
 // with its own settings, which show exactly what their address says
 export function filtersFromHash(h, country = 'c', withProvider = true, full = false) {
   const q = new URLSearchParams(h.split('?')[1] || '');
-  if (!full && !['r', country, 'tier', 'p'].some(k => q.has(k))) return;
+  if (!full && !['r', country, 'tier', 'p', 'fam', 'sc'].some(k => q.has(k))) return;
   regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
   countrySel.clear(); (q.get(country) || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
   pruneCountries();
   tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k));
+  famScriptFromParams(q, true);
   if (withProvider) setProvider(PROV[q.get('p')] || q.get('p') === 'open' ? q.get('p') : 'All');
 }
 // After each change, the address says what's shown (replaced, not added: Back still leaves the view)
@@ -202,13 +204,17 @@ function countFilters() {
   const side = document.getElementById('side'), out = document.getElementById('nfilters');
   if (!out) return;
   const pickers = side && side.querySelector('.msel'), ps = side && side.querySelector('select[id$="psel"]');
-  out.textContent = (pickers ? [regionSel, countrySel, tierSel].filter(s => s.size).length : 0) + (ps && provider !== 'All' ? 1 : 0);
+  out.textContent = (pickers ? [regionSel, countrySel, tierSel, famSel, scriptSel].filter(s => s.size).length : 0) + (ps && provider !== 'All' ? 1 : 0);
   filtersToAddress();
 }
 // after a filter's own handler has redrawn the view (Opportunities' team, effort and varieties menus too)
 for (const id of ['tmsel', 'efsel', 'op-var']) document.addEventListener('change', e => { if (e.target.id === id) setTimeout(filtersToAddress); });
 for (const ev of ['change', 'click']) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('#side')) setTimeout(countFilters); });
 new MutationObserver(sidebarize).observe($('#view'), { childList: true });
+// Reset filters beside the search box: shown while the view's own Reset filters is, and does the same
+const navReset = () => { const r = document.querySelector('#view .reset[id$="resetf"]'), b = $('#navreset'); if (b) b.hidden = !r || r.hidden; };
+new MutationObserver(navReset).observe($('#view'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+$('#navreset').onclick = () => { const r = document.querySelector('#view .reset[id$="resetf"]'); if (r) r.click(); };
 const setSide = open => {
   sideOpen = open;
   $('#sidetoggle').setAttribute('aria-expanded', open);

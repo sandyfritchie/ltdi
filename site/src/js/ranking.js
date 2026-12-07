@@ -1,13 +1,13 @@
 // ---------------------------------------------------------------- ranking
 import {
-  $, BY, CFG, DATA, DIMS, LANGS, LH, TOP, bar, countryPool, dict, esc, go, navBox, need, people, rawText,
+  $, BY, CFG, DATA, DIMS, LANGS, LH, TOP, bar, countryPool, csvText, dict, download, esc, go, navBox, need, people, rawText,
   setNavFilter, tierChip, tierOf, topOpps
 } from './core.js';
 import {
-  REGIONS, countryPicker, countrySel, inView, narrowed, prio, pruneCountries, rankLabel, rankTitle, regionPicker,
+  FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, narrowed, prio, pruneCountries, rankLabel, rankTitle, regionPicker,
   peopleIn, regionSel, setCountryQuery, vOn, vSpk, weight, wireCountries
 } from './opportunities.js';
-import { PROV_ALL, SVC, TICON } from './language.js';
+import { PROV_ALL, SVC, TICON, famName } from './language.js';
 import { TIERC, mainIds, ownOffers, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
 let query = '', rankAll = false, rankShown = 100, sortBy = 'rank', sortDir = 1, sortChosen = false;  // until a column is chosen: by rank, or by speakers with a region or country chosen
 export const tierSel = new Set();  // tiers shown in the ranking; empty means all
@@ -213,6 +213,7 @@ export function ranking() {
       <span id="regwrap">${regionPicker()}</span>
       <span id="ctrywrap">${countryPicker()}</span>
       <span id="tierwrap">${tierPicker()}</span>
+      <span id="famwrap">${familyPicker()}</span><span id="scwrap">${scriptPicker()}</span>
       ${providerSelect('rpsel')}
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
     </div>
@@ -221,6 +222,7 @@ export function ranking() {
       ${DIMS.map(([k, , c]) => `<span><i class="sw" style="background:var(${c})"></i>${k === 'tech' ? 'Technology' : 'Data'}</span>`).join('\n      ')}
       <span id="rkey" class="rkey">${rankKey()}</span>
       <label class="switch keysw hide-sm" title="Show only languages with an opportunity, in the order of the Opportunities tab"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
+      <button type="button" class="dlink hide-sm" id="rk-csv">Download CSV</button>
     </div>
     <div class="tablebox"><table class="ranktab">
       <thead><tr id="rankhead"></tr></thead>
@@ -228,7 +230,7 @@ export function ranking() {
     </table></div>
     <div id="rankmore"></div>
 `;
-  let drawn = 0;
+  let drawn = 0, inTable = [];
   const draw = async () => {
     const seq = ++drawn;
     if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
@@ -239,8 +241,9 @@ export function ranking() {
     if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
+    inTable = all;
     $('#rsum').innerHTML = rankSummary(all);
-    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && provider === 'All' && !showGaps && !q;
+    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && provider === 'All' && !showGaps && !q;
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
     $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
@@ -266,11 +269,20 @@ export function ranking() {
   navBox('filter', 'Find a language name or code', query);
   // typed: drawn once the typing pauses, not on every keystroke
   let typing; setNavFilter(v => { query = v; clearTimeout(typing); typing = setTimeout(draw, 120); });
-  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
+  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
+  wireMsel('famwrap', familyPicker, famSel, FAMILIES.length, draw);
+  wireMsel('scwrap', scriptPicker, scriptSel, SCRIPTS.length, draw);
   wireCountries('ctrywrap', draw);
   $('#rpsel').onchange = e => { setProvider(e.target.value); draw(); };
   $('#gapsw').onchange = e => { showGaps = e.target.checked; draw(); };
+  // every language the filters leave in, in the table's order
+  $('#rk-csv').onclick = () => {
+    const techs = Object.keys(CFG.tech.technologies);
+    download(csvText([['rank', 'name', 'autonym', 'code', 'speakers', 'speakers_online', 'ltdi', 'technology', 'data', 'tier', 'family', 'scripts', ...techs],
+      ...inTable.map(l => [l.rank ?? '', l.name, l.autonym || '', l.code, Math.round(vSpk(l) || 0) || '', Math.round(vOn(l) || 0) || '', l.ltdi.toFixed(3),
+        l.dimensions.tech.score.toFixed(3), l.dimensions.data.score.toFixed(3), tierOf(l)[1], famName(l), l._sc.join(' '), ...techs.map(t => l.levels[t] || '')])]), 'ltdi-ranking.csv');
+  };
   if (!ranking.closer) {  // once: a click elsewhere closes the drop-downs
     ranking.closer = e => document.querySelectorAll('details.msel[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
     document.addEventListener('click', ranking.closer);

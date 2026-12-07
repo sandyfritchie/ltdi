@@ -220,8 +220,11 @@ official assistant app's language list; the models may still answer in them.
 Languages are grouped into Africa, South Asia, Rest of Asia, Europe, Americas
 and Oceania, from the UN M49 region of the country with the most speakers
 (South Asia is M49 Southern Asia), with overrides in `config/language_overrides.csv`.
-Every view on the site can be filtered by region, country and tier; a language counts in every region and
-country where it's spoken, with its speakers there.
+Every view on the site can be filtered by region, country and tier, and by language family and script; a
+language counts in every region and country where it's spoken, with its speakers there. The family filter
+lists Glottolog's top-level families with 30 or more living languages or 10 million speakers, and the script
+filter every script a language is written in. While any filter is on, Reset filters also shows to the left
+of the search box. Ranking and Opportunities each download what's in view as CSV.
 The Charts view can also be filtered by provider. A provider's view counts its
 own services only: the map and the region chart show the share of that
 provider's services (and published benchmarks) covering each language, the
@@ -239,8 +242,8 @@ and each orange icon opens its card.
 The Map tab shows where each language is spoken (Glottography's language areas) or a dot for each
 of LinguaMeta's ~6,450 individual languages with a location, placed in the country with most speakers
 (or the origin country given in `config/language_overrides.csv`). Scored languages are coloured by tier;
-the rest are white. It has the region, country and tier
-filters but not the provider filter. Each language's page has a small map of its area, or its dot.
+the rest are white. It has the region, country, tier, family and script
+filters but not the provider filter; with a region chosen, the countries outside it are faded. Each language's page has a small map of its area, or its dot.
 Areas are Glottography's digitisation of Asher & Moseley's *Atlas of the World's Languages* (2007,
 contemporary version), except where Glottography's digitisation of Wikipedia's list of official languages
 by country (2024) fits the language's countries clearly better (`ltdi/areas.py`): English, Swahili, Korean,
@@ -341,7 +344,10 @@ address, so a plan can be shared.
 The **shortlist** (`#shortlist?codes=...`) collects languages from the + in the Plan table or on
 language pages into one table with the same columns and their combined reach. The link carries the
 list and any region or country chosen, so a colleague opens the same table; reach there is speakers online,
-added up language by language. It also downloads as CSV.
+added up language by language. It also downloads as CSV. Below it, a table marks each language's support
+for each technology, and the builder pack (CSV or JSON) gives, for each language, its family, scripts,
+engineering flags, speakers, support by technology, better-supported relatives, Hugging Face datasets
+(repository and config) and page address. Language and opportunity pages have the same + beside their title.
 
 The Compare tab (`#compare`) shows which languages providers support now: one technology across several
 providers (starting with the two companies whose main products cover the most languages for it) (`#compare?m=p&t=speech_input&c=google.apple`), or one provider across several technologies
@@ -360,8 +366,10 @@ hours, the rest NaijaVoices, CC BY-NC-SA), and starter kits have a commercial-us
 
 `ltdi/families.py` gives each language its groups in Glottolog's classification (pinned release),
 family first; macrolanguages scored as one take the groups their members share, and Glottolog's
-non-genealogical groupings (sign languages, pidgins, artificial languages) aren't families. Language
-pages list the nearest relatives that score higher, the usual starting point for a new language.
+non-genealogical groupings (sign languages, pidgins, artificial languages) aren't families. Opportunity
+pages, the API and the database list up to three better-scored relatives, the usual starting point for a
+new language: only from its own Glottolog group or the one above it, and only those written in the same
+main script.
 
 `ltdi/engineering.py` flags what raises the cost of building for a language: right-to-left, complex
 shaping, no spaces between words and input methods (CLDR's script metadata for its main script), more
@@ -525,6 +533,10 @@ Each opportunity also carries what a team needs to decide whether to act:
 - **What's still needed**, as practical steps (collect the data, create or use a test set, train and test,
   launch), with notes from what the language already has (`steps` in `find`).
 - **Reach by country**, and the full ranking breakdown.
+- **For builders**: the language's engineering flags, its better-supported relatives (see Families and
+  engineering flags) and a `load_dataset("repo", "config")` line, ready to copy, for each of the starter
+  kit's datasets on the Hugging Face Hub (`data/dataset_access.csv`; SIL's Bloom speech, which needs its own
+  loading script, is left out).
 
 Every opportunity has its own shareable page at `#opp-<language>-<rule>`, for
 example `#opp-sw-tts-share`. Wording names
@@ -704,6 +716,36 @@ rank correlation and largest moves (`--csv` writes every language's three scores
 
 To cite: Ritchie, Sandy (2026). Language Technology Development Index (LTDI), edition 2026-11
 (methodology 1.0). https://langtechindex.org
+
+## References
+
+Works and standards the Index draws on (also listed on the About page):
+
+- Ardila, Rosana, Megan Branson, Kelly Davis, Michael Henretty, Michael Kohler, Josh Meyer, Reuben Morais, Lindsay Saunders, Francis M. Tyers and Gregor Weber (2020). Common Voice: A Massively-Multilingual Speech Corpus. Proceedings of the Twelfth Language Resources and Evaluation Conference (LREC 2020). https://aclanthology.org/2020.lrec-1.520/
+- Bandarkar, Lucas, et al. (2024). The Belebele Benchmark: a Parallel Reading Comprehension Dataset in 122 Language Variants. Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL 2024). https://aclanthology.org/2024.acl-long.44/
+- Chang, Tyler A., Catherine Arnett, et al. (2025). Global PIQA: Evaluating Physical Commonsense Reasoning Across 100+ Languages and Cultures. arXiv:2510.24081. https://arxiv.org/abs/2510.24081
+- Conneau, Alexis, Min Ma, Simran Khanuja, Yu Zhang, Vera Axelrod, Siddharth Dalmia, Jason Riesa, Clara Rivera and Ankur Bapna (2023). FLEURS: Few-Shot Learning Evaluation of Universal Representations of Speech. 2022 IEEE Spoken Language Technology Workshop (SLT). https://arxiv.org/abs/2205.12446
+- de Marneffe, Marie-Catherine, Christopher D. Manning, Joakim Nivre and Daniel Zeman (2021). Universal Dependencies. Computational Linguistics 47(2): 255–308. https://aclanthology.org/2021.cl-2.11/
+- Hammarström, Harald, Robert Forkel, Martin Haspelmath and Sebastian Bank (2026). Glottolog 5.4. Leipzig: Max Planck Institute for Evolutionary Anthropology. https://glottolog.org
+- Joshi, Pratik, Sebastin Santy, Amar Budhiraja, Kalika Bali and Monojit Choudhury (2020). The State and Fate of Linguistic Diversity and Inclusion in the NLP World. Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020): 6282–6293. https://aclanthology.org/2020.acl-main.560/
+- Kargaran, Amir Hossein, Ayyoob Imani, François Yvon and Hinrich Schütze (2023). GlotLID: Language Identification for Low-Resource Languages. Findings of the Association for Computational Linguistics: EMNLP 2023: 6155–6218. https://aclanthology.org/2023.findings-emnlp.410/
+- Kreutzer, Julia, et al. (2022). Quality at a Glance: An Audit of Web-Crawled Multilingual Datasets. Transactions of the Association for Computational Linguistics 10: 50–72. https://aclanthology.org/2022.tacl-1.4/
+- Kudugunta, Sneha, et al. (2023). MADLAD-400: A Multilingual And Document-Level Large Audited Dataset. Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track. https://arxiv.org/abs/2309.04662
+- Li, Xinjian, Shinnosuke Takamichi, Takaaki Saeki, William Chen, Sayaka Shiota and Shinji Watanabe (2023). YODAS: YouTube-Oriented Dataset for Audio and Speech. 2023 IEEE Automatic Speech Recognition and Understanding Workshop (ASRU). https://arxiv.org/abs/2406.00899
+- NLLB Team, Marta R. Costa-jussà, et al. (2022). No Language Left Behind: Scaling Human-Centered Machine Translation. arXiv:2207.04672. https://arxiv.org/abs/2207.04672
+- Oepen, Stephan, et al. (2026). HPLT 3.0: Very Large-Scale Multilingual Resources for LLMs and MT. Proceedings of the Fifteenth Language Resources and Evaluation Conference (LREC 2026): 1409–1434. https://arxiv.org/abs/2511.01066
+- Ojo, Jessica, Odunayo Ogundepo, Akintunde Oladipo, Kelechi Ogueji, Jimmy Lin, Pontus Stenetorp and David Ifeoluwa Adelani (2025). AfroBench: How Good are Large Language Models on African Languages?. Findings of the Association for Computational Linguistics: ACL 2025: 19048–19095. https://aclanthology.org/2025.findings-acl.976/
+- Omnilingual ASR team: Gil Keren, et al. (2025). Omnilingual ASR: Open-Source Multilingual Speech Recognition for 1600+ Languages. arXiv:2511.09690. https://arxiv.org/abs/2511.09690
+- Penedo, Guilherme, Hynek Kydlíček, Vinko Sabolčec, Bettina Messmer, Negar Foroutan, Amir Hossein Kargaran, Colin Raffel, Martin Jaggi, Leandro von Werra and Thomas Wolf (2025). FineWeb2: One Pipeline to Scale Them All: Adapting Pre-Training Data Processing to Every Language. arXiv:2506.20920. https://arxiv.org/abs/2506.20920
+- Pratap, Vineel, et al. (2024). Scaling Speech Technology to 1,000+ Languages. Journal of Machine Learning Research 25(97): 1–52. https://jmlr.org/papers/v25/23-1318.html
+- Radford, Alec, Jong Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey and Ilya Sutskever (2023). Robust Speech Recognition via Large-Scale Weak Supervision. Proceedings of the 40th International Conference on Machine Learning (ICML 2023). https://arxiv.org/abs/2212.04356
+- Ritchie, Sandy, Daan van Esch, Uche Okonkwo, Shikhar Vashishth and Emily Drummond (2024). LinguaMeta: Unified Metadata for Thousands of Languages. Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024): 10530–10538. https://aclanthology.org/2024.lrec-main.921/
+- SIL International. ISO 639-3 code set. Registration Authority for ISO 639-3. https://iso639-3.sil.org
+- SIL International. SIL Locale Data Repository (SLDR). https://github.com/silnrsi/sldr
+- Simons, Gary F., Abbey L. L. Thomas and Chad K. K. White (2022). Assessing Digital Language Support on a Global Scale. Proceedings of the 29th International Conference on Computational Linguistics (COLING 2022): 4299–4305. https://aclanthology.org/2022.coling-1.379/
+- Singh, Shivalika, et al. (2025). Global MMLU: Understanding and Addressing Cultural and Linguistic Biases in Multilingual Evaluation. Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (ACL 2025): 18761–18799. https://aclanthology.org/2025.acl-long.919/
+- Tiedemann, Jörg (2012). Parallel Data, Tools and Interfaces in OPUS. Proceedings of the Eighth International Conference on Language Resources and Evaluation (LREC 2012): 2214–2218. https://aclanthology.org/L12-1246/
+- Unicode Consortium (2026). Unicode Common Locale Data Repository (CLDR), version 49. https://cldr.unicode.org
 
 ## Maintainer, corrections and what's included
 

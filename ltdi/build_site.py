@@ -40,6 +40,8 @@ PROFILE = ("glottocode", "script_names", "note", "source")  # shown only on the 
 # Region filter: one letter per region group, as the page reads them
 REGION_CODE = {"Africa": "A", "South Asia": "S", "Rest of Asia": "R", "Europe": "E", "Americas": "M", "Oceania": "O"}
 from .backbone import NOT_PLACES  # noqa: E402  (kept here for the modules that import it from build_site)
+# Hugging Face repositories that need their own loading script, which the datasets library no longer runs
+NO_LOAD = {"sil-ai/bloom-speech"}
 PARTS = {"ic", "ea", "dg", "cq"}  # CLDR codes for parts of other countries: in CLDR's official lists only
 
 
@@ -363,6 +365,18 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
     licensed: dict[str, list] = defaultdict(list)
     for r in licensed_rows():
         licensed[r["language"]].append([r[k] for k in FIELDS])
+    # for builders: Hugging Face load_dataset() configs by indicator (data/dataset_access.csv), and close
+    # better-scored relatives writing the same script (export.relatives)
+    from .export import relatives
+    kin = relatives(scores["languages"])
+    hf: dict[str, list] = defaultdict(list)
+    with open(DATA / "dataset_access.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            repo = r["repository"].removeprefix("huggingface:")
+            if repo == r["repository"] or repo in NO_LOAD:
+                continue
+            for cfg in r["subset"].split() or [""]:
+                hf[r["language"]].append([r["indicator"], repo, cfg])
     for l in scores["languages"]:
         facts = encode(l["code"], scores["facts"].get(l["code"], {}))
         opps = []
@@ -373,6 +387,8 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
             opps.append(o)
         details[l["code"]] = {"dimensions": l["dimensions"], "facts": facts, "opportunities": opps,
                               **({"licensed": licensed[l["code"]]} if l["code"] in licensed else {}),
+                              **({"hf": hf[l["code"]]} if l["code"] in hf else {}),
+                              **({"kin": kin[l["code"]]} if l["code"] in kin else {}),
                               "reach_by_country": l["reach_by_country"],
                               # where it's mainly spoken: not the countries only a census adds (immigrant and
                               # diaspora communities), unless those are all there are
@@ -470,6 +486,9 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
                 most[c["code"]] = (c["speakers"], l["code"])
     index |= {"country_literacy": country_literacy(), "country_top": {c: code for c, (_, code) in most.items()}}
     index["gnodes"] = [[g, gnames.get(g, g)] for g in sorted(node_id, key=node_id.get)]
+    # each script's name, for the script filter ("Latn": "Latin")
+    index["script_names"] = dict(sorted({sc.title(): n for l in scores["languages"]
+                                         for sc, n in zip(l.get("scripts") or [], l.get("script_names") or [])}.items()))
     from .engineering import FLAGS
     index["flags"] = {FLAG_LETTER[k]: [k, v] for k, v in FLAGS.items()}
     # each script's type (abugida, abjad...), from SIL (config/script_types.csv, tools/script_types.py): Latin and Cyrillic not

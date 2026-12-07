@@ -220,7 +220,7 @@ SCHEMA = {
                       "properties": {"url": {"type": "string"}, "seconds": _num, "licence": {"type": "string"},
                                      "reader": _str, "page": {"type": "string"}}},
         "better_supported_relatives": {"type": "array", "items": {"type": "string"},
-                                       "description": "Up to three better-scored languages in its closest Glottolog group"},
+                                       "description": "Up to three better-scored languages written in the same main script, from its own Glottolog group or the one above it"},
         "countries": {"type": "array", "items": {"type": "object", "properties": {
             "code": {"type": "string", "description": "ISO 3166-1 alpha-2, lower case"}, "speakers": _num,
             "scripts": {"type": "array", "items": {"type": "string"}},

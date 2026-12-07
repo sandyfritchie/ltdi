@@ -3,9 +3,9 @@
 // service's list, or a pasted list); the languages not yet supported are ranked by the people they
 // would reach online in five years, with what already exists for each. State lives in the address
 // (#plan?t=...&from=...), so a plan can be shared.
-import { $, ALL, BY, CFG, DATA, LANGS, LH, RES, big, curRoute, esc, markScrollables, people, tierOf } from './core.js';
+import { $, ALL, BY, CFG, DATA, LANGS, LH, RES, big, csvText, curRoute, download, esc, markScrollables, need, people, tierOf } from './core.js';
 import {
-  COUNTRY_NAMES, REGIONS, countryIn, countryPicker, countrySel, inCountry, inRegion, narrowed, pruneCountries,
+  COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryIn, famScriptFromParams, famScriptParams, famSel, familyPicker, inFamily, inScript, scriptPicker, scriptSel, countryPicker, countrySel, inCountry, inRegion, narrowed, pruneCountries,
   regionPicker, regionSel, reopen, reopenCountries, setCountryQuery, vOn, vOnline5, wireCountries
 } from './opportunities.js';
 import { TIER_KEYS, TIER_LABEL, pctBand, tierPicker, tierSel, wireMsel } from './ranking.js';
@@ -79,6 +79,7 @@ export function planFromHash(h) {
   if (q.has('c') || full) { countrySel.clear(); (q.get('c') || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c)); }
   pruneCountries();
   if (q.has('tier') || full) { tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k)); }
+  famScriptFromParams(q, full);
 }
 function planHash() {
   const q = new URLSearchParams({ t: plan.t });
@@ -92,6 +93,7 @@ function planHash() {
   if (regionSel.size) q.set('r', [...regionSel].join('|'));
   if (countrySel.size) q.set('c', [...countrySel].join(','));
   if (tierSel.size) q.set('tier', [...tierSel].join(','));
+  famScriptParams(q);
   return '#plan?' + q.toString();
 }
 // Languages in a pasted list, by code, ISO 639-3 code or name
@@ -129,7 +131,7 @@ function planRows() {
     for (const l of LANGS) if ((l.under ? l.under[plan.t] : levelOf(l, plan.t) === 'full' && 'w') === 'w') supported.add(l.code);
     baseName = 'the languages already well served';
   }
-  const inScope = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0])) && reach5(l) > 0;
+  const inScope = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0])) && inFamily(l) && inScript(l) && reach5(l) > 0;
   // varieties of major languages (those whose speakers write another language's standard) are left out,
   // from the list and the totals, unless the starting list includes them
   const considered = LANGS.filter(l => inScope(l) && !(plan.ex && l.wi && !supported.has(l.code)));
@@ -193,7 +195,7 @@ function planCSV(P, sl = false) {
 let shortlist = (() => { try { return JSON.parse(localStorage.getItem('ltdi-shortlist') || '[]').filter(c => BY[c]); } catch (e) { return []; } })();
 const saveShortlist = () => { try { localStorage.setItem('ltdi-shortlist', JSON.stringify(shortlist)); } catch (e) { /* kept for this visit only */ } };
 const onShortlist = code => shortlist.includes(code);
-const slButton = l => { const on = onShortlist(l.code);
+export const slButton = l => { const on = onShortlist(l.code);
   return `<button type="button" class="slbtn" data-sl="${l.code}" aria-pressed="${on}" title="${on ? 'On your shortlist' : 'Add to your shortlist'}" aria-label="${on ? 'Remove' : 'Add'} ${esc(l.name)} ${on ? 'from' : 'to'} the shortlist">${on ? '✓' : '+'}</button>`; };
 function slHash() {
   const q = new URLSearchParams({ codes: shortlist.join(','), t: plan.t });
@@ -249,6 +251,28 @@ function shortlistRows() {
     .map(r => { cum += r.r5; return { ...r, share: total ? cum / total : 0 }; });
   return { T, voice, rows, total, base: 0 };
 }
+// Support by technology on the shortlist (as Compare marks it, with open models only as Open)
+const SL_MARK = { full: '<span class="cm-on" aria-label="Widely available">✓</span>', part: '<span aria-label="In some services">Some</span>',
+  open: '<span aria-label="Open model only">Open</span>', none: '<span class="muted" aria-label="None found">–</span>' };
+const LEVEL_WORD = { full: 'widely available', part: 'in some services', open: 'open model only', none: 'none found' };
+// The builder pack: for each language on the shortlist, what a team starting on it needs in one file
+async function builderPack(langs) {
+  await need(...langs.map(l => l.code));
+  return langs.map(l => ({
+    code: l.code, name: l.name, autonym: l.autonym || '', family: famName(l), scripts: l._sc,
+    engineering: flagLabels(l), speakers: l.speakers ?? null,
+    technologies: Object.fromEntries(PLAN_TECHS.map(t => [t, LEVEL_WORD[levelOf(l, t)] || LEVEL_WORD.none])),
+    better_supported_relatives: (l.kin || []).filter(c => BY[c]).map(c => ({ code: c, name: BY[c].name })),
+    huggingface: (l.hf || []).map(([indicator, repo, config]) => ({ indicator, repo, config, load: `load_dataset("${repo}"${config ? `, "${config}"` : ''})` })),
+    page: new URL(LH(l.code), location.href).href,
+  }));
+}
+function packCSV(pack) {
+  const head = ['code', 'name', 'autonym', 'family', 'scripts', 'engineering', 'speakers', ...PLAN_TECHS, 'better_supported_relatives', 'huggingface_datasets', 'page'];
+  return csvText([head, ...pack.map(p => [p.code, p.name, p.autonym, p.family, p.scripts.join(' '), p.engineering.join('; '), p.speakers ?? '',
+    ...PLAN_TECHS.map(t => p.technologies[t]), p.better_supported_relatives.map(r => r.code).join(' '),
+    p.huggingface.map(h => h.config ? `${h.repo}:${h.config}` : h.repo).join(' '), p.page])]);
+}
 export function shortlistPage() {
   const P = shortlistRows(), T = P.T, who = 'speakers online';  // added up language by language, so people who speak several count in each
   const sum5 = P.rows.reduce((n, r) => n + r.r5, 0), sum0 = P.rows.reduce((n, r) => n + r.r0, 0);
@@ -270,7 +294,12 @@ export function shortlistPage() {
       <div class="plan-tablehead"><h3>${n ? `${n} ${n === 1 ? 'language' : 'languages'}: ${people(sum5)} ${who} in five years (${pct(sum5 / (P.total || 1))} of ${narrowed() ? `all in ${esc(countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c]).join(', ') : [...regionSel].join(', '))}` : 'the world\u2019s'}), ${people(sum0)} today` : 'No languages yet'}</h3><span><button type="button" class="chip" id="sl-csv"${n ? '' : ' disabled'}>Download CSV</button> <button type="button" class="chip" id="sl-link"${n ? '' : ' disabled'}>Copy link</button> <button type="button" class="chip" id="sl-clear" style="min-width:8.5em"${n ? '' : ' disabled'}>Clear</button></span></div>
       ${n ? `<div class="tablebox">${planHead(T, P, who, narrowed() ? 'the places chosen' : 'the world', true)}<tbody>${planSorted(P.rows, T, true).map((r, i) => planRow(r, i, T, true)).join('')}</tbody></table></div>`
           : `<p class="note">Nothing on the shortlist. Open the <a href="#plan">Plan tab</a> and select + beside the languages you want to compare, or add them above.</p>`}
-    </section>`;
+    </section>
+    ${n ? `<section class="chart">
+      <div class="plan-tablehead"><h3>Technologies</h3><span><button type="button" class="chip" id="sl-pack-csv">Builder pack (CSV)</button> <button type="button" class="chip" id="sl-pack-json">Builder pack (JSON)</button></span></div>
+      <div class="tablebox"><table class="cmptab sltech"><thead><tr><th class="pc-lang" scope="col">Language</th>${PLAN_TECHS.map(t => `<th scope="col">${esc(CFG.tech.technologies[t].label)}</th>`).join('')}</tr></thead>
+      <tbody>${P.rows.map(({ l }) => `<tr><th scope="row" class="pc-lang"><a href="${LH(l.code)}">${esc(l.name)}</a></th>${PLAN_TECHS.map(t => `<td class="cm-c">${SL_MARK[levelOf(l, t)] || SL_MARK.none}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    </section>` : ''}`;
   const redraw = () => { history.replaceState(history.state, '', slHash()); const y = scrollY; shortlistPage(); scrollTo(0, y); };
   $('#sl-t').onchange = e => { plan.t = e.target.value; redraw(); };
   $('#slresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); redraw(); };
@@ -289,6 +318,8 @@ export function shortlistPage() {
     a.href = URL.createObjectURL(blob); a.download = `ltdi-shortlist-${plan.t}.csv`; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 0);
   };
+  if ($('#sl-pack-csv')) $('#sl-pack-csv').onclick = async () => download(packCSV(await builderPack(P.rows.map(r => r.l))), 'ltdi-builder-pack.csv');
+  if ($('#sl-pack-json')) $('#sl-pack-json').onclick = async () => download(JSON.stringify(await builderPack(P.rows.map(r => r.l)), null, 2), 'ltdi-builder-pack.json', 'application/json');
   $('#sl-link').onclick = async e => {
     try { await navigator.clipboard.writeText(location.href.split('#')[0] + slHash()); e.target.textContent = 'Link copied'; } catch (err) { e.target.textContent = 'Copy the address bar'; }
   };
@@ -381,8 +412,8 @@ export function planPage() {
 
   $('#view').innerHTML = `
     <h2 class="sronly">Plan</h2>
-    <div class="controls"><span id="plregwrap">${regionPicker()}</span><span id="plctrywrap">${countryPicker()}</span><span id="pltierwrap">${tierPicker()}</span>
-      <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size ? ' hidden' : ''}>Reset filters</button>
+    <div class="controls"><span id="plregwrap">${regionPicker()}</span><span id="plctrywrap">${countryPicker()}</span><span id="pltierwrap">${tierPicker()}</span><span id="plfamwrap">${familyPicker()}</span><span id="plscwrap">${scriptPicker()}</span>
+      <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size ? ' hidden' : ''}>Reset filters</button>
     </div>
     <div class="viewbar">
       <select id="pl-from" aria-label="Starting from" title="The languages you already support. The table below ranks the ones you don't yet support by the people they'd reach online in five years.">${plan.picked ? '' : '<option value="" selected disabled hidden>Starting from…</option>'}<option value="none"${plan.from === 'none' ? ' selected' : ''}>Nothing yet</option><option value="under"${plan.picked && plan.from === 'under' ? ' selected' : ''} title="Every language offered by most worldwide services and either comfortably Medium or above overall or with enough open data for the technology">Well-served languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>A list I paste</option><optgroup label="This list">${svcOpts}</optgroup></select>
@@ -398,7 +429,7 @@ export function planPage() {
   $('#pl-from').onchange = e => { plan.from = e.target.value; plan.picked = true; plan.n = 100; redraw(); };
   $('#pl-ex').onchange = e => { plan.ex = !e.target.checked; redraw(); };
   $('#pl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
-  $('#plresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); plan.n = 100; redraw(); };
+  $('#plresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); plan.n = 100; redraw(); };
   wirePlanTable(P, redraw);
   // a pasted or typed list applies as it's typed (after a short pause), redrawing the table and the
   // recognised line only, so the box keeps its focus (and a phone its keyboard)
@@ -417,5 +448,7 @@ export function planPage() {
   wireMsel('plregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('plregwrap'); });
   wireCountries('plctrywrap', () => { redraw(); reopenCountries('plctrywrap'); });
   wireMsel('pltierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { redraw(); reopen('pltierwrap'); });
+  wireMsel('plfamwrap', familyPicker, famSel, FAMILIES.length, () => { redraw(); reopen('plfamwrap'); });
+  wireMsel('plscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { redraw(); reopen('plscwrap'); });
 }
 

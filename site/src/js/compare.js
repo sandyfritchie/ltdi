@@ -3,7 +3,7 @@
 // Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts.
 import { $, CFG, LANGS, LH, esc, people } from './core.js';
 import {
-  COUNTRY_NAMES, REGIONS, countryPicker, countrySel, inView, regionPicker, regionSel, reopen, reopenCountries,
+  COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, regionPicker, regionSel, reopen, reopenCountries,
   setCountryQuery, vSpk, wireCountries
 } from './opportunities.js';
 import { TIER_KEYS, TIER_LABEL, tierPicker, tierSel, wireMsel } from './ranking.js';
@@ -92,8 +92,8 @@ export function comparePage() {
     : `<select id="cm-p" aria-label="Provider">${Object.entries(PROV).map(([k, n]) => `<option value="${k}"${k === cmp.p ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
   $('#view').innerHTML = `
     <h2 class="sronly">Compare</h2>
-    <div class="controls"><span id="cmregwrap">${regionPicker()}</span><span id="cmctrywrap">${countryPicker()}</span><span id="cmtierwrap">${tierPicker()}</span>
-      <button type="button" class="reset" id="cmresetf"${!regionSel.size && !countrySel.size && !tierSel.size ? ' hidden' : ''}>Reset filters</button></div>
+    <div class="controls"><span id="cmregwrap">${regionPicker()}</span><span id="cmctrywrap">${countryPicker()}</span><span id="cmtierwrap">${tierPicker()}</span><span id="cmfamwrap">${familyPicker()}</span><span id="cmscwrap">${scriptPicker()}</span>
+      <button type="button" class="reset" id="cmresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size ? ' hidden' : ''}>Reset filters</button></div>
     <div class="viewbar"><select id="cm-m" aria-label="Compare"><option value="p"${cmp.m === 'p' ? ' selected' : ''}>Compare providers</option><option value="t"${cmp.m === 't' ? ' selected' : ''}>Compare technologies</option></select>
         ${what}${add}<label class="switch" title="Only the languages some columns have and others don't"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label><label class="switch"><input type="checkbox" role="switch" id="cm-none"${cmp.none ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show languages none of them support</label></div>
     <section class="chart">
@@ -106,7 +106,7 @@ export function comparePage() {
   $('#cm-m').onchange = e => { cmp.m = e.target.value; cmp.n = 100; redraw(); };
   $('#cm-diff').onchange = e => { cmp.diff = e.target.checked; cmp.n = 100; redraw(); };
   $('#cm-none').onchange = e => { cmp.none = e.target.checked; cmp.n = 100; redraw(); };
-  $('#cmresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); cmp.n = 100; redraw(); };
+  $('#cmresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); cmp.n = 100; redraw(); };
   if ($('#cm-t')) $('#cm-t').onchange = e => { cmp.t = e.target.value; cmp.provs = null; cmp.n = 100; redraw(); };
   if ($('#cm-p')) $('#cm-p').onchange = e => { cmp.p = e.target.value; cmp.techs = null; cmp.n = 100; redraw(); };
   if ($('#cm-add')) $('#cm-add').onchange = e => {
@@ -137,6 +137,8 @@ export function comparePage() {
   wireMsel('cmregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('cmregwrap'); });
   wireCountries('cmctrywrap', () => { redraw(); reopenCountries('cmctrywrap'); });
   wireMsel('cmtierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { redraw(); reopen('cmtierwrap'); });
+  wireMsel('cmfamwrap', familyPicker, famSel, FAMILIES.length, () => { redraw(); reopen('cmfamwrap'); });
+  wireMsel('cmscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { redraw(); reopen('cmscwrap'); });
 }
 // "In some of its products": which of them offer it
 function cmpPartTitle(l, [t, p]) {

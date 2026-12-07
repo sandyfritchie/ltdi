@@ -62,8 +62,8 @@ TABLES: dict[str, list[tuple[str, str, str]]] = {
          "ones said first), split graphs (vowels written in parts around a consonant), required or optional ligatures"),
         ("word_spaces", "string", "How its main script separates words, from SIL: between words, between phrases, "
          "discretionary or none"),
-        ("better_supported_relatives", "string", "Up to three related languages with a higher score, best first, from the closest "
-         "Glottolog group that has any (groups of up to 100 languages), separated by ;"),
+        ("better_supported_relatives", "string", "Up to three related languages with a higher score, written in the same main script, best first, from its own "
+         "Glottolog group or the one above it (groups of up to 100 languages), separated by ;"),
     ],
     "technologies": [
         ("id", "string", "Technology id"), ("name", "string", "Name"),
@@ -181,7 +181,8 @@ KIN_MAX = 100  # the largest Glottolog group looked in for relatives, as the sit
 
 
 def relatives(languages: list[dict]) -> dict[str, list[str]]:
-    """{code: up to three better-scored relatives}: from the closest group that has any, up to KIN_MAX languages."""
+    """{code: up to three better-scored relatives}: from the closest group that has any (its own or the one
+    above it, of up to KIN_MAX languages), writing the same main script."""
     from .families import paths
     gp, _ = paths(languages)
     score = {l["code"]: l["ltdi"] for l in languages}
@@ -190,15 +191,19 @@ def relatives(languages: list[dict]) -> dict[str, list[str]]:
     for code, p in gp.items():
         for g in p:
             members.setdefault(g, []).append(code)
+    # only close relatives (in its own group or the one above it) that write the same main script: a model,
+    # keyboard or word list for one can start the other
+    script = {l["code"]: (l.get("scripts") or [None])[0] for l in languages}
     out = {}
     for l in languages:
         if l.get("extinct") or l["code"] not in gp:
             continue
-        for g in reversed(gp[l["code"]]):
+        for g in list(reversed(gp[l["code"]]))[:2]:
             group = members[g]
             if len(group) > KIN_MAX:
                 break
-            better = sorted((c for c in group if c != l["code"] and c not in extinct and score[c] > l["ltdi"]), key=lambda c: -score[c])[:3]
+            better = sorted((c for c in group if c != l["code"] and c not in extinct and score[c] > l["ltdi"]
+                             and script[c] and script[c] == script[l["code"]]), key=lambda c: -score[c])[:3]
             if better:
                 out[l["code"]] = better
                 break

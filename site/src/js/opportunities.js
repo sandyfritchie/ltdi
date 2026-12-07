@@ -1,12 +1,13 @@
 // ---------------------------------------------------------- opportunities
 import {
-  $, BY, CFG, DATA, L, LANGS, LH, REGION_OF, TOP, countryPool, curRoute, curView, dict, esc, go, navBox, need,
+  $, BY, CFG, DATA, csvText, dataLinks, download, L, LANGS, LH, REGION_OF, TOP, countryPool, curRoute, curView, dict, esc, go, navBox, need,
   people, showValue, tierOf, topOpps
 } from './core.js';
 import { TIER_KEYS, msel, pctBand, tierPicker, tierSel, wireMsel } from './ranking.js';
-import { COMMERCIAL, ROLE_OF, SVC, TICON, TW, brief, fmtDay } from './language.js';
+import { COMMERCIAL, ROLE_OF, SVC, TICON, TW, brief, flagLabels, fmtDay } from './language.js';
 import { AREAS, GEO, onMap, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
+import { slButton } from './plan-shortlist.js';
 const WEIGHT = {
   '5y': { key: 'priority_5y', label: 'Users in five years', note: 'speakers expected to be online in five years, with a boost where that number is growing fast' },
   now: { key: 'priority_now', label: 'Users today', note: 'speakers who are online today' },
@@ -26,8 +27,12 @@ export const inRegion = l => !regionSel.size || [...regionSel].some(r => l._rg.h
 export const countrySel = new Set();
 let countryQuery = '';  // what's typed in the country drop-down's search box
 export const inCountry = l => !countrySel.size || [...countrySel].some(c => l._cc.has(c));
-// region, country and tier together (the tier set is shared by every page)
-export const inView = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0]));
+// Language family (Glottolog's top-level families with many languages or speakers) and script, several at once
+export const famSel = new Set(), scriptSel = new Set();
+export const inFamily = l => !famSel.size || famSel.has(String(l._gp[0]));
+export const inScript = l => !scriptSel.size || l._sc.some(s => scriptSel.has(s));
+// region, country, tier, family and script together (the sets are shared by every page)
+export const inView = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0])) && inFamily(l) && inScript(l);
 export const COUNTRY_NAMES = dict(Object.entries(DATA.country_names || {}));
 // A rank, with "=" where languages share a score (and so a rank): "=1,914"
 // Where the rank falls in 90% of re-scorings with other reasonable weights, goalposts and floors (ltdi.sensitivity)
@@ -35,7 +40,8 @@ const rangeText = l => l.rr && l.rr[0] !== l.rr[1] ? `${l.rr[0].toLocaleString()
 export const rankTitle = l => [l.tied ? `Tied with ${l.tied.toLocaleString()} other ${l.tied === 1 ? 'language' : 'languages'}` : '',
   rangeText(l) ? `Ranks ${rangeText(l)} under other reasonable weightings` : ''].filter(Boolean).join('\n');
 export const rankLabel = l => l.rank ? `${l.tied ? '=' : ''}${l.rank.toLocaleString()}` : '–';
-const COUNTRY_REGION = DATA.country_regions || {}, COUNTRY_ONLINE = DATA.country_online || {};
+export const COUNTRY_REGION = DATA.country_regions || {};
+const COUNTRY_ONLINE = DATA.country_online || {};
 // Speakers in view: with a region or country chosen, a language counts only its speakers in the
 // countries chosen (or the chosen regions' countries), from LinguaMeta's per-country figures; online,
 // each country's share of people using the internet. English in Africa is its speakers in Nigeria,
@@ -162,6 +168,32 @@ export function wireCountries(wrap, draw) {
   };
   d.onclick = e => { if (e.target.closest('.msel-clear')) { countrySel.clear(); countryQuery = ''; redraw(); draw(); } };
 }
+// The families: those with 30 or more living languages or 10 million speakers, by name ("Atlantic-Congo",
+// "Indo-European"); smaller families and isolates are found under all families
+const FAM_N = {}, FAM_SP = {};
+for (const l of LANGS) if (l._gp.length && !l.extinct) { const f = l._gp[0]; FAM_N[f] = (FAM_N[f] || 0) + 1; FAM_SP[f] = (FAM_SP[f] || 0) + (l.speakers || 0); }
+export const FAMILIES = Object.keys(FAM_N).filter(f => FAM_N[f] >= 30 || FAM_SP[f] >= 1e7)
+  .map(f => [f, DATA.gnodes[f][1]]).sort((a, b) => a[1].localeCompare(b[1]));
+export const familyPicker = () => msel('famsel', famSel, FAMILIES.map(([f, n]) => [f, n, '', ` <span class="cnt">${FAM_N[f].toLocaleString()}</span>`]),
+  'All families', 'All families', '', 'Show all families').replace('class="msel-pop"', 'class="msel-pop long"');
+// Every script in use, by name, with how many languages use it
+const SC_N = {};
+for (const l of LANGS) for (const s of l._sc) SC_N[s] = (SC_N[s] || 0) + 1;
+const SCRIPT_NAMES = DATA.script_names || {};
+export const SCRIPTS = Object.keys(SC_N).map(s => [s, SCRIPT_NAMES[s] || s]).sort((a, b) => a[1].localeCompare(b[1]));
+// in the address: families by glottocode (fam=atla1278), scripts by code (sc=Ethi)
+const FAM_BY_GC = Object.fromEntries(FAMILIES.map(([f]) => [DATA.gnodes[f][0], f]));
+export function famScriptParams(q) {
+  if (famSel.size) q.set('fam', [...famSel].map(f => DATA.gnodes[f][0]).join(','));
+  if (scriptSel.size) q.set('sc', [...scriptSel].join(','));
+  return q;
+}
+export function famScriptFromParams(q, full) {
+  if (q.has('fam') || full) { famSel.clear(); (q.get('fam') || '').split(',').filter(g => FAM_BY_GC[g]).forEach(g => famSel.add(FAM_BY_GC[g])); }
+  if (q.has('sc') || full) { scriptSel.clear(); (q.get('sc') || '').split(',').filter(s => SC_N[s]).forEach(s => scriptSel.add(s)); }
+}
+export const scriptPicker = () => msel('scsel', scriptSel, SCRIPTS.map(([s, n]) => [s, n, '', ` <span class="cnt">${SC_N[s].toLocaleString()}</span>`]),
+  'All scripts', 'All scripts', '', 'Show all scripts').replace('class="msel-pop"', 'class="msel-pop long"');
 export const regionPicker = () => msel('regsel', regionSel, REGIONS.map(r => [r, r, '', ` <span class="cnt">${LANGS.filter(l => l._rg.has(r)).length.toLocaleString()}</span>`]),
   'All regions', 'All regions', '', 'Show all regions');
 const regionNames = () => { const r = countrySel.size ? COUNTRIES.filter(c => countrySel.has(c)).map(c => COUNTRY_NAMES[c]) : REGIONS.filter(x => regionSel.has(x)); return r.length < 3 ? r.join(' and ') : `${r.slice(0, -1).join(', ')} and ${r.at(-1)}`; };
@@ -265,10 +297,10 @@ export async function opportunities(lang) {
   const tcount = Object.fromEntries(Object.keys(TEAMS).map(k => [k, forTeams.filter(x => x.o.teams.includes(k)).length]));
   const ecount = Object.fromEntries(Object.keys(EFFORTS).map(k => [k, forEfforts.filter(x => x.o.size === k).length]));
   const groups = oppGroups(byTeam), shown = groups.slice(0, shownGroups);
-  const filtered = (regionSel.size || tierSel.size || countrySel.size) && !focus;
+  const filtered = (regionSel.size || tierSel.size || countrySel.size || famSel.size || scriptSel.size) && !focus;
   $('#view').innerHTML = `
     ${focus ? '' : `<div class="controls">
-      <span id="orwrap">${regionPicker()}</span><span id="octrywrap">${countryPicker()}</span><span id="otierwrap">${tierPicker()}</span>
+      <span id="orwrap">${regionPicker()}</span><span id="octrywrap">${countryPicker()}</span><span id="otierwrap">${tierPicker()}</span><span id="ofamwrap">${familyPicker()}</span><span id="oscwrap">${scriptPicker()}</span>
       <button type="button" class="reset" id="oresetf"${filtered ? '' : ' hidden'}>Reset filters</button>
     </div>`}
     <div class="viewbar">
@@ -276,18 +308,25 @@ export async function opportunities(lang) {
       <select id="tmsel" aria-label="What your team works on"><option value="all">Every team (${forTeams.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k] || team === k).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
       <select id="efsel" aria-label="Effort"><option value="all">Any effort (${forEfforts.length.toLocaleString()})</option>${Object.entries(EFFORTS).map(([k, t]) => `<option value="${k}"${effort === k ? ' selected' : ''}>${t} (${ecount[k].toLocaleString()})</option>`).join('')}</select>
       ${focus ? '' : `<label class="switch"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>`}
+      <button type="button" class="dlink hide-sm" id="op-csv">Download CSV</button>
     </div>
     ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${byTeam.length} ${byTeam.length === 1 ? 'opportunity' : 'opportunities'}</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : '<h2 class="sronly">Opportunities</h2>'}
     ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">Nothing matches these filters.</p>'}
     ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
   if ($('#op-var')) $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
+  // every opportunity the filters and menus leave in, in the list's order
+  $('#op-csv').onclick = () => download(csvText([['rank', 'language', 'code', 'opportunity', 'teams', 'effort', 'priority', 'page'],
+    ...byTeam.map((x, i) => [i + 1, x.l.name, x.l.code, x.o.short || x.o.title, x.o.teams.map(t => TEAMS[t] || t).join('; '), EFFORTS[x.o.size] || x.o.size,
+      prio(x.o).toFixed(3), new URL('#opp-' + x.o.id, location.href).href])]), `ltdi-opportunities${focus ? '-' + focus.code : ''}.csv`);
   $('#tmsel').onchange = e => { team = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#efsel').onchange = e => { effort = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
-  if ($('#oresetf')) $('#oresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); shownGroups = GROUPS_SHOWN; docAll = false;
+  if ($('#oresetf')) $('#oresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); famSel.clear(); scriptSel.clear(); shownGroups = GROUPS_SHOWN; docAll = false;
     opportunities(lang); };
   if ($('#orwrap')) wireMsel('orwrap', regionPicker, regionSel, REGIONS.length, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen('orwrap'); });
   if ($('#octrywrap')) wireCountries('octrywrap', async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopenCountries('octrywrap'); });
   if ($('#otierwrap')) wireMsel('otierwrap', tierPicker, tierSel, TIER_KEYS.length, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen('otierwrap'); });
+  for (const [w, make, sel, n] of [['ofamwrap', familyPicker, famSel, FAMILIES.length], ['oscwrap', scriptPicker, scriptSel, SCRIPTS.length]])
+    if ($(`#${w}`)) wireMsel(w, make, sel, n, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen(w); });
   $('#opsel').onchange = e => { setProvider(e.target.value); team = 'all'; effort = 'all'; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   const more = $('#showmore'); if (more) more.onclick = () => { shownGroups += GROUPS_MORE; opportunities(lang); };
   const every = $('#showall'); if (every) every.onclick = () => { shownGroups = groups.length; opportunities(lang); };
@@ -337,6 +376,17 @@ export async function oppDetail(id) {
       <tbody>${kitGroups(o.kit).map(([g, ks], _, all) => (all.length > 1 ? `<tr class="kgroup"><th colspan="5" scope="colgroup">${esc(g)}</th></tr>` : '')
         + ks.map(k => `<tr><td><a href="${esc(k.link)}" target="_blank" rel="noopener">${esc(k.name)}</a></td><td>${esc(k.what)}</td><td class="nw">${esc(k.size)}</td><td class="nw">${esc(k.licence || '—')}</td><td class="nw${k.commercial === 'yes' ? ' yn-yes' : k.commercial === 'no' ? ' yn-no' : ''}">${esc(COMMERCIAL[k.commercial] || '—')}</td></tr>`).join('')).join('')}</tbody></table></div>`
     : '<p class="note">No open resources found yet in the sources tracked.</p>';
+  // for builders: the writing system's engineering flags, close better-supported relatives in the same
+  // script, and load_dataset() lines for the kit's datasets on Hugging Face
+  const kitInds = new Set(o.kit.flatMap(k => k.indicator === 'web_text_words' ? ['web_text_fineweb2', 'web_text_madlad'] : [k.indicator]));
+  const loads = [...new Set(l.hf.filter(([i]) => kitInds.has(i)).map(([, repo, cfg]) => `load_dataset("${repo}"${cfg ? `, "${cfg}"` : ''})`))];
+  const kin = l.kin.filter(c => BY[c]), flags = flagLabels(l);
+  const bits = [
+    flags.length && ['Engineering', esc(flags.join('; '))],
+    kin.length && ['Better-supported relatives', kin.map(c => `<a href="${LH(c)}" data-lang="${c}">${esc(BY[c].name)}</a>`).join(', ')],
+    loads.length && ['Load in Python', `<pre class="dbcode" id="loadpy">from datasets import load_dataset\n${esc(loads.join('\n'))}</pre><button class="chip" id="copyload">Copy</button>`],
+  ].filter(Boolean);
+  const builders = bits.length ? `<h3 class="panel-h">For builders</h3><div class="tablebox"><table class="otab obuild"><tbody>${bits.map(([h, v]) => `<tr><th scope="row">${h}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>` : '';
   const countries = l.reach_by_country.length ? `<div class="tablebox"><table class="otab opp-reach">
       <thead><tr><th>Country</th><th class="num">Speakers</th><th class="num">Online</th><th class="num">Online in 5 yrs</th></tr></thead>
       <tbody>${l.reach_by_country.map(c => `<tr><td>${esc(c.name)}</td><td class="num">${people(c.speakers)}</td>${[c.online, c.online_5y].map((v, i) => `<td class="num">${share(c.speakers * (i === 1 ? grow : 1), v)}</td>`).join('')}</tr>`).join('')}</tbody>${total(l.reach_by_country)}</table></div>` : '';
@@ -357,20 +407,24 @@ export async function oppDetail(id) {
   $('#view').innerHTML = `
     <button class="back" id="back">← Back to ${esc(l.name)}</button>
     <div class="opp-hero" style="--c:var(--opp)">
-      <h2>${esc(l.name)}: ${esc(o.short || o.title)}</h2>
+      <h2>${esc(l.name)}: ${esc(o.short || o.title)}${slButton(l).replace('class="slbtn"', 'class="slbtn inl"')}</h2>
       ${o.fact ? `<p class="why">${esc(o.fact)}</p>` : ''}
       <div class="opp-foot"><span></span><button class="chip" id="copylink">Copy link</button></div>
     </div>
-    <h3 class="panel-h">Ready to use</h3>${kit}
+    <h3 class="panel-h">Ready to use</h3>${kit}${builders}
     <h3 class="panel-h">Still needed</h3><div class="tablebox"><table class="otab">
       <thead><tr><th>Step</th><th>Notes</th></tr></thead>
       <tbody>${needs.map(([g, w]) => `<tr><td>${esc(g)}</td><td>${esc(w)}</td></tr>`).join('')}</tbody></table></div>
     ${countries ? `<h3 class="panel-h">Who it would reach</h3>${countries}` : ''}
     <details class="osrc"><summary>${TW}<h3 class="panel-h">Sources checked</h3></summary>${checked ? `<div class="tablebox"><table class="otab">
       <thead><tr><th>Source</th><th>For ${esc(l.name)}</th><th>Retrieved</th><th>Notes</th></tr></thead>
-      <tbody>${checked}</tbody></table></div>` : '<p class="note">Every data and technology source tracked here; none records anything for this language.</p>'}</details>
+      <tbody>${checked}</tbody></table></div>` : '<p class="note">Every data and technology source tracked here; none records anything for this language.</p>'}${dataLinks(l.code)}</details>
     <p class="note">Something here out of date, or a resource we've missed? <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">Send a correction on GitHub</a> or email <span class="email">${CORRECTIONS_EMAIL}</span>.</p>`;
   $('#back').onclick = () => { go('lang-' + l.code); };
+  document.querySelectorAll('.obuild a[data-lang]').forEach(a => a.onclick = e => { e.preventDefault(); go('lang-' + a.dataset.lang); });
+  if ($('#copyload')) $('#copyload').onclick = async e => {
+    try { await navigator.clipboard.writeText($('#loadpy').textContent); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select and copy'; }
+  };
   $('#copylink').onclick = async e => {
     const url = location.href.split('#')[0] + '#opp-' + o.id;
     try { await navigator.clipboard.writeText(url); e.target.textContent = 'Link copied'; }
