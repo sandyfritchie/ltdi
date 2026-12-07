@@ -115,8 +115,8 @@ async function need(...codes) {
     }));
     DATA.facts[c] = decode({ ...facts, ...d.facts });
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
-                       glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, written_in: d.written_in, shares_written: d.shares_written,
-                       script_source: d.script_source, endangerment_source: d.endangerment_source, joshi: d.joshi, ud: d.ud, census: d.census, samples: d.samples, hear: d.hear, evidence: d.evidence, licensed: d.licensed, lookalikes: d.lookalikes, literacy: d.literacy });
+                       glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source,
+                       samples: d.samples, hear: d.hear, licensed: d.licensed });
     // each opportunity's fields as most languages have them (DATA.opp_usual), then its own
     l.opportunities = d.opportunities.map(own => { const o = { ...(DATA.opp_usual || {})[own.key], ...own };
       if (o.checked === '=') o.checked = o.evidence;
@@ -221,7 +221,6 @@ document.getElementById('go').addEventListener('change', e => {
 const DIMS = [['tech', 't', '--tech'], ['data', 'd', '--data']];  // the order on a language's page
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const OT = DATA.opportunity_types;
 // Where the floor lifts a dimension, its unfloored score: what the rank goes by among languages the floor puts level
 const rawText = l => l.raw ? `Before the floor of ${DATA.config.meta.floor}: ${DIMS.filter(([k]) => k in l.raw).map(([k]) => `${CFG[k].label.toLowerCase()} ${l.raw[k].toFixed(3)}`).join(', ')}` : '';
 
@@ -468,9 +467,9 @@ const reopenCountries = wrap => { const d = $(`#${wrap} details`); if (!d) retur
   const f = d.querySelector('.msel-find'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } };
 // One opportunity as on a language's page: the action, its one line and its size; the language named
 // above it where the list spans languages
-function oppItem(o, l, showLang) {
+function oppItem(o, l) {
   return `<a class="otile ocard" href="#opp-${o.id}" title="${esc(o.title)}">
-    ${showLang ? `<span class="olang">${esc(l.name)}</span>` : ''}<span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORTS[o.size] || ''}</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}</a>`;
+    <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORTS[o.size] || ''}</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}</a>`;
 }
 
 // Grouped by language, each language where its best opportunity ranks; languages whose one opportunity is
@@ -490,7 +489,7 @@ const GROUPS_SHOWN = 20, GROUPS_MORE = 100, DOC_SHOWN = 60;
 const spk = g => { const n = g.n ?? g.l.speakers; return n ? ` <span class="ospk">${people(n)}</span>` : ''; };
 function oppGroup(g) {
   if (!g.doc) return `<section class="ogroup"><h2 class="ogh"><a href="${LH(g.l.code)}">${esc(g.l.name)}</a>${spk(g)}</h2>
-    <div class="otiles" style="--c:var(--opp)">${g.items.map(o => oppItem(o, g.l, false)).join('')}</div></section>`;
+    <div class="otiles" style="--c:var(--opp)">${g.items.map(o => oppItem(o, g.l)).join('')}</div></section>`;
   const names = docAll ? g.langs : g.langs.slice(0, DOC_SHOWN);
   return `<section class="ogroup"><h2 class="ogh">Start documenting it</h2>
     <div class="ochips" style="--c:var(--opp)">${names.map(x => `<a class="ochip" href="#opp-${x.items[0].id}">${esc(x.l.name)}${spk(x)}</a>`).join('')}${g.langs.length > names.length ? `<button type="button" class="chip" id="docall">And ${(g.langs.length - names.length).toLocaleString()} more</button>` : ''}</div></section>`;
@@ -1230,7 +1229,6 @@ function brevity(note) {
 const fmtDay = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return d; } };
 // One row of the sources table: what, any figure or detail, its source(s), when retrieved, and notes
 // a value drawn from several pages lists each: the source's name links the first, the others follow by address
-const shortUrl = u => { const m = u.match(/^https?:\/\/(?:www\.)?([^/]+)(?:\/.*\/([^/?#]+))?/); return m ? m[1] + (m[2] ? `/…/${m[2]}` : '') : u; };
 // A source's link in a word or two: the row names the item and provider, so a service's page is just its
 // Languages page unless it's something more particular; data sources keep their names
 const SRC_LINK = { 'Apple iOS QuickType keyboard features': 'Features', 'Azure Translator language features': 'Features',
@@ -1844,9 +1842,6 @@ function provCoverage(l, prov, idsOf = provIds) {
   }
   return covCache.get(key);
 }
-const provBench = prov => Object.values(CFG.tech.technologies).some(t => Object.keys(t.measured || {}).some(id => (SVC[id] || [])[2] === prov));
-const provWhat = prov => provBench(prov) ? 'services and benchmarks' : 'services';
-const covTier = v => v >= 0.9 ? 'vh' : v >= 0.6 ? 'h' : v >= 0.3 ? 'm' : 'l';
 function provMissing(o, l, prov) {  // the provider's main product for this opportunity's technology, if it lacks the language (as Ranking's orange icons)
   const t = CFG.tech.technologies[o.technology];
   const label = id => { const [name, kind] = SVC[id];
@@ -1968,7 +1963,6 @@ const keyCols = (keys, labels) => {
 };
 function mapSection() {
   if (!GEO) return '';
-  const provider = 'All';  // the Map tab is coloured by tier; the provider filter is for the Charts
   const { width: W, height: Hh, path } = GEO.basemap;
   const scored = new Set(ALL.map(l => l.code));  // extinct languages: neither scored dots nor background
   const pt = Object.fromEntries(GEO.points.map(p => [p[0], p]));
@@ -1979,28 +1973,24 @@ function mapSection() {
   const r0 = Math.max(1.7, 0.9 / px), rs = many ? Math.max(3, 2.2 / px) : Math.max(6.5, 4.5 / px), sw = many ? Math.max(0.6, 0.5 / px) : Math.max(1.6, 1.1 / px);
   mapR = { r0, rs, sw };
   const bgPath = bgDots(bg, r0);
-  const P = provider !== 'All', pn = P ? PROV_ALL[provider] : '';
-  const val = l => P ? provCoverage(l, provider).share : l.ltdi;
-  const tierKey = l => P ? covTier(val(l)) : tierOf(l)[0];
-  const tip = l => { if (!P) return `LTDI ${l.ltdi.toFixed(3)} · ${tierOf(l)[1]} · rank ${rankLabel(l)}`;
-    const c = provCoverage(l, provider); return `${esc(pn)}: ${c.n} of ${c.of} ${provWhat(provider)}`; };
+  // coloured by tier (the provider filter is for the Charts)
+  const val = l => l.ltdi, tierKey = l => tierOf(l)[0];
+  const tip = l => `LTDI ${l.ltdi.toFixed(3)} · ${tierOf(l)[1]} · rank ${rankLabel(l)}`;
   const dots = LANGS.filter(l => pt[l.code] && onMap(l)).sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || val(a) - val(b)).map(l => {
     const c = tierKey(l), p = pt[l.code];
     // out of the tab order (thousands of dots): from the keyboard, the search box above finds a language here
     return `<a href="${LH(l.code)}" tabindex="-1"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${TIERC[c]})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"
       opacity="${inView(l) ? 1 : 0.25}" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/></a>`;
   }).join('');
-  const keys = P ? ['vh', 'h', 'm', 'l'] : TIER_KEYS.map(([k]) => k);
+  const keys = TIER_KEYS.map(([k]) => k);
   const counts = Object.fromEntries(keys.map(k => [k, 0]));
   LANGS.filter(l => inView(l) && onMap(l)).forEach(l => counts[tierKey(l)]++);  // as drawn: the big languages too only when shown
-  const legendLabels = P ? { vh: provider === 'open' ? '90%+ of services' : '90%+ of its services', h: '60–90%', m: '30–60%', l: 'Under 30%' } : TIER_LABEL;
+  const legendLabels = TIER_LABEL;
   const areasOn = mapMode === 'areas' && AREAS;
   const toggle = AREAS ? `<div class="chips mapmode" role="group" aria-label="Map view">
       <button class="chip" data-mode="areas" aria-pressed="${!!areasOn}">Areas</button>
       <button class="chip" data-mode="dots" aria-pressed="${!areasOn}">Languages</button></div>` : '';
   let layer = dots, legend;
-  const colour = P ? `the share of the ${provCoverage(LANGS[0], provider).of} ${esc(provider === 'open' ? 'open source' : pn)} ${provWhat(provider)} tracked here that cover each language${provBench(provider) ? ' (a benchmark counts where it publishes a result)' : ''}`
-    : `LTDI tier (very high 0.90 and above, high 0.75–0.90, medium 0.60–0.75; below that, by what's recorded: commercial, some commercial support; open only; data only; or none recorded)`;
   if (areasOn) {
     // a region is a place here: its frame, with every area in it at full strength (English and Spanish
     // in the Americas, though their region group is Europe)
@@ -2224,28 +2214,12 @@ function miniMap(l) {
       <circle class="mring" r="0"/>
     </svg></a>`;
 }
-// The small map grows to fill the height beside the language's facts (between MINI_MIN and MINI_MAX wide);
-// once the header has wrapped (phones), it keeps its smallest size
-const MINI_MIN = 240, MINI_MAX = 420;
-function sizeMiniMap() {
-  const a = document.getElementById('minimap'), head = a && a.closest('.lhead');
-  if (!a || !head) return;  // on a language's page it fills its panel's width (styles.css)
-  const main = head.querySelector('.lmain'), score = head.querySelector('.lscore');
-  // on a phone the header is one column (styles.css, max-width 669px) and the map takes the column's width
-  if (getComputedStyle(main).display === 'contents') { a.style.width = ''; return; }
-  for (let i = 0; i < 3; i++) {  // its width changes the facts' wrapping, and so their height: settle
-    if (score.offsetTop > main.offsetTop + 4) { a.style.width = ''; return; }  // wrapped below the facts
-    const room = main.offsetHeight - (score.offsetHeight - a.offsetHeight);
-    const w = Math.round(Math.min(MINI_MAX, Math.max(MINI_MIN, room / MINI_ASPECT)));
-    if (Math.abs(w - a.offsetWidth) < 4) return;
-    a.style.width = w + 'px';
-  }
-}
-addEventListener('resize', () => { cancelAnimationFrame(sizeMiniMap.raf); sizeMiniMap.raf = requestAnimationFrame(() => { sizeMiniMap(); frameMiniMap(); }); });
+// the small map fills its panel's width (styles.css); on a resize, it's framed again
+let miniRaf = 0;
+addEventListener('resize', () => { cancelAnimationFrame(miniRaf); miniRaf = requestAnimationFrame(frameMiniMap); });
 function bindMiniMap(l) {
   const a = document.getElementById('minimap'), svg = a && a.querySelector('svg');
   if (!svg) return;
-  sizeMiniMap();
   if (!GEO) return;
   frameMiniMap();
   const svgw = +svg.getAttribute('viewBox').split(' ')[2], { width: W } = GEO.basemap;
@@ -3628,7 +3602,11 @@ let openedForPrint = [];
 addEventListener('beforeprint', () => { openedForPrint = [...document.querySelectorAll('details.more:not([open])')]; openedForPrint.forEach(d => { d.open = true; }); });
 addEventListener('afterprint', () => { openedForPrint.forEach(d => { d.open = false; }); openedForPrint = []; });
 // once the first view is drawn, the map's file loads in the background, ready for the Map tab
-addEventListener('load', () => setTimeout(loadGeo, 300));
+// the map's data ahead of time, but not on phones or when the browser asks to save data: there it loads when a map is shown
+addEventListener('load', () => {
+  if ((navigator.connection && navigator.connection.saveData) || matchMedia('(max-width: 640px)').matches) return;
+  setTimeout(loadGeo, 300);
+});
 // A link the data supplies goes only to a web address: one that would run script (javascript:, data:)
 // isn't followed, whatever a source's record holds
 document.addEventListener('click', e => {

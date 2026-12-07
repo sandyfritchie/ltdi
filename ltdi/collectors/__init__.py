@@ -109,6 +109,22 @@ def _write_mappings(name: str) -> None:
         w.writerows(rows)
 
 
+def _record_failure(name: str, why: str) -> None:
+    """A collector that failed in the audit: one row in data/checks/mappings.csv (kind "failed"), beside the
+    matches it last recorded, which a later successful run replaces."""
+    import csv
+    rows = []
+    if MAPPINGS.exists():
+        with MAPPINGS.open(encoding="utf-8") as f:
+            rows = [r for r in csv.DictReader(f) if not (r["collector"] == name and r["kind"] == "failed")]
+    rows.append({"collector": name, "kind": "failed", "label": why[:200], "ltdi": "", "how": "collector failed"})
+    rows.sort(key=lambda r: (r["collector"], r["kind"], r["label"].lower()))
+    with MAPPINGS.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["collector", "kind", "label", "ltdi", "how"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+
 def run(name: str, accept: bool = False, map_only: bool = False) -> int:
     import json
 
@@ -161,10 +177,11 @@ def main(argv=None) -> None:
         if not a.map_only:
             run(name, a.accept)
             continue
-        try:  # an audit carries on past a collector that fails
+        try:  # an audit carries on past a collector that fails, recording the failure for the review
             run(name, map_only=True)
         except Exception as e:  # noqa: BLE001
             print(f"{name}: failed: {e}")
+            _record_failure(name, f"{type(e).__name__}: {e}")
 
 
 if __name__ == "__main__":

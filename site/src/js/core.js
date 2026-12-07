@@ -118,8 +118,8 @@ export async function need(...codes) {
     }));
     DATA.facts[c] = decode({ ...facts, ...d.facts });
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
-                       glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, written_in: d.written_in, shares_written: d.shares_written,
-                       script_source: d.script_source, endangerment_source: d.endangerment_source, joshi: d.joshi, ud: d.ud, census: d.census, samples: d.samples, hear: d.hear, evidence: d.evidence, licensed: d.licensed, lookalikes: d.lookalikes, literacy: d.literacy });
+                       glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source,
+                       samples: d.samples, hear: d.hear, licensed: d.licensed });
     // each opportunity's fields as most languages have them (DATA.opp_usual), then its own
     l.opportunities = d.opportunities.map(own => { const o = { ...(DATA.opp_usual || {})[own.key], ...own };
       if (o.checked === '=') o.checked = o.evidence;
@@ -224,7 +224,6 @@ document.getElementById('go').addEventListener('change', e => {
 export const DIMS = [['tech', 't', '--tech'], ['data', 'd', '--data']];  // the order on a language's page
 export const $ = (s, el = document) => el.querySelector(s);
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const OT = DATA.opportunity_types;
 // Where the floor lifts a dimension, its unfloored score: what the rank goes by among languages the floor puts level
 export const rawText = l => l.raw ? `Before the floor of ${DATA.config.meta.floor}: ${DIMS.filter(([k]) => k in l.raw).map(([k]) => `${CFG[k].label.toLowerCase()} ${l.raw[k].toFixed(3)}`).join(', ')}` : '';
 

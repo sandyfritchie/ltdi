@@ -200,9 +200,9 @@ export const reopenCountries = wrap => { const d = $(`#${wrap} details`); if (!d
   const f = d.querySelector('.msel-find'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } };
 // One opportunity as on a language's page: the action, its one line and its size; the language named
 // above it where the list spans languages
-function oppItem(o, l, showLang) {
+function oppItem(o, l) {
   return `<a class="otile ocard" href="#opp-${o.id}" title="${esc(o.title)}">
-    ${showLang ? `<span class="olang">${esc(l.name)}</span>` : ''}<span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORTS[o.size] || ''}</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}</a>`;
+    <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORTS[o.size] || ''}</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}</a>`;
 }
 
 // Grouped by language, each language where its best opportunity ranks; languages whose one opportunity is
@@ -222,7 +222,7 @@ const GROUPS_SHOWN = 20, GROUPS_MORE = 100, DOC_SHOWN = 60;
 const spk = g => { const n = g.n ?? g.l.speakers; return n ? ` <span class="ospk">${people(n)}</span>` : ''; };
 function oppGroup(g) {
   if (!g.doc) return `<section class="ogroup"><h2 class="ogh"><a href="${LH(g.l.code)}">${esc(g.l.name)}</a>${spk(g)}</h2>
-    <div class="otiles" style="--c:var(--opp)">${g.items.map(o => oppItem(o, g.l, false)).join('')}</div></section>`;
+    <div class="otiles" style="--c:var(--opp)">${g.items.map(o => oppItem(o, g.l)).join('')}</div></section>`;
   const names = docAll ? g.langs : g.langs.slice(0, DOC_SHOWN);
   return `<section class="ogroup"><h2 class="ogh">Start documenting it</h2>
     <div class="ochips" style="--c:var(--opp)">${names.map(x => `<a class="ochip" href="#opp-${x.items[0].id}">${esc(x.l.name)}${spk(x)}</a>`).join('')}${g.langs.length > names.length ? `<button type="button" class="chip" id="docall">And ${(g.langs.length - names.length).toLocaleString()} more</button>` : ''}</div></section>`;

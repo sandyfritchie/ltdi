@@ -81,12 +81,7 @@
   --writing: #b07a1c;
   --data: #25804f;
   --tech: #5d4cb3;
-  --tier-vh: #1f5f8b;
-  --tier-h: #4f87ad;
-  --tier-m: #8fb0c7;
-  --tier-l: #c9d7e1;
-  --tier-ink-light: #16201d;
-  --tier-ink-dark: #ffffff;
+  --pv-on: #5d4cb3; --pv-on-ink: #fff; --pv-pale: #d3cef2; --pv-pale-ink: #1d1650;  /* technology chips: offered, open only */
   --track: #e6ebe9;
   --ord-full: #184f95; --ord-part: #2d74cf; --ord-open: #86b6ef; --ord-none: #e3e8e6;
   --on-full: #ffffff; --on-part: #ffffff; --on-open: #0d2a4d;
@@ -104,9 +99,8 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #101614; --surface: #17201d; --ink: #e5ece9; --muted: #98a6a1; --rule: #2a3632;
-    --accent: #7db4dc; --writing: #d9a54a; --data: #6fcf98; --tech: #a89cf0; --opp: #7db4dc; --opp-ink: #7db4dc; --opp-on: #0f1a20; --yes: #8db8ea; --no: #e9a061; --cross: #ef7a7a;
-    --tier-vh: #7db4dc; --tier-h: #4f87ad; --tier-m: #36607d; --tier-l: #263f50;
-    --tier-ink-light: #0f1a20; --tier-ink-dark: #e5ece9; --track: #24302c; color-scheme: dark;
+    --accent: #7db4dc; --writing: #d9a54a; --data: #6fcf98; --tech: #a89cf0; --opp: #7db4dc; --opp-ink: #7db4dc; --opp-on: #0f1a20; --pv-on: #a89cf0; --pv-on-ink: #17112f; --pv-pale: #3a3460; --pv-pale-ink: #e5e1fb; --yes: #8db8ea; --no: #e9a061; --cross: #ef7a7a;
+    --track: #24302c; color-scheme: dark;
     --ord-full: #9ec5f4; --ord-part: #5598e7; --ord-open: #256abf; --ord-none: #26322e;
     --on-full: #0d2a4d; --on-part: #0d2a4d; --on-open: #ffffff;
     --pct-4: #7fb0ee; --pct-3: #a6c8f2; --pct-2: #e9a061; --pct-1: #f27f52;
@@ -117,9 +111,8 @@
 }
 :root[data-theme="dark"] {
   --bg: #101614; --surface: #17201d; --ink: #e5ece9; --muted: #98a6a1; --rule: #2a3632;
-  --accent: #7db4dc; --writing: #d9a54a; --data: #6fcf98; --tech: #a89cf0; --opp: #7db4dc; --opp-ink: #7db4dc; --opp-on: #0f1a20; --yes: #8db8ea; --no: #e9a061; --cross: #ef7a7a;
-  --tier-vh: #7db4dc; --tier-h: #4f87ad; --tier-m: #36607d; --tier-l: #263f50;
-  --tier-ink-light: #0f1a20; --tier-ink-dark: #e5ece9; --track: #24302c; color-scheme: dark;
+  --accent: #7db4dc; --writing: #d9a54a; --data: #6fcf98; --tech: #a89cf0; --opp: #7db4dc; --opp-ink: #7db4dc; --opp-on: #0f1a20; --pv-on: #a89cf0; --pv-on-ink: #17112f; --pv-pale: #3a3460; --pv-pale-ink: #e5e1fb; --yes: #8db8ea; --no: #e9a061; --cross: #ef7a7a;
+  --track: #24302c; color-scheme: dark;
   --ord-full: #9ec5f4; --ord-part: #5598e7; --ord-open: #256abf; --ord-none: #26322e;
   --on-full: #0d2a4d; --on-part: #0d2a4d; --on-open: #ffffff;
   --pct-4: #7fb0ee; --pct-3: #a6c8f2; --pct-2: #e9a061; --pct-1: #f27f52;
@@ -326,8 +319,8 @@ table.ranktab { table-layout: fixed; }
 .ranktab .gaps .pv-i .ticon, .legend .pv-i .ticon, .rgap .pv-i .ticon { width: 14px; height: 14px; }
 .legend .pv-i { display: inline-flex; }  /* centred, not the key's row of icon and label */
 .legend .switch.keysw { margin-left: auto; color: var(--ink); }  /* above the Technology support column it filters by */
-.pv-i.on { background: #5d4cb3; color: #fff; } .pv-i.on .ticon { stroke-width: 2.3; }
-.pv-i.pale { background: #d3cef2; color: #1d1650; } .pv-i.pale .ticon { stroke-width: 2.1; }
+.pv-i.on { background: var(--pv-on); color: var(--pv-on-ink); } .pv-i.on .ticon { stroke-width: 2.3; }
+.pv-i.pale { background: var(--pv-pale); color: var(--pv-pale-ink); } .pv-i.pale .ticon { stroke-width: 2.1; }
 .pv-i.off { background: #c62828; color: #fff; } .pv-i.off .ticon { stroke-width: 2.3; }
 .pv-i.na { background: color-mix(in srgb, var(--muted) 16%, transparent); color: var(--muted); }
 a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -464,7 +457,6 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .lrank { margin-top: 6px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .snote { margin-top: 6px; font-size: 13px; color: var(--muted); }
 .snote b { color: var(--ink); font-weight: 700; }
-.tier.sm { font-size: 10px; padding: 2px 5px; vertical-align: 1px; }
 .email { font-family: var(--font-mono); font-size: .92em; user-select: all; }
 details.prov { margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 10px; font-size: 13px; }
 /* a language page's sources: one small grey panel under Opportunities */
@@ -498,18 +490,14 @@ sup.mk { font-size: 11px; color: var(--muted); margin-inline-start: 1px; }
 .mkey { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; color: var(--muted); }
 details.prov ul { margin: 8px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; max-width: 80ch; }
 details.prov li { overflow-wrap: anywhere; }
-.mapcol { display: flex; flex-direction: column; align-items: stretch; margin-top: 8px; width: min-content; max-width: 100%; }  /* as wide as the map */
 .lsub { display: flex; justify-content: flex-end; }
 .lrk { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
 .lrk .lrank { white-space: nowrap; }
 .lnotes { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
 .lnotes:empty { display: none; }
-.mapcol .minimap { margin-top: 10px; align-self: flex-end; }
 .codes { display: inline-block; vertical-align: baseline; margin-inline-start: 6px; padding: 3px 8px; border: 1px solid var(--rule); border-radius: 6px;
   background: var(--surface); font: 400 11px/1.45 var(--font-body); font-stretch: normal; color: var(--muted); white-space: nowrap; }
 .codes a.code { font-family: var(--font-mono); font-weight: 600; }
-.facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 8px; color: var(--muted); font-size: 14px; }
-.facts .fgroup { display: inline-flex; flex-wrap: wrap; gap: 6px 22px; }  /* a figure and its source link wrap together */
 /* a note about a fact, behind a small "i" */
 details.info { display: inline-block; position: relative; margin-inline-start: 6px; vertical-align: 1px; }
 h2 details.info { vertical-align: 6px; font-size: 14px; letter-spacing: 0; font-stretch: normal; }  /* beside a language's name */
@@ -525,12 +513,7 @@ details.info summary:hover, details.info[open] summary { border-color: var(--ink
 .info-pop { position: absolute; top: 22px; left: -8px; z-index: 30; width: min(340px, calc(100vw - 32px)); padding: 10px 12px; background: var(--surface);
   border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .12); color: var(--ink); font-size: 13px; line-height: 1.5; font-weight: 400; }
 .info-src { display: block; margin-top: 6px; color: var(--muted); }
-.facts b { color: var(--ink); font-weight: 600; }
 .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
-.dims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
-a.indlink { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--muted); }
-a.indlink:hover { color: var(--accent); }
-@media (max-width: 860px) { .dims { grid-template-columns: 1fr; } }
 .dim { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 16px 8px; min-width: 0; }
 .dim h3, .dim .lp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 10px; font: 700 18px var(--font-display); font-stretch: 88%; }  /* as every panel's heading */
 .dim h3, .dim .lp-head { flex-wrap: wrap; min-height: 37px; align-content: center; }  /* every panel's heading the same height as the tech panel's (with its menu and button), its title, controls and figure centred in it, so all three panels' titles sit at the same height */
@@ -540,7 +523,6 @@ a.indlink:hover { color: var(--accent); }
 .dim .lp-head #lpsel.off { visibility: hidden; }  /* until a technology is open, keeping its place */
 .dim .lp-head #lpsel { margin-left: auto; align-self: center; width: 13em; max-width: 100%; font: 15px var(--font-body); }
 @media (max-width: 640px) { .dim .lp-head .xall { order: 3; } .dim .lp-head #lpsel { order: 4; margin-left: 0; width: 100%; } .dim .lp-head #lpsel.off { display: none; } }  /* on phones the button first, the menu (hidden until Show all) beneath it */
-.dim.wide { grid-column: 1 / -1; }
 /* the language page's Technology, Data and Opportunities: three tiles in a row, each opening out across it into its panel */
 /* closed tiles share their row, however many there are; open panels take a row each, below them, in the page's
    order (language.js arranges them so, so Tab order follows what's on screen) */
@@ -700,7 +682,6 @@ nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--
 .otile.ocard .osize { position: static; margin-left: auto; font: 600 13px/1.5 var(--font-body); color: var(--c); }
 .otile.ocard .ticon { width: 18px; height: 18px; }
 a.otile.ocard:hover b { text-decoration: none; }
-.otile .olang { font-size: 12px; font-weight: 600; color: var(--opp-ink); padding-inline-end: 26px; }
 .opp-list { margin-top: 14px; display: grid; gap: 18px; }
 .sidemain > .sronly + .opp-list { margin-top: 20px; }  /* the first language's name clear of the menus above */
 .opp-list .otiles { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
@@ -715,10 +696,6 @@ a.otile.ocard:hover b { text-decoration: none; }
 a.otile { color: inherit; text-decoration: none; }
 a.otile:hover { border-color: var(--c); }
 a.otile:hover b { text-decoration: underline; }
-.opps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.opp { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 14px; }
-.opp .prio { grid-row: span 5; font: 800 22px/1 var(--font-display); font-stretch: 80%; text-align: right; font-variant-numeric: tabular-nums; }
-.opp .prio small { display: block; font: 500 10px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
 .opp-prov { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink); }
 .opp-prov .xmark { color: var(--cross); font-weight: 700; flex: none; }
 .more { margin-top: 12px; }
@@ -797,8 +774,6 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 #tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: var(--bg); font: 13px/1.4 var(--font-body); padding: 7px 9px; border-radius: 6px; max-width: 280px; box-shadow: 0 2px 8px rgb(0 0 0 / .15); }
 .opp-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; font-size: 13px; color: var(--muted); }
 .opp-foot a { font-weight: 600; }
-details.method { margin-top: 24px; border-top: 1px solid var(--rule); padding-top: 12px; }
-details.method summary { cursor: pointer; font: 700 15px var(--font-display); font-stretch: 90%; }
 .opp-hero { background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--c); border-radius: 8px; padding: 16px 18px; display: grid; gap: 8px; margin-top: 8px; }
 .opp-hero h2 { font: 800 clamp(24px, 4vw, 34px)/1.1 var(--font-display); font-stretch: 82%; margin: 0; text-wrap: balance; }
 .why { font-size: 18px; margin: 0; max-width: 64ch; }
@@ -869,7 +844,6 @@ details.method summary { cursor: pointer; font: 700 15px var(--font-display); fo
 .plantab th, .plantab td { padding-left: 7px; padding-right: 7px; } .plantab th:first-child, .plantab td:first-child { padding-left: 12px; }
 .plantab th { white-space: normal; vertical-align: bottom; line-height: 1.3; } .plantab .small, .muted.small { font-size: 12.5px; } .plantab .muted { color: var(--muted); }
 .panel-h { font: 700 20px var(--font-display); font-stretch: 85%; margin: 28px 0 10px; }
-@media (max-width: 520px) { .opp { grid-template-columns: 1fr; } .opp .prio { grid-row: auto; text-align: left; } .opp .prio small { display: inline; margin-left: 6px; } }
 
 /* Printing (or saving as PDF) a language's page, a Plan table or any view: the content only, without the
    menus, filters and buttons, wide tables printed whole, and the colours kept */

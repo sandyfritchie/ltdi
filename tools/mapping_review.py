@@ -15,6 +15,7 @@ without writing records. This picks out the kinds of match that have gone wrong 
                        from one source matched to the same language, so their values may be added
                        together or one may overwrite the other
   not matched          labels and names that matched nothing, so their data is left out
+  collector failed     a collector that stopped with an error during the audit, so its matches are the last recorded
 
 Writes data/checks/mapping_review.csv and prints a count of each, by collector.
 Run: python tools/mapping_review.py
@@ -68,6 +69,9 @@ def main() -> int:
             add("qualifier dropped", r)
         if how.startswith("not matched"):
             add("not matched", r)
+        if r["kind"] == "failed":
+            add("collector failed", r)
+            continue
         if r["ltdi"]:
             by_code[(r["collector"], r["kind"] == "name", r["ltdi"])].append(r)
     for (collector, is_name, code), rs in sorted(by_code.items()):
@@ -82,7 +86,7 @@ def main() -> int:
             labels = sorted({r["label"] for r in rs}, key=str.lower)
             add("several labels", rs[0], code, " | ".join(labels), "; ".join(sorted({r["how"] for r in rs})))
 
-    order = ["several labels", "most-spoken member", "script dropped", "no script recorded", "qualifier dropped", "not matched"]
+    order = ["collector failed", "several labels", "most-spoken member", "script dropped", "no script recorded", "qualifier dropped", "not matched"]
     out.sort(key=lambda r: (order.index(r["check"]), r["collector"], r["label"].lower()))
     with OUT.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["check", "collector", "kind", "label", "ltdi", "name", "how"], lineterminator="\n")

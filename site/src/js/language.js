@@ -303,7 +303,6 @@ function brevity(note) {
 export const fmtDay = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return d; } };
 // One row of the sources table: what, any figure or detail, its source(s), when retrieved, and notes
 // a value drawn from several pages lists each: the source's name links the first, the others follow by address
-const shortUrl = u => { const m = u.match(/^https?:\/\/(?:www\.)?([^/]+)(?:\/.*\/([^/?#]+))?/); return m ? m[1] + (m[2] ? `/…/${m[2]}` : '') : u; };
 // A source's link in a word or two: the row names the item and provider, so a service's page is just its
 // Languages page unless it's something more particular; data sources keep their names
 const SRC_LINK = { 'Apple iOS QuickType keyboard features': 'Features', 'Azure Translator language features': 'Features',

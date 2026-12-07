@@ -34,7 +34,7 @@ SHARD_SIZE = 50  # languages per detail file (opening a language loads its file:
 
 
 SUMMARY = ("code", "name", "autonym", "iso_639_3", "speakers", "region", "ltdi", "rank", "tied", "tier", "gaps", "endangerment")
-PROFILE = ("glottocode", "script_names", "script_source", "endangerment_source", "note", "source", "written_in", "shares_written", "joshi", "ud", "census")  # shown only on the language's own page
+PROFILE = ("glottocode", "script_names", "note", "source")  # shown only on the language's own page
 # Left out of a language's country list: places with no permanent population, and CLDR's
 # pseudo-regions (LinguaMeta lists them without speaker counts)
 # Region filter: one letter per region group, as the page reads them
@@ -327,8 +327,8 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
         for r in csv.DictReader((DATA / "sensitivity.csv").open(encoding="utf-8")):
             rr[r["code"]] = [int(r["rank_p5"]), int(r["rank_p95"])]
     fam, isolates = families
-    from .demand import language_literacy, official
-    off, lit = official(), language_literacy()  # CLDR: official status and literacy by country (ltdi.demand)
+    from .demand import official
+    off = official()  # CLDR: official status by country (ltdi.demand)
     node_id: dict[str, int] = {}
     for p in fam.values():
         for g in p:
@@ -373,13 +373,11 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
             opps.append(o)
         details[l["code"]] = {"dimensions": l["dimensions"], "facts": facts, "opportunities": opps,
                               **({"licensed": licensed[l["code"]]} if l["code"] in licensed else {}),
-                              "reach_by_country": l["reach_by_country"], "evidence": l.get("evidence"),
+                              "reach_by_country": l["reach_by_country"],
                               # where it's mainly spoken: not the countries only a census adds (immigrant and
                               # diaspora communities), unless those are all there are
                               "countries": [c["name"] for c in l["countries"] if c["code"] not in NOT_PLACES
                                             and (not c.get("census_only") or all(x.get("census_only") for x in l["countries"]))],
-                              **({"lookalikes": eng[l["code"]]["lookalikes"]} if "lookalikes" in eng.get(l["code"], {}) else {}),
-                              **({"literacy": lit[l["code"]]} if l["code"] in lit else {}),
                               **{k: l.get(k) for k in PROFILE}}
         langs.append({k: l.get(k) for k in SUMMARY} | ({"autonym": " · ".join(n for _, n in l["autonyms"])} if l.get("autonyms") else {}) | {
             "scores": {k: d["score"] for k, d in l["dimensions"].items()},

@@ -103,6 +103,7 @@ jobs:
           python -m pytest tests -q --deselect tests/test_golden.py::test_top_50_and_sentinels_unchanged
           UPDATE_GOLDEN=1 python -m pytest tests/test_golden.py -q
       - name: Change guard (a scheduled run that moves scores or speakers too far stops here, unpublished; ltdi/guard.py)
+        id: guard
         env:
           LTDI_ACCEPT: ${{ github.event_name == 'schedule' && '0' || '1' }}
         run: python -m ltdi.guard
@@ -123,5 +124,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue create --title "Measured datasets refresh didn't finish ($(date -u +%Y-%m-%d))" \
-            --body "The quarterly re-measurement stopped: see ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. If a dataset shrank because a download failed, rerun the failed jobs; if the change is real, run \`python tools/measured.py ingest DIR --force\` with the run's artifacts."
+          run="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ "${{ steps.guard.outcome }}" = "failure" ]; then
+            body="The change guard held the quarterly re-measurement: scores or speaker counts moved more than real change usually would. The list is in the run's summary: $run. If the changes are real, run the workflow by hand (Run workflow), which accepts them."
+          else
+            body="The quarterly re-measurement stopped: see $run. If a dataset shrank because a download failed, rerun the failed jobs; if the change is real, run \`python tools/measured.py ingest DIR --force\` with the run's artifacts."
+          fi
+          gh issue create --title "Measured datasets refresh didn't finish ($(date -u +%Y-%m-%d))" --body "$body"

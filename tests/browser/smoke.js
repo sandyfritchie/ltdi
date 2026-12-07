@@ -103,6 +103,56 @@ const fail = [];
   const [addr, n] = await p.evaluate(() => [location.hash, document.querySelector('#nfilters').textContent]);
   if (addr !== '#charts' || n !== '0') fail.push(`Back then Forward to #charts: at ${addr} with ${n} filters`);
   await p.close();
+  // the language page: its tiles open (and pass the accessibility check open, in both themes), four facts fit a phone,
+  // a sample in two scripts with its romanisation, the player after leaving and coming back, and the printed page
+  {
+    const q = await b.newPage({ viewport: { width: 390, height: 844 } });
+    await q.goto(BASE + '/language/abq'); await q.waitForSelector('.pfacts');
+    const over = await q.$$eval('.pfacts .pfact', (fs) => fs.filter(f => f.getBoundingClientRect().right > f.closest('.pfacts').getBoundingClientRect().right + 1).length);
+    if (over || (await q.$$('.pfacts .pfact')).length < 4) fail.push(`phone: Abaza's facts don't fit (${over} past the edge)`);
+    await q.goto(BASE + '/language/cmn'); await q.waitForSelector('.sample');
+    if ((await q.$$('.sample')).length < 2 || !(await q.$('.sample .translit'))) fail.push('Mandarin: two samples and a romanisation expected');
+    // a second of silence in place of the recording, which the checks can't download
+    const wav = Buffer.alloc(44 + 8000); wav.write('RIFF', 0); wav.writeUInt32LE(36 + 8000, 4); wav.write('WAVEfmt ', 8);
+    wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(8000, 28);
+    wav.writeUInt16LE(1, 32); wav.writeUInt16LE(8, 34); wav.write('data', 36); wav.writeUInt32LE(8000, 40); wav.fill(128, 44);
+    await q.route(/upload\.wikimedia\.org/, r => r.fulfill({ status: 200, contentType: 'audio/wav', body: wav }));
+    await q.goto(BASE + '/language/ca'); await q.waitForSelector('.hear .play');
+    await q.goto(BASE + '/'); await q.waitForSelector('.ranktab');
+    await q.goBack(); await q.waitForSelector('.hear .play');
+    await q.click('.hear .play'); await q.waitForTimeout(400);
+    if (!(await q.$('.hear .player.playing'))) fail.push('the player doesn\u2019t play after leaving the page and coming back');
+    await q.close();
+    for (const scheme of ['light', 'dark']) {
+      const r = await b.newPage({ viewport: { width: 1280, height: 900 }, colorScheme: scheme });
+      await r.goto(BASE + '/language/yo'); await r.waitForSelector('.lp-face');
+      for (const k of ['tech', 'data', 'opps']) await r.click(`.lpanel[data-panel=${k}] .lp-face`);
+      await r.click('.dtile.tk .dt-btn'); await r.waitForTimeout(300);
+      if ((await r.$$('.lpanel.open')).length !== 3) fail.push('language page: the three tiles didn\u2019t all open');
+      await r.addScriptTag({ content: axe });
+      const vs = await r.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map(x => `${x.id} (${x.impact}) x${x.nodes.length}: ${x.nodes[0].target.join(' ')}`));
+      vs.forEach(x => fail.push(`${scheme} /language/yo, tiles open, accessibility: ${x}`));
+      if (scheme === 'light') {
+        await r.emulateMedia({ media: 'print' });
+        const shown = await r.$$eval('.lpanel .lp-full', fs => fs.filter(f => f.getBoundingClientRect().height > 0).length);
+        const buttons = await r.$$eval('button', bs => bs.filter(x => x.getBoundingClientRect().width > 0 && !x.matches('.sort, .lp-close, .dt-btn')).length);
+        if (shown !== 3 || buttons) fail.push(`printed language page: ${shown} of 3 panels, ${buttons} buttons showing`);
+      }
+      await r.close();
+    }
+  }
+  // the map's big-languages switch takes them off the map and out of the key's counts
+  {
+    const q = await b.newPage({ viewport: { width: 1280, height: 900 } });
+    await q.goto(BASE + '/#map'); await q.waitForSelector('#worldmap');
+    await q.click('.mapmode [data-mode=dots]'); await q.waitForTimeout(500);
+    const key = () => q.$eval('.legend.map', e => e.textContent.replace(/\s+/g, ' '));
+    const dots = () => q.$$eval('#worldmap circle.sdot', c => c.length);
+    const [k1, d1] = [await key(), await dots()];
+    await q.click('label:has(#mmajors)'); await q.waitForTimeout(500);
+    if (await key() === k1 || await dots() >= d1) fail.push('map: the big-languages switch changed neither the dots nor the key');
+    await q.close();
+  }
   // accessibility, both themes
   for (const scheme of ['light', 'dark']) for (const v of ['/', '/#map', '/#charts', '/#opportunities', '/#plan', '/#compare', '/#about', '/#providers', '/language/yo', '/language/xx']) {
     const q = await b.newPage({ viewport: { width: 1280, height: 900 }, colorScheme: scheme });
@@ -113,5 +163,5 @@ const fail = [];
   }
   await b.close();
   if (fail.length) { console.error(fail.join('\n')); process.exit(1); }
-  console.log(`browser checks passed: ${VIEWS.length} views at 3 widths, filters without layout shift, addresses, accessibility in both themes`);
+  console.log(`browser checks passed: ${VIEWS.length} views at 3 widths, filters without layout shift, addresses, the language page's tiles, player and print, the map's switch, accessibility in both themes`);
 })();
