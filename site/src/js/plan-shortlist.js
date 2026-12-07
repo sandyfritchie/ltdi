@@ -68,7 +68,7 @@ export function planFromHash(h) {
   // link shows the same table to everyone; a bare #plan (the tab) keeps the settings already chosen
   const q = new URLSearchParams((h.split('?')[1]) || ''), full = q.has('t');
   if (q.get('t') && PLAN_TECHS.includes(q.get('t'))) plan.t = q.get('t');
-  // until a starting point is chosen, the menu says "Starting from…" over the default, well-served languages
+  // until a starting point is chosen, the menu shows the default, well-served languages, unchosen
   if (q.get('from')) { plan.from = q.get('from'); plan.picked = true; } else if (full) { plan.from = 'under'; plan.picked = false; }
   if (q.has('codes') || full) plan.codes = q.get('codes') || '';
   if (q.has('ex') || full) plan.ex = q.get('ex') !== '0';
@@ -197,6 +197,10 @@ const saveShortlist = () => { try { localStorage.setItem('ltdi-shortlist', JSON.
 const onShortlist = code => shortlist.includes(code);
 export const slButton = l => { const on = onShortlist(l.code);
   return `<button type="button" class="slbtn" data-sl="${l.code}" aria-pressed="${on}" title="${on ? 'On your shortlist' : 'Add to your shortlist'}" aria-label="${on ? 'Remove' : 'Add'} ${esc(l.name)} ${on ? 'from' : 'to'} the shortlist">${on ? '✓' : '+'}</button>`; };
+// The link to the shortlist, with its count, on Plan and Compare
+export const slChip = () => `<a class="chip slchip" href="${slHash()}">Shortlist (<span class="slcount">${shortlist.length}</span>)</a>`;
+// The shortlist's languages on Compare, with the region or country in view
+const slCompare = () => `#compare?l=${shortlist.join(',')}${regionSel.size ? `&r=${[...regionSel].join('|')}` : ''}${countrySel.size ? `&ctry=${[...countrySel].join(',')}` : ''}`;
 function slHash() {
   const q = new URLSearchParams({ codes: shortlist.join(','), t: plan.t });
   if (plan.com) q.set('com', '1');
@@ -291,7 +295,7 @@ export function shortlistPage() {
       <p class="note sl-msg" id="sl-msg" aria-live="polite"></p>
     </section>
     <section class="chart">
-      <div class="plan-tablehead"><h3>${n ? `${n} ${n === 1 ? 'language' : 'languages'}: ${people(sum5)} ${who} in five years (${pct(sum5 / (P.total || 1))} of ${narrowed() ? `all in ${esc(countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c]).join(', ') : [...regionSel].join(', '))}` : 'the world\u2019s'}), ${people(sum0)} today` : 'No languages yet'}</h3><span><button type="button" class="chip" id="sl-csv"${n ? '' : ' disabled'}>Download CSV</button> <button type="button" class="chip" id="sl-link"${n ? '' : ' disabled'}>Copy link</button> <button type="button" class="chip" id="sl-clear" style="min-width:8.5em"${n ? '' : ' disabled'}>Clear</button></span></div>
+      <div class="plan-tablehead"><h3>${n ? `${n} ${n === 1 ? 'language' : 'languages'}: ${people(sum5)} ${who} in five years (${pct(sum5 / (P.total || 1))} of ${narrowed() ? `all in ${esc(countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c]).join(', ') : [...regionSel].join(', '))}` : 'the world\u2019s'}), ${people(sum0)} today` : 'No languages yet'}</h3><span><a class="chip" id="sl-cmp" href="${slCompare()}"${n ? '' : ' aria-disabled="true"'}>Compare these</a> <button type="button" class="chip" id="sl-csv"${n ? '' : ' disabled'}>Download CSV</button> <button type="button" class="chip" id="sl-link"${n ? '' : ' disabled'}>Copy link</button> <button type="button" class="chip" id="sl-clear" style="min-width:8.5em"${n ? '' : ' disabled'}>Clear</button></span></div>
       ${n ? `<div class="tablebox">${planHead(T, P, who, narrowed() ? 'the places chosen' : 'the world', true)}<tbody>${planSorted(P.rows, T, true).map((r, i) => planRow(r, i, T, true)).join('')}</tbody></table></div>`
           : `<p class="note">Nothing on the shortlist. Open the <a href="#plan">Plan tab</a> and select + beside the languages you want to compare, or add them above.</p>`}
     </section>
@@ -382,7 +386,7 @@ const planRecognised = P => `${P.supported.size.toLocaleString()} recognised${P.
 function planTable(P, scopeName) {
   const shown = planSorted(P.rows, P.T, false).slice(0, plan.n);
   return `<section class="chart" id="pl-table">
-      <div class="plan-tablehead"><h3 class="oneline">${esc(P.T.label)}: languages to add${scopeName !== 'the world' ? ` in ${esc(scopeName)}` : ''}</h3><span><a class="chip slchip" href="${slHash()}" title="The languages you've marked with +">Shortlist (<span class="slcount">${shortlist.length}</span>)</a> <button type="button" class="chip" id="pl-csv">Download CSV</button> <button type="button" class="chip" id="pl-link">Copy link</button></span></div>
+      <div class="plan-tablehead"><h3 class="oneline">${esc(P.T.label)}: languages to add${scopeName !== 'the world' ? ` in ${esc(scopeName)}` : ''}</h3><span>${slChip()} <button type="button" class="chip" id="pl-csv">Download CSV</button> <button type="button" class="chip" id="pl-link">Copy link</button></span></div>
       <div class="tablebox">${planHead(P.T, P, 'people online', scopeName, false)}
       <tbody>${shown.map((r, i) => planRow(r, i, P.T, false)).join('')}</tbody></table></div>
       ${P.rows.length > shown.length ? `${P.rows.length - shown.length > 100 ? '<button type="button" class="chip more" id="pl-more">Show 100 more</button> ' : ''}<button type="button" class="chip more" id="pl-all">Show all ${P.rows.length.toLocaleString()}</button>` : ''}
@@ -416,7 +420,7 @@ export function planPage() {
       <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size ? ' hidden' : ''}>Reset filters</button>
     </div>
     <div class="viewbar">
-      <select id="pl-from" aria-label="Starting from" title="The languages you already support. The table below ranks the ones you don't yet support by the people they'd reach online in five years.">${plan.picked ? '' : '<option value="" selected disabled hidden>Starting from…</option>'}<option value="none"${plan.from === 'none' ? ' selected' : ''}>Nothing yet</option><option value="under"${plan.picked && plan.from === 'under' ? ' selected' : ''} title="Every language offered by most worldwide services and either comfortably Medium or above overall or with enough open data for the technology">Well-served languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>A list I paste</option><optgroup label="This list">${svcOpts}</optgroup></select>
+      <select id="pl-from" aria-label="Starting from" title="The languages you already support. The table below ranks the ones you don't yet support by the people they'd reach online in five years.">${plan.picked ? '' : '<option value="" selected disabled hidden>Starting from well-served languages</option>'}<option value="none"${plan.from === 'none' ? ' selected' : ''}>Starting from nothing</option><option value="under"${plan.picked && plan.from === 'under' ? ' selected' : ''} title="Every language offered by most worldwide services and either comfortably Medium or above overall or with enough open data for the technology">Starting from well-served languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>Starting from a list I paste</option><optgroup label="Starting from this list">${svcOpts}</optgroup></select>
       <select id="pl-t" aria-label="Technology">${PLAN_TECHS.map(k => `<option value="${k}"${plan.t === k ? ' selected' : ''}>${esc(CFG.tech.technologies[k].label)}</option>`).join('')}</select>
       <label class="switch" title="Count spoken varieties whose speakers mostly read and write a major standard language (Wu, Egyptian Arabic, Bhojpuri)"><input type="checkbox" role="switch" id="pl-ex"${plan.ex ? '' : ' checked'}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
       <label class="switch" title="Count only open data and models whose licence permits commercial use"><input type="checkbox" role="switch" id="pl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>

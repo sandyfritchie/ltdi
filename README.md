@@ -193,6 +193,12 @@ the standard's score at half its value, since an existing voice reads the standa
 aloud but isn't how its speakers talk. Data opportunities and starter kits use the
 variety's own records.
 
+A variety is listed when its speakers' schooling, press and official writing are in the standard, so
+what is written in the variety itself is mostly informal (Cantonese in Hong Kong's messaging, Swiss
+German in texts). Varieties with a written standard, literature or official status of their own, such
+as Saraiki, Western Punjabi, Low German, Scots, Sicilian, Neapolitan, Venetian and Montenegrin, are
+scored as languages in their own right, however close they are to a larger language.
+
 Two are different: Dari, whose written form is Persian as written in Afghanistan,
 and Southern Pashto, whose speakers write standard Pashto. Sources label their
 text and tools `fa` and `ps`, so an "own" score would measure labelling rather
@@ -266,7 +272,8 @@ than a variety, then the plainest. It isn't scored.
 Where Wikimedia Commons has a recording of Article 1 being read, the page plays it
 (`ltdi/collectors/udhr_audio.py`, run on GitHub Actions since Wikimedia's sites aren't reachable from every
 network). Most were read for LibriVox's UDHR project and are in the public domain; the rest carry the licence
-Commons gives, shown on the page with the reader. The language comes from the file's Commons categories or the
+Commons gives, shown on the page with the reader. Only free licences are taken: public domain, CC0, CC BY
+and CC BY-SA. The language comes from the file's Commons categories or the
 code in its name (LibriVox uses the codes the UN's human rights office gives its translations, which UDHR in
 XML's index maps to ISO 639-3). Where a language has several, the shortest whole reading of Article 1 is used.
 
@@ -589,6 +596,10 @@ the coalition workstream it fits.
   `config/crosswalk_speech.csv`): a recogniser sold for Egypt is trained on speech recorded there. A country's
   text-to-speech voice counts for both the variety and the standard language, since it speaks with the
   country's accent but mostly reads the standard written language. Text services' locales count as the standard.
+- Endangerment levels are UNESCO's, from LinguaMeta, or, where it has none, from Glottolog's Agglomerated
+  Endangerment Status (`ltdi/glottolog.py`), mapped as LinguaMeta maps it: not endangered is safe, threatened
+  is vulnerable, shifting is definitely endangered, moribund is severely endangered, nearly extinct is
+  critically endangered, and extinct is extinct.
 - LinguaMeta's endangerment levels sometimes belong to a minority variety rather than the whole language (Latvian's
   is Latgalian's); `config/endangerment_overrides.csv` corrects the clear cases (Slovenian, Armenian, Latvian, Swati),
   and gives a level for some widely used languages LinguaMeta doesn't assess (reviewed by the project lead).
@@ -722,24 +733,29 @@ To cite: Ritchie, Sandy (2026). Language Technology Development Index (LTDI), ed
 Works and standards the Index draws on (also listed on the About page):
 
 - Ardila, Rosana, Megan Branson, Kelly Davis, Michael Henretty, Michael Kohler, Josh Meyer, Reuben Morais, Lindsay Saunders, Francis M. Tyers and Gregor Weber (2020). Common Voice: A Massively-Multilingual Speech Corpus. Proceedings of the Twelfth Language Resources and Evaluation Conference (LREC 2020). https://aclanthology.org/2020.lrec-1.520/
+- Asher, R. E. and Christopher Moseley (eds.) (2007). Atlas of the World's Languages. 2nd edn. London: Routledge. https://www.routledge.com/Atlas-of-the-Worlds-Languages-2nd-Edition/Asher-Moseley/p/book/9780415310741
 - Bandarkar, Lucas, et al. (2024). The Belebele Benchmark: a Parallel Reading Comprehension Dataset in 122 Language Variants. Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL 2024). https://aclanthology.org/2024.acl-long.44/
 - Chang, Tyler A., Catherine Arnett, et al. (2025). Global PIQA: Evaluating Physical Commonsense Reasoning Across 100+ Languages and Cultures. arXiv:2510.24081. https://arxiv.org/abs/2510.24081
 - Conneau, Alexis, Min Ma, Simran Khanuja, Yu Zhang, Vera Axelrod, Siddharth Dalmia, Jason Riesa, Clara Rivera and Ankur Bapna (2023). FLEURS: Few-Shot Learning Evaluation of Universal Representations of Speech. 2022 IEEE Spoken Language Technology Workshop (SLT). https://arxiv.org/abs/2205.12446
-- de Marneffe, Marie-Catherine, Christopher D. Manning, Joakim Nivre and Daniel Zeman (2021). Universal Dependencies. Computational Linguistics 47(2): 255–308. https://aclanthology.org/2021.cl-2.11/
+- van Esch, Daan, Sandy Ritchie, Sebastian Ruder, Julia Kreutzer, Clara Rivera, Ishank Saxena and Isaac Caswell (2024). Connecting Language Technologies with Rich, Diverse Data Sources Covering Thousands of Languages. Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024): 3729–3746. https://aclanthology.org/2024.lrec-main.331/
 - Hammarström, Harald, Robert Forkel, Martin Haspelmath and Sebastian Bank (2026). Glottolog 5.4. Leipzig: Max Planck Institute for Evolutionary Anthropology. https://glottolog.org
 - Joshi, Pratik, Sebastin Santy, Amar Budhiraja, Kalika Bali and Monojit Choudhury (2020). The State and Fate of Linguistic Diversity and Inclusion in the NLP World. Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020): 6282–6293. https://aclanthology.org/2020.acl-main.560/
 - Kargaran, Amir Hossein, Ayyoob Imani, François Yvon and Hinrich Schütze (2023). GlotLID: Language Identification for Low-Resource Languages. Findings of the Association for Computational Linguistics: EMNLP 2023: 6155–6218. https://aclanthology.org/2023.findings-emnlp.410/
 - Kreutzer, Julia, et al. (2022). Quality at a Glance: An Audit of Web-Crawled Multilingual Datasets. Transactions of the Association for Computational Linguistics 10: 50–72. https://aclanthology.org/2022.tacl-1.4/
 - Kudugunta, Sneha, et al. (2023). MADLAD-400: A Multilingual And Document-Level Large Audited Dataset. Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track. https://arxiv.org/abs/2309.04662
 - Li, Xinjian, Shinnosuke Takamichi, Takaaki Saeki, William Chen, Sayaka Shiota and Shinji Watanabe (2023). YODAS: YouTube-Oriented Dataset for Audio and Speech. 2023 IEEE Automatic Speech Recognition and Understanding Workshop (ASRU). https://arxiv.org/abs/2406.00899
+- de Marneffe, Marie-Catherine, Christopher D. Manning, Joakim Nivre and Daniel Zeman (2021). Universal Dependencies. Computational Linguistics 47(2): 255–308. https://aclanthology.org/2021.cl-2.11/
+- Moseley, Christopher (ed.) (2010). Atlas of the World's Languages in Danger. 3rd edn. Paris: UNESCO Publishing. https://unesdoc.unesco.org/ark:/48223/pf0000187026
 - NLLB Team, Marta R. Costa-jussà, et al. (2022). No Language Left Behind: Scaling Human-Centered Machine Translation. arXiv:2207.04672. https://arxiv.org/abs/2207.04672
 - Oepen, Stephan, et al. (2026). HPLT 3.0: Very Large-Scale Multilingual Resources for LLMs and MT. Proceedings of the Fifteenth Language Resources and Evaluation Conference (LREC 2026): 1409–1434. https://arxiv.org/abs/2511.01066
 - Ojo, Jessica, Odunayo Ogundepo, Akintunde Oladipo, Kelechi Ogueji, Jimmy Lin, Pontus Stenetorp and David Ifeoluwa Adelani (2025). AfroBench: How Good are Large Language Models on African Languages?. Findings of the Association for Computational Linguistics: ACL 2025: 19048–19095. https://aclanthology.org/2025.findings-acl.976/
 - Omnilingual ASR team: Gil Keren, et al. (2025). Omnilingual ASR: Open-Source Multilingual Speech Recognition for 1600+ Languages. arXiv:2511.09690. https://arxiv.org/abs/2511.09690
+- Open Language Data Initiative. FLORES+. Multilingual machine translation evaluation benchmark. https://huggingface.co/datasets/openlanguagedata/flores_plus
 - Penedo, Guilherme, Hynek Kydlíček, Vinko Sabolčec, Bettina Messmer, Negar Foroutan, Amir Hossein Kargaran, Colin Raffel, Martin Jaggi, Leandro von Werra and Thomas Wolf (2025). FineWeb2: One Pipeline to Scale Them All: Adapting Pre-Training Data Processing to Every Language. arXiv:2506.20920. https://arxiv.org/abs/2506.20920
 - Pratap, Vineel, et al. (2024). Scaling Speech Technology to 1,000+ Languages. Journal of Machine Learning Research 25(97): 1–52. https://jmlr.org/papers/v25/23-1318.html
 - Radford, Alec, Jong Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey and Ilya Sutskever (2023). Robust Speech Recognition via Large-Scale Weak Supervision. Proceedings of the 40th International Conference on Machine Learning (ICML 2023). https://arxiv.org/abs/2212.04356
 - Ritchie, Sandy, Daan van Esch, Uche Okonkwo, Shikhar Vashishth and Emily Drummond (2024). LinguaMeta: Unified Metadata for Thousands of Languages. Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024): 10530–10538. https://aclanthology.org/2024.lrec-main.921/
+- SIL International. Writing Systems Technical Resources. https://writingsystems.info
 - SIL International. ISO 639-3 code set. Registration Authority for ISO 639-3. https://iso639-3.sil.org
 - SIL International. SIL Locale Data Repository (SLDR). https://github.com/silnrsi/sldr
 - Simons, Gary F., Abbey L. L. Thomas and Chad K. K. White (2022). Assessing Digital Language Support on a Global Scale. Proceedings of the 29th International Conference on Computational Linguistics (COLING 2022): 4299–4305. https://aclanthology.org/2022.coling-1.379/

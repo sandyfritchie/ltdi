@@ -1,7 +1,7 @@
 // Compare: which languages providers support now. Either one technology across several providers
 // (Google and Apple speech-to-text), or one provider across several technologies; never both at once.
 // Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts.
-import { $, CFG, LANGS, LH, esc, people } from './core.js';
+import { $, BY, CFG, LANGS, LH, esc, people } from './core.js';
 import {
   COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, regionPicker, regionSel, reopen, reopenCountries,
   setCountryQuery, vSpk, wireCountries
@@ -10,8 +10,9 @@ import { TIER_KEYS, TIER_LABEL, tierPicker, tierSel, wireMsel } from './ranking.
 import { PROV, PROV_ALL, SVC, TICON } from './language.js';
 import { mainIds } from './charts-map.js';
 import { filterParams, filtersFromHash } from './routing.js';
+import { slChip } from './plan-shortlist.js';
 const CMP_MAIN = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more').map(([k]) => k);
-const cmp = { m: 'p', t: 'speech_input', provs: null, p: 'google', techs: null, diff: false, none: false, n: 100 };
+const cmp = { m: 'p', t: 'speech_input', provs: null, p: 'google', techs: null, diff: false, none: false, n: 100, langs: null };  // langs: the shortlist's, from its Compare link
 const cmpProvName = p => PROV_ALL[p] || p;
 const cmpIds = (t, p) => mainIds(CFG.tech.technologies[t], p);
 // The providers with a main product for a technology, and the technologies a provider has one for
@@ -38,13 +39,14 @@ const cmpProducts = (t, p) => cmpIds(t, p).map(id => [SVC[id][0], SVC[id][1]].fi
 function cmpHash() {
   const q = cmp.m === 'p' ? `m=p&t=${cmp.t}&c=${(cmp.provs ??= cmpTopTwo(cmp.t)).join('.')}` : `m=t&p=${cmp.p}${cmp.techs ? `&c=${cmp.techs.join('.')}` : ''}`;
   const f = filterParams(false, 'ctry').toString().replace(/%2C/g, ',').replace(/%7C/g, '|');  // the filters too (ctry: c is the columns here)
-  return `#compare?${q}${cmp.diff ? '&d=1' : ''}${cmp.none ? '&n=1' : ''}${f ? '&' + f : ''}`;
+  return `#compare?${q}${cmp.diff ? '&d=1' : ''}${cmp.none ? '&n=1' : ''}${cmp.langs ? `&l=${[...cmp.langs].join(',')}` : ''}${f ? '&' + f : ''}`;
 }
 export function cmpFromHash(h) {
   const q = new URLSearchParams(h.split('?')[1] || '');
   filtersFromHash(h, 'ctry', false, q.has('m'));  // a link with its settings (m=...) sets the filters too
   cmp.diff = q.get('d') === '1';
   cmp.none = q.get('n') === '1';
+  if (q.has('l') || q.has('m')) { const ls = (q.get('l') || '').split(',').filter(c => BY[c]); cmp.langs = ls.length ? new Set(ls) : null; }
   if (q.get('m') === 't') {
     cmp.m = 't';
     if (PROV_ALL[q.get('p')]) cmp.p = q.get('p');
@@ -59,7 +61,7 @@ export function cmpFromHash(h) {
 function cmpRows(cols) {
   const rows = [];
   for (const l of LANGS) {
-    if (!inView(l)) continue;
+    if (!inView(l) || (cmp.langs && !cmp.langs.has(l.code))) continue;
     const lv = cols.map(([t, p]) => cmpLevel(l, t, p));
     // differences only: languages the columns don't all agree on (with one column, all of its languages)
     // with the switch on, the languages none of them supports too: where none of them is yet
@@ -75,7 +77,7 @@ function cmpScope() {
   const list = xs => xs.length > 3 ? `${xs.slice(0, 2).join(', ')} and ${xs.length - 2} more` : xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0];
   const tiers = TIER_KEYS.map(([k]) => k).filter(k => tierSel.has(k)).map(k => CMP_TIER[k] || TIER_LABEL[k]);
   const where = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c] || c.toUpperCase()) : [...regionSel];
-  return `${tiers.length ? `${list(tiers)} languages` : 'languages'}${where.length ? ` of ${list(where)}` : ''}`;
+  return `${cmp.langs ? 'shortlisted ' : ''}${tiers.length ? `${list(tiers)} languages` : 'languages'}${where.length ? ` of ${list(where)}` : ''}`;
 }
 export function comparePage() {
   const cols = cmpCols(), rows = cmpRows(cols), shown = rows.slice(0, cmp.n);
@@ -93,11 +95,11 @@ export function comparePage() {
   $('#view').innerHTML = `
     <h2 class="sronly">Compare</h2>
     <div class="controls"><span id="cmregwrap">${regionPicker()}</span><span id="cmctrywrap">${countryPicker()}</span><span id="cmtierwrap">${tierPicker()}</span><span id="cmfamwrap">${familyPicker()}</span><span id="cmscwrap">${scriptPicker()}</span>
-      <button type="button" class="reset" id="cmresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size ? ' hidden' : ''}>Reset filters</button></div>
+      <button type="button" class="reset" id="cmresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !cmp.langs ? ' hidden' : ''}>Reset filters</button></div>
     <div class="viewbar"><select id="cm-m" aria-label="Compare"><option value="p"${cmp.m === 'p' ? ' selected' : ''}>Compare providers</option><option value="t"${cmp.m === 't' ? ' selected' : ''}>Compare technologies</option></select>
         ${what}${add}<label class="switch" title="Only the languages some columns have and others don't"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label><label class="switch"><input type="checkbox" role="switch" id="cm-none"${cmp.none ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show languages none of them support</label></div>
     <section class="chart">
-      <div class="plan-tablehead"><h3>${esc(cmp.m === 'p' ? CFG.tech.technologies[cmp.t].label : cmpProvName(cmp.p))}: ${esc(cmpScope())} by ${cmp.m === 'p' ? 'provider' : 'technology'}</h3><span><button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
+      <div class="plan-tablehead"><h3>${esc(cmp.m === 'p' ? CFG.tech.technologies[cmp.t].label : cmpProvName(cmp.p))}: ${esc(cmpScope())} by ${cmp.m === 'p' ? 'provider' : 'technology'}</h3><span>${slChip()} <button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
       <div class="tablebox"><table class="plantab cmptab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang">Language</th><th class="pc-code">Code</th><th class="num cm-spk">Speakers</th>${cols.map(head).join('')}</tr></thead>
       <tbody>${shown.map((r, i) => `<tr><td class="num">${i + 1}</td><td class="pc-ln"><a href="${LH(r.l.code)}" title="${esc(r.l.name)}">${esc(r.l.name)}</a></td><td class="pc-m">${r.l.code}</td><td class="num">${vSpk(r.l) ? people(vSpk(r.l)) : '—'}</td>${r.lv.map((v, j) => `<td class="cm-c"${v === 'part' ? ` title="${esc(cmpPartTitle(r.l, cols[j]))}"` : ''}>${CMP_MARK[v]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       ${!cols.length ? `<p class="note">Add a ${cmp.m === 'p' ? 'provider' : 'technology'} to compare.</p>` : rows.length > shown.length ? `${rows.length - shown.length > 100 ? '<button type="button" class="chip more" id="cm-more">Show 100 more</button> ' : ''}<button type="button" class="chip more" id="cm-all">Show all ${rows.length.toLocaleString()}</button>` : ''}
@@ -106,7 +108,7 @@ export function comparePage() {
   $('#cm-m').onchange = e => { cmp.m = e.target.value; cmp.n = 100; redraw(); };
   $('#cm-diff').onchange = e => { cmp.diff = e.target.checked; cmp.n = 100; redraw(); };
   $('#cm-none').onchange = e => { cmp.none = e.target.checked; cmp.n = 100; redraw(); };
-  $('#cmresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); cmp.n = 100; redraw(); };
+  $('#cmresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); cmp.langs = null; cmp.n = 100; redraw(); };
   if ($('#cm-t')) $('#cm-t').onchange = e => { cmp.t = e.target.value; cmp.provs = null; cmp.n = 100; redraw(); };
   if ($('#cm-p')) $('#cm-p').onchange = e => { cmp.p = e.target.value; cmp.techs = null; cmp.n = 100; redraw(); };
   if ($('#cm-add')) $('#cm-add').onchange = e => {

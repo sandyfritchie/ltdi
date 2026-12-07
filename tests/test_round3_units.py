@@ -80,3 +80,11 @@ def test_relatives_are_never_extinct():
     extinct = {l["code"] for l in langs if l.get("extinct")}
     rel = relatives(langs)
     assert rel and not {c for cs in rel.values() for c in cs} & extinct
+
+
+def test_recordings_must_be_free():
+    from ltdi.collectors.udhr_audio import free  # noqa: PLC0415
+    for ok in ("Public Domain", "CC0", "CC BY 4.0", "CC BY-SA 3.0"):
+        assert free(ok), ok
+    for no in ("CC BY-NC 4.0", "CC BY-ND 4.0", "CC BY-NC-SA 3.0", "GFDL", ""):
+        assert not free(no), no

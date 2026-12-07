@@ -242,6 +242,14 @@ def peaks(url: str) -> str:
     return "".join(digits[max(1, round(v / top * 35))] for v in rms)
 
 
+# Only recordings under a free licence: public domain, CC0, CC BY or CC BY-SA (any version)
+FREE = re.compile(r"^(public domain|pd\b.*|cc0.*|cc[ -]by(-sa)?[ -][0-9.]+.*)$", re.I)
+
+
+def free(licence: str) -> bool:
+    return bool(FREE.match((licence or "").strip()))
+
+
 def main(argv=None):
     files = all_files()
     print(f"{len(files)} files", flush=True)
@@ -254,7 +262,7 @@ def main(argv=None):
         print(f"  {t} -> {code or '?'} ({how or 'no language found'}; {secs and round(secs)}s; {m.get('licence')})", flush=True)
         if t[5:] in SKIP:
             continue
-        if not code or not m.get("mp3") or not secs or not MIN_SECONDS <= secs <= MAX_SECONDS:
+        if not code or not m.get("mp3") or not secs or not MIN_SECONDS <= secs <= MAX_SECONDS or not free(m.get("licence", "")):
             continue
         by_lang.setdefault(code, []).append({"language": code, "file": t[5:], "mp3": m["mp3"], "seconds": round(secs, 1),
                                              "licence": m.get("licence", ""), "artist": READERS.get(t[5:], m.get("artist", "")), "how": how,

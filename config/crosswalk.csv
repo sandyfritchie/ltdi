@@ -37,3 +37,6 @@ uz-arab,uzs,Uzbek in Arabic script is Southern Uzbek (Afghanistan)
 az-ir,azb,Azerbaijani in Iran is South Azerbaijani
 sw-cd,swc,Swahili in the Congo is Congo Swahili
 bua,bxr,Buriat: CLDR's and OPUS's is the Cyrillic standard of Russia (Russia Buriat)
+din,dik,"Dinka: Southwestern Dinka, the largest variety"
+rom,rmy,"Romani: Vlax Romani, usually described as the largest group"
+syr,-,"Syriac: CLDR's and others' syr is the Classical Syriac script and liturgical language, not a spoken Neo-Aramaic language"

@@ -127,7 +127,7 @@ button.reset[hidden] { display: none; }
 /* Plan, Compare and Opportunities: the menus that shape the table (or cards) in a row above it, the same on each,
    so switching tabs moves nothing; regions, countries and tiers stay in the filter panel */
 .viewbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 18px; min-height: 36px; }
-.viewbar select { width: 13em; max-width: 100%; flex: none; box-sizing: border-box; } .viewbar .switch { font-size: 14px; margin-inline-start: 4px; white-space: normal; max-width: 100%; }
+.viewbar select { width: 13em; max-width: 100%; flex: none; box-sizing: border-box; } .viewbar select#pl-from { width: 19em; }  /* "Starting from well-served languages" in full */ .viewbar .switch { font-size: 14px; margin-inline-start: 4px; white-space: normal; max-width: 100%; }
 .viewbar + .chart, .viewbar + .plan-paste { margin-top: 12px; } .viewbar + .opp-list, .viewbar + .lhead { margin-top: 12px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { font: 600 13px/1 var(--font-body); border: 1px solid var(--rule); background: var(--surface); color: var(--ink);
