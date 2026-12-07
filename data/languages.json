@@ -38612,8 +38612,12 @@
   "scope": "LANGUAGE",
   "speakers": 17000,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "latn"
+  ],
+  "script_names": [
+   "Latin"
+  ],
   "countries": [
    {
     "code": "mm",
@@ -47050,8 +47054,12 @@
   "scope": "LANGUAGE",
   "speakers": 80000,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "latn"
+  ],
+  "script_names": [
+   "Latin"
+  ],
   "countries": [
    {
     "code": "hr",
@@ -82025,8 +82033,12 @@
   "scope": "LANGUAGE",
   "speakers": 26000,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "latn"
+  ],
+  "script_names": [
+   "Latin"
+  ],
   "countries": [
    {
     "code": "dz",
@@ -107249,8 +107261,12 @@
   "scope": "LANGUAGE",
   "speakers": null,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "deva"
+  ],
+  "script_names": [
+   "Devanagari"
+  ],
   "countries": [
    {
     "code": "cn",
@@ -122042,8 +122058,12 @@
   "scope": "LANGUAGE",
   "speakers": 40000,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "latn"
+  ],
+  "script_names": [
+   "Latin"
+  ],
   "countries": [
    {
     "code": "mm",
@@ -124980,8 +125000,12 @@
   "scope": "LANGUAGE",
   "speakers": 560000,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "orya"
+  ],
+  "script_names": [
+   "Oriya"
+  ],
   "countries": [
    {
     "code": "in",
@@ -126113,8 +126137,12 @@
   "scope": "LANGUAGE",
   "speakers": 2800,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "tibt"
+  ],
+  "script_names": [
+   "Tibetan"
+  ],
   "countries": [
    {
     "code": "in",
@@ -126878,8 +126906,12 @@
   "scope": "LANGUAGE",
   "speakers": null,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "tibt"
+  ],
+  "script_names": [
+   "Tibetan"
+  ],
   "countries": [
    {
     "code": "cn",
@@ -134809,8 +134841,14 @@
   "scope": "LANGUAGE",
   "speakers": null,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "deva",
+   "tibt"
+  ],
+  "script_names": [
+   "Devanagari",
+   "Tibetan"
+  ],
   "countries": [
    {
     "code": "np",
@@ -142449,8 +142487,12 @@
   "scope": "LANGUAGE",
   "speakers": 20000,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "latn"
+  ],
+  "script_names": [
+   "Latin"
+  ],
   "countries": [
    {
     "code": "gn",
@@ -156696,8 +156738,12 @@
   "scope": "LANGUAGE",
   "speakers": 7400,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "latn"
+  ],
+  "script_names": [
+   "Latin"
+  ],
   "countries": [
    {
     "code": "et",
@@ -162969,8 +163015,12 @@
   "scope": "LANGUAGE",
   "speakers": 300000,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "laoo"
+  ],
+  "script_names": [
+   "Lao"
+  ],
   "countries": [
    {
     "code": "la",
@@ -168725,8 +168775,12 @@
   "scope": "LANGUAGE",
   "speakers": 24000,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "latn"
+  ],
+  "script_names": [
+   "Latin"
+  ],
   "countries": [
    {
     "code": "in",
@@ -171216,8 +171270,12 @@
   "scope": "LANGUAGE",
   "speakers": 26000,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "latn"
+  ],
+  "script_names": [
+   "Latin"
+  ],
   "countries": [
    {
     "code": "in",
@@ -183101,8 +183159,12 @@
   "scope": "LANGUAGE",
   "speakers": 20000,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "latn"
+  ],
+  "script_names": [
+   "Latin"
+  ],
   "countries": [
    {
     "code": "dz",
@@ -192944,8 +193006,12 @@
   "scope": "LANGUAGE",
   "speakers": 93500,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "tibt"
+  ],
+  "script_names": [
+   "Tibetan"
+  ],
   "countries": [
    {
     "code": "in",
@@ -204874,8 +204940,12 @@
   "scope": "LANGUAGE",
   "speakers": 2500,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "tibt"
+  ],
+  "script_names": [
+   "Tibetan"
+  ],
   "countries": [
    {
     "code": "in",
@@ -224187,8 +224257,14 @@
   "scope": "LANGUAGE",
   "speakers": 65300,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "tfng",
+   "latn"
+  ],
+  "script_names": [
+   "Tifinagh",
+   "Latin"
+  ],
   "countries": [
    {
     "code": "ne",
@@ -227515,8 +227591,14 @@
   "scope": "LANGUAGE",
   "speakers": 132000,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "latn",
+   "tfng"
+  ],
+  "script_names": [
+   "Latin",
+   "Tifinagh"
+  ],
   "countries": [
    {
     "code": "dz",
@@ -227685,8 +227767,12 @@
   "scope": "LANGUAGE",
   "speakers": 1000,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "latn"
+  ],
+  "script_names": [
+   "Latin"
+  ],
   "countries": [
    {
     "code": "dz",
@@ -275640,8 +275726,12 @@
   "scope": "LANGUAGE",
   "speakers": null,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "latn"
+  ],
+  "script_names": [
+   "Latin"
+  ],
   "countries": [
    {
     "code": "cn",
