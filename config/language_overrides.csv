@@ -1,7 +1,7 @@
 code,name,autonym,region,origin,speakers,countries,scripts,absorbs,note,why
-en,English,,Europe,gb,,us:319000000 in:252000000 pk:117000000 ng:113000000 ph:70000000 gb:64000000 tz:7660000 ca:32000000 bd:29000000 sd au:24000000 id:23000000 th:19000000 za:18000000 mw:13000000 cm:11000000 ke:10000000 my:6900000 gh:6200000 zw:6100000 sg:5800000 ie:5100000 mg:4900000 nz:4800000 lr:4200000 hk:3700000 er pg:3600000 ss:2900000 jm:2800000 zm:2800000 lk:2300000 sl:2300000 bw:1900000 rw:1900000 ug:1700000 pr:1600000 tt:1100000 mu:990000 fj:880000 sz:880000 gm:870000 gy:750000 sb:690000 ls:530000 bz:400000 mt:400000 bs:340000 bb:290000 vu:250000 na:180000 gu:150000 lc:150000 gd:110000 ki:110000 vc:97000 je:96000 im:90000 ag:84000 vi:80000 mh:36000 dm:70000 gg:67000 bm:66000 ky:61000 fm:58000 tc:55000 kn:53000 mp:50000 as:48000 vg:37000 sc:36000 sx:30000 to:30000 gi:24000 ai:17000 nr:9400 ck:8600 bn:7900 sh:5400 ws:4300 io:2000 ms:3500 fk:2800 pw:1900 nf:1700 cx:1400 tk:1300 nu:1100 tv:1100 cc:100 pn:46 bi bq cw gs hm,,,,"Tanzania: 7.66 million (2022 census, Wikipedia: List of countries by English-speaking population); Sudan and Eritrea have no source figure; Marshall Islands capped at its population; British Indian Ocean Territory capped at its non-permanent population"
+en,English,,Europe,gb,,us:319000000 in:252000000 pk:117000000 ng:113000000 ph:70000000 gb:64000000 tz:7660000 ca:32000000 bd:29000000 sd au:24000000 id:23000000 th:19000000 za:18000000 mw:13000000 cm:11000000 ke:10000000 my:6900000 gh:6200000 zw:6100000 sg:5800000 ie:5100000 mg:4900000 nz:4800000 lr:4200000 hk:3700000 er pg:3600000 ss:2900000 jm:2800000 zm:2800000 lk:2300000 sl:2300000 bw:1900000 rw:1900000 ug:1700000 pr:1600000 tt:1100000 mu:990000 fj:880000 sz:880000 gm:870000 gy:750000 sb:690000 ls:530000 bz:400000 mt:400000 bs:340000 bb:290000 vu:250000 na:180000 gu:150000 lc:150000 gd:110000 ki:110000 vc:97000 je:96000 im:90000 ag:84000 vi:80000 mh:36000 dm:70000 gg:67000 bm:66000 ky:61000 fm:58000 tc:55000 kn:53000 mp:50000 as:48000 vg:37000 sc:36000 sx:30000 to:30000 gi:24000 ai:17000 nr:9400 ck:8600 bn:7900 sh:5400 ws:4300 io:2000 ms:3500 fk:2800 pw:1900 nf:1700 cx:1400 tk:1300 nu:1100 tv:1100 cc:100 pn:46 bi bq cw gs hm,,,,"Tanzania: 7.66 million (NBS Tanzania and OCGS Zanzibar, 2022 Population and Housing Census); Sudan and Eritrea have no source figure; Marshall Islands capped at its population; British Indian Ocean Territory capped at its non-permanent population"
 cmn,Mandarin Chinese,,,,,,,,,
-es,Spanish,,Europe,es,,mx:107000000 es:50000000 co:46000000 ar:45000000 ph:400000 us:32000000 pe:23000000 ve:23000000 cl:18000000 ec:16000000 gt:16000000 cu:11000000 do:8200000 hn:7200000 bo:7100000 sv:5800000 cr:4800000 ni:4800000 uy:3000000 pr:2800000 pa:2700000 gq:730000 py:230000,,,,"Philippines: 400,000 proficient speakers (Wikipedia: Philippine Spanish, 2020), not LinguaMeta's 34 million"
+es,Spanish,,Europe,es,,mx:107000000 es:50000000 co:46000000 ar:45000000 ph:567000 us:32000000 pe:23000000 ve:23000000 cl:18000000 ec:16000000 gt:16000000 cu:11000000 do:8200000 hn:7200000 bo:7100000 sv:5800000 cr:4800000 ni:4800000 uy:3000000 pr:2800000 pa:2700000 gq:730000 py:230000,,,,"Philippines: 567,000 speakers (Instituto Cervantes, El español en el mundo 2024: 4,584 native and 562,337 of limited competence), not LinguaMeta's 34 million"
 hi,Hindi,,,,,,,,,
 ar,Arabic,,Rest of Asia,sa,,,,,,
 fr,French,,Europe,fr,,+dz:14904000 +ma:13457000 +tn:6321000 +mf:25000 +mq:350000,,,,Saint Martin and Martinique capped at their populations
@@ -26,15 +26,15 @@ qu,Quechua,,,,,,,,,
 gn,Guarani,,,,,,,,,
 pnb,Punjabi (Shahmukhi),پنجابی,,,,,arab,,"ISO 639-3's Western Panjabi, scored here as Punjabi written in Shahmukhi, mainly in Pakistan, as Google Translate lists it. Gurmukhi Punjabi is Punjabi (Gurmukhi).",
 fil,Filipino,,,,,,,tl,"Filipino and Tagalog (tl) are scored as one language: Filipino is the national standard, based on Tagalog, and services and datasets use both codes for it.",
-crh,,,,,,ua:580000 uz ro bg tr,latn cyrl,,"580,000 speakers is Wikipedia's figure (for 2001), all placed in Ukraine for reach; communities in Uzbekistan, Romania, Bulgaria and Türkiye have no separate count.",
+crh,,,,,400000,ua:231382 ro:13805 uz bg tr,latn cyrl,,,"Ukraine: 231,382 with Crimean Tatar as native language (2001 census); Romania: 13,805 (INS, 2021 census); total about 400,000 including Uzbekistan, Bulgaria and Türkiye"
 jvn,,,,,-,,,,Spoken in Suriname. Left without a speaker count until a reliable figure is found.,
-apc,Levantine Arabic,,,sy,57560000,sy lb jo ps il tr,arab,ajp,"North and South Levantine Arabic (apc, ajp) are scored as one language, as ISO 639-3 has merged them since 2023. 57.6 million first-language speakers is Wikipedia's figure. Online reach is weighted by each country's population.",
-afb,,,,kw,10930000,kw bh qa ae sa om,,,10.9 million is Wikipedia's figure. Online reach is weighted by each country's population.,
-aeb,,,,,,tn:12540000,,,12.5 million is Wikipedia's figure.,
+apc,Levantine Arabic,,,sy,50000000,sy lb jo ps il tr,arab,ajp,"North and South Levantine Arabic (apc, ajp) are scored as one language, as ISO 639-3 has merged them since 2023.","Whole-language estimate from UN WPP 2024 (Syria, Lebanon), DOS Jordan 2024, PCBS 2024 and Israel CBS 2025, adjusted for non-Levantine minorities and the diaspora"
+afb,,,,kw,9000000,sa:2950000 kw:1500000 ae:1150000 bh:714000 qa:348000 om,,,,"Whole-language estimate from GASTAT 2022 (Saudi Eastern Region nationals) and GLMM 2022 (Kuwaiti, Emirati, Bahraini and Qatari nationals), plus northern Oman, southern Iraq and coastal Iran"
+aeb,,,,,,tn:11900000,,,,"INS Tunisia, 2024 Population and Housing Census: 11.97 million residents, 99.45% Tunisian nationals"
 xmv,,,,,-,,,,Left without a speaker count until a reliable figure is found.,
 zyn,,,,,,,latn,,,
-cnp,,,,,3000000,cn:3000000,hans,,Speaker count estimated: Pinghua's 7 million speakers (Wikipedia) split between Northern and Southern Pinghua in Joshua Project's proportions (1.73 million : 2.34 million). No published split exists.,
-csp,,,,,4000000,cn:4000000,hans,,Speaker count estimated: Pinghua's 7 million speakers (Wikipedia) split between Northern and Southern Pinghua in Joshua Project's proportions (1.73 million : 2.34 million). No published split exists.,
+cnp,,,,,1760000,cn:1760000,hans,,,"Qín Yuǎnxióng (2007), Fāngyán 2007(2): 177-189, as cited in de Sousa (2016, Brill)"
+csp,,,,,2190000,cn:2190000,hans,,,"Qín Yuǎnxióng (2007), Fāngyán 2007(2): 177-189, as cited in de Sousa (2016, Brill)"
 ms,,,,,,,latn arab,zlm,"Malay (ms) and the individual language Malay (zlm) are scored as one language: services, datasets and benchmarks list Malay under either code.",
 tcn,,,,,2700,np:2700,,,,
 soi,,,,,20000,,,,,
@@ -86,7 +86,7 @@ cdo,,,,,,,hans latn,,,
 cpx,,,,,,,hans latn,,,
 mnp,,,,,,,hans latn,,,
 kk,,,,,,,cyrl arab,,,
-ku,,,,,17000000,tr iq ir,latn arab,,,"LinguaMeta's 25 million in Iraq is more than its own total; total from Wikipedia (2017-2024), no reliable split by country"
+ku,,,,,17000000,tr iq sy ir,latn arab,,,"LinguaMeta's 25 million in Iraq is more than its own total; 17 million is the midpoint of Haig & Öpengin (2014, 2018): 15-20 million across Türkiye, Iraq, Syria, Iran and the diaspora"
 dyu,,,,,,,latn nkoo,,,
 bgq,,,,,,,deva arab,,,
 blt,,,,,,,tavt laoo,,,
@@ -124,7 +124,7 @@ kjj,,,,,,,latn,,,
 bdk,,,,,,,latn,,,
 enh,,,,,,,cyrl,,,
 clw,,,,,,,cyrl,,,
-kxk,,,,,,mm:21350,mymr,,,Wikipedia (2000-2017)
+kxk,,,,,,mm:21350,mymr,,,SIL estimate (Myanmar's 2014 census did not release language counts)
 kuf,,,,,,,latn laoo,,,
 shi,,,,,,,tfng latn arab,,,
 bej,,,,,,,arab latn,,,
@@ -202,17 +202,17 @@ czo,,,,,,,hans latn,,,
 nan,,,,,,,hans hant latn,,,
 yue,,,,,,,hant hans,,,
 nb,,,,,,no:5500000 sj:1500,,,,Bouvet Island has no inhabitants: LinguaMeta's 5 million there left out
-pbt,,,,,14920000,af pk ir:120000,,,,"LinguaMeta repeats 3.7 million in four countries (two of them Tajikistan and Turkmenistan); its total, which Wikipedia's 14.9 million (2017) matches, is kept without a split"
-mww,,,,,4500000,la cn,,,,"LinguaMeta repeats 1.7 million in Laos and China; total from Wikipedia (2015), no split by country"
-toi,,,,,1460000,zm zw,,,,"LinguaMeta repeats 1.5 million in Zambia and Zimbabwe; total from Wikipedia (2001-2010 censuses), no split by country"
-dip,,,,,,ss:320000,,,,"LinguaMeta's 5 million in Sudan is more than Wikipedia gives for all Dinka (4.2 million, 2017)"
-fbl,,,,,,ph:260000,,,,Wikipedia (SIL 2009)
-sq,,,,,7500000,al:2350000 mk,,,,Albania's count capped at its population; total from Wikipedia (2017)
+pbt,,,,,14920000,af pk ir:120000,,,,LinguaMeta repeats 3.7 million in four countries (two of them Tajikistan and Turkmenistan); its 14.92 million total is kept without a split between Afghanistan and Pakistan (Pakistan's 2023 census counts 43.8 million Pashto speakers across all varieties)
+mww,,,,,1700400,la cn vn th us,,,,"LinguaMeta repeats 1.7 million in Laos and China; 1,700,400 is Ethnologue's figure for Hmong Daw as cited in Garellek & Esposito (2021, JIPA); higher figures combine all Hmong varieties"
+toi,,,,,2741000,zm:2510000 zw:231159,,,,"Zambia: 2.51 million (ZamStats, 2022 census: 12.8% of 19.61 million speak it at home); Zimbabwe: 231,159 (2022 census, via UNESCO's World Atlas of Languages)"
+dip,,,,,,ss:320000,,,,"LinguaMeta's 5 million in Sudan is more than all Dinka speakers together; 320,000 is SIL's estimate for Northeastern Dinka"
+fbl,,,,,,ph:322426,,,,"Population of the four West Albay Bikol municipalities (Ligao, Polangui, Oas, Pio Duran) in PSA's 2020 census: an upper bound on speakers"
+sq,,,,,,al:2188000 mk:447000 rs:65000 me:33000,,,,"Censuses: INSTAT Albania 2023 (2.19 million), MakStat North Macedonia 2021 (447,000), RZS Serbia 2022 (65,000), Monstat Montenegro 2023 (33,000). Kosovo is left out: its Albanians speak Gheg, scored as aln. No sourced diaspora figure, so the total is the sum"
 acf,,,,,,lc:180000,,,,St Lucia's count capped at its population
 aig,,,,,,ag:94000,,,,capped at Antigua and Barbuda's population
 mh,,,,,,mh:36000,,,,capped at the Marshall Islands' population
 vic,,,,,,vg:40000,,,,capped at the British Virgin Islands' population
-wbl,,,,,75000,pk af,,,,LinguaMeta's countries add up to more than its total; total from Wikipedia (2017)
+wbl,,,,,,tj:24000 pk:22500 af:17500 cn:8000,,,,"Gulomaliev (2018: 47), as cited in Obrtelová (2022, Orientalia Suecana 71): 72,000 speakers across Tajikistan, Pakistan, Afghanistan and China"
 pap,,,,,,cw:120000 aw:73000 bq:16000,,,,"LinguaMeta's 340,000 in the former Netherlands Antilles repeats Curaçao, Aruba and Bonaire"
 bvu,,,,,-,,,,,"LinguaMeta's count is far above any plausible number of speakers, and no better source is known: left blank until one is"
 lke,,,,,-,,,,,"LinguaMeta's count is far above any plausible number of speakers, and no better source is known: left blank until one is"

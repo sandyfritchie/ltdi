@@ -3466,7 +3466,7 @@
   "iso_639_3": "aeb",
   "glottocode": "tuni1259",
   "scope": "LANGUAGE",
-  "speakers": 12540000,
+  "speakers": 11900000,
   "members": [],
   "scripts": [
    "arab",
@@ -3480,12 +3480,12 @@
    {
     "code": "tn",
     "name": "Tunisia",
-    "speakers": 12540000
+    "speakers": 11900000
    }
   ],
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/aeb.json",
-  "note": "12.5 million is Wikipedia's figure.",
+  "note": "",
   "autonym_source": [
    "Wikipedia: Tunisian Arabic (infobox native name)",
    "https://en.wikipedia.org/wiki/Tunisian_Arabic"
@@ -3993,7 +3993,7 @@
   "iso_639_3": "afb",
   "glottocode": "gulf1241",
   "scope": "LANGUAGE",
-  "speakers": 10930000,
+  "speakers": 9000000,
   "members": [],
   "scripts": [
    "arab"
@@ -4003,29 +4003,29 @@
   ],
   "countries": [
    {
+    "code": "sa",
+    "name": "Saudi Arabia",
+    "speakers": 2950000
+   },
+   {
     "code": "kw",
     "name": "Kuwait",
-    "speakers": null
-   },
-   {
-    "code": "bh",
-    "name": "Bahrain",
-    "speakers": null
-   },
-   {
-    "code": "qa",
-    "name": "Qatar",
-    "speakers": null
+    "speakers": 1500000
    },
    {
     "code": "ae",
     "name": "United Arab Emirates",
-    "speakers": null
+    "speakers": 1150000
    },
    {
-    "code": "sa",
-    "name": "Saudi Arabia",
-    "speakers": null
+    "code": "bh",
+    "name": "Bahrain",
+    "speakers": 714000
+   },
+   {
+    "code": "qa",
+    "name": "Qatar",
+    "speakers": 348000
    },
    {
     "code": "om",
@@ -4035,7 +4035,7 @@
   ],
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/afb.json",
-  "note": "10.9 million is Wikipedia's figure. Online reach is weighted by each country's population.",
+  "note": "",
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -11407,7 +11407,7 @@
   "iso_639_3": "apc",
   "glottocode": "nort3139",
   "scope": "LANGUAGE",
-  "speakers": 57560000,
+  "speakers": 50000000,
   "members": [],
   "scripts": [
    "arab"
@@ -11449,7 +11449,7 @@
   ],
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/apc.json",
-  "note": "North and South Levantine Arabic (apc, ajp) are scored as one language, as ISO 639-3 has merged them since 2023. 57.6 million first-language speakers is Wikipedia's figure. Online reach is weighted by each country's population.",
+  "note": "North and South Levantine Arabic (apc, ajp) are scored as one language, as ISO 639-3 has merged them since 2023.",
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -48726,7 +48726,7 @@
   "iso_639_3": "cnp",
   "glottocode": null,
   "scope": "LANGUAGE",
-  "speakers": 3000000,
+  "speakers": 1760000,
   "members": [],
   "scripts": [
    "hans"
@@ -48738,12 +48738,12 @@
    {
     "code": "cn",
     "name": "China",
-    "speakers": 3000000
+    "speakers": 1760000
    }
   ],
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/cnp.json",
-  "note": "Speaker count estimated: Pinghua's 7 million speakers (Wikipedia) split between Northern and Southern Pinghua in Joshua Project's proportions (1.73 million : 2.34 million). No published split exists.",
+  "note": "",
   "extinct": false,
   "endangerment": null,
   "joshi": null,
@@ -50681,7 +50681,7 @@
   "iso_639_3": "crh",
   "glottocode": "crim1257",
   "scope": "LANGUAGE",
-  "speakers": 580000,
+  "speakers": 400000,
   "members": [],
   "scripts": [
    "latn",
@@ -50695,16 +50695,16 @@
    {
     "code": "ua",
     "name": "Ukraine",
-    "speakers": 580000
-   },
-   {
-    "code": "uz",
-    "name": "Uzbekistan",
-    "speakers": null
+    "speakers": 231382
    },
    {
     "code": "ro",
     "name": "Romania",
+    "speakers": 13805
+   },
+   {
+    "code": "uz",
+    "name": "Uzbekistan",
     "speakers": null
    },
    {
@@ -50720,7 +50720,7 @@
   ],
   "region": "Europe",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/crh.json",
-  "note": "580,000 speakers is Wikipedia's figure (for 2001), all placed in Ukraine for reach; communities in Uzbekistan, Romania, Bulgaria and Türkiye have no separate count.",
+  "note": "",
   "autonyms": [
    [
     "latn",
@@ -51714,7 +51714,7 @@
   "iso_639_3": "csp",
   "glottocode": null,
   "scope": "LANGUAGE",
-  "speakers": 4000000,
+  "speakers": 2190000,
   "members": [],
   "scripts": [
    "hans"
@@ -51726,12 +51726,12 @@
    {
     "code": "cn",
     "name": "China",
-    "speakers": 4000000
+    "speakers": 2190000
    }
   ],
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/csp.json",
-  "note": "Speaker count estimated: Pinghua's 7 million speakers (Wikipedia) split between Northern and Southern Pinghua in Joshua Project's proportions (1.73 million : 2.34 million). No published split exists.",
+  "note": "",
   "extinct": false,
   "endangerment": null,
   "joshi": null,
@@ -67929,7 +67929,7 @@
   "iso_639_3": "spa",
   "glottocode": "stan1288",
   "scope": "LANGUAGE",
-  "speakers": 434760000,
+  "speakers": 434927000,
   "members": [],
   "scripts": [
    "latn"
@@ -67961,7 +67961,7 @@
    {
     "code": "ph",
     "name": "Philippines",
-    "speakers": 400000
+    "speakers": 567000
    },
    {
     "code": "us",
@@ -69972,7 +69972,7 @@
   "iso_639_3": "fbl",
   "glottocode": null,
   "scope": "LANGUAGE",
-  "speakers": 260000,
+  "speakers": 322426,
   "members": [],
   "scripts": [
    "latn"
@@ -69984,7 +69984,7 @@
    {
     "code": "ph",
     "name": "Philippines",
-    "speakers": 260000
+    "speakers": 322426
    }
   ],
   "region": "Rest of Asia",
@@ -120126,6 +120126,11 @@
     "speakers": null
    },
    {
+    "code": "sy",
+    "name": "Syria",
+    "speakers": null
+   },
+   {
     "code": "ir",
     "name": "Iran",
     "speakers": null
@@ -157900,7 +157905,7 @@
   "iso_639_3": "mww",
   "glottocode": "hmon1333",
   "scope": "LANGUAGE",
-  "speakers": 4500000,
+  "speakers": 1700400,
   "members": [],
   "scripts": [
    "latn"
@@ -157917,6 +157922,21 @@
    {
     "code": "cn",
     "name": "China",
+    "speakers": null
+   },
+   {
+    "code": "vn",
+    "name": "Vietnam",
+    "speakers": null
+   },
+   {
+    "code": "th",
+    "name": "Thailand",
+    "speakers": null
+   },
+   {
+    "code": "us",
+    "name": "United States",
     "speakers": null
    }
   ],
@@ -215123,7 +215143,7 @@
   "iso_639_3": "sqi",
   "glottocode": "alba1267",
   "scope": "MACROLANGUAGE",
-  "speakers": 7500000,
+  "speakers": 2733000,
   "members": [
    "aae",
    "aat",
@@ -215140,12 +215160,22 @@
    {
     "code": "al",
     "name": "Albania",
-    "speakers": 2350000
+    "speakers": 2188000
    },
    {
     "code": "mk",
     "name": "North Macedonia",
-    "speakers": null
+    "speakers": 447000
+   },
+   {
+    "code": "rs",
+    "name": "Serbia",
+    "speakers": 65000
+   },
+   {
+    "code": "me",
+    "name": "Montenegro",
+    "speakers": 33000
    }
   ],
   "region": "Europe",
@@ -232075,7 +232105,7 @@
   "iso_639_3": "toi",
   "glottocode": "tong1318",
   "scope": "LANGUAGE",
-  "speakers": 1460000,
+  "speakers": 2741000,
   "members": [],
   "scripts": [
    "latn"
@@ -232087,12 +232117,12 @@
    {
     "code": "zm",
     "name": "Zambia",
-    "speakers": null
+    "speakers": 2510000
    },
    {
     "code": "zw",
     "name": "Zimbabwe",
-    "speakers": null
+    "speakers": 231159
    }
   ],
   "region": "Africa",
@@ -249023,7 +249053,7 @@
   "iso_639_3": "wbl",
   "glottocode": "wakh1245",
   "scope": "LANGUAGE",
-  "speakers": 75000,
+  "speakers": 72000,
   "members": [],
   "scripts": [
    "arab",
@@ -249035,17 +249065,27 @@
   ],
   "countries": [
    {
+    "code": "tj",
+    "name": "Tajikistan",
+    "speakers": 24000
+   },
+   {
     "code": "pk",
     "name": "Pakistan",
-    "speakers": null
+    "speakers": 22500
    },
    {
     "code": "af",
     "name": "Afghanistan",
-    "speakers": null
+    "speakers": 17500
+   },
+   {
+    "code": "cn",
+    "name": "China",
+    "speakers": 8000
    }
   ],
-  "region": "South Asia",
+  "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/wbl.json",
   "note": "",
   "extinct": false,
