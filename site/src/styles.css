@@ -658,9 +658,6 @@ a.otile:hover b { text-decoration: underline; }
 .mapwrap svg { cursor: grab; } .mapwrap svg.dragging { cursor: grabbing; }
 .mapctl { position: absolute; top: 8px; right: 8px; display: grid; gap: 4px; }
 /* a language found with the search box: its area or dot stands out, the rest steps back */
-.mapfocus { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 8px; padding: 8px 12px; border: 1px solid var(--rule); border-left: 4px solid var(--ink); border-radius: 6px; background: var(--surface); font-size: 15px; }
-.mapfocus .x { margin-left: auto; border: 0; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; padding: 0 2px; }
-.mapfocus .x:hover { color: var(--ink); }
 .areas.focusing path { fill-opacity: 0.14; }
 .areas path.hit { fill-opacity: 0.8; }
 svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }

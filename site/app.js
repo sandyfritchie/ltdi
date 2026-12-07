@@ -202,6 +202,7 @@ function navBox(mode, placeholder, value = '') {
 document.getElementById('go').addEventListener('input', e => {
   if (navMode === 'filter' && navFilter) navFilter(e.target.value);
   if (navMode === 'opps' && !e.target.value && /^opportunities-/.test(curRoute())) go('opportunities');  // cleared: all again
+  if (navMode === 'map' && !e.target.value && document.getElementById('worldmap')) { setMapFocus(null); const y = scrollY; mapPage(); scrollTo(0, y); }  // cleared: the whole map
 });
 document.getElementById('go').addEventListener('change', e => {
   if (navMode === 'filter') return;
@@ -212,7 +213,8 @@ document.getElementById('go').addEventListener('change', e => {
     return;
   }
   if (!c) return;
-  e.target.value = ''; e.target.blur();
+  if (navMode !== 'map') e.target.value = '';
+  e.target.blur();
   if (navMode === 'map' && GEO && document.getElementById('worldmap')) {
     setMapFocus(c); setMapFocusFresh(true);
     const y = scrollY; mapPage(); scrollTo(0, y);  // the page stays put, so the box stays in reach
@@ -2094,13 +2096,9 @@ function mapSection() {
   // a region chosen (and no countries): the countries outside it faded
   const outside = !C && regionSel.size ? Object.entries(GEO.basemap.countries || {})
     .filter(([c]) => !regionSel.has(REGION_OF[COUNTRY_REGION[c]])).map(([, f]) => f.outline).join('') : '';
-  const focusBox = F ? `<div class="mapfocus" role="status"><span><b>${esc(F.name)}</b> · ${F.extinct ? 'extinct, so not on the map'
-      : `LTDI ${F.ltdi.toFixed(3)} · ${tierOf(F)[1]} · rank ${rankLabel(F)}${areasOn && !AREAS.paths[F.code] ? (fp ? ' · no area in the atlas, so shown at its location' : '') : ''}${!fp && !(areasOn && AREAS.paths[F.code]) ? ' · no location recorded, so not on the map' : ''}`}</span>
-      <a href="${LH(F.code)}">Open its page</a><button class="x" id="mapunfocus" aria-label="Show the whole map" title="Show the whole map">×</button></div>` : '';
   return `<section class="chart">
     <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><label class="switch"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish, Portuguese and Arabic</label>${toggle}</div></div>
     <div class="legend map" style="${keyCols(keys, legendLabels)}">${legend}</div>
-    ${focusBox}
     <div class="mapwrap"><div class="mapctl">
         <button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button><button id="zreset" class="reset" aria-label="Reset zoom" title="Reset">⟲</button>
       </div><svg id="worldmap"${F ? ' class="focusing"' : ''} viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Map of ${GEO.points.length} languages; ${LANGS.length} scored">
@@ -2223,8 +2221,6 @@ function bindMap() {
     };
     requestAnimationFrame(step);
   }
-  const unf = document.getElementById('mapunfocus');
-  if (unf) unf.onclick = () => { mapFocus = null; const y = scrollY; mapPage(); scrollTo(0, y); };
   document.getElementById('zin').onclick = () => zoomAt(2, ...centre());
   document.getElementById('zout').onclick = () => zoomAt(0.5, ...centre());
   document.getElementById('zreset').onclick = () => { vb = { x: 0, y: 0, w: W, h: H }; apply(); };
@@ -2595,7 +2591,7 @@ function mapPage() {
   const N = LANGS.filter(inView).length;
   $('#view').innerHTML = `<h2 class="sronly">Map</h2>
     <div class="controls"><span id="mregwrap">${regionPicker()}</span><span id="mctrywrap">${countryPicker()}</span><span id="mtierwrap">${tierPicker()}</span><span id="mfamwrap">${familyPicker()}</span><span id="mscwrap">${scriptPicker()}</span><span class="note" style="margin:0">${N.toLocaleString()} languages</span>
-      <button type="button" class="reset" id="mresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size ? ' hidden' : ''}>Reset filters</button></div>
+      <button type="button" class="reset" id="mresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !mapFocus ? ' hidden' : ''}>Reset filters</button></div>
     ${mapSection()}`;
   bindTips($('#view'));
   bindMap();
@@ -2604,9 +2600,11 @@ function mapPage() {
   wireMsel('mtierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { const y = scrollY; mapPage(); reopen('mtierwrap'); scrollTo(0, y); });
   wireMsel('mfamwrap', familyPicker, famSel, FAMILIES.length, () => { const y = scrollY; mapPage(); reopen('mfamwrap'); scrollTo(0, y); });
   wireMsel('mscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { const y = scrollY; mapPage(); reopen('mscwrap'); scrollTo(0, y); });
-  $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); mapView = null; mapPage(); scrollTo(0, y); };
+  $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); mapFocus = null; mapView = null; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
-  navBox('map', 'Find a language name or code');
+  // a language found on the map (with the search box, or from a language page's small map) stays in the box
+  const F = mapFocus && BY[mapFocus];
+  navBox('map', 'Find a language name or code', F ? `${F.name} (${F.code})` : '');
 }
 // for other modules, which can read these bindings but not assign them
 function setMapFocus(v) { mapFocus = v; }

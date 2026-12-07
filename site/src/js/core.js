@@ -205,6 +205,7 @@ export function navBox(mode, placeholder, value = '') {
 document.getElementById('go').addEventListener('input', e => {
   if (navMode === 'filter' && navFilter) navFilter(e.target.value);
   if (navMode === 'opps' && !e.target.value && /^opportunities-/.test(curRoute())) go('opportunities');  // cleared: all again
+  if (navMode === 'map' && !e.target.value && document.getElementById('worldmap')) { setMapFocus(null); const y = scrollY; mapPage(); scrollTo(0, y); }  // cleared: the whole map
 });
 document.getElementById('go').addEventListener('change', e => {
   if (navMode === 'filter') return;
@@ -215,7 +216,8 @@ document.getElementById('go').addEventListener('change', e => {
     return;
   }
   if (!c) return;
-  e.target.value = ''; e.target.blur();
+  if (navMode !== 'map') e.target.value = '';
+  e.target.blur();
   if (navMode === 'map' && GEO && document.getElementById('worldmap')) {
     setMapFocus(c); setMapFocusFresh(true);
     const y = scrollY; mapPage(); scrollTo(0, y);  // the page stays put, so the box stays in reach
