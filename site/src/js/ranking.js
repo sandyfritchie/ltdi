@@ -122,7 +122,7 @@ async function iconCard(c, tech) {
   return card || BY[c].opportunities.find(o => o.key === 'document');
 }
 async function rankOppData() {
-  const key = [provider, [...regionSel], [...countrySel], [...tierSel], weight].join('|');
+  const key = [provider, [...regionSel], [...countrySel], [...tierSel], [...famSel], [...scriptSel], weight].join('|');
   if (rankOpp.key === key) return rankOpp;
   const pool = narrowed() ? await countryPool() : (await topOpps(), TOP.map(o => ({ o, l: BY[o.lang] })).filter(x => x.l && inView(x.l)));
   const best = new Map(), card = new Map(), doc = new Map();

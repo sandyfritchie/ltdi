@@ -3,7 +3,7 @@ import {
   $, ALL, BY, CFG, abbrev, DATA, HIST, LANGS, LH, REGION_OF, curRoute, curView, esc, getJSON, go, navBox, people, tierOf
 } from './core.js';
 import {
-  COUNTRY_REGION, FAMILIES, REGIONS, SCRIPTS, areaLabels, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, rankLabel, regionFrame, regionPicker, regionSel, reopen,
+  COUNTRY_REGION, FAMILIES, REGIONS, SCRIPTS, areaLabels, inFamily, inScript, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, rankLabel, regionFrame, regionPicker, regionSel, reopen,
   reopenCountries, setCountryQuery, vSpk, wireCountries
 } from './opportunities.js';
 import { TIER_KEYS, TIER_LABEL, tierPicker, tierSel, wireMsel } from './ranking.js';
@@ -238,7 +238,7 @@ function mapSection() {
     // in the Americas, though their region group is Europe)
     const frame = regionFrame();
     const inTiers = l => !tierSel.size || tierSel.has(tierOf(l)[0]) || l.code === mapFocus;
-    const withArea = LANGS.filter(l => AREAS.paths[l.code] && inTiers(l) && onMap(l));
+    const withArea = LANGS.filter(l => AREAS.paths[l.code] && inTiers(l) && inFamily(l) && inScript(l) && onMap(l));
     const order = Object.fromEntries([...keys].reverse().map((k, i) => [k, i]));  // best-covered drawn on top
     // One area the atlas draws for several LTDI languages (Serbian, Croatian, Bosnian, Montenegrin) is
     // drawn once, for the one on top, so the shared area isn't darkened by stacking

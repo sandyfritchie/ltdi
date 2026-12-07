@@ -88,3 +88,22 @@ def test_recordings_must_be_free():
         assert free(ok), ok
     for no in ("CC BY-NC 4.0", "CC BY-ND 4.0", "CC BY-NC-SA 3.0", "GFDL", ""):
         assert not free(no), no
+
+
+def test_spoken_varieties_have_no_cards_for_their_standards_text_gaps():
+    """A spoken variety's text technologies are its standard's: their gaps are the standard's cards, so the
+    variety keeps only the cards for adapting the standard's tools ("-variety")."""
+    import json  # noqa: PLC0415
+    import pytest  # noqa: PLC0415
+    from ltdi import DATA  # noqa: PLC0415
+    from ltdi.config import load_config  # noqa: PLC0415
+    from ltdi.score import shares_written_form, written_standards  # noqa: PLC0415
+    path = DATA / "scores.json"
+    if not path.exists():
+        pytest.skip("needs data/scores.json")
+    text = set(load_config()["written_standard"]["technologies"])
+    langs = {l["code"]: l for l in json.loads(path.read_text(encoding="utf-8"))["languages"]}
+    shared = shares_written_form()  # Dari and Southern Pashto: the standard's written form is their own
+    bad = [(c, o["key"]) for c in written_standards() if c in langs and c not in shared for o in langs[c]["opportunities"]
+           if o["technology"] in text and not o["key"].endswith("-variety")]
+    assert not bad, bad[:10]

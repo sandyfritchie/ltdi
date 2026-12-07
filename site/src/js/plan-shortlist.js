@@ -200,7 +200,7 @@ export const slButton = l => { const on = onShortlist(l.code);
 // The link to the shortlist, with its count, on Plan and Compare
 export const slChip = () => `<a class="chip slchip" href="${slHash()}">Shortlist (<span class="slcount">${shortlist.length}</span>)</a>`;
 // The shortlist's languages on Compare, with the region or country in view
-const slCompare = () => `#compare?l=${shortlist.join(',')}${regionSel.size ? `&r=${[...regionSel].join('|')}` : ''}${countrySel.size ? `&ctry=${[...countrySel].join(',')}` : ''}`;
+const slCompare = () => `#compare?l=${shortlist.join(',')}&n=1${regionSel.size ? `&r=${[...regionSel].join('|')}` : ''}${countrySel.size ? `&ctry=${[...countrySel].join(',')}` : ''}`;
 function slHash() {
   const q = new URLSearchParams({ codes: shortlist.join(','), t: plan.t });
   if (plan.com) q.set('com', '1');
@@ -295,7 +295,7 @@ export function shortlistPage() {
       <p class="note sl-msg" id="sl-msg" aria-live="polite"></p>
     </section>
     <section class="chart">
-      <div class="plan-tablehead"><h3>${n ? `${n} ${n === 1 ? 'language' : 'languages'}: ${people(sum5)} ${who} in five years (${pct(sum5 / (P.total || 1))} of ${narrowed() ? `all in ${esc(countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c]).join(', ') : [...regionSel].join(', '))}` : 'the world\u2019s'}), ${people(sum0)} today` : 'No languages yet'}</h3><span><a class="chip" id="sl-cmp" href="${slCompare()}"${n ? '' : ' aria-disabled="true"'}>Compare these</a> <button type="button" class="chip" id="sl-csv"${n ? '' : ' disabled'}>Download CSV</button> <button type="button" class="chip" id="sl-link"${n ? '' : ' disabled'}>Copy link</button> <button type="button" class="chip" id="sl-clear" style="min-width:8.5em"${n ? '' : ' disabled'}>Clear</button></span></div>
+      <div class="plan-tablehead"><h3>${n ? `${n} ${n === 1 ? 'language' : 'languages'}: ${people(sum5)} ${who} in five years (${pct(sum5 / (P.total || 1))} of ${narrowed() ? `all in ${esc(countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c]).join(', ') : [...regionSel].join(', '))}` : 'the world\u2019s'}), ${people(sum0)} today` : 'No languages yet'}</h3><span>${n ? `<a class="chip" id="sl-cmp" href="${slCompare()}">Compare these</a>` : '<button type="button" class="chip" id="sl-cmp" disabled>Compare these</button>'} <button type="button" class="chip" id="sl-csv"${n ? '' : ' disabled'}>Download CSV</button> <button type="button" class="chip" id="sl-link"${n ? '' : ' disabled'}>Copy link</button> <button type="button" class="chip" id="sl-clear" style="min-width:8.5em"${n ? '' : ' disabled'}>Clear</button></span></div>
       ${n ? `<div class="tablebox">${planHead(T, P, who, narrowed() ? 'the places chosen' : 'the world', true)}<tbody>${planSorted(P.rows, T, true).map((r, i) => planRow(r, i, T, true)).join('')}</tbody></table></div>`
           : `<p class="note">Nothing on the shortlist. Open the <a href="#plan">Plan tab</a> and select + beside the languages you want to compare, or add them above.</p>`}
     </section>

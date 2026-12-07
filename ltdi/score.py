@@ -432,6 +432,7 @@ def main() -> None:
     # Part of the standard's score for what its readers can use only in part ([written_standard] partial):
     # how far a variety's speakers already have it, for its opportunities' priority
     partial = cfg.get("written_standard", {}).get("partial", {})
+    text_techs = set(cfg.get("written_standard", {}).get("technologies", []))
     std_tech: dict[str, dict] = {}
     names = {l["code"]: l["name"] for l in langs}
     for lang in langs:
@@ -454,6 +455,9 @@ def main() -> None:
         std_name = names.get(std) if inherited_here else None
         opps = [] if lang.get("extinct") else rank(lang, find(opp_facts, own=facts_l if std_name else None, std_name=std_name),
                                                    s, opp_facts, floors)
+        if std_name:  # the standard's own text gaps (a service that lacks Arabic OCR) are the standard's cards, not the
+            # variety's: it keeps only the cards for adapting the standard's tools ("-variety") for those technologies
+            opps = [o for o in opps if o["technology"] not in text_techs or o["key"].endswith("-variety")]
         for o in opps:
             o["id"] = f"{code}-{o['key']}"
             o["kit"] = starter_kit(o, facts_l)

@@ -15279,7 +15279,7 @@ hf_models,code,dij,dij,code
 hf_models,code,dik,dik,code
 hf_models,code,dil,dil,code
 hf_models,code,dim,dim,code
-hf_models,code,din,dip,"macrolanguage, to its most-spoken member"
+hf_models,code,din,dik,crosswalk.csv
 hf_models,code,dio,dio,code
 hf_models,code,dip,dip,code
 hf_models,code,diq,diq,code
@@ -19556,7 +19556,7 @@ hf_models,code,rof,rof,code
 hf_models,code,rog,rog,code
 hf_models,code,roh,rm,ISO 639-3 code
 hf_models,code,rol,rol,code
-hf_models,code,rom,rmn,"macrolanguage, to its most-spoken member"
+hf_models,code,rom,rmy,crosswalk.csv
 hf_models,code,ron,ro,ISO 639-3 code
 hf_models,code,roo,roo,code
 hf_models,code,rop,rop,code
@@ -20151,7 +20151,7 @@ hf_models,code,syl,syl,code
 hf_models,code,sym,sym,code
 hf_models,code,syn,syn,code
 hf_models,code,syo,syo,code
-hf_models,code,syr,aii,"macrolanguage, to its most-spoken member"
+hf_models,code,syr,,excluded in crosswalk.csv
 hf_models,code,sys,sys,code
 hf_models,code,syw,syw,code
 hf_models,code,syx,syx,code
