@@ -18,7 +18,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = {"latn", "cyrl"}
-OVERRIDE = {"ethi": "abugida"}  # SIL calls Ethiopic a syllabary; its letters are consonants with a vowel that marks change
+# Where SIL's type differs from how the script works: Ethiopic, Canadian Syllabics and Pollard Miao letters
+# are consonants with a vowel mark that changes (SIL: syllabaries); Meroitic writes a consonant with an
+# inherent a (SIL: alphabet); Ugaritic writes consonants only (SIL: alphabet). Thaana stays an alphabet.
+OVERRIDE = {"ethi": "abugida", "cans": "abugida", "plrd": "abugida", "mero": "abugida", "merc": "abugida", "ugar": "abjad"}
 
 
 def main(repo: str) -> None:

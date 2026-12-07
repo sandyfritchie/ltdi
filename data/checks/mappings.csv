@@ -388,6 +388,66 @@ benchmarks,code,zh,cmn,crosswalk.csv
 benchmarks,code,zsm,ms,member scored with its macrolanguage
 benchmarks,code,zu,zu,code
 benchmarks,code,zul,zu,ISO 639-3 code
+benchmarks,name,Albanian,sq,name
+benchmarks,name,AR_XY,,not matched
+benchmarks,name,Arabic,ar,name
+benchmarks,name,Armenian,hy,name
+benchmarks,name,Azerbaijani,az,name
+benchmarks,name,Basque,eu,name
+benchmarks,name,Belarusian,be,name
+benchmarks,name,Bengali,bn,name
+benchmarks,name,BN_BD,,not matched
+benchmarks,name,Bulgarian,bg,name
+benchmarks,name,Chinese,cmn,name
+benchmarks,name,Croatian,hr,name
+benchmarks,name,DE_DE,,not matched
+benchmarks,name,Dutch,nl,name
+benchmarks,name,Dutch - Flemish,,not matched
+benchmarks,name,Dutch-Flemish,,not matched
+benchmarks,name,ES_LA,,not matched
+benchmarks,name,Estonian,et,name
+benchmarks,name,Finnish,fi,name
+benchmarks,name,FR_FR,,not matched
+benchmarks,name,French,fr,name
+benchmarks,name,Georgian,ka,name
+benchmarks,name,German,de,name
+benchmarks,name,Greek,el,name
+benchmarks,name,Hebrew,he,name
+benchmarks,name,HI_IN,,not matched
+benchmarks,name,Hindi,hi,name
+benchmarks,name,Hungarian,hu,name
+benchmarks,name,ID_ID,,not matched
+benchmarks,name,Indonesian,id,name
+benchmarks,name,IT_IT,,not matched
+benchmarks,name,Italian,it,name
+benchmarks,name,JA_JP,,not matched
+benchmarks,name,Japanese,ja,name
+benchmarks,name,Kazakh,kk,name
+benchmarks,name,KO_KR,,not matched
+benchmarks,name,Korean,ko,name
+benchmarks,name,Lithuanian,lt,name
+benchmarks,name,Malay,ms,name
+benchmarks,name,Malayalam,ml,name
+benchmarks,name,Nepali,ne,name
+benchmarks,name,North Macedonian,mk,name
+benchmarks,name,Persian,fa,name
+benchmarks,name,Polish,pl,name
+benchmarks,name,Portuguese,pt,name
+benchmarks,name,PT_BR,,not matched
+benchmarks,name,Russian,ru,name
+benchmarks,name,Serbian,sr,name
+benchmarks,name,Spanish,es,name
+benchmarks,name,SW_KE,,not matched
+benchmarks,name,Tagalog,fil,name
+benchmarks,name,Tamil,ta,name
+benchmarks,name,Telugu,te,name
+benchmarks,name,Turkish,tr,name
+benchmarks,name,Ukrainian,uk,name
+benchmarks,name,Urdu,ur,name
+benchmarks,name,Uzbek,uz,name
+benchmarks,name,Vietnamese,vi,name
+benchmarks,name,YO_NG,,not matched
+benchmarks,name,ZH_CN,,not matched
 cldr,code,ady,ady,code
 cldr,code,ady-JO,ady,"code, shortened to ady"
 cldr,code,ady-TR,ady,"code, shortened to ady"
@@ -451,7 +511,7 @@ cldr,code,brx,brx,code
 cldr,code,bs,bs,code
 cldr,code,bs-Cyrl,bs,"code, shortened to bs"
 cldr,code,bs-Latn,bs,"code, shortened to bs"
-cldr,code,bua,bxm,"macrolanguage, to its most-spoken member"
+cldr,code,bua,bxr,crosswalk.csv
 cldr,code,ca,ca,code
 cldr,code,ca-AD,ca,"code, shortened to ca"
 cldr,code,ca-ES-valencia,ca,"code, shortened to ca"
@@ -649,7 +709,7 @@ cldr,code,et,et,code
 cldr,code,eu,eu,code
 cldr,code,ewo,ewo,code
 cldr,code,fa,fa,code
-cldr,code,fa-AF,fa,"code, shortened to fa"
+cldr,code,fa-AF,prs,crosswalk.csv
 cldr,code,ff,ff,code
 cldr,code,ff-Adlm,ff,"code, shortened to ff"
 cldr,code,ff-Adlm-BF,ff,"code, shortened to ff"
@@ -905,7 +965,7 @@ cldr,code,qu,qu,code
 cldr,code,qu-BO,qu,"code, shortened to qu"
 cldr,code,qu-EC,qu,"code, shortened to qu"
 cldr,code,quc,quc,code
-cldr,code,raj,mup,"macrolanguage, to its most-spoken member"
+cldr,code,raj,rwr,crosswalk.csv
 cldr,code,rm,rm,code
 cldr,code,rn,rn,code
 cldr,code,ro,ro,code
@@ -971,7 +1031,7 @@ cldr,code,sv,sv,code
 cldr,code,sv-AX,sv,"code, shortened to sv"
 cldr,code,sv-FI,sv,"code, shortened to sv"
 cldr,code,sw,sw,code
-cldr,code,sw-CD,sw,"code, shortened to sw"
+cldr,code,sw-CD,swc,crosswalk.csv
 cldr,code,sw-KE,sw,"code, shortened to sw"
 cldr,code,sw-UG,sw,"code, shortened to sw"
 cldr,code,syr,aii,"macrolanguage, to its most-spoken member"
@@ -1005,7 +1065,7 @@ cldr,code,und,,not matched
 cldr,code,ur,ur,code
 cldr,code,ur-IN,ur,"code, shortened to ur"
 cldr,code,uz,uz,code
-cldr,code,uz-Arab,uz,"code, shortened to uz"
+cldr,code,uz-Arab,uzs,crosswalk.csv
 cldr,code,uz-Cyrl,uz,"code, shortened to uz"
 cldr,code,uz-Latn,uz,"code, shortened to uz"
 cldr,code,vai,vai,code
@@ -1522,7 +1582,7 @@ corpuscrawler,code,btd,btd,code
 corpuscrawler,code,bts,bts,code
 corpuscrawler,code,btt,btt,code
 corpuscrawler,code,btx,btx,code
-corpuscrawler,code,bua,bxm,"macrolanguage, to its most-spoken member"
+corpuscrawler,code,bua,bxr,crosswalk.csv
 corpuscrawler,code,bud,bud,code
 corpuscrawler,code,buk,buk,code
 corpuscrawler,code,bus,bus,code
@@ -1643,7 +1703,7 @@ corpuscrawler,code,eu,eu,code
 corpuscrawler,code,ewo,ewo,code
 corpuscrawler,code,eza,eza,code
 corpuscrawler,code,fa,fa,code
-corpuscrawler,code,fa-AF,fa,"code, shortened to fa"
+corpuscrawler,code,fa-AF,prs,crosswalk.csv
 corpuscrawler,code,faa,faa,code
 corpuscrawler,code,fai,fai,code
 corpuscrawler,code,fal,fal,code
@@ -2147,7 +2207,7 @@ corpuscrawler,code,qxn,qxn,code
 corpuscrawler,code,qxo,qxo,code
 corpuscrawler,code,qxr,qxr,code
 corpuscrawler,code,rai,rai,code
-corpuscrawler,code,raj,mup,"macrolanguage, to its most-spoken member"
+corpuscrawler,code,raj,rwr,crosswalk.csv
 corpuscrawler,code,rav,rav,code
 corpuscrawler,code,rej,rej,code
 corpuscrawler,code,rim,rim,code
@@ -18709,7 +18769,7 @@ open_tools,code,ext_Latn,ext,"code, shortened to ext"
 open_tools,code,eza-Latn,eza,"code, shortened to eza"
 open_tools,code,eza_Latn,eza,"code, shortened to eza"
 open_tools,code,fa,fa,code
-open_tools,code,fa-AF,fa,"code, shortened to fa"
+open_tools,code,fa-AF,prs,crosswalk.csv
 open_tools,code,fa-latn,fa,"code, shortened to fa"
 open_tools,code,fa_IR,fa,"code, shortened to fa"
 open_tools,code,faa_Latn,faa,"code, shortened to faa"
@@ -20947,7 +21007,7 @@ open_tools,code,rab,rab,code
 open_tools,code,rad,rad,code
 open_tools,code,rad_Latn,rad,"code, shortened to rad"
 open_tools,code,rai_Latn,rai,"code, shortened to rai"
-open_tools,code,raj,mup,"macrolanguage, to its most-spoken member"
+open_tools,code,raj,rwr,crosswalk.csv
 open_tools,code,rap_Latn,rap,"code, shortened to rap"
 open_tools,code,rar-Latn,rar,"code, shortened to rar"
 open_tools,code,rar_Latn,rar,"code, shortened to rar"
@@ -21360,7 +21420,7 @@ open_tools,code,sv_SE,sv,"code, shortened to sv"
 open_tools,code,svc,svc,code
 open_tools,code,sw,sw,code
 open_tools,code,sw-Arab,sw,"code, shortened to sw"
-open_tools,code,sw-CD,sw,"code, shortened to sw"
+open_tools,code,sw-CD,swc,crosswalk.csv
 open_tools,code,sw_TZ,sw,"code, shortened to sw"
 open_tools,code,swa,sw,ISO 639-3 code
 open_tools,code,swb_Latn,swb,"code, shortened to swb"
@@ -22545,7 +22605,7 @@ opus,code,ayp,ayp,code
 opus,code,ayr,ay,member scored with its macrolanguage
 opus,code,az,az,code
 opus,code,az-Arab,azb,crosswalk.csv
-opus,code,az-IR,az,"code, shortened to az"
+opus,code,az-IR,azb,crosswalk.csv
 opus,code,azb,azb,code
 opus,code,azg,azg,code
 opus,code,azj,az,member scored with its macrolanguage
@@ -22672,7 +22732,7 @@ opus,code,bto,bto,code
 opus,code,bts,bts,code
 opus,code,btt,btt,code
 opus,code,btx,btx,code
-opus,code,bua,bxm,"macrolanguage, to its most-spoken member"
+opus,code,bua,bxr,crosswalk.csv
 opus,code,bud,bud,code
 opus,code,bug,bug,code
 opus,code,bug-bugi,bug,"code, shortened to bug"
@@ -22972,7 +23032,7 @@ opus,code,ewo,ewo,code
 opus,code,ext,ext,code
 opus,code,eza,eza,code
 opus,code,fa,fa,code
-opus,code,fa-AF,fa,"code, shortened to fa"
+opus,code,fa-AF,prs,crosswalk.csv
 opus,code,fa-IR,fa,"code, shortened to fa"
 opus,code,faa,faa,code
 opus,code,fad,fad,code
@@ -24010,7 +24070,7 @@ opus,code,qya,,not matched
 opus,code,rad,rad,code
 opus,code,rag,rag,code
 opus,code,rai,rai,code
-opus,code,raj,mup,"macrolanguage, to its most-spoken member"
+opus,code,raj,rwr,crosswalk.csv
 opus,code,rap,rap,code
 opus,code,rar,rar,code
 opus,code,rav,rav,code
@@ -25129,16 +25189,21 @@ regional,speech locale,yor,yo,ISO 639-3 code
 regional,speech locale,zu,zu,code
 regional,speech locale,zul,zu,ISO 639-3 code
 sldr,code,aa,aa,code
+sldr,code,aa_DJ,aa,"code, shortened to aa"
+sldr,code,aa_ER,aa,"code, shortened to aa"
+sldr,code,aa_ET,aa,"code, shortened to aa"
 sldr,code,aai,aai,code
 sldr,code,aak,aak,code
 sldr,code,aau,aau,code
 sldr,code,aaz,aaz,code
 sldr,code,ab,ab,code
+sldr,code,ab_GE,ab,"code, shortened to ab"
 sldr,code,abc,abc,code
 sldr,code,abi,abi,code
 sldr,code,abn,abn,code
 sldr,code,abp,abp,code
 sldr,code,abq,abq,code
+sldr,code,abq_Latn,abq,"code, shortened to abq"
 sldr,code,abs,abs,code
 sldr,code,abt,abt,code
 sldr,code,abx,abx,code
@@ -25147,6 +25212,9 @@ sldr,code,aca,aca,code
 sldr,code,acd,acd,code
 sldr,code,acf,acf,code
 sldr,code,acr,acr,code
+sldr,code,acr_x_cubulco,acr,"code, shortened to acr"
+sldr,code,acr_x_rabinal,acr,"code, shortened to acr"
+sldr,code,acr_x_trabinal,acr,"code, shortened to acr"
 sldr,code,acu,acu,code
 sldr,code,ada,ada,code
 sldr,code,adb,adb,code
@@ -25154,10 +25222,13 @@ sldr,code,ade,ade,code
 sldr,code,adj,adj,code
 sldr,code,adz,adz,code
 sldr,code,aeb,aeb,code
+sldr,code,aeb_Latn,aeb,"code, shortened to aeb"
 sldr,code,aer,aer,code
 sldr,code,aeu,aeu,code
 sldr,code,aey,aey,code
 sldr,code,af,af,code
+sldr,code,af_NA,af,"code, shortened to af"
+sldr,code,af_ZA,af,"code, shortened to af"
 sldr,code,afo,afo,code
 sldr,code,agc,agc,code
 sldr,code,agd,agd,code
@@ -25166,6 +25237,7 @@ sldr,code,agm,agm,code
 sldr,code,agn,agn,code
 sldr,code,ago,ago,code
 sldr,code,agq,agq,code
+sldr,code,agq_CM,agq,"code, shortened to agq"
 sldr,code,agr,agr,code
 sldr,code,agt,agt,code
 sldr,code,agu,agu,code
@@ -25175,9 +25247,11 @@ sldr,code,ahs,ahs,code
 sldr,code,aia,aia,code
 sldr,code,aii,aii,code
 sldr,code,aiw,aiw,code
+sldr,code,aiw_Ethi,aiw,"code, shortened to aiw"
 sldr,code,aix,aix,code
 sldr,code,ajg,ajg,code
 sldr,code,ak,ak,code
+sldr,code,ak_GH,ak,"code, shortened to ak"
 sldr,code,ake,ake,code
 sldr,code,akh,akh,code
 sldr,code,akl,akl,code
@@ -25189,6 +25263,7 @@ sldr,code,alq,alq,code
 sldr,code,alu,alu,code
 sldr,code,aly,aly,code
 sldr,code,am,am,code
+sldr,code,am_ET,am,"code, shortened to am"
 sldr,code,ame,ame,code
 sldr,code,amk,amk,code
 sldr,code,amm,amm,code
@@ -25198,18 +25273,25 @@ sldr,code,amr,amr,code
 sldr,code,amu,amu,code
 sldr,code,amx,amx,code
 sldr,code,an,an,code
+sldr,code,an_ES,an,"code, shortened to an"
 sldr,code,anc,anc,code
 sldr,code,ank,ank,code
 sldr,code,ann,ann,code
+sldr,code,ann_NG,ann,"code, shortened to ann"
 sldr,code,anv,anv,code
 sldr,code,any,any,code
 sldr,code,aoj,aoj,code
+sldr,code,aoj_x_balif,aoj,"code, shortened to aoj"
+sldr,code,aoj_x_filifita,aoj,"code, shortened to aoj"
 sldr,code,aom,aom,code
 sldr,code,aon,aon,code
 sldr,code,apb,apb,code
 sldr,code,apc,apc,code
+sldr,code,apc_SY,apc,"code, shortened to apc"
 sldr,code,apd,apd,code
+sldr,code,apd_Latn,apd,"code, shortened to apd"
 sldr,code,ape,ape,code
+sldr,code,ape_x_coastal,ape,"code, shortened to ape"
 sldr,code,apf,apf,code
 sldr,code,aph,aph,code
 sldr,code,apn,apn,code
@@ -25220,18 +25302,50 @@ sldr,code,apw,apw,code
 sldr,code,apy,apy,code
 sldr,code,apz,apz,code
 sldr,code,ar,ar,code
+sldr,code,ar_001,ar,"code, shortened to ar"
+sldr,code,ar_AE,ar,"code, shortened to ar"
+sldr,code,ar_BH,ar,"code, shortened to ar"
+sldr,code,ar_DJ,ar,"code, shortened to ar"
+sldr,code,ar_DZ,ar,"code, shortened to ar"
+sldr,code,ar_EG,ar,"code, shortened to ar"
+sldr,code,ar_EH,ar,"code, shortened to ar"
+sldr,code,ar_ER,ar,"code, shortened to ar"
+sldr,code,ar_IL,ar,"code, shortened to ar"
+sldr,code,ar_IQ,ar,"code, shortened to ar"
+sldr,code,ar_JO,ar,"code, shortened to ar"
+sldr,code,ar_KM,ar,"code, shortened to ar"
+sldr,code,ar_KW,ar,"code, shortened to ar"
+sldr,code,ar_LB,ar,"code, shortened to ar"
+sldr,code,ar_LY,ar,"code, shortened to ar"
+sldr,code,ar_MA,ar,"code, shortened to ar"
+sldr,code,ar_MR,ar,"code, shortened to ar"
+sldr,code,ar_OM,ar,"code, shortened to ar"
+sldr,code,ar_PS,ar,"code, shortened to ar"
+sldr,code,ar_QA,ar,"code, shortened to ar"
+sldr,code,ar_SA,ar,"code, shortened to ar"
+sldr,code,ar_SD,ar,"code, shortened to ar"
+sldr,code,ar_SO,ar,"code, shortened to ar"
+sldr,code,ar_SS,ar,"code, shortened to ar"
+sldr,code,ar_SY,ar,"code, shortened to ar"
+sldr,code,ar_TD,ar,"code, shortened to ar"
+sldr,code,ar_TN,ar,"code, shortened to ar"
+sldr,code,ar_YE,ar,"code, shortened to ar"
 sldr,code,arh,arh,code
 sldr,code,arl,arl,code
 sldr,code,arn,arn,code
+sldr,code,arn_CL,arn,"code, shortened to arn"
 sldr,code,arq,arq,code
 sldr,code,ary,ary,code
 sldr,code,arz,arz,code
 sldr,code,as,as,code
+sldr,code,as_IN,as,"code, shortened to as"
 sldr,code,asa,asa,code
+sldr,code,asa_TZ,asa,"code, shortened to asa"
 sldr,code,asg,asg,code
 sldr,code,asj,asj,code
 sldr,code,aso,aso,code
 sldr,code,ast,ast,code
+sldr,code,ast_ES,ast,"code, shortened to ast"
 sldr,code,ata,ata,code
 sldr,code,atb,atb,code
 sldr,code,atd,atd,code
@@ -25245,6 +25359,7 @@ sldr,code,avl,avl,code
 sldr,code,avn,avn,code
 sldr,code,avt,avt,code
 sldr,code,avu,avu,code
+sldr,code,avu_SD,avu,"code, shortened to avu"
 sldr,code,awb,awb,code
 sldr,code,awo,awo,code
 sldr,code,awx,awx,code
@@ -25252,16 +25367,30 @@ sldr,code,ayb,ayb,code
 sldr,code,ayh,ayh,code
 sldr,code,ayz,ayz,code
 sldr,code,az,az,code
+sldr,code,az_Arab,azb,crosswalk.csv
+sldr,code,az_Arab_IQ,azb,"crosswalk.csv, shortened to az-arab"
+sldr,code,az_Arab_IR,azb,"crosswalk.csv, shortened to az-arab"
+sldr,code,az_Arab_TR,azb,"crosswalk.csv, shortened to az-arab"
+sldr,code,az_Cyrl,az,"code, shortened to az"
+sldr,code,az_Cyrl_AZ,az,"code, shortened to az"
+sldr,code,az_Latn,az,"code, shortened to az"
+sldr,code,az_Latn_AZ,az,"code, shortened to az"
 sldr,code,azb,azb,code
 sldr,code,azg,azg,code
 sldr,code,azo,azo,code
 sldr,code,azz,azz,code
 sldr,code,ba,ba,code
+sldr,code,ba_RU,ba,"code, shortened to ba"
 sldr,code,bag,bag,code
 sldr,code,bal,bcc,"macrolanguage, to its most-spoken member"
+sldr,code,bal_Arab,bcc,"macrolanguage, to its most-spoken member, shortened to bal"
+sldr,code,bal_Arab_PK,bcc,"macrolanguage, to its most-spoken member, shortened to bal"
+sldr,code,bal_Latn,bcc,"macrolanguage, to its most-spoken member, shortened to bal"
+sldr,code,bal_Latn_PK,bcc,"macrolanguage, to its most-spoken member, shortened to bal"
 sldr,code,bao,bao,code
 sldr,code,bap,bap,code
 sldr,code,bas,bas,code
+sldr,code,bas_CM,bas,"code, shortened to bas"
 sldr,code,bav,bav,code
 sldr,code,bba,bba,code
 sldr,code,bbb,bbb,code
@@ -25276,6 +25405,7 @@ sldr,code,bcm,bcm,code
 sldr,code,bcn,bcn,code
 sldr,code,bco,bco,code
 sldr,code,bcq,bcq,code
+sldr,code,bcq_Latn,bcq,"code, shortened to bcq"
 sldr,code,bcu,bcu,code
 sldr,code,bcw,bcw,code
 sldr,code,bcy,bcy,code
@@ -25284,28 +25414,42 @@ sldr,code,bdh,bdh,code
 sldr,code,bdq,bdq,code
 sldr,code,bds,bds,code
 sldr,code,be,be,code
+sldr,code,be_BY,be,"code, shortened to be"
+sldr,code,be_TARASK,be,"code, shortened to be"
 sldr,code,bec,bec,code
 sldr,code,bef,bef,code
 sldr,code,beh,beh,code
 sldr,code,bej,bej,code
+sldr,code,bej_Latn,bej,"code, shortened to bej"
 sldr,code,bem,bem,code
+sldr,code,bem_ZM,bem,"code, shortened to bem"
 sldr,code,bet,bet,code
 sldr,code,bew,bew,code
+sldr,code,bew_ID,bew,"code, shortened to bew"
 sldr,code,bex,bex,code
 sldr,code,bez,bez,code
+sldr,code,bez_TZ,bez,"code, shortened to bez"
 sldr,code,bfd,bfd,code
 sldr,code,bft,bft,code
 sldr,code,bfy,bfy,code
 sldr,code,bg,bg,code
+sldr,code,bg_BG,bg,"code, shortened to bg"
 sldr,code,bgc,bgc,code
+sldr,code,bgc_IN,bgc,"code, shortened to bgc"
 sldr,code,bgj,bgj,code
 sldr,code,bgn,bgn,code
+sldr,code,bgn_AE,bgn,"code, shortened to bgn"
+sldr,code,bgn_AF,bgn,"code, shortened to bgn"
+sldr,code,bgn_IR,bgn,"code, shortened to bgn"
+sldr,code,bgn_OM,bgn,"code, shortened to bgn"
+sldr,code,bgn_PK,bgn,"code, shortened to bgn"
 sldr,code,bgq,bgq,code
 sldr,code,bgs,bgs,code
 sldr,code,bgt,bgt,code
 sldr,code,bhg,bhg,code
 sldr,code,bhl,bhl,code
 sldr,code,bho,bho,code
+sldr,code,bho_IN,bho,"code, shortened to bho"
 sldr,code,bhs,bhs,code
 sldr,code,bhy,bhy,code
 sldr,code,bib,bib,code
@@ -25316,13 +25460,14 @@ sldr,code,bio,bio,code
 sldr,code,biq,biq,code
 sldr,code,biv,biv,code
 sldr,code,bjh,bjh,code
-sldr,code,bji,bji,code
+sldr,code,bji_Ethi,bji,"code, shortened to bji"
 sldr,code,bjk,bjk,code
 sldr,code,bjn,bjn,code
 sldr,code,bjo,bjo,code
 sldr,code,bjp,bjp,code
 sldr,code,bjr,bjr,code
 sldr,code,bjt,bjt,code
+sldr,code,bjt_Arab,bjt,"code, shortened to bjt"
 sldr,code,bjv,bjv,code
 sldr,code,bjw,bjw,code
 sldr,code,bjz,bjz,code
@@ -25336,12 +25481,20 @@ sldr,code,bkv,bkv,code
 sldr,code,bkw,bkw,code
 sldr,code,bkx,bkx,code
 sldr,code,blo,blo,code
+sldr,code,blo_BJ,blo,"code, shortened to blo"
 sldr,code,blr,blr,code
 sldr,code,blt,blt,code
+sldr,code,blt_Latn,blt,"code, shortened to blt"
+sldr,code,blt_VN,blt,"code, shortened to blt"
 sldr,code,blw,blw,code
 sldr,code,blx,blx,code
 sldr,code,blz,blz,code
 sldr,code,bm,bm,code
+sldr,code,bm_Latn,bm,"code, shortened to bm"
+sldr,code,bm_Latn_ML,bm,"code, shortened to bm"
+sldr,code,bm_ML,bm,"code, shortened to bm"
+sldr,code,bm_Nkoo,bm,"code, shortened to bm"
+sldr,code,bm_Nkoo_ML,bm,"code, shortened to bm"
 sldr,code,bmh,bmh,code
 sldr,code,bmj,bmj,code
 sldr,code,bmk,bmk,code
@@ -25351,12 +25504,16 @@ sldr,code,bmr,bmr,code
 sldr,code,bmu,bmu,code
 sldr,code,bmv,bmv,code
 sldr,code,bn,bn,code
+sldr,code,bn_BD,bn,"code, shortened to bn"
+sldr,code,bn_IN,bn,"code, shortened to bn"
 sldr,code,bnc,ebk,"macrolanguage, to its most-spoken member"
 sldr,code,bng,bng,code
 sldr,code,bnm,bnm,code
 sldr,code,bno,bno,code
 sldr,code,bnp,bnp,code
 sldr,code,bo,bo,code
+sldr,code,bo_CN,bo,"code, shortened to bo"
+sldr,code,bo_IN,bo,"code, shortened to bo"
 sldr,code,boa,boa,code
 sldr,code,boj,boj,code
 sldr,code,bom,bom,code
@@ -25365,6 +25522,7 @@ sldr,code,bor,bor,code
 sldr,code,bov,bov,code
 sldr,code,box,box,code
 sldr,code,boz,boz,code
+sldr,code,boz_Arab,boz,"code, shortened to boz"
 sldr,code,bpr,bpr,code
 sldr,code,bps,bps,code
 sldr,code,bqc,bqc,code
@@ -25373,18 +25531,26 @@ sldr,code,bqj,bqj,code
 sldr,code,bqp,bqp,code
 sldr,code,bqz,bqz,code
 sldr,code,br,br,code
+sldr,code,br_FR,br,"code, shortened to br"
 sldr,code,brb,brb,code
 sldr,code,brh,brh,code
 sldr,code,bru,bru,code
 sldr,code,brx,brx,code
+sldr,code,brx_IN,brx,"code, shortened to brx"
 sldr,code,brz,brz,code
 sldr,code,bs,bs,code
+sldr,code,bs_Cyrl,bs,"code, shortened to bs"
+sldr,code,bs_Cyrl_BA,bs,"code, shortened to bs"
+sldr,code,bs_Latn,bs,"code, shortened to bs"
+sldr,code,bs_Latn_BA,bs,"code, shortened to bs"
 sldr,code,bsc,bsc,code
 sldr,code,bsj,bsj,code
 sldr,code,bsn,bsn,code
 sldr,code,bsp,bsp,code
 sldr,code,bsq,bsq,code
+sldr,code,bsq_Latn,bsq,"code, shortened to bsq"
 sldr,code,bss,bss,code
+sldr,code,bss_CM,bss,"code, shortened to bss"
 sldr,code,bst,bst,code
 sldr,code,btg,btg,code
 sldr,code,btt,btt,code
@@ -25394,6 +25560,8 @@ sldr,code,bum,bum,code
 sldr,code,buo,buo,code
 sldr,code,bus,bus,code
 sldr,code,buu,buu,code
+sldr,code,buu_x_ineta,buu,"code, shortened to buu"
+sldr,code,buu_x_koya,buu,"code, shortened to buu"
 sldr,code,bvb,bvb,code
 sldr,code,bvd,bvd,code
 sldr,code,bvr,bvr,code
@@ -25404,24 +25572,41 @@ sldr,code,bwu,bwu,code
 sldr,code,bxh,bxh,code
 sldr,code,bye,bye,code
 sldr,code,byn,byn,code
+sldr,code,byn_ER,byn,"code, shortened to byn"
+sldr,code,byn_Latn,byn,"code, shortened to byn"
 sldr,code,byr,byr,code
 sldr,code,bys,bys,code
 sldr,code,byx,byx,code
 sldr,code,bza,bza,code
 sldr,code,bzd,bzd,code
 sldr,code,bze,bze,code
+sldr,code,bze_Arab,bze,"code, shortened to bze"
 sldr,code,bzf,bzf,code
 sldr,code,bzh,bzh,code
 sldr,code,bzi,bzi,code
 sldr,code,bzj,bzj,code
 sldr,code,bzw,bzw,code
 sldr,code,ca,ca,code
+sldr,code,ca_AD,ca,"code, shortened to ca"
+sldr,code,ca_ES,ca,"code, shortened to ca"
+sldr,code,ca_ES_VALENCIA,ca,"code, shortened to ca"
+sldr,code,ca_FR,ca,"code, shortened to ca"
+sldr,code,ca_IT,ca,"code, shortened to ca"
 sldr,code,caa,caa,code
 sldr,code,cab,cab,code
 sldr,code,cad,cad,code
+sldr,code,cad_US,cad,"code, shortened to cad"
 sldr,code,cae,cae,code
 sldr,code,caf,caf,code
 sldr,code,cak,cak,code
+sldr,code,cak_x_central,cak,"code, shortened to cak"
+sldr,code,cak_x_eastern,cak,"code, shortened to cak"
+sldr,code,cak_x_subcm,cak,"code, shortened to cak"
+sldr,code,cak_x_subsa,cak,"code, shortened to cak"
+sldr,code,cak_x_subso,cak,"code, shortened to cak"
+sldr,code,cak_x_subsu,cak,"code, shortened to cak"
+sldr,code,cak_x_swestern,cak,"code, shortened to cak"
+sldr,code,cak_x_xenacoj,cak,"code, shortened to cak"
 sldr,code,cam,cam,code
 sldr,code,can,can,code
 sldr,code,cao,cao,code
@@ -25435,32 +25620,44 @@ sldr,code,cbj,cbj,code
 sldr,code,cbk,cbk,code
 sldr,code,cbr,cbr,code
 sldr,code,cbs,cbs,code
+sldr,code,cbs_BR,cbs,"code, shortened to cbs"
 sldr,code,cbt,cbt,code
 sldr,code,cbu,cbu,code
 sldr,code,cbv,cbv,code
 sldr,code,cch,cch,code
+sldr,code,cch_NG,cch,"code, shortened to cch"
 sldr,code,cco,cco,code
 sldr,code,ccp,ccp,code
+sldr,code,ccp_BD,ccp,"code, shortened to ccp"
+sldr,code,ccp_IN,ccp,"code, shortened to ccp"
 sldr,code,cdm,cdm,code
 sldr,code,cdr,cdr,code
 sldr,code,ce,ce,code
+sldr,code,ce_RU,ce,"code, shortened to ce"
 sldr,code,ceb,ceb,code
+sldr,code,ceb_PH,ceb,"code, shortened to ceb"
 sldr,code,cek,cek,code
 sldr,code,cen,cen,code
 sldr,code,cfa,cfa,code
 sldr,code,cgc,cgc,code
 sldr,code,cgg,cgg,code
+sldr,code,cgg_UG,cgg,"code, shortened to cgg"
 sldr,code,chd,chd,code
 sldr,code,chf,chf,code
 sldr,code,cho,cho,code
+sldr,code,cho_US,cho,"code, shortened to cho"
 sldr,code,chq,chq,code
 sldr,code,chr,chr,code
+sldr,code,chr_US,chr,"code, shortened to chr"
 sldr,code,chz,chz,code
 sldr,code,cic,cic,code
+sldr,code,cic_US,cic,"code, shortened to cic"
 sldr,code,cje,cje,code
 sldr,code,cjo,cjo,code
 sldr,code,cjv,cjv,code
 sldr,code,ckb,ckb,code
+sldr,code,ckb_IQ,ckb,"code, shortened to ckb"
+sldr,code,ckb_IR,ckb,"code, shortened to ckb"
 sldr,code,ckl,ckl,code
 sldr,code,cko,cko,code
 sldr,code,cky,cky,code
@@ -25470,16 +25667,19 @@ sldr,code,clu,clu,code
 sldr,code,cme,cme,code
 sldr,code,cmi,cmi,code
 sldr,code,cmo,cmo,code
+sldr,code,cmo_KH,cmo,"code, shortened to cmo"
+sldr,code,cmo_Khmr,cmo,"code, shortened to cmo"
 sldr,code,cni,cni,code
 sldr,code,cnl,cnl,code
 sldr,code,cnq,cnq,code
 sldr,code,cnt,cnt,code
 sldr,code,cnu,cnu,code
 sldr,code,co,co,code
+sldr,code,co_FR,co,"code, shortened to co"
 sldr,code,coe,coe,code
 sldr,code,cof,cof,code
 sldr,code,cok,cok,code
-sldr,code,con,con,code
+sldr,code,con_Latn,con,"code, shortened to con"
 sldr,code,cot,cot,code
 sldr,code,cou,cou,code
 sldr,code,cpa,cpa,code
@@ -25489,18 +25689,24 @@ sldr,code,cpu,cpu,code
 sldr,code,cpy,cpy,code
 sldr,code,cr,cr,code
 sldr,code,crj,crj,code
+sldr,code,crj_Latn,crj,"code, shortened to crj"
 sldr,code,crl,crl,code
 sldr,code,crn,crn,code
 sldr,code,crx,crx,code
 sldr,code,cs,cs,code
+sldr,code,cs_CZ,cs,"code, shortened to cs"
 sldr,code,csk,csk,code
 sldr,code,cso,cso,code
 sldr,code,csw,csw,code
+sldr,code,csw_CA,csw,"code, shortened to csw"
 sldr,code,cta,cta,code
 sldr,code,cto,cto,code
 sldr,code,ctp,ctp,code
 sldr,code,ctu,ctu,code
+sldr,code,ctu_x_tila,ctu,"code, shortened to ctu"
+sldr,code,ctu_x_tumbala,ctu,"code, shortened to ctu"
 sldr,code,cu,,not matched
+sldr,code,cu_RU,,not matched
 sldr,code,cub,cub,code
 sldr,code,cuc,cuc,code
 sldr,code,cui,cui,code
@@ -25510,21 +25716,33 @@ sldr,code,cut,cut,code
 sldr,code,cuv,cuv,code
 sldr,code,cux,cux,code
 sldr,code,cv,cv,code
+sldr,code,cv_RU,cv,"code, shortened to cv"
 sldr,code,cwa,cwa,code
 sldr,code,cwe,cwe,code
 sldr,code,cwt,cwt,code
 sldr,code,cy,cy,code
+sldr,code,cy_GB,cy,"code, shortened to cy"
 sldr,code,cya,cya,code
 sldr,code,da,da,code
+sldr,code,da_DK,da,"code, shortened to da"
+sldr,code,da_GL,da,"code, shortened to da"
 sldr,code,daa,daa,code
 sldr,code,dad,dad,code
 sldr,code,dag,dag,code
 sldr,code,dah,dah,code
 sldr,code,dav,dav,code
+sldr,code,dav_KE,dav,"code, shortened to dav"
 sldr,code,dbd,dbd,code
 sldr,code,dbq,dbq,code
 sldr,code,ddn,ddn,code
 sldr,code,de,de,code
+sldr,code,de_AT,de,"code, shortened to de"
+sldr,code,de_BE,de,"code, shortened to de"
+sldr,code,de_CH,de,"code, shortened to de"
+sldr,code,de_DE,de,"code, shortened to de"
+sldr,code,de_IT,de,"code, shortened to de"
+sldr,code,de_LI,de,"code, shortened to de"
+sldr,code,de_LU,de,"code, shortened to de"
 sldr,code,ded,ded,code
 sldr,code,des,des,code
 sldr,code,dga,dga,code
@@ -25532,22 +25750,28 @@ sldr,code,dgc,dgc,code
 sldr,code,dgh,dgh,code
 sldr,code,dgi,dgi,code
 sldr,code,dgl,dgl,code
+sldr,code,dgl_Copt_x_olnubian,dgl,"code, shortened to dgl"
 sldr,code,dgr,dgr,code
 sldr,code,dgz,dgz,code
 sldr,code,dhg,dhg,code
+sldr,code,dhg_x_wangurri,dhg,"code, shortened to dhg"
 sldr,code,dhi,dhi,code
 sldr,code,dia,dia,code
 sldr,code,did,did,code
 sldr,code,dig,dig,code
 sldr,code,din,dip,"macrolanguage, to its most-spoken member"
 sldr,code,dje,dje,code
+sldr,code,dje_Arab,dje,"code, shortened to dje"
+sldr,code,dje_NE,dje,"code, shortened to dje"
 sldr,code,dji,dji,code
 sldr,code,djk,djk,code
 sldr,code,dmo,dmo,code
 sldr,code,dnj,dnj,code
+sldr,code,dnj_x_western,dnj,"code, shortened to dnj"
 sldr,code,dnn,dnn,code
 sldr,code,dob,dob,code
 sldr,code,doi,dgo,"macrolanguage, to its most-spoken member"
+sldr,code,doi_IN,dgo,"macrolanguage, to its most-spoken member, shortened to doi"
 sldr,code,dop,dop,code
 sldr,code,dow,dow,code
 sldr,code,dre,dre,code
@@ -25555,55 +25779,216 @@ sldr,code,dri,dri,code
 sldr,code,drs,drs,code
 sldr,code,dry,dry,code
 sldr,code,dsb,dsb,code
+sldr,code,dsb_DE,dsb,"code, shortened to dsb"
 sldr,code,dsh,dsh,code
 sldr,code,dtb,dtb,code
 sldr,code,dts,dts,code
 sldr,code,dty,dty,code
 sldr,code,dua,dua,code
+sldr,code,dua_CM,dua,"code, shortened to dua"
 sldr,code,duc,duc,code
 sldr,code,due,due,code
 sldr,code,dug,dug,code
 sldr,code,duo,duo,code
 sldr,code,dus,dus,code
 sldr,code,dv,dv,code
+sldr,code,dv_MV,dv,"code, shortened to dv"
 sldr,code,dva,dva,code
 sldr,code,dwr,dwr,code
+sldr,code,dwr_Ethi,dwr,"code, shortened to dwr"
 sldr,code,dww,dww,code
 sldr,code,dwy,dwy,code
 sldr,code,dwz,dwz,code
 sldr,code,dyi,dyi,code
 sldr,code,dyo,dyo,code
+sldr,code,dyo_Arab,dyo,"code, shortened to dyo"
+sldr,code,dyo_SN,dyo,"code, shortened to dyo"
 sldr,code,dyu,dyu,code
 sldr,code,dz,dz,code
+sldr,code,dz_BT,dz,"code, shortened to dz"
 sldr,code,dzg,dzg,code
 sldr,code,ebk,ebk,code
 sldr,code,ebu,ebu,code
+sldr,code,ebu_KE,ebu,"code, shortened to ebu"
 sldr,code,ee,ee,code
+sldr,code,ee_GH,ee,"code, shortened to ee"
+sldr,code,ee_TG,ee,"code, shortened to ee"
 sldr,code,eip,eip,code
 sldr,code,eka,eka,code
+sldr,code,eka_Latn_NG_x_ekajuk,eka,"code, shortened to eka"
 sldr,code,ekm,ekm,code
 sldr,code,eko,eko,code
 sldr,code,el,el,code
+sldr,code,el_CY,el,"code, shortened to el"
+sldr,code,el_GR,el,"code, shortened to el"
+sldr,code,el_POLYTON,el,"code, shortened to el"
 sldr,code,ema,ema,code
 sldr,code,emi,emi,code
 sldr,code,emp,emp,code
 sldr,code,en,en,code
+sldr,code,en_001,en,"code, shortened to en"
+sldr,code,en_150,en,"code, shortened to en"
+sldr,code,en_AE,en,"code, shortened to en"
+sldr,code,en_AG,en,"code, shortened to en"
+sldr,code,en_AI,en,"code, shortened to en"
+sldr,code,en_AS,en,"code, shortened to en"
+sldr,code,en_AT,en,"code, shortened to en"
+sldr,code,en_AU,en,"code, shortened to en"
+sldr,code,en_BB,en,"code, shortened to en"
+sldr,code,en_BE,en,"code, shortened to en"
+sldr,code,en_BI,en,"code, shortened to en"
+sldr,code,en_BM,en,"code, shortened to en"
+sldr,code,en_BS,en,"code, shortened to en"
+sldr,code,en_BW,en,"code, shortened to en"
+sldr,code,en_BZ,en,"code, shortened to en"
+sldr,code,en_CA,en,"code, shortened to en"
+sldr,code,en_CC,en,"code, shortened to en"
+sldr,code,en_CH,en,"code, shortened to en"
+sldr,code,en_CK,en,"code, shortened to en"
+sldr,code,en_CM,en,"code, shortened to en"
+sldr,code,en_CX,en,"code, shortened to en"
+sldr,code,en_CY,en,"code, shortened to en"
+sldr,code,en_DE,en,"code, shortened to en"
+sldr,code,en_DG,en,"code, shortened to en"
+sldr,code,en_DK,en,"code, shortened to en"
+sldr,code,en_DM,en,"code, shortened to en"
+sldr,code,en_Dsrt,en,"code, shortened to en"
+sldr,code,en_Dsrt_US,en,"code, shortened to en"
+sldr,code,en_ER,en,"code, shortened to en"
+sldr,code,en_FI,en,"code, shortened to en"
+sldr,code,en_FJ,en,"code, shortened to en"
+sldr,code,en_FK,en,"code, shortened to en"
+sldr,code,en_FM,en,"code, shortened to en"
+sldr,code,en_GB,en,"code, shortened to en"
+sldr,code,en_GD,en,"code, shortened to en"
+sldr,code,en_GG,en,"code, shortened to en"
+sldr,code,en_GH,en,"code, shortened to en"
+sldr,code,en_GI,en,"code, shortened to en"
+sldr,code,en_GM,en,"code, shortened to en"
+sldr,code,en_GU,en,"code, shortened to en"
+sldr,code,en_GY,en,"code, shortened to en"
+sldr,code,en_HK,en,"code, shortened to en"
+sldr,code,en_ID,en,"code, shortened to en"
+sldr,code,en_IE,en,"code, shortened to en"
+sldr,code,en_IL,en,"code, shortened to en"
+sldr,code,en_IM,en,"code, shortened to en"
+sldr,code,en_IN,en,"code, shortened to en"
+sldr,code,en_IO,en,"code, shortened to en"
+sldr,code,en_JE,en,"code, shortened to en"
+sldr,code,en_JM,en,"code, shortened to en"
+sldr,code,en_KE,en,"code, shortened to en"
+sldr,code,en_KI,en,"code, shortened to en"
+sldr,code,en_KN,en,"code, shortened to en"
+sldr,code,en_KY,en,"code, shortened to en"
+sldr,code,en_LC,en,"code, shortened to en"
+sldr,code,en_LR,en,"code, shortened to en"
+sldr,code,en_LS,en,"code, shortened to en"
+sldr,code,en_MG,en,"code, shortened to en"
+sldr,code,en_MH,en,"code, shortened to en"
+sldr,code,en_MO,en,"code, shortened to en"
+sldr,code,en_MP,en,"code, shortened to en"
+sldr,code,en_MS,en,"code, shortened to en"
+sldr,code,en_MT,en,"code, shortened to en"
+sldr,code,en_MU,en,"code, shortened to en"
+sldr,code,en_MV,en,"code, shortened to en"
+sldr,code,en_MW,en,"code, shortened to en"
+sldr,code,en_MY,en,"code, shortened to en"
+sldr,code,en_NA,en,"code, shortened to en"
+sldr,code,en_NF,en,"code, shortened to en"
+sldr,code,en_NG,en,"code, shortened to en"
+sldr,code,en_NL,en,"code, shortened to en"
+sldr,code,en_NR,en,"code, shortened to en"
+sldr,code,en_NU,en,"code, shortened to en"
+sldr,code,en_NZ,en,"code, shortened to en"
+sldr,code,en_PG,en,"code, shortened to en"
+sldr,code,en_PH,en,"code, shortened to en"
+sldr,code,en_PK,en,"code, shortened to en"
+sldr,code,en_PN,en,"code, shortened to en"
+sldr,code,en_PR,en,"code, shortened to en"
+sldr,code,en_PW,en,"code, shortened to en"
+sldr,code,en_RW,en,"code, shortened to en"
+sldr,code,en_SB,en,"code, shortened to en"
+sldr,code,en_SC,en,"code, shortened to en"
+sldr,code,en_SD,en,"code, shortened to en"
+sldr,code,en_SE,en,"code, shortened to en"
+sldr,code,en_SG,en,"code, shortened to en"
+sldr,code,en_SH,en,"code, shortened to en"
+sldr,code,en_Shaw,en,"code, shortened to en"
+sldr,code,en_Shaw_GB,en,"code, shortened to en"
+sldr,code,en_SI,en,"code, shortened to en"
+sldr,code,en_SL,en,"code, shortened to en"
+sldr,code,en_SS,en,"code, shortened to en"
+sldr,code,en_SX,en,"code, shortened to en"
+sldr,code,en_SZ,en,"code, shortened to en"
+sldr,code,en_TC,en,"code, shortened to en"
+sldr,code,en_TK,en,"code, shortened to en"
+sldr,code,en_TO,en,"code, shortened to en"
+sldr,code,en_TT,en,"code, shortened to en"
+sldr,code,en_TV,en,"code, shortened to en"
+sldr,code,en_TZ,en,"code, shortened to en"
+sldr,code,en_UG,en,"code, shortened to en"
+sldr,code,en_UM,en,"code, shortened to en"
+sldr,code,en_US,en,"code, shortened to en"
+sldr,code,en_US_POSIX,en,"code, shortened to en"
+sldr,code,en_VC,en,"code, shortened to en"
+sldr,code,en_VG,en,"code, shortened to en"
+sldr,code,en_VI,en,"code, shortened to en"
+sldr,code,en_VU,en,"code, shortened to en"
+sldr,code,en_WS,en,"code, shortened to en"
+sldr,code,en_ZA,en,"code, shortened to en"
+sldr,code,en_ZM,en,"code, shortened to en"
+sldr,code,en_ZW,en,"code, shortened to en"
 sldr,code,enn,enn,code
 sldr,code,enq,enq,code
 sldr,code,eo,eo,code
+sldr,code,eo_001,eo,"code, shortened to eo"
 sldr,code,eri,eri,code
 sldr,code,es,es,code
+sldr,code,es_419,es,"code, shortened to es"
+sldr,code,es_AR,es,"code, shortened to es"
+sldr,code,es_BO,es,"code, shortened to es"
+sldr,code,es_BR,es,"code, shortened to es"
+sldr,code,es_BZ,es,"code, shortened to es"
+sldr,code,es_CL,es,"code, shortened to es"
+sldr,code,es_CO,es,"code, shortened to es"
+sldr,code,es_CR,es,"code, shortened to es"
+sldr,code,es_CU,es,"code, shortened to es"
+sldr,code,es_DO,es,"code, shortened to es"
+sldr,code,es_EA,es,"code, shortened to es"
+sldr,code,es_EC,es,"code, shortened to es"
+sldr,code,es_ES,es,"code, shortened to es"
+sldr,code,es_GQ,es,"code, shortened to es"
+sldr,code,es_GT,es,"code, shortened to es"
+sldr,code,es_HN,es,"code, shortened to es"
+sldr,code,es_IC,es,"code, shortened to es"
+sldr,code,es_MX,es,"code, shortened to es"
+sldr,code,es_NI,es,"code, shortened to es"
+sldr,code,es_PA,es,"code, shortened to es"
+sldr,code,es_PE,es,"code, shortened to es"
+sldr,code,es_PH,es,"code, shortened to es"
+sldr,code,es_PR,es,"code, shortened to es"
+sldr,code,es_PY,es,"code, shortened to es"
+sldr,code,es_SV,es,"code, shortened to es"
+sldr,code,es_US,es,"code, shortened to es"
+sldr,code,es_UY,es,"code, shortened to es"
+sldr,code,es_VE,es,"code, shortened to es"
 sldr,code,ese,ese,code
-sldr,code,esg,esg,code
+sldr,code,esg_Deva,esg,"code, shortened to esg"
 sldr,code,ess,ess,code
+sldr,code,ess_Cyrl,ess,"code, shortened to ess"
 sldr,code,et,et,code
+sldr,code,et_EE,et,"code, shortened to et"
 sldr,code,etr,etr,code
 sldr,code,etu,etu,code
 sldr,code,etx,etx,code
 sldr,code,eu,eu,code
+sldr,code,eu_ES,eu,"code, shortened to eu"
 sldr,code,ewo,ewo,code
+sldr,code,ewo_CM,ewo,"code, shortened to ewo"
 sldr,code,eza,eza,code
 sldr,code,fa,fa,code
+sldr,code,fa_AF,prs,crosswalk.csv
+sldr,code,fa_IR,fa,"code, shortened to fa"
 sldr,code,faa,faa,code
 sldr,code,fab,fab,code
 sldr,code,fad,fad,code
@@ -25612,34 +25997,123 @@ sldr,code,fai,fai,code
 sldr,code,fan,fan,code
 sldr,code,far,far,code
 sldr,code,ff,ff,code
+sldr,code,ff_Adlm,ff,"code, shortened to ff"
+sldr,code,ff_Adlm_BF,ff,"code, shortened to ff"
+sldr,code,ff_Adlm_CM,ff,"code, shortened to ff"
+sldr,code,ff_Adlm_GH,ff,"code, shortened to ff"
+sldr,code,ff_Adlm_GM,ff,"code, shortened to ff"
+sldr,code,ff_Adlm_GN,ff,"code, shortened to ff"
+sldr,code,ff_Adlm_GW,ff,"code, shortened to ff"
+sldr,code,ff_Adlm_LR,ff,"code, shortened to ff"
+sldr,code,ff_Adlm_MR,ff,"code, shortened to ff"
+sldr,code,ff_Adlm_NE,ff,"code, shortened to ff"
+sldr,code,ff_Adlm_NG,ff,"code, shortened to ff"
+sldr,code,ff_Adlm_SL,ff,"code, shortened to ff"
+sldr,code,ff_Adlm_SN,ff,"code, shortened to ff"
+sldr,code,ff_Arab,ff,"code, shortened to ff"
+sldr,code,ff_Latn,ff,"code, shortened to ff"
+sldr,code,ff_Latn_BF,ff,"code, shortened to ff"
+sldr,code,ff_Latn_CM,ff,"code, shortened to ff"
+sldr,code,ff_Latn_GH,ff,"code, shortened to ff"
+sldr,code,ff_Latn_GM,ff,"code, shortened to ff"
+sldr,code,ff_Latn_GN,ff,"code, shortened to ff"
+sldr,code,ff_Latn_GW,ff,"code, shortened to ff"
+sldr,code,ff_Latn_LR,ff,"code, shortened to ff"
+sldr,code,ff_Latn_MR,ff,"code, shortened to ff"
+sldr,code,ff_Latn_NE,ff,"code, shortened to ff"
+sldr,code,ff_Latn_NG,ff,"code, shortened to ff"
+sldr,code,ff_Latn_SL,ff,"code, shortened to ff"
+sldr,code,ff_Latn_SN,ff,"code, shortened to ff"
 sldr,code,ffi,ffi,code
 sldr,code,ffm,ffm,code
+sldr,code,ffm_Arab,ffm,"code, shortened to ffm"
 sldr,code,fi,fi,code
+sldr,code,fi_FI,fi,"code, shortened to fi"
 sldr,code,fia,fia,code
+sldr,code,fia_Copt_x_olnubian,fia,"code, shortened to fia"
 sldr,code,fil,fil,code
+sldr,code,fil_PH,fil,"code, shortened to fil"
 sldr,code,flr,flr,code
 sldr,code,fmp,fmp,code
 sldr,code,fmu,fmu,code
 sldr,code,fo,fo,code
+sldr,code,fo_DK,fo,"code, shortened to fo"
+sldr,code,fo_FO,fo,"code, shortened to fo"
 sldr,code,fod,fod,code
 sldr,code,fon,fon,code
 sldr,code,for,for,code
 sldr,code,fpe,fpe,code
 sldr,code,fqs,fqs,code
 sldr,code,fr,fr,code
+sldr,code,fr_BE,fr,"code, shortened to fr"
+sldr,code,fr_BF,fr,"code, shortened to fr"
+sldr,code,fr_BI,fr,"code, shortened to fr"
+sldr,code,fr_BJ,fr,"code, shortened to fr"
+sldr,code,fr_BL,fr,"code, shortened to fr"
+sldr,code,fr_CA,fr,"code, shortened to fr"
+sldr,code,fr_CD,fr,"code, shortened to fr"
+sldr,code,fr_CF,fr,"code, shortened to fr"
+sldr,code,fr_CG,fr,"code, shortened to fr"
+sldr,code,fr_CH,fr,"code, shortened to fr"
+sldr,code,fr_CI,fr,"code, shortened to fr"
+sldr,code,fr_CM,fr,"code, shortened to fr"
+sldr,code,fr_DJ,fr,"code, shortened to fr"
+sldr,code,fr_DZ,fr,"code, shortened to fr"
+sldr,code,fr_FR,fr,"code, shortened to fr"
+sldr,code,fr_GA,fr,"code, shortened to fr"
+sldr,code,fr_GF,fr,"code, shortened to fr"
+sldr,code,fr_GN,fr,"code, shortened to fr"
+sldr,code,fr_GP,fr,"code, shortened to fr"
+sldr,code,fr_GQ,fr,"code, shortened to fr"
+sldr,code,fr_HT,fr,"code, shortened to fr"
+sldr,code,fr_KM,fr,"code, shortened to fr"
+sldr,code,fr_LU,fr,"code, shortened to fr"
+sldr,code,fr_MA,fr,"code, shortened to fr"
+sldr,code,fr_MC,fr,"code, shortened to fr"
+sldr,code,fr_MF,fr,"code, shortened to fr"
+sldr,code,fr_MG,fr,"code, shortened to fr"
+sldr,code,fr_ML,fr,"code, shortened to fr"
+sldr,code,fr_MQ,fr,"code, shortened to fr"
+sldr,code,fr_MR,fr,"code, shortened to fr"
+sldr,code,fr_MU,fr,"code, shortened to fr"
+sldr,code,fr_NC,fr,"code, shortened to fr"
+sldr,code,fr_NE,fr,"code, shortened to fr"
+sldr,code,fr_PF,fr,"code, shortened to fr"
+sldr,code,fr_PM,fr,"code, shortened to fr"
+sldr,code,fr_RE,fr,"code, shortened to fr"
+sldr,code,fr_RW,fr,"code, shortened to fr"
+sldr,code,fr_SC,fr,"code, shortened to fr"
+sldr,code,fr_SN,fr,"code, shortened to fr"
+sldr,code,fr_SY,fr,"code, shortened to fr"
+sldr,code,fr_TD,fr,"code, shortened to fr"
+sldr,code,fr_TG,fr,"code, shortened to fr"
+sldr,code,fr_TN,fr,"code, shortened to fr"
+sldr,code,fr_VU,fr,"code, shortened to fr"
+sldr,code,fr_WF,fr,"code, shortened to fr"
+sldr,code,fr_YT,fr,"code, shortened to fr"
 sldr,code,frd,frd,code
 sldr,code,frr,frr,code
+sldr,code,frr_DE,frr,"code, shortened to frr"
 sldr,code,fub,fub,code
+sldr,code,fub_Latn,fub,"code, shortened to fub"
 sldr,code,fue,fue,code
+sldr,code,fue_Arab,fue,"code, shortened to fue"
 sldr,code,fuf,fuf,code
+sldr,code,fuf_Arab,fuf,"code, shortened to fuf"
 sldr,code,fuh,fuh,code
 sldr,code,fuq,fuq,code
 sldr,code,fur,fur,code
+sldr,code,fur_IT,fur,"code, shortened to fur"
 sldr,code,fuv,fuv,code
+sldr,code,fuv_Arab,fuv,"code, shortened to fuv"
 sldr,code,fuy,fuy,code
 sldr,code,fy,fy,code
+sldr,code,fy_NL,fy,"code, shortened to fy"
 sldr,code,ga,ga,code
+sldr,code,ga_GB,ga,"code, shortened to ga"
+sldr,code,ga_IE,ga,"code, shortened to ga"
 sldr,code,gaa,gaa,code
+sldr,code,gaa_GH,gaa,"code, shortened to gaa"
 sldr,code,gab,gab,code
 sldr,code,gaf,gaf,code
 sldr,code,gah,gah,code
@@ -25653,6 +26127,7 @@ sldr,code,gbf,gbf,code
 sldr,code,gbm,gbm,code
 sldr,code,gby,gby,code
 sldr,code,gd,gd,code
+sldr,code,gd_GB,gd,"code, shortened to gd"
 sldr,code,gde,gde,code
 sldr,code,gdg,gdg,code
 sldr,code,gdn,gdn,code
@@ -25661,7 +26136,11 @@ sldr,code,geb,geb,code
 sldr,code,gej,gej,code
 sldr,code,gel,gel,code
 sldr,code,gez,,not matched
+sldr,code,gez_ER,,not matched
+sldr,code,gez_ET,,not matched
 sldr,code,gfk,gfk,code
+sldr,code,gfk_x_hinsaal,gfk,"code, shortened to gfk"
+sldr,code,gfk_x_sokarek,gfk,"code, shortened to gfk"
 sldr,code,gga,gga,code
 sldr,code,gho,gho,code
 sldr,code,ghs,ghs,code
@@ -25671,10 +26150,13 @@ sldr,code,gju,gju,code
 sldr,code,gkn,gkn,code
 sldr,code,gkp,gkp,code
 sldr,code,gl,gl,code
+sldr,code,gl_ES,gl,"code, shortened to gl"
 sldr,code,glk,glk,code
 sldr,code,gmm,gmm,code
 sldr,code,gmv,gmv,code
+sldr,code,gmv_Latn,gmv,"code, shortened to gmv"
 sldr,code,gn,gn,code
+sldr,code,gn_PY,gn,"code, shortened to gn"
 sldr,code,gna,gna,code
 sldr,code,gnd,gnd,code
 sldr,code,gng,gng,code
@@ -25682,6 +26164,7 @@ sldr,code,gnn,gnn,code
 sldr,code,gnw,gnw,code
 sldr,code,god,god,code
 sldr,code,gof,gof,code
+sldr,code,gof_Latn,gof,"code, shortened to gof"
 sldr,code,goi,goi,code
 sldr,code,gou,gou,code
 sldr,code,gqr,gqr,code
@@ -25691,7 +26174,11 @@ sldr,code,gri,gri,code
 sldr,code,grw,grw,code
 sldr,code,gsl,gsl,code
 sldr,code,gsw,gsw,code
+sldr,code,gsw_CH,gsw,"code, shortened to gsw"
+sldr,code,gsw_FR,gsw,"code, shortened to gsw"
+sldr,code,gsw_LI,gsw,"code, shortened to gsw"
 sldr,code,gu,gu,code
+sldr,code,gu_IN,gu,"code, shortened to gu"
 sldr,code,gub,gub,code
 sldr,code,guc,guc,code
 sldr,code,gud,gud,code
@@ -25707,7 +26194,9 @@ sldr,code,gur,gur,code
 sldr,code,guw,guw,code
 sldr,code,gux,gux,code
 sldr,code,guz,guz,code
+sldr,code,guz_KE,guz,"code, shortened to guz"
 sldr,code,gv,gv,code
+sldr,code,gv_IM,gv,"code, shortened to gv"
 sldr,code,gvc,gvc,code
 sldr,code,gvf,gvf,code
 sldr,code,gvn,gvn,code
@@ -25721,17 +26210,31 @@ sldr,code,gyi,gyi,code
 sldr,code,gym,gym,code
 sldr,code,gyr,gyr,code
 sldr,code,ha,ha,code
+sldr,code,ha_Arab,ha,"code, shortened to ha"
+sldr,code,ha_Arab_NG,ha,"code, shortened to ha"
+sldr,code,ha_Arab_SD,ha,"code, shortened to ha"
+sldr,code,ha_GH,ha,"code, shortened to ha"
+sldr,code,ha_Latn,ha,"code, shortened to ha"
+sldr,code,ha_Latn_NE,ha,"code, shortened to ha"
+sldr,code,ha_Latn_NG,ha,"code, shortened to ha"
+sldr,code,ha_NE,ha,"code, shortened to ha"
+sldr,code,ha_NG,ha,"code, shortened to ha"
 sldr,code,hag,hag,code
 sldr,code,ham,ham,code
 sldr,code,haw,haw,code
+sldr,code,haw_US,haw,"code, shortened to haw"
 sldr,code,haz,haz,code
 sldr,code,hbb,hbb,code
 sldr,code,hch,hch,code
 sldr,code,hdy,hdy,code
 sldr,code,he,he,code
+sldr,code,he_IL,he,"code, shortened to he"
 sldr,code,heg,heg,code
 sldr,code,hhy,hhy,code
 sldr,code,hi,hi,code
+sldr,code,hi_IN,hi,"code, shortened to hi"
+sldr,code,hi_Latn,hi,"code, shortened to hi"
+sldr,code,hi_Latn_IN,hi,"code, shortened to hi"
 sldr,code,hia,hia,code
 sldr,code,hig,hig,code
 sldr,code,hih,hih,code
@@ -25739,25 +26242,34 @@ sldr,code,hix,hix,code
 sldr,code,hla,hla,code
 sldr,code,hmd,hmd,code
 sldr,code,hmt,hmt,code
-sldr,code,hmz,hmz,code
+sldr,code,hmz_Plrd,hmz,"code, shortened to hmz"
 sldr,code,hnj,hnj,code
+sldr,code,hnj_Hmnp,hnj,"code, shortened to hnj"
+sldr,code,hnj_Hmnp_US,hnj,"code, shortened to hnj"
 sldr,code,hno,hno,code
 sldr,code,hns,hns,code
 sldr,code,hop,hop,code
 sldr,code,hot,hot,code
 sldr,code,hr,hr,code
+sldr,code,hr_BA,hr,"code, shortened to hr"
+sldr,code,hr_HR,hr,"code, shortened to hr"
 sldr,code,hre,hre,code
 sldr,code,hsb,hsb,code
+sldr,code,hsb_DE,hsb,"code, shortened to hsb"
 sldr,code,hto,hto,code
 sldr,code,hu,hu,code
+sldr,code,hu_HU,hu,"code, shortened to hu"
 sldr,code,hub,hub,code
 sldr,code,hui,hui,code
 sldr,code,hus,hus,code
+sldr,code,hus_x_potosino,hus,"code, shortened to hus"
 sldr,code,huu,huu,code
 sldr,code,huv,huv,code
 sldr,code,hwc,hwc,code
 sldr,code,hy,hy,code
+sldr,code,hy_AM,hy,"code, shortened to hy"
 sldr,code,ia,,not matched
+sldr,code,ia_001,,not matched
 sldr,code,ian,ian,code
 sldr,code,iar,iar,code
 sldr,code,ibl,ibl,code
@@ -25766,21 +26278,26 @@ sldr,code,ica,ica,code
 sldr,code,ich,ich,code
 sldr,code,icr,icr,code
 sldr,code,id,id,code
+sldr,code,id_ID,id,"code, shortened to id"
 sldr,code,idd,idd,code
 sldr,code,idi,idi,code
 sldr,code,idu,idu,code
 sldr,code,ie,,not matched
+sldr,code,ie_EE,,not matched
 sldr,code,ifa,ifa,code
 sldr,code,ifb,ifb,code
 sldr,code,ife,ife,code
+sldr,code,ife_BJ,ife,"code, shortened to ife"
 sldr,code,ifk,ifk,code
 sldr,code,ifu,ifu,code
 sldr,code,ify,ify,code
 sldr,code,ig,ig,code
+sldr,code,ig_NG,ig,"code, shortened to ig"
 sldr,code,igb,igb,code
 sldr,code,ige,ige,code
 sldr,code,ign,ign,code
 sldr,code,ii,ii,code
+sldr,code,ii_CN,ii,"code, shortened to ii"
 sldr,code,ijj,ijj,code
 sldr,code,ik,ik,code
 sldr,code,ikk,ikk,code
@@ -25791,55 +26308,83 @@ sldr,code,imo,imo,code
 sldr,code,inb,inb,code
 sldr,code,ino,ino,code
 sldr,code,io,,not matched
+sldr,code,io_001,,not matched
 sldr,code,iou,iou,code
 sldr,code,ipi,ipi,code
 sldr,code,iqw,iqw,code
 sldr,code,iri,iri,code
 sldr,code,is,is,code
+sldr,code,is_IS,is,"code, shortened to is"
 sldr,code,isd,isd,code
 sldr,code,it,it,code
+sldr,code,it_CH,it,"code, shortened to it"
+sldr,code,it_IT,it,"code, shortened to it"
+sldr,code,it_SM,it,"code, shortened to it"
+sldr,code,it_VA,it,"code, shortened to it"
 sldr,code,iu,iu,code
+sldr,code,iu_CA,iu,"code, shortened to iu"
+sldr,code,iu_Latn,iu,"code, shortened to iu"
+sldr,code,iu_Latn_CA,iu,"code, shortened to iu"
 sldr,code,ivb,ivb,code
 sldr,code,ivv,ivv,code
 sldr,code,iwm,iwm,code
 sldr,code,iws,iws,code
 sldr,code,ixl,ixl,code
+sldr,code,ixl_x_cotzal,ixl,"code, shortened to ixl"
+sldr,code,ixl_x_nebaj,ixl,"code, shortened to ixl"
 sldr,code,iyx,iyx,code
 sldr,code,izr,izr,code
 sldr,code,izz,izz,code
 sldr,code,ja,ja,code
+sldr,code,ja_JP,ja,"code, shortened to ja"
 sldr,code,jaa,jaa,code
+sldr,code,jaa_x_jarawara,jaa,"code, shortened to jaa"
 sldr,code,jab,jab,code
 sldr,code,jac,jac,code
 sldr,code,jao,jao,code
 sldr,code,jbn,jbn,code
 sldr,code,jbo,,not matched
+sldr,code,jbo_001,,not matched
 sldr,code,jbu,jbu,code
 sldr,code,jen,jen,code
 sldr,code,jgk,jgk,code
 sldr,code,jgo,jgo,code
+sldr,code,jgo_CM,jgo,"code, shortened to jgo"
 sldr,code,jib,jib,code
 sldr,code,jic,jic,code
 sldr,code,jit,jit,code
 sldr,code,jiv,jiv,code
 sldr,code,jmc,jmc,code
+sldr,code,jmc_TZ,jmc,"code, shortened to jmc"
 sldr,code,jmd,jmd,code
 sldr,code,jml,jml,code
 sldr,code,jmx,jmx,code
-sldr,code,jnj,jnj,code
+sldr,code,jnj_Ethi,jnj,"code, shortened to jnj"
 sldr,code,jow,jow,code
 sldr,code,jra,jra,code
+sldr,code,jra_Khmr,jra,"code, shortened to jra"
 sldr,code,jul,jul,code
 sldr,code,jum,jum,code
+sldr,code,jum_Arab,jum,"code, shortened to jum"
 sldr,code,jv,jv,code
+sldr,code,jv_ID,jv,"code, shortened to jv"
 sldr,code,jvn,jvn,code
 sldr,code,ka,ka,code
+sldr,code,ka_GE,ka,"code, shortened to ka"
 sldr,code,kaa,kaa,code
+sldr,code,kaa_Cyrl,kaa,"code, shortened to kaa"
+sldr,code,kaa_Cyrl_UZ,kaa,"code, shortened to kaa"
+sldr,code,kaa_Latn,kaa,"code, shortened to kaa"
+sldr,code,kaa_Latn_UZ,kaa,"code, shortened to kaa"
 sldr,code,kab,kab,code
+sldr,code,kab_DZ,kab,"code, shortened to kab"
+sldr,code,kab_Tfng,kab,"code, shortened to kab"
 sldr,code,kad,kad,code
 sldr,code,kai,kai,code
 sldr,code,kaj,kaj,code
+sldr,code,kaj_NG,kaj,"code, shortened to kaj"
 sldr,code,kam,kam,code
+sldr,code,kam_KE,kam,"code, shortened to kam"
 sldr,code,kaq,kaq,code
 sldr,code,kbc,kbc,code
 sldr,code,kbh,kbh,code
@@ -25847,21 +26392,27 @@ sldr,code,kbm,kbm,code
 sldr,code,kbo,kbo,code
 sldr,code,kbp,kbp,code
 sldr,code,kbq,kbq,code
-sldr,code,kbr,kbr,code
+sldr,code,kbr_Ethi,kbr,"code, shortened to kbr"
 sldr,code,kbx,kbx,code
 sldr,code,kby,kby,code
+sldr,code,kby_Latn,kby,"code, shortened to kby"
 sldr,code,kcg,kcg,code
+sldr,code,kcg_NG,kcg,"code, shortened to kcg"
 sldr,code,kcl,kcl,code
 sldr,code,kct,kct,code
 sldr,code,kdc,kdc,code
 sldr,code,kde,kde,code
+sldr,code,kde_TZ,kde,"code, shortened to kde"
 sldr,code,kdh,kdh,code
+sldr,code,kdh_Arab,kdh,"code, shortened to kdh"
 sldr,code,kdl,kdl,code
-sldr,code,kdt,kdt,code
+sldr,code,kdt_Khmr,kdt,"code, shortened to kdt"
 sldr,code,kea,kea,code
+sldr,code,kea_CV,kea,"code, shortened to kea"
 sldr,code,kek,kek,code
 sldr,code,kem,kem,code
 sldr,code,ken,ken,code
+sldr,code,ken_CM,ken,"code, shortened to ken"
 sldr,code,kew,kew,code
 sldr,code,key,key,code
 sldr,code,kez,kez,code
@@ -25871,14 +26422,17 @@ sldr,code,kfp,kfp,code
 sldr,code,kgf,kgf,code
 sldr,code,kgk,kgk,code
 sldr,code,kgp,kgp,code
+sldr,code,kgp_BR,kgp,"code, shortened to kgp"
 sldr,code,kgr,kgr,code
 sldr,code,khb,khb,code
 sldr,code,khq,khq,code
+sldr,code,khq_ML,khq,"code, shortened to khq"
 sldr,code,khs,khs,code
 sldr,code,kht,kht,code
 sldr,code,khw,khw,code
 sldr,code,khz,khz,code
 sldr,code,ki,ki,code
+sldr,code,ki_KE,ki,"code, shortened to ki"
 sldr,code,kia,kia,code
 sldr,code,kij,kij,code
 sldr,code,kiu,kiu,code
@@ -25889,19 +26443,30 @@ sldr,code,kjl,kjl,code
 sldr,code,kjs,kjs,code
 sldr,code,kjy,kjy,code
 sldr,code,kk,kk,code
+sldr,code,kk_Arab,kk,"code, shortened to kk"
+sldr,code,kk_Arab_CN,kk,"code, shortened to kk"
+sldr,code,kk_Cyrl,kk,"code, shortened to kk"
+sldr,code,kk_Cyrl_KZ,kk,"code, shortened to kk"
+sldr,code,kk_KZ,kk,"code, shortened to kk"
 sldr,code,kkc,kkc,code
 sldr,code,kkj,kkj,code
+sldr,code,kkj_CM,kkj,"code, shortened to kkj"
+sldr,code,kkj_TD,kkj,"code, shortened to kkj"
 sldr,code,kkl,kkl,code
 sldr,code,kl,kl,code
+sldr,code,kl_GL,kl,"code, shortened to kl"
 sldr,code,klg,klg,code
 sldr,code,kln,sgc,"macrolanguage, to its most-spoken member"
+sldr,code,kln_KE,sgc,"macrolanguage, to its most-spoken member, shortened to kln"
 sldr,code,klq,klq,code
 sldr,code,klt,klt,code
 sldr,code,klv,klv,code
 sldr,code,klx,klx,code
 sldr,code,km,km,code
+sldr,code,km_KH,km,"code, shortened to km"
 sldr,code,kma,kma,code
 sldr,code,kmh,kmh,code
+sldr,code,kmh_x_minimib,kmh,"code, shortened to kmh"
 sldr,code,kmk,kmk,code
 sldr,code,kml,kml,code
 sldr,code,kmo,kmo,code
@@ -25910,20 +26475,32 @@ sldr,code,kmu,kmu,code
 sldr,code,kmw,kmw,code
 sldr,code,kmy,kmy,code
 sldr,code,kn,kn,code
+sldr,code,kn_IN,kn,"code, shortened to kn"
 sldr,code,knb,knb,code
 sldr,code,kne,kne,code
 sldr,code,knf,knf,code
 sldr,code,knj,knj,code
 sldr,code,knp,knp,code
 sldr,code,knv,knv,code
+sldr,code,knv_x_flyriver,knv,"code, shortened to knv"
 sldr,code,ko,ko,code
+sldr,code,ko_CN,ko,"code, shortened to ko"
+sldr,code,ko_KP,ko,"code, shortened to ko"
+sldr,code,ko_KR,ko,"code, shortened to ko"
 sldr,code,kog,kog,code
 sldr,code,kok,gom,"macrolanguage, to its most-spoken member"
+sldr,code,kok_Deva,gom,"macrolanguage, to its most-spoken member, shortened to kok"
+sldr,code,kok_Deva_IN,gom,"macrolanguage, to its most-spoken member, shortened to kok"
+sldr,code,kok_IN,gom,"macrolanguage, to its most-spoken member, shortened to kok"
+sldr,code,kok_Latn,gom,"macrolanguage, to its most-spoken member, shortened to kok"
+sldr,code,kok_Latn_IN,gom,"macrolanguage, to its most-spoken member, shortened to kok"
 sldr,code,kol,kol,code
 sldr,code,kot,kot,code
 sldr,code,koz,koz,code
 sldr,code,kpc,kpc,code
 sldr,code,kpe,xpe,"macrolanguage, to its most-spoken member"
+sldr,code,kpe_GN,xpe,"macrolanguage, to its most-spoken member, shortened to kpe"
+sldr,code,kpe_LR,xpe,"macrolanguage, to its most-spoken member, shortened to kpe"
 sldr,code,kpf,kpf,code
 sldr,code,kpg,kpg,code
 sldr,code,kpj,kpj,code
@@ -25934,6 +26511,8 @@ sldr,code,kpx,kpx,code
 sldr,code,kqb,kqb,code
 sldr,code,kqc,kqc,code
 sldr,code,kqe,kqe,code
+sldr,code,kqe_x_east,kqe,"code, shortened to kqe"
+sldr,code,kqe_x_west,kqe,"code, shortened to kqe"
 sldr,code,kqf,kqf,code
 sldr,code,kql,kql,code
 sldr,code,kqp,kqp,code
@@ -25941,17 +26520,25 @@ sldr,code,kqs,kqs,code
 sldr,code,kqw,kqw,code
 sldr,code,kqy,kqy,code
 sldr,code,kr,kr,code
+sldr,code,kr_Arab,kr,"code, shortened to kr"
 sldr,code,kri,kri,code
 sldr,code,krj,krj,code
 sldr,code,krr,krr,code
 sldr,code,krs,krs,code
 sldr,code,krx,krx,code
 sldr,code,ks,ks,code
+sldr,code,ks_Arab,ks,"code, shortened to ks"
+sldr,code,ks_Arab_IN,ks,"code, shortened to ks"
+sldr,code,ks_Deva,ks,"code, shortened to ks"
+sldr,code,ks_Deva_IN,ks,"code, shortened to ks"
 sldr,code,ksb,ksb,code
+sldr,code,ksb_TZ,ksb,"code, shortened to ksb"
 sldr,code,ksc,ksc,code
 sldr,code,ksd,ksd,code
 sldr,code,ksf,ksf,code
+sldr,code,ksf_CM,ksf,"code, shortened to ksf"
 sldr,code,ksh,ksh,code
+sldr,code,ksh_DE,ksh,"code, shortened to ksh"
 sldr,code,ksj,ksj,code
 sldr,code,ksp,ksp,code
 sldr,code,ksr,ksr,code
@@ -25961,6 +26548,9 @@ sldr,code,ktj,ktj,code
 sldr,code,ktm,ktm,code
 sldr,code,kto,kto,code
 sldr,code,ku,ku,code
+sldr,code,ku_Arab,ckb,crosswalk.csv
+sldr,code,ku_Arab_TR,ckb,"crosswalk.csv, shortened to ku-arab"
+sldr,code,ku_TR,ku,"code, shortened to ku"
 sldr,code,kub,kub,code
 sldr,code,kud,kud,code
 sldr,code,kue,kue,code
@@ -25973,6 +26563,7 @@ sldr,code,kvg,kvg,code
 sldr,code,kvn,kvn,code
 sldr,code,kvx,kvx,code
 sldr,code,kw,kw,code
+sldr,code,kw_GB,kw,"code, shortened to kw"
 sldr,code,kwd,kwd,code
 sldr,code,kwf,kwf,code
 sldr,code,kwi,kwi,code
@@ -25980,11 +26571,24 @@ sldr,code,kwj,kwj,code
 sldr,code,kwo,kwo,code
 sldr,code,kxa,kxa,code
 sldr,code,kxc,kxc,code
+sldr,code,kxc_Ethi,kxc,"code, shortened to kxc"
 sldr,code,kxp,kxp,code
 sldr,code,kxv,kxv,code
+sldr,code,kxv_Deva,kxv,"code, shortened to kxv"
+sldr,code,kxv_Deva_IN,kxv,"code, shortened to kxv"
+sldr,code,kxv_Latn,kxv,"code, shortened to kxv"
+sldr,code,kxv_Latn_IN,kxv,"code, shortened to kxv"
+sldr,code,kxv_Orya,kxv,"code, shortened to kxv"
+sldr,code,kxv_Orya_IN,kxv,"code, shortened to kxv"
+sldr,code,kxv_Telu,kxv,"code, shortened to kxv"
+sldr,code,kxv_Telu_IN,kxv,"code, shortened to kxv"
 sldr,code,kxw,kxw,code
 sldr,code,kxz,kxz,code
 sldr,code,ky,ky,code
+sldr,code,ky_CN,ky,"code, shortened to ky"
+sldr,code,ky_Cyrl,ky,"code, shortened to ky"
+sldr,code,ky_Cyrl_KG,ky,"code, shortened to ky"
+sldr,code,ky_KG,ky,"code, shortened to ky"
 sldr,code,kya,kya,code
 sldr,code,kyb,kyb,code
 sldr,code,kye,kye,code
@@ -25993,15 +26597,19 @@ sldr,code,kyg,kyg,code
 sldr,code,kyj,kyj,code
 sldr,code,kyq,kyq,code
 sldr,code,kyu,kyu,code
+sldr,code,kyu_Latn,kyu,"code, shortened to kyu"
 sldr,code,kyx,kyx,code
 sldr,code,kyz,kyz,code
 sldr,code,kze,kze,code
 sldr,code,kzr,kzr,code
 sldr,code,la,la,code
+sldr,code,la_VA,la,"code, shortened to la"
 sldr,code,lac,lac,code
 sldr,code,lag,lag,code
+sldr,code,lag_TZ,lag,"code, shortened to lag"
 sldr,code,las,las,code
 sldr,code,lb,lb,code
+sldr,code,lb_LU,lb,"code, shortened to lb"
 sldr,code,lbb,lbb,code
 sldr,code,lbj,lbj,code
 sldr,code,lbr,lbr,code
@@ -26021,6 +26629,7 @@ sldr,code,leu,leu,code
 sldr,code,lew,lew,code
 sldr,code,lex,lex,code
 sldr,code,lg,lg,code
+sldr,code,lg_UG,lg,"code, shortened to lg"
 sldr,code,lgg,lgg,code
 sldr,code,lgl,lgl,code
 sldr,code,lhi,lhi,code
@@ -26028,26 +26637,36 @@ sldr,code,lhm,lhm,code
 sldr,code,lia,lia,code
 sldr,code,lid,lid,code
 sldr,code,lif,lif,code
+sldr,code,lif_Limb,lif,"code, shortened to lif"
 sldr,code,lig,lig,code
 sldr,code,lih,lih,code
 sldr,code,lij,lij,code
+sldr,code,lij_IT,lij,"code, shortened to lij"
 sldr,code,lik,lik,code
 sldr,code,lip,lip,code
 sldr,code,lis,lis,code
 sldr,code,lkt,lkt,code
+sldr,code,lkt_US,lkt,"code, shortened to lkt"
 sldr,code,lld,lld,code
+sldr,code,lld_IT,lld,"code, shortened to lld"
 sldr,code,lle,lle,code
 sldr,code,lln,lln,code
 sldr,code,llu,llu,code
 sldr,code,lmd,lmd,code
 sldr,code,lmo,lmo,code
+sldr,code,lmo_IT,lmo,"code, shortened to lmo"
 sldr,code,lmp,lmp,code
 sldr,code,lmy,lmy,code
 sldr,code,ln,ln,code
+sldr,code,ln_AO,ln,"code, shortened to ln"
+sldr,code,ln_CD,ln,"code, shortened to ln"
+sldr,code,ln_CF,ln,"code, shortened to ln"
+sldr,code,ln_CG,ln,"code, shortened to ln"
 sldr,code,lnl,lnl,code
 sldr,code,lns,lns,code
 sldr,code,lnu,lnu,code
 sldr,code,lo,lo,code
+sldr,code,lo_LA,lo,"code, shortened to lo"
 sldr,code,log,log,code
 sldr,code,loj,loj,code
 sldr,code,lok,lok,code
@@ -26055,27 +26674,44 @@ sldr,code,loq,loq,code
 sldr,code,lor,lor,code
 sldr,code,los,los,code
 sldr,code,loy,loy,code
+sldr,code,loy_Tibt,loy,"code, shortened to loy"
 sldr,code,lpo,lpo,code
 sldr,code,lpx,lpx,code
 sldr,code,lrc,lrc,code
+sldr,code,lrc_IQ,lrc,"code, shortened to lrc"
+sldr,code,lrc_IR,lrc,"code, shortened to lrc"
 sldr,code,lro,lro,code
 sldr,code,lt,lt,code
+sldr,code,lt_LT,lt,"code, shortened to lt"
 sldr,code,ltg,ltg,code
+sldr,code,ltg_LV,ltg,"code, shortened to ltg"
 sldr,code,lth,lth,code
 sldr,code,lu,lu,code
+sldr,code,lu_CD,lu,"code, shortened to lu"
 sldr,code,luc,luc,code
 sldr,code,luo,luo,code
+sldr,code,luo_KE,luo,"code, shortened to luo"
 sldr,code,luy,bxk,"macrolanguage, to its most-spoken member"
+sldr,code,luy_KE,bxk,"macrolanguage, to its most-spoken member, shortened to luy"
 sldr,code,lv,lv,code
+sldr,code,lv_LV,lv,"code, shortened to lv"
 sldr,code,lwo,lwo,code
+sldr,code,lwo_ZA,lwo,"code, shortened to lwo"
 sldr,code,lww,lww,code
 sldr,code,maa,maa,code
 sldr,code,mai,mai,code
+sldr,code,mai_IN,mai,"code, shortened to mai"
 sldr,code,maj,maj,code
 sldr,code,mam,mam,code
+sldr,code,mam_x_central,mam,"code, shortened to mam"
+sldr,code,mam_x_todos,mam,"code, shortened to mam"
 sldr,code,man,emk,"macrolanguage, to its most-spoken member"
+sldr,code,man_Arab,emk,"macrolanguage, to its most-spoken member, shortened to man"
+sldr,code,man_Latn_GN,emk,"macrolanguage, to its most-spoken member, shortened to man"
 sldr,code,maq,maq,code
 sldr,code,mas,mas,code
+sldr,code,mas_KE,mas,"code, shortened to mas"
+sldr,code,mas_TZ,mas,"code, shortened to mas"
 sldr,code,mau,mau,code
 sldr,code,mav,mav,code
 sldr,code,maw,maw,code
@@ -26107,6 +26743,7 @@ sldr,code,mcu,mcu,code
 sldr,code,mda,mda,code
 sldr,code,mde,mde,code
 sldr,code,mdf,mdf,code
+sldr,code,mdf_RU,mdf,"code, shortened to mdf"
 sldr,code,mdj,mdj,code
 sldr,code,mdm,mdm,code
 sldr,code,mdx,mdx,code
@@ -26118,31 +26755,39 @@ sldr,code,mek,mek,code
 sldr,code,men,men,code
 sldr,code,meq,meq,code
 sldr,code,mer,mer,code
+sldr,code,mer_KE,mer,"code, shortened to mer"
 sldr,code,met,met,code
 sldr,code,meu,meu,code
 sldr,code,mfe,mfe,code
+sldr,code,mfe_MU,mfe,"code, shortened to mfe"
 sldr,code,mfh,mfh,code
-sldr,code,mfi,mfi,code
+sldr,code,mfi_Latn,mfi,"code, shortened to mfi"
 sldr,code,mfn,mfn,code
 sldr,code,mfo,mfo,code
 sldr,code,mfq,mfq,code
 sldr,code,mfy,mfy,code
 sldr,code,mg,mg,code
+sldr,code,mg_MG,mg,"code, shortened to mg"
 sldr,code,mgc,mgc,code
 sldr,code,mge,mge,code
 sldr,code,mgh,mgh,code
+sldr,code,mgh_MZ,mgh,"code, shortened to mgh"
 sldr,code,mgl,mgl,code
 sldr,code,mgm,mgm,code
 sldr,code,mgo,mgo,code
+sldr,code,mgo_CM,mgo,"code, shortened to mgo"
 sldr,code,mgp,mgp,code
 sldr,code,mgq,mgq,code
 sldr,code,mh,mh,code
 sldr,code,mhi,mhi,code
 sldr,code,mhl,mhl,code
 sldr,code,mhn,mhn,code
+sldr,code,mhn_IT,mhn,"code, shortened to mhn"
 sldr,code,mi,mi,code
+sldr,code,mi_NZ,mi,"code, shortened to mi"
 sldr,code,mib,mib,code
 sldr,code,mic,mic,code
+sldr,code,mic_CA,mic,"code, shortened to mic"
 sldr,code,mie,mie,code
 sldr,code,mif,mif,code
 sldr,code,mig,mig,code
@@ -26158,6 +26803,7 @@ sldr,code,miz,miz,code
 sldr,code,mjc,mjc,code
 sldr,code,mjz,mjz,code
 sldr,code,mk,mk,code
+sldr,code,mk_MK,mk,"code, shortened to mk"
 sldr,code,mki,mki,code
 sldr,code,mkl,mkl,code
 sldr,code,mkn,mkn,code
@@ -26165,6 +26811,8 @@ sldr,code,mkp,mkp,code
 sldr,code,mks,mks,code
 sldr,code,mkw,mkw,code
 sldr,code,ml,ml,code
+sldr,code,ml_Arab,ml,"code, shortened to ml"
+sldr,code,ml_IN,ml,"code, shortened to ml"
 sldr,code,mle,mle,code
 sldr,code,mlh,mlh,code
 sldr,code,mln,mln,code
@@ -26178,20 +26826,31 @@ sldr,code,mmu,mmu,code
 sldr,code,mmx,mmx,code
 sldr,code,mmy,mmy,code
 sldr,code,mn,mn,code
+sldr,code,mn_Cyrl,mn,"code, shortened to mn"
+sldr,code,mn_Cyrl_MN,mn,"code, shortened to mn"
+sldr,code,mn_MN,mn,"code, shortened to mn"
+sldr,code,mn_Mong,mn,"code, shortened to mn"
+sldr,code,mn_Mong_CN,mn,"code, shortened to mn"
+sldr,code,mn_Mong_MN,mn,"code, shortened to mn"
 sldr,code,mna,mna,code
 sldr,code,mnb,mnb,code
 sldr,code,mnf,mnf,code
 sldr,code,mnh,mnh,code
 sldr,code,mni,mni,code
+sldr,code,mni_Beng,mni,"code, shortened to mni"
+sldr,code,mni_Beng_IN,mni,"code, shortened to mni"
+sldr,code,mni_Mtei,mni,"code, shortened to mni"
+sldr,code,mni_Mtei_IN,mni,"code, shortened to mni"
 sldr,code,mnv,mnv,code
 sldr,code,moa,moa,code
 sldr,code,moh,moh,code
+sldr,code,moh_CA,moh,"code, shortened to moh"
 sldr,code,mop,mop,code
 sldr,code,mor,mor,code
 sldr,code,mos,mos,code
 sldr,code,mot,mot,code
 sldr,code,mox,mox,code
-sldr,code,moy,moy,code
+sldr,code,moy_Ethi,moy,"code, shortened to moy"
 sldr,code,moz,moz,code
 sldr,code,mph,mph,code
 sldr,code,mpi,mpi,code
@@ -26204,15 +26863,28 @@ sldr,code,mqb,mqb,code
 sldr,code,mqj,mqj,code
 sldr,code,mql,mql,code
 sldr,code,mr,mr,code
+sldr,code,mr_IN,mr,"code, shortened to mr"
 sldr,code,mrn,mrn,code
 sldr,code,mrr,mrr,code
 sldr,code,ms,ms,code
+sldr,code,ms_Arab,ms,"code, shortened to ms"
+sldr,code,ms_Arab_BN,ms,"code, shortened to ms"
+sldr,code,ms_Arab_MY,ms,"code, shortened to ms"
+sldr,code,ms_BN,ms,"code, shortened to ms"
+sldr,code,ms_ID,ms,"code, shortened to ms"
+sldr,code,ms_Latn,ms,"code, shortened to ms"
+sldr,code,ms_Latn_BN,ms,"code, shortened to ms"
+sldr,code,ms_Latn_MY,ms,"code, shortened to ms"
+sldr,code,ms_Latn_SG,ms,"code, shortened to ms"
+sldr,code,ms_MY,ms,"code, shortened to ms"
+sldr,code,ms_SG,ms,"code, shortened to ms"
 sldr,code,msb,msb,code
 sldr,code,msc,msc,code
 sldr,code,msk,msk,code
 sldr,code,msm,msm,code
 sldr,code,msy,msy,code
 sldr,code,mt,mt,code
+sldr,code,mt_MT,mt,"code, shortened to mt"
 sldr,code,mta,mta,code
 sldr,code,mtc,mtc,code
 sldr,code,mtf,mtf,code
@@ -26220,9 +26892,11 @@ sldr,code,mti,mti,code
 sldr,code,mto,mto,code
 sldr,code,mts,mts,code
 sldr,code,mua,mua,code
+sldr,code,mua_CM,mua,"code, shortened to mua"
 sldr,code,muh,muh,code
 sldr,code,mur,mur,code
 sldr,code,mus,mus,code
+sldr,code,mus_US,mus,"code, shortened to mus"
 sldr,code,mux,mux,code
 sldr,code,muy,muy,code
 sldr,code,mva,mva,code
@@ -26239,17 +26913,21 @@ sldr,code,mxt,mxt,code
 sldr,code,mxv,mxv,code
 sldr,code,mxx,mxx,code
 sldr,code,my,my,code
+sldr,code,my_MM,my,"code, shortened to my"
 sldr,code,myk,myk,code
 sldr,code,mym,mym,code
+sldr,code,mym_Latn,mym,"code, shortened to mym"
 sldr,code,myu,myu,code
 sldr,code,myv,myv,code
+sldr,code,myv_RU,myv,"code, shortened to myv"
 sldr,code,myw,myw,code
 sldr,code,myy,myy,code
 sldr,code,mza,mza,code
-sldr,code,mzb,mzb,code
+sldr,code,mzb_Tfng,mzb,"code, shortened to mzb"
 sldr,code,mzk,mzk,code
 sldr,code,mzm,mzm,code
 sldr,code,mzn,mzn,code
+sldr,code,mzn_IR,mzn,"code, shortened to mzn"
 sldr,code,mzp,mzp,code
 sldr,code,mzr,mzr,code
 sldr,code,mzw,mzw,code
@@ -26260,10 +26938,13 @@ sldr,code,naf,naf,code
 sldr,code,nak,nak,code
 sldr,code,nal,nal,code
 sldr,code,naq,naq,code
+sldr,code,naq_NA,naq,"code, shortened to naq"
 sldr,code,nas,nas,code
 sldr,code,nat,nat,code
 sldr,code,naw,naw,code
 sldr,code,nb,nb,code
+sldr,code,nb_NO,nb,"code, shortened to nb"
+sldr,code,nb_SJ,nb,"code, shortened to nb"
 sldr,code,nca,nca,code
 sldr,code,nce,nce,code
 sldr,code,ncf,ncf,code
@@ -26275,12 +26956,17 @@ sldr,code,ncq,ncq,code
 sldr,code,ncr,ncr,code
 sldr,code,ncu,ncu,code
 sldr,code,nd,nd,code
+sldr,code,nd_ZW,nd,"code, shortened to nd"
 sldr,code,ndh,ndh,code
 sldr,code,ndj,ndj,code
 sldr,code,nds,nds,code
+sldr,code,nds_DE,nds,"code, shortened to nds"
+sldr,code,nds_NL,nds,"code, shortened to nds"
 sldr,code,ndv,ndv,code
 sldr,code,ndz,ndz,code
 sldr,code,ne,ne,code
+sldr,code,ne_IN,ne,"code, shortened to ne"
+sldr,code,ne_NP,ne,"code, shortened to ne"
 sldr,code,neb,neb,code
 sldr,code,neq,neq,code
 sldr,code,new,new,code
@@ -26302,6 +26988,7 @@ sldr,code,nho,nho,code
 sldr,code,nhu,nhu,code
 sldr,code,nhw,nhw,code
 sldr,code,nhx,nhx,code
+sldr,code,nhx_x_tatahui,nhx,"code, shortened to nhx"
 sldr,code,nhy,nhy,code
 sldr,code,nie,nie,code
 sldr,code,nif,nif,code
@@ -26314,31 +27001,47 @@ sldr,code,nkg,nkg,code
 sldr,code,nko,nko,code
 sldr,code,nkr,nkr,code
 sldr,code,nl,nl,code
+sldr,code,nl_AW,nl,"code, shortened to nl"
+sldr,code,nl_BE,nl,"code, shortened to nl"
+sldr,code,nl_BQ,nl,"code, shortened to nl"
+sldr,code,nl_CW,nl,"code, shortened to nl"
+sldr,code,nl_NL,nl,"code, shortened to nl"
+sldr,code,nl_SR,nl,"code, shortened to nl"
+sldr,code,nl_SX,nl,"code, shortened to nl"
 sldr,code,nlg,nlg,code
 sldr,code,nmb,nmb,code
 sldr,code,nmg,nmg,code
+sldr,code,nmg_CM,nmg,"code, shortened to nmg"
+sldr,code,nmg_GQ,nmg,"code, shortened to nmg"
 sldr,code,nmw,nmw,code
 sldr,code,nmz,nmz,code
 sldr,code,nn,nn,code
+sldr,code,nn_NO,nn,"code, shortened to nn"
 sldr,code,nnf,nnf,code
 sldr,code,nnh,nnh,code
+sldr,code,nnh_CM,nnh,"code, shortened to nnh"
 sldr,code,nnk,nnk,code
 sldr,code,nnm,nnm,code
 sldr,code,nnq,nnq,code
 sldr,code,nnw,nnw,code
 sldr,code,no,nb,"macrolanguage, to its chosen member"
 sldr,code,noa,noa,code
+sldr,code,noa_x_alt,noa,"code, shortened to noa"
 sldr,code,nod,nod,code
+sldr,code,nod_Thai,nod,"code, shortened to nod"
 sldr,code,nop,nop,code
 sldr,code,not,not,code
 sldr,code,nou,nou,code
 sldr,code,npl,npl,code
 sldr,code,nqo,nqo,code
+sldr,code,nqo_GN,nqo,"code, shortened to nqo"
 sldr,code,nr,nr,code
+sldr,code,nr_ZA,nr,"code, shortened to nr"
 sldr,code,nrb,nrb,code
 sldr,code,nsk,nsk,code
 sldr,code,nsn,nsn,code
 sldr,code,nso,nso,code
+sldr,code,nso_ZA,nso,"code, shortened to nso"
 sldr,code,nss,nss,code
 sldr,code,nsu,nsu,code
 sldr,code,ntk,ntk,code
@@ -26353,10 +27056,13 @@ sldr,code,num,num,code
 sldr,code,nup,nup,code
 sldr,code,nuq,nuq,code
 sldr,code,nus,nus,code
+sldr,code,nus_SD,nus,"code, shortened to nus"
+sldr,code,nus_SS,nus,"code, shortened to nus"
 sldr,code,nuv,nuv,code
 sldr,code,nux,nux,code
 sldr,code,nuy,nuy,code
 sldr,code,nv,nv,code
+sldr,code,nv_US,nv,"code, shortened to nv"
 sldr,code,nvm,nvm,code
 sldr,code,nwb,nwb,code
 sldr,code,nwi,nwi,code
@@ -26365,21 +27071,28 @@ sldr,code,nxa,nxa,code
 sldr,code,nxl,nxl,code
 sldr,code,nxr,nxr,code
 sldr,code,ny,ny,code
+sldr,code,ny_MW,ny,"code, shortened to ny"
 sldr,code,nyb,nyb,code
 sldr,code,nyf,nyf,code
 sldr,code,nyn,nyn,code
+sldr,code,nyn_UG,nyn,"code, shortened to nyn"
 sldr,code,nyu,nyu,code
 sldr,code,nyy,nyy,code
 sldr,code,nza,nza,code
 sldr,code,obo,obo,code
 sldr,code,oc,oc,code
+sldr,code,oc_ES,oc,"code, shortened to oc"
+sldr,code,oc_FR,oc,"code, shortened to oc"
 sldr,code,odu,odu,code
 sldr,code,ogc,ogc,code
 sldr,code,ojv,ojv,code
-sldr,code,ojw,ojw,code
+sldr,code,ojw_Cans,ojw,"code, shortened to ojw"
 sldr,code,okr,okr,code
 sldr,code,okv,okv,code
 sldr,code,om,om,code
+sldr,code,om_ET,om,"code, shortened to om"
+sldr,code,om_Ethi,om,"code, shortened to om"
+sldr,code,om_KE,om,"code, shortened to om"
 sldr,code,omi,omi,code
 sldr,code,omw,omw,code
 sldr,code,ong,ong,code
@@ -26388,10 +27101,14 @@ sldr,code,ons,ons,code
 sldr,code,ood,ood,code
 sldr,code,opm,opm,code
 sldr,code,or,or,code
+sldr,code,or_IN,or,"code, shortened to or"
 sldr,code,oro,oro,code
 sldr,code,oru,oru,code
 sldr,code,os,os,code
+sldr,code,os_GE,os,"code, shortened to os"
+sldr,code,os_RU,os,"code, shortened to os"
 sldr,code,osa,osa,code
+sldr,code,osa_US,osa,"code, shortened to osa"
 sldr,code,ota,,not matched
 sldr,code,ote,ote,code
 sldr,code,otm,otm,code
@@ -26401,17 +27118,26 @@ sldr,code,ots,ots,code
 sldr,code,oym,oym,code
 sldr,code,ozm,ozm,code
 sldr,code,pa,pa,code
+sldr,code,pa_Arab,pnb,crosswalk.csv
+sldr,code,pa_Arab_PK,pnb,crosswalk.csv
+sldr,code,pa_Guru,pa,crosswalk.csv
+sldr,code,pa_Guru_IN,pa,"crosswalk.csv, shortened to pa-guru"
 sldr,code,pab,pab,code
 sldr,code,pac,pac,code
+sldr,code,pac_x_diacado,pac,"code, shortened to pac"
 sldr,code,pad,pad,code
 sldr,code,pah,pah,code
 sldr,code,pao,pao,code
 sldr,code,pap,pap,code
+sldr,code,pap_AW,pap,"code, shortened to pap"
+sldr,code,pap_CW,pap,"code, shortened to pap"
 sldr,code,pbb,pbb,code
 sldr,code,pbi,pbi,code
 sldr,code,pce,pce,code
-sldr,code,pcg,pcg,code
+sldr,code,pce_Thai,pce,"code, shortened to pce"
+sldr,code,pcg_Taml,pcg,"code, shortened to pcg"
 sldr,code,pcm,pcm,code
+sldr,code,pcm_NG,pcm,"code, shortened to pcm"
 sldr,code,pdc,pdc,code
 sldr,code,ped,ped,code
 sldr,code,pex,pex,code
@@ -26424,9 +27150,11 @@ sldr,code,pio,pio,code
 sldr,code,pip,pip,code
 sldr,code,pir,pir,code
 sldr,code,pis,pis,code
+sldr,code,pis_SB,pis,"code, shortened to pis"
 sldr,code,pkb,pkb,code
 sldr,code,pkr,pkr,code
 sldr,code,pl,pl,code
+sldr,code,pl_PL,pl,"code, shortened to pl"
 sldr,code,pla,pla,code
 sldr,code,pls,pls,code
 sldr,code,plu,plu,code
@@ -26446,11 +27174,27 @@ sldr,code,ppo,ppo,code
 sldr,code,pps,pps,code
 sldr,code,prf,prf,code
 sldr,code,prg,prg,code
+sldr,code,prg_001,prg,"code, shortened to prg"
+sldr,code,prg_PL,prg,"code, shortened to prg"
 sldr,code,pri,pri,code
 sldr,code,prq,prq,code
 sldr,code,ps,ps,code
+sldr,code,ps_AF,ps,"code, shortened to ps"
+sldr,code,ps_PK,ps,"code, shortened to ps"
 sldr,code,pss,pss,code
 sldr,code,pt,pt,code
+sldr,code,pt_AO,pt,"code, shortened to pt"
+sldr,code,pt_BR,pt,"code, shortened to pt"
+sldr,code,pt_CH,pt,"code, shortened to pt"
+sldr,code,pt_CV,pt,"code, shortened to pt"
+sldr,code,pt_GQ,pt,"code, shortened to pt"
+sldr,code,pt_GW,pt,"code, shortened to pt"
+sldr,code,pt_LU,pt,"code, shortened to pt"
+sldr,code,pt_MO,pt,"code, shortened to pt"
+sldr,code,pt_MZ,pt,"code, shortened to pt"
+sldr,code,pt_PT,pt,"code, shortened to pt"
+sldr,code,pt_ST,pt,"code, shortened to pt"
+sldr,code,pt_TL,pt,"code, shortened to pt"
 sldr,code,ptp,ptp,code
 sldr,code,ptu,ptu,code
 sldr,code,pui,pui,code
@@ -26460,8 +27204,13 @@ sldr,code,pym,pym,code
 sldr,code,pyy,pyy,code
 sldr,code,qaz,,not matched
 sldr,code,qu,qu,code
+sldr,code,qu_BO,qu,"code, shortened to qu"
+sldr,code,qu_EC,qu,"code, shortened to qu"
+sldr,code,qu_PE,qu,"code, shortened to qu"
 sldr,code,qub,qub,code
 sldr,code,quc,quc,code
+sldr,code,quc_GT,quc,"code, shortened to quc"
+sldr,code,quc_x_trad,quc,"code, shortened to quc"
 sldr,code,quf,quf,code
 sldr,code,qul,qul,code
 sldr,code,qup,qup,code
@@ -26482,7 +27231,8 @@ sldr,code,qxl,qxl,code
 sldr,code,qxn,qxn,code
 sldr,code,qxo,qxo,code
 sldr,code,rai,rai,code
-sldr,code,raj,mup,"macrolanguage, to its most-spoken member"
+sldr,code,raj,rwr,crosswalk.csv
+sldr,code,raj_IN,rwr,"crosswalk.csv, shortened to raj"
 sldr,code,ram,ram,code
 sldr,code,rao,rao,code
 sldr,code,rap,rap,code
@@ -26491,103 +27241,175 @@ sldr,code,rbb,rbb,code
 sldr,code,rel,rel,code
 sldr,code,res,res,code
 sldr,code,rhg,rhg,code
+sldr,code,rhg_Arab,rhg,"code, shortened to rhg"
+sldr,code,rhg_Rohg,rhg,"code, shortened to rhg"
+sldr,code,rhg_Rohg_BD,rhg,"code, shortened to rhg"
+sldr,code,rhg_Rohg_MM,rhg,"code, shortened to rhg"
 sldr,code,rif,rif,code
+sldr,code,rif_Arab,rif,"code, shortened to rif"
+sldr,code,rif_MA,rif,"code, shortened to rif"
+sldr,code,rif_Tfng,rif,"code, shortened to rif"
 sldr,code,ril,ril,code
 sldr,code,rkb,rkb,code
 sldr,code,rm,rm,code
+sldr,code,rm_CH,rm,"code, shortened to rm"
 sldr,code,rmz,rmz,code
 sldr,code,rn,rn,code
+sldr,code,rn_BI,rn,"code, shortened to rn"
 sldr,code,ro,ro,code
+sldr,code,ro_MD,ro,"code, shortened to ro"
+sldr,code,ro_RO,ro,"code, shortened to ro"
 sldr,code,rof,rof,code
+sldr,code,rof_TZ,rof,"code, shortened to rof"
 sldr,code,rol,rol,code
 sldr,code,roo,roo,code
 sldr,code,root,,not matched
 sldr,code,rop,rop,code
 sldr,code,rro,rro,code
 sldr,code,ru,ru,code
+sldr,code,ru_BY,ru,"code, shortened to ru"
+sldr,code,ru_KG,ru,"code, shortened to ru"
+sldr,code,ru_KZ,ru,"code, shortened to ru"
+sldr,code,ru_MD,ru,"code, shortened to ru"
+sldr,code,ru_RU,ru,"code, shortened to ru"
+sldr,code,ru_UA,ru,"code, shortened to ru"
 sldr,code,rub,rub,code
 sldr,code,ruf,ruf,code
 sldr,code,rug,rug,code
 sldr,code,rw,rw,code
+sldr,code,rw_RW,rw,"code, shortened to rw"
 sldr,code,rwk,rwk,code
+sldr,code,rwk_TZ,rwk,"code, shortened to rwk"
 sldr,code,rwo,rwo,code
+sldr,code,rwo_x_karo,rwo,"code, shortened to rwo"
 sldr,code,sa,sa,code
+sldr,code,sa_IN,sa,"code, shortened to sa"
 sldr,code,sab,sab,code
 sldr,code,saf,saf,code
 sldr,code,sah,sah,code
+sldr,code,sah_RU,sah,"code, shortened to sah"
 sldr,code,saq,saq,code
+sldr,code,saq_KE,saq,"code, shortened to saq"
 sldr,code,sat,sat,code
+sldr,code,sat_Deva,sat,"code, shortened to sat"
+sldr,code,sat_Deva_IN,sat,"code, shortened to sat"
+sldr,code,sat_Olck,sat,"code, shortened to sat"
+sldr,code,sat_Olck_IN,sat,"code, shortened to sat"
 sldr,code,sav,sav,code
+sldr,code,sav_Arab,sav,"code, shortened to sav"
 sldr,code,sba,sba,code
 sldr,code,sbe,sbe,code
 sldr,code,sbk,sbk,code
 sldr,code,sbl,sbl,code
 sldr,code,sbp,sbp,code
+sldr,code,sbp_TZ,sbp,"code, shortened to sbp"
 sldr,code,sc,sc,code
+sldr,code,sc_IT,sc,"code, shortened to sc"
 sldr,code,sce,sce,code
 sldr,code,scl,scl,code
 sldr,code,scn,scn,code
+sldr,code,scn_IT,scn,"code, shortened to scn"
 sldr,code,scp,scp,code
 sldr,code,sct,sct,code
 sldr,code,sd,sd,code
+sldr,code,sd_Arab,sd,"code, shortened to sd"
+sldr,code,sd_Arab_PK,sd,"code, shortened to sd"
+sldr,code,sd_Deva,sd,"code, shortened to sd"
+sldr,code,sd_Deva_IN,sd,"code, shortened to sd"
 sldr,code,sdh,sdh,code
+sldr,code,sdh_IQ,sdh,"code, shortened to sdh"
+sldr,code,sdh_IR,sdh,"code, shortened to sdh"
 sldr,code,se,se,code
+sldr,code,se_FI,se,"code, shortened to se"
+sldr,code,se_NO,se,"code, shortened to se"
+sldr,code,se_SE,se,"code, shortened to se"
 sldr,code,sea,sea,code
 sldr,code,sef,sef,code
 sldr,code,seh,seh,code
+sldr,code,seh_MZ,seh,"code, shortened to seh"
 sldr,code,ses,ses,code
+sldr,code,ses_ML,ses,"code, shortened to ses"
 sldr,code,set,set,code
 sldr,code,sev,sev,code
 sldr,code,sey,sey,code
 sldr,code,sfm,sfm,code
 sldr,code,sg,sg,code
+sldr,code,sg_CF,sg,"code, shortened to sg"
 sldr,code,sgb,sgb,code
 sldr,code,sgh,sgh,code
+sldr,code,sgh_Arab,sgh,"code, shortened to sgh"
+sldr,code,sgh_Latn,sgh,"code, shortened to sgh"
 sldr,code,sgj,sgj,code
 sldr,code,sgw,sgw,code
 sldr,code,sgz,sgz,code
 sldr,code,she,she,code
 sldr,code,shi,shi,code
+sldr,code,shi_Latn,shi,"code, shortened to shi"
+sldr,code,shi_Latn_MA,shi,"code, shortened to shi"
+sldr,code,shi_Tfng,shi,"code, shortened to shi"
+sldr,code,shi_Tfng_MA,shi,"code, shortened to shi"
 sldr,code,shk,shk,code
 sldr,code,shn,shn,code
+sldr,code,shn_MM,shn,"code, shortened to shn"
+sldr,code,shn_TH,shn,"code, shortened to shn"
 sldr,code,shp,shp,code
 sldr,code,shu,shu,code
-sldr,code,shy,shy,code
+sldr,code,shu_Latn,shu,"code, shortened to shu"
+sldr,code,shy_Tfng,shy,"code, shortened to shy"
 sldr,code,si,si,code
+sldr,code,si_LK,si,"code, shortened to si"
 sldr,code,sid,sid,code
+sldr,code,sid_ET,sid,"code, shortened to sid"
 sldr,code,sig,sig,code
 sldr,code,sil,sil,code
 sldr,code,sim,sim,code
-sldr,code,siz,siz,code
+sldr,code,siz_Tfng,siz,"code, shortened to siz"
 sldr,code,sja,sja,code
 sldr,code,sjm,sjm,code
 sldr,code,sjr,sjr,code
 sldr,code,sk,sk,code
+sldr,code,sk_SK,sk,"code, shortened to sk"
 sldr,code,skc,skc,code
 sldr,code,skr,skr,code
+sldr,code,skr_PK,skr,"code, shortened to skr"
 sldr,code,sks,sks,code
 sldr,code,sl,sl,code
+sldr,code,sl_SI,sl,"code, shortened to sl"
 sldr,code,sld,sld,code
 sldr,code,sll,sll,code
 sldr,code,slm,slm,code
 sldr,code,slu,slu,code
 sldr,code,sma,sma,code
+sldr,code,sma_NO,sma,"code, shortened to sma"
+sldr,code,sma_SE,sma,"code, shortened to sma"
 sldr,code,smj,smj,code
+sldr,code,smj_NO,smj,"code, shortened to smj"
+sldr,code,smj_SE,smj,"code, shortened to smj"
 sldr,code,smk,smk,code
 sldr,code,sml,sml,code
 sldr,code,smn,smn,code
+sldr,code,smn_FI,smn,"code, shortened to smn"
 sldr,code,smq,smq,code
 sldr,code,sms,sms,code
+sldr,code,sms_FI,sms,"code, shortened to sms"
 sldr,code,sn,sn,code
+sldr,code,sn_ZW,sn,"code, shortened to sn"
 sldr,code,snc,snc,code
 sldr,code,snf,snf,code
 sldr,code,snk,snk,code
+sldr,code,snk_Arab,snk,"code, shortened to snk"
 sldr,code,snn,snn,code
 sldr,code,snp,snp,code
+sldr,code,snp_x_lambau,snp,"code, shortened to snp"
 sldr,code,snw,snw,code
 sldr,code,snx,snx,code
 sldr,code,sny,sny,code
 sldr,code,so,so,code
+sldr,code,so_Arab,so,"code, shortened to so"
+sldr,code,so_DJ,so,"code, shortened to so"
+sldr,code,so_ET,so,"code, shortened to so"
+sldr,code,so_KE,so,"code, shortened to so"
+sldr,code,so_SO,so,"code, shortened to so"
 sldr,code,sok,sok,code
 sldr,code,soq,soq,code
 sldr,code,sor,sor,code
@@ -26598,50 +27420,93 @@ sldr,code,spm,spm,code
 sldr,code,spp,spp,code
 sldr,code,sps,sps,code
 sldr,code,sq,sq,code
+sldr,code,sq_AL,sq,"code, shortened to sq"
+sldr,code,sq_MK,sq,"code, shortened to sq"
+sldr,code,sq_XK,sq,"code, shortened to sq"
 sldr,code,sr,sr,code
+sldr,code,sr_Cyrl,sr,"code, shortened to sr"
+sldr,code,sr_Cyrl_BA,sr,"code, shortened to sr"
+sldr,code,sr_Cyrl_ME,sr,"code, shortened to sr"
+sldr,code,sr_Cyrl_RS,sr,"code, shortened to sr"
+sldr,code,sr_Cyrl_XK,sr,"code, shortened to sr"
+sldr,code,sr_Latn,sr,"code, shortened to sr"
+sldr,code,sr_Latn_BA,sr,"code, shortened to sr"
+sldr,code,sr_Latn_ME,sr,"code, shortened to sr"
+sldr,code,sr_Latn_RS,sr,"code, shortened to sr"
+sldr,code,sr_Latn_XK,sr,"code, shortened to sr"
 sldr,code,sri,sri,code
 sldr,code,srm,srm,code
 sldr,code,srn,srn,code
 sldr,code,srq,srq,code
 sldr,code,srr,srr,code
+sldr,code,srr_Arab,srr,"code, shortened to srr"
 sldr,code,srx,srx,code
 sldr,code,ss,ss,code
+sldr,code,ss_SZ,ss,"code, shortened to ss"
+sldr,code,ss_ZA,ss,"code, shortened to ss"
 sldr,code,ssc,ssc,code
 sldr,code,ssd,ssd,code
 sldr,code,ssg,ssg,code
 sldr,code,ssy,ssy,code
+sldr,code,ssy_ER,ssy,"code, shortened to ssy"
 sldr,code,st,st,code
+sldr,code,st_LS,st,"code, shortened to st"
+sldr,code,st_ZA,st,"code, shortened to st"
 sldr,code,stb,stb,code
 sldr,code,stk,stk,code
 sldr,code,stp,stp,code
 sldr,code,stv,stv,code
 sldr,code,stw,stw,code
 sldr,code,su,su,code
+sldr,code,su_Java,su,"code, shortened to su"
+sldr,code,su_Latn,su,"code, shortened to su"
+sldr,code,su_Latn_ID,su,"code, shortened to su"
+sldr,code,su_Sund,su,"code, shortened to su"
 sldr,code,sua,sua,code
 sldr,code,suc,suc,code
 sldr,code,sue,sue,code
 sldr,code,suq,suq,code
+sldr,code,suq_Ethi,suq,"code, shortened to suq"
 sldr,code,sur,sur,code
 sldr,code,sus,sus,code
+sldr,code,sus_Arab,sus,"code, shortened to sus"
 sldr,code,suz,suz,code
 sldr,code,sv,sv,code
+sldr,code,sv_AX,sv,"code, shortened to sv"
+sldr,code,sv_FI,sv,"code, shortened to sv"
+sldr,code,sv_SE,sv,"code, shortened to sv"
 sldr,code,sw,sw,code
-sldr,code,swb,swb,code
+sldr,code,sw_Arab,sw,"code, shortened to sw"
+sldr,code,sw_CD,swc,crosswalk.csv
+sldr,code,sw_KE,sw,"code, shortened to sw"
+sldr,code,sw_TZ,sw,"code, shortened to sw"
+sldr,code,sw_UG,sw,"code, shortened to sw"
+sldr,code,swb_Latn,swb,"code, shortened to swb"
 sldr,code,swc,swc,code
 sldr,code,swp,swp,code
 sldr,code,sxb,sxb,code
 sldr,code,sxw,sxw,code
 sldr,code,syb,syb,code
 sldr,code,syl,syl,code
+sldr,code,syl_Latn,syl,"code, shortened to syl"
+sldr,code,syl_Sylo,syl,"code, shortened to syl"
 sldr,code,syr,aii,"macrolanguage, to its most-spoken member"
+sldr,code,syr_IQ,aii,"macrolanguage, to its most-spoken member, shortened to syr"
+sldr,code,syr_SY,aii,"macrolanguage, to its most-spoken member, shortened to syr"
 sldr,code,syw,syw,code
 sldr,code,szl,szl,code
+sldr,code,szl_PL,szl,"code, shortened to szl"
 sldr,code,ta,ta,code
+sldr,code,ta_IN,ta,"code, shortened to ta"
+sldr,code,ta_LK,ta,"code, shortened to ta"
+sldr,code,ta_MY,ta,"code, shortened to ta"
+sldr,code,ta_SG,ta,"code, shortened to ta"
 sldr,code,tac,tac,code
 sldr,code,taj,taj,code
 sldr,code,tal,tal,code
 sldr,code,tan,tan,code
 sldr,code,taq,taq,code
+sldr,code,taq_Tfng,taq,"code, shortened to taq"
 sldr,code,tav,tav,code
 sldr,code,taw,taw,code
 sldr,code,tbc,tbc,code
@@ -26650,6 +27515,7 @@ sldr,code,tbf,tbf,code
 sldr,code,tbg,tbg,code
 sldr,code,tbi,tbi,code
 sldr,code,tbk,tbk,code
+sldr,code,tbk_Latn,tbk,"code, shortened to tbk"
 sldr,code,tbl,tbl,code
 sldr,code,tbo,tbo,code
 sldr,code,tbt,tbt,code
@@ -26667,10 +27533,13 @@ sldr,code,tdg,tdg,code
 sldr,code,tdh,tdh,code
 sldr,code,tdt,tdt,code
 sldr,code,te,te,code
+sldr,code,te_IN,te,"code, shortened to te"
 sldr,code,ted,ted,code
 sldr,code,tee,tee,code
 sldr,code,tem,tem,code
 sldr,code,teo,teo,code
+sldr,code,teo_KE,teo,"code, shortened to teo"
+sldr,code,teo_UG,teo,"code, shortened to teo"
 sldr,code,ter,ter,code
 sldr,code,test,,not matched
 sldr,code,tet,tet,code
@@ -26679,26 +27548,37 @@ sldr,code,tex,tex,code
 sldr,code,tfi,tfi,code
 sldr,code,tfr,tfr,code
 sldr,code,tg,tg,code
+sldr,code,tg_TJ,tg,"code, shortened to tg"
 sldr,code,tgc,tgc,code
 sldr,code,tgo,tgo,code
 sldr,code,tgp,tgp,code
 sldr,code,tgu,tgu,code
 sldr,code,th,th,code
+sldr,code,th_TH,th,"code, shortened to th"
 sldr,code,the,the,code
 sldr,code,thk,thk,code
 sldr,code,thl,thl,code
 sldr,code,thq,thq,code
 sldr,code,thv,thv,code
-sldr,code,thz,thz,code
+sldr,code,thv_Latn_DZ_x_ahaggar,thv,"code, shortened to thv"
+sldr,code,thv_Tfng,thv,"code, shortened to thv"
+sldr,code,thz_Tfng,thz,"code, shortened to thz"
 sldr,code,ti,ti,code
+sldr,code,ti_ER,ti,"code, shortened to ti"
+sldr,code,ti_ET,ti,"code, shortened to ti"
 sldr,code,tif,tif,code
 sldr,code,tig,tig,code
+sldr,code,tig_ER,tig,"code, shortened to tig"
 sldr,code,tik,tik,code
 sldr,code,tim,tim,code
 sldr,code,tio,tio,code
 sldr,code,tiv,tiv,code
 sldr,code,tiy,tiy,code
 sldr,code,tk,tk,code
+sldr,code,tk_Arab,tk,"code, shortened to tk"
+sldr,code,tk_Arab_IR,tk,"code, shortened to tk"
+sldr,code,tk_Cyrl,tk,"code, shortened to tk"
+sldr,code,tk_TM,tk,"code, shortened to tk"
 sldr,code,tkd,tkd,code
 sldr,code,tke,tke,code
 sldr,code,tku,tku,code
@@ -26707,8 +27587,12 @@ sldr,code,tlj,tlj,code
 sldr,code,tlx,tlx,code
 sldr,code,tmd,tmd,code
 sldr,code,tmh,ttq,"macrolanguage, to its most-spoken member"
+sldr,code,tmh_Arab,ttq,"macrolanguage, to its most-spoken member, shortened to tmh"
+sldr,code,tmh_Tfng,ttq,"macrolanguage, to its most-spoken member, shortened to tmh"
 sldr,code,tmy,tmy,code
 sldr,code,tn,tn,code
+sldr,code,tn_BW,tn,"code, shortened to tn"
+sldr,code,tn_ZA,tn,"code, shortened to tn"
 sldr,code,tna,tna,code
 sldr,code,tnc,tnc,code
 sldr,code,tnh,tnh,code
@@ -26716,17 +27600,20 @@ sldr,code,tnk,tnk,code
 sldr,code,tnn,tnn,code
 sldr,code,tnp,tnp,code
 sldr,code,to,to,code
+sldr,code,to_TO,to,"code, shortened to to"
 sldr,code,toc,toc,code
 sldr,code,tod,tod,code
 sldr,code,tof,tof,code
 sldr,code,toj,toj,code
 sldr,code,tok,,not matched
+sldr,code,tok_001,,not matched
 sldr,code,too,too,code
 sldr,code,top,top,code
 sldr,code,toq,toq,code
 sldr,code,tos,tos,code
 sldr,code,tpa,tpa,code
 sldr,code,tpi,tpi,code
+sldr,code,tpi_PG,tpi,"code, shortened to tpi"
 sldr,code,tpm,tpm,code
 sldr,code,tpp,tpp,code
 sldr,code,tpt,tpt,code
@@ -26735,48 +27622,77 @@ sldr,code,tpx,tpx,code
 sldr,code,tpz,tpz,code
 sldr,code,tqo,tqo,code
 sldr,code,tr,tr,code
+sldr,code,tr_CY,tr,"code, shortened to tr"
+sldr,code,tr_TR,tr,"code, shortened to tr"
 sldr,code,trc,trc,code
 sldr,code,trq,trq,code
 sldr,code,trv,trv,code
+sldr,code,trv_TW,trv,"code, shortened to trv"
 sldr,code,trw,trw,code
+sldr,code,trw_PK,trw,"code, shortened to trw"
 sldr,code,ts,ts,code
+sldr,code,ts_ZA,ts,"code, shortened to ts"
 sldr,code,tsa,tsa,code
 sldr,code,tsg,tsg,code
+sldr,code,tsg_Arab,tsg,"code, shortened to tsg"
 sldr,code,tsw,tsw,code
 sldr,code,tt,tt,code
+sldr,code,tt_RU,tt,"code, shortened to tt"
 sldr,code,ttc,ttc,code
 sldr,code,ttd,ttd,code
 sldr,code,tte,tte,code
 sldr,code,ttr,ttr,code
 sldr,code,tuc,tuc,code
+sldr,code,tuc_x_oov,tuc,"code, shortened to tuc"
+sldr,code,tuc_x_tuam,tuc,"code, shortened to tuc"
 sldr,code,tue,tue,code
 sldr,code,tuf,tuf,code
 sldr,code,tuh,tuh,code
 sldr,code,tul,tul,code
 sldr,code,tuo,tuo,code
+sldr,code,tuo_CO,tuo,"code, shortened to tuo"
 sldr,code,tuq,tuq,code
 sldr,code,tvd,tvd,code
 sldr,code,tvk,tvk,code
 sldr,code,tvu,tvu,code
 sldr,code,twh,twh,code
 sldr,code,twq,twq,code
+sldr,code,twq_NE,twq,"code, shortened to twq"
 sldr,code,txa,txa,code
 sldr,code,txq,txq,code
 sldr,code,txu,txu,code
 sldr,code,tya,tya,code
 sldr,code,tyv,tyv,code
+sldr,code,tyv_RU,tyv,"code, shortened to tyv"
 sldr,code,tzj,tzj,code
+sldr,code,tzj_x_western,tzj,"code, shortened to tzj"
 sldr,code,tzm,tzm,code
+sldr,code,tzm_Latn,tzm,"code, shortened to tzm"
+sldr,code,tzm_Latn_MA,tzm,"code, shortened to tzm"
+sldr,code,tzm_MA,tzm,"code, shortened to tzm"
 sldr,code,tzo,tzo,code
+sldr,code,tzo_x_huixtan,tzo,"code, shortened to tzo"
+sldr,code,tzo_x_sanandre,tzo,"code, shortened to tzo"
+sldr,code,tzo_x_zinacntn,tzo,"code, shortened to tzo"
 sldr,code,ubr,ubr,code
 sldr,code,ubu,ubu,code
-sldr,code,udi,udi,code
+sldr,code,ubu_x_kala,ubu,"code, shortened to ubu"
+sldr,code,ubu_x_nopenge,ubu,"code, shortened to ubu"
+sldr,code,udi_Latn,udi,"code, shortened to udi"
 sldr,code,udl,udl,code
 sldr,code,ug,ug,code
+sldr,code,ug_Arab,ug,"code, shortened to ug"
+sldr,code,ug_Arab_CN,ug,"code, shortened to ug"
+sldr,code,ug_CN,ug,"code, shortened to ug"
+sldr,code,ug_KZ,ug,"code, shortened to ug"
+sldr,code,ug_Latn,ug,"code, shortened to ug"
 sldr,code,uk,uk,code
+sldr,code,uk_UA,uk,"code, shortened to uk"
 sldr,code,ukk,ukk,code
 sldr,code,upv,upv,code
 sldr,code,ur,ur,code
+sldr,code,ur_IN,ur,"code, shortened to ur"
+sldr,code,ur_PK,ur,"code, shortened to ur"
 sldr,code,ura,ura,code
 sldr,code,urb,urb,code
 sldr,code,uri,uri,code
@@ -26791,34 +27707,56 @@ sldr,code,utr,utr,code
 sldr,code,uvh,uvh,code
 sldr,code,uvl,uvl,code
 sldr,code,uz,uz,code
+sldr,code,uz_Arab,uzs,crosswalk.csv
+sldr,code,uz_Arab_AF,uzs,"crosswalk.csv, shortened to uz-arab"
+sldr,code,uz_Cyrl,uz,"code, shortened to uz"
+sldr,code,uz_Cyrl_UZ,uz,"code, shortened to uz"
+sldr,code,uz_Latn,uz,"code, shortened to uz"
+sldr,code,uz_Latn_UZ,uz,"code, shortened to uz"
 sldr,code,vag,vag,code
 sldr,code,vai,vai,code
+sldr,code,vai_Latn,vai,"code, shortened to vai"
+sldr,code,vai_Latn_LR,vai,"code, shortened to vai"
+sldr,code,vai_Vaii,vai,"code, shortened to vai"
+sldr,code,vai_Vaii_LR,vai,"code, shortened to vai"
 sldr,code,van,van,code
 sldr,code,var,var,code
 sldr,code,vau,vau,code
 sldr,code,ve,ve,code
+sldr,code,ve_ZA,ve,"code, shortened to ve"
 sldr,code,vec,vec,code
+sldr,code,vec_IT,vec,"code, shortened to vec"
 sldr,code,vi,vi,code
+sldr,code,vi_VN,vi,"code, shortened to vi"
 sldr,code,vid,vid,code
 sldr,code,vif,vif,code
 sldr,code,viv,viv,code
 sldr,code,vmw,vmw,code
+sldr,code,vmw_MZ,vmw,"code, shortened to vmw"
 sldr,code,vmy,vmy,code
 sldr,code,vo,,not matched
+sldr,code,vo_001,,not matched
 sldr,code,vun,vun,code
+sldr,code,vun_TZ,vun,"code, shortened to vun"
 sldr,code,vut,vut,code
 sldr,code,wa,wa,code
+sldr,code,wa_BE,wa,"code, shortened to wa"
 sldr,code,wae,wae,code
+sldr,code,wae_CH,wae,"code, shortened to wae"
 sldr,code,waj,waj,code
 sldr,code,wal,wal,code
+sldr,code,wal_ET,wal,"code, shortened to wal"
+sldr,code,wal_Latn,wal,"code, shortened to wal"
 sldr,code,wan,wan,code
 sldr,code,wap,wap,code
 sldr,code,wat,wat,code
 sldr,code,wba,wba,code
 sldr,code,wbi,wbi,code
 sldr,code,wbp,wbp,code
+sldr,code,wbp_AU,wbp,"code, shortened to wbp"
 sldr,code,wci,wci,code
 sldr,code,wed,wed,code
+sldr,code,wed_x_topura,wed,"code, shortened to wed"
 sldr,code,weh,weh,code
 sldr,code,wer,wer,code
 sldr,code,wgi,wgi,code
@@ -26837,6 +27775,8 @@ sldr,code,wnc,wnc,code
 sldr,code,wnk,wnk,code
 sldr,code,wnu,wnu,code
 sldr,code,wo,wo,code
+sldr,code,wo_Arab,wo,"code, shortened to wo"
+sldr,code,wo_SN,wo,"code, shortened to wo"
 sldr,code,wob,wob,code
 sldr,code,wos,wos,code
 sldr,code,wrk,wrk,code
@@ -26847,20 +27787,26 @@ sldr,code,wuv,wuv,code
 sldr,code,wwa,wwa,code
 sldr,code,xav,xav,code
 sldr,code,xbi,xbi,code
+sldr,code,xbi_x_south,xbi,"code, shortened to xbi"
+sldr,code,xbi_x_western,xbi,"code, shortened to xbi"
 sldr,code,xed,xed,code
 sldr,code,xes,xes,code
 sldr,code,xh,xh,code
+sldr,code,xh_ZA,xh,"code, shortened to xh"
 sldr,code,xis,xis,code
 sldr,code,xla,xla,code
 sldr,code,xnn,xnn,code
 sldr,code,xnr,xnr,code
-sldr,code,xnz,xnz,code
+sldr,code,xnr_IN,xnr,"code, shortened to xnr"
+sldr,code,xnz_Copt_x_olnubian,xnz,"code, shortened to xnz"
 sldr,code,xog,xog,code
+sldr,code,xog_UG,xog,"code, shortened to xog"
 sldr,code,xon,xon,code
 sldr,code,xrb,xrb,code
 sldr,code,xsb,xsb,code
 sldr,code,xsi,xsi,code
 sldr,code,xsm,xsm,code
+sldr,code,xsm_BF,xsm,"code, shortened to xsm"
 sldr,code,xsr,xsr,code
 sldr,code,xsu,xsu,code
 sldr,code,xta,xta,code
@@ -26868,7 +27814,7 @@ sldr,code,xtc,xtc,code
 sldr,code,xtd,xtd,code
 sldr,code,xtm,xtm,code
 sldr,code,xtn,xtn,code
-sldr,code,xub,xub,code
+sldr,code,xub_Mlym,xub,"code, shortened to xub"
 sldr,code,xuo,xuo,code
 sldr,code,xwe,xwe,code
 sldr,code,yaa,yaa,code
@@ -26880,6 +27826,7 @@ sldr,code,yaq,yaq,code
 sldr,code,yas,yas,code
 sldr,code,yat,yat,code
 sldr,code,yav,yav,code
+sldr,code,yav_CM,yav,"code, shortened to yav"
 sldr,code,yay,yay,code
 sldr,code,yaz,yaz,code
 sldr,code,yba,yba,code
@@ -26894,8 +27841,11 @@ sldr,code,ygp,ygp,code
 sldr,code,ygr,ygr,code
 sldr,code,ygw,ygw,code
 sldr,code,yi,yi,code
+sldr,code,yi_001,yi,"code, shortened to yi"
+sldr,code,yi_UA,yi,"code, shortened to yi"
 sldr,code,yij,yij,code
 sldr,code,yka,yka,code
+sldr,code,yka_Arab,yka,"code, shortened to yka"
 sldr,code,yko,yko,code
 sldr,code,yle,yle,code
 sldr,code,ylg,ylg,code
@@ -26903,12 +27853,23 @@ sldr,code,yll,yll,code
 sldr,code,yml,yml,code
 sldr,code,yna,yna,code
 sldr,code,yo,yo,code
+sldr,code,yo_Arab,yo,"code, shortened to yo"
+sldr,code,yo_BJ,yo,"code, shortened to yo"
+sldr,code,yo_NG,yo,"code, shortened to yo"
 sldr,code,yon,yon,code
 sldr,code,yrb,yrb,code
 sldr,code,yre,yre,code
 sldr,code,yrl,yrl,code
+sldr,code,yrl_BR,yrl,"code, shortened to yrl"
+sldr,code,yrl_CO,yrl,"code, shortened to yrl"
+sldr,code,yrl_VE,yrl,"code, shortened to yrl"
 sldr,code,yss,yss,code
 sldr,code,yue,yue,code
+sldr,code,yue_Hans,yue,"code, shortened to yue"
+sldr,code,yue_Hans_CN,yue,"code, shortened to yue"
+sldr,code,yue_Hant,yue,"code, shortened to yue"
+sldr,code,yue_Hant_CN,yue,"code, shortened to yue"
+sldr,code,yue_Hant_HK,yue,"code, shortened to yue"
 sldr,code,yui,yui,code
 sldr,code,yuj,yuj,code
 sldr,code,yup,yup,code
@@ -26917,6 +27878,7 @@ sldr,code,yuw,yuw,code
 sldr,code,yva,yva,code
 sldr,code,ywq,ywq,code
 sldr,code,za,za,code
+sldr,code,za_CN,za,"code, shortened to za"
 sldr,code,zaa,zaa,code
 sldr,code,zab,zab,code
 sldr,code,zac,zac,code
@@ -26937,12 +27899,27 @@ sldr,code,zca,zca,code
 sldr,code,zdj,zdj,code
 sldr,code,zga,zga,code
 sldr,code,zgh,zgh,code
+sldr,code,zgh_MA,zgh,"code, shortened to zgh"
 sldr,code,zh,cmn,crosswalk.csv
+sldr,code,zh_Hans,cmn,crosswalk.csv
+sldr,code,zh_Hans_CN,cmn,"crosswalk.csv, shortened to zh-hans"
+sldr,code,zh_Hans_HK,cmn,"crosswalk.csv, shortened to zh-hans"
+sldr,code,zh_Hans_MO,cmn,"crosswalk.csv, shortened to zh-hans"
+sldr,code,zh_Hans_MY,cmn,"crosswalk.csv, shortened to zh-hans"
+sldr,code,zh_Hans_SG,cmn,"crosswalk.csv, shortened to zh-hans"
+sldr,code,zh_Hant,cmn,crosswalk.csv
+sldr,code,zh_Hant_HK,yue,crosswalk.csv
+sldr,code,zh_Hant_MO,yue,crosswalk.csv
+sldr,code,zh_Hant_MY,cmn,"crosswalk.csv, shortened to zh-hant"
+sldr,code,zh_Hant_TW,cmn,"crosswalk.csv, shortened to zh-hant"
+sldr,code,zh_Latn,cmn,"crosswalk.csv, shortened to zh"
+sldr,code,zh_Latn_CN,cmn,"crosswalk.csv, shortened to zh-cn"
 sldr,code,zhn,zhn,code
 sldr,code,zia,zia,code
 sldr,code,zin,zin,code
 sldr,code,ziw,ziw,code
 sldr,code,zlm,ms,member scored with its macrolanguage
+sldr,code,zlm_Arab,ms,"member scored with its macrolanguage, shortened to zlm"
 sldr,code,zne,zne,code
 sldr,code,zos,zos,code
 sldr,code,zpc,zpc,code
@@ -26961,6 +27938,7 @@ sldr,code,zsr,zsr,code
 sldr,code,ztq,ztq,code
 sldr,code,zty,zty,code
 sldr,code,zu,zu,code
+sldr,code,zu_ZA,zu,"code, shortened to zu"
 sldr,code,zyp,zyp,code
 sldr,code,zza,diq,"macrolanguage, to its most-spoken member"
 translate_app,name,Abkhaz,ab,name
@@ -27209,7 +28187,6 @@ translate_app,name,Yiddish,yi,name
 translate_app,name,Yoruba,yo,name
 translate_app,name,Yucatec Maya,yua,name
 translate_app,name,Zulu,zu,name
-ud,code,'no',,not matched
 ud,code,ab,ab,code
 ud,code,abq,abq,code
 ud,code,ae,,not matched
@@ -27343,12 +28320,14 @@ ud,code,myu,myu,code
 ud,code,myv,myv,code
 ud,code,nap,nap,code
 ud,code,naq,naq,code
+ud,code,nb,nb,code
 ud,code,nds,nds,code
 ud,code,ne,ne,code
 ud,code,neg,neg,code
 ud,code,nhi,nhi,code
 ud,code,nl,nl,code
 ud,code,nmf,nmf,code
+ud,code,nn,nn,code
 ud,code,oac,oac,code
 ud,code,oc,oc,code
 ud,code,oge,,not matched

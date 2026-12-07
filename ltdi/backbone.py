@@ -16,6 +16,9 @@ import re
 from . import CONFIG, DATA
 from .http import fetch_json
 
+# ISO 3166 codes with no settled population, and CLDR's codes for groups of places
+NOT_PLACES = {"aq", "bv", "gs", "hm", "tf", "um", "xa", "xb", "zz"}
+
 LINGUAMETA = "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data"  # linked from pages
 LINGUAMETA_COMMIT = "452a21ad3dae5668c06ceeac21ff073e1e40f9be"  # what is read (geo.linguameta_dir clones the same)
 LINGUAMETA_RAW = f"https://raw.githubusercontent.com/google-research/url-nlp/{LINGUAMETA_COMMIT}/linguameta/data"
@@ -212,7 +215,8 @@ def apply_overrides(lang: dict, row: dict, locales: dict[str, dict]) -> None:
                  "+cc" adds a country without a count
       scripts    space-separated ISO 15924 codes, main script first
       region     the region group, where the largest-country rule misleads
-      autonym    the language's name for itself"""
+      autonym    the language's name for itself
+      why        the reason for a correction and its source (for maintainers: not shown)"""
     if row.get("countries", "").startswith("+"):
         for item in row["countries"].split():
             cc, _, n = item.lstrip("+").partition(":")
@@ -385,6 +389,12 @@ def main() -> None:
         lang["name"] = row.get("name") or lang["name"] or code
         lang["note"] = row.get("note") or macros.get(code, {}).get("note") or ""
         apply_overrides(lang, row, locales)
+        # uninhabited places (Bouvet Island, Antarctica, the US's minor outlying islands) aren't where a
+        # language is spoken: their speakers come off the total too
+        gone = sum(c.get("speakers") or 0 for c in lang["countries"] if c["code"] in NOT_PLACES)
+        lang["countries"] = [c for c in lang["countries"] if c["code"] not in NOT_PLACES]
+        if gone and lang.get("speakers"):
+            lang["speakers"] = max(0, lang["speakers"] - gone) or None
         if lang["scripts"] and code in more_scripts:  # SIL's, after its own
             lang["scripts"] = lang["scripts"] + [sc for sc in more_scripts[code] if sc not in lang["scripts"]]
             lang["script_names"] = [SCRIPT.get(sc, sc.title()) for sc in lang["scripts"]]

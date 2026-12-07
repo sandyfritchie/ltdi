@@ -39,7 +39,7 @@ PROFILE = ("glottocode", "script_names", "script_source", "endangerment_source",
 # pseudo-regions (LinguaMeta lists them without speaker counts)
 # Region filter: one letter per region group, as the page reads them
 REGION_CODE = {"Africa": "A", "South Asia": "S", "Rest of Asia": "R", "Europe": "E", "Americas": "M", "Oceania": "O"}
-NOT_PLACES = {"aq", "bv", "gs", "hm", "tf", "um", "xa", "xb", "zz"}
+from .backbone import NOT_PLACES  # noqa: E402  (kept here for the modules that import it from build_site)
 PARTS = {"ic", "ea", "dg", "cq"}  # CLDR codes for parts of other countries: in CLDR's official lists only
 
 
@@ -144,16 +144,20 @@ def coverage(scores: dict) -> dict:
     tech = []
     entries = json.loads((DATA / "list_entries.json").read_text(encoding="utf-8")) if (DATA / "list_entries.json").exists() else {}
     for key, t in dims["tech"]["technologies"].items():
-        if "indicator" in t:  # locale data: CLDR's coverage, no services
-            tech.append([t["label"], count[t["indicator"]], [["Unicode CLDR", "", "quality", count[t["indicator"]], 0]]])
+        if "indicator" in t:  # locale data: CLDR's coverage, and SIL's locales where CLDR has none
+            also = (t.get("also") or {}).get("indicator")
+            rows = [["Unicode CLDR", "", "quality", count[t["indicator"]], 0]]
+            if also:
+                rows.append(["SIL Locale Data Repository (SLDR)", "SIL", "quality", count[also], 0])
+            anyc = sum(1 for c in codes if any(has(facts.get(c, {}).get(i) or {}) for i in (t["indicator"], also) if i))
+            tech.append([t["label"], anyc, rows])
             continue
         ids = [*t.get("consumer", []), *t.get("open", []), *(t.get("regional") or [])]
         rows = [[svc[i]["name"], svc[i]["provider"], "regional" if i in (t.get("regional") or []) else svc[i]["role"], count[i],
                  entries.get(i, 0)] for i in ids if i in svc]
         rows += [[svc[i]["name"] if i in svc else i, svc.get(i, {}).get("provider", ""), "quality", count[i], 0]
                  for i in (t.get("measured") or {})]
-        # any service: as the Charts count it, from each language's level, so a spoken variety counts
-        # through the standard language its speakers write for text technologies
+        # any service: as the Charts count it, from each language's level
         anyc = sum(1 for l in ranked if l["levels"].get(key, "none") != "none")
         tech.append([t["label"], anyc, sorted(rows, key=lambda r: -r[3])])
 
@@ -367,12 +371,7 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
             o = {k: v for k, v in o.items() if k not in ("teams", "missing", "starter", "id", *hoisted[o["key"]])}
             o["kit"] = [[k["indicator"], k["size"]] for k in o["kit"]]
             opps.append(o)
-        via = l.get("via")
         details[l["code"]] = {"dimensions": l["dimensions"], "facts": facts, "opportunities": opps,
-                              # a spoken variety's values through the standard it writes, beside its own
-                              **({"via": {"dimensions": via["dimensions"],
-                                          "facts": encode(l["code"], scores.get("via_facts", {}).get(l["code"], {}))}}
-                                 if via else {}),
                               **({"licensed": licensed[l["code"]]} if l["code"] in licensed else {}),
                               "reach_by_country": l["reach_by_country"], "evidence": l.get("evidence"),
                               # where it's mainly spoken: not the countries only a census adds (immigrant and
@@ -386,15 +385,12 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
             "scores": {k: d["score"] for k, d in l["dimensions"].items()},
             # unfloored dimension scores, shown where the floor lifts a dimension (and used for the rank)
             "raw": {k: d["raw"] for k, d in l["dimensions"].items() if d["raw"] < d["score"]} or None,
-            **({"via": [l["via"]["ltdi"], l["via"]["tier"]]} if l.get("via") else {}),
             # where the rank falls in 90% of re-scorings with other reasonable choices (ltdi.sensitivity)
             **({"rr": rr[l["code"]]} if l["code"] in rr else {}),
             "levels": "".join(l["levels"][t][0] for t in techs),  # f(ull) p(art) o(pen) n(one), in config order
             # why each technology is underrepresented: a(vailability), d(ata), q(uality), or w(ell served)
             "under": "".join((l.get("under") or {}).get(t, "a" if l["levels"][t] != "full" else "w") for t in techs),
             "offers": [svc_index[i] for i in l["offers"]],
-            # a spoken variety's own services, without its written standard's (Compare lists providers' own lists)
-            **({"oo": [svc_index[i] for i in l["own_offers"]]} if "own_offers" in l else {}),
             "opportunity_count": len(opps),
             "alt": "|".join(l.get("alt_names") or []),  # other names, for search
             # its countries, with LinguaMeta's speakers in each where known ("us:319000000 gb:64000000 jm"),

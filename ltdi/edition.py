@@ -27,8 +27,6 @@ COLUMNS = {
     "technology_unfloored": "Technology dimension before the floor (used to break ties in the rank)",
     "data_unfloored": "Data dimension before the floor",
     "written_in": "For a spoken variety: the standard language its speakers write",
-    "through_standard_ltdi": "For a spoken variety: the LTDI counting its written standard's resources",
-    "through_standard_tier": "For a spoken variety: the tier through its written standard",
 }
 
 
@@ -77,14 +75,13 @@ def write_edition(results: list[dict], cfg: dict, facts: dict | None = None) -> 
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(cols)
     for r in results:
-        d, via = r["dimensions"], r.get("via")
+        d = r["dimensions"]
         w.writerow([r["rank"] or "", r["tied"] if r["rank"] else "", r["code"], r.get("iso_639_3") or "", r["name"],
                     int(r["speakers"]) if r.get("speakers") else "", r4(r["ltdi"]), tier_label.get(r["tier"], r["tier"]),
                     r4(d["tech"]["score"]), r4(d["data"]["score"]),
                     r4(d["tech"].get("raw", d["tech"]["score"])), r4(d["data"].get("raw", d["data"]["score"])),
                     *(r4(d["tech"]["indicators"].get(t)) for t in techs),
-                    r.get("written_in") if via else "", r4(via["ltdi"]) if via else "",
-                    tier_label.get(via["tier"], via["tier"]) if via else ""])
+                    r.get("written_in") or ""])
     out = DATA / "editions"
     out.mkdir(exist_ok=True)
     (out / f"{edition}.csv").write_text(buf.getvalue(), encoding="utf-8")

@@ -70,7 +70,6 @@ for (const l of ALL) {
   // every region it's spoken in, not just its home: English counts in the Americas and Oceania too
   l._rg = new Set([...(l.rg || '')].map(c => REGION_OF[c]).concat(l.region ? [l.region] : []));
   l._offers = new Set(l.offers.map(i => DATA.services[i].id));
-  l._own = l.oo ? new Set(l.oo.map(i => DATA.services[i].id)) : l._offers;  // without services through its written standard
   l.levels = Object.fromEntries(Object.keys(CFG.tech.technologies).map((t, i) => [t, LEVEL_CODE[l.levels[i]]]));
   if (typeof l.under === 'string') l.under = Object.fromEntries(Object.keys(CFG.tech.technologies).map((t, i) => [t, l.under[i] || 'a']));
   l.dimensions = Object.fromEntries(Object.entries(l.scores).map(([k, v]) => [k, { score: v, indicators: {} }]));
@@ -118,8 +117,6 @@ export async function need(...codes) {
       return [i, { value, unit: DATA.units[i], source, url, retrieved, method, note: note || '' }];
     }));
     DATA.facts[c] = decode({ ...facts, ...d.facts });
-    // a spoken variety: the values counted from the standard it writes, beside its own
-    if (d.via) { (DATA.via ||= {})[c] = decode(d.via.facts); l.via_dims = d.via.dimensions; }
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
                        glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, written_in: d.written_in, shares_written: d.shares_written,
                        script_source: d.script_source, endangerment_source: d.endangerment_source, joshi: d.joshi, ud: d.ud, census: d.census, samples: d.samples, hear: d.hear, evidence: d.evidence, licensed: d.licensed, lookalikes: d.lookalikes, literacy: d.literacy });
@@ -231,7 +228,7 @@ const OT = DATA.opportunity_types;
 // Where the floor lifts a dimension, its unfloored score: what the rank goes by among languages the floor puts level
 export const rawText = l => l.raw ? `Before the floor of ${DATA.config.meta.floor}: ${DIMS.filter(([k]) => k in l.raw).map(([k]) => `${CFG[k].label.toLowerCase()} ${l.raw[k].toFixed(3)}`).join(', ')}` : '';
 
-// A language's tier [key, label]; or of a tier key ("through German": the standard's tier)
+// A language's tier [key, label]; or of a tier key's
 export const tierOf = l => { const k = typeof l === 'string' ? l : l.tier; return [k, TIER_LABEL[k] || k]; };
 export const tierChip = l => { const [c, t] = tierOf(l); return `<span class="tier ${c}"${TIER_DESC[c] ? ` title="${esc(TIER_DESC[c])}"` : ''}>${esc(t)}</span>`; };
 export function people(n) {

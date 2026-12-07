@@ -77,6 +77,7 @@ only small builds work, because then the detail is embedded.
 | `config/crosswalk.csv` | Source language codes → LTDI codes where the standard resolution gets them wrong |
 | `config/written_standards.csv` | Spoken varieties and the standard language their speakers write |
 | `config/language_names.csv` | Vendor language names → LTDI codes where LinguaMeta's English names don't match |
+| `config/countries_extra.csv` | Populations and internet use the World Bank has none for (Taiwan, territories), merged in by the connectivity collector |
 | `config/census_names.csv` | Census language names → LTDI codes where the Index's names don't match (several codes for a name the Index splits, `-` to leave one out) |
 | `config/methodology.toml` | Indicators, goalposts, weights, tiers, floor |
 | `config/services.csv` | Every service: technology, role (commercial, open, benchmark), name, provider, depth indicator |
@@ -128,7 +129,8 @@ mean little, the tier is a stage, by what's recorded for the language: Commercia
 regional service in a main technology other than keyboards — speech-to-text, text-to-speech, translation,
 LLMs or voice assistants — or two services in any technology, so OCR, an interface or proofing tools alone
 aren't enough), Keyboard only (keyboard layouts on Gboard, SwiftKey or iOS, and no other commercial
-service), Open only (open tools only), Data only, and None recorded. Stages
+service), Open only (open tools only), Data only (data or locale data, CLDR's or SIL's, but no technology),
+and None recorded. Stages
 say what exists, not how much: they aren't ordered by score, so a language in Open only can outscore
 one in Commercial.
 
@@ -176,20 +178,19 @@ any name it can't resolve.
 Many languages are mostly spoken, and their speakers read and write a standard
 language: Egyptian Arabic and Modern Standard Arabic, Wu and Mandarin, Marwari
 and Hindi, Swiss German and German. `config/written_standards.csv` lists them
-(92 so far). Such a variety is scored, ranked and tiered on what exists for it
-alone. A second, effective score takes the standard's value, where higher, for
-written data (web text, parallel text, treebanks, Wikipedia), locale data and the
-text technologies (keyboard, translation, LLMs, interface language, text
-recognition, proofing), as set in `[written_standard]` in
-`config/methodology.toml`, since most of the variety's speakers can use them. Text-to-speech counts in part
-(`partial`): the standard's score at half its value, since an existing voice reads the standard aloud,
-which its readers understand, but isn't how they speak. Its page keeps those tiles off, noting where the
-standard is available.
-The language page shows the effective score beside its own, and marks each
-value counted "through" the standard. Opportunities for technologies take the
-effective values (no one needs a Kölsch keyboard to type German), but data
-opportunities and starter kits use the variety's own, so its gaps show where
-they really are.
+(92 so far). Such a variety is scored, ranked, tiered and shown everywhere on
+what exists for it alone: the standard's written data and text technologies count
+for the standard, not again for each of its varieties.
+
+Only its opportunities take account of the standard. Its technology opportunities
+use the standard's values, where higher, for written data, locale data and the text
+technologies (keyboard, translation, LLMs, interface language, text recognition,
+proofing), as set in `[written_standard]` in `config/methodology.toml`, so no one is
+told to build a Kölsch keyboard to type German; translation and LLMs get cards for
+adapting the standard's to the variety. Text-to-speech counts in part (`partial`):
+the standard's score at half its value, since an existing voice reads the standard
+aloud but isn't how its speakers talk. Data opportunities and starter kits use the
+variety's own records.
 
 Two are different: Dari, whose written form is Persian as written in Afghanistan,
 and Southern Pashto, whose speakers write standard Pashto. Sources label their
@@ -211,9 +212,8 @@ projection keeps areas true, so pixel shares are land shares.
 
 "No commercial service" has one definition everywhere it appears (the Ranking page's speaker figures,
 the Technology support column's red and pale tiles, and the Charts bars): no commercial or regional
-service found for the language, so an open model or a benchmark result alone still counts as a gap. Text technologies (those listed under
-`[written_standard]`) count a spoken variety through the standard its speakers write, as opportunities
-do, so a Kölsch speaker isn't counted as lacking a keyboard. The LLM figure counts languages in no
+service found for the language, so an open model or a benchmark result alone still counts as a gap. A
+spoken variety counts only its own services. The LLM figure counts languages in no
 official assistant app's language list; the models may still answer in them.
 
 Languages are grouped into Africa, South Asia, Rest of Asia, Europe, Americas
@@ -665,6 +665,9 @@ network for the DLS sample); the About page shows the result.
   lists the kinds that have gone wrong before in `data/checks/mapping_review.csv`; the Mapping audit
   workflow runs every collector this way (`python -m ltdi.collectors --all --map-only`, which writes no
   records) at the start of each quarter.
+- **Collectors whose sources need the open internet** (the World Bank, vendors' documentation) can be run
+  on GitHub Actions by name: Actions → Run collectors, or `gh workflow run collectors.yml -f names="..."`.
+  It commits their records with the site rebuilt.
 - **Scores can't silently jump.** Before a data workflow commits, `python -m ltdi.guard` compares the
   new edition table with the last committed one and lists languages whose index score moved more than
   0.10, whose tier moved two or more steps, or whose speakers (over a million) more than doubled or
@@ -684,7 +687,7 @@ network for the DLS sample); the About page shows the result.
 
 `python -m ltdi.score` writes the edition's scores to `data/editions/<edition>.csv`, one row per
 language: rank (shared by ties), tier, both dimensions before and after the floor, each technology's
-score, and a spoken variety's score through its written standard. `<edition>.json` beside it gives the
+score, and for a spoken variety the standard its speakers write. `<edition>.json` beside it gives the
 methodology version (`[meta] methodology_version`: the major number changes with the formula,
 dimensions or tiers, the minor with weights, goalposts or services), SHA-256 hashes of `config/` and
 of the records scored, and a description of each column. Both are committed, checked by CI, and

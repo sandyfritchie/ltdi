@@ -43,9 +43,89 @@ TRANSLIT_BY_LANG = {"ru": "Russian-Latin/BGN", "uk": "Ukrainian-Latin/BGN", "be"
                     "bg": "Bulgarian-Latin/BGN", "mk": "Macedonian-Latin/BGN", "sr": "Serbian-Latin/BGN",
                     "kk": "Kazakh-Latin/BGN", "ky": "Kirghiz-Latin/BGN", "mn": "Mongolian-Latin/BGN",
                     "uz": "Uzbek-Latin/BGN", "tk": "Turkmen-Latin/BGN", "az": "Azerbaijani-Latin/BGN",
-                    "am": "Amharic-Latin/BGN", "dv": "Maldivian-Latin/BGN", "hy": "Armenian-Latin/BGN",
-                    "ka": "Georgian-Latin/BGN"}
+                    "dv": "Maldivian-Latin/BGN", "hy": "Armenian-Latin/BGN",
+                    "ka": "Georgian-Latin/BGN"}  # Ethiopic (Amharic, Tigrinya) in ICU's one scheme: BGN's Amharic lacks Tigrinya's letters
 TRANSLIT_SKIP = {"Latn", "Arab", "Hebr", "Syrc", "Thai", "Laoo", "Khmr", "Mymr", "Jpan"}
+
+
+# Gurmukhi: addak (ੱ) doubles the consonant after it (an aspirate as its plain consonant and itself), and
+# tippi (ੰ) is a nasal like bindi (ਂ); ICU drops both
+GURMUKHI_PLAIN = dict(zip("ਖਘਛਝਠਢਥਧਫਭ", "ਕਗਚਜਟਡਤਦਪਬ"))
+
+
+def gurmukhi(text: str) -> str:
+    text = re.sub("\u0a71(.)", lambda m: GURMUKHI_PLAIN.get(m.group(1), m.group(1)) + "\u0a4d" + m.group(1), text)
+    return text.replace("\u0a70", "\u0a02")
+
+
+# Modern Greek in ELOT 743 (type 2, as on Greek passports and road signs): without accents, αυ/ευ as av/ev
+# before a vowel or voiced consonant and af/ef otherwise, μπ/ντ as b/d at the start of a word
+GREEK = dict(zip("αβγδεζηθικλμνξοπρσςτυφχψω", ["a", "v", "g", "d", "e", "z", "i", "th", "i", "k", "l", "m", "n", "x", "o", "p",
+                                                  "r", "s", "s", "t", "y", "f", "ch", "ps", "o"]))
+GREEK_VOICED = set("αεηιουωβγδζλμνρ")
+
+
+def greek(text: str) -> str:
+    import unicodedata
+    def word(w: str) -> str:
+        up = w[:1].isupper()
+        base = "".join(c for c in unicodedata.normalize("NFD", w.lower()) if not unicodedata.combining(c))
+        out, i = [], 0
+        while i < len(base):
+            two, nxt = base[i:i + 2], base[i + 2:i + 3]
+            if two in ("αυ", "ευ", "ηυ"):
+                out.append(GREEK[two[0]] + ("v" if nxt and nxt in GREEK_VOICED else "f")); i += 2; continue
+            if two == "ου":
+                out.append("ou"); i += 2; continue
+            if two in ("μπ", "ντ") and i == 0:
+                out.append("b" if two == "μπ" else "d"); i += 2; continue
+            if two in ("γγ", "γκ", "γξ", "γχ"):
+                out.append("n" + ("g" if two == "γγ" else GREEK[two[1]] if two != "γκ" else "k") if two != "γκ" or i else "g")
+                i += 2; continue
+            out.append(GREEK.get(base[i], base[i])); i += 1
+        s = "".join(out)
+        return s[:1].upper() + s[1:] if up else s
+    return re.sub(r"[\u0370-\u03ff\u1f00-\u1fff]+", lambda m: word(m.group(0)), text)
+
+
+# Korean in the Revised Romanization: a final consonant before a vowel starts the next syllable, ㄴ and ㄹ
+# meeting are ll, and stops before ㄴ or ㅁ are nasal
+KO_INITIAL = ["g", "kk", "n", "d", "tt", "r", "m", "b", "pp", "s", "ss", "", "j", "jj", "ch", "k", "t", "p", "h"]
+KO_VOWEL = ["a", "ae", "ya", "yae", "eo", "e", "yeo", "ye", "o", "wa", "wae", "oe", "yo", "u", "wo", "we", "wi", "yu",
+            "eu", "ui", "i"]
+KO_FINAL = ["", "k", "k", "k", "n", "n", "n", "t", "l", "k", "m", "l", "l", "l", "p", "l", "m", "p", "p", "t", "t", "ng",
+            "t", "t", "k", "t", "p", "t"]
+# a final that moves on before a vowel, as the initial it is (index into KO_INITIAL; None: it doesn't)
+KO_CARRY = [None, 0, 1, None, 2, None, None, 3, 5, None, None, None, None, None, None, None, 6, 7, None, 9, 10, None,
+            12, 14, 15, 16, 17, None]
+
+
+def korean(text: str) -> str:
+    def word(w: str) -> str:
+        syl = [divmod(divmod(ord(c) - 0xAC00, 28)[0], 21) + (divmod(ord(c) - 0xAC00, 28)[1],) for c in w]
+        out = []
+        for i, (l, v, t) in enumerate(syl):
+            ini = KO_INITIAL[l]
+            if i:
+                pt = syl[i - 1][2]
+                if l == 11 and KO_CARRY[pt] is not None:  # ㅇ: the last final carries over
+                    ini = KO_INITIAL[KO_CARRY[pt]] if KO_CARRY[pt] != 5 else "r"
+                elif l == 5 and KO_FINAL[pt] in ("l", "n"):
+                    ini = "l"
+            fin = KO_FINAL[t]
+            if i + 1 < len(syl):
+                nl = syl[i + 1][0]
+                if nl == 11 and KO_CARRY[t] is not None:
+                    fin = ""
+                elif nl == 11 and t == 27:  # ㅎ before a vowel is silent
+                    fin = ""
+                elif nl in (2, 6) and fin in ("k", "t", "p"):
+                    fin = {"k": "ng", "t": "n", "p": "m"}[fin]
+                elif nl == 5 and fin == "n":
+                    fin = "l"
+            out.append(ini + KO_VOWEL[v] + fin)
+        return "".join(out)
+    return re.sub(r"[\uac00-\ud7a3]+", lambda m: word(m.group(0)), text)
 
 
 def transliterate(language: str, script: str, text: str) -> str:
@@ -53,12 +133,21 @@ def transliterate(language: str, script: str, text: str) -> str:
         return ""
     import unicodedata
     import icu
+    text = unicodedata.normalize("NFC", text).replace("\u200c", "").replace("\u200d", "")  # ോ as one sign: ō, not ēā
+    if script == "Guru":
+        text = gurmukhi(text)
+    if script == "Grek" and language == "el":
+        return greek(text)
+    if script == "Kore" or (script == "Hang" and language == "ko"):
+        return korean(text)
     t = icu.Transliterator.createInstance(TRANSLIT_BY_LANG.get(language, "Any-Latin"))
     if script == "Ethi":  # Ethiopic word space and full stop
-        text = text.replace("፡", " ").replace("።", ".").replace("፣", ",")
+        text = text.replace("፡፡", ".").replace("፡", " ").replace("።", ".").replace("፣", ",")
     out = t.transliterate(text).replace("，", ", ").replace("。", ". ").replace("；", "; ").replace("：", ": ")
     out = re.sub(r"\s+", " ", out.replace("·", "")).strip()  # BGN's mark between letters read separately
     out = re.sub(r"\s+([.,;:!?])", r"\1", out)  # the danda's space
+    if script == "Mlym":  # ICU reads ോ and ൊ as their two parts
+        out = out.replace("ēā", "ō").replace("eā", "o")
     from fontTools import unicodedata as fud
     if any(unicodedata.category(c).startswith("L") and fud.script(c) not in ("Latn", "Zyyy", "Zinh") for c in out):
         return ""  # letters ICU couldn't convert
@@ -72,6 +161,11 @@ WRONG = {
     "hsn": "Xiang Chinese: the Mandarin text with two characters changed",
     "cjy": "Jinyu Chinese: the Mandarin text with two characters swapped",
 }
+
+
+# Typos in the source texts, corrected against the translations OHCHR publishes: Thai's text keeps an editor's
+# bracketed correction beside the word; Kazakh's has к for қ in құқықтары ("rights")
+TYPOS = {"tha": [("เกียรติศักด[เกียรติศักดิ์]", "เกียรติศักดิ์")], "kaz": [("кұқықтары", "құқықтары")]}
 
 
 def index() -> list[dict]:
@@ -121,6 +215,8 @@ def main(argv=None):
         except Exception as err:  # one unreadable file shouldn't stop the rest
             print(f"  {e['f']}: {err}", file=sys.stderr)
             continue
+        for wrong, right in TYPOS.get(e["f"], []):
+            text = (text or "").replace(wrong, right)
         if text:
             rows.append({"language": code, "f": e["f"], "bcp47": e.get("bcp47", ""), "script": e.get("iso15924", ""),
                          "dir": e.get("dir", "ltr"), "name": html.unescape(e.get("n", "")), "text": text,

@@ -110,10 +110,7 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
             **({"lookalike_letters": flags[code]["lookalikes"]} if "lookalikes" in flags.get(code, {}) else {}),
             "score": {"ltdi": l["ltdi"], "rank": l.get("rank"), "tied_with": l.get("tied") or 0,
                       "rank_range_90": rr.get(code), "tier": tier_label.get(l["tier"], l["tier"]),
-                      "dimensions": {k: {"score": d["score"], "unfloored": d["raw"]} for k, d in l["dimensions"].items()},
-                      **({"through_written_standard": {"standard": l.get("written_in"), "ltdi": l["via"]["ltdi"],
-                                                       "tier": tier_label.get(l["via"]["tier"], l["via"]["tier"])}}
-                         if l.get("via") else {})},
+                      "dimensions": {k: {"score": d["score"], "unfloored": d["raw"]} for k, d in l["dimensions"].items()}},
             "technologies": {t: {"level": l["levels"].get(t), **({"gap": l["gaps"][t]} if l["gaps"].get(t) else {}),
                                  "offered_by": [s for s in l["offers"] if s in svc_tech.get(t, set())]} for t in techs},
             "values": {i: fact(code, f, i) for i, f in fs.items() if not (f["unit"] == "bool" and not f["value"])},
@@ -203,8 +200,7 @@ SCHEMA = {
         "score": {"type": "object", "properties": {
             "ltdi": {"type": "number"}, "rank": {"type": ["integer", "null"]}, "tied_with": {"type": "integer"},
             "rank_range_90": {"type": ["array", "null"], "items": {"type": "integer"}},
-            "tier": {"type": "string"}, "dimensions": {"type": "object"},
-            "through_written_standard": {"type": "object"}}},
+            "tier": {"type": "string"}, "dimensions": {"type": "object"}}},
         "technologies": {"type": "object", "additionalProperties": {"type": "object", "properties": {
             "level": {"enum": ["full", "part", "open", "none", None], "description": "full: offered widely; part: by some services; open: open tools only; none"},
             "gap": {"enum": ["none", "open"], "description": "Present where no commercial service offers it: none (nothing) or open (open tools only)"},

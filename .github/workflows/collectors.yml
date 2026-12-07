@@ -1,0 +1,35 @@
+# Runs the collectors named, for sources that can't be reached from where the code is being written (the
+# World Bank, vendors' documentation pages). Actions -> Run collectors -> Run workflow, with the names
+# separated by spaces, or: gh workflow run collectors.yml -f names="connectivity vendors". It commits their
+# records with the site rebuilt, and publishes it (.github/actions/rebuild). If a list lost many languages,
+# the collector stops and nothing is committed.
+name: Run collectors
+
+on:
+  workflow_dispatch:
+    inputs:
+      names:
+        description: "Collector names, separated by spaces (as in python -m ltdi.collectors)"
+        required: true
+
+permissions:
+  contents: write
+  actions: write  # to start Publish site
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Collect
+        env:
+          NAMES: ${{ inputs.names }}
+        run: python -m ltdi.collectors $NAMES
+      - uses: ./.github/actions/rebuild
+        with:
+          add: data/records/ data/countries.csv data/list_entries.json
+          message: "Collectors (${{ inputs.names }}): run ${{ github.run_id }}"

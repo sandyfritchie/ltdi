@@ -558,6 +558,8 @@ function waveSvg(peaks) {
 function hearBlock(l) {
   const h = l.hear;
   if (!h || !h.mp3) return '';
+  // a Creative Commons licence that asks for credit is shown with the recording, as it requires
+  const cc = /^CC BY/.test(h.licence || '') ? `, ${esc(h.licence)}` : '';
   const who = h.artist && !/^(unknown|anonymous)/i.test(h.artist) ? `Read by <a href="${esc(h.page)}" target="_blank" rel="noopener">${esc(h.artist)}</a>`
     : `<a href="${esc(h.page)}" target="_blank" rel="noopener">Recording</a>`;
   const wave = waveSvg(h.peaks), secs = Math.round(h.seconds);
@@ -568,7 +570,7 @@ function hearBlock(l) {
         <div class="w-base">${wave}</div><div class="w-done">${wave}</div></div>
       <span class="ptime">${mmss(secs)}</span>
     </div>
-    <div class="hear-src">${who} on Wikimedia Commons</div></div>`;
+    <div class="hear-src">${who} on Wikimedia Commons${cc}</div></div>`;
 }
 export let hearAudio = null;
 // Each time a page is drawn, its player gets a fresh audio object bound to its own elements: an earlier one
@@ -680,12 +682,14 @@ let CODE_OF = null;
 function countryNames(l) {
   CODE_OF = CODE_OF || Object.fromEntries(Object.entries(COUNTRY_NAMES).map(([c, n]) => [n, c]));
   const off = n => l._of && l._of[CODE_OF[n]];
-  return { off: l.countries.filter(off), rest: l.countries.filter(n => !off(n)), length: l.countries.length };
+  return { off: l.countries.filter(off), rest: l.countries.filter(n => !off(n)), length: l.countries.length,
+           regional: new Set(l.countries.filter(n => off(n) === 'r')) };
 }
 // "Official in Serbia, Montenegro; also Germany, Austria", each group most speakers first
 function countryLine(names, all) {
   const n = names.length - CTRY_SHOWN, cut = all || n <= 1 ? Infinity : CTRY_SHOWN;
-  const off = names.off.slice(0, cut), rest = names.rest.slice(0, Math.max(0, cut - off.length));
+  // a regional status (Catalan in Spain) is marked, as Plan does
+  const off = names.off.slice(0, cut).map(n => names.regional.has(n) ? `${n} (regional)` : n), rest = names.rest.slice(0, Math.max(0, cut - off.length));
   const text = [off.length ? `Official in ${off.join(', ')}` : '', rest.length ? `${off.length ? 'also ' : ''}${rest.join(', ')}` : ''].filter(Boolean).join('; ');
   if (n <= 1) return esc(text);
   return all ? `${esc(text)} <button class="linkish" data-more="0">less</button>`

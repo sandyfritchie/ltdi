@@ -23,7 +23,7 @@ brai,alphabet,Braille
 bugi,abugida,Buginese
 buhd,abugida,Buhid
 cakm,abugida,Chakma
-cans,syllabary,Unified Canadian Aboriginal Syllabics
+cans,abugida,Unified Canadian Aboriginal Syllabics
 cari,alphabet,Carian
 cham,abugida,Cham
 cher,syllabary,Cherokee
@@ -112,8 +112,8 @@ marc,abugida,Marchen
 maya,logo-syllabary,Mayan hieroglyphs
 medf,alphabet,"Medefaidrin (Oberi Okaime, Oberi Ɔkaimɛ)"
 mend,syllabary,Mende Kikakui
-merc,alphabet,Meroitic Cursive
-mero,alphabet,Meroitic Hieroglyphs
+merc,abugida,Meroitic Cursive
+mero,abugida,Meroitic Hieroglyphs
 mlym,abugida,Malayalam
 modi,abugida,"Modi, Moḍī"
 mong,alphabet,Mongolian
@@ -149,7 +149,7 @@ phlp,abjad,Psalter Pahlavi
 phlv,abjad,Book Pahlavi
 phnx,abjad,Phoenician
 piqd,alphabet,Klingon (KLI pIqaD)
-plrd,syllabary,Miao (Pollard)
+plrd,abugida,Miao (Pollard)
 prti,abjad,Inscriptional Parthian
 psin,logo-syllabary,Proto-Sinaitic
 ranj,abugida,Ranjana
@@ -202,7 +202,7 @@ todr,alphabet,Todhri
 tols,alphabet,Tolong Siki
 toto,alphabet,Toto
 tutg,abugida,Tulu-Tigalari
-ugar,alphabet,Ugaritic
+ugar,abjad,Ugaritic
 vaii,syllabary,Vai
 visp,featural,Visible Speech
 vith,alphabet,Vithkuqi

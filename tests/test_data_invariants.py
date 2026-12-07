@@ -26,9 +26,12 @@ def test_every_scored_indicator_is_collected():
     cfg = load_config()
     needed = set(cfg["dimensions"]["data"]["indicators"])
     for t in cfg["dimensions"]["tech"]["technologies"].values():
-        needed |= set(t.get("consumer", [])) | set(t.get("open", [])) | set(t.get("measured", {}))
+        needed |= set(t.get("consumer", [])) | set(t.get("open", [])) | set(t.get("measured", {})) \
+            | set(t.get("regional") or []) | set(t.get("depth", {})) | {q["indicator"] for q in t.get("quality", {}).values()}
         if "indicator" in t:
             needed.add(t["indicator"])
+        if "also" in t:  # locale's SIL credit
+            needed.add(t["also"]["indicator"])
     assert not needed - have, sorted(needed - have)
 
 
@@ -83,3 +86,34 @@ def test_every_provider_has_a_name_and_a_colour():
         assert p in prov_js, f"{p}: add it to PROV in site/src/js/language.js"
         assert p in PROVIDERS, f"{p}: add it to PROVIDERS in ltdi/export.py"
         assert p in palette, f"{p}: add --prov-{p} to the first palette in site/src/styles.css"
+
+
+# Speaker counts: a country can't hold more of a language's speakers than it has people (a little over,
+# for counts of different dates), a language's countries can't add up to far more than its total, and the
+# same large figure repeated across countries is a copy, not a count. Known exceptions, with why:
+SPEAKER_EXCEPTIONS: dict[tuple[str, str], str] = {}
+
+
+def test_speaker_counts_are_possible():
+    import json
+    langs = json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
+    with (DATA / "countries.csv").open(encoding="utf-8") as f:
+        pop = {r["country"]: float(r["value"]) for r in csv.DictReader(f) if r["indicator"] == "population"}
+    bad = []
+    for l in langs:
+        if l.get("extinct"):
+            continue
+        cs = [c for c in l["countries"] if c.get("speakers") and not c.get("census_only")]
+        for c in cs:
+            if (l["code"], c["code"]) in SPEAKER_EXCEPTIONS:
+                continue
+            p = pop.get(c["code"])
+            if p is None:
+                bad.append((l["code"], c["code"], "no population"))
+            elif c["speakers"] > 1.25 * p and c["speakers"] - p > 1000:
+                bad.append((l["code"], c["code"], f"{c['speakers']:,} speakers, {p:,.0f} people"))
+        if l.get("speakers") and sum(c["speakers"] for c in cs) > 1.5 * l["speakers"]:
+            bad.append((l["code"], "", "countries add up to more than 1.5 times the total"))
+        same = Counter(c["speakers"] for c in cs if c["speakers"] >= 500_000)
+        bad += [(l["code"], "", f"{n:,} repeated in {k} countries") for n, k in same.items() if k >= 3]
+    assert not bad, bad[:20]

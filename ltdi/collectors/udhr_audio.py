@@ -91,7 +91,7 @@ def info(titles: list[str]) -> dict[str, dict]:
     out = {}
     for i in range(0, len(titles), 50):
         params = {"action": "query", "titles": "|".join(titles[i:i + 50]), "prop": "videoinfo|imageinfo|categories",
-                  "viprop": "derivatives|url|size", "iiprop": "extmetadata", "cllimit": "max",
+                  "viprop": "derivatives|url|size", "iiprop": "extmetadata|user", "cllimit": "max",
                   "iiextmetadatafilter": "LicenseShortName|Artist"}
         cont: dict = {}
         while True:
@@ -103,9 +103,14 @@ def info(titles: list[str]) -> dict[str, dict]:
                     continue
                 vi = (p.get("videoinfo") or [{}])[0]
                 meta = ((p.get("imageinfo") or [{}])[0]).get("extmetadata", {})
-                mp3 = next((x["src"] for x in vi.get("derivatives", []) if x.get("type", "").startswith("audio/mpeg")), None)
-                artist = clean_artist(meta.get("Artist", {}).get("value", ""))
-                out[p["title"]] = {"mp3": mp3 or vi.get("url", ""), "seconds": vi.get("duration"),
+                # an MP3 Commons made from it, or its Ogg (smaller than an original FLAC), or the original
+                der = vi.get("derivatives", [])
+                mp3 = next((x["src"] for x in der if x.get("type", "").startswith("audio/mpeg")), None) \
+                    or next((x["src"] for x in der if x.get("type", "").startswith("audio/ogg")), None)
+                # the file's author, or, where it names none, whoever uploaded it
+                ii = (p.get("imageinfo") or [{}])[0]
+                artist = clean_artist(meta.get("Artist", {}).get("value", "")) or ii.get("user", "")
+                out[p["title"]] = {"mp3": mp3 or vi.get("url", "").split("?")[0], "seconds": vi.get("duration"),
                                    "licence": meta.get("LicenseShortName", {}).get("value", ""), "artist": artist[:80],
                                    "categories": cats}
             if "continue" not in d:

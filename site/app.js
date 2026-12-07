@@ -67,7 +67,6 @@ for (const l of ALL) {
   // every region it's spoken in, not just its home: English counts in the Americas and Oceania too
   l._rg = new Set([...(l.rg || '')].map(c => REGION_OF[c]).concat(l.region ? [l.region] : []));
   l._offers = new Set(l.offers.map(i => DATA.services[i].id));
-  l._own = l.oo ? new Set(l.oo.map(i => DATA.services[i].id)) : l._offers;  // without services through its written standard
   l.levels = Object.fromEntries(Object.keys(CFG.tech.technologies).map((t, i) => [t, LEVEL_CODE[l.levels[i]]]));
   if (typeof l.under === 'string') l.under = Object.fromEntries(Object.keys(CFG.tech.technologies).map((t, i) => [t, l.under[i] || 'a']));
   l.dimensions = Object.fromEntries(Object.entries(l.scores).map(([k, v]) => [k, { score: v, indicators: {} }]));
@@ -115,8 +114,6 @@ async function need(...codes) {
       return [i, { value, unit: DATA.units[i], source, url, retrieved, method, note: note || '' }];
     }));
     DATA.facts[c] = decode({ ...facts, ...d.facts });
-    // a spoken variety: the values counted from the standard it writes, beside its own
-    if (d.via) { (DATA.via ||= {})[c] = decode(d.via.facts); l.via_dims = d.via.dimensions; }
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
                        glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, written_in: d.written_in, shares_written: d.shares_written,
                        script_source: d.script_source, endangerment_source: d.endangerment_source, joshi: d.joshi, ud: d.ud, census: d.census, samples: d.samples, hear: d.hear, evidence: d.evidence, licensed: d.licensed, lookalikes: d.lookalikes, literacy: d.literacy });
@@ -228,7 +225,7 @@ const OT = DATA.opportunity_types;
 // Where the floor lifts a dimension, its unfloored score: what the rank goes by among languages the floor puts level
 const rawText = l => l.raw ? `Before the floor of ${DATA.config.meta.floor}: ${DIMS.filter(([k]) => k in l.raw).map(([k]) => `${CFG[k].label.toLowerCase()} ${l.raw[k].toFixed(3)}`).join(', ')}` : '';
 
-// A language's tier [key, label]; or of a tier key ("through German": the standard's tier)
+// A language's tier [key, label]; or of a tier key's
 const tierOf = l => { const k = typeof l === 'string' ? l : l.tier; return [k, TIER_LABEL[k] || k]; };
 const tierChip = l => { const [c, t] = tierOf(l); return `<span class="tier ${c}"${TIER_DESC[c] ? ` title="${esc(TIER_DESC[c])}"` : ''}>${esc(t)}</span>`; };
 function people(n) {
@@ -337,8 +334,10 @@ const COUNTRY_POP = DATA.country_pop || {};
 const WORLD = Object.entries(COUNTRY_POP).reduce(([p, o], [c, n]) => [p + n, o + n * (COUNTRY_ONLINE[c] ?? 0)], [0, 0]);
 function spread(l) {  // [[country, speakers in view]], and the speakers in view with no country figure
   if (narrowed()) { const k = inViewCounts(l); return k === null ? [[], l.speakers || 0] : [k, 0]; }
-  const known = Object.entries(l._cs).filter(([, n]) => n);
-  return [known, Math.max(0, (l.speakers || 0) - known.reduce((n, [, x]) => n + x, 0))];
+  const known = Object.entries(l._cs).filter(([, n]) => n), sum = known.reduce((n, [, x]) => n + x, 0);
+  // countries that add up to more than the language's speakers are scaled down to them
+  const f = l.speakers && sum > l.speakers ? l.speakers / sum : 1;
+  return [f < 1 ? known.map(([c, x]) => [c, x * f]) : known, Math.max(0, (l.speakers || 0) - sum)];
 }
 function peopleIn(ls) {
   const sp = {}, on = {};
@@ -351,7 +350,7 @@ function peopleIn(ls) {
   for (const c in sp) {
     const pop = COUNTRY_POP[c];
     people += pop ? Math.min(sp[c], pop) : sp[c];
-    online += pop ? Math.min(on[c], pop * (COUNTRY_ONLINE[c] ?? 1)) : on[c];
+    online += pop ? Math.min(on[c], pop * (COUNTRY_ONLINE[c] ?? 0)) : on[c];  // no internet figure: nobody counted online
   }
   // and never more than the world's (speakers with no country figure aren't capped above)
   return [Math.min(people, WORLD[0]), Math.min(online, WORLD[1])];
@@ -719,8 +718,8 @@ function provCell(l) {
     const t = CFG.tech.technologies[k], ids = provTechIds(k);
     if (!ids.length) { const what = `${t.label}: no ${PROV_ALL[provider]} service`;
       return `<span class="pv-i na" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></span>`; }
-    // the provider's own list, as on Compare, Charts and the Map (a spoken variety doesn't count through its
-    // written standard); red where the list leaves the language out, linked where there's an opportunity
+    // the provider's own list, as on Compare, Charts and the Map; red where the list leaves the language out,
+    // linked where there's an opportunity
     const on = ids.some(id => ownOffers(l, id)), names = ids.map(id => SVC[id][0]).join(', ');
     const gap = !on && ids.some(id => !ownOffers(l, id) && !(t.listed_only || []).includes(id));
     const what = `${t.label} (${names}): ${on ? 'offered' : gap ? 'not for this language' : 'not in its language setting, which doesn\u2019t list every language it handles'}`;
@@ -784,7 +783,7 @@ function rankSummary(ls) {
   for (const l of ls) { const t = tierOf(l)[0]; by[t].n++; by[t].sp += vSpk(l) || 0; }
   const pct = (x, of) => of ? x / of * 100 : 0;
   const fmtPct = v => v > 0 && v < 1 ? '<1%' : Math.round(v) + '%';
-  const row = (name, key, total) => `<div class="tbar-row"><span class="tbar-k">${name}</span><div class="tbar">${tiers.map(t => {
+  const row = (name, key, total, tip) => `<div class="tbar-row"><span class="tbar-k"${tip ? ` title="${esc(tip)}"` : ''}>${name}</span><div class="tbar">${tiers.map(t => {
       const v = pct(by[t][key], total);
       return v ? `<i style="width:${v}%;background:var(${TIERC[t]})" title="${label[t]}: ${fmtPct(v)} of ${key === 'n' ? 'languages' : 'speakers'}\n${by[t].n.toLocaleString()} ${by[t].n === 1 ? 'language' : 'languages'} with ${people(by[t].sp)} speakers"></i>` : '';
     }).join('')}</div></div>`;
@@ -804,7 +803,7 @@ function rankSummary(ls) {
     </div>
     <div class="rsum-tiers">
       <div class="eyebrow">Share by tier</div>
-      ${row('Languages', 'n', ls.length)}${row('Speakers', 'sp', sp)}
+      ${row('Languages', 'n', ls.length)}${row('Speakers', 'sp', sp, 'Total is higher than the population because some people speak multiple languages')}
       <div class="tbar-key">${tiers.map(t => `<span${TIER_DESC[t] ? ` title="${esc(TIER_DESC[t])}"` : ''}><i style="background:var(${TIERC[t]})"></i>${label[t]}</span>`).join('')}</div>
     </div>
     <div class="rsum-gaps">
@@ -1471,6 +1470,8 @@ function waveSvg(peaks) {
 function hearBlock(l) {
   const h = l.hear;
   if (!h || !h.mp3) return '';
+  // a Creative Commons licence that asks for credit is shown with the recording, as it requires
+  const cc = /^CC BY/.test(h.licence || '') ? `, ${esc(h.licence)}` : '';
   const who = h.artist && !/^(unknown|anonymous)/i.test(h.artist) ? `Read by <a href="${esc(h.page)}" target="_blank" rel="noopener">${esc(h.artist)}</a>`
     : `<a href="${esc(h.page)}" target="_blank" rel="noopener">Recording</a>`;
   const wave = waveSvg(h.peaks), secs = Math.round(h.seconds);
@@ -1481,7 +1482,7 @@ function hearBlock(l) {
         <div class="w-base">${wave}</div><div class="w-done">${wave}</div></div>
       <span class="ptime">${mmss(secs)}</span>
     </div>
-    <div class="hear-src">${who} on Wikimedia Commons</div></div>`;
+    <div class="hear-src">${who} on Wikimedia Commons${cc}</div></div>`;
 }
 let hearAudio = null;
 // Each time a page is drawn, its player gets a fresh audio object bound to its own elements: an earlier one
@@ -1593,12 +1594,14 @@ let CODE_OF = null;
 function countryNames(l) {
   CODE_OF = CODE_OF || Object.fromEntries(Object.entries(COUNTRY_NAMES).map(([c, n]) => [n, c]));
   const off = n => l._of && l._of[CODE_OF[n]];
-  return { off: l.countries.filter(off), rest: l.countries.filter(n => !off(n)), length: l.countries.length };
+  return { off: l.countries.filter(off), rest: l.countries.filter(n => !off(n)), length: l.countries.length,
+           regional: new Set(l.countries.filter(n => off(n) === 'r')) };
 }
 // "Official in Serbia, Montenegro; also Germany, Austria", each group most speakers first
 function countryLine(names, all) {
   const n = names.length - CTRY_SHOWN, cut = all || n <= 1 ? Infinity : CTRY_SHOWN;
-  const off = names.off.slice(0, cut), rest = names.rest.slice(0, Math.max(0, cut - off.length));
+  // a regional status (Catalan in Spain) is marked, as Plan does
+  const off = names.off.slice(0, cut).map(n => names.regional.has(n) ? `${n} (regional)` : n), rest = names.rest.slice(0, Math.max(0, cut - off.length));
   const text = [off.length ? `Official in ${off.join(', ')}` : '', rest.length ? `${off.length ? 'also ' : ''}${rest.join(', ')}` : ''].filter(Boolean).join('; ');
   if (n <= 1) return esc(text);
   return all ? `${esc(text)} <button class="linkish" data-more="0">less</button>`
@@ -1790,8 +1793,8 @@ let histMode = 'langs';
 let stripMode = 'all';
 let STRIP = [];  // the region chart's dots: {x, y, r, l, tip}  // the region chart: every language spoken in a region, or only those from it  // the growth charts count languages, or their speakers
 const offers = (l, id) => l._offers.has(id);
-// A provider's own list, for its coverage on Charts and the Map: a spoken variety doesn't count through its written standard
-const ownOffers = (l, id) => l._own.has(id);
+// A provider's own list, for its coverage on Charts and the Map
+const ownOffers = offers;
 const provIds = (t, prov) => [...(t.consumer || []), ...(t.regional || []), ...(t.open || []), ...Object.keys(t.measured || {})].filter(id => (SVC[id] || [])[2] === prov);
 const PLEVELS = [['full', 'Offered'], ['part', 'In some of its services'], ['none', 'Not found']];
 // Open source isn't one organisation: its services aren't "its"
@@ -2534,7 +2537,7 @@ function inclusionSection() {
   return `<h3>What's included and why</h3>
     <p>The Index tracks ${by('consumer').length + by('regional').length} commercial services from ${companies.length} providers (${companies.map(p => esc(PROV_ALL[p] || p)).join(', ')}), ${by('open').length} open models and tools, and ${by('measured').length} published LLM benchmark results. Every service, with what it counts for, is in <a href="${REPO_URL}/blob/main/config/services.csv" target="_blank" rel="noopener">config/services.csv</a>.</p>
     <p>A service is included when it's a product or open tool people and developers use across many languages, and its maker publishes an official list of the languages it supports (or, for a benchmark, results per language) that can be read, cited and re-checked. Lists are read from those official pages, not from testing the products, so a service that works in a language it doesn't list isn't counted for it. Services that cover only some regions (from ${regional.map(p => esc(PROV_ALL[p] || p)).join(', ')}) are included for the languages they list, and count together as one extra service, so a language they don't serve isn't marked down for it.</p>
-    <p>Services known to be missing, because their makers publish no list of languages, include Samsung Keyboard, the Facebook, WhatsApp and Google Search interfaces, and models whose makers give a number of languages but no names (Gemma, Muse Glimmer, DeepSeek and Grok's chat). They'll be added where an official language list can be read reliably; to propose one, send a link to its official language list (see below).</p>`;
+    <p>Services known to be missing, because their makers publish no list of languages, include Samsung Keyboard, the Facebook, WhatsApp and Google Search interfaces, and models whose makers give a number of languages but no names (Gemma, Muse Glimmer and DeepSeek). They'll be added where an official language list can be read reliably; to propose one, send a link to its official language list (see below).</p>`;
 }
 // How much ranks depend on the method's working choices (ltdi.sensitivity)
 function stabilitySection() {
@@ -2724,8 +2727,7 @@ function about() {
     <p>Each dimension averages a few indicators, each scaled from 0 to 1 between a floor and a goal (most on a logarithmic scale, so the first thousand sentences count for more than the millionth). The two are combined with a geometric mean, LTDI = √(data × technology), as in the UN's Human Development Index, so a gap in either pulls the score down: a language with excellent data but no keyboard can't score highly. A technology scores by the share of the services checked that list the language, weighted by how fully each does (features, voice types) and adjusted for quality only where it has been measured independently, with open models counting for less than commercial services. Because it's a share, adding a service that doesn't list a language lowers that language's score. Locale data (CLDR's dates, numbers and names, which software needs before it can support a language) counts as a technology, at half weight, since it's a prerequisite rather than a product; without CLDR coverage, a locale in SIL's own repository (SLDR) counts for half of CLDR's basic level. Voice assistants also count half, since an assistant is built mostly from speech-to-text, text-to-speech and language models, which are already counted. Language identification counts half too, and scores in full when any identifier tracked, open or commercial, recognises the language: it's a building block inside other technologies, and what matters is whether a language's text can be found at all. Whether a language's script is encoded in Unicode is reported but not scored, as nearly every recorded script is.</p>
     <p>Each dimension has a floor of ${DATA.config.meta.floor}, so a language with nothing recorded in one still has a score, but ranks use the unfloored values: any language with something recorded ranks above every language with nothing, and a language's page shows its score before the floor where the floor lifts it.</p>
     <p>The top three tiers are set by score: ${DATA.config.tiers.cutoffs.map(([, t, c]) => `${t} from ${c}`).join(', ')}. Below Medium, where scores are close together and small differences mean little, a language's tier says what's recorded for it: ${DATA.config.tiers.stages.map(([, t, d]) => `<b>${esc(t)}</b>, ${esc(d.charAt(0).toLowerCase() + d.slice(1))}`).join('; ')}. These stages say what exists, not how much, so they aren't ordered by score: a language with open tools only can outscore one with a single commercial service.</p>
-    <p>A spoken variety whose speakers typically write a standard language (Swiss German, Kölsch and Egyptian Arabic, say) is scored and ranked on what exists for it alone. Its page also gives a second score counting the standard's written data and text technologies, which most of its speakers can use, and marks those values “through” the standard. Dari and Southern Pashto are the exceptions: their written form is the standard itself (Persian as written in Afghanistan, standard Pashto), which sources label as Persian and Pashto, so those resources count as their own.</p>
-    <p>With a provider selected, the site shows that provider's own language lists. Otherwise it counts a spoken variety as served by technology in the standard language its speakers write, such as Malagasy for Tandroy-Mahafaly.</p>
+    <p>A spoken variety whose speakers typically write a standard language (Swiss German, Kölsch and Egyptian Arabic, say) is scored, ranked and shown on what exists for it alone; the standard's written data and text technologies count for the standard. Dari and Southern Pashto are the exceptions: their written form is the standard itself (Persian as written in Afghanistan, standard Pashto), which sources label as Persian and Pashto, so those resources count as their own.</p>
     <h3>Why something is missing for a language</h3>
     <p>Most sources cover only a small share of the world's languages, so most values on most pages are missing. A missing value nearly always means a source doesn't list or measure the language, not that the language has nothing: a language may have speech data in an archive no source here counts, or a keyboard that isn't in any app store. These are the ${N.toLocaleString()} ranked languages each source covers.</p>
     <h4>Language information</h4>
@@ -2734,7 +2736,6 @@ function about() {
     ${table(C.data.map(([l, n]) => row(esc(l), n)).join(''), 'Indicator')}
     <h4>Technology</h4>
     ${table(techRows, 'Technology')}
-    <p class="note">Each technology's total counts spoken varieties through the standard language their speakers write, as the Charts do, so it can be higher than any one list.</p>
 
     <h3>The Plan tab's columns</h3>
     <p>Online in 5 yrs is the number of a language's speakers expected to be online in five years, with their share of its speakers. Countries are ISO 3166 codes, most speakers first, leaving out countries where only immigrant communities speak it, so the code, script and a country give a locale (pnb-Arab-PK).</p>
@@ -2747,13 +2748,13 @@ function about() {
     <h4>Languages and speakers</h4>
     <ul>
       <li>The list of languages, their codes, names, countries, speaker counts, scripts and endangerment levels come from <a href="https://github.com/google-research/url-nlp/tree/main/linguameta" target="_blank" rel="noopener">LinguaMeta</a>, which brings together several sources of different dates. Speaker counts for widely used languages often include second-language speakers (English's 1.27 billion), and for others only first-language speakers, so they aren't strictly comparable.</li>
-      <li>What counts as a language follows LinguaMeta, by ISO 639-3 code. Some macrolanguages are scored as one language (Arabic, Swahili, Persian), with a note on the language's page; spoken varieties whose speakers write a standard language (Yue Chinese and Mandarin, say) are ranked on their own resources, with a second score counting the standard's.</li>
+      <li>What counts as a language follows LinguaMeta, by ISO 639-3 code. Some macrolanguages are scored as one language (Arabic, Swahili, Persian), with a note on the language's page; spoken varieties whose speakers write a standard language (Yue Chinese and Mandarin, say) are ranked on their own resources.</li>
       <li>Without a speaker count, a language's opportunities can't be ranked by reach.</li>
       <li>Endangerment levels sometimes belong to a minority variety rather than the whole language; clear cases are corrected. A language listed as extinct with no speakers recorded keeps its page but is left out of the ranking, totals and charts.</li>
     </ul>
     <h4>Countries</h4>
     <ul>
-      <li>LinguaMeta lists the languages traditionally spoken in each country. Immigrant and diaspora languages come from national censuses: the UN Statistics Division's census tables and, for the United States, the American Community Survey. Many countries with large immigrant communities have no usable census figures on language (France, Germany, Spain, Italy, the Netherlands, the Gulf states, Japan, Brazil and Nigeria among them), so their views show only the languages LinguaMeta lists; a note says so when one is chosen.</li>
+      <li>LinguaMeta lists the languages traditionally spoken in each country. Immigrant and diaspora languages come from national censuses: the UN Statistics Division's census tables and, for the United States, the American Community Survey. Many countries with large immigrant communities have no usable census figures on language (France, Germany, Spain, Italy, the Netherlands, the Gulf states, Japan, Brazil and Nigeria among them), so their views show only the languages LinguaMeta lists.</li>
       <li>Censuses ask different questions (mother tongue, language spoken at home, main language), some are old, and some group languages ("Chinese"), so census counts aren't comparable between countries. They change only the country and region views, never the scores.</li>
     </ul>
     <h4>Data</h4>
@@ -2771,10 +2772,11 @@ function about() {
       <li>Services covering only some regions count together as one extra service, and only for the languages they offer.</li>
       <li>Voice assistants count each provider's assistant across its old and new generations: Google Assistant or Gemini for Home on speakers and displays, Siri, Alexa or Alexa+, and Bixby, along with the AI apps' voice modes (ChatGPT Voice, Claude voice mode and Copilot Voice). Gemini for Home and Alexa+ are in early access and so far cover only languages the older assistants already had. Amazon publishes no language list for Alexa+, so its languages are the ones Amazon's launch announcements name, or a country's main language where they name only the country. The row counts half as much as other technologies.</li>
       <li>LLM quality that changes scores comes from independent results: AfroBench's translation results for GPT-4o and Gemini 1.5 Pro (2025), and the best of Gemini 3.1 Pro, GPT-5.4 and Claude Sonnet 4.6 on Global PIQA (2026). Each is for particular models at one time, so newer models may do better. Companies' own results, such as Claude Fable 5.2 on Global-MMLU (2026) and OpenAI o3 on MMMLU (2025), are shown but not scored, as are MMLU-ProX's results (2025) for languages Global PIQA doesn't cover.</li>
-      <li>Speech services name varieties by country (ar-EG), so a speech locale counts for a spoken variety only where the service names the variety too ("Egyptian Arabic"); otherwise it counts for the standard language, as text services do, and the variety's page marks the service "listed as" the standard language.</li>
+      <li>Speech services name varieties by country (ar-EG), so a country's speech locale counts for the variety spoken there (Egyptian Arabic), and a country's text-to-speech voice for both the variety and the standard language.</li>
     </ul>
     <h4>Reach</h4>
-    <ul><li>People online are estimated from the World Bank's national averages for each country a language is spoken in, which overstate connectivity for rural and minority-language speakers.</li></ul>
+    <ul><li>People online are estimated from the World Bank's national averages for each country a language is spoken in, which overstate connectivity for rural and minority-language speakers.</li>
+      <li>Speakers add up each language's speakers, so a person who speaks three languages counts three times, and the world's total is higher than its population. People and Online count people instead: in each country, the speakers of the languages in view are added up to at most the country's population (and, online, its people online), and the countries are then added up. Within a country, the count assumes speakers of different languages are different people until the population is reached, so it's an upper estimate: in India, the languages of one tier can add up to more people than actually speak them.</li></ul>
     <h4>Maps</h4>
     <ul>
       <li>Language areas come from Glottography's digitisation of Asher and Moseley's <i>Atlas of the World's Languages</i> (2007), drawn for a world map, so they're coarse and many overlap; ${nArea.toLocaleString()} languages have one. For ${officialNames() || 'a few languages'}, whose countries the atlas fits poorly, the areas are where they're official, from Wikipedia's list via Glottography.</li>
@@ -3207,8 +3209,7 @@ function planPage() {
 
 // Compare: which languages providers support now. Either one technology across several providers
 // (Google and Apple speech-to-text), or one provider across several technologies; never both at once.
-// Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts, and only
-// where it lists the language itself: a spoken variety doesn't count through the standard its speakers write.
+// Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts.
 const CMP_MAIN = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more').map(([k]) => k);
 const cmp = { m: 'p', t: 'speech_input', provs: null, p: 'google', techs: null, diff: false, n: 100 };
 const cmpProvName = p => PROV_ALL[p] || p;
@@ -3229,7 +3230,7 @@ function cmpCols() {
 }
 // full: every main product offers it; part: some of them do (Google's Cloud and Gboard, say)
 function cmpLevel(l, t, p) {
-  const ids = cmpIds(t, p), n = ids.filter(id => l._own.has(id)).length;
+  const ids = cmpIds(t, p), n = ids.filter(id => l._offers.has(id)).length;
   return n === ids.length ? 'full' : n ? 'part' : 'none';
 }
 const cmpProducts = (t, p) => cmpIds(t, p).map(id => [SVC[id][0], SVC[id][1]].filter(Boolean).join(' ')).join(', ');
@@ -3336,7 +3337,7 @@ function comparePage() {
 // "In some of its products": which of them offer it
 function cmpPartTitle(l, [t, p]) {
   const ids = cmpIds(t, p);
-  return ids.map(id => `${[SVC[id][0], SVC[id][1]].filter(Boolean).join(' ')}: ${l._own.has(id) ? 'offered' : 'not found'}`).join('\n');
+  return ids.map(id => `${[SVC[id][0], SVC[id][1]].filter(Boolean).join(' ')}: ${l._offers.has(id) ? 'offered' : 'not found'}`).join('\n');
 }
 // A language address that isn't a code the Index uses: its ISO 639-3 code, a code scored under it, name, own name or another name
 function resolveLang(raw) {

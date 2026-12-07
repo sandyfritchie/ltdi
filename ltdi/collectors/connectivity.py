@@ -27,7 +27,7 @@ import csv
 import json
 from collections import defaultdict
 
-from .. import DATA
+from .. import CONFIG, DATA
 from ..http import fetch_json
 from ..records import Record
 
@@ -105,11 +105,31 @@ def rates(c: dict) -> dict | None:
     return {"voice": online / 100, "voice_5y": online_5y, "growth": growth}
 
 
+def add_extra(data: dict) -> None:
+    """config/countries_extra.csv: populations and internet use the World Bank has none for (Taiwan, the
+    territories), and, for a territory with no internet figure, its country's."""
+    path = CONFIG / "countries_extra.csv"
+    if not path.exists():
+        return
+    rows = list(csv.DictReader(line for line in path.open(encoding="utf-8") if not line.startswith("#")))
+    for r in rows:
+        c = data.setdefault(r["country"], defaultdict(list))
+        if r["population"] and not c.get("population"):
+            c["population"] = [(int(r["population_year"]), float(r["population"]))]
+        if r["internet"] and not c.get("internet"):
+            c["internet"] = [(int(r["internet_year"]), float(r["internet"]))]
+    for r in rows:
+        c, parent = data[r["country"]], data.get(r["part_of"], {})
+        if not c.get("internet") and parent.get("internet"):
+            c["internet"] = list(parent["internet"])
+
+
 def collect() -> list[Record]:
     langs = json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
     known = {c["iso2Code"].lower() for c in fetch_json(COUNTRIES)[1] if c["region"]["value"] != "Aggregates"}
     codes = sorted({c["code"] for l in langs for c in l["countries"]} & known)
     data = fetch_countries(codes)
+    add_extra(data)
 
     with (DATA / "countries.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)

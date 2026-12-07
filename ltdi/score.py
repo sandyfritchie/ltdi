@@ -247,8 +247,7 @@ def evidence(facts: dict[str, Record], cfg: dict) -> dict:
     return {"measured": measured, "listed": listed, "oldest": min(years) if years else None}
 
 
-def score_language(facts: dict[str, Record], cfg: dict, floors: dict[str, float] | None = None) -> dict:
-    """floors: per technology, a score the language has at least (a variety's share of its standard's)."""
+def score_language(facts: dict[str, Record], cfg: dict) -> dict:
     floor = cfg["meta"]["floor"]
     dims, missing = {}, []
 
@@ -271,8 +270,6 @@ def score_language(facts: dict[str, Record], cfg: dict, floors: dict[str, float]
     parts, detail = [], {}
     for name, tech in t["technologies"].items():
         s = tech_score(facts, tech)
-        if floors and floors.get(name):
-            s = max(s or 0.0, floors[name])
         if s is None:
             missing.append(name)
             continue
@@ -360,7 +357,10 @@ def tier_of(ltdi: float, facts: dict[str, Record], dims: dict, cfg: dict) -> str
         return "lk"
     if any(_on(facts.get(i)) and facts[i].unit == "bool" for x in techs for i in x.get("open", [])):
         return "lo"
-    if dims["data"].get("raw", dims["data"]["score"]) > 0:
+    # locale data (CLDR's or SIL's) is data software builds on, not a technology people use
+    loc = tech.get("locale", {})
+    locale = [loc.get("indicator"), (loc.get("also") or {}).get("indicator")]
+    if dims["data"].get("raw", dims["data"]["score"]) > 0 or any(facts.get(i) and facts[i].value for i in locale if i):
         return "ld"
     return "ln"
 
@@ -412,8 +412,8 @@ def main() -> None:
     for r in records:
         if r.indicator not in stale:
             by_lang[r.language][r.indicator] = r
-    # A spoken variety is scored and ranked on its own records; "via" is what its speakers can use through
-    # the standard they write (Kölsch through German), shown beside it on its page
+    # A spoken variety is scored, ranked and shown on its own records; what its speakers can use through the
+    # standard they write (Kölsch through German) only shapes its opportunities
     effective = defaultdict(dict, {c: dict(f) for c, f in by_lang.items()})
     inherit_written(effective, {l["code"]: l["name"] for l in langs}, cfg)
     data_inds = set(cfg["dimensions"]["data"]["indicators"]) | {
@@ -429,8 +429,8 @@ def main() -> None:
     for code in shared:  # its written form is the standard's, so the standard's written resources are its own
         if code in effective:
             by_lang[code] = effective[code]
-    via_facts: dict[str, dict[str, Record]] = {}
-    # Part of the standard's score for what its readers can use only in part ([written_standard] partial)
+    # Part of the standard's score for what its readers can use only in part ([written_standard] partial):
+    # how far a variety's speakers already have it, for its opportunities' priority
     partial = cfg.get("written_standard", {}).get("partial", {})
     std_tech: dict[str, dict] = {}
     names = {l["code"]: l["name"] for l in langs}
@@ -439,20 +439,16 @@ def main() -> None:
         facts_l = by_lang.get(code, {})
         s = score_language(facts_l, cfg)
         eff = effective.get(code, {})
-        inherited_here = {i: f for i, f in eff.items() if facts_l.get(i) is not f}
+        inherited_here = any(facts_l.get(i) is not f for i, f in eff.items())
         std = written.get(code)
         if std and std in by_lang and std not in std_tech:
             std_tech[std] = score_language(by_lang[std], cfg)["dimensions"]["tech"]["indicators"]
         floors = {t: round(share * std_tech[std][t], 3) for t, share in partial.items()
                   if std in std_tech and std_tech[std].get(t)}
-        via = None
-        if inherited_here or floors:
-            if inherited_here:
-                via_facts[code] = inherited_here
-            sv = score_language(eff, cfg, floors)
-            via = {"ltdi": sv["ltdi"], "dimensions": sv["dimensions"], "tier": tier_of(sv["ltdi"], eff, sv["dimensions"], cfg)}
-        # Opportunities: technology gaps as speakers meet them (through the standard where they write one),
-        # data gaps and starter kits from the language's own records only
+        # Opportunities: technology gaps as speakers meet them (a Kölsch speaker isn't short of a keyboard: they
+        # type German), with cards for adapting the standard's translation and LLMs to the variety; data gaps
+        # and starter kits from the language's own records only. Everything shown and counted elsewhere is the
+        # language's own.
         opp_facts = {i: f for i, f in eff.items() if i not in data_inds} | {i: f for i, f in facts_l.items() if i in data_inds}
         # An extinct language keeps its page and scores but has no speakers to reach, so no opportunities
         std_name = names.get(std) if inherited_here else None
@@ -463,12 +459,7 @@ def main() -> None:
             o["kit"] = starter_kit(o, facts_l)
             o["why"] = explain(lang, o, opp_facts)
         results.append({**lang, **s, "tier": tier_of(s["ltdi"], facts_l, s["dimensions"], cfg),
-                        # coverage as speakers meet it: text technologies through the standard they write,
-                        # as for opportunities, so a Kölsch speaker isn't counted as lacking a keyboard
-                        **({"via": via} if via else {}), **coverage(opp_facts, cfg, s["ltdi"]), "opportunities": opps,
-                        # and its own, as scored, for a variety that reaches technology through a standard
-                        **({"own_levels": coverage(facts_l, cfg)["levels"], "own_offers": coverage(facts_l, cfg)["offers"]}
-                           if via else {}),
+                        **coverage(facts_l, cfg, s["ltdi"]), "opportunities": opps,
                         "evidence": evidence(facts_l, cfg),
                         "written_in": written.get(code), "shares_written": code in shared,
                         "reach_by_country": reach_by_country(lang, countries)})
@@ -484,7 +475,6 @@ def main() -> None:
         return {i: {k: getattr(r, k) for k in ("value", "unit", "source", "url", "retrieved", "method", "note")}
                 for i, r in inds.items()}
     facts = {code: dump(inds) for code, inds in by_lang.items()}
-    via = {code: dump(inds) for code, inds in via_facts.items()}  # a variety's values through its standard
     labels = {
         **{i: s["label"] for d in cfg["dimensions"].values() for i, s in d.get("indicators", {}).items()},
         **{k: v["label"] for k, v in cfg["dimensions"]["tech"]["technologies"].items()},
@@ -499,7 +489,7 @@ def main() -> None:
     rules = {k: {"teams": r["teams"], "missing": r["missing"]} for k, r in RULES.items()}
     out = {"edition": cfg["meta"]["edition"], "labels": labels, "config": cfg, "services": svc, "rules": rules,
            "resources": resources(), "opportunity_types": TYPES, "teams": TEAMS, "history": history,
-           "languages": results, "facts": facts, "via_facts": via}
+           "languages": results, "facts": facts}
     (DATA / "scores.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     write_edition(results, cfg, by_lang)
     for r in results:

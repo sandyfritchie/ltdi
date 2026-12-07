@@ -37,7 +37,7 @@ def language_codes() -> dict[str, str]:
         if line and not line.startswith(" ") and line.endswith(":"):
             name = line[:-1].replace(" ", "_")
         elif name and (m := re.match(r"\s+lcode:\s*(\S+)", line)):
-            out[name] = m.group(1)
+            out[name] = m.group(1).strip("'\"")  # YAML quotes some codes ('no', which would read as false)
     return out
 
 
@@ -48,7 +48,10 @@ def collect() -> list[Record]:
     count: dict[str, int] = {}
     for repo in treebanks:
         lang = repo.removeprefix("UD_").rsplit("-", 1)[0]
-        code = next(iter(present({lcodes.get(lang, "")})), None)
+        lc = lcodes.get(lang, "")
+        if lc == "no":  # Norwegian's treebanks are each in one written standard, named in the treebank's name
+            lc = "nn" if "Nynorsk" in repo else "nb"
+        code = next(iter(present({lc})), None)
         if not code:
             continue
         try:

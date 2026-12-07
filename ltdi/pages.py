@@ -167,7 +167,8 @@ def describe(l: dict, cfg: dict, n_ranked: int) -> tuple[str, str, str]:
     where = f"ranked {l['rank']:,} of {n_ranked:,}" if l.get("rank") else "not ranked (no longer spoken)"
     desc = (f"{name}{f' ({spk} speakers)' if spk else ''}: LTDI {l['ltdi']:.3f}, {where}, {tier} tier. "
             f"Data availability {d:.2f}, technology support {t:.2f}.")
-    offered = [techs[k]["label"] for k, v in (l.get("levels") or {}).items() if v in ("full", "part")]
+    # locale data isn't a service
+    offered = [techs[k]["label"] for k, v in (l.get("levels") or {}).items() if v in ("full", "part") and "indicator" not in techs[k]]
     countries = [c["name"] for c in l.get("countries", []) if not c.get("census_only") and c.get("code") not in NOT_PLACES][:5]
     auto = l.get("autonym")
     auto = f' <span lang="{escape(l["code"])}">{escape(auto)}</span>' if auto and auto != name else ""

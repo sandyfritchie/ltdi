@@ -32,3 +32,8 @@ ku-arab-iq,ckb,
 pa-arab-pk,pnb,Punjabi in Shahmukhi (Windows interface pack)
 zh-yue,yue,"Grandfathered tag for Cantonese (Wikipedia's zh-yue)"
 raj,rwr,"Rajasthani: credited to Marwari, its most-spoken variety (LinguaMeta doesn't count Marwari among Rajasthani's members, so it would otherwise go to Malvi)"
+fa-af,prs,Persian as written in Afghanistan is Dari
+uz-arab,uzs,Uzbek in Arabic script is Southern Uzbek (Afghanistan)
+az-ir,azb,Azerbaijani in Iran is South Azerbaijani
+sw-cd,swc,Swahili in the Congo is Congo Swahili
+bua,bxr,Buriat: CLDR's and OPUS's is the Cyrillic standard of Russia (Russia Buriat)

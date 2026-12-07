@@ -14,11 +14,11 @@ Run:  python -m ltdi.collectors benchmarks   (needs huggingface.co; run flores_p
 
 from __future__ import annotations
 
-import json
 import re
 
 from .. import DATA
 from ..http import fetch_json
+from ..names import resolve
 from ..records import Record, read_records
 from . import present
 from ._common import ltdi_codes
@@ -45,21 +45,14 @@ def configs(repo: str) -> list[str]:
     return [c["config_name"] for c in card.get("configs") or [] if c.get("config_name")]
 
 
-def by_name() -> dict[str, str]:
-    langs = json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
-    names = {l["name"]: l["code"] for l in langs}
-    names.update({"Chinese": "cmn", "Bangla": "bn"})
-    return names
-
-
 def collect() -> list[Record]:
     codes = ltdi_codes()
     covered: dict[str, set[str]] = {}
-    names = by_name()
     for key, (_, repo) in HF.items():
         cfg = configs(repo)
         labels = {ALIASES.get(x, x) for x in (re.split(r"[_.]", c)[0].lower() for c in cfg)} - {"all", "default"}  # "all_languages" configs, not Allar
-        found = present(labels) | {names[c] for c in cfg if c in names}
+        # configs named by language name ("Tagalog", "North Macedonian"), through the name matcher
+        found = present(labels) | ({resolve(c) for c in cfg if c[:1].isupper()} - {None})
         covered[key] = found | ({"en"} if key in ORIGINAL_ENGLISH else set())
     current = {}
     for f in (DATA / "records").glob("*.csv"):

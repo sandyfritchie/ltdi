@@ -61,8 +61,8 @@ let histMode = 'langs';
 let stripMode = 'all';
 let STRIP = [];  // the region chart's dots: {x, y, r, l, tip}  // the region chart: every language spoken in a region, or only those from it  // the growth charts count languages, or their speakers
 const offers = (l, id) => l._offers.has(id);
-// A provider's own list, for its coverage on Charts and the Map: a spoken variety doesn't count through its written standard
-export const ownOffers = (l, id) => l._own.has(id);
+// A provider's own list, for its coverage on Charts and the Map
+export const ownOffers = offers;
 const provIds = (t, prov) => [...(t.consumer || []), ...(t.regional || []), ...(t.open || []), ...Object.keys(t.measured || {})].filter(id => (SVC[id] || [])[2] === prov);
 const PLEVELS = [['full', 'Offered'], ['part', 'In some of its services'], ['none', 'Not found']];
 // Open source isn't one organisation: its services aren't "its"

@@ -1977,7 +1977,7 @@
   "iso_639_3": "acf",
   "glottocode": "sain1246",
   "scope": "LANGUAGE",
-  "speakers": 700000,
+  "speakers": 180000,
   "members": [],
   "scripts": [
    "latn"
@@ -1989,10 +1989,7 @@
    {
     "code": "lc",
     "name": "St. Lucia",
-    "speakers": 700000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 180000
    }
   ],
   "region": "Americas",
@@ -3488,7 +3485,7 @@
   ],
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/aeb.json",
-  "note": "12.5 million is Ethnologue's figure (28th edition), as cited on Wikipedia.",
+  "note": "12.5 million is Wikipedia's figure.",
   "autonym_source": [
    "Wikipedia: Tunisian Arabic (infobox native name)",
    "https://en.wikipedia.org/wiki/Tunisian_Arabic"
@@ -4038,7 +4035,7 @@
   ],
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/afb.json",
-  "note": "10.9 million is Ethnologue's figure (27th edition), as cited on Wikipedia. Online reach is weighted by each country's population.",
+  "note": "10.9 million is Wikipedia's figure. Online reach is weighted by each country's population.",
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -6156,7 +6153,7 @@
   "iso_639_3": "aig",
   "glottocode": "anti1245",
   "scope": "LANGUAGE",
-  "speakers": 150000,
+  "speakers": 94000,
   "members": [],
   "scripts": [
    "latn"
@@ -6168,10 +6165,7 @@
    {
     "code": "ag",
     "name": "Antigua & Barbuda",
-    "speakers": 150000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 94000
    }
   ],
   "region": "Americas",
@@ -6472,7 +6466,7 @@
  {
   "code": "aio",
   "name": "Aiton",
-  "autonym": "(တႝ)ဢႝတွꩫ်",
+  "autonym": "ဢႝတွꩫ်",
   "iso_639_3": "aio",
   "glottocode": "aito1238",
   "scope": "LANGUAGE",
@@ -8288,7 +8282,7 @@
  {
   "code": "all",
   "name": "Allar",
-  "autonym": "അള്ളാർ,ചാത്തൻ",
+  "autonym": "അള്ളാർ",
   "iso_639_3": "all",
   "glottocode": "alla1247",
   "scope": "LANGUAGE",
@@ -9566,7 +9560,7 @@
  {
   "code": "amw",
   "name": "Western Neo-Aramaic",
-  "autonym": "ܣܪܝܘܢ (ܐܰܪܳܡܰܝ)",
+  "autonym": "ܣܪܝܘܢ",
   "iso_639_3": "amw",
   "glottocode": "west2763",
   "scope": "LANGUAGE",
@@ -11455,7 +11449,7 @@
   ],
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/apc.json",
-  "note": "North and South Levantine Arabic (apc, ajp) are scored as one language, as ISO 639-3 has merged them since 2023. 57.6 million first-language speakers is Ethnologue's figure (28th edition), as cited on Wikipedia. Online reach is weighted by each country's population.",
+  "note": "North and South Levantine Arabic (apc, ajp) are scored as one language, as ISO 639-3 has merged them since 2023. 57.6 million first-language speakers is Wikipedia's figure. Online reach is weighted by each country's population.",
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -12940,14 +12934,6 @@
     "code": "dj",
     "name": "Djibouti",
     "speakers": 67000,
-    "scripts": [
-     "arab"
-    ]
-   },
-   {
-    "code": "xa",
-    "name": "Pseudo-Accents",
-    "speakers": null,
     "scripts": [
      "arab"
     ]
@@ -42086,7 +42072,7 @@
  {
   "code": "caa",
   "name": "Chortí",
-  "autonym": "Ch'orti', Tcor ti’",
+  "autonym": "Ch'orti'",
   "iso_639_3": "caa",
   "glottocode": "chor1273",
   "scope": "LANGUAGE",
@@ -42653,7 +42639,7 @@
  {
   "code": "caq",
   "name": "Car Nicobarese",
-  "autonym": "Pū, Pu",
+  "autonym": "Pū",
   "iso_639_3": "caq",
   "glottocode": "carn1240",
   "scope": "LANGUAGE",
@@ -44388,7 +44374,7 @@
  {
   "code": "cdo",
   "name": "Min Dong Chinese",
-  "autonym": "平話",
+  "autonym": "平话",
   "iso_639_3": "cdo",
   "glottocode": "mind1253",
   "scope": "LANGUAGE",
@@ -44416,13 +44402,13 @@
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/cdo.json",
   "note": "",
   "autonym_source": [
-   "Wikipedia: Eastern Min (infobox native name)",
+   "Wikipedia: Eastern Min (infobox native name, in simplified characters)",
    "https://en.wikipedia.org/wiki/Eastern_Min"
   ],
   "autonyms": [
    [
     "hans",
-    "平話"
+    "平话"
    ],
    [
     "latn",
@@ -47334,7 +47320,7 @@
  {
   "code": "ckv",
   "name": "Kavalan",
-  "autonym": "kbaran, kebalan",
+  "autonym": "kbaran",
   "iso_639_3": "ckv",
   "glottocode": "kava1241",
   "scope": "LANGUAGE",
@@ -48220,7 +48206,7 @@
  {
   "code": "cmn",
   "name": "Mandarin Chinese",
-  "autonym": "汉语",
+  "autonym": "普通话",
   "iso_639_3": "cmn",
   "glottocode": "mand1415",
   "scope": "LANGUAGE",
@@ -48272,22 +48258,22 @@
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/cmn.json",
   "note": "",
   "autonym_source": [
-   "Wikipedia: Standard Chinese (Hanyu, from its name 现代标准汉语 / 現代標準漢語)",
+   "Wikipedia: Standard Chinese (Putonghua, its name in mainland China)",
    "https://en.wikipedia.org/wiki/Standard_Chinese"
   ],
   "autonyms": [
    [
     "hans",
-    "汉语"
+    "普通话"
    ],
    [
     "hant",
-    "漢語"
+    "國語"
    ]
   ],
   "autonyms_source": {
    "hant": [
-    "Wikipedia: Standard Chinese (Hanyu, from its name 现代标准汉语 / 現代標準漢語)",
+    "Wikipedia: Standard Chinese (Guoyu, its name in Taiwan)",
     "https://en.wikipedia.org/wiki/Standard_Chinese"
    ]
   },
@@ -48757,7 +48743,7 @@
   ],
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/cnp.json",
-  "note": "Speaker count estimated: Pinghua's 7 million speakers (Yu Jin 2016, cited by Wikipedia) split between Northern and Southern Pinghua in Joshua Project's proportions (1.73 million : 2.34 million). No published split exists.",
+  "note": "Speaker count estimated: Pinghua's 7 million speakers (Wikipedia) split between Northern and Southern Pinghua in Joshua Project's proportions (1.73 million : 2.34 million). No published split exists.",
   "extinct": false,
   "endangerment": null,
   "joshi": null,
@@ -50267,7 +50253,7 @@
  {
   "code": "cpx",
   "name": "Pu-Xian Chinese",
-  "autonym": "莆仙語",
+  "autonym": "莆仙语",
   "iso_639_3": "cpx",
   "glottocode": "puxi1243",
   "scope": "LANGUAGE",
@@ -50295,13 +50281,13 @@
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/cpx.json",
   "note": "",
   "autonym_source": [
-   "Wikipedia: Pu–Xian Min (infobox native name)",
+   "Wikipedia: Pu–Xian Min (infobox native name, in simplified characters)",
    "https://en.wikipedia.org/wiki/Pu–Xian_Min"
   ],
   "autonyms": [
    [
     "hans",
-    "莆仙語"
+    "莆仙语"
    ],
    [
     "latn",
@@ -50734,7 +50720,7 @@
   ],
   "region": "Europe",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/crh.json",
-  "note": "580,000 speakers is Ethnologue's figure for 2001, as cited on Wikipedia, all placed in Ukraine for reach; communities in Uzbekistan, Romania, Bulgaria and Türkiye have no separate count.",
+  "note": "580,000 speakers is Wikipedia's figure (for 2001), all placed in Ukraine for reach; communities in Uzbekistan, Romania, Bulgaria and Türkiye have no separate count.",
   "autonyms": [
    [
     "latn",
@@ -51745,7 +51731,7 @@
   ],
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/csp.json",
-  "note": "Speaker count estimated: Pinghua's 7 million speakers (Yu Jin 2016, cited by Wikipedia) split between Northern and Southern Pinghua in Joshua Project's proportions (1.73 million : 2.34 million). No published split exists.",
+  "note": "Speaker count estimated: Pinghua's 7 million speakers (Wikipedia) split between Northern and Southern Pinghua in Joshua Project's proportions (1.73 million : 2.34 million). No published split exists.",
   "extinct": false,
   "endangerment": null,
   "joshi": null,
@@ -53703,7 +53689,7 @@
  {
   "code": "czh",
   "name": "Huizhou Chinese",
-  "autonym": "徽州話",
+  "autonym": "徽语",
   "iso_639_3": "czh",
   "glottocode": "huiz1242",
   "scope": "LANGUAGE",
@@ -53725,6 +53711,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/czh.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Huizhou Chinese (infobox native name, simplified)",
+   "https://en.wikipedia.org/wiki/Huizhou_Chinese"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -53809,16 +53799,18 @@
  {
   "code": "czo",
   "name": "Min Zhong Chinese",
-  "autonym": "Mǐnzhōngyǔ",
+  "autonym": "闽中语",
   "iso_639_3": "czo",
   "glottocode": "minz1235",
   "scope": "LANGUAGE",
   "speakers": 700000,
   "members": [],
   "scripts": [
+   "hans",
    "latn"
   ],
   "script_names": [
+   "Han (Simplified)",
    "Latin"
   ],
   "countries": [
@@ -53834,6 +53826,26 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/czo.json",
   "note": "Speaker count from Wikipedia's Central Min article (700,000, 2004).",
+  "autonym_source": [
+   "Wikipedia: Central Min (simplified)",
+   "https://en.wikipedia.org/wiki/Central_Min"
+  ],
+  "autonyms": [
+   [
+    "hans",
+    "闽中语"
+   ],
+   [
+    "latn",
+    "Mǐnzhōngyǔ"
+   ]
+  ],
+  "autonyms_source": {
+   "latn": [
+    "LinguaMeta",
+    "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/czo.json"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -56966,7 +56978,7 @@
  {
   "code": "dgo",
   "name": "Dogri",
-  "autonym": null,
+  "autonym": "डोगरी",
   "iso_639_3": "dgo",
   "glottocode": "dogr1250",
   "scope": "LANGUAGE",
@@ -56991,6 +57003,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/dgo.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Dogri language (infobox native name)",
+   "https://en.wikipedia.org/wiki/Dogri_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -58215,7 +58231,7 @@
   "iso_639_3": "dip",
   "glottocode": "nort2815",
   "scope": "LANGUAGE",
-  "speakers": 5320000,
+  "speakers": 320000,
   "members": [],
   "scripts": [
    "latn"
@@ -58225,20 +58241,9 @@
   ],
   "countries": [
    {
-    "code": "sd",
-    "name": "Sudan",
-    "speakers": 5000000,
-    "scripts": [
-     "latn"
-    ]
-   },
-   {
     "code": "ss",
     "name": "South Sudan",
-    "speakers": 320000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 320000
    }
   ],
   "region": "Africa",
@@ -66237,7 +66242,7 @@
  {
   "code": "ems",
   "name": "Pacific Gulf Yupik",
-  "autonym": "Sugt’stun, Alutiit’stun",
+  "autonym": "Sugt’stun",
   "iso_639_3": "ems",
   "glottocode": "paci1278",
   "scope": "LANGUAGE",
@@ -66419,7 +66424,7 @@
   "iso_639_3": "eng",
   "glottocode": "stan1293",
   "scope": "LANGUAGE",
-  "speakers": 1267445366,
+  "speakers": 1203467546,
   "members": [],
   "scripts": [
    "latn"
@@ -66431,786 +66436,477 @@
    {
     "code": "us",
     "name": "United States",
-    "speakers": 319000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 319000000
    },
    {
     "code": "in",
     "name": "India",
-    "speakers": 252000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 252000000
    },
    {
     "code": "pk",
     "name": "Pakistan",
-    "speakers": 117000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 117000000
    },
    {
     "code": "ng",
     "name": "Nigeria",
-    "speakers": 113000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 113000000
    },
    {
     "code": "ph",
     "name": "Philippines",
-    "speakers": 70000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 70000000
    },
    {
     "code": "gb",
     "name": "United Kingdom",
-    "speakers": 64000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 64000000
    },
    {
     "code": "tz",
     "name": "Tanzania",
-    "speakers": 40000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 7660000
    },
    {
     "code": "ca",
     "name": "Canada",
-    "speakers": 32000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 32000000
    },
    {
     "code": "bd",
     "name": "Bangladesh",
-    "speakers": 29000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 29000000
    },
    {
     "code": "sd",
     "name": "Sudan",
-    "speakers": 28000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": null
    },
    {
     "code": "au",
     "name": "Australia",
-    "speakers": 24000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 24000000
    },
    {
     "code": "id",
     "name": "Indonesia",
-    "speakers": 23000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 23000000
    },
    {
     "code": "th",
     "name": "Thailand",
-    "speakers": 19000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 19000000
    },
    {
     "code": "za",
     "name": "South Africa",
-    "speakers": 18000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 18000000
    },
    {
     "code": "mw",
     "name": "Malawi",
-    "speakers": 13000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 13000000
    },
    {
     "code": "cm",
     "name": "Cameroon",
-    "speakers": 11000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 11000000
    },
    {
     "code": "ke",
     "name": "Kenya",
-    "speakers": 10000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 10000000
    },
    {
     "code": "my",
     "name": "Malaysia",
-    "speakers": 6900000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 6900000
    },
    {
     "code": "gh",
     "name": "Ghana",
-    "speakers": 6200000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 6200000
    },
    {
     "code": "zw",
     "name": "Zimbabwe",
-    "speakers": 6100000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 6100000
    },
    {
     "code": "sg",
     "name": "Singapore",
-    "speakers": 5800000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 5800000
    },
    {
     "code": "ie",
     "name": "Ireland",
-    "speakers": 5100000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 5100000
    },
    {
     "code": "mg",
     "name": "Madagascar",
-    "speakers": 4900000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 4900000
    },
    {
     "code": "nz",
     "name": "New Zealand",
-    "speakers": 4800000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 4800000
    },
    {
     "code": "lr",
     "name": "Liberia",
-    "speakers": 4200000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 4200000
    },
    {
     "code": "hk",
     "name": "Hong Kong",
-    "speakers": 3700000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 3700000
    },
    {
     "code": "er",
     "name": "Eritrea",
-    "speakers": 3600000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": null
    },
    {
     "code": "pg",
     "name": "Papua New Guinea",
-    "speakers": 3600000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 3600000
    },
    {
     "code": "ss",
     "name": "South Sudan",
-    "speakers": 2900000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 2900000
    },
    {
     "code": "jm",
     "name": "Jamaica",
-    "speakers": 2800000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 2800000
    },
    {
     "code": "zm",
     "name": "Zambia",
-    "speakers": 2800000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 2800000
    },
    {
     "code": "lk",
     "name": "Sri Lanka",
-    "speakers": 2300000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 2300000
    },
    {
     "code": "sl",
     "name": "Sierra Leone",
-    "speakers": 2300000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 2300000
    },
    {
     "code": "bw",
     "name": "Botswana",
-    "speakers": 1900000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 1900000
    },
    {
     "code": "rw",
     "name": "Rwanda",
-    "speakers": 1900000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 1900000
    },
    {
     "code": "ug",
     "name": "Uganda",
-    "speakers": 1700000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 1700000
    },
    {
     "code": "pr",
     "name": "Puerto Rico",
-    "speakers": 1600000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 1600000
    },
    {
     "code": "tt",
     "name": "Trinidad & Tobago",
-    "speakers": 1100000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 1100000
    },
    {
     "code": "mu",
     "name": "Mauritius",
-    "speakers": 990000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 990000
    },
    {
     "code": "fj",
     "name": "Fiji",
-    "speakers": 880000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 880000
    },
    {
     "code": "sz",
     "name": "Eswatini",
-    "speakers": 880000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 880000
    },
    {
     "code": "gm",
     "name": "Gambia",
-    "speakers": 870000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 870000
    },
    {
     "code": "gy",
     "name": "Guyana",
-    "speakers": 750000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 750000
    },
    {
     "code": "sb",
     "name": "Solomon Islands",
-    "speakers": 690000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 690000
    },
    {
     "code": "ls",
     "name": "Lesotho",
-    "speakers": 530000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 530000
    },
    {
     "code": "bz",
     "name": "Belize",
-    "speakers": 400000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 400000
    },
    {
     "code": "mt",
     "name": "Malta",
-    "speakers": 400000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 400000
    },
    {
     "code": "bs",
     "name": "Bahamas",
-    "speakers": 340000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 340000
    },
    {
     "code": "bb",
     "name": "Barbados",
-    "speakers": 290000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 290000
    },
    {
     "code": "vu",
     "name": "Vanuatu",
-    "speakers": 250000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 250000
    },
    {
     "code": "na",
     "name": "Namibia",
-    "speakers": 180000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 180000
    },
    {
     "code": "gu",
     "name": "Guam",
-    "speakers": 150000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 150000
    },
    {
     "code": "lc",
     "name": "St. Lucia",
-    "speakers": 150000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 150000
    },
    {
     "code": "gd",
     "name": "Grenada",
-    "speakers": 110000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 110000
    },
    {
     "code": "ki",
     "name": "Kiribati",
-    "speakers": 110000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 110000
    },
    {
     "code": "vc",
     "name": "St. Vincent & Grenadines",
-    "speakers": 97000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 97000
    },
    {
     "code": "je",
     "name": "Jersey",
-    "speakers": 96000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 96000
    },
    {
     "code": "im",
     "name": "Isle of Man",
-    "speakers": 90000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 90000
    },
    {
     "code": "ag",
     "name": "Antigua & Barbuda",
-    "speakers": 84000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 84000
    },
    {
     "code": "vi",
     "name": "U.S. Virgin Islands",
-    "speakers": 80000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 80000
    },
    {
     "code": "mh",
     "name": "Marshall Islands",
-    "speakers": 72000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 36000
    },
    {
     "code": "dm",
     "name": "Dominica",
-    "speakers": 70000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 70000
    },
    {
     "code": "gg",
     "name": "Guernsey",
-    "speakers": 67000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 67000
    },
    {
     "code": "bm",
     "name": "Bermuda",
-    "speakers": 66000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 66000
    },
    {
     "code": "ky",
     "name": "Cayman Islands",
-    "speakers": 61000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 61000
    },
    {
     "code": "fm",
     "name": "Micronesia",
-    "speakers": 58000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 58000
    },
    {
     "code": "tc",
     "name": "Turks & Caicos Islands",
-    "speakers": 55000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 55000
    },
    {
     "code": "kn",
     "name": "St. Kitts & Nevis",
-    "speakers": 53000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 53000
    },
    {
     "code": "mp",
     "name": "Northern Mariana Islands",
-    "speakers": 50000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 50000
    },
    {
     "code": "as",
     "name": "American Samoa",
-    "speakers": 48000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 48000
    },
    {
     "code": "vg",
     "name": "British Virgin Islands",
-    "speakers": 37000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 37000
    },
    {
     "code": "sc",
     "name": "Seychelles",
-    "speakers": 36000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 36000
    },
    {
     "code": "sx",
     "name": "Sint Maarten",
-    "speakers": 30000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 30000
    },
    {
     "code": "to",
     "name": "Tonga",
-    "speakers": 30000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 30000
    },
    {
     "code": "gi",
     "name": "Gibraltar",
-    "speakers": 24000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 24000
    },
    {
     "code": "ai",
     "name": "Anguilla",
-    "speakers": 17000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 17000
    },
    {
     "code": "nr",
     "name": "Nauru",
-    "speakers": 9400,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 9400
    },
    {
     "code": "ck",
     "name": "Cook Islands",
-    "speakers": 8600,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 8600
    },
    {
     "code": "bn",
     "name": "Brunei",
-    "speakers": 7900,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 7900
    },
    {
     "code": "sh",
     "name": "St. Helena, Ascension & Tristan da Cunha",
-    "speakers": 5400,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 5400
    },
    {
     "code": "ws",
     "name": "Samoa",
-    "speakers": 4300,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 4300
    },
    {
     "code": "io",
     "name": "British Indian Ocean Territory",
-    "speakers": 3500,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 2000
    },
    {
     "code": "ms",
     "name": "Montserrat",
-    "speakers": 3500,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 3500
    },
    {
     "code": "fk",
     "name": "Falkland Islands",
-    "speakers": 2800,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 2800
    },
    {
     "code": "pw",
     "name": "Palau",
-    "speakers": 1900,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 1900
    },
    {
     "code": "nf",
     "name": "Norfolk Island",
-    "speakers": 1700,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 1700
    },
    {
     "code": "cx",
     "name": "Christmas Island",
-    "speakers": 1400,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 1400
    },
    {
     "code": "tk",
     "name": "Tokelau",
-    "speakers": 1300,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 1300
    },
    {
     "code": "nu",
     "name": "Niue",
-    "speakers": 1100,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 1100
    },
    {
     "code": "tv",
     "name": "Tuvalu",
-    "speakers": 1100,
-    "scripts": [
-     "latn"
-    ]
-   },
-   {
-    "code": "um",
-    "name": "U.S. Outlying Islands",
-    "speakers": 320,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 1100
    },
    {
     "code": "cc",
     "name": "Cocos (Keeling) Islands",
-    "speakers": 100,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 100
    },
    {
     "code": "pn",
     "name": "Pitcairn Islands",
-    "speakers": 46,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 46
    },
    {
     "code": "bi",
     "name": "Burundi",
-    "speakers": null,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": null
    },
    {
     "code": "bq",
     "name": "Caribbean Netherlands",
-    "speakers": null,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": null
    },
    {
     "code": "cw",
     "name": "Curaçao",
-    "speakers": null,
-    "scripts": [
-     "latn"
-    ]
-   },
-   {
-    "code": "gs",
-    "name": "South Georgia & South Sandwich Islands",
-    "speakers": null,
-    "scripts": [
-     "latn"
-    ]
-   },
-   {
-    "code": "hm",
-    "name": "Heard Island & McDonald Islands",
-    "speakers": null,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": null
    }
   ],
   "region": "Europe",
@@ -68233,7 +67929,7 @@
   "iso_639_3": "spa",
   "glottocode": "stan1288",
   "scope": "LANGUAGE",
-  "speakers": 468360000,
+  "speakers": 434760000,
   "members": [],
   "scripts": [
    "latn"
@@ -68245,186 +67941,117 @@
    {
     "code": "mx",
     "name": "Mexico",
-    "speakers": 107000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 107000000
    },
    {
     "code": "es",
     "name": "Spain",
-    "speakers": 50000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 50000000
    },
    {
     "code": "co",
     "name": "Colombia",
-    "speakers": 46000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 46000000
    },
    {
     "code": "ar",
     "name": "Argentina",
-    "speakers": 45000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 45000000
    },
    {
     "code": "ph",
     "name": "Philippines",
-    "speakers": 34000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 400000
    },
    {
     "code": "us",
     "name": "United States",
-    "speakers": 32000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 32000000
    },
    {
     "code": "pe",
     "name": "Peru",
-    "speakers": 23000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 23000000
    },
    {
     "code": "ve",
     "name": "Venezuela",
-    "speakers": 23000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 23000000
    },
    {
     "code": "cl",
     "name": "Chile",
-    "speakers": 18000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 18000000
    },
    {
     "code": "ec",
     "name": "Ecuador",
-    "speakers": 16000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 16000000
    },
    {
     "code": "gt",
     "name": "Guatemala",
-    "speakers": 16000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 16000000
    },
    {
     "code": "cu",
     "name": "Cuba",
-    "speakers": 11000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 11000000
    },
    {
     "code": "do",
     "name": "Dominican Republic",
-    "speakers": 8200000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 8200000
    },
    {
     "code": "hn",
     "name": "Honduras",
-    "speakers": 7200000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 7200000
    },
    {
     "code": "bo",
     "name": "Bolivia",
-    "speakers": 7100000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 7100000
    },
    {
     "code": "sv",
     "name": "El Salvador",
-    "speakers": 5800000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 5800000
    },
    {
     "code": "cr",
     "name": "Costa Rica",
-    "speakers": 4800000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 4800000
    },
    {
     "code": "ni",
     "name": "Nicaragua",
-    "speakers": 4800000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 4800000
    },
    {
     "code": "uy",
     "name": "Uruguay",
-    "speakers": 3000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 3000000
    },
    {
     "code": "pr",
     "name": "Puerto Rico",
-    "speakers": 2800000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 2800000
    },
    {
     "code": "pa",
     "name": "Panama",
-    "speakers": 2700000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 2700000
    },
    {
     "code": "gq",
     "name": "Equatorial Guinea",
-    "speakers": 730000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 730000
    },
    {
     "code": "py",
     "name": "Paraguay",
-    "speakers": 230000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 230000
    }
   ],
   "region": "Europe",
@@ -70345,7 +69972,7 @@
   "iso_639_3": "fbl",
   "glottocode": null,
   "scope": "LANGUAGE",
-  "speakers": 2500000,
+  "speakers": 260000,
   "members": [],
   "scripts": [
    "latn"
@@ -70357,10 +69984,7 @@
    {
     "code": "ph",
     "name": "Philippines",
-    "speakers": 2500000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 260000
    }
   ],
   "region": "Rest of Asia",
@@ -71892,7 +71516,7 @@
   "iso_639_3": "fra",
   "glottocode": "stan1290",
   "scope": "LANGUAGE",
-  "speakers": 237876940,
+  "speakers": 237788800,
   "members": [],
   "scripts": [
    "latn"
@@ -72109,17 +71733,17 @@
     ]
    },
    {
-    "code": "mq",
-    "name": "Martinique",
-    "speakers": 430000,
+    "code": "gp",
+    "name": "Guadeloupe",
+    "speakers": 410000,
     "scripts": [
      "latn"
     ]
    },
    {
-    "code": "gp",
-    "name": "Guadeloupe",
-    "speakers": 410000,
+    "code": "mq",
+    "name": "Martinique",
+    "speakers": 350000,
     "scripts": [
      "latn"
     ]
@@ -72191,7 +71815,7 @@
    {
     "code": "mf",
     "name": "St. Martin",
-    "speakers": 33000,
+    "speakers": 25000,
     "scripts": [
      "latn"
     ]
@@ -72232,14 +71856,6 @@
     "code": "rw",
     "name": "Rwanda",
     "speakers": 2300,
-    "scripts": [
-     "latn"
-    ]
-   },
-   {
-    "code": "tf",
-    "name": "French Southern and Antarctic Lands",
-    "speakers": 140,
     "scripts": [
      "latn"
     ]
@@ -73093,7 +72709,7 @@
  {
   "code": "fuv",
   "name": "Nigerian Fulfulde",
-  "autonym": null,
+  "autonym": "Fulfulde Caka Naajeeriya",
   "iso_639_3": "fuv",
   "glottocode": "nige1253",
   "scope": "LANGUAGE",
@@ -73120,6 +72736,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/fuv.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Nigerian Fulfulde (infobox native name)",
+   "https://en.wikipedia.org/wiki/Nigerian_Fulfulde"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -73870,16 +73490,18 @@
  {
   "code": "gan",
   "name": "Gan Chinese",
-  "autonym": "贛語",
+  "autonym": "赣语",
   "iso_639_3": "gan",
   "glottocode": "ganc1239",
   "scope": "LANGUAGE",
   "speakers": 24000000,
   "members": [],
   "scripts": [
+   "hans",
    "hant"
   ],
   "script_names": [
+   "Han (Simplified)",
    "Han (Traditional)"
   ],
   "countries": [
@@ -73895,6 +73517,26 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/gan.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Gan Chinese (infobox native name, simplified)",
+   "https://en.wikipedia.org/wiki/Gan_Chinese"
+  ],
+  "autonyms": [
+   [
+    "hans",
+    "赣语"
+   ],
+   [
+    "hant",
+    "贛語"
+   ]
+  ],
+  "autonyms_source": {
+   "hant": [
+    "Wikipedia: Gan Chinese (infobox native name)",
+    "https://en.wikipedia.org/wiki/Gan_Chinese"
+   ]
+  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -80482,7 +80124,7 @@
  {
   "code": "gnw",
   "name": "Western Bolivian Guaraní",
-  "autonym": "Simba, Simba Guarani",
+  "autonym": "Simba",
   "iso_639_3": "gnw",
   "glottocode": "west2640",
   "scope": "LANGUAGE",
@@ -86922,12 +86564,10 @@
   "speakers": 544000000,
   "members": [],
   "scripts": [
-   "deva",
-   "latn"
+   "deva"
   ],
   "script_names": [
-   "Devanagari",
-   "Latin"
+   "Devanagari"
   ],
   "countries": [
    {
@@ -86942,22 +86582,6 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/hi.json",
   "note": "",
-  "autonyms": [
-   [
-    "deva",
-    "हिन्दी"
-   ],
-   [
-    "latn",
-    "Hindi"
-   ]
-  ],
-  "autonyms_source": {
-   "latn": [
-    "Unicode CLDR (hi-Latn locale's name for the language)",
-    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/hi-Latn/languages.json"
-   ]
-  },
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -90370,7 +89994,7 @@
  {
   "code": "hsn",
   "name": "Xiang Chinese",
-  "autonym": "湘語",
+  "autonym": "湘语",
   "iso_639_3": "hsn",
   "glottocode": "xian1251",
   "scope": "LANGUAGE",
@@ -90395,6 +90019,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/hsn.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Xiang Chinese (infobox native name, simplified)",
+   "https://en.wikipedia.org/wiki/Xiang_Chinese"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -91590,7 +91218,7 @@
  {
   "code": "hvc",
   "name": "Haitian Vodoun Culture language",
-  "autonym": "Langay, Langaj",
+  "autonym": "Langay",
   "iso_639_3": "hvc",
   "glottocode": "hait1241",
   "scope": "LANGUAGE",
@@ -96459,7 +96087,7 @@
  {
   "code": "ist",
   "name": "Istriot",
-  "autonym": "Eîstrioto, Lèngua Eîstriota",
+  "autonym": "Eîstrioto",
   "iso_639_3": "ist",
   "glottocode": "istr1244",
   "scope": "LANGUAGE",
@@ -114468,7 +114096,7 @@
  {
   "code": "knj",
   "name": "Western Kanjobal",
-  "autonym": "Kuti', q'anub'al'",
+  "autonym": "Kuti'",
   "iso_639_3": "knj",
   "glottocode": "west2635",
   "scope": "LANGUAGE",
@@ -120472,7 +120100,7 @@
   "iso_639_3": "kur",
   "glottocode": "kurd1259",
   "scope": "MACROLANGUAGE",
-  "speakers": 11500000,
+  "speakers": 17000000,
   "members": [
    "ckb",
    "kmr",
@@ -120488,28 +120116,19 @@
   ],
   "countries": [
    {
+    "code": "tr",
+    "name": "Türkiye",
+    "speakers": null
+   },
+   {
     "code": "iq",
     "name": "Iraq",
-    "speakers": 25000000,
-    "scripts": [
-     "arab"
-    ]
+    "speakers": null
    },
    {
     "code": "ir",
     "name": "Iran",
-    "speakers": 7000000,
-    "scripts": [
-     "arab"
-    ]
-   },
-   {
-    "code": "tr",
-    "name": "Türkiye",
-    "speakers": 4500000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": null
    }
   ],
   "region": "Rest of Asia",
@@ -123615,7 +123234,7 @@
   "iso_639_3": "kxk",
   "glottocode": "zaye1235",
   "scope": "LANGUAGE",
-  "speakers": 9300,
+  "speakers": 21350,
   "members": [],
   "scripts": [
    "mymr"
@@ -123627,10 +123246,7 @@
    {
     "code": "mm",
     "name": "Myanmar",
-    "speakers": 14000,
-    "scripts": [
-     "hans"
-    ]
+    "speakers": 21350
    }
   ],
   "region": "Rest of Asia",
@@ -136322,7 +135938,7 @@
  {
   "code": "lud",
   "name": "Ludian",
-  "autonym": "lyydin kielʹ, lʹyydʹikielʹ",
+  "autonym": "lyydin kielʹ",
   "iso_639_3": "lud",
   "glottocode": "ludi1246",
   "scope": "LANGUAGE",
@@ -144084,7 +143700,7 @@
   "iso_639_3": "mah",
   "glottocode": "mars1254",
   "scope": "LANGUAGE",
-  "speakers": 57000,
+  "speakers": 36000,
   "members": [],
   "scripts": [
    "latn"
@@ -144096,10 +143712,7 @@
    {
     "code": "mh",
     "name": "Marshall Islands",
-    "speakers": 57000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 36000
    }
   ],
   "region": "Oceania",
@@ -150079,7 +149692,7 @@
  {
   "code": "mnp",
   "name": "Min Bei Chinese",
-  "autonym": "閩北語",
+  "autonym": "闽北语",
   "iso_639_3": "mnp",
   "glottocode": "minb1244",
   "scope": "LANGUAGE",
@@ -150107,13 +149720,13 @@
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mnp.json",
   "note": "",
   "autonym_source": [
-   "Wikipedia: Northern Min (infobox native name)",
+   "Wikipedia: Northern Min (infobox native name, in simplified characters)",
    "https://en.wikipedia.org/wiki/Northern_Min"
   ],
   "autonyms": [
    [
     "hans",
-    "閩北語"
+    "闽北语"
    ],
    [
     "latn",
@@ -158287,7 +157900,7 @@
   "iso_639_3": "mww",
   "glottocode": "hmon1333",
   "scope": "LANGUAGE",
-  "speakers": 3400000,
+  "speakers": 4500000,
   "members": [],
   "scripts": [
    "latn"
@@ -158299,18 +157912,12 @@
    {
     "code": "la",
     "name": "Laos",
-    "speakers": 1700000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": null
    },
    {
     "code": "cn",
     "name": "China",
-    "speakers": 1700000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": null
    }
   ],
   "region": "Rest of Asia",
@@ -161248,11 +160855,13 @@
   "members": [],
   "scripts": [
    "hans",
-   "hant"
+   "hant",
+   "latn"
   ],
   "script_names": [
    "Han (Simplified)",
-   "Han (Traditional)"
+   "Han (Traditional)",
+   "Latin"
   ],
   "countries": [
    {
@@ -161287,11 +160896,19 @@
    [
     "hant",
     "閩南語"
+   ],
+   [
+    "latn",
+    "Bân-lâm-gú"
    ]
   ],
   "autonyms_source": {
    "hant": [
     "Wikipedia: Southern Min",
+    "https://en.wikipedia.org/wiki/Southern_Min"
+   ],
+   "latn": [
+    "Wikipedia: Southern Min (Pe̍h-ōe-jī)",
     "https://en.wikipedia.org/wiki/Southern_Min"
    ]
   },
@@ -161676,7 +161293,7 @@
   "iso_639_3": "nob",
   "glottocode": "norw1259",
   "scope": "LANGUAGE",
-  "speakers": 10501500,
+  "speakers": 5501500,
   "members": [],
   "scripts": [
    "latn"
@@ -161688,26 +161305,12 @@
    {
     "code": "no",
     "name": "Norway",
-    "speakers": 5500000,
-    "scripts": [
-     "latn"
-    ]
-   },
-   {
-    "code": "bv",
-    "name": "Bouvet Island",
-    "speakers": 5000000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 5500000
    },
    {
     "code": "sj",
     "name": "Svalbard & Jan Mayen",
-    "speakers": 1500,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 1500
    }
   ],
   "region": "Europe",
@@ -169679,7 +169282,7 @@
  {
   "code": "nll",
   "name": "Nihali",
-  "autonym": "निहाली, नहाली",
+  "autonym": "निहाली",
   "iso_639_3": "nll",
   "glottocode": "niha1238",
   "scope": "LANGUAGE",
@@ -171011,14 +170614,6 @@
     "code": "no",
     "name": "Norway",
     "speakers": 1400000,
-    "scripts": [
-     "latn"
-    ]
-   },
-   {
-    "code": "bv",
-    "name": "Bouvet Island",
-    "speakers": null,
     "scripts": [
      "latn"
     ]
@@ -183302,7 +182897,7 @@
  {
   "code": "ovd",
   "name": "Elfdalian",
-  "autonym": "övdalsk, övdalską",
+  "autonym": "övdalsk",
   "iso_639_3": "ovd",
   "glottocode": "elfd1234",
   "scope": "LANGUAGE",
@@ -183969,7 +183564,7 @@
  {
   "code": "pao",
   "name": "Northern Paiute",
-  "autonym": "Numu, nɨɨmɨ",
+  "autonym": "Numu",
   "iso_639_3": "pao",
   "glottocode": "nort2954",
   "scope": "LANGUAGE",
@@ -184012,7 +183607,7 @@
   "iso_639_3": "pap",
   "glottocode": "papi1253",
   "scope": "LANGUAGE",
-  "speakers": 549000,
+  "speakers": 209000,
   "members": [],
   "scripts": [
    "latn"
@@ -184022,36 +183617,19 @@
   ],
   "countries": [
    {
-    "code": "an",
-    "name": "Netherlands Antilles",
-    "speakers": 340000,
-    "scripts": [
-     "latn"
-    ]
-   },
-   {
     "code": "cw",
     "name": "Curaçao",
-    "speakers": 120000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 120000
    },
    {
     "code": "aw",
     "name": "Aruba",
-    "speakers": 73000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 73000
    },
    {
     "code": "bq",
     "name": "Caribbean Netherlands",
-    "speakers": 16000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 16000
    }
   ],
   "region": "Americas",
@@ -184118,7 +183696,7 @@
  {
   "code": "par",
   "name": "Panamint",
-  "autonym": "Nümü nangkawih, Sosoni nangkawih",
+  "autonym": "Nümü nangkawih",
   "iso_639_3": "par",
   "glottocode": "pana1305",
   "scope": "LANGUAGE",
@@ -184952,7 +184530,7 @@
  {
   "code": "pbt",
   "name": "Southern Pashto",
-  "autonym": null,
+  "autonym": "پښتو",
   "iso_639_3": "pbt",
   "glottocode": "sout2649",
   "scope": "LANGUAGE",
@@ -184968,47 +184546,26 @@
    {
     "code": "af",
     "name": "Afghanistan",
-    "speakers": 3700000,
-    "scripts": [
-     "arab"
-    ]
+    "speakers": null
    },
    {
     "code": "pk",
     "name": "Pakistan",
-    "speakers": 3700000,
-    "scripts": [
-     "arab"
-    ]
-   },
-   {
-    "code": "tj",
-    "name": "Tajikistan",
-    "speakers": 3700000,
-    "scripts": [
-     "arab"
-    ]
-   },
-   {
-    "code": "tm",
-    "name": "Turkmenistan",
-    "speakers": 3700000,
-    "scripts": [
-     "arab"
-    ]
+    "speakers": null
    },
    {
     "code": "ir",
     "name": "Iran",
-    "speakers": 120000,
-    "scripts": [
-     "arab"
-    ]
+    "speakers": 120000
    }
   ],
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/pbt.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Pashto (infobox native name)",
+   "https://en.wikipedia.org/wiki/Pashto"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -185394,7 +184951,7 @@
  {
   "code": "pci",
   "name": "Duruwa",
-  "autonym": "धुरुवा   Durua",
+  "autonym": "धुरुवा",
   "iso_639_3": "pci",
   "glottocode": "duru1236",
   "scope": "LANGUAGE",
@@ -187112,7 +186669,7 @@
  {
   "code": "phk",
   "name": "Phake",
-  "autonym": "(တႝ)ၸႃကေ",
+  "autonym": "ၸႃကေ",
   "iso_639_3": "phk",
   "glottocode": "phak1238",
   "scope": "LANGUAGE",
@@ -192843,7 +192400,7 @@
  {
   "code": "prs",
   "name": "Dari",
-  "autonym": null,
+  "autonym": "دری",
   "iso_639_3": "prs",
   "glottocode": "dari1249",
   "scope": "LANGUAGE",
@@ -192868,6 +192425,10 @@
   "region": "South Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/prs.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Dari (infobox native name)",
+   "https://en.wikipedia.org/wiki/Dari"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -210692,7 +210253,7 @@
  {
   "code": "sjw",
   "name": "Shawnee",
-  "autonym": "saawanwaatoweewe, sâwanwâtowêwe",
+  "autonym": "saawanwaatoweewe",
   "iso_639_3": "sjw",
   "glottocode": "shaw1249",
   "scope": "LANGUAGE",
@@ -215579,18 +215140,12 @@
    {
     "code": "al",
     "name": "Albania",
-    "speakers": 7500000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 2350000
    },
    {
     "code": "mk",
     "name": "North Macedonia",
-    "speakers": null,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": null
    }
   ],
   "region": "Europe",
@@ -219239,7 +218794,7 @@
  {
   "code": "suz",
   "name": "Sunwar",
-  "autonym": "सुनुवार, कोइँच, किराँती-कोइँच, मुखिया",
+  "autonym": "सुनुवार",
   "iso_639_3": "suz",
   "glottocode": "sunw1242",
   "scope": "LANGUAGE",
@@ -219479,7 +219034,7 @@
  {
   "code": "svm",
   "name": "Slavomolisano",
-  "autonym": "na-našu, na-našo",
+  "autonym": "na-našu",
   "iso_639_3": "svm",
   "glottocode": "slav1254",
   "scope": "LANGUAGE",
@@ -219682,7 +219237,7 @@
  {
   "code": "swc",
   "name": "Congo Swahili",
-  "autonym": null,
+  "autonym": "Kingwana",
   "iso_639_3": "swc",
   "glottocode": "cong1236",
   "scope": "LANGUAGE",
@@ -219707,6 +219262,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/swc.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Congo Swahili (infobox native name)",
+   "https://en.wikipedia.org/wiki/Congo_Swahili"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -226011,7 +225570,7 @@
  {
   "code": "tfn",
   "name": "Tanaina",
-  "autonym": "Denaʼina Qenaga, Denaʼinaqʼ",
+  "autonym": "Denaʼina Qenaga",
   "iso_639_3": "tfn",
   "glottocode": "tana1289",
   "scope": "LANGUAGE",
@@ -227286,7 +226845,7 @@
  {
   "code": "thm",
   "name": "Aheu",
-  "autonym": "พาซา โซ่ (ทะวืง)",
+  "autonym": "พาซา โซ่",
   "iso_639_3": "thm",
   "glottocode": "aheu1239",
   "scope": "LANGUAGE",
@@ -232516,7 +232075,7 @@
   "iso_639_3": "toi",
   "glottocode": "tong1318",
   "scope": "LANGUAGE",
-  "speakers": 3000000,
+  "speakers": 1460000,
   "members": [],
   "scripts": [
    "latn"
@@ -232528,18 +232087,12 @@
    {
     "code": "zm",
     "name": "Zambia",
-    "speakers": 1500000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": null
    },
    {
     "code": "zw",
     "name": "Zimbabwe",
-    "speakers": 1500000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": null
    }
   ],
   "region": "Africa",
@@ -242343,7 +241896,7 @@
  {
   "code": "uma",
   "name": "Umatilla",
-  "autonym": "Tamalúut, Imatalamłaamí Sɨ́nwit",
+  "autonym": "Tamalúut",
   "iso_639_3": "uma",
   "glottocode": "umat1237",
   "scope": "LANGUAGE",
@@ -245473,7 +245026,7 @@
  {
   "code": "var",
   "name": "Huarijio",
-  "autonym": "Warihó, Warihío",
+  "autonym": "Warihó",
   "iso_639_3": "var",
   "glottocode": "huar1255",
   "scope": "LANGUAGE",
@@ -246099,7 +245652,7 @@
   "iso_639_3": "vic",
   "glottocode": "virg1240",
   "scope": "LANGUAGE",
-  "speakers": 76000,
+  "speakers": 40000,
   "members": [],
   "scripts": [
    "latn"
@@ -246111,10 +245664,7 @@
    {
     "code": "vg",
     "name": "British Virgin Islands",
-    "speakers": 76000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": 40000
    }
   ],
   "region": "Americas",
@@ -249473,7 +249023,7 @@
   "iso_639_3": "wbl",
   "glottocode": "wakh1245",
   "scope": "LANGUAGE",
-  "speakers": 58000,
+  "speakers": 75000,
   "members": [],
   "scripts": [
    "arab",
@@ -249487,19 +249037,12 @@
    {
     "code": "pk",
     "name": "Pakistan",
-    "speakers": 58000,
-    "scripts": [
-     "arab",
-     "latn"
-    ]
+    "speakers": null
    },
    {
     "code": "af",
     "name": "Afghanistan",
-    "speakers": 38000,
-    "scripts": [
-     "arab"
-    ]
+    "speakers": null
    }
   ],
   "region": "South Asia",
@@ -255695,7 +255238,7 @@
  {
   "code": "wuu",
   "name": "Wu Chinese",
-  "autonym": "吳語",
+  "autonym": "吴语",
   "iso_639_3": "wuu",
   "glottocode": "wuch1236",
   "scope": "LANGUAGE",
@@ -255720,6 +255263,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/wuu.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Wu Chinese (infobox native name, simplified)",
+   "https://en.wikipedia.org/wiki/Wu_Chinese"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -261647,7 +261194,7 @@
  {
   "code": "xpm",
   "name": "Pumpokol",
-  "autonym": "Gebéŋ-aj, Gebèng-ai",
+  "autonym": "Gebéŋ-aj",
   "iso_639_3": "xpm",
   "glottocode": "pump1237",
   "scope": "LANGUAGE",
@@ -271709,19 +271256,19 @@
  {
   "code": "yue",
   "name": "Yue Chinese",
-  "autonym": "粤语",
+  "autonym": "粵語",
   "iso_639_3": "yue",
   "glottocode": "yuec1235",
   "scope": "LANGUAGE",
   "speakers": 79000000,
   "members": [],
   "scripts": [
-   "hans",
-   "hant"
+   "hant",
+   "hans"
   ],
   "script_names": [
-   "Han (Simplified)",
-   "Han (Traditional)"
+   "Han (Traditional)",
+   "Han (Simplified)"
   ],
   "countries": [
    {
@@ -271753,23 +271300,23 @@
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/yue.json",
   "note": "",
   "autonym_source": [
-   "Unicode CLDR (yue-Hans locale's name for the language)",
-   "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/yue-Hans/languages.json"
+   "Unicode CLDR (yue locale's name for the language)",
+   "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/yue/languages.json"
   ],
   "autonyms": [
    [
-    "hans",
-    "粤语"
-   ],
-   [
     "hant",
     "粵語"
+   ],
+   [
+    "hans",
+    "粤语"
    ]
   ],
   "autonyms_source": {
-   "hant": [
-    "Unicode CLDR (yue locale's name for the language)",
-    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/yue/languages.json"
+   "hans": [
+    "Unicode CLDR (yue-Hans locale's name for the language)",
+    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/yue-Hans/languages.json"
    ]
   },
   "extinct": false,

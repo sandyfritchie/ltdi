@@ -5,8 +5,8 @@
  "ranked": 6818,
  "licence": "CC BY-SA 4.0",
  "cite": "Ritchie, Sandy (2026). Language Technology Development Index (LTDI), edition 2026-11 (methodology 1.0). https://langtechindex.org",
- "config_sha256": "f1baa38d5a1e2c6a2abfd204e73ae71d7e53c399ceeaba05b7f12215e7c1918e",
- "records_sha256": "3f95dec43d1a02e174e2ade7108cf8ef605b528e7d5e3df86fc1941c189d30e7",
+ "config_sha256": "ea825d7a1e33961cb5b0e907efcb222fd9beece3633457e690cb94fe28b1ac6b",
+ "records_sha256": "ac8836f4d33f3309c09d238ad7d8cfd9130fc85fb87273e5ef44a45cb62ae60c",
  "columns": {
   "rank": "Rank among living languages; languages with the same score share a rank. Empty for extinct languages",
   "tied": "How many other languages share this rank",
@@ -31,8 +31,6 @@
   "tech_proofing": "Spelling and grammar, 0 to 1",
   "tech_langid": "Language identification, 0 to 1",
   "tech_locale": "Locale data, 0 to 1",
-  "written_in": "For a spoken variety: the standard language its speakers write",
-  "through_standard_ltdi": "For a spoken variety: the LTDI counting its written standard's resources",
-  "through_standard_tier": "For a spoken variety: the tier through its written standard"
+  "written_in": "For a spoken variety: the standard language its speakers write"
  }
 }

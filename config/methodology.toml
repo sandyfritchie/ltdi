@@ -279,18 +279,16 @@ cutoffs = [["vh", "Very high", 0.9], ["h", "High", 0.75], ["m", "Medium", 0.6]]
 stages = [["lc", "Commercial", "A commercial service in a main technology other than keyboards, or two services in any"],
           ["lk", "Keyboard only", "Keyboard layouts on commercial platforms, but no other commercial service"],
           ["lo", "Open only", "Open tools only, no commercial service"],
-          ["ld", "Data only", "Data, but no technology recorded"],
+          ["ld", "Data only", "Data or locale data, but no technology recorded"],
           ["ln", "None recorded", "No data or technology recorded in the sources tracked"]]
 
 # ------------------------------------------------------- written standard ---
 # Spoken varieties whose speakers read and write a standard language
 # (config/written_standards.csv: Egyptian Arabic -> Arabic, Wu -> Mandarin, ...)
-# are scored and ranked on their own records. Beside that, each gets a second
-# score "through" its standard: the standard's value for written-language
-# indicators where it is higher (speech, speech data, benchmarks and language
-# identification stay the variety's own), shown on its page. Technology gaps
-# in its opportunities are as speakers meet them, through the standard; data
-# gaps and starter kits come from its own records only.
+# are scored, ranked and shown on their own records. Only their technology
+# opportunities take the standard's value for these written-language indicators
+# where it is higher, as speakers meet them; data gaps and starter kits come
+# from their own records.
 [written_standard]
 data = ["web_text_words", "parallel_sentences", "ud_treebank_words", "wikipedia_articles", "wikipedia_active_editors"]
 technologies = ["keyboard", "mt", "llm", "interface", "ocr", "proofing", "locale"]

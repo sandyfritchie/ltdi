@@ -94,8 +94,8 @@ function provCell(l) {
     const t = CFG.tech.technologies[k], ids = provTechIds(k);
     if (!ids.length) { const what = `${t.label}: no ${PROV_ALL[provider]} service`;
       return `<span class="pv-i na" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></span>`; }
-    // the provider's own list, as on Compare, Charts and the Map (a spoken variety doesn't count through its
-    // written standard); red where the list leaves the language out, linked where there's an opportunity
+    // the provider's own list, as on Compare, Charts and the Map; red where the list leaves the language out,
+    // linked where there's an opportunity
     const on = ids.some(id => ownOffers(l, id)), names = ids.map(id => SVC[id][0]).join(', ');
     const gap = !on && ids.some(id => !ownOffers(l, id) && !(t.listed_only || []).includes(id));
     const what = `${t.label} (${names}): ${on ? 'offered' : gap ? 'not for this language' : 'not in its language setting, which doesn\u2019t list every language it handles'}`;
@@ -159,7 +159,7 @@ function rankSummary(ls) {
   for (const l of ls) { const t = tierOf(l)[0]; by[t].n++; by[t].sp += vSpk(l) || 0; }
   const pct = (x, of) => of ? x / of * 100 : 0;
   const fmtPct = v => v > 0 && v < 1 ? '<1%' : Math.round(v) + '%';
-  const row = (name, key, total) => `<div class="tbar-row"><span class="tbar-k">${name}</span><div class="tbar">${tiers.map(t => {
+  const row = (name, key, total, tip) => `<div class="tbar-row"><span class="tbar-k"${tip ? ` title="${esc(tip)}"` : ''}>${name}</span><div class="tbar">${tiers.map(t => {
       const v = pct(by[t][key], total);
       return v ? `<i style="width:${v}%;background:var(${TIERC[t]})" title="${label[t]}: ${fmtPct(v)} of ${key === 'n' ? 'languages' : 'speakers'}\n${by[t].n.toLocaleString()} ${by[t].n === 1 ? 'language' : 'languages'} with ${people(by[t].sp)} speakers"></i>` : '';
     }).join('')}</div></div>`;
@@ -179,7 +179,7 @@ function rankSummary(ls) {
     </div>
     <div class="rsum-tiers">
       <div class="eyebrow">Share by tier</div>
-      ${row('Languages', 'n', ls.length)}${row('Speakers', 'sp', sp)}
+      ${row('Languages', 'n', ls.length)}${row('Speakers', 'sp', sp, 'Total is higher than the population because some people speak multiple languages')}
       <div class="tbar-key">${tiers.map(t => `<span${TIER_DESC[t] ? ` title="${esc(TIER_DESC[t])}"` : ''}><i style="background:var(${TIERC[t]})"></i>${label[t]}</span>`).join('')}</div>
     </div>
     <div class="rsum-gaps">

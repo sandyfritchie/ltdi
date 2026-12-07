@@ -24,7 +24,7 @@ def collect() -> list[Record]:
     best: dict[str, str] = {}
     for f in sorted(root.glob("*/*.xml")):
         loc = f.stem
-        code = to_ltdi(loc.split("_")[0])
+        code = to_ltdi(loc)  # the whole locale: pa_Arab is Shahmukhi Punjabi, az_Arab South Azerbaijani
         if not code or "exemplarCharacters" not in f.read_text(encoding="utf-8", errors="replace"):
             continue
         if code not in best or len(loc) < len(best[code]):  # the plainest locale: kab before kab_Tfng

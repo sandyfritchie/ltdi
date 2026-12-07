@@ -607,6 +607,7 @@ et,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/inclu
 eu,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/include-base-44,2026-11-08,download,
 fa,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/include-base-44,2026-11-08,download,
 fi,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/include-base-44,2026-11-08,download,
+fil,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/include-base-44,2026-12-06,download,
 fr,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/include-base-44,2026-11-08,download,
 he,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/include-base-44,2026-11-08,download,
 hi,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/include-base-44,2026-11-08,download,
@@ -620,6 +621,7 @@ ka,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/inclu
 kk,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/include-base-44,2026-11-08,download,
 ko,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/include-base-44,2026-11-08,download,
 lt,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/include-base-44,2026-11-08,download,
+mk,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/include-base-44,2026-12-06,download,
 ml,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/include-base-44,2026-11-08,download,
 ms,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/include-base-44,2026-11-08,download,
 ne,bench_include,1,bool,INCLUDE,https://huggingface.co/datasets/CohereLabs/include-base-44,2026-11-08,download,
@@ -801,7 +803,7 @@ eu,eval_benchmarks,4,benchmarks of 11,Public benchmarks,https://github.com/sandy
 fa,eval_benchmarks,6,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-11-08,download,"Global-MMLU, INCLUDE, Global PIQA, FLORES+, Belebele, FLEURS"
 ff,eval_benchmarks,1,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-11-08,download,FLEURS
 fi,eval_benchmarks,5,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-11-08,download,"INCLUDE, Global PIQA, FLORES+, Belebele, FLEURS"
-fil,eval_benchmarks,5,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-11-08,download,"Global-MMLU, Global PIQA, FLORES+, Belebele, FLEURS"
+fil,eval_benchmarks,6,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-06,download,"Global-MMLU, INCLUDE, Global PIQA, FLORES+, Belebele, FLEURS"
 fj,eval_benchmarks,1,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-11-08,download,FLORES+
 fo,eval_benchmarks,2,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-11-08,download,"Global PIQA, FLORES+"
 fon,eval_benchmarks,1,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-11-08,download,FLORES+
@@ -873,7 +875,7 @@ mg,eval_benchmarks,4,benchmarks of 11,Public benchmarks,https://github.com/sandy
 mhr,eval_benchmarks,1,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-11-08,download,FLORES+
 mi,eval_benchmarks,3,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-11-08,download,"FLORES+, Belebele, FLEURS"
 min,eval_benchmarks,1,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-11-08,download,FLORES+
-mk,eval_benchmarks,4,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-11-08,download,"Global PIQA, FLORES+, Belebele, FLEURS"
+mk,eval_benchmarks,5,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-06,download,"INCLUDE, Global PIQA, FLORES+, Belebele, FLEURS"
 ml,eval_benchmarks,5,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-11-08,download,"INCLUDE, Global PIQA, FLORES+, Belebele, FLEURS"
 mn,eval_benchmarks,3,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-11-08,download,"FLORES+, Belebele, FLEURS"
 mni,eval_benchmarks,2,benchmarks of 11,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-11-08,download,"Global PIQA, FLORES+"

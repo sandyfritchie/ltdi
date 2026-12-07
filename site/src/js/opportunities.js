@@ -66,8 +66,10 @@ const COUNTRY_POP = DATA.country_pop || {};
 const WORLD = Object.entries(COUNTRY_POP).reduce(([p, o], [c, n]) => [p + n, o + n * (COUNTRY_ONLINE[c] ?? 0)], [0, 0]);
 function spread(l) {  // [[country, speakers in view]], and the speakers in view with no country figure
   if (narrowed()) { const k = inViewCounts(l); return k === null ? [[], l.speakers || 0] : [k, 0]; }
-  const known = Object.entries(l._cs).filter(([, n]) => n);
-  return [known, Math.max(0, (l.speakers || 0) - known.reduce((n, [, x]) => n + x, 0))];
+  const known = Object.entries(l._cs).filter(([, n]) => n), sum = known.reduce((n, [, x]) => n + x, 0);
+  // countries that add up to more than the language's speakers are scaled down to them
+  const f = l.speakers && sum > l.speakers ? l.speakers / sum : 1;
+  return [f < 1 ? known.map(([c, x]) => [c, x * f]) : known, Math.max(0, (l.speakers || 0) - sum)];
 }
 export function peopleIn(ls) {
   const sp = {}, on = {};
@@ -80,7 +82,7 @@ export function peopleIn(ls) {
   for (const c in sp) {
     const pop = COUNTRY_POP[c];
     people += pop ? Math.min(sp[c], pop) : sp[c];
-    online += pop ? Math.min(on[c], pop * (COUNTRY_ONLINE[c] ?? 1)) : on[c];
+    online += pop ? Math.min(on[c], pop * (COUNTRY_ONLINE[c] ?? 0)) : on[c];  // no internet figure: nobody counted online
   }
   // and never more than the world's (speakers with no country figure aren't capped above)
   return [Math.min(people, WORLD[0]), Math.min(online, WORLD[1])];

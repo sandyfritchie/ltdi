@@ -13,7 +13,10 @@ def test_chinese_labels():
 
 def test_speech_and_text_locales():
     assert to_ltdi("ar-EG") == "ar" and to_ltdi("ar-EG", speech=True) == "arz"
-    assert to_ltdi("fa-AF") == "fa" and to_ltdi("fa-AF", speech=True) == "prs"
+    # a region that names a different language, in text too: Persian as written in Afghanistan is Dari,
+    # Azerbaijani in Iran South Azerbaijani, Swahili in the Congo Congo Swahili
+    assert to_ltdi("fa-AF") == to_ltdi("fa-AF", speech=True) == "prs"
+    assert to_ltdi("az-IR") == "azb" and to_ltdi("sw-CD") == "swc" and to_ltdi("uz-Arab") == "uzs"
 
 
 def test_script_subtags():

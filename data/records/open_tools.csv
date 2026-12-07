@@ -1192,7 +1192,6 @@ mui,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboard
 muj,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,3 keyboard packages
 muk,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,2 keyboard packages
 muo,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,2 keyboard packages
-mup,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,1 keyboard packages
 mut,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,1 keyboard packages
 muy,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,2 keyboard packages
 muz,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,2 keyboard packages
@@ -1433,7 +1432,7 @@ poy,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboard
 pqm,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,1 keyboard packages
 prf,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,1 keyboard packages
 prg,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,2 keyboard packages
-prs,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,1 keyboard packages
+prs,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-12-06,download,2 keyboard packages
 prx,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,2 keyboard packages
 ps,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,2 keyboard packages
 psi,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,2 keyboard packages
@@ -1523,7 +1522,7 @@ ruq,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboard
 rw,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,1 keyboard packages
 rwk,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,2 keyboard packages
 rwm,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,2 keyboard packages
-rwr,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,1 keyboard packages
+rwr,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-12-06,download,2 keyboard packages
 sa,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,27 keyboard packages
 saa,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,3 keyboard packages
 sah,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,2 keyboard packages
@@ -1655,7 +1654,8 @@ suw,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboard
 suz,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,2 keyboard packages
 sv,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,5 keyboard packages
 svc,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,1 keyboard packages
-sw,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,7 keyboard packages
+sw,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-12-06,download,6 keyboard packages
+swc,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-12-06,download,1 keyboard packages
 swf,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,1 keyboard packages
 swg,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,1 keyboard packages
 swn,kb_open_keyman,1,bool,Keyman keyboards,https://github.com/keymanapp/keyboards,2026-11-08,download,1 keyboard packages
@@ -4051,6 +4051,7 @@ pa,mt_open_madlad,1,bool,MADLAD-400 MT (languages its paper evaluates),https://a
 pag,mt_open_madlad,1,bool,MADLAD-400 MT (languages its paper evaluates),https://arxiv.org/abs/2309.04662,2026-11-23,manual,
 pap,mt_open_madlad,1,bool,MADLAD-400 MT (languages its paper evaluates),https://arxiv.org/abs/2309.04662,2026-11-23,manual,
 pl,mt_open_madlad,1,bool,MADLAD-400 MT (languages its paper evaluates),https://arxiv.org/abs/2309.04662,2026-11-23,manual,
+prs,mt_open_madlad,1,bool,MADLAD-400 MT (languages its paper evaluates),https://arxiv.org/abs/2309.04662,2026-11-23,manual,
 ps,mt_open_madlad,1,bool,MADLAD-400 MT (languages its paper evaluates),https://arxiv.org/abs/2309.04662,2026-11-23,manual,
 pt,mt_open_madlad,1,bool,MADLAD-400 MT (languages its paper evaluates),https://arxiv.org/abs/2309.04662,2026-11-23,manual,
 qu,mt_open_madlad,1,bool,MADLAD-400 MT (languages its paper evaluates),https://arxiv.org/abs/2309.04662,2026-11-23,manual,

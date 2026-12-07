@@ -22,8 +22,14 @@ values from, as each source states them:
 - Glottography, Asher & Moseley's Atlas of the World's Languages (contemporary version) and
   Wikipedia's official languages by country: CC BY 4.0. https://glottography.github.io
 - Unicode CLDR: Unicode License v3. https://www.unicode.org/license.txt
-- Lingua Libre recordings (Wikimedia Commons): CC BY-SA 4.0; each clip credits its speaker on the
-  language's page. https://lingualibre.org
+- Recordings of Article 1 of the Universal Declaration of Human Rights, from Wikimedia Commons and
+  LibriVox: each keeps its own licence (public domain, CC0, CC BY or CC BY-SA), and its page on the
+  site credits its reader, with the licence where it asks for credit, and links to its Commons page.
+  https://commons.wikimedia.org/wiki/Category:Audio_recordings_of_Article_1_of_the_Universal_Declaration_of_Human_Rights
+  https://librivox.org
+- SIL's Writing Systems Technical Resources (scripts in use and script types): CC BY-SA 4.0.
+  https://github.com/silnrsi/wstr
+- SIL Locale Data Repository (SLDR): MIT licence. https://github.com/silnrsi/sldr
 - UDHR in XML (Eric Muller), from the translations collected by the UN Office of the High
   Commissioner for Human Rights: the project states no licence; Article 1 is quoted with a link to
   each file. https://github.com/eric-muller/udhr

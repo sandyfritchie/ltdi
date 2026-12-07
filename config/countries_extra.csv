@@ -1,0 +1,34 @@
+# Countries and territories the World Bank gives no population or internet figure for, with the figure from
+# the place's own statistics office (as cited on Wikipedia) or, for North Korea, a stated one. A place that is
+# part of another (part_of) and has no internet figure of its own takes that country's; a place with neither
+# counts as nobody online. Merged into data/countries.csv by the connectivity collector.
+country,population,population_year,internet,internet_year,part_of,source
+ai,16010,2024,,,gb,Anguilla Statistics Department (Wikipedia: Anguilla)
+ax,30654,2024,,,fi,Statistics and Research Åland (Wikipedia: Åland)
+bl,10660,2023,,,fr,INSEE (Wikipedia: Saint Barthélemy)
+bq,31980,2025,,,nl,Statistics Netherlands (Wikipedia: Caribbean Netherlands)
+cc,593,2021,,,au,Australian Bureau of Statistics census (Wikipedia: Cocos (Keeling) Islands)
+ck,15040,2021,,,nz,Cook Islands Statistics Office census (Wikipedia: Cook Islands)
+cx,1692,2021,,,au,Australian Bureau of Statistics census (Wikipedia: Christmas Island)
+eh,590000,2024,,,,UN World Population Prospects (Wikipedia: Western Sahara)
+fk,3662,2021,,,gb,Falkland Islands census (Wikipedia: Falkland Islands)
+gf,298554,2026,,,fr,INSEE (Wikipedia: French Guiana)
+gg,64781,2023,,,gb,States of Guernsey (Wikipedia: Guernsey)
+gp,378561,2024,,,fr,INSEE (Wikipedia: Guadeloupe)
+io,2000,2018,,,gb,"Non-permanent: military personnel and contractors (Wikipedia: British Indian Ocean Territory)"
+je,104490,2025,,,gb,Government of Jersey (Wikipedia: Jersey)
+kp,,,0,2025,,"No public internet access; the ITU publishes no figure"
+mq,349925,2024,,,fr,INSEE (Wikipedia: Martinique)
+ms,4399,2024,,,gb,Statistics Department Montserrat (Wikipedia: Montserrat)
+nf,2188,2021,,,au,Australian Bureau of Statistics census (Wikipedia: Norfolk Island)
+nu,1681,2022,,,nz,Niue census (Wikipedia: Niue)
+pm,5790,2023,,,fr,INSEE (Wikipedia: Saint Pierre and Miquelon)
+pn,35,2023,,,gb,Pitcairn Islands government (Wikipedia: Pitcairn Islands)
+re,910985,2026,,,fr,INSEE (Wikipedia: Réunion)
+sh,5633,2016,,,gb,St Helena Government census (Wikipedia: Saint Helena, Ascension and Tristan da Cunha)
+sj,2512,2026,,,no,Statistics Norway (Wikipedia: Svalbard)
+tk,1499,2016,,,nz,Tokelau census (Wikipedia: Tokelau)
+tw,23299132,2025,90.3,2025,,"Population: Ministry of the Interior (Wikipedia: Taiwan); internet: Ministry of Digital Affairs, 2025 Digital Access Survey"
+va,882,2024,,,it,Vatican City (Wikipedia: Vatican City)
+wf,11151,2023,,,fr,Wallis and Futuna census (Wikipedia: Wallis and Futuna)
+yt,320901,2024,,,fr,INSEE (Wikipedia: Mayotte)

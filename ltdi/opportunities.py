@@ -126,7 +126,7 @@ RULES = {
     "llm-reading": {"teams": ["evaluation"], "starter": ["flores_plus"],
         "missing": "Belebele's questions translated into this language. Belebele is built on FLORES-200 passages, "
                    "so where those exist only the questions are needed."},
-    "cldr": {"teams": ["standards", "keyboards"], "starter": ["cldr_coverage"],
+    "cldr": {"teams": ["standards", "keyboards"], "starter": ["cldr_coverage", "sldr_locale"],
         "missing": "Native speakers contributing through the CLDR Survey Tool to reach modern coverage."},
     "text-collect": {"teams": ["data", "funding"], "starter": ["web_text_words", "wikipedia_articles"],
         "missing": "Digitised books, news and public-sector text, with OCR where needed and clear licences."},
@@ -797,13 +797,16 @@ def _rules_locale(c: _Lang) -> None:
             title = f"Locale data in Unicode CLDR is {['', 'basic', 'moderate'][int(cldr)]}"
         elif "below basic" in (c.f["cldr_coverage"].note or ""):
             title = "Unicode CLDR's locale is below basic coverage"  # in CLDR: complete it
+        elif c.v("sldr_locale"):
+            title = "A locale in SIL's SLDR, none in Unicode CLDR"  # SIL's is a start: bring it into CLDR
         else:
             title = "No locale in Unicode CLDR"  # add one
         c.add("cldr", "standardise", "locale", title,
               "Complete CLDR data (names, dates, numbers, character sets) underpins interface localisation, "
               "keyboards and reading numbers aloud in text-to-speech.",
-              (3 - cldr) / 3, ["cldr_coverage"], f"{['', 'Basic', 'Moderate'][int(cldr)]} coverage" if cldr
-              else "Below basic coverage" if "below" in title else "No locale yet")
+              (3 - cldr) / 3, ["cldr_coverage", *(["sldr_locale"] if c.v("sldr_locale") else [])],
+              f"{['', 'Basic', 'Moderate'][int(cldr)]} coverage" if cldr
+              else "Below basic coverage" if "below" in title else "SIL locale only" if "SLDR" in title else "No locale yet")
 
 
 def _rules_text_data(c: _Lang) -> None:
