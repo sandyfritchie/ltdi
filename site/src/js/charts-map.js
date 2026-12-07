@@ -232,7 +232,7 @@ function mapSection() {
   }).join('');
   const keys = P ? ['vh', 'h', 'm', 'l'] : TIER_KEYS.map(([k]) => k);
   const counts = Object.fromEntries(keys.map(k => [k, 0]));
-  LANGS.filter(inView).forEach(l => counts[tierKey(l)]++);
+  LANGS.filter(l => inView(l) && onMap(l)).forEach(l => counts[tierKey(l)]++);  // as drawn: the big languages too only when shown
   const legendLabels = P ? { vh: provider === 'open' ? '90%+ of services' : '90%+ of its services', h: '60–90%', m: '30–60%', l: 'Under 30%' } : TIER_LABEL;
   const areasOn = mapMode === 'areas' && AREAS;
   const toggle = AREAS ? `<div class="chips mapmode" role="group" aria-label="Map view">
@@ -506,7 +506,7 @@ function frameMiniMap() {
     cx = b.x + b.width / 2; cy = b.y + b.height / 2;
     w = Math.min(W, Math.max(W / 8, size * 2.5));
     // near the map's left or right edge, zoom in rather than slide the area off the middle
-    if (w < W) w = Math.max(Math.min(w, 2 * Math.min(cx, W - cx)), b.width * 1.15);
+    if (w < W) w = Math.max(Math.min(w, 2 * Math.min(cx, W - cx)), b.width * 1.15, W / 8);  // never closer than an eighth of the world (Fiji, by the 180° line)
     small = size < w / 12;
   } else { cx = +dot.getAttribute('cx'); cy = +dot.getAttribute('cy'); w = W / 7; }
   const h = w * asp;

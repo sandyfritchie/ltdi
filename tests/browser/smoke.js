@@ -84,7 +84,7 @@ const fail = [];
   // Opportunities: the effort menu keeps only cards of that size
   await p.goto(BASE + '/#opportunities'); await p.waitForTimeout(2000);
   await p.selectOption('#efsel', 'S'); await p.waitForTimeout(1000);
-  const sizes = await p.$$eval('.otile .osize', e => [...new Set(e.map(x => x.textContent))]);
+  const sizes = await p.$$eval('.otile .osize [aria-hidden]', e => [...new Set(e.map(x => x.textContent))]);
   if (sizes.join() !== 'S') fail.push(`effort menu: Small effort shows ${sizes.join(', ') || 'nothing'}`);
   // Plan: a pasted list applies as it's typed, and the box keeps its focus
   await p.goto(BASE + '/#plan?t=speech_input&from=list'); await p.waitForTimeout(1200);

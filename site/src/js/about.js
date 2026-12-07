@@ -3,7 +3,7 @@
 import { $, DATA, LANGS, LH, PATHS, curRoute, esc, numWord } from './core.js';
 import { TIER_KEYS, TIER_LABEL } from './ranking.js';
 import { PROV_ALL, PROV_ORDER } from './language.js';
-import { TIERC, officialNames } from './charts-map.js';
+import { TIERC, loadGeo, officialNames } from './charts-map.js';
 function inclusionSection() {
   const S = DATA.services;
   const by = role => S.filter(s => s.role === role);
@@ -176,6 +176,8 @@ print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code
 }
 const citeText = () => `Ritchie, Sandy (${DATA.edition.slice(0, 4)}). Language Technology Development Index (LTDI), edition ${DATA.edition} (methodology ${DATA.config.meta.methodology_version}). https://langtechindex.org`;
 export function about() {
+  // the official-language areas' names come with the map's data: fill them in once it's loaded
+  loadGeo().then(() => { const on = document.getElementById('offnames'); if (on && officialNames()) on.textContent = officialNames(); });
   const C = DATA.coverage || { n: LANGS.length, meta: [], data: [], tech: [] }, N = C.n;
   const pct = n => { const p = n / N * 100; return p > 0 && p < 1 ? '<1%' : Math.round(p) + '%'; };
   const row = (label, n, extra = '') => `<tr><td>${label}</td><td class="num">${n.toLocaleString()}</td>
@@ -254,7 +256,7 @@ export function about() {
       <li>Speakers add up each language's speakers, so a person who speaks three languages counts three times, and the world's total is higher than its population. People and Online count people instead: in each country, the speakers of the languages in view are added up to at most the country's population (and, online, its people online), and the countries are then added up. Within a country, the count assumes speakers of different languages are different people until the population is reached, so it's an upper estimate: in India, the languages of one tier can add up to more people than actually speak them.</li></ul>
     <h4>Maps</h4>
     <ul>
-      <li>Language areas come from Glottography's digitisation of Asher and Moseley's <i>Atlas of the World's Languages</i> (2007), drawn for a world map, so they're coarse and many overlap; ${nArea.toLocaleString()} languages have one. For ${officialNames() || 'a few languages'}, whose countries the atlas fits poorly, the areas are where they're official, from Wikipedia's list via Glottography.</li>
+      <li>Language areas come from Glottography's digitisation of Asher and Moseley's <i>Atlas of the World's Languages</i> (2007), drawn for a world map, so they're coarse and many overlap; ${nArea.toLocaleString()} languages have one. For <span id="offnames">${officialNames() || 'a few languages'}</span>, whose countries the atlas fits poorly, the areas are where they're official, from Wikipedia's list via Glottography.</li>
       <li>On the Languages map, each language is a single dot at a point LinguaMeta gives for it, so a language spoken across several countries appears in only one of them.</li>
       <li>The share of land in each tier counts, in each place, the best-covered language spoken there, so it shows where people can find some technology in a language they speak, not that everyone there can.</li>
     </ul>

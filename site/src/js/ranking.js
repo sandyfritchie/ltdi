@@ -220,7 +220,7 @@ export function ranking() {
     <div class="legend">
       ${DIMS.map(([k, , c]) => `<span><i class="sw" style="background:var(${c})"></i>${k === 'tech' ? 'Technology' : 'Data'}</span>`).join('\n      ')}
       <span id="rkey" class="rkey">${rankKey()}</span>
-      <label class="switch keysw" title="Show only languages with an opportunity, in the order of the Opportunities tab"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
+      <label class="switch keysw hide-sm" title="Show only languages with an opportunity, in the order of the Opportunities tab"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
     </div>
     <div class="tablebox"><table class="ranktab">
       <thead><tr id="rankhead"></tr></thead>
@@ -253,12 +253,12 @@ export function ranking() {
         <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><a class="lname" href="${LH(l.code)}">${esc(l.name)}</a><div class="auto">${altHit(l, q) ? `also ${esc(altHit(l, q))}` : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
         <td class="num hide-sm hide-nar">${people(vSpk(l))}</td>
         <td class="num hide-sm">${people(vOn(l))}${vOn(l) && vSpk(l) ? ` <span class="pct p${pctBand(vOn(l) / vSpk(l))}">(${Math.round(vOn(l) / vSpk(l) * 100)}%)</span>` : ''}</td>
-        <td><div class="bars" role="img" aria-label="Data ${l.dimensions.data.score}, technology ${l.dimensions.tech.score}">
+        <td><div class="bars" role="img" aria-label="Technology ${l.dimensions.tech.score.toFixed(2)}, data ${l.dimensions.data.score.toFixed(2)}">
           ${DIMS.map(([k, , c]) => bar(l.dimensions[k].score, c)).join('')}</div></td>
         <td class="num score"${l.raw ? ` title="${esc(rawText(l))}"` : ''}>${l.ltdi.toFixed(3)}</td>
         <td class="hide-sm hide-tab">${tierChip(l)}</td>
         <td class="hide-sm">${gapsCell(l)}</td>
-      </tr>`).join('') || `<tr><td colspan="8">No language matches “${esc(query)}”.</td></tr>`;
+      </tr>`).join('') || `<tr><td colspan="8">${query ? `No language matches “${esc(query)}”.` : 'No languages match these filters.'}</td></tr>`;
   };
   draw();
   // a region choice changes the countries offered, so the country drop-down is drawn again too

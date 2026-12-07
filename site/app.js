@@ -470,7 +470,7 @@ const reopenCountries = wrap => { const d = $(`#${wrap} details`); if (!d) retur
 // above it where the list spans languages
 function oppItem(o, l, showLang) {
   return `<a class="otile ocard" href="#opp-${o.id}" title="${esc(o.title)}">
-    ${showLang ? `<span class="olang">${esc(l.name)}</span>` : ''}<span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}</a>`;
+    ${showLang ? `<span class="olang">${esc(l.name)}</span>` : ''}<span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORTS[o.size] || ''}</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}</a>`;
 }
 
 // Grouped by language, each language where its best opportunity ranks; languages whose one opportunity is
@@ -528,12 +528,12 @@ async function opportunities(lang) {
       ${providerSelect('opsel')}
       <select id="tmsel" aria-label="What your team works on"><option value="all">Every team (${forTeams.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k] || team === k).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
       <select id="efsel" aria-label="Effort"><option value="all">Any effort (${forEfforts.length.toLocaleString()})</option>${Object.entries(EFFORTS).map(([k, t]) => `<option value="${k}"${effort === k ? ' selected' : ''}>${t} (${ecount[k].toLocaleString()})</option>`).join('')}</select>
-      <label class="switch"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
+      ${focus ? '' : `<label class="switch"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>`}
     </div>
     ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${byTeam.length} ${byTeam.length === 1 ? 'opportunity' : 'opportunities'}</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : '<h2 class="sronly">Opportunities</h2>'}
     ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">Nothing matches these filters.</p>'}
     ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
-  $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
+  if ($('#op-var')) $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#tmsel').onchange = e => { team = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#efsel').onchange = e => { effort = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   if ($('#oresetf')) $('#oresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); shownGroups = GROUPS_SHOWN; docAll = false;
@@ -844,7 +844,7 @@ function ranking() {
     <div class="legend">
       ${DIMS.map(([k, , c]) => `<span><i class="sw" style="background:var(${c})"></i>${k === 'tech' ? 'Technology' : 'Data'}</span>`).join('\n      ')}
       <span id="rkey" class="rkey">${rankKey()}</span>
-      <label class="switch keysw" title="Show only languages with an opportunity, in the order of the Opportunities tab"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
+      <label class="switch keysw hide-sm" title="Show only languages with an opportunity, in the order of the Opportunities tab"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
     </div>
     <div class="tablebox"><table class="ranktab">
       <thead><tr id="rankhead"></tr></thead>
@@ -877,12 +877,12 @@ function ranking() {
         <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><a class="lname" href="${LH(l.code)}">${esc(l.name)}</a><div class="auto">${altHit(l, q) ? `also ${esc(altHit(l, q))}` : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
         <td class="num hide-sm hide-nar">${people(vSpk(l))}</td>
         <td class="num hide-sm">${people(vOn(l))}${vOn(l) && vSpk(l) ? ` <span class="pct p${pctBand(vOn(l) / vSpk(l))}">(${Math.round(vOn(l) / vSpk(l) * 100)}%)</span>` : ''}</td>
-        <td><div class="bars" role="img" aria-label="Data ${l.dimensions.data.score}, technology ${l.dimensions.tech.score}">
+        <td><div class="bars" role="img" aria-label="Technology ${l.dimensions.tech.score.toFixed(2)}, data ${l.dimensions.data.score.toFixed(2)}">
           ${DIMS.map(([k, , c]) => bar(l.dimensions[k].score, c)).join('')}</div></td>
         <td class="num score"${l.raw ? ` title="${esc(rawText(l))}"` : ''}>${l.ltdi.toFixed(3)}</td>
         <td class="hide-sm hide-tab">${tierChip(l)}</td>
         <td class="hide-sm">${gapsCell(l)}</td>
-      </tr>`).join('') || `<tr><td colspan="8">No language matches “${esc(query)}”.</td></tr>`;
+      </tr>`).join('') || `<tr><td colspan="8">${query ? `No language matches “${esc(query)}”.` : 'No languages match these filters.'}</td></tr>`;
   };
   draw();
   // a region choice changes the countries offered, so the country drop-down is drawn again too
@@ -1324,12 +1324,13 @@ function sourcesPanel(l) {
     ['Wikipedia page views', 'wikipedia_pageviews']].filter(([, id]) => facts[id]).map(([label, id]) => provRow(label, facts[id], { detailCol: true,
       detail: esc(facts[id].unit === 'share' ? `${Math.round(facts[id].value * 100)}%` : big(facts[id].value)) }));
   if ((l.samples || []).some(sm => sm[7])) info.push(`<tr><td><b>Transliteration</b></td><td><a href="https://unicode-org.github.io/icu/userguide/transforms/general/" target="_blank" rel="noopener">ICU transforms</a></td>
-    <td></td><td class="det"></td><td>CLDR's romanisation rules</td></tr>`);
+    <td></td><td class="det"></td><td>${l.code === 'ko' ? 'Revised Romanization' : l.code === 'el' ? 'ELOT 743' : 'CLDR\u2019s romanisation rules'}</td></tr>`);
   for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${sm[8] ? esc(sm[4]) : `${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml`}" target="_blank" rel="noopener">${esc(sm[8] || 'UDHR in XML')}</a></td>
     <td></td><td class="det">Article 1</td><td>${esc(sm[3])}</td></tr>`);
   if (l.hear && l.hear.mp3) info.push(`<tr><td><b>Recording</b></td><td><a href="${esc(l.hear.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></td>
     <td></td><td class="det">Article 1</td><td>${esc(l.hear.licence || '')}</td></tr>`);
-  const infoTable = info.length ? `<div class="prov-speech"><h4>Language information</h4><div class="ptable"><table class="pt-main">${PT_COLS}<tbody>${info.join('')}</tbody></table></div></div>` : '';
+  // the same columns as the table above, named for screen readers
+  const infoTable = info.length ? `<div class="prov-speech"><h4>Language information</h4><div class="ptable"><table class="pt-main">${PT_COLS}${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes']).replace('<thead>', '<thead class="sr">')}<tbody>${info.join('')}</tbody></table></div></div>` : '';
   if (groups.length) body = `<div class="ptable"><table class="pt-main">${PT_COLS}${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
   const speech = speechDetail(l, facts);
   if (!body && !speech && !infoTable) return '';
@@ -1377,7 +1378,7 @@ function dimPanel(l, key, color) {
   if (key === 'tech') {
     // a menu of the providers with a tile on the page, as on the other views: choosing one highlights its tiles
     const onPage = new Set(Object.entries(cfg.technologies).flatMap(([tk, t]) => t.indicator ? [] : techIds(t, tk, facts)).map(id => (SVC[id] || [])[2]));
-    provMenu = `<select id="lpsel" aria-label="Highlight a provider"${techOpen.size === Object.keys(cfg.technologies).length ? '' : ' style="visibility:hidden"'}><option value="">All providers</option>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
+    provMenu = `<select id="lpsel" aria-label="Highlight a provider"${techOpen.size ? '' : ' class="off"'}><option value="">All providers</option>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
       `<option value="${k}"${provFocus === k ? ' selected' : ''}>${esc(PROV[k])}</option>`).join('')}</select>`;
     const tiles = [];
     for (const [tk, t] of Object.entries(cfg.technologies)) {
@@ -1407,7 +1408,8 @@ function dimPanel(l, key, color) {
       // on one line: the label without its bracketed source or unit, which the link's page gives
       const short = name.replace(/ \(.*\)$/, '').replace(' covering the language', '');
       // the whole tile links to the source: the label's link reaches across it (.dt-link)
-      const lab = f ? `<a class="dt-link" href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener">${esc(short)}</a>` : esc(short);
+      // its name read with the figure ("Web text, 1.2B words"), as the tile shows them
+      const lab = f ? `<a class="dt-link" href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="${esc(`${short}, ${tileValue(f)}`)}">${esc(short)}</a>` : esc(short);
       const nb = spec.narrowed_by && facts[spec.narrowed_by];  // e.g. how much of the web text is from Bible sites
       const narrow = nb && nb.value >= 0.1 && f && f.value
         ? `<div class="missing">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
@@ -1416,13 +1418,13 @@ function dimPanel(l, key, color) {
     }
     const ms = facts.massive_utterances;
     if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.massive_utterances}<b>${big(ms.value)} requests</b></span>
-        <small><a class="dt-link" href="${esc(ms.url.split(' ')[0])}" target="_blank" rel="noopener">Voice assistant data</a></small><div class="missing">Not scored.</div></div>`);
+        <small><a class="dt-link" href="${esc(ms.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored.</div></div>`);
     body += tileRows('data', dtiles, 'More');
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
   const open = panelOpen.has(key);
   return `<section class="dim lpanel${open ? ' open' : ''}${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" data-panel="${key}" style="--c:var(${color})">
-    ${panelFace(CFG[key].label, d.score.toFixed(2), bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><h3 class="lp-head">${panelTitle(CFG[key].label)}${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(cfg.technologies).length ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></h3></div>
+    ${panelFace(CFG[key].label, d.score.toFixed(2), bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(CFG[key].label)}</h3>${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(cfg.technologies).length ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></div></div>
     <div class="dim-body">${body}</div></div></section>`;
 }
 
@@ -1475,7 +1477,8 @@ function hearBlock(l) {
   const who = h.artist && !/^(unknown|anonymous)/i.test(h.artist) ? `Read by <a href="${esc(h.page)}" target="_blank" rel="noopener">${esc(h.artist)}</a>`
     : `<a href="${esc(h.page)}" target="_blank" rel="noopener">Recording</a>`;
   const wave = waveSvg(h.peaks), secs = Math.round(h.seconds);
-  return `<div class="hear" role="group" aria-label="Hear Article 1 read aloud">
+  return `<div class="hear" role="group" aria-label="Hear Article 1 read aloud">${l.samples ? '' : `
+    <p class="hear-cap">Article 1 of the Universal Declaration of Human Rights</p>`}
     <div class="player" data-src="${esc(h.mp3)}" data-secs="${h.seconds}">
       <button type="button" class="play" aria-label="Play"><span class="ico" aria-hidden="true"></span></button>
       <div class="wave" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="${secs}" aria-valuenow="0" aria-valuetext="0:00 of ${mmss(secs)}">
@@ -1503,7 +1506,7 @@ function bindHear() {
     const d = length();
     t ??= a.currentTime;
     pl.style.setProperty('--p', `${d ? Math.min(100, t / d * 100) : 0}%`);
-    time.textContent = t > 0 ? mmss(t) : mmss(d);
+    time.textContent = t > 0 ? `${mmss(t)} / ${mmss(d)}` : mmss(d);
     wave.setAttribute('aria-valuenow', String(Math.round(t))); wave.setAttribute('aria-valuetext', `${mmss(t)} of ${mmss(d)}`);
   };
   const tick = () => { show(); raf = requestAnimationFrame(tick); };
@@ -1532,7 +1535,7 @@ function bindHear() {
 // Under the score: the score before the floor
 function scoreNotes(l) {
   const out = [];
-  if (l.raw && Object.values(l.raw).some(v => v > 0)) {
+  if (l.raw) {  // nothing recorded at all reads 0.000, as any other language beneath the floor does
     const un = Math.sqrt(DIMS.reduce((p, [k]) => p * (k in l.raw ? l.raw[k] : l.scores[k]), 1));
     out.push(`<div class="snote" title="${esc(rawText(l))}. Ranks use the unfloored scores, so any recorded resource counts.">${un.toFixed(3)} before the floor</div>`);
   }
@@ -1564,7 +1567,7 @@ const SCRIPT_TYPE = {
 const scriptName = n => n.replace(/^(.+) \((.+)\)$/, '$2 $1');
 // the same script, counting Han for Simplified or Traditional Han
 const sameScript = (a, b) => a.toLowerCase() === b.toLowerCase() || (a === 'Hani' && /^Han[st]$/.test(b)) || (b === 'Hani' && /^Han[st]$/.test(a));
-// its scripts (all of them, in order), each with its type, and one ? for the types; the sample's where none is listed
+// its scripts (all of them, in order), each with its type, and one note on the types; the sample's where none is listed
 const TYPE_PLURAL = { abugida: 'abugidas', abjad: 'abjads', alphabet: 'alphabets', syllabary: 'syllabaries',
   'logo-syllabary': 'logo-syllabaries', featural: 'featural scripts' };
 function writingSystem(l) {
@@ -1577,7 +1580,7 @@ function writingSystem(l) {
   const one = list.length > 1 && types[0] && types.every(t => t === types[0]);
   const names = one ? `${list.map(([, n]) => esc(scriptName(n))).join(', ')} (${esc(TYPE_PLURAL[types[0]] || types[0])})`
     : list.map(([, n], i) => `${esc(scriptName(n))}${types[i] ? ` (${esc(types[i])})` : ''}`).join(', ');
-  return `${names}${tips ? `<span class="qtip" tabindex="0" aria-label="${esc(tips)}">?<span class="qbox" role="tooltip">${esc(tips)}</span></span>` : ''}`;
+  return `${names}${tips ? infoTip('Script types', esc(tips)) : ''}`;
 }
 const wsLabel = l => l._sc.length > 1 ? 'Scripts' : 'Script';
 function voicePanel(l) {
@@ -1657,13 +1660,20 @@ function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
   // the technology's icon by the title, as on the technology tiles; the figure only
   const card = o => `<a class="otile ocard" href="#opp-${o.id}">
-      <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
+      <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORT_NAME[o.size] || ''} effort</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
   const open = panelOpen.has('opps');
   return `<section class="dim lpanel opps-panel${open ? ' open' : ''}" data-panel="opps" style="--c:var(--opp)">
     ${panelFace('Opportunities', os.length.toLocaleString(), oppIcons(os), open)}<div class="lp-full"${open ? '' : ' hidden'}>
-    <h3 class="lp-head">${panelTitle('Opportunities')}${os.length ? `<span class="hs">${os.length}</span>` : ''}</h3>
+    <div class="lp-head"><h3>${panelTitle('Opportunities')}</h3>${os.length ? `<span class="hs">${os.length}</span>` : ''}</div>
     ${os.length ? tileRows('opps', os.map(card), 'More', 'otiles dgrid')
       : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</div></section>`;
+}
+// The closed tiles first, then the open panels, each in this order: what's on screen is the Tab order
+const PANEL_ORDER = ['tech', 'data', 'opps'];
+function arrangePanels(box) {
+  const secs = [...box.children], at = k => PANEL_ORDER.indexOf(k);
+  secs.sort((a, b) => a.classList.contains('open') - b.classList.contains('open') || at(a.dataset.panel) - at(b.dataset.panel))
+    .forEach(s => box.appendChild(s));
 }
 async function language(code) {
   if (code !== openFor) { provFocus = null; techOpen.clear(); moreOpen.clear(); openFor = code; }
@@ -1681,7 +1691,8 @@ async function language(code) {
         <div class="lnotes">${scoreNotes(l)}</div></div>
     </div>
     <div class="ipanels">${peoplePanel(l)}${voicePanel(l)}${placePanel(l)}</div>
-    <div class="lpanels">${['tech', 'data'].map(k => dimPanel(l, k, DIMS.find(d => d[0] === k)[2])).join('')}${oppPanel(l)}</div>
+    <div class="lpanels">${PANEL_ORDER.filter(k => !panelOpen.has(k)).concat(PANEL_ORDER.filter(k => panelOpen.has(k)))
+      .map(k => k === 'opps' ? oppPanel(l) : dimPanel(l, k, DIMS.find(d => d[0] === k)[2])).join('')}</div>
     ${sourcesPanel(l)}
     <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">send a correction on GitHub</a>.</p>`;
   bindMiniMap(l);
@@ -1695,6 +1706,7 @@ async function language(code) {
     open ? panelOpen.add(key) : panelOpen.delete(key);
     sec.classList.toggle('open', open);
     sec.querySelector('.lp-face').hidden = open; sec.querySelector('.lp-full').hidden = !open;
+    arrangePanels(sec.parentNode);
     (open ? sec.querySelector('.lp-close') : sec.querySelector('.lp-face')).focus();
   });
   $('#view').querySelectorAll('details.more').forEach(d => d.addEventListener('toggle', () => { d.open ? moreOpen.add(d.dataset.moreOf) : moreOpen.delete(d.dataset.moreOf); }));
@@ -1715,13 +1727,13 @@ function bindTechPanel() {
   // a technology's tile opens, with its services, or closes again (remembered while the page is open)
   // one button: Show all while any technology is closed, Hide all once every one is open
   const xall = sec.querySelector('[data-xall]'), tiles = [...sec.querySelectorAll('.dtile.tk')];
-  // the provider menu only once every technology is open, as only then does it show much; it keeps its
-  // place while hidden, and a highlight it set goes with it
+  // the provider menu once any technology is open, as only then are services shown; it keeps its place while
+  // hidden (on phones it leaves the layout), and a highlight it set goes with it
   const menu = sec.querySelector('#lpsel');
-  const label = () => { const all = tiles.every(t => techOpen.has(t.dataset.tk));
+  const label = () => { const all = tiles.every(t => techOpen.has(t.dataset.tk)), any = tiles.some(t => techOpen.has(t.dataset.tk));
     if (xall) xall.textContent = all ? 'Hide all' : 'Show all';
-    if (menu) { menu.style.visibility = all ? '' : 'hidden';
-      if (!all && menu.value) { menu.value = ''; menu.dispatchEvent(new Event('change')); } } };
+    if (menu) { menu.classList.toggle('off', !any);
+      if (!any && menu.value) { menu.value = ''; menu.dispatchEvent(new Event('change')); } } };
   const setOpen = (t, open) => {
     open ? techOpen.add(t.dataset.tk) : techOpen.delete(t.dataset.tk);
     t.classList.toggle('open', open); t.querySelector('.dt-btn').setAttribute('aria-expanded', String(open)); t.querySelector('.dt-body').hidden = !open;
@@ -1964,7 +1976,7 @@ function mapSection() {
   }).join('');
   const keys = P ? ['vh', 'h', 'm', 'l'] : TIER_KEYS.map(([k]) => k);
   const counts = Object.fromEntries(keys.map(k => [k, 0]));
-  LANGS.filter(inView).forEach(l => counts[tierKey(l)]++);
+  LANGS.filter(l => inView(l) && onMap(l)).forEach(l => counts[tierKey(l)]++);  // as drawn: the big languages too only when shown
   const legendLabels = P ? { vh: provider === 'open' ? '90%+ of services' : '90%+ of its services', h: '60–90%', m: '30–60%', l: 'Under 30%' } : TIER_LABEL;
   const areasOn = mapMode === 'areas' && AREAS;
   const toggle = AREAS ? `<div class="chips mapmode" role="group" aria-label="Map view">
@@ -2238,7 +2250,7 @@ function frameMiniMap() {
     cx = b.x + b.width / 2; cy = b.y + b.height / 2;
     w = Math.min(W, Math.max(W / 8, size * 2.5));
     // near the map's left or right edge, zoom in rather than slide the area off the middle
-    if (w < W) w = Math.max(Math.min(w, 2 * Math.min(cx, W - cx)), b.width * 1.15);
+    if (w < W) w = Math.max(Math.min(w, 2 * Math.min(cx, W - cx)), b.width * 1.15, W / 8);  // never closer than an eighth of the world (Fiji, by the 180° line)
     small = size < w / 12;
   } else { cx = +dot.getAttribute('cx'); cy = +dot.getAttribute('cy'); w = W / 7; }
   const h = w * asp;
@@ -2701,6 +2713,8 @@ print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code
 }
 const citeText = () => `Ritchie, Sandy (${DATA.edition.slice(0, 4)}). Language Technology Development Index (LTDI), edition ${DATA.edition} (methodology ${DATA.config.meta.methodology_version}). https://langtechindex.org`;
 function about() {
+  // the official-language areas' names come with the map's data: fill them in once it's loaded
+  loadGeo().then(() => { const on = document.getElementById('offnames'); if (on && officialNames()) on.textContent = officialNames(); });
   const C = DATA.coverage || { n: LANGS.length, meta: [], data: [], tech: [] }, N = C.n;
   const pct = n => { const p = n / N * 100; return p > 0 && p < 1 ? '<1%' : Math.round(p) + '%'; };
   const row = (label, n, extra = '') => `<tr><td>${label}</td><td class="num">${n.toLocaleString()}</td>
@@ -2779,7 +2793,7 @@ function about() {
       <li>Speakers add up each language's speakers, so a person who speaks three languages counts three times, and the world's total is higher than its population. People and Online count people instead: in each country, the speakers of the languages in view are added up to at most the country's population (and, online, its people online), and the countries are then added up. Within a country, the count assumes speakers of different languages are different people until the population is reached, so it's an upper estimate: in India, the languages of one tier can add up to more people than actually speak them.</li></ul>
     <h4>Maps</h4>
     <ul>
-      <li>Language areas come from Glottography's digitisation of Asher and Moseley's <i>Atlas of the World's Languages</i> (2007), drawn for a world map, so they're coarse and many overlap; ${nArea.toLocaleString()} languages have one. For ${officialNames() || 'a few languages'}, whose countries the atlas fits poorly, the areas are where they're official, from Wikipedia's list via Glottography.</li>
+      <li>Language areas come from Glottography's digitisation of Asher and Moseley's <i>Atlas of the World's Languages</i> (2007), drawn for a world map, so they're coarse and many overlap; ${nArea.toLocaleString()} languages have one. For <span id="offnames">${officialNames() || 'a few languages'}</span>, whose countries the atlas fits poorly, the areas are where they're official, from Wikipedia's list via Glottography.</li>
       <li>On the Languages map, each language is a single dot at a point LinguaMeta gives for it, so a language spoken across several countries appears in only one of them.</li>
       <li>The share of land in each tier counts, in each place, the best-covered language spoken there, so it shows where people can find some technology in a language they speak, not that everyone there can.</li>
     </ul>
@@ -3551,6 +3565,21 @@ const routeOnce = () => { if (location.href === lastRoute) return; lastRoute = l
 addEventListener('hashchange', routeOnce);
 addEventListener('popstate', routeOnce);
 // Printing: the tiles behind each More print too, and close again afterwards
+// A control that redraws its view (a menu or switch on Opportunities, Plan or Compare) has focus again once the
+// view is redrawn, so keyboard users don't start over from the top of the page: the same control, found by
+// its id, while the address is the same view's
+let lastFocus = null;
+document.addEventListener('focusin', e => {
+  const el = e.target;
+  if (el.id && el.closest && el.closest('#view')) lastFocus = { id: el.id, view: curView() };
+});
+new MutationObserver(() => {
+  if (!lastFocus || lastFocus.view !== curView()) return;
+  const a = document.activeElement;
+  if (a && a !== document.body && document.contains(a)) return;  // focus is still somewhere: leave it there
+  const el = document.getElementById(lastFocus.id);
+  if (el && el.closest('#view')) el.focus({ preventScroll: true });
+}).observe(document.getElementById('view'), { childList: true });
 let openedForPrint = [];
 addEventListener('beforeprint', () => { openedForPrint = [...document.querySelectorAll('details.more:not([open])')]; openedForPrint.forEach(d => { d.open = true; }); });
 addEventListener('afterprint', () => { openedForPrint.forEach(d => { d.open = false; }); openedForPrint = []; });

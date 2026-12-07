@@ -225,6 +225,21 @@ const routeOnce = () => { if (location.href === lastRoute) return; lastRoute = l
 addEventListener('hashchange', routeOnce);
 addEventListener('popstate', routeOnce);
 // Printing: the tiles behind each More print too, and close again afterwards
+// A control that redraws its view (a menu or switch on Opportunities, Plan or Compare) has focus again once the
+// view is redrawn, so keyboard users don't start over from the top of the page: the same control, found by
+// its id, while the address is the same view's
+let lastFocus = null;
+document.addEventListener('focusin', e => {
+  const el = e.target;
+  if (el.id && el.closest && el.closest('#view')) lastFocus = { id: el.id, view: curView() };
+});
+new MutationObserver(() => {
+  if (!lastFocus || lastFocus.view !== curView()) return;
+  const a = document.activeElement;
+  if (a && a !== document.body && document.contains(a)) return;  // focus is still somewhere: leave it there
+  const el = document.getElementById(lastFocus.id);
+  if (el && el.closest('#view')) el.focus({ preventScroll: true });
+}).observe(document.getElementById('view'), { childList: true });
 let openedForPrint = [];
 addEventListener('beforeprint', () => { openedForPrint = [...document.querySelectorAll('details.more:not([open])')]; openedForPrint.forEach(d => { d.open = true; }); });
 addEventListener('afterprint', () => { openedForPrint.forEach(d => { d.open = false; }); openedForPrint = []; });

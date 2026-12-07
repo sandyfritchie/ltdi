@@ -412,12 +412,13 @@ function sourcesPanel(l) {
     ['Wikipedia page views', 'wikipedia_pageviews']].filter(([, id]) => facts[id]).map(([label, id]) => provRow(label, facts[id], { detailCol: true,
       detail: esc(facts[id].unit === 'share' ? `${Math.round(facts[id].value * 100)}%` : big(facts[id].value)) }));
   if ((l.samples || []).some(sm => sm[7])) info.push(`<tr><td><b>Transliteration</b></td><td><a href="https://unicode-org.github.io/icu/userguide/transforms/general/" target="_blank" rel="noopener">ICU transforms</a></td>
-    <td></td><td class="det"></td><td>CLDR's romanisation rules</td></tr>`);
+    <td></td><td class="det"></td><td>${l.code === 'ko' ? 'Revised Romanization' : l.code === 'el' ? 'ELOT 743' : 'CLDR\u2019s romanisation rules'}</td></tr>`);
   for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${sm[8] ? esc(sm[4]) : `${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml`}" target="_blank" rel="noopener">${esc(sm[8] || 'UDHR in XML')}</a></td>
     <td></td><td class="det">Article 1</td><td>${esc(sm[3])}</td></tr>`);
   if (l.hear && l.hear.mp3) info.push(`<tr><td><b>Recording</b></td><td><a href="${esc(l.hear.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></td>
     <td></td><td class="det">Article 1</td><td>${esc(l.hear.licence || '')}</td></tr>`);
-  const infoTable = info.length ? `<div class="prov-speech"><h4>Language information</h4><div class="ptable"><table class="pt-main">${PT_COLS}<tbody>${info.join('')}</tbody></table></div></div>` : '';
+  // the same columns as the table above, named for screen readers
+  const infoTable = info.length ? `<div class="prov-speech"><h4>Language information</h4><div class="ptable"><table class="pt-main">${PT_COLS}${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes']).replace('<thead>', '<thead class="sr">')}<tbody>${info.join('')}</tbody></table></div></div>` : '';
   if (groups.length) body = `<div class="ptable"><table class="pt-main">${PT_COLS}${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
   const speech = speechDetail(l, facts);
   if (!body && !speech && !infoTable) return '';
@@ -465,7 +466,7 @@ function dimPanel(l, key, color) {
   if (key === 'tech') {
     // a menu of the providers with a tile on the page, as on the other views: choosing one highlights its tiles
     const onPage = new Set(Object.entries(cfg.technologies).flatMap(([tk, t]) => t.indicator ? [] : techIds(t, tk, facts)).map(id => (SVC[id] || [])[2]));
-    provMenu = `<select id="lpsel" aria-label="Highlight a provider"${techOpen.size === Object.keys(cfg.technologies).length ? '' : ' style="visibility:hidden"'}><option value="">All providers</option>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
+    provMenu = `<select id="lpsel" aria-label="Highlight a provider"${techOpen.size ? '' : ' class="off"'}><option value="">All providers</option>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
       `<option value="${k}"${provFocus === k ? ' selected' : ''}>${esc(PROV[k])}</option>`).join('')}</select>`;
     const tiles = [];
     for (const [tk, t] of Object.entries(cfg.technologies)) {
@@ -495,7 +496,8 @@ function dimPanel(l, key, color) {
       // on one line: the label without its bracketed source or unit, which the link's page gives
       const short = name.replace(/ \(.*\)$/, '').replace(' covering the language', '');
       // the whole tile links to the source: the label's link reaches across it (.dt-link)
-      const lab = f ? `<a class="dt-link" href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener">${esc(short)}</a>` : esc(short);
+      // its name read with the figure ("Web text, 1.2B words"), as the tile shows them
+      const lab = f ? `<a class="dt-link" href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="${esc(`${short}, ${tileValue(f)}`)}">${esc(short)}</a>` : esc(short);
       const nb = spec.narrowed_by && facts[spec.narrowed_by];  // e.g. how much of the web text is from Bible sites
       const narrow = nb && nb.value >= 0.1 && f && f.value
         ? `<div class="missing">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
@@ -504,13 +506,13 @@ function dimPanel(l, key, color) {
     }
     const ms = facts.massive_utterances;
     if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.massive_utterances}<b>${big(ms.value)} requests</b></span>
-        <small><a class="dt-link" href="${esc(ms.url.split(' ')[0])}" target="_blank" rel="noopener">Voice assistant data</a></small><div class="missing">Not scored.</div></div>`);
+        <small><a class="dt-link" href="${esc(ms.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored.</div></div>`);
     body += tileRows('data', dtiles, 'More');
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
   const open = panelOpen.has(key);
   return `<section class="dim lpanel${open ? ' open' : ''}${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" data-panel="${key}" style="--c:var(${color})">
-    ${panelFace(CFG[key].label, d.score.toFixed(2), bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><h3 class="lp-head">${panelTitle(CFG[key].label)}${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(cfg.technologies).length ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></h3></div>
+    ${panelFace(CFG[key].label, d.score.toFixed(2), bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(CFG[key].label)}</h3>${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(cfg.technologies).length ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></div></div>
     <div class="dim-body">${body}</div></div></section>`;
 }
 
@@ -563,7 +565,8 @@ function hearBlock(l) {
   const who = h.artist && !/^(unknown|anonymous)/i.test(h.artist) ? `Read by <a href="${esc(h.page)}" target="_blank" rel="noopener">${esc(h.artist)}</a>`
     : `<a href="${esc(h.page)}" target="_blank" rel="noopener">Recording</a>`;
   const wave = waveSvg(h.peaks), secs = Math.round(h.seconds);
-  return `<div class="hear" role="group" aria-label="Hear Article 1 read aloud">
+  return `<div class="hear" role="group" aria-label="Hear Article 1 read aloud">${l.samples ? '' : `
+    <p class="hear-cap">Article 1 of the Universal Declaration of Human Rights</p>`}
     <div class="player" data-src="${esc(h.mp3)}" data-secs="${h.seconds}">
       <button type="button" class="play" aria-label="Play"><span class="ico" aria-hidden="true"></span></button>
       <div class="wave" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="${secs}" aria-valuenow="0" aria-valuetext="0:00 of ${mmss(secs)}">
@@ -591,7 +594,7 @@ function bindHear() {
     const d = length();
     t ??= a.currentTime;
     pl.style.setProperty('--p', `${d ? Math.min(100, t / d * 100) : 0}%`);
-    time.textContent = t > 0 ? mmss(t) : mmss(d);
+    time.textContent = t > 0 ? `${mmss(t)} / ${mmss(d)}` : mmss(d);
     wave.setAttribute('aria-valuenow', String(Math.round(t))); wave.setAttribute('aria-valuetext', `${mmss(t)} of ${mmss(d)}`);
   };
   const tick = () => { show(); raf = requestAnimationFrame(tick); };
@@ -620,7 +623,7 @@ function bindHear() {
 // Under the score: the score before the floor
 function scoreNotes(l) {
   const out = [];
-  if (l.raw && Object.values(l.raw).some(v => v > 0)) {
+  if (l.raw) {  // nothing recorded at all reads 0.000, as any other language beneath the floor does
     const un = Math.sqrt(DIMS.reduce((p, [k]) => p * (k in l.raw ? l.raw[k] : l.scores[k]), 1));
     out.push(`<div class="snote" title="${esc(rawText(l))}. Ranks use the unfloored scores, so any recorded resource counts.">${un.toFixed(3)} before the floor</div>`);
   }
@@ -652,7 +655,7 @@ const SCRIPT_TYPE = {
 const scriptName = n => n.replace(/^(.+) \((.+)\)$/, '$2 $1');
 // the same script, counting Han for Simplified or Traditional Han
 const sameScript = (a, b) => a.toLowerCase() === b.toLowerCase() || (a === 'Hani' && /^Han[st]$/.test(b)) || (b === 'Hani' && /^Han[st]$/.test(a));
-// its scripts (all of them, in order), each with its type, and one ? for the types; the sample's where none is listed
+// its scripts (all of them, in order), each with its type, and one note on the types; the sample's where none is listed
 const TYPE_PLURAL = { abugida: 'abugidas', abjad: 'abjads', alphabet: 'alphabets', syllabary: 'syllabaries',
   'logo-syllabary': 'logo-syllabaries', featural: 'featural scripts' };
 function writingSystem(l) {
@@ -665,7 +668,7 @@ function writingSystem(l) {
   const one = list.length > 1 && types[0] && types.every(t => t === types[0]);
   const names = one ? `${list.map(([, n]) => esc(scriptName(n))).join(', ')} (${esc(TYPE_PLURAL[types[0]] || types[0])})`
     : list.map(([, n], i) => `${esc(scriptName(n))}${types[i] ? ` (${esc(types[i])})` : ''}`).join(', ');
-  return `${names}${tips ? `<span class="qtip" tabindex="0" aria-label="${esc(tips)}">?<span class="qbox" role="tooltip">${esc(tips)}</span></span>` : ''}`;
+  return `${names}${tips ? infoTip('Script types', esc(tips)) : ''}`;
 }
 const wsLabel = l => l._sc.length > 1 ? 'Scripts' : 'Script';
 function voicePanel(l) {
@@ -745,13 +748,20 @@ function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
   // the technology's icon by the title, as on the technology tiles; the figure only
   const card = o => `<a class="otile ocard" href="#opp-${o.id}">
-      <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available">${esc(o.size)}</span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
+      <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORT_NAME[o.size] || ''} effort</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
   const open = panelOpen.has('opps');
   return `<section class="dim lpanel opps-panel${open ? ' open' : ''}" data-panel="opps" style="--c:var(--opp)">
     ${panelFace('Opportunities', os.length.toLocaleString(), oppIcons(os), open)}<div class="lp-full"${open ? '' : ' hidden'}>
-    <h3 class="lp-head">${panelTitle('Opportunities')}${os.length ? `<span class="hs">${os.length}</span>` : ''}</h3>
+    <div class="lp-head"><h3>${panelTitle('Opportunities')}</h3>${os.length ? `<span class="hs">${os.length}</span>` : ''}</div>
     ${os.length ? tileRows('opps', os.map(card), 'More', 'otiles dgrid')
       : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</div></section>`;
+}
+// The closed tiles first, then the open panels, each in this order: what's on screen is the Tab order
+const PANEL_ORDER = ['tech', 'data', 'opps'];
+function arrangePanels(box) {
+  const secs = [...box.children], at = k => PANEL_ORDER.indexOf(k);
+  secs.sort((a, b) => a.classList.contains('open') - b.classList.contains('open') || at(a.dataset.panel) - at(b.dataset.panel))
+    .forEach(s => box.appendChild(s));
 }
 export async function language(code) {
   if (code !== openFor) { provFocus = null; techOpen.clear(); moreOpen.clear(); openFor = code; }
@@ -769,7 +779,8 @@ export async function language(code) {
         <div class="lnotes">${scoreNotes(l)}</div></div>
     </div>
     <div class="ipanels">${peoplePanel(l)}${voicePanel(l)}${placePanel(l)}</div>
-    <div class="lpanels">${['tech', 'data'].map(k => dimPanel(l, k, DIMS.find(d => d[0] === k)[2])).join('')}${oppPanel(l)}</div>
+    <div class="lpanels">${PANEL_ORDER.filter(k => !panelOpen.has(k)).concat(PANEL_ORDER.filter(k => panelOpen.has(k)))
+      .map(k => k === 'opps' ? oppPanel(l) : dimPanel(l, k, DIMS.find(d => d[0] === k)[2])).join('')}</div>
     ${sourcesPanel(l)}
     <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">send a correction on GitHub</a>.</p>`;
   bindMiniMap(l);
@@ -783,6 +794,7 @@ export async function language(code) {
     open ? panelOpen.add(key) : panelOpen.delete(key);
     sec.classList.toggle('open', open);
     sec.querySelector('.lp-face').hidden = open; sec.querySelector('.lp-full').hidden = !open;
+    arrangePanels(sec.parentNode);
     (open ? sec.querySelector('.lp-close') : sec.querySelector('.lp-face')).focus();
   });
   $('#view').querySelectorAll('details.more').forEach(d => d.addEventListener('toggle', () => { d.open ? moreOpen.add(d.dataset.moreOf) : moreOpen.delete(d.dataset.moreOf); }));
@@ -803,13 +815,13 @@ function bindTechPanel() {
   // a technology's tile opens, with its services, or closes again (remembered while the page is open)
   // one button: Show all while any technology is closed, Hide all once every one is open
   const xall = sec.querySelector('[data-xall]'), tiles = [...sec.querySelectorAll('.dtile.tk')];
-  // the provider menu only once every technology is open, as only then does it show much; it keeps its
-  // place while hidden, and a highlight it set goes with it
+  // the provider menu once any technology is open, as only then are services shown; it keeps its place while
+  // hidden (on phones it leaves the layout), and a highlight it set goes with it
   const menu = sec.querySelector('#lpsel');
-  const label = () => { const all = tiles.every(t => techOpen.has(t.dataset.tk));
+  const label = () => { const all = tiles.every(t => techOpen.has(t.dataset.tk)), any = tiles.some(t => techOpen.has(t.dataset.tk));
     if (xall) xall.textContent = all ? 'Hide all' : 'Show all';
-    if (menu) { menu.style.visibility = all ? '' : 'hidden';
-      if (!all && menu.value) { menu.value = ''; menu.dispatchEvent(new Event('change')); } } };
+    if (menu) { menu.classList.toggle('off', !any);
+      if (!any && menu.value) { menu.value = ''; menu.dispatchEvent(new Event('change')); } } };
   const setOpen = (t, open) => {
     open ? techOpen.add(t.dataset.tk) : techOpen.delete(t.dataset.tk);
     t.classList.toggle('open', open); t.querySelector('.dt-btn').setAttribute('aria-expanded', String(open)); t.querySelector('.dt-body').hidden = !open;
