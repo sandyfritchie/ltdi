@@ -657,18 +657,12 @@ nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--
 /* Opportunities */
 /* the language page's opportunities: compact cards coloured by kind of action */
 
-.osrc { margin: 28px 0 10px; }
-.osrc > summary { list-style: none; display: flex; align-items: center; gap: 8px; cursor: pointer; margin-bottom: 10px; }
-.osrc > summary .panel-h { margin: 0; }
 .otab tr.kgroup th { background: var(--bg); color: var(--ink); padding-top: 8px; font: 600 13px var(--font-body); letter-spacing: 0; text-transform: none; }
-.osrc > summary::-webkit-details-marker { display: none; }
-.osrc > summary:hover .panel-h { color: var(--accent); }
 .otab { font-size: 14px; }
 .otab td { padding: 6px 10px; vertical-align: top; }
 .otab th { padding: 6px 10px; }
 .otab .nw { white-space: nowrap; }
 .otab tfoot th, .otab tfoot td { font: 600 14px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink); border-top: 1px solid var(--rule); padding: 6px 10px; }
-.otab .onote { font-size: 12px; line-height: 1.35; color: var(--muted); }
 .yn-yes { color: var(--yes); font-weight: 600; } .yn-no { color: var(--no); font-weight: 600; }
 .otiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 8px; }
 .otile { position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 8px 10px 8px 12px; border: 1px solid var(--rule);
@@ -775,7 +769,7 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 #tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: var(--bg); font: 13px/1.4 var(--font-body); padding: 7px 9px; border-radius: 6px; max-width: 280px; box-shadow: 0 2px 8px rgb(0 0 0 / .15); }
 .opp-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; font-size: 13px; color: var(--muted); }
 .opp-foot a { font-weight: 600; }
-.opp-hero { background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--c); border-radius: 8px; padding: 16px 18px; display: grid; gap: 8px; margin-top: 8px; }
+.opp-hero { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px; display: grid; gap: 8px; margin-top: 8px; }
 .opp-hero h2 { font: 800 clamp(24px, 4vw, 34px)/1.1 var(--font-display); font-stretch: 82%; margin: 0; text-wrap: balance; }
 .why { font-size: 18px; margin: 0; max-width: 64ch; }
 .vdis li { max-width: 44em; }
@@ -801,7 +795,11 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
   background: var(--surface); color: var(--accent); font: 700 14px/20px var(--font-body); text-align: center; cursor: pointer; }
 .slbtn:hover { border-color: var(--accent); } .slbtn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
 .slbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.slbtn.inl { float: none; vertical-align: middle; margin: 0 0 0 10px; }  /* beside a language or opportunity page's title */
+.slbtn.inl { float: none; vertical-align: middle; margin: 0 0 0 10px; }  /* beside an opportunity page's title */
+/* a language's codes, note and + on one line, the + as tall as the codes box and level with it */
+.codesline { display: inline-flex; align-items: stretch; vertical-align: baseline; }
+.codesline > details.info { align-self: center; }
+.codesline > .slbtn.inl { height: auto; width: 25px; margin: 0 0 0 6px; line-height: 1; }
 .slchip { min-width: 7.5em; text-align: center; display: inline-block; text-decoration: none; }
 .sl-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 16px; align-items: end; margin-top: 14px; }
 .sl-controls > * { min-width: 0; }
