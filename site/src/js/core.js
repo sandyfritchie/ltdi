@@ -225,6 +225,8 @@ document.getElementById('go').addEventListener('change', e => {
 });
 export const DIMS = [['tech', 't', '--tech'], ['data', 'd', '--data']];  // the order on a language's page
 export const $ = (s, el = document) => el.querySelector(s);
+// A link to a source: http and https addresses only (anything else from upstream data goes nowhere)
+export const safeUrl = u => /^https?:\/\//i.test(u = String(u ?? '').trim()) ? esc(u) : '#';
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Where the floor lifts a dimension, its unfloored score: what the rank goes by among languages the floor puts level
 export const rawText = l => l.raw ? `Before the floor of ${DATA.config.meta.floor}: ${DIMS.filter(([k]) => k in l.raw).map(([k]) => `${CFG[k].label.toLowerCase()} ${l.raw[k].toFixed(3)}`).join(', ')}` : '';
@@ -278,6 +280,11 @@ export function download(text, name, type = 'text/csv') {
 }
 // At the foot of a page's Sources: the language's JSON file and the whole database
 export const dataLinks = code => `<p class="note srclinks"><a href="${PATHS ? '' : 'https://langtechindex.org'}/api/v1/languages/${code}.json">JSON API</a> · <a href="#download">Full database</a></p>`;
+// A button's label for a moment (Link copied), then its own again
+export function flash(el, text, ms = 2000) {
+  el._label ??= el.textContent; el.textContent = text;
+  clearTimeout(el._flash); el._flash = setTimeout(() => { el.textContent = el._label; delete el.dataset.armed; }, ms);
+}
 export const bar = (v, color) => `<div class="bar"><i style="width:${(v * 100).toFixed(1)}%;${color ? `background:var(${color})` : ''}"></i></div>`;
 // for other modules, which can read these bindings but not assign them
 export function setNavFilter(v) { navFilter = v; }

@@ -60,8 +60,10 @@ def suspect(comment: str, iso: str | None, name: str) -> bool:
     first = comment.split(";")[0].split("=")[0]
     if iso and re.search(rf"\b{re.escape(iso)}\b", first):
         return False
-    words = [w for w in re.findall(r"\w+", name.lower()) if len(w) > 3]
-    return not any(w in first.lower() for w in words)
+    # the name's longer words (not "of", "the"), or all of them where none is longer than three letters (Ewe, Ga)
+    words = re.findall(r"\w+", name.lower())
+    words = [w for w in words if len(w) > 3] or words
+    return not any(re.search(rf"\b{re.escape(w)}\b", first.lower()) for w in words)
 
 
 @lru_cache(maxsize=1)

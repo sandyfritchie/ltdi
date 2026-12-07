@@ -262,7 +262,8 @@ def main(argv=None):
         print(f"  {t} -> {code or '?'} ({how or 'no language found'}; {secs and round(secs)}s; {m.get('licence')})", flush=True)
         if t[5:] in SKIP:
             continue
-        if not code or not m.get("mp3") or not secs or not MIN_SECONDS <= secs <= MAX_SECONDS or not free(m.get("licence", "")):
+        # only Commons' own file server, as the page plays it directly
+        if not code or not (m.get("mp3") or "").startswith("https://upload.wikimedia.org/") or not secs or not MIN_SECONDS <= secs <= MAX_SECONDS or not free(m.get("licence", "")):
             continue
         by_lang.setdefault(code, []).append({"language": code, "file": t[5:], "mp3": m["mp3"], "seconds": round(secs, 1),
                                              "licence": m.get("licence", ""), "artist": READERS.get(t[5:], m.get("artist", "")), "how": how,

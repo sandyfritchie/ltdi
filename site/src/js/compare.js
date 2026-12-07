@@ -1,7 +1,7 @@
 // Compare: which languages providers support now. Either one technology across several providers
 // (Google and Apple speech-to-text), or one provider across several technologies; never both at once.
 // Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts.
-import { $, BY, CFG, LANGS, LH, esc, people } from './core.js';
+import { $, flash, BY, CFG, LANGS, LH, esc, people } from './core.js';
 import {
   COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, regionPicker, regionSel, reopen, reopenCountries,
   setCountryQuery, vSpk, wireCountries
@@ -80,6 +80,7 @@ function cmpScope() {
   return `${cmp.langs ? 'shortlisted ' : ''}${tiers.length ? `${list(tiers)} languages` : 'languages'}${where.length ? ` of ${list(where)}` : ''}`;
 }
 export function comparePage() {
+  if (location.hash !== cmpHash()) history.replaceState(history.state, '', cmpHash());  // the filters in view, in the address from the start
   const cols = cmpCols(), rows = cmpRows(cols), shown = rows.slice(0, cmp.n);
   const count = i => rows.filter(r => r.lv[i] !== 'none').length;
   const head = ([t, p], i) => {
@@ -134,7 +135,7 @@ export function comparePage() {
     setTimeout(() => URL.revokeObjectURL(a.href), 0);
   };
   $('#cm-link').onclick = async e => {
-    try { await navigator.clipboard.writeText(location.href.split('#')[0] + cmpHash()); e.target.textContent = 'Link copied'; } catch (err) { e.target.textContent = 'Copy the address bar'; }
+    try { await navigator.clipboard.writeText(location.href.split('#')[0] + cmpHash()); flash(e.target, 'Link copied'); } catch (err) { flash(e.target, 'Copy the address bar'); }
   };
   wireMsel('cmregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('cmregwrap'); });
   wireCountries('cmctrywrap', () => { redraw(); reopenCountries('cmctrywrap'); });

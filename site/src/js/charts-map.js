@@ -128,7 +128,6 @@ export function onMap(l) { return mapMajors || !MAP_MAJORS.has(l.code) || l.code
 let mapView = null;  // the map's zoom, kept while the map page redraws (switching areas and dots, say)
 // Map view: the areas where languages are spoken, shaded by tier (Glottography), or a dot per language
 let mapMode = 'areas';
-const SOFT_MIN = 2400;  // the least blur of the language areas, as a fraction of the map's width
 export let AREAS = GEO && GEO.areas;  // embedded with the basemap
 // Natural Earth 50m outlines (data/borders.json), fetched the first time the map is zoomed to chosen
 // countries; until they arrive the world map's own (110m) are drawn, then the map redraws in place
@@ -230,8 +229,8 @@ function mapSection() {
   const legendLabels = TIER_LABEL;
   const areasOn = mapMode === 'areas' && AREAS;
   const toggle = AREAS ? `<div class="chips mapmode" role="group" aria-label="Map view">
-      <button class="chip" data-mode="areas" aria-pressed="${!!areasOn}">Areas</button>
-      <button class="chip" data-mode="dots" aria-pressed="${!areasOn}">Languages</button></div>` : '';
+      <button type="button" class="chip" data-mode="areas" aria-pressed="${!!areasOn}">Areas</button>
+      <button type="button" class="chip" data-mode="dots" aria-pressed="${!areasOn}">Languages</button></div>` : '';
   let layer = dots, legend;
   if (areasOn) {
     // a region is a place here: its frame, with every area in it at full strength (English and Spanish
@@ -264,7 +263,7 @@ function mapSection() {
     <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><label class="switch"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish, Portuguese and Arabic</label>${toggle}</div></div>
     <div class="legend map" style="${keyCols(keys, legendLabels)}">${legend}</div>
     <div class="mapwrap"><div class="mapctl">
-        <button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button><button id="zreset" class="reset" aria-label="Reset zoom" title="Reset">⟲</button>
+        <button type="button" id="zin" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="zreset" class="reset" aria-label="Reset zoom" title="Reset">⟲</button>
       </div><svg id="worldmap"${F ? ' class="focusing"' : ''} viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Map of ${GEO.points.length} languages; ${LANGS.length} scored">
       ${areasOn ? `<defs><clipPath id="landclip"><path d="${land}"/></clipPath></defs>` : ''}
       <path d="${land}" fill="var(--land)" stroke="var(--surface)" stroke-width="0.8" vector-effect="non-scaling-stroke"/>
@@ -292,7 +291,6 @@ function bindMap() {
   const { width: W, height: H } = GEO.basemap;
   let vb = mapView ? { ...mapView } : { x: 0, y: 0, w: W, h: H }, raf = 0;
   const k = () => W / vb.w;
-  const soft = document.getElementById('softblur');
   // Language names keep about 13px on screen; where two would overlap, the one listed first (more
   // speakers) stays
   const labs = [...svg.querySelectorAll('.alabels text')];
@@ -311,9 +309,6 @@ function bindMap() {
   const apply = () => {
     svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
     mapView = { ...vb };
-    // about 2px on screen at the whole-world view; zoomed in, never less than a fixed share of the map,
-    // so the atlas's simplified outlines read as soft areas rather than angular polygons
-    if (soft) soft.setAttribute('stdDeviation', Math.max(vb.w / 450, W / SOFT_MIN).toFixed(3));
     placeLabels();
     svg.querySelectorAll('.cring').forEach(c => c.setAttribute('r', (vb.w * 0.025).toFixed(3)));
     cancelAnimationFrame(raf);
@@ -612,7 +607,7 @@ export function charts() {
         const when = (P[i].endsWith('-06') ? 'Mid ' : 'End ') + P[i].slice(0, 4);
         const tip = `<b>${when}</b><br>${histMode === 'speakers' ? `${people(v)} speakers` : `${v} of ${N} languages`}${gained.length ? `<br>New: ${names(gained)}` : ''}`;
         const w = (W - L - R) / (P.length - 1);
-        return `<rect x="${(px - w / 2).toFixed(1)}" y="${T}" width="${w.toFixed(1)}" height="${Ht - T - B}" fill="transparent" data-tip="${esc(tip)}"/>`;
+        return `<rect x="${(px - w / 2).toFixed(1)}" y="${T}" width="${w.toFixed(1)}" height="${Ht - T - B}" fill="transparent" tabindex="0" role="img" aria-label="${esc(tip.replace(/<br>/g, ', ').replace(/<[^>]+>/g, ''))}" data-tip="${esc(tip)}"/>`;
       }).join('');
       return `<div class="panel"><h4>${esc(label)}</h4><div class="now">${histMode === 'speakers' ? `${people(last[2])} speakers now` : `${last[2]} of ${N.toLocaleString()} languages now`}</div>
         <svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${esc(label)}: ${pts.map(([, , v, i]) => `${P[i]} ${v}`).join(', ')}">
@@ -639,7 +634,7 @@ export function charts() {
         <line x1="${AL}" x2="${AW - AR}" y1="${AH - AB}" y2="${AH - AB}" stroke="var(--rule)"/>
         ${gs.map(([i, g, v]) => { const h = v ? Math.max(2, (AH - AT - AB) * v / gTop) : 0, when = (P[i].endsWith('-06') ? 'First half of ' : 'Second half of ') + P[i].slice(0, 4);
           return `${h ? `<rect x="${(ax(i) + 2).toFixed(1)}" y="${(AH - AB - h).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="var(--accent)"/>` : ''}${g.length && v / gTop > 0.06 ? `<text x="${(ax(i) + bw / 2).toFixed(1)}" y="${(AH - AB - h - 4).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--ink)">${histMode === 'speakers' ? people(v) : g.length}</text>` : ''}
-            <rect x="${ax(i).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${AH}" fill="transparent" data-tip="${esc(`<b>${when}</b><br>${g.length ? `${g.length} ${g.length === 1 ? 'language' : 'languages'} added${histMode === 'speakers' ? ` (${people(v)} speakers)` : ''}: ${names(g)}` : 'None added'}`)}"/>`; }).join('')}
+            <rect x="${ax(i).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${AH}" fill="transparent" tabindex="0" role="img" aria-label="${esc(`${when}: ${g.length ? `${g.length} ${g.length === 1 ? 'language' : 'languages'} added` : 'none added'}`)}" data-tip="${esc(`<b>${when}</b><br>${g.length ? `${g.length} ${g.length === 1 ? 'language' : 'languages'} added${histMode === 'speakers' ? ` (${people(v)} speakers)` : ''}: ${names(g)}` : 'None added'}`)}"/>`; }).join('')}
       </svg></div>`).join('')}
       <div class="added-row"><div></div><svg viewBox="0 0 ${AW} 16" aria-hidden="true">${P.map((p, i) => p.endsWith('-12') ? `<text x="${(ax(i)).toFixed(1)}" y="12" text-anchor="middle" font-size="11" fill="var(--muted)">${p.slice(0, 4)}</text>` : '').join('')}</svg></div></div>` : '';
     multiples = series.length ? `<div class="multiples">${multiples}</div>`

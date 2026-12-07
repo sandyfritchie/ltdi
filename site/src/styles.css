@@ -492,7 +492,7 @@ details[open] > summary .tw, details[open] > summary > .tech-h > .tw { transform
 details.more .dd-title, .srcpanel .dd-title { font-size: 14px; color: var(--muted); }
 details.prov > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
 .tech-h b { font-weight: 600; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sr, .sronly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }  /* for screen readers only */
 /* For keyboard users: out of sight until tabbed to, then over the page's top corner (nothing moves) */
 .skip { position: absolute; left: 8px; top: -200px; z-index: 100; padding: 8px 14px; border: 2px solid var(--ink);
   border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
@@ -711,7 +711,6 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 .plan-l select { font: 15px var(--font-body); padding: 6px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--ink); max-width: 100%; }
 .plan-paste textarea { width: 100%; box-sizing: border-box; font: 14px var(--font-mono); padding: 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--ink); }
 #view .code { overflow-wrap: anywhere; }  /* long addresses (the API's) wrap on phones */
-.sronly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .plan-l select { min-width: 15em; }
 .plan-paste { margin-top: 12px; }
 @media (max-width: 700px) { .plan-paste textarea { min-height: 7.6em; } }

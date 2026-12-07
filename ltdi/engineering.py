@@ -66,7 +66,9 @@ def lookalikes() -> dict[str, list[tuple[str, str]]]:
         return {}
     langs = {l["code"]: l for l in _languages()}
     out: dict[str, list[tuple[str, str]]] = {}
-    for r in csv.DictReader(path.open(encoding="utf-8")):
+    with path.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
         if not r["subset"].endswith("_Latn") or r["language"] not in langs:
             continue
         share = {k.lower(): float(v) for k, v in (x.split(":") for x in r["scripts"].split())}
@@ -74,9 +76,12 @@ def lookalikes() -> dict[str, list[tuple[str, str]]]:
         for block, table in LOOKALIKE.items():
             if share.get(SCRIPT_OF[block], 0) < MIN_SHARE or SCRIPT_OF[block] in own:
                 continue
+            # most of the letters it uses from that script look like Latin ones: a stray other letter (a
+            # quoted word) doesn't hide them, but whole passages, mostly letters with no look-alike, still don't count
             used = [c for c in r["letters"] if unicodedata.name(c, "").startswith(block)]
-            if used and all(c in table for c in used):
-                out.setdefault(r["language"], []).extend((c, table[c]) for c in used)
+            alike = [c for c in used if c in table]
+            if alike and len(alike) * 2 > len(used):
+                out.setdefault(r["language"], []).extend((c, table[c]) for c in alike)
     return out
 
 
@@ -89,16 +94,12 @@ def _languages() -> list[dict]:
 def flags(lang: dict, meta: dict[str, dict], looks: dict[str, list]) -> list[str]:
     scripts = lang.get("scripts") or []
     out = []
-    m = meta.get(scripts[0]) if scripts else None
-    if m:
-        if m.get("rtl") == "YES":
-            out.append("rtl")
-        if m.get("shapingReq") == "YES":
-            out.append("shaping")
-        if m.get("lbLetters") == "YES":
-            out.append("nospace")
-        if m.get("ime") == "YES":
-            out.append("ime")
+    # from every script it's written in, not only the main one (Bambara's N'Ko is right to left)
+    for sc in scripts:
+        m = meta.get(sc) or {}
+        for key, flag in (("rtl", "rtl"), ("shapingReq", "shaping"), ("lbLetters", "nospace"), ("ime", "ime")):
+            if m.get(key) == "YES" and flag not in out:
+                out.append(flag)
     if len(scripts) > 1:
         out.append("scripts")
     if lang["code"] in looks:

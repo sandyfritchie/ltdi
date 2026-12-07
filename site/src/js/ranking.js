@@ -65,7 +65,7 @@ const SORTS = {
 };
 function sortBtn(key, inner = SORTS[key][0]) {
   const on = sortBy === key, arr = on ? (sortDir === SORTS[key][2] ? (SORTS[key][2] > 0 ? '▲' : '▼') : (SORTS[key][2] > 0 ? '▼' : '▲')) : '';
-  return `<button class="sort" data-sort="${key}" aria-pressed="${on}" title="Sort by ${esc(SORTS[key][0].toLowerCase())}${on ? ' (select again to reverse)' : ''}">${inner}<span class="arr" aria-hidden="true">${arr}</span></button>`;
+  return `<button type="button" class="sort" data-sort="${key}" aria-pressed="${on}" title="Sort by ${esc(SORTS[key][0].toLowerCase())}${on ? ' (select again to reverse)' : ''}">${inner}<span class="arr" aria-hidden="true">${arr}</span></button>`;
 }
 function rankHead() {
   const aria = k => sortBy === k ? ` aria-sort="${(sortDir === SORTS[k][2]) === (SORTS[k][2] > 0) ? 'ascending' : 'descending'}"` : '';
@@ -246,8 +246,8 @@ export function ranking() {
     $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && provider === 'All' && !showGaps && !q;
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
-    $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
-      + `<button class="chip more" id="rankall">Show all ${all.length.toLocaleString()}</button>` : '';
+    $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button type="button" class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
+      + `<button type="button" class="chip more" id="rankall">Show all ${all.length.toLocaleString()}</button>` : '';
     const btn = $('#rankall'); if (btn) btn.onclick = () => { rankAll = true; draw(); };
     const more = $('#rank100'); if (more) more.onclick = () => { rankShown += RANK_PAGE; draw(); };
     $('#rows').innerHTML = rows.map(l => `

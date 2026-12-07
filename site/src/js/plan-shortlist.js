@@ -3,7 +3,7 @@
 // service's list, or a pasted list); the languages not yet supported are ranked by the people they
 // would reach online in five years, with what already exists for each. State lives in the address
 // (#plan?t=...&from=...), so a plan can be shared.
-import { $, ALL, BY, CFG, DATA, LANGS, LH, RES, big, csvText, curRoute, download, esc, markScrollables, need, people, tierOf } from './core.js';
+import { $, flash, ALL, BY, CFG, DATA, LANGS, LH, RES, big, csvText, curRoute, download, esc, markScrollables, need, people, tierOf } from './core.js';
 import {
   COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryIn, famScriptFromParams, famScriptParams, famSel, familyPicker, inFamily, inScript, scriptPicker, scriptSel, countryPicker, countrySel, inCountry, inRegion, narrowed, pruneCountries,
   regionPicker, regionSel, reopen, reopenCountries, setCountryQuery, vOn, vOnline5, wireCountries
@@ -146,11 +146,11 @@ function planRows() {
   const nAttention = plan.from === 'under' ? rows.filter(r => r.l.under && 'dq'.includes(r.l.under[plan.t])).length : 0;
   return { T, voice, rows, total, base, supported, unknown, baseName, nAttention, nSupported: considered.filter(l => supported.has(l.code)).length };
 }
-function planCells(r, T, sl = false) {
+function cellsFor(r, T, sl = false) {
   const l = r.l, cons = [...(T.consumer || [])], baseId = !sl && plan.from.startsWith('svc:') ? plan.from.slice(4) : null;
   const others = cons.filter(id => id !== baseId), nOn = others.filter(id => l._offers.has(id)).length;
   const reg = (T.regional || []).filter(id => id !== baseId && l._offers.has(id)).map(id => SVC[id][0]);
-  const models = (T.open || []).filter(id => id !== baseId && l._offers.has(id) && !(plan.com && RES[id] && RES[id].commercial === 'no')).map(id => PLAN_SHORT[id] || (SVC[id] || [id])[0]);
+  const models = (T.open || []).filter(id => id !== baseId && l._offers.has(id) && !(plan.com && RES[id] && RES[id].commercial !== 'yes')).map(id => PLAN_SHORT[id] || (SVC[id] || [id])[0]);
   let data = '—', have, kinds = null;
   if (PLAN_VOICE.has(plan.t)) {
     kinds = speechKinds(l); have = trainHours(kinds);
@@ -171,6 +171,11 @@ function planCells(r, T, sl = false) {
   const locales = cs.flatMap(c => scriptsIn(c).map(sc => `${l.code}-${sc}-${c.toUpperCase()}`));
   if (!cs.length) scripts.push(...l._sc.slice(0, 1));
   return { scripts, locales, others: `${nOn} of ${others.length}${reg.length ? ` + ${reg.join(', ')}` : ''}`, models: models.join(', ') || '—', data, kinds, short, need, countries: cs, qual: planQual(l) };
+}
+// worked out once per row and table: the sort and the row both need them
+function planCells(r, T, sl = false) {
+  if (!r._cells || r._cells[0] !== T || r._cells[1] !== sl) r._cells = [T, sl, cellsFor(r, T, sl)];
+  return r._cells[2];
 }
 // up to four country codes, then how many more
 // up to four country codes, then how many more; where it's official (CLDR) in bold
@@ -325,11 +330,11 @@ export function shortlistPage() {
   if ($('#sl-pack-csv')) $('#sl-pack-csv').onclick = async () => download(packCSV(await builderPack(P.rows.map(r => r.l))), 'ltdi-builder-pack.csv');
   if ($('#sl-pack-json')) $('#sl-pack-json').onclick = async () => download(JSON.stringify(await builderPack(P.rows.map(r => r.l)), null, 2), 'ltdi-builder-pack.json', 'application/json');
   $('#sl-link').onclick = async e => {
-    try { await navigator.clipboard.writeText(location.href.split('#')[0] + slHash()); e.target.textContent = 'Link copied'; } catch (err) { e.target.textContent = 'Copy the address bar'; }
+    try { await navigator.clipboard.writeText(location.href.split('#')[0] + slHash()); flash(e.target, 'Link copied'); } catch (err) { flash(e.target, 'Copy the address bar'); }
   };
   $('#sl-clear').onclick = e => {
     if (e.target.dataset.armed) { shortlist = []; saveShortlist(); redraw(); }
-    else { e.target.dataset.armed = '1'; e.target.textContent = 'Select to confirm'; }
+    else { e.target.dataset.armed = '1'; flash(e.target, 'Select to confirm', 3000); }
   };
 }
 
@@ -355,7 +360,7 @@ function planSorted(rows, T, sl) {
 }
 function psBtn(key, label) {
   const on = plan.s === key, S = PLAN_SORTS[key], dir = plan.d || S[0];
-  return `<button class="sort" data-psort="${key}" aria-pressed="${on}" title="Sort by this column${on ? ' (select again to reverse)' : ''}">${label}<span class="arr" aria-hidden="true">${on ? (dir > 0 ? '▲' : '▼') : ''}</span></button>`;
+  return `<button type="button" class="sort" data-psort="${key}" aria-pressed="${on}" title="Sort by this column${on ? ' (select again to reverse)' : ''}">${label}<span class="arr" aria-hidden="true">${on ? (dir > 0 ? '▲' : '▼') : ''}</span></button>`;
 }
 const psAria = key => plan.s === key ? ` aria-sort="${(plan.d || PLAN_SORTS[key][0]) > 0 ? 'ascending' : 'descending'}"` : '';
 function planSortClick(key) {
@@ -403,10 +408,11 @@ function wirePlanTable(P, redraw) {
   };
   $('#pl-link').onclick = async e => {
     const url = location.href.split('#')[0] + planHash();
-    try { await navigator.clipboard.writeText(url); e.target.textContent = 'Link copied'; } catch (err) { e.target.textContent = 'Copy the address bar'; }
+    try { await navigator.clipboard.writeText(url); flash(e.target, 'Link copied'); } catch (err) { flash(e.target, 'Copy the address bar'); }
   };
 }
 export function planPage() {
+  if (location.hash !== planHash()) history.replaceState(history.state, '', planHash());  // the filters in view, in the address from the start
   const P = planRows(), T = P.T;
   // by provider, alphabetically (open source last), then product
   const svcOpts = [...(T.consumer || []), ...(T.regional || []), ...(T.open || [])].filter(id => SVC[id])

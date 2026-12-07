@@ -222,6 +222,8 @@ document.getElementById('go').addEventListener('change', e => {
 });
 const DIMS = [['tech', 't', '--tech'], ['data', 'd', '--data']];  // the order on a language's page
 const $ = (s, el = document) => el.querySelector(s);
+// A link to a source: http and https addresses only (anything else from upstream data goes nowhere)
+const safeUrl = u => /^https?:\/\//i.test(u = String(u ?? '').trim()) ? esc(u) : '#';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Where the floor lifts a dimension, its unfloored score: what the rank goes by among languages the floor puts level
 const rawText = l => l.raw ? `Before the floor of ${DATA.config.meta.floor}: ${DIMS.filter(([k]) => k in l.raw).map(([k]) => `${CFG[k].label.toLowerCase()} ${l.raw[k].toFixed(3)}`).join(', ')}` : '';
@@ -275,6 +277,11 @@ function download(text, name, type = 'text/csv') {
 }
 // At the foot of a page's Sources: the language's JSON file and the whole database
 const dataLinks = code => `<p class="note srclinks"><a href="${PATHS ? '' : 'https://langtechindex.org'}/api/v1/languages/${code}.json">JSON API</a> · <a href="#download">Full database</a></p>`;
+// A button's label for a moment (Link copied), then its own again
+function flash(el, text, ms = 2000) {
+  el._label ??= el.textContent; el.textContent = text;
+  clearTimeout(el._flash); el._flash = setTimeout(() => { el.textContent = el._label; delete el.dataset.armed; }, ms);
+}
 const bar = (v, color) => `<div class="bar"><i style="width:${(v * 100).toFixed(1)}%;${color ? `background:var(${color})` : ''}"></i></div>`;
 // for other modules, which can read these bindings but not assign them
 function setNavFilter(v) { navFilter = v; }
@@ -341,7 +348,8 @@ function vOn(l) {
   if (!narrowed()) return l.online;
   const k = inViewCounts(l), rate = l.speakers && l.online ? l.online / l.speakers : null;
   if (k === null) return l.online;
-  const on = k.reduce((n, [c, x]) => n + x * (COUNTRY_ONLINE[c] ?? rate ?? 0), 0);
+  // a place with a population but no internet figure counts as nobody online, as in People
+  const on = k.reduce((n, [c, x]) => n + x * (COUNTRY_ONLINE[c] ?? (c in COUNTRY_POP ? 0 : rate ?? 0)), 0);
   return on || (rate == null ? null : 0);
 }
 // People rather than speakers: in each country, the speakers of the languages in view, but never more than
@@ -590,7 +598,7 @@ async function opportunities(lang) {
     </div>
     ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${byTeam.length} ${byTeam.length === 1 ? 'opportunity' : 'opportunities'}</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : '<h2 class="sronly">Opportunities</h2>'}
     ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">Nothing matches these filters.</p>'}
-    ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
+    ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button type="button" class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button type="button" class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
   if ($('#op-var')) $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   // every opportunity the filters and menus leave in, in the list's order
   $('#op-csv').onclick = () => download(csvText([['rank', 'language', 'code', 'opportunity', 'teams', 'effort', 'priority', 'page'],
@@ -652,7 +660,7 @@ async function oppDetail(id) {
   const kit = o.kit.length ? `<div class="tablebox"><table class="otab">
       <thead><tr><th>Resource</th><th>What it is</th><th>Quantity/Availability</th><th>Licence</th><th>Commercial use</th></tr></thead>
       <tbody>${kitGroups(o.kit).map(([g, ks], _, all) => (all.length > 1 ? `<tr class="kgroup"><th colspan="5" scope="colgroup">${esc(g)}</th></tr>` : '')
-        + ks.map(k => `<tr><td><a href="${esc(k.link)}" target="_blank" rel="noopener">${esc(k.name)}</a></td><td>${esc(k.what)}</td><td class="nw">${esc(k.size)}</td><td class="nw">${esc(k.licence || '—')}</td><td class="nw${k.commercial === 'yes' ? ' yn-yes' : k.commercial === 'no' ? ' yn-no' : ''}">${esc(COMMERCIAL[k.commercial] || '—')}</td></tr>`).join('')).join('')}</tbody></table></div>`
+        + ks.map(k => `<tr><td><a href="${safeUrl(k.link)}" target="_blank" rel="noopener">${esc(k.name)}</a></td><td>${esc(k.what)}</td><td class="nw">${esc(k.size)}</td><td class="nw">${esc(k.licence || '—')}</td><td class="nw${k.commercial === 'yes' ? ' yn-yes' : k.commercial === 'no' ? ' yn-no' : ''}">${esc(COMMERCIAL[k.commercial] || '—')}</td></tr>`).join('')).join('')}</tbody></table></div>`
     : '<p class="note">No open resources found yet in the sources tracked.</p>';
   // for builders: the writing system's engineering flags, close better-supported relatives in the same
   // script, and load_dataset() lines for the kit's datasets on Hugging Face
@@ -662,7 +670,7 @@ async function oppDetail(id) {
   const bits = [
     flags.length && ['Engineering', esc(flags.join('; '))],
     kin.length && ['Better-supported relatives', kin.map(c => `<a href="${LH(c)}" data-lang="${c}">${esc(BY[c].name)}</a>`).join(', ')],
-    loads.length && ['Load in Python', `<pre class="dbcode" id="loadpy">from datasets import load_dataset\n${esc(loads.join('\n'))}</pre><button class="chip" id="copyload">Copy</button>`],
+    loads.length && ['Load in Python', `<pre class="dbcode" id="loadpy">from datasets import load_dataset\n${esc(loads.join('\n'))}</pre><button type="button" class="chip" id="copyload">Copy</button>`],
   ].filter(Boolean);
   const builders = bits.length ? `<h3 class="panel-h">For builders</h3><div class="tablebox"><table class="otab obuild"><tbody>${bits.map(([h, v]) => `<tr><th scope="row">${h}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>` : '';
   const countries = l.reach_by_country.length ? `<div class="tablebox"><table class="otab opp-reach">
@@ -679,15 +687,15 @@ async function oppDetail(id) {
     const f = facts[i], name = (SVC[i] ? `${SVC[i][0]}${SVC[i][1] ? ` \u2013 ${SVC[i][1]}` : ''}` : '') || L[i] || (f && f.source) || i;
     if (!f) return `<tr><td>${esc(name)}</td><td class="muted">${ROLE_OF[i] === 'measured' ? 'No published result' : 'Not listed'}</td><td class="nw">—</td><td></td></tr>`;
     const v = showValue(f), yn = v === 'Yes' ? ' class="yn-yes"' : v === 'No' ? ' class="yn-no"' : '';
-    return `<tr><td><a href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener">${esc(name)}</a></td><td${yn}>${esc(v)}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td><td>${esc(f.note || '')}</td></tr>`;
+    return `<tr><td><a href="${safeUrl(f.url.split(' ')[0])}" target="_blank" rel="noopener">${esc(name)}</a></td><td${yn}>${esc(v)}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td><td>${esc(f.note || '')}</td></tr>`;
   }).join('');
   const needs = o.steps && o.steps.length ? o.steps : [[o.gap_text || o.title, o.missing], ...(o.also || [])];  // practical steps
   $('#view').innerHTML = `
-    <button class="back" id="back">← Back to ${esc(l.name)}</button>
+    <button type="button" class="back" id="back">← Back to ${esc(l.name)}</button>
     <div class="opp-hero" style="--c:var(--opp)">
       <h2>${esc(l.name)}: ${esc(o.short || o.title)}${slButton(l).replace('class="slbtn"', 'class="slbtn inl"')}</h2>
       ${o.fact ? `<p class="why">${esc(o.fact)}</p>` : ''}
-      <div class="opp-foot"><span></span><button class="chip" id="copylink">Copy link</button></div>
+      <div class="opp-foot"><span></span><button type="button" class="chip" id="copylink">Copy link</button></div>
     </div>
     <h3 class="panel-h">Ready to use</h3>${kit}
     <h3 class="panel-h">Still needed</h3><div class="tablebox"><table class="otab">
@@ -706,7 +714,7 @@ async function oppDetail(id) {
   };
   $('#copylink').onclick = async e => {
     const url = location.href.split('#')[0] + '#opp-' + o.id;
-    try { await navigator.clipboard.writeText(url); e.target.textContent = 'Link copied'; }
+    try { await navigator.clipboard.writeText(url); flash(e.target, 'Link copied'); }
     catch { e.target.textContent = url; }
   };
 }
@@ -769,7 +777,7 @@ const SORTS = {
 };
 function sortBtn(key, inner = SORTS[key][0]) {
   const on = sortBy === key, arr = on ? (sortDir === SORTS[key][2] ? (SORTS[key][2] > 0 ? '▲' : '▼') : (SORTS[key][2] > 0 ? '▼' : '▲')) : '';
-  return `<button class="sort" data-sort="${key}" aria-pressed="${on}" title="Sort by ${esc(SORTS[key][0].toLowerCase())}${on ? ' (select again to reverse)' : ''}">${inner}<span class="arr" aria-hidden="true">${arr}</span></button>`;
+  return `<button type="button" class="sort" data-sort="${key}" aria-pressed="${on}" title="Sort by ${esc(SORTS[key][0].toLowerCase())}${on ? ' (select again to reverse)' : ''}">${inner}<span class="arr" aria-hidden="true">${arr}</span></button>`;
 }
 function rankHead() {
   const aria = k => sortBy === k ? ` aria-sort="${(sortDir === SORTS[k][2]) === (SORTS[k][2] > 0) ? 'ascending' : 'descending'}"` : '';
@@ -950,8 +958,8 @@ function ranking() {
     $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && provider === 'All' && !showGaps && !q;
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
-    $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
-      + `<button class="chip more" id="rankall">Show all ${all.length.toLocaleString()}</button>` : '';
+    $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button type="button" class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
+      + `<button type="button" class="chip more" id="rankall">Show all ${all.length.toLocaleString()}</button>` : '';
     const btn = $('#rankall'); if (btn) btn.onclick = () => { rankAll = true; draw(); };
     const more = $('#rank100'); if (more) more.onclick = () => { rankShown += RANK_PAGE; draw(); };
     $('#rows').innerHTML = rows.map(l => `
@@ -1058,7 +1066,7 @@ const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_g
 // YODAS2's YouTube audio, for text-to-speech)
 const notFor = (i, t) => ((RES[i] || {}).not_for || '').split(' ').includes(t);
 function readiness(l, t, o = { com: false, q: 'all' }) {
-  const has = id => l._offers.has(id) && !(o.com && RES[id] && RES[id].commercial === 'no');
+  const has = id => l._offers.has(id) && !(o.com && RES[id] && RES[id].commercial !== 'yes');  // commercially usable: marked yes, not "varies"
   const fl = k => (l.rk || '').includes(k), ww = l.ww || 0;
   const barred = Object.entries(l.sd || {}).reduce((n, [i, v]) => n + (notFor(i, t) && !(o.com && (RES[i] || {}).commercial !== 'yes') ? v : 0), 0);
   // the hours Plan's Ready to build asks for: 100 to train speech-to-text, 10 for a voice
@@ -1169,7 +1177,7 @@ function svcTile(id, facts) {  // a language's own support only: a written stand
   // figures, features and levels are in "Sources", not on the tile; hover still has the source
   const hover = [f.source, lo ? 'Not in the app\u2019s language setting. The provider says the assistant can be used in other languages too, so the Index leaves this out rather than counting it as missing.' : ''].filter(Boolean).join('\n');
   const res = measured && on ? result(f) : '';
-  return `<a class="tile ${res ? 'res' : on ? 'on' : 'off'}"${pv} href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
+  return `<a class="tile ${res ? 'res' : on ? 'on' : 'off'}"${pv} href="${safeUrl(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
     ${res ? '' : `<span class="mark" aria-hidden="true">${on ? '✓' : '–'}</span>`}
     <div>${by}<b>${esc(name)}</b>${res ? `<span class="res-l"><span class="res-v">${esc(res)}</span><small>${esc(kind)}</small></span>` : `<small>${lo ? 'Not in app settings' : esc(kind)}</small>`}</div></a>`;
 }
@@ -1190,14 +1198,14 @@ function localeTile(g) {
   if (!g) return `<div class="tile off"><span class="mark" aria-hidden="true">–</span><div><span class="by">Unicode CLDR</span><b>Locale data</b><small><span class="vis">Not in CLDR</span></small></div></div>`;
   const lv = Math.round(g.value);
   const below = !lv && /below basic/.test(g.note);
-  return `<a class="tile ${lv ? 'on' : 'off'}" href="${esc(g.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc([g.source, g.note].filter(Boolean).join('\n'))}">
+  return `<a class="tile ${lv ? 'on' : 'off'}" href="${safeUrl(g.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc([g.source, g.note].filter(Boolean).join('\n'))}">
     <span class="mark" aria-hidden="true">${lv ? '✓' : '–'}</span>
     <div><span class="by">Unicode CLDR</span><b>Locale data</b><small>${lv ? 'Dates and numbers' : `<span class="vis">${below ? 'Below basic' : 'Not in CLDR'}</span>`}</small></div></a>`;
 }
 // SIL's locale data (SLDR), shown where it has the language
 function sldrTile(g) {
   if (!g || !g.value) return '';
-  return `<a class="tile on" href="${esc(g.url)}" target="_blank" rel="noopener" title="${esc([g.source, g.note].filter(Boolean).join('\n'))}">
+  return `<a class="tile on" href="${safeUrl(g.url)}" target="_blank" rel="noopener" title="${esc([g.source, g.note].filter(Boolean).join('\n'))}">
     <span class="mark" aria-hidden="true">✓</span>
     <div><span class="by">SIL SLDR</span><b>Locale data</b><small>Character set</small></div></a>`;
 }
@@ -1220,7 +1228,7 @@ function speechSets(l, facts) {
   const rows = sets.map(([i, h]) => {
     const f = facts[i], R = RES[i] || {}, u = (f.url || '').split(' ')[0], mk = SPEECH_MARK[f.method] || '';
     if (mk) used.add(mk);
-    const name = u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(R.name || f.source)}</a>` : esc(R.name || f.source);
+    const name = u ? `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(R.name || f.source)}</a>` : esc(R.name || f.source);
     return `<tr><td>${name}</td><td class="num">${esc(fmtH(h))}${mk ? `<sup class="mk">${mk}</sup>` : ''}</td><td class="nw">${esc(COMMERCIAL[R.commercial] || '')}</td><td>${esc(brevity(f.note))}</td></tr>`;
   });
   return `${ptable(['Dataset', 'Hours', 'Commercial use', 'Notes'], rows, 'pt-speech')}
@@ -1240,7 +1248,7 @@ function speechDetail(l, facts) {
     ? `<p>${l.shc >= 0.05 ? `${fmtHours(l.shc)} of the ${fmtHours(l.sh)} are licensed for commercial use.` : `None of the ${fmtHours(l.sh)} are licensed for commercial use.`}</p>` : '';
   const lic = l.licensed && l.licensed.length
     ? `<p class="prov-sub">Non-open data</p>${ptable(['Dataset', 'Hours', 'Access', 'Notes'], licensedShown(l.licensed).map(([name, steward, task, h, licence, paid, url, where]) =>
-      `<tr><td><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${esc(licPrice(licence) || (paid === 'yes' ? 'For a fee' : 'Data licence'))}</td><td>${esc(licNotes(steward, task, where))}</td></tr>`), 'pt-speech')}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more, listed in the database download</span></p>` : ''}` : '';
+      `<tr><td><a href="${safeUrl(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${esc(licPrice(licence) || (paid === 'yes' ? 'For a fee' : 'Data licence'))}</td><td>${esc(licNotes(steward, task, where))}</td></tr>`), 'pt-speech')}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more, listed in the database download</span></p>` : ''}` : '';
   if (!sets && !usable && !lic) return '';
   return `<div class="prov-speech"><h4>Speech data</h4>${usable}${sets}${lic}</div>`;  // its heading as the table's groups
 }
@@ -1262,7 +1270,6 @@ const NOTE_RULES = [
   [/^([\d,]+) datasets; ([\d,]+) tagged with more than 20 languages, counted in part.*$/, '$2 of $1 with 20+ languages, counted in part'],
   [/^[\d,]+ expressions in ([\d,]+) entries \(an expression with one of its meanings\), in (\d+ variet(?:y|ies))$/, '$1 entries in $2'],
   [/ ?Test set: .*$/, ''],
-  [/Counted from [^.;]+[.;]?\s*/g, ''],  // the row says "through" the standard already
   [/^(\w+)-choice .*?: (\d+% is chance)$/, '$1-choice; $2'],
   [/^Zero-shot Global-MMLU score as a percentage of the model's English score.*$/, 'Relative to its English score'],
   [/^Translation from English on FLORES-200 \(chrF, best of three prompts\): about 50 or more reads well, under 30 is often hard to use$/, '50+ reads well; under 30 is hard to use'],
@@ -1330,7 +1337,7 @@ const host = u => (u.match(/^https?:\/\/(?:www\.)?([^/]+)/) || [, u])[1];
 const lastPart = u => { const p = (u.match(/\/([^/?#]+)\/?(?:[?#].*)?$/) || [, host(u)])[1]; return /^\d+$/.test(p) ? 'More' : p.length > 16 ? p.slice(0, 15) + '…' : p; };
 const srcLinks = (fs, prov) => { const seen = new Set(), out = [];
   for (const f of fs) (f.url || '').split(' ').filter(Boolean).forEach((u, i) => { if (seen.has(u)) return; seen.add(u);
-    out.push(`<a${i ? ' class="small"' : ''} href="${esc(u)}" target="_blank" rel="noopener">${esc(!i ? srcText(f.source, prov) : host(u) !== host(out.first) ? host(u) : lastPart(u))}</a>`); if (!out.first) out.first = u; });
+    out.push(`<a${i ? ' class="small"' : ''} href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(!i ? srcText(f.source, prov) : host(u) !== host(out.first) ? host(u) : lastPart(u))}</a>`); if (!out.first) out.first = u; });
   return out.length ? out.join('<br>') : esc(srcText(fs[0].source, prov)); };
 function provRow(label, f, o = {}) {
   const more = (o.extra || []).filter(g => g && g.source && g.source !== f.source);
@@ -1419,7 +1426,7 @@ function sourcesPanel(l) {
     <td></td><td class="det"></td><td>${l.code === 'ko' ? 'Revised Romanization' : l.code === 'el' ? 'ELOT 743' : 'CLDR\u2019s romanisation rules'}</td></tr>`);
   for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${sm[8] ? esc(sm[4]) : `${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml`}" target="_blank" rel="noopener">${esc(sm[8] || 'UDHR in XML')}</a></td>
     <td></td><td class="det">Article 1</td><td>${esc(sm[3])}</td></tr>`);
-  if (l.hear && l.hear.mp3) info.push(`<tr><td><b>Recording</b></td><td><a href="${esc(l.hear.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></td>
+  if (l.hear && l.hear.mp3) info.push(`<tr><td><b>Recording</b></td><td><a href="${safeUrl(l.hear.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></td>
     <td></td><td class="det">Article 1</td><td>${esc(l.hear.licence || '')}</td></tr>`);
   // the same columns as the table above, named for screen readers
   const infoTable = info.length ? `<div class="prov-speech"><h4>Language information</h4><div class="ptable"><table class="pt-main">${PT_COLS}${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes']).replace('<thead>', '<thead class="sr">')}<tbody>${info.join('')}</tbody></table></div></div>` : '';
@@ -1501,7 +1508,7 @@ function dimPanel(l, key, color) {
       const short = name.replace(/ \(.*\)$/, '').replace(' covering the language', '');
       // the whole tile links to the source: the label's link reaches across it (.dt-link)
       // its name read with the figure ("Web text, 1.2B words"), as the tile shows them
-      const lab = f ? `<a class="dt-link" href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="${esc(`${short}, ${tileValue(f)}`)}">${esc(short)}</a>` : esc(short);
+      const lab = f ? `<a class="dt-link" href="${safeUrl(f.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="${esc(`${short}, ${tileValue(f)}`)}">${esc(short)}</a>` : esc(short);
       const nb = spec.narrowed_by && facts[spec.narrowed_by];  // e.g. how much of the web text is from Bible sites
       const narrow = nb && nb.value >= 0.1 && f && f.value
         ? `<div class="missing">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
@@ -1510,7 +1517,7 @@ function dimPanel(l, key, color) {
     }
     const ms = facts.massive_utterances;
     if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.massive_utterances}<b>${big(ms.value)} requests</b></span>
-        <small><a class="dt-link" href="${esc(ms.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored.</div></div>`);
+        <small><a class="dt-link" href="${safeUrl(ms.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored.</div></div>`);
     body += tileRows('data', dtiles, 'More');
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
@@ -1566,8 +1573,8 @@ function hearBlock(l) {
   if (!h || !h.mp3) return '';
   // a Creative Commons licence that asks for credit is shown with the recording, as it requires
   const cc = /^CC BY/.test(h.licence || '') ? `, ${esc(h.licence)}` : '';
-  const who = h.artist && !/^(unknown|anonymous)/i.test(h.artist) ? `Read by <a href="${esc(h.page)}" target="_blank" rel="noopener">${esc(h.artist)}</a>`
-    : `<a href="${esc(h.page)}" target="_blank" rel="noopener">Recording</a>`;
+  const who = h.artist && !/^(unknown|anonymous)/i.test(h.artist) ? `Read by <a href="${safeUrl(h.page)}" target="_blank" rel="noopener">${esc(h.artist)}</a>`
+    : `<a href="${safeUrl(h.page)}" target="_blank" rel="noopener">Recording</a>`;
   const wave = waveSvg(h.peaks), secs = Math.round(h.seconds);
   return `<div class="hear" role="group" aria-label="Hear Article 1 read aloud">${l.samples ? '' : `
     <p class="hear-cap">Article 1 of the Universal Declaration of Human Rights</p>`}
@@ -1699,8 +1706,8 @@ function countryLine(names, all) {
   const off = names.off.slice(0, cut).map(n => names.regional.has(n) ? `${n} (regional)` : n), rest = names.rest.slice(0, Math.max(0, cut - off.length));
   const text = [off.length ? `Official in ${off.join(', ')}` : '', rest.length ? `${off.length ? 'also ' : ''}${rest.join(', ')}` : ''].filter(Boolean).join('; ');
   if (n <= 1) return esc(text);
-  return all ? `${esc(text)} <button class="linkish" data-more="0">less</button>`
-             : `${esc(text)} <button class="linkish" data-more="1">and ${n} more</button>`;
+  return all ? `${esc(text)} <button type="button" class="linkish" data-more="0">less</button>`
+             : `${esc(text)} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
 }
 function placePanel(l) {
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
@@ -1964,7 +1971,6 @@ function onMap(l) { return mapMajors || !MAP_MAJORS.has(l.code) || l.code === ma
 let mapView = null;  // the map's zoom, kept while the map page redraws (switching areas and dots, say)
 // Map view: the areas where languages are spoken, shaded by tier (Glottography), or a dot per language
 let mapMode = 'areas';
-const SOFT_MIN = 2400;  // the least blur of the language areas, as a fraction of the map's width
 let AREAS = GEO && GEO.areas;  // embedded with the basemap
 // Natural Earth 50m outlines (data/borders.json), fetched the first time the map is zoomed to chosen
 // countries; until they arrive the world map's own (110m) are drawn, then the map redraws in place
@@ -2066,8 +2072,8 @@ function mapSection() {
   const legendLabels = TIER_LABEL;
   const areasOn = mapMode === 'areas' && AREAS;
   const toggle = AREAS ? `<div class="chips mapmode" role="group" aria-label="Map view">
-      <button class="chip" data-mode="areas" aria-pressed="${!!areasOn}">Areas</button>
-      <button class="chip" data-mode="dots" aria-pressed="${!areasOn}">Languages</button></div>` : '';
+      <button type="button" class="chip" data-mode="areas" aria-pressed="${!!areasOn}">Areas</button>
+      <button type="button" class="chip" data-mode="dots" aria-pressed="${!areasOn}">Languages</button></div>` : '';
   let layer = dots, legend;
   if (areasOn) {
     // a region is a place here: its frame, with every area in it at full strength (English and Spanish
@@ -2100,7 +2106,7 @@ function mapSection() {
     <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><label class="switch"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish, Portuguese and Arabic</label>${toggle}</div></div>
     <div class="legend map" style="${keyCols(keys, legendLabels)}">${legend}</div>
     <div class="mapwrap"><div class="mapctl">
-        <button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">−</button><button id="zreset" class="reset" aria-label="Reset zoom" title="Reset">⟲</button>
+        <button type="button" id="zin" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="zreset" class="reset" aria-label="Reset zoom" title="Reset">⟲</button>
       </div><svg id="worldmap"${F ? ' class="focusing"' : ''} viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Map of ${GEO.points.length} languages; ${LANGS.length} scored">
       ${areasOn ? `<defs><clipPath id="landclip"><path d="${land}"/></clipPath></defs>` : ''}
       <path d="${land}" fill="var(--land)" stroke="var(--surface)" stroke-width="0.8" vector-effect="non-scaling-stroke"/>
@@ -2128,7 +2134,6 @@ function bindMap() {
   const { width: W, height: H } = GEO.basemap;
   let vb = mapView ? { ...mapView } : { x: 0, y: 0, w: W, h: H }, raf = 0;
   const k = () => W / vb.w;
-  const soft = document.getElementById('softblur');
   // Language names keep about 13px on screen; where two would overlap, the one listed first (more
   // speakers) stays
   const labs = [...svg.querySelectorAll('.alabels text')];
@@ -2147,9 +2152,6 @@ function bindMap() {
   const apply = () => {
     svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
     mapView = { ...vb };
-    // about 2px on screen at the whole-world view; zoomed in, never less than a fixed share of the map,
-    // so the atlas's simplified outlines read as soft areas rather than angular polygons
-    if (soft) soft.setAttribute('stdDeviation', Math.max(vb.w / 450, W / SOFT_MIN).toFixed(3));
     placeLabels();
     svg.querySelectorAll('.cring').forEach(c => c.setAttribute('r', (vb.w * 0.025).toFixed(3)));
     cancelAnimationFrame(raf);
@@ -2448,7 +2450,7 @@ function charts() {
         const when = (P[i].endsWith('-06') ? 'Mid ' : 'End ') + P[i].slice(0, 4);
         const tip = `<b>${when}</b><br>${histMode === 'speakers' ? `${people(v)} speakers` : `${v} of ${N} languages`}${gained.length ? `<br>New: ${names(gained)}` : ''}`;
         const w = (W - L - R) / (P.length - 1);
-        return `<rect x="${(px - w / 2).toFixed(1)}" y="${T}" width="${w.toFixed(1)}" height="${Ht - T - B}" fill="transparent" data-tip="${esc(tip)}"/>`;
+        return `<rect x="${(px - w / 2).toFixed(1)}" y="${T}" width="${w.toFixed(1)}" height="${Ht - T - B}" fill="transparent" tabindex="0" role="img" aria-label="${esc(tip.replace(/<br>/g, ', ').replace(/<[^>]+>/g, ''))}" data-tip="${esc(tip)}"/>`;
       }).join('');
       return `<div class="panel"><h4>${esc(label)}</h4><div class="now">${histMode === 'speakers' ? `${people(last[2])} speakers now` : `${last[2]} of ${N.toLocaleString()} languages now`}</div>
         <svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${esc(label)}: ${pts.map(([, , v, i]) => `${P[i]} ${v}`).join(', ')}">
@@ -2475,7 +2477,7 @@ function charts() {
         <line x1="${AL}" x2="${AW - AR}" y1="${AH - AB}" y2="${AH - AB}" stroke="var(--rule)"/>
         ${gs.map(([i, g, v]) => { const h = v ? Math.max(2, (AH - AT - AB) * v / gTop) : 0, when = (P[i].endsWith('-06') ? 'First half of ' : 'Second half of ') + P[i].slice(0, 4);
           return `${h ? `<rect x="${(ax(i) + 2).toFixed(1)}" y="${(AH - AB - h).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="var(--accent)"/>` : ''}${g.length && v / gTop > 0.06 ? `<text x="${(ax(i) + bw / 2).toFixed(1)}" y="${(AH - AB - h - 4).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--ink)">${histMode === 'speakers' ? people(v) : g.length}</text>` : ''}
-            <rect x="${ax(i).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${AH}" fill="transparent" data-tip="${esc(`<b>${when}</b><br>${g.length ? `${g.length} ${g.length === 1 ? 'language' : 'languages'} added${histMode === 'speakers' ? ` (${people(v)} speakers)` : ''}: ${names(g)}` : 'None added'}`)}"/>`; }).join('')}
+            <rect x="${ax(i).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${AH}" fill="transparent" tabindex="0" role="img" aria-label="${esc(`${when}: ${g.length ? `${g.length} ${g.length === 1 ? 'language' : 'languages'} added` : 'none added'}`)}" data-tip="${esc(`<b>${when}</b><br>${g.length ? `${g.length} ${g.length === 1 ? 'language' : 'languages'} added${histMode === 'speakers' ? ` (${people(v)} speakers)` : ''}: ${names(g)}` : 'None added'}`)}"/>`; }).join('')}
       </svg></div>`).join('')}
       <div class="added-row"><div></div><svg viewBox="0 0 ${AW} 16" aria-hidden="true">${P.map((p, i) => p.endsWith('-12') ? `<text x="${(ax(i)).toFixed(1)}" y="12" text-anchor="middle" font-size="11" fill="var(--muted)">${p.slice(0, 4)}</text>` : '').join('')}</svg></div></div>` : '';
     multiples = series.length ? `<div class="multiples">${multiples}</div>`
@@ -3073,11 +3075,11 @@ function planRows() {
   const nAttention = plan.from === 'under' ? rows.filter(r => r.l.under && 'dq'.includes(r.l.under[plan.t])).length : 0;
   return { T, voice, rows, total, base, supported, unknown, baseName, nAttention, nSupported: considered.filter(l => supported.has(l.code)).length };
 }
-function planCells(r, T, sl = false) {
+function cellsFor(r, T, sl = false) {
   const l = r.l, cons = [...(T.consumer || [])], baseId = !sl && plan.from.startsWith('svc:') ? plan.from.slice(4) : null;
   const others = cons.filter(id => id !== baseId), nOn = others.filter(id => l._offers.has(id)).length;
   const reg = (T.regional || []).filter(id => id !== baseId && l._offers.has(id)).map(id => SVC[id][0]);
-  const models = (T.open || []).filter(id => id !== baseId && l._offers.has(id) && !(plan.com && RES[id] && RES[id].commercial === 'no')).map(id => PLAN_SHORT[id] || (SVC[id] || [id])[0]);
+  const models = (T.open || []).filter(id => id !== baseId && l._offers.has(id) && !(plan.com && RES[id] && RES[id].commercial !== 'yes')).map(id => PLAN_SHORT[id] || (SVC[id] || [id])[0]);
   let data = '—', have, kinds = null;
   if (PLAN_VOICE.has(plan.t)) {
     kinds = speechKinds(l); have = trainHours(kinds);
@@ -3098,6 +3100,11 @@ function planCells(r, T, sl = false) {
   const locales = cs.flatMap(c => scriptsIn(c).map(sc => `${l.code}-${sc}-${c.toUpperCase()}`));
   if (!cs.length) scripts.push(...l._sc.slice(0, 1));
   return { scripts, locales, others: `${nOn} of ${others.length}${reg.length ? ` + ${reg.join(', ')}` : ''}`, models: models.join(', ') || '—', data, kinds, short, need, countries: cs, qual: planQual(l) };
+}
+// worked out once per row and table: the sort and the row both need them
+function planCells(r, T, sl = false) {
+  if (!r._cells || r._cells[0] !== T || r._cells[1] !== sl) r._cells = [T, sl, cellsFor(r, T, sl)];
+  return r._cells[2];
 }
 // up to four country codes, then how many more
 // up to four country codes, then how many more; where it's official (CLDR) in bold
@@ -3252,11 +3259,11 @@ function shortlistPage() {
   if ($('#sl-pack-csv')) $('#sl-pack-csv').onclick = async () => download(packCSV(await builderPack(P.rows.map(r => r.l))), 'ltdi-builder-pack.csv');
   if ($('#sl-pack-json')) $('#sl-pack-json').onclick = async () => download(JSON.stringify(await builderPack(P.rows.map(r => r.l)), null, 2), 'ltdi-builder-pack.json', 'application/json');
   $('#sl-link').onclick = async e => {
-    try { await navigator.clipboard.writeText(location.href.split('#')[0] + slHash()); e.target.textContent = 'Link copied'; } catch (err) { e.target.textContent = 'Copy the address bar'; }
+    try { await navigator.clipboard.writeText(location.href.split('#')[0] + slHash()); flash(e.target, 'Link copied'); } catch (err) { flash(e.target, 'Copy the address bar'); }
   };
   $('#sl-clear').onclick = e => {
     if (e.target.dataset.armed) { shortlist = []; saveShortlist(); redraw(); }
-    else { e.target.dataset.armed = '1'; e.target.textContent = 'Select to confirm'; }
+    else { e.target.dataset.armed = '1'; flash(e.target, 'Select to confirm', 3000); }
   };
 }
 
@@ -3282,7 +3289,7 @@ function planSorted(rows, T, sl) {
 }
 function psBtn(key, label) {
   const on = plan.s === key, S = PLAN_SORTS[key], dir = plan.d || S[0];
-  return `<button class="sort" data-psort="${key}" aria-pressed="${on}" title="Sort by this column${on ? ' (select again to reverse)' : ''}">${label}<span class="arr" aria-hidden="true">${on ? (dir > 0 ? '▲' : '▼') : ''}</span></button>`;
+  return `<button type="button" class="sort" data-psort="${key}" aria-pressed="${on}" title="Sort by this column${on ? ' (select again to reverse)' : ''}">${label}<span class="arr" aria-hidden="true">${on ? (dir > 0 ? '▲' : '▼') : ''}</span></button>`;
 }
 const psAria = key => plan.s === key ? ` aria-sort="${(plan.d || PLAN_SORTS[key][0]) > 0 ? 'ascending' : 'descending'}"` : '';
 function planSortClick(key) {
@@ -3330,10 +3337,11 @@ function wirePlanTable(P, redraw) {
   };
   $('#pl-link').onclick = async e => {
     const url = location.href.split('#')[0] + planHash();
-    try { await navigator.clipboard.writeText(url); e.target.textContent = 'Link copied'; } catch (err) { e.target.textContent = 'Copy the address bar'; }
+    try { await navigator.clipboard.writeText(url); flash(e.target, 'Link copied'); } catch (err) { flash(e.target, 'Copy the address bar'); }
   };
 }
 function planPage() {
+  if (location.hash !== planHash()) history.replaceState(history.state, '', planHash());  // the filters in view, in the address from the start
   const P = planRows(), T = P.T;
   // by provider, alphabetically (open source last), then product
   const svcOpts = [...(T.consumer || []), ...(T.regional || []), ...(T.open || [])].filter(id => SVC[id])
@@ -3455,6 +3463,7 @@ function cmpScope() {
   return `${cmp.langs ? 'shortlisted ' : ''}${tiers.length ? `${list(tiers)} languages` : 'languages'}${where.length ? ` of ${list(where)}` : ''}`;
 }
 function comparePage() {
+  if (location.hash !== cmpHash()) history.replaceState(history.state, '', cmpHash());  // the filters in view, in the address from the start
   const cols = cmpCols(), rows = cmpRows(cols), shown = rows.slice(0, cmp.n);
   const count = i => rows.filter(r => r.lv[i] !== 'none').length;
   const head = ([t, p], i) => {
@@ -3509,7 +3518,7 @@ function comparePage() {
     setTimeout(() => URL.revokeObjectURL(a.href), 0);
   };
   $('#cm-link').onclick = async e => {
-    try { await navigator.clipboard.writeText(location.href.split('#')[0] + cmpHash()); e.target.textContent = 'Link copied'; } catch (err) { e.target.textContent = 'Copy the address bar'; }
+    try { await navigator.clipboard.writeText(location.href.split('#')[0] + cmpHash()); flash(e.target, 'Link copied'); } catch (err) { flash(e.target, 'Copy the address bar'); }
   };
   wireMsel('cmregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('cmregwrap'); });
   wireCountries('cmctrywrap', () => { redraw(); reopenCountries('cmctrywrap'); });
@@ -3605,7 +3614,7 @@ function route() {
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
   navBox('go', 'Find a language name or code');  // each view may give the box another job
   if (missing !== undefined) notFound(missing);
-  else if ((m = h.match(/^lang-([a-z]+)$/)) && BY[m[1]]) language(m[1]);
+  else if ((m = h.match(/^lang-([a-z0-9]+)$/)) && BY[m[1]]) language(m[1]);
   else if (m) notFound(m[1]);  // #lang-xx for a code the Index doesn't have
   else if ((m = h.match(/^compare-([a-z]+)-([a-z]+)$/))) go('lang-' + m[1]);  // comparison pages are gone: the first language
   else if (h === 'charts') { if (!HIST) $('#view').innerHTML = ''; histData().then(() => curView() === 'charts' && charts()); }
@@ -3614,7 +3623,7 @@ function route() {
   else if (h === 'providers') providersPage();
   else if (h === 'download') downloadPage();
   else if (h === 'opportunities') opportunities();
-  else if ((m = h.match(/^opportunities-([a-z]+)$/))) opportunities(m[1]);
+  else if ((m = h.match(/^opportunities-([a-z0-9]+)$/))) opportunities(m[1]);
   else if ((m = h.match(/^opp-([a-z0-9-]+)$/))) oppDetail(m[1]);
   else if (h === 'plan' || h.startsWith('plan?')) { planFromHash(h); planPage(); }
   else if (h === 'shortlist' || h.startsWith('shortlist?')) { slFromHash(h); shortlistPage(); }

@@ -1,6 +1,6 @@
 // --------------------------------------------------------------- language
 import {
-  $, BY, CFG, DATA, DIMS, LANGS, RES, abbrev, bar, big, curRoute, dataLinks, dict, esc, navBox, need, people, rawText, showValue,
+  $, BY, CFG, DATA, DIMS, LANGS, RES, abbrev, bar, big, curRoute, dataLinks, dict, esc, safeUrl, navBox, need, people, rawText, showValue,
   tierChip
 } from './core.js';
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
@@ -55,7 +55,7 @@ const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_g
 // YODAS2's YouTube audio, for text-to-speech)
 export const notFor = (i, t) => ((RES[i] || {}).not_for || '').split(' ').includes(t);
 export function readiness(l, t, o = { com: false, q: 'all' }) {
-  const has = id => l._offers.has(id) && !(o.com && RES[id] && RES[id].commercial === 'no');
+  const has = id => l._offers.has(id) && !(o.com && RES[id] && RES[id].commercial !== 'yes');  // commercially usable: marked yes, not "varies"
   const fl = k => (l.rk || '').includes(k), ww = l.ww || 0;
   const barred = Object.entries(l.sd || {}).reduce((n, [i, v]) => n + (notFor(i, t) && !(o.com && (RES[i] || {}).commercial !== 'yes') ? v : 0), 0);
   // the hours Plan's Ready to build asks for: 100 to train speech-to-text, 10 for a voice
@@ -166,7 +166,7 @@ function svcTile(id, facts) {  // a language's own support only: a written stand
   // figures, features and levels are in "Sources", not on the tile; hover still has the source
   const hover = [f.source, lo ? 'Not in the app\u2019s language setting. The provider says the assistant can be used in other languages too, so the Index leaves this out rather than counting it as missing.' : ''].filter(Boolean).join('\n');
   const res = measured && on ? result(f) : '';
-  return `<a class="tile ${res ? 'res' : on ? 'on' : 'off'}"${pv} href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
+  return `<a class="tile ${res ? 'res' : on ? 'on' : 'off'}"${pv} href="${safeUrl(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
     ${res ? '' : `<span class="mark" aria-hidden="true">${on ? '✓' : '–'}</span>`}
     <div>${by}<b>${esc(name)}</b>${res ? `<span class="res-l"><span class="res-v">${esc(res)}</span><small>${esc(kind)}</small></span>` : `<small>${lo ? 'Not in app settings' : esc(kind)}</small>`}</div></a>`;
 }
@@ -187,14 +187,14 @@ function localeTile(g) {
   if (!g) return `<div class="tile off"><span class="mark" aria-hidden="true">–</span><div><span class="by">Unicode CLDR</span><b>Locale data</b><small><span class="vis">Not in CLDR</span></small></div></div>`;
   const lv = Math.round(g.value);
   const below = !lv && /below basic/.test(g.note);
-  return `<a class="tile ${lv ? 'on' : 'off'}" href="${esc(g.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc([g.source, g.note].filter(Boolean).join('\n'))}">
+  return `<a class="tile ${lv ? 'on' : 'off'}" href="${safeUrl(g.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc([g.source, g.note].filter(Boolean).join('\n'))}">
     <span class="mark" aria-hidden="true">${lv ? '✓' : '–'}</span>
     <div><span class="by">Unicode CLDR</span><b>Locale data</b><small>${lv ? 'Dates and numbers' : `<span class="vis">${below ? 'Below basic' : 'Not in CLDR'}</span>`}</small></div></a>`;
 }
 // SIL's locale data (SLDR), shown where it has the language
 function sldrTile(g) {
   if (!g || !g.value) return '';
-  return `<a class="tile on" href="${esc(g.url)}" target="_blank" rel="noopener" title="${esc([g.source, g.note].filter(Boolean).join('\n'))}">
+  return `<a class="tile on" href="${safeUrl(g.url)}" target="_blank" rel="noopener" title="${esc([g.source, g.note].filter(Boolean).join('\n'))}">
     <span class="mark" aria-hidden="true">✓</span>
     <div><span class="by">SIL SLDR</span><b>Locale data</b><small>Character set</small></div></a>`;
 }
@@ -217,7 +217,7 @@ function speechSets(l, facts) {
   const rows = sets.map(([i, h]) => {
     const f = facts[i], R = RES[i] || {}, u = (f.url || '').split(' ')[0], mk = SPEECH_MARK[f.method] || '';
     if (mk) used.add(mk);
-    const name = u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(R.name || f.source)}</a>` : esc(R.name || f.source);
+    const name = u ? `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(R.name || f.source)}</a>` : esc(R.name || f.source);
     return `<tr><td>${name}</td><td class="num">${esc(fmtH(h))}${mk ? `<sup class="mk">${mk}</sup>` : ''}</td><td class="nw">${esc(COMMERCIAL[R.commercial] || '')}</td><td>${esc(brevity(f.note))}</td></tr>`;
   });
   return `${ptable(['Dataset', 'Hours', 'Commercial use', 'Notes'], rows, 'pt-speech')}
@@ -237,7 +237,7 @@ function speechDetail(l, facts) {
     ? `<p>${l.shc >= 0.05 ? `${fmtHours(l.shc)} of the ${fmtHours(l.sh)} are licensed for commercial use.` : `None of the ${fmtHours(l.sh)} are licensed for commercial use.`}</p>` : '';
   const lic = l.licensed && l.licensed.length
     ? `<p class="prov-sub">Non-open data</p>${ptable(['Dataset', 'Hours', 'Access', 'Notes'], licensedShown(l.licensed).map(([name, steward, task, h, licence, paid, url, where]) =>
-      `<tr><td><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${esc(licPrice(licence) || (paid === 'yes' ? 'For a fee' : 'Data licence'))}</td><td>${esc(licNotes(steward, task, where))}</td></tr>`), 'pt-speech')}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more, listed in the database download</span></p>` : ''}` : '';
+      `<tr><td><a href="${safeUrl(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${esc(licPrice(licence) || (paid === 'yes' ? 'For a fee' : 'Data licence'))}</td><td>${esc(licNotes(steward, task, where))}</td></tr>`), 'pt-speech')}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more, listed in the database download</span></p>` : ''}` : '';
   if (!sets && !usable && !lic) return '';
   return `<div class="prov-speech"><h4>Speech data</h4>${usable}${sets}${lic}</div>`;  // its heading as the table's groups
 }
@@ -259,7 +259,6 @@ const NOTE_RULES = [
   [/^([\d,]+) datasets; ([\d,]+) tagged with more than 20 languages, counted in part.*$/, '$2 of $1 with 20+ languages, counted in part'],
   [/^[\d,]+ expressions in ([\d,]+) entries \(an expression with one of its meanings\), in (\d+ variet(?:y|ies))$/, '$1 entries in $2'],
   [/ ?Test set: .*$/, ''],
-  [/Counted from [^.;]+[.;]?\s*/g, ''],  // the row says "through" the standard already
   [/^(\w+)-choice .*?: (\d+% is chance)$/, '$1-choice; $2'],
   [/^Zero-shot Global-MMLU score as a percentage of the model's English score.*$/, 'Relative to its English score'],
   [/^Translation from English on FLORES-200 \(chrF, best of three prompts\): about 50 or more reads well, under 30 is often hard to use$/, '50+ reads well; under 30 is hard to use'],
@@ -327,7 +326,7 @@ const host = u => (u.match(/^https?:\/\/(?:www\.)?([^/]+)/) || [, u])[1];
 const lastPart = u => { const p = (u.match(/\/([^/?#]+)\/?(?:[?#].*)?$/) || [, host(u)])[1]; return /^\d+$/.test(p) ? 'More' : p.length > 16 ? p.slice(0, 15) + '…' : p; };
 const srcLinks = (fs, prov) => { const seen = new Set(), out = [];
   for (const f of fs) (f.url || '').split(' ').filter(Boolean).forEach((u, i) => { if (seen.has(u)) return; seen.add(u);
-    out.push(`<a${i ? ' class="small"' : ''} href="${esc(u)}" target="_blank" rel="noopener">${esc(!i ? srcText(f.source, prov) : host(u) !== host(out.first) ? host(u) : lastPart(u))}</a>`); if (!out.first) out.first = u; });
+    out.push(`<a${i ? ' class="small"' : ''} href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(!i ? srcText(f.source, prov) : host(u) !== host(out.first) ? host(u) : lastPart(u))}</a>`); if (!out.first) out.first = u; });
   return out.length ? out.join('<br>') : esc(srcText(fs[0].source, prov)); };
 function provRow(label, f, o = {}) {
   const more = (o.extra || []).filter(g => g && g.source && g.source !== f.source);
@@ -416,7 +415,7 @@ function sourcesPanel(l) {
     <td></td><td class="det"></td><td>${l.code === 'ko' ? 'Revised Romanization' : l.code === 'el' ? 'ELOT 743' : 'CLDR\u2019s romanisation rules'}</td></tr>`);
   for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${sm[8] ? esc(sm[4]) : `${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml`}" target="_blank" rel="noopener">${esc(sm[8] || 'UDHR in XML')}</a></td>
     <td></td><td class="det">Article 1</td><td>${esc(sm[3])}</td></tr>`);
-  if (l.hear && l.hear.mp3) info.push(`<tr><td><b>Recording</b></td><td><a href="${esc(l.hear.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></td>
+  if (l.hear && l.hear.mp3) info.push(`<tr><td><b>Recording</b></td><td><a href="${safeUrl(l.hear.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></td>
     <td></td><td class="det">Article 1</td><td>${esc(l.hear.licence || '')}</td></tr>`);
   // the same columns as the table above, named for screen readers
   const infoTable = info.length ? `<div class="prov-speech"><h4>Language information</h4><div class="ptable"><table class="pt-main">${PT_COLS}${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes']).replace('<thead>', '<thead class="sr">')}<tbody>${info.join('')}</tbody></table></div></div>` : '';
@@ -498,7 +497,7 @@ function dimPanel(l, key, color) {
       const short = name.replace(/ \(.*\)$/, '').replace(' covering the language', '');
       // the whole tile links to the source: the label's link reaches across it (.dt-link)
       // its name read with the figure ("Web text, 1.2B words"), as the tile shows them
-      const lab = f ? `<a class="dt-link" href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="${esc(`${short}, ${tileValue(f)}`)}">${esc(short)}</a>` : esc(short);
+      const lab = f ? `<a class="dt-link" href="${safeUrl(f.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="${esc(`${short}, ${tileValue(f)}`)}">${esc(short)}</a>` : esc(short);
       const nb = spec.narrowed_by && facts[spec.narrowed_by];  // e.g. how much of the web text is from Bible sites
       const narrow = nb && nb.value >= 0.1 && f && f.value
         ? `<div class="missing">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
@@ -507,7 +506,7 @@ function dimPanel(l, key, color) {
     }
     const ms = facts.massive_utterances;
     if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.massive_utterances}<b>${big(ms.value)} requests</b></span>
-        <small><a class="dt-link" href="${esc(ms.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored.</div></div>`);
+        <small><a class="dt-link" href="${safeUrl(ms.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored.</div></div>`);
     body += tileRows('data', dtiles, 'More');
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
@@ -563,8 +562,8 @@ function hearBlock(l) {
   if (!h || !h.mp3) return '';
   // a Creative Commons licence that asks for credit is shown with the recording, as it requires
   const cc = /^CC BY/.test(h.licence || '') ? `, ${esc(h.licence)}` : '';
-  const who = h.artist && !/^(unknown|anonymous)/i.test(h.artist) ? `Read by <a href="${esc(h.page)}" target="_blank" rel="noopener">${esc(h.artist)}</a>`
-    : `<a href="${esc(h.page)}" target="_blank" rel="noopener">Recording</a>`;
+  const who = h.artist && !/^(unknown|anonymous)/i.test(h.artist) ? `Read by <a href="${safeUrl(h.page)}" target="_blank" rel="noopener">${esc(h.artist)}</a>`
+    : `<a href="${safeUrl(h.page)}" target="_blank" rel="noopener">Recording</a>`;
   const wave = waveSvg(h.peaks), secs = Math.round(h.seconds);
   return `<div class="hear" role="group" aria-label="Hear Article 1 read aloud">${l.samples ? '' : `
     <p class="hear-cap">Article 1 of the Universal Declaration of Human Rights</p>`}
@@ -696,8 +695,8 @@ function countryLine(names, all) {
   const off = names.off.slice(0, cut).map(n => names.regional.has(n) ? `${n} (regional)` : n), rest = names.rest.slice(0, Math.max(0, cut - off.length));
   const text = [off.length ? `Official in ${off.join(', ')}` : '', rest.length ? `${off.length ? 'also ' : ''}${rest.join(', ')}` : ''].filter(Boolean).join('; ');
   if (n <= 1) return esc(text);
-  return all ? `${esc(text)} <button class="linkish" data-more="0">less</button>`
-             : `${esc(text)} <button class="linkish" data-more="1">and ${n} more</button>`;
+  return all ? `${esc(text)} <button type="button" class="linkish" data-more="0">less</button>`
+             : `${esc(text)} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
 }
 function placePanel(l) {
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);

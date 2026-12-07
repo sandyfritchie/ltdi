@@ -96,7 +96,7 @@ export function route() {
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
   navBox('go', 'Find a language name or code');  // each view may give the box another job
   if (missing !== undefined) notFound(missing);
-  else if ((m = h.match(/^lang-([a-z]+)$/)) && BY[m[1]]) language(m[1]);
+  else if ((m = h.match(/^lang-([a-z0-9]+)$/)) && BY[m[1]]) language(m[1]);
   else if (m) notFound(m[1]);  // #lang-xx for a code the Index doesn't have
   else if ((m = h.match(/^compare-([a-z]+)-([a-z]+)$/))) go('lang-' + m[1]);  // comparison pages are gone: the first language
   else if (h === 'charts') { if (!HIST) $('#view').innerHTML = ''; histData().then(() => curView() === 'charts' && charts()); }
@@ -105,7 +105,7 @@ export function route() {
   else if (h === 'providers') providersPage();
   else if (h === 'download') downloadPage();
   else if (h === 'opportunities') opportunities();
-  else if ((m = h.match(/^opportunities-([a-z]+)$/))) opportunities(m[1]);
+  else if ((m = h.match(/^opportunities-([a-z0-9]+)$/))) opportunities(m[1]);
   else if ((m = h.match(/^opp-([a-z0-9-]+)$/))) oppDetail(m[1]);
   else if (h === 'plan' || h.startsWith('plan?')) { planFromHash(h); planPage(); }
   else if (h === 'shortlist' || h.startsWith('shortlist?')) { slFromHash(h); shortlistPage(); }

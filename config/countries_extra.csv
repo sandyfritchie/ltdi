@@ -4,6 +4,7 @@
 # counts as nobody online. Merged into data/countries.csv by the connectivity collector.
 country,population,population_year,internet,internet_year,part_of,source
 ai,16010,2024,,,gb,Anguilla Statistics Department (Wikipedia: Anguilla)
+as,,,,,us,"Population: World Bank; internet: the United States' (American Samoa)"
 ax,30654,2024,,,fi,Statistics and Research Åland (Wikipedia: Åland)
 bl,10660,2023,,,fr,INSEE (Wikipedia: Saint Barthélemy)
 bq,31980,2025,,,nl,Statistics Netherlands (Wikipedia: Caribbean Netherlands)
@@ -15,9 +16,12 @@ fk,3662,2021,,,gb,Falkland Islands census (Wikipedia: Falkland Islands)
 gf,298554,2026,,,fr,INSEE (Wikipedia: French Guiana)
 gg,64781,2023,,,gb,States of Guernsey (Wikipedia: Guernsey)
 gp,378561,2024,,,fr,INSEE (Wikipedia: Guadeloupe)
+im,,,,,gb,"Population: World Bank; internet: the United Kingdom's (Isle of Man)"
 io,2000,2018,,,gb,"Non-permanent: military personnel and contractors (Wikipedia: British Indian Ocean Territory)"
 je,104490,2025,,,gb,Government of Jersey (Wikipedia: Jersey)
 kp,,,0,2025,,"No public internet access; the ITU publishes no figure"
+mf,,,,,fr,"Population: World Bank; internet: France's (Saint Martin)"
+mp,,,,,us,"Population: World Bank; internet: the United States' (Northern Mariana Islands)"
 mq,349925,2024,,,fr,INSEE (Wikipedia: Martinique)
 ms,4399,2024,,,gb,Statistics Department Montserrat (Wikipedia: Montserrat)
 nf,2188,2021,,,au,Australian Bureau of Statistics census (Wikipedia: Norfolk Island)
@@ -27,8 +31,11 @@ pn,35,2023,,,gb,Pitcairn Islands government (Wikipedia: Pitcairn Islands)
 re,910985,2026,,,fr,INSEE (Wikipedia: Réunion)
 sh,5633,2016,,,gb,St Helena Government census (Wikipedia: Saint Helena, Ascension and Tristan da Cunha)
 sj,2512,2026,,,no,Statistics Norway (Wikipedia: Svalbard)
+sx,,,,,nl,"Population: World Bank; internet: the Netherlands' (Sint Maarten)"
+tc,,,,,gb,"Population: World Bank; internet: the United Kingdom's (Turks and Caicos Islands)"
 tk,1499,2016,,,nz,Tokelau census (Wikipedia: Tokelau)
 tw,23299132,2025,90.3,2025,,"Population: Ministry of the Interior (Wikipedia: Taiwan); internet: Ministry of Digital Affairs, 2025 Digital Access Survey"
 va,882,2024,,,it,Vatican City (Wikipedia: Vatican City)
 wf,11151,2023,,,fr,Wallis and Futuna census (Wikipedia: Wallis and Futuna)
+ws,,,58.14,2023,,"Internet: ITU, via the World Bank's World Development Indicators (2023)"
 yt,320901,2024,,,fr,INSEE (Wikipedia: Mayotte)

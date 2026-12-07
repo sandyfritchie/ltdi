@@ -33,6 +33,8 @@ TYPES = {
     "share": {"label": "Share or ship", "workstream": "Tools for builders"},
     "improve": {"label": "Improve", "workstream": "Tools for builders"},
     "collect": {"label": "Collect", "workstream": "Open language data"},
+    "measure": {"label": "Measure", "workstream": "Evaluation"},
+    "standardise": {"label": "Standardise", "workstream": "Standards and localisation"},
 }
 
 TEAMS = {
@@ -732,7 +734,7 @@ def _rules_translation(c: _Lang) -> None:
 def _rules_llms(c: _Lang) -> None:
     """LLMs: benchmark results, the providers' lists and the reading benchmark"""
     f = c.f
-    llm = [i for i in LLM if i in f]
+    llm, weak = [i for i in LLM if i in f], []
     if not llm and c.has_text:
         c.add("llm-measure", "measure", "llm", "Not in the LLM benchmark results tracked here",
               f"None of the {len(LLM)} published LLM benchmark results we track covers this language. Adding it "
@@ -751,15 +753,15 @@ def _rules_llms(c: _Lang) -> None:
     apps_n = c.offered["llm"]
     apps = [i for i in APPS if i not in APPS_LISTED_ONLY or c.v(i)]
     if any(i in f for i in apps) and apps_n < len(apps) and (apps_n or llm):
-        c.add("llm-apps", "share", "llm", (f"Listed by {apps_n} of {len(APPS)} providers" if apps_n
+        c.add("llm-apps", "share", "llm", (f"Listed by {apps_n} of {len(apps)} providers" if apps_n
                                           else "Not in the LLM providers' language lists tracked"),
               ("Some assistants already list it. " if apps_n else "")
               + ("Benchmarks show models already work in it, so listing it could be a short step."
-                 if llm else "Listing it would tell speakers they can rely on it."),
+                 if llm and not weak else "Listing it would tell speakers they can rely on it."),
               (len(apps) - apps_n) / len(apps), APPS + llm, c.line("llm"))
     elif any(i in f for i in apps) and not apps_n and c.has_text:
         c.add("llm-none", "share", "llm", "Not in the LLM providers' language lists tracked",
-              f"None of the {len(apps)} worldwide LLM providers tracked lists this language, and no LLM benchmark "
+              "None of the worldwide LLM providers tracked lists this language, and no LLM benchmark "
               "tracked covers it, so there's no sign that any model works in it yet.",
               1.0, APPS + OPEN_LLM + LLM, c.line("llm"))
     if not c.v("belebele") and c.has_text:

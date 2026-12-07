@@ -1,6 +1,6 @@
 // ---------------------------------------------------------- opportunities
 import {
-  $, BY, CFG, DATA, csvText, dataLinks, download, L, LANGS, LH, REGION_OF, TOP, countryPool, curRoute, curView, dict, esc, go, navBox, need,
+  $, flash, BY, CFG, DATA, csvText, dataLinks, safeUrl, download, L, LANGS, LH, REGION_OF, TOP, countryPool, curRoute, curView, dict, esc, go, navBox, need,
   people, showValue, tierOf, topOpps
 } from './core.js';
 import { TIER_KEYS, msel, pctBand, tierPicker, tierSel, wireMsel } from './ranking.js';
@@ -63,7 +63,8 @@ export function vOn(l) {
   if (!narrowed()) return l.online;
   const k = inViewCounts(l), rate = l.speakers && l.online ? l.online / l.speakers : null;
   if (k === null) return l.online;
-  const on = k.reduce((n, [c, x]) => n + x * (COUNTRY_ONLINE[c] ?? rate ?? 0), 0);
+  // a place with a population but no internet figure counts as nobody online, as in People
+  const on = k.reduce((n, [c, x]) => n + x * (COUNTRY_ONLINE[c] ?? (c in COUNTRY_POP ? 0 : rate ?? 0)), 0);
   return on || (rate == null ? null : 0);
 }
 // People rather than speakers: in each country, the speakers of the languages in view, but never more than
@@ -312,7 +313,7 @@ export async function opportunities(lang) {
     </div>
     ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${byTeam.length} ${byTeam.length === 1 ? 'opportunity' : 'opportunities'}</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : '<h2 class="sronly">Opportunities</h2>'}
     ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">Nothing matches these filters.</p>'}
-    ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
+    ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button type="button" class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button type="button" class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
   if ($('#op-var')) $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   // every opportunity the filters and menus leave in, in the list's order
   $('#op-csv').onclick = () => download(csvText([['rank', 'language', 'code', 'opportunity', 'teams', 'effort', 'priority', 'page'],
@@ -374,7 +375,7 @@ export async function oppDetail(id) {
   const kit = o.kit.length ? `<div class="tablebox"><table class="otab">
       <thead><tr><th>Resource</th><th>What it is</th><th>Quantity/Availability</th><th>Licence</th><th>Commercial use</th></tr></thead>
       <tbody>${kitGroups(o.kit).map(([g, ks], _, all) => (all.length > 1 ? `<tr class="kgroup"><th colspan="5" scope="colgroup">${esc(g)}</th></tr>` : '')
-        + ks.map(k => `<tr><td><a href="${esc(k.link)}" target="_blank" rel="noopener">${esc(k.name)}</a></td><td>${esc(k.what)}</td><td class="nw">${esc(k.size)}</td><td class="nw">${esc(k.licence || '—')}</td><td class="nw${k.commercial === 'yes' ? ' yn-yes' : k.commercial === 'no' ? ' yn-no' : ''}">${esc(COMMERCIAL[k.commercial] || '—')}</td></tr>`).join('')).join('')}</tbody></table></div>`
+        + ks.map(k => `<tr><td><a href="${safeUrl(k.link)}" target="_blank" rel="noopener">${esc(k.name)}</a></td><td>${esc(k.what)}</td><td class="nw">${esc(k.size)}</td><td class="nw">${esc(k.licence || '—')}</td><td class="nw${k.commercial === 'yes' ? ' yn-yes' : k.commercial === 'no' ? ' yn-no' : ''}">${esc(COMMERCIAL[k.commercial] || '—')}</td></tr>`).join('')).join('')}</tbody></table></div>`
     : '<p class="note">No open resources found yet in the sources tracked.</p>';
   // for builders: the writing system's engineering flags, close better-supported relatives in the same
   // script, and load_dataset() lines for the kit's datasets on Hugging Face
@@ -384,7 +385,7 @@ export async function oppDetail(id) {
   const bits = [
     flags.length && ['Engineering', esc(flags.join('; '))],
     kin.length && ['Better-supported relatives', kin.map(c => `<a href="${LH(c)}" data-lang="${c}">${esc(BY[c].name)}</a>`).join(', ')],
-    loads.length && ['Load in Python', `<pre class="dbcode" id="loadpy">from datasets import load_dataset\n${esc(loads.join('\n'))}</pre><button class="chip" id="copyload">Copy</button>`],
+    loads.length && ['Load in Python', `<pre class="dbcode" id="loadpy">from datasets import load_dataset\n${esc(loads.join('\n'))}</pre><button type="button" class="chip" id="copyload">Copy</button>`],
   ].filter(Boolean);
   const builders = bits.length ? `<h3 class="panel-h">For builders</h3><div class="tablebox"><table class="otab obuild"><tbody>${bits.map(([h, v]) => `<tr><th scope="row">${h}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>` : '';
   const countries = l.reach_by_country.length ? `<div class="tablebox"><table class="otab opp-reach">
@@ -401,15 +402,15 @@ export async function oppDetail(id) {
     const f = facts[i], name = (SVC[i] ? `${SVC[i][0]}${SVC[i][1] ? ` \u2013 ${SVC[i][1]}` : ''}` : '') || L[i] || (f && f.source) || i;
     if (!f) return `<tr><td>${esc(name)}</td><td class="muted">${ROLE_OF[i] === 'measured' ? 'No published result' : 'Not listed'}</td><td class="nw">—</td><td></td></tr>`;
     const v = showValue(f), yn = v === 'Yes' ? ' class="yn-yes"' : v === 'No' ? ' class="yn-no"' : '';
-    return `<tr><td><a href="${esc(f.url.split(' ')[0])}" target="_blank" rel="noopener">${esc(name)}</a></td><td${yn}>${esc(v)}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td><td>${esc(f.note || '')}</td></tr>`;
+    return `<tr><td><a href="${safeUrl(f.url.split(' ')[0])}" target="_blank" rel="noopener">${esc(name)}</a></td><td${yn}>${esc(v)}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td><td>${esc(f.note || '')}</td></tr>`;
   }).join('');
   const needs = o.steps && o.steps.length ? o.steps : [[o.gap_text || o.title, o.missing], ...(o.also || [])];  // practical steps
   $('#view').innerHTML = `
-    <button class="back" id="back">← Back to ${esc(l.name)}</button>
+    <button type="button" class="back" id="back">← Back to ${esc(l.name)}</button>
     <div class="opp-hero" style="--c:var(--opp)">
       <h2>${esc(l.name)}: ${esc(o.short || o.title)}${slButton(l).replace('class="slbtn"', 'class="slbtn inl"')}</h2>
       ${o.fact ? `<p class="why">${esc(o.fact)}</p>` : ''}
-      <div class="opp-foot"><span></span><button class="chip" id="copylink">Copy link</button></div>
+      <div class="opp-foot"><span></span><button type="button" class="chip" id="copylink">Copy link</button></div>
     </div>
     <h3 class="panel-h">Ready to use</h3>${kit}
     <h3 class="panel-h">Still needed</h3><div class="tablebox"><table class="otab">
@@ -428,7 +429,7 @@ export async function oppDetail(id) {
   };
   $('#copylink').onclick = async e => {
     const url = location.href.split('#')[0] + '#opp-' + o.id;
-    try { await navigator.clipboard.writeText(url); e.target.textContent = 'Link copied'; }
+    try { await navigator.clipboard.writeText(url); flash(e.target, 'Link copied'); }
     catch { e.target.textContent = url; }
   };
 }

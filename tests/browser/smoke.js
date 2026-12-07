@@ -68,7 +68,8 @@ const fail = [];
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
   const at = async (u, want, title) => { await p.goto(BASE + u); await p.waitForTimeout(1000);
     const [path, t] = await p.evaluate(() => [location.pathname + location.hash, document.title]);
-    if (path !== want) fail.push(`${u} ended at ${path}, not ${want}`);
+    // Plan and Compare write their settings into the address as they open (#plan?t=...)
+    if (path !== want && !(/^\/#(plan|compare)$/.test(want) && path.startsWith(want + '?'))) fail.push(`${u} ended at ${path}, not ${want}`);
     if (title && !t.startsWith(title)) fail.push(`${u} title "${t}", not "${title}..."`); };
   await at('/language/yo', '/language/yo', 'Yoruba');
   await at('/#lang-ig', '/language/ig', 'Igbo');
