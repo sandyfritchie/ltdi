@@ -224,6 +224,10 @@ let lastRoute = '';
 const routeOnce = () => { if (location.href === lastRoute) return; lastRoute = location.href; setTimeout(() => { lastRoute = ''; }, 100); route(); };
 addEventListener('hashchange', routeOnce);
 addEventListener('popstate', routeOnce);
+// Printing: the tiles behind each More print too, and close again afterwards
+let openedForPrint = [];
+addEventListener('beforeprint', () => { openedForPrint = [...document.querySelectorAll('details.more:not([open])')]; openedForPrint.forEach(d => { d.open = true; }); });
+addEventListener('afterprint', () => { openedForPrint.forEach(d => { d.open = false; }); openedForPrint = []; });
 // once the first view is drawn, the map's file loads in the background, ready for the Map tab
 addEventListener('load', () => setTimeout(loadGeo, 300));
 // A link the data supplies goes only to a web address: one that would run script (javascript:, data:)

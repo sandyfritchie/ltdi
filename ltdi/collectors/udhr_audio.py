@@ -86,20 +86,32 @@ def all_files() -> list[str]:
 
 
 def info(titles: list[str]) -> dict[str, dict]:
-    """{file: {"mp3", "seconds", "licence", "artist", "categories"}}"""
+    """{file: {"mp3", "seconds", "licence", "artist", "categories"}}. A batch's categories can run over one
+    answer, so its continuations are followed and their categories added."""
     out = {}
     for i in range(0, len(titles), 50):
-        d = api({"action": "query", "titles": "|".join(titles[i:i + 50]), "prop": "videoinfo|imageinfo|categories",
-                 "viprop": "derivatives|url|size", "iiprop": "extmetadata", "cllimit": "max",
-                 "iiextmetadatafilter": "LicenseShortName|Artist"})
-        for p in d["query"]["pages"]:
-            vi = (p.get("videoinfo") or [{}])[0]
-            meta = ((p.get("imageinfo") or [{}])[0]).get("extmetadata", {})
-            mp3 = next((x["src"] for x in vi.get("derivatives", []) if x.get("type", "").startswith("audio/mpeg")), None)
-            artist = clean_artist(meta.get("Artist", {}).get("value", ""))
-            out[p["title"]] = {"mp3": mp3 or vi.get("url", ""), "seconds": vi.get("duration"),
-                               "licence": meta.get("LicenseShortName", {}).get("value", ""), "artist": artist[:80],
-                               "categories": [c["title"][9:] for c in p.get("categories", [])]}
+        params = {"action": "query", "titles": "|".join(titles[i:i + 50]), "prop": "videoinfo|imageinfo|categories",
+                  "viprop": "derivatives|url|size", "iiprop": "extmetadata", "cllimit": "max",
+                  "iiextmetadatafilter": "LicenseShortName|Artist"}
+        cont: dict = {}
+        while True:
+            d = api({**params, **cont})
+            for p in d["query"]["pages"]:
+                cats = [c["title"][9:] for c in p.get("categories", [])]
+                if p["title"] in out:  # a continuation: only more categories
+                    out[p["title"]]["categories"] += cats
+                    continue
+                vi = (p.get("videoinfo") or [{}])[0]
+                meta = ((p.get("imageinfo") or [{}])[0]).get("extmetadata", {})
+                mp3 = next((x["src"] for x in vi.get("derivatives", []) if x.get("type", "").startswith("audio/mpeg")), None)
+                artist = clean_artist(meta.get("Artist", {}).get("value", ""))
+                out[p["title"]] = {"mp3": mp3 or vi.get("url", ""), "seconds": vi.get("duration"),
+                                   "licence": meta.get("LicenseShortName", {}).get("value", ""), "artist": artist[:80],
+                                   "categories": cats}
+            if "continue" not in d:
+                break
+            cont = d["continue"]
+            time.sleep(0.5)
         time.sleep(0.5)
     return out
 
@@ -209,7 +221,7 @@ def peaks(url: str) -> str:
     try:
         pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-ac", "1", "-ar", "4000", "-f", "s16le", "pipe:1"],
                              input=fetch(url), capture_output=True, check=True, timeout=120).stdout
-    except (subprocess.SubprocessError, OSError) as e:
+    except (subprocess.SubprocessError, OSError, RuntimeError) as e:  # RuntimeError: a failed download (http.FetchError)
         print(f"  no waveform for {url}: {e}", flush=True)
         return ""
     samples = struct.unpack(f"<{len(pcm) // 2}h", pcm[:len(pcm) // 2 * 2])

@@ -39,7 +39,10 @@ runs:
       run: |
         git config user.name "github-actions[bot]"
         git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-        git add $ADD data/editions/ data/sensitivity.csv data/sensitivity.json site/ tests/fixtures/golden.csv
+        # collectors also update their language-match record, download manifest and list sizes: committed
+        # with the data, so the pull below never meets unstaged changes
+        git add $ADD data/editions/ data/sensitivity.csv data/sensitivity.json site/ tests/fixtures/golden.csv \
+          data/checks/mappings.csv data/sources_manifest.csv data/list_entries.json
         git diff --cached --quiet && { echo "nothing changed"; exit 0; }
         git commit -m "$MESSAGE"
         git pull --rebase

@@ -1484,41 +1484,48 @@ function hearBlock(l) {
     <div class="hear-src">${who} on Wikimedia Commons</div></div>`;
 }
 let hearAudio = null;
+// Each time a page is drawn, its player gets a fresh audio object bound to its own elements: an earlier one
+// (this language's on an earlier visit, or another's) is stopped and dropped, so no handler writes to a
+// page that's gone.
 function bindHear() {
+  if (hearAudio) { hearAudio.pause(); hearAudio = null; }
   const pl = document.querySelector('.hear .player');
   if (!pl) return;
   const btn = pl.querySelector('.play'), wave = pl.querySelector('.wave'), time = pl.querySelector('.ptime');
-  const total = +pl.dataset.secs;
-  let raf = 0;
-  const audio = () => {
-    if (!hearAudio || hearAudio.dataset.src !== pl.dataset.src) {
-      if (hearAudio) hearAudio.pause();
-      hearAudio = new Audio(pl.dataset.src); hearAudio.dataset.src = pl.dataset.src;
-      hearAudio.onplay = () => { pl.classList.add('playing'); btn.setAttribute('aria-label', 'Pause'); tick(); };
-      hearAudio.onpause = hearAudio.onended = hearAudio.onerror = () => { pl.classList.remove('playing'); btn.setAttribute('aria-label', 'Play'); cancelAnimationFrame(raf); show(); };
-      hearAudio.onended = () => { pl.classList.remove('playing'); btn.setAttribute('aria-label', 'Play'); cancelAnimationFrame(raf); hearAudio.currentTime = 0; show(0); };
-    }
-    return hearAudio;
-  };
+  const total = +pl.dataset.secs || 0;
+  let raf = 0, pending = null;  // pending: a point clicked before the recording's length is known
+  const a = hearAudio = new Audio();
+  a.preload = 'none';
+  a.src = pl.dataset.src;
+  const length = () => (isFinite(a.duration) && a.duration) || total;
   const show = t => {
-    const a = hearAudio, d = (a && isFinite(a.duration) && a.duration) || total;
-    t ??= a ? a.currentTime : 0;
-    pl.style.setProperty('--p', `${Math.min(100, t / d * 100)}%`);
+    const d = length();
+    t ??= a.currentTime;
+    pl.style.setProperty('--p', `${d ? Math.min(100, t / d * 100) : 0}%`);
     time.textContent = t > 0 ? mmss(t) : mmss(d);
     wave.setAttribute('aria-valuenow', String(Math.round(t))); wave.setAttribute('aria-valuetext', `${mmss(t)} of ${mmss(d)}`);
   };
   const tick = () => { show(); raf = requestAnimationFrame(tick); };
-  btn.onclick = () => { const a = audio(); a.paused ? a.play().catch(() => {}) : a.pause(); };
-  const seek = t => { const a = audio(), d = (isFinite(a.duration) && a.duration) || total; a.currentTime = Math.max(0, Math.min(d, t)); show(a.currentTime); };
+  const stopped = () => { pl.classList.remove('playing'); btn.setAttribute('aria-label', 'Play'); cancelAnimationFrame(raf); };
+  a.onplay = () => { pl.classList.add('playing'); btn.setAttribute('aria-label', 'Pause'); cancelAnimationFrame(raf); tick(); };
+  a.onpause = a.onerror = () => { stopped(); show(); };
+  a.onended = () => { stopped(); a.currentTime = 0; show(0); };
+  a.onloadedmetadata = () => { if (pending !== null) { a.currentTime = Math.min(length(), pending); pending = null; } show(); };
+  const seek = t => {
+    t = Math.max(0, Math.min(length(), t));
+    if (a.readyState < 1) pending = t; else a.currentTime = t;
+    show(t);
+  };
+  btn.onclick = () => { a.paused ? a.play().catch(() => {}) : a.pause(); };
   wave.onclick = e => {
-    const r = wave.getBoundingClientRect(), a = audio(), d = (isFinite(a.duration) && a.duration) || total;
-    seek((e.clientX - r.left) / r.width * d);
+    const r = wave.getBoundingClientRect();
+    seek((e.clientX - r.left) / r.width * length());
     if (a.paused) a.play().catch(() => {});
   };
   wave.onkeydown = e => {
     const step = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
-    if (step) { e.preventDefault(); seek((hearAudio ? hearAudio.currentTime : 0) + step); }
-    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); seek(e.key === 'Home' ? 0 : total); }
+    if (step) { e.preventDefault(); seek((pending ?? a.currentTime) + step); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); seek(e.key === 'Home' ? 0 : length()); }
   };
 }
 // Under the score: the score before the floor
@@ -1619,7 +1626,8 @@ function avail(s) {
   if (data[0]) return `${data[0][1]}h of speech`;
   if (data[1]) return `${data[1][1]} words`;
   if (data[2]) return `${data[2][1]} sentence pairs`;
-  if (/speech-to-text|LLM/.test(s)) {  // a voice assistant's parts
+  if (/^commercial speech-to-text and text-to-speech/.test(s)) return 'commercial speech parts';
+  if (/speech-to-text|LLM/.test(s)) {  // a voice assistant's open parts
     const n = (s.match(/open/g) || []).length;
     return s.startsWith('no ') ? 'no open parts' : `${n} open part${n === 1 ? '' : 's'}`;
   }
@@ -3541,6 +3549,10 @@ let lastRoute = '';
 const routeOnce = () => { if (location.href === lastRoute) return; lastRoute = location.href; setTimeout(() => { lastRoute = ''; }, 100); route(); };
 addEventListener('hashchange', routeOnce);
 addEventListener('popstate', routeOnce);
+// Printing: the tiles behind each More print too, and close again afterwards
+let openedForPrint = [];
+addEventListener('beforeprint', () => { openedForPrint = [...document.querySelectorAll('details.more:not([open])')]; openedForPrint.forEach(d => { d.open = true; }); });
+addEventListener('afterprint', () => { openedForPrint.forEach(d => { d.open = false; }); openedForPrint = []; });
 // once the first view is drawn, the map's file loads in the background, ready for the Map tab
 addEventListener('load', () => setTimeout(loadGeo, 300));
 // A link the data supplies goes only to a web address: one that would run script (javascript:, data:)

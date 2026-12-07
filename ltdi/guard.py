@@ -71,7 +71,7 @@ def compare(old: dict[str, dict], new: dict[str, dict], tiers: list[str]) -> tup
                 steps.append(f"{name}: {o['tier']} -> {n['tier']}")
         d = float(n["ltdi"] or 0) - float(o["ltdi"] or 0)
         if abs(d) > SCORE_JUMP:
-            jumps.append(f"{name}: {float(o['ltdi']):.2f} -> {float(n['ltdi']):.2f}")
+            jumps.append(f"{name}: {float(o['ltdi'] or 0):.2f} -> {float(n['ltdi'] or 0):.2f}")
         so, sn = float(o["speakers"] or 0), float(n["speakers"] or 0)
         if max(so, sn) > SPEAKER_FLOOR and (min(so, sn) == 0 or max(so, sn) / min(so, sn) > SPEAKER_RATIO):
             speakers.append(f"{name}: {so:,.0f} -> {sn:,.0f}")

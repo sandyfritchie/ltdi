@@ -316,12 +316,17 @@ def collect() -> list[Record]:
     for r in table(ASSISTANT, heading="Google Assistant"):
         va |= named(re.split(r",|\n", r.get("Supported Languages", "")), "va_google_assistant", speech=True)
     mark("va_google_assistant", va)
+    # the table's heading has changed before ("Countries and languages with early access", now "Supported
+    # locations & languages"); a language marked "coming in <month>" isn't offered yet
     home = set()
-    for r in table(GEMINI_HOME, heading="Countries and languages with early access"):
-        home |= named(re.split(r",|\n", r.get("Language", "")), "va_google_assistant", speech=True)
-    if not home:
-        raise RuntimeError(f"va_google_assistant: no Gemini for Home languages read from {GEMINI_HOME}")
-    mark("va_google_assistant", home, "Also Gemini for Home (early access)")
+    for heading in ("Supported locations", "Countries and languages"):
+        for r in table(GEMINI_HOME, heading=heading):
+            names = [n for n in re.split(r",|\n", r.get("Language", "")) if not re.search(r"\bcoming\b", n, re.I)]
+            home |= named(names, "va_google_assistant", speech=True)
+    if home:
+        mark("va_google_assistant", home, "Also Gemini for Home (early access)")
+    else:  # Google Assistant's own list still counts; the drop guard catches a language lost through this
+        print(f"  warning: no Gemini for Home languages read from {GEMINI_HOME}; its page may have changed", flush=True)
 
     # Microsoft
     stt = defaultdict(set)

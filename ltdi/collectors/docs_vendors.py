@@ -165,17 +165,29 @@ def android() -> tuple[set[str], int]:
 
 
 def collect() -> list[Record]:
-    found, entries = {}, {}
-    found["ocr_abbyy"], entries["ocr_abbyy"] = abbyy()
-    found["ocr_mistral"], entries["ocr_mistral"] = mistral_ocr()
-    found["llm_app_cohere"], entries["llm_app_cohere"], found["mt_cohere"], entries["mt_cohere"] = cohere()
-    found["asr_xai"], entries["asr_xai"], found["tts_xai"], entries["tts_xai"] = xai()
-    found["va_bixby"], entries["va_bixby"] = bixby()
-    found["ui_android"], entries["ui_android"] = android()
+    """Each vendor's page is read on its own: if one has changed so that its parser fails, that vendor's last
+    records are kept (with a warning) and the others are still updated."""
+    from .. import DATA
+    from ..records import read_records
+    found, entries, kept = {}, {}, set()
+    for fn, inds in ((abbyy, ["ocr_abbyy"]), (mistral_ocr, ["ocr_mistral"]), (cohere, ["llm_app_cohere", "mt_cohere"]),
+                     (xai, ["asr_xai", "tts_xai"]), (bixby, ["va_bixby"]), (android, ["ui_android"])):
+        try:
+            got = fn()
+        except Exception as e:  # noqa: BLE001
+            print(f"  warning: {fn.__name__} failed ({type(e).__name__}: {e}); keeping {', '.join(inds)} as last recorded", flush=True)
+            kept.update(inds)
+            continue
+        for i, ind in enumerate(inds):
+            found[ind], entries[ind] = got[2 * i], got[2 * i + 1]
     save_entries(entries)
     found = {ind: with_standard(ind, cs) for ind, cs in found.items()}
     out = []
+    if kept:
+        out += [r for r in read_records(DATA / "records" / "docs_vendors.csv", ltdi_codes()) if r.indicator in kept]
     for ind, (source, url, least) in META.items():
+        if ind in kept:
+            continue
         if len(found[ind]) < least:
             raise RuntimeError(f"{ind}: only {len(found[ind])} languages read from {url}; has the page changed?")
         out += [Record(c, ind, int(c in found[ind]), "bool", source, url, method="scrape") for c in ltdi_codes()]

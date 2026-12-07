@@ -32,5 +32,6 @@ jobs:
           git add data/checks/mappings.csv data/checks/mapping_review.csv
           git diff --cached --quiet && { echo "nothing changed"; exit 0; }
           git commit -m "Mapping audit ($(date -u +%Y-%m-%d))"
+          git checkout -- .  # an audit writes no records: anything else the collectors touched is dropped
           git pull --rebase
           git push
