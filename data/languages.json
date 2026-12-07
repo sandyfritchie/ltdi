@@ -38227,7 +38227,7 @@
   "iso_639_3": "bvu",
   "glottocode": "buki1247",
   "scope": "LANGUAGE",
-  "speakers": 4100000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn"
@@ -38239,7 +38239,7 @@
    {
     "code": "id",
     "name": "Indonesia",
-    "speakers": 4100000,
+    "speakers": null,
     "scripts": [
      "latn"
     ]
@@ -52659,7 +52659,7 @@
   "iso_639_3": "cuh",
   "glottocode": "chuk1274",
   "scope": "LANGUAGE",
-  "speakers": 2000000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn"
@@ -52671,7 +52671,7 @@
    {
     "code": "ke",
     "name": "Kenya",
-    "speakers": 2000000,
+    "speakers": null,
     "scripts": [
      "latn"
     ]
@@ -100024,7 +100024,7 @@
   "iso_639_3": "jkm",
   "glottocode": "mobw1234",
   "scope": "LANGUAGE",
-  "speakers": 2200000,
+  "speakers": null,
   "members": [],
   "scripts": [],
   "script_names": [],
@@ -100032,7 +100032,7 @@
    {
     "code": "mm",
     "name": "Myanmar",
-    "speakers": 2200000
+    "speakers": null
    }
   ],
   "region": "Rest of Asia",
@@ -131147,7 +131147,7 @@
   "iso_639_3": "lke",
   "glottocode": "keny1278",
   "scope": "LANGUAGE",
-  "speakers": 3100000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn"
@@ -131159,7 +131159,7 @@
    {
     "code": "ug",
     "name": "Uganda",
-    "speakers": 3100000,
+    "speakers": null,
     "scripts": [
      "latn"
     ]
@@ -206370,7 +206370,7 @@
   "iso_639_3": "seg",
   "glottocode": "sege1246",
   "scope": "LANGUAGE",
-  "speakers": 2600000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn"
@@ -206382,7 +206382,7 @@
    {
     "code": "tz",
     "name": "Tanzania",
-    "speakers": 2600000,
+    "speakers": null,
     "scripts": [
      "latn"
     ]
