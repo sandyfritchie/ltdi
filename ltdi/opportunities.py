@@ -118,6 +118,9 @@ RULES = {
     "mt-variety": {"teams": ["translation", "data"], "starter": ["web_text_words", "wikipedia_articles"],
         "missing": "Text written in the variety as people use it, with translations into the standard, and native "
                    "speakers to test models on it."},
+    "kb-variety": {"teams": ["keyboards", "data"], "starter": ["web_text_words", "wikipedia_articles"],
+        "missing": "Text written in the variety as people type it in messages and online, for its word lists, "
+                   "predictions and autocorrect, and native speakers to test them."},
     "llm-variety": {"teams": ["llm", "data"], "starter": ["web_text_words", "wikipedia_articles"],
         "missing": "Text written in the variety as people use it, and native speakers to test models on everyday "
                    "tasks in it."},
@@ -273,7 +276,7 @@ SHORT = {
     "kb-first": "Design a keyboard", "asr-first": "Build speech-to-text",
     "tts-first": "Build a voice", "mt-first": "Build translation",
     "llm-first": "Build an LLM", "va-first": "Build an assistant",
-    "mt-variety": "Adapt translation", "llm-variety": "Adapt LLMs",
+    "mt-variety": "Adapt translation", "llm-variety": "Adapt LLMs", "kb-variety": "Adapt a keyboard",
 }
 # Data cards whose title states the gap ("Only 13 hours of open speech data found")
 TITLE_GAP = {"asr-collect", "text-collect", "wiki-community", "ocr-collect"}
@@ -386,7 +389,7 @@ EFFORT = {
     "kb-first": lambda x: "M", "asr-first": lambda x: "M" if x["hours"] >= 20 else "L" if x["hours"] else "XL",
     "tts-first": lambda x: "M" if x["tts_hours"] >= 10 else "L", "mt-first": lambda x: "M" if x["parallel"] >= 1e5 else "L",
     "llm-first": lambda x: "M" if x["words"] >= 1e9 else "L" if x["words"] >= 1e7 else "XL", "va-first": _assistant,
-    "mt-variety": lambda x: "M", "llm-variety": lambda x: "M",
+    "mt-variety": lambda x: "M", "llm-variety": lambda x: "M", "kb-variety": lambda x: "M",
 }
 
 
@@ -421,11 +424,22 @@ def _v(f: dict[str, Record], ind: str) -> float | None:
     return f[ind].value if ind in f else None
 
 
-def _words(n: float) -> str:
-    for size, unit in ((1e9, "billion"), (1e6, "million"), (1e3, "thousand")):
-        if n >= size:
-            return f"{n / size:.0f} {unit}"
+UNIT_WORDS = ((1e9, "billion"), (1e6, "million"), (1e3, "thousand"))
+
+
+def _scaled(n: float, fmt) -> str:
+    """n in the largest unit it reaches, or the next one up where it rounds to 1000 ("1 million", never
+    "1000 thousand"); fmt(value) writes the number."""
+    for i, (size, unit) in enumerate(UNIT_WORDS):
+        if n >= size or (i == len(UNIT_WORDS) - 1 and round(n) >= 1000):
+            if i and float(fmt(n / size).replace(",", "")) >= 1000:
+                size, unit = UNIT_WORDS[i - 1]
+            return f"{fmt(n / size)} {unit}"
     return f"{n:.0f}"
+
+
+def _words(n: float) -> str:
+    return _scaled(n, lambda v: f"{v:.0f}")
 
 
 def _hours(h: float | None) -> str:
@@ -852,11 +866,15 @@ def _rules_first_steps(c: _Lang) -> None:
 
 
 def _rules_varieties(c: _Lang, own: dict[str, Record] | None) -> None:
-    """A spoken variety served through its written standard: translation and LLMs that handle it as written"""
+    """A spoken variety served through its written standard: keyboards, translation and LLMs that handle it as
+    written (a keyboard's prediction and autocorrect trained on the standard fight the variety's own spellings)"""
     std_name = c.std_name
     if own is None or not std_name:
         return
-    for tech, key, what in (("mt", "mt-variety", f"Speakers can use translation in {std_name}, but no service tracked "
+    for tech, key, what in (("keyboard", "kb-variety", f"Speakers can type with keyboards for {std_name}, but no keyboard "
+                             "tracked lists this variety, so prediction and autocorrect follow the standard, not the way "
+                             "people write it in messages."),
+                            ("mt", "mt-variety", f"Speakers can use translation in {std_name}, but no service tracked "
                              "lists this variety, so text written the way people speak it isn't translated as such."),
                             ("llm", "llm-variety", f"Speakers can use LLMs in {std_name}, but no provider tracked lists "
                              "this variety, so models may misread it as people write it in messages and online.")):
@@ -904,6 +922,13 @@ def _steps_tts(c: _Lang, key: str) -> list[list[str]]:
 
 def _steps_variety(c: _Lang, key: str) -> list[list[str]]:
     tech, std_name = key.split("-")[0], c.std_name
+    if tech == "kb":
+        ids = _consumer("keyboard") + _consumer("keyboard", "regional")
+        return [["Collect text written in it", "Messages and social media, written the way people speak."],
+                ["Build its word list and predictions", f"On {std_name}'s layout: the variety's spellings for "
+                 "prediction and autocorrect, trained on that text."],
+                ["Test with native speakers", "Typing everyday messages, rated for how often it corrects them wrongly."],
+                ["List it in the keyboards", f"None of the {len(ids)} keyboards tracked lists it yet; they list {std_name}."]]
     ids = _consumer(tech) + _consumer(tech, "regional")
     return [["Collect text written in it", "Messages, social media and transcribed speech, written the way people "
              "speak" + (f", with translations into {std_name}." if tech == "mt" else ".")],
@@ -992,7 +1017,7 @@ _STEPS = {"asr": _steps_asr, "tts": _steps_tts, "mt": _steps_mt, "llm": _steps_l
 
 
 def _steps(c: _Lang, key: str) -> list[list[str]]:
-    if key in ("mt-variety", "llm-variety"):
+    if key in ("mt-variety", "llm-variety", "kb-variety"):
         return _steps_variety(c, key)
     fam = key.split("-")[0]
     if fam in _STEPS:
@@ -1141,10 +1166,7 @@ def _size(fact: Record) -> str:
 
 
 def _people(n: float) -> str:
-    for size, unit in ((1e9, "billion"), (1e6, "million"), (1e3, "thousand")):
-        if n >= size:
-            return f"{n / size:.0f} {unit}" if n / size >= 10 else f"{n / size:.1f} {unit}"
-    return f"{n:.0f}"
+    return _scaled(n, lambda v: f"{v:.0f}" if v >= 10 else f"{v:.1f}")
 
 
 def starter_kit(o: dict, facts: dict[str, Record]) -> list[dict]:

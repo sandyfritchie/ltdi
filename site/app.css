@@ -421,6 +421,7 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 /* the figures sit in the tiles' columns below, each set in as far as a tile's text */
 .ipanel.ppl { grid-column: 1 / -1; }
 .ipanel.ppl .dgrid { row-gap: 12px; }
+@media (min-width: 961px) { .ipanel.ppl .dgrid { grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); } }  /* as many columns as figures */
 .pstat { display: flex; flex-direction: column; min-width: 0; padding-inline: 13px; }
 .pstat b { font: 700 28px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }  /* as the home page's totals */
 .pstat span { font-size: 13px; color: var(--muted); }

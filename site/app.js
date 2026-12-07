@@ -227,20 +227,21 @@ const rawText = l => l.raw ? `Before the floor of ${DATA.config.meta.floor}: ${D
 // A language's tier [key, label]; or of a tier key's
 const tierOf = l => { const k = typeof l === 'string' ? l : l.tier; return [k, TIER_LABEL[k] || k]; };
 const tierChip = l => { const [c, t] = tierOf(l); return `<span class="tier ${c}"${TIER_DESC[c] ? ` title="${esc(TIER_DESC[c])}"` : ''}>${esc(t)}</span>`; };
+// n in the largest unit it reaches once rounded, so 999,960 reads 1.0M, not 1000K; dec(size) gives the decimals
+const UNITS = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
+function abbrev(n, dec, plain = x => String(Math.round(x))) {
+  const at = i => (n / UNITS[i][0]).toFixed(dec(UNITS[i][0], n)) + UNITS[i][1];
+  for (let i = 0; i < UNITS.length; i++) {
+    if (n < UNITS[i][0]) continue;
+    return i && parseFloat(at(i)) >= 1000 ? at(i - 1) : at(i);
+  }
+  return Math.round(n) >= 1000 ? at(UNITS.length - 1) : plain(n);
+}
 function people(n) {
   if (!n) return '—';
-  if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
-  if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + 'M';
-  if (n >= 1e3) return Math.round(n / 1e3) + 'K';
-  return String(Math.round(n));
+  return abbrev(n, size => size >= 1e9 ? 2 : size === 1e6 ? (n >= 1e8 ? 0 : 1) : 0);
 }
-function big(n) {
-  if (n >= 1e12) return (n / 1e12).toFixed(1) + 'T';
-  if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B';
-  if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
-  if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
-  return n.toLocaleString();
-}
+const big = n => abbrev(n, () => 1, x => x.toLocaleString());
 function showValue(f) {
   if (!f) return 'not collected';
   const v = f.value;
@@ -1555,7 +1556,7 @@ function scoreNotes(l) {
   }
   return out.join('');
 }
-// Across the top, in the tech panel's five columns: its speakers, how many are online
+// Across the top, one column for each figure: its speakers, how many are online
 // (World Bank internet use), Wikipedia's page views in it over the last 12 months and the mobile systems they use (StatCounter)
 function peoplePanel(l) {
   const f = DATA.facts[l.code] || {}, sp = l.speakers || 0;
@@ -1564,7 +1565,7 @@ function peoplePanel(l) {
     sp && f.reach_voice_share && [people(sp * f.reach_voice_share.value), 'online'],
     wp && [big(wp), 'Wikipedia page views a year'],
     f.mobile_android_share && f.mobile_ios_share && [`${pct(f.mobile_android_share.value)} / ${pct(f.mobile_ios_share.value)}`, 'Android / iOS']].filter(Boolean);
-  return `<section class="ipanel ppl"><div class="dgrid">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
+  return `<section class="ipanel ppl"><div class="dgrid" style="--n:${stats.length}">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
 // The second: its writing. The script as a heading over a sentence written in it; a few words spoken
 // "Script Devanagari (abugida)": the type from SIL, with a line on what it means on hover; none for
@@ -1637,7 +1638,7 @@ function placePanel(l) {
 // A tile's line: what's offered, then what's available to build from, in a few words
 // ("Offered by 2 of 8 services, 459 thousand sentence pairs available" -> "2 of 8 services, 459K sentence pairs")
 const ABBR = { thousand: 'K', million: 'M', billion: 'B' };
-const kilo = n => n >= 1e6 ? `${Math.round(n / 1e6)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(n);
+const kilo = n => abbrev(n, () => 0);
 const num = s => s.replace(/ (thousand|million|billion)\b/g, (_, u) => ABBR[u]);
 // what's available: the data if there is any, otherwise the open tools
 function avail(s) {
@@ -2338,7 +2339,7 @@ function charts() {
   if (H) {
     const spkMode = histMode === 'speakers';
     const P = H.periods, W = 300, Ht = 150, L = spkMode ? 38 : 30, R = spkMode ? 44 : 34, T = 12, B = 26;
-    const axisN = v => !v ? '0' : v >= 1e9 ? `${+(v / 1e9).toFixed(1)}B` : v >= 1e6 ? `${+(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${+(v / 1e3).toFixed(1)}K` : `${v}`;
+    const axisN = v => !v ? '0' : abbrev(v, () => 1).replace(/\.0(?=[A-Z])/, '');
     const series = Object.entries(H.series).filter(([key]) => provider === 'All' || SERIES_PROV[key] === provider);  // P is the periods here
     const wt = histMode === 'speakers' ? (l => vSpk(l) || 0) : (() => 1), fmtH = histMode === 'speakers' ? people : (v => v.toLocaleString());
     // each language's history string per series, read once: '1' supported, '0' not, '.' no record
@@ -2744,7 +2745,7 @@ function about() {
     <h3>The Plan tab's columns</h3>
     <p>Online in 5 yrs is the number of a language's speakers expected to be online in five years, with their share of its speakers. Countries are ISO 3166 codes, most speakers first, leaving out countries where only immigrant communities speak it, so the code, script and a country give a locale (pnb-Arab-PK).</p>
     <p>Open models are those listed for the language; the commercial-use switch leaves out those whose licence doesn't permit commercial use. Their makers publish quality figures, each on their own test data, which say too little to compare languages by, so they aren't shown.</p>
-    <p>Speech is counted in hours of speech data in the open datasets tracked, in three kinds. Read: Common Voice, Kathbath, NaijaVoices, Multilingual LibriSpeech, NCHLT Speech, WAXAL's studio recordings, Bloom Library, OpenSLR's read speech, the scripted parts of AfriVoices-KE, WaZoBiaSpeech and AfriVoice, and read speech shared on the Mozilla Data Collective (BibleTTS, Digital Divide Data and others). Spontaneous, people speaking in their own words: Common Voice Spontaneous Speech, WAXAL, AfriVoice, WaZoBiaSpeech, Swivuriso, AfriVoices-KE, RobotsMali's Bambara, the Omnilingual ASR Corpus, IndicVoices, SPRING-INX, Vaani, OpenSLR's unscripted speech, and conversation shared on the Mozilla Data Collective. Media: Shrutilipi's radio news, OpenSLR's broadcast news, VoxPopuli's European Parliament speeches, and YouTube videos with their uploaders' subtitles in YODAS2, counted by the share of a sample of subtitles that is in the language. Total hours adds the three. A tick under Test set means a public speech test set covers the language: FLEURS, Google's test set of about 12 hours of read speech in each of 102 languages, or Common Voice's test split; test sets stay out of training, so they don't count towards the data target. † after an open model marks a licence that doesn't permit commercial use.</p>
+    <p>Speech is counted in hours of speech data in the open datasets tracked, in three kinds. Read: Common Voice, Kathbath, NaijaVoices, Multilingual LibriSpeech, NCHLT Speech, WAXAL's studio recordings, Bloom Library, OpenSLR's read speech, the scripted parts of AfriVoices-KE, WaZoBiaSpeech and AfriVoice, and read speech shared on the Mozilla Data Collective (BibleTTS, Digital Divide Data and others). Spontaneous, people speaking in their own words: Common Voice Spontaneous Speech, WAXAL, AfriVoice, WaZoBiaSpeech, Swivuriso, AfriVoices-KE, RobotsMali's Bambara, the Omnilingual ASR Corpus, IndicVoices, SPRING-INX, Vaani, OpenSLR's unscripted speech, and conversation shared on the Mozilla Data Collective. Media: Shrutilipi's radio news, OpenSLR's broadcast news, VoxPopuli's European Parliament speeches, and YouTube videos with their uploaders' subtitles in YODAS2, counted by the share of a sample of subtitles that is in the language. Total hours adds the three. A tick under Test set means a public speech test set covers the language: FLEURS, Google's test set of about 12 hours of read speech in each of 102 languages, or Common Voice's test split; test sets stay out of training, so they don't count towards the data target.</p>
     <p>Sentence pairs with English are those in OPUS, plus those professionally translated for Google's SMOL and GATITOS. Words of web text are those in FineWeb-2, or MADLAD-400 or HPLT 3.0 where one holds more. Short of the target is how many more are needed to reach a million sentence pairs, or 100 million words of web text. With the commercial-use switch on, only speech datasets whose licence permits commercial use are counted; OPUS corpora carry their own licences, which aren't checked.</p>
     <p>Ready to build marks languages with enough data to build from and a public test set to measure the result by. Speech-to-text: 100 hours or more of speech, not counting test sets, and FLEURS or Common Voice's test split. Text-to-speech: 10 hours or more of speech suited to voices; a voice is judged by listening, so no recorded test set is needed. Translation: 100,000 sentence pairs with English and FLORES+. LLMs: 100 million words of web text and Belebele or FLORES+. With the commercial-use switch on, the hours count only speech licensed for commercial use. Sorting by it puts these languages first, each group by reach.</p>
     <p>The CSV adds each language's readiness and the commercial services that offer it.</p>
@@ -2957,10 +2958,7 @@ function planCells(r, T, sl = false) {
   const l = r.l, cons = [...(T.consumer || [])], baseId = !sl && plan.from.startsWith('svc:') ? plan.from.slice(4) : null;
   const others = cons.filter(id => id !== baseId), nOn = others.filter(id => l._offers.has(id)).length;
   const reg = (T.regional || []).filter(id => id !== baseId && l._offers.has(id)).map(id => SVC[id][0]);
-  const models = (T.open || []).filter(id => id !== baseId && l._offers.has(id) && !(plan.com && RES[id] && RES[id].commercial === 'no')).map(id => {
-    const name = PLAN_SHORT[id] || (SVC[id] || [id])[0];
-    return name + (RES[id] && RES[id].commercial === 'no' ? '†' : '');
-  });
+  const models = (T.open || []).filter(id => id !== baseId && l._offers.has(id) && !(plan.com && RES[id] && RES[id].commercial === 'no')).map(id => PLAN_SHORT[id] || (SVC[id] || [id])[0]);
   let data = '—', have, kinds = null;
   if (PLAN_VOICE.has(plan.t)) {
     kinds = speechKinds(l); have = trainHours(kinds);
@@ -3145,7 +3143,7 @@ function planHead(T, P, who, scopeName, sl) {
   const data = voice
     ? `<th class="num pc-h"${psAria('read')}>${psBtn('read', 'Read (h)')}</th><th class="num pc-h"${psAria('spont')}>${psBtn('spont', 'Spont&shy;aneous (h)')}</th><th class="num pc-h"${psAria('media')}>${psBtn('media', 'Media (h)')}</th><th class="pc-fl"${psAria('test')} title="Whether a public speech test set covers the language: FLEURS, Google's open speech benchmark (sentences from FLORES read aloud, in 102 languages), or Common Voice's test split">${psBtn('test', 'Test set')}</th><th class="pc-fl"${psAria('flores')} title="Whether the language is in FLORES+, the Open Language Data Initiative's continuation of Meta's FLORES-200: about 2,000 sentences professionally translated from English, the text FLEURS speakers read aloud">${psBtn('flores', 'In FLORES')}</th>`
     : `<th class="num pc-h"${psAria('data')}>${psBtn('data', plan.t === 'mt' ? 'Sentence pairs with English' : 'Words of web text')}</th>`;
-  return `<table class="plantab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang"${psAria('name')}>${psBtn('name', 'Language')}</th><th class="pc-code"${psAria('code')}>${psBtn('code', 'Code')}</th><th class="pc-code"${psAria('script')}>${psBtn('script', 'Script')}</th><th class="pc-cty"${psAria('countries')}>${psBtn('countries', 'Countries')}</th><th class="num pc-now"${psAria('reach')}>${psBtn('reach', 'Online in 5 yrs')}</th><th class="pc-mod"${psAria('models')} title="† marks a licence that doesn't permit commercial use">${psBtn('models', 'Open models')}</th>${PLAN_QCOL[plan.t] ? `<th class="num pc-q"${psAria('qual')}>${psBtn('qual', PLAN_QCOL[plan.t][1])}</th>` : ''}${data}${voice ? `<th class="num pc-need" title="Read, spontaneous and media hours together, not counting test sets"${psAria('total')}>${psBtn('total', 'Total hours')}</th>`
+  return `<table class="plantab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang"${psAria('name')}>${psBtn('name', 'Language')}</th><th class="pc-code"${psAria('code')}>${psBtn('code', 'Code')}</th><th class="pc-code"${psAria('script')}>${psBtn('script', 'Script')}</th><th class="pc-cty"${psAria('countries')}>${psBtn('countries', 'Countries')}</th><th class="num pc-now"${psAria('reach')}>${psBtn('reach', 'Online in 5 yrs')}</th><th class="pc-mod"${psAria('models')}>${psBtn('models', 'Open models')}</th>${PLAN_QCOL[plan.t] ? `<th class="num pc-q"${psAria('qual')}>${psBtn('qual', PLAN_QCOL[plan.t][1])}</th>` : ''}${data}${voice ? `<th class="num pc-need" title="Read, spontaneous and media hours together, not counting test sets"${psAria('total')}>${psBtn('total', 'Total hours')}</th>`
     : `<th class="num pc-need" title="How much more open data it needs to reach the target, ${esc(magn(planTarget()))} ${esc(U.label)}"${psAria('short')}>${psBtn('short', `Short of ${esc(magn(planTarget()))}`)}</th>`}${READY[plan.t] ? `<th class="pc-fl" title="${esc(READY[plan.t][1])}"${psAria('ready')}>${psBtn('ready', 'Ready to build')}</th>` : ''}</tr></thead>`;
 }
 function planRow(r, i, T, sl) {

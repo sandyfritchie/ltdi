@@ -186,8 +186,9 @@ Only its opportunities take account of the standard. Its technology opportunitie
 use the standard's values, where higher, for written data, locale data and the text
 technologies (keyboard, translation, LLMs, interface language, text recognition,
 proofing), as set in `[written_standard]` in `config/methodology.toml`, so no one is
-told to build a Kölsch keyboard to type German; translation and LLMs get cards for
-adapting the standard's to the variety. Text-to-speech counts in part (`partial`):
+told to build a Kölsch keyboard to type German; keyboards, translation and LLMs get
+cards for adapting the standard's to the variety (for keyboards, prediction and
+autocorrect that follow the variety's own spellings). Text-to-speech counts in part (`partial`):
 the standard's score at half its value, since an existing voice reads the standard
 aloud but isn't how its speakers talk. Data opportunities and starter kits use the
 variety's own records.
@@ -327,7 +328,7 @@ counts for speech-to-text but not towards building a voice. Other speech-recogni
 both, since voices are now often trained on many speakers' recordings. Omnilingual ASR's published error rates aren't
 shown: each is measured on held-out data from that language's own training sources, for most small
 languages a few readers of Bible recordings, so they read far better than the model does on everyday
-speech. For speech, ticks mark the languages with a public test set (FLEURS or Common Voice's test split) and those in FLORES+ (`ltdi/collectors/flores_plus.py`), the text FLEURS speakers read aloud; † after an open model marks a licence that doesn't permit commercial use. The CSV adds **readiness**, the ingredients a team would look for before
+speech. For speech, ticks mark the languages with a public test set (FLEURS or Common Voice's test split) and those in FLORES+ (`ltdi/collectors/flores_plus.py`), the text FLEURS speakers read aloud. The CSV adds **readiness**, the ingredients a team would look for before
 building (transcribed speech, an open model, a public test set and text for a language model, for
 speech-to-text). **Ready to build** marks the languages with enough data to build
 from and a public test set: for speech-to-text, 100 hours or more of speech (test sets aside;

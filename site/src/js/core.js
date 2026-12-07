@@ -230,20 +230,21 @@ export const rawText = l => l.raw ? `Before the floor of ${DATA.config.meta.floo
 // A language's tier [key, label]; or of a tier key's
 export const tierOf = l => { const k = typeof l === 'string' ? l : l.tier; return [k, TIER_LABEL[k] || k]; };
 export const tierChip = l => { const [c, t] = tierOf(l); return `<span class="tier ${c}"${TIER_DESC[c] ? ` title="${esc(TIER_DESC[c])}"` : ''}>${esc(t)}</span>`; };
+// n in the largest unit it reaches once rounded, so 999,960 reads 1.0M, not 1000K; dec(size) gives the decimals
+const UNITS = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
+export function abbrev(n, dec, plain = x => String(Math.round(x))) {
+  const at = i => (n / UNITS[i][0]).toFixed(dec(UNITS[i][0], n)) + UNITS[i][1];
+  for (let i = 0; i < UNITS.length; i++) {
+    if (n < UNITS[i][0]) continue;
+    return i && parseFloat(at(i)) >= 1000 ? at(i - 1) : at(i);
+  }
+  return Math.round(n) >= 1000 ? at(UNITS.length - 1) : plain(n);
+}
 export function people(n) {
   if (!n) return '—';
-  if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
-  if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + 'M';
-  if (n >= 1e3) return Math.round(n / 1e3) + 'K';
-  return String(Math.round(n));
+  return abbrev(n, size => size >= 1e9 ? 2 : size === 1e6 ? (n >= 1e8 ? 0 : 1) : 0);
 }
-export function big(n) {
-  if (n >= 1e12) return (n / 1e12).toFixed(1) + 'T';
-  if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B';
-  if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
-  if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
-  return n.toLocaleString();
-}
+export const big = n => abbrev(n, () => 1, x => x.toLocaleString());
 export function showValue(f) {
   if (!f) return 'not collected';
   const v = f.value;

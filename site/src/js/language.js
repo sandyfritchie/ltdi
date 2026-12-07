@@ -1,6 +1,6 @@
 // --------------------------------------------------------------- language
 import {
-  $, BY, CFG, DATA, DIMS, LANGS, RES, bar, big, curRoute, dict, esc, navBox, need, people, rawText, showValue,
+  $, BY, CFG, DATA, DIMS, LANGS, RES, abbrev, bar, big, curRoute, dict, esc, navBox, need, people, rawText, showValue,
   tierChip
 } from './core.js';
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
@@ -629,7 +629,7 @@ function scoreNotes(l) {
   }
   return out.join('');
 }
-// Across the top, in the tech panel's five columns: its speakers, how many are online
+// Across the top, one column for each figure: its speakers, how many are online
 // (World Bank internet use), Wikipedia's page views in it over the last 12 months and the mobile systems they use (StatCounter)
 function peoplePanel(l) {
   const f = DATA.facts[l.code] || {}, sp = l.speakers || 0;
@@ -638,7 +638,7 @@ function peoplePanel(l) {
     sp && f.reach_voice_share && [people(sp * f.reach_voice_share.value), 'online'],
     wp && [big(wp), 'Wikipedia page views a year'],
     f.mobile_android_share && f.mobile_ios_share && [`${pct(f.mobile_android_share.value)} / ${pct(f.mobile_ios_share.value)}`, 'Android / iOS']].filter(Boolean);
-  return `<section class="ipanel ppl"><div class="dgrid">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
+  return `<section class="ipanel ppl"><div class="dgrid" style="--n:${stats.length}">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
 // The second: its writing. The script as a heading over a sentence written in it; a few words spoken
 // "Script Devanagari (abugida)": the type from SIL, with a line on what it means on hover; none for
@@ -711,7 +711,7 @@ function placePanel(l) {
 // A tile's line: what's offered, then what's available to build from, in a few words
 // ("Offered by 2 of 8 services, 459 thousand sentence pairs available" -> "2 of 8 services, 459K sentence pairs")
 const ABBR = { thousand: 'K', million: 'M', billion: 'B' };
-const kilo = n => n >= 1e6 ? `${Math.round(n / 1e6)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(n);
+const kilo = n => abbrev(n, () => 0);
 const num = s => s.replace(/ (thousand|million|billion)\b/g, (_, u) => ABBR[u]);
 // what's available: the data if there is any, otherwise the open tools
 function avail(s) {

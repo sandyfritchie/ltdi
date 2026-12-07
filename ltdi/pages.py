@@ -150,7 +150,7 @@ def _people(n: float | None) -> str:
     if not n:
         return ""
     for div, unit in ((1e9, " billion"), (1e6, " million"), (1e3, ",000")):
-        if n >= div:
+        if n >= div or (div == 1e6 and n >= 999_500):  # 999,960 reads 1 million, not 1,000,000
             v = n / div
             return f"{v:,.0f}{unit}" if unit == ",000" else f"{v:.1f}".rstrip("0").rstrip(".") + unit
     return f"{n:,.0f}"

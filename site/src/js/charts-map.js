@@ -1,6 +1,6 @@
 // ----------------------------------------------------------------- charts
 import {
-  $, ALL, BY, CFG, DATA, HIST, LANGS, LH, curRoute, curView, esc, getJSON, go, navBox, people, tierOf
+  $, ALL, BY, CFG, abbrev, DATA, HIST, LANGS, LH, curRoute, curView, esc, getJSON, go, navBox, people, tierOf
 } from './core.js';
 import {
   REGIONS, areaLabels, countryPicker, countrySel, inView, rankLabel, regionFrame, regionPicker, regionSel, reopen,
@@ -580,7 +580,7 @@ export function charts() {
   if (H) {
     const spkMode = histMode === 'speakers';
     const P = H.periods, W = 300, Ht = 150, L = spkMode ? 38 : 30, R = spkMode ? 44 : 34, T = 12, B = 26;
-    const axisN = v => !v ? '0' : v >= 1e9 ? `${+(v / 1e9).toFixed(1)}B` : v >= 1e6 ? `${+(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${+(v / 1e3).toFixed(1)}K` : `${v}`;
+    const axisN = v => !v ? '0' : abbrev(v, () => 1).replace(/\.0(?=[A-Z])/, '');
     const series = Object.entries(H.series).filter(([key]) => provider === 'All' || SERIES_PROV[key] === provider);  // P is the periods here
     const wt = histMode === 'speakers' ? (l => vSpk(l) || 0) : (() => 1), fmtH = histMode === 'speakers' ? people : (v => v.toLocaleString());
     // each language's history string per series, read once: '1' supported, '0' not, '.' no record
