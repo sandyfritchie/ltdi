@@ -4,7 +4,7 @@ import {
   tierChip
 } from './core.js';
 import {
-  COUNTRY_NAMES, REGIONS, countrySel, oppDetail, opportunities, pruneCountries, regionSel
+  COUNTRY_NAMES, REGIONS, countrySel, oppDetail, oppFromHash, oppParams, opportunities, pruneCountries, regionSel
 } from './opportunities.js';
 import { TIER_LABEL, altNames, ranking, tierSel } from './ranking.js';
 import { PROV, hearAudio, language } from './language.js';
@@ -90,6 +90,7 @@ export function route() {
   // the views with filters in their address: the view's name alone below, the filters set from the rest
   const h = base in FILTER_VIEWS ? base : full;
   if (base in FILTER_VIEWS) filtersFromHash(full, 'c', true, revisit);
+  if (base === 'opportunities') oppFromHash(full, revisit);
   let m;
   if (h !== 'map') { setMapFocus(null); setMapView(null); }
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
@@ -188,7 +189,9 @@ export function filtersFromHash(h, country = 'c', withProvider = true, full = fa
 function filtersToAddress() {
   const h = curRoute(), base = h.split('?')[0];
   if (!(base in FILTER_VIEWS) || (!PATHS ? false : location.pathname !== '/' && !VIEW_PATH.test(location.pathname))) return;
-  const q = filterParams(FILTER_VIEWS[base]).toString().replace(/%2C/g, ',').replace(/%7C/g, '|'), want = q ? `#${base || 'ranking'}?${q}` : base ? `#${base}` : '';
+  const params = filterParams(FILTER_VIEWS[base]);
+  if (base === 'opportunities') oppParams(params);
+  const q = params.toString().replace(/%2C/g, ',').replace(/%7C/g, '|'), want = q ? `#${base || 'ranking'}?${q}` : base ? `#${base}` : '';
   // a view with its own page keeps it while no filter is on (/opportunities), and moves to /#opportunities?r=... with one
   if (PATHS && !q && VIEW_PATH.test('/' + base)) { if (location.pathname !== '/' + base || location.hash) history.replaceState(history.state, '', '/' + base); return; }
   if (want !== location.hash || location.pathname !== '/') history.replaceState(history.state, '', (PATHS ? '/' : location.pathname) + (want || (PATHS ? '' : '#')));
@@ -202,7 +205,8 @@ function countFilters() {
   out.textContent = (pickers ? [regionSel, countrySel, tierSel].filter(s => s.size).length : 0) + (ps && provider !== 'All' ? 1 : 0);
   filtersToAddress();
 }
-// after a filter's own handler has redrawn the view
+// after a filter's own handler has redrawn the view (Opportunities' team, effort and varieties menus too)
+for (const id of ['tmsel', 'efsel', 'op-var']) document.addEventListener('change', e => { if (e.target.id === id) setTimeout(filtersToAddress); });
 for (const ev of ['change', 'click']) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('#side')) setTimeout(countFilters); });
 new MutationObserver(sidebarize).observe($('#view'), { childList: true });
 const setSide = open => {

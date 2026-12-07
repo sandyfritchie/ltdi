@@ -57,13 +57,14 @@ export function readiness(l, t, o = { com: false, q: 'all' }) {
   const has = id => l._offers.has(id) && !(o.com && RES[id] && RES[id].commercial === 'no');
   const fl = k => (l.rk || '').includes(k), ww = l.ww || 0;
   const barred = Object.entries(l.sd || {}).reduce((n, [i, v]) => n + (notFor(i, t) && !(o.com && (RES[i] || {}).commercial !== 'yes') ? v : 0), 0);
-  const hours = ((o.com ? l.shc : l.sh) || 0) - barred >= 10, use = o.com ? 'commercially usable ' : 'open ';
+  // the hours Plan's Ready to build asks for: 100 to train speech-to-text, 10 for a voice
+  const need = t === 'speech_input' ? 100 : 10, hours = ((o.com ? l.shc : l.sh) || 0) - barred >= need, use = o.com ? 'commercially usable ' : 'open ';
   const asrModel = ['asr_open_whisper', 'asr_open_mms', 'asr_open_omnilingual'].some(has);
   const voice = has('tts_open_mms');
   const llmResult = LLM_RESULTS.some(id => l._offers.has(id) && qualityOK(id, o.q));
   const unicode = ['Its script is in Unicode', fl('u')], cldr = ['Locale data in CLDR', fl('l')], text1m = ok => ['A million words of web text' + ok, ww >= 1e6];
   const list = {
-    speech_input: [[`10 hours or more of ${use}speech data`, hours], ['An open speech-to-text model' + (o.com ? ' licensed for commercial use' : ''), asrModel],
+    speech_input: [[`100 hours or more of ${use}speech data`, hours], ['An open speech-to-text model' + (o.com ? ' licensed for commercial use' : ''), asrModel],
       ['A public test set (FLEURS or Common Voice)', fl('f') || fl('c')], text1m(', for a language model')],
     tts: [[`10 hours or more of ${use}speech data`, hours], ['Open text-to-speech' + (o.com ? ' licensed for commercial use' : ''), voice],
       ['A keyboard to type text with', KB_ALL.some(id => l._offers.has(id))], text1m(', for text normalisation')],

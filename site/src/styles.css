@@ -763,6 +763,7 @@ details.method summary { cursor: pointer; font: 700 15px var(--font-display); fo
 .sl-add input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .sl-controls .plan-l select { width: 100%; min-width: 0; }
 .sl-msg { min-height: 1.4em; margin: 6px 0 0; }
 .plan-tablehead { justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.plan-tablehead h3.oneline { flex: 1 1 16em; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }  /* one line, however long the place */
 /* fixed column widths, so switching a control never reflows the table: the columns every technology has
    keep their widths, and the open data columns (four or one, by technology) share what's left */
 .plantab { table-layout: fixed; width: 100%; min-width: 1000px; }

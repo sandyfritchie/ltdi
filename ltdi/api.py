@@ -29,6 +29,7 @@ import shutil
 from collections import Counter
 
 from . import DATA
+from .backbone import absorbed_by
 
 API_VERSION = "1.0"
 BASE = "https://langtechindex.org/api/v1"
@@ -62,6 +63,14 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
     from .demand import STATUS_LABEL, country_literacy, language_literacy, official
     from .organisations import for_language
     off, lit, clit, label = official(), language_literacy(), country_literacy(), what_label(scores)
+    from .build_site import udhr_audio, udhr_samples
+    from .export import _csv_rows, relatives
+    from . import CONFIG
+    samples, audio, rel = udhr_samples(), udhr_audio(), relatives(scores["languages"])
+    stype = {r["script"]: r["type"] for r in _csv_rows(CONFIG / "script_types.csv")}
+    beh = {r["script"]: r for r in _csv_rows(CONFIG / "script_behaviours.csv")}
+    langs_meta = {l["code"]: l for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
+    locale_ids = [i for t in techs.values() if "indicator" in t for i in (t["indicator"], (t.get("also") or {}).get("indicator")) if i]
     svc_tech: dict[str, set[str]] = {}
     for s in scores["services"]:
         svc_tech.setdefault(s["technology"], set()).add(s["id"])
@@ -94,6 +103,18 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
             "family": ({"isolate": True} if code in isolates else
                        {"isolate": False, "path": [{"glottocode": g, "name": gnames.get(g, g)} for g in p]} if p else None),
             "scripts": l.get("scripts") or [],
+            # each script with its type and what it needs from fonts and text engines (SIL's Writing Systems
+            # Technical Resources), main script first
+            "script_details": [{"script": sc, "type": stype.get(sc) or None,
+                                "behaviours": [b for b in (beh.get(sc, {}).get("behaviour") or "").split(";") if b],
+                                "word_spaces": beh.get(sc, {}).get("word_spaces") or None} for sc in l.get("scripts") or []],
+            "autonyms": [{"script": sc, "name": n} for sc, n in (langs_meta.get(code, {}).get("autonyms") or
+                                                                 ([[(l.get("scripts") or [""])[0], l["autonym"]]] if l.get("autonym") else []))],
+            "writing_samples": [{"text": sm[0], "tag": sm[1], "script": sm[5], "romanisation": sm[7] or None,
+                                 "source": sm[8] if len(sm) > 8 else "UDHR in XML"} for sm in samples.get(code, [])],
+            **({"recording": {"url": audio[code]["mp3"], "seconds": audio[code]["seconds"], "licence": audio[code]["licence"],
+                              "reader": audio[code]["artist"] or None, "page": audio[code]["page"]}} if code in audio else {}),
+            "better_supported_relatives": rel.get(code, []),
             # places people live: not CLDR's pseudo-locales (XA) or uninhabited territories (Antarctica, say),
             # and, for locales, not its codes for parts of other countries (the Canary Islands, say)
             "countries": [{"code": c["code"], "speakers": c.get("speakers"), "scripts": c.get("scripts") or [],
@@ -112,7 +133,9 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
                       "rank_range_90": rr.get(code), "tier": tier_label.get(l["tier"], l["tier"]),
                       "dimensions": {k: {"score": d["score"], "unfloored": d["raw"]} for k, d in l["dimensions"].items()}},
             "technologies": {t: {"level": l["levels"].get(t), **({"gap": l["gaps"][t]} if l["gaps"].get(t) else {}),
-                                 "offered_by": [s for s in l["offers"] if s in svc_tech.get(t, set())]} for t in techs},
+                                 # locale data: CLDR's and SIL's, where the language has them
+                                 "offered_by": [s for s in l["offers"] if s in svc_tech.get(t, set())] if "indicator" not in techs[t]
+                                 else [i for i in locale_ids if (fs.get(i) or {}).get("value")]} for t in techs},
             "values": {i: fact(code, f, i) for i, f in fs.items() if not (f["unit"] == "bool" and not f["value"])},
             "opportunities": [{"key": o["key"], "type": o["type"], "technology": o["technology"], "title": o["title"],
                                "why": o.get("why") or o.get("detail"), "priority_now": o.get("priority_now"),
@@ -152,7 +175,9 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
         for n in {l["name"], *(l.get("alt_names") or [])}:
             alt.setdefault(n.casefold(), set()).add(l["code"])
     (out / "lookup.json").write_text(_dump({**meta,
-        "iso_639_3": {l["iso_639_3"]: l["code"] for l in langs if l.get("iso_639_3")},
+        # and the codes scored under another (azj -> az, swh -> sw, arb -> ar)
+        "iso_639_3": {**{m: c for m, c in absorbed_by().items() if any(l["code"] == c for l in langs)},
+                      **{l["iso_639_3"]: l["code"] for l in langs if l.get("iso_639_3")}},
         "glottocode": {l["glottocode"]: l["code"] for l in langs if l.get("glottocode")},
         "name": {n: next(iter(c)) for n, c in sorted(alt.items()) if len(c) == 1}}), encoding="utf-8")
     (out / "schema.json").write_text(json.dumps(SCHEMA, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -182,6 +207,20 @@ SCHEMA = {
                                   "path": {"type": "array", "items": {"type": "object", "properties": {
                                       "glottocode": {"type": "string"}, "name": {"type": "string"}}}}}},
         "scripts": {"type": "array", "items": {"type": "string"}, "description": "ISO 15924, lower case, main script first"},
+        "script_details": {"type": "array", "description": "Each script with its type (abugida, abjad...), what it needs from fonts "
+                           "and text engines, and how it separates words, from SIL's Writing Systems Technical Resources",
+                           "items": {"type": "object", "properties": {"script": {"type": "string"}, "type": _str,
+                                     "behaviours": {"type": "array", "items": {"type": "string"}}, "word_spaces": _str}}},
+        "autonyms": {"type": "array", "description": "Its name for itself in each script it has one in, main script first",
+                     "items": {"type": "object", "properties": {"script": {"type": "string"}, "name": {"type": "string"}}}},
+        "writing_samples": {"type": "array", "description": "Article 1 of the Universal Declaration of Human Rights, one per script",
+                            "items": {"type": "object", "properties": {"text": {"type": "string"}, "tag": {"type": "string"},
+                                      "script": {"type": "string"}, "romanisation": _str, "source": {"type": "string"}}}},
+        "recording": {"type": "object", "description": "Article 1 read aloud, from Wikimedia Commons",
+                      "properties": {"url": {"type": "string"}, "seconds": _num, "licence": {"type": "string"},
+                                     "reader": _str, "page": {"type": "string"}}},
+        "better_supported_relatives": {"type": "array", "items": {"type": "string"},
+                                       "description": "Up to three better-scored languages in its closest Glottolog group"},
         "countries": {"type": "array", "items": {"type": "object", "properties": {
             "code": {"type": "string", "description": "ISO 3166-1 alpha-2, lower case"}, "speakers": _num,
             "scripts": {"type": "array", "items": {"type": "string"}},
@@ -200,7 +239,8 @@ SCHEMA = {
         "score": {"type": "object", "properties": {
             "ltdi": {"type": "number"}, "rank": {"type": ["integer", "null"]}, "tied_with": {"type": "integer"},
             "rank_range_90": {"type": ["array", "null"], "items": {"type": "integer"}},
-            "tier": {"type": "string"}, "dimensions": {"type": "object"}}},
+            "tier": {"type": "string"}, "dimensions": {"type": "object"},
+            "through_written_standard": {"type": "object", "description": "No longer given: spoken varieties are scored on their own resources"}}},
         "technologies": {"type": "object", "additionalProperties": {"type": "object", "properties": {
             "level": {"enum": ["full", "part", "open", "none", None], "description": "full: offered widely; part: by some services; open: open tools only; none"},
             "gap": {"enum": ["none", "open"], "description": "Present where no commercial service offers it: none (nothing) or open (open tools only)"},

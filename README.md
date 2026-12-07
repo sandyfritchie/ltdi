@@ -327,19 +327,20 @@ counts for speech-to-text but not towards building a voice. Other speech-recogni
 both, since voices are now often trained on many speakers' recordings. Omnilingual ASR's published error rates aren't
 shown: each is measured on held-out data from that language's own training sources, for most small
 languages a few readers of Bible recordings, so they read far better than the model does on everyday
-speech. For speech, ticks mark the languages in FLEURS and those in FLORES+ (`ltdi/collectors/flores_plus.py`), the text FLEURS speakers read aloud. The CSV adds **readiness**, the ingredients a team would look for before
+speech. For speech, ticks mark the languages with a public test set (FLEURS or Common Voice's test split) and those in FLORES+ (`ltdi/collectors/flores_plus.py`), the text FLEURS speakers read aloud; † after an open model marks a licence that doesn't permit commercial use. The CSV adds **readiness**, the ingredients a team would look for before
 building (transcribed speech, an open model, a public test set and text for a language model, for
 speech-to-text). **Ready to build** marks the languages with enough data to build
-from and a public test set: for speech-to-text, 100 hours or more of commercially licensed speech
-(test sets aside) and FLEURS or Common Voice; for text-to-speech, 10 hours of commercially licensed
-speech suited to voices (judged by listening, so no recorded test set); for translation, 100,000
+from and a public test set: for speech-to-text, 100 hours or more of speech (test sets aside;
+commercially licensed with the commercial-use switch on) and FLEURS or Common Voice; for text-to-speech,
+10 hours of speech suited to voices (judged by listening, so no recorded test set); for translation, 100,000
 sentence pairs with English and FLORES+; for LLMs, 100 million words of web text and Belebele or
 FLORES+. Sorting by that column puts them first, each group by reach. The state is kept in the
 address, so a plan can be shared.
 
 The **shortlist** (`#shortlist?codes=...`) collects languages from the + in the Plan table or on
 language pages into one table with the same columns and their combined reach. The link carries the
-list, so a colleague opens the same table; it also downloads as CSV.
+list and any region or country chosen, so a colleague opens the same table; reach there is speakers online,
+added up language by language. It also downloads as CSV.
 
 The Compare tab (`#compare`) shows which languages providers support now: one technology across several
 providers (starting with the two companies whose main products cover the most languages for it) (`#compare?m=p&t=speech_input&c=google.apple`), or one provider across several technologies
@@ -348,7 +349,8 @@ on Charts; "Some" means only some of its main products offer the language (Googl
 Cloud but not Gboard, say). Regions, countries and tiers are in the filter panel; the rest sits in a row
 above the table: what to compare, the technology or provider, a menu to add columns (each removed with the
 × in its heading), and "Show differences only", which keeps the languages the columns don't all agree on
-(`&d=1`). The link carries all of it, and the table downloads as CSV.
+(`&d=1`), and "Show languages none of them support" (`&n=1`), off at first. The link carries all of it, and
+the table downloads as CSV.
 
 Language pages say how much open speech is licensed for commercial use (Yoruba: about 20 of 627
 hours, the rest NaijaVoices, CC BY-NC-SA), and starter kits have a commercial-use column.

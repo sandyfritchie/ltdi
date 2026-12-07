@@ -5,7 +5,7 @@
 // (#plan?t=...&from=...), so a plan can be shared.
 import { $, ALL, BY, CFG, DATA, LANGS, LH, RES, big, curRoute, esc, markScrollables, people, tierOf } from './core.js';
 import {
-  COUNTRY_NAMES, REGIONS, countryIn, countryPicker, countrySel, inCountry, inRegion, pruneCountries,
+  COUNTRY_NAMES, REGIONS, countryIn, countryPicker, countrySel, inCountry, inRegion, narrowed, pruneCountries,
   regionPicker, regionSel, reopen, reopenCountries, setCountryQuery, vOn, vOnline5, wireCountries
 } from './opportunities.js';
 import { TIER_KEYS, TIER_LABEL, pctBand, tierPicker, tierSel, wireMsel } from './ranking.js';
@@ -40,11 +40,13 @@ const inFlores = l => (l.rk || '').includes('F');  // in FLORES+
 // count only data licensed for commercial use, leaving out test sets and data unsuited to the technology
 // (YODAS2 and Swivuriso, for voices); a voice is judged by listening, so it needs no recorded test set.
 const flag = (l, k) => (l.rk || '').includes(k);
-const usableTrain = l => trainHours(withoutBarred(l, l.skc || l.sk || [0, 0, 0, 0], true));
+// the hours as the table shows them: with the commercial-use switch on, only data licensed for commercial use
+const usableTrain = l => trainHours(speechKinds(l));
+const hasTest = l => flag(l, 'f') || flag(l, 'c');  // FLEURS, or Common Voice's test split
 const READY = {
-  speech_input: [l => usableTrain(l) >= 100 && (flag(l, 'f') || flag(l, 'c')),
-    '100 hours or more of speech data licensed for commercial use, not counting test sets, and a public test set (FLEURS or Common Voice)'],
-  tts: [l => usableTrain(l) >= 10, '10 hours or more of speech data licensed for commercial use and suited to voices'],
+  speech_input: [l => usableTrain(l) >= 100 && hasTest(l),
+    '100 hours or more of speech data, not counting test sets (licensed for commercial use, with that switch on), and a public test set (FLEURS or Common Voice)'],
+  tts: [l => usableTrain(l) >= 10, '10 hours or more of speech data suited to voices (licensed for commercial use, with that switch on)'],
   mt: [l => (l.ps || 0) >= 1e5 && inFlores(l), '100,000 sentence pairs or more with English, and the FLORES+ evaluation set'],
   llm: [l => (l.ww || 0) >= 1e8 && (flag(l, 'B') || inFlores(l)), '100 million words of web text or more, and a public test set (Belebele or FLORES+)'],
 };
@@ -162,7 +164,7 @@ function planCells(r, T, sl = false) {
   const need = short ? (PLAN_VOICE.has(plan.t) ? hShort(short) : big(short)) : 'Met';
   // its countries in scope, most speakers first, leaving out those where only immigrant communities speak it
   // (unless those are all there is in scope: Tagalog with the United States chosen, say)
-  const here = Object.entries(l._cs).filter(([c]) => sl || countryIn(c)).sort((a, b) => (b[1] || 0) - (a[1] || 0)).map(([c]) => c);
+  const here = Object.entries(l._cs).filter(([c]) => countryIn(c)).sort((a, b) => (b[1] || 0) - (a[1] || 0)).map(([c]) => c);
   const home = here.filter(c => !l._im.has(c));
   const cs = home.length ? home : here;
   const scriptsIn = c => l._csc[c] || l._sc.slice(0, 1);
@@ -180,12 +182,13 @@ function planCodes(cs, l) {
 }
 const OFFICIAL_LABEL = { o: 'Official', d: 'Official in practice', r: 'Official in a region' };
 function planCSV(P, sl = false) {
-  const head = ['rank', 'code', 'name', 'family', 'branch', 'official_in', 'wikipedia_views_12_months', 'hf_models', 'hf_model_downloads_30_days', 'scripts', 'engineering_flags', 'countries', 'locales', 'online_in_5_years', 'online_today', 'cumulative_share', 'ready', 'missing', 'ready_to_build', 'other_services_offering', 'open_models', 'data', 'hours_read', 'hours_spontaneous', 'hours_media', 'in_fleurs', 'in_flores_plus', 'target', 'short_of_target'];
+  const head = ['rank', 'code', 'name', 'family', 'branch', 'official_in', 'wikipedia_views_12_months', 'hf_models', 'hf_model_downloads_30_days', 'scripts', 'engineering_flags', 'countries', 'locales', 'online_in_5_years', 'online_today', 'cumulative_share', 'ready', 'missing', 'ready_to_build', 'other_services_offering', 'open_models', 'data', 'hours_read', 'hours_spontaneous', 'hours_media', 'in_fleurs', 'in_common_voice_test', 'in_flores_plus', 'target', 'short_of_target'];
   const q = v => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v;
-  const lines = [head.join(',')].concat(P.rows.map((r, i) => { const c = planCells(r, P.T, sl);
+  // in the order on screen
+  const lines = [head.join(',')].concat(planSorted(P.rows, P.T, sl).map((r, i) => { const c = planCells(r, P.T, sl);
     return [i + 1, r.l.code, r.l.name, famName(r.l), branchName(r.l), Object.entries(r.l._of).map(([cc, st]) => cc.toUpperCase() + (st === 'o' ? '' : ':' + st)).join(' '),
       r.l.wv || '', r.l.hm || '', r.l.hd || '', c.scripts.join(' '), flagLabels(r.l).join('; '), c.countries.map(x => x.toUpperCase()).join(' '), c.locales.join(' '),
-      Math.round(r.r5), Math.round(r.r0), r.share.toFixed(4), `${r.rd.n} of ${r.rd.of}`, r.rd.items.filter(x => !x.ok).map(x => x.label).join('; '), READY[plan.t] ? (isReady(r.l) ? 'yes' : 'no') : '', c.others, c.models, c.data, ...(c.kinds ? [...c.kinds.slice(0, 3).map(h => h.toFixed(1)), c.kinds[3] >= 0.05 ? 'yes' : 'no', inFlores(r.l) ? 'yes' : 'no'] : ['', '', '', '', '']), planTarget(), c.short].map(q).join(','); }));
+      Math.round(r.r5), Math.round(r.r0), r.share.toFixed(4), `${r.rd.n} of ${r.rd.of}`, r.rd.items.filter(x => !x.ok).map(x => x.label).join('; '), READY[plan.t] ? (isReady(r.l) ? 'yes' : 'no') : '', c.others, c.models, c.data, ...(c.kinds ? [...c.kinds.slice(0, 3).map(h => h.toFixed(1)), c.kinds[3] >= 0.05 ? 'yes' : 'no', flag(r.l, 'c') ? 'yes' : 'no', inFlores(r.l) ? 'yes' : 'no'] : ['', '', '', '', '', '']), planTarget(), c.short].map(q).join(','); }));
   return lines.join('\n') + '\n';
 }
 // The shortlist: languages a team is weighing for its next wave. Kept in the link (#shortlist?codes=...)
@@ -201,6 +204,8 @@ function slHash() {
   if (plan.q !== 'all') q.set('q', plan.q);
   if (plan.s !== 'reach') q.set('s', plan.s);
   if (plan.d) q.set('d', plan.d > 0 ? 'asc' : 'desc');
+  if (regionSel.size) q.set('r', [...regionSel].join('|'));
+  if (countrySel.size) q.set('c', [...countrySel].join(','));
   return '#shortlist?' + q.toString().replace(/%2C/g, ',');
 }
 function toggleShortlist(code) {
@@ -229,10 +234,17 @@ export function slFromHash(h) {
   plan.com = q.get('com') === '1';
   plan.q = 'all';
   plan.s = Object.hasOwn(PLAN_SORTS, q.get('s')) ? q.get('s') : 'reach'; plan.d = q.get('d') === 'asc' ? 1 : q.get('d') === 'desc' ? -1 : 0;
+  // the region or country in view, as on Plan: a link with its codes sets them, a bare #shortlist keeps them
+  if (q.has('codes')) {
+    regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
+    countrySel.clear(); (q.get('c') || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
+    pruneCountries();
+  }
 }
 function shortlistRows() {
   const T = CFG.tech.technologies[plan.t], voice = PLAN_VOICE.has(plan.t), o = { com: plan.com, q: plan.q };
-  const r5 = l => l.o5 || 0, r0 = l => l.online || 0;
+  // its speakers online in the region or countries in view, as on Plan
+  const r5 = l => vOnline5(l)[0] || 0, r0 = l => vOn(l) || 0;
   const total = LANGS.reduce((n, l) => n + r5(l), 0);
   let cum = 0;
   const rows = shortlist.map(c => BY[c]).filter(Boolean).map(l => ({ l, r5: r5(l), r0: r0(l), rd: readiness(l, plan.t, o) }))
@@ -241,10 +253,13 @@ function shortlistRows() {
   return { T, voice, rows, total, base: 0 };
 }
 export function shortlistPage() {
-  const P = shortlistRows(), T = P.T, who = 'people online';
+  const P = shortlistRows(), T = P.T, who = 'speakers online';  // added up language by language, so people who speak several count in each
   const sum5 = P.rows.reduce((n, r) => n + r.r5, 0), sum0 = P.rows.reduce((n, r) => n + r.r0, 0);
   const pct = v => `${Math.round(v * 100)}%`, n = P.rows.length;
   $('#view').innerHTML = `
+    <div class="controls"><span id="slregwrap">${regionPicker()}</span><span id="slctrywrap">${countryPicker()}</span>
+      <button type="button" class="reset" id="slresetf"${!regionSel.size && !countrySel.size ? ' hidden' : ''}>Reset filters</button>
+    </div>
     <section class="chart">
       <h2 class="plan-h">Shortlist</h2>
       <div class="sl-controls">
@@ -255,12 +270,15 @@ export function shortlistPage() {
       <p class="note sl-msg" id="sl-msg" aria-live="polite"></p>
     </section>
     <section class="chart">
-      <div class="plan-tablehead"><h3>${n ? `${n} ${n === 1 ? 'language' : 'languages'}: ${people(sum5)} ${who} in five years (${pct(sum5 / (P.total || 1))} of the world's), ${people(sum0)} today` : 'No languages yet'}</h3><span><button type="button" class="chip" id="sl-csv"${n ? '' : ' disabled'}>Download CSV</button> <button type="button" class="chip" id="sl-link"${n ? '' : ' disabled'}>Copy link</button> <button type="button" class="chip" id="sl-clear" style="min-width:8.5em"${n ? '' : ' disabled'}>Clear</button></span></div>
-      ${n ? `<div class="tablebox">${planHead(T, P, who, 'the world', true)}<tbody>${planSorted(P.rows, T, true).map((r, i) => planRow(r, i, T, true)).join('')}</tbody></table></div>`
+      <div class="plan-tablehead"><h3>${n ? `${n} ${n === 1 ? 'language' : 'languages'}: ${people(sum5)} ${who} in five years (${pct(sum5 / (P.total || 1))} of ${narrowed() ? `all in ${esc(countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c]).join(', ') : [...regionSel].join(', '))}` : 'the world\u2019s'}), ${people(sum0)} today` : 'No languages yet'}</h3><span><button type="button" class="chip" id="sl-csv"${n ? '' : ' disabled'}>Download CSV</button> <button type="button" class="chip" id="sl-link"${n ? '' : ' disabled'}>Copy link</button> <button type="button" class="chip" id="sl-clear" style="min-width:8.5em"${n ? '' : ' disabled'}>Clear</button></span></div>
+      ${n ? `<div class="tablebox">${planHead(T, P, who, narrowed() ? 'the places chosen' : 'the world', true)}<tbody>${planSorted(P.rows, T, true).map((r, i) => planRow(r, i, T, true)).join('')}</tbody></table></div>`
           : `<p class="note">Nothing on the shortlist. Open the <a href="#plan">Plan tab</a> and select + beside the languages you want to compare, or add them above.</p>`}
     </section>`;
   const redraw = () => { history.replaceState(history.state, '', slHash()); const y = scrollY; shortlistPage(); scrollTo(0, y); };
   $('#sl-t').onchange = e => { plan.t = e.target.value; redraw(); };
+  $('#slresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); redraw(); };
+  wireMsel('slregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('slregwrap'); });
+  wireCountries('slctrywrap', () => { redraw(); reopenCountries('slctrywrap'); });
   $('#sl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
   $('#view').querySelectorAll('[data-psort]').forEach(b => b.onclick = () => { planSortClick(b.dataset.psort); redraw(); });
   $('#sl-form').onsubmit = e => {
@@ -272,6 +290,7 @@ export function shortlistPage() {
   if ($('#sl-csv')) $('#sl-csv').onclick = () => {
     const blob = new Blob([planCSV(P, true)], { type: 'text/csv' }), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = `ltdi-shortlist-${plan.t}.csv`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 0);
   };
   $('#sl-link').onclick = async e => {
     try { await navigator.clipboard.writeText(location.href.split('#')[0] + slHash()); e.target.textContent = 'Link copied'; } catch (err) { e.target.textContent = 'Copy the address bar'; }
@@ -291,7 +310,7 @@ const PLAN_SORTS = {
   models: [-1, (r, c) => c.models === '—' ? 0 : c.models.split(', ').length],
   qual: [1, r => { const Q = PLAN_QCOL[plan.t], v = Q && r.l.qv && r.l.qv[Q[0]]; return v ?? null; }],
   read: [-1, (r, c) => c.kinds ? c.kinds[0] : null], spont: [-1, (r, c) => c.kinds ? c.kinds[1] : null],
-  media: [-1, (r, c) => c.kinds ? c.kinds[2] : null], test: [-1, (r, c) => c.kinds ? +(c.kinds[3] >= 0.05) : null], flores: [-1, r => +inFlores(r.l)],
+  media: [-1, (r, c) => c.kinds ? c.kinds[2] : null], test: [-1, (r, c) => c.kinds ? +hasTest(r.l) : null], flores: [-1, r => +inFlores(r.l)],
   data: [-1, r => (plan.t === 'mt' ? r.l.ps : r.l.ww) || 0], short: [-1, (r, c) => c.short],
   total: [-1, (r, c) => c.kinds ? trainHours(c.kinds) : null],
   ready: [-1, r => { const v = isReady(r.l); return v == null ? null : +v; }],
@@ -315,18 +334,18 @@ function planSortClick(key) {
 function planHead(T, P, who, scopeName, sl) {
   const voice = PLAN_VOICE.has(plan.t), U = PLAN_TARGETS[planUnit(plan.t)];
   const data = voice
-    ? `<th class="num pc-h"${psAria('read')}>${psBtn('read', 'Read (h)')}</th><th class="num pc-h"${psAria('spont')}>${psBtn('spont', 'Spont&shy;aneous (h)')}</th><th class="num pc-h"${psAria('media')}>${psBtn('media', 'Media (h)')}</th><th class="pc-fl"${psAria('test')} title="Whether the language is in FLEURS, Google's open speech benchmark: sentences from FLORES read aloud, in 102 languages">${psBtn('test', 'In FLEURS')}</th><th class="pc-fl"${psAria('flores')} title="Whether the language is in FLORES+, the Open Language Data Initiative's continuation of Meta's FLORES-200: about 2,000 sentences professionally translated from English, the text FLEURS speakers read aloud">${psBtn('flores', 'In FLORES')}</th>`
+    ? `<th class="num pc-h"${psAria('read')}>${psBtn('read', 'Read (h)')}</th><th class="num pc-h"${psAria('spont')}>${psBtn('spont', 'Spont&shy;aneous (h)')}</th><th class="num pc-h"${psAria('media')}>${psBtn('media', 'Media (h)')}</th><th class="pc-fl"${psAria('test')} title="Whether a public speech test set covers the language: FLEURS, Google's open speech benchmark (sentences from FLORES read aloud, in 102 languages), or Common Voice's test split">${psBtn('test', 'Test set')}</th><th class="pc-fl"${psAria('flores')} title="Whether the language is in FLORES+, the Open Language Data Initiative's continuation of Meta's FLORES-200: about 2,000 sentences professionally translated from English, the text FLEURS speakers read aloud">${psBtn('flores', 'In FLORES')}</th>`
     : `<th class="num pc-h"${psAria('data')}>${psBtn('data', plan.t === 'mt' ? 'Sentence pairs with English' : 'Words of web text')}</th>`;
-  return `<table class="plantab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang"${psAria('name')}>${psBtn('name', 'Language')}</th><th class="pc-code"${psAria('code')}>${psBtn('code', 'Code')}</th><th class="pc-code"${psAria('script')}>${psBtn('script', 'Script')}</th><th class="pc-cty"${psAria('countries')}>${psBtn('countries', 'Countries')}</th><th class="num pc-now"${psAria('reach')}>${psBtn('reach', 'Online in 5 yrs')}</th><th class="pc-mod"${psAria('models')}>${psBtn('models', 'Open models')}</th>${PLAN_QCOL[plan.t] ? `<th class="num pc-q"${psAria('qual')}>${psBtn('qual', PLAN_QCOL[plan.t][1])}</th>` : ''}${data}${voice ? `<th class="num pc-need" title="Read, spontaneous and media hours together, not counting test sets"${psAria('total')}>${psBtn('total', 'Total hours')}</th>`
+  return `<table class="plantab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang"${psAria('name')}>${psBtn('name', 'Language')}</th><th class="pc-code"${psAria('code')}>${psBtn('code', 'Code')}</th><th class="pc-code"${psAria('script')}>${psBtn('script', 'Script')}</th><th class="pc-cty"${psAria('countries')}>${psBtn('countries', 'Countries')}</th><th class="num pc-now"${psAria('reach')}>${psBtn('reach', 'Online in 5 yrs')}</th><th class="pc-mod"${psAria('models')} title="† marks a licence that doesn't permit commercial use">${psBtn('models', 'Open models')}</th>${PLAN_QCOL[plan.t] ? `<th class="num pc-q"${psAria('qual')}>${psBtn('qual', PLAN_QCOL[plan.t][1])}</th>` : ''}${data}${voice ? `<th class="num pc-need" title="Read, spontaneous and media hours together, not counting test sets"${psAria('total')}>${psBtn('total', 'Total hours')}</th>`
     : `<th class="num pc-need" title="How much more open data it needs to reach the target, ${esc(magn(planTarget()))} ${esc(U.label)}"${psAria('short')}>${psBtn('short', `Short of ${esc(magn(planTarget()))}`)}</th>`}${READY[plan.t] ? `<th class="pc-fl" title="${esc(READY[plan.t][1])}"${psAria('ready')}>${psBtn('ready', 'Ready to build')}</th>` : ''}</tr></thead>`;
 }
 function planRow(r, i, T, sl) {
   const c = planCells(r, T, sl), l = r.l, voice = PLAN_VOICE.has(plan.t);
-  const share = sl ? l.o5s || 0 : vOnline5(l)[1];  // the shortlist has no country filter
+  const share = vOnline5(l)[1];
   const onCell = `${people(r.r5)}${share ? ` <span class="pct p${pctBand(share)}">(${Math.round(share * 100)}%)</span>` : ''}`;
   const h = v => v >= 0.05 ? hShort(v) : '—';
   const tip = k => { const t = speechSources(l, k); return t ? ` title="${esc(t)}"` : ''; };
-  const data = voice ? c.kinds.slice(0, 3).map((v, k) => `<td class="num${v >= 0.05 ? ' pc-src' : ''}"${tip(k)}>${h(v)}</td>`).join('') + `<td class="pc-fl"${tip(3)}>${c.kinds[3] >= 0.05 ? '<span aria-label="yes">✓</span>' : '<span class="muted" aria-label="no">—</span>'}</td><td class="pc-fl">${inFlores(l) ? '<span aria-label="yes">✓</span>' : '<span class="muted" aria-label="no">—</span>'}</td>`
+  const data = voice ? c.kinds.slice(0, 3).map((v, k) => `<td class="num${v >= 0.05 ? ' pc-src' : ''}"${tip(k)}>${h(v)}</td>`).join('') + `<td class="pc-fl"${(t => t ? ` title="${esc(t)}"` : '')([c.kinds[3] >= 0.05 ? 'FLEURS' : '', flag(l, 'c') ? 'Common Voice' : ''].filter(Boolean).join(', '))}>${hasTest(l) ? '<span aria-label="yes">✓</span>' : '<span class="muted" aria-label="no">—</span>'}</td><td class="pc-fl">${inFlores(l) ? '<span aria-label="yes">✓</span>' : '<span class="muted" aria-label="no">—</span>'}</td>`
     : `<td class="num">${(plan.t === 'mt' ? l.ps : l.ww) ? big(plan.t === 'mt' ? l.ps : l.ww) : '—'}</td>`;
   return `<tr><td class="num">${i + 1}</td><td class="pc-ln">${slButton(l)}<a href="${LH(l.code)}" title="${esc([famName(l), branchName(l)].filter(Boolean).join(' › '))}">${esc(l.name)}</a></td><td class="pc-m">${l.code}</td><td class="pc-m">${c.scripts.join(' ') || '—'}</td><td class="pc-m" title="${esc(c.locales.join(' '))}">${planCodes(c.countries, l)}</td><td class="num">${onCell}</td><td class="small">${esc(c.models)}</td>${PLAN_QCOL[plan.t] ? `<td class="num">${c.qual}</td>` : ''}${data}${voice ? `<td class="num" title="${esc(c.short ? `${hShort(c.short)} hours short of the target, ${magn(planTarget())}` : `Meets the target, ${magn(planTarget())} hours`)}">${trainHours(c.kinds) >= 0.05 ? hShort(trainHours(c.kinds)) : '—'}</td>`
     : `<td class="num${c.short ? '' : ' muted'}">${esc(c.need)}</td>`}${READY[plan.t] ? `<td class="pc-fl">${isReady(l) ? '<span aria-label="yes">✓</span>' : '<span class="muted" aria-label="no">—</span>'}</td>` : ''}</tr>`;
@@ -335,7 +354,7 @@ const planRecognised = P => `${P.supported.size.toLocaleString()} recognised${P.
 function planTable(P, scopeName) {
   const shown = planSorted(P.rows, P.T, false).slice(0, plan.n);
   return `<section class="chart" id="pl-table">
-      <div class="plan-tablehead"><h3>Languages to add</h3><span><a class="chip slchip" href="${slHash()}" title="The languages you've marked with +">Shortlist (<span class="slcount">${shortlist.length}</span>)</a> <button type="button" class="chip" id="pl-csv">Download CSV</button> <button type="button" class="chip" id="pl-link">Copy link</button></span></div>
+      <div class="plan-tablehead"><h3 class="oneline">${esc(P.T.label)}: languages to add${scopeName !== 'the world' ? ` in ${esc(scopeName)}` : ''}</h3><span><a class="chip slchip" href="${slHash()}" title="The languages you've marked with +">Shortlist (<span class="slcount">${shortlist.length}</span>)</a> <button type="button" class="chip" id="pl-csv">Download CSV</button> <button type="button" class="chip" id="pl-link">Copy link</button></span></div>
       <div class="tablebox">${planHead(P.T, P, 'people online', scopeName, false)}
       <tbody>${shown.map((r, i) => planRow(r, i, P.T, false)).join('')}</tbody></table></div>
       ${P.rows.length > shown.length ? `${P.rows.length - shown.length > 100 ? '<button type="button" class="chip more" id="pl-more">Show 100 more</button> ' : ''}<button type="button" class="chip more" id="pl-all">Show all ${P.rows.length.toLocaleString()}</button>` : ''}
@@ -348,6 +367,7 @@ function wirePlanTable(P, redraw) {
   $('#pl-csv').onclick = () => {
     const blob = new Blob([planCSV(P)], { type: 'text/csv' }), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = `ltdi-plan-${plan.t}.csv`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 0);
   };
   $('#pl-link').onclick = async e => {
     const url = location.href.split('#')[0] + planHash();

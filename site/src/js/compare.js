@@ -11,7 +11,7 @@ import { PROV, PROV_ALL, SVC, TICON } from './language.js';
 import { mainIds } from './charts-map.js';
 import { filterParams, filtersFromHash } from './routing.js';
 const CMP_MAIN = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more').map(([k]) => k);
-const cmp = { m: 'p', t: 'speech_input', provs: null, p: 'google', techs: null, diff: false, n: 100 };
+const cmp = { m: 'p', t: 'speech_input', provs: null, p: 'google', techs: null, diff: false, none: false, n: 100 };
 const cmpProvName = p => PROV_ALL[p] || p;
 const cmpIds = (t, p) => mainIds(CFG.tech.technologies[t], p);
 // The providers with a main product for a technology, and the technologies a provider has one for
@@ -38,12 +38,13 @@ const cmpProducts = (t, p) => cmpIds(t, p).map(id => [SVC[id][0], SVC[id][1]].fi
 function cmpHash() {
   const q = cmp.m === 'p' ? `m=p&t=${cmp.t}&c=${(cmp.provs ??= cmpTopTwo(cmp.t)).join('.')}` : `m=t&p=${cmp.p}${cmp.techs ? `&c=${cmp.techs.join('.')}` : ''}`;
   const f = filterParams(false, 'ctry').toString().replace(/%2C/g, ',').replace(/%7C/g, '|');  // the filters too (ctry: c is the columns here)
-  return `#compare?${q}${cmp.diff ? '&d=1' : ''}${f ? '&' + f : ''}`;
+  return `#compare?${q}${cmp.diff ? '&d=1' : ''}${cmp.none ? '&n=1' : ''}${f ? '&' + f : ''}`;
 }
 export function cmpFromHash(h) {
   const q = new URLSearchParams(h.split('?')[1] || '');
   filtersFromHash(h, 'ctry', false, q.has('m'));  // a link with its settings (m=...) sets the filters too
   cmp.diff = q.get('d') === '1';
+  cmp.none = q.get('n') === '1';
   if (q.get('m') === 't') {
     cmp.m = 't';
     if (PROV_ALL[q.get('p')]) cmp.p = q.get('p');
@@ -61,7 +62,8 @@ function cmpRows(cols) {
     if (!inView(l)) continue;
     const lv = cols.map(([t, p]) => cmpLevel(l, t, p));
     // differences only: languages the columns don't all agree on (with one column, all of its languages)
-    if (lv.some(v => v !== 'none') && (!cmp.diff || cols.length < 2 || lv.some(v => v !== lv[0]))) rows.push({ l, lv });
+    // with the switch on, the languages none of them supports too: where none of them is yet
+    if ((cmp.none || lv.some(v => v !== 'none')) && (!cmp.diff || cols.length < 2 || lv.some(v => v !== lv[0]))) rows.push({ l, lv });
   }
   return rows.sort((a, b) => (vSpk(b.l) || 0) - (vSpk(a.l) || 0) || a.l.name.localeCompare(b.l.name));
 }
@@ -93,7 +95,7 @@ export function comparePage() {
     <div class="controls"><span id="cmregwrap">${regionPicker()}</span><span id="cmctrywrap">${countryPicker()}</span><span id="cmtierwrap">${tierPicker()}</span>
       <button type="button" class="reset" id="cmresetf"${!regionSel.size && !countrySel.size && !tierSel.size ? ' hidden' : ''}>Reset filters</button></div>
     <div class="viewbar"><select id="cm-m" aria-label="Compare"><option value="p"${cmp.m === 'p' ? ' selected' : ''}>Compare providers</option><option value="t"${cmp.m === 't' ? ' selected' : ''}>Compare technologies</option></select>
-        ${what}${add}<label class="switch" title="Only the languages some columns have and others don't"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label></div>
+        ${what}${add}<label class="switch" title="Only the languages some columns have and others don't"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label><label class="switch"><input type="checkbox" role="switch" id="cm-none"${cmp.none ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show languages none of them support</label></div>
     <section class="chart">
       <div class="plan-tablehead"><h3>${esc(cmp.m === 'p' ? CFG.tech.technologies[cmp.t].label : cmpProvName(cmp.p))}: ${esc(cmpScope())} by ${cmp.m === 'p' ? 'provider' : 'technology'}</h3><span><button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
       <div class="tablebox"><table class="plantab cmptab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang">Language</th><th class="pc-code">Code</th><th class="num cm-spk">Speakers</th>${cols.map(head).join('')}</tr></thead>
@@ -103,6 +105,7 @@ export function comparePage() {
   const redraw = () => { history.replaceState(history.state, '', cmpHash()); const y = scrollY; comparePage(); scrollTo(0, y); };
   $('#cm-m').onchange = e => { cmp.m = e.target.value; cmp.n = 100; redraw(); };
   $('#cm-diff').onchange = e => { cmp.diff = e.target.checked; cmp.n = 100; redraw(); };
+  $('#cm-none').onchange = e => { cmp.none = e.target.checked; cmp.n = 100; redraw(); };
   $('#cmresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); cmp.n = 100; redraw(); };
   if ($('#cm-t')) $('#cm-t').onchange = e => { cmp.t = e.target.value; cmp.provs = null; cmp.n = 100; redraw(); };
   if ($('#cm-p')) $('#cm-p').onchange = e => { cmp.p = e.target.value; cmp.techs = null; cmp.n = 100; redraw(); };
@@ -126,6 +129,7 @@ export function comparePage() {
       .concat(rows.map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), ...r.lv.map(v => ({ full: 'yes', part: 'some', none: '' })[v])].map(q).join(',')));
     const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv' }), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = `ltdi-compare-${cmp.m === 'p' ? cmp.t : cmp.p}.csv`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 0);
   };
   $('#cm-link').onclick = async e => {
     try { await navigator.clipboard.writeText(location.href.split('#')[0] + cmpHash()); e.target.textContent = 'Link copied'; } catch (err) { e.target.textContent = 'Copy the address bar'; }

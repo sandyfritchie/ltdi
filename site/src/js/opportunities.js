@@ -232,6 +232,21 @@ let team = 'all', effort = 'all', shownGroups = GROUPS_SHOWN, docAll = false;
 // Effort, from what's openly available (ltdi.opportunities EFFORT): the letters on the cards
 const EFFORTS = { S: 'Small effort', M: 'Medium effort', L: 'Large effort', XL: 'Very large effort' };
 let withVarieties = false;  // varieties whose speakers write a major standard (Egyptian Arabic, Wu): off by default, as on the Plan page
+// The team, effort and varieties menus in the address too (#opportunities?tm=asr&ef=S&v=1), so a shared link
+// opens the same list; an address with none of them sets them back to their defaults only when it's the whole story
+export function oppParams(q) {
+  if (team !== 'all') q.set('tm', team);
+  if (effort !== 'all') q.set('ef', effort);
+  if (withVarieties) q.set('v', '1');
+  return q;
+}
+export function oppFromHash(h, full) {
+  const q = new URLSearchParams(h.split('?')[1] || '');
+  if (!full && !['tm', 'ef', 'v'].some(k => q.has(k))) return;
+  team = TEAMS[q.get('tm')] ? q.get('tm') : 'all';
+  effort = EFFORTS[q.get('ef')] ? q.get('ef') : 'all';
+  withVarieties = q.get('v') === '1';
+}
 export async function opportunities(lang) {
   const focus = lang && BY[lang] ? BY[lang] : null, r = curView();
   if (focus) await need(focus.code);

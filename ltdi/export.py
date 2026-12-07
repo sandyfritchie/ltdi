@@ -185,6 +185,7 @@ def relatives(languages: list[dict]) -> dict[str, list[str]]:
     from .families import paths
     gp, _ = paths(languages)
     score = {l["code"]: l["ltdi"] for l in languages}
+    extinct = {l["code"] for l in languages if l.get("extinct")}  # never suggested: no speakers to learn from
     members: dict[str, list[str]] = {}
     for code, p in gp.items():
         for g in p:
@@ -197,7 +198,7 @@ def relatives(languages: list[dict]) -> dict[str, list[str]]:
             group = members[g]
             if len(group) > KIN_MAX:
                 break
-            better = sorted((c for c in group if c != l["code"] and score[c] > l["ltdi"]), key=lambda c: -score[c])[:3]
+            better = sorted((c for c in group if c != l["code"] and c not in extinct and score[c] > l["ltdi"]), key=lambda c: -score[c])[:3]
             if better:
                 out[l["code"]] = better
                 break
@@ -261,11 +262,12 @@ def build(scores: dict) -> dict[str, list[dict]]:
             if f and f["value"] and s["role"] != "measured":
                 out["service_languages"].append({
                     "service": sid, "language": code, "listing": "listed",
-                    "result": q["value"] if q and q["value"] else "", "result_unit": q["unit"] if q and q["value"] else "",
-                    "quality_year": s.get("quality_year") or "" if q and q["value"] else "",
-                    "quality_by": s.get("quality_by") or "" if q and q["value"] else "",
+                    # a measured 0 (a perfect word error rate) is a result too
+                    "result": q["value"] if q and q["value"] is not None else "", "result_unit": q["unit"] if q and q["value"] is not None else "",
+                    "quality_year": s.get("quality_year") or "" if q and q["value"] is not None else "",
+                    "quality_by": s.get("quality_by") or "" if q and q["value"] is not None else "",
                     "source_url": _url(f["url"], code), "retrieved": f["retrieved"], "note": f["note"]})
-            elif f and f["value"] and s["role"] == "measured":
+            elif f and f["value"] is not None and s["role"] == "measured":
                 out["service_languages"].append({
                     "service": sid, "language": code, "listing": "result", "result": f["value"],
                     "result_unit": f["unit"], "quality_year": s.get("quality_year") or "", "quality_by": s.get("quality_by") or "",
@@ -519,7 +521,8 @@ def write(site: Path, scores: dict) -> tuple[Path, Path]:
     db = sqlite3.connect(spath)
     sql = {"string": "TEXT", "integer": "INTEGER", "number": "REAL", "boolean": "INTEGER", "date": "TEXT"}
     for t, cols in TABLES.items():
-        db.execute(f"CREATE TABLE {t} (" + ", ".join(f'"{n}" {sql[ty]}' for n, ty, _ in cols) + ")")
+        key = {"languages": "code"}.get(t)  # one row per language
+        db.execute(f"CREATE TABLE {t} (" + ", ".join(f'"{n}" {sql[ty]}{" PRIMARY KEY" if n == key else ""}' for n, ty, _ in cols) + ")")
         db.executemany(f"INSERT INTO {t} VALUES ({', '.join('?' * len(cols))})",
                        [[None if r[n] == "" else (1 if r[n] is True else 0 if r[n] is False else r[n]) for n, _, _ in cols] for r in tables[t]])
     for t, col in [("service_languages", "language"), ("dataset_languages", "language"), ("language_facts", "language"),
