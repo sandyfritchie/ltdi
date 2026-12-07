@@ -10,7 +10,8 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
 
-FONT = '/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf'
+import os
+FONT = os.environ.get('LTDI_FAVICON_FONT', '/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf')  # Lora (variable), any path
 
 def make(cap=21, gap=7, col1=22, colT=25, between=3.5, fill='#4a4fb8', ink='#ffffff', radius=4, wght=700):
     f = instantiateVariableFont(TTFont(FONT), {'wght': wght})

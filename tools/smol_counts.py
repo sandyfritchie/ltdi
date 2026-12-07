@@ -91,6 +91,8 @@ def ingest(log: Path) -> None:
             print(f"unresolved {tgt} ({f})", file=sys.stderr)
             continue
         out.append({"subset": subset, "file": f, "source": src, "target": tgt, "language": code, "rows": rows, "pairs": pairs})
+    if not out:
+        raise SystemExit("smol_counts: no files counted; nothing written")
     out.sort(key=lambda r: (r["language"], r["subset"], r["file"]))
     with OUT.open("w", newline="", encoding="utf-8") as fh:
         fh.write("# Google's SMOL (SmolSent, SmolDoc) and GATITOS, CC BY 4.0: professionally translated pairs per file, counted by\n"

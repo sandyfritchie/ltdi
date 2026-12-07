@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import csv
 import json
+import time
 from collections import defaultdict
 
 from .. import CONFIG, DATA
@@ -49,7 +50,7 @@ def fetch_countries(codes: list[str]) -> dict[str, dict[str, list[tuple[int, flo
     """country (lowercase ISO2) -> {key: [(year, value), ...] oldest first}"""
     out: dict[str, dict] = defaultdict(lambda: defaultdict(list))
 
-    def get(batch: list[str], key: str) -> None:
+    def get(batch: list[str], key: str, retried: bool = False) -> None:
         ind, src, when, _ = INDICATORS[key]
         url = API.format(countries=";".join(c.upper() for c in batch), ind=ind, src=src, when=when)
         try:
@@ -62,6 +63,11 @@ def fetch_countries(codes: list[str]) -> dict[str, dict[str, list[tuple[int, flo
                 mid = len(batch) // 2
                 get(batch[:mid], key)
                 get(batch[mid:], key)
+            elif not retried:  # one country: once more, after a pause, before it's reported missing
+                time.sleep(2)
+                get(batch, key, retried=True)
+            else:
+                print(f"  warning: no {key} figure for {batch[0]} from the World Bank: {str(body)[:120]}", flush=True)
             return
         for row in body[1] or []:
             if row.get("value") is not None:

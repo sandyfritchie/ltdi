@@ -141,7 +141,12 @@ def main() -> None:
                 f.write("| Status | Host | Links |\n|---|---|---:|\n")
                 f.writelines(f"| {status} | {host} | {n} |\n" for (host, status), n in by.most_common(40))
                 f.write("\nEvery failure is in the link-check artifact (link_check.csv).\n")
-    sys.exit(0)
+    # the run fails on dead links only: gone (404, 410) or no answer after the retries; a site that refuses
+    # automated requests (403, 429) is listed above but isn't counted as dead
+    dead = [r for r in bad if int(r["status"]) in (0, 404, 410)]
+    if dead:
+        print(f"{len(dead)} dead links")
+    sys.exit(1 if dead else 0)
 
 
 if __name__ == "__main__":

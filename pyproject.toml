@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "ltdi"
 version = "0.1.0"
@@ -14,3 +18,10 @@ packages = ["ltdi", "ltdi.collectors"]
 build = ["shapely", "qwanqwa", "pycountry"]
 # The font check (ltdi/collectors/fonts.py)
 fonts = ["hyperglot"]
+# Collectors that read large datasets: romanisations (udhr: PyICU), language ID (opus_lid: fastText),
+# FineWeb-2's character samples (pyarrow, huggingface_hub) and census workbooks (openpyxl)
+collect = ["PyICU", "fasttext-wheel", "pyarrow", "huggingface_hub", "openpyxl"]
+# The tools that measure datasets (tools/audio_hours.py, split_hours.py, hplt_words.py, bloom_counts.py)
+measure = ["pyarrow", "soundfile", "zstandard", "fasttext-wheel", "huggingface_hub"]
+# The tests (pytest; jsonschema for the API schema)
+test = ["pytest", "jsonschema"]

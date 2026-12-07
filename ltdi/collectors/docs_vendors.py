@@ -112,7 +112,7 @@ def cohere() -> tuple[set[str], int, set[str], int]:
     return named(llm, "llm_app_cohere"), len(llm), named(mt, "mt_cohere"), len(mt)
 
 
-def table_codes(t: str, start: str, speech: bool = True) -> tuple[set[str], int]:
+def table_codes(t: str, start: str, indicator: str, speech: bool = True) -> tuple[set[str], int]:
     """(name, `code`) cells of the first table after start, both halves of a two-column-pair table."""
     t = t[t.lower().index(start.lower()):]  # headings change case ("Supported Languages", now "Supported languages")
     rows = []
@@ -125,21 +125,24 @@ def table_codes(t: str, start: str, speech: bool = True) -> tuple[set[str], int]
     out = set()
     for n, c in pairs:
         _read.add(n)
-        got = code(c, speech, n) or next(iter(named([n], "", speech)), None)
+        got = code(c, speech, n) or next(iter(named([n], indicator, speech)), None)
         if got:
             out.add(got)
     return out, len(pairs)
 
 
 def xai() -> tuple[set[str], int, set[str], int]:
-    asr, an = table_codes(text(XAI_STT), "## Supported Languages")
+    asr, an = table_codes(text(XAI_STT), "## Supported Languages", "asr_xai")
     # "Arabic | `ar` (Egyptian Arabic, `ar-EG`) | `ar-AE` (Emirati Arabic)": the regional codes name varieties
     t = text(XAI_STT)
-    t = t[t.find("regional codes:"):][:1500]
+    i = t.find("regional codes:")
+    if i < 0:
+        raise RuntimeError(f'xAI: no "regional codes:" on {XAI_STT}; its page may have changed')
+    t = t[i:][:1500]
     for n, c in re.findall(r"\(([^,()]+), `([A-Za-z-]+)`\)", t) + [(n, c) for c, n in re.findall(r"`([A-Za-z-]+)` \(([^)]+)\)", t)]:
         if (got := code(c, True, n)):
             asr.add(got)
-    tts, tn = table_codes(text(XAI_TTS), "| Language | Language Code |")
+    tts, tn = table_codes(text(XAI_TTS), "| Language | Language Code |", "tts_xai")
     return asr, an, tts, tn
 
 

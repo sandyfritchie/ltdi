@@ -151,6 +151,8 @@ def run(name: str, accept: bool = False, map_only: bool = False) -> int:
             raise SystemExit(f"{name}: not written, since " + "; ".join(problems)
                              + ". Check the source; if the change is real, re-run with --accept.")
     n = write_records(path, records)
+    if hasattr(mod, "after_write"):  # anything the collector saves only once its records are written
+        mod.after_write()
     _write_manifest(name)
     print(f"{name}: {n} records")
     return n

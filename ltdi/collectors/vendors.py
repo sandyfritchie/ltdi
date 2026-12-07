@@ -23,14 +23,24 @@ from ..crosswalk import _speech, to_ltdi
 from ..htmltables import tables, text
 from ..http import fetch
 from ..names import resolve
-from ..records import Record
+from ..records import Record, read_records
 from ._common import ltdi_codes
 
 UNRESOLVED: dict[str, set[str]] = defaultdict(set)
 
 
+# Pages that couldn't be read this run: their lists keep their last records (collect), so one broken page
+# doesn't stop the other vendors
+BROKEN: set[str] = set()
+
+
 def page(url: str) -> str:
-    return fetch(url).decode("utf-8", "replace")
+    try:
+        return fetch(url).decode("utf-8", "replace")
+    except Exception as e:  # noqa: BLE001 - any failure to read a page is reported and skipped
+        print(f"  warning: could not read {url}: {e}", flush=True)
+        BROKEN.add(url)
+        return ""
 
 
 def table(url: str, heading: str | None = None, first: str | None = None) -> list[dict]:
@@ -140,7 +150,11 @@ SIRI_COUNTRY = {"Australia": "en", "Austria": "de", "Brazil": "pt", "Chile": "es
 
 def apple(section: str) -> list[str]:
     h = page(APPLE)
-    i = h.index(f'<section id="{section}"')
+    i = h.find(f'<section id="{section}"')
+    if i < 0:
+        if h:
+            print(f"  warning: no {section} section on {APPLE}; its page may have changed", flush=True)
+        return []
     j = h.find("<section", i + 10)
     return [re.sub(r"<[^>]+>", "", li).strip() for li in re.findall(r"(?s)<li[^>]*>(.*?)</li>", h[i:j])]
 
@@ -251,6 +265,13 @@ def _features(found, notes, indicator, by_lang: dict[str, set[str]], weights: di
     for c, feats in by_lang.items():
         found[indicator][c] = sum((weights or {}).get(f, 1) for f in feats)
         notes[indicator][c] = "Has: " + ", ".join(sorted(feats)) if feats else "None counted"
+
+
+PENDING: dict[str, int] = {}  # each list's entries, saved once the records pass the drop check (after_write)
+
+
+def after_write() -> None:
+    save_entries(PENDING)
 
 
 def save_entries(entries: dict[str, int]) -> None:
@@ -458,11 +479,19 @@ def collect() -> list[Record]:
 
     for ind, names in sorted(UNRESOLVED.items()):
         print(f"  {ind}: {len(names)} names not resolved, e.g. {', '.join(sorted(names)[:12])}")
-    save_entries({ind: n for ind, n in ENTRIES.items() if n and ind in META})
+    PENDING.clear()
+    PENDING.update({ind: n for ind, n in ENTRIES.items() if n and ind in META})
     out = []
+    path = DATA / "records" / "vendors.csv"
+    last = read_records(path, ltdi_codes()) if path.exists() else []
     for ind, (unit, source, url) in META.items():
         if not found.get(ind):
-            raise RuntimeError(f"{ind}: nothing read from {url}; has the page changed?")
+            kept = [r for r in last if r.indicator == ind]
+            if not kept:
+                raise RuntimeError(f"{ind}: nothing read from {url}; has the page changed?")
+            print(f"  warning: {ind}: nothing read from {url}; keeping its last records ({kept[0].retrieved})", flush=True)
+            out += kept
+            continue
         langs = sorted(found[ind]) if ind in DEPTH else ltdi_codes()
         out += [Record(c, ind, found[ind].get(c, 0), unit, source, url, method="scrape",
                        note=notes[ind].get(c, "")) for c in langs]

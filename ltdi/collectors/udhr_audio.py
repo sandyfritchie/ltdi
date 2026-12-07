@@ -273,7 +273,7 @@ def main(argv=None):
     for r in rows:
         r["peaks"] = peaks(r["mp3"])
     with OUT.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, FIELDS)
+        w = csv.DictWriter(f, FIELDS, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     print(f"wrote {OUT}: Article 1 read aloud for {len(rows)} languages")

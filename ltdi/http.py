@@ -99,8 +99,15 @@ def stream(url: str, consume, *, timeout: float = 300, tries: int = TRIES, **kw)
             time.sleep(_wait(attempt, e))
     raise FetchError(f"GET {url}: no tries")
 
-# What this run has used since the last reset(): url -> (sha256, download day)
+# What this run has used since the last reset(): url -> (sha256, download day); collectors that fetch in
+# parallel write it from several threads
 USED: dict[str, tuple[str, str]] = {}
+_USED_LOCK = threading.Lock()
+
+
+def _used(url: str, sha: str, day: str) -> None:
+    with _USED_LOCK:
+        USED[url] = (sha, day)
 
 
 def reset() -> None:
@@ -110,7 +117,7 @@ def reset() -> None:
 
 def note(url: str, sha: str, day: str) -> None:
     """Record bytes used that didn't come through fetch (a git clone, say): its commit or hash and day."""
-    USED[url] = (sha, day)
+    _used(url, sha, day)
 
 
 def oldest_fetch() -> str | None:
@@ -127,8 +134,21 @@ def _meta(path) -> dict | None:
 
 def _write_meta(path, url: str, body: bytes, day: str) -> dict:
     meta = {"url": url, "fetched": day, "sha256": hashlib.sha256(body).hexdigest()}
-    path.with_name(path.name + ".meta").write_text(json.dumps(meta) + "\n", encoding="utf-8")
+    m = path.with_name(path.name + ".meta")
+    tmp = m.with_name(f"{m.name}.{os.getpid()}.{threading.get_ident()}.part")  # never half a file under the real name
+    tmp.write_text(json.dumps(meta) + "\n", encoding="utf-8")
+    tmp.replace(m)
     return meta
+
+
+def cache_fresh(path) -> bool:
+    """Whether a collector's own cache file can be used, by the same rules as fetch(): not with --refresh,
+    nor when older than --max-age days."""
+    if not path.exists() or os.environ.get("LTDI_REFRESH") == "1":
+        return False
+    max_days = os.environ.get("LTDI_MAX_CACHE_DAYS")
+    age = (dt.date.today() - dt.date.fromtimestamp(path.stat().st_mtime)).days
+    return not max_days or age <= int(max_days)
 
 
 def fetch(url: str, *, cache: bool = True) -> bytes:
@@ -141,16 +161,19 @@ def fetch(url: str, *, cache: bool = True) -> bytes:
         meta = _meta(path) or _write_meta(path, url, body, dt.date.fromtimestamp(path.stat().st_mtime).isoformat())
         age = (dt.date.today() - dt.date.fromisoformat(meta["fetched"])).days
         if not max_days or age <= int(max_days):
-            USED[url] = (meta["sha256"], meta["fetched"])
+            _used(url, meta["sha256"], meta["fetched"])
             return body
     body, _ = request(url)
+    if not cache:  # asked not to use the cache: not written to it either
+        _used(url, hashlib.sha256(body).hexdigest(), dt.date.today().isoformat())
+        return body
     CACHE.mkdir(parents=True, exist_ok=True)
     # never a half-written body under the real name; one temporary name per thread, for collectors that fetch in parallel
     tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.part")
     tmp.write_bytes(body)
     tmp.replace(path)
     meta = _write_meta(path, url, body, dt.date.today().isoformat())
-    USED[url] = (meta["sha256"], meta["fetched"])
+    _used(url, meta["sha256"], meta["fetched"])
     return body
 
 

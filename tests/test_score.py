@@ -107,8 +107,6 @@ class DepthTests(unittest.TestCase):
         self.assertEqual(tech_score({"a": fact("a", 1)}, {"consumer": ["a"], "open": [], "depth": {"a_feat": 4}}), 1.0)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class TestQuality:
@@ -235,3 +233,7 @@ class MonotonicityTests(unittest.TestCase):
             i = rng.choice(list(spec))
             more = {**facts, i: Record("xx", i, facts[i].value * 10 + 1, "x", "t", "u")}
             self.assertGreaterEqual(score_language(more, cfg)["dimensions"]["data"]["raw"] + 1e-9, base, i)
+
+
+if __name__ == "__main__":
+    unittest.main()

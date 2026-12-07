@@ -2,6 +2,11 @@
   "name": "ltdi-browser-tests",
   "private": true,
   "description": "Checks for the site's script modules (tests/js/modules.mjs) and browser checks for the built site (tests/browser/smoke.js)",
+  "scripts": {
+    "test:modules": "node tests/js/modules.mjs",
+    "test:browser": "node tests/browser/smoke.js",
+    "test": "node tests/js/modules.mjs && node tests/browser/smoke.js"
+  },
   "devDependencies": {
     "acorn": "8.15.0",
     "axe-core": "4.10.2",

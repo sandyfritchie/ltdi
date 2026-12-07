@@ -10,7 +10,7 @@ one tagged with 200 languages counts a tenth for each.
 
 Reads the whole dataset listing once (about a thousand datasets per request, within the Hub's
 rate limit) and keeps each dataset's language tags, so the cost does not grow with the number of
-languages. The listing is cached in .cache/hf_language_tags.json; delete it to refresh.
+languages. The listing is cached in .cache/hf_language_tags.json; used until --refresh or older than --max-age days.
 
 Run:  python -m ltdi.collectors hf_hub   (needs huggingface.co; takes several minutes)
 """
@@ -24,7 +24,7 @@ from collections import defaultdict
 
 from .. import CACHE
 from ..crosswalk import to_ltdi
-from ..http import request
+from ..http import cache_fresh, request
 from ..records import Record
 from ._common import ltdi_codes
 
@@ -34,7 +34,7 @@ LISTING = CACHE / "hf_language_tags.json"
 
 def listing() -> dict[str, list[str]]:
     """Dataset id -> its language tags, for every public dataset that has any."""
-    if LISTING.exists():
+    if cache_fresh(LISTING):  # follows --refresh and --max-age, as downloads do
         return json.loads(LISTING.read_text(encoding="utf-8"))
     out, url, pages = {}, API, 0
     while url:

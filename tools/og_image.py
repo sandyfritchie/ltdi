@@ -249,6 +249,17 @@ def languages(only: set[str] | None = None) -> None:
     out = ROOT / "site" / "og"
     out.mkdir(parents=True, exist_ok=True)
     cs = [c for c in cards() if not only or c["code"] in only]
+    # a card is drawn again only when what it shows, or how cards are drawn, has changed: site/og/hashes.json
+    # holds each card's inputs' hash (the workflow keeps site/og between runs in its cache)
+    import hashlib
+    import json
+    seen_path = out / "hashes.json"
+    seen = json.loads(seen_path.read_text(encoding="utf-8")) if seen_path.exists() else {}
+    style = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+    key = {c["code"]: hashlib.sha256((style + json.dumps(c, sort_keys=True, ensure_ascii=False)).encode()).hexdigest()[:16] for c in cs}
+    todo = [c for c in cs if seen.get(c["code"]) != key[c["code"]] or not (out / f"{c['code']}.png").exists()]
+    print(f"{len(cs) - len(todo)} cards unchanged", file=sys.stderr)
+    cs = todo
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1200, "height": 630})
@@ -259,6 +270,8 @@ def languages(only: set[str] | None = None) -> None:
             pg.evaluate(FILL, {**c, "bg": TIER_BG.get(c["tk"], "#1c5cab"), "fg": TIER_TEXT.get(c["tk"], "#16201d")})
             pg.screenshot(path=str(out / f"{c['code']}.png"))
         b.close()
+    seen.update({c["code"]: key[c["code"]] for c in cs})
+    seen_path.write_text(json.dumps(seen, sort_keys=True) + "\n", encoding="utf-8")
     print(f"wrote {len(cs)} cards to site/og", file=sys.stderr)
 
 

@@ -65,12 +65,13 @@ def name_code(text: str) -> list[tuple[str, str]]:
     return [(n.strip(" *,"), c) for n, c in re.findall(r"(?:^|[,*]|\band\b)\s*([^,*()]+(?:\([^()]*\))?)\s*\(([a-z]{2,3})\)", text)]
 
 
-def by_codes(pairs: list[tuple[str, str]], speech: bool = True) -> set[str]:
-    """LTDI codes for (name, code) pairs, by the code, or by the name where the code doesn't resolve."""
+def by_codes(pairs: list[tuple[str, str]], indicator: str, speech: bool = True) -> set[str]:
+    """LTDI codes for (name, code) pairs, by the code, or by the name where the code doesn't resolve (a name that
+    doesn't resolve either is listed under the indicator)."""
     out = set()
     for n, c in pairs:
         _read.add(n)
-        got = code(c, speech, n) or next(iter(named([n], "", speech)), None)
+        got = code(c, speech, n) or next(iter(named([n], indicator, speech)), None)
         if got:
             out.add(got)
     return out
@@ -80,7 +81,7 @@ def band(heading: str) -> tuple[float, str] | None:
     """A WER band heading -> (midpoint, label): 'Moderate (>25% to ≤50% WER)' -> (37.5, '25-50%')."""
     nums = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)\s*%", heading)]
     if re.search(r"[≤<]\s*\d", heading) and len(nums) == 1 and not re.search(r">\s*\d", heading):
-        return nums[0], f"{nums[0]:g}% or less"
+        return nums[0] / 2, f"{nums[0]:g}% or less"  # the band's midpoint, from 0, as for the ranges"
     if len(nums) == 2:
         return (nums[0] + nums[1]) / 2, f"{nums[0]:g}\u2011{nums[1]:g}%"  # a non-breaking hyphen
     if len(nums) == 1:  # '>50% WER'
@@ -101,17 +102,17 @@ def elevenlabs() -> tuple[set[str], set[str], int, int]:
     wer = WER.setdefault("asr_elevenlabs_wer", {})
     for head, body in re.findall(r"#### ([^\n]+)\n+(.+?)(?=\n#### |\n## )", section(stt, "### Breakdown", "## FAQ") + "\n## ", flags=re.S):
         b = band(head)
-        for c in (by_codes([p]) for p in name_code(body)) if b else ():
+        for c in (by_codes([p], "asr_elevenlabs_wer") for p in name_code(body)) if b else ():
             for x in c:
                 wer[x] = b
     seen = {c for _, c in listed}
     asr_pairs = listed + [(n, c) for n, c in tiers if c not in seen and c != "cmn"]  # cmn: Mandarin, listed as zho
     tts_pairs = name_code(section(md(ELEVEN_TTS_V4), "Which languages does Eleven v4 support", "> **Note**"))
     v3 = name_code(section(md(ELEVEN_TTS), "The Eleven v3 model supports", "> **Note**"))
-    have = by_codes(tts_pairs)
+    have = by_codes(tts_pairs, "tts_elevenlabs")
     tts_pairs += [(n, c) for n, c in v3 if c not in {x for _, x in tts_pairs}]
-    V3_ONLY.update(by_codes(tts_pairs) - have)  # cited to the page that names them
-    return by_codes(asr_pairs), by_codes(tts_pairs), len(asr_pairs), len(tts_pairs)
+    V3_ONLY.update(by_codes(tts_pairs, "tts_elevenlabs") - have)  # cited to the page that names them
+    return by_codes(asr_pairs, "asr_elevenlabs"), by_codes(tts_pairs, "tts_elevenlabs"), len(asr_pairs), len(tts_pairs)
 
 
 def deepgram() -> tuple[set[str], set[str], int, int]:
@@ -124,7 +125,7 @@ def deepgram() -> tuple[set[str], set[str], int, int]:
             if name.startswith("Multilingual"):
                 continue
             pairs += [(name, c) for c in re.findall(r"`([^`]+)`", m.group(2))]
-    asr = by_codes(pairs)
+    asr = by_codes(pairs, "asr_deepgram")
     # Nova-3's multilingual model names its languages in a list of its own: Xhosa is only there
     for r in rows:
         for m in re.finditer(r"Multilingual \(", r):
@@ -140,7 +141,7 @@ def deepgram() -> tuple[set[str], set[str], int, int]:
             names.append(buf)
             asr |= named([re.sub(r"^and ", "", n.strip()) for n in names if n.strip()], "asr_deepgram", speech=True)
     tts = re.findall(r"\*\s+\*\*([^*(]+)\(([a-z]{2,3})\)\*\*", section(md(DEEPGRAM_TTS), "## Language support", "> **Info**"))
-    return asr, by_codes([(n.strip(), c) for n, c in tts]), len({n for n, _ in pairs}), len(tts)
+    return asr, by_codes([(n.strip(), c) for n, c in tts], "tts_deepgram"), len({n for n, _ in pairs}), len(tts)
 
 
 def assemblyai() -> tuple[set[str], int]:
@@ -153,7 +154,7 @@ def assemblyai() -> tuple[set[str], int]:
     for head, block in re.findall(r"> \[accordion\]([^\n]*)\n>\s*\n((?:>[^\n]*\n?)+)", text):
         b = band(head)
         for n in re.sub(r"^>\s?", "", block, flags=re.M).replace("\n", " ").split(","):
-            for c in named([re.sub(r"\s*\(Farsi\)$", "", n.strip())], "", speech=True) if b and n.strip() else ():
+            for c in named([re.sub(r"\s*\(Farsi\)$", "", n.strip())], "asr_assemblyai_wer", speech=True) if b and n.strip() else ():
                 wer[c] = b
     return named(names, "asr_assemblyai", speech=True), len(names)
 
@@ -165,7 +166,7 @@ def speechmatics() -> tuple[set[str], int]:
         if c == "auto" or "_" in c or ("&" in name and c != "tl"):  # bilingual packs: their languages are listed singly
             continue
         pairs.append((name.replace(" (Filipino) & English bilingual", ""), c))
-    return by_codes(pairs), len(pairs)
+    return by_codes(pairs, "asr_speechmatics"), len(pairs)
 
 
 def collect() -> list[Record]:

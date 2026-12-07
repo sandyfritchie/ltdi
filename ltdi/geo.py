@@ -307,7 +307,7 @@ def main() -> None:
     data_dir = linguameta_dir()
     records = {}
     for path in sorted(data_dir.glob("*.json")):
-        if path.name == "locales.json":
+        if path.name in ("locales.json", "scripts.json"):  # LinguaMeta's tables, not languages
             continue
         d = json.loads(path.read_text(encoding="utf-8"))
         code = d.get("bcp_47_code") or path.stem

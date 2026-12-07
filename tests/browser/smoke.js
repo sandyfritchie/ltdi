@@ -64,6 +64,17 @@ const fail = [];
       if (await at() !== before) fail.push(`charts: choosing ${v} changed the first chart's key or row height`);
     }
     await p.close(); }
+  // People never counts more than live in the country chosen, nor more online than people
+  { const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+    const num = t => { const m = /([\d.]+)\s*([KMB]?)/.exec(t); return m ? parseFloat(m[1]) * ({ K: 1e3, M: 1e6, B: 1e9 }[m[2]] || 1) : NaN; };
+    for (const c of ['tw', 'ng', 'in']) {
+      await p.goto(BASE + '/#ranking?c=' + c); await p.waitForTimeout(1200);
+      const pop = await p.evaluate(c => (window.LTDI_DATA || JSON.parse(document.getElementById('ltdi-data').textContent)).country_pop[c], c);
+      const [people, online] = await p.$$eval('.rsum-totals b', bs => bs.slice(1, 3).map(x => x.textContent));
+      if (!(num(people) <= pop * 1.01)) fail.push(`ranking ?c=${c}: People ${people}, more than ${pop.toLocaleString()} live there`);
+      if (!(num(online) <= num(people))) fail.push(`ranking ?c=${c}: Online ${online} more than People ${people}`);
+    }
+    await p.close(); }
   // addresses
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
   const at = async (u, want, title) => { await p.goto(BASE + u); await p.waitForTimeout(1000);

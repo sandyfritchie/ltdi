@@ -38,7 +38,7 @@ def main(repo: str) -> None:
     with out.open("w", newline="", encoding="utf-8") as f:
         f.write(f"# From SIL's Writing Systems Technical Resources (writingsystems.info, CC BY-SA 4.0), "
                 f"silnrsi/wstr at {commit[:12]}; written by tools/script_types.py\n")
-        w = csv.DictWriter(f, ["script", "type", "name"])
+        w = csv.DictWriter(f, ["script", "type", "name"], lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     print(f"wrote {out.relative_to(ROOT)}: {len(rows)} scripts")
@@ -58,7 +58,7 @@ def main(repo: str) -> None:
     with out.open("w", newline="", encoding="utf-8") as f:
         f.write(f"# From SIL's Writing Systems Technical Resources (writingsystems.info, CC BY-SA 4.0), "
                 f"silnrsi/wstr at {commit[:12]}; written by tools/script_types.py\n")
-        w = csv.DictWriter(f, ["script", "behaviour", "word_spaces", "direction", "status"])
+        w = csv.DictWriter(f, ["script", "behaviour", "word_spaces", "direction", "status"], lineterminator="\n")
         w.writeheader()
         w.writerows(beh)
     print(f"wrote {out.relative_to(ROOT)}: {len(beh)} scripts")

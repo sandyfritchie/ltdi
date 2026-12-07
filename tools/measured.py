@@ -193,6 +193,8 @@ def ingest(folder: Path, force: bool) -> None:
 
     with (CONFIG / "speech_datasets.csv").open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
+    if not rows:
+        raise SystemExit("config/speech_datasets.csv has no rows")
     fields = list(rows[0])
     # IndicVoices' measured hours replace the paper's first-release figures
     keep = [r for r in rows if not (r["dataset"] in hours and (r.get("basis") == "measured" or r["dataset"] == "IndicVoices"))]
@@ -243,6 +245,8 @@ def ingest_madlad(words: list[list[str]], codes: set[str], force: bool) -> None:
                         "bible_share": bible_share(note), "audit_note": note})
     guard({"MADLAD-400": {r["label"]: float(r["words"]) for r in old_rows}},
           {"MADLAD-400": {r["label"]: float(r["words"]) for r in out}}, force)
+    if not out:
+        raise SystemExit("MADLAD-400: no words counted; nothing written")
     buf = io.StringIO()
     buf.write("".join(head))
     w = csv.DictWriter(buf, fieldnames=list(out[0]), lineterminator="\n")

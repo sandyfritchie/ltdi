@@ -26,9 +26,11 @@ def normalise(value: float, spec: dict) -> float:
         return 1.0 if value else 0.0
     lo, hi = float(spec["min"]), float(spec["max"])
     if scale == "log":
-        v, lo, hi = math.log10(value + 1), math.log10(lo + 1), math.log10(hi + 1)
+        v, lo, hi = math.log10(max(value, 0) + 1), math.log10(lo + 1), math.log10(hi + 1)
     else:
         v = value
+    if hi == lo:  # a goalpost with no range: reached or not
+        return 1.0 if v >= hi else 0.0
     return min(1.0, max(0.0, (v - lo) / (hi - lo)))
 
 

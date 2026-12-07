@@ -140,8 +140,6 @@ class ReachTests(unittest.TestCase):
         self.assertEqual(b["momentum"], 1.5)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class GateTests(unittest.TestCase):
@@ -227,3 +225,7 @@ class FirstStepTests(unittest.TestCase):
         base = dict(web_text_words=1e5, va_siri=0, asr_google=0)
         self.assertNotIn("va-none", {o["key"] for o in find(facts(**base, open_speech_hours=0))})
         self.assertIn("va-none", {o["key"] for o in find(facts(**base, open_speech_hours=2))})
+
+
+if __name__ == "__main__":
+    unittest.main()

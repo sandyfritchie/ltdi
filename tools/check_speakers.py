@@ -48,6 +48,7 @@ def main() -> None:
     for x in rows:
         del x["_r"]
     out = DATA.parent / ".cache" / "speaker_check.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else ["code"])
         w.writeheader()

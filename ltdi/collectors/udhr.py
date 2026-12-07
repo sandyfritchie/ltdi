@@ -223,7 +223,7 @@ def main(argv=None):
                          # none where the language's own Latin-script text is shown beside it (Serbian, Uzbek)
                          "latin": "" if code in latin_text else transliterate(code, e.get("iso15924", ""), text)})
     with OUT.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, FIELDS)
+        w = csv.DictWriter(fh, FIELDS, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     print(f"wrote {OUT}: Article 1 for {len({r['language'] for r in rows})} languages, {len(rows)} texts")

@@ -14,7 +14,7 @@ most downloaded first, until downloads fall below MIN_DOWNLOADS (at most PAGES p
 that resolve to the same LTDI language are combined, each model counting once. Since only the most
 downloaded 3,000 models per tag are read, the largest languages (English, Chinese) are undercounted;
 the measure is for telling small languages apart. Results are cached
-per tag in .cache/hf_model_tags.json, so an interrupted run resumes; delete it to refresh.
+per tag in .cache/hf_model_tags.json, so an interrupted run resumes; used until --refresh or older than --max-age days.
 
 Run:  python -m ltdi.collectors hf_models   (needs huggingface.co; takes about half an hour)
 """
@@ -87,7 +87,7 @@ def collect() -> list[Record]:
             if (c := to_ltdi(t)):
                 tags_by_lang[c].add(t)
     _LANG_TAGS.update(t for ts in tags_by_lang.values() for t in ts)
-    cache = json.loads(CACHED.read_text(encoding="utf-8")) if CACHED.exists() else {}
+    cache = json.loads(CACHED.read_text(encoding="utf-8")) if http.cache_fresh(CACHED) else {}  # --refresh, --max-age
     todo = sorted(_LANG_TAGS - set(cache))
     CACHE.mkdir(parents=True, exist_ok=True)
 

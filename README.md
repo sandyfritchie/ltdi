@@ -20,7 +20,7 @@ LTDI data derived from it carries the same licence (see [Licence](#licence)).
 
 ## Status
 
-Every language in LinguaMeta (7,452 after macrolanguage rules), 11 technologies, 112 services and 195
+Every language in LinguaMeta (7,452 after macrolanguage rules), 11 technologies, 112 services and 196
 indicators, scored end to end with a static site. Commercial coverage is read from each
 provider's published language lists; data from FineWeb-2, OPUS, Universal Dependencies, Wikipedia,
 open speech datasets, the Hugging Face Hub and public benchmarks.
@@ -49,7 +49,10 @@ python -m ltdi.build_site      # data/scores.json -> site/ (home page, app.js, a
                                #   and a page per language: site/language/<code>.html)
 ```
 
-No dependencies beyond the Python 3.11+ standard library (pytest for the tests).
+The pipeline (backbone, scoring, the site, the API and the database) needs only the Python 3.11+ standard library;
+the tests need pytest and jsonschema. A few collectors and tools that read large datasets need more, listed as
+optional dependencies in `pyproject.toml`: PyICU (romanisations), fastText (language ID), PyArrow, Hugging Face Hub,
+openpyxl, soundfile, zstandard, and Shapely, qwanqwa and pycountry for the map's areas and script data.
 
 Every push and pull request is checked on GitHub Actions (`.github/workflows/check.yml`): the tests
 run, then scoring and the site build, and the check fails if the committed `site/` differs from what
@@ -366,8 +369,8 @@ above the table: what to compare, the technology or provider, a menu to add colu
 (`&d=1`), and "Show languages none of them support" (`&n=1`), off at first. The link carries all of it, and
 the table downloads as CSV.
 
-Language pages say how much open speech is licensed for commercial use (Yoruba: about 20 of 627
-hours, the rest NaijaVoices, CC BY-NC-SA), and starter kits have a commercial-use column.
+Language pages say how much open speech is licensed for commercial use (Yoruba: about 590 of
+1,197 hours), and starter kits have a commercial-use column.
 
 ## Families and engineering flags
 
@@ -497,8 +500,8 @@ Tiny Aya), it isn't formant synthesis (eSpeak NG), and for speech-to-text the la
 has 50 hours of open speech. No open voice tracked meets that bar (MMS-TTS is non-commercial and eSpeak
 NG is formant synthesis), so shipping text-to-speech is M at best, and a voice assistant L;
 collecting speech is M with 5 hours or more of open speech, L with less and XL with none. A voice
-assistant joins speech-to-text, an LLM and text-to-speech: M where open models for all three cover
-the language, L for two and XL for one or none. Open LLMs are those whose makers publish a list of
+assistant joins speech-to-text, an LLM and text-to-speech: L where shippable open models cover two of
+them and XL for one or none (all three would be M, but no open voice can be shipped yet). Open LLMs are those whose makers publish a list of
 languages (Qwen3, Llama 4 and Tiny Aya).
 
 Each rule fires only where its prerequisites exist, so the cards are about steps a team could take

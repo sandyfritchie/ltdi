@@ -135,6 +135,8 @@ def ingest(log: Path) -> None:
             continue
         rows.append({"label": name, "language": code, "documents": docs, "characters": chars, "docs_checked": checked,
                      "words_per_character": wpc, "in_language_share": share, "words": words})
+    if not rows:
+        raise SystemExit(f"hplt_words: nothing read from {log}; nothing written")
     rows.sort(key=lambda r: r["label"])
     with OUT.open("w", newline="", encoding="utf-8") as f:
         f.write("# HPLT 3.0 (CC0): words per language-script subset, estimated as characters (from HPLT's manifest) x words per\n"
