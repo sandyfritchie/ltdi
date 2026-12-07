@@ -36924,26 +36924,6 @@ speech,code,yo,yo,code
 speech,code,yue,yue,code
 speech,code,zh,cmn,crosswalk.csv
 speech,code,zu,zu,code
-speech_vendors,code,ar-ae,ar,"code, shortened to ar"
-speech_vendors,code,ar-bh,ar,"code, shortened to ar"
-speech_vendors,code,ar-dz,ar,"code, shortened to ar"
-speech_vendors,code,ar-eg,ar,"code, shortened to ar"
-speech_vendors,code,ar-il,ar,"code, shortened to ar"
-speech_vendors,code,ar-iq,ar,"code, shortened to ar"
-speech_vendors,code,ar-jo,ar,"code, shortened to ar"
-speech_vendors,code,ar-kw,ar,"code, shortened to ar"
-speech_vendors,code,ar-lb,ar,"code, shortened to ar"
-speech_vendors,code,ar-ly,ar,"code, shortened to ar"
-speech_vendors,code,ar-ma,ar,"code, shortened to ar"
-speech_vendors,code,ar-mr,ar,"code, shortened to ar"
-speech_vendors,code,ar-om,ar,"code, shortened to ar"
-speech_vendors,code,ar-ps,ar,"code, shortened to ar"
-speech_vendors,code,ar-qa,ar,"code, shortened to ar"
-speech_vendors,code,ar-sd,ar,"code, shortened to ar"
-speech_vendors,code,ar-sy,ar,"code, shortened to ar"
-speech_vendors,code,ar-td,ar,"code, shortened to ar"
-speech_vendors,code,ar-tn,ar,"code, shortened to ar"
-speech_vendors,code,fa-af,prs,crosswalk.csv
 speech_vendors,name,Afrikaans,af,name
 speech_vendors,name,Amharic,am,name
 speech_vendors,name,Arabic,ar,name

@@ -37,6 +37,7 @@ ar,internet_5y,92.47,2029,"Individuals using the Internet, projected (% of popul
 as,internet,94.69,2024,Individuals using the Internet (% of population)
 as,pop_growth,-1.59,2025,Population growth (annual %)
 as,population,46029.0,2025,"Population, total"
+as,internet_5y,95.92,2029,"Individuals using the Internet, projected (% of population)"
 at,internet,91.93,2025,Individuals using the Internet (% of population)
 at,pop_growth,0.33,2025,Population growth (annual %)
 at,population,9208163.0,2025,"Population, total"
@@ -383,6 +384,7 @@ il,internet_5y,88.18,2029,"Individuals using the Internet, projected (% of popul
 im,internet,95.47,2024,Individuals using the Internet (% of population)
 im,pop_growth,-0.05,2025,Population growth (annual %)
 im,population,84118.0,2025,"Population, total"
+im,internet_5y,95.96,2029,"Individuals using the Internet, projected (% of population)"
 in,internet,70.0,2025,Individuals using the Internet (% of population)
 in,pop_growth,0.89,2025,Population growth (annual %)
 in,population,1463865525.0,2025,"Population, total"
@@ -528,6 +530,7 @@ me,internet_5y,94.4,2029,"Individuals using the Internet, projected (% of popula
 mf,internet,88.65,2024,Individuals using the Internet (% of population)
 mf,pop_growth,-4.65,2025,Population growth (annual %)
 mf,population,24941.0,2025,"Population, total"
+mf,internet_5y,90.2,2029,"Individuals using the Internet, projected (% of population)"
 mg,internet,18.68,2024,Individuals using the Internet (% of population)
 mg,pop_growth,2.4,2025,Population growth (annual %)
 mg,population,32740678.0,2025,"Population, total"
@@ -559,6 +562,7 @@ mo,internet_5y,90.96,2029,"Individuals using the Internet, projected (% of popul
 mp,internet,94.69,2024,Individuals using the Internet (% of population)
 mp,pop_growth,-1.68,2025,Population growth (annual %)
 mp,population,43541.0,2025,"Population, total"
+mp,internet_5y,95.92,2029,"Individuals using the Internet, projected (% of population)"
 mq,internet,88.65,2024,Individuals using the Internet (% of population)
 mq,population,349925.0,2024,"Population, total"
 mq,internet_5y,90.2,2029,"Individuals using the Internet, projected (% of population)"
@@ -797,6 +801,7 @@ sv,internet_5y,75.31,2029,"Individuals using the Internet, projected (% of popul
 sx,internet,97.01,2024,Individuals using the Internet (% of population)
 sx,pop_growth,1.31,2025,Population growth (annual %)
 sx,population,43923.0,2025,"Population, total"
+sx,internet_5y,97.9,2029,"Individuals using the Internet, projected (% of population)"
 sy,internet,33.77,2018,Individuals using the Internet (% of population)
 sy,pop_growth,3.77,2025,Population growth (annual %)
 sy,population,25620427.0,2025,"Population, total"
@@ -808,6 +813,7 @@ sz,internet_5y,75.3,2029,"Individuals using the Internet, projected (% of popula
 tc,internet,95.47,2024,Individuals using the Internet (% of population)
 tc,pop_growth,0.69,2025,Population growth (annual %)
 tc,population,46855.0,2025,"Population, total"
+tc,internet_5y,95.96,2029,"Individuals using the Internet, projected (% of population)"
 td,internet,12.63,2024,Individuals using the Internet (% of population)
 td,pop_growth,3.41,2025,Population growth (annual %)
 td,population,21003705.0,2025,"Population, total"
@@ -915,6 +921,7 @@ wf,internet_5y,90.2,2029,"Individuals using the Internet, projected (% of popula
 ws,internet,58.14,2023,Individuals using the Internet (% of population)
 ws,pop_growth,0.59,2025,Population growth (annual %)
 ws,population,219306.0,2025,"Population, total"
+ws,internet_5y,58.14,2028,"Individuals using the Internet, projected (% of population)"
 ye,internet,17.49,2019,Individuals using the Internet (% of population)
 ye,pop_growth,2.89,2025,Population growth (annual %)
 ye,population,41773878.0,2025,"Population, total"

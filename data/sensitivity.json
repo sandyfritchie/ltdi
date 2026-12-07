@@ -199,7 +199,7 @@
    "provider": "sunbird",
    "services": 3,
    "spearman": 0.9999,
-   "moved_10_in_top_300": 5,
+   "moved_10_in_top_300": 4,
    "largest": {
     "name": "Kipsigis",
     "from": 225,
