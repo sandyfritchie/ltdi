@@ -114,7 +114,7 @@ def cohere() -> tuple[set[str], int, set[str], int]:
 
 def table_codes(t: str, start: str, speech: bool = True) -> tuple[set[str], int]:
     """(name, `code`) cells of the first table after start, both halves of a two-column-pair table."""
-    t = t[t.index(start):]
+    t = t[t.lower().index(start.lower()):]  # headings change case ("Supported Languages", now "Supported languages")
     rows = []
     for line in t.split("\n")[1:]:
         if line.startswith("|"):
