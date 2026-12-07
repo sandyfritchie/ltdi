@@ -11415,8 +11415,12 @@
   "scope": "LANGUAGE",
   "speakers": 57560000,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "arab"
+  ],
+  "script_names": [
+   "Arabic"
+  ],
   "countries": [
    {
     "code": "sy",

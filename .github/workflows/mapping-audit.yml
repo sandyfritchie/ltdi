@@ -1,0 +1,36 @@
+# How every collector matches its sources' language labels and names to LTDI languages, and the matches
+# worth a second look (tools/mapping_review.py): data/checks/mappings.csv and mapping_review.csv.
+# Collectors run as usual record their own matches; this runs them all without writing records, on the
+# first of each quarter or by hand.
+name: Mapping audit
+
+on:
+  schedule:
+    - cron: "17 6 1 1,4,7,10 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Every collector, recording its matches only
+        run: python -m ltdi.collectors --all --map-only
+      - name: The matches worth a second look
+        run: python tools/mapping_review.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/checks/mappings.csv data/checks/mapping_review.csv
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -m "Mapping audit ($(date -u +%Y-%m-%d))"
+          git pull --rebase
+          git push

@@ -658,6 +658,13 @@ network for the DLS sample); the About page shows the result.
 - **Lists can't silently shrink.** A collector run prints, for every indicator, the languages added
   and removed since the last run, and stops without writing if a list lost more than 5% of its
   languages or any of the 100 most-spoken, unless run with `--accept`.
+- **Every language match is recorded.** Each collector run writes how it matched every language label
+  and name in its sources (an exact code, a member scored with its macrolanguage, a macrolanguage
+  credited to its most-spoken member, a label shortened by dropping its script or country, a name
+  with its brackets dropped, or nothing) to `data/checks/mappings.csv`. `python tools/mapping_review.py`
+  lists the kinds that have gone wrong before in `data/checks/mapping_review.csv`; the Mapping audit
+  workflow runs every collector this way (`python -m ltdi.collectors --all --map-only`, which writes no
+  records) at the start of each quarter.
 - **Scores can't silently jump.** Before a data workflow commits, `python -m ltdi.guard` compares the
   new edition table with the last committed one and lists languages whose index score moved more than
   0.10, whose tier moved two or more steps, or whose speakers (over a million) more than doubled or

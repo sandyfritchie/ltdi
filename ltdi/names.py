@@ -14,7 +14,11 @@ import unicodedata
 from functools import lru_cache
 
 from . import ROOT
-from .crosswalk import to_ltdi
+from .crosswalk import _resolve as _resolve_label
+
+
+def _resolve_code(label: str) -> str | None:
+    return _resolve_label(label, False)[0]  # not recorded in the mapping audit: LinguaMeta's own codes
 
 
 def norm(name: str) -> str:
@@ -29,7 +33,7 @@ def _table() -> dict[str, str]:
 
     best: dict[str, tuple[int, str]] = {}
     for rec in records().values():
-        code = to_ltdi(rec["bcp_47_code"])
+        code = _resolve_code(rec["bcp_47_code"])
         if not code:
             continue
         pop = rec.get("total_population") or 0
@@ -47,8 +51,20 @@ def _table() -> dict[str, str]:
     return table
 
 
+# name -> (LTDI code, how), for every name looked up while crosswalk.RECORD is on (the mapping audit)
+MAPPED: dict[str, tuple[str | None, str]] = {}
+
+
 def resolve(name: str) -> str | None:
     """LTDI code for a vendor's language name; "" if config says it is not a language we score, None if unknown."""
+    from . import crosswalk
+    code, how = _resolve(name)
+    if crosswalk.RECORD:
+        MAPPED.setdefault(name, (code, how + (" (excluded in language_names.csv)" if code == "" else "")))
+    return code
+
+
+def _resolve(name: str) -> tuple[str | None, str]:
     t = _table()
     name = re.split(r"\s+[\u2014\u2013]\s+|\*", name)[0]  # "Chinese (Simplified) — Pinyin", "Hindi*"
     tries = [name]
@@ -60,9 +76,9 @@ def resolve(name: str) -> str | None:
         if not key:  # no Latin letters or digits ("日本語", "—"): nothing to look up
             continue
         if key in t:
-            return t[key]
+            return t[key], "name" + ("" if n == name else f", as {n}")
         base = norm(re.sub(r"\(.*?\)|\[.*?\]", " ", n))
         for k in (base, re.sub(r"^(modern|standard) ", "", base)):
             if k and k in t:
-                return t[k]
-    return None
+                return t[k], f"name, qualifier dropped: {k}"
+    return None, "not matched"

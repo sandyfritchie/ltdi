@@ -84,14 +84,48 @@ def _write_manifest(name: str) -> None:
         w.writerows(rows)
 
 
-def run(name: str, accept: bool = False) -> int:
+MAPPINGS = DATA / "checks" / "mappings.csv"  # how each collector's language labels and names were matched
+
+
+def _write_mappings(name: str) -> None:
+    """Replace this collector's rows in data/checks/mappings.csv: every label or name it looked up, the
+    LTDI code it got and how (ltdi.crosswalk, ltdi.names). tools/mapping_review.py lists the risky ones."""
+    import csv
+
+    from .. import crosswalk, names
+    rows = []
+    if MAPPINGS.exists():
+        with MAPPINGS.open(encoding="utf-8") as f:
+            rows = [r for r in csv.DictReader(f) if r["collector"] != name]
+    rows += [{"collector": name, "kind": "speech locale" if speech else "code", "label": label, "ltdi": code or "",
+              "how": how} for (label, speech), (code, how) in crosswalk.MAPPED.items()]
+    rows += [{"collector": name, "kind": "name", "label": n, "ltdi": code or "", "how": how}
+             for n, (code, how) in names.MAPPED.items()]
+    rows.sort(key=lambda r: (r["collector"], r["kind"], r["label"].lower()))
+    MAPPINGS.parent.mkdir(parents=True, exist_ok=True)
+    with MAPPINGS.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["collector", "kind", "label", "ltdi", "how"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def run(name: str, accept: bool = False, map_only: bool = False) -> int:
     import json
 
-    from .. import http
+    from .. import crosswalk, http, names
     from ..records import read_records
     http.reset()
     mod = importlib.import_module(f"{__name__}.{name}")
-    records: list[Record] = mod.collect()
+    crosswalk.MAPPED.clear(); names.MAPPED.clear()
+    crosswalk.RECORD = True
+    try:
+        records: list[Record] = mod.collect()
+    finally:
+        crosswalk.RECORD = False
+    _write_mappings(name)
+    if map_only:
+        print(f"{name}: {len(crosswalk.MAPPED) + len(names.MAPPED)} labels and names looked up")
+        return 0
     path = DATA / "records" / f"{name}.csv"
     if path.exists():
         langs = json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
@@ -115,6 +149,7 @@ def main(argv=None) -> None:
     ap.add_argument("--monthly", action="store_true", help="the slow collectors run monthly on GitHub Actions")
     ap.add_argument("--all", action="store_true", help="every automated collector, monthly ones included")
     ap.add_argument("--accept", action="store_true", help="write records even if a list lost many languages")
+    ap.add_argument("--map-only", action="store_true", help="only record how labels and names were matched (data/checks/mappings.csv)")
     ap.add_argument("--refresh", action="store_true", help="download every source again")
     ap.add_argument("--max-age", type=int, help="download again anything cached more than this many days ago")
     a = ap.parse_args(argv)
@@ -123,7 +158,13 @@ def main(argv=None) -> None:
     if a.max_age is not None:
         os.environ["LTDI_MAX_CACHE_DAYS"] = str(a.max_age)
     for name in a.names or (MONTHLY if a.monthly else list(dict.fromkeys(AUTOMATED + MONTHLY)) if a.all else AUTOMATED):
-        run(name, a.accept)
+        if not a.map_only:
+            run(name, a.accept)
+            continue
+        try:  # an audit carries on past a collector that fails
+            run(name, map_only=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"{name}: failed: {e}")
 
 
 if __name__ == "__main__":
