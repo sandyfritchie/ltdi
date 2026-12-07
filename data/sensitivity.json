@@ -15,13 +15,13 @@
    "ranks": "61–200",
    "languages": 140,
    "median_range": 16,
-   "within_10pct": 0.929
+   "within_10pct": 0.921
   },
   {
    "ranks": "201–1,000",
    "languages": 800,
-   "median_range": 284,
-   "within_10pct": 0.129
+   "median_range": 283,
+   "within_10pct": 0.13
   },
   {
    "ranks": "1,001 and below",
@@ -57,9 +57,9 @@
      "to": 75
     },
     {
-     "name": "Russian",
-     "from": 7,
-     "to": 9
+     "name": "Swahili",
+     "from": 52,
+     "to": 50
     }
    ]
   },
@@ -84,46 +84,46 @@
      "to": 58
     },
     {
+     "name": "Assamese",
+     "from": 71,
+     "to": 68
+    },
+    {
      "name": "Yue Chinese",
      "from": 77,
      "to": 79
-    },
-    {
-     "name": "Malay",
-     "from": 39,
-     "to": 41
     }
    ]
   },
   {
    "label": "Every technology weighted equally",
-   "spearman": 0.9981,
-   "moved_10_in_top_300": 14,
+   "spearman": 0.998,
+   "moved_10_in_top_300": 13,
    "largest": [
     {
-     "name": "Russia Buriat",
-     "from": 326,
-     "to": 296
-    },
-    {
      "name": "Marwari",
-     "from": 289,
+     "from": 290,
      "to": 317
     },
     {
      "name": "Ladin",
-     "from": 322,
+     "from": 323,
      "to": 298
     },
     {
      "name": "North Ndebele",
-     "from": 256,
+     "from": 257,
      "to": 234
     },
     {
+     "name": "Fulah",
+     "from": 162,
+     "to": 180
+    },
+    {
      "name": "Brahui",
-     "from": 292,
-     "to": 274
+     "from": 293,
+     "to": 275
     }
    ]
   }
@@ -133,11 +133,11 @@
    "provider": "google",
    "services": 10,
    "spearman": 0.9948,
-   "moved_10_in_top_300": 44,
+   "moved_10_in_top_300": 45,
    "largest": {
     "name": "Iban",
     "from": 240,
-    "to": 304
+    "to": 305
    }
   },
   {
@@ -148,7 +148,7 @@
    "largest": {
     "name": "Fanti",
     "from": 246,
-    "to": 295
+    "to": 296
    }
   },
   {
@@ -159,7 +159,18 @@
    "largest": {
     "name": "Inuktitut",
     "from": 228,
-    "to": 274
+    "to": 275
+   }
+  },
+  {
+   "provider": "apple",
+   "services": 9,
+   "spearman": 0.9985,
+   "moved_10_in_top_300": 5,
+   "largest": {
+    "name": "Najdi Arabic",
+    "from": 175,
+    "to": 215
    }
   },
   {
@@ -169,8 +180,8 @@
    "moved_10_in_top_300": 18,
    "largest": {
     "name": "Western Armenian",
-    "from": 260,
-    "to": 295
+    "from": 261,
+    "to": 296
    }
   },
   {
@@ -181,7 +192,7 @@
    "largest": {
     "name": "Western Mari",
     "from": 245,
-    "to": 276
+    "to": 277
    }
   },
   {
@@ -190,9 +201,9 @@
    "spearman": 0.9999,
    "moved_10_in_top_300": 6,
    "largest": {
-    "name": "Konzo",
-    "from": 299,
-    "to": 329
+    "name": "Kipsigis",
+    "from": 226,
+    "to": 257
    }
   },
   {
@@ -213,30 +224,19 @@
    "moved_10_in_top_300": 11,
    "largest": {
     "name": "Rusyn",
-    "from": 282,
-    "to": 310
-   }
-  },
-  {
-   "provider": "apple",
-   "services": 9,
-   "spearman": 0.9985,
-   "moved_10_in_top_300": 4,
-   "largest": {
-    "name": "Wu Chinese",
-    "from": 231,
-    "to": 255
+    "from": 283,
+    "to": 311
    }
   },
   {
    "provider": "alibaba",
    "services": 4,
    "spearman": 1.0,
-   "moved_10_in_top_300": 10,
+   "moved_10_in_top_300": 9,
    "largest": {
     "name": "Venetian",
-    "from": 180,
-    "to": 202
+    "from": 181,
+    "to": 203
    }
   },
   {
@@ -257,8 +257,8 @@
    "moved_10_in_top_300": 2,
    "largest": {
     "name": "Marwari",
-    "from": 289,
-    "to": 309
+    "from": 290,
+    "to": 310
    }
   },
   {
@@ -268,8 +268,8 @@
    "moved_10_in_top_300": 0,
    "largest": {
     "name": "Tamasheq",
-    "from": 284,
-    "to": 291
+    "from": 285,
+    "to": 292
    }
   },
   {
@@ -334,8 +334,8 @@
    "moved_10_in_top_300": 0,
    "largest": {
     "name": "Umbundu",
-    "from": 291,
-    "to": 287
+    "from": 292,
+    "to": 288
    }
   },
   {
@@ -345,8 +345,8 @@
    "moved_10_in_top_300": 0,
    "largest": {
     "name": "Umbundu",
-    "from": 291,
-    "to": 287
+    "from": 292,
+    "to": 288
    }
   },
   {
