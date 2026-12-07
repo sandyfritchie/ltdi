@@ -1,655 +1,655 @@
 language,indicator,value,unit,source,url,retrieved,method,note
-*,wikipedia_active_editors,0,editors,Wikipedia,https://meta.wikimedia.org/wiki/List_of_Wikipedias/sortable,2026-11-12,api,
-ab,wikipedia_active_editors,25,editors,Wikipedia,https://ab.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ace,wikipedia_active_editors,23,editors,Wikipedia,https://ace.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ady,wikipedia_active_editors,13,editors,Wikipedia,https://ady.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-af,wikipedia_active_editors,273,editors,Wikipedia,https://af.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ak,wikipedia_active_editors,26,editors,Wikipedia,https://tw.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-alt,wikipedia_active_editors,11,editors,Wikipedia,https://alt.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-am,wikipedia_active_editors,54,editors,Wikipedia,https://am.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ami,wikipedia_active_editors,10,editors,Wikipedia,https://ami.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-an,wikipedia_active_editors,88,editors,Wikipedia,https://an.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ann,wikipedia_active_editors,6,editors,Wikipedia,https://ann.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-anp,wikipedia_active_editors,12,editors,Wikipedia,https://anp.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ar,wikipedia_active_editors,5442,editors,Wikipedia,https://ar.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ary,wikipedia_active_editors,70,editors,Wikipedia,https://ary.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-arz,wikipedia_active_editors,300,editors,Wikipedia,https://arz.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-as,wikipedia_active_editors,164,editors,Wikipedia,https://as.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ast,wikipedia_active_editors,165,editors,Wikipedia,https://ast.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-atj,wikipedia_active_editors,5,editors,Wikipedia,https://atj.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-av,wikipedia_active_editors,22,editors,Wikipedia,https://av.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-awa,wikipedia_active_editors,28,editors,Wikipedia,https://awa.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ay,wikipedia_active_editors,19,editors,Wikipedia,https://ay.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-az,wikipedia_active_editors,904,editors,Wikipedia,https://az.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-azb,wikipedia_active_editors,116,editors,Wikipedia,https://azb.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ba,wikipedia_active_editors,87,editors,Wikipedia,https://ba.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ban,wikipedia_active_editors,118,editors,Wikipedia,https://ban.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bar,wikipedia_active_editors,54,editors,Wikipedia,https://bar.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bbc,wikipedia_active_editors,8,editors,Wikipedia,https://bbc.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bcl,wikipedia_active_editors,93,editors,Wikipedia,https://bcl.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bdr,wikipedia_active_editors,4,editors,Wikipedia,https://bdr.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-be,wikipedia_active_editors,560,editors,Wikipedia,https://be.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bew,wikipedia_active_editors,22,editors,Wikipedia,https://bew.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bg,wikipedia_active_editors,1799,editors,Wikipedia,https://bg.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bho,wikipedia_active_editors,30,editors,Wikipedia,https://bh.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bi,wikipedia_active_editors,8,editors,Wikipedia,https://bi.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bjn,wikipedia_active_editors,55,editors,Wikipedia,https://bjn.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-blk,wikipedia_active_editors,9,editors,Wikipedia,https://blk.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bm,wikipedia_active_editors,12,editors,Wikipedia,https://bm.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bn,wikipedia_active_editors,1725,editors,Wikipedia,https://bn.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bo,wikipedia_active_editors,27,editors,Wikipedia,https://bo.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bol,wikipedia_active_editors,24,editors,Wikipedia,https://bol.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bpy,wikipedia_active_editors,15,editors,Wikipedia,https://bpy.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-br,wikipedia_active_editors,128,editors,Wikipedia,https://br.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bs,wikipedia_active_editors,270,editors,Wikipedia,https://bs.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-btm,wikipedia_active_editors,6,editors,Wikipedia,https://btm.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bug,wikipedia_active_editors,18,editors,Wikipedia,https://bug.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-bxr,wikipedia_active_editors,17,editors,Wikipedia,https://bxr.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ca,wikipedia_active_editors,2147,editors,Wikipedia,https://ca.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-cbk,wikipedia_active_editors,25,editors,Wikipedia,https://cbk-zam.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-cdo,wikipedia_active_editors,27,editors,Wikipedia,https://cdo.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ce,wikipedia_active_editors,80,editors,Wikipedia,https://ce.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ceb,wikipedia_active_editors,217,editors,Wikipedia,https://ceb.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ch,wikipedia_active_editors,18,editors,Wikipedia,https://ch.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-chr,wikipedia_active_editors,17,editors,Wikipedia,https://chr.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-chy,wikipedia_active_editors,21,editors,Wikipedia,https://chy.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ckb,wikipedia_active_editors,147,editors,Wikipedia,https://ckb.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-cmn,wikipedia_active_editors,13308,editors,Wikipedia,https://zh.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-co,wikipedia_active_editors,33,editors,Wikipedia,https://co.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-crh,wikipedia_active_editors,59,editors,Wikipedia,https://crh.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-cs,wikipedia_active_editors,4646,editors,Wikipedia,https://cs.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-csb,wikipedia_active_editors,34,editors,Wikipedia,https://csb.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-cv,wikipedia_active_editors,47,editors,Wikipedia,https://cv.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-cy,wikipedia_active_editors,146,editors,Wikipedia,https://cy.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-da,wikipedia_active_editors,1492,editors,Wikipedia,https://da.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-dag,wikipedia_active_editors,39,editors,Wikipedia,https://dag.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-de,wikipedia_active_editors,33783,editors,Wikipedia,https://de.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-dga,wikipedia_active_editors,9,editors,Wikipedia,https://dga.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-dip,wikipedia_active_editors,6,editors,Wikipedia,https://din.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-diq,wikipedia_active_editors,42,editors,Wikipedia,https://diq.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-dsb,wikipedia_active_editors,17,editors,Wikipedia,https://dsb.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-dtp,wikipedia_active_editors,17,editors,Wikipedia,https://dtp.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-dty,wikipedia_active_editors,14,editors,Wikipedia,https://dty.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-dv,wikipedia_active_editors,14,editors,Wikipedia,https://dv.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-dz,wikipedia_active_editors,14,editors,Wikipedia,https://dz.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ee,wikipedia_active_editors,20,editors,Wikipedia,https://ee.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-egl,wikipedia_active_editors,18,editors,Wikipedia,https://eml.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-el,wikipedia_active_editors,2060,editors,Wikipedia,https://el.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-en,wikipedia_active_editors,264676,editors,Wikipedia,https://en.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-eo,wikipedia_active_editors,417,editors,Wikipedia,https://eo.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-es,wikipedia_active_editors,38572,editors,Wikipedia,https://es.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-et,wikipedia_active_editors,996,editors,Wikipedia,https://et.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-eu,wikipedia_active_editors,910,editors,Wikipedia,https://eu.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ext,wikipedia_active_editors,29,editors,Wikipedia,https://ext.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-fa,wikipedia_active_editors,8368,editors,Wikipedia,https://fa.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-fat,wikipedia_active_editors,19,editors,Wikipedia,https://fat.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ff,wikipedia_active_editors,30,editors,Wikipedia,https://ff.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-fi,wikipedia_active_editors,3259,editors,Wikipedia,https://fi.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-fil,wikipedia_active_editors,299,editors,Wikipedia,https://tl.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-fj,wikipedia_active_editors,9,editors,Wikipedia,https://fj.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-fo,wikipedia_active_editors,47,editors,Wikipedia,https://fo.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-fon,wikipedia_active_editors,17,editors,Wikipedia,https://fon.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-fr,wikipedia_active_editors,36164,editors,Wikipedia,https://fr.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-frp,wikipedia_active_editors,21,editors,Wikipedia,https://frp.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-frr,wikipedia_active_editors,23,editors,Wikipedia,https://frr.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-fur,wikipedia_active_editors,24,editors,Wikipedia,https://fur.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-fy,wikipedia_active_editors,81,editors,Wikipedia,https://fy.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ga,wikipedia_active_editors,98,editors,Wikipedia,https://ga.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-gag,wikipedia_active_editors,12,editors,Wikipedia,https://gag.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-gan,wikipedia_active_editors,42,editors,Wikipedia,https://gan.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-gcr,wikipedia_active_editors,3,editors,Wikipedia,https://gcr.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-gd,wikipedia_active_editors,22,editors,Wikipedia,https://gd.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-gl,wikipedia_active_editors,433,editors,Wikipedia,https://gl.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-glk,wikipedia_active_editors,18,editors,Wikipedia,https://glk.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-gn,wikipedia_active_editors,29,editors,Wikipedia,https://gn.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-gom,wikipedia_active_editors,9,editors,Wikipedia,https://gom.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-gor,wikipedia_active_editors,38,editors,Wikipedia,https://gor.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-gpe,wikipedia_active_editors,47,editors,Wikipedia,https://gpe.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-gsw,wikipedia_active_editors,105,editors,Wikipedia,https://als.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-gu,wikipedia_active_editors,86,editors,Wikipedia,https://gu.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-guc,wikipedia_active_editors,25,editors,Wikipedia,https://guc.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-gur,wikipedia_active_editors,3,editors,Wikipedia,https://gur.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-guw,wikipedia_active_editors,8,editors,Wikipedia,https://guw.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-gv,wikipedia_active_editors,26,editors,Wikipedia,https://gv.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ha,wikipedia_active_editors,321,editors,Wikipedia,https://ha.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-hak,wikipedia_active_editors,32,editors,Wikipedia,https://hak.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-haw,wikipedia_active_editors,24,editors,Wikipedia,https://haw.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-he,wikipedia_active_editors,6343,editors,Wikipedia,https://he.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-hi,wikipedia_active_editors,851,editors,Wikipedia,https://hi.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-hif,wikipedia_active_editors,80,editors,Wikipedia,https://hif.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-hr,wikipedia_active_editors,1010,editors,Wikipedia,https://hr.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-hsb,wikipedia_active_editors,28,editors,Wikipedia,https://hsb.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ht,wikipedia_active_editors,86,editors,Wikipedia,https://ht.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-hu,wikipedia_active_editors,2881,editors,Wikipedia,https://hu.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-hy,wikipedia_active_editors,596,editors,Wikipedia,https://hy.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-hyw,wikipedia_active_editors,40,editors,Wikipedia,https://hyw.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-iba,wikipedia_active_editors,26,editors,Wikipedia,https://iba.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-id,wikipedia_active_editors,4734,editors,Wikipedia,https://id.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ig,wikipedia_active_editors,94,editors,Wikipedia,https://ig.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-igl,wikipedia_active_editors,21,editors,Wikipedia,https://igl.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ik,wikipedia_active_editors,7,editors,Wikipedia,https://ik.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ilo,wikipedia_active_editors,22,editors,Wikipedia,https://ilo.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-inh,wikipedia_active_editors,12,editors,Wikipedia,https://inh.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-is,wikipedia_active_editors,240,editors,Wikipedia,https://is.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-it,wikipedia_active_editors,25287,editors,Wikipedia,https://it.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-iu,wikipedia_active_editors,30,editors,Wikipedia,https://iu.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ja,wikipedia_active_editors,22983,editors,Wikipedia,https://ja.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-jam,wikipedia_active_editors,23,editors,Wikipedia,https://jam.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-jv,wikipedia_active_editors,122,editors,Wikipedia,https://jv.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ka,wikipedia_active_editors,412,editors,Wikipedia,https://ka.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-kaa,wikipedia_active_editors,62,editors,Wikipedia,https://kaa.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-kab,wikipedia_active_editors,24,editors,Wikipedia,https://kab.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-kai,wikipedia_active_editors,9,editors,Wikipedia,https://kai.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-kaj,wikipedia_active_editors,12,editors,Wikipedia,https://kaj.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-kbd,wikipedia_active_editors,9,editors,Wikipedia,https://kbd.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-kbp,wikipedia_active_editors,11,editors,Wikipedia,https://kbp.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-kcg,wikipedia_active_editors,19,editors,Wikipedia,https://kcg.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-kg,wikipedia_active_editors,14,editors,Wikipedia,https://kg.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-kge,wikipedia_active_editors,4,editors,Wikipedia,https://kge.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ki,wikipedia_active_editors,14,editors,Wikipedia,https://ki.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-kk,wikipedia_active_editors,487,editors,Wikipedia,https://kk.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-km,wikipedia_active_editors,93,editors,Wikipedia,https://km.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-kn,wikipedia_active_editors,236,editors,Wikipedia,https://kn.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ko,wikipedia_active_editors,5110,editors,Wikipedia,https://ko.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-koi,wikipedia_active_editors,6,editors,Wikipedia,https://koi.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-kr,wikipedia_active_editors,11,editors,Wikipedia,https://knc.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-krc,wikipedia_active_editors,12,editors,Wikipedia,https://krc.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ks,wikipedia_active_editors,26,editors,Wikipedia,https://ks.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ksh,wikipedia_active_editors,16,editors,Wikipedia,https://ksh.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ku,wikipedia_active_editors,98,editors,Wikipedia,https://ku.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-kus,wikipedia_active_editors,8,editors,Wikipedia,https://kus.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-kv,wikipedia_active_editors,18,editors,Wikipedia,https://kv.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-kw,wikipedia_active_editors,22,editors,Wikipedia,https://kw.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ky,wikipedia_active_editors,288,editors,Wikipedia,https://ky.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-lad,wikipedia_active_editors,20,editors,Wikipedia,https://lad.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-lb,wikipedia_active_editors,125,editors,Wikipedia,https://lb.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-lbe,wikipedia_active_editors,8,editors,Wikipedia,https://lbe.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-lez,wikipedia_active_editors,21,editors,Wikipedia,https://lez.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-lg,wikipedia_active_editors,66,editors,Wikipedia,https://lg.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-li,wikipedia_active_editors,31,editors,Wikipedia,https://li.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-lij,wikipedia_active_editors,30,editors,Wikipedia,https://lij.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-lld,wikipedia_active_editors,26,editors,Wikipedia,https://lld.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-lmo,wikipedia_active_editors,54,editors,Wikipedia,https://lmo.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ln,wikipedia_active_editors,27,editors,Wikipedia,https://ln.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-lo,wikipedia_active_editors,56,editors,Wikipedia,https://lo.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-lt,wikipedia_active_editors,631,editors,Wikipedia,https://lt.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ltg,wikipedia_active_editors,5,editors,Wikipedia,https://ltg.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-lv,wikipedia_active_editors,574,editors,Wikipedia,https://lv.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mad,wikipedia_active_editors,81,editors,Wikipedia,https://mad.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mag,wikipedia_active_editors,23,editors,Wikipedia,https://mag.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mai,wikipedia_active_editors,41,editors,Wikipedia,https://mai.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mdf,wikipedia_active_editors,19,editors,Wikipedia,https://mdf.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mg,wikipedia_active_editors,67,editors,Wikipedia,https://mg.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mhr,wikipedia_active_editors,19,editors,Wikipedia,https://mhr.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mi,wikipedia_active_editors,13,editors,Wikipedia,https://mi.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-min,wikipedia_active_editors,70,editors,Wikipedia,https://min.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mk,wikipedia_active_editors,329,editors,Wikipedia,https://mk.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ml,wikipedia_active_editors,393,editors,Wikipedia,https://ml.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mn,wikipedia_active_editors,215,editors,Wikipedia,https://mn.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mni,wikipedia_active_editors,29,editors,Wikipedia,https://mni.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mnw,wikipedia_active_editors,27,editors,Wikipedia,https://mnw.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mos,wikipedia_active_editors,3,editors,Wikipedia,https://mos.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mr,wikipedia_active_editors,293,editors,Wikipedia,https://mr.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mrj,wikipedia_active_editors,11,editors,Wikipedia,https://mrj.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ms,wikipedia_active_editors,1831,editors,Wikipedia,https://ms.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mt,wikipedia_active_editors,55,editors,Wikipedia,https://mt.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mwl,wikipedia_active_editors,21,editors,Wikipedia,https://mwl.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-my,wikipedia_active_editors,238,editors,Wikipedia,https://my.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-myv,wikipedia_active_editors,14,editors,Wikipedia,https://myv.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-mzn,wikipedia_active_editors,49,editors,Wikipedia,https://mzn.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-nan,wikipedia_active_editors,107,editors,Wikipedia,https://zh-min-nan.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-nap,wikipedia_active_editors,40,editors,Wikipedia,https://nap.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-nb,wikipedia_active_editors,2217,editors,Wikipedia,https://no.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-nds,wikipedia_active_editors,87,editors,Wikipedia,https://nds.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ne,wikipedia_active_editors,156,editors,Wikipedia,https://ne.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-new,wikipedia_active_editors,28,editors,Wikipedia,https://new.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-nhe,wikipedia_active_editors,19,editors,Wikipedia,https://nah.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-nia,wikipedia_active_editors,8,editors,Wikipedia,https://nia.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-nl,wikipedia_active_editors,7900,editors,Wikipedia,https://nl.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-nn,wikipedia_active_editors,191,editors,Wikipedia,https://nn.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-nqo,wikipedia_active_editors,7,editors,Wikipedia,https://nqo.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-nr,wikipedia_active_editors,8,editors,Wikipedia,https://nr.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-nrf,wikipedia_active_editors,8,editors,Wikipedia,https://nrm.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-nso,wikipedia_active_editors,17,editors,Wikipedia,https://nso.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-nup,wikipedia_active_editors,21,editors,Wikipedia,https://nup.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-nv,wikipedia_active_editors,7,editors,Wikipedia,https://nv.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ny,wikipedia_active_editors,14,editors,Wikipedia,https://ny.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-oc,wikipedia_active_editors,112,editors,Wikipedia,https://oc.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-olo,wikipedia_active_editors,25,editors,Wikipedia,https://olo.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-om,wikipedia_active_editors,28,editors,Wikipedia,https://om.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-or,wikipedia_active_editors,54,editors,Wikipedia,https://or.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-os,wikipedia_active_editors,29,editors,Wikipedia,https://os.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-pa,wikipedia_active_editors,136,editors,Wikipedia,https://pa.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-pag,wikipedia_active_editors,16,editors,Wikipedia,https://pag.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-pam,wikipedia_active_editors,20,editors,Wikipedia,https://pam.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-pap,wikipedia_active_editors,29,editors,Wikipedia,https://pap.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-pcd,wikipedia_active_editors,32,editors,Wikipedia,https://pcd.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-pcm,wikipedia_active_editors,29,editors,Wikipedia,https://pcm.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-pdc,wikipedia_active_editors,16,editors,Wikipedia,https://pdc.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-pfl,wikipedia_active_editors,10,editors,Wikipedia,https://pfl.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-pl,wikipedia_active_editors,9409,editors,Wikipedia,https://pl.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-pms,wikipedia_active_editors,39,editors,Wikipedia,https://pms.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-pnb,wikipedia_active_editors,60,editors,Wikipedia,https://pnb.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-pnt,wikipedia_active_editors,4,editors,Wikipedia,https://pnt.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ppl,wikipedia_active_editors,30,editors,Wikipedia,https://ppl.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ps,wikipedia_active_editors,62,editors,Wikipedia,https://ps.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-pt,wikipedia_active_editors,7355,editors,Wikipedia,https://pt.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-pwn,wikipedia_active_editors,9,editors,Wikipedia,https://pwn.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-qu,wikipedia_active_editors,58,editors,Wikipedia,https://qu.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-rki,wikipedia_active_editors,13,editors,Wikipedia,https://rki.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-rm,wikipedia_active_editors,34,editors,Wikipedia,https://rm.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-rmy,wikipedia_active_editors,10,editors,Wikipedia,https://rmy.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-rn,wikipedia_active_editors,7,editors,Wikipedia,https://rn.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ro,wikipedia_active_editors,1885,editors,Wikipedia,https://ro.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-rsk,wikipedia_active_editors,17,editors,Wikipedia,https://rsk.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ru,wikipedia_active_editors,17518,editors,Wikipedia,https://ru.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-rue,wikipedia_active_editors,39,editors,Wikipedia,https://rue.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-rup,wikipedia_active_editors,17,editors,Wikipedia,https://roa-rup.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-rw,wikipedia_active_editors,69,editors,Wikipedia,https://rw.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-sah,wikipedia_active_editors,43,editors,Wikipedia,https://sah.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-sat,wikipedia_active_editors,45,editors,Wikipedia,https://sat.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-sc,wikipedia_active_editors,29,editors,Wikipedia,https://sc.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-scn,wikipedia_active_editors,38,editors,Wikipedia,https://scn.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-sco,wikipedia_active_editors,123,editors,Wikipedia,https://sco.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-sd,wikipedia_active_editors,39,editors,Wikipedia,https://sd.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-se,wikipedia_active_editors,28,editors,Wikipedia,https://se.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-sg,wikipedia_active_editors,12,editors,Wikipedia,https://sg.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-sgs,wikipedia_active_editors,22,editors,Wikipedia,https://bat-smg.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-shi,wikipedia_active_editors,33,editors,Wikipedia,https://shi.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-shn,wikipedia_active_editors,20,editors,Wikipedia,https://shn.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-si,wikipedia_active_editors,139,editors,Wikipedia,https://si.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-sk,wikipedia_active_editors,1211,editors,Wikipedia,https://sk.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-skr,wikipedia_active_editors,23,editors,Wikipedia,https://skr.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-sl,wikipedia_active_editors,616,editors,Wikipedia,https://sl.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-sm,wikipedia_active_editors,13,editors,Wikipedia,https://sm.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-smn,wikipedia_active_editors,19,editors,Wikipedia,https://smn.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-sn,wikipedia_active_editors,12,editors,Wikipedia,https://sn.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-so,wikipedia_active_editors,94,editors,Wikipedia,https://so.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-sq,wikipedia_active_editors,389,editors,Wikipedia,https://sq.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-sr,wikipedia_active_editors,1514,editors,Wikipedia,https://sr.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-srn,wikipedia_active_editors,5,editors,Wikipedia,https://srn.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ss,wikipedia_active_editors,8,editors,Wikipedia,https://ss.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-st,wikipedia_active_editors,22,editors,Wikipedia,https://st.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-stq,wikipedia_active_editors,7,editors,Wikipedia,https://stq.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-su,wikipedia_active_editors,58,editors,Wikipedia,https://su.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-sv,wikipedia_active_editors,4575,editors,Wikipedia,https://sv.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-sw,wikipedia_active_editors,202,editors,Wikipedia,https://sw.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-syl,wikipedia_active_editors,16,editors,Wikipedia,https://syl.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-szl,wikipedia_active_editors,48,editors,Wikipedia,https://szl.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-szy,wikipedia_active_editors,18,editors,Wikipedia,https://szy.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ta,wikipedia_active_editors,417,editors,Wikipedia,https://ta.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-tay,wikipedia_active_editors,23,editors,Wikipedia,https://tay.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-tcy,wikipedia_active_editors,29,editors,Wikipedia,https://tcy.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-tdd,wikipedia_active_editors,9,editors,Wikipedia,https://tdd.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-te,wikipedia_active_editors,309,editors,Wikipedia,https://te.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-tet,wikipedia_active_editors,16,editors,Wikipedia,https://tet.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-tg,wikipedia_active_editors,133,editors,Wikipedia,https://tg.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-th,wikipedia_active_editors,2487,editors,Wikipedia,https://th.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ti,wikipedia_active_editors,13,editors,Wikipedia,https://ti.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-tig,wikipedia_active_editors,16,editors,Wikipedia,https://tig.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-tk,wikipedia_active_editors,60,editors,Wikipedia,https://tk.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-tly,wikipedia_active_editors,61,editors,Wikipedia,https://tly.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-tn,wikipedia_active_editors,56,editors,Wikipedia,https://tn.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-to,wikipedia_active_editors,7,editors,Wikipedia,https://to.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-tpi,wikipedia_active_editors,9,editors,Wikipedia,https://tpi.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-tr,wikipedia_active_editors,3992,editors,Wikipedia,https://tr.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-trv,wikipedia_active_editors,11,editors,Wikipedia,https://trv.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ts,wikipedia_active_editors,11,editors,Wikipedia,https://ts.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-tt,wikipedia_active_editors,112,editors,Wikipedia,https://tt.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-tum,wikipedia_active_editors,26,editors,Wikipedia,https://tum.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ty,wikipedia_active_editors,12,editors,Wikipedia,https://ty.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-tyv,wikipedia_active_editors,16,editors,Wikipedia,https://tyv.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-udm,wikipedia_active_editors,21,editors,Wikipedia,https://udm.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ug,wikipedia_active_editors,29,editors,Wikipedia,https://ug.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-uk,wikipedia_active_editors,4863,editors,Wikipedia,https://uk.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ur,wikipedia_active_editors,399,editors,Wikipedia,https://ur.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-uz,wikipedia_active_editors,707,editors,Wikipedia,https://uz.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-ve,wikipedia_active_editors,11,editors,Wikipedia,https://ve.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-vec,wikipedia_active_editors,38,editors,Wikipedia,https://vec.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-vep,wikipedia_active_editors,23,editors,Wikipedia,https://vep.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-vi,wikipedia_active_editors,4104,editors,Wikipedia,https://vi.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-vls,wikipedia_active_editors,86,editors,Wikipedia,https://vls.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-vro,wikipedia_active_editors,20,editors,Wikipedia,https://fiu-vro.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-wa,wikipedia_active_editors,32,editors,Wikipedia,https://wa.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-war,wikipedia_active_editors,64,editors,Wikipedia,https://war.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-wo,wikipedia_active_editors,15,editors,Wikipedia,https://wo.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-wuu,wikipedia_active_editors,92,editors,Wikipedia,https://wuu.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-xal,wikipedia_active_editors,15,editors,Wikipedia,https://xal.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-xh,wikipedia_active_editors,20,editors,Wikipedia,https://xh.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-xmf,wikipedia_active_editors,31,editors,Wikipedia,https://xmf.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-yi,wikipedia_active_editors,50,editors,Wikipedia,https://yi.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-yo,wikipedia_active_editors,67,editors,Wikipedia,https://yo.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-yue,wikipedia_active_editors,823,editors,Wikipedia,https://zh-yue.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-za,wikipedia_active_editors,13,editors,Wikipedia,https://za.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-zea,wikipedia_active_editors,24,editors,Wikipedia,https://zea.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-zgh,wikipedia_active_editors,49,editors,Wikipedia,https://zgh.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-zu,wikipedia_active_editors,47,editors,Wikipedia,https://zu.wikipedia.org/wiki/Special:Statistics,2026-11-12,api,Registered users with an edit in the last 30 days
-*,wikipedia_articles,0,articles,Wikipedia,https://meta.wikimedia.org/wiki/List_of_Wikipedias/sortable,2026-11-12,api,
-ab,wikipedia_articles,6752,articles,Wikipedia,https://ab.wikipedia.org/,2026-11-12,api,
-ace,wikipedia_articles,13084,articles,Wikipedia,https://ace.wikipedia.org/,2026-11-12,api,
-ady,wikipedia_articles,649,articles,Wikipedia,https://ady.wikipedia.org/,2026-11-12,api,
-af,wikipedia_articles,144939,articles,Wikipedia,https://af.wikipedia.org/,2026-11-12,api,
-ak,wikipedia_articles,4749,articles,Wikipedia,https://tw.wikipedia.org/,2026-11-12,api,
-alt,wikipedia_articles,1116,articles,Wikipedia,https://alt.wikipedia.org/,2026-11-12,api,
-am,wikipedia_articles,15739,articles,Wikipedia,https://am.wikipedia.org/,2026-11-12,api,
-ami,wikipedia_articles,1143,articles,Wikipedia,https://ami.wikipedia.org/,2026-11-12,api,
-an,wikipedia_articles,88000,articles,Wikipedia,https://an.wikipedia.org/,2026-11-12,api,"88,815 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-ann,wikipedia_articles,439,articles,Wikipedia,https://ann.wikipedia.org/,2026-11-12,api,
-anp,wikipedia_articles,1697,articles,Wikipedia,https://anp.wikipedia.org/,2026-11-12,api,
-ar,wikipedia_articles,1339535,articles,Wikipedia,https://ar.wikipedia.org/,2026-11-12,api,
-ary,wikipedia_articles,20596,articles,Wikipedia,https://ary.wikipedia.org/,2026-11-12,api,
-arz,wikipedia_articles,300000,articles,Wikipedia,https://arz.wikipedia.org/,2026-11-12,api,"1,634,122 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-as,wikipedia_articles,26031,articles,Wikipedia,https://as.wikipedia.org/,2026-11-12,api,
-ast,wikipedia_articles,141743,articles,Wikipedia,https://ast.wikipedia.org/,2026-11-12,api,
-atj,wikipedia_articles,2083,articles,Wikipedia,https://atj.wikipedia.org/,2026-11-12,api,
-av,wikipedia_articles,4036,articles,Wikipedia,https://av.wikipedia.org/,2026-11-12,api,
-awa,wikipedia_articles,3023,articles,Wikipedia,https://awa.wikipedia.org/,2026-11-12,api,
-ay,wikipedia_articles,5298,articles,Wikipedia,https://ay.wikipedia.org/,2026-11-12,api,
-az,wikipedia_articles,219061,articles,Wikipedia,https://az.wikipedia.org/,2026-11-12,api,
-azb,wikipedia_articles,116000,articles,Wikipedia,https://azb.wikipedia.org/,2026-11-12,api,"244,950 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-ba,wikipedia_articles,64316,articles,Wikipedia,https://ba.wikipedia.org/,2026-11-12,api,
-ban,wikipedia_articles,39570,articles,Wikipedia,https://ban.wikipedia.org/,2026-11-12,api,
-bar,wikipedia_articles,27253,articles,Wikipedia,https://bar.wikipedia.org/,2026-11-12,api,
-bbc,wikipedia_articles,1505,articles,Wikipedia,https://bbc.wikipedia.org/,2026-11-12,api,
-bcl,wikipedia_articles,22727,articles,Wikipedia,https://bcl.wikipedia.org/,2026-11-12,api,
-bdr,wikipedia_articles,308,articles,Wikipedia,https://bdr.wikipedia.org/,2026-11-12,api,
-be,wikipedia_articles,362408,articles,Wikipedia,https://be.wikipedia.org/,2026-11-12,api,"Editions: be, be-tarask"
-bew,wikipedia_articles,3353,articles,Wikipedia,https://bew.wikipedia.org/,2026-11-12,api,
-bg,wikipedia_articles,313071,articles,Wikipedia,https://bg.wikipedia.org/,2026-11-12,api,
-bho,wikipedia_articles,9441,articles,Wikipedia,https://bh.wikipedia.org/,2026-11-12,api,
-bi,wikipedia_articles,1516,articles,Wikipedia,https://bi.wikipedia.org/,2026-11-12,api,
-bjn,wikipedia_articles,12512,articles,Wikipedia,https://bjn.wikipedia.org/,2026-11-12,api,
-blk,wikipedia_articles,3155,articles,Wikipedia,https://blk.wikipedia.org/,2026-11-12,api,
-bm,wikipedia_articles,930,articles,Wikipedia,https://bm.wikipedia.org/,2026-11-12,api,
-bn,wikipedia_articles,192548,articles,Wikipedia,https://bn.wikipedia.org/,2026-11-12,api,
-bo,wikipedia_articles,8112,articles,Wikipedia,https://bo.wikipedia.org/,2026-11-12,api,
-bol,wikipedia_articles,495,articles,Wikipedia,https://bol.wikipedia.org/,2026-11-12,api,
-bpy,wikipedia_articles,15000,articles,Wikipedia,https://bpy.wikipedia.org/,2026-11-12,api,"25,097 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-br,wikipedia_articles,91981,articles,Wikipedia,https://br.wikipedia.org/,2026-11-12,api,
-bs,wikipedia_articles,99058,articles,Wikipedia,https://bs.wikipedia.org/,2026-11-12,api,
-btm,wikipedia_articles,1237,articles,Wikipedia,https://btm.wikipedia.org/,2026-11-12,api,
-bug,wikipedia_articles,15976,articles,Wikipedia,https://bug.wikipedia.org/,2026-11-12,api,
-bxr,wikipedia_articles,2919,articles,Wikipedia,https://bxr.wikipedia.org/,2026-11-12,api,
-ca,wikipedia_articles,807967,articles,Wikipedia,https://ca.wikipedia.org/,2026-11-12,api,
-cbk,wikipedia_articles,2877,articles,Wikipedia,https://cbk-zam.wikipedia.org/,2026-11-12,api,
-cdo,wikipedia_articles,16774,articles,Wikipedia,https://cdo.wikipedia.org/,2026-11-12,api,
-ce,wikipedia_articles,80000,articles,Wikipedia,https://ce.wikipedia.org/,2026-11-12,api,"874,105 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-ceb,wikipedia_articles,217000,articles,Wikipedia,https://ceb.wikipedia.org/,2026-11-12,api,"6,116,362 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-ch,wikipedia_articles,581,articles,Wikipedia,https://ch.wikipedia.org/,2026-11-12,api,
-chr,wikipedia_articles,999,articles,Wikipedia,https://chr.wikipedia.org/,2026-11-12,api,
-chy,wikipedia_articles,719,articles,Wikipedia,https://chy.wikipedia.org/,2026-11-12,api,
-ckb,wikipedia_articles,85260,articles,Wikipedia,https://ckb.wikipedia.org/,2026-11-12,api,
-cmn,wikipedia_articles,1565786,articles,Wikipedia,https://zh.wikipedia.org/,2026-11-12,api,
-co,wikipedia_articles,9609,articles,Wikipedia,https://co.wikipedia.org/,2026-11-12,api,
-crh,wikipedia_articles,29805,articles,Wikipedia,https://crh.wikipedia.org/,2026-11-12,api,
-cs,wikipedia_articles,601652,articles,Wikipedia,https://cs.wikipedia.org/,2026-11-12,api,
-csb,wikipedia_articles,5912,articles,Wikipedia,https://csb.wikipedia.org/,2026-11-12,api,
-cv,wikipedia_articles,47000,articles,Wikipedia,https://cv.wikipedia.org/,2026-11-12,api,"59,291 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-cy,wikipedia_articles,146000,articles,Wikipedia,https://cy.wikipedia.org/,2026-11-12,api,"284,873 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-da,wikipedia_articles,316704,articles,Wikipedia,https://da.wikipedia.org/,2026-11-12,api,
-dag,wikipedia_articles,14569,articles,Wikipedia,https://dag.wikipedia.org/,2026-11-12,api,
-de,wikipedia_articles,3165775,articles,Wikipedia,https://de.wikipedia.org/,2026-11-12,api,
-dga,wikipedia_articles,3478,articles,Wikipedia,https://dga.wikipedia.org/,2026-11-12,api,
-dip,wikipedia_articles,341,articles,Wikipedia,https://din.wikipedia.org/,2026-11-12,api,
-diq,wikipedia_articles,42000,articles,Wikipedia,https://diq.wikipedia.org/,2026-11-12,api,"45,495 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-dsb,wikipedia_articles,3467,articles,Wikipedia,https://dsb.wikipedia.org/,2026-11-12,api,
-dtp,wikipedia_articles,2060,articles,Wikipedia,https://dtp.wikipedia.org/,2026-11-12,api,
-dty,wikipedia_articles,3815,articles,Wikipedia,https://dty.wikipedia.org/,2026-11-12,api,
-dv,wikipedia_articles,3235,articles,Wikipedia,https://dv.wikipedia.org/,2026-11-12,api,
-dz,wikipedia_articles,386,articles,Wikipedia,https://dz.wikipedia.org/,2026-11-12,api,
-ee,wikipedia_articles,1437,articles,Wikipedia,https://ee.wikipedia.org/,2026-11-12,api,
-egl,wikipedia_articles,14352,articles,Wikipedia,https://eml.wikipedia.org/,2026-11-12,api,
-el,wikipedia_articles,275288,articles,Wikipedia,https://el.wikipedia.org/,2026-11-12,api,
-en,wikipedia_articles,7263483,articles,Wikipedia,https://en.wikipedia.org/,2026-11-12,api,
-eo,wikipedia_articles,390726,articles,Wikipedia,https://eo.wikipedia.org/,2026-11-12,api,
-es,wikipedia_articles,2149516,articles,Wikipedia,https://es.wikipedia.org/,2026-11-12,api,
-et,wikipedia_articles,262925,articles,Wikipedia,https://et.wikipedia.org/,2026-11-12,api,
-eu,wikipedia_articles,500476,articles,Wikipedia,https://eu.wikipedia.org/,2026-11-12,api,
-ext,wikipedia_articles,4299,articles,Wikipedia,https://ext.wikipedia.org/,2026-11-12,api,
-fa,wikipedia_articles,1103362,articles,Wikipedia,https://fa.wikipedia.org/,2026-11-12,api,
-fat,wikipedia_articles,1801,articles,Wikipedia,https://fat.wikipedia.org/,2026-11-12,api,
-ff,wikipedia_articles,22809,articles,Wikipedia,https://ff.wikipedia.org/,2026-11-12,api,
-fi,wikipedia_articles,628364,articles,Wikipedia,https://fi.wikipedia.org/,2026-11-12,api,
-fil,wikipedia_articles,50829,articles,Wikipedia,https://tl.wikipedia.org/,2026-11-12,api,
-fj,wikipedia_articles,1729,articles,Wikipedia,https://fj.wikipedia.org/,2026-11-12,api,
-fo,wikipedia_articles,14219,articles,Wikipedia,https://fo.wikipedia.org/,2026-11-12,api,
-fon,wikipedia_articles,5614,articles,Wikipedia,https://fon.wikipedia.org/,2026-11-12,api,
-fr,wikipedia_articles,2789512,articles,Wikipedia,https://fr.wikipedia.org/,2026-11-12,api,
-frp,wikipedia_articles,5843,articles,Wikipedia,https://frp.wikipedia.org/,2026-11-12,api,
-frr,wikipedia_articles,21650,articles,Wikipedia,https://frr.wikipedia.org/,2026-11-12,api,
-fur,wikipedia_articles,6075,articles,Wikipedia,https://fur.wikipedia.org/,2026-11-12,api,
-fy,wikipedia_articles,61258,articles,Wikipedia,https://fy.wikipedia.org/,2026-11-12,api,
-ga,wikipedia_articles,64613,articles,Wikipedia,https://ga.wikipedia.org/,2026-11-12,api,
-gag,wikipedia_articles,3009,articles,Wikipedia,https://gag.wikipedia.org/,2026-11-12,api,
-gan,wikipedia_articles,6821,articles,Wikipedia,https://gan.wikipedia.org/,2026-11-12,api,
-gcr,wikipedia_articles,1077,articles,Wikipedia,https://gcr.wikipedia.org/,2026-11-12,api,
-gd,wikipedia_articles,15956,articles,Wikipedia,https://gd.wikipedia.org/,2026-11-12,api,
-gl,wikipedia_articles,248520,articles,Wikipedia,https://gl.wikipedia.org/,2026-11-12,api,
-glk,wikipedia_articles,18000,articles,Wikipedia,https://glk.wikipedia.org/,2026-11-12,api,"48,311 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-gn,wikipedia_articles,6037,articles,Wikipedia,https://gn.wikipedia.org/,2026-11-12,api,
-gom,wikipedia_articles,3643,articles,Wikipedia,https://gom.wikipedia.org/,2026-11-12,api,
-gor,wikipedia_articles,15157,articles,Wikipedia,https://gor.wikipedia.org/,2026-11-12,api,
-gpe,wikipedia_articles,5859,articles,Wikipedia,https://gpe.wikipedia.org/,2026-11-12,api,
-gsw,wikipedia_articles,31861,articles,Wikipedia,https://als.wikipedia.org/,2026-11-12,api,
-gu,wikipedia_articles,30938,articles,Wikipedia,https://gu.wikipedia.org/,2026-11-12,api,
-guc,wikipedia_articles,718,articles,Wikipedia,https://guc.wikipedia.org/,2026-11-12,api,
-gur,wikipedia_articles,1385,articles,Wikipedia,https://gur.wikipedia.org/,2026-11-12,api,
-guw,wikipedia_articles,1702,articles,Wikipedia,https://guw.wikipedia.org/,2026-11-12,api,
-gv,wikipedia_articles,7143,articles,Wikipedia,https://gv.wikipedia.org/,2026-11-12,api,
-ha,wikipedia_articles,121817,articles,Wikipedia,https://ha.wikipedia.org/,2026-11-12,api,
-hak,wikipedia_articles,10514,articles,Wikipedia,https://hak.wikipedia.org/,2026-11-12,api,
-haw,wikipedia_articles,2901,articles,Wikipedia,https://haw.wikipedia.org/,2026-11-12,api,
-he,wikipedia_articles,408647,articles,Wikipedia,https://he.wikipedia.org/,2026-11-12,api,
-hi,wikipedia_articles,172364,articles,Wikipedia,https://hi.wikipedia.org/,2026-11-12,api,
-hif,wikipedia_articles,12528,articles,Wikipedia,https://hif.wikipedia.org/,2026-11-12,api,
-hr,wikipedia_articles,236503,articles,Wikipedia,https://hr.wikipedia.org/,2026-11-12,api,
-hsb,wikipedia_articles,14298,articles,Wikipedia,https://hsb.wikipedia.org/,2026-11-12,api,
-ht,wikipedia_articles,72146,articles,Wikipedia,https://ht.wikipedia.org/,2026-11-12,api,
-hu,wikipedia_articles,576243,articles,Wikipedia,https://hu.wikipedia.org/,2026-11-12,api,
-hy,wikipedia_articles,333230,articles,Wikipedia,https://hy.wikipedia.org/,2026-11-12,api,
-hyw,wikipedia_articles,15114,articles,Wikipedia,https://hyw.wikipedia.org/,2026-11-12,api,
-iba,wikipedia_articles,2666,articles,Wikipedia,https://iba.wikipedia.org/,2026-11-12,api,
-id,wikipedia_articles,804415,articles,Wikipedia,https://id.wikipedia.org/,2026-11-12,api,
-ig,wikipedia_articles,49285,articles,Wikipedia,https://ig.wikipedia.org/,2026-11-12,api,
-igl,wikipedia_articles,1903,articles,Wikipedia,https://igl.wikipedia.org/,2026-11-12,api,
-ik,wikipedia_articles,599,articles,Wikipedia,https://ik.wikipedia.org/,2026-11-12,api,
-ilo,wikipedia_articles,15528,articles,Wikipedia,https://ilo.wikipedia.org/,2026-11-12,api,
-inh,wikipedia_articles,2561,articles,Wikipedia,https://inh.wikipedia.org/,2026-11-12,api,
-is,wikipedia_articles,60617,articles,Wikipedia,https://is.wikipedia.org/,2026-11-12,api,
-it,wikipedia_articles,1995381,articles,Wikipedia,https://it.wikipedia.org/,2026-11-12,api,
-iu,wikipedia_articles,427,articles,Wikipedia,https://iu.wikipedia.org/,2026-11-12,api,
-ja,wikipedia_articles,1527502,articles,Wikipedia,https://ja.wikipedia.org/,2026-11-12,api,
-jam,wikipedia_articles,1721,articles,Wikipedia,https://jam.wikipedia.org/,2026-11-12,api,
-jv,wikipedia_articles,89600,articles,Wikipedia,https://jv.wikipedia.org/,2026-11-12,api,"Editions: jv, map-bms"
-ka,wikipedia_articles,201604,articles,Wikipedia,https://ka.wikipedia.org/,2026-11-12,api,
-kaa,wikipedia_articles,62000,articles,Wikipedia,https://kaa.wikipedia.org/,2026-11-12,api,"72,568 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-kab,wikipedia_articles,7208,articles,Wikipedia,https://kab.wikipedia.org/,2026-11-12,api,
-kai,wikipedia_articles,2067,articles,Wikipedia,https://kai.wikipedia.org/,2026-11-12,api,
-kaj,wikipedia_articles,304,articles,Wikipedia,https://kaj.wikipedia.org/,2026-11-12,api,
-kbd,wikipedia_articles,1675,articles,Wikipedia,https://kbd.wikipedia.org/,2026-11-12,api,
-kbp,wikipedia_articles,1716,articles,Wikipedia,https://kbp.wikipedia.org/,2026-11-12,api,
-kcg,wikipedia_articles,2186,articles,Wikipedia,https://kcg.wikipedia.org/,2026-11-12,api,
-kg,wikipedia_articles,2088,articles,Wikipedia,https://kg.wikipedia.org/,2026-11-12,api,
-kge,wikipedia_articles,2910,articles,Wikipedia,https://kge.wikipedia.org/,2026-11-12,api,
-ki,wikipedia_articles,2970,articles,Wikipedia,https://ki.wikipedia.org/,2026-11-12,api,
-kk,wikipedia_articles,246042,articles,Wikipedia,https://kk.wikipedia.org/,2026-11-12,api,
-km,wikipedia_articles,12987,articles,Wikipedia,https://km.wikipedia.org/,2026-11-12,api,
-kn,wikipedia_articles,34934,articles,Wikipedia,https://kn.wikipedia.org/,2026-11-12,api,
-ko,wikipedia_articles,773519,articles,Wikipedia,https://ko.wikipedia.org/,2026-11-12,api,
-koi,wikipedia_articles,3472,articles,Wikipedia,https://koi.wikipedia.org/,2026-11-12,api,
-kr,wikipedia_articles,2151,articles,Wikipedia,https://knc.wikipedia.org/,2026-11-12,api,
-krc,wikipedia_articles,3126,articles,Wikipedia,https://krc.wikipedia.org/,2026-11-12,api,
-ks,wikipedia_articles,11946,articles,Wikipedia,https://ks.wikipedia.org/,2026-11-12,api,
-ksh,wikipedia_articles,3039,articles,Wikipedia,https://ksh.wikipedia.org/,2026-11-12,api,
-ku,wikipedia_articles,92376,articles,Wikipedia,https://ku.wikipedia.org/,2026-11-12,api,
-kus,wikipedia_articles,1382,articles,Wikipedia,https://kus.wikipedia.org/,2026-11-12,api,
-kv,wikipedia_articles,5832,articles,Wikipedia,https://kv.wikipedia.org/,2026-11-12,api,
-kw,wikipedia_articles,7285,articles,Wikipedia,https://kw.wikipedia.org/,2026-11-12,api,
-ky,wikipedia_articles,76683,articles,Wikipedia,https://ky.wikipedia.org/,2026-11-12,api,
-lad,wikipedia_articles,4099,articles,Wikipedia,https://lad.wikipedia.org/,2026-11-12,api,
-lb,wikipedia_articles,68193,articles,Wikipedia,https://lb.wikipedia.org/,2026-11-12,api,
-lbe,wikipedia_articles,1054,articles,Wikipedia,https://lbe.wikipedia.org/,2026-11-12,api,
-lez,wikipedia_articles,4505,articles,Wikipedia,https://lez.wikipedia.org/,2026-11-12,api,
-lg,wikipedia_articles,5894,articles,Wikipedia,https://lg.wikipedia.org/,2026-11-12,api,
-li,wikipedia_articles,15222,articles,Wikipedia,https://li.wikipedia.org/,2026-11-12,api,
-lij,wikipedia_articles,11651,articles,Wikipedia,https://lij.wikipedia.org/,2026-11-12,api,
-lld,wikipedia_articles,26000,articles,Wikipedia,https://lld.wikipedia.org/,2026-11-12,api,"183,254 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-lmo,wikipedia_articles,54000,articles,Wikipedia,https://lmo.wikipedia.org/,2026-11-12,api,"80,363 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-ln,wikipedia_articles,5314,articles,Wikipedia,https://ln.wikipedia.org/,2026-11-12,api,
-lo,wikipedia_articles,5673,articles,Wikipedia,https://lo.wikipedia.org/,2026-11-12,api,
-lt,wikipedia_articles,227256,articles,Wikipedia,https://lt.wikipedia.org/,2026-11-12,api,
-ltg,wikipedia_articles,1163,articles,Wikipedia,https://ltg.wikipedia.org/,2026-11-12,api,
-lv,wikipedia_articles,146951,articles,Wikipedia,https://lv.wikipedia.org/,2026-11-12,api,
-mad,wikipedia_articles,5669,articles,Wikipedia,https://mad.wikipedia.org/,2026-11-12,api,
-mag,wikipedia_articles,3827,articles,Wikipedia,https://mag.wikipedia.org/,2026-11-12,api,
-mai,wikipedia_articles,14368,articles,Wikipedia,https://mai.wikipedia.org/,2026-11-12,api,
-mdf,wikipedia_articles,7631,articles,Wikipedia,https://mdf.wikipedia.org/,2026-11-12,api,
-mg,wikipedia_articles,67000,articles,Wikipedia,https://mg.wikipedia.org/,2026-11-12,api,"104,356 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-mhr,wikipedia_articles,11328,articles,Wikipedia,https://mhr.wikipedia.org/,2026-11-12,api,
-mi,wikipedia_articles,8068,articles,Wikipedia,https://mi.wikipedia.org/,2026-11-12,api,
-min,wikipedia_articles,70000,articles,Wikipedia,https://min.wikipedia.org/,2026-11-12,api,"230,044 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-mk,wikipedia_articles,166391,articles,Wikipedia,https://mk.wikipedia.org/,2026-11-12,api,
-ml,wikipedia_articles,89384,articles,Wikipedia,https://ml.wikipedia.org/,2026-11-12,api,
-mn,wikipedia_articles,28712,articles,Wikipedia,https://mn.wikipedia.org/,2026-11-12,api,
-mni,wikipedia_articles,10531,articles,Wikipedia,https://mni.wikipedia.org/,2026-11-12,api,
-mnw,wikipedia_articles,5200,articles,Wikipedia,https://mnw.wikipedia.org/,2026-11-12,api,
-mos,wikipedia_articles,1326,articles,Wikipedia,https://mos.wikipedia.org/,2026-11-12,api,
-mr,wikipedia_articles,104184,articles,Wikipedia,https://mr.wikipedia.org/,2026-11-12,api,
-mrj,wikipedia_articles,10437,articles,Wikipedia,https://mrj.wikipedia.org/,2026-11-12,api,
-ms,wikipedia_articles,445429,articles,Wikipedia,https://ms.wikipedia.org/,2026-11-12,api,
-mt,wikipedia_articles,8098,articles,Wikipedia,https://mt.wikipedia.org/,2026-11-12,api,
-mwl,wikipedia_articles,4360,articles,Wikipedia,https://mwl.wikipedia.org/,2026-11-12,api,
-my,wikipedia_articles,113476,articles,Wikipedia,https://my.wikipedia.org/,2026-11-12,api,
-myv,wikipedia_articles,7878,articles,Wikipedia,https://myv.wikipedia.org/,2026-11-12,api,
-mzn,wikipedia_articles,49000,articles,Wikipedia,https://mzn.wikipedia.org/,2026-11-12,api,"76,234 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-nan,wikipedia_articles,107000,articles,Wikipedia,https://zh-min-nan.wikipedia.org/,2026-11-12,api,"434,700 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-nap,wikipedia_articles,24535,articles,Wikipedia,https://nap.wikipedia.org/,2026-11-12,api,"Editions: nap, roa-tara"
-nb,wikipedia_articles,694901,articles,Wikipedia,https://no.wikipedia.org/,2026-11-12,api,
-nds,wikipedia_articles,60110,articles,Wikipedia,https://nds.wikipedia.org/,2026-11-12,api,"Editions: nds, nds-nl; 94,092 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-ne,wikipedia_articles,30081,articles,Wikipedia,https://ne.wikipedia.org/,2026-11-12,api,
-new,wikipedia_articles,28000,articles,Wikipedia,https://new.wikipedia.org/,2026-11-12,api,"75,051 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-nhe,wikipedia_articles,1427,articles,Wikipedia,https://nah.wikipedia.org/,2026-11-12,api,
-nia,wikipedia_articles,1826,articles,Wikipedia,https://nia.wikipedia.org/,2026-11-12,api,
-nl,wikipedia_articles,2231704,articles,Wikipedia,https://nl.wikipedia.org/,2026-11-12,api,
-nn,wikipedia_articles,181450,articles,Wikipedia,https://nn.wikipedia.org/,2026-11-12,api,
-nqo,wikipedia_articles,1622,articles,Wikipedia,https://nqo.wikipedia.org/,2026-11-12,api,
-nr,wikipedia_articles,338,articles,Wikipedia,https://nr.wikipedia.org/,2026-11-12,api,
-nrf,wikipedia_articles,5059,articles,Wikipedia,https://nrm.wikipedia.org/,2026-11-12,api,
-nso,wikipedia_articles,9138,articles,Wikipedia,https://nso.wikipedia.org/,2026-11-12,api,
-nup,wikipedia_articles,1252,articles,Wikipedia,https://nup.wikipedia.org/,2026-11-12,api,
-nv,wikipedia_articles,10000,articles,Wikipedia,https://nv.wikipedia.org/,2026-11-12,api,"22,668 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-ny,wikipedia_articles,1162,articles,Wikipedia,https://ny.wikipedia.org/,2026-11-12,api,
-oc,wikipedia_articles,91049,articles,Wikipedia,https://oc.wikipedia.org/,2026-11-12,api,
-olo,wikipedia_articles,5221,articles,Wikipedia,https://olo.wikipedia.org/,2026-11-12,api,
-om,wikipedia_articles,1971,articles,Wikipedia,https://om.wikipedia.org/,2026-11-12,api,
-or,wikipedia_articles,21202,articles,Wikipedia,https://or.wikipedia.org/,2026-11-12,api,
-os,wikipedia_articles,21763,articles,Wikipedia,https://os.wikipedia.org/,2026-11-12,api,
-pa,wikipedia_articles,59757,articles,Wikipedia,https://pa.wikipedia.org/,2026-11-12,api,
-pag,wikipedia_articles,2654,articles,Wikipedia,https://pag.wikipedia.org/,2026-11-12,api,
-pam,wikipedia_articles,10221,articles,Wikipedia,https://pam.wikipedia.org/,2026-11-12,api,
-pap,wikipedia_articles,5833,articles,Wikipedia,https://pap.wikipedia.org/,2026-11-12,api,
-pcd,wikipedia_articles,6163,articles,Wikipedia,https://pcd.wikipedia.org/,2026-11-12,api,
-pcm,wikipedia_articles,1723,articles,Wikipedia,https://pcm.wikipedia.org/,2026-11-12,api,
-pdc,wikipedia_articles,2136,articles,Wikipedia,https://pdc.wikipedia.org/,2026-11-12,api,
-pfl,wikipedia_articles,2867,articles,Wikipedia,https://pfl.wikipedia.org/,2026-11-12,api,
-pl,wikipedia_articles,1714432,articles,Wikipedia,https://pl.wikipedia.org/,2026-11-12,api,
-pms,wikipedia_articles,39000,articles,Wikipedia,https://pms.wikipedia.org/,2026-11-12,api,"71,568 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-pnb,wikipedia_articles,60000,articles,Wikipedia,https://pnb.wikipedia.org/,2026-11-12,api,"75,803 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-pnt,wikipedia_articles,687,articles,Wikipedia,https://pnt.wikipedia.org/,2026-11-12,api,
-ppl,wikipedia_articles,265,articles,Wikipedia,https://ppl.wikipedia.org/,2026-11-12,api,
-ps,wikipedia_articles,21369,articles,Wikipedia,https://ps.wikipedia.org/,2026-11-12,api,
-pt,wikipedia_articles,1188717,articles,Wikipedia,https://pt.wikipedia.org/,2026-11-12,api,
-pwn,wikipedia_articles,377,articles,Wikipedia,https://pwn.wikipedia.org/,2026-11-12,api,
-qu,wikipedia_articles,24659,articles,Wikipedia,https://qu.wikipedia.org/,2026-11-12,api,
-rki,wikipedia_articles,2111,articles,Wikipedia,https://rki.wikipedia.org/,2026-11-12,api,
-rm,wikipedia_articles,3901,articles,Wikipedia,https://rm.wikipedia.org/,2026-11-12,api,
-rmy,wikipedia_articles,758,articles,Wikipedia,https://rmy.wikipedia.org/,2026-11-12,api,
-rn,wikipedia_articles,729,articles,Wikipedia,https://rn.wikipedia.org/,2026-11-12,api,
-ro,wikipedia_articles,550555,articles,Wikipedia,https://ro.wikipedia.org/,2026-11-12,api,
-rsk,wikipedia_articles,1654,articles,Wikipedia,https://rsk.wikipedia.org/,2026-11-12,api,
-ru,wikipedia_articles,2128895,articles,Wikipedia,https://ru.wikipedia.org/,2026-11-12,api,
-rue,wikipedia_articles,7447,articles,Wikipedia,https://rue.wikipedia.org/,2026-11-12,api,
-rup,wikipedia_articles,1390,articles,Wikipedia,https://roa-rup.wikipedia.org/,2026-11-12,api,
-rw,wikipedia_articles,11142,articles,Wikipedia,https://rw.wikipedia.org/,2026-11-12,api,
-sah,wikipedia_articles,18289,articles,Wikipedia,https://sah.wikipedia.org/,2026-11-12,api,
-sat,wikipedia_articles,16112,articles,Wikipedia,https://sat.wikipedia.org/,2026-11-12,api,
-sc,wikipedia_articles,7859,articles,Wikipedia,https://sc.wikipedia.org/,2026-11-12,api,
-scn,wikipedia_articles,26367,articles,Wikipedia,https://scn.wikipedia.org/,2026-11-12,api,
-sco,wikipedia_articles,34183,articles,Wikipedia,https://sco.wikipedia.org/,2026-11-12,api,
-sd,wikipedia_articles,23591,articles,Wikipedia,https://sd.wikipedia.org/,2026-11-12,api,
-se,wikipedia_articles,7922,articles,Wikipedia,https://se.wikipedia.org/,2026-11-12,api,
-sg,wikipedia_articles,376,articles,Wikipedia,https://sg.wikipedia.org/,2026-11-12,api,
-sgs,wikipedia_articles,17277,articles,Wikipedia,https://bat-smg.wikipedia.org/,2026-11-12,api,
-shi,wikipedia_articles,10893,articles,Wikipedia,https://shi.wikipedia.org/,2026-11-12,api,
-shn,wikipedia_articles,20000,articles,Wikipedia,https://shn.wikipedia.org/,2026-11-12,api,"52,746 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-si,wikipedia_articles,25882,articles,Wikipedia,https://si.wikipedia.org/,2026-11-12,api,
-sk,wikipedia_articles,262242,articles,Wikipedia,https://sk.wikipedia.org/,2026-11-12,api,
-skr,wikipedia_articles,23000,articles,Wikipedia,https://skr.wikipedia.org/,2026-11-12,api,"25,166 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-sl,wikipedia_articles,199606,articles,Wikipedia,https://sl.wikipedia.org/,2026-11-12,api,
-sm,wikipedia_articles,1208,articles,Wikipedia,https://sm.wikipedia.org/,2026-11-12,api,
-smn,wikipedia_articles,6761,articles,Wikipedia,https://smn.wikipedia.org/,2026-11-12,api,
-sn,wikipedia_articles,11896,articles,Wikipedia,https://sn.wikipedia.org/,2026-11-12,api,
-so,wikipedia_articles,14168,articles,Wikipedia,https://so.wikipedia.org/,2026-11-12,api,
-sq,wikipedia_articles,106298,articles,Wikipedia,https://sq.wikipedia.org/,2026-11-12,api,
-sr,wikipedia_articles,711018,articles,Wikipedia,https://sr.wikipedia.org/,2026-11-12,api,
-srn,wikipedia_articles,1135,articles,Wikipedia,https://srn.wikipedia.org/,2026-11-12,api,
-ss,wikipedia_articles,1195,articles,Wikipedia,https://ss.wikipedia.org/,2026-11-12,api,
-st,wikipedia_articles,2255,articles,Wikipedia,https://st.wikipedia.org/,2026-11-12,api,
-stq,wikipedia_articles,4198,articles,Wikipedia,https://stq.wikipedia.org/,2026-11-12,api,
-su,wikipedia_articles,58000,articles,Wikipedia,https://su.wikipedia.org/,2026-11-12,api,"63,014 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-sv,wikipedia_articles,2630277,articles,Wikipedia,https://sv.wikipedia.org/,2026-11-12,api,
-sw,wikipedia_articles,133742,articles,Wikipedia,https://sw.wikipedia.org/,2026-11-12,api,
-syl,wikipedia_articles,1257,articles,Wikipedia,https://syl.wikipedia.org/,2026-11-12,api,
-szl,wikipedia_articles,48000,articles,Wikipedia,https://szl.wikipedia.org/,2026-11-12,api,"61,681 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-szy,wikipedia_articles,2760,articles,Wikipedia,https://szy.wikipedia.org/,2026-11-12,api,
-ta,wikipedia_articles,192010,articles,Wikipedia,https://ta.wikipedia.org/,2026-11-12,api,
-tay,wikipedia_articles,2587,articles,Wikipedia,https://tay.wikipedia.org/,2026-11-12,api,
-tcy,wikipedia_articles,4019,articles,Wikipedia,https://tcy.wikipedia.org/,2026-11-12,api,
-tdd,wikipedia_articles,462,articles,Wikipedia,https://tdd.wikipedia.org/,2026-11-12,api,
-te,wikipedia_articles,130835,articles,Wikipedia,https://te.wikipedia.org/,2026-11-12,api,
-tet,wikipedia_articles,2022,articles,Wikipedia,https://tet.wikipedia.org/,2026-11-12,api,
-tg,wikipedia_articles,119605,articles,Wikipedia,https://tg.wikipedia.org/,2026-11-12,api,
-th,wikipedia_articles,189735,articles,Wikipedia,https://th.wikipedia.org/,2026-11-12,api,
-ti,wikipedia_articles,374,articles,Wikipedia,https://ti.wikipedia.org/,2026-11-12,api,
-tig,wikipedia_articles,129,articles,Wikipedia,https://tig.wikipedia.org/,2026-11-12,api,
-tk,wikipedia_articles,7351,articles,Wikipedia,https://tk.wikipedia.org/,2026-11-12,api,
-tly,wikipedia_articles,10255,articles,Wikipedia,https://tly.wikipedia.org/,2026-11-12,api,
-tn,wikipedia_articles,6128,articles,Wikipedia,https://tn.wikipedia.org/,2026-11-12,api,
-to,wikipedia_articles,2047,articles,Wikipedia,https://to.wikipedia.org/,2026-11-12,api,
-tpi,wikipedia_articles,1417,articles,Wikipedia,https://tpi.wikipedia.org/,2026-11-12,api,
-tr,wikipedia_articles,710614,articles,Wikipedia,https://tr.wikipedia.org/,2026-11-12,api,
-trv,wikipedia_articles,1201,articles,Wikipedia,https://trv.wikipedia.org/,2026-11-12,api,
-ts,wikipedia_articles,1329,articles,Wikipedia,https://ts.wikipedia.org/,2026-11-12,api,
-tt,wikipedia_articles,112000,articles,Wikipedia,https://tt.wikipedia.org/,2026-11-12,api,"709,320 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-tum,wikipedia_articles,19723,articles,Wikipedia,https://tum.wikipedia.org/,2026-11-12,api,
-ty,wikipedia_articles,1251,articles,Wikipedia,https://ty.wikipedia.org/,2026-11-12,api,
-tyv,wikipedia_articles,4126,articles,Wikipedia,https://tyv.wikipedia.org/,2026-11-12,api,
-udm,wikipedia_articles,5918,articles,Wikipedia,https://udm.wikipedia.org/,2026-11-12,api,
-ug,wikipedia_articles,9765,articles,Wikipedia,https://ug.wikipedia.org/,2026-11-12,api,
-uk,wikipedia_articles,1441408,articles,Wikipedia,https://uk.wikipedia.org/,2026-11-12,api,
-ur,wikipedia_articles,399000,articles,Wikipedia,https://ur.wikipedia.org/,2026-11-12,api,"708,919 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-uz,wikipedia_articles,372773,articles,Wikipedia,https://uz.wikipedia.org/,2026-11-12,api,
-ve,wikipedia_articles,929,articles,Wikipedia,https://ve.wikipedia.org/,2026-11-12,api,
-vec,wikipedia_articles,38000,articles,Wikipedia,https://vec.wikipedia.org/,2026-11-12,api,"69,633 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-vep,wikipedia_articles,7114,articles,Wikipedia,https://vep.wikipedia.org/,2026-11-12,api,
-vi,wikipedia_articles,1305927,articles,Wikipedia,https://vi.wikipedia.org/,2026-11-12,api,
-vls,wikipedia_articles,8395,articles,Wikipedia,https://vls.wikipedia.org/,2026-11-12,api,
-vro,wikipedia_articles,6939,articles,Wikipedia,https://fiu-vro.wikipedia.org/,2026-11-12,api,
-wa,wikipedia_articles,13049,articles,Wikipedia,https://wa.wikipedia.org/,2026-11-12,api,
-war,wikipedia_articles,64000,articles,Wikipedia,https://war.wikipedia.org/,2026-11-12,api,"1,267,064 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
-wo,wikipedia_articles,1743,articles,Wikipedia,https://wo.wikipedia.org/,2026-11-12,api,
-wuu,wikipedia_articles,48572,articles,Wikipedia,https://wuu.wikipedia.org/,2026-11-12,api,
-xal,wikipedia_articles,1578,articles,Wikipedia,https://xal.wikipedia.org/,2026-11-12,api,
-xh,wikipedia_articles,2604,articles,Wikipedia,https://xh.wikipedia.org/,2026-11-12,api,
-xmf,wikipedia_articles,22515,articles,Wikipedia,https://xmf.wikipedia.org/,2026-11-12,api,
-yi,wikipedia_articles,15844,articles,Wikipedia,https://yi.wikipedia.org/,2026-11-12,api,
-yo,wikipedia_articles,41364,articles,Wikipedia,https://yo.wikipedia.org/,2026-11-12,api,
-yue,wikipedia_articles,154553,articles,Wikipedia,https://zh-yue.wikipedia.org/,2026-11-12,api,
-za,wikipedia_articles,3029,articles,Wikipedia,https://za.wikipedia.org/,2026-11-12,api,
-zea,wikipedia_articles,7456,articles,Wikipedia,https://zea.wikipedia.org/,2026-11-12,api,
-zgh,wikipedia_articles,12314,articles,Wikipedia,https://zgh.wikipedia.org/,2026-11-12,api,
-zu,wikipedia_articles,13013,articles,Wikipedia,https://zu.wikipedia.org/,2026-11-12,api,
-la,wikipedia_active_editors,201,editors,Wikipedia,https://la.wikipedia.org/wiki/Special:Statistics,2026-11-18,api,Registered users with an edit in the last 30 days
-sa,wikipedia_active_editors,82,editors,Wikipedia,https://sa.wikipedia.org/wiki/Special:Statistics,2026-11-18,api,Registered users with an edit in the last 30 days
-la,wikipedia_articles,142733,articles,Wikipedia,https://la.wikipedia.org/,2026-11-18,api,
-sa,wikipedia_articles,12590,articles,Wikipedia,https://sa.wikipedia.org/,2026-11-18,api,
+*,wikipedia_active_editors,0,editors,Wikipedia,https://meta.wikimedia.org/wiki/List_of_Wikipedias/sortable,2026-12-07,api,
+ab,wikipedia_active_editors,25,editors,Wikipedia,https://ab.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ace,wikipedia_active_editors,39,editors,Wikipedia,https://ace.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ady,wikipedia_active_editors,17,editors,Wikipedia,https://ady.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+af,wikipedia_active_editors,266,editors,Wikipedia,https://af.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ak,wikipedia_active_editors,24,editors,Wikipedia,https://tw.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+alt,wikipedia_active_editors,14,editors,Wikipedia,https://alt.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+am,wikipedia_active_editors,66,editors,Wikipedia,https://am.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ami,wikipedia_active_editors,14,editors,Wikipedia,https://ami.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+an,wikipedia_active_editors,86,editors,Wikipedia,https://an.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ann,wikipedia_active_editors,10,editors,Wikipedia,https://ann.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+anp,wikipedia_active_editors,10,editors,Wikipedia,https://anp.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ar,wikipedia_active_editors,5435,editors,Wikipedia,https://ar.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ary,wikipedia_active_editors,47,editors,Wikipedia,https://ary.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+arz,wikipedia_active_editors,326,editors,Wikipedia,https://arz.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+as,wikipedia_active_editors,169,editors,Wikipedia,https://as.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ast,wikipedia_active_editors,180,editors,Wikipedia,https://ast.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+atj,wikipedia_active_editors,4,editors,Wikipedia,https://atj.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+av,wikipedia_active_editors,30,editors,Wikipedia,https://av.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+awa,wikipedia_active_editors,20,editors,Wikipedia,https://awa.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ay,wikipedia_active_editors,18,editors,Wikipedia,https://ay.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+az,wikipedia_active_editors,967,editors,Wikipedia,https://az.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+azb,wikipedia_active_editors,129,editors,Wikipedia,https://azb.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ba,wikipedia_active_editors,97,editors,Wikipedia,https://ba.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ban,wikipedia_active_editors,165,editors,Wikipedia,https://ban.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bar,wikipedia_active_editors,70,editors,Wikipedia,https://bar.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bbc,wikipedia_active_editors,13,editors,Wikipedia,https://bbc.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bcl,wikipedia_active_editors,89,editors,Wikipedia,https://bcl.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bdr,wikipedia_active_editors,9,editors,Wikipedia,https://bdr.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+be,wikipedia_active_editors,582,editors,Wikipedia,https://be.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bew,wikipedia_active_editors,29,editors,Wikipedia,https://bew.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bg,wikipedia_active_editors,1620,editors,Wikipedia,https://bg.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bho,wikipedia_active_editors,32,editors,Wikipedia,https://bh.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bi,wikipedia_active_editors,14,editors,Wikipedia,https://bi.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bjn,wikipedia_active_editors,56,editors,Wikipedia,https://bjn.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+blk,wikipedia_active_editors,13,editors,Wikipedia,https://blk.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bm,wikipedia_active_editors,9,editors,Wikipedia,https://bm.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bn,wikipedia_active_editors,1772,editors,Wikipedia,https://bn.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bo,wikipedia_active_editors,26,editors,Wikipedia,https://bo.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bol,wikipedia_active_editors,24,editors,Wikipedia,https://bol.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bpy,wikipedia_active_editors,17,editors,Wikipedia,https://bpy.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+br,wikipedia_active_editors,127,editors,Wikipedia,https://br.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bs,wikipedia_active_editors,273,editors,Wikipedia,https://bs.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+btm,wikipedia_active_editors,12,editors,Wikipedia,https://btm.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bug,wikipedia_active_editors,13,editors,Wikipedia,https://bug.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+bxr,wikipedia_active_editors,25,editors,Wikipedia,https://bxr.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ca,wikipedia_active_editors,2357,editors,Wikipedia,https://ca.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+cbk,wikipedia_active_editors,16,editors,Wikipedia,https://cbk-zam.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+cdo,wikipedia_active_editors,41,editors,Wikipedia,https://cdo.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ce,wikipedia_active_editors,88,editors,Wikipedia,https://ce.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ceb,wikipedia_active_editors,205,editors,Wikipedia,https://ceb.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ch,wikipedia_active_editors,16,editors,Wikipedia,https://ch.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+chr,wikipedia_active_editors,32,editors,Wikipedia,https://chr.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+chy,wikipedia_active_editors,11,editors,Wikipedia,https://chy.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ckb,wikipedia_active_editors,170,editors,Wikipedia,https://ckb.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+cmn,wikipedia_active_editors,12994,editors,Wikipedia,https://zh.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+co,wikipedia_active_editors,41,editors,Wikipedia,https://co.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+crh,wikipedia_active_editors,62,editors,Wikipedia,https://crh.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+cs,wikipedia_active_editors,4630,editors,Wikipedia,https://cs.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+csb,wikipedia_active_editors,33,editors,Wikipedia,https://csb.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+cv,wikipedia_active_editors,54,editors,Wikipedia,https://cv.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+cy,wikipedia_active_editors,175,editors,Wikipedia,https://cy.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+da,wikipedia_active_editors,1485,editors,Wikipedia,https://da.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+dag,wikipedia_active_editors,36,editors,Wikipedia,https://dag.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+de,wikipedia_active_editors,32853,editors,Wikipedia,https://de.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+dga,wikipedia_active_editors,13,editors,Wikipedia,https://dga.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+dik,wikipedia_active_editors,8,editors,Wikipedia,https://din.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+diq,wikipedia_active_editors,30,editors,Wikipedia,https://diq.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+dsb,wikipedia_active_editors,19,editors,Wikipedia,https://dsb.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+dtp,wikipedia_active_editors,28,editors,Wikipedia,https://dtp.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+dty,wikipedia_active_editors,16,editors,Wikipedia,https://dty.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+dv,wikipedia_active_editors,16,editors,Wikipedia,https://dv.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+dz,wikipedia_active_editors,17,editors,Wikipedia,https://dz.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ee,wikipedia_active_editors,24,editors,Wikipedia,https://ee.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+egl,wikipedia_active_editors,28,editors,Wikipedia,https://eml.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+el,wikipedia_active_editors,1877,editors,Wikipedia,https://el.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+en,wikipedia_active_editors,249509,editors,Wikipedia,https://en.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+eo,wikipedia_active_editors,412,editors,Wikipedia,https://eo.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+es,wikipedia_active_editors,34899,editors,Wikipedia,https://es.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+et,wikipedia_active_editors,1142,editors,Wikipedia,https://et.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+eu,wikipedia_active_editors,1080,editors,Wikipedia,https://eu.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ext,wikipedia_active_editors,43,editors,Wikipedia,https://ext.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+fa,wikipedia_active_editors,8474,editors,Wikipedia,https://fa.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+fat,wikipedia_active_editors,16,editors,Wikipedia,https://fat.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ff,wikipedia_active_editors,35,editors,Wikipedia,https://ff.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+fi,wikipedia_active_editors,3429,editors,Wikipedia,https://fi.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+fil,wikipedia_active_editors,249,editors,Wikipedia,https://tl.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+fj,wikipedia_active_editors,6,editors,Wikipedia,https://fj.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+fo,wikipedia_active_editors,58,editors,Wikipedia,https://fo.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+fon,wikipedia_active_editors,15,editors,Wikipedia,https://fon.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+fr,wikipedia_active_editors,34997,editors,Wikipedia,https://fr.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+frp,wikipedia_active_editors,28,editors,Wikipedia,https://frp.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+frr,wikipedia_active_editors,23,editors,Wikipedia,https://frr.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+fur,wikipedia_active_editors,21,editors,Wikipedia,https://fur.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+fy,wikipedia_active_editors,103,editors,Wikipedia,https://fy.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ga,wikipedia_active_editors,117,editors,Wikipedia,https://ga.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+gag,wikipedia_active_editors,14,editors,Wikipedia,https://gag.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+gan,wikipedia_active_editors,50,editors,Wikipedia,https://gan.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+gcr,wikipedia_active_editors,9,editors,Wikipedia,https://gcr.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+gd,wikipedia_active_editors,27,editors,Wikipedia,https://gd.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+gl,wikipedia_active_editors,448,editors,Wikipedia,https://gl.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+glk,wikipedia_active_editors,25,editors,Wikipedia,https://glk.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+gn,wikipedia_active_editors,32,editors,Wikipedia,https://gn.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+gom,wikipedia_active_editors,33,editors,Wikipedia,https://gom.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+gor,wikipedia_active_editors,37,editors,Wikipedia,https://gor.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+gpe,wikipedia_active_editors,42,editors,Wikipedia,https://gpe.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+gsw,wikipedia_active_editors,81,editors,Wikipedia,https://als.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+gu,wikipedia_active_editors,104,editors,Wikipedia,https://gu.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+guc,wikipedia_active_editors,32,editors,Wikipedia,https://guc.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+gur,wikipedia_active_editors,3,editors,Wikipedia,https://gur.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+guw,wikipedia_active_editors,12,editors,Wikipedia,https://guw.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+gv,wikipedia_active_editors,22,editors,Wikipedia,https://gv.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ha,wikipedia_active_editors,273,editors,Wikipedia,https://ha.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+hak,wikipedia_active_editors,45,editors,Wikipedia,https://hak.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+haw,wikipedia_active_editors,17,editors,Wikipedia,https://haw.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+he,wikipedia_active_editors,6530,editors,Wikipedia,https://he.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+hi,wikipedia_active_editors,837,editors,Wikipedia,https://hi.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+hif,wikipedia_active_editors,66,editors,Wikipedia,https://hif.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+hr,wikipedia_active_editors,1068,editors,Wikipedia,https://hr.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+hsb,wikipedia_active_editors,30,editors,Wikipedia,https://hsb.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ht,wikipedia_active_editors,88,editors,Wikipedia,https://ht.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+hu,wikipedia_active_editors,2612,editors,Wikipedia,https://hu.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+hy,wikipedia_active_editors,595,editors,Wikipedia,https://hy.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+hyw,wikipedia_active_editors,28,editors,Wikipedia,https://hyw.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+iba,wikipedia_active_editors,29,editors,Wikipedia,https://iba.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+id,wikipedia_active_editors,4776,editors,Wikipedia,https://id.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ig,wikipedia_active_editors,84,editors,Wikipedia,https://ig.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+igl,wikipedia_active_editors,13,editors,Wikipedia,https://igl.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ik,wikipedia_active_editors,9,editors,Wikipedia,https://ik.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ilo,wikipedia_active_editors,27,editors,Wikipedia,https://ilo.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+inh,wikipedia_active_editors,10,editors,Wikipedia,https://inh.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+is,wikipedia_active_editors,248,editors,Wikipedia,https://is.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+it,wikipedia_active_editors,23882,editors,Wikipedia,https://it.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+iu,wikipedia_active_editors,26,editors,Wikipedia,https://iu.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ja,wikipedia_active_editors,22803,editors,Wikipedia,https://ja.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+jam,wikipedia_active_editors,10,editors,Wikipedia,https://jam.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+jv,wikipedia_active_editors,139,editors,Wikipedia,https://jv.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ka,wikipedia_active_editors,406,editors,Wikipedia,https://ka.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+kaa,wikipedia_active_editors,65,editors,Wikipedia,https://kaa.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+kab,wikipedia_active_editors,23,editors,Wikipedia,https://kab.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+kai,wikipedia_active_editors,10,editors,Wikipedia,https://kai.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+kaj,wikipedia_active_editors,5,editors,Wikipedia,https://kaj.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+kbd,wikipedia_active_editors,10,editors,Wikipedia,https://kbd.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+kbp,wikipedia_active_editors,7,editors,Wikipedia,https://kbp.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+kcg,wikipedia_active_editors,24,editors,Wikipedia,https://kcg.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+kg,wikipedia_active_editors,15,editors,Wikipedia,https://kg.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+kge,wikipedia_active_editors,9,editors,Wikipedia,https://kge.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ki,wikipedia_active_editors,11,editors,Wikipedia,https://ki.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+kk,wikipedia_active_editors,524,editors,Wikipedia,https://kk.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+km,wikipedia_active_editors,113,editors,Wikipedia,https://km.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+kn,wikipedia_active_editors,262,editors,Wikipedia,https://kn.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ko,wikipedia_active_editors,5023,editors,Wikipedia,https://ko.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+koi,wikipedia_active_editors,12,editors,Wikipedia,https://koi.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+kr,wikipedia_active_editors,12,editors,Wikipedia,https://knc.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+krc,wikipedia_active_editors,19,editors,Wikipedia,https://krc.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ks,wikipedia_active_editors,33,editors,Wikipedia,https://ks.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ksh,wikipedia_active_editors,20,editors,Wikipedia,https://ksh.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ku,wikipedia_active_editors,139,editors,Wikipedia,https://ku.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+kus,wikipedia_active_editors,6,editors,Wikipedia,https://kus.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+kv,wikipedia_active_editors,15,editors,Wikipedia,https://kv.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+kw,wikipedia_active_editors,22,editors,Wikipedia,https://kw.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ky,wikipedia_active_editors,499,editors,Wikipedia,https://ky.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+la,wikipedia_active_editors,206,editors,Wikipedia,https://la.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+lad,wikipedia_active_editors,28,editors,Wikipedia,https://lad.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+lb,wikipedia_active_editors,113,editors,Wikipedia,https://lb.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+lbe,wikipedia_active_editors,10,editors,Wikipedia,https://lbe.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+lez,wikipedia_active_editors,20,editors,Wikipedia,https://lez.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+lg,wikipedia_active_editors,74,editors,Wikipedia,https://lg.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+li,wikipedia_active_editors,37,editors,Wikipedia,https://li.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+lij,wikipedia_active_editors,23,editors,Wikipedia,https://lij.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+lld,wikipedia_active_editors,41,editors,Wikipedia,https://lld.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+lmo,wikipedia_active_editors,60,editors,Wikipedia,https://lmo.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ln,wikipedia_active_editors,27,editors,Wikipedia,https://ln.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+lo,wikipedia_active_editors,39,editors,Wikipedia,https://lo.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+lt,wikipedia_active_editors,622,editors,Wikipedia,https://lt.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ltg,wikipedia_active_editors,10,editors,Wikipedia,https://ltg.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+lv,wikipedia_active_editors,542,editors,Wikipedia,https://lv.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mad,wikipedia_active_editors,79,editors,Wikipedia,https://mad.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mag,wikipedia_active_editors,15,editors,Wikipedia,https://mag.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mai,wikipedia_active_editors,35,editors,Wikipedia,https://mai.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mdf,wikipedia_active_editors,21,editors,Wikipedia,https://mdf.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mg,wikipedia_active_editors,94,editors,Wikipedia,https://mg.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mhr,wikipedia_active_editors,19,editors,Wikipedia,https://mhr.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mi,wikipedia_active_editors,21,editors,Wikipedia,https://mi.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+min,wikipedia_active_editors,77,editors,Wikipedia,https://min.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mk,wikipedia_active_editors,328,editors,Wikipedia,https://mk.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ml,wikipedia_active_editors,330,editors,Wikipedia,https://ml.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mn,wikipedia_active_editors,210,editors,Wikipedia,https://mn.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mni,wikipedia_active_editors,34,editors,Wikipedia,https://mni.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mnw,wikipedia_active_editors,27,editors,Wikipedia,https://mnw.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mos,wikipedia_active_editors,6,editors,Wikipedia,https://mos.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mr,wikipedia_active_editors,265,editors,Wikipedia,https://mr.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mrj,wikipedia_active_editors,11,editors,Wikipedia,https://mrj.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ms,wikipedia_active_editors,1733,editors,Wikipedia,https://ms.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mt,wikipedia_active_editors,64,editors,Wikipedia,https://mt.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mwl,wikipedia_active_editors,23,editors,Wikipedia,https://mwl.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+my,wikipedia_active_editors,237,editors,Wikipedia,https://my.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+myv,wikipedia_active_editors,14,editors,Wikipedia,https://myv.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+mzn,wikipedia_active_editors,80,editors,Wikipedia,https://mzn.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+nan,wikipedia_active_editors,140,editors,Wikipedia,https://zh-min-nan.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+nap,wikipedia_active_editors,40,editors,Wikipedia,https://nap.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+nb,wikipedia_active_editors,2040,editors,Wikipedia,https://no.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+nds,wikipedia_active_editors,109,editors,Wikipedia,https://nds.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ne,wikipedia_active_editors,152,editors,Wikipedia,https://ne.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+new,wikipedia_active_editors,28,editors,Wikipedia,https://new.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+nhe,wikipedia_active_editors,14,editors,Wikipedia,https://nah.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+nia,wikipedia_active_editors,12,editors,Wikipedia,https://nia.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+nl,wikipedia_active_editors,7953,editors,Wikipedia,https://nl.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+nn,wikipedia_active_editors,212,editors,Wikipedia,https://nn.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+nqo,wikipedia_active_editors,12,editors,Wikipedia,https://nqo.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+nr,wikipedia_active_editors,13,editors,Wikipedia,https://nr.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+nrf,wikipedia_active_editors,11,editors,Wikipedia,https://nrm.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+nso,wikipedia_active_editors,18,editors,Wikipedia,https://nso.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+nup,wikipedia_active_editors,15,editors,Wikipedia,https://nup.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+nv,wikipedia_active_editors,15,editors,Wikipedia,https://nv.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ny,wikipedia_active_editors,23,editors,Wikipedia,https://ny.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+oc,wikipedia_active_editors,113,editors,Wikipedia,https://oc.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+olo,wikipedia_active_editors,17,editors,Wikipedia,https://olo.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+om,wikipedia_active_editors,27,editors,Wikipedia,https://om.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+or,wikipedia_active_editors,53,editors,Wikipedia,https://or.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+os,wikipedia_active_editors,24,editors,Wikipedia,https://os.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+pa,wikipedia_active_editors,118,editors,Wikipedia,https://pa.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+pag,wikipedia_active_editors,14,editors,Wikipedia,https://pag.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+pam,wikipedia_active_editors,22,editors,Wikipedia,https://pam.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+pap,wikipedia_active_editors,26,editors,Wikipedia,https://pap.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+pcd,wikipedia_active_editors,31,editors,Wikipedia,https://pcd.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+pcm,wikipedia_active_editors,29,editors,Wikipedia,https://pcm.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+pdc,wikipedia_active_editors,20,editors,Wikipedia,https://pdc.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+pfl,wikipedia_active_editors,15,editors,Wikipedia,https://pfl.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+pl,wikipedia_active_editors,8876,editors,Wikipedia,https://pl.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+pms,wikipedia_active_editors,35,editors,Wikipedia,https://pms.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+pnb,wikipedia_active_editors,59,editors,Wikipedia,https://pnb.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+pnt,wikipedia_active_editors,11,editors,Wikipedia,https://pnt.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ppl,wikipedia_active_editors,16,editors,Wikipedia,https://ppl.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ps,wikipedia_active_editors,78,editors,Wikipedia,https://ps.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+pt,wikipedia_active_editors,7339,editors,Wikipedia,https://pt.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+pwn,wikipedia_active_editors,5,editors,Wikipedia,https://pwn.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+qu,wikipedia_active_editors,50,editors,Wikipedia,https://qu.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+rki,wikipedia_active_editors,15,editors,Wikipedia,https://rki.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+rm,wikipedia_active_editors,36,editors,Wikipedia,https://rm.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+rmy,wikipedia_active_editors,15,editors,Wikipedia,https://rmy.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+rn,wikipedia_active_editors,14,editors,Wikipedia,https://rn.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ro,wikipedia_active_editors,1743,editors,Wikipedia,https://ro.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+rsk,wikipedia_active_editors,25,editors,Wikipedia,https://rsk.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ru,wikipedia_active_editors,16653,editors,Wikipedia,https://ru.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+rue,wikipedia_active_editors,41,editors,Wikipedia,https://rue.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+rup,wikipedia_active_editors,9,editors,Wikipedia,https://roa-rup.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+rw,wikipedia_active_editors,54,editors,Wikipedia,https://rw.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sa,wikipedia_active_editors,83,editors,Wikipedia,https://sa.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sah,wikipedia_active_editors,59,editors,Wikipedia,https://sah.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sat,wikipedia_active_editors,67,editors,Wikipedia,https://sat.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sc,wikipedia_active_editors,26,editors,Wikipedia,https://sc.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+scn,wikipedia_active_editors,39,editors,Wikipedia,https://scn.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sco,wikipedia_active_editors,125,editors,Wikipedia,https://sco.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sd,wikipedia_active_editors,62,editors,Wikipedia,https://sd.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+se,wikipedia_active_editors,30,editors,Wikipedia,https://se.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sg,wikipedia_active_editors,10,editors,Wikipedia,https://sg.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sgs,wikipedia_active_editors,25,editors,Wikipedia,https://bat-smg.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+shi,wikipedia_active_editors,24,editors,Wikipedia,https://shi.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+shn,wikipedia_active_editors,25,editors,Wikipedia,https://shn.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+si,wikipedia_active_editors,138,editors,Wikipedia,https://si.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sk,wikipedia_active_editors,1188,editors,Wikipedia,https://sk.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+skr,wikipedia_active_editors,23,editors,Wikipedia,https://skr.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sl,wikipedia_active_editors,699,editors,Wikipedia,https://sl.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sm,wikipedia_active_editors,9,editors,Wikipedia,https://sm.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+smn,wikipedia_active_editors,17,editors,Wikipedia,https://smn.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sn,wikipedia_active_editors,30,editors,Wikipedia,https://sn.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+so,wikipedia_active_editors,122,editors,Wikipedia,https://so.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sq,wikipedia_active_editors,444,editors,Wikipedia,https://sq.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sr,wikipedia_active_editors,1816,editors,Wikipedia,https://sr.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+srn,wikipedia_active_editors,4,editors,Wikipedia,https://srn.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ss,wikipedia_active_editors,9,editors,Wikipedia,https://ss.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+st,wikipedia_active_editors,23,editors,Wikipedia,https://st.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+stq,wikipedia_active_editors,15,editors,Wikipedia,https://stq.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+su,wikipedia_active_editors,73,editors,Wikipedia,https://su.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sv,wikipedia_active_editors,4628,editors,Wikipedia,https://sv.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+sw,wikipedia_active_editors,220,editors,Wikipedia,https://sw.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+syl,wikipedia_active_editors,14,editors,Wikipedia,https://syl.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+szl,wikipedia_active_editors,47,editors,Wikipedia,https://szl.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+szy,wikipedia_active_editors,13,editors,Wikipedia,https://szy.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ta,wikipedia_active_editors,434,editors,Wikipedia,https://ta.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+tay,wikipedia_active_editors,15,editors,Wikipedia,https://tay.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+tcy,wikipedia_active_editors,37,editors,Wikipedia,https://tcy.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+tdd,wikipedia_active_editors,8,editors,Wikipedia,https://tdd.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+te,wikipedia_active_editors,356,editors,Wikipedia,https://te.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+tet,wikipedia_active_editors,34,editors,Wikipedia,https://tet.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+tg,wikipedia_active_editors,157,editors,Wikipedia,https://tg.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+th,wikipedia_active_editors,2396,editors,Wikipedia,https://th.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ti,wikipedia_active_editors,16,editors,Wikipedia,https://ti.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+tig,wikipedia_active_editors,21,editors,Wikipedia,https://tig.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+tk,wikipedia_active_editors,63,editors,Wikipedia,https://tk.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+tly,wikipedia_active_editors,40,editors,Wikipedia,https://tly.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+tn,wikipedia_active_editors,27,editors,Wikipedia,https://tn.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+to,wikipedia_active_editors,13,editors,Wikipedia,https://to.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+tpi,wikipedia_active_editors,12,editors,Wikipedia,https://tpi.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+tr,wikipedia_active_editors,4015,editors,Wikipedia,https://tr.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+trv,wikipedia_active_editors,9,editors,Wikipedia,https://trv.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ts,wikipedia_active_editors,13,editors,Wikipedia,https://ts.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+tt,wikipedia_active_editors,110,editors,Wikipedia,https://tt.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+tum,wikipedia_active_editors,31,editors,Wikipedia,https://tum.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ty,wikipedia_active_editors,13,editors,Wikipedia,https://ty.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+tyv,wikipedia_active_editors,20,editors,Wikipedia,https://tyv.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+udm,wikipedia_active_editors,22,editors,Wikipedia,https://udm.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ug,wikipedia_active_editors,18,editors,Wikipedia,https://ug.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+uk,wikipedia_active_editors,4783,editors,Wikipedia,https://uk.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ur,wikipedia_active_editors,401,editors,Wikipedia,https://ur.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+uz,wikipedia_active_editors,680,editors,Wikipedia,https://uz.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+ve,wikipedia_active_editors,15,editors,Wikipedia,https://ve.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+vec,wikipedia_active_editors,45,editors,Wikipedia,https://vec.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+vep,wikipedia_active_editors,30,editors,Wikipedia,https://vep.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+vi,wikipedia_active_editors,4000,editors,Wikipedia,https://vi.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+vls,wikipedia_active_editors,57,editors,Wikipedia,https://vls.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+vro,wikipedia_active_editors,53,editors,Wikipedia,https://fiu-vro.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+wa,wikipedia_active_editors,26,editors,Wikipedia,https://wa.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+war,wikipedia_active_editors,66,editors,Wikipedia,https://war.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+wo,wikipedia_active_editors,17,editors,Wikipedia,https://wo.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+wuu,wikipedia_active_editors,122,editors,Wikipedia,https://wuu.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+xal,wikipedia_active_editors,11,editors,Wikipedia,https://xal.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+xh,wikipedia_active_editors,18,editors,Wikipedia,https://xh.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+xmf,wikipedia_active_editors,44,editors,Wikipedia,https://xmf.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+yi,wikipedia_active_editors,60,editors,Wikipedia,https://yi.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+yo,wikipedia_active_editors,73,editors,Wikipedia,https://yo.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+yue,wikipedia_active_editors,751,editors,Wikipedia,https://zh-yue.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+za,wikipedia_active_editors,13,editors,Wikipedia,https://za.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+zea,wikipedia_active_editors,19,editors,Wikipedia,https://zea.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+zgh,wikipedia_active_editors,51,editors,Wikipedia,https://zgh.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+zu,wikipedia_active_editors,47,editors,Wikipedia,https://zu.wikipedia.org/wiki/Special:Statistics,2026-12-07,api,Registered users with an edit in the last 30 days
+*,wikipedia_articles,0,articles,Wikipedia,https://meta.wikimedia.org/wiki/List_of_Wikipedias/sortable,2026-12-07,api,
+ab,wikipedia_articles,6757,articles,Wikipedia,https://ab.wikipedia.org/,2026-12-07,api,
+ace,wikipedia_articles,13086,articles,Wikipedia,https://ace.wikipedia.org/,2026-12-07,api,
+ady,wikipedia_articles,650,articles,Wikipedia,https://ady.wikipedia.org/,2026-12-07,api,
+af,wikipedia_articles,148413,articles,Wikipedia,https://af.wikipedia.org/,2026-12-07,api,
+ak,wikipedia_articles,4749,articles,Wikipedia,https://tw.wikipedia.org/,2026-12-07,api,
+alt,wikipedia_articles,1119,articles,Wikipedia,https://alt.wikipedia.org/,2026-12-07,api,
+am,wikipedia_articles,15754,articles,Wikipedia,https://am.wikipedia.org/,2026-12-07,api,
+ami,wikipedia_articles,1143,articles,Wikipedia,https://ami.wikipedia.org/,2026-12-07,api,
+an,wikipedia_articles,86000,articles,Wikipedia,https://an.wikipedia.org/,2026-12-07,api,"89,274 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+ann,wikipedia_articles,441,articles,Wikipedia,https://ann.wikipedia.org/,2026-12-07,api,
+anp,wikipedia_articles,1697,articles,Wikipedia,https://anp.wikipedia.org/,2026-12-07,api,
+ar,wikipedia_articles,1341818,articles,Wikipedia,https://ar.wikipedia.org/,2026-12-07,api,
+ary,wikipedia_articles,21274,articles,Wikipedia,https://ary.wikipedia.org/,2026-12-07,api,
+arz,wikipedia_articles,326000,articles,Wikipedia,https://arz.wikipedia.org/,2026-12-07,api,"1,634,319 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+as,wikipedia_articles,27124,articles,Wikipedia,https://as.wikipedia.org/,2026-12-07,api,
+ast,wikipedia_articles,141798,articles,Wikipedia,https://ast.wikipedia.org/,2026-12-07,api,
+atj,wikipedia_articles,2083,articles,Wikipedia,https://atj.wikipedia.org/,2026-12-07,api,
+av,wikipedia_articles,4100,articles,Wikipedia,https://av.wikipedia.org/,2026-12-07,api,
+awa,wikipedia_articles,3023,articles,Wikipedia,https://awa.wikipedia.org/,2026-12-07,api,
+ay,wikipedia_articles,5307,articles,Wikipedia,https://ay.wikipedia.org/,2026-12-07,api,
+az,wikipedia_articles,219976,articles,Wikipedia,https://az.wikipedia.org/,2026-12-07,api,
+azb,wikipedia_articles,129000,articles,Wikipedia,https://azb.wikipedia.org/,2026-12-07,api,"244,986 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+ba,wikipedia_articles,64325,articles,Wikipedia,https://ba.wikipedia.org/,2026-12-07,api,
+ban,wikipedia_articles,39657,articles,Wikipedia,https://ban.wikipedia.org/,2026-12-07,api,
+bar,wikipedia_articles,27255,articles,Wikipedia,https://bar.wikipedia.org/,2026-12-07,api,
+bbc,wikipedia_articles,1506,articles,Wikipedia,https://bbc.wikipedia.org/,2026-12-07,api,
+bcl,wikipedia_articles,22885,articles,Wikipedia,https://bcl.wikipedia.org/,2026-12-07,api,
+bdr,wikipedia_articles,327,articles,Wikipedia,https://bdr.wikipedia.org/,2026-12-07,api,
+be,wikipedia_articles,369986,articles,Wikipedia,https://be.wikipedia.org/,2026-12-07,api,"Editions: be, be-tarask"
+bew,wikipedia_articles,3350,articles,Wikipedia,https://bew.wikipedia.org/,2026-12-07,api,
+bg,wikipedia_articles,313536,articles,Wikipedia,https://bg.wikipedia.org/,2026-12-07,api,
+bho,wikipedia_articles,9458,articles,Wikipedia,https://bh.wikipedia.org/,2026-12-07,api,
+bi,wikipedia_articles,1519,articles,Wikipedia,https://bi.wikipedia.org/,2026-12-07,api,
+bjn,wikipedia_articles,12563,articles,Wikipedia,https://bjn.wikipedia.org/,2026-12-07,api,
+blk,wikipedia_articles,3150,articles,Wikipedia,https://blk.wikipedia.org/,2026-12-07,api,
+bm,wikipedia_articles,931,articles,Wikipedia,https://bm.wikipedia.org/,2026-12-07,api,
+bn,wikipedia_articles,193965,articles,Wikipedia,https://bn.wikipedia.org/,2026-12-07,api,
+bo,wikipedia_articles,8117,articles,Wikipedia,https://bo.wikipedia.org/,2026-12-07,api,
+bol,wikipedia_articles,501,articles,Wikipedia,https://bol.wikipedia.org/,2026-12-07,api,
+bpy,wikipedia_articles,17000,articles,Wikipedia,https://bpy.wikipedia.org/,2026-12-07,api,"25,098 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+br,wikipedia_articles,92137,articles,Wikipedia,https://br.wikipedia.org/,2026-12-07,api,
+bs,wikipedia_articles,99237,articles,Wikipedia,https://bs.wikipedia.org/,2026-12-07,api,
+btm,wikipedia_articles,1238,articles,Wikipedia,https://btm.wikipedia.org/,2026-12-07,api,
+bug,wikipedia_articles,13000,articles,Wikipedia,https://bug.wikipedia.org/,2026-12-07,api,"15,974 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+bxr,wikipedia_articles,2934,articles,Wikipedia,https://bxr.wikipedia.org/,2026-12-07,api,
+ca,wikipedia_articles,809730,articles,Wikipedia,https://ca.wikipedia.org/,2026-12-07,api,
+cbk,wikipedia_articles,2875,articles,Wikipedia,https://cbk-zam.wikipedia.org/,2026-12-07,api,
+cdo,wikipedia_articles,16780,articles,Wikipedia,https://cdo.wikipedia.org/,2026-12-07,api,
+ce,wikipedia_articles,88000,articles,Wikipedia,https://ce.wikipedia.org/,2026-12-07,api,"875,357 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+ceb,wikipedia_articles,205000,articles,Wikipedia,https://ceb.wikipedia.org/,2026-12-07,api,"6,116,384 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+ch,wikipedia_articles,580,articles,Wikipedia,https://ch.wikipedia.org/,2026-12-07,api,
+chr,wikipedia_articles,1004,articles,Wikipedia,https://chr.wikipedia.org/,2026-12-07,api,
+chy,wikipedia_articles,718,articles,Wikipedia,https://chy.wikipedia.org/,2026-12-07,api,
+ckb,wikipedia_articles,85530,articles,Wikipedia,https://ckb.wikipedia.org/,2026-12-07,api,
+cmn,wikipedia_articles,1569458,articles,Wikipedia,https://zh.wikipedia.org/,2026-12-07,api,
+co,wikipedia_articles,9688,articles,Wikipedia,https://co.wikipedia.org/,2026-12-07,api,
+crh,wikipedia_articles,29975,articles,Wikipedia,https://crh.wikipedia.org/,2026-12-07,api,
+cs,wikipedia_articles,604017,articles,Wikipedia,https://cs.wikipedia.org/,2026-12-07,api,
+csb,wikipedia_articles,5931,articles,Wikipedia,https://csb.wikipedia.org/,2026-12-07,api,
+cv,wikipedia_articles,54000,articles,Wikipedia,https://cv.wikipedia.org/,2026-12-07,api,"59,400 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+cy,wikipedia_articles,175000,articles,Wikipedia,https://cy.wikipedia.org/,2026-12-07,api,"284,947 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+da,wikipedia_articles,317112,articles,Wikipedia,https://da.wikipedia.org/,2026-12-07,api,
+dag,wikipedia_articles,14601,articles,Wikipedia,https://dag.wikipedia.org/,2026-12-07,api,
+de,wikipedia_articles,3170267,articles,Wikipedia,https://de.wikipedia.org/,2026-12-07,api,
+dga,wikipedia_articles,3481,articles,Wikipedia,https://dga.wikipedia.org/,2026-12-07,api,
+dik,wikipedia_articles,340,articles,Wikipedia,https://din.wikipedia.org/,2026-12-07,api,
+diq,wikipedia_articles,30000,articles,Wikipedia,https://diq.wikipedia.org/,2026-12-07,api,"46,219 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+dsb,wikipedia_articles,3471,articles,Wikipedia,https://dsb.wikipedia.org/,2026-12-07,api,
+dtp,wikipedia_articles,2070,articles,Wikipedia,https://dtp.wikipedia.org/,2026-12-07,api,
+dty,wikipedia_articles,3836,articles,Wikipedia,https://dty.wikipedia.org/,2026-12-07,api,
+dv,wikipedia_articles,3237,articles,Wikipedia,https://dv.wikipedia.org/,2026-12-07,api,
+dz,wikipedia_articles,386,articles,Wikipedia,https://dz.wikipedia.org/,2026-12-07,api,
+ee,wikipedia_articles,1491,articles,Wikipedia,https://ee.wikipedia.org/,2026-12-07,api,
+egl,wikipedia_articles,14381,articles,Wikipedia,https://eml.wikipedia.org/,2026-12-07,api,
+el,wikipedia_articles,275823,articles,Wikipedia,https://el.wikipedia.org/,2026-12-07,api,
+en,wikipedia_articles,7274724,articles,Wikipedia,https://en.wikipedia.org/,2026-12-07,api,
+eo,wikipedia_articles,391606,articles,Wikipedia,https://eo.wikipedia.org/,2026-12-07,api,
+es,wikipedia_articles,2154644,articles,Wikipedia,https://es.wikipedia.org/,2026-12-07,api,
+et,wikipedia_articles,263386,articles,Wikipedia,https://et.wikipedia.org/,2026-12-07,api,
+eu,wikipedia_articles,512425,articles,Wikipedia,https://eu.wikipedia.org/,2026-12-07,api,
+ext,wikipedia_articles,4304,articles,Wikipedia,https://ext.wikipedia.org/,2026-12-07,api,
+fa,wikipedia_articles,1121125,articles,Wikipedia,https://fa.wikipedia.org/,2026-12-07,api,
+fat,wikipedia_articles,1801,articles,Wikipedia,https://fat.wikipedia.org/,2026-12-07,api,
+ff,wikipedia_articles,22905,articles,Wikipedia,https://ff.wikipedia.org/,2026-12-07,api,
+fi,wikipedia_articles,629680,articles,Wikipedia,https://fi.wikipedia.org/,2026-12-07,api,
+fil,wikipedia_articles,50915,articles,Wikipedia,https://tl.wikipedia.org/,2026-12-07,api,
+fj,wikipedia_articles,1729,articles,Wikipedia,https://fj.wikipedia.org/,2026-12-07,api,
+fo,wikipedia_articles,14223,articles,Wikipedia,https://fo.wikipedia.org/,2026-12-07,api,
+fon,wikipedia_articles,5654,articles,Wikipedia,https://fon.wikipedia.org/,2026-12-07,api,
+fr,wikipedia_articles,2793160,articles,Wikipedia,https://fr.wikipedia.org/,2026-12-07,api,
+frp,wikipedia_articles,5843,articles,Wikipedia,https://frp.wikipedia.org/,2026-12-07,api,
+frr,wikipedia_articles,21761,articles,Wikipedia,https://frr.wikipedia.org/,2026-12-07,api,
+fur,wikipedia_articles,6087,articles,Wikipedia,https://fur.wikipedia.org/,2026-12-07,api,
+fy,wikipedia_articles,61572,articles,Wikipedia,https://fy.wikipedia.org/,2026-12-07,api,
+ga,wikipedia_articles,64750,articles,Wikipedia,https://ga.wikipedia.org/,2026-12-07,api,
+gag,wikipedia_articles,3009,articles,Wikipedia,https://gag.wikipedia.org/,2026-12-07,api,
+gan,wikipedia_articles,6819,articles,Wikipedia,https://gan.wikipedia.org/,2026-12-07,api,
+gcr,wikipedia_articles,1098,articles,Wikipedia,https://gcr.wikipedia.org/,2026-12-07,api,
+gd,wikipedia_articles,15957,articles,Wikipedia,https://gd.wikipedia.org/,2026-12-07,api,
+gl,wikipedia_articles,253068,articles,Wikipedia,https://gl.wikipedia.org/,2026-12-07,api,
+glk,wikipedia_articles,25000,articles,Wikipedia,https://glk.wikipedia.org/,2026-12-07,api,"48,323 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+gn,wikipedia_articles,6039,articles,Wikipedia,https://gn.wikipedia.org/,2026-12-07,api,
+gom,wikipedia_articles,3647,articles,Wikipedia,https://gom.wikipedia.org/,2026-12-07,api,
+gor,wikipedia_articles,15179,articles,Wikipedia,https://gor.wikipedia.org/,2026-12-07,api,
+gpe,wikipedia_articles,6022,articles,Wikipedia,https://gpe.wikipedia.org/,2026-12-07,api,
+gsw,wikipedia_articles,31889,articles,Wikipedia,https://als.wikipedia.org/,2026-12-07,api,
+gu,wikipedia_articles,30960,articles,Wikipedia,https://gu.wikipedia.org/,2026-12-07,api,
+guc,wikipedia_articles,727,articles,Wikipedia,https://guc.wikipedia.org/,2026-12-07,api,
+gur,wikipedia_articles,1385,articles,Wikipedia,https://gur.wikipedia.org/,2026-12-07,api,
+guw,wikipedia_articles,1701,articles,Wikipedia,https://guw.wikipedia.org/,2026-12-07,api,
+gv,wikipedia_articles,7147,articles,Wikipedia,https://gv.wikipedia.org/,2026-12-07,api,
+ha,wikipedia_articles,122452,articles,Wikipedia,https://ha.wikipedia.org/,2026-12-07,api,
+hak,wikipedia_articles,10535,articles,Wikipedia,https://hak.wikipedia.org/,2026-12-07,api,
+haw,wikipedia_articles,2901,articles,Wikipedia,https://haw.wikipedia.org/,2026-12-07,api,
+he,wikipedia_articles,410487,articles,Wikipedia,https://he.wikipedia.org/,2026-12-07,api,
+hi,wikipedia_articles,172544,articles,Wikipedia,https://hi.wikipedia.org/,2026-12-07,api,
+hif,wikipedia_articles,12539,articles,Wikipedia,https://hif.wikipedia.org/,2026-12-07,api,
+hr,wikipedia_articles,237149,articles,Wikipedia,https://hr.wikipedia.org/,2026-12-07,api,
+hsb,wikipedia_articles,14304,articles,Wikipedia,https://hsb.wikipedia.org/,2026-12-07,api,
+ht,wikipedia_articles,72149,articles,Wikipedia,https://ht.wikipedia.org/,2026-12-07,api,
+hu,wikipedia_articles,577398,articles,Wikipedia,https://hu.wikipedia.org/,2026-12-07,api,
+hy,wikipedia_articles,333791,articles,Wikipedia,https://hy.wikipedia.org/,2026-12-07,api,
+hyw,wikipedia_articles,15135,articles,Wikipedia,https://hyw.wikipedia.org/,2026-12-07,api,
+iba,wikipedia_articles,2768,articles,Wikipedia,https://iba.wikipedia.org/,2026-12-07,api,
+id,wikipedia_articles,806978,articles,Wikipedia,https://id.wikipedia.org/,2026-12-07,api,
+ig,wikipedia_articles,49363,articles,Wikipedia,https://ig.wikipedia.org/,2026-12-07,api,
+igl,wikipedia_articles,1913,articles,Wikipedia,https://igl.wikipedia.org/,2026-12-07,api,
+ik,wikipedia_articles,599,articles,Wikipedia,https://ik.wikipedia.org/,2026-12-07,api,
+ilo,wikipedia_articles,15528,articles,Wikipedia,https://ilo.wikipedia.org/,2026-12-07,api,
+inh,wikipedia_articles,2561,articles,Wikipedia,https://inh.wikipedia.org/,2026-12-07,api,
+is,wikipedia_articles,60671,articles,Wikipedia,https://is.wikipedia.org/,2026-12-07,api,
+it,wikipedia_articles,1999344,articles,Wikipedia,https://it.wikipedia.org/,2026-12-07,api,
+iu,wikipedia_articles,425,articles,Wikipedia,https://iu.wikipedia.org/,2026-12-07,api,
+ja,wikipedia_articles,1531822,articles,Wikipedia,https://ja.wikipedia.org/,2026-12-07,api,
+jam,wikipedia_articles,1721,articles,Wikipedia,https://jam.wikipedia.org/,2026-12-07,api,
+jv,wikipedia_articles,89675,articles,Wikipedia,https://jv.wikipedia.org/,2026-12-07,api,"Editions: jv, map-bms"
+ka,wikipedia_articles,202675,articles,Wikipedia,https://ka.wikipedia.org/,2026-12-07,api,
+kaa,wikipedia_articles,65000,articles,Wikipedia,https://kaa.wikipedia.org/,2026-12-07,api,"92,201 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+kab,wikipedia_articles,7214,articles,Wikipedia,https://kab.wikipedia.org/,2026-12-07,api,
+kai,wikipedia_articles,2070,articles,Wikipedia,https://kai.wikipedia.org/,2026-12-07,api,
+kaj,wikipedia_articles,304,articles,Wikipedia,https://kaj.wikipedia.org/,2026-12-07,api,
+kbd,wikipedia_articles,1676,articles,Wikipedia,https://kbd.wikipedia.org/,2026-12-07,api,
+kbp,wikipedia_articles,1716,articles,Wikipedia,https://kbp.wikipedia.org/,2026-12-07,api,
+kcg,wikipedia_articles,2195,articles,Wikipedia,https://kcg.wikipedia.org/,2026-12-07,api,
+kg,wikipedia_articles,2162,articles,Wikipedia,https://kg.wikipedia.org/,2026-12-07,api,
+kge,wikipedia_articles,2911,articles,Wikipedia,https://kge.wikipedia.org/,2026-12-07,api,
+ki,wikipedia_articles,3077,articles,Wikipedia,https://ki.wikipedia.org/,2026-12-07,api,
+kk,wikipedia_articles,246672,articles,Wikipedia,https://kk.wikipedia.org/,2026-12-07,api,
+km,wikipedia_articles,13188,articles,Wikipedia,https://km.wikipedia.org/,2026-12-07,api,
+kn,wikipedia_articles,35587,articles,Wikipedia,https://kn.wikipedia.org/,2026-12-07,api,
+ko,wikipedia_articles,776252,articles,Wikipedia,https://ko.wikipedia.org/,2026-12-07,api,
+koi,wikipedia_articles,3473,articles,Wikipedia,https://koi.wikipedia.org/,2026-12-07,api,
+kr,wikipedia_articles,2170,articles,Wikipedia,https://knc.wikipedia.org/,2026-12-07,api,
+krc,wikipedia_articles,3145,articles,Wikipedia,https://krc.wikipedia.org/,2026-12-07,api,
+ks,wikipedia_articles,12010,articles,Wikipedia,https://ks.wikipedia.org/,2026-12-07,api,
+ksh,wikipedia_articles,3041,articles,Wikipedia,https://ksh.wikipedia.org/,2026-12-07,api,
+ku,wikipedia_articles,92468,articles,Wikipedia,https://ku.wikipedia.org/,2026-12-07,api,
+kus,wikipedia_articles,1383,articles,Wikipedia,https://kus.wikipedia.org/,2026-12-07,api,
+kv,wikipedia_articles,5835,articles,Wikipedia,https://kv.wikipedia.org/,2026-12-07,api,
+kw,wikipedia_articles,7287,articles,Wikipedia,https://kw.wikipedia.org/,2026-12-07,api,
+ky,wikipedia_articles,78231,articles,Wikipedia,https://ky.wikipedia.org/,2026-12-07,api,
+la,wikipedia_articles,142808,articles,Wikipedia,https://la.wikipedia.org/,2026-12-07,api,
+lad,wikipedia_articles,4102,articles,Wikipedia,https://lad.wikipedia.org/,2026-12-07,api,
+lb,wikipedia_articles,68360,articles,Wikipedia,https://lb.wikipedia.org/,2026-12-07,api,
+lbe,wikipedia_articles,1054,articles,Wikipedia,https://lbe.wikipedia.org/,2026-12-07,api,
+lez,wikipedia_articles,4704,articles,Wikipedia,https://lez.wikipedia.org/,2026-12-07,api,
+lg,wikipedia_articles,6220,articles,Wikipedia,https://lg.wikipedia.org/,2026-12-07,api,
+li,wikipedia_articles,15225,articles,Wikipedia,https://li.wikipedia.org/,2026-12-07,api,
+lij,wikipedia_articles,11693,articles,Wikipedia,https://lij.wikipedia.org/,2026-12-07,api,
+lld,wikipedia_articles,41000,articles,Wikipedia,https://lld.wikipedia.org/,2026-12-07,api,"183,278 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+lmo,wikipedia_articles,60000,articles,Wikipedia,https://lmo.wikipedia.org/,2026-12-07,api,"80,515 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+ln,wikipedia_articles,5364,articles,Wikipedia,https://ln.wikipedia.org/,2026-12-07,api,
+lo,wikipedia_articles,5680,articles,Wikipedia,https://lo.wikipedia.org/,2026-12-07,api,
+lt,wikipedia_articles,227431,articles,Wikipedia,https://lt.wikipedia.org/,2026-12-07,api,
+ltg,wikipedia_articles,1164,articles,Wikipedia,https://ltg.wikipedia.org/,2026-12-07,api,
+lv,wikipedia_articles,147518,articles,Wikipedia,https://lv.wikipedia.org/,2026-12-07,api,
+mad,wikipedia_articles,5775,articles,Wikipedia,https://mad.wikipedia.org/,2026-12-07,api,
+mag,wikipedia_articles,3833,articles,Wikipedia,https://mag.wikipedia.org/,2026-12-07,api,
+mai,wikipedia_articles,14376,articles,Wikipedia,https://mai.wikipedia.org/,2026-12-07,api,
+mdf,wikipedia_articles,7631,articles,Wikipedia,https://mdf.wikipedia.org/,2026-12-07,api,
+mg,wikipedia_articles,94000,articles,Wikipedia,https://mg.wikipedia.org/,2026-12-07,api,"104,579 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+mhr,wikipedia_articles,11326,articles,Wikipedia,https://mhr.wikipedia.org/,2026-12-07,api,
+mi,wikipedia_articles,8069,articles,Wikipedia,https://mi.wikipedia.org/,2026-12-07,api,
+min,wikipedia_articles,77000,articles,Wikipedia,https://min.wikipedia.org/,2026-12-07,api,"230,224 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+mk,wikipedia_articles,167431,articles,Wikipedia,https://mk.wikipedia.org/,2026-12-07,api,
+ml,wikipedia_articles,89571,articles,Wikipedia,https://ml.wikipedia.org/,2026-12-07,api,
+mn,wikipedia_articles,29064,articles,Wikipedia,https://mn.wikipedia.org/,2026-12-07,api,
+mni,wikipedia_articles,10534,articles,Wikipedia,https://mni.wikipedia.org/,2026-12-07,api,
+mnw,wikipedia_articles,5496,articles,Wikipedia,https://mnw.wikipedia.org/,2026-12-07,api,
+mos,wikipedia_articles,1329,articles,Wikipedia,https://mos.wikipedia.org/,2026-12-07,api,
+mr,wikipedia_articles,104734,articles,Wikipedia,https://mr.wikipedia.org/,2026-12-07,api,
+mrj,wikipedia_articles,10437,articles,Wikipedia,https://mrj.wikipedia.org/,2026-12-07,api,
+ms,wikipedia_articles,445849,articles,Wikipedia,https://ms.wikipedia.org/,2026-12-07,api,
+mt,wikipedia_articles,8122,articles,Wikipedia,https://mt.wikipedia.org/,2026-12-07,api,
+mwl,wikipedia_articles,4350,articles,Wikipedia,https://mwl.wikipedia.org/,2026-12-07,api,
+my,wikipedia_articles,113680,articles,Wikipedia,https://my.wikipedia.org/,2026-12-07,api,
+myv,wikipedia_articles,7878,articles,Wikipedia,https://myv.wikipedia.org/,2026-12-07,api,
+mzn,wikipedia_articles,76277,articles,Wikipedia,https://mzn.wikipedia.org/,2026-12-07,api,
+nan,wikipedia_articles,140000,articles,Wikipedia,https://zh-min-nan.wikipedia.org/,2026-12-07,api,"434,759 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+nap,wikipedia_articles,24566,articles,Wikipedia,https://nap.wikipedia.org/,2026-12-07,api,"Editions: nap, roa-tara"
+nb,wikipedia_articles,696991,articles,Wikipedia,https://no.wikipedia.org/,2026-12-07,api,
+nds,wikipedia_articles,69110,articles,Wikipedia,https://nds.wikipedia.org/,2026-12-07,api,"Editions: nds, nds-nl; 94,115 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+ne,wikipedia_articles,30156,articles,Wikipedia,https://ne.wikipedia.org/,2026-12-07,api,
+new,wikipedia_articles,28000,articles,Wikipedia,https://new.wikipedia.org/,2026-12-07,api,"75,074 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+nhe,wikipedia_articles,1426,articles,Wikipedia,https://nah.wikipedia.org/,2026-12-07,api,
+nia,wikipedia_articles,1831,articles,Wikipedia,https://nia.wikipedia.org/,2026-12-07,api,
+nl,wikipedia_articles,2233815,articles,Wikipedia,https://nl.wikipedia.org/,2026-12-07,api,
+nn,wikipedia_articles,181638,articles,Wikipedia,https://nn.wikipedia.org/,2026-12-07,api,
+nqo,wikipedia_articles,1623,articles,Wikipedia,https://nqo.wikipedia.org/,2026-12-07,api,
+nr,wikipedia_articles,340,articles,Wikipedia,https://nr.wikipedia.org/,2026-12-07,api,
+nrf,wikipedia_articles,5059,articles,Wikipedia,https://nrm.wikipedia.org/,2026-12-07,api,
+nso,wikipedia_articles,9140,articles,Wikipedia,https://nso.wikipedia.org/,2026-12-07,api,
+nup,wikipedia_articles,1285,articles,Wikipedia,https://nup.wikipedia.org/,2026-12-07,api,
+nv,wikipedia_articles,15000,articles,Wikipedia,https://nv.wikipedia.org/,2026-12-07,api,"22,668 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+ny,wikipedia_articles,1168,articles,Wikipedia,https://ny.wikipedia.org/,2026-12-07,api,
+oc,wikipedia_articles,91096,articles,Wikipedia,https://oc.wikipedia.org/,2026-12-07,api,
+olo,wikipedia_articles,5320,articles,Wikipedia,https://olo.wikipedia.org/,2026-12-07,api,
+om,wikipedia_articles,1973,articles,Wikipedia,https://om.wikipedia.org/,2026-12-07,api,
+or,wikipedia_articles,21341,articles,Wikipedia,https://or.wikipedia.org/,2026-12-07,api,
+os,wikipedia_articles,21763,articles,Wikipedia,https://os.wikipedia.org/,2026-12-07,api,
+pa,wikipedia_articles,59767,articles,Wikipedia,https://pa.wikipedia.org/,2026-12-07,api,
+pag,wikipedia_articles,2654,articles,Wikipedia,https://pag.wikipedia.org/,2026-12-07,api,
+pam,wikipedia_articles,10222,articles,Wikipedia,https://pam.wikipedia.org/,2026-12-07,api,
+pap,wikipedia_articles,5864,articles,Wikipedia,https://pap.wikipedia.org/,2026-12-07,api,
+pcd,wikipedia_articles,6165,articles,Wikipedia,https://pcd.wikipedia.org/,2026-12-07,api,
+pcm,wikipedia_articles,1743,articles,Wikipedia,https://pcm.wikipedia.org/,2026-12-07,api,
+pdc,wikipedia_articles,2158,articles,Wikipedia,https://pdc.wikipedia.org/,2026-12-07,api,
+pfl,wikipedia_articles,2874,articles,Wikipedia,https://pfl.wikipedia.org/,2026-12-07,api,
+pl,wikipedia_articles,1717053,articles,Wikipedia,https://pl.wikipedia.org/,2026-12-07,api,
+pms,wikipedia_articles,35000,articles,Wikipedia,https://pms.wikipedia.org/,2026-12-07,api,"71,569 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+pnb,wikipedia_articles,59000,articles,Wikipedia,https://pnb.wikipedia.org/,2026-12-07,api,"75,863 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+pnt,wikipedia_articles,687,articles,Wikipedia,https://pnt.wikipedia.org/,2026-12-07,api,
+ppl,wikipedia_articles,266,articles,Wikipedia,https://ppl.wikipedia.org/,2026-12-07,api,
+ps,wikipedia_articles,21388,articles,Wikipedia,https://ps.wikipedia.org/,2026-12-07,api,
+pt,wikipedia_articles,1192313,articles,Wikipedia,https://pt.wikipedia.org/,2026-12-07,api,
+pwn,wikipedia_articles,378,articles,Wikipedia,https://pwn.wikipedia.org/,2026-12-07,api,
+qu,wikipedia_articles,24773,articles,Wikipedia,https://qu.wikipedia.org/,2026-12-07,api,
+rki,wikipedia_articles,2301,articles,Wikipedia,https://rki.wikipedia.org/,2026-12-07,api,
+rm,wikipedia_articles,3911,articles,Wikipedia,https://rm.wikipedia.org/,2026-12-07,api,
+rmy,wikipedia_articles,768,articles,Wikipedia,https://rmy.wikipedia.org/,2026-12-07,api,
+rn,wikipedia_articles,730,articles,Wikipedia,https://rn.wikipedia.org/,2026-12-07,api,
+ro,wikipedia_articles,551184,articles,Wikipedia,https://ro.wikipedia.org/,2026-12-07,api,
+rsk,wikipedia_articles,1702,articles,Wikipedia,https://rsk.wikipedia.org/,2026-12-07,api,
+ru,wikipedia_articles,2133579,articles,Wikipedia,https://ru.wikipedia.org/,2026-12-07,api,
+rue,wikipedia_articles,7450,articles,Wikipedia,https://rue.wikipedia.org/,2026-12-07,api,
+rup,wikipedia_articles,1390,articles,Wikipedia,https://roa-rup.wikipedia.org/,2026-12-07,api,
+rw,wikipedia_articles,11417,articles,Wikipedia,https://rw.wikipedia.org/,2026-12-07,api,
+sa,wikipedia_articles,12594,articles,Wikipedia,https://sa.wikipedia.org/,2026-12-07,api,
+sah,wikipedia_articles,18315,articles,Wikipedia,https://sah.wikipedia.org/,2026-12-07,api,
+sat,wikipedia_articles,16763,articles,Wikipedia,https://sat.wikipedia.org/,2026-12-07,api,
+sc,wikipedia_articles,7861,articles,Wikipedia,https://sc.wikipedia.org/,2026-12-07,api,
+scn,wikipedia_articles,26377,articles,Wikipedia,https://scn.wikipedia.org/,2026-12-07,api,
+sco,wikipedia_articles,34029,articles,Wikipedia,https://sco.wikipedia.org/,2026-12-07,api,
+sd,wikipedia_articles,23999,articles,Wikipedia,https://sd.wikipedia.org/,2026-12-07,api,
+se,wikipedia_articles,7939,articles,Wikipedia,https://se.wikipedia.org/,2026-12-07,api,
+sg,wikipedia_articles,378,articles,Wikipedia,https://sg.wikipedia.org/,2026-12-07,api,
+sgs,wikipedia_articles,17276,articles,Wikipedia,https://bat-smg.wikipedia.org/,2026-12-07,api,
+shi,wikipedia_articles,10899,articles,Wikipedia,https://shi.wikipedia.org/,2026-12-07,api,
+shn,wikipedia_articles,25000,articles,Wikipedia,https://shn.wikipedia.org/,2026-12-07,api,"57,100 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+si,wikipedia_articles,26058,articles,Wikipedia,https://si.wikipedia.org/,2026-12-07,api,
+sk,wikipedia_articles,262795,articles,Wikipedia,https://sk.wikipedia.org/,2026-12-07,api,
+skr,wikipedia_articles,23000,articles,Wikipedia,https://skr.wikipedia.org/,2026-12-07,api,"25,171 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+sl,wikipedia_articles,200172,articles,Wikipedia,https://sl.wikipedia.org/,2026-12-07,api,
+sm,wikipedia_articles,1208,articles,Wikipedia,https://sm.wikipedia.org/,2026-12-07,api,
+smn,wikipedia_articles,6821,articles,Wikipedia,https://smn.wikipedia.org/,2026-12-07,api,
+sn,wikipedia_articles,11996,articles,Wikipedia,https://sn.wikipedia.org/,2026-12-07,api,
+so,wikipedia_articles,14198,articles,Wikipedia,https://so.wikipedia.org/,2026-12-07,api,
+sq,wikipedia_articles,106397,articles,Wikipedia,https://sq.wikipedia.org/,2026-12-07,api,
+sr,wikipedia_articles,711994,articles,Wikipedia,https://sr.wikipedia.org/,2026-12-07,api,
+srn,wikipedia_articles,1135,articles,Wikipedia,https://srn.wikipedia.org/,2026-12-07,api,
+ss,wikipedia_articles,1197,articles,Wikipedia,https://ss.wikipedia.org/,2026-12-07,api,
+st,wikipedia_articles,2312,articles,Wikipedia,https://st.wikipedia.org/,2026-12-07,api,
+stq,wikipedia_articles,4206,articles,Wikipedia,https://stq.wikipedia.org/,2026-12-07,api,
+su,wikipedia_articles,63082,articles,Wikipedia,https://su.wikipedia.org/,2026-12-07,api,
+sv,wikipedia_articles,2631683,articles,Wikipedia,https://sv.wikipedia.org/,2026-12-07,api,
+sw,wikipedia_articles,140663,articles,Wikipedia,https://sw.wikipedia.org/,2026-12-07,api,
+syl,wikipedia_articles,1264,articles,Wikipedia,https://syl.wikipedia.org/,2026-12-07,api,
+szl,wikipedia_articles,47000,articles,Wikipedia,https://szl.wikipedia.org/,2026-12-07,api,"61,838 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+szy,wikipedia_articles,2761,articles,Wikipedia,https://szy.wikipedia.org/,2026-12-07,api,
+ta,wikipedia_articles,192815,articles,Wikipedia,https://ta.wikipedia.org/,2026-12-07,api,
+tay,wikipedia_articles,2587,articles,Wikipedia,https://tay.wikipedia.org/,2026-12-07,api,
+tcy,wikipedia_articles,4142,articles,Wikipedia,https://tcy.wikipedia.org/,2026-12-07,api,
+tdd,wikipedia_articles,465,articles,Wikipedia,https://tdd.wikipedia.org/,2026-12-07,api,
+te,wikipedia_articles,132091,articles,Wikipedia,https://te.wikipedia.org/,2026-12-07,api,
+tet,wikipedia_articles,2998,articles,Wikipedia,https://tet.wikipedia.org/,2026-12-07,api,
+tg,wikipedia_articles,119842,articles,Wikipedia,https://tg.wikipedia.org/,2026-12-07,api,
+th,wikipedia_articles,190556,articles,Wikipedia,https://th.wikipedia.org/,2026-12-07,api,
+ti,wikipedia_articles,377,articles,Wikipedia,https://ti.wikipedia.org/,2026-12-07,api,
+tig,wikipedia_articles,2436,articles,Wikipedia,https://tig.wikipedia.org/,2026-12-07,api,
+tk,wikipedia_articles,7365,articles,Wikipedia,https://tk.wikipedia.org/,2026-12-07,api,
+tly,wikipedia_articles,10269,articles,Wikipedia,https://tly.wikipedia.org/,2026-12-07,api,
+tn,wikipedia_articles,6136,articles,Wikipedia,https://tn.wikipedia.org/,2026-12-07,api,
+to,wikipedia_articles,2049,articles,Wikipedia,https://to.wikipedia.org/,2026-12-07,api,
+tpi,wikipedia_articles,1418,articles,Wikipedia,https://tpi.wikipedia.org/,2026-12-07,api,
+tr,wikipedia_articles,712635,articles,Wikipedia,https://tr.wikipedia.org/,2026-12-07,api,
+trv,wikipedia_articles,1201,articles,Wikipedia,https://trv.wikipedia.org/,2026-12-07,api,
+ts,wikipedia_articles,1329,articles,Wikipedia,https://ts.wikipedia.org/,2026-12-07,api,
+tt,wikipedia_articles,110000,articles,Wikipedia,https://tt.wikipedia.org/,2026-12-07,api,"710,331 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+tum,wikipedia_articles,20333,articles,Wikipedia,https://tum.wikipedia.org/,2026-12-07,api,
+ty,wikipedia_articles,1252,articles,Wikipedia,https://ty.wikipedia.org/,2026-12-07,api,
+tyv,wikipedia_articles,4127,articles,Wikipedia,https://tyv.wikipedia.org/,2026-12-07,api,
+udm,wikipedia_articles,5920,articles,Wikipedia,https://udm.wikipedia.org/,2026-12-07,api,
+ug,wikipedia_articles,9767,articles,Wikipedia,https://ug.wikipedia.org/,2026-12-07,api,
+uk,wikipedia_articles,1446115,articles,Wikipedia,https://uk.wikipedia.org/,2026-12-07,api,
+ur,wikipedia_articles,401000,articles,Wikipedia,https://ur.wikipedia.org/,2026-12-07,api,"737,600 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+uz,wikipedia_articles,377708,articles,Wikipedia,https://uz.wikipedia.org/,2026-12-07,api,
+ve,wikipedia_articles,930,articles,Wikipedia,https://ve.wikipedia.org/,2026-12-07,api,
+vec,wikipedia_articles,45000,articles,Wikipedia,https://vec.wikipedia.org/,2026-12-07,api,"69,641 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+vep,wikipedia_articles,7127,articles,Wikipedia,https://vep.wikipedia.org/,2026-12-07,api,
+vi,wikipedia_articles,1306751,articles,Wikipedia,https://vi.wikipedia.org/,2026-12-07,api,
+vls,wikipedia_articles,8433,articles,Wikipedia,https://vls.wikipedia.org/,2026-12-07,api,
+vro,wikipedia_articles,6970,articles,Wikipedia,https://fiu-vro.wikipedia.org/,2026-12-07,api,
+wa,wikipedia_articles,13064,articles,Wikipedia,https://wa.wikipedia.org/,2026-12-07,api,
+war,wikipedia_articles,66000,articles,Wikipedia,https://war.wikipedia.org/,2026-12-07,api,"1,267,104 articles listed; counted up to 1,000 per active editor, since most beyond that are bot-generated"
+wo,wikipedia_articles,1766,articles,Wikipedia,https://wo.wikipedia.org/,2026-12-07,api,
+wuu,wikipedia_articles,48633,articles,Wikipedia,https://wuu.wikipedia.org/,2026-12-07,api,
+xal,wikipedia_articles,1578,articles,Wikipedia,https://xal.wikipedia.org/,2026-12-07,api,
+xh,wikipedia_articles,2603,articles,Wikipedia,https://xh.wikipedia.org/,2026-12-07,api,
+xmf,wikipedia_articles,22537,articles,Wikipedia,https://xmf.wikipedia.org/,2026-12-07,api,
+yi,wikipedia_articles,15860,articles,Wikipedia,https://yi.wikipedia.org/,2026-12-07,api,
+yo,wikipedia_articles,41393,articles,Wikipedia,https://yo.wikipedia.org/,2026-12-07,api,
+yue,wikipedia_articles,154487,articles,Wikipedia,https://zh-yue.wikipedia.org/,2026-12-07,api,
+za,wikipedia_articles,3029,articles,Wikipedia,https://za.wikipedia.org/,2026-12-07,api,
+zea,wikipedia_articles,7456,articles,Wikipedia,https://zea.wikipedia.org/,2026-12-07,api,
+zgh,wikipedia_articles,12316,articles,Wikipedia,https://zgh.wikipedia.org/,2026-12-07,api,
+zu,wikipedia_articles,13118,articles,Wikipedia,https://zu.wikipedia.org/,2026-12-07,api,

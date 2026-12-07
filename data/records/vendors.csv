@@ -858,7 +858,7 @@ de,kb_gboard,1,bool,Gboard (Android),https://support.google.com/gboard/answer/63
 dga,kb_gboard,1,bool,Gboard (Android),https://support.google.com/gboard/answer/6380730,2026-12-07,scrape,
 dgo,kb_gboard,1,bool,Gboard (Android),https://support.google.com/gboard/answer/6380730,2026-12-07,scrape,
 dhd,kb_gboard,1,bool,Gboard (Android),https://support.google.com/gboard/answer/6380730,2026-12-07,scrape,
-dip,kb_gboard,1,bool,Gboard (Android),https://support.google.com/gboard/answer/6380730,2026-12-07,scrape,
+dik,kb_gboard,1,bool,Gboard (Android),https://support.google.com/gboard/answer/6380730,2026-12-07,scrape,
 diq,kb_gboard,1,bool,Gboard (Android),https://support.google.com/gboard/answer/6380730,2026-12-07,scrape,
 dje,kb_gboard,1,bool,Gboard (Android),https://support.google.com/gboard/answer/6380730,2026-12-07,scrape,
 dng,kb_gboard,1,bool,Gboard (Android),https://support.google.com/gboard/answer/6380730,2026-12-07,scrape,
@@ -1874,7 +1874,7 @@ quc,kb_swiftkey,1,bool,Microsoft SwiftKey (Android),https://support.microsoft.co
 rap,kb_swiftkey,1,bool,Microsoft SwiftKey (Android),https://support.microsoft.com/en-us/swiftkey-keyboard/what-languages-are-currently-supported-for-microsoft-swiftkey-keyboard,2026-12-07,scrape,
 rim,kb_swiftkey,1,bool,Microsoft SwiftKey (Android),https://support.microsoft.com/en-us/swiftkey-keyboard/what-languages-are-currently-supported-for-microsoft-swiftkey-keyboard,2026-12-07,scrape,
 rm,kb_swiftkey,1,bool,Microsoft SwiftKey (Android),https://support.microsoft.com/en-us/swiftkey-keyboard/what-languages-are-currently-supported-for-microsoft-swiftkey-keyboard,2026-12-07,scrape,
-rmn,kb_swiftkey,1,bool,Microsoft SwiftKey (Android),https://support.microsoft.com/en-us/swiftkey-keyboard/what-languages-are-currently-supported-for-microsoft-swiftkey-keyboard,2026-12-07,scrape,
+rmy,kb_swiftkey,1,bool,Microsoft SwiftKey (Android),https://support.microsoft.com/en-us/swiftkey-keyboard/what-languages-are-currently-supported-for-microsoft-swiftkey-keyboard,2026-12-07,scrape,
 rn,kb_swiftkey,1,bool,Microsoft SwiftKey (Android),https://support.microsoft.com/en-us/swiftkey-keyboard/what-languages-are-currently-supported-for-microsoft-swiftkey-keyboard,2026-12-07,scrape,
 ro,kb_swiftkey,1,bool,Microsoft SwiftKey (Android),https://support.microsoft.com/en-us/swiftkey-keyboard/what-languages-are-currently-supported-for-microsoft-swiftkey-keyboard,2026-12-07,scrape,
 ru,kb_swiftkey,1,bool,Microsoft SwiftKey (Android),https://support.microsoft.com/en-us/swiftkey-keyboard/what-languages-are-currently-supported-for-microsoft-swiftkey-keyboard,2026-12-07,scrape,
@@ -2693,7 +2693,6 @@ ko,ocr_azure_handwriting,1,bool,Azure AI Vision OCR (handwriting),https://learn.
 pt,ocr_azure_handwriting,1,bool,Azure AI Vision OCR (handwriting),https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2026-12-07,scrape,
 *,ocr_google,0,bool,Google Cloud Vision OCR,https://cloud.google.com/vision/docs/languages,2026-12-07,scrape,
 af,ocr_google,1,bool,Google Cloud Vision OCR,https://cloud.google.com/vision/docs/languages,2026-12-07,scrape,
-aii,ocr_google,1,bool,Google Cloud Vision OCR,https://cloud.google.com/vision/docs/languages,2026-12-07,scrape,Experimental
 am,ocr_google,1,bool,Google Cloud Vision OCR,https://cloud.google.com/vision/docs/languages,2026-12-07,scrape,Experimental
 ar,ocr_google,1,bool,Google Cloud Vision OCR,https://cloud.google.com/vision/docs/languages,2026-12-07,scrape,
 as,ocr_google,1,bool,Google Cloud Vision OCR,https://cloud.google.com/vision/docs/languages,2026-12-07,scrape,Experimental
@@ -2784,7 +2783,6 @@ vi,ocr_google,1,bool,Google Cloud Vision OCR,https://cloud.google.com/vision/doc
 yi,ocr_google,1,bool,Google Cloud Vision OCR,https://cloud.google.com/vision/docs/languages,2026-12-07,scrape,
 zu,ocr_google,1,bool,Google Cloud Vision OCR,https://cloud.google.com/vision/docs/languages,2026-12-07,scrape,Experimental
 af,ocr_google_level,2,levels of 2,Google Cloud Vision OCR,https://cloud.google.com/vision/docs/languages,2026-12-07,scrape,
-aii,ocr_google_level,1,levels of 2,Google Cloud Vision OCR,https://cloud.google.com/vision/docs/languages,2026-12-07,scrape,Experimental
 am,ocr_google_level,1,levels of 2,Google Cloud Vision OCR,https://cloud.google.com/vision/docs/languages,2026-12-07,scrape,Experimental
 ar,ocr_google_level,2,levels of 2,Google Cloud Vision OCR,https://cloud.google.com/vision/docs/languages,2026-12-07,scrape,
 as,ocr_google_level,1,levels of 2,Google Cloud Vision OCR,https://cloud.google.com/vision/docs/languages,2026-12-07,scrape,Experimental
@@ -3348,6 +3346,7 @@ tr,ui_ios,1,bool,Apple iOS system language,https://www.apple.com/ios/feature-ava
 uk,ui_ios,1,bool,Apple iOS system language,https://www.apple.com/ios/feature-availability/#system-language-system-language,2026-12-07,scrape,
 ur,ui_ios,1,bool,Apple iOS system language,https://www.apple.com/ios/feature-availability/#system-language-system-language,2026-12-07,scrape,
 vi,ui_ios,1,bool,Apple iOS system language,https://www.apple.com/ios/feature-availability/#system-language-system-language,2026-12-07,scrape,
+yue,ui_ios,1,bool,Apple iOS system language,https://www.apple.com/ios/feature-availability/#system-language-system-language,2026-12-07,scrape,
 *,ui_office,0,bool,Microsoft 365 display language,https://support.microsoft.com/en-us/office/language-accessory-pack-for-microsoft-365-82ee1236-0f9a-45ee-9c72-05b026ee809f,2026-12-07,scrape,
 af,ui_office,1,bool,Microsoft 365 display language,https://support.microsoft.com/en-us/office/language-accessory-pack-for-microsoft-365-82ee1236-0f9a-45ee-9c72-05b026ee809f,2026-12-07,scrape,
 am,ui_office,1,bool,Microsoft 365 display language,https://support.microsoft.com/en-us/office/language-accessory-pack-for-microsoft-365-82ee1236-0f9a-45ee-9c72-05b026ee809f,2026-12-07,scrape,

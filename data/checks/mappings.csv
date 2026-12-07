@@ -1034,8 +1034,8 @@ cldr,code,sw,sw,code
 cldr,code,sw-CD,swc,crosswalk.csv
 cldr,code,sw-KE,sw,"code, shortened to sw"
 cldr,code,sw-UG,sw,"code, shortened to sw"
-cldr,code,syr,aii,"macrolanguage, to its most-spoken member"
-cldr,code,syr-SY,aii,"macrolanguage, to its most-spoken member, shortened to syr"
+cldr,code,syr,,excluded in crosswalk.csv
+cldr,code,syr-SY,,"excluded in crosswalk.csv, shortened to syr"
 cldr,code,szl,szl,code
 cldr,code,ta,ta,code
 cldr,code,ta-LK,ta,"code, shortened to ta"
@@ -1667,7 +1667,7 @@ corpuscrawler,code,des,des,code
 corpuscrawler,code,dga,dga,code
 corpuscrawler,code,dgi,dgi,code
 corpuscrawler,code,dgz,dgz,code
-corpuscrawler,code,din,dip,"macrolanguage, to its most-spoken member"
+corpuscrawler,code,din,dik,crosswalk.csv
 corpuscrawler,code,dip,dip,code
 corpuscrawler,code,djk,djk,code
 corpuscrawler,code,dln,dln,code
@@ -2223,7 +2223,7 @@ corpuscrawler,code,rn,rn,code
 corpuscrawler,code,rnl,rnl,code
 corpuscrawler,code,ro,ro,code
 corpuscrawler,code,ro-MD,ro,"code, shortened to ro"
-corpuscrawler,code,rom,rmn,"macrolanguage, to its most-spoken member"
+corpuscrawler,code,rom,rmy,crosswalk.csv
 corpuscrawler,code,roo,roo,code
 corpuscrawler,code,rro,rro,code
 corpuscrawler,code,ru,ru,code
@@ -6943,7 +6943,7 @@ hf_hub,code,dij,dij,code
 hf_hub,code,dik,dik,code
 hf_hub,code,dil,dil,code
 hf_hub,code,dim,dim,code
-hf_hub,code,din,dip,"macrolanguage, to its most-spoken member"
+hf_hub,code,din,dik,crosswalk.csv
 hf_hub,code,dio,dio,code
 hf_hub,code,dip,dip,code
 hf_hub,code,diq,diq,code
@@ -7896,6 +7896,7 @@ hf_hub,code,hsi,,not matched
 hf_hub,code,hsl,,not matched
 hf_hub,code,hsn,hsn,code
 hf_hub,code,hss,hss,code
+hf_hub,code,hsy,,not matched
 hf_hub,code,ht,ht,code
 hf_hub,code,hti,hti,code
 hf_hub,code,hto,hto,code
@@ -11220,7 +11221,7 @@ hf_hub,code,rof,rof,code
 hf_hub,code,rog,rog,code
 hf_hub,code,roh,rm,ISO 639-3 code
 hf_hub,code,rol,rol,code
-hf_hub,code,rom,rmn,"macrolanguage, to its most-spoken member"
+hf_hub,code,rom,rmy,crosswalk.csv
 hf_hub,code,ron,ro,ISO 639-3 code
 hf_hub,code,roo,roo,code
 hf_hub,code,rop,rop,code
@@ -11815,7 +11816,7 @@ hf_hub,code,syl,syl,code
 hf_hub,code,sym,sym,code
 hf_hub,code,syn,syn,code
 hf_hub,code,syo,syo,code
-hf_hub,code,syr,aii,"macrolanguage, to its most-spoken member"
+hf_hub,code,syr,,excluded in crosswalk.csv
 hf_hub,code,sys,sys,code
 hf_hub,code,syw,syw,code
 hf_hub,code,syx,syx,code
@@ -22515,7 +22516,7 @@ mediawiki,code,dag,dag,code
 mediawiki,code,de,de,code
 mediawiki,code,de-ch,de,"code, shortened to de"
 mediawiki,code,dga,dga,code
-mediawiki,code,din,dip,"macrolanguage, to its most-spoken member"
+mediawiki,code,din,dik,crosswalk.csv
 mediawiki,code,diq,diq,code
 mediawiki,code,dlg,dlg,code
 mediawiki,code,dsb,dsb,code
@@ -27355,8 +27356,8 @@ open_tools,code,dig_Latn,dig,"code, shortened to dig"
 open_tools,code,dii,dii,code
 open_tools,code,dik-Latn,dik,"code, shortened to dik"
 open_tools,code,dik_Latn,dik,"code, shortened to dik"
-open_tools,code,din,dip,"macrolanguage, to its most-spoken member"
-open_tools,code,din-Latn,dip,"macrolanguage, to its most-spoken member, shortened to din"
+open_tools,code,din,dik,crosswalk.csv
+open_tools,code,din-Latn,dik,"crosswalk.csv, shortened to din"
 open_tools,code,dip-Latn,dip,"code, shortened to dip"
 open_tools,code,dip_Latn,dip,"code, shortened to dip"
 open_tools,code,diq_Latn,diq,"code, shortened to diq"
@@ -29864,7 +29865,7 @@ open_tools,code,ro,ro,code
 open_tools,code,rof,rof,code
 open_tools,code,roh_Latn,rm,"ISO 639-3 code, shortened to roh"
 open_tools,code,rol-Latn,rol,"code, shortened to rol"
-open_tools,code,rom,rmn,"macrolanguage, to its most-spoken member"
+open_tools,code,rom,rmy,crosswalk.csv
 open_tools,code,ron,ro,ISO 639-3 code
 open_tools,code,ron_Cyrl,ro,"ISO 639-3 code, shortened to ron"
 open_tools,code,ron_Latn,ro,"ISO 639-3 code, shortened to ron"
@@ -30248,7 +30249,7 @@ open_tools,code,syl-Sylo,syl,"code, shortened to syl"
 open_tools,code,syl_Beng,syl,"code, shortened to syl"
 open_tools,code,syl_Latn,syl,"code, shortened to syl"
 open_tools,code,syn,syn,code
-open_tools,code,syr,aii,"macrolanguage, to its most-spoken member"
+open_tools,code,syr,,excluded in crosswalk.csv
 open_tools,code,sys,sys,code
 open_tools,code,syw,syw,code
 open_tools,code,szb_Latn,szb,"code, shortened to szb"
@@ -31719,7 +31720,7 @@ opus,code,dhv,dhv,code
 opus,code,did,did,code
 opus,code,dig,dig,code
 opus,code,dik,dik,code
-opus,code,din,dip,"macrolanguage, to its most-spoken member"
+opus,code,din,dik,crosswalk.csv
 opus,code,dip,dip,code
 opus,code,diq,diq,code
 opus,code,dis,dis,code
@@ -32904,7 +32905,7 @@ opus,code,ro,ro,code
 opus,code,roa-rup,,not matched
 opus,code,roa-tara,,not matched
 opus,code,roh,rm,ISO 639-3 code
-opus,code,rom,rmn,"macrolanguage, to its most-spoken member"
+opus,code,rom,rmy,crosswalk.csv
 opus,code,ron,ro,ISO 639-3 code
 opus,code,roo,roo,code
 opus,code,rop,rop,code
@@ -33075,7 +33076,7 @@ opus,code,sxb,sxb,code
 opus,code,sxn,sxn,code
 opus,code,sxu,sxu,code
 opus,code,syl,syl,code
-opus,code,syr,aii,"macrolanguage, to its most-spoken member"
+opus,code,syr,,excluded in crosswalk.csv
 opus,code,sz,,not matched
 opus,code,szb,szb,code
 opus,code,szl,szl,code
@@ -33492,7 +33493,7 @@ regional,code,da,da,code
 regional,code,dag,dag,code
 regional,code,de,de,code
 regional,code,dga,dga,code
-regional,code,din,dip,"macrolanguage, to its most-spoken member"
+regional,code,din,dik,crosswalk.csv
 regional,code,doi,dgo,"macrolanguage, to its most-spoken member"
 regional,code,dsb,dsb,code
 regional,code,dv,dv,code
@@ -33646,7 +33647,7 @@ regional,code,pt,pt,code
 regional,code,qu,qu,code
 regional,code,rm,rm,code
 regional,code,ro,ro,code
-regional,code,rom,rmn,"macrolanguage, to its most-spoken member"
+regional,code,rom,rmy,crosswalk.csv
 regional,code,ru,ru,code
 regional,code,rub,rub,code
 regional,code,ruc,ruc,code
@@ -33680,7 +33681,7 @@ regional,code,sv,sv,code
 regional,code,sw,sw,code
 regional,code,swa,sw,ISO 639-3 code
 regional,code,swh,sw,member scored with its macrolanguage
-regional,code,syr,aii,"macrolanguage, to its most-spoken member"
+regional,code,syr,,excluded in crosswalk.csv
 regional,code,szl,szl,code
 regional,code,ta,ta,code
 regional,code,tcy,tcy,code
@@ -34558,7 +34559,7 @@ sldr,code,dhi,dhi,code
 sldr,code,dia,dia,code
 sldr,code,did,did,code
 sldr,code,dig,dig,code
-sldr,code,din,dip,"macrolanguage, to its most-spoken member"
+sldr,code,din,dik,crosswalk.csv
 sldr,code,dje,dje,code
 sldr,code,dje_Arab,dje,"code, shortened to dje"
 sldr,code,dje_NE,dje,"code, shortened to dje"
@@ -36289,9 +36290,9 @@ sldr,code,syb,syb,code
 sldr,code,syl,syl,code
 sldr,code,syl_Latn,syl,"code, shortened to syl"
 sldr,code,syl_Sylo,syl,"code, shortened to syl"
-sldr,code,syr,aii,"macrolanguage, to its most-spoken member"
-sldr,code,syr_IQ,aii,"macrolanguage, to its most-spoken member, shortened to syr"
-sldr,code,syr_SY,aii,"macrolanguage, to its most-spoken member, shortened to syr"
+sldr,code,syr,,excluded in crosswalk.csv
+sldr,code,syr_IQ,,"excluded in crosswalk.csv, shortened to syr"
+sldr,code,syr_SY,,"excluded in crosswalk.csv, shortened to syr"
 sldr,code,syw,syw,code
 sldr,code,szl,szl,code
 sldr,code,szl_PL,szl,"code, shortened to szl"
@@ -37786,8 +37787,27 @@ vendors,code,am-et,am,"code, shortened to am"
 vendors,code,am-ET,am,"code, shortened to am"
 vendors,code,anp,anp,code
 vendors,code,ar,ar,code
+vendors,code,ar-ae,ar,"code, shortened to ar"
+vendors,code,ar-bh,ar,"code, shortened to ar"
+vendors,code,ar-dz,ar,"code, shortened to ar"
+vendors,code,ar-eg,ar,"code, shortened to ar"
+vendors,code,ar-il,ar,"code, shortened to ar"
+vendors,code,ar-iq,ar,"code, shortened to ar"
+vendors,code,ar-jo,ar,"code, shortened to ar"
+vendors,code,ar-kw,ar,"code, shortened to ar"
+vendors,code,ar-lb,ar,"code, shortened to ar"
+vendors,code,ar-ly,ar,"code, shortened to ar"
+vendors,code,ar-ma,ar,"code, shortened to ar"
+vendors,code,ar-mr,ar,"code, shortened to ar"
+vendors,code,ar-om,ar,"code, shortened to ar"
+vendors,code,ar-ps,ar,"code, shortened to ar"
+vendors,code,ar-qa,ar,"code, shortened to ar"
 vendors,code,ar-sa,ar,"code, shortened to ar"
 vendors,code,ar-SA,ar,"code, shortened to ar"
+vendors,code,ar-sd,ar,"code, shortened to ar"
+vendors,code,ar-sy,ar,"code, shortened to ar"
+vendors,code,ar-td,ar,"code, shortened to ar"
+vendors,code,ar-tn,ar,"code, shortened to ar"
 vendors,code,as,as,code
 vendors,code,as-in,as,"code, shortened to as"
 vendors,code,as-IN,as,"code, shortened to as"
@@ -37875,6 +37895,7 @@ vendors,code,eu,eu,code
 vendors,code,eu-es,eu,"code, shortened to eu"
 vendors,code,eu-ES,eu,"code, shortened to eu"
 vendors,code,fa,fa,code
+vendors,code,fa-af,prs,crosswalk.csv
 vendors,code,fa-AF,prs,crosswalk.csv
 vendors,code,fa-ir,fa,"code, shortened to fa"
 vendors,code,fa-IR,fa,"code, shortened to fa"
@@ -38158,7 +38179,7 @@ vendors,code,sv-SE,sv,"code, shortened to sv"
 vendors,code,sw,sw,code
 vendors,code,sw-ke,sw,"code, shortened to sw"
 vendors,code,sw-KE,sw,"code, shortened to sw"
-vendors,code,syr,aii,"macrolanguage, to its most-spoken member"
+vendors,code,syr,,excluded in crosswalk.csv
 vendors,code,ta,ta,code
 vendors,code,ta-in,ta,"code, shortened to ta"
 vendors,code,ta-IN,ta,"code, shortened to ta"
@@ -38508,7 +38529,7 @@ vendors,name,Chinese (Simplified) — Pinyin (QWERTY),cmn,name
 vendors,name,Chinese (Simplified) — Shuangpin,cmn,name
 vendors,name,Chinese (Simplified) — Stroke,cmn,name
 vendors,name,Chinese (Simplified) — Wubi,cmn,name
-vendors,name,Chinese (Simplified/Traditional/Hong Kong),cmn,"name, qualifier dropped: chinese"
+vendors,name,Chinese (Simplified/Traditional/Hong Kong),cmn,name
 vendors,name,Chinese (Traditional - Hong-Kong) *,yue,name
 vendors,name,Chinese (Traditional - Taiwan) *,cmn,"name, qualifier dropped: chinese"
 vendors,name,Chinese (Traditional),cmn,name
@@ -38527,7 +38548,7 @@ vendors,name,"Chinese, Cantonese, Traditional",yue,name
 vendors,name,"Chinese, Mandarin, Simplified",cmn,"name, as Chinese"
 vendors,name,"Chinese, Mandarin, Traditional",cmn,"name, as Chinese"
 vendors,name,"Chinese, Simplified",cmn,name
-vendors,name,"Chinese, Traditional (Hong Kong)",cmn,"name, qualifier dropped: chinese traditional"
+vendors,name,"Chinese, Traditional (Hong Kong)",yue,name
 vendors,name,"Chinese, Traditional (Taiwan)",cmn,"name, qualifier dropped: chinese traditional"
 vendors,name,Chipaya,cap,name
 vendors,name,Chiquitano,cax,name
@@ -38584,7 +38605,7 @@ vendors,name,Dhivehi (English),dv,"name, qualifier dropped: dhivehi"
 vendors,name,Dhundhari,dhd,name
 vendors,name,"Dhundhari, Transliteration",dhd,"name, as Dhundhari"
 vendors,name,Dii,dur,name
-vendors,name,Dinka,dip,name
+vendors,name,Dinka,dik,name
 vendors,name,Diriku,diu,name
 vendors,name,Ditammari,tbz,name
 vendors,name,Dogri,dgo,name
@@ -39465,7 +39486,7 @@ vendors,name,Rapa Nui,rap,name
 vendors,name,Rejang,rej,name
 vendors,name,Rinconada Bikol,bto,name
 vendors,name,Rohingya,rhg,name
-vendors,name,Romani (Latvia),rmn,"name, qualifier dropped: romani"
+vendors,name,Romani (Latvia),rmy,"name, qualifier dropped: romani"
 vendors,name,Romanian,ro,name
 vendors,name,Romanian (Moldova),ro,"name, qualifier dropped: romanian"
 vendors,name,Romanian (Romania),ro,"name, qualifier dropped: romanian"
@@ -40311,7 +40332,7 @@ wikipedia,code,da,da,code
 wikipedia,code,dag,dag,code
 wikipedia,code,de,de,code
 wikipedia,code,dga,dga,code
-wikipedia,code,din,dip,"macrolanguage, to its most-spoken member"
+wikipedia,code,din,dik,crosswalk.csv
 wikipedia,code,diq,diq,code
 wikipedia,code,dsb,dsb,code
 wikipedia,code,dtp,dtp,code
@@ -40654,7 +40675,7 @@ wikipedia_views,code,da,da,code
 wikipedia_views,code,dag,dag,code
 wikipedia_views,code,de,de,code
 wikipedia_views,code,dga,dga,code
-wikipedia_views,code,din,dip,"macrolanguage, to its most-spoken member"
+wikipedia_views,code,din,dik,crosswalk.csv
 wikipedia_views,code,diq,diq,code
 wikipedia_views,code,dsb,dsb,code
 wikipedia_views,code,dtp,dtp,code
