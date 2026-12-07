@@ -21,7 +21,7 @@
    "ranks": "201–1,000",
    "languages": 800,
    "median_range": 284,
-   "within_10pct": 0.13
+   "within_10pct": 0.129
   },
   {
    "ranks": "1,001 and below",
@@ -190,9 +190,9 @@
    "spearman": 0.9999,
    "moved_10_in_top_300": 6,
    "largest": {
-    "name": "Kipsigis",
-    "from": 226,
-    "to": 256
+    "name": "Konzo",
+    "from": 298,
+    "to": 328
    }
   },
   {

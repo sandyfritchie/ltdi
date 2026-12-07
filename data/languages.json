@@ -53701,8 +53701,12 @@
   "scope": "LANGUAGE",
   "speakers": 4600000,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "hans"
+  ],
+  "script_names": [
+   "Han (Simplified)"
+  ],
   "countries": [
    {
     "code": "cn",
@@ -255383,8 +255387,12 @@
   "scope": "LANGUAGE",
   "speakers": 4000,
   "members": [],
-  "scripts": [],
-  "script_names": [],
+  "scripts": [
+   "hans"
+  ],
+  "script_names": [
+   "Han (Simplified)"
+  ],
   "countries": [
    {
     "code": "cn",
