@@ -662,4 +662,4 @@ ParlaSpeech 4.0,pl,1000,CC BY-SA 4.0,https://clarinsi.github.io/parlaspeech/,Pol
 ParlaSpeech 4.0,sr,900,CC BY-SA 4.0,https://clarinsi.github.io/parlaspeech/,Serbian national parliament speeches aligned with transcripts (CLARIN.SI),published
 ParlaSpeech 4.0,sl,4100,CC BY-SA 4.0,https://clarinsi.github.io/parlaspeech/,Slovenian national parliament speeches aligned with transcripts (CLARIN.SI; distinct from VoxPopuli European Parliament),published
 BembaSpeech,bem,24.5,CC BY-NC-ND 4.0,https://github.com/csikasote/BembaSpeech,"Read Bemba speech (14,438 utterances, 24.5 hours); non-commercial licence",published
-JSUT,ja,10,CC BY-SA 4.0 (non-commercial research),https://sites.google.com/site/shinnosuketakamichi/publication/jsut,Single-speaker Japanese read speech (University of Tokyo); non-commercial research licence,published
+JSUT,ja,10,Research and personal use (audio); CC BY-SA 4.0 (text),https://sites.google.com/site/shinnosuketakamichi/publication/jsut,"Single-speaker Japanese read speech (University of Tokyo); audio for research and personal use only, commercial use by agreement; no redistribution",published

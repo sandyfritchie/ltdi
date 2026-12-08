@@ -156,15 +156,6 @@ def build() -> dict[str, dict]:
         if pid and iso:
             ph_iso.setdefault(iso, pid)
 
-    # Global Recordings Network (GRN): ISO 639-3 codes present in data/sources/rolv_codes.csv
-    grn_iso: set[str] = set()
-    rolv_path = DATA / "sources" / "rolv_codes.csv"
-    if rolv_path.exists():
-        for r in csv.DictReader(rolv_path.open(encoding="utf-8-sig")):
-            code3 = (r.get("LanguageCode") or "").strip().lower()
-            if code3:
-                grn_iso.add(code3)
-
     out: dict[str, dict] = {}
     for l in langs:
         code = l["code"]
@@ -189,8 +180,6 @@ def build() -> dict[str, dict]:
             entry["unimorph"] = [unimorph[code][0], unimorph[code][1]]
         if code in wiktionary:
             entry["wiktionary"] = [wiktionary[code][0], wiktionary[code][1]]
-        if iso and iso in grn_iso:
-            entry["grn"] = 1
         if entry:
             out[code] = entry
     return out
@@ -208,8 +197,7 @@ def main() -> None:
           f"Grambank={sum('grambank' in v for v in r_out.values())}, "
           f"PHOIBLE={sum('phoible' in v for v in r_out.values())}, "
           f"UniMorph={sum('unimorph' in v for v in r_out.values())}, "
-          f"Wiktionary={sum('wiktionary' in v for v in r_out.values())}, "
-          f"GRN={sum('grn' in v for v in r_out.values())})")
+          f"Wiktionary={sum('wiktionary' in v for v in r_out.values())})")
 
 
 if __name__ == "__main__":

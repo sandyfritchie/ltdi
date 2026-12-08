@@ -2,7 +2,8 @@
 # romanisation: from CLDR's name for the language in its own locale, the native name in the infobox of the
 # language's Wikipedia article (tools/find_autonyms.py finds candidates), or another named source. An empty
 # autonym leaves the language without one, where none in its main script was found. A row with a script
-# gives its name in another of its listed scripts, shown after the main one.
+# gives its name in another of its listed scripts, shown after the main one. Wikidata's native label (P1705) is
+# used only where it is in the language itself: not an Indonesian "bahasa X" label, nor one string in several scripts.
 code,script,autonym,source,url
 aae,,arbërisht,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
 aaf,,ഏറനാടൻ ഭാഷ ا٘يرَناڊَن,Wikipedia: Eranadan language (infobox native name),https://en.wikipedia.org/wiki/Eranadan_language
@@ -20,7 +21,6 @@ abn,,Abuan,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blo
 abp,,Ayta Abellen,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/abp.xml
 abt,,Abulas,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/abt.xml
 abx,,Inabaknon,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/abx.xml
-abz,,bahasa Abui,Wikidata (P1705),https://www.wikidata.org/wiki/Q2822110
 aca,,Achawa,Wikipedia: Achagua language (infobox native name),https://en.wikipedia.org/wiki/Achagua_language
 acd,,Gikyode,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/acd.xml
 acr,,Achiʼ,Wikipedia: Achi language (infobox native name),https://en.wikipedia.org/wiki/Achi_language
@@ -30,8 +30,6 @@ acz,,ɡə-rəmɛ,Wikipedia: Acheron language (infobox native name),https://en.wi
 adb,,Adabe,Wikidata (P1705),https://www.wikidata.org/wiki/Q3327339
 ade,,Gɩdɩrɛ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/ade.xml
 adj,,Mɔjukru,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/adj.xml
-adn,,bahasa Adang,Wikidata (P1705),https://www.wikidata.org/wiki/Q3398276
-adr,,bahasa Adonara,Wikidata (P1705),https://www.wikidata.org/wiki/Q4684505
 adz,,Adzera,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/adz.xml
 aeb,,تونسي,Wikipedia: Tunisian Arabic (infobox native name),https://en.wikipedia.org/wiki/Tunisian_Arabic
 aem,,Cmbrau,Wikipedia: Arem language (infobox native name),https://en.wikipedia.org/wiki/Arem_language
@@ -41,9 +39,7 @@ aeu,,Gaolkheel,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr
 aey,,Amele,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/aey.xml
 afn,,Défàkà,Wikipedia: Defaka language (infobox native name),https://en.wikipedia.org/wiki/Defaka_language
 afo,,Afu,Wikipedia: Eloyi language (infobox native name),https://en.wikipedia.org/wiki/Eloyi_language
-afz,,bahasa Aliki,Wikidata (P1705),https://www.wikidata.org/wiki/Q7075258
 agd,,Agarabi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/agd.xml
-agf,,bahasa Arguni Bay,Wikidata (P1705),https://www.wikidata.org/wiki/Q12473346
 agj,,ዐርጎባ,Wikipedia: Argobba language (infobox native name),https://en.wikipedia.org/wiki/Argobba_language
 agm,,Aŋaataha,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/agm.xml
 agn,,Agutaynen,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/agn.xml
@@ -53,7 +49,6 @@ agt,,Agta,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob
 agu,,Qa'yol,Wikipedia: Awakatek language (infobox native name),https://en.wikipedia.org/wiki/Awakatek_language
 agx,,агъул чӀал,Wikipedia: Aghul language (infobox native name),https://en.wikipedia.org/wiki/Aghul_language
 aha,,Ayɩnda,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/aha.xml
-ahh,,bahasa Aghu,Wikidata (P1705),https://www.wikidata.org/wiki/Q3436645
 ahl,,Igo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/ahl.xml
 aho,,𑜁𑜪𑜨 𑜄𑜩 𑜒𑜑𑜪𑜨,Wikipedia: Ahom language (infobox native name),https://en.wikipedia.org/wiki/Ahom_language
 ahr,,अहिराणी,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
@@ -65,13 +60,9 @@ aig,,Aanteegan an' Baabyuudan,Wikimedia language-data,https://github.com/wikimed
 aij,,לשניד נשן,Wikipedia: Inter-Zab Jewish Neo-Aramaic (infobox native name),https://en.wikipedia.org/wiki/Inter-Zab_Jewish_Neo-Aramaic
 ain,,アイヌ イタㇰ,Wikipedia: Ainu language (infobox native name),https://en.wikipedia.org/wiki/Ainu_language
 aio,,ဢႝတွꩫ်,Wikipedia: Aiton language (infobox native name),https://en.wikipedia.org/wiki/Aiton_language
-aip,,bahasa Burumakok,Wikidata (P1705),https://www.wikidata.org/wiki/Q5000984
-air,,bahasa Adora,Wikidata (P1705),https://www.wikidata.org/wiki/Q3321131
 ait,,Ahopovo,Wikipedia: Arikem language (infobox native name),https://en.wikipedia.org/wiki/Arikem_language
 aiw,,አፋን፡ኣሪ፡,Wikipedia: Aari language (infobox native name),https://en.wikipedia.org/wiki/Aari_language
-akc,,bahasa Amberbaken,Wikidata (P1705),https://www.wikidata.org/wiki/Q3327139
 ake,,Kapon,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/ake.xml
-akg,,bahasa Anakalangu,Wikidata (P1705),https://www.wikidata.org/wiki/Q4750964
 akh,,Angal Heneng,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/akh.xml
 akp,,Siwu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/akp.xml
 akr,,sorosoro-ni Raki,Wikipedia: Araki language (infobox native name),https://en.wikipedia.org/wiki/Araki_language
@@ -95,11 +86,9 @@ amn,,Awai,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob
 amp,,Alamblak,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/amp.xml
 amr,,Aratbuten huaʼa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/amr.xml
 amu,,Ñomndaa,Wikipedia: Guerrero Amuzgo language (infobox native name),https://en.wikipedia.org/wiki/Guerrero_Amuzgo_language
-amv,,bahasa Ambelau,Wikidata (P1705),https://www.wikidata.org/wiki/Q2669214
 amw,,ܣܪܝܘܢ,Wikipedia: Western Neo-Aramaic (infobox native name),https://en.wikipedia.org/wiki/Western_Neo-Aramaic
 amx,,Anmatyerr,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/amx.xml
 anb,,Katsakáti,Wikipedia: Andoa language (infobox native name),https://en.wikipedia.org/wiki/Andoa_language
-and,,bahasa Ansus,Wikidata (P1705),https://www.wikidata.org/wiki/Q3513300
 ani,,къӀаваннаб мицӀцӀи,Wikipedia: Andi language (infobox native name),https://en.wikipedia.org/wiki/Andi_language
 ank,,Ga̱mai,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/ank.xml
 anl,,Anu,Wikipedia: Anu-Hkongso language (infobox native name),https://en.wikipedia.org/wiki/Anu-Hkongso_language
@@ -108,10 +97,8 @@ anr,,आंध,Wikipedia: Andh language (infobox native name),https://en.wikiped
 anv,,Anyah,Wikipedia: Denya language (infobox native name),https://en.wikipedia.org/wiki/Denya_language
 aoc,,Ingarikó,Wikipedia: Pemon language (infobox native name),https://en.wikipedia.org/wiki/Pemon_language
 aoi,,Amamalya Ayakwa,Wikipedia: Anindilyakwa language (infobox native name),https://en.wikipedia.org/wiki/Anindilyakwa_language
-aol,,bahasa Alor,Wikidata (P1705),https://www.wikidata.org/wiki/Q3332062
 aom,,Ömie,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/aom.xml
 aon,,Weri,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/aon.xml
-aos,,bahasa Arso,Wikidata (P1705),https://www.wikidata.org/wiki/Q7676018
 apb,,Saꞌa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/apb.xml
 apf,,Pahanan,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/apf.xml
 aph,,आठपहरिया,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/aph.xml
@@ -123,7 +110,6 @@ apr,,Arop-Lokep,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sld
 aps,,Orop,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/aps.xml
 apu,,Pupĩkaru Sãkire,Wikipedia: Apurinã language (infobox native name),https://en.wikipedia.org/wiki/Apurin%C3%A3_language
 apw,,Ndee biyáti',Wikipedia: Western Apache language (infobox native name),https://en.wikipedia.org/wiki/Western_Apache_language
-apx,,bahasa Aputai,Wikidata (P1705),https://www.wikidata.org/wiki/Q12473343
 apz,,Ampeeli,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/apz.xml
 aqc,,аршаттен чӀат,Wikipedia: Archi language (infobox native name),https://en.wikipedia.org/wiki/Archi_language
 aqp,,Ishakkoy,Wikipedia: Atakapa language (infobox native name),https://en.wikipedia.org/wiki/Atakapa_language
@@ -157,7 +143,6 @@ auj,,Jlan n Awilen,Wikipedia: Awjila language (infobox native name),https://en.w
 auq,,Korur,Wikipedia: Anus language (infobox native name),https://en.wikipedia.org/wiki/Anus_language
 aut,,Reo Tuha‘a pae,Wikipedia: Austral language (infobox native name),https://en.wikipedia.org/wiki/Austral_language
 auu,,Auye,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/auu.xml
-auw,,bahasa Awje,Wikidata (P1705),https://www.wikidata.org/wiki/Q3513326
 auy,,Awiyaana,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/auy.xml
 avl,,بدوي,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/avl.xml
 avn,,Sì-yà,Wikipedia: Avatime language (infobox native name),https://en.wikipedia.org/wiki/Avatime_language
@@ -166,13 +151,8 @@ avu,,Ãvõkáyã,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sl
 avv,,Ãwa,Wikipedia: Avá-Canoeiro language (infobox native name),https://en.wikipedia.org/wiki/Av%C3%A1-Canoeiro_language
 awb,,Ahwa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/awb.xml
 awe,,Awytyza ti’ingku,Wikipedia: Awetí language (infobox native name),https://en.wikipedia.org/wiki/Awet%C3%AD_language
-awh,,bahasa Awbono,Wikidata (P1705),https://www.wikidata.org/wiki/Q3446684
 awn,,አውጚ,Wikipedia: Awngi language (infobox native name),https://en.wikipedia.org/wiki/Awngi_language
 awo,,Yěbù,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/awo.xml
-awr,,bahasa Awera,Wikidata (P1705),https://www.wikidata.org/wiki/Q56379
-aws,,bahasa Awyu selatan,Wikidata (P1705),https://www.wikidata.org/wiki/Q12633986
-awv,,bahasa Awyu Jair,Wikidata (P1705),https://www.wikidata.org/wiki/Q16110177
-awy,,bahasa Awyu Edera,Wikidata (P1705),https://www.wikidata.org/wiki/Q12630425
 axl,,Alenjerntarrpe,Wikipedia: Lower Arrernte language (infobox native name),https://en.wikipedia.org/wiki/Lower_Arrernte_language
 ayh,,اللهجة الحضرمية,Wikipedia: Hadhrami Arabic (infobox native name),https://en.wikipedia.org/wiki/Hadhrami_Arabic
 ayz,,Mai Brat,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/ayz.xml
@@ -180,15 +160,12 @@ az,cyrl,азәрбајҹан,Unicode CLDR (az-Cyrl locale's name for the languag
 azg,,Jnꞌoon,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/azg.xml
 azo,,Mbɨ̂wiŋə,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/a/azo.xml
 bac,,Basa Baduy,Wikipedia: Baduy language (infobox native name),https://en.wikipedia.org/wiki/Baduy_language
-baj,,bahasa Barakai,Wikidata (P1705),https://www.wikidata.org/wiki/Q3502030
 bao,,Bará,Wikipedia: Waimajã language (infobox native name),https://en.wikipedia.org/wiki/Waimaj%C3%A3_language
 bav,,gháŋ vəŋóo,Wikipedia: Vengo language (infobox native name),https://en.wikipedia.org/wiki/Vengo_language
 bax,,Shü Pamom,Wikipedia: Bamum language (lead),https://en.wikipedia.org/wiki/Bamum_language
-bay,,bahasa Batuley,Wikidata (P1705),https://www.wikidata.org/wiki/Q8828787
 bbb,,Barai,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bbb.xml
 bbc,,Hata Batak Toba,Wikipedia: Toba Batak language (infobox native name),https://en.wikipedia.org/wiki/Toba_Batak_language
 bbd,,Fulumu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bbd.xml
-bbf,,bahasa Baibai,Wikidata (P1705),https://www.wikidata.org/wiki/Q56902
 bbk,,Gaʼa-Kejom,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bbk.xml
 bbl,,ბაცბა მოტტ,Wikipedia: Bats language (infobox native name),https://en.wikipedia.org/wiki/Bats_language
 bcf,,Bamu Owera,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bcf.xml
@@ -206,32 +183,21 @@ bdl,,Bajo,Wikidata (P1705),https://www.wikidata.org/wiki/Q2880038
 bdm,,Yedǝnami,Wikipedia: Yedina language (infobox native name),https://en.wikipedia.org/wiki/Yedina_language
 bds,,Burungaisoo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bds.xml
 bdv,,ବଡ଼ ପରଜା,Wikipedia: Bodo Parja language (infobox native name),https://en.wikipedia.org/wiki/Bodo_Parja_language
-bdw,,bahasa Baham,Wikidata (P1705),https://www.wikidata.org/wiki/Q3513309
-bdx,,bahasa Budong-Budong,Wikidata (P1705),https://www.wikidata.org/wiki/Q4985158
 bea,,Dane-ẕaa Ẕáágéʔ,Wikipedia: Dane-zaa language (infobox native name),https://en.wikipedia.org/wiki/Dane-zaa_language
 bec,,Iceve,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bec.xml
-bed,,bahasa Bedoanas,Wikidata (P1705),https://www.wikidata.org/wiki/Q4879330
 beh,,Byali,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/beh.xml
 bej,,تُبڈاوِ,Wikipedia: Beja language (infobox native name),https://en.wikipedia.org/wiki/Beja_language
 bej,latn,Bidhaawyeet,Wikipedia: Beja language,https://en.wikipedia.org/wiki/Beja_language
-bep,,bahasa Behoa,Wikidata (P1705),https://www.wikidata.org/wiki/Q8840465
-beu,,bahasa Blagar,Wikidata (P1705),https://www.wikidata.org/wiki/Q4923846
 bex,,Mödö,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bex.xml
 bfb,,बरेली,Global Recordings Network (vernacular name),https://globalrecordings.net/en/language/7778
 bfd,,Bɨfɨɨ̀,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bfd.xml
-bfe,,bahasa Betaf,Wikidata (P1705),https://www.wikidata.org/wiki/Q4897329
 bfm,,Bafmeng,Wikipedia: Mmen language (infobox native name),https://en.wikipedia.org/wiki/Mmen_language
-bfn,,bahasa Bunak,Wikidata (P1705),https://www.wikidata.org/wiki/Q35101
 bfq,,படக,Wikipedia: Badaga language (infobox native name),https://en.wikipedia.org/wiki/Badaga_language
 bfq,knda,ಬಡಗ,Wikipedia: Badaga language,https://en.wikipedia.org/wiki/Badaga_language
 bfu,,𑚌𑚗𑚷𑚯,Wikipedia: Bunan language (infobox native name),https://en.wikipedia.org/wiki/Bunan_language
 bfw,,ବଣ୍ଡା,Wikipedia: Bonda language (infobox native name),https://en.wikipedia.org/wiki/Bonda_language
-bgb,,bahasa Bobongko,Wikidata (P1705),https://www.wikidata.org/wiki/Q4935896
 bgj,,sɔ́ŋnə́ ŋgbáŋlɛ,Wikipedia: Bangolan language (infobox native name),https://en.wikipedia.org/wiki/Bangolan_language
 bgs,,Tagabawà,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bgs.xml
-bgv,,bahasa Bipim,Wikidata (P1705),https://www.wikidata.org/wiki/Q4915439
-bgy,,bahasa Benggoi,Wikidata (P1705),https://www.wikidata.org/wiki/Q4887742
-bhc,,bahasa Biga,Wikidata (P1705),https://www.wikidata.org/wiki/Q2902375
 bhd,,भद्रवाही,Wikipedia: Bhadarwahi language (infobox native name),https://en.wikipedia.org/wiki/Bhadarwahi_language
 bhd,arab,بھدرواہی,Wikipedia: Bhadarwahi language,https://en.wikipedia.org/wiki/Bhadarwahi_language
 bhg,,Binandere,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bhg.xml
@@ -242,7 +208,6 @@ bht,,भटियाली,Wikipedia: Bhateali (infobox native name),https://en.
 bhv,,Bahau,Wikidata (P1705),https://www.wikidata.org/wiki/Q3502039
 bhw,,wós Vyak,Wikipedia: Biak language (infobox native name),https://en.wikipedia.org/wiki/Biak_language
 bhy,,eBhele,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bhy.xml
-bhz,,bahasa Bada',Wikidata (P1705),https://www.wikidata.org/wiki/Q4840520
 big,,Biangai,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/big.xml
 bim,,Mɔɔr,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bim.xml
 bio,,Nai,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bio.xml
@@ -259,18 +224,14 @@ bkc,,Baka,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob
 bkd,,Binukid,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bkd.xml
 bkh,,Bakoko,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bkh.xml
 bki,,Baki,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bki.xml
-bkl,,bahasa Sewan Teteris,Wikidata (P1705),https://www.wikidata.org/wiki/Q378743
 bkq,,Kurâ,Wikipedia: Bakairi language (infobox native name),https://en.wikipedia.org/wiki/Bakairi_language
 bkv,,Ebekwara,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bkv.xml
 bkw,,Bɛkwyel,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bkw.xml
 blc,,ItNuxalkmc,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
-bld,,bahasa Bolango,Wikidata (P1705),https://www.wikidata.org/wiki/Q3450578
-blj,,bahasa Bolongan,Wikidata (P1705),https://www.wikidata.org/wiki/Q9229310
 bll,,Tanêksąyaa,Wikipedia: Biloxi language (infobox native name),https://en.wikipedia.org/wiki/Biloxi_language
 blo,,anii kagɩja,Unicode CLDR (blo locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/blo/languages.json
 blq,,Paluai,Wikipedia: Baluan-Pam language (infobox native name),https://en.wikipedia.org/wiki/Baluan-Pam_language
 blr,,Plang,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/blr.xml
-bls,,bahasa Balaisang,Wikidata (P1705),https://www.wikidata.org/wiki/Q4849796
 blw,,Finarangaw,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/blw.xml
 blx,,Ayta Mag-Indi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/blx.xml
 blz,,Wurung Balantak,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/blz.xml
@@ -286,9 +247,6 @@ bng,,Benga,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blo
 bnm,,Batanga,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bnm.xml
 bno,,Asi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bno.xml
 bnp,,Bakovi,Wikipedia: Bola language (Austronesian) (infobox native name),https://en.wikipedia.org/wiki/Bola_language_%28Austronesian%29
-bnq,,bahasa Bantik,Wikidata (P1705),https://www.wikidata.org/wiki/Q2883521
-bnu,,bahasa Bentong,Wikidata (P1705),https://www.wikidata.org/wiki/Q4890644
-bnv,,bahasa Bonerif,Wikidata (P1705),https://www.wikidata.org/wiki/Q4941733
 boa,,Meamuyna,Wikipedia: Bora language (infobox native name),https://en.wikipedia.org/wiki/Bora_language
 boh,,Kiboma,Wikipedia: Boma language (infobox native name),https://en.wikipedia.org/wiki/Boma_language
 boj,,Anjam,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/boj.xml
@@ -296,20 +254,13 @@ bol,,bòo pìkkà,Wikimedia language-data,https://github.com/wikimedia/language-
 bon,,Bine,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bon.xml
 bor,,Boe Wadáru,Wikipedia: Bororo language (infobox native name),https://en.wikipedia.org/wiki/Bororo_language
 bov,,Tuwuli,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bov.xml
-bpg,,bahasa Armopa,Wikidata (P1705),https://www.wikidata.org/wiki/Q4941860
 bph,,буйхалъи мицIцIи,Wikipedia: Botlikh language (infobox native name),https://en.wikipedia.org/wiki/Botlikh_language
-bpp,,bahasa Kaure,Wikidata (P1705),https://www.wikidata.org/wiki/Q20526532
-bpq,,basa Indonesia Banda,Wikidata (P1705),https://www.wikidata.org/wiki/Q12473442
 bpt,,Eibole,Wikipedia: Barrow Point language (infobox native name),https://en.wikipedia.org/wiki/Barrow_Point_language
-bpz,,bahasa Bilba,Wikidata (P1705),https://www.wikidata.org/wiki/Q8843362
-bqb,,bahasa Bagusa,Wikidata (P1705),https://www.wikidata.org/wiki/Q4842178
 bqj,,Banjaal,Wikipedia: Bandial language (infobox native name),https://en.wikipedia.org/wiki/Bandial_language
 bqp,,Bisã,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bqp.xml
-bqq,,bahasa Biri,Wikidata (P1705),https://www.wikidata.org/wiki/Q56382
 bqz,,Mkaaʾ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bqz.xml
 brh,,براہوئی,Wikipedia: Brahui language (infobox native name),https://en.wikipedia.org/wiki/Brahui_language
 brn,,Brúnkajk,Wikipedia: Boruca language (infobox native name),https://en.wikipedia.org/wiki/Boruca_language
-brs,,bahasa Baras,Wikidata (P1705),https://www.wikidata.org/wiki/Q8827053
 bru,,Van Kieu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bru.xml
 brx,,बर’,Unicode CLDR (brx locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/brx/languages.json
 brz,,Bel,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/brz.xml
@@ -320,38 +271,28 @@ bsj,,Bangjinge,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr
 bsn,,Jãnerã-Eduria Oca,Wikipedia: Barasana-Eduria language (infobox native name),https://en.wikipedia.org/wiki/Barasana-Eduria_language
 bsp,,Baga Sitemu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bsp.xml
 bst,,ባስኬ፟ት,Wikipedia: Basketo language (infobox native name),https://en.wikipedia.org/wiki/Basketo_language
-bsu,,bahasa Bahonsuai,Wikidata (P1705),https://www.wikidata.org/wiki/Q2879298
-bth,,bahasa Biatah,Wikidata (P1705),https://www.wikidata.org/wiki/Q2900881
-bti,,bahasa Burate,Wikidata (P1705),https://www.wikidata.org/wiki/Q56900
-btj,,bahasa Batjan,Wikidata (P1705),https://www.wikidata.org/wiki/Q8828608
 buc,,bushi-majunga,Wikipedia: Bushi language (infobox native name),https://en.wikipedia.org/wiki/Bushi_language
 bug,,Basa Ugi,Wikipedia: Buginese language (infobox native name),https://en.wikipedia.org/wiki/Buginese_language
 buk,,Bugawac,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/buk.xml
 buo,,Puuiŋ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/buo.xml
-bup,,bahasa Bosoa,Wikidata (P1705),https://www.wikidata.org/wiki/Q5002001
 bus,,Zogben,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bus.xml
 bvb,,Böbë,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bvb.xml
 bvd,,Baeggu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bvd.xml
 bvr,,Burarra,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bvr.xml
-bvt,,bahasa Bati,Wikidata (P1705),https://www.wikidata.org/wiki/Q4869253
 bwd,,Bwainiu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bwd.xml
 bwj,,Làa làa Bũamu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bwj.xml
 bxh,,Buhutu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bxh.xml
 bye,,Pouye,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bye.xml
-byl,,bahasa Bayono,Wikidata (P1705),https://www.wikidata.org/wiki/Q3503856
 byn,,Blin,Wikipedia: Bilen language (infobox native name),https://en.wikipedia.org/wiki/Bilen_language
 byn,ethi,ብሊን,Wikipedia: Bilen language,https://en.wikipedia.org/wiki/Bilen_language
 byr,,Yɨꞌmayagaala,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/byr.xml
 bys,,nyuwa Ɓuurak,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bys.xml
 byx,,Qaqet,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/byx.xml
 bza,,Bandí,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bza.xml
-bzb,,bahasa Imbao’o,Wikidata (P1705),https://www.wikidata.org/wiki/Q4754487
 bzd,,Su Uhtuk,Wikipedia: Bribri language (infobox native name),https://en.wikipedia.org/wiki/Bribri_language
 bzf,,Yangoru,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bzf.xml
 bzh,,Veriinġ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bzh.xml
 bzi,,บี่ซู่,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bzi.xml
-bzn,,bahasa Boano,Wikidata (P1705),https://www.wikidata.org/wiki/Q4931255
-bzu,,bahasa Boromeso,Wikidata (P1705),https://www.wikidata.org/wiki/Q56746
 bzw,,Rubassa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bzw.xml
 caa,,Ch'orti',Wikipedia: Chʼortiʼ language (infobox native name),https://en.wikipedia.org/wiki/Ch%CA%BCorti%CA%BC_language
 cac,,Koti',Wikipedia: Chuj language (infobox native name),https://en.wikipedia.org/wiki/Chuj_language
@@ -429,7 +370,6 @@ clm,,nəxʷsƛ̕ay̕əmúcən,Wikipedia: Klallam language (infobox native name),
 clu,,Caluyanun,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/c/clu.xml
 cme,,Cerma,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/c/cme.xml
 cmi,,Ẽbẽra bed̶ea,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/c/cmi.xml
-cml,,bahasa Campalagian,Wikidata (P1705),https://www.wikidata.org/wiki/Q5027893
 cmm,,Mihshikamiia,Wikipedia: Mitchigamea language (infobox native name),https://en.wikipedia.org/wiki/Mitchigamea_language
 cmn,,普通话,"Wikipedia: Standard Chinese (Putonghua, its name in mainland China)",https://en.wikipedia.org/wiki/Standard_Chinese
 cmn,hant,國語,"Wikipedia: Standard Chinese (Guoyu, its name in Taiwan)",https://en.wikipedia.org/wiki/Standard_Chinese
@@ -515,17 +455,12 @@ dal,,numma guhooni,Wikipedia: Dahalo language (infobox native name),https://en.w
 daq,,,"None in its main script in CLDR, Wikipedia or elsewhere found: left out",
 dba,,Baŋgɛri-mɛ,Wikipedia: Bangime language (infobox native name),https://en.wikipedia.org/wiki/Bangime_language
 dbd,,Nən Nyiyo Daddɨya,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/dbd.xml
-dbe,,bahasa Dabe,Wikidata (P1705),https://www.wikidata.org/wiki/Q5207451
-dbf,,bahasa Dosobou,Wikidata (P1705),https://www.wikidata.org/wiki/Q12953516
-dbn,,bahasa Duriankere,Wikidata (P1705),https://www.wikidata.org/wiki/Q5316627
 dbq,,Ma Daba,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/dbq.xml
 dcc,,دکنی,Wikipedia: Deccani language (infobox native name),https://en.wikipedia.org/wiki/Deccani_language
 ddn,,Songhay,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/ddn.xml
 ddo,,цезйас мец,Wikipedia: Tsez language (infobox native name),https://en.wikipedia.org/wiki/Tsez_language
 ded,,Dedua,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/ded.xml
 deh,,دهواری,Wikipedia: Dehwari language (infobox native name),https://en.wikipedia.org/wiki/Dehwari_language
-dei,,bahasa Demisa,Wikidata (P1705),https://www.wikidata.org/wiki/Q56380
-dem,,bahasa Dem,Wikidata (P1705),https://www.wikidata.org/wiki/Q5254989
 der,,দেউৰী,Wikipedia: Deori language (infobox native name),https://en.wikipedia.org/wiki/Deori_language
 des,,Winá,Wikipedia: Desano language (infobox native name),https://en.wikipedia.org/wiki/Desano_language
 dgb,,Bunɔɡɛ,Wikipedia: Budu Dogon (infobox native name),https://en.wikipedia.org/wiki/Budu_Dogon
@@ -539,16 +474,11 @@ dhi,,धिमाल,Wikipedia: Dhimal language (infobox native name),https://en
 did,,Dĩdĩnga,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/did.xml
 dik,,Thuɔŋjäŋ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/din.xml
 dis,,Grao-Dima,Wikipedia: Dimasa language (infobox native name),https://en.wikipedia.org/wiki/Dimasa_language
-diy,,bahasa Diuwe,Wikidata (P1705),https://www.wikidata.org/wiki/Q5283765
 djk,,Ndyukatongo,Wikipedia: Ndyuka language (infobox native name),https://en.wikipedia.org/wiki/Ndyuka_language
 djn,,Djauan,Wikipedia: Jawoyn language (infobox native name),https://en.wikipedia.org/wiki/Jawoyn_language
-dkk,,bahasa Dakka,Wikidata (P1705),https://www.wikidata.org/wiki/Q5209962
 dlg,,долган,Wikipedia: Dolgan language (infobox native name),https://en.wikipedia.org/wiki/Dolgan_language
 dmk,,داوودی,Wikidata (P1705),https://www.wikidata.org/wiki/Q32900
 dmo,,Kɨmədzuŋ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/dmo.xml
-dms,,bahasa Dampelas,Wikidata (P1705),https://www.wikidata.org/wiki/Q5212928
-dmy,,bahasa Demta,Wikidata (P1705),https://www.wikidata.org/wiki/Q14466283
-dnk,,bahasa Dengka,Wikidata (P1705),https://www.wikidata.org/wiki/Q5256954
 dnn,,Dzùùngoo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/dnn.xml
 dnu,,ထနော့,Wikipedia: Danau language (infobox native name),https://en.wikipedia.org/wiki/Danau_language
 dob,,Dobu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/dob.xml
@@ -559,7 +489,6 @@ drq,,दुरा भुँ,Wikipedia: Dura language (infobox native name),https
 dru,,Drekay,Wikipedia: Rukai language (infobox native name),https://en.wikipedia.org/wiki/Rukai_language
 dry,,दरइ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/dry.xml
 dsh,,Af Daasanach,Wikipedia: Daasanach language (infobox native name),https://en.wikipedia.org/wiki/Daasanach_language
-dsn,,bahasa Dusner,Wikidata (P1705),https://www.wikidata.org/wiki/Q5316948
 dso,,ଦେଶିଆ,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
 dtb,,Tinangaran Kadajan,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/dtb.xml
 dtd,,diitiidʔaaʔtx̣,Wikipedia: Ditidaht language (infobox native name),https://en.wikipedia.org/wiki/Ditidaht_language
@@ -567,23 +496,17 @@ dts,,Tɔrɔ-sɔɔ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/s
 duc,,Yuna,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/duc.xml
 due,,Dumaget-Bulus,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/due.xml
 duo,,"Agta, Dupaninan",SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/duo.xml
-dup,,bahasa Duano,Wikidata (P1705),https://www.wikidata.org/wiki/Q3040468
 dus,,दुमी,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/dus.xml
-duv,,bahasa Duvde,Wikidata (P1705),https://www.wikidata.org/wiki/Q56364
-duw,,bahasa Dusun Witu,Wikidata (P1705),https://www.wikidata.org/wiki/Q2381310
 dww,,Dawawa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/dww.xml
 dwy,,Dhuwaya,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/dwy.xml
 dwz,,राई दनुवार,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/dwz.xml
 dyi,,Jinmiire,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/d/dyi.xml
 dyu,nkoo,ߖߎ߬ߟߊ߬ߞߊ߲,Wikipedia: Dyula language,https://en.wikipedia.org/wiki/Dyula_language
-ebc,,bahasa Beginci,Wikidata (P1705),https://www.wikidata.org/wiki/Q24837167
 eip,,Lik,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/e/eip.xml
-ekg,,bahasa Ekari,Wikidata (P1705),https://www.wikidata.org/wiki/Q5350305
 ekm,,Nulíbíe,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/e/ekm.xml
 eko,,Ekoti,Wikipedia: Koti language (infobox native name),https://en.wikipedia.org/wiki/Koti_language
 ekp,,ẹkpeye,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
 elm,,Eleme,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
-emb,,bahasa Embaloh,Wikidata (P1705),https://www.wikidata.org/wiki/Q5369424
 emi,,Mussau,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/e/emi.xml
 emk,,Mandi'nka kango,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/man.xml
 emm,,Xat estok,Wikipedia: Mamulique language (infobox native name),https://en.wikipedia.org/wiki/Mamulique_language
@@ -591,13 +514,9 @@ emp,,Ẽ́berã Bed̶ea,SIL Locale Data Repository (SLDR),https://github.com/sil
 ems,,Sugt’stun,Wikipedia: Alutiiq language (infobox native name),https://en.wikipedia.org/wiki/Alutiiq_language
 enh,,сомату нау,Wikipedia: Tundra Enets language (infobox native name),https://en.wikipedia.org/wiki/Tundra_Enets_language
 enn,,Egene,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/e/enn.xml
-eno,,bahasa Enggano,Wikidata (P1705),https://www.wikidata.org/wiki/Q2669164
-enr,,bahasa Emumu,Wikidata (P1705),https://www.wikidata.org/wiki/Q5370369
 enx,,Énxet nempeywa,Wikipedia: Enxet language (infobox native name),https://en.wikipedia.org/wiki/Enxet_language
 era,,எரவல்லன்,Wikipedia: Eravallan language (infobox native name),https://en.wikipedia.org/wiki/Eravallan_language
 eri,,Ogea,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/e/eri.xml
-ert,,bahasa Babiruwa,Wikidata (P1705),https://www.wikidata.org/wiki/Q56376
-erw,,bahasa Erokwanas,Wikidata (P1705),https://www.wikidata.org/wiki/Q5395296
 ese,,ese'ejja,Wikipedia: Ese Ejja language (infobox native name),https://en.wikipedia.org/wiki/Ese_Ejja_language
 esg,,गोण्डि,Wikipedia: Gondi language (infobox native name),https://en.wikipedia.org/wiki/Gondi_language
 esq,,Huelel,Wikipedia: Esselen language (infobox native name),https://en.wikipedia.org/wiki/Esselen_language
@@ -607,7 +526,6 @@ esu,,Yup'ik,Wikimedia language-data,https://github.com/wikimedia/language-data/b
 etr,,Edolo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/e/etr.xml
 etu,,Éjághám,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/e/etu.xml
 etx,,iTen,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/e/etx.xml
-etz,,bahasa Etna Bay,Wikidata (P1705),https://www.wikidata.org/wiki/Q10950308
 eve,,эвэды торэн,Wikipedia: Even language (infobox native name),https://en.wikipedia.org/wiki/Even_language
 evn,,Эвэды̄ турэ̄н,Wikipedia: Evenki language (infobox native name),https://en.wikipedia.org/wiki/Evenki_language
 evn,latn,Evedyy tureen,Wikipedia: Evenki language,https://en.wikipedia.org/wiki/Evenki_language
@@ -619,13 +537,11 @@ fai,,Faiwol,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/bl
 fam,,Awol Fam,Wikipedia: Fam language (infobox native name),https://en.wikipedia.org/wiki/Fam_language
 far,,Fataleka,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/f/far.xml
 fat,,mfantse,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
-fau,,bahasa Fayu,Wikidata (P1705),https://www.wikidata.org/wiki/Q5439113
 fax,,Fala,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
 ff,adlm,𞤆𞤵𞤤𞤢𞤪,Unicode CLDR (ff-Adlm locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/ff-Adlm/languages.json
 ffi,,Foia Foia,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/f/ffi.xml
 ffm,,Fulfulde,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/f/ffm.xml
 fia,arab,نُـٰوبين,Wikipedia: Nobiin,https://en.wikipedia.org/wiki/Nobiin
-flh,,bahasa Foau,Wikidata (P1705),https://www.wikidata.org/wiki/Q5463819
 fmp,,fèʼéfěʼè,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/f/fmp.xml
 fod,,Fóodo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/f/fod.xml
 for,,Kamana,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/f/for.xml
@@ -644,14 +560,12 @@ gae,,Walékhena,Wikipedia: Warekena Velha language (infobox native name),https:/
 gah,,Alekano,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/g/gah.xml
 gai,,Mborena Kam,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/g/gai.xml
 gaj,,Kasufu wayani,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/g/gaj.xml
-gak,,bahasa Gamkonora,Wikidata (P1705),https://www.wikidata.org/wiki/Q5520226
 gam,,Kandawo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/g/gam.xml
 gan,,赣语,"Wikipedia: Gan Chinese (infobox native name, simplified)",https://en.wikipedia.org/wiki/Gan_Chinese
 gan,hant,贛語,Wikipedia: Gan Chinese (infobox native name),https://en.wikipedia.org/wiki/Gan_Chinese
 gaq,,ଡିଡାୟୀ,Wikipedia: Gtaʼ language (infobox native name),https://en.wikipedia.org/wiki/Gta%CA%BC_language
 gaw,,Nobonob,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/g/gaw.xml
 gbf,,Gaikundi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/g/gbf.xml
-gbi,,bahasa Galela,Wikidata (P1705),https://www.wikidata.org/wiki/Q3094570
 gbj,,ଗଦବା,Wikipedia: Gutob language (infobox native name),https://en.wikipedia.org/wiki/Gutob_language
 gde,,Guɗe,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/g/gde.xml
 gdg,,Gaꞌdang,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/g/gdg.xml
@@ -660,7 +574,6 @@ gdn,,Umanakaina,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sld
 gdo,,ГъибдилIи мицци,Wikipedia: Godoberi language (infobox native name),https://en.wikipedia.org/wiki/Godoberi_language
 gdr,,Wipi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/g/gdr.xml
 geb,,Kire,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/g/geb.xml
-gef,,bahasa Gerai,Wikidata (P1705),https://www.wikidata.org/wiki/Q24841855
 gei,,Minyaifuin,Wikipedia: Gebe language (infobox native name),https://en.wikipedia.org/wiki/Gebe_language
 gel,,ut-Ma'in,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/g/gel.xml
 gfk,,Gelik,Wikipedia: Patpatar language (infobox native name),https://en.wikipedia.org/wiki/Patpatar_language
@@ -682,11 +595,9 @@ gnw,,Simba,Wikipedia: Western Bolivian Guarani (infobox native name),https://en.
 god,,‑Gwëjewälɩ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/g/god.xml
 goe,,དགོང་འདུས་,Wikipedia: Gongduk language (infobox native name),https://en.wikipedia.org/wiki/Gongduk_language
 gom,latn,Konknni,Wikipedia: Konkani language,https://en.wikipedia.org/wiki/Konkani_language
-gop,,bahasa Goni,Wikidata (P1705),https://www.wikidata.org/wiki/Q8052565
 gou,,Ma Gavar,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/g/gou.xml
 gov,,gʋ̏ʋ̏,Wikipedia: Goo language (infobox native name),https://en.wikipedia.org/wiki/Goo_language
 gpn,,Tayap mer,Wikipedia: Tayap language (infobox native name),https://en.wikipedia.org/wiki/Tayap_language
-grs,,bahasa Geresi,Wikidata (P1705),https://www.wikidata.org/wiki/Q5607612
 grw,,Gweda,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/g/grw.xml
 gsl,,Gusiilaay,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/g/gsl.xml
 gta,,Goxeuvy ioty,Wikipedia: Guató language (infobox native name),https://en.wikipedia.org/wiki/Guat%C3%B3_language
@@ -712,15 +623,12 @@ gyi,,Gyele,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blo
 gyo,,ग्याल्सुस्दो,Wikipedia: Gyalsumdo language (infobox native name),https://en.wikipedia.org/wiki/Gyalsumdo_language
 gyr,,Gwarayú,Wikipedia: Guarayu language (infobox native name),https://en.wikipedia.org/wiki/Guarayu_language
 gzi,,اوزون گزی,Wikipedia: Gazi language (infobox native name),https://en.wikipedia.org/wiki/Gazi_language
-gzn,,bahasa Giman,Wikidata (P1705),https://www.wikidata.org/wiki/Q3095108
 haa,,Häł gołan,Wikipedia: Hän language (infobox native name),https://en.wikipedia.org/wiki/H%C3%A4n_language
-had,,bahasa Moile,Wikidata (P1705),https://www.wikidata.org/wiki/Q56825
 hag,,Haŋatiri,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/h/hag.xml
 haj,,হাজং,Wikipedia: Hajong language (infobox native name),https://en.wikipedia.org/wiki/Hajong_language
 hak,,客家话,Wikipedia: Hakka Chinese,https://en.wikipedia.org/wiki/Hakka_Chinese
 hak,hant,客家話,LinguaMeta,https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/hak.json
 hak,latn,Hak-kâ-va,Wikipedia: Hakka Chinese,https://en.wikipedia.org/wiki/Hakka_Chinese
-hap,,bahasa Hupla,Wikidata (P1705),https://www.wikidata.org/wiki/Q5946223
 har,,ጌይ ሲናን,Wikipedia: Harari language (infobox native name),https://en.wikipedia.org/wiki/Harari_language
 has,,X̄a'islak̓ala,Wikipedia: Haisla language (infobox native name),https://en.wikipedia.org/wiki/Haisla_language
 hbn,,Ebang,Wikipedia: Heiban language (infobox native name),https://en.wikipedia.org/wiki/Heiban_language
@@ -732,10 +640,8 @@ hif,,Fiji Baat,Wikipedia: Fiji Hindi (text),https://en.wikipedia.org/wiki/Fiji_H
 hif,deva,फ़िजी हिंदी,Wikipedia: Fiji Hindi,https://en.wikipedia.org/wiki/Fiji_Hindi
 hih,,Pamosu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/h/hih.xml
 hix,,Hixkaryána,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/h/hix.xml
-hji,,bahasa Haji,Wikidata (P1705),https://www.wikidata.org/wiki/Q5639933
 hla,,Halia,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/h/hla.xml
 hmt,,Hamtai,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/h/hmt.xml
-hmu,,bahasa Hamap,Wikidata (P1705),https://www.wikidata.org/wiki/Q12473377
 hnj,,lug Moob,Wikipedia: Hmong language (infobox native name),https://en.wikipedia.org/wiki/Hmong_language
 hnn,,Hanunó'o,Wikipedia: Hanunoo language (lead),https://en.wikipedia.org/wiki/Hanunoo_language
 hnn,hano,ᜱᜨᜳᜨᜳᜢ,Wikipedia: Hanunoo language,https://en.wikipedia.org/wiki/Hanunoo_language
@@ -765,7 +671,6 @@ iai,,Hwen iaai,Wikipedia: Iaai language (infobox native name),https://en.wikiped
 ian,,Gepmakudi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/ian.xml
 iar,,Koriki,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/iar.xml
 ibl,,Inibaloi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/ibl.xml
-ibu,,bahasa Ibu,Wikidata (P1705),https://www.wikidata.org/wiki/Q11732235
 ich,,Kentu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/ich.xml
 icr,,San Andres Ailanda Kriol,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/icr.xml
 idd,,Ìdàáshà,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/idd.xml
@@ -776,7 +681,6 @@ ifk,,Tuwali,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/bl
 ifu,,Ipugaw,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/ifu.xml
 ify,,Antipolo Ifugao,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/ify.xml
 ign,,Inaciánurupi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/ign.xml
-ihp,,bahasa Iha,Wikidata (P1705),https://www.wikidata.org/wiki/Q5994495
 ihw,,mŭk-dhang,Wikipedia: Bidhawal language (infobox native name),https://en.wikipedia.org/wiki/Bidhawal_language
 ii,,ꆈꌠꉙ,Unicode CLDR (ii locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/ii/languages.json
 ikk,,Ika,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/ikk.xml
@@ -789,22 +693,18 @@ ino,,Inoke-Yate,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sld
 iou,,Tuma Man,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/iou.xml
 iow,,Báxoje-Jíwere-Nyútʼachi,Wikipedia: Chiwere language (infobox native name),https://en.wikipedia.org/wiki/Chiwere_language
 ipi,,Ipili,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/ipi.xml
-ire,,bahasa Beduba,Wikidata (P1705),https://www.wikidata.org/wiki/Q6069398
 irh,,Kasira,Wikipedia: Irarutu language (infobox native name),https://en.wikipedia.org/wiki/Irarutu_language
 iri,,Rigwe,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/iri.xml
 irn,,Manoki,Wikipedia: Irantxe language (infobox native name),https://en.wikipedia.org/wiki/Irantxe_language
 isd,,Isnag,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/isd.xml
 isi,,Isibiri,Wikipedia: Nkem-Nkum language (infobox native name),https://en.wikipedia.org/wiki/Nkem-Nkum_language
-ism,,bahasa Masimasi,Wikidata (P1705),https://www.wikidata.org/wiki/Q6783273
 ist,,Eîstrioto,Wikipedia: Istriot (infobox native name),https://en.wikipedia.org/wiki/Istriot
 itl,,итэнмэн,Wikipedia: Itelmen language (infobox native name),https://en.wikipedia.org/wiki/Itelmen_language
 ito,,sihni padara,Wikipedia: Itonama language (infobox native name),https://en.wikipedia.org/wiki/Itonama_language
-itx,,bahasa Betef,Wikidata (P1705),https://www.wikidata.org/wiki/Q6094713
 itz,,Itza',Wikipedia: Itzaʼ language (infobox native name),https://en.wikipedia.org/wiki/Itza%CA%BC_language
 iu,latn,inuktitut,Wikipedia: Inuktitut,https://en.wikipedia.org/wiki/Inuktitut
 ivb,,Ibatan,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/ivb.xml
 ivv,,Chirin nu Ibatan,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/ivv.xml
-iwo,,bahasa Iwoer,Wikidata (P1705),https://www.wikidata.org/wiki/Q6101006
 ixc,,Xjuani,Wikipedia: Ixcatec language (infobox native name),https://en.wikipedia.org/wiki/Ixcatec_language
 ixl,,Ixil,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/ixl.xml
 izh,,ižoran keeli,Wikipedia: Ingrian language (infobox native name),https://en.wikipedia.org/wiki/Ingrian_language
@@ -813,16 +713,11 @@ jaa,,Yamamadi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/
 jac,,'Abʼxubʼal,Wikipedia: Jakaltek language (infobox native name),https://en.wikipedia.org/wiki/Jakaltek_language
 jae,,Jabêm,Wikipedia: Yabem language (infobox native name),https://en.wikipedia.org/wiki/Yabem_language
 jao,,Yanyuwa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/j/jao.xml
-jbj,,bahasa Arandai,Wikidata (P1705),https://www.wikidata.org/wiki/Q4784070
-jbr,,bahasa Jofotek-Bromnya,Wikidata (P1705),https://www.wikidata.org/wiki/Q16886849
 jbt,,Djeoromitxi,Wikipedia: Djeoromitxí language (infobox native name),https://en.wikipedia.org/wiki/Djeoromitx%C3%AD_language
 jbu,,Njikum,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/j/jbu.xml
 jdg,,جَدگَالِي,Wikidata (P1705),https://www.wikidata.org/wiki/Q13560607
 jdt,,Жугьури,Wikipedia: Judeo-Tat (infobox native name),https://en.wikipedia.org/wiki/Judeo-Tat
-jei,,bahasa Yei,Wikidata (P1705),https://www.wikidata.org/wiki/Q8051326
-jel,,bahasa Jab,Wikidata (P1705),https://www.wikidata.org/wiki/Q8052020
 jen,,Idzə,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/j/jen.xml
-jet,,bahasa Jeti,Wikidata (P1705),https://www.wikidata.org/wiki/Q6748412
 jgb,,Lingbee,Wikipedia: Ngbee language (infobox native name),https://en.wikipedia.org/wiki/Ngbee_language
 jge,,ყივრული,Wikipedia: Judaeo-Georgian (infobox native name),https://en.wikipedia.org/wiki/Judaeo-Georgian
 jib,,Jibu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/j/jib.xml
@@ -848,21 +743,16 @@ kaa,cyrl,Қарақалпақ тили,Wikipedia: Karakalpak language,https://en
 kab,,Taqbaylit,Unicode CLDR (kab locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/kab/languages.json
 kap,,бежкьалас миц,Wikipedia: Bezhta language (infobox native name),https://en.wikipedia.org/wiki/Bezhta_language
 kaq,,Capa Baquebo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kaq.xml
-kax,,bahasa Kao,Wikidata (P1705),https://www.wikidata.org/wiki/Q3192799
 kbc,,Ǥoniwoladi ejiwajegi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kbc.xml
 kbh,,Kamintšá,Wikipedia: Kamëntšá language (infobox native name),https://en.wikipedia.org/wiki/Kam%C3%ABnt%C5%A1%C3%A1_language
 kbm,,Iwal,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kbm.xml
 kbn,,nzáà kã́rĩ́,Wikipedia: Kare language (Adamawa) (infobox native name),https://en.wikipedia.org/wiki/Kare_language_%28Adamawa%29
 kbo,,Kẹ̃lị̃kọ́,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kbo.xml
 kbq,,Kamano-Kafe,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kbq.xml
-kbv,,bahasa Dera,Wikidata (P1705),https://www.wikidata.org/wiki/Q5261289
-kcd,,bahasa Kanum Ngkalmpw,Wikidata (P1705),https://www.wikidata.org/wiki/Q12952566
 kdc,,Kutu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kdc.xml
 kdl,,Tsikimba,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kdl.xml
 kdn,,Cikunda,Wikipedia: Kunda language (infobox native name),https://en.wikipedia.org/wiki/Kunda_language
 kdr,,karaj tili,Wikipedia: Karaim language (infobox native name),https://en.wikipedia.org/wiki/Karaim_language
-kdw,,bahasa Koneraw,Wikidata (P1705),https://www.wikidata.org/wiki/Q11732341
-kdy,,bahasa Keijar,Wikidata (P1705),https://www.wikidata.org/wiki/Q6383641
 kem,,Ema,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kem.xml
 ket,,Остыганна ӄаʼ,Wikipedia: Ket language (infobox native name),https://en.wikipedia.org/wiki/Ket_language
 kev,,கணிக்காரன்,Wikipedia: Kanikkaran language (infobox native name),https://en.wikipedia.org/wiki/Kanikkaran_language
@@ -877,16 +767,10 @@ kfu,,कातकरी,Wikipedia: Katkari language (infobox native name),https:
 kfx,,कुळूई,Wikipedia: Kullui (infobox native name),https://en.wikipedia.org/wiki/Kullui
 kgg,,Gemehaq gipan,Wikipedia: Kusunda language (infobox native name),https://en.wikipedia.org/wiki/Kusunda_language
 kgk,,Kayova,Wikipedia: Kaiwá language (infobox native name),https://en.wikipedia.org/wiki/Kaiw%C3%A1_language
-kgq,,bahasa Kamoro,Wikidata (P1705),https://www.wikidata.org/wiki/Q6359001
 kgr,,Abun,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kgr.xml
 kgt,,Sombə,Wikipedia: Somyev language (infobox native name),https://en.wikipedia.org/wiki/Somyev_language
-kgv,,bahasa Karas,Wikidata (P1705),https://www.wikidata.org/wiki/Q6368621
-kgw,,bahasa Miyah,Wikidata (P1705),https://www.wikidata.org/wiki/Q56817
-kgx,,bahasa Kamaru,Wikidata (P1705),https://www.wikidata.org/wiki/Q12953604
 kgy,,स्युबा,Wikipedia: Kyirong language (infobox native name),https://en.wikipedia.org/wiki/Kyirong_language
 khb,lana,ᨣᩤᩴᨴᩱ᩠ᨿᩃᩨᩢ,Wikipedia: Tai Lue language,https://en.wikipedia.org/wiki/Tai_Lue_language
-khh,,bahasa Kehu,Wikidata (P1705),https://www.wikidata.org/wiki/Q10994953
-khp,,bahasa Kapauri,Wikidata (P1705),https://www.wikidata.org/wiki/Q3502575
 khs,,Kasua,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/khs.xml
 kht,,လိꩱ့်တဲးၵမ်းတီ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kht.xml
 khv,,аᴴкьи́зас мыц,Wikipedia: Khwarshi language (infobox native name),https://en.wikipedia.org/wiki/Khwarshi_language
@@ -896,18 +780,13 @@ kij,,Biga Kilivila,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/
 kim,,Тоъфа дыл,Wikipedia: Tofa language (infobox native name),https://en.wikipedia.org/wiki/Tofa_language
 kio,,G̶áuid̶òᵰgyà,Wikipedia: Kiowa language (infobox native name),https://en.wikipedia.org/wiki/Kiowa_language
 kip,,शेषी पाङ,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
-kiq,,bahasa Kosare,Wikidata (P1705),https://www.wikidata.org/wiki/Q6432994
 kix,,Khiamniungan,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
-kiy,,bahasa Kirikiri,Wikidata (P1705),https://www.wikidata.org/wiki/Q6415159
-kja,,bahasa Kuangsu-Bonggrang,Wikidata (P1705),https://www.wikidata.org/wiki/Q6885683
 kjb,,Kanjobal,Wikipedia: Qʼanjobʼal language (infobox native name),https://en.wikipedia.org/wiki/Q%CA%BCanjob%CA%BCal_language
 kje,,Yotowawa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kje.xml
 kjl,,खाम,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kjl.xml
-kjr,,bahasa Kurudu,Wikidata (P1705),https://www.wikidata.org/wiki/Q12952678
 kjs,,adaa agale,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kjs.xml
 kju,,Kʼahšá:ya,Wikipedia: Kashaya language (infobox native name),https://en.wikipedia.org/wiki/Kashaya_language
 kk,arab,قازاق ءتىلى,Unicode CLDR (kk-Arab locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/kk-Arab/languages.json
-kkb,,bahasa Kwerisa,Wikidata (P1705),https://www.wikidata.org/wiki/Q56881
 kkc,,Odoodee,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kkc.xml
 kkk,,Ooe Kokota,Wikipedia: Kokota language (infobox native name),https://en.wikipedia.org/wiki/Kokota_language
 kkl,,Mek Kosarek,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kkl.xml
@@ -925,8 +804,6 @@ kls,arab,کاࣇاشؕا موندر,Wikipedia: Kalasha language,https://en.wikip
 klt,,Nukna,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/klt.xml
 klv,,nasorun ta Uluveu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/klv.xml
 klx,,Koluwawa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/klx.xml
-kly,,bahasa Kalao,Wikidata (P1705),https://www.wikidata.org/wiki/Q6350643
-klz,,bahasa Kabola,Wikidata (P1705),https://www.wikidata.org/wiki/Q11732258
 kma,,Kɔmɩŋ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kma.xml
 kmh,,Kalam,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kmh.xml
 kmk,,Linimos,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kmk.xml
@@ -937,14 +814,12 @@ kmu,,Kanite,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/bl
 kmv,,Lanc-Patuá,Wikipedia: Karipúna French Creole (infobox native name),https://en.wikipedia.org/wiki/Karip%C3%BAna_French_Creole
 kmz,,خراسان توٚركیسی,Wikipedia: Khorasani Turkic (infobox native name),https://en.wikipedia.org/wiki/Khorasani_Turkic
 knb,,Lilubuagen,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/knb.xml
-knd,,bahasa Konda,Wikidata (P1705),https://www.wikidata.org/wiki/Q11732340
 knf,,Uhula,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/knf.xml
 knj,,Kuti',Wikipedia: Akatek language (infobox native name),https://en.wikipedia.org/wiki/Akatek_language
 knn,,महाराष्ट्रीय कोकणी,Wikipedia: Maharashtri Konkani (infobox native name),https://en.wikipedia.org/wiki/Maharashtri_Konkani
 knp,,Kwànjâ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/knp.xml
 knt,,Noke Vanna,Wikipedia: Katukina language (Panoan) (infobox native name),https://en.wikipedia.org/wiki/Katukina_language_%28Panoan%29
 knv,,Tabo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/knv.xml
-kod,,bahasa Kodhi,Wikidata (P1705),https://www.wikidata.org/wiki/Q4577633
 kog,,Kággaba,Wikipedia: Kogi language (infobox native name),https://en.wikipedia.org/wiki/Kogi_language
 kos,,kahs Kosrae,Wikidata (P1705),https://www.wikidata.org/wiki/Q33464
 kot,,Lagwan,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kot.xml
@@ -952,12 +827,9 @@ koz,,Amako,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blo
 kpc,,Kurripako,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kpc.xml
 kpf,,Likɔɔnl,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kpf.xml
 kpg,,Kapingamarangi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kpg.xml
-kpi,,bahasa Kofei,Wikidata (P1705),https://www.wikidata.org/wiki/Q6425665
 kpj,,Iny rybè,Wikipedia: Karajá language (infobox native name),https://en.wikipedia.org/wiki/Karaj%C3%A1_language
-kpq,,bahasa Korapun,Wikidata (P1705),https://www.wikidata.org/wiki/Q6432769
 kpr,,Korafe-Yegha,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kpr.xml
 kpt,,К̄ӀирлӀе мац̄Ӏи,Wikipedia: Karata-Tukita language (infobox native name),https://en.wikipedia.org/wiki/Karata-Tukita_language
-kpu,,bahasa Kafoa,Wikidata (P1705),https://www.wikidata.org/wiki/Q6346151
 kpw,,Kobon,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kpw.xml
 kpy,,чавʼчывэн,Wikipedia: Koryak language (infobox native name),https://en.wikipedia.org/wiki/Koryak_language
 kqb,,Alngubin,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kqb.xml
@@ -973,7 +845,6 @@ krk,,аӈӄалҕакку,Wikipedia: Kerek language (infobox native name),https:
 krr,,គ្រឹង,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/krr.xml
 krs,,Gbäyä,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/krs.xml
 krx,,Kuloonaay,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/krx.xml
-krz,,bahasa Kanum Sota,Wikidata (P1705),https://www.wikidata.org/wiki/Q12952568
 ks,deva,कॉशुर,Unicode CLDR (ks-Deva locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/ks-Deva/languages.json
 ksc,,Kinalingka,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/ksc.xml
 ksd,,Tinata Tuna,Wikipedia: Tolai language (infobox native name),https://en.wikipedia.org/wiki/Tolai_language
@@ -981,18 +852,15 @@ ksj,,Uare,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob
 ksk,,Kaáⁿze Íe,Wikipedia: Kansa language (infobox native name),https://en.wikipedia.org/wiki/Kansa_language
 ksp,,Kabba,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/ksp.xml
 ksr,,Boroŋ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/ksr.xml
-ksx,,bahasa Kedang,Wikidata (P1705),https://www.wikidata.org/wiki/Q6382520
 ksz,,कोड़ाकु,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/ksz.xml
 ktj,,Plaawin,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/ktj.xml
 ktl,,کورۏشی,Wikipedia: Koroshi dialect (infobox native name),https://en.wikipedia.org/wiki/Koroshi_dialect
 ktm,,Kurti,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/ktm.xml
 kto,,Kuot,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kto.xml
 ktq,,Katabangan,Wikipedia: Katabangan language (infobox native name),https://en.wikipedia.org/wiki/Katabangan_language
-ktt,,bahasa Ketum,Wikidata (P1705),https://www.wikidata.org/wiki/Q12952616
 ktx,,Kaxarari,Wikipedia: Kaxararí language (infobox native name),https://en.wikipedia.org/wiki/Kaxarar%C3%AD_language
 ku,arab,کورمانجی,Wikipedia: Kurmanji,https://en.wikipedia.org/wiki/Kurmanji
 kub,,Kuteb,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kub.xml
-kuc,,bahasa Ansudu,Wikidata (P1705),https://www.wikidata.org/wiki/Q6450460
 kud,,ꞌAuhelawa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kud.xml
 kue,,Kuman,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kue.xml
 kuq,,Jaũn Àvo,Wikipedia: Karipuna language (Panoan) (infobox native name),https://en.wikipedia.org/wiki/Karipuna_language_%28Panoan%29
@@ -1000,27 +868,18 @@ kut,,Ktunaxa,Wikipedia: Kutenai language (infobox native name),https://en.wikipe
 kuu,,Dinakʼi,Wikipedia: Upper Kuskokwim language (infobox native name),https://en.wikipedia.org/wiki/Upper_Kuskokwim_language
 kuz,,Likanantaí,Wikipedia: Kunza language (infobox native name),https://en.wikipedia.org/wiki/Kunza_language
 kva,,багвалал мисӀсӀ,Wikipedia: Bagvalal language (infobox native name),https://en.wikipedia.org/wiki/Bagvalal_language
-kvb,,bahasa Kubu,Wikidata (P1705),https://www.wikidata.org/wiki/Q6441341
-kvd,,bahasa Kui,Wikidata (P1705),https://www.wikidata.org/wiki/Q6442230
 kvg,,Kuni-Boazi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kvg.xml
 kvh,,Wana Modo,Wikipedia: Komodo language (infobox native name),https://en.wikipedia.org/wiki/Komodo_language
 kvn,,Tule,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kvn.xml
-kvv,,bahasa Kola,Wikidata (P1705),https://www.wikidata.org/wiki/Q6426967
-kvz,,bahasa Tsaukambo,Wikidata (P1705),https://www.wikidata.org/wiki/Q7849438
 kwd,,Kwaio,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kwd.xml
-kwe,,bahasa Airmati,Wikidata (P1705),https://www.wikidata.org/wiki/Q6450328
 kwf,,Kwaraꞌae,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kwf.xml
-kwh,,bahasa Adi,Wikidata (P1705),https://www.wikidata.org/wiki/Q6435028
 kwi,,Awa Pit,Wikipedia: Awa Pit language (infobox native name),https://en.wikipedia.org/wiki/Awa_Pit_language
 kwj,,Kwanga,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kwj.xml
 kwk,,Kwak̓wala,Wikipedia: Kwakʼwala (infobox native name),https://en.wikipedia.org/wiki/Kwak%CA%BCwala
 kwo,,Glefe,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kwo.xml
-kwr,,bahasa Kwer,Wikidata (P1705),https://www.wikidata.org/wiki/Q12635137
-kwt,,bahasa Kwesten,Wikidata (P1705),https://www.wikidata.org/wiki/Q6450354
 kxa,,Kairiru,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kxa.xml
 kxc,,Afaa Xonso,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kxc.xml
 kxo,,Kapixaná,Wikipedia: Kanoê language (infobox native name),https://en.wikipedia.org/wiki/Kano%C3%AA_language
-kxq,,bahasa Kanum Smarky,Wikidata (P1705),https://www.wikidata.org/wiki/Q12952569
 kxv,latn,kuvi,Unicode CLDR (kxv-Latn locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/kxv-Latn/languages.json
 kxv,telu,కువి,Unicode CLDR (kxv-Telu locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/kxv-Telu/languages.json
 kxw,,Kala̱i̱,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kxw.xml
@@ -1032,27 +891,18 @@ kyf,,Sɔkɔwɛlɩ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/s
 kyh,,Araráhih,Wikipedia: Karuk language (infobox native name),https://en.wikipedia.org/wiki/Karuk_language
 kyj,,Karao,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kyj.xml
 kyn,,Kadul·an,Wikidata (P1705),https://www.wikidata.org/wiki/Q6373093
-kyo,,bahasa Kelon,Wikidata (P1705),https://www.wikidata.org/wiki/Q6386414
 kyq,,Taar Cɛŋɛ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kyq.xml
 kyv,,কেৱট,Wikipedia: Kewat language (infobox native name),https://en.wikipedia.org/wiki/Kewat_language
 kyx,,Rapoisi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kyx.xml
 kyz,,Kawaiwete,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kyz.xml
-kzb,,bahasa Kaibobo,Wikidata (P1705),https://www.wikidata.org/wiki/Q6347565
 kze,,Kóséna,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kze.xml
 kzg,,シマユミタ,Wikipedia: Kikai language (infobox native name),https://en.wikipedia.org/wiki/Kikai_language
-kzi,,bahasa Kelabit,Wikidata (P1705),https://www.wikidata.org/wiki/Q6385445
 kzr,,Karaŋ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/k/kzr.xml
-kzu,,bahasa Kajupulau,Wikidata (P1705),https://www.wikidata.org/wiki/Q6380723
-kzv,,bahasa Komyandaret,Wikidata (P1705),https://www.wikidata.org/wiki/Q6428671
 lac,,Jach-tʼaan,Wikipedia: Lacandon language (infobox native name),https://en.wikipedia.org/wiki/Lacandon_language
-law,,bahasa Lauje,Wikidata (P1705),https://www.wikidata.org/wiki/Q6498258
 lbb,,Label,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lbb.xml
 lbj,,ལ་དྭགས་ཀྱི་སྐད།,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lbj.xml
 lbr,,लोहोरुङ्,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lbr.xml
 lbz,,Leerdil,Wikipedia: Lardil language (infobox native name),https://en.wikipedia.org/wiki/Lardil_language
-lcc,,bahasa Legenyem,Wikidata (P1705),https://www.wikidata.org/wiki/Q12952713
-lcd,,bahasa Lola,Wikidata (P1705),https://www.wikidata.org/wiki/Q6668867
-lce,,bahasa Loncong,Wikidata (P1705),https://www.wikidata.org/wiki/Q3058192
 lcm,,Tungag,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lcm.xml
 lcp,,ละเวือะ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lcp.xml
 ldb,,Idṹ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/ldb.xml
@@ -1061,9 +911,7 @@ lee,,Lyélé,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/b
 lef,,Lɛlɛmi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lef.xml
 lem,,Nɔmaándɛ́,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lem.xml
 let,,Amio-Gelimi,Wikipedia: Lesing-Gelimi language (infobox native name),https://en.wikipedia.org/wiki/Lesing-Gelimi_language
-lev,,bahasa Lamma,Wikidata (P1705),https://www.wikidata.org/wiki/Q6583582
 lex,,Literi Lagona,Wikipedia: Luang language (infobox native name),https://en.wikipedia.org/wiki/Luang_language
-lgi,,bahasa Lengilu,Wikidata (P1705),https://www.wikidata.org/wiki/Q6522465
 lgl,,Wala,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lgl.xml
 lid,,Nyindrou,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lid.xml
 lif,,ᤕᤠᤰᤌᤢᤱ ᤐᤠᤴ,Wikipedia: Limbu language (infobox native name),https://en.wikipedia.org/wiki/Limbu_language
@@ -1071,39 +919,25 @@ lif,deva,याक्थुङ,LinguaMeta,https://raw.githubusercontent.com/goog
 lih,,Lir,Wikipedia: Lihir language (infobox native name),https://en.wikipedia.org/wiki/Lihir_language
 lik,,Liliko,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lik.xml
 lil,,St̓át̓imcets,Wikipedia: Lillooet language (infobox native name),https://en.wikipedia.org/wiki/Lillooet_language
-lio,,bahasa Liki,Wikidata (P1705),https://www.wikidata.org/wiki/Q4261493
 lip,,Sεkpεlé,Wikipedia: Likpe language (infobox native name),https://en.wikipedia.org/wiki/Likpe_language
 liq,,Libixxiso,Wikipedia: Libido language (infobox native name),https://en.wikipedia.org/wiki/Libido_language
-liw,,bahasa Col,Wikidata (P1705),https://www.wikidata.org/wiki/Q2981948
-lix,,bahasa Liabuku,Wikidata (P1705),https://www.wikidata.org/wiki/Q13580912
-ljl,,bahasa Aku,Wikidata (P1705),https://www.wikidata.org/wiki/Q2697010
 lkh,,ལ་ཁ་,Wikipedia: Lakha language (infobox native name),https://en.wikipedia.org/wiki/Lakha_language
-llg,,bahasa Lole,Wikidata (P1705),https://www.wikidata.org/wiki/Q6668883
 lln,,Lele,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lln.xml
-llq,,bahasa Lolak,Wikidata (P1705),https://www.wikidata.org/wiki/Q12953679
 llu,,Lau,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/llu.xml
 lmd,,Lumun,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lmd.xml
-lmf,,bahasa Lembata Selatan,Wikidata (P1705),https://www.wikidata.org/wiki/Q7567815
-lmj,,bahasa Lembata Barat,Wikidata (P1705),https://www.wikidata.org/wiki/Q6864697
 lmn,,లంబాణి,Wikipedia: Lambadi (infobox native name),https://en.wikipedia.org/wiki/Lambadi
 lmn,deva,लम्बाडी,Wikipedia: Lambadi,https://en.wikipedia.org/wiki/Lambadi
 lmp,,Limbùm,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lmp.xml
-lmq,,bahasa Lamatuka,Wikidata (P1705),https://www.wikidata.org/wiki/Q6480982
-lmr,,bahasa Lamalera,Wikidata (P1705),https://www.wikidata.org/wiki/Q6480787
 lmy,,Laboya,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lmy.xml
-lnd,,bahasa Lun Bawang,Wikidata (P1705),https://www.wikidata.org/wiki/Q13479839
 lnl,,Ngbûgu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lnl.xml
 lnu,,Nungura,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lnu.xml
-loe,,bahasa Loinang,Wikidata (P1705),https://www.wikidata.org/wiki/Q12953867
 log,,Lògòti,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/log.xml
 lok,,Landogo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lok.xml
 loq,,Loɓala,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/loq.xml
 lor,,Teen,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lor.xml
 lou,,kouri-vini,Wikipedia: Louisiana Creole (infobox native name),https://en.wikipedia.org/wiki/Louisiana_Creole
 loy,,ॱलोकेक,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/loy.xml
-lpe,,bahasa Lepki,Wikidata (P1705),https://www.wikidata.org/wiki/Q4259152
 lpx,,Hutuk na Lopit,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lpx.xml
-lra,,bahasa Bakati'Rara,Wikidata (P1705),https://www.wikidata.org/wiki/Q3419746
 lro,,Laru,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lro.xml
 lsd,,לשנא דני,Wikipedia: Jewish Neo-Aramaic dialect of Zakho (infobox native name),https://en.wikipedia.org/wiki/Jewish_Neo-Aramaic_dialect_of_Zakho
 lss,,لاسي,Wikipedia: Lasi dialect (infobox native name),https://en.wikipedia.org/wiki/Lasi_dialect
@@ -1113,10 +947,7 @@ lud,,lyydin kielʹ,Wikipedia: Ludic language (infobox native name),https://en.wi
 lui,,Chamtéela,Wikipedia: Luiseño language (infobox native name),https://en.wikipedia.org/wiki/Luise%C3%B1o_language
 luk,,ལུང་ནག་ན་ཁ་,Wikipedia: Lunana dialect (infobox native name),https://en.wikipedia.org/wiki/Lunana_dialect
 lul,,Loluʼbo,Wikipedia: Oluʼbo language (infobox native name),https://en.wikipedia.org/wiki/Olu%CA%BCbo_language
-lur,,bahasa Laura,Wikidata (P1705),https://www.wikidata.org/wiki/Q2984540
 lut,,dxʷləšucid,Wikipedia: Lushootseed (infobox native name),https://en.wikipedia.org/wiki/Lushootseed
-lvu,,bahasa Levuka,Wikidata (P1705),https://www.wikidata.org/wiki/Q6535860
-lwe,,bahasa Lewo Eleng,Wikidata (P1705),https://www.wikidata.org/wiki/Q6537465
 lwo,,dhe Luuo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lwo.xml
 lww,,Lewo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lww.xml
 lya,,ལ་ཡ་ཁ་,Wikipedia: Laya dialect (infobox native name),https://en.wikipedia.org/wiki/Laya_dialect
@@ -1172,8 +1003,6 @@ mfo,,Mbe,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/
 mfy,,Yorem Noki,Wikipedia: Mayo language (infobox native name),https://en.wikipedia.org/wiki/Mayo_language
 mgc,,Hɔ Morokodo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mgc.xml
 mge,,Mangɔ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mge.xml
-mgf,,bahasa Maklew,Wikidata (P1705),https://www.wikidata.org/wiki/Q6739816
-mgk,,bahasa Mawes,Wikidata (P1705),https://www.wikidata.org/wiki/Q6794395
 mgm,,Mambae,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mgm.xml
 mgq,,Shɨmalɨla,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mgq.xml
 mgt,,mwakai,Wikipedia: Mwakai language (infobox native name),https://en.wikipedia.org/wiki/Mwakai_language
@@ -1207,12 +1036,10 @@ mkl,,Èdè Mɔ̄kɔ́lé,Wikipedia: Mokole language (Benin) (infobox native name
 mkn,,Kupang,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mkn.xml
 mkq,,Saclan,Wikipedia: Bay Miwok language (infobox native name),https://en.wikipedia.org/wiki/Bay_Miwok_language
 mks,,Tu̱hun ndáhví,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mks.xml
-mky,,bahasa Taba,Wikidata (P1705),https://www.wikidata.org/wiki/Q3512690
 mln,,Teha,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mln.xml
 mlr,,Vamé,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mlr.xml
 mlv,,M̄otlap,Wikipedia: Mwotlap language (infobox native name),https://en.wikipedia.org/wiki/Mwotlap_language
 mlw,,Ma Məloko,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mlw.xml
-mmb,,bahasa Momina,Wikidata (P1705),https://www.wikidata.org/wiki/Q6897297
 mmg,,Rral,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mmg.xml
 mmh,,Imiehünaku,Wikipedia: Mehinaku language (infobox native name),https://en.wikipedia.org/wiki/Mehinaku_language
 mmn,,Minamanwa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mmn.xml
@@ -1231,13 +1058,11 @@ mnk,arab,مَانْدِينْكَا كَانْجَوْ,Wikipedia: Mandinka langu
 mnp,,闽北语,"Wikipedia: Northern Min (infobox native name, in simplified characters)",https://en.wikipedia.org/wiki/Northern_Min
 mnp,latn,Mâing-bă̤-ngṳ̌,LinguaMeta,https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mnp.json
 mns,,ма̄ньси,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
-mnu,,bahasa Mer,Wikidata (P1705),https://www.wikidata.org/wiki/Q6817854
 mnv,,Te hegeunga a Mugaba ma Mugiki,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mnv.xml
 mnx,,Sougb,Wikipedia: Sougb language (infobox native name),https://en.wikipedia.org/wiki/Sougb_language
 mnz,,Milano,Wikidata (P1705),https://www.wikidata.org/wiki/Q6899857
 moa,,Mwan,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/moa.xml
 mod,,Yamá,Wikipedia: Mobilian Jargon (infobox native name),https://en.wikipedia.org/wiki/Mobilian_Jargon
-mok,,bahasa Morori,Wikidata (P1705),https://www.wikidata.org/wiki/Q6913275
 mom,,Mánekeme,Wikipedia: Mangue language (infobox native name),https://en.wikipedia.org/wiki/Mangue_language
 mop,,Mopan,Wikipedia: Mopan language (infobox native name),https://en.wikipedia.org/wiki/Mopan_language
 mor,,Moro,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mor.xml
@@ -1253,10 +1078,8 @@ mps,,Dadibi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/bl
 mpt,,Mian weng,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mpt.xml
 mpx,,Pana Misima,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mpx.xml
 mqb,,Mbuko,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mqb.xml
-mqf,,bahasa Momuna,Wikidata (P1705),https://www.wikidata.org/wiki/Q6897518
 mql,,Mbɛlímɛ̀,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mql.xml
 mqp,,Soow Huhelia,Wikipedia: Manipa language (infobox native name),https://en.wikipedia.org/wiki/Manipa_language
-mqr,,bahasa Mander,Wikidata (P1705),https://www.wikidata.org/wiki/Q6747979
 mrc,,Piipaash chuukwer,Wikipedia: Maricopa language (infobox native name),https://en.wikipedia.org/wiki/Maricopa_language
 mrl,,kapasen Mwoshulók,Wikidata (P1705),https://www.wikidata.org/wiki/Q3324598
 mrm,,N̄wërlap,Wikipedia: Mwerlap language (infobox native name),https://en.wikipedia.org/wiki/Mwerlap_language
@@ -1265,18 +1088,13 @@ mro,,𖩃𖩓𖩑,Wikipedia: Mru language (infobox native name),https://en.wikip
 mrr,,माडिया गोंड,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mrr.xml
 mrt,,Margi,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
 mrv,,Magareva,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
-mrx,,bahasa Maremgi,Wikidata (P1705),https://www.wikidata.org/wiki/Q5278044
 ms,arab,بهاس ملايو,Wikipedia: Malay language,https://en.wikipedia.org/wiki/Malay_language
 msc,,Sankaran,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/msc.xml
-msg,,bahasa Moraid,Wikidata (P1705),https://www.wikidata.org/wiki/Q6909020
 msk,,Minansaka,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/msk.xml
-msl,,bahasa Ampas,Wikidata (P1705),https://www.wikidata.org/wiki/Q4300950
 msm,,Minanubu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/msm.xml
 msq,,caaàc,Wikipedia: Caac language (infobox native name),https://en.wikipedia.org/wiki/Caac_language
 msy,,Aruamɨn Akam,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/msy.xml
 mta,,Kagi Menubù,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mta.xml
-mtg,,bahasa Una,Wikidata (P1705),https://www.wikidata.org/wiki/Q5580728
-mth,,bahasa Munggui,Wikidata (P1705),https://www.wikidata.org/wiki/Q6936018
 mti,,Maiwa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mti.xml
 mto,,Ayook,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mto.xml
 mts,,Yura,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mts.xml
@@ -1286,20 +1104,13 @@ muv,,முதுவன்,Wikipedia: Muthuvan language (infobox native name),ht
 mux,,Bo-Ung,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mux.xml
 muy,,ma Muyaŋ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/muy.xml
 mva,,Manam pile,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mva.xml
-mvd,,bahasa Mamboru,Wikidata (P1705),https://www.wikidata.org/wiki/Q578815
 mvf,,ᠮᠣᠩᠭᠣᠯ,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
 mvi,,宮古口,Wikipedia: Miyakoan language (infobox native name),https://en.wikipedia.org/wiki/Miyakoan_language
 mvn,,Minaveha,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mvn.xml
-mvr,,bahasa Marau,Wikidata (P1705),https://www.wikidata.org/wiki/Q6755069
-mvs,,bahasa Massep,Wikidata (P1705),https://www.wikidata.org/wiki/Q3502895
-mvv,,bahasa Sumambu-Tagal,Wikidata (P1705),https://www.wikidata.org/wiki/Q7675300
-mvx,,bahasa Meoswar,Wikidata (P1705),https://www.wikidata.org/wiki/Q6817777
 mwc,,Are,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mwc.xml
 mwf,,Murrinhpatha,Wikipedia: Murrinh-patha language (infobox native name),https://en.wikipedia.org/wiki/Murrinh-patha_language
 mxb,,To̱ꞌon ndaꞌí,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mxb.xml
-mxd,,bahasa Modang,Wikidata (P1705),https://www.wikidata.org/wiki/Q6888037
 mxm,,Melamela,Wikipedia: Meramera language (infobox native name),https://en.wikipedia.org/wiki/Meramera_language
-mxn,,bahasa Moi,Wikidata (P1705),https://www.wikidata.org/wiki/Q11732459
 mxp,,Ayuujk,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mxp.xml
 mxq,,Ayuk,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mxq.xml
 mxv,,Tuꞌun savi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mxv.xml
@@ -1312,12 +1123,10 @@ mza,,tu’unsavi,Wikipedia: Zacatepec Mixtec (infobox native name),https://en.wi
 mzh,,Wiznay,Wikipedia: Wichí Lhamtés Güisnay (infobox native name),https://en.wikipedia.org/wiki/Wich%C3%AD_Lhamt%C3%A9s_G%C3%BCisnay
 mzk,,Ju Nɔri,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mzk.xml
 mzp,,Chosineɬ di' mowi:maj,Wikipedia: Movima language (infobox native name),https://en.wikipedia.org/wiki/Movima_language
-mzq,,bahasa Mori Atas,Wikidata (P1705),https://www.wikidata.org/wiki/Q3324070
 mzr,,Yora,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mzr.xml
 mzs,,Patuá,Wikipedia: Macanese Patois (infobox native name),https://en.wikipedia.org/wiki/Macanese_Patois
 mzw,,Dɛg,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mzw.xml
 mzz,,Maiadomu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/m/mzz.xml
-naa,,bahasa Namla,Wikidata (P1705),https://www.wikidata.org/wiki/Q3508760
 nac,,Narak,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nac.xml
 naf,,Nabak,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/naf.xml
 nak,,Lakalai,Wikipedia: Nakanai language (infobox native name),https://en.wikipedia.org/wiki/Nakanai_language
@@ -1328,8 +1137,6 @@ nan,latn,Bân-lâm-gú,Wikipedia: Southern Min (Pe̍h-ōe-jī),https://en.wikipe
 nas,,Naasioinaꞌ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nas.xml
 nat,,Ca̱hungwa̱rya̱,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nat.xml
 naw,,Nawuri,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/naw.xml
-nbn,,bahasa Modan,Wikidata (P1705),https://www.wikidata.org/wiki/Q3200540
-nbq,,bahasa Nggem,Wikidata (P1705),https://www.wikidata.org/wiki/Q12952956
 nca,,Iyo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nca.xml
 nce,,Yalë,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nce.xml
 ncf,,Notsi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/ncf.xml
@@ -1345,7 +1152,6 @@ ndj,,Ndamba,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/bl
 ndv,,Ndút,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/ndv.xml
 ndz,,Có Ndógó,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/ndz.xml
 neb,,Wɛɛn-wʋ̀ʋ̀,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/neb.xml
-nec,,bahasa Nedebang,Wikidata (P1705),https://www.wikidata.org/wiki/Q4925378
 neg,,Неғида хэсэнин,Wikipedia: Negidal language (infobox native name),https://en.wikipedia.org/wiki/Negidal_language
 neq,,Ayuuk,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/neq.xml
 ney,,Nɩ́wɔlɩ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/ney.xml
@@ -1368,10 +1174,8 @@ nhy,,Nahuatlahtolli,SIL Locale Data Repository (SLDR),https://github.com/silnrsi
 nie,,lwaà,Wikipedia: Niellim language (infobox native name),https://en.wikipedia.org/wiki/Niellim_language
 nif,,Nek,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nif.xml
 nii,,Ek Nii,Wikipedia: Nii language (infobox native name),https://en.wikipedia.org/wiki/Nii_language
-nil,,bahasa Nila,Wikidata (P1705),https://www.wikidata.org/wiki/Q7036821
 nin,,Ninzo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nin.xml
 nio,,няˮ сиәде,Wikipedia: Nganasan language (infobox native name),https://en.wikipedia.org/wiki/Nganasan_language
-nir,,bahasa Namblong,Wikidata (P1705),https://www.wikidata.org/wiki/Q301116
 nit,,కొలామి,Wikipedia: Naiki language (infobox native name),https://en.wikipedia.org/wiki/Naiki_language
 niv,,нивғгу диф,Wikipedia: Nivkh languages (infobox native name),https://en.wikipedia.org/wiki/Nivkh_languages
 nix,,Oruhema,Wikipedia: Hema language (infobox native name),https://en.wikipedia.org/wiki/Hema_language
@@ -1379,7 +1183,6 @@ niy,,Ndruna,Wikipedia: Ngiti language (infobox native name),https://en.wikipedia
 njo,,Ao,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
 nkf,,Inpui chong,Wikipedia: Inpui language (infobox native name),https://en.wikipedia.org/wiki/Inpui_language
 nkg,,Nekgini,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nkg.xml
-nkj,,bahasa Nakai,Wikidata (P1705),https://www.wikidata.org/wiki/Q14916897
 nko,,Nkonya,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nko.xml
 nkr,,Nukuoro,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nkr.xml
 nlc,,Hmanggona,Wikidata (P1705),https://www.wikidata.org/wiki/Q6960839
@@ -1392,7 +1195,6 @@ nmu,,Májdy,Wikipedia: Maidu language (infobox native name),https://en.wikipedia
 nmw,,Rifao,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nmw.xml
 nmz,,Nawdm,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nmz.xml
 nnf,,Ngaing,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nnf.xml
-nni,,bahasa Nuaulu Utara,Wikidata (P1705),https://www.wikidata.org/wiki/Q12952968
 nnk,,Nankinawam,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nnk.xml
 nnp,,वांचो‎,Wikipedia: Wancho language (infobox native name),https://en.wikipedia.org/wiki/Wancho_language
 noa,,Woun Meu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/noa.xml
@@ -1403,9 +1205,6 @@ nok,,Lhéchelesem,Wikipedia: Nooksack language (infobox native name),https://en.
 nol,,Nomlāqa Bōda,Wikipedia: Nomlaki language (infobox native name),https://en.wikipedia.org/wiki/Nomlaki_language
 nop,,Numaŋgaŋ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nop.xml
 not,,inato,Wikipedia: Nomatsiguenga language (infobox native name),https://en.wikipedia.org/wiki/Nomatsiguenga_language
-nps,,bahasa Jale Selatan,Wikidata (P1705),https://www.wikidata.org/wiki/Q11732528
-npy,,bahasa Napu,Wikidata (P1705),https://www.wikidata.org/wiki/Q12953768
-nqm,,bahasa Ndom,Wikidata (P1705),https://www.wikidata.org/wiki/Q6983791
 nrb,,Nara,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nrb.xml
 nsa,,Lophomi,Wikipedia: Sangtam language (infobox native name),https://en.wikipedia.org/wiki/Sangtam_language
 nsb,,ǀauo,Wikipedia: Lower Nossob language (infobox native name),https://en.wikipedia.org/wiki/Lower_Nossob_language
@@ -1415,7 +1214,6 @@ nsn,,Nehan,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blo
 nsq,,Saclan,Wikipedia: Northern Sierra Miwok (infobox native name),https://en.wikipedia.org/wiki/Northern_Sierra_Miwok
 nss,,Nali,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nss.xml
 nsu,,Nahuatl,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nsu.xml
-nsy,,bahasa Nasal,Wikidata (P1705),https://www.wikidata.org/wiki/Q6966574
 ntk,,Eghiikoma,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/ntk.xml
 ntm,,Naàteǹni,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/ntm.xml
 ntp,,Oodamicʌdʌ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/ntp.xml
@@ -1431,9 +1229,6 @@ nuy,,Wubuy,Wikipedia: Wubuy language (infobox native name),https://en.wikipedia.
 nvm,,Namiaiko,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nvm.xml
 nwb,,Nyabobɔgʋ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nwb.xml
 nwi,,Nɨvhaar,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nwi.xml
-nxg,,bahasa Ngada,Wikidata (P1705),https://www.wikidata.org/wiki/Q1516651
-nxr,,bahasa Kasiwa,Wikidata (P1705),https://www.wikidata.org/wiki/Q11732526
-nxx,,bahasa Nafri,Wikidata (P1705),https://www.wikidata.org/wiki/Q6958211
 nyb,,Tutrugbu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nyb.xml
 nyp,,Nyangia,Wikipedia: Nyang'i language (infobox native name),https://en.wikipedia.org/wiki/Nyang%27i_language
 nza,,Mbémbe,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/n/nza.xml
@@ -1462,19 +1257,16 @@ omw,,Tairora,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/b
 ona,,Selkʼnamčan,Wikipedia: Selkʼnam language (infobox native name),https://en.wikipedia.org/wiki/Selk%CA%BCnam_language
 one,,Ukwehuwehnéha,Wikipedia: Oneida language (infobox native name),https://en.wikipedia.org/wiki/Oneida_language
 ong,,Il,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/o/ong.xml
-oni,,bahasa Onin,Wikidata (P1705),https://www.wikidata.org/wiki/Q7093910
 onn,,Onobasulu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/o/onn.xml
 ono,,Onǫdaʼgegáʼ,Wikipedia: Onondaga language (infobox native name),https://en.wikipedia.org/wiki/Onondaga_language
 ons,,Ono,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/o/ons.xml
 oon,,ॳङे,Wikipedia: Onge language (infobox native name),https://en.wikipedia.org/wiki/Onge_language
-opk,,bahasa Kopka,Wikidata (P1705),https://www.wikidata.org/wiki/Q6431129
 opm,,nuxule meŋ,Wikidata (P1705),https://www.wikidata.org/wiki/Q1068097
 opt,,Teguima,Wikipedia: Opata language (infobox native name),https://en.wikipedia.org/wiki/Opata_language
 ore,,Máíhɨ̃ki,Wikipedia: Maijiki (infobox native name),https://en.wikipedia.org/wiki/Maijiki
 orh,,ɔrɔtʃeen ulguur,Wikipedia: Oroqen language (infobox native name),https://en.wikipedia.org/wiki/Oroqen_language
 oru,,اورموړی,Wikipedia: Ormuri (infobox native name),https://en.wikipedia.org/wiki/Ormuri
 orw,,Oro Towati',Wikipedia: Oro Win language (infobox native name),https://en.wikipedia.org/wiki/Oro_Win_language
-orz,,bahasa Ormu,Wikidata (P1705),https://www.wikidata.org/wiki/Q7103494
 ote,,Hñähñu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/o/ote.xml
 oti,,Otí,Wikipedia: Oti language (infobox native name),https://en.wikipedia.org/wiki/Oti_language
 otl,,Ñųhų,Wikipedia: Tilapa Otomi (infobox native name),https://en.wikipedia.org/wiki/Tilapa_Otomi
@@ -1494,7 +1286,6 @@ pah,,Kagwahiva,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr
 pao,,Numu,Wikipedia: Northern Paiute language (infobox native name),https://en.wikipedia.org/wiki/Northern_Paiute_language
 paq,,Парйа,Wikipedia: Parya language (infobox native name),https://en.wikipedia.org/wiki/Parya_language
 par,,Nümü nangkawih,Wikipedia: Timbisha language (infobox native name),https://en.wikipedia.org/wiki/Timbisha_language
-pas,,bahasa Papasena,Wikidata (P1705),https://www.wikidata.org/wiki/Q7132508
 pau,,a tekoi er a Belau,Wikipedia: Palauan language (infobox native name),https://en.wikipedia.org/wiki/Palauan_language
 pav,,wariʼ,Wikipedia: Wariʼ language (infobox native name),https://en.wikipedia.org/wiki/Wari%CA%BC_language
 paw,,pâri pakûruʼ,Wikipedia: Pawnee language (infobox native name),https://en.wikipedia.org/wiki/Pawnee_language
@@ -1504,17 +1295,13 @@ pbh,,Eʼñapa Woromaipu,Wikipedia: Panare language (infobox native name),https:/
 pbi,,Gwaɗi Parəkwa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/pbi.xml
 pbt,,پښتو,Wikipedia: Pashto (infobox native name),https://en.wikipedia.org/wiki/Pashto
 pbv,,Ka Ktien Pnar,Wikipedia: Pnar language (infobox native name),https://en.wikipedia.org/wiki/Pnar_language
-pby,,bahasa Pyu,Wikidata (P1705),https://www.wikidata.org/wiki/Q2567925
 pci,,धुरुवा,Wikipedia: Duruwa language (infobox native name),https://en.wikipedia.org/wiki/Duruwa_language
 pdn,,Fedan,Wikipedia: Podena language (infobox native name),https://en.wikipedia.org/wiki/Podena_language
-pdo,,bahasa Alalao,Wikidata (P1705),https://www.wikidata.org/wiki/Q3360370
 peb,,Bahtssal,Wikipedia: Eastern Pomo language (infobox native name),https://en.wikipedia.org/wiki/Eastern_Pomo_language
 ped,,Mala,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/ped.xml
-pee,,bahasa Petapa,Wikidata (P1705),https://www.wikidata.org/wiki/Q12953902
 peg,,ପେଙ୍ଗୋ,Wikipedia: Pengo language (infobox native name),https://en.wikipedia.org/wiki/Pengo_language
 pei,,Úza̲’,Wikipedia: Chichimeca Jonaz language (infobox native name),https://en.wikipedia.org/wiki/Chichimeca_Jonaz_language
 pej,,hilt̪in jano,Wikipedia: Northern Pomo language (infobox native name),https://en.wikipedia.org/wiki/Northern_Pomo_language
-pel,,bahasa Pekal,Wikidata (P1705),https://www.wikidata.org/wiki/Q3241781
 pey,,Petjoh,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
 pfa,,pworausen Pááféng,Wikidata (P1705),https://www.wikidata.org/wiki/Q3063517
 pgg,,पंगवाड़ी,Wikipedia: Pangwali language (infobox native name),https://en.wikipedia.org/wiki/Pangwali_language
@@ -1538,17 +1325,14 @@ pkr,,അട്ടപ്പാടി കുറുംബ,Wikipedia: Attapady Kurum
 pla,,Miani,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/pla.xml
 ple,,Sara Lu'a,Wikipedia: Paluʼe language (infobox native name),https://en.wikipedia.org/wiki/Palu%CA%BCe_language
 plg,,pit´laxá,Wikipedia: Pilagá language (infobox native name),https://en.wikipedia.org/wiki/Pilag%C3%A1_language
-plh,,bahasa Paulohi,Wikidata (P1705),https://www.wikidata.org/wiki/Q7155331
 plo,,Yaak'awü,Wikipedia: Oluta Popoluca (infobox native name),https://en.wikipedia.org/wiki/Oluta_Popoluca
 pls,,Ngigua,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/pls.xml
 plu,,Parikwaki,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/plu.xml
 plw,,Palawano,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/plw.xml
 pma,,selusien ten out Voum,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/pma.xml
 pml,,sabir,Wikipedia: Mediterranean Lingua Franca (infobox native name),https://en.wikipedia.org/wiki/Mediterranean_Lingua_Franca
-pmo,,bahasa Pom,Wikidata (P1705),https://www.wikidata.org/wiki/Q7227178
 pmt,,Reo Pa’umotu,Wikipedia: Tuamotuan language (infobox native name),https://en.wikipedia.org/wiki/Tuamotuan_language
 png,,Ta̱rin,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/png.xml
-pni,,bahasa Aoheng,Wikidata (P1705),https://www.wikidata.org/wiki/Q4778608
 pnk,,betea,Wikipedia: Paunaka language (infobox native name),https://en.wikipedia.org/wiki/Paunaka_language
 pny,,Àshwəŋnə̀ Pìnyinə,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/pny.xml
 pnz,,Pa̧na,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/pnz.xml
@@ -1563,7 +1347,6 @@ pox,,Slüvensťă rec,Wikipedia: Polabian language (infobox native name),https:/
 poy,,Pogolo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/poy.xml
 ppi,,Akwa'ala,Wikipedia: Paipai language (infobox native name),https://en.wikipedia.org/wiki/Paipai_language
 ppl,,Nāwat,Wikipedia: Nawat language (infobox native name),https://en.wikipedia.org/wiki/Nawat_language
-ppm,,bahasa Papuma,Wikidata (P1705),https://www.wikidata.org/wiki/Q7133239
 ppo,,Folopa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/ppo.xml
 pps,,Ngigua,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/pps.xml
 pqm,,skicinuwatuwewakon,Wikipedia: Peskotomuhkati–Wolastoqey language (infobox native name),https://en.wikipedia.org/wiki/Peskotomuhkati%E2%80%93Wolastoqey_language
@@ -1572,14 +1355,10 @@ prf,,Paranan,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/b
 pri,,Paicî,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/pri.xml
 prr,,Kwaytikindo,Wikipedia: Puri language (infobox native name),https://en.wikipedia.org/wiki/Puri_language
 prs,,دری,Wikipedia: Dari (infobox native name),https://en.wikipedia.org/wiki/Dari
-pru,,bahasa Puragi,Wikidata (P1705),https://www.wikidata.org/wiki/Q7260800
-psa,,bahasa Awyu Asue,Wikidata (P1705),https://www.wikidata.org/wiki/Q11266334
 psm,,Guarasuñée,Wikipedia: Warázu language (infobox native name),https://en.wikipedia.org/wiki/War%C3%A1zu_language
-psn,,bahasa Panasuan,Wikidata (P1705),https://www.wikidata.org/wiki/Q7130113
 pss,,Kaulong,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/pss.xml
 pto,,Jo'é,Wikipedia: Zoʼé language (infobox native name),https://en.wikipedia.org/wiki/Zo%CA%BC%C3%A9_language
 ptu,,Basa Bambam,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/ptu.xml
-puc,,bahasa Punan Merap,Wikidata (P1705),https://www.wikidata.org/wiki/Q7259895
 pue,,Günün a yajüch,Wikipedia: Gününa Küne language (infobox native name),https://en.wikipedia.org/wiki/G%C3%BCn%C3%BCna_K%C3%BCne_language
 pui,,Wãnsöhöt,Wikipedia: Puinave language (infobox native name),https://en.wikipedia.org/wiki/Puinave_language
 pum,,पुमा,Wikipedia: Puma language (infobox native name),https://en.wikipedia.org/wiki/Puma_language
@@ -1620,42 +1399,30 @@ qxl,,Runa shimi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sld
 qxn,,Quechua,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/q/qxn.xml
 qxp,,Punu qhichwa,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
 rab,,चाम्लिङ,Wikipedia: Chamling language (infobox native name),https://en.wikipedia.org/wiki/Chamling_language
-rac,,bahasa Rasawa,Wikidata (P1705),https://www.wikidata.org/wiki/Q56443
 rai,,Ramoaaina,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/r/rai.xml
 ram,,Canela,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/r/ram.xml
-ran,,bahasa Riantana,Wikidata (P1705),https://www.wikidata.org/wiki/Q7322169
 rap,,Vānaŋa Rapa Nui,Wikipedia: Rapa Nui language (infobox native name),https://en.wikipedia.org/wiki/Rapa_Nui_language
 raw,,Rvwàng,Wikipedia: Rawang language (infobox native name),https://en.wikipedia.org/wiki/Rawang_language
-raz,,bahasa Noihe,Wikidata (P1705),https://www.wikidata.org/wiki/Q3417555
-reb,,bahasa Rembong,Wikidata (P1705),https://www.wikidata.org/wiki/Q7311570
 rej,,Miling Hejang,Wikipedia: Rejang language (infobox native name),https://en.wikipedia.org/wiki/Rejang_language
 rel,,Afi Renꞌdille,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/r/rel.xml
 res,,Tsureshe,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/r/res.xml
-ret,,bahasa Retta,Wikidata (P1705),https://www.wikidata.org/wiki/Q7317113
-rgu,,bahasa Ringgou,Wikidata (P1705),https://www.wikidata.org/wiki/Q7334886
 rhg,,𐴌𐴟𐴇𐴝𐴙𐴚𐴒𐴙𐴝,Wikipedia: Rohingya language (infobox native name),https://en.wikipedia.org/wiki/Rohingya_language
 rhg,latn,Ruáingga,Wikipedia: Rohingya language,https://en.wikipedia.org/wiki/Rohingya_language
 ril,,Reu Yaang,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/r/ril.xml
-rir,,bahasa Ribun,Wikidata (P1705),https://www.wikidata.org/wiki/Q7322443
 rji,,राजी,Wikipedia: Raji language (infobox native name),https://en.wikipedia.org/wiki/Raji_language
 rkb,,erigpaksá,Wikipedia: Rikbaktsa language (infobox native name),https://en.wikipedia.org/wiki/Rikbaktsa_language
 rmc,,romaňi čhib,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
 rme,,Pogadi Chib,Wikipedia: Angloromani (infobox native name),https://en.wikipedia.org/wiki/Angloromani
-rmh,,bahasa Murkim,Wikidata (P1705),https://www.wikidata.org/wiki/Q4308074
 rmi,,Լոմավրեն,Wikipedia: Lomavren language (infobox native name),https://en.wikipedia.org/wiki/Lomavren_language
 rmn,,Balkaniko Romanes,Wikipedia: Balkan Romani (infobox native name),https://en.wikipedia.org/wiki/Balkan_Romani
 rmn,cyrl,Романи,LinguaMeta,https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/rmn.json
 rmo,,Romanes,Wikipedia: Sinte Romani (infobox native name),https://en.wikipedia.org/wiki/Sinte_Romani
 rmw,,Romnimus,Wikipedia: Welsh Romani language (infobox native name),https://en.wikipedia.org/wiki/Welsh_Romani_language
-rnn,,bahasa Roon,Wikidata (P1705),https://www.wikidata.org/wiki/Q7366335
 rol,,Rumblumanun,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/r/rol.xml
 roo,,Rotokas reo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/r/roo.xml
 rop,,Kriol,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/r/rop.xml
-ror,,bahasa Rongga,Wikidata (P1705),https://www.wikidata.org/wiki/Q12473464
-row,,bahasa Dela-Oenale,Wikidata (P1705),https://www.wikidata.org/wiki/Q5253046
 rro,,Waima,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/r/rro.xml
 rsk,,руски язик,Wikipedia: Pannonian Rusyn (infobox native name),https://en.wikipedia.org/wiki/Pannonian_Rusyn
-rth,,bahasa Ratahan,Wikidata (P1705),https://www.wikidata.org/wiki/Q3420026
 rtm,,Fäeag Rotuạm,Wikipedia: Rotuman language (infobox native name),https://en.wikipedia.org/wiki/Rotuman_language
 rub,,Lugungu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/r/rub.xml
 rug,,Roviana,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/r/rug.xml
@@ -1668,7 +1435,6 @@ sac,,Meshkwahkihaki,Wikipedia: Fox language (infobox native name),https://en.wik
 sad,,Sàndàwé kì’ìng,Wikipedia: Sandawe language (infobox native name),https://en.wikipedia.org/wiki/Sandawe_language
 saf,,Safale̱ba,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/saf.xml
 sam,,ࠀࠓࠌࠉࠕ,Wikipedia: Samaritan Aramaic (infobox native name),https://en.wikipedia.org/wiki/Samaritan_Aramaic
-sao,,bahasa Sause,Wikidata (P1705),https://www.wikidata.org/wiki/Q4409155
 sat,,ᱥᱟᱱᱛᱟᱲᱤ,Unicode CLDR (sat-Olck locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/sat-Olck/languages.json
 sav,,Saafi-Saafi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/sav.xml
 saz,,சௌராட்டிர மொழி,Wikipedia: Saurashtra language (infobox native name),https://en.wikipedia.org/wiki/Saurashtra_language
@@ -1676,16 +1442,12 @@ sbe,,Saliba,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/bl
 sbk,,Shisafwa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/sbk.xml
 sbl,,Sambal Botolan,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/sbl.xml
 sbn,,سنڌي ڀيل,Wikipedia: Sindhi Bhili (infobox native name),https://en.wikipedia.org/wiki/Sindhi_Bhili
-sbt,,bahasa Aipki,Wikidata (P1705),https://www.wikidata.org/wiki/Q6410160
-scg,,bahasa Sanggau,Wikidata (P1705),https://www.wikidata.org/wiki/Q12473466
 scp,,ह्योल्मो,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/scp.xml
 scs,,Sahtúǫt’ı̨ne Yatı̨́,Wikidata (P1705),https://www.wikidata.org/wiki/Q20628
 sd,deva,सिन्धी,Unicode CLDR (sd-Deva locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/sd-Deva/languages.json
 sdb,,شەبەکی,Wikipedia: Shabaki language (infobox native name),https://en.wikipedia.org/wiki/Shabaki_language
 sdg,,ساوي,Wikipedia: Sawi language (Dardic) (infobox native name),https://en.wikipedia.org/wiki/Sawi_language_%28Dardic%29
 sdn,,gadduresu,Wikipedia: Gallurese (infobox native name),https://en.wikipedia.org/wiki/Gallurese
-sdo,,bahasa Bidayuh Bukar-Sadong,Wikidata (P1705),https://www.wikidata.org/wiki/Q2927799
-sdq,,bahasa Kualan-Semandang,Wikidata (P1705),https://www.wikidata.org/wiki/Q7449012
 sea,,Semai,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/sea.xml
 sec,,sháshíshalh-em,Wikipedia: Sechelt language (infobox native name),https://en.wikipedia.org/wiki/Sechelt_language
 see,,Onödowaʼga꞉ʼ Gawë꞉noʼ,Wikipedia: Seneca language (infobox native name),https://en.wikipedia.org/wiki/Seneca_language
@@ -1730,60 +1492,45 @@ skb,,แถร̄ก,Wikipedia: Saek language (infobox native name),https://en.wi
 skc,,Ma Manda,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/skc.xml
 skd,,Yosemite,Wikipedia: Southern Sierra Miwok (infobox native name),https://en.wikipedia.org/wiki/Southern_Sierra_Miwok
 skf,,Mequéns,Wikipedia: Mekéns language (infobox native name),https://en.wikipedia.org/wiki/Mek%C3%A9ns_language
-skh,,bahasa Sichule,Wikidata (P1705),https://www.wikidata.org/wiki/Q3121081
-ski,,bahasa Sikka,Wikidata (P1705),https://www.wikidata.org/wiki/Q33960
-sko,,bahasa Pohoneang,Wikidata (P1705),https://www.wikidata.org/wiki/Q15613270
 sks,,Maia,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/sks.xml
-skx,,bahasa Seko Padang,Wikidata (P1705),https://www.wikidata.org/wiki/Q15613282
 sld,,Sɩ́ssalɩ́,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/sld.xml
 slh,,xʷəlšucid,Wikipedia: Southern Lushootseed (infobox native name),https://en.wikipedia.org/wiki/Southern_Lushootseed
 sll,,Yui,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/sll.xml
 slm,,Siyama Pangutaran,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/slm.xml
-slp,,bahasa Lamaholot,Wikidata (P1705),https://www.wikidata.org/wiki/Q6480777
 slr,,Salarcha,Wikipedia: Salar language (infobox native name),https://en.wikipedia.org/wiki/Salar_language
 slu,,Tel Maslyarkwe,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/slu.xml
 sly,,Basa Silajara,Wikipedia: Selayar language (infobox native name),https://en.wikipedia.org/wiki/Selayar_language
-slz,,bahasa Ma'ya,Wikidata (P1705),https://www.wikidata.org/wiki/Q2291492
 smk,,Binubolinao,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/smk.xml
 sml,,Sinama,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/sml.xml
 smp,,ࠏࠁࠓࠉࠕ,Wikipedia: Samaritan Hebrew (infobox native name),https://en.wikipedia.org/wiki/Samaritan_Hebrew
 smq,,Samo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/smq.xml
-smr,,bahasa Simeulue,Wikidata (P1705),https://www.wikidata.org/wiki/Q2992833
 snc,,Sinaugoro,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/snc.xml
 snf,,Serer-Noon,Wikipedia: Noon language (infobox native name),https://en.wikipedia.org/wiki/Noon_language
 snn,,Gantëya coca,Wikipedia: Siona language (infobox native name),https://en.wikipedia.org/wiki/Siona_language
 snw,,Bale,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/snw.xml
 snx,,Sam,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/snx.xml
 sny,,Saniyo-Hiyewe,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/sny.xml
-sob,,bahasa Imasi,Wikidata (P1705),https://www.wikidata.org/wiki/Q3121035
 sok,,Soŋoroŋ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/sok.xml
 soq,,Kanasi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/soq.xml
 sov,,ramari Dongosaro,Wikidata (P1705),https://www.wikidata.org/wiki/Q13281
 soy,,Mɛyɔ́pɛ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/soy.xml
-spb,,bahasa Sepa,Wikidata (P1705),https://www.wikidata.org/wiki/Q18603687
 spd,,Saep,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/spd.xml
-spi,,bahasa Saponi,Wikidata (P1705),https://www.wikidata.org/wiki/Q3915418
 spl,,Selepet,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/spl.xml
 spm,,Akɨghɨm,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/spm.xml
 spn,,Sanapana payvoma,Wikipedia: Sanapaná language (infobox native name),https://en.wikipedia.org/wiki/Sanapan%C3%A1_language
 spq,,español amazónico,Wikipedia: Amazonic Spanish (infobox native name),https://en.wikipedia.org/wiki/Amazonic_Spanish
-spr,,bahasa Saparua,Wikidata (P1705),https://www.wikidata.org/wiki/Q7420921
 sps,,Fa Saposa,Wikipedia: Saposa language (infobox native name),https://en.wikipedia.org/wiki/Saposa_language
 spy,,Sebei,Wikipedia: Sabaot language (infobox native name),https://en.wikipedia.org/wiki/Sabaot_language
 squ,,Sḵwx̱wú7mesh sníchim,Wikidata (P1705),https://www.wikidata.org/wiki/Q2484579
 sr,latn,srpski,Unicode CLDR (sr-Latn locale's name for the language),https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/sr-Latn/languages.json
 srb,,𑃐𑃚𑃝,Wikipedia: Sora language (infobox native name),https://en.wikipedia.org/wiki/Sora_language
-sre,,bahasa Bakati’ Sara,Wikidata (P1705),https://www.wikidata.org/wiki/Q33957
 sri,,Sʉraja,Wikipedia: Siriano language (infobox native name),https://en.wikipedia.org/wiki/Siriano_language
-srl,,bahasa Isirawa,Wikidata (P1705),https://www.wikidata.org/wiki/Q4203802
 srm,,Saamaka,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/srm.xml
 srs,,Tsúutʼínà Gunáhà,Wikipedia: Tsuutʼina language (infobox native name),https://en.wikipedia.org/wiki/Tsuut%CA%BCina_language
-srt,,bahasa Sauri,Wikidata (P1705),https://www.wikidata.org/wiki/Q7427547
 sru,,Paíter,Wikipedia: Surui language (infobox native name),https://en.wikipedia.org/wiki/Surui_language
 ssc,,Ikisimbëtë,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/ssc.xml
 ssd,,Siroi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/ssd.xml
 ssg,,Kakai Seimat,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/ssg.xml
-ssq,,bahasa So'a,Wikidata (P1705),https://www.wikidata.org/wiki/Q7572120
 sta,,Kisetla,Wikipedia: Settler Swahili (infobox native name),https://en.wikipedia.org/wiki/Settler_Swahili
 stk,,Aramba,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/stk.xml
 stp,,Oꞌdam,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/stp.xml
@@ -1797,14 +1544,11 @@ sur,,Mwaghavul,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr
 suy,,Khĩsêtjê kapẽrẽ,Wikipedia: Kĩsêdjê language (infobox native name),https://en.wikipedia.org/wiki/K%C4%A9s%C3%AAdj%C3%AA_language
 suz,,सुनुवार,Wikipedia: Sunwar language (infobox native name),https://en.wikipedia.org/wiki/Sunwar_language
 sva,,ლუშნუ ნინ,Wikipedia: Svan language (infobox native name),https://en.wikipedia.org/wiki/Svan_language
-sve,,bahasa Serili,Wikidata (P1705),https://www.wikidata.org/wiki/Q7454834
 svm,,na-našu,Wikipedia: Slavomolisano (infobox native name),https://en.wikipedia.org/wiki/Slavomolisano
 swb,,Shimaore,Wikipedia: Maore dialect (infobox native name),https://en.wikipedia.org/wiki/Maore_dialect
 swc,,Kingwana,Wikipedia: Congo Swahili (infobox native name),https://en.wikipedia.org/wiki/Congo_Swahili
 swp,,Suau,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/swp.xml
 swr,,Sarwar Use,Wikipedia: Saweru language (infobox native name),https://en.wikipedia.org/wiki/Saweru_language
-sws,,bahasa Seluwasan,Wikidata (P1705),https://www.wikidata.org/wiki/Q7448845
-swt,,bahasa Sawila,Wikidata (P1705),https://www.wikidata.org/wiki/Q7428639
 swx,,ari jati,Wikipedia: Zuruahá language (infobox native name),https://en.wikipedia.org/wiki/Zuruah%C3%A1_language
 sxb,,Olusuba,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/s/sxb.xml
 sxr,,Hla'alua,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
@@ -1813,12 +1557,9 @@ syb,,Sinubaanen,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sld
 syn,,ܣܢܝܐ,Wikipedia: Christian Neo-Aramaic dialect of Senaya (infobox native name),https://en.wikipedia.org/wiki/Christian_Neo-Aramaic_dialect_of_Senaya
 syw,,स्युबा,Wikipedia: Kagate language (infobox native name),https://en.wikipedia.org/wiki/Kagate_language
 syx,,Osamayi,Wikipedia: Samay language (infobox native name),https://en.wikipedia.org/wiki/Samay_language
-szb,,bahasa Ngalum,Wikidata (P1705),https://www.wikidata.org/wiki/Q11732516
 szn,,Li Sua,Wikipedia: Sula language (infobox native name),https://en.wikipedia.org/wiki/Sula_language
-szp,,bahasa Inanwatan,Wikidata (P1705),https://www.wikidata.org/wiki/Q7630429
 taa,,Menhti Kenaga,Wikipedia: Lower Tanana language (infobox native name),https://en.wikipedia.org/wiki/Lower_Tanana_language
 tac,,Rarómari raicha,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tac.xml
-tad,,bahasa Darha,Wikidata (P1705),https://www.wikidata.org/wiki/Q2356440
 tae,,Taɾia yaɾupe,Wikipedia: Tariana language (infobox native name),https://en.wikipedia.org/wiki/Tariana_language
 taf,,apyãwa,Wikipedia: Tapirapé language (infobox native name),https://en.wikipedia.org/wiki/Tapirap%C3%A9_language
 tag,,ŋɔ̧́ɡɔ̧́lɛ̧́,Wikipedia: Tagoi language (infobox native name),https://en.wikipedia.org/wiki/Tagoi_language
@@ -1834,25 +1575,18 @@ tbi,,Gaahmg,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/bl
 tbk,,Tinagbanwa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tbk_Latn.xml
 tbl,,Tboli,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tbl.xml
 tbo,,Tawala,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tbo.xml
-tbp,,bahasa Bok,Wikidata (P1705),https://www.wikidata.org/wiki/Q7689337
 tbt,,Chitembo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tbt.xml
-tby,,bahasa Tabaru,Wikidata (P1705),https://www.wikidata.org/wiki/Q11732670
 tbz,,Ditammari,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tbz.xml
 tca,,Duüxügu,Wikipedia: Ticuna language (infobox native name),https://en.wikipedia.org/wiki/Ticuna_language
 tcb,,Neeʼaanděgʼ,Wikipedia: Tanacross language (infobox native name),https://en.wikipedia.org/wiki/Tanacross_language
 tcd,,Tɛgbɔ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tcd.xml
 tce,,Dän kʼè,Wikipedia: Southern Tutchone language (infobox native name),https://en.wikipedia.org/wiki/Southern_Tutchone_language
-tcq,,bahasa Kaiy,Wikidata (P1705),https://www.wikidata.org/wiki/Q6348709
 tcs,,Yumplatok,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tcs.xml
 tdb,,पंचपरगनिया,Wikipedia: Kurmali language (infobox),https://en.wikipedia.org/wiki/Kurmali_language
 tdb,beng,পঞ্চপরগনিয়া,Wikipedia: Kurmali language,https://en.wikipedia.org/wiki/Kurmali_language
 tdc,,Ẽpẽra Pedea,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tdc.xml
 tdh,,थुलुङ,Wikipedia: Thulung language (infobox native name),https://en.wikipedia.org/wiki/Thulung_language
-tdi,,bahasa Tomadino,Wikidata (P1705),https://www.wikidata.org/wiki/Q7818197
-tdj,,bahasa Adijo,Wikidata (P1705),https://www.wikidata.org/wiki/Q7676870
 tdm,,hodjasu dzudzu,Wikipedia: Taruma language (infobox native name),https://en.wikipedia.org/wiki/Taruma_language
-tdn,,bahasa Tolou,Wikidata (P1705),https://www.wikidata.org/wiki/Q3531514
-tds,,bahasa Doutai,Wikidata (P1705),https://www.wikidata.org/wiki/Q5302331
 ted,,‑Tepowin,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/ted.xml
 tee,,Lhima'alh'ama',SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tee.xml
 teh,,aonekko ʼaʼien,Wikipedia: Tehuelche language (infobox native name),https://en.wikipedia.org/wiki/Tehuelche_language
@@ -1861,9 +1595,7 @@ tew,,Tewa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob
 tex,,Te̱nne̱tte̱,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tex.xml
 tfi,,tɔfingbè,Wikipedia: Tofin language (infobox native name),https://en.wikipedia.org/wiki/Tofin_language
 tfn,,Denaʼina Qenaga,Wikipedia: Denaʼina language (infobox native name),https://en.wikipedia.org/wiki/Dena%CA%BCina_language
-tfo,,bahasa Demba,Wikidata (P1705),https://www.wikidata.org/wiki/Q7694618
 tfr,,Naso,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tfr.xml
-tft,,bahasa Ternate,Wikidata (P1705),https://www.wikidata.org/wiki/Q3518492
 tga,,Kisagala,Wikipedia: Sagalla language (infobox native name),https://en.wikipedia.org/wiki/Sagalla_language
 tgc,,Tigak,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tgc.xml
 tgp,,Leon Tatangoa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tgp.xml
@@ -1889,27 +1621,20 @@ tkn,,シマユミィタ,Wikipedia: Tokunoshima language (infobox native name),ht
 tkr,,цӀаӀхна миз,Wikipedia: Tsakhur language (infobox native name),https://en.wikipedia.org/wiki/Tsakhur_language
 tkr,latn,ts'əxna miz,Wikipedia: Tsakhur language,https://en.wikipedia.org/wiki/Tsakhur_language
 tku,,Totonaco,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tku.xml
-tlb,,bahasa Tobelo,Wikidata (P1705),https://www.wikidata.org/wiki/Q1142333
 tlf,,Telefol,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tlf.xml
 tlj,,Lubwisi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tlj.xml
-tlk,,bahasa Taloki,Wikidata (P1705),https://www.wikidata.org/wiki/Q3514563
-tln,,bahasa Talondo’,Wikidata (P1705),https://www.wikidata.org/wiki/Q7680293
-tlv,,bahasa Taliabo,Wikidata (P1705),https://www.wikidata.org/wiki/Q3514498
 tlx,,Levei-Ndrehet,Wikipedia: Khehek language (infobox native name),https://en.wikipedia.org/wiki/Khehek_language
 tly,,تؤلشه زوؤن,Wikipedia: Talysh language (infobox native name),https://en.wikipedia.org/wiki/Talysh_language
 tly,latn,Tolışə,LinguaMeta,https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tly.json
 tmd,,Haruai,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tmd.xml
-tmj,,bahasa Samarkena,Wikidata (P1705),https://www.wikidata.org/wiki/Q7408865
 tmz,,Tamañkú,Wikipedia: Tamanaku language (infobox native name),https://en.wikipedia.org/wiki/Tamanaku_language
 tnc,,Wejeñememajã oka,Wikipedia: Tanimuca-Retuarã language (infobox native name),https://en.wikipedia.org/wiki/Tanimuca-Retuar%C3%A3_language
 tnh,,Maiani,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tnh.xml
 tnk,,Nɨfe,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tnk.xml
 tnl,,Netvaar,Wikipedia: Lenakel language (infobox native name),https://en.wikipedia.org/wiki/Lenakel_language
-tnm,,bahasa Jakari,Wikidata (P1705),https://www.wikidata.org/wiki/Q7673105
 tnn,,Nən-naka,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tnn.xml
 tnp,,Whitesands,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tnp.xml
 tnv,,𑄖𑄧𑄐𑄴𑄌𑄧𑄁𑄉𑄴𑄡,Wikipedia: Tanchangya language (infobox native name),https://en.wikipedia.org/wiki/Tanchangya_language
-tnw,,bahasa Tonsawang,Wikidata (P1705),https://www.wikidata.org/wiki/Q3531660
 tob,,Qom la'aqtaqa,Wikipedia: Toba Qom language (infobox native name),https://en.wikipedia.org/wiki/Toba_Qom_language
 toc,,Tutunakú,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/toc.xml
 tod,,Toma,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tod.xml
@@ -1920,9 +1645,7 @@ top,,Tutunakú,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr
 toq,,ŋatoposa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/toq.xml
 tos,,Totonaco,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tos.xml
 tox,,ramari Hatohobei,Wikidata (P1705),https://www.wikidata.org/wiki/Q34022
-toy,,bahasa Topoiyo,Wikidata (P1705),https://www.wikidata.org/wiki/Q7824977
 tpa,,Taupota,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tpa.xml
-tpg,,bahasa Kula,Wikidata (P1705),https://www.wikidata.org/wiki/Q6442714
 tpm,,Tampulma,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tpm.xml
 tpp,,Lhichiwin,Wikipedia: Pisaflores Tepehua (infobox native name),https://en.wikipedia.org/wiki/Pisaflores_Tepehua
 tpt,,Lhiimaasipijni,Wikipedia: Tlachichilco Tepehua (infobox native name),https://en.wikipedia.org/wiki/Tlachichilco_Tepehua
@@ -1932,7 +1655,6 @@ tpx,,Meꞌpa̱a̱ Wíꞌi̱i̱n,SIL Locale Data Repository (SLDR),https://github
 tpy,,ho kod ke,Wikipedia: Trumai language (infobox native name),https://en.wikipedia.org/wiki/Trumai_language
 tpz,,Vasuii,Wikipedia: Tinputz language (infobox native name),https://en.wikipedia.org/wiki/Tinputz_language
 trc,,xnaꞌánj nu̱ꞌ,Wikipedia: Copala Triqui (infobox native name),https://en.wikipedia.org/wiki/Copala_Triqui
-tre,,bahasa Tarangan Timur,Wikidata (P1705),https://www.wikidata.org/wiki/Q18609750
 trg,,לשן דידן,Wikipedia: Jewish Neo-Aramaic dialect of Urmia (infobox native name),https://en.wikipedia.org/wiki/Jewish_Neo-Aramaic_dialect_of_Urmia
 tri,,tarëno ijomi,Wikipedia: Tiriyó language (infobox native name),https://en.wikipedia.org/wiki/Tiriy%C3%B3_language
 trp,,Kokborok,Wikipedia: Kokborok (infobox native name),https://en.wikipedia.org/wiki/Kokborok
@@ -1951,7 +1673,6 @@ ttm,,Dän kʼí,Wikipedia: Northern Tutchone language (infobox native name),http
 ttq,,Tǝmajǝq,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tmh.xml
 ttr,,Nyimatli,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/ttr.xml
 ttt,,Tati,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
-tty,,bahasa Aikwakai,Wikidata (P1705),https://www.wikidata.org/wiki/Q7513600
 tub,,Pahkaʼanil,Wikipedia: Tübatulabal language (infobox native name),https://en.wikipedia.org/wiki/T%C3%BCbatulabal_language
 tuc,,Saveeng,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tuc.xml
 tue,,Docapúaraye,Wikipedia: Tuyuca language (infobox native name),https://en.wikipedia.org/wiki/Tuyuca_language
@@ -1961,24 +1682,14 @@ tul,,yii Ki̱tule,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/s
 tuo,,yeʼpâ-masa yee uúku͂sehé,Wikipedia: Tucano language (infobox native name),https://en.wikipedia.org/wiki/Tucano_language
 tuq,,Tudaga,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tuq.xml
 tus,,Skarù·ręˀkyéhaˀ,Wikipedia: Tuscarora language (infobox native name),https://en.wikipedia.org/wiki/Tuscarora_language
-tve,,bahasa Te’un,Wikidata (P1705),https://www.wikidata.org/wiki/Q7690709
 tvk,,Vatlongos,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tvk.xml
-tvo,,bahasa Tidore,Wikidata (P1705),https://www.wikidata.org/wiki/Q3528199
 tvu,,Tunen,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tvu.xml
 twa,,tuwaduq,Wikipedia: Twana language (infobox native name),https://en.wikipedia.org/wiki/Twana_language
-twe,,bahasa Tewa,Wikidata (P1705),https://www.wikidata.org/wiki/Q3519302
-twg,,bahasa Tereweng,Wikidata (P1705),https://www.wikidata.org/wiki/Q12953200
-twu,,bahasa Termanu,Wikidata (P1705),https://www.wikidata.org/wiki/Q7702572
-twy,,bahasa Taboyan,Wikidata (P1705),https://www.wikidata.org/wiki/Q3513542
 txa,,Tangar nu Tombonuo,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/txa.xml
 txc,,Wetaŀ,Wikipedia: Tsetsaut language (infobox native name),https://en.wikipedia.org/wiki/Tsetsaut_language
-txe,,bahasa Gage,Wikidata (P1705),https://www.wikidata.org/wiki/Q7828387
 txi,,Txikāo,Wikipedia: Ikpeng language (infobox native name),https://en.wikipedia.org/wiki/Ikpeng_language
-txn,,bahasa Tarangan Barat,Wikidata (P1705),https://www.wikidata.org/wiki/Q3515594
 txo,,টোটো,Wikipedia: Toto language (infobox native name),https://en.wikipedia.org/wiki/Toto_language
-txq,,bahasa Tii,Wikidata (P1705),https://www.wikidata.org/wiki/Q7801784
 txu,,Mẽbêngôkre kabẽn,Wikipedia: Kayapo language (infobox native name),https://en.wikipedia.org/wiki/Kayapo_language
-tyn,,bahasa Kombai,Wikidata (P1705),https://www.wikidata.org/wiki/Q6428241
 tzj,,Tzʼutujiil,Wikipedia: Tzʼutujil language (infobox native name),https://en.wikipedia.org/wiki/Tz%CA%BCutujil_language
 tzm,,ⵜⴰⵎⴰⵣⵉⵖⵜ,Wikipedia: Central Atlas Tamazight (infobox native name),https://en.wikipedia.org/wiki/Central_Atlas_Tamazight
 tzm,latn,Tamaziɣt,LinguaMeta,https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tzm.json
@@ -1987,16 +1698,11 @@ ubu,,Umbu-Ungu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr
 uby,,tuex̂ıbze,Wikipedia: Ubykh language (infobox native name),https://en.wikipedia.org/wiki/Ubykh_language
 ude,,Удиэ кэйэни,Wikipedia: Udege language (infobox native name),https://en.wikipedia.org/wiki/Udege_language
 udi,,удин муз,Wikipedia: Udi language (infobox native name),https://en.wikipedia.org/wiki/Udi_language
-udj,,bahasa Udjir,Wikidata (P1705),https://www.wikidata.org/wiki/Q14916906
 udl,,Ma Wuzlam,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/u/udl.xml
-ues,,bahasa Kioko,Wikidata (P1705),https://www.wikidata.org/wiki/Q18343036
-uhn,,bahasa Amung,Wikidata (P1705),https://www.wikidata.org/wiki/Q4748974
 ukk,,duai: muak see aak,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/u/ukk.xml
 ulc,,Нāнʼи хэсэни,Wikipedia: Ulch language (infobox native name),https://en.wikipedia.org/wiki/Ulch_language
-ulf,,bahasa Usku,Wikidata (P1705),https://www.wikidata.org/wiki/Q4477735
 uli,,Yulidiy,Wikipedia: Ulithian language (infobox native name),https://en.wikipedia.org/wiki/Ulithian_language
 uma,,Tamalúut,Wikipedia: Umatilla language (infobox native name),https://en.wikipedia.org/wiki/Umatilla_language
-ums,,bahasa Ndaoe,Wikidata (P1705),https://www.wikidata.org/wiki/Q7162371
 umu,,Huluníixsuwaakan,Wikipedia: Munsee language (infobox native name),https://en.wikipedia.org/wiki/Munsee_language
 unk,,Salumã,Wikipedia: Enawene Nawe language (infobox native name),https://en.wikipedia.org/wiki/Enawene_Nawe_language
 unm,,Wënami èlixsuwakàn,Wikipedia: Unami language (infobox native name),https://en.wikipedia.org/wiki/Unami_language
@@ -2029,8 +1735,6 @@ veo,,Mitsqanaqa'n,Wikipedia: Ventureño language (infobox native name),https://e
 vid,,Chividunda,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/v/vid.xml
 vif,,Civili,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/v/vif.xml
 viv,,Bona Iduna,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/v/viv.xml
-vkk,,bahasa Bintuhan,Wikidata (P1705),https://www.wikidata.org/wiki/Q6378867
-vko,,bahasa Kodeoha,Wikidata (P1705),https://www.wikidata.org/wiki/Q3198209
 vmb,,Mbabaɽam,Wikipedia: Mbabaram language (infobox native name),https://en.wikipedia.org/wiki/Mbabaram_language
 vmg,,Vinitiri,Wikipedia: Lungalunga language (infobox native name),https://en.wikipedia.org/wiki/Lungalunga_language
 vmh,,مراغى پگڠەرۉب,Wikipedia: Maraghei dialect (infobox native name),https://en.wikipedia.org/wiki/Maraghei_dialect
@@ -2042,15 +1746,12 @@ was,,wá·šiw ʔítlu,Wikipedia: Washo language (infobox native name),https://e
 wat,,Kaokao,Wikipedia: Kaninuwa language (infobox native name),https://en.wikipedia.org/wiki/Kaninuwa_language
 wba,,Warrau,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/w/wba.xml
 wbi,,Ekivwanji,Wikipedia: Vwanji language (infobox native name),https://en.wikipedia.org/wiki/Vwanji_language
-wbl,,ښیکوار زیک Х̆икв̆ор зик X̌ikwor zik,Wikidata (P1705),https://www.wikidata.org/wiki/Q34208
 wca,,Yąnomamɨ,Wikipedia: Yanomám language (infobox native name),https://en.wikipedia.org/wiki/Yanom%C3%A1m_language
 wed,,Pona Wedau,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/w/wed.xml
 weh,,Kəwi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/w/weh.xml
 wer,,Amam,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/w/wer.xml
-wew,,bahasa Sumba Barat,Wikidata (P1705),https://www.wikidata.org/wiki/Q4314526
 wgo,,galí Ambél,Wikipedia: Ambel language (infobox native name),https://en.wikipedia.org/wiki/Ambel_language
 whg,,Yu We,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/w/whg.xml
-whk,,bahasa Kenyah Wahau,Wikidata (P1705),https://www.wikidata.org/wiki/Q7959737
 wib,,Wĩ́nwɛ́y,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/w/wib.xml
 wic,,Kirikirʔi꞉s,Wikipedia: Wichita language (infobox native name),https://en.wikipedia.org/wiki/Wichita_language
 wim,,Wik-Mungknh,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/w/wim.xml
@@ -2070,14 +1771,12 @@ wny,,wańi,Wikipedia: Waanyi language (infobox native name),https://en.wikipedia
 woa,,Nguluk Angguwe,Wikipedia: Tyeraity language (infobox native name),https://en.wikipedia.org/wiki/Tyeraity_language
 wob,,Wɛɛ,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/w/wob.xml
 woe,,kapetali Weleya,Wikidata (P1705),https://www.wikidata.org/wiki/Q34037
-woi,,bahasa Woisika,Wikidata (P1705),https://www.wikidata.org/wiki/Q8029096
 wos,,Hanga Hundi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/w/wos.xml
 wrk,,Karawa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/w/wrk.xml
 wrs,,Walsa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/w/wrs.xml
 wsa,,Waremboivoro,Wikipedia: Warembori language (infobox native name),https://en.wikipedia.org/wiki/Warembori_language
 wsg,,కోయంగ్,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/w/wsg.xml
 wsk,,Waskia,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/w/wsk.xml
-wul,,bahasa Silimo,Wikidata (P1705),https://www.wikidata.org/wiki/Q11732514
 wuu,,吴语,"Wikipedia: Wu Chinese (infobox native name, simplified)",https://en.wikipedia.org/wiki/Wu_Chinese
 wuv,,Wuvulu,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/w/wuv.xml
 wwa,,Waama,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/w/wwa.xml
@@ -2085,12 +1784,9 @@ wyr,,wayoro emẽto,Wikipedia: Wayoró language (infobox native name),https://en
 xaj,,Ararandeūara,Wikipedia: Ararandewára language (infobox native name),https://en.wikipedia.org/wiki/Ararandew%C3%A1ra_language
 xam,,ǀXam-ka ǃei,Wikipedia: ǀXam language (infobox native name),https://en.wikipedia.org/wiki/%C7%80Xam_language
 xan,,ኽምጣጘ‎,Wikipedia: Xamtanga language (infobox native name),https://en.wikipedia.org/wiki/Xamtanga_language
-xau,,bahasa Kabera,Wikidata (P1705),https://www.wikidata.org/wiki/Q6378983
 xav,,Aʼuwẽ,Wikipedia: Xavante language (infobox native name),https://en.wikipedia.org/wiki/Xavante_language
 xaw,,Nɨwɨ'abigidɨ,Wikipedia: Kawaiisu language (infobox native name),https://en.wikipedia.org/wiki/Kawaiisu_language
-xay,,bahasa Kayan Mahakam,Wikidata (P1705),https://www.wikidata.org/wiki/Q25337171
 xbi,,Akwun,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/x/xbi.xml
-xbr,,bahasa Kambera,Wikidata (P1705),https://www.wikidata.org/wiki/Q3053279
 xch,,Aqoʞúlo,Wikipedia: Chemakum language (infobox native name),https://en.wikipedia.org/wiki/Chemakum_language
 xdq,,хайдакьан кув,Wikipedia: Kaitag language (infobox native name),https://en.wikipedia.org/wiki/Kaitag_language
 xed,,Hdi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/x/xed.xml
@@ -2100,15 +1796,8 @@ xgf,,eyooshiraaw,Wikipedia: Tongva language (infobox native name),https://en.wik
 xir,,Bahwana,Wikipedia: Bahuana language (infobox native name),https://en.wikipedia.org/wiki/Bahuana_language
 xjb,,Mibanah,Wikipedia: Yugambeh language (infobox native name),https://en.wikipedia.org/wiki/Yugambeh_language
 xkl,,Bakung,Wikipedia: Mainstream Kenyah language (infobox native name),https://en.wikipedia.org/wiki/Mainstream_Kenyah_language
-xkq,,bahasa Koroni,Wikidata (P1705),https://www.wikidata.org/wiki/Q3199000
 xkr,,Krẽká,Wikipedia: Xakriabá language (infobox native name),https://en.wikipedia.org/wiki/Xakriab%C3%A1_language
-xks,,bahasa Kumbewaha,Wikidata (P1705),https://www.wikidata.org/wiki/Q6443722
-xkw,,bahasa Kembra,Wikidata (P1705),https://www.wikidata.org/wiki/Q12953627
-xky,,bahasa Kenyah Barat,Wikidata (P1705),https://www.wikidata.org/wiki/Q7881227
-xmt,,bahasa Matbat,Wikidata (P1705),https://www.wikidata.org/wiki/Q6786187
 xmv,,antankarana,Wikidata (P1705),https://www.wikidata.org/wiki/Q2167573
-xmx,,bahasa Saparan,Wikidata (P1705),https://www.wikidata.org/wiki/Q12952756
-xmz,,bahasa Mori Bawah,Wikidata (P1705),https://www.wikidata.org/wiki/Q3324069
 xnb,,Kanakanavu,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
 xnn,,"Kankanay, Northern",SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/x/xnn.xml
 xnu,,Mundjan,Wikipedia: Nunukul language (infobox native name),https://en.wikipedia.org/wiki/Nunukul_language
@@ -2122,7 +1811,6 @@ xra,,Mehĩ jarkwa,Wikipedia: Krahô dialect (infobox native name),https://en.wik
 xrb,,Kai Yor,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/x/xrb.xml
 xrn,,Ar,Wikipedia: Arin language (infobox native name),https://en.wikipedia.org/wiki/Arin_language
 xsb,,Sambalì,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/x/xsb.xml
-xse,,bahasa Sempan,Wikidata (P1705),https://www.wikidata.org/wiki/Q3504358
 xsi,,Sio,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/x/xsi.xml
 xsl,,Dené Dháh,Wikidata (P1705),https://www.wikidata.org/wiki/Q28552
 xsm,,kasɩm,Wikipedia: Kasena language (infobox native name),https://en.wikipedia.org/wiki/Kasena_language
@@ -2131,14 +1819,12 @@ xsu,,Sanöma,Wikipedia: Sanöma language (infobox native name),https://en.wikipe
 xsy,,SaiSiyat,Wikimedia language-data,https://github.com/wikimedia/language-data/blob/ff55e54921e20c2d5b23d1c98c6d8a93672d7e99/data/language-data.json
 xta,,Tu̱ꞌun sâvi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/x/xta.xml
 xtd,,Tnuꞌu ñudau,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/x/xtd.xml
-xte,,bahasa Ketengban,Wikidata (P1705),https://www.wikidata.org/wiki/Q10990152
 xtm,,Sa'an Ñuu Savi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/x/xtm.xml
 xtn,,Saꞌan savi,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/x/xtn.xml
 xug,,山原言葉,Wikipedia: Kunigami language (infobox native name),https://en.wikipedia.org/wiki/Kunigami_language
 xuj,,ஜென்னு குரும்பா,Wikipedia: Jenu Kurumba language (infobox native name),https://en.wikipedia.org/wiki/Jenu_Kurumba_language
 xuo,,Koh,Wikipedia: Kuo language (infobox native name),https://en.wikipedia.org/wiki/Kuo_language
 xwa,,Tsẽtsitswa,Wikipedia: Kwaza language (infobox native name),https://en.wikipedia.org/wiki/Kwaza_language
-xwr,,bahasa Kwerba Mamberamo,Wikidata (P1705),https://www.wikidata.org/wiki/Q6450325
 yaa,,Yamĩnãfa mekapã,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/y/yaa.xml
 yad,,Nijyamïï Nikyejaada,Wikipedia: Yagua language (infobox native name),https://en.wikipedia.org/wiki/Yagua_language
 yae,,pũmɛ̃́ mãɛ̃́,Wikipedia: Pumé language (infobox native name),https://en.wikipedia.org/wiki/Pum%C3%A9_language
@@ -2161,14 +1847,11 @@ ycl,,Loxrlavu,Wikipedia: Lolopo language (infobox native name),https://en.wikipe
 ycn,,Yucuna,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/y/ycn.xml
 ydg,,یدغا,Wikipedia: Yidgha language (infobox native name),https://en.wikipedia.org/wiki/Yidgha_language
 yej,,יעואני גלוסא,Wikipedia: Yevanic (infobox native name),https://en.wikipedia.org/wiki/Yevanic
-yet,,bahasa Biaksi,Wikidata (P1705),https://www.wikidata.org/wiki/Q8053020
 yeu,,ఎరుకల,Wikipedia: Yerukala language (infobox native name),https://en.wikipedia.org/wiki/Yerukala_language
 yey,,Shiyɛyi,Wikipedia: Yeyi language (infobox native name),https://en.wikipedia.org/wiki/Yeyi_language
 ygr,,Yagaria,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/y/ygr.xml
-yir,,bahasa Awyu utara,Wikidata (P1705),https://www.wikidata.org/wiki/Q12642164
 yka,,Yakan,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/y/yka.xml
 ykg,,Вадул аруу,Wikipedia: Tundra Yukaghir language (infobox native name),https://en.wikipedia.org/wiki/Tundra_Yukaghir_language
-yki,,bahasa Pauwi,Wikidata (P1705),https://www.wikidata.org/wiki/Q3832977
 yko,,Iyasa,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/y/yko.xml
 yle,,Yélî Dnye,Wikipedia: Yele language (infobox native name),https://en.wikipedia.org/wiki/Yele_language
 yml,,Vona Ubuvala,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/y/yml.xml
@@ -2212,7 +1895,6 @@ zau,,ཟངས་དཀར,Wikipedia: Zangskari language (infobox native name),h
 zav,,Dižə'əxon,Wikipedia: Yatzachi Zapotec (infobox native name),https://en.wikipedia.org/wiki/Yatzachi_Zapotec
 zaw,,Didxsaj,Wikipedia: Mitla Zapotec (infobox native name),https://en.wikipedia.org/wiki/Mitla_Zapotec
 zay,,Zaysite,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/z/zay.xml
-zbt,,bahasa Baha,Wikidata (P1705),https://www.wikidata.org/wiki/Q16839143
 zca,,Diꞌzhzë,SIL Locale Data Repository (SLDR),https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/z/zca.xml
 zdj,,Shingazidja,Wikipedia: Comorian languages (text),https://en.wikipedia.org/wiki/Comorian_languages
 zdj,arab,شِكُمُرِ,LinguaMeta,https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/zdj.json

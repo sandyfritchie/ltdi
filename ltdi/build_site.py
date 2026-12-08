@@ -347,9 +347,8 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
         for r in csv.DictReader((DATA / "sensitivity.csv").open(encoding="utf-8")):
             rr[r["code"]] = [int(r["rank_p5"]), int(r["rank_p95"])]
     fam, isolates = families
-    from .demand import language_literacy, official
+    from .demand import official
     off = official()  # CLDR: official status by country (ltdi.demand)
-    lang_lit = language_literacy()  # CLDR: in-language literacy by country
     node_id: dict[str, int] = {}
     for p in fam.values():
         for g in p:
@@ -406,17 +405,10 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
             o = {k: v for k, v in o.items() if k not in ("teams", "missing", "starter", "id", *hoisted[o["key"]])}
             o["kit"] = [[k["indicator"], k["size"]] for k in o["kit"]]
             opps.append(o)
-        lit_map = lang_lit.get(l["code"])
-        lit_list = None
-        if lit_map:
-            spk_by_cc = {c["code"]: (c.get("speakers") or 0) for c in l["countries"]}
-            lit_list = [[cc, round(pct)] for cc, pct in sorted(lit_map.items(), key=lambda x: (-spk_by_cc.get(x[0], 0), x[0]))
-                        if cc not in NOT_PLACES]
         details[l["code"]] = {"dimensions": l["dimensions"], "facts": facts, "opportunities": opps,
                               **({"licensed": licensed[l["code"]]} if l["code"] in licensed else {}),
                               **({"hf": hf[l["code"]]} if l["code"] in hf else {}),
                               **({"kin": kin[l["code"]]} if l["code"] in kin else {}),
-                              **({"lit": lit_list} if lit_list else {}),
                               # once each: a name can come from two of the languages scored as one (Asante, in Twi and Akan)
                               **({"vn": ";".join(dict.fromkeys(r["name"] for r in variety_rows[l["code"]]))} if l["code"] in variety_rows else {}),
                               "reach_by_country": l["reach_by_country"],

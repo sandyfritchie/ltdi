@@ -1831,7 +1831,7 @@
  {
   "code": "abz",
   "name": "Abui",
-  "autonym": "bahasa Abui",
+  "autonym": null,
   "iso_639_3": "abz",
   "glottocode": "abui1241",
   "scope": "LANGUAGE",
@@ -1856,10 +1856,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/abz.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2822110"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -3116,7 +3112,7 @@
  {
   "code": "adn",
   "name": "Adang",
-  "autonym": "bahasa Adang",
+  "autonym": null,
   "iso_639_3": "adn",
   "glottocode": "adan1251",
   "scope": "LANGUAGE",
@@ -3141,10 +3137,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/adn.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3398276"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -3239,7 +3231,7 @@
  {
   "code": "adr",
   "name": "Adonara",
-  "autonym": "bahasa Adonara",
+  "autonym": null,
   "iso_639_3": "adr",
   "glottocode": "adon1237",
   "scope": "LANGUAGE",
@@ -3264,10 +3256,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/adr.json",
   "note": "Speaker count from Wikipedia's Adonara language article (98,000, 2008).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4684505"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -4507,7 +4495,7 @@
  {
   "code": "afz",
   "name": "Obokuitai",
-  "autonym": "bahasa Aliki",
+  "autonym": null,
   "iso_639_3": "afz",
   "glottocode": "obok1239",
   "scope": "LANGUAGE",
@@ -4532,10 +4520,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/afz.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7075258"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -4731,7 +4715,7 @@
  {
   "code": "agf",
   "name": "Arguni",
-  "autonym": "bahasa Arguni Bay",
+  "autonym": null,
   "iso_639_3": "agf",
   "glottocode": "argu1237",
   "scope": "LANGUAGE",
@@ -4756,10 +4740,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/agf.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12473346"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -5626,7 +5606,7 @@
  {
   "code": "ahh",
   "name": "Aghu",
-  "autonym": "bahasa Aghu",
+  "autonym": null,
   "iso_639_3": "ahh",
   "glottocode": "aghu1255",
   "scope": "LANGUAGE",
@@ -5651,10 +5631,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ahh.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3436645"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -6651,7 +6627,7 @@
  {
   "code": "aip",
   "name": "Burumakok",
-  "autonym": "bahasa Burumakok",
+  "autonym": null,
   "iso_639_3": "aip",
   "glottocode": "buru1307",
   "scope": "LANGUAGE",
@@ -6676,10 +6652,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/aip.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5000984"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -6728,7 +6700,7 @@
  {
   "code": "air",
   "name": "Airoran",
-  "autonym": "bahasa Adora",
+  "autonym": null,
   "iso_639_3": "air",
   "glottocode": "airo1242",
   "scope": "LANGUAGE",
@@ -6753,10 +6725,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/air.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3321131"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -7269,7 +7237,7 @@
  {
   "code": "akc",
   "name": "Mpur",
-  "autonym": "bahasa Amberbaken",
+  "autonym": null,
   "iso_639_3": "akc",
   "glottocode": "mpur1239",
   "scope": "LANGUAGE",
@@ -7294,10 +7262,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/akc.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3327139"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -7421,7 +7385,7 @@
  {
   "code": "akg",
   "name": "Anakalangu",
-  "autonym": "bahasa Anakalangu",
+  "autonym": null,
   "iso_639_3": "akg",
   "glottocode": "anak1240",
   "scope": "LANGUAGE",
@@ -7446,10 +7410,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/akg.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4750964"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -9727,7 +9687,7 @@
  {
   "code": "amv",
   "name": "Ambelau",
-  "autonym": "bahasa Ambelau",
+  "autonym": null,
   "iso_639_3": "amv",
   "glottocode": "ambe1248",
   "scope": "LANGUAGE",
@@ -9752,10 +9712,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/amv.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2669214"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -10068,7 +10024,7 @@
  {
   "code": "and",
   "name": "Ansus",
-  "autonym": "bahasa Ansus",
+  "autonym": null,
   "iso_639_3": "and",
   "glottocode": "ansu1237",
   "scope": "LANGUAGE",
@@ -10093,10 +10049,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/and.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3513300"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -11251,7 +11203,7 @@
  {
   "code": "aol",
   "name": "Alor",
-  "autonym": "bahasa Alor",
+  "autonym": null,
   "iso_639_3": "aol",
   "glottocode": "alor1247",
   "scope": "LANGUAGE",
@@ -11276,10 +11228,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/aol.json",
   "note": "Speaker count from Wikipedia's Alorese language article (25,000, 1997).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3332062"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -11407,7 +11355,7 @@
  {
   "code": "aos",
   "name": "Taikat",
-  "autonym": "bahasa Arso",
+  "autonym": null,
   "iso_639_3": "aos",
   "glottocode": "taik1255",
   "scope": "LANGUAGE",
@@ -11432,10 +11380,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/aos.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7676018"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -12473,7 +12417,7 @@
  {
   "code": "apx",
   "name": "Aputai",
-  "autonym": "bahasa Aputai",
+  "autonym": null,
   "iso_639_3": "apx",
   "glottocode": "aput1237",
   "scope": "LANGUAGE",
@@ -12498,10 +12442,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/apx.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12473343"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -16342,7 +16282,7 @@
  {
   "code": "auw",
   "name": "Awyi",
-  "autonym": "bahasa Awje",
+  "autonym": null,
   "iso_639_3": "auw",
   "glottocode": "awyi1241",
   "scope": "LANGUAGE",
@@ -16367,10 +16307,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/auw.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3513326"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -17183,7 +17119,7 @@
  {
   "code": "awh",
   "name": "Awbono",
-  "autonym": "bahasa Awbono",
+  "autonym": null,
   "iso_639_3": "awh",
   "glottocode": "awbo1238",
   "scope": "LANGUAGE",
@@ -17208,10 +17144,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/awh.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3446684"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -17407,7 +17339,7 @@
  {
   "code": "awr",
   "name": "Awera",
-  "autonym": "bahasa Awera",
+  "autonym": null,
   "iso_639_3": "awr",
   "glottocode": "awer1241",
   "scope": "LANGUAGE",
@@ -17432,10 +17364,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/awr.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q56379"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -17446,7 +17374,7 @@
  {
   "code": "aws",
   "name": "South Awyu",
-  "autonym": "bahasa Awyu selatan",
+  "autonym": null,
   "iso_639_3": "aws",
   "glottocode": "sout2941",
   "scope": "LANGUAGE",
@@ -17471,10 +17399,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/aws.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12633986"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -17555,7 +17479,7 @@
  {
   "code": "awv",
   "name": "Jair Awyu",
-  "autonym": "bahasa Awyu Jair",
+  "autonym": null,
   "iso_639_3": "awv",
   "glottocode": "jair1235",
   "scope": "LANGUAGE",
@@ -17580,10 +17504,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/awv.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q16110177"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -17668,7 +17588,7 @@
  {
   "code": "awy",
   "name": "Edera Awyu",
-  "autonym": "bahasa Awyu Edera",
+  "autonym": null,
   "iso_639_3": "awy",
   "glottocode": "eder1237",
   "scope": "LANGUAGE",
@@ -17693,10 +17613,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/awy.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12630425"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -19384,7 +19300,7 @@
  {
   "code": "baj",
   "name": "Barakai",
-  "autonym": "bahasa Barakai",
+  "autonym": null,
   "iso_639_3": "baj",
   "glottocode": "bara1367",
   "scope": "LANGUAGE",
@@ -19409,10 +19325,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/baj.json",
   "note": "Speaker count from Wikipedia's Barakai language article (4,450, 2011).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3502030"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -19784,7 +19696,7 @@
  {
   "code": "bay",
   "name": "Batuley",
-  "autonym": "bahasa Batuley",
+  "autonym": null,
   "iso_639_3": "bay",
   "glottocode": "batu1258",
   "scope": "LANGUAGE",
@@ -19809,10 +19721,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bay.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q8828787"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -20018,7 +19926,7 @@
  {
   "code": "bbf",
   "name": "Baibai",
-  "autonym": "bahasa Baibai",
+  "autonym": null,
   "iso_639_3": "bbf",
   "glottocode": "baib1251",
   "scope": "LANGUAGE",
@@ -20043,10 +19951,6 @@
   "region": "Oceania",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bbf.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q56902"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -22621,7 +22525,7 @@
  {
   "code": "bdw",
   "name": "Baham",
-  "autonym": "bahasa Baham",
+  "autonym": null,
   "iso_639_3": "bdw",
   "glottocode": "baha1258",
   "scope": "LANGUAGE",
@@ -22646,10 +22550,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bdw.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3513309"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -22660,7 +22560,7 @@
  {
   "code": "bdx",
   "name": "Budong-Budong",
-  "autonym": "bahasa Budong-Budong",
+  "autonym": null,
   "iso_639_3": "bdx",
   "glottocode": "budo1241",
   "scope": "LANGUAGE",
@@ -22685,10 +22585,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bdx.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4985158"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -22946,7 +22842,7 @@
  {
   "code": "bed",
   "name": "Bedoanas",
-  "autonym": "bahasa Bedoanas",
+  "autonym": null,
   "iso_639_3": "bed",
   "glottocode": "bedo1237",
   "scope": "LANGUAGE",
@@ -22971,10 +22867,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bed.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4879330"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -23363,7 +23255,7 @@
  {
   "code": "bep",
   "name": "Besoa",
-  "autonym": "bahasa Behoa",
+  "autonym": null,
   "iso_639_3": "bep",
   "glottocode": "beso1237",
   "scope": "LANGUAGE",
@@ -23388,10 +23280,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bep.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q8840465"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -23515,7 +23403,7 @@
  {
   "code": "beu",
   "name": "Blagar",
-  "autonym": "bahasa Blagar",
+  "autonym": null,
   "iso_639_3": "beu",
   "glottocode": "blag1240",
   "scope": "LANGUAGE",
@@ -23540,10 +23428,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/beu.json",
   "note": "Speaker count from Wikipedia's Blagar language article (10,000, 2014).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4923846"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -23912,7 +23796,7 @@
  {
   "code": "bfe",
   "name": "Betaf",
-  "autonym": "bahasa Betaf",
+  "autonym": null,
   "iso_639_3": "bfe",
   "glottocode": "beta1253",
   "scope": "LANGUAGE",
@@ -23937,10 +23821,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bfe.json",
   "note": "Speaker count from Wikipedia's Betaf language article (600, 2005).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4897329"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -24182,7 +24062,7 @@
  {
   "code": "bfn",
   "name": "Bunak",
-  "autonym": "bahasa Bunak",
+  "autonym": null,
   "iso_639_3": "bfn",
   "glottocode": "buna1278",
   "scope": "LANGUAGE",
@@ -24207,10 +24087,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bfn.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q35101"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -24710,7 +24586,7 @@
  {
   "code": "bgb",
   "name": "Bobongko",
-  "autonym": "bahasa Bobongko",
+  "autonym": null,
   "iso_639_3": "bgb",
   "glottocode": "bobo1255",
   "scope": "LANGUAGE",
@@ -24735,10 +24611,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bgb.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4935896"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -25415,7 +25287,7 @@
  {
   "code": "bgv",
   "name": "Warkay-Bipim",
-  "autonym": "bahasa Bipim",
+  "autonym": null,
   "iso_639_3": "bgv",
   "glottocode": "wark1247",
   "scope": "LANGUAGE",
@@ -25440,10 +25312,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bgv.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4915439"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -25538,7 +25406,7 @@
  {
   "code": "bgy",
   "name": "Benggoi",
-  "autonym": "bahasa Benggoi",
+  "autonym": null,
   "iso_639_3": "bgy",
   "glottocode": "beng1287",
   "scope": "LANGUAGE",
@@ -25563,10 +25431,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bgy.json",
   "note": "Speaker count from Wikipedia's Benggoi language article (350, 1989).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4887742"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -25686,7 +25550,7 @@
  {
   "code": "bhc",
   "name": "Biga",
-  "autonym": "bahasa Biga",
+  "autonym": null,
   "iso_639_3": "bhc",
   "glottocode": "biga1238",
   "scope": "LANGUAGE",
@@ -25711,10 +25575,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bhc.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2902375"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -26558,7 +26418,7 @@
  {
   "code": "bhz",
   "name": "Bada",
-  "autonym": "bahasa Bada'",
+  "autonym": null,
   "iso_639_3": "bhz",
   "glottocode": "bada1261",
   "scope": "LANGUAGE",
@@ -26583,10 +26443,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bhz.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4840520"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -28645,7 +28501,7 @@
  {
   "code": "bkl",
   "name": "Berik",
-  "autonym": "bahasa Sewan Teteris",
+  "autonym": null,
   "iso_639_3": "bkl",
   "glottocode": "beri1254",
   "scope": "LANGUAGE",
@@ -28670,10 +28526,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bkl.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q378743"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -29359,7 +29211,7 @@
  {
   "code": "bld",
   "name": "Bolango",
-  "autonym": "bahasa Bolango",
+  "autonym": null,
   "iso_639_3": "bld",
   "glottocode": "bola1252",
   "scope": "LANGUAGE",
@@ -29384,10 +29236,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bld.json",
   "note": "Speaker count from Wikipedia's Bolango language article (5,770, 2010).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3450578"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -29540,7 +29388,7 @@
  {
   "code": "blj",
   "name": "Bolongan",
-  "autonym": "bahasa Bolongan",
+  "autonym": null,
   "iso_639_3": "blj",
   "glottocode": "bolo1268",
   "scope": "LANGUAGE",
@@ -29565,10 +29413,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/blj.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q9229310"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -29896,7 +29740,7 @@
  {
   "code": "bls",
   "name": "Balaesang",
-  "autonym": "bahasa Balaisang",
+  "autonym": null,
   "iso_639_3": "bls",
   "glottocode": "bala1314",
   "scope": "LANGUAGE",
@@ -29921,10 +29765,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bls.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4849796"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -31708,7 +31548,7 @@
  {
   "code": "bnq",
   "name": "Bantik",
-  "autonym": "bahasa Bantik",
+  "autonym": null,
   "iso_639_3": "bnq",
   "glottocode": "bant1286",
   "scope": "LANGUAGE",
@@ -31733,10 +31573,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bnq.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2883521"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -31820,7 +31656,7 @@
  {
   "code": "bnu",
   "name": "Bentong",
-  "autonym": "bahasa Bentong",
+  "autonym": null,
   "iso_639_3": "bnu",
   "glottocode": "bent1237",
   "scope": "LANGUAGE",
@@ -31845,10 +31681,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bnu.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4890644"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -31859,7 +31691,7 @@
  {
   "code": "bnv",
   "name": "Bonerif",
-  "autonym": "bahasa Bonerif",
+  "autonym": null,
   "iso_639_3": "bnv",
   "glottocode": "bone1255",
   "scope": "LANGUAGE",
@@ -31884,10 +31716,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bnv.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4941733"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -33041,7 +32869,7 @@
  {
   "code": "bpg",
   "name": "Bonggo",
-  "autonym": "bahasa Armopa",
+  "autonym": null,
   "iso_639_3": "bpg",
   "glottocode": "bong1287",
   "scope": "LANGUAGE",
@@ -33066,10 +32894,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bpg.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4941860"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -33359,7 +33183,7 @@
  {
   "code": "bpp",
   "name": "Kaure",
-  "autonym": "bahasa Kaure",
+  "autonym": null,
   "iso_639_3": "bpp",
   "glottocode": "kaur1271",
   "scope": "LANGUAGE",
@@ -33384,10 +33208,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bpp.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q20526532"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -33401,7 +33221,7 @@
  {
   "code": "bpq",
   "name": "Banda Malay",
-  "autonym": "basa Indonesia Banda",
+  "autonym": null,
   "iso_639_3": "bpq",
   "glottocode": "band1353",
   "scope": "LANGUAGE",
@@ -33426,10 +33246,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bpq.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12473442"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -33726,7 +33542,7 @@
  {
   "code": "bpz",
   "name": "Bilba",
-  "autonym": "bahasa Bilba",
+  "autonym": null,
   "iso_639_3": "bpz",
   "glottocode": "bilb1242",
   "scope": "LANGUAGE",
@@ -33751,10 +33567,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bpz.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q8843362"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -33803,7 +33615,7 @@
  {
   "code": "bqb",
   "name": "Bagusa",
-  "autonym": "bahasa Bagusa",
+  "autonym": null,
   "iso_639_3": "bqb",
   "glottocode": "bagu1251",
   "scope": "LANGUAGE",
@@ -33828,10 +33640,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bqb.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4842178"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -34280,7 +34088,7 @@
  {
   "code": "bqq",
   "name": "Biritai",
-  "autonym": "bahasa Biri",
+  "autonym": null,
   "iso_639_3": "bqq",
   "glottocode": "biri1259",
   "scope": "LANGUAGE",
@@ -34305,10 +34113,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bqq.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q56382"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -35316,7 +35120,7 @@
  {
   "code": "brs",
   "name": "Baras",
-  "autonym": "bahasa Baras",
+  "autonym": null,
   "iso_639_3": "brs",
   "glottocode": "bara1371",
   "scope": "LANGUAGE",
@@ -35341,10 +35145,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/brs.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q8827053"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -36420,7 +36220,7 @@
  {
   "code": "bsu",
   "name": "Bahonsuai",
-  "autonym": "bahasa Bahonsuai",
+  "autonym": null,
   "iso_639_3": "bsu",
   "glottocode": "baho1237",
   "scope": "LANGUAGE",
@@ -36445,10 +36245,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bsu.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2879298"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -36823,7 +36619,7 @@
  {
   "code": "bth",
   "name": "Biatah Bidayuh",
-  "autonym": "bahasa Biatah",
+  "autonym": null,
   "iso_639_3": "bth",
   "glottocode": "biat1246",
   "scope": "LANGUAGE",
@@ -36848,10 +36644,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bth.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2900881"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -36864,7 +36656,7 @@
  {
   "code": "bti",
   "name": "Burate",
-  "autonym": "bahasa Burate",
+  "autonym": null,
   "iso_639_3": "bti",
   "glottocode": "bura1276",
   "scope": "LANGUAGE",
@@ -36889,10 +36681,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bti.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q56900"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -36903,7 +36691,7 @@
  {
   "code": "btj",
   "name": "Bacanese Malay",
-  "autonym": "bahasa Batjan",
+  "autonym": null,
   "iso_639_3": "btj",
   "glottocode": "baca1243",
   "scope": "LANGUAGE",
@@ -36928,10 +36716,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/btj.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q8828608"
-  ],
   "extinct": false,
   "endangerment": "critically_endangered",
   "endangerment_source": "linguameta",
@@ -37976,7 +37760,7 @@
  {
   "code": "bup",
   "name": "Busoa",
-  "autonym": "bahasa Bosoa",
+  "autonym": null,
   "iso_639_3": "bup",
   "glottocode": "buso1238",
   "scope": "LANGUAGE",
@@ -38001,10 +37785,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bup.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5002001"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -38978,7 +38758,7 @@
  {
   "code": "bvt",
   "name": "Bati",
-  "autonym": "bahasa Bati",
+  "autonym": null,
   "iso_639_3": "bvt",
   "glottocode": "bati1253",
   "scope": "LANGUAGE",
@@ -39003,10 +38783,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bvt.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4869253"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -41447,7 +41223,7 @@
  {
   "code": "byl",
   "name": "Bayono",
-  "autonym": "bahasa Bayono",
+  "autonym": null,
   "iso_639_3": "byl",
   "glottocode": "bayo1260",
   "scope": "LANGUAGE",
@@ -41472,10 +41248,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/byl.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3503856"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -41986,7 +41758,7 @@
  {
   "code": "bzb",
   "name": "Andio",
-  "autonym": "bahasa Imbao’o",
+  "autonym": null,
   "iso_639_3": "bzb",
   "glottocode": "andi1257",
   "scope": "LANGUAGE",
@@ -42011,10 +41783,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bzb.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4754487"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -42439,7 +42207,7 @@
  {
   "code": "bzn",
   "name": "Boano",
-  "autonym": "bahasa Boano",
+  "autonym": null,
   "iso_639_3": "bzn",
   "glottocode": "boan1242",
   "scope": "LANGUAGE",
@@ -42464,10 +42232,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bzn.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4931255"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -42618,7 +42382,7 @@
  {
   "code": "bzu",
   "name": "Burmeso",
-  "autonym": "bahasa Boromeso",
+  "autonym": null,
   "iso_639_3": "bzu",
   "glottocode": "burm1264",
   "scope": "LANGUAGE",
@@ -42643,10 +42407,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bzu.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q56746"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -49054,7 +48814,7 @@
  {
   "code": "cml",
   "name": "Campalagian",
-  "autonym": "bahasa Campalagian",
+  "autonym": null,
   "iso_639_3": "cml",
   "glottocode": "camp1262",
   "scope": "LANGUAGE",
@@ -49079,10 +48839,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/cml.json",
   "note": "Speaker count from Wikipedia's Campalagian language article (2,830, 2010).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5027893"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -55890,7 +55646,7 @@
  {
   "code": "dbe",
   "name": "Dabe",
-  "autonym": "bahasa Dabe",
+  "autonym": null,
   "iso_639_3": "dbe",
   "glottocode": "dabe1239",
   "scope": "LANGUAGE",
@@ -55915,10 +55671,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/dbe.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5207451"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -55929,7 +55681,7 @@
  {
   "code": "dbf",
   "name": "Edopi",
-  "autonym": "bahasa Dosobou",
+  "autonym": null,
   "iso_639_3": "dbf",
   "glottocode": "edop1238",
   "scope": "LANGUAGE",
@@ -55954,10 +55706,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/dbf.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12953516"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -56159,7 +55907,7 @@
  {
   "code": "dbn",
   "name": "Duriankere",
-  "autonym": "bahasa Duriankere",
+  "autonym": null,
   "iso_639_3": "dbn",
   "glottocode": "duri1243",
   "scope": "LANGUAGE",
@@ -56184,10 +55932,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/dbn.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5316627"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -57341,7 +57085,7 @@
  {
   "code": "dei",
   "name": "Demisa",
-  "autonym": "bahasa Demisa",
+  "autonym": null,
   "iso_639_3": "dei",
   "glottocode": "demi1242",
   "scope": "LANGUAGE",
@@ -57366,10 +57110,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/dei.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q56380"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -57415,7 +57155,7 @@
  {
   "code": "dem",
   "name": "Dem",
-  "autonym": "bahasa Dem",
+  "autonym": null,
   "iso_639_3": "dem",
   "glottocode": "demm1245",
   "scope": "LANGUAGE",
@@ -57440,10 +57180,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/dem.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5254989"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -59627,7 +59363,7 @@
  {
   "code": "diy",
   "name": "Diuwe",
-  "autonym": "bahasa Diuwe",
+  "autonym": null,
   "iso_639_3": "diy",
   "glottocode": "diuw1238",
   "scope": "LANGUAGE",
@@ -59649,10 +59385,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/diy.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5283765"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -60347,7 +60079,7 @@
  {
   "code": "dkk",
   "name": "Dakka",
-  "autonym": "bahasa Dakka",
+  "autonym": null,
   "iso_639_3": "dkk",
   "glottocode": "dakk1238",
   "scope": "LANGUAGE",
@@ -60369,10 +60101,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/dkk.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5209962"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -61062,7 +60790,7 @@
  {
   "code": "dms",
   "name": "Dampelas",
-  "autonym": "bahasa Dampelas",
+  "autonym": null,
   "iso_639_3": "dms",
   "glottocode": "damp1237",
   "scope": "LANGUAGE",
@@ -61087,10 +60815,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/dms.json",
   "note": "Speaker count from Wikipedia's Dampelas language article (2,000, 2007).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5212928"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -61243,7 +60967,7 @@
  {
   "code": "dmy",
   "name": "Demta",
-  "autonym": "bahasa Demta",
+  "autonym": null,
   "iso_639_3": "dmy",
   "glottocode": "demt1241",
   "scope": "LANGUAGE",
@@ -61268,10 +60992,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/dmy.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q14466283"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -61496,7 +61216,7 @@
  {
   "code": "dnk",
   "name": "Dengka",
-  "autonym": "bahasa Dengka",
+  "autonym": null,
   "iso_639_3": "dnk",
   "glottocode": "deng1253",
   "scope": "LANGUAGE",
@@ -61521,10 +61241,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/dnk.json",
   "note": "Speaker count from Wikipedia's Dengka language article (20,000, 2002).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5256954"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -63202,7 +62918,7 @@
  {
   "code": "dsn",
   "name": "Dusner",
-  "autonym": "bahasa Dusner",
+  "autonym": null,
   "iso_639_3": "dsn",
   "glottocode": "dusn1237",
   "scope": "LANGUAGE",
@@ -63227,10 +62943,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/dsn.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5316948"
-  ],
   "extinct": false,
   "endangerment": "critically_endangered",
   "endangerment_source": "glottolog",
@@ -64356,7 +64068,7 @@
  {
   "code": "dup",
   "name": "Duano",
-  "autonym": "bahasa Duano",
+  "autonym": null,
   "iso_639_3": "dup",
   "glottocode": "duan1242",
   "scope": "LANGUAGE",
@@ -64389,10 +64101,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/dup.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3040468"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -64555,7 +64263,7 @@
  {
   "code": "duv",
   "name": "Duvle",
-  "autonym": "bahasa Duvde",
+  "autonym": null,
   "iso_639_3": "duv",
   "glottocode": "duvl1242",
   "scope": "LANGUAGE",
@@ -64580,10 +64288,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/duv.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q56364"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -64594,7 +64298,7 @@
  {
   "code": "duw",
   "name": "Dusun Witu",
-  "autonym": "bahasa Dusun Witu",
+  "autonym": null,
   "iso_639_3": "duw",
   "glottocode": "dusu1267",
   "scope": "LANGUAGE",
@@ -64619,10 +64323,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/duw.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2381310"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -65729,7 +65429,7 @@
  {
   "code": "ebc",
   "name": "Beginci",
-  "autonym": "bahasa Beginci",
+  "autonym": null,
   "iso_639_3": "ebc",
   "glottocode": "begi1237",
   "scope": "LANGUAGE",
@@ -65751,10 +65451,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ebc.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q24837167"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "glottolog",
@@ -66551,7 +66247,7 @@
  {
   "code": "ekg",
   "name": "Ekari",
-  "autonym": "bahasa Ekari",
+  "autonym": null,
   "iso_639_3": "ekg",
   "glottocode": "ekar1243",
   "scope": "LANGUAGE",
@@ -66576,10 +66272,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ekg.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5350305"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -67198,7 +66890,7 @@
  {
   "code": "emb",
   "name": "Embaloh",
-  "autonym": "bahasa Embaloh",
+  "autonym": null,
   "iso_639_3": "emb",
   "glottocode": "emba1238",
   "scope": "LANGUAGE",
@@ -67223,10 +66915,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/emb.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5369424"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -68528,7 +68216,7 @@
  {
   "code": "eno",
   "name": "Enggano",
-  "autonym": "bahasa Enggano",
+  "autonym": null,
   "iso_639_3": "eno",
   "glottocode": "engg1245",
   "scope": "LANGUAGE",
@@ -68553,10 +68241,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/eno.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2669164"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -68604,7 +68288,7 @@
  {
   "code": "enr",
   "name": "Emumu",
-  "autonym": "bahasa Emumu",
+  "autonym": null,
   "iso_639_3": "enr",
   "glottocode": "emum1240",
   "scope": "LANGUAGE",
@@ -68626,10 +68310,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/enr.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5370369"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -69174,7 +68854,7 @@
  {
   "code": "ert",
   "name": "Eritai",
-  "autonym": "bahasa Babiruwa",
+  "autonym": null,
   "iso_639_3": "ert",
   "glottocode": "erit1239",
   "scope": "LANGUAGE",
@@ -69199,10 +68879,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ert.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q56376"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -69213,7 +68889,7 @@
  {
   "code": "erw",
   "name": "Erokwanas",
-  "autonym": "bahasa Erokwanas",
+  "autonym": null,
   "iso_639_3": "erw",
   "glottocode": "erok1237",
   "scope": "LANGUAGE",
@@ -69238,10 +68914,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/erw.json",
   "note": "Speaker count from Wikipedia's Erokwanas language article (200, 2007).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5395296"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -70130,7 +69802,7 @@
  {
   "code": "etz",
   "name": "Semimi",
-  "autonym": "bahasa Etna Bay",
+  "autonym": null,
   "iso_639_3": "etz",
   "glottocode": "semi1264",
   "scope": "LANGUAGE",
@@ -70155,10 +69827,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/etz.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q10950308"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -71197,7 +70865,7 @@
  {
   "code": "fau",
   "name": "Fayu",
-  "autonym": "bahasa Fayu",
+  "autonym": null,
   "iso_639_3": "fau",
   "glottocode": "fayu1238",
   "scope": "LANGUAGE",
@@ -71222,10 +70890,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/fau.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5439113"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -72123,7 +71787,7 @@
  {
   "code": "flh",
   "name": "Foau",
-  "autonym": "bahasa Foau",
+  "autonym": null,
   "iso_639_3": "flh",
   "glottocode": "foau1240",
   "scope": "LANGUAGE",
@@ -72148,10 +71812,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/flh.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5463819"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -74825,7 +74485,7 @@
  {
   "code": "gak",
   "name": "Gamkonora",
-  "autonym": "bahasa Gamkonora",
+  "autonym": null,
   "iso_639_3": "gak",
   "glottocode": "gamk1238",
   "scope": "LANGUAGE",
@@ -74850,10 +74510,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/gak.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5520226"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -75605,7 +75261,7 @@
  {
   "code": "gbi",
   "name": "Galela",
-  "autonym": "bahasa Galela",
+  "autonym": null,
   "iso_639_3": "gbi",
   "glottocode": "gale1259",
   "scope": "LANGUAGE",
@@ -75630,10 +75286,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/gbi.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3094570"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -77494,7 +77146,7 @@
  {
   "code": "gef",
   "name": "Gerai",
-  "autonym": "bahasa Gerai",
+  "autonym": null,
   "iso_639_3": "gef",
   "glottocode": "gera1241",
   "scope": "LANGUAGE",
@@ -77516,10 +77168,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/gef.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q24841855"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "glottolog",
@@ -82219,7 +81867,7 @@
  {
   "code": "gop",
   "name": "Yeretuar",
-  "autonym": "bahasa Goni",
+  "autonym": null,
   "iso_639_3": "gop",
   "glottocode": "yere1243",
   "scope": "LANGUAGE",
@@ -82244,10 +81892,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/gop.json",
   "note": "Speaker count from Wikipedia's Yeretuar language article (350, 2000).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q8052565"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -83238,7 +82882,7 @@
  {
   "code": "grs",
   "name": "Gresi",
-  "autonym": "bahasa Geresi",
+  "autonym": null,
   "iso_639_3": "grs",
   "glottocode": "gres1240",
   "scope": "LANGUAGE",
@@ -83263,10 +82907,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/grs.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5607612"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -86467,7 +86107,7 @@
  {
   "code": "gzn",
   "name": "Gane",
-  "autonym": "bahasa Giman",
+  "autonym": null,
   "iso_639_3": "gzn",
   "glottocode": "gane1237",
   "scope": "LANGUAGE",
@@ -86492,10 +86132,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/gzn.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3095108"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -86633,7 +86269,7 @@
  {
   "code": "had",
   "name": "Hatam",
-  "autonym": "bahasa Moile",
+  "autonym": null,
   "iso_639_3": "had",
   "glottocode": "hata1243",
   "scope": "LANGUAGE",
@@ -86658,10 +86294,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/had.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q56825"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -87048,7 +86680,7 @@
  {
   "code": "hap",
   "name": "Hupla",
-  "autonym": "bahasa Hupla",
+  "autonym": null,
   "iso_639_3": "hap",
   "glottocode": "hupl1238",
   "scope": "LANGUAGE",
@@ -87070,10 +86702,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/hap.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5946223"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -88733,7 +88361,7 @@
  {
   "code": "hji",
   "name": "Haji",
-  "autonym": "bahasa Haji",
+  "autonym": null,
   "iso_639_3": "hji",
   "glottocode": "haji1235",
   "scope": "LANGUAGE",
@@ -88755,10 +88383,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/hji.json",
   "note": "Speaker count from Wikipedia's Haji language article (17,500, 2000 census).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5639933"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -89727,7 +89351,7 @@
  {
   "code": "hmu",
   "name": "Hamap",
-  "autonym": "bahasa Hamap",
+  "autonym": null,
   "iso_639_3": "hmu",
   "glottocode": "hama1240",
   "scope": "LANGUAGE",
@@ -89749,10 +89373,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/hmu.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12473377"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -93814,7 +93434,7 @@
  {
   "code": "ibu",
   "name": "Ibu",
-  "autonym": "bahasa Ibu",
+  "autonym": null,
   "iso_639_3": "ibu",
   "glottocode": "ibuu1240",
   "scope": "LANGUAGE",
@@ -93836,10 +93456,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ibu.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q11732235"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -95141,7 +94757,7 @@
  {
   "code": "ihp",
   "name": "Iha",
-  "autonym": "bahasa Iha",
+  "autonym": null,
   "iso_639_3": "ihp",
   "glottocode": "ihaa1241",
   "scope": "LANGUAGE",
@@ -95166,10 +94782,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ihp.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5994495"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -97156,7 +96768,7 @@
  {
   "code": "ire",
   "name": "Iresim",
-  "autonym": "bahasa Beduba",
+  "autonym": null,
   "iso_639_3": "ire",
   "glottocode": "ires1239",
   "scope": "LANGUAGE",
@@ -97181,10 +96793,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ire.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6069398"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -97740,7 +97348,7 @@
  {
   "code": "ism",
   "name": "Masimasi",
-  "autonym": "bahasa Masimasi",
+  "autonym": null,
   "iso_639_3": "ism",
   "glottocode": "masi1265",
   "scope": "LANGUAGE",
@@ -97765,10 +97373,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ism.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6783273"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -98487,7 +98091,7 @@
  {
   "code": "itx",
   "name": "Itik",
-  "autonym": "bahasa Betef",
+  "autonym": null,
   "iso_639_3": "itx",
   "glottocode": "itik1240",
   "scope": "LANGUAGE",
@@ -98509,10 +98113,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/itx.json",
   "note": "Speaker count from Wikipedia's Itik language article (80, 2000).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6094713"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -98843,7 +98443,7 @@
  {
   "code": "iwo",
   "name": "Iwur",
-  "autonym": "bahasa Iwoer",
+  "autonym": null,
   "iso_639_3": "iwo",
   "glottocode": "iwur1240",
   "scope": "LANGUAGE",
@@ -98865,10 +98465,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/iwo.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6101006"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -100104,7 +99700,7 @@
  {
   "code": "jbj",
   "name": "Arandai",
-  "autonym": "bahasa Arandai",
+  "autonym": null,
   "iso_639_3": "jbj",
   "glottocode": "aran1237",
   "scope": "LANGUAGE",
@@ -100129,10 +99725,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/jbj.json",
   "note": "Speaker count from Wikipedia's Dombano language article (1,000, 1987).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4784070"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -100252,7 +99844,7 @@
  {
   "code": "jbr",
   "name": "Jofotek-Bromnya",
-  "autonym": "bahasa Jofotek-Bromnya",
+  "autonym": null,
   "iso_639_3": "jbr",
   "glottocode": "jofo1235",
   "scope": "LANGUAGE",
@@ -100274,10 +99866,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/jbr.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q16886849"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -100678,7 +100266,7 @@
  {
   "code": "jei",
   "name": "Yei",
-  "autonym": "bahasa Yei",
+  "autonym": null,
   "iso_639_3": "jei",
   "glottocode": "yeii1239",
   "scope": "LANGUAGE",
@@ -100708,10 +100296,6 @@
   "region": "Oceania",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/jei.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q8051326"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -100759,7 +100343,7 @@
  {
   "code": "jel",
   "name": "Yelmek",
-  "autonym": "bahasa Jab",
+  "autonym": null,
   "iso_639_3": "jel",
   "glottocode": "yelm1242",
   "scope": "LANGUAGE",
@@ -100781,10 +100365,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/jel.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q8052020"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -100872,7 +100452,7 @@
  {
   "code": "jet",
   "name": "Manem",
-  "autonym": "bahasa Jeti",
+  "autonym": null,
   "iso_639_3": "jet",
   "glottocode": "mane1266",
   "scope": "LANGUAGE",
@@ -100902,10 +100482,6 @@
   "region": "Oceania",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/jet.json",
   "note": "Speaker count from Wikipedia's Manem language article (400, 1978).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6748412"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -104648,7 +104224,7 @@
  {
   "code": "kax",
   "name": "Kao",
-  "autonym": "bahasa Kao",
+  "autonym": null,
   "iso_639_3": "kax",
   "glottocode": "kaoo1238",
   "scope": "LANGUAGE",
@@ -104670,10 +104246,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kax.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3192799"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -105479,7 +105051,7 @@
  {
   "code": "kbv",
   "name": "Dera",
-  "autonym": "bahasa Dera",
+  "autonym": null,
   "iso_639_3": "kbv",
   "glottocode": "dera1245",
   "scope": "LANGUAGE",
@@ -105512,10 +105084,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kbv.json",
   "note": "Speaker count from Wikipedia's Dera language article (1,200, 2006).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5261289"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -105783,7 +105351,7 @@
  {
   "code": "kcd",
   "name": "Ngkâlmpw Kanum",
-  "autonym": "bahasa Kanum Ngkalmpw",
+  "autonym": null,
   "iso_639_3": "kcd",
   "glottocode": "ngka1235",
   "scope": "LANGUAGE",
@@ -105813,10 +105381,6 @@
   "region": "Oceania",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kcd.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12952566"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -107327,7 +106891,7 @@
  {
   "code": "kdw",
   "name": "Koneraw",
-  "autonym": "bahasa Koneraw",
+  "autonym": null,
   "iso_639_3": "kdw",
   "glottocode": "kone1241",
   "scope": "LANGUAGE",
@@ -107349,10 +106913,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kdw.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q11732341"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -107405,7 +106965,7 @@
  {
   "code": "kdy",
   "name": "Keder",
-  "autonym": "bahasa Keijar",
+  "autonym": null,
   "iso_639_3": "kdy",
   "glottocode": "kede1239",
   "scope": "LANGUAGE",
@@ -107430,10 +106990,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kdy.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6383641"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -109902,7 +109458,7 @@
  {
   "code": "kgq",
   "name": "Kamoro",
-  "autonym": "bahasa Kamoro",
+  "autonym": null,
   "iso_639_3": "kgq",
   "glottocode": "kamo1255",
   "scope": "LANGUAGE",
@@ -109927,10 +109483,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kgq.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6359001"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -110095,7 +109647,7 @@
  {
   "code": "kgv",
   "name": "Karas",
-  "autonym": "bahasa Karas",
+  "autonym": null,
   "iso_639_3": "kgv",
   "glottocode": "kara1499",
   "scope": "LANGUAGE",
@@ -110117,10 +109669,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kgv.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6368621"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -110134,7 +109682,7 @@
  {
   "code": "kgw",
   "name": "Karon Dori",
-  "autonym": "bahasa Miyah",
+  "autonym": null,
   "iso_639_3": "kgw",
   "glottocode": "karo1303",
   "scope": "LANGUAGE",
@@ -110156,10 +109704,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kgw.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q56817"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -110171,7 +109715,7 @@
  {
   "code": "kgx",
   "name": "Kamaru",
-  "autonym": "bahasa Kamaru",
+  "autonym": null,
   "iso_639_3": "kgx",
   "glottocode": "kama1364",
   "scope": "LANGUAGE",
@@ -110193,10 +109737,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kgx.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12953604"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -110526,7 +110066,7 @@
  {
   "code": "khh",
   "name": "Kehu",
-  "autonym": "bahasa Kehu",
+  "autonym": null,
   "iso_639_3": "khh",
   "glottocode": "kehu1238",
   "scope": "LANGUAGE",
@@ -110548,10 +110088,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/khh.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q10994953"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -110670,7 +110206,7 @@
  {
   "code": "khp",
   "name": "Kapori",
-  "autonym": "bahasa Kapauri",
+  "autonym": null,
   "iso_639_3": "khp",
   "glottocode": "kapo1250",
   "scope": "LANGUAGE",
@@ -110692,10 +110228,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/khp.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3502575"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -111668,7 +111200,7 @@
  {
   "code": "kiq",
   "name": "Kosadle",
-  "autonym": "bahasa Kosare",
+  "autonym": null,
   "iso_639_3": "kiq",
   "glottocode": "kosa1251",
   "scope": "LANGUAGE",
@@ -111690,10 +111222,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kiq.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6432994"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -111932,7 +111460,7 @@
  {
   "code": "kiy",
   "name": "Kirikiri",
-  "autonym": "bahasa Kirikiri",
+  "autonym": null,
   "iso_639_3": "kiy",
   "glottocode": "kiri1256",
   "scope": "LANGUAGE",
@@ -111954,10 +111482,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kiy.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6415159"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -112047,7 +111571,7 @@
  {
   "code": "kja",
   "name": "Mlap",
-  "autonym": "bahasa Kuangsu-Bonggrang",
+  "autonym": null,
   "iso_639_3": "kja",
   "glottocode": "mlap1238",
   "scope": "LANGUAGE",
@@ -112069,10 +111593,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kja.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6885683"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -112648,7 +112168,7 @@
  {
   "code": "kjr",
   "name": "Kurudu",
-  "autonym": "bahasa Kurudu",
+  "autonym": null,
   "iso_639_3": "kjr",
   "glottocode": "kuru1305",
   "scope": "LANGUAGE",
@@ -112673,10 +112193,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kjr.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12952678"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -113016,7 +112532,7 @@
  {
   "code": "kkb",
   "name": "Kwerisa",
-  "autonym": "bahasa Kwerisa",
+  "autonym": null,
   "iso_639_3": "kkb",
   "glottocode": "kwer1264",
   "scope": "LANGUAGE",
@@ -113038,10 +112554,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kkb.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q56881"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -114867,7 +114379,7 @@
  {
   "code": "kly",
   "name": "Kalao",
-  "autonym": "bahasa Kalao",
+  "autonym": null,
   "iso_639_3": "kly",
   "glottocode": "kala1394",
   "scope": "LANGUAGE",
@@ -114889,10 +114401,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kly.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6350643"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -114904,7 +114412,7 @@
  {
   "code": "klz",
   "name": "Kabola",
-  "autonym": "bahasa Kabola",
+  "autonym": null,
   "iso_639_3": "klz",
   "glottocode": "kabo1247",
   "scope": "LANGUAGE",
@@ -114929,10 +114437,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/klz.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q11732258"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -116038,7 +115542,7 @@
  {
   "code": "knd",
   "name": "Konda",
-  "autonym": "bahasa Konda",
+  "autonym": null,
   "iso_639_3": "knd",
   "glottocode": "kond1303",
   "scope": "LANGUAGE",
@@ -116063,10 +115567,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/knd.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q11732340"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -116967,7 +116467,7 @@
  {
   "code": "kod",
   "name": "Kodi",
-  "autonym": "bahasa Kodhi",
+  "autonym": null,
   "iso_639_3": "kod",
   "glottocode": "kodi1247",
   "scope": "LANGUAGE",
@@ -116992,10 +116492,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kod.json",
   "note": "Speaker count from Wikipedia's Kodi language article (20,000, no date).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4577633"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -117886,7 +117382,7 @@
  {
   "code": "kpi",
   "name": "Kofei",
-  "autonym": "bahasa Kofei",
+  "autonym": null,
   "iso_639_3": "kpi",
   "glottocode": "kofe1239",
   "scope": "LANGUAGE",
@@ -117908,10 +117404,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kpi.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6425665"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -118147,7 +117639,7 @@
  {
   "code": "kpq",
   "name": "Korupun-Sela",
-  "autonym": "bahasa Korapun",
+  "autonym": null,
   "iso_639_3": "kpq",
   "glottocode": "koru1245",
   "scope": "LANGUAGE",
@@ -118172,10 +117664,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kpq.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6432769"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -118307,7 +117795,7 @@
  {
   "code": "kpu",
   "name": "Kafoa",
-  "autonym": "bahasa Kafoa",
+  "autonym": null,
   "iso_639_3": "kpu",
   "glottocode": "kafo1240",
   "scope": "LANGUAGE",
@@ -118329,10 +117817,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kpu.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6346151"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -120334,7 +119818,7 @@
  {
   "code": "krz",
   "name": "Sota Kanum",
-  "autonym": "bahasa Kanum Sota",
+  "autonym": null,
   "iso_639_3": "krz",
   "glottocode": "sota1242",
   "scope": "LANGUAGE",
@@ -120364,10 +119848,6 @@
   "region": "Oceania",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/krz.json",
   "note": "Speaker count from Wikipedia's Nggarna language article (100, 1996).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12952568"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -121289,7 +120769,7 @@
  {
   "code": "ksx",
   "name": "Kedang",
-  "autonym": "bahasa Kedang",
+  "autonym": null,
   "iso_639_3": "ksx",
   "glottocode": "keda1252",
   "scope": "LANGUAGE",
@@ -121314,10 +120794,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ksx.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6382520"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -122060,7 +121536,7 @@
  {
   "code": "ktt",
   "name": "Ketum",
-  "autonym": "bahasa Ketum",
+  "autonym": null,
   "iso_639_3": "ktt",
   "glottocode": "ketu1238",
   "scope": "LANGUAGE",
@@ -122082,10 +121558,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ktt.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12952616"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -122453,7 +121925,7 @@
  {
   "code": "kuc",
   "name": "Kwinsu",
-  "autonym": "bahasa Ansudu",
+  "autonym": null,
   "iso_639_3": "kuc",
   "glottocode": "kwin1242",
   "scope": "LANGUAGE",
@@ -122475,10 +121947,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kuc.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6450460"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -123414,7 +122882,7 @@
  {
   "code": "kvb",
   "name": "Kubu",
-  "autonym": "bahasa Kubu",
+  "autonym": null,
   "iso_639_3": "kvb",
   "glottocode": "kubu1239",
   "scope": "LANGUAGE",
@@ -123439,10 +122907,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kvb.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6441341"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -123494,7 +122958,7 @@
  {
   "code": "kvd",
   "name": "Kui",
-  "autonym": "bahasa Kui",
+  "autonym": null,
   "iso_639_3": "kvd",
   "glottocode": "kuii1253",
   "scope": "LANGUAGE",
@@ -123519,10 +122983,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kvd.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6442230"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -124093,7 +123553,7 @@
  {
   "code": "kvv",
   "name": "Kola",
-  "autonym": "bahasa Kola",
+  "autonym": null,
   "iso_639_3": "kvv",
   "glottocode": "kola1285",
   "scope": "LANGUAGE",
@@ -124118,10 +123578,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kvv.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6426967"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -124238,7 +123694,7 @@
  {
   "code": "kvz",
   "name": "Tsakwambo",
-  "autonym": "bahasa Tsaukambo",
+  "autonym": null,
   "iso_639_3": "kvz",
   "glottocode": "tsak1250",
   "scope": "LANGUAGE",
@@ -124260,10 +123716,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kvz.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7849438"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -124471,7 +123923,7 @@
  {
   "code": "kwe",
   "name": "Kwerba",
-  "autonym": "bahasa Airmati",
+  "autonym": null,
   "iso_639_3": "kwe",
   "glottocode": "nucl1595",
   "scope": "LANGUAGE",
@@ -124496,10 +123948,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kwe.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6450328"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -124591,7 +124039,7 @@
  {
   "code": "kwh",
   "name": "Kowiai",
-  "autonym": "bahasa Adi",
+  "autonym": null,
   "iso_639_3": "kwh",
   "glottocode": "kowi1239",
   "scope": "LANGUAGE",
@@ -124613,10 +124061,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kwh.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6435028"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -124936,7 +124380,7 @@
  {
   "code": "kwr",
   "name": "Kwer",
-  "autonym": "bahasa Kwer",
+  "autonym": null,
   "iso_639_3": "kwr",
   "glottocode": "kwer1265",
   "scope": "LANGUAGE",
@@ -124958,10 +124402,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kwr.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12635137"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -125008,7 +124448,7 @@
  {
   "code": "kwt",
   "name": "Kwesten",
-  "autonym": "bahasa Kwesten",
+  "autonym": null,
   "iso_639_3": "kwt",
   "glottocode": "kwes1245",
   "scope": "LANGUAGE",
@@ -125033,10 +124473,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kwt.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6450354"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -125748,7 +125184,7 @@
  {
   "code": "kxq",
   "name": "Smärky Kanum",
-  "autonym": "bahasa Kanum Smarky",
+  "autonym": null,
   "iso_639_3": "kxq",
   "glottocode": "smar1235",
   "scope": "LANGUAGE",
@@ -125778,10 +125214,6 @@
   "region": "Oceania",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kxq.json",
   "note": "Speaker count from Wikipedia's Smerki language article (150, 2018).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12952569"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -126677,7 +126109,7 @@
  {
   "code": "kyo",
   "name": "Kelon",
-  "autonym": "bahasa Kelon",
+  "autonym": null,
   "iso_639_3": "kyo",
   "glottocode": "kelo1247",
   "scope": "LANGUAGE",
@@ -126702,10 +126134,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kyo.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6386414"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -127171,7 +126599,7 @@
  {
   "code": "kzb",
   "name": "Kaibobo",
-  "autonym": "bahasa Kaibobo",
+  "autonym": null,
   "iso_639_3": "kzb",
   "glottocode": "kaib1244",
   "scope": "LANGUAGE",
@@ -127193,10 +126621,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kzb.json",
   "note": "Speaker count from Wikipedia's Kaibobo language article (500, 1983).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6347565"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -127391,7 +126815,7 @@
  {
   "code": "kzi",
   "name": "Kelabit",
-  "autonym": "bahasa Kelabit",
+  "autonym": null,
   "iso_639_3": "kzi",
   "glottocode": "kela1258",
   "scope": "LANGUAGE",
@@ -127416,10 +126840,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kzi.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6385445"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -127760,7 +127180,7 @@
  {
   "code": "kzu",
   "name": "Kayupulau",
-  "autonym": "bahasa Kajupulau",
+  "autonym": null,
   "iso_639_3": "kzu",
   "glottocode": "kayu1243",
   "scope": "LANGUAGE",
@@ -127782,10 +127202,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kzu.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6380723"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -127797,7 +127213,7 @@
  {
   "code": "kzv",
   "name": "Komyandaret",
-  "autonym": "bahasa Komyandaret",
+  "autonym": null,
   "iso_639_3": "kzv",
   "glottocode": "komy1238",
   "scope": "LANGUAGE",
@@ -127822,10 +127238,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kzv.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6428671"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -128629,7 +128041,7 @@
  {
   "code": "law",
   "name": "Lauje",
-  "autonym": "bahasa Lauje",
+  "autonym": null,
   "iso_639_3": "law",
   "glottocode": "lauj1238",
   "scope": "LANGUAGE",
@@ -128654,10 +128066,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/law.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6498258"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -129576,7 +128984,7 @@
  {
   "code": "lcc",
   "name": "Legenyem",
-  "autonym": "bahasa Legenyem",
+  "autonym": null,
   "iso_639_3": "lcc",
   "glottocode": "lege1241",
   "scope": "LANGUAGE",
@@ -129601,10 +129009,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lcc.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12952713"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -129615,7 +129019,7 @@
  {
   "code": "lcd",
   "name": "Lola",
-  "autonym": "bahasa Lola",
+  "autonym": null,
   "iso_639_3": "lcd",
   "glottocode": "lola1248",
   "scope": "LANGUAGE",
@@ -129640,10 +129044,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lcd.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6668867"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -129654,7 +129054,7 @@
  {
   "code": "lce",
   "name": "Loncong",
-  "autonym": "bahasa Loncong",
+  "autonym": null,
   "iso_639_3": "lce",
   "glottocode": "lonc1237",
   "scope": "LANGUAGE",
@@ -129676,10 +129076,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lce.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3058192"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -131173,7 +130569,7 @@
  {
   "code": "lev",
   "name": "Lamma",
-  "autonym": "bahasa Lamma",
+  "autonym": null,
   "iso_639_3": "lev",
   "glottocode": "lamm1241",
   "scope": "LANGUAGE",
@@ -131198,10 +130594,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lev.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6583582"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -131587,7 +130979,7 @@
  {
   "code": "lgi",
   "name": "Lengilu",
-  "autonym": "bahasa Lengilu",
+  "autonym": null,
   "iso_639_3": "lgi",
   "glottocode": "leng1260",
   "scope": "LANGUAGE",
@@ -131612,10 +131004,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lgi.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6522465"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -132815,7 +132203,7 @@
  {
   "code": "lio",
   "name": "Liki",
-  "autonym": "bahasa Liki",
+  "autonym": null,
   "iso_639_3": "lio",
   "glottocode": "liki1241",
   "scope": "LANGUAGE",
@@ -132840,10 +132228,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lio.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4261493"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -133081,7 +132465,7 @@
  {
   "code": "liw",
   "name": "Col",
-  "autonym": "bahasa Col",
+  "autonym": null,
   "iso_639_3": "liw",
   "glottocode": "coll1240",
   "scope": "LANGUAGE",
@@ -133106,10 +132490,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/liw.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2981948"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -133124,7 +132504,7 @@
  {
   "code": "lix",
   "name": "Liabuku",
-  "autonym": "bahasa Liabuku",
+  "autonym": null,
   "iso_639_3": "lix",
   "glottocode": "liab1237",
   "scope": "LANGUAGE",
@@ -133146,10 +132526,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lix.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q13580912"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -133336,7 +132712,7 @@
  {
   "code": "ljl",
   "name": "Li'o",
-  "autonym": "bahasa Aku",
+  "autonym": null,
   "iso_639_3": "ljl",
   "glottocode": "lioo1240",
   "scope": "LANGUAGE",
@@ -133361,10 +132737,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ljl.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2697010"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -134337,7 +133709,7 @@
  {
   "code": "llg",
   "name": "Lole",
-  "autonym": "bahasa Lole",
+  "autonym": null,
   "iso_639_3": "llg",
   "glottocode": "lole1239",
   "scope": "LANGUAGE",
@@ -134362,10 +133734,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/llg.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6668883"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -134654,7 +134022,7 @@
  {
   "code": "llq",
   "name": "Lolak",
-  "autonym": "bahasa Lolak",
+  "autonym": null,
   "iso_639_3": "llq",
   "glottocode": "lola1250",
   "scope": "LANGUAGE",
@@ -134676,10 +134044,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/llq.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12953679"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -134953,7 +134317,7 @@
  {
   "code": "lmf",
   "name": "South Lembata",
-  "autonym": "bahasa Lembata Selatan",
+  "autonym": null,
   "iso_639_3": "lmf",
   "glottocode": "sout2896",
   "scope": "LANGUAGE",
@@ -134975,10 +134339,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lmf.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7567815"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -135095,7 +134455,7 @@
  {
   "code": "lmj",
   "name": "West Lembata",
-  "autonym": "bahasa Lembata Barat",
+  "autonym": null,
   "iso_639_3": "lmj",
   "glottocode": "west2541",
   "scope": "LANGUAGE",
@@ -135117,10 +134477,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lmj.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6864697"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -135338,7 +134694,7 @@
  {
   "code": "lmq",
   "name": "Lamatuka",
-  "autonym": "bahasa Lamatuka",
+  "autonym": null,
   "iso_639_3": "lmq",
   "glottocode": "lama1279",
   "scope": "LANGUAGE",
@@ -135360,10 +134716,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lmq.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6480982"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -135377,7 +134729,7 @@
  {
   "code": "lmr",
   "name": "Lamalera",
-  "autonym": "bahasa Lamalera",
+  "autonym": null,
   "iso_639_3": "lmr",
   "glottocode": "lama1278",
   "scope": "LANGUAGE",
@@ -135399,10 +134751,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lmr.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6480787"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -135730,7 +135078,7 @@
  {
   "code": "lnd",
   "name": "Lundayeh",
-  "autonym": "bahasa Lun Bawang",
+  "autonym": null,
   "iso_639_3": "lnd",
   "glottocode": "lund1271",
   "scope": "LANGUAGE",
@@ -135755,10 +135103,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lnd.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q13479839"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -136281,7 +135625,7 @@
  {
   "code": "loe",
   "name": "Saluan",
-  "autonym": "bahasa Loinang",
+  "autonym": null,
   "iso_639_3": "loe",
   "glottocode": "salu1253",
   "scope": "LANGUAGE",
@@ -136306,10 +135650,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/loe.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12953867"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -137134,7 +136474,7 @@
  {
   "code": "lpe",
   "name": "Lepki",
-  "autonym": "bahasa Lepki",
+  "autonym": null,
   "iso_639_3": "lpe",
   "glottocode": "lepk1238",
   "scope": "LANGUAGE",
@@ -137156,10 +136496,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lpe.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4259152"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -137311,7 +136647,7 @@
  {
   "code": "lra",
   "name": "Rara Bakati'",
-  "autonym": "bahasa Bakati'Rara",
+  "autonym": null,
   "iso_639_3": "lra",
   "glottocode": "rara1235",
   "scope": "LANGUAGE",
@@ -137341,10 +136677,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lra.json",
   "note": "Speaker count from Wikipedia's Laraʼ language article (23,000, 2000–2004).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3419746"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -138990,7 +138322,7 @@
  {
   "code": "lur",
   "name": "Laura",
-  "autonym": "bahasa Laura",
+  "autonym": null,
   "iso_639_3": "lur",
   "glottocode": "laur1249",
   "scope": "LANGUAGE",
@@ -139015,10 +138347,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lur.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2984540"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -139401,7 +138729,7 @@
  {
   "code": "lvu",
   "name": "Levuka",
-  "autonym": "bahasa Levuka",
+  "autonym": null,
   "iso_639_3": "lvu",
   "glottocode": "levu1239",
   "scope": "LANGUAGE",
@@ -139423,10 +138751,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lvu.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6535860"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -139487,7 +138811,7 @@
  {
   "code": "lwe",
   "name": "Lewo Eleng",
-  "autonym": "bahasa Lewo Eleng",
+  "autonym": null,
   "iso_639_3": "lwe",
   "glottocode": "lewo1243",
   "scope": "LANGUAGE",
@@ -139509,10 +138833,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lwe.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6537465"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -145702,7 +145022,7 @@
  {
   "code": "mgf",
   "name": "Maklew",
-  "autonym": "bahasa Maklew",
+  "autonym": null,
   "iso_639_3": "mgf",
   "glottocode": "makl1246",
   "scope": "LANGUAGE",
@@ -145727,10 +145047,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mgf.json",
   "note": "Speaker count from Wikipedia's Maklew language article (120, no date).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6739816"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -145892,7 +145208,7 @@
  {
   "code": "mgk",
   "name": "Mawes",
-  "autonym": "bahasa Mawes",
+  "autonym": null,
   "iso_639_3": "mgk",
   "glottocode": "mawe1251",
   "scope": "LANGUAGE",
@@ -145917,10 +145233,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mgk.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6794395"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -150096,7 +149408,7 @@
  {
   "code": "mky",
   "name": "East Makian",
-  "autonym": "bahasa Taba",
+  "autonym": null,
   "iso_639_3": "mky",
   "glottocode": "east2440",
   "scope": "LANGUAGE",
@@ -150121,10 +149433,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mky.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3512690"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -151063,7 +150371,7 @@
  {
   "code": "mmb",
   "name": "Momina",
-  "autonym": "bahasa Momina",
+  "autonym": null,
   "iso_639_3": "mmb",
   "glottocode": "momi1242",
   "scope": "LANGUAGE",
@@ -151085,10 +150393,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mmb.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6897297"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -152743,7 +152047,7 @@
  {
   "code": "mnu",
   "name": "Mer",
-  "autonym": "bahasa Mer",
+  "autonym": null,
   "iso_639_3": "mnu",
   "glottocode": "merr1239",
   "scope": "LANGUAGE",
@@ -152768,10 +152072,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mnu.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6817854"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -153301,7 +152601,7 @@
  {
   "code": "mok",
   "name": "Morori",
-  "autonym": "bahasa Morori",
+  "autonym": null,
   "iso_639_3": "mok",
   "glottocode": "moro1289",
   "scope": "LANGUAGE",
@@ -153323,10 +152623,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mok.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6913275"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -154948,7 +154244,7 @@
  {
   "code": "mqf",
   "name": "Momuna",
-  "autonym": "bahasa Momuna",
+  "autonym": null,
   "iso_639_3": "mqf",
   "glottocode": "momu1241",
   "scope": "LANGUAGE",
@@ -154970,10 +154266,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mqf.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6897518"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -155380,7 +154672,7 @@
  {
   "code": "mqr",
   "name": "Mander",
-  "autonym": "bahasa Mander",
+  "autonym": null,
   "iso_639_3": "mqr",
   "glottocode": "mand1443",
   "scope": "LANGUAGE",
@@ -155402,10 +154694,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mqr.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6747979"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -156537,7 +155825,7 @@
  {
   "code": "mrx",
   "name": "Maremgi",
-  "autonym": "bahasa Maremgi",
+  "autonym": null,
   "iso_639_3": "mrx",
   "glottocode": "mare1261",
   "scope": "LANGUAGE",
@@ -156559,10 +155847,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mrx.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5278044"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -156939,7 +156223,7 @@
  {
   "code": "msg",
   "name": "Moraid",
-  "autonym": "bahasa Moraid",
+  "autonym": null,
   "iso_639_3": "msg",
   "glottocode": "mora1239",
   "scope": "LANGUAGE",
@@ -156964,10 +156248,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/msg.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6909020"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -157127,7 +156407,7 @@
  {
   "code": "msl",
   "name": "Molof",
-  "autonym": "bahasa Ampas",
+  "autonym": null,
   "iso_639_3": "msl",
   "glottocode": "molo1262",
   "scope": "LANGUAGE",
@@ -157152,10 +156432,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/msl.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4300950"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -157870,7 +157146,7 @@
  {
   "code": "mtg",
   "name": "Una",
-  "autonym": "bahasa Una",
+  "autonym": null,
   "iso_639_3": "mtg",
   "glottocode": "unaa1239",
   "scope": "LANGUAGE",
@@ -157895,10 +157171,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mtg.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5580728"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -157911,7 +157183,7 @@
  {
   "code": "mth",
   "name": "Munggui",
-  "autonym": "bahasa Munggui",
+  "autonym": null,
   "iso_639_3": "mth",
   "glottocode": "mung1269",
   "scope": "LANGUAGE",
@@ -157936,10 +157208,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mth.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6936018"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -159490,7 +158758,7 @@
  {
   "code": "mvd",
   "name": "Mamboru",
-  "autonym": "bahasa Mamboru",
+  "autonym": null,
   "iso_639_3": "mvd",
   "glottocode": "mamb1305",
   "scope": "LANGUAGE",
@@ -159512,10 +158780,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mvd.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q578815"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -159937,7 +159201,7 @@
  {
   "code": "mvr",
   "name": "Marau",
-  "autonym": "bahasa Marau",
+  "autonym": null,
   "iso_639_3": "mvr",
   "glottocode": "mara1397",
   "scope": "LANGUAGE",
@@ -159962,10 +159226,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mvr.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6755069"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -159976,7 +159236,7 @@
  {
   "code": "mvs",
   "name": "Massep",
-  "autonym": "bahasa Massep",
+  "autonym": null,
   "iso_639_3": "mvs",
   "glottocode": "mass1263",
   "scope": "LANGUAGE",
@@ -159998,10 +159258,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mvs.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3502895"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -160085,7 +159341,7 @@
  {
   "code": "mvv",
   "name": "Tagal Murut",
-  "autonym": "bahasa Sumambu-Tagal",
+  "autonym": null,
   "iso_639_3": "mvv",
   "glottocode": "taga1273",
   "scope": "LANGUAGE",
@@ -160118,10 +159374,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mvv.json",
   "note": "Speaker count from Wikipedia's Tagol language article (20,000, 2015).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7675300"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -160170,7 +159422,7 @@
  {
   "code": "mvx",
   "name": "Meoswar",
-  "autonym": "bahasa Meoswar",
+  "autonym": null,
   "iso_639_3": "mvx",
   "glottocode": "meos1237",
   "scope": "LANGUAGE",
@@ -160195,10 +159447,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mvx.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6817777"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -161171,7 +160419,7 @@
  {
   "code": "mxd",
   "name": "Modang",
-  "autonym": "bahasa Modang",
+  "autonym": null,
   "iso_639_3": "mxd",
   "glottocode": "moda1244",
   "scope": "LANGUAGE",
@@ -161196,10 +160444,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mxd.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6888037"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -161516,7 +160760,7 @@
  {
   "code": "mxn",
   "name": "Moi",
-  "autonym": "bahasa Moi",
+  "autonym": null,
   "iso_639_3": "mxn",
   "glottocode": "moii1235",
   "scope": "LANGUAGE",
@@ -161541,10 +160785,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mxn.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q11732459"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -163222,7 +162462,7 @@
  {
   "code": "mzq",
   "name": "Mori Atas",
-  "autonym": "bahasa Mori Atas",
+  "autonym": null,
   "iso_639_3": "mzq",
   "glottocode": "mori1269",
   "scope": "LANGUAGE",
@@ -163247,10 +162487,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mzq.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3324070"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -163607,7 +162843,7 @@
  {
   "code": "naa",
   "name": "Namla",
-  "autonym": "bahasa Namla",
+  "autonym": null,
   "iso_639_3": "naa",
   "glottocode": "naml1240",
   "scope": "LANGUAGE",
@@ -163632,10 +162868,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/naa.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3508760"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -164903,7 +164135,7 @@
  {
   "code": "nbn",
   "name": "Kuri",
-  "autonym": "bahasa Modan",
+  "autonym": null,
   "iso_639_3": "nbn",
   "glottocode": "kuri1260",
   "scope": "LANGUAGE",
@@ -164928,10 +164160,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nbn.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3200540"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -165015,7 +164243,7 @@
  {
   "code": "nbq",
   "name": "Nggem",
-  "autonym": "bahasa Nggem",
+  "autonym": null,
   "iso_639_3": "nbq",
   "glottocode": "ngge1241",
   "scope": "LANGUAGE",
@@ -165040,10 +164268,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nbq.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12952956"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -167125,7 +166349,7 @@
  {
   "code": "nec",
   "name": "Nedebang",
-  "autonym": "bahasa Nedebang",
+  "autonym": null,
   "iso_639_3": "nec",
   "glottocode": "nede1245",
   "scope": "LANGUAGE",
@@ -167147,10 +166371,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nec.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4925378"
-  ],
   "extinct": false,
   "endangerment": "critically_endangered",
   "endangerment_source": "linguameta",
@@ -170213,7 +169433,7 @@
  {
   "code": "nil",
   "name": "Nila",
-  "autonym": "bahasa Nila",
+  "autonym": null,
   "iso_639_3": "nil",
   "glottocode": "nila1244",
   "scope": "LANGUAGE",
@@ -170238,10 +169458,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nil.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7036821"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -170409,7 +169625,7 @@
  {
   "code": "nir",
   "name": "Nimboran",
-  "autonym": "bahasa Namblong",
+  "autonym": null,
   "iso_639_3": "nir",
   "glottocode": "nucl1633",
   "scope": "LANGUAGE",
@@ -170434,10 +169650,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nir.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q301116"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -171715,7 +170927,7 @@
  {
   "code": "nkj",
   "name": "Nakai",
-  "autonym": "bahasa Nakai",
+  "autonym": null,
   "iso_639_3": "nkj",
   "glottocode": "naka1265",
   "scope": "LANGUAGE",
@@ -171740,10 +170952,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nkj.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q14916897"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -174283,7 +173491,7 @@
  {
   "code": "nni",
   "name": "North Nuaulu",
-  "autonym": "bahasa Nuaulu Utara",
+  "autonym": null,
   "iso_639_3": "nni",
   "glottocode": "nort2867",
   "scope": "LANGUAGE",
@@ -174308,10 +173516,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nni.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12952968"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -175841,7 +175045,7 @@
  {
   "code": "nps",
   "name": "Nipsan",
-  "autonym": "bahasa Jale Selatan",
+  "autonym": null,
   "iso_639_3": "nps",
   "glottocode": "nips1240",
   "scope": "LANGUAGE",
@@ -175866,10 +175070,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nps.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q11732528"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -175953,7 +175153,7 @@
  {
   "code": "npy",
   "name": "Napu",
-  "autonym": "bahasa Napu",
+  "autonym": null,
   "iso_639_3": "npy",
   "glottocode": "napu1241",
   "scope": "LANGUAGE",
@@ -175978,10 +175178,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/npy.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12953768"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -176110,7 +175306,7 @@
  {
   "code": "nqm",
   "name": "Ndom",
-  "autonym": "bahasa Ndom",
+  "autonym": null,
   "iso_639_3": "nqm",
   "glottocode": "ndom1245",
   "scope": "LANGUAGE",
@@ -176135,10 +175331,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nqm.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6983791"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -177694,7 +176886,7 @@
  {
   "code": "nsy",
   "name": "Nasal",
-  "autonym": "bahasa Nasal",
+  "autonym": null,
   "iso_639_3": "nsy",
   "glottocode": "nasa1239",
   "scope": "LANGUAGE",
@@ -177716,10 +176908,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nsy.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6966574"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -179819,7 +179007,7 @@
  {
   "code": "nxg",
   "name": "Ngad'a",
-  "autonym": "bahasa Ngada",
+  "autonym": null,
   "iso_639_3": "nxg",
   "glottocode": "ngad1261",
   "scope": "LANGUAGE",
@@ -179844,10 +179032,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nxg.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q1516651"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -180068,7 +179252,7 @@
  {
   "code": "nxr",
   "name": "Ninggerum",
-  "autonym": "bahasa Kasiwa",
+  "autonym": null,
   "iso_639_3": "nxr",
   "glottocode": "ning1274",
   "scope": "LANGUAGE",
@@ -180101,10 +179285,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nxr.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q11732526"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -180115,7 +179295,7 @@
  {
   "code": "nxx",
   "name": "Nafri",
-  "autonym": "bahasa Nafri",
+  "autonym": null,
   "iso_639_3": "nxx",
   "glottocode": "nafr1241",
   "scope": "LANGUAGE",
@@ -180140,10 +179320,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nxx.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6958211"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -184184,7 +183360,7 @@
  {
   "code": "oni",
   "name": "Onin",
-  "autonym": "bahasa Onin",
+  "autonym": null,
   "iso_639_3": "oni",
   "glottocode": "onin1245",
   "scope": "LANGUAGE",
@@ -184209,10 +183385,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/oni.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7093910"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -184775,7 +183947,7 @@
  {
   "code": "opk",
   "name": "Kopkaka",
-  "autonym": "bahasa Kopka",
+  "autonym": null,
   "iso_639_3": "opk",
   "glottocode": "kopk1238",
   "scope": "LANGUAGE",
@@ -184800,10 +183972,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/opk.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6431129"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -185512,7 +184680,7 @@
  {
   "code": "orz",
   "name": "Ormu",
-  "autonym": "bahasa Ormu",
+  "autonym": null,
   "iso_639_3": "orz",
   "glottocode": "ormu1248",
   "scope": "LANGUAGE",
@@ -185537,10 +184705,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/orz.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7103494"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -187318,7 +186482,7 @@
  {
   "code": "pas",
   "name": "Papasena",
-  "autonym": "bahasa Papasena",
+  "autonym": null,
   "iso_639_3": "pas",
   "glottocode": "papa1269",
   "scope": "LANGUAGE",
@@ -187343,10 +186507,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/pas.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7132508"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -188223,7 +187383,7 @@
  {
   "code": "pby",
   "name": "Pyu",
-  "autonym": "bahasa Pyu",
+  "autonym": null,
   "iso_639_3": "pby",
   "glottocode": "pyuu1245",
   "scope": "LANGUAGE",
@@ -188256,10 +187416,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/pby.json",
   "note": "Speaker count from Wikipedia's Pyu language (Papuan) article (250, 2012 census).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2567925"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -188987,7 +188143,7 @@
  {
   "code": "pdo",
   "name": "Padoe",
-  "autonym": "bahasa Alalao",
+  "autonym": null,
   "iso_639_3": "pdo",
   "glottocode": "pado1242",
   "scope": "LANGUAGE",
@@ -189012,10 +188168,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/pdo.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3360370"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -189214,7 +188366,7 @@
  {
   "code": "pee",
   "name": "Taje",
-  "autonym": "bahasa Petapa",
+  "autonym": null,
   "iso_639_3": "pee",
   "glottocode": "taje1237",
   "scope": "LANGUAGE",
@@ -189239,10 +188391,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/pee.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12953902"
-  ],
   "extinct": false,
   "endangerment": "critically_endangered",
   "endangerment_source": "linguameta",
@@ -189474,7 +188622,7 @@
  {
   "code": "pel",
   "name": "Pekal",
-  "autonym": "bahasa Pekal",
+  "autonym": null,
   "iso_639_3": "pel",
   "glottocode": "peka1242",
   "scope": "LANGUAGE",
@@ -189499,10 +188647,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/pel.json",
   "note": "Speaker count from Wikipedia's Pekal language article (30,000, 2000 census).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3241781"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -192225,7 +191369,7 @@
  {
   "code": "plh",
   "name": "Paulohi",
-  "autonym": "bahasa Paulohi",
+  "autonym": null,
   "iso_639_3": "plh",
   "glottocode": "paul1238",
   "scope": "LANGUAGE",
@@ -192247,10 +191391,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/plh.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7155331"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -193126,7 +192266,7 @@
  {
   "code": "pmo",
   "name": "Pom",
-  "autonym": "bahasa Pom",
+  "autonym": null,
   "iso_639_3": "pmo",
   "glottocode": "pomm1237",
   "scope": "LANGUAGE",
@@ -193151,10 +192291,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/pmo.json",
   "note": "Speaker count from Wikipedia's Pom language article (2,000, 1987).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7227178"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -193717,7 +192853,7 @@
  {
   "code": "pni",
   "name": "Aoheng",
-  "autonym": "bahasa Aoheng",
+  "autonym": null,
   "iso_639_3": "pni",
   "glottocode": "aohe1237",
   "scope": "LANGUAGE",
@@ -193739,10 +192875,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/pni.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4778608"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -195261,7 +194393,7 @@
  {
   "code": "ppm",
   "name": "Papuma",
-  "autonym": "bahasa Papuma",
+  "autonym": null,
   "iso_639_3": "ppm",
   "glottocode": "papu1251",
   "scope": "LANGUAGE",
@@ -195286,10 +194418,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ppm.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7133239"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -196212,7 +195340,7 @@
  {
   "code": "pru",
   "name": "Puragi",
-  "autonym": "bahasa Puragi",
+  "autonym": null,
   "iso_639_3": "pru",
   "glottocode": "pura1253",
   "scope": "LANGUAGE",
@@ -196237,10 +195365,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/pru.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7260800"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -196383,7 +195507,7 @@
  {
   "code": "psa",
   "name": "Asue Awyu",
-  "autonym": "bahasa Awyu Asue",
+  "autonym": null,
   "iso_639_3": "psa",
   "glottocode": "asue1235",
   "scope": "LANGUAGE",
@@ -196408,10 +195532,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/psa.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q11266334"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -196576,7 +195696,7 @@
  {
   "code": "psn",
   "name": "Panasuan",
-  "autonym": "bahasa Panasuan",
+  "autonym": null,
   "iso_639_3": "psn",
   "glottocode": "pana1303",
   "scope": "LANGUAGE",
@@ -196601,10 +195721,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/psn.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7130113"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -197408,7 +196524,7 @@
  {
   "code": "puc",
   "name": "Punan Merap",
-  "autonym": "bahasa Punan Merap",
+  "autonym": null,
   "iso_639_3": "puc",
   "glottocode": "puna1274",
   "scope": "LANGUAGE",
@@ -197433,10 +196549,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/puc.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7259895"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -200920,7 +200032,7 @@
  {
   "code": "rac",
   "name": "Rasawa",
-  "autonym": "bahasa Rasawa",
+  "autonym": null,
   "iso_639_3": "rac",
   "glottocode": "rasa1243",
   "scope": "LANGUAGE",
@@ -200945,10 +200057,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/rac.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q56443"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -201262,7 +200370,7 @@
  {
   "code": "ran",
   "name": "Riantana",
-  "autonym": "bahasa Riantana",
+  "autonym": null,
   "iso_639_3": "ran",
   "glottocode": "rian1263",
   "scope": "LANGUAGE",
@@ -201287,10 +200395,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ran.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7322169"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -201706,7 +200810,7 @@
  {
   "code": "raz",
   "name": "Rahambuu",
-  "autonym": "bahasa Noihe",
+  "autonym": null,
   "iso_639_3": "raz",
   "glottocode": "raha1237",
   "scope": "LANGUAGE",
@@ -201728,10 +200832,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/raz.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3417555"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -201995,7 +201095,7 @@
  {
   "code": "reb",
   "name": "Rembong",
-  "autonym": "bahasa Rembong",
+  "autonym": null,
   "iso_639_3": "reb",
   "glottocode": "remb1250",
   "scope": "LANGUAGE",
@@ -202017,10 +201117,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/reb.json",
   "note": "Speaker count from Wikipedia's Rembong language article (5,000, 2010).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7311570"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -202347,7 +201443,7 @@
  {
   "code": "ret",
   "name": "Retta",
-  "autonym": "bahasa Retta",
+  "autonym": null,
   "iso_639_3": "ret",
   "glottocode": "rett1240",
   "scope": "LANGUAGE",
@@ -202369,10 +201465,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ret.json",
   "note": "Speaker count from Wikipedia's Retta language article (3,000, no date).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7317113"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -202634,7 +201726,7 @@
  {
   "code": "rgu",
   "name": "Ringgou",
-  "autonym": "bahasa Ringgou",
+  "autonym": null,
   "iso_639_3": "rgu",
   "glottocode": "ring1244",
   "scope": "LANGUAGE",
@@ -202659,10 +201751,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/rgu.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7334886"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -202980,7 +202068,7 @@
  {
   "code": "rir",
   "name": "Ribun",
-  "autonym": "bahasa Ribun",
+  "autonym": null,
   "iso_639_3": "rir",
   "glottocode": "ribu1241",
   "scope": "LANGUAGE",
@@ -203005,10 +202093,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/rir.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7322443"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -203787,7 +202871,7 @@
  {
   "code": "rmh",
   "name": "Murkim",
-  "autonym": "bahasa Murkim",
+  "autonym": null,
   "iso_639_3": "rmh",
   "glottocode": "murk1238",
   "scope": "LANGUAGE",
@@ -203809,10 +202893,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/rmh.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4308074"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -204717,7 +203797,7 @@
  {
   "code": "rnn",
   "name": "Roon",
-  "autonym": "bahasa Roon",
+  "autonym": null,
   "iso_639_3": "rnn",
   "glottocode": "roon1237",
   "scope": "LANGUAGE",
@@ -204739,10 +203819,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/rnn.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7366335"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -205244,7 +204320,7 @@
  {
   "code": "ror",
   "name": "Rongga",
-  "autonym": "bahasa Rongga",
+  "autonym": null,
   "iso_639_3": "ror",
   "glottocode": "rong1269",
   "scope": "LANGUAGE",
@@ -205266,10 +204342,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ror.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12473464"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -205331,7 +204403,7 @@
  {
   "code": "row",
   "name": "Dela-Oenale",
-  "autonym": "bahasa Dela-Oenale",
+  "autonym": null,
   "iso_639_3": "row",
   "glottocode": "dela1251",
   "scope": "LANGUAGE",
@@ -205356,10 +204428,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/row.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5253046"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -205658,7 +204726,7 @@
  {
   "code": "rth",
   "name": "Ratahan",
-  "autonym": "bahasa Ratahan",
+  "autonym": null,
   "iso_639_3": "rth",
   "glottocode": "rata1244",
   "scope": "LANGUAGE",
@@ -205683,10 +204751,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/rth.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3420026"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -207333,7 +206397,7 @@
  {
   "code": "sao",
   "name": "Sause",
-  "autonym": "bahasa Sause",
+  "autonym": null,
   "iso_639_3": "sao",
   "glottocode": "saus1247",
   "scope": "LANGUAGE",
@@ -207358,10 +206422,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/sao.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4409155"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -208460,7 +207520,7 @@
  {
   "code": "sbt",
   "name": "Kimki",
-  "autonym": "bahasa Aipki",
+  "autonym": null,
   "iso_639_3": "sbt",
   "glottocode": "kimk1238",
   "scope": "LANGUAGE",
@@ -208482,10 +207542,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/sbt.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6410160"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -208839,7 +207895,7 @@
  {
   "code": "scg",
   "name": "Sanggau",
-  "autonym": "bahasa Sanggau",
+  "autonym": null,
   "iso_639_3": "scg",
   "glottocode": "sang1339",
   "scope": "LANGUAGE",
@@ -208864,10 +207920,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/scg.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12473466"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -209794,7 +208846,7 @@
  {
   "code": "sdo",
   "name": "Bukar-Sadung Bidayuh",
-  "autonym": "bahasa Bidayuh Bukar-Sadong",
+  "autonym": null,
   "iso_639_3": "sdo",
   "glottocode": "buka1257",
   "scope": "LANGUAGE",
@@ -209819,10 +208871,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/sdo.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2927799"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -209867,7 +208915,7 @@
  {
   "code": "sdq",
   "name": "Semandang",
-  "autonym": "bahasa Kualan-Semandang",
+  "autonym": null,
   "iso_639_3": "sdq",
   "glottocode": "nucl1557",
   "scope": "LANGUAGE",
@@ -209892,10 +208940,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/sdq.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7449012"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "glottolog",
@@ -214683,7 +213727,7 @@
  {
   "code": "skh",
   "name": "Sikule",
-  "autonym": "bahasa Sichule",
+  "autonym": null,
   "iso_639_3": "skh",
   "glottocode": "siku1242",
   "scope": "LANGUAGE",
@@ -214708,10 +213752,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/skh.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3121081"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -214725,7 +213765,7 @@
  {
   "code": "ski",
   "name": "Sika",
-  "autonym": "bahasa Sikka",
+  "autonym": null,
   "iso_639_3": "ski",
   "glottocode": "sika1262",
   "scope": "LANGUAGE",
@@ -214750,10 +213790,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ski.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q33960"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -214877,7 +213913,7 @@
  {
   "code": "sko",
   "name": "Seko Tengah",
-  "autonym": "bahasa Pohoneang",
+  "autonym": null,
   "iso_639_3": "sko",
   "glottocode": "seko1242",
   "scope": "LANGUAGE",
@@ -214899,10 +213935,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/sko.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q15613270"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -215215,7 +214247,7 @@
  {
   "code": "skx",
   "name": "Seko Padang",
-  "autonym": "bahasa Seko Padang",
+  "autonym": null,
   "iso_639_3": "skx",
   "glottocode": "seko1243",
   "scope": "LANGUAGE",
@@ -215240,10 +214272,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/skx.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q15613282"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -215750,7 +214778,7 @@
  {
   "code": "slp",
   "name": "Lamaholot",
-  "autonym": "bahasa Lamaholot",
+  "autonym": null,
   "iso_639_3": "slp",
   "glottocode": "lama1277",
   "scope": "LANGUAGE",
@@ -215775,10 +214803,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/slp.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6480777"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -216057,7 +215081,7 @@
  {
   "code": "slz",
   "name": "Ma'ya",
-  "autonym": "bahasa Ma'ya",
+  "autonym": null,
   "iso_639_3": "slz",
   "glottocode": "maya1282",
   "scope": "LANGUAGE",
@@ -216082,10 +215106,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/slz.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2291492"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -216621,7 +215641,7 @@
  {
   "code": "smr",
   "name": "Simeulue",
-  "autonym": "bahasa Simeulue",
+  "autonym": null,
   "iso_639_3": "smr",
   "glottocode": "sime1241",
   "scope": "LANGUAGE",
@@ -216646,10 +215666,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/smr.json",
   "note": "Speaker count from Wikipedia's Simeulue language article (30,000, no date).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2992833"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -217872,7 +216888,7 @@
  {
   "code": "sob",
   "name": "Sobei",
-  "autonym": "bahasa Imasi",
+  "autonym": null,
   "iso_639_3": "sob",
   "glottocode": "sobe1238",
   "scope": "LANGUAGE",
@@ -217897,10 +216913,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/sob.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3121035"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -218612,7 +217624,7 @@
  {
   "code": "spb",
   "name": "Sepa",
-  "autonym": "bahasa Sepa",
+  "autonym": null,
   "iso_639_3": "spb",
   "glottocode": "sepa1242",
   "scope": "LANGUAGE",
@@ -218637,10 +217649,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/spb.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q18603687"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -218795,7 +217803,7 @@
  {
   "code": "spi",
   "name": "Saponi",
-  "autonym": "bahasa Saponi",
+  "autonym": null,
   "iso_639_3": "spi",
   "glottocode": "sapo1254",
   "scope": "LANGUAGE",
@@ -218817,10 +217825,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/spi.json",
   "note": "Speaker count from Wikipedia's Saponi language article (4, 2000).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3915418"
-  ],
   "extinct": false,
   "endangerment": "critically_endangered",
   "endangerment_source": "linguameta",
@@ -219102,7 +218106,7 @@
  {
   "code": "spr",
   "name": "Saparua",
-  "autonym": "bahasa Saparua",
+  "autonym": null,
   "iso_639_3": "spr",
   "glottocode": "sapa1251",
   "scope": "LANGUAGE",
@@ -219124,10 +218128,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/spr.json",
   "note": "Speaker count from Wikipedia's Saparua language article (10,200, 1989).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7420921"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -219869,7 +218869,7 @@
  {
   "code": "sre",
   "name": "Sara",
-  "autonym": "bahasa Bakati’ Sara",
+  "autonym": null,
   "iso_639_3": "sre",
   "glottocode": "sara1329",
   "scope": "LANGUAGE",
@@ -219894,10 +218894,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/sre.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q33957"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -220094,7 +219090,7 @@
  {
   "code": "srl",
   "name": "Isirawa",
-  "autonym": "bahasa Isirawa",
+  "autonym": null,
   "iso_639_3": "srl",
   "glottocode": "isir1237",
   "scope": "LANGUAGE",
@@ -220119,10 +219115,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/srl.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4203802"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -220380,7 +219372,7 @@
  {
   "code": "srt",
   "name": "Sauri",
-  "autonym": "bahasa Sauri",
+  "autonym": null,
   "iso_639_3": "srt",
   "glottocode": "saur1251",
   "scope": "LANGUAGE",
@@ -220402,10 +219394,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/srt.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7427547"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -221211,7 +220199,7 @@
  {
   "code": "ssq",
   "name": "So'a",
-  "autonym": "bahasa So'a",
+  "autonym": null,
   "iso_639_3": "ssq",
   "glottocode": "cent2074",
   "scope": "LANGUAGE",
@@ -221236,10 +220224,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ssq.json",
   "note": "Speaker count from Wikipedia's Soʼa language article (10,000, 1994).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7572120"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -223291,7 +222275,7 @@
  {
   "code": "sve",
   "name": "Serili",
-  "autonym": "bahasa Serili",
+  "autonym": null,
   "iso_639_3": "sve",
   "glottocode": "seri1255",
   "scope": "LANGUAGE",
@@ -223313,10 +222297,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/sve.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7454834"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -223999,7 +222979,7 @@
  {
   "code": "sws",
   "name": "Seluwasan",
-  "autonym": "bahasa Seluwasan",
+  "autonym": null,
   "iso_639_3": "sws",
   "glottocode": "selu1242",
   "scope": "LANGUAGE",
@@ -224021,10 +223001,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/sws.json",
   "note": "Speaker count from Wikipedia's Seluwasan language article (2,840, 1980).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7448845"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -224038,7 +223014,7 @@
  {
   "code": "swt",
   "name": "Sawila",
-  "autonym": "bahasa Sawila",
+  "autonym": null,
   "iso_639_3": "swt",
   "glottocode": "sawi1256",
   "scope": "LANGUAGE",
@@ -224060,10 +223036,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/swt.json",
   "note": "Speaker count from Wikipedia's Sawila language article (3,000, 2014).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7428639"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -225137,7 +224109,7 @@
  {
   "code": "szb",
   "name": "Ngalum",
-  "autonym": "bahasa Ngalum",
+  "autonym": null,
   "iso_639_3": "szb",
   "glottocode": "ngal1298",
   "scope": "LANGUAGE",
@@ -225162,10 +224134,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/szb.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q11732516"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -225395,7 +224363,7 @@
  {
   "code": "szp",
   "name": "Suabo",
-  "autonym": "bahasa Inanwatan",
+  "autonym": null,
   "iso_639_3": "szp",
   "glottocode": "suab1238",
   "scope": "LANGUAGE",
@@ -225420,10 +224388,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/szp.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7630429"
-  ],
   "extinct": false,
   "endangerment": "critically_endangered",
   "endangerment_source": "linguameta",
@@ -225715,7 +224679,7 @@
  {
   "code": "tad",
   "name": "Tause",
-  "autonym": "bahasa Darha",
+  "autonym": null,
   "iso_639_3": "tad",
   "glottocode": "taus1252",
   "scope": "LANGUAGE",
@@ -225740,10 +224704,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tad.json",
   "note": "Speaker count from Wikipedia's Tause language article (500, 2018).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q2356440"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -226991,7 +225951,7 @@
  {
   "code": "tbp",
   "name": "Taworta",
-  "autonym": "bahasa Bok",
+  "autonym": null,
   "iso_639_3": "tbp",
   "glottocode": "tawo1244",
   "scope": "LANGUAGE",
@@ -227016,10 +225976,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tbp.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7689337"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -227280,7 +226236,7 @@
  {
   "code": "tby",
   "name": "Tabaru",
-  "autonym": "bahasa Tabaru",
+  "autonym": null,
   "iso_639_3": "tby",
   "glottocode": "taba1263",
   "scope": "LANGUAGE",
@@ -227305,10 +226261,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tby.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q11732670"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -227920,7 +226872,7 @@
  {
   "code": "tcq",
   "name": "Kaiy",
-  "autonym": "bahasa Kaiy",
+  "autonym": null,
   "iso_639_3": "tcq",
   "glottocode": "kaiy1239",
   "scope": "LANGUAGE",
@@ -227942,10 +226894,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tcq.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6348709"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -228526,7 +227474,7 @@
  {
   "code": "tdi",
   "name": "Tomadino",
-  "autonym": "bahasa Tomadino",
+  "autonym": null,
   "iso_639_3": "tdi",
   "glottocode": "toma1248",
   "scope": "LANGUAGE",
@@ -228551,10 +227499,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tdi.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7818197"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -228565,7 +227509,7 @@
  {
   "code": "tdj",
   "name": "Tajio",
-  "autonym": "bahasa Adijo",
+  "autonym": null,
   "iso_639_3": "tdj",
   "glottocode": "taji1246",
   "scope": "LANGUAGE",
@@ -228590,10 +227534,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tdj.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7676870"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -228716,7 +227656,7 @@
  {
   "code": "tdn",
   "name": "Tondano",
-  "autonym": "bahasa Tolou",
+  "autonym": null,
   "iso_639_3": "tdn",
   "glottocode": "tond1251",
   "scope": "LANGUAGE",
@@ -228741,10 +227681,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tdn.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3531514"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -228862,7 +227798,7 @@
  {
   "code": "tds",
   "name": "Doutai",
-  "autonym": "bahasa Doutai",
+  "autonym": null,
   "iso_639_3": "tds",
   "glottocode": "dout1240",
   "scope": "LANGUAGE",
@@ -228887,10 +227823,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tds.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q5302331"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -230053,7 +228985,7 @@
  {
   "code": "tfo",
   "name": "Tefaro",
-  "autonym": "bahasa Demba",
+  "autonym": null,
   "iso_639_3": "tfo",
   "glottocode": "tefa1238",
   "scope": "LANGUAGE",
@@ -230075,10 +229007,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tfo.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7694618"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -230129,7 +229057,7 @@
  {
   "code": "tft",
   "name": "Ternate",
-  "autonym": "bahasa Ternate",
+  "autonym": null,
   "iso_639_3": "tft",
   "glottocode": "tern1247",
   "scope": "LANGUAGE",
@@ -230154,10 +229082,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tft.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3518492"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -233817,7 +232741,7 @@
  {
   "code": "tlb",
   "name": "Tobelo",
-  "autonym": "bahasa Tobelo",
+  "autonym": null,
   "iso_639_3": "tlb",
   "glottocode": "tobe1252",
   "scope": "LANGUAGE",
@@ -233842,10 +232766,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tlb.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q1142333"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -234080,7 +233000,7 @@
  {
   "code": "tlk",
   "name": "Taloki",
-  "autonym": "bahasa Taloki",
+  "autonym": null,
   "iso_639_3": "tlk",
   "glottocode": "talo1252",
   "scope": "LANGUAGE",
@@ -234102,10 +233022,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tlk.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3514563"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -234187,7 +233103,7 @@
  {
   "code": "tln",
   "name": "Talondo'",
-  "autonym": "bahasa Talondo’",
+  "autonym": null,
   "iso_639_3": "tln",
   "glottocode": "talo1251",
   "scope": "LANGUAGE",
@@ -234209,10 +233125,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tln.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7680293"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -234472,7 +233384,7 @@
  {
   "code": "tlv",
   "name": "Taliabu",
-  "autonym": "bahasa Taliabo",
+  "autonym": null,
   "iso_639_3": "tlv",
   "glottocode": "tali1262",
   "scope": "LANGUAGE",
@@ -234497,10 +233409,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tlv.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3514498"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -234927,7 +233835,7 @@
  {
   "code": "tmj",
   "name": "Samarokena",
-  "autonym": "bahasa Samarkena",
+  "autonym": null,
   "iso_639_3": "tmj",
   "glottocode": "sama1240",
   "scope": "LANGUAGE",
@@ -234949,10 +233857,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tmj.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7408865"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -235839,7 +234743,7 @@
  {
   "code": "tnm",
   "name": "Tabla",
-  "autonym": "bahasa Jakari",
+  "autonym": null,
   "iso_639_3": "tnm",
   "glottocode": "tabl1243",
   "scope": "LANGUAGE",
@@ -235864,10 +234768,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tnm.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7673105"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -236217,7 +235117,7 @@
  {
   "code": "tnw",
   "name": "Tonsawang",
-  "autonym": "bahasa Tonsawang",
+  "autonym": null,
   "iso_639_3": "tnw",
   "glottocode": "tons1239",
   "scope": "LANGUAGE",
@@ -236239,10 +235139,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tnw.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3531660"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -237149,7 +236045,7 @@
  {
   "code": "toy",
   "name": "Topoiyo",
-  "autonym": "bahasa Topoiyo",
+  "autonym": null,
   "iso_639_3": "toy",
   "glottocode": "topo1243",
   "scope": "LANGUAGE",
@@ -237171,10 +236067,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/toy.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7824977"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -237375,7 +236267,7 @@
  {
   "code": "tpg",
   "name": "Kula",
-  "autonym": "bahasa Kula",
+  "autonym": null,
   "iso_639_3": "tpg",
   "glottocode": "kula1280",
   "scope": "LANGUAGE",
@@ -237397,10 +236289,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tpg.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6442714"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -238625,7 +237513,7 @@
  {
   "code": "tre",
   "name": "East Tarangan",
-  "autonym": "bahasa Tarangan Timur",
+  "autonym": null,
   "iso_639_3": "tre",
   "glottocode": "east2465",
   "scope": "LANGUAGE",
@@ -238647,10 +237535,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tre.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q18609750"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -241112,7 +239996,7 @@
  {
   "code": "tty",
   "name": "Sikaritai",
-  "autonym": "bahasa Aikwakai",
+  "autonym": null,
   "iso_639_3": "tty",
   "glottocode": "sika1263",
   "scope": "LANGUAGE",
@@ -241137,10 +240021,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tty.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7513600"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -242093,7 +240973,7 @@
  {
   "code": "tve",
   "name": "Te'un",
-  "autonym": "bahasa Te’un",
+  "autonym": null,
   "iso_639_3": "tve",
   "glottocode": "teun1241",
   "scope": "LANGUAGE",
@@ -242118,10 +240998,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tve.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7690709"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -242280,7 +241156,7 @@
  {
   "code": "tvo",
   "name": "Tidore",
-  "autonym": "bahasa Tidore",
+  "autonym": null,
   "iso_639_3": "tvo",
   "glottocode": "tido1248",
   "scope": "LANGUAGE",
@@ -242305,10 +241181,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tvo.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3528199"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -242689,7 +241561,7 @@
  {
   "code": "twe",
   "name": "Tewa",
-  "autonym": "bahasa Tewa",
+  "autonym": null,
   "iso_639_3": "twe",
   "glottocode": "teiw1235",
   "scope": "LANGUAGE",
@@ -242714,10 +241586,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/twe.json",
   "note": "Speaker count from Wikipedia's Teiwa language article (4,000, 2010).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3519302"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -242768,7 +241636,7 @@
  {
   "code": "twg",
   "name": "Tereweng",
-  "autonym": "bahasa Tereweng",
+  "autonym": null,
   "iso_639_3": "twg",
   "glottocode": "tere1277",
   "scope": "LANGUAGE",
@@ -242790,10 +241658,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/twg.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12953200"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -243155,7 +242019,7 @@
  {
   "code": "twu",
   "name": "Termanu",
-  "autonym": "bahasa Termanu",
+  "autonym": null,
   "iso_639_3": "twu",
   "glottocode": "term1237",
   "scope": "LANGUAGE",
@@ -243180,10 +242044,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/twu.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7702572"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -243274,7 +242134,7 @@
  {
   "code": "twy",
   "name": "Tawoyan",
-  "autonym": "bahasa Taboyan",
+  "autonym": null,
   "iso_639_3": "twy",
   "glottocode": "tawo1243",
   "scope": "LANGUAGE",
@@ -243299,10 +242159,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/twy.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3513542"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -243395,7 +242251,7 @@
  {
   "code": "txe",
   "name": "Totoli",
-  "autonym": "bahasa Gage",
+  "autonym": null,
   "iso_639_3": "txe",
   "glottocode": "toto1304",
   "scope": "LANGUAGE",
@@ -243420,10 +242276,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/txe.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7828387"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -243541,7 +242393,7 @@
  {
   "code": "txn",
   "name": "West Tarangan",
-  "autonym": "bahasa Tarangan Barat",
+  "autonym": null,
   "iso_639_3": "txn",
   "glottocode": "west2538",
   "scope": "LANGUAGE",
@@ -243566,10 +242418,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/txn.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3515594"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -243622,7 +242470,7 @@
  {
   "code": "txq",
   "name": "Tii",
-  "autonym": "bahasa Tii",
+  "autonym": null,
   "iso_639_3": "txq",
   "glottocode": "tiii1241",
   "scope": "LANGUAGE",
@@ -243647,10 +242495,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/txq.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7801784"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -244114,7 +242958,7 @@
  {
   "code": "tyn",
   "name": "Kombai",
-  "autonym": "bahasa Kombai",
+  "autonym": null,
   "iso_639_3": "tyn",
   "glottocode": "komb1274",
   "scope": "LANGUAGE",
@@ -244136,10 +242980,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tyn.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6428241"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -245192,7 +244032,7 @@
  {
   "code": "udj",
   "name": "Ujir",
-  "autonym": "bahasa Udjir",
+  "autonym": null,
   "iso_639_3": "udj",
   "glottocode": "ujir1237",
   "scope": "LANGUAGE",
@@ -245214,10 +244054,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/udj.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q14916906"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -245342,7 +244178,7 @@
  {
   "code": "ues",
   "name": "Kioko",
-  "autonym": "bahasa Kioko",
+  "autonym": null,
   "iso_639_3": "ues",
   "glottocode": "kiok1239",
   "scope": "LANGUAGE",
@@ -245364,10 +244200,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ues.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q18343036"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -245627,7 +244459,7 @@
  {
   "code": "uhn",
   "name": "Damal",
-  "autonym": "bahasa Amung",
+  "autonym": null,
   "iso_639_3": "uhn",
   "glottocode": "dama1272",
   "scope": "LANGUAGE",
@@ -245652,10 +244484,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/uhn.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4748974"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -246356,7 +245184,7 @@
  {
   "code": "ulf",
   "name": "Usku",
-  "autonym": "bahasa Usku",
+  "autonym": null,
   "iso_639_3": "ulf",
   "glottocode": "usku1243",
   "scope": "LANGUAGE",
@@ -246378,10 +245206,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ulf.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4477735"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -247016,7 +245840,7 @@
  {
   "code": "ums",
   "name": "Pendau",
-  "autonym": "bahasa Ndaoe",
+  "autonym": null,
   "iso_639_3": "ums",
   "glottocode": "pend1242",
   "scope": "LANGUAGE",
@@ -247041,10 +245865,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ums.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7162371"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -250859,7 +249679,7 @@
  {
   "code": "vkk",
   "name": "Kaur",
-  "autonym": "bahasa Bintuhan",
+  "autonym": null,
   "iso_639_3": "vkk",
   "glottocode": "kaur1269",
   "scope": "LANGUAGE",
@@ -250881,10 +249701,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/vkk.json",
   "note": "Speaker count from Wikipedia's Kaur language article (40,000, 2000).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6378867"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -251006,7 +249822,7 @@
  {
   "code": "vko",
   "name": "Kodeoha",
-  "autonym": "bahasa Kodeoha",
+  "autonym": null,
   "iso_639_3": "vko",
   "glottocode": "kode1237",
   "scope": "LANGUAGE",
@@ -251028,10 +249844,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/vko.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3198209"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -253871,7 +252683,7 @@
  {
   "code": "wbl",
   "name": "Wakhi",
-  "autonym": "ښیکوار زیک Х̆икв̆ор зик X̌ikwor zik",
+  "autonym": null,
   "iso_639_3": "wbl",
   "glottocode": "wakh1245",
   "scope": "LANGUAGE",
@@ -253910,10 +252722,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/wbl.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q34208"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -254987,7 +253795,7 @@
  {
   "code": "wew",
   "name": "Wejewa",
-  "autonym": "bahasa Sumba Barat",
+  "autonym": null,
   "iso_639_3": "wew",
   "glottocode": "weje1237",
   "scope": "LANGUAGE",
@@ -255012,10 +253820,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/wew.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q4314526"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -255392,7 +254196,7 @@
  {
   "code": "whk",
   "name": "Wahau Kenyah",
-  "autonym": "bahasa Kenyah Wahau",
+  "autonym": null,
   "iso_639_3": "whk",
   "glottocode": "waha1238",
   "scope": "LANGUAGE",
@@ -255417,10 +254221,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/whk.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7959737"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -258337,7 +257137,7 @@
  {
   "code": "woi",
   "name": "Kamang",
-  "autonym": "bahasa Woisika",
+  "autonym": null,
   "iso_639_3": "woi",
   "glottocode": "kama1365",
   "scope": "LANGUAGE",
@@ -258362,10 +257162,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/woi.json",
   "note": "Speaker count from Wikipedia's Woisika language article (6,000, 2014).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q8029096"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -260002,7 +258798,7 @@
  {
   "code": "wul",
   "name": "Silimo",
-  "autonym": "bahasa Silimo",
+  "autonym": null,
   "iso_639_3": "wul",
   "glottocode": "sili1249",
   "scope": "LANGUAGE",
@@ -260024,10 +258820,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/wul.json",
   "note": "Speaker count from Wikipedia's Silimo language article (5,000, 1987).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q11732514"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -261334,7 +260126,7 @@
  {
   "code": "xau",
   "name": "Kauwera",
-  "autonym": "bahasa Kabera",
+  "autonym": null,
   "iso_639_3": "xau",
   "glottocode": "kauw1242",
   "scope": "LANGUAGE",
@@ -261356,10 +260148,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/xau.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6378983"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -261451,7 +260239,7 @@
  {
   "code": "xay",
   "name": "Kayan Mahakam",
-  "autonym": "bahasa Kayan Mahakam",
+  "autonym": null,
   "iso_639_3": "xay",
   "glottocode": "kaya1324",
   "scope": "LANGUAGE",
@@ -261473,10 +260261,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/xay.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q25337171"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -261759,7 +260543,7 @@
  {
   "code": "xbr",
   "name": "Kambera",
-  "autonym": "bahasa Kambera",
+  "autonym": null,
   "iso_639_3": "xbr",
   "glottocode": "kamb1299",
   "scope": "LANGUAGE",
@@ -261784,10 +260568,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/xbr.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3053279"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -263751,7 +262531,7 @@
  {
   "code": "xkq",
   "name": "Koroni",
-  "autonym": "bahasa Koroni",
+  "autonym": null,
   "iso_639_3": "xkq",
   "glottocode": "koro1311",
   "scope": "LANGUAGE",
@@ -263773,10 +262553,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/xkq.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3199000"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -263827,7 +262603,7 @@
  {
   "code": "xks",
   "name": "Kumbewaha",
-  "autonym": "bahasa Kumbewaha",
+  "autonym": null,
   "iso_639_3": "xks",
   "glottocode": "kumb1274",
   "scope": "LANGUAGE",
@@ -263852,10 +262628,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/xks.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6443722"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -263997,7 +262769,7 @@
  {
   "code": "xkw",
   "name": "Kembra",
-  "autonym": "bahasa Kembra",
+  "autonym": null,
   "iso_639_3": "xkw",
   "glottocode": "kemb1250",
   "scope": "LANGUAGE",
@@ -264019,10 +262791,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/xkw.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12953627"
-  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -264069,7 +262837,7 @@
  {
   "code": "xky",
   "name": "Uma' Lasan",
-  "autonym": "bahasa Kenyah Barat",
+  "autonym": null,
   "iso_639_3": "xky",
   "glottocode": "umal1239",
   "scope": "LANGUAGE",
@@ -264096,10 +262864,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/xky.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q7881227"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -264713,7 +263477,7 @@
  {
   "code": "xmt",
   "name": "Matbat",
-  "autonym": "bahasa Matbat",
+  "autonym": null,
   "iso_639_3": "xmt",
   "glottocode": "matb1237",
   "scope": "LANGUAGE",
@@ -264738,10 +263502,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/xmt.json",
   "note": "Speaker count from Wikipedia's Matbat language article (1,000, 2001).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6786187"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -264868,7 +263628,7 @@
  {
   "code": "xmx",
   "name": "Salawati",
-  "autonym": "bahasa Saparan",
+  "autonym": null,
   "iso_639_3": "xmx",
   "glottocode": "made1253",
   "scope": "LANGUAGE",
@@ -264890,10 +263650,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/xmx.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12952756"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -264944,7 +263700,7 @@
  {
   "code": "xmz",
   "name": "Mori Bawah",
-  "autonym": "bahasa Mori Bawah",
+  "autonym": null,
   "iso_639_3": "xmz",
   "glottocode": "mori1268",
   "scope": "LANGUAGE",
@@ -264969,10 +263725,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/xmz.json",
   "note": "Speaker count from Wikipedia's Mori Bawah language article (28,000, 1988).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3324069"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -266981,7 +265733,7 @@
  {
   "code": "xse",
   "name": "Sempan",
-  "autonym": "bahasa Sempan",
+  "autonym": null,
   "iso_639_3": "xse",
   "glottocode": "semp1241",
   "scope": "LANGUAGE",
@@ -267003,10 +265755,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/xse.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3504358"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -267705,7 +266453,7 @@
  {
   "code": "xte",
   "name": "Ketengban",
-  "autonym": "bahasa Ketengban",
+  "autonym": null,
   "iso_639_3": "xte",
   "glottocode": "kete1254",
   "scope": "LANGUAGE",
@@ -267730,10 +266478,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/xte.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q10990152"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -269003,7 +267747,7 @@
  {
   "code": "xwr",
   "name": "Kwerba Mamberamo",
-  "autonym": "bahasa Kwerba Mamberamo",
+  "autonym": null,
   "iso_639_3": "xwr",
   "glottocode": "kwer1263",
   "scope": "LANGUAGE",
@@ -269025,10 +267769,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/xwr.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q6450325"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -271708,7 +270448,7 @@
  {
   "code": "yet",
   "name": "Yetfa",
-  "autonym": "bahasa Biaksi",
+  "autonym": null,
   "iso_639_3": "yet",
   "glottocode": "yetf1238",
   "scope": "LANGUAGE",
@@ -271738,10 +270478,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/yet.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q8053020"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -272751,7 +271487,7 @@
  {
   "code": "yir",
   "name": "North Awyu",
-  "autonym": "bahasa Awyu utara",
+  "autonym": null,
   "iso_639_3": "yir",
   "glottocode": "nort2918",
   "scope": "LANGUAGE",
@@ -272773,10 +271509,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/yir.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q12642164"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -273056,7 +271788,7 @@
  {
   "code": "yki",
   "name": "Yoke",
-  "autonym": "bahasa Pauwi",
+  "autonym": null,
   "iso_639_3": "yki",
   "glottocode": "yoke1238",
   "scope": "LANGUAGE",
@@ -273081,10 +271813,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/yki.json",
   "note": "",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q3832977"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -279022,7 +277750,7 @@
  {
   "code": "zbt",
   "name": "Batui",
-  "autonym": "bahasa Baha",
+  "autonym": null,
   "iso_639_3": "zbt",
   "glottocode": "batu1260",
   "scope": "LANGUAGE",
@@ -279047,10 +277775,6 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/zbt.json",
   "note": "Speaker count from Wikipedia's Batui language article (2,900, 2007).",
-  "autonym_source": [
-   "Wikidata (P1705)",
-   "https://www.wikidata.org/wiki/Q16839143"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",

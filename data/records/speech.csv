@@ -1009,7 +1009,7 @@ ta,speech_indicvoices,812.2,hours,IndicVoices,https://huggingface.co/datasets/ai
 te,speech_indicvoices,558.6,hours,IndicVoices,https://huggingface.co/datasets/ai4bharat/IndicVoices,2026-12-07,measured,"Natural, read and conversational speech from across India (AI4Bharat), transcribed; hours from every clip's duration in the Hugging Face release (train and valid); gated: accept its terms on Hugging Face; CC BY 4.0"
 ur,speech_indicvoices,516.0,hours,IndicVoices,https://huggingface.co/datasets/ai4bharat/IndicVoices,2026-12-07,measured,"Natural, read and conversational speech from across India (AI4Bharat), transcribed; hours from every clip's duration in the Hugging Face release (train and valid); gated: accept its terms on Hugging Face; CC BY 4.0"
 *,speech_jsut,0,hours,JSUT,,2026-12-07,published,
-ja,speech_jsut,10.0,hours,JSUT,https://sites.google.com/site/shinnosuketakamichi/publication/jsut,2026-12-07,published,Single-speaker Japanese read speech (University of Tokyo); non-commercial research licence; CC BY-SA 4.0 (non-commercial research)
+ja,speech_jsut,10.0,hours,JSUT,https://sites.google.com/site/shinnosuketakamichi/publication/jsut,2026-12-07,published,"Single-speaker Japanese read speech (University of Tokyo); audio for research and personal use only, commercial use by agreement; no redistribution; Research and personal use (audio); CC BY-SA 4.0 (text)"
 *,speech_kathbath,0,hours,Kathbath,,2026-12-07,published,
 bn,speech_kathbath,115.8,hours,Kathbath,https://github.com/AI4Bharat/IndicSUPERB,2026-12-07,published,Read speech; CC BY 4.0
 gu,speech_kathbath,129.3,hours,Kathbath,https://github.com/AI4Bharat/IndicSUPERB,2026-12-07,published,Read speech; CC BY 4.0

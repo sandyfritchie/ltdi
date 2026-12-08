@@ -130,7 +130,7 @@ async function need(...codes) {
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
                        glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source,
                        samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [], doc: d.doc,
-                       ...(d.lit ? { lit: d.lit } : {}), ...(d.vn ? { vn: d.vn } : {}) });
+                       ...(d.vn ? { vn: d.vn } : {}) });
     // each opportunity's fields as most languages have them (DATA.opp_usual), then its own
     l.opportunities = d.opportunities.map(own => { const o = { ...(DATA.opp_usual || {})[own.key], ...own };
       if (o.checked === '=') o.checked = o.evidence;
@@ -686,11 +686,6 @@ function docKit(l) {
     id: 'doc_wiktionary', name: 'Wiktionary (kaikki.org)', what: 'Structured dictionary extract from Wiktionary',
     size: `${big(doc.wiktionary[1])} senses`, licence: 'CC BY-SA 4.0', commercial: 'yes',
     link: `https://kaikki.org/dictionary/${encodeURIComponent(doc.wiktionary[0])}/index.html`,
-  });
-  if (doc.grn && l.iso_639_3) out.push({
-    id: 'doc_grn', name: 'Global Recordings Network', what: 'Spoken audio recordings and variety index',
-    size: 'Audio archive', licence: 'Varies', commercial: 'no',
-    link: `https://globalrecordings.net/en/iso/${encodeURIComponent(l.iso_639_3)}`,
   });
   if (l.iso_639_3) out.push({
     id: 'doc_olac', name: 'OLAC', what: 'Catalogue of archival recordings, grammars and texts',
@@ -1608,11 +1603,9 @@ function dimPanel(l, key, color) {
       <small><a class="dt-link" href="https://github.com/unimorph/${encodeURIComponent(doc.unimorph[0])}" target="_blank" rel="noopener">UniMorph</a></small></div>`);
     if (doc.wiktionary) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${esc(big(doc.wiktionary[1]))} senses</b></span>
       <small><a class="dt-link" href="https://kaikki.org/dictionary/${encodeURIComponent(doc.wiktionary[0])}/index.html" target="_blank" rel="noopener">Wiktionary (kaikki.org)</a></small></div>`);
-    if (doc.grn && l.iso_639_3) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Audio recordings</b></span>
-      <small><a class="dt-link" href="https://globalrecordings.net/en/iso/${encodeURIComponent(l.iso_639_3)}" target="_blank" rel="noopener">Global Recordings Network</a></small></div>`);
     if (l.iso_639_3) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Archives</b></span>
       <small><a class="dt-link" href="http://www.language-archives.org/language/${encodeURIComponent(l.iso_639_3)}" target="_blank" rel="noopener">OLAC</a></small></div>`);
-    const docExtra = dlinks.length ? `<p class="prov-sub">Linguistic documentation (not scored)</p><div class="dgrid">${dlinks.join('')}</div>` : '';
+    const docExtra = dlinks.length ? `<p class="prov-sub">Linguistic documentation</p><div class="dgrid">${dlinks.join('')}</div>` : '';
     body += tileRows('data', dtiles, 'More', 'dgrid', docExtra);
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
@@ -1828,13 +1821,11 @@ function varietyLine(names, all) {
 }
 function placePanel(l) {
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
-  const lit = (l.lit || []).slice(0, 3).map(([cc, pct]) => `${pct}% in ${esc(COUNTRY_NAMES[cc] || cc.toUpperCase())}`).join('; ');
   return `<section class="ipanel place">${miniMap(l)}
     <div class="pfacts">${names.length ? `<div class="pfact"><span class="plab">Countries</span><span id="ctry">${countryLine(names, false)}</span></div>` : ''}
     ${!l.samples && !hearBlock(l) && l.script_names.length ? `<div class="pfact"><span class="plab">${wsLabel(l)}</span><span>${writingSystem(l)}</span></div>` : ''}
     ${fam ? `<div class="pfact"><span class="plab">Family</span><span${path ? ` title="${esc(path)}"` : ''}>${esc(fam)}</span></div>` : ''}
     ${!['none', 'not_endangered'].includes(end) ? `<div class="pfact"><span class="plab">Endangerment</span><span>${esc(END_LABEL[end])}</span></div>` : ''}
-    ${lit ? `<div class="pfact"><span class="plab">Literacy</span><span>${lit} <span class="muted">(CLDR)</span></span></div>` : ''}
     ${varNames(l).length ? `<div class="pfact pvar"><span class="plab">Varieties (${varNames(l).length.toLocaleString()})</span><span id="vars">${varietyLine(varNames(l), false)}</span></div>` : ''}</div></section>`;
 }
 // Opportunities as a panel of compact cards, like the services on the technology panel: what to do, the one figure

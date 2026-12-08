@@ -58,3 +58,13 @@ def test_fonts_wildcard_is_not_script_specific_failure():
         for r in csv.DictReader(f):
             if r["language"] == "*":
                 assert not r["note"].startswith("Latin:"), f"script-specific failure folded into *: {r['note']}"
+
+
+def test_autonyms_are_not_labels_in_another_language():
+    """Wikidata's native label for many languages of Indonesia is the Indonesian "bahasa X", not an endonym."""
+    import csv
+    import re
+    from ltdi import CONFIG
+    rows = [r for r in csv.reader((CONFIG / "autonyms.csv").open(encoding="utf-8")) if r and not r[0].startswith("#")]
+    bad = [r[:3] for r in rows[1:] if len(r) > 3 and r[3].startswith("Wikidata") and re.match(r"(?i)(bahasa|basa)\s", r[2])]
+    assert not bad, bad[:5]

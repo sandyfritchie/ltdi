@@ -387,11 +387,6 @@ function docKit(l) {
     size: `${big(doc.wiktionary[1])} senses`, licence: 'CC BY-SA 4.0', commercial: 'yes',
     link: `https://kaikki.org/dictionary/${encodeURIComponent(doc.wiktionary[0])}/index.html`,
   });
-  if (doc.grn && l.iso_639_3) out.push({
-    id: 'doc_grn', name: 'Global Recordings Network', what: 'Spoken audio recordings and variety index',
-    size: 'Audio archive', licence: 'Varies', commercial: 'no',
-    link: `https://globalrecordings.net/en/iso/${encodeURIComponent(l.iso_639_3)}`,
-  });
   if (l.iso_639_3) out.push({
     id: 'doc_olac', name: 'OLAC', what: 'Catalogue of archival recordings, grammars and texts',
     size: 'Archive index', licence: 'Varies', commercial: 'varies',

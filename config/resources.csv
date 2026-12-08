@@ -80,5 +80,5 @@ speech_zeroth_korean,Zeroth-Korean,Read Korean speech from 115 speakers (OpenSLR
 speech_parlamentparla,ParlamentParla,Catalan parliamentary proceedings aligned with transcripts (Projecte AINA / BSC),CC BY 4.0,yes,https://huggingface.co/datasets/projecte-aina/parlament_parla,
 speech_parlaspeech_4_0,ParlaSpeech 4.0,"National parliamentary speeches aligned with transcripts in Croatian, Czech, Polish, Serbian and Slovenian (CLARIN.SI)",CC BY-SA 4.0,yes,https://clarinsi.github.io/parlaspeech/,
 speech_bembaspeech,BembaSpeech,Read Bemba speech with human transcripts (University of Zambia and collaborators),CC BY-NC-ND 4.0,no,https://github.com/csikasote/BembaSpeech,
-speech_jsut,JSUT,Single-speaker Japanese read speech for speech synthesis and recognition (University of Tokyo),CC BY-SA 4.0 (non-commercial research),no,https://sites.google.com/site/shinnosuketakamichi/publication/jsut,
+speech_jsut,JSUT,Single-speaker Japanese read speech for speech synthesis and recognition (University of Tokyo),Research and personal use (audio); CC BY-SA 4.0 (text),no,https://sites.google.com/site/shinnosuketakamichi/publication/jsut,
 
