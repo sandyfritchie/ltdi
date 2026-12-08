@@ -129,7 +129,7 @@ async function need(...codes) {
     DATA.facts[c] = decode({ ...facts, ...d.facts });
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
                        glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source,
-                       samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [], ...(d.vn ? { vn: d.vn } : {}) });
+                       samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [], doc: d.doc, ...(d.vn ? { vn: d.vn } : {}) });
     // each opportunity's fields as most languages have them (DATA.opp_usual), then its own
     l.opportunities = d.opportunities.map(own => { const o = { ...(DATA.opp_usual || {})[own.key], ...own };
       if (o.checked === '=') o.checked = o.evidence;
@@ -1046,7 +1046,7 @@ const SVC = dict(DATA.services.map(s => [s.id, [s.name, kindParts(s.kind)[0], s.
 // benchmark results, shown in their own row under a technology's services, with the result in place of a tick
 const MEASURED_IDS = new Set(DATA.services.filter(s => s.role === 'measured').map(s => s.id));
 // a benchmark tile's figure, on its own line under the model's name
-const result = f => f.unit === 'chrF' ? `${Math.round(f.value)} chrF` : f.unit === 'accuracy' ? `${Math.round(f.value * 100)}%` : f.unit === '% of English' ? `${Math.round(f.value)}% of EN` : '';  // short, to share a line with the benchmark's name
+const result = f => (f.unit === 'chrF' || f.unit === 'chrF++') ? `${Math.round(f.value)} ${f.unit}` : f.unit === 'accuracy' ? `${Math.round(f.value * 100)}%` : f.unit === '% of English' ? `${Math.round(f.value)}% of EN` : '';  // short, to share a line with the benchmark's name
 // Providers in alphabetical order, open source last; tiles, menus and keys all follow it
 const PROV = dict([...Object.entries({ google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', cohere: 'Cohere', grammarly: 'Grammarly', xai: 'xAI', samsung: 'Samsung' ,  yandex: 'Yandex', baidu: 'Baidu', naver: 'Naver', sarvam: 'Sarvam AI', lelapa: 'Lelapa AI', ghananlp: 'GhanaNLP', sunbird: 'Sunbird AI', bhashini: 'Bhashini', intron: 'Intron'  })]
   .sort((a, b) => a[1].localeCompare(b[1], 'en', { sensitivity: 'base' })).concat([['open', 'Open source']]));
@@ -1166,8 +1166,8 @@ function depthText(f, ind) {
   }
   return showValue(f);
 }
-// Benchmarks of some languages only (AfroBench: African languages; Global PIQA) show a tile only where they have a result
-const ONLY_IF_MEASURED = new Set(['llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_global_piqa']);
+// Benchmarks of some languages only (AfroBench: African languages; Global PIQA; BOUQuET) show a tile only where they have a result
+const ONLY_IF_MEASURED = new Set(['llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_global_piqa', 'llm_bouquet']);
 // Providers covering only some regions appear only where they offer the language: a row of 'not yet' tiles for every
 // language would be noise
 const LISTED_ONLY = new Set(Object.values(DATA.config.dimensions.tech.technologies).flatMap(t => t.listed_only || []));
@@ -1176,7 +1176,7 @@ const regionalOn = (t, facts) => (t.regional || []).filter(id => facts[id] && fa
 const TILE_NAME = { va_google_assistant: 'Assistant', va_claude_voice: 'Voice mode', lid_azure: 'Azure Language', ocr_abbyy: 'FineReader' };
 // and shorter descriptions: no bracketed detail, benchmark year or long product name (all in the sources below)
 const tileKind = k => k.replace(/ \(.*\)$/, '').replace(/, \d{4}$/, '').replace('Open model language list', 'Model language list')
-  .replace('Live Translate and Interpreter', 'Live Translate').replace('AfroBench translation', 'AfroBench');
+  .replace('Live Translate and Interpreter', 'Live Translate').replace('AfroBench translation', 'AfroBench').replace('BOUQuET translation', 'BOUQuET');
 function svcTile(id, facts) {  // a language's own support only: a written standard's is on the standard's page
   const f = facts[id];
   let [name, kind, prov] = SVC[id] || [id, '', ''];
@@ -1190,7 +1190,7 @@ function svcTile(id, facts) {  // a language's own support only: a written stand
   if (!f) return `<div class="tile off"${pv}><span class="mark" aria-hidden="true">–</span><div>${by}<b>${esc(name)}</b><small>Not in ${esc(kind)}</small></div></div>`;
   const on = f.unit === 'bool' ? !!f.value : true;
   const lo = !on && LISTED_ONLY.has(id);  // an app's language setting: absence isn't a gap
-  const measured = ['% of English', 'accuracy', 'chrF'].includes(f.unit);
+  const measured = ['% of English', 'accuracy', 'chrF', 'chrF++'].includes(f.unit);
   // figures, features and levels are in "Sources", not on the tile; hover still has the source
   const hover = [f.source, lo ? 'Not in the app\u2019s language setting. The provider says the assistant can be used in other languages too, so the Index leaves this out rather than counting it as missing.' : ''].filter(Boolean).join('\n');
   const res = measured && on ? result(f) : '';
@@ -1372,7 +1372,7 @@ function svcFacts(id, facts) {
   const parts = [];
   if (f.unit === '% of English') parts.push(`${Math.round(f.value)}% of English`);
   else if (f.unit === 'accuracy') parts.push(`${Math.round(f.value * 100)}% accuracy`);
-  else if (f.unit === 'chrF') parts.push(`${Math.round(f.value)} chrF from English`);
+  else if (f.unit === 'chrF' || f.unit === 'chrF++') parts.push(`${Math.round(f.value)} ${f.unit} from English`);
   const dp = on && DEPTH_OF[id] ? facts[DEPTH_OF[id]] : null;
   if (dp) { const t = depthText(dp, DEPTH_OF[id]); if (t) parts.push(t); out.notes.push(dp.note); out.extra.push(dp); }
   const q = QUALITY_OF[id], qf = on && q ? facts[q.quality] : null;
@@ -1382,7 +1382,7 @@ function svcFacts(id, facts) {
     parts.push(fig);
     if (qf.unit !== 'WER band') { out.notes.push(qf.note); out.extra.push(qf); }  // a band: the service's own page, one link
   }
-  const figure = ['% of English', 'accuracy', 'chrF'].includes(f.unit) || (qf && !(qf.unit === '% WER' && qf.value >= 100));
+  const figure = ['% of English', 'accuracy', 'chrF', 'chrF++'].includes(f.unit) || (qf && !(qf.unit === '% WER' && qf.value >= 100));
   const t = TEST_OF[id];
   if (figure && t && t.test_public !== 'no') out.notes.push(`Test set: ${t.test_set.replace(/^the /, '')}${t.test_size ? ` (${t.test_size})` : ''}.`);
   const said = parts.join('; ').toLowerCase();
@@ -1454,10 +1454,10 @@ function sourcesPanel(l) {
 }
 // A panel's tiles: the first row of five shown, the rest behind a drop-down like the panel's others
 const ROW = 5;
-function tileRows(key, tiles, what, cls = 'dgrid') {
+function tileRows(key, tiles, what, cls = 'dgrid', extra = '') {
   const more = tiles.slice(ROW);
-  return `<div class="${cls}">${tiles.slice(0, ROW).join('')}</div>${more.length ? `<details class="more" data-more-of="${key}"${moreOpen.has(key) ? ' open' : ''}><summary>${TW}<span class="dd-title">${esc(what)}</span></summary>
-    <div class="${cls}">${more.join('')}</div></details>` : ''}`;
+  return `<div class="${cls}">${tiles.slice(0, ROW).join('')}</div>${more.length || extra ? `<details class="more" data-more-of="${key}"${moreOpen.has(key) ? ' open' : ''}><summary>${TW}<span class="dd-title">${esc(what)}</span></summary>
+    ${more.length ? `<div class="${cls}">${more.join('')}</div>` : ''}${extra}</details>` : ''}`;
 }
 // the data tiles' order: the five headline measures first
 const DATA_FIRST = ['web_text_words', 'parallel_sentences', 'wikipedia_articles', 'open_speech_hours', 'lexicon_panlex'];
@@ -1535,7 +1535,6 @@ function dimPanel(l, key, color) {
     const ms = facts.massive_utterances;
     if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.massive_utterances}<b>${big(ms.value)} requests</b></span>
         <small><a class="dt-link" href="${safeUrl(ms.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored.</div></div>`);
-    body += tileRows('data', dtiles, 'More');
     const doc = l.doc || {};
     const dlinks = [];
     if (doc.med_label && l.glottocode) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${esc(doc.med_label)}</b></span>
@@ -1552,7 +1551,8 @@ function dimPanel(l, key, color) {
       <small><a class="dt-link" href="https://github.com/unimorph/${encodeURIComponent(doc.unimorph[0])}" target="_blank" rel="noopener">UniMorph</a></small></div>`);
     if (l.iso_639_3) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Archives</b></span>
       <small><a class="dt-link" href="http://www.language-archives.org/language/${encodeURIComponent(l.iso_639_3)}" target="_blank" rel="noopener">OLAC</a></small></div>`);
-    if (dlinks.length) body += `<p class="prov-sub">Linguistic documentation (not scored)</p><div class="tiles">${dlinks.join('')}</div>`;
+    const docExtra = dlinks.length ? `<p class="prov-sub">Linguistic documentation (not scored)</p><div class="dgrid">${dlinks.join('')}</div>` : '';
+    body += tileRows('data', dtiles, 'More', 'dgrid', docExtra);
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
   const open = panelOpen.has(key);
