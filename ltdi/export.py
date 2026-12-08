@@ -66,7 +66,7 @@ TABLES: dict[str, list[tuple[str, str, str]]] = {
          "discretionary or none"),
         ("better_supported_relatives", "string", "Up to three related languages with a higher score, written in the same main script, best first, from its own "
          "Glottolog group or the one above it (groups of up to 100 languages), separated by ;"),
-        ("varieties", "integer", "Dialects and regional varieties listed in the varieties table"),
+        ("varieties", "integer", "Dialects and regional varieties listed in the varieties table, each name once"),
     ],
     "varieties": [
         ("language", "string", "languages.code"), ("name", "string", "The variety's name"),
@@ -257,7 +257,7 @@ def build(scores: dict) -> dict[str, list[dict]]:
             "script_behaviours": beh.get(((l.get("scripts") or [""])[0]), {}).get("behaviour", ""),
             "word_spaces": beh.get(((l.get("scripts") or [""])[0]), {}).get("word_spaces", ""),
             "better_supported_relatives": ";".join(rel.get(l["code"], [])),
-            "varieties": len(varieties.get(l["code"], []))})
+            "varieties": len({v["name"] for v in varieties.get(l["code"], [])})})
     for code in sorted(varieties):
         for v in varieties[code]:
             out["varieties"].append({k: v[k].replace("; ", ";") if k in ("sources", "other_names") else v[k] for k, _, _ in TABLES["varieties"]})

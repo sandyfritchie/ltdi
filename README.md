@@ -320,7 +320,7 @@ convert the same way (`--from <folder>`). Codes whose latest change retired them
 language goes to the Index language it's scored as. A Glottolog dialect whose name matches a ROLV variety's
 name or other name in the same language, leaving out accents, brackets and the language's own name, or
 differs only by an ending of up to three letters (Nigeria, Nigerian English), is listed once; stages of a
-language (Middle Cornish) are left out. Names are shown without the language's own (Kenyan English is Kenyan under English). `data/checks/varieties_match.csv` gives each language's counts by
+language (Middle Cornish) are left out. Names are shown without the language's own (Kenyan English is Kenyan under English, Spanish of Equatorial Guinea is Equatorial Guinea), each once; a variety named only as its language is (Glottolog's Nuclear Botlikh, say) is left out. `data/checks/varieties_match.csv` gives each language's counts by
 source, the dialects Glottolog places under a language that ROLV places under another, and codes with no
 Index language. A language's page lists its varieties, Plan and Shortlist count them, search finds a
 language by a variety's name, and the database and API list them with their codes, places and other names.

@@ -65,8 +65,9 @@ def historical(name: str, lang: set[str]) -> bool:
 
 
 def without_language(name: str, languages: list[str]) -> str:
-    """The variety's name without its language's ("Kenyan English" is Kenyan, "Ijebu Yoruba" Ijebu), so a
-    list doesn't repeat it; a name that is the language's alone stays."""
+    """The variety's name without its language's, so a list doesn't repeat it: "Kenyan English" is Kenyan,
+    "Ijebu Yoruba" Ijebu, "Spanish of Equatorial Guinea" Equatorial Guinea. Empty for a name that is only
+    the language's ("Andi of Andi", "Nuclear Botlikh"), which says nothing about a variety."""
     phrases = []
     for lang in languages:
         lang = re.sub(r"\s*\(.*?\)", "", lang).strip()
@@ -75,14 +76,21 @@ def without_language(name: str, languages: list[str]) -> str:
         head, comma, rest = lang.partition(", ")
         phrases += [lang, f"{rest} {head}"] if comma else [lang]
         phrases.append(head if comma else lang.split()[-1])  # its main word: Punjabi in "Punjabi, Western"
-    out = name
+    out = name.strip().rstrip(".")
     for ph in sorted(set(phrases), key=len, reverse=True):
+        # at the start, with the word joining it to the rest: "Spanish of", "Fula de", "Batanga ba"
+        out = re.sub(rf"^{re.escape(ph)}\s+(of|from|in|de|del|da|das|do|dos|ba)\s+", " ", out, flags=re.I)
         out = re.sub(rf"(?<![\w'])({re.escape(ph)})(?![\w'])", " ", out, flags=re.I)
-    out = re.sub(r"\s+", " ", re.sub(r"\(\s*\)", " ", out)).strip(" -,:")
+    out = re.sub(r"\s+", " ", re.sub(r"\(\s*\)", " ", out)).strip(" -,:.")
     out = re.sub(r"\s+([,)])", r"\1", out)
-    # left with too little to name it ("Spanish of Equatorial Guinea" isn't "of Equatorial Guinea")
-    if len(out) <= 1 or out.lower() in {"village", "island", "dialect", "speech", "variety", "of", "nuclear"} or (
-            out != name and re.match(r"(of|from|in|de|da|do|ba)\b", out) and not re.match(r"(of|from|in|de|da|do|ba)\b", name)):
+    if out != name.strip().rstrip("."):  # what joined it to the language's name goes too: "Hoava & Kusaghe" is Hoava
+        out = re.sub(r"^[&/]\s*|\s*[&/]$", "", out)
+    # "Tehuelche del Norte" is Norte, so ROLV's "Amuzgo, Guerrero: del Norte" is too
+    out = re.sub(r"^(of|from|de|del|da|das|do|dos)\s+(?=[^\W\d_a-z])", "", out)
+    if re.fullmatch(r"(?i)(nuclear|of|from|in)?", out):
+        return ""
+    # a word that names nothing on its own: the whole name stays ("Karata village", "Luang island")
+    if out.lower() in {"village", "island", "dialect", "speech", "variety"}:
         return name
     return out
 
@@ -180,10 +188,10 @@ def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
         shown = display_names([r["VarietyName"] for r in R.get(iso, [])])
         seen: dict[str, dict] = {}
         for r, name in zip(R.get(iso, []), shown):
-            row = {"language": code or "", "iso_639_3": iso, "name": without_language(name, lnames[iso]), "source_name": r["VarietyName"],
+            row = {"language": code or "", "iso_639_3": iso, "name": without_language(name, lnames[iso]) if name else "", "source_name": r["VarietyName"],
                    "country": r["CountryCode"].lower(), "location": r["LocationName"], "rolv_code": r["ROLVCode"],
                    "language_tag": r["LanguageTag"], "glottocode": "", "other_names": "; ".join(r["alt"]), "sources": "rolv"}
-            rows.append(row)
+            rows.append(row)  # one that is only the language's name is matched, then left out
             for n in [r["VarietyName"], _prefix(r["VarietyName"])[1], *r["alt"], *(_prefix(a)[1] for a in r["alt"])]:
                 k = key(n, drop)
                 if k:
@@ -206,7 +214,7 @@ def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
             rows.append(row)
             if k:
                 seen[k] = row
-        out += rows
+        out += [r for r in rows if r["name"] and not r["source_name"].lower().startswith("nuclear ")]
         report.append({"iso_639_3": iso, "language": code or "", "kind": "counts",
                        "detail": f"rolv {len(R.get(iso, []))}, glottolog {len(G.get(iso, []))}, matched {matched}, listed {len(rows)}"})
         if not code:

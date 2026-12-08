@@ -393,7 +393,8 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
                               **({"licensed": licensed[l["code"]]} if l["code"] in licensed else {}),
                               **({"hf": hf[l["code"]]} if l["code"] in hf else {}),
                               **({"kin": kin[l["code"]]} if l["code"] in kin else {}),
-                              **({"vn": ";".join(r["name"] for r in variety_rows[l["code"]])} if l["code"] in variety_rows else {}),
+                              # once each: a name can come from two of the languages scored as one (Asante, in Twi and Akan)
+                              **({"vn": ";".join(dict.fromkeys(r["name"] for r in variety_rows[l["code"]]))} if l["code"] in variety_rows else {}),
                               "reach_by_country": l["reach_by_country"],
                               # where it's mainly spoken: not the countries only a census adds (immigrant and
                               # diaspora communities), unless those are all there are
@@ -414,7 +415,7 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
             "alt": "|".join(l.get("alt_names") or []),  # other names, for search
             # how many varieties it has (ltdi.varieties: ROLV and Glottolog), for Plan and the shortlist; their
             # names are in its own file, for its page, and in data/varnames.json, for search
-            **({"nv": len(variety_rows[l["code"]])} if l["code"] in variety_rows else {}),
+            **({"nv": len({r["name"] for r in variety_rows[l["code"]]})} if l["code"] in variety_rows else {}),
             # its countries, with LinguaMeta's speakers in each where known ("us:319000000 gb:64000000 jm"),
             # for the country and region filters and the speakers counted in them
             "cc": " ".join(c["code"] + (f":{c['speakers']}" if c.get("speakers") else "")

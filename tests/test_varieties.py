@@ -17,11 +17,22 @@ def test_a_varietys_name_leaves_out_its_languages():
     assert without_language("Ila (Yoruba)", ["Yoruba"]) == "Ila"
     assert without_language("Majhi Western Punjabi", ["Punjabi, Western"]) == "Majhi"
     assert without_language("Lahnda Punjabi", ["Punjabi, Western"]) == "Lahnda"
-    assert without_language("English", ["English"]) == "English"  # nothing else to it
     assert without_language("Standard Hebrew", ["Hebrew"]) == "Standard"
-    assert without_language("Spanish of Equatorial Guinea", ["Spanish"]) == "Spanish of Equatorial Guinea"
+    assert without_language("Spanish of Equatorial Guinea", ["Spanish"]) == "Equatorial Guinea"
+    assert without_language("Western Dani of Bokondini", ["Western Dani"]) == "Bokondini"
     assert without_language("Karata village", ["Karata"]) == "Karata village"
-    assert without_language("del Norte", ["Amuzgo, Guerrero"]) == "del Norte"
+    assert without_language("Fula de Gabu", ["Fula"]) == "Gabu"
+    assert without_language("Isleño Spanish of St. Bernard Parish", ["Spanish"]) == "Isleño of St. Bernard Parish"
+    assert without_language("Koya.", ["Koya"]) == ""
+    assert without_language("del Norte", ["Amuzgo, Guerrero"]) == "Norte"
+    assert without_language("Hoava & Kusaghe", ["Kusaghe"]) == "Hoava"
+    assert without_language("Gula'alaa/Uru", ["Gula'alaa"]) == "Uru"
+    assert without_language("|khessakhoe", ["Gana"]) == "|khessakhoe"
+    assert without_language("lompɔmbi", ["Lokutu"]) == "lompɔmbi"
+    # only the language's name: nothing to show
+    assert without_language("English", ["English"]) == ""
+    assert without_language("Andi of Andi", ["Andi"]) == ""
+    assert without_language("Nuclear Botlikh", ["Botlikh"]) == ""
 
 
 def test_names_match_without_accents_brackets_or_the_languages_name():
@@ -56,6 +67,7 @@ def test_the_table_lists_each_variety_once_with_its_sources():
     glotto = [r["glottocode"] for r in rows if r["glottocode"]]
     assert len(glotto) == len(set(glotto))
     assert {r["sources"] for r in rows} <= {"rolv", "glottolog", "rolv; glottolog"}
+    assert all(r["name"] for r in rows) and not any(r["source_name"].startswith("Nuclear ") for r in rows)
     yo = [r for r in rows if r["language"] == "yo"]
     assert len(yo) >= 45 and "Egba" in {r["name"] for r in yo}
     # retired codes are left out (Fon: Agbome, retired in 2023)
