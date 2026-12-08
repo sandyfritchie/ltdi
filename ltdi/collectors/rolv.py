@@ -10,8 +10,10 @@ place it's mainly spoken in and its other names. GRN publishes it as three JSON 
 
 Used with GRN's permission (December 2026), credited on the About page.
 
-  python -m ltdi.collectors.rolv --fetch   download the three lists into data/sources/rolv_*.csv (GitHub
-                                           Actions, rolv.yml: GRN's site isn't reachable from every network)
+  python -m ltdi.collectors.rolv --fetch     download the three lists into data/sources/rolv_*.csv (GitHub
+                                             Actions, rolv.yml)
+  python -m ltdi.collectors.rolv --from DIR  the same from the three JSON files downloaded by hand (GRN's
+                                             site refuses some automated requests)
 """
 
 from __future__ import annotations
@@ -81,6 +83,35 @@ def write(path, items: list[dict]) -> None:
             w.writerow({k: ("" if v is None else v) for k, v in r.items()})
 
 
+def save(found: dict[str, list[dict]]) -> None:
+    """Write the three lists, all or none."""
+    for name, items in found.items():
+        print(f"{name}: {len(items)} rows")
+        if items:
+            print("  columns: " + ", ".join(items[0]))
+            print("  first: " + json.dumps(items[0], ensure_ascii=False))
+    for name, (_, _, least) in LISTS.items():
+        if len(found.get(name, [])) < least:
+            raise SystemExit(f"{name}: {len(found.get(name, []))} rows (a complete list has at least {least}); nothing written")
+    SOURCES.mkdir(parents=True, exist_ok=True)
+    for name, items in found.items():
+        write(LISTS[name][0], items)
+        print(f"wrote data/sources/{LISTS[name][0].name}")
+
+
+def from_files(folder) -> None:
+    """The three lists from JSON files in folder, told apart by their file names."""
+    from pathlib import Path
+    found = {}
+    for path in sorted(Path(folder).glob("*.json")):
+        n = path.name.lower()
+        name = "alternate_names" if "alt" in n else "changes" if "change" in n else "codes"
+        if name in found:
+            raise SystemExit(f"two files for the {name} list in {folder}")
+        found[name] = rows(json.loads(path.read_text(encoding="utf-8-sig")))
+    save(found)
+
+
 def fetch_lists() -> None:
     page = fetch(PAGE, cache=False).decode("utf-8", "replace")
     found = links(page)
@@ -89,27 +120,17 @@ def fetch_lists() -> None:
         hrefs = sorted(set(re.findall(r"href=[\"']([^\"']+)[\"']", page)))
         print("download links on the page:\n  " + "\n  ".join(hrefs), file=sys.stderr)
         raise SystemExit(f"no download link found for: {', '.join(missing)}")
-    SOURCES.mkdir(parents=True, exist_ok=True)
-    out = {}
-    for name, url in found.items():
-        path, _, least = LISTS[name]
-        items = rows(json.loads(fetch(url, cache=False).decode("utf-8-sig")))
-        print(f"{name}: {len(items)} rows from {url}")
-        if items:
-            print("  columns: " + ", ".join(items[0]))
-            print("  first: " + json.dumps(items[0], ensure_ascii=False))
-        if len(items) < least:
-            raise SystemExit(f"{name}: only {len(items)} rows (a complete list has at least {least}); nothing written")
-        out[name] = (path, items)
-    for path, items in out.values():  # all three or none
-        write(path, items)
-        print(f"wrote {path.relative_to(DATA.parent)}")
+    save({name: rows(json.loads(fetch(url, cache=False).decode("utf-8-sig"))) for name, url in found.items()})
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--fetch", action="store_true", help="download the three lists into data/sources/")
+    ap.add_argument("--from", dest="folder", help="read the three lists from JSON files downloaded by hand")
     args = ap.parse_args(argv)
+    if args.folder:
+        from_files(args.folder)
+        return
     if args.fetch:
         fetch_lists()
         return

@@ -24,6 +24,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Download
+        shell: bash
         run: python -m ltdi.collectors.rolv --fetch | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit
         run: |
