@@ -3452,6 +3452,7 @@ docs_vendors,name,Kpelle,xpe,name
 docs_vendors,name,Kumyk,kum,name
 docs_vendors,name,Kurdish,ku,name
 docs_vendors,name,Lak,lbe,name
+docs_vendors,name,Lao,lo,name
 docs_vendors,name,Latin,la,name
 docs_vendors,name,Latvian,lv,name
 docs_vendors,name,Latvian language written in Gothic script,,not matched
@@ -3461,6 +3462,7 @@ docs_vendors,name,Luba,,not matched
 docs_vendors,name,Macedonian,mk,name
 docs_vendors,name,Malagasy,mg,name
 docs_vendors,name,Malay,ms,name
+docs_vendors,name,Malaysian,ms,name
 docs_vendors,name,Malinke,,not matched
 docs_vendors,name,Maltese,mt,name
 docs_vendors,name,Mansi,mns,name
@@ -21078,7 +21080,6 @@ llm_lists,name,Belarusian,be,name
 llm_lists,name,Bengali,bn,name
 llm_lists,name,Bhojpuri,bho,name
 llm_lists,name,Bosnian,bs,name
-llm_lists,name,Breton,br,name
 llm_lists,name,Bulgarian,bg,name
 llm_lists,name,Burmese,my,name
 llm_lists,name,Cantonese,yue,name
@@ -21101,7 +21102,6 @@ llm_lists,name,English (United Kingdom),en,"name, qualifier dropped: english"
 llm_lists,name,English (United States),en,"name, qualifier dropped: english"
 llm_lists,name,Estonian,et,name
 llm_lists,name,Faroese,fo,name
-llm_lists,name,Farsi,fa,name
 llm_lists,name,Filipino,fil,name
 llm_lists,name,Finnish,fi,name
 llm_lists,name,French,fr,name
@@ -21152,7 +21152,6 @@ llm_lists,name,Maithili,mai,name
 llm_lists,name,Malagasy,mg,name
 llm_lists,name,Malay,ms,name
 llm_lists,name,Malayalam,ml,name
-llm_lists,name,Malaysian,ms,name
 llm_lists,name,Maltese,mt,name
 llm_lists,name,Mandarin Chinese,cmn,name
 llm_lists,name,Marathi,mr,name
@@ -25467,10 +25466,12 @@ open_tools,code,aae,aae,code
 open_tools,code,aai_Latn,aai,"code, shortened to aai"
 open_tools,code,aak_Latn,aak,"code, shortened to aak"
 open_tools,code,aal,aal,code
+open_tools,code,aar,aa,ISO 639-3 code
 open_tools,code,aau_Latn,aau,"code, shortened to aau"
 open_tools,code,aav,,not matched
 open_tools,code,aaz_Latn,aaz,"code, shortened to aaz"
 open_tools,code,ab,ab,code
+open_tools,code,aba,aba,code
 open_tools,code,aba_Latn,aba,"code, shortened to aba"
 open_tools,code,abb,abb,code
 open_tools,code,abc-Latn,abc,"code, shortened to abc"
@@ -25479,6 +25480,7 @@ open_tools,code,abh-Arab,abh,"code, shortened to abh"
 open_tools,code,abi_Latn,abi,"code, shortened to abi"
 open_tools,code,abk,ab,ISO 639-3 code
 open_tools,code,abk_Cyrl,ab,"ISO 639-3 code, shortened to abk"
+open_tools,code,abn,abn,code
 open_tools,code,abn-Latn,abn,"code, shortened to abn"
 open_tools,code,abn_Latn,abn,"code, shortened to abn"
 open_tools,code,abp-Latn,abp,"code, shortened to abp"
@@ -25493,6 +25495,7 @@ open_tools,code,aby_Latn,aby,"code, shortened to aby"
 open_tools,code,abz_Latn,abz,"code, shortened to abz"
 open_tools,code,aca-Latn-419,aca,"code, shortened to aca"
 open_tools,code,aca_Latn,aca,"code, shortened to aca"
+open_tools,code,acd,acd,code
 open_tools,code,acd_Latn,acd,"code, shortened to acd"
 open_tools,code,ace,ace,code
 open_tools,code,ace_Arab,ace,"code, shortened to ace"
@@ -25514,13 +25517,16 @@ open_tools,code,acv-Latn,acv,"code, shortened to acv"
 open_tools,code,acw-Arab,acw,"code, shortened to acw"
 open_tools,code,acx-Arab,acx,"code, shortened to acx"
 open_tools,code,acy-Arab,acy,"code, shortened to acy"
+open_tools,code,ada,ada,code
 open_tools,code,ada-Latn,ada,"code, shortened to ada"
 open_tools,code,ada_Latn,ada,"code, shortened to ada"
 open_tools,code,add,add,code
 open_tools,code,ade_Latn,ade,"code, shortened to ade"
+open_tools,code,adh,adh,code
 open_tools,code,adh_Latn,adh,"code, shortened to adh"
 open_tools,code,adi-Tibt,adi,"code, shortened to adi"
 open_tools,code,adi_Latn,adi,"code, shortened to adi"
+open_tools,code,adj,adj,code
 open_tools,code,adj_Latn,adj,"code, shortened to adj"
 open_tools,code,adl_Latn,adl,"code, shortened to adl"
 open_tools,code,adx-Tibt,adx,"code, shortened to adx"
@@ -25563,6 +25569,7 @@ open_tools,code,agu_Latn,agu,"code, shortened to agu"
 open_tools,code,agw_Latn,agw,"code, shortened to agw"
 open_tools,code,agx_Cyrl,agx,"code, shortened to agx"
 open_tools,code,agy-Latn,agy,"code, shortened to agy"
+open_tools,code,aha,aha,code
 open_tools,code,aha_Latn,aha,"code, shortened to aha"
 open_tools,code,ahg,ahg,code
 open_tools,code,ahk,ahk,code
@@ -25591,6 +25598,7 @@ open_tools,code,ake-Latn-419,ake,"code, shortened to ake"
 open_tools,code,ake_Latn,ake,"code, shortened to ake"
 open_tools,code,akh_Latn,akh,"code, shortened to akh"
 open_tools,code,akl-Latn,akl,"code, shortened to akl"
+open_tools,code,akp,akp,code
 open_tools,code,akp_Latn,akp,"code, shortened to akp"
 open_tools,code,aku,aku,code
 open_tools,code,ald_Latn,ald,"code, shortened to ald"
@@ -25647,6 +25655,7 @@ open_tools,code,ann-Latn,ann,"code, shortened to ann"
 open_tools,code,ann_Latn,ann,"code, shortened to ann"
 open_tools,code,anp,anp,code
 open_tools,code,anp_Deva,anp,"code, shortened to anp"
+open_tools,code,anu,anu,code
 open_tools,code,anu-Latn,anu,"code, shortened to anu"
 open_tools,code,anv,anv,code
 open_tools,code,anv_Latn,anv,"code, shortened to anv"
@@ -25676,6 +25685,7 @@ open_tools,code,ar,ar,code
 open_tools,code,ar-DZ,ar,"code, shortened to ar"
 open_tools,code,ar-MA,ar,"code, shortened to ar"
 open_tools,code,ara,ar,crosswalk.csv
+open_tools,code,arb,ar,member scored with its macrolanguage
 open_tools,code,arb_Arab,ar,"member scored with its macrolanguage, shortened to arb"
 open_tools,code,arb_Latn,ar,"member scored with its macrolanguage, shortened to arb"
 open_tools,code,arc,,not matched
@@ -25684,6 +25694,7 @@ open_tools,code,arc-Nbat,,not matched
 open_tools,code,arc-Palm,,not matched
 open_tools,code,arc-Syrc,,not matched
 open_tools,code,are_Latn,are,"code, shortened to are"
+open_tools,code,arg,an,ISO 639-3 code
 open_tools,code,arg_Latn,an,"ISO 639-3 code, shortened to arg"
 open_tools,code,arh-Latn-419,arh,"code, shortened to arh"
 open_tools,code,arl_Latn,arl,"code, shortened to arl"
@@ -25712,6 +25723,7 @@ open_tools,code,as_IN,as,"code, shortened to as"
 open_tools,code,asa,asa,code
 open_tools,code,asb-Latn,asb,"code, shortened to asb"
 open_tools,code,ase,,not matched
+open_tools,code,asg,asg,code
 open_tools,code,asg_Latn,asg,"code, shortened to asg"
 open_tools,code,asj,asj,code
 open_tools,code,asm,as,ISO 639-3 code
@@ -25730,6 +25742,7 @@ open_tools,code,atd-Latn,atd,"code, shortened to atd"
 open_tools,code,atd_Latn,atd,"code, shortened to atd"
 open_tools,code,atg,atg,code
 open_tools,code,atg_Latn,atg,"code, shortened to atg"
+open_tools,code,ati,ati,code
 open_tools,code,ati_Latn,ati,"code, shortened to ati"
 open_tools,code,atj-Latn,atj,"code, shortened to atj"
 open_tools,code,atj_Latn,atj,"code, shortened to atj"
@@ -25776,6 +25789,7 @@ open_tools,code,azd,azd,code
 open_tools,code,aze,az,ISO 639-3 code
 open_tools,code,aze_cyrl,az,"ISO 639-3 code, shortened to aze"
 open_tools,code,azg_Latn,azg,"code, shortened to azg"
+open_tools,code,azj,az,member scored with its macrolanguage
 open_tools,code,azj-Cyrl,az,"member scored with its macrolanguage, shortened to azj"
 open_tools,code,azj-Latn,az,"member scored with its macrolanguage, shortened to azj"
 open_tools,code,azj-Latn-AZ,az,"member scored with its macrolanguage, shortened to azj"
@@ -25833,6 +25847,7 @@ open_tools,code,bbr_Latn,bbr,"code, shortened to bbr"
 open_tools,code,bbw,bbw,code
 open_tools,code,bbx,bbx,code
 open_tools,code,bby,bby,code
+open_tools,code,bcc,bcc,code
 open_tools,code,bcc_Arab,bcc,"code, shortened to bcc"
 open_tools,code,bce,bce,code
 open_tools,code,bch,bch,code
@@ -25842,6 +25857,7 @@ open_tools,code,bci_Latn,bci,"code, shortened to bci"
 open_tools,code,bcl,bcl,code
 open_tools,code,bcl-Latn,bcl,"code, shortened to bcl"
 open_tools,code,bcl_Latn,bcl,"code, shortened to bcl"
+open_tools,code,bcn,bcn,code
 open_tools,code,bco_Latn,bco,"code, shortened to bco"
 open_tools,code,bcp,bcp,code
 open_tools,code,bcq,bcq,code
@@ -25851,6 +25867,7 @@ open_tools,code,bcs-Latn,bcs,"code, shortened to bcs"
 open_tools,code,bct,bct,code
 open_tools,code,bcw,bcw,code
 open_tools,code,bcw_Latn,bcw,"code, shortened to bcw"
+open_tools,code,bcy,bcy,code
 open_tools,code,bda,bda,code
 open_tools,code,bdd_Latn,bdd,"code, shortened to bdd"
 open_tools,code,bdh,bdh,code
@@ -25862,6 +25879,7 @@ open_tools,code,bdo,bdo,code
 open_tools,code,bdp,bdp,code
 open_tools,code,bdq,bdq,code
 open_tools,code,bdq_Latn,bdq,"code, shortened to bdq"
+open_tools,code,bds,bds,code
 open_tools,code,bdu,bdu,code
 open_tools,code,bdv,bdv,code
 open_tools,code,be,be,code
@@ -25881,12 +25899,14 @@ open_tools,code,bem_Latn,bem,"code, shortened to bem"
 open_tools,code,ben,bn,ISO 639-3 code
 open_tools,code,ben_Beng,bn,"ISO 639-3 code, shortened to ben"
 open_tools,code,ben_Latn,bn,"ISO 639-3 code, shortened to ben"
+open_tools,code,beq,beq,code
 open_tools,code,beq_Latn,beq,"code, shortened to beq"
 open_tools,code,ber,,not matched
 open_tools,code,bes,bes,code
 open_tools,code,bew,bew,code
 open_tools,code,bew-Arab,bew,"code, shortened to bew"
 open_tools,code,bew_Latn,bew,"code, shortened to bew"
+open_tools,code,bex,bex,code
 open_tools,code,bex_Latn,bex,"code, shortened to bex"
 open_tools,code,bez,bez,code
 open_tools,code,bfa,bfa,code
@@ -25904,6 +25924,7 @@ open_tools,code,bfu-Tibt,bfu,"code, shortened to bfu"
 open_tools,code,bfw,bfw,code
 open_tools,code,bfy,bfy,code
 open_tools,code,bg,bg,code
+open_tools,code,bg-BG,bg,"code, shortened to bg"
 open_tools,code,bg-Latn,bg,"code, shortened to bg"
 open_tools,code,bg_BG,bg,"code, shortened to bg"
 open_tools,code,bgc,bgc,code
@@ -25942,6 +25963,7 @@ open_tools,code,bib_Latn,bib,"code, shortened to bib"
 open_tools,code,bid,bid,code
 open_tools,code,big_Latn,big,"code, shortened to big"
 open_tools,code,bik,bcl,"macrolanguage, to its most-spoken member"
+open_tools,code,bim,bim,code
 open_tools,code,bim_Latn,bim,"code, shortened to bim"
 open_tools,code,bin,bin,code
 open_tools,code,bin-Latn,bin,"code, shortened to bin"
@@ -25949,6 +25971,7 @@ open_tools,code,bin_Latn,bin,"code, shortened to bin"
 open_tools,code,bip,bip,code
 open_tools,code,bis_Latn,bi,"ISO 639-3 code, shortened to bis"
 open_tools,code,biu_Latn,biu,"code, shortened to biu"
+open_tools,code,biv,biv,code
 open_tools,code,biv_Latn,biv,"code, shortened to biv"
 open_tools,code,biw,biw,code
 open_tools,code,bjf,bjf,code
@@ -26015,6 +26038,7 @@ open_tools,code,bmv,bmv,code
 open_tools,code,bmv_Latn,bmv,"code, shortened to bmv"
 open_tools,code,bmw,bmw,code
 open_tools,code,bn,bn,code
+open_tools,code,bn-BD,bn,"code, shortened to bn"
 open_tools,code,bn-IN,bn,"code, shortened to bn"
 open_tools,code,bn-Latn,bn,"code, shortened to bn"
 open_tools,code,bn_BD,bn,"code, shortened to bn"
@@ -26050,6 +26074,7 @@ open_tools,code,bor_Latn,bor,"code, shortened to bor"
 open_tools,code,bos,bs,ISO 639-3 code
 open_tools,code,bos_Latn,bs,"ISO 639-3 code, shortened to bos"
 open_tools,code,bou,bou,code
+open_tools,code,bov,bov,code
 open_tools,code,bov_Latn,bov,"code, shortened to bov"
 open_tools,code,box,box,code
 open_tools,code,box_Latn,box,"code, shortened to box"
@@ -26092,6 +26117,7 @@ open_tools,code,brx,brx,code
 open_tools,code,brx_Deva,brx,"code, shortened to brx"
 open_tools,code,brx_Latn,brx,"code, shortened to brx"
 open_tools,code,bs,bs,code
+open_tools,code,bs-BA,bs,"code, shortened to bs"
 open_tools,code,bs-Cyrl,bs,"code, shortened to bs"
 open_tools,code,bs_BA,bs,"code, shortened to bs"
 open_tools,code,bsc,bsc,code
@@ -26103,6 +26129,7 @@ open_tools,code,bsk-Latn,bsk,"code, shortened to bsk"
 open_tools,code,bsn-Latn-419,bsn,"code, shortened to bsn"
 open_tools,code,bsn_Latn,bsn,"code, shortened to bsn"
 open_tools,code,bso,bso,code
+open_tools,code,bsp,bsp,code
 open_tools,code,bsp_Latn,bsp,"code, shortened to bsp"
 open_tools,code,bsq,bsq,code
 open_tools,code,bsq-Latn,bsq,"code, shortened to bsq"
@@ -26169,11 +26196,13 @@ open_tools,code,bwq_Latn,bwq,"code, shortened to bwq"
 open_tools,code,bwr,bwr,code
 open_tools,code,bwr-Latn,bwr,"code, shortened to bwr"
 open_tools,code,bwt,bwt,code
+open_tools,code,bwu,bwu,code
 open_tools,code,bwu_Latn,bwu,"code, shortened to bwu"
 open_tools,code,bww,bww,code
 open_tools,code,bwy,bwy,code
 open_tools,code,bxg,bxg,code
 open_tools,code,bxh_Latn,bxh,"code, shortened to bxh"
+open_tools,code,bxk,bxk,code
 open_tools,code,bxl,bxl,code
 open_tools,code,bxp,bxp,code
 open_tools,code,bxr_Cyrl,bxr,"code, shortened to bxr"
@@ -26181,6 +26210,7 @@ open_tools,code,bxs,bxs,code
 open_tools,code,bxv,bxv,code
 open_tools,code,bya-Latn,bya,"code, shortened to bya"
 open_tools,code,byb,byb,code
+open_tools,code,byf,byf,code
 open_tools,code,byi,byi,code
 open_tools,code,byn,byn,code
 open_tools,code,byn-Ethi,byn,"code, shortened to byn"
@@ -26246,6 +26276,7 @@ open_tools,code,cbt_Latn,cbt,"code, shortened to cbt"
 open_tools,code,cbu_Latn,cbu,"code, shortened to cbu"
 open_tools,code,cbv-Latn-419,cbv,"code, shortened to cbv"
 open_tools,code,cbv_Latn,cbv,"code, shortened to cbv"
+open_tools,code,cce,cce,code
 open_tools,code,cce_Latn,cce,"code, shortened to cce"
 open_tools,code,cco_Latn,cco,"code, shortened to cco"
 open_tools,code,ccp,ccp,code
@@ -26302,6 +26333,7 @@ open_tools,code,chu,,not matched
 open_tools,code,chu_Cyrl,,not matched
 open_tools,code,chv,cv,ISO 639-3 code
 open_tools,code,chv_Cyrl,cv,"ISO 639-3 code, shortened to chv"
+open_tools,code,chw,chw,code
 open_tools,code,chw_Latn,chw,"code, shortened to chw"
 open_tools,code,chy,chy,code
 open_tools,code,chy-Latn,chy,"code, shortened to chy"
@@ -26321,6 +26353,7 @@ open_tools,code,ckb,ckb,code
 open_tools,code,ckb_Arab,ckb,"code, shortened to ckb"
 open_tools,code,ckm-Glag,ckm,"code, shortened to ckm"
 open_tools,code,ckm_Latn,ckm,"code, shortened to ckm"
+open_tools,code,cko,cko,code
 open_tools,code,cko_Latn,cko,"code, shortened to cko"
 open_tools,code,ckq,ckq,code
 open_tools,code,cks,cks,code
@@ -26411,6 +26444,7 @@ open_tools,code,crs_Latn,crs,"code, shortened to crs"
 open_tools,code,crt_Latn,crt,"code, shortened to crt"
 open_tools,code,crx_Latn,crx,"code, shortened to crx"
 open_tools,code,cs,cs,code
+open_tools,code,cs-CZ,cs,"code, shortened to cs"
 open_tools,code,cs_CZ,cs,"code, shortened to cs"
 open_tools,code,csb,csb,code
 open_tools,code,csb_Latn,csb,"code, shortened to csb"
@@ -26458,6 +26492,7 @@ open_tools,code,cym_Latn,cy,"ISO 639-3 code, shortened to cym"
 open_tools,code,cyo-Latn,cyo,"code, shortened to cyo"
 open_tools,code,czt_Latn,czt,"code, shortened to czt"
 open_tools,code,da,da,code
+open_tools,code,da-DK,da,"code, shortened to da"
 open_tools,code,da_DK,da,"code, shortened to da"
 open_tools,code,daa,daa,code
 open_tools,code,daa_Latn,daa,"code, shortened to daa"
@@ -26488,6 +26523,11 @@ open_tools,code,ddg_Latn,ddg,"code, shortened to ddg"
 open_tools,code,ddn_Latn,ddn,"code, shortened to ddn"
 open_tools,code,dds,dds,code
 open_tools,code,de,de,code
+open_tools,code,de-AT,de,"code, shortened to de"
+open_tools,code,de-CH,de,"code, shortened to de"
+open_tools,code,de-CH-informal,de,"code, shortened to de"
+open_tools,code,de-DE,de,"code, shortened to de"
+open_tools,code,de-DE-formal,de,"code, shortened to de"
 open_tools,code,de-DE-x-simple-language,de,"code, shortened to de"
 open_tools,code,de-Runr,de,"code, shortened to de"
 open_tools,code,ded_Latn,ded,"code, shortened to ded"
@@ -26506,6 +26546,7 @@ open_tools,code,dga_Latn,dga,"code, shortened to dga"
 open_tools,code,dgc-Latn,dgc,"code, shortened to dgc"
 open_tools,code,dgc_Latn,dgc,"code, shortened to dgc"
 open_tools,code,dgd,dgd,code
+open_tools,code,dgi,dgi,code
 open_tools,code,dgi_Latn,dgi,"code, shortened to dgi"
 open_tools,code,dgk,dgk,code
 open_tools,code,dgl-Copt,dgl,"code, shortened to dgl"
@@ -26518,21 +26559,28 @@ open_tools,code,dgz_Latn,dgz,"code, shortened to dgz"
 open_tools,code,dhg-Latn,dhg,"code, shortened to dhg"
 open_tools,code,dhg_Latn,dhg,"code, shortened to dhg"
 open_tools,code,dhi,dhi,code
+open_tools,code,dhm,dhm,code
 open_tools,code,dhm_Latn,dhm,"code, shortened to dhm"
 open_tools,code,dhs,dhs,code
 open_tools,code,dhv_Latn,dhv,"code, shortened to dhv"
+open_tools,code,dib,dib,code
 open_tools,code,dib-Latn,dib,"code, shortened to dib"
+open_tools,code,did,did,code
 open_tools,code,did_Latn,did,"code, shortened to did"
+open_tools,code,dig,dig,code
 open_tools,code,dig_Latn,dig,"code, shortened to dig"
 open_tools,code,dii,dii,code
+open_tools,code,dik,dik,code
 open_tools,code,dik-Latn,dik,"code, shortened to dik"
 open_tools,code,dik_Latn,dik,"code, shortened to dik"
 open_tools,code,din,dik,crosswalk.csv
 open_tools,code,din-Latn,dik,"crosswalk.csv, shortened to din"
+open_tools,code,dip,dip,code
 open_tools,code,dip-Latn,dip,"code, shortened to dip"
 open_tools,code,dip_Latn,dip,"code, shortened to dip"
 open_tools,code,diq_Latn,diq,"code, shortened to diq"
 open_tools,code,dis_Latn,dis,"code, shortened to dis"
+open_tools,code,diu,diu,code
 open_tools,code,diu_Latn,diu,"code, shortened to diu"
 open_tools,code,div,dv,ISO 639-3 code
 open_tools,code,div_Thaa,dv,"ISO 639-3 code, shortened to div"
@@ -26546,6 +26594,7 @@ open_tools,code,djk_Latn,djk,"code, shortened to djk"
 open_tools,code,djm,djm,code
 open_tools,code,djr-Latn,djr,"code, shortened to djr"
 open_tools,code,djr_Latn,djr,"code, shortened to djr"
+open_tools,code,dks,dks,code
 open_tools,code,dks-Latn,dks,"code, shortened to dks"
 open_tools,code,dks_Latn,dks,"code, shortened to dks"
 open_tools,code,dkx,dkx,code
@@ -26558,6 +26607,7 @@ open_tools,code,dmo,dmo,code
 open_tools,code,dne,dne,code
 open_tools,code,dng,dng,code
 open_tools,code,dng_Cyrl,dng,"code, shortened to dng"
+open_tools,code,dnj,dnj,code
 open_tools,code,dnj-LR,dnj,"code, shortened to dnj"
 open_tools,code,dnj_Latn,dnj,"code, shortened to dnj"
 open_tools,code,dnn,dnn,code
@@ -26586,6 +26636,7 @@ open_tools,code,dru_Latn,dru,"code, shortened to dru"
 open_tools,code,dry,dry,code
 open_tools,code,dsb,dsb,code
 open_tools,code,dsb_Latn,dsb,"code, shortened to dsb"
+open_tools,code,dsh,dsh,code
 open_tools,code,dsh_Latn,dsh,"code, shortened to dsh"
 open_tools,code,dsi,dsi,code
 open_tools,code,dso,dso,code
@@ -26606,6 +26657,7 @@ open_tools,code,dua,dua,code
 open_tools,code,dua_Latn,dua,"code, shortened to dua"
 open_tools,code,due-Latn,due,"code, shortened to due"
 open_tools,code,due_Latn,due,"code, shortened to due"
+open_tools,code,dug,dug,code
 open_tools,code,dug_Latn,dug,"code, shortened to dug"
 open_tools,code,duo-Latn,duo,"code, shortened to duo"
 open_tools,code,duo_Latn,duo,"code, shortened to duo"
@@ -26615,6 +26667,7 @@ open_tools,code,dux,dux,code
 open_tools,code,duz,duz,code
 open_tools,code,dv,dv,code
 open_tools,code,dv-Diak,dv,"code, shortened to dv"
+open_tools,code,dwr,dwr,code
 open_tools,code,dwr-Ethi,dwr,"code, shortened to dwr"
 open_tools,code,dwr_Latn,dwr,"code, shortened to dwr"
 open_tools,code,dwu-Latn,dwu,"code, shortened to dwu"
@@ -26622,6 +26675,7 @@ open_tools,code,dww_Latn,dww,"code, shortened to dww"
 open_tools,code,dwy-Latn,dwy,"code, shortened to dwy"
 open_tools,code,dwz,dwz,code
 open_tools,code,dya,dya,code
+open_tools,code,dyi,dyi,code
 open_tools,code,dyi_Latn,dyi,"code, shortened to dyi"
 open_tools,code,dyo,dyo,code
 open_tools,code,dyo_Latn,dyo,"code, shortened to dyo"
@@ -26635,6 +26689,7 @@ open_tools,code,dzo,dz,ISO 639-3 code
 open_tools,code,dzo_Tibt,dz,"ISO 639-3 code, shortened to dzo"
 open_tools,code,ebk-Latn,ebk,"code, shortened to ebk"
 open_tools,code,ebk_Latn,ebk,"code, shortened to ebk"
+open_tools,code,ebr,ebr,code
 open_tools,code,ebu,ebu,code
 open_tools,code,ecy,,not matched
 open_tools,code,ee,ee,code
@@ -26644,12 +26699,15 @@ open_tools,code,efi,efi,code
 open_tools,code,efi-Latn,efi,"code, shortened to efi"
 open_tools,code,efi_Latn,efi,"code, shortened to efi"
 open_tools,code,egl,egl,code
+open_tools,code,ego,ego,code
 open_tools,code,egy,,not matched
 open_tools,code,eja,eja,code
+open_tools,code,eka,eka,code
 open_tools,code,eka-Latn,eka,"code, shortened to eka"
 open_tools,code,eka_Latn,eka,"code, shortened to eka"
 open_tools,code,ekk_Latn,et,"member scored with its macrolanguage, shortened to ekk"
 open_tools,code,ekm,ekm,code
+open_tools,code,eko,eko,code
 open_tools,code,eko_Latn,eko,"code, shortened to eko"
 open_tools,code,ekp-Latn,ekp,"code, shortened to ekp"
 open_tools,code,el,el,code
@@ -26681,6 +26739,7 @@ open_tools,code,en-gb-scotland,en,"code, shortened to en"
 open_tools,code,en-gb-x-gbclan,en,"code, shortened to en"
 open_tools,code,en-gb-x-gbcwmd,en,"code, shortened to en"
 open_tools,code,en-gb-x-rp,en,"code, shortened to en"
+open_tools,code,en-NZ,en,"code, shortened to en"
 open_tools,code,en-QP,en,"code, shortened to en"
 open_tools,code,en-Runr,en,"code, shortened to en"
 open_tools,code,en-Shaw,en,"code, shortened to en"
@@ -26711,9 +26770,18 @@ open_tools,code,es,es,code
 open_tools,code,es-419,es,"code, shortened to es"
 open_tools,code,es-AR,es,"code, shortened to es"
 open_tools,code,es-CL,es,"code, shortened to es"
+open_tools,code,es-CO,es,"code, shortened to es"
+open_tools,code,es-CR,es,"code, shortened to es"
+open_tools,code,es-DO,es,"code, shortened to es"
+open_tools,code,es-EC,es,"code, shortened to es"
 open_tools,code,es-ES,es,"code, shortened to es"
+open_tools,code,es-GT,es,"code, shortened to es"
 open_tools,code,es-Latn-419,es,"code, shortened to es"
 open_tools,code,es-MX,es,"code, shortened to es"
+open_tools,code,es-PE,es,"code, shortened to es"
+open_tools,code,es-PR,es,"code, shortened to es"
+open_tools,code,es-UY,es,"code, shortened to es"
+open_tools,code,es-VE,es,"code, shortened to es"
 open_tools,code,ese,ese,code
 open_tools,code,ese_Latn,ese,"code, shortened to ese"
 open_tools,code,esg-Deva,esg,"code, shortened to esg"
@@ -26736,6 +26804,7 @@ open_tools,code,ets-Latn,ets,"code, shortened to ets"
 open_tools,code,ett,,not matched
 open_tools,code,etu,etu,code
 open_tools,code,etu_Latn,etu,"code, shortened to etu"
+open_tools,code,etx,etx,code
 open_tools,code,eu,eu,code
 open_tools,code,euq,,not matched
 open_tools,code,eus,eu,ISO 639-3 code
@@ -26753,6 +26822,7 @@ open_tools,code,eza-Latn,eza,"code, shortened to eza"
 open_tools,code,eza_Latn,eza,"code, shortened to eza"
 open_tools,code,fa,fa,code
 open_tools,code,fa-AF,prs,crosswalk.csv
+open_tools,code,fa-IR,fa,"code, shortened to fa"
 open_tools,code,fa-latn,fa,"code, shortened to fa"
 open_tools,code,fa_IR,fa,"code, shortened to fa"
 open_tools,code,faa_Latn,faa,"code, shortened to faa"
@@ -26769,6 +26839,7 @@ open_tools,code,fap,fap,code
 open_tools,code,far_Latn,far,"code, shortened to far"
 open_tools,code,fas,fa,ISO 639-3 code
 open_tools,code,fas_Arab,fa,"ISO 639-3 code, shortened to fas"
+open_tools,code,fat,fat,code
 open_tools,code,fat_Latn,fat,"code, shortened to fat"
 open_tools,code,fax,fax,code
 open_tools,code,fbl-Latn,fbl,"code, shortened to fbl"
@@ -26782,6 +26853,7 @@ open_tools,code,ffm_Latn,ffm,"code, shortened to ffm"
 open_tools,code,fgr,fgr,code
 open_tools,code,fi,fi,code
 open_tools,code,fi_nb_no_nn_ru_sv_en,fi,"code, shortened to fi"
+open_tools,code,fia,fia,code
 open_tools,code,fia-Copt,fia,"code, shortened to fia"
 open_tools,code,fij_Latn,fj,"ISO 639-3 code, shortened to fij"
 open_tools,code,fil,fil,code
@@ -26811,10 +26883,12 @@ open_tools,code,for_Latn,for,"code, shortened to for"
 open_tools,code,fos,fos,code
 open_tools,code,fox,,not matched
 open_tools,code,fr,fr,code
+open_tools,code,fr-BE,fr,"code, shortened to fr"
 open_tools,code,fr-be,fr,"code, shortened to fr"
 open_tools,code,fr-CA,fr,"code, shortened to fr"
 open_tools,code,fr-CH,fr,"code, shortened to fr"
 open_tools,code,fr-ch,fr,"code, shortened to fr"
+open_tools,code,fr-FR,fr,"code, shortened to fr"
 open_tools,code,fr_FR,fr,"code, shortened to fr"
 open_tools,code,fra,fr,ISO 639-3 code
 open_tools,code,fra_Latn,fr,"ISO 639-3 code, shortened to fra"
@@ -26851,6 +26925,7 @@ open_tools,code,fuh-Latn,fuh,"code, shortened to fuh"
 open_tools,code,fuh_Latn,fuh,"code, shortened to fuh"
 open_tools,code,fui,fui,code
 open_tools,code,ful,ff,ISO 639-3 code
+open_tools,code,fuq,fuq,code
 open_tools,code,fuq_Latn,fuq,"code, shortened to fuq"
 open_tools,code,fur,fur,code
 open_tools,code,fur_Latn,fur,"code, shortened to fur"
@@ -26876,6 +26951,8 @@ open_tools,code,gam_Latn,gam,"code, shortened to gam"
 open_tools,code,gan,gan,code
 open_tools,code,gaw,gaw,code
 open_tools,code,gaw_Latn,gaw,"code, shortened to gaw"
+open_tools,code,gax,gax,code
+open_tools,code,gaz,om,member scored with its macrolanguage
 open_tools,code,gaz_Latn,om,"member scored with its macrolanguage, shortened to gaz"
 open_tools,code,gba,gya,"macrolanguage, to its most-spoken member"
 open_tools,code,gbi_Latn,gbi,"code, shortened to gbi"
@@ -26884,6 +26961,7 @@ open_tools,code,gbk-Takr,gbk,"code, shortened to gbk"
 open_tools,code,gbm,gbm,code
 open_tools,code,gbo,gbo,code
 open_tools,code,gbo_Latn,gbo,"code, shortened to gbo"
+open_tools,code,gbr,gbr,code
 open_tools,code,gbr-Latn,gbr,"code, shortened to gbr"
 open_tools,code,gbr_Latn,gbr,"code, shortened to gbr"
 open_tools,code,gcf,gcf,code
@@ -26932,6 +27010,7 @@ open_tools,code,gis,gis,code
 open_tools,code,git,git,code
 open_tools,code,giz,giz,code
 open_tools,code,giz_Latn,giz,"code, shortened to giz"
+open_tools,code,gjn,gjn,code
 open_tools,code,gjn_Latn,gjn,"code, shortened to gjn"
 open_tools,code,gju,gju,code
 open_tools,code,gka-Latn-419,gka,"code, shortened to gka"
@@ -26939,7 +27018,9 @@ open_tools,code,gke,gke,code
 open_tools,code,gkn,gkn,code
 open_tools,code,gkn-Latn,gkn,"code, shortened to gkn"
 open_tools,code,gkn_Latn,gkn,"code, shortened to gkn"
+open_tools,code,gkp,gkp,code
 open_tools,code,gl,gl,code
+open_tools,code,gl-ES,gl,"code, shortened to gl"
 open_tools,code,gla,gd,ISO 639-3 code
 open_tools,code,gla_Latn,gd,"ISO 639-3 code, shortened to gla"
 open_tools,code,glc,glc,code
@@ -27024,6 +27105,7 @@ open_tools,code,gru-Latn,gru,"code, shortened to gru"
 open_tools,code,grv,grv,code
 open_tools,code,gry,gry,code
 open_tools,code,gsl,gsl,code
+open_tools,code,gso,gso,code
 open_tools,code,gso_Latn,gso,"code, shortened to gso"
 open_tools,code,gsw,gsw,code
 open_tools,code,gsw_Latn,gsw,"code, shortened to gsw"
@@ -27034,6 +27116,7 @@ open_tools,code,gub_Latn,gub,"code, shortened to gub"
 open_tools,code,guc,guc,code
 open_tools,code,guc-Latn-419,guc,"code, shortened to guc"
 open_tools,code,guc_Latn,guc,"code, shortened to guc"
+open_tools,code,gud,gud,code
 open_tools,code,gud_Latn,gud,"code, shortened to gud"
 open_tools,code,guf-Latn,guf,"code, shortened to guf"
 open_tools,code,gug,gn,member scored with its macrolanguage
@@ -27056,6 +27139,7 @@ open_tools,code,gun-Latn-AR,gun,"code, shortened to gun"
 open_tools,code,gun_Latn,gun,"code, shortened to gun"
 open_tools,code,guo_Latn,guo,"code, shortened to guo"
 open_tools,code,guq_Latn,guq,"code, shortened to guq"
+open_tools,code,gur,gur,code
 open_tools,code,gur_Latn,gur,"code, shortened to gur"
 open_tools,code,guu-Latn-419,guu,"code, shortened to guu"
 open_tools,code,guu_Latn,guu,"code, shortened to guu"
@@ -27082,6 +27166,7 @@ open_tools,code,gwi_Latn,gwi,"code, shortened to gwi"
 open_tools,code,gwr,gwr,code
 open_tools,code,gwr_Latn,gwr,"code, shortened to gwr"
 open_tools,code,gwt,gwt,code
+open_tools,code,gya,gya,code
 open_tools,code,gya_Latn,gya,"code, shortened to gya"
 open_tools,code,gyi,gyi,code
 open_tools,code,gym_Latn,gym,"code, shortened to gym"
@@ -27095,6 +27180,7 @@ open_tools,code,haa-Latn,haa,"code, shortened to haa"
 open_tools,code,hac,hac,code
 open_tools,code,hac_Arab,hac,"code, shortened to hac"
 open_tools,code,hae_Latn,hae,"code, shortened to hae"
+open_tools,code,hag,hag,code
 open_tools,code,hag-Latn,hag,"code, shortened to hag"
 open_tools,code,hag_Latn,hag,"code, shortened to hag"
 open_tools,code,hak,hak,code
@@ -27130,6 +27216,7 @@ open_tools,code,hbs,,not matched
 open_tools,code,hch_Latn,hch,"code, shortened to hch"
 open_tools,code,hdy-Latn,hdy,"code, shortened to hdy"
 open_tools,code,he,he,code
+open_tools,code,he-IL,he,"code, shortened to he"
 open_tools,code,he-Latn,he,"code, shortened to he"
 open_tools,code,he_IL,he,"code, shortened to he"
 open_tools,code,heb,he,ISO 639-3 code
@@ -27140,7 +27227,9 @@ open_tools,code,heh,heh,code
 open_tools,code,heh_Latn,heh,"code, shortened to heh"
 open_tools,code,hei,hei,code
 open_tools,code,hem,hem,code
+open_tools,code,her,hz,ISO 639-3 code
 open_tools,code,her_Latn,hz,"ISO 639-3 code, shortened to her"
+open_tools,code,hgm,hgm,code
 open_tools,code,hi,hi,code
 open_tools,code,hi-IN,hi,"code, shortened to hi"
 open_tools,code,hi-Latn,hi,"code, shortened to hi"
@@ -27214,6 +27303,7 @@ open_tools,code,ht,ht,code
 open_tools,code,hto-Latn-419,hto,"code, shortened to hto"
 open_tools,code,hto_Latn,hto,"code, shortened to hto"
 open_tools,code,hu,hu,code
+open_tools,code,hu-HU,hu,"code, shortened to hu"
 open_tools,code,hu_HU,hu,"code, shortened to hu"
 open_tools,code,hub_Latn,hub,"code, shortened to hub"
 open_tools,code,hui_Latn,hui,"code, shortened to hui"
@@ -27252,6 +27342,7 @@ open_tools,code,icr,icr,code
 open_tools,code,icr-Latn-419,icr,"code, shortened to icr"
 open_tools,code,icr_Latn,icr,"code, shortened to icr"
 open_tools,code,id,id,code
+open_tools,code,id-ID,id,"code, shortened to id"
 open_tools,code,id-Java,id,"code, shortened to id"
 open_tools,code,ido_Latn,,not matched
 open_tools,code,idu,idu,code
@@ -27277,18 +27368,21 @@ open_tools,code,igb-Latn,igb,"code, shortened to igb"
 open_tools,code,ige,ige,code
 open_tools,code,ige-Latn,ige,"code, shortened to ige"
 open_tools,code,ige_Latn,ige,"code, shortened to ige"
+open_tools,code,igl,igl,code
 open_tools,code,igl-Latn,igl,"code, shortened to igl"
 open_tools,code,ign,ign,code
 open_tools,code,ign_Latn,ign,"code, shortened to ign"
 open_tools,code,ii,ii,code
 open_tools,code,iir,,not matched
 open_tools,code,ijc-Latn,ijc,"code, shortened to ijc"
+open_tools,code,ijn,ijn,code
 open_tools,code,ijs,ijs,code
 open_tools,code,ijs-Latn,ijs,"code, shortened to ijs"
 open_tools,code,ik,ik,code
 open_tools,code,ike-Cans,iu,"member scored with its macrolanguage, shortened to ike"
 open_tools,code,ike-Latn,iu,"member scored with its macrolanguage, shortened to ike"
 open_tools,code,ike_Cans,iu,"member scored with its macrolanguage, shortened to ike"
+open_tools,code,ikk,ikk,code
 open_tools,code,ikk_Latn,ikk,"code, shortened to ikk"
 open_tools,code,ikt,ikt,code
 open_tools,code,ikt-Latn,ikt,"code, shortened to ikt"
@@ -27324,6 +27418,7 @@ open_tools,code,ior,ior,code
 open_tools,code,iou_Latn,iou,"code, shortened to iou"
 open_tools,code,iow,iow,code
 open_tools,code,ipi_Latn,ipi,"code, shortened to ipi"
+open_tools,code,iqw,iqw,code
 open_tools,code,iqw-Latn,iqw,"code, shortened to iqw"
 open_tools,code,iqw_Latn,iqw,"code, shortened to iqw"
 open_tools,code,iri,iri,code
@@ -27332,8 +27427,10 @@ open_tools,code,irk_Latn,irk,"code, shortened to irk"
 open_tools,code,iry-Latn,iry,"code, shortened to iry"
 open_tools,code,iry_Latn,iry,"code, shortened to iry"
 open_tools,code,is,is,code
+open_tools,code,is-IS,is,"code, shortened to is"
 open_tools,code,isd-Latn,isd,"code, shortened to isd"
 open_tools,code,isd_Latn,isd,"code, shortened to isd"
+open_tools,code,ish,ish,code
 open_tools,code,ish-Latn,ish,"code, shortened to ish"
 open_tools,code,ish_Latn,ish,"code, shortened to ish"
 open_tools,code,isl,is,ISO 639-3 code
@@ -27345,6 +27442,7 @@ open_tools,code,iso_Latn,iso,"code, shortened to iso"
 open_tools,code,isu,isu,code
 open_tools,code,isv-Latn,,not matched
 open_tools,code,it,it,code
+open_tools,code,it-IT,it,"code, shortened to it"
 open_tools,code,it_IT,it,"code, shortened to it"
 open_tools,code,ita,it,ISO 639-3 code
 open_tools,code,ita_Latn,it,"ISO 639-3 code, shortened to ita"
@@ -27367,10 +27465,13 @@ open_tools,code,iw,he,crosswalk.csv
 open_tools,code,iws_Latn,iws,"code, shortened to iws"
 open_tools,code,ixl_Latn,ixl,"code, shortened to ixl"
 open_tools,code,iyo,iyo,code
+open_tools,code,iyx,iyx,code
 open_tools,code,izh_alamaluuga,izh,"code, shortened to izh"
 open_tools,code,izh_mehmet,izh,"code, shortened to izh"
 open_tools,code,izh_soikkola,izh,"code, shortened to izh"
+open_tools,code,izr,izr,code
 open_tools,code,izr_Latn,izr,"code, shortened to izr"
+open_tools,code,izz,izz,code
 open_tools,code,izz-Latn,izz,"code, shortened to izz"
 open_tools,code,izz_Latn,izz,"code, shortened to izz"
 open_tools,code,ja,ja,code
@@ -27398,6 +27499,7 @@ open_tools,code,jeu,jeu,code
 open_tools,code,jgb,jgb,code
 open_tools,code,jgo,jgo,code
 open_tools,code,jia,jia,code
+open_tools,code,jib,jib,code
 open_tools,code,jic_Latn,jic,"code, shortened to jic"
 open_tools,code,jim,jim,code
 open_tools,code,jit,jit,code
@@ -27427,11 +27529,13 @@ open_tools,code,jup-Latn-419,jup,"code, shortened to jup"
 open_tools,code,jut,,not matched
 open_tools,code,jv,jv,code
 open_tools,code,jv-Arab,jv,"code, shortened to jv"
+open_tools,code,jv-ID,jv,"code, shortened to jv"
 open_tools,code,jv-Java,jv,"code, shortened to jv"
 open_tools,code,jvn_Latn,jvn,"code, shortened to jvn"
 open_tools,code,jya-Tibt,jya,"code, shortened to jya"
 open_tools,code,jyy,jyy,code
 open_tools,code,ka,ka,code
+open_tools,code,ka-GE,ka,"code, shortened to ka"
 open_tools,code,kaa,kaa,code
 open_tools,code,kaa-Latn,kaa,"code, shortened to kaa"
 open_tools,code,kaa_Cyrl,kaa,"code, shortened to kaa"
@@ -27457,6 +27561,7 @@ open_tools,code,kao,kao,code
 open_tools,code,kao_Latn,kao,"code, shortened to kao"
 open_tools,code,kap_Cyrl,kap,"code, shortened to kap"
 open_tools,code,kaq_Latn,kaq,"code, shortened to kaq"
+open_tools,code,kas,ks,ISO 639-3 code
 open_tools,code,kas_Arab,ks,"ISO 639-3 code, shortened to kas"
 open_tools,code,kas_Deva,ks,"ISO 639-3 code, shortened to kas"
 open_tools,code,kas_Latn,ks,"ISO 639-3 code, shortened to kas"
@@ -27486,6 +27591,7 @@ open_tools,code,kbp_Latn,kbp,"code, shortened to kbp"
 open_tools,code,kbq_Latn,kbq,"code, shortened to kbq"
 open_tools,code,kbr,kbr,code
 open_tools,code,kbr_Latn,kbr,"code, shortened to kbr"
+open_tools,code,kby,kby,code
 open_tools,code,kby-Latn,kby,"code, shortened to kby"
 open_tools,code,kby_Latn,kby,"code, shortened to kby"
 open_tools,code,kca,kca,code
@@ -27493,6 +27599,7 @@ open_tools,code,kca_Cyrl,kca,"code, shortened to kca"
 open_tools,code,kcg,kcg,code
 open_tools,code,kcg-Latn,kcg,"code, shortened to kcg"
 open_tools,code,kcg_Latn,kcg,"code, shortened to kcg"
+open_tools,code,kck,kck,code
 open_tools,code,kck_Latn,kck,"code, shortened to kck"
 open_tools,code,kcu,kcu,code
 open_tools,code,kcw,kcw,code
@@ -27503,10 +27610,13 @@ open_tools,code,kde,kde,code
 open_tools,code,kde_Latn,kde,"code, shortened to kde"
 open_tools,code,kdh,kdh,code
 open_tools,code,kdh_Latn,kdh,"code, shortened to kdh"
+open_tools,code,kdi,kdi,code
 open_tools,code,kdi_Latn,kdi,"code, shortened to kdi"
+open_tools,code,kdj,kdj,code
 open_tools,code,kdj_Latn,kdj,"code, shortened to kdj"
 open_tools,code,kdl,kdl,code
 open_tools,code,kdl_Latn,kdl,"code, shortened to kdl"
+open_tools,code,kdn,kdn,code
 open_tools,code,kdp_Latn,kdp,"code, shortened to kdp"
 open_tools,code,kdr,kdr,code
 open_tools,code,kdr_Latn,kdr,"code, shortened to kdr"
@@ -27549,6 +27659,7 @@ open_tools,code,kha_Latn,kha,"code, shortened to kha"
 open_tools,code,khb-Lana,khb,"code, shortened to khb"
 open_tools,code,khb-Talu,khb,"code, shortened to khb"
 open_tools,code,khg-Tibt,khg,"code, shortened to khg"
+open_tools,code,khk,mn,member scored with its macrolanguage
 open_tools,code,khk-Cyrl,mn,"member scored with its macrolanguage, shortened to khk"
 open_tools,code,khk-Cyrl-MN,mn,"member scored with its macrolanguage, shortened to khk"
 open_tools,code,khk-Mong,mn,"member scored with its macrolanguage, shortened to khk"
@@ -27576,6 +27687,7 @@ open_tools,code,kie,kie,code
 open_tools,code,kij_Latn,kij,"code, shortened to kij"
 open_tools,code,kik,ki,ISO 639-3 code
 open_tools,code,kik_Latn,ki,"ISO 639-3 code, shortened to kik"
+open_tools,code,kin,rw,ISO 639-3 code
 open_tools,code,kin_Latn,rw,"ISO 639-3 code, shortened to kin"
 open_tools,code,kir,ky,ISO 639-3 code
 open_tools,code,kir_Cyrl,ky,"ISO 639-3 code, shortened to kir"
@@ -27618,6 +27730,7 @@ open_tools,code,klt_Latn,klt,"code, shortened to klt"
 open_tools,code,klu,klu,code
 open_tools,code,klv_Latn,klv,"code, shortened to klv"
 open_tools,code,km,km,code
+open_tools,code,kma,kma,code
 open_tools,code,kma_Latn,kma,"code, shortened to kma"
 open_tools,code,kmb,kmb,code
 open_tools,code,kmb_Latn,kmb,"code, shortened to kmb"
@@ -27657,6 +27770,7 @@ open_tools,code,kne-Latn,kne,"code, shortened to kne"
 open_tools,code,kne_Latn,kne,"code, shortened to kne"
 open_tools,code,knf,knf,code
 open_tools,code,knf_Latn,knf,"code, shortened to knf"
+open_tools,code,kng,kg,member scored with its macrolanguage
 open_tools,code,kng_Latn,kg,"member scored with its macrolanguage, shortened to kng"
 open_tools,code,knj_Latn,knj,"code, shortened to knj"
 open_tools,code,knk,knk,code
@@ -27669,6 +27783,7 @@ open_tools,code,knv_Latn,knv,"code, shortened to knv"
 open_tools,code,knx_Latn,knx,"code, shortened to knx"
 open_tools,code,kny_Latn,kny,"code, shortened to kny"
 open_tools,code,ko,ko,code
+open_tools,code,ko-KR,ko,"code, shortened to ko"
 open_tools,code,ko_KR,ko,"code, shortened to ko"
 open_tools,code,kog-Latn-419,kog,"code, shortened to kog"
 open_tools,code,kog_Latn,kog,"code, shortened to kog"
@@ -27679,6 +27794,7 @@ open_tools,code,kok,gom,"macrolanguage, to its most-spoken member"
 open_tools,code,kom,kv,ISO 639-3 code
 open_tools,code,koo,koo,code
 open_tools,code,koo_Latn,koo,"code, shortened to koo"
+open_tools,code,koq,koq,code
 open_tools,code,kor,ko,ISO 639-3 code
 open_tools,code,kor_Hang,ko,"ISO 639-3 code, shortened to kor"
 open_tools,code,kor_vert,ko,"ISO 639-3 code, shortened to kor"
@@ -27715,9 +27831,11 @@ open_tools,code,kqo,kqo,code
 open_tools,code,kqo_Latn,kqo,"code, shortened to kqo"
 open_tools,code,kqp,kqp,code
 open_tools,code,kqp_Latn,kqp,"code, shortened to kqp"
+open_tools,code,kqs,kqs,code
 open_tools,code,kqs_Latn,kqs,"code, shortened to kqs"
 open_tools,code,kqw_Latn,kqw,"code, shortened to kqw"
 open_tools,code,kqx,kqx,code
+open_tools,code,kqy,kqy,code
 open_tools,code,kqy-Latn,kqy,"code, shortened to kqy"
 open_tools,code,kqy_Ethi,kqy,"code, shortened to kqy"
 open_tools,code,kr,kr,code
@@ -27732,6 +27850,7 @@ open_tools,code,krl_Latn,krl,"code, shortened to krl"
 open_tools,code,krn,krn,code
 open_tools,code,krp,krp,code
 open_tools,code,krr,krr,code
+open_tools,code,krs,krs,code
 open_tools,code,krt,krt,code
 open_tools,code,kru,kru,code
 open_tools,code,kru_Deva,kru,"code, shortened to kru"
@@ -27763,6 +27882,7 @@ open_tools,code,ktb-Latn,ktb,"code, shortened to ktb"
 open_tools,code,ktb_Ethi,ktb,"code, shortened to ktb"
 open_tools,code,ktf,ktf,code
 open_tools,code,kth,kth,code
+open_tools,code,ktj,ktj,code
 open_tools,code,ktj_Latn,ktj,"code, shortened to ktj"
 open_tools,code,ktm_Latn,ktm,"code, shortened to ktm"
 open_tools,code,kto_Latn,kto,"code, shortened to kto"
@@ -27774,6 +27894,7 @@ open_tools,code,ku,ku,code
 open_tools,code,ku-Arab,ckb,crosswalk.csv
 open_tools,code,ku-Arab-TR,ckb,"crosswalk.csv, shortened to ku-arab"
 open_tools,code,ku-Yezi,ku,"code, shortened to ku"
+open_tools,code,kua,kj,ISO 639-3 code
 open_tools,code,kua_Latn,kj,"ISO 639-3 code, shortened to kua"
 open_tools,code,kub,kub,code
 open_tools,code,kub_Latn,kub,"code, shortened to kub"
@@ -27784,6 +27905,7 @@ open_tools,code,kuj_Latn,kuj,"code, shortened to kuj"
 open_tools,code,kum_Cyrl,kum,"code, shortened to kum"
 open_tools,code,kup_Latn,kup,"code, shortened to kup"
 open_tools,code,kur,ku,ISO 639-3 code
+open_tools,code,kus,kus,code
 open_tools,code,kus_Latn,kus,"code, shortened to kus"
 open_tools,code,kut-Latn,kut,"code, shortened to kut"
 open_tools,code,kv,kv,code
@@ -27830,6 +27952,7 @@ open_tools,code,ky-Cyrl,ky,"code, shortened to ky"
 open_tools,code,kya,kya,code
 open_tools,code,kyb-Latn,kyb,"code, shortened to kyb"
 open_tools,code,kyc_Latn,kyc,"code, shortened to kyc"
+open_tools,code,kyf,kyf,code
 open_tools,code,kyf_Latn,kyf,"code, shortened to kyf"
 open_tools,code,kyg_Latn,kyg,"code, shortened to kyg"
 open_tools,code,kyj-Latn,kyj,"code, shortened to kyj"
@@ -27861,8 +27984,11 @@ open_tools,code,lae-Tibt,lae,"code, shortened to lae"
 open_tools,code,lag,lag,code
 open_tools,code,lah,pnb,"macrolanguage, to its most-spoken member"
 open_tools,code,lah-Mahj,pnb,"macrolanguage, to its most-spoken member, shortened to lah"
+open_tools,code,lai,lai,code
 open_tools,code,lai_Latn,lai,"code, shortened to lai"
+open_tools,code,laj,laj,code
 open_tools,code,laj_Latn,laj,"code, shortened to laj"
+open_tools,code,lam,lam,code
 open_tools,code,lam_Latn,lam,"code, shortened to lam"
 open_tools,code,lao,lo,ISO 639-3 code
 open_tools,code,lao_Laoo,lo,"ISO 639-3 code, shortened to lao"
@@ -27895,7 +28021,9 @@ open_tools,code,lea,lea,code
 open_tools,code,lea_Latn,lea,"code, shortened to lea"
 open_tools,code,led,led,code
 open_tools,code,led_Latn,led,"code, shortened to led"
+open_tools,code,lee,lee,code
 open_tools,code,lee_Latn,lee,"code, shortened to lee"
+open_tools,code,lef,lef,code
 open_tools,code,lef_Latn,lef,"code, shortened to lef"
 open_tools,code,leh_Latn,leh,"code, shortened to leh"
 open_tools,code,lej,lej,code
@@ -27944,7 +28072,9 @@ open_tools,code,lik,lik,code
 open_tools,code,lil,lil,code
 open_tools,code,lil-Latn,lil,"code, shortened to lil"
 open_tools,code,lim_Latn,li,"ISO 639-3 code, shortened to lim"
+open_tools,code,lin,ln,ISO 639-3 code
 open_tools,code,lin_Latn,ln,"ISO 639-3 code, shortened to lin"
+open_tools,code,lip,lip,code
 open_tools,code,lip_Latn,lip,"code, shortened to lip"
 open_tools,code,lis,lis,code
 open_tools,code,lis_Lisu,lis,"code, shortened to lis"
@@ -27964,6 +28094,7 @@ open_tools,code,lld_Latn,lld,"code, shortened to lld"
 open_tools,code,llg_Latn,llg,"code, shortened to llg"
 open_tools,code,lln,lln,code
 open_tools,code,lln_Latn,lln,"code, shortened to lln"
+open_tools,code,lmd,lmd,code
 open_tools,code,lme,lme,code
 open_tools,code,lmi,lmi,code
 open_tools,code,lmk,lmk,code
@@ -27975,6 +28106,7 @@ open_tools,code,lmp_Latn,lmp,"code, shortened to lmp"
 open_tools,code,lmx,lmx,code
 open_tools,code,ln,ln,code
 open_tools,code,lnd_Latn,lnd,"code, shortened to lnd"
+open_tools,code,lnl,lnl,code
 open_tools,code,lns,lns,code
 open_tools,code,lnu,lnu,code
 open_tools,code,lo,lo,code
@@ -27990,7 +28122,9 @@ open_tools,code,lol_Latn,lol,"code, shortened to lol"
 open_tools,code,lom,lom,code
 open_tools,code,lom_Latn,lom,"code, shortened to lom"
 open_tools,code,loo,loo,code
+open_tools,code,loq,loq,code
 open_tools,code,loq_Latn,loq,"code, shortened to loq"
+open_tools,code,lot,lot,code
 open_tools,code,lou,lou,code
 open_tools,code,loy,loy,code
 open_tools,code,loy-Tibt,loy,"code, shortened to loy"
@@ -28000,25 +28134,31 @@ open_tools,code,lpo,lpo,code
 open_tools,code,lpo-Lisu,lpo,"code, shortened to lpo"
 open_tools,code,lrc,lrc,code
 open_tools,code,lrc_Arab,lrc,"code, shortened to lrc"
+open_tools,code,lro,lro,code
 open_tools,code,lsi,lsi,code
 open_tools,code,lsi_Latn,lsi,"code, shortened to lsi"
 open_tools,code,lsm,lsm,code
 open_tools,code,lsm_Latn,lsm,"code, shortened to lsm"
 open_tools,code,lt,lt,code
+open_tools,code,lt-LT,lt,"code, shortened to lt"
 open_tools,code,lt_LT,lt,"code, shortened to lt"
 open_tools,code,ltg,ltg,code
 open_tools,code,ltg_Latn,ltg,"code, shortened to ltg"
+open_tools,code,lth,lth,code
+open_tools,code,lto,lto,code
 open_tools,code,ltz,lb,ISO 639-3 code
 open_tools,code,ltz_Latn,lb,"ISO 639-3 code, shortened to ltz"
 open_tools,code,lu,lu,code
 open_tools,code,lua,lua,code
 open_tools,code,lua_Latn,lua,"code, shortened to lua"
 open_tools,code,lub_Latn,lu,"ISO 639-3 code, shortened to lub"
+open_tools,code,luc,luc,code
 open_tools,code,luc_Latn,luc,"code, shortened to luc"
 open_tools,code,lud,lud,code
 open_tools,code,lud_Latn,lud,"code, shortened to lud"
 open_tools,code,lue,lue,code
 open_tools,code,lue_Latn,lue,"code, shortened to lue"
+open_tools,code,lug,lg,ISO 639-3 code
 open_tools,code,lug_Latn,lg,"ISO 639-3 code, shortened to lug"
 open_tools,code,lun,lun,code
 open_tools,code,lun_Latn,lun,"code, shortened to lun"
@@ -28033,8 +28173,11 @@ open_tools,code,luz,luz,code
 open_tools,code,luz-Latn,luz,"code, shortened to luz"
 open_tools,code,lv,lv,code
 open_tools,code,lv_LV,lv,"code, shortened to lv"
+open_tools,code,lvs,lv,member scored with its macrolanguage
 open_tools,code,lvs_Latn,lv,"member scored with its macrolanguage, shortened to lvs"
+open_tools,code,lwg,lwg,code
 open_tools,code,lwg_Latn,lwg,"code, shortened to lwg"
+open_tools,code,lwo,lwo,code
 open_tools,code,lwo_Latn,lwo,"code, shortened to lwo"
 open_tools,code,lww_Latn,lww,"code, shortened to lww"
 open_tools,code,lzh_Hani,,not matched
@@ -28071,9 +28214,11 @@ open_tools,code,maq_Latn,maq,"code, shortened to maq"
 open_tools,code,mar,mr,ISO 639-3 code
 open_tools,code,mar_Deva,mr,"ISO 639-3 code, shortened to mar"
 open_tools,code,mar_Latn,mr,"ISO 639-3 code, shortened to mar"
+open_tools,code,mas,mas,code
 open_tools,code,mas_Latn,mas,"code, shortened to mas"
 open_tools,code,mau_Latn,mau,"code, shortened to mau"
 open_tools,code,mav_Latn,mav,"code, shortened to mav"
+open_tools,code,maw,maw,code
 open_tools,code,maw_Latn,maw,"code, shortened to maw"
 open_tools,code,max,max,code
 open_tools,code,max_Latn,max,"code, shortened to max"
@@ -28104,6 +28249,7 @@ open_tools,code,mcd_Latn,mcd,"code, shortened to mcd"
 open_tools,code,mcf_Latn,mcf,"code, shortened to mcf"
 open_tools,code,mcg-Latn-419,mcg,"code, shortened to mcg"
 open_tools,code,mch-Latn-419,mch,"code, shortened to mch"
+open_tools,code,mck,mck,code
 open_tools,code,mck_Latn,mck,"code, shortened to mck"
 open_tools,code,mcn,mcn,code
 open_tools,code,mcn_Latn,mcn,"code, shortened to mcn"
@@ -28118,6 +28264,7 @@ open_tools,code,mcu,mcu,code
 open_tools,code,mcu_Latn,mcu,"code, shortened to mcu"
 open_tools,code,mcw,mcw,code
 open_tools,code,mcx,mcx,code
+open_tools,code,mda,mda,code
 open_tools,code,mda_Latn,mda,"code, shortened to mda"
 open_tools,code,mdd,mdd,code
 open_tools,code,mde,mde,code
@@ -28134,6 +28281,7 @@ open_tools,code,mdq,mdq,code
 open_tools,code,mdr-Bugi,mdr,"code, shortened to mdr"
 open_tools,code,mdx,mdx,code
 open_tools,code,mdx-Latn,mdx,"code, shortened to mdx"
+open_tools,code,mdy,mdy,code
 open_tools,code,mdy-Latn,mdy,"code, shortened to mdy"
 open_tools,code,mdy_Ethi,mdy,"code, shortened to mdy"
 open_tools,code,mea,mea,code
@@ -28168,19 +28316,23 @@ open_tools,code,mfg,mfg,code
 open_tools,code,mfg_Latn,mfg,"code, shortened to mfg"
 open_tools,code,mfh,mfh,code
 open_tools,code,mfh_Latn,mfh,"code, shortened to mfh"
+open_tools,code,mfi,mfi,code
 open_tools,code,mfi-Latn,mfi,"code, shortened to mfi"
 open_tools,code,mfi_Latn,mfi,"code, shortened to mfi"
 open_tools,code,mfj,mfj,code
 open_tools,code,mfk,mfk,code
 open_tools,code,mfk_Latn,mfk,"code, shortened to mfk"
+open_tools,code,mfq,mfq,code
 open_tools,code,mfq_Latn,mfq,"code, shortened to mfq"
 open_tools,code,mfs,,not matched
 open_tools,code,mfv,mfv,code
 open_tools,code,mfy_Latn,mfy,"code, shortened to mfy"
+open_tools,code,mfz,mfz,code
 open_tools,code,mfz_Latn,mfz,"code, shortened to mfz"
 open_tools,code,mg,mg,code
 open_tools,code,mgb,mgb,code
 open_tools,code,mgb-Arab,mgb,"code, shortened to mgb"
+open_tools,code,mgc,mgc,code
 open_tools,code,mgc_Latn,mgc,"code, shortened to mgc"
 open_tools,code,mge,mge,code
 open_tools,code,mgg,mgg,code
@@ -28191,6 +28343,7 @@ open_tools,code,mgo,mgo,code
 open_tools,code,mgo_Latn,mgo,"code, shortened to mgo"
 open_tools,code,mgp,mgp,code
 open_tools,code,mgq,mgq,code
+open_tools,code,mgr,mgr,code
 open_tools,code,mgr_Latn,mgr,"code, shortened to mgr"
 open_tools,code,mgs,mgs,code
 open_tools,code,mgv,mgv,code
@@ -28243,18 +28396,22 @@ open_tools,code,mjw_Latn,mjw,"code, shortened to mjw"
 open_tools,code,mjz,mjz,code
 open_tools,code,mk,mk,code
 open_tools,code,mk-Latn,mk,"code, shortened to mk"
+open_tools,code,mk-MK,mk,"code, shortened to mk"
 open_tools,code,mkd,mk,ISO 639-3 code
 open_tools,code,mkd_Cyrl,mk,"ISO 639-3 code, shortened to mkd"
 open_tools,code,mkh,,not matched
 open_tools,code,mki,mki,code
 open_tools,code,mkk,mkk,code
+open_tools,code,mkl,mkl,code
 open_tools,code,mkl_Latn,mkl,"code, shortened to mkl"
 open_tools,code,mkn_Latn,mkn,"code, shortened to mkn"
 open_tools,code,mks_Latn,mks,"code, shortened to mks"
 open_tools,code,mkw,mkw,code
 open_tools,code,mkz_Latn,mkz,"code, shortened to mkz"
 open_tools,code,ml,ml,code
+open_tools,code,ml-IN,ml,"code, shortened to ml"
 open_tools,code,mlb,mlb,code
+open_tools,code,mlg,mg,ISO 639-3 code
 open_tools,code,mlh_Latn,mlh,"code, shortened to mlh"
 open_tools,code,mlj,mlj,code
 open_tools,code,mlp_Latn,mlp,"code, shortened to mlp"
@@ -28296,6 +28453,7 @@ open_tools,code,mnw_Mymr,mnw,"code, shortened to mnw"
 open_tools,code,mnx,mnx,code
 open_tools,code,mnx_Latn,mnx,"code, shortened to mnx"
 open_tools,code,mny_Latn,mny,"code, shortened to mny"
+open_tools,code,moa,moa,code
 open_tools,code,moa_Latn,moa,"code, shortened to moa"
 open_tools,code,moc_Latn,moc,"code, shortened to moc"
 open_tools,code,moe-Latn,moe,"code, shortened to moe"
@@ -28349,9 +28507,11 @@ open_tools,code,mrw-Latn,mrw,"code, shortened to mrw"
 open_tools,code,mrw_Latn,mrw,"code, shortened to mrw"
 open_tools,code,ms,ms,code
 open_tools,code,ms-Arab,ms,"code, shortened to ms"
+open_tools,code,ms-MY,ms,"code, shortened to ms"
 open_tools,code,msa,ms,ISO 639-3 code
 open_tools,code,msb-Latn,msb,"code, shortened to msb"
 open_tools,code,msb_Latn,msb,"code, shortened to msb"
+open_tools,code,msc,msc,code
 open_tools,code,msc_Latn,msc,"code, shortened to msc"
 open_tools,code,mse,mse,code
 open_tools,code,mse_Latn,mse,"code, shortened to mse"
@@ -28389,6 +28549,7 @@ open_tools,code,mul,,not matched
 open_tools,code,mul-Ethi,,not matched
 open_tools,code,muo,muo,code
 open_tools,code,mup_Deva,mup,"code, shortened to mup"
+open_tools,code,mur,mur,code
 open_tools,code,mur_Latn,mur,"code, shortened to mur"
 open_tools,code,mus_Latn,mus,"code, shortened to mus"
 open_tools,code,mut-Deva,mut,"code, shortened to mut"
@@ -28417,12 +28578,14 @@ open_tools,code,mwl-Latn,mwl,"code, shortened to mwl"
 open_tools,code,mwl_Latn,mwl,"code, shortened to mwl"
 open_tools,code,mwm,mwm,code
 open_tools,code,mwm_Latn,mwm,"code, shortened to mwm"
+open_tools,code,mwn,mwn,code
 open_tools,code,mwn_Latn,mwn,"code, shortened to mwn"
 open_tools,code,mwp_Latn,mwp,"code, shortened to mwp"
 open_tools,code,mwq,mwq,code
 open_tools,code,mwq_Latn,mwq,"code, shortened to mwq"
 open_tools,code,mwr,rwr,"macrolanguage, to its most-spoken member"
 open_tools,code,mwr-Mahj,rwr,"macrolanguage, to its most-spoken member, shortened to mwr"
+open_tools,code,mws,mws,code
 open_tools,code,mwv_Latn,mwv,"code, shortened to mwv"
 open_tools,code,mww-Hmng,mww,"code, shortened to mww"
 open_tools,code,mww-Hmnp,mww,"code, shortened to mww"
@@ -28437,6 +28600,7 @@ open_tools,code,mxt_Latn,mxt,"code, shortened to mxt"
 open_tools,code,mxu,mxu,code
 open_tools,code,mxv_Latn,mxv,"code, shortened to mxv"
 open_tools,code,my,my,code
+open_tools,code,my-MM,my,"code, shortened to my"
 open_tools,code,mya,my,ISO 639-3 code
 open_tools,code,mya_Mymr,my,"ISO 639-3 code, shortened to mya"
 open_tools,code,myb,myb,code
@@ -28463,9 +28627,11 @@ open_tools,code,mzh_Latn,mzh,"code, shortened to mzh"
 open_tools,code,mzj,mzj,code
 open_tools,code,mzk_Latn,mzk,"code, shortened to mzk"
 open_tools,code,mzl_Latn,mzl,"code, shortened to mzl"
+open_tools,code,mzm,mzm,code
 open_tools,code,mzm_Latn,mzm,"code, shortened to mzm"
 open_tools,code,mzn,mzn,code
 open_tools,code,mzn_Arab,mzn,"code, shortened to mzn"
+open_tools,code,mzw,mzw,code
 open_tools,code,mzw_Latn,mzw,"code, shortened to mzw"
 open_tools,code,mzz_Latn,mzz,"code, shortened to mzz"
 open_tools,code,nab_Latn,nab,"code, shortened to nab"
@@ -28481,16 +28647,20 @@ open_tools,code,nan_Latn,nan,"code, shortened to nan"
 open_tools,code,nao,nao,code
 open_tools,code,nap,nap,code
 open_tools,code,nap_Latn,nap,"code, shortened to nap"
+open_tools,code,naq,naq,code
 open_tools,code,naq_Latn,naq,"code, shortened to naq"
 open_tools,code,nas_Latn,nas,"code, shortened to nas"
 open_tools,code,nav_Latn,nv,"ISO 639-3 code, shortened to nav"
+open_tools,code,naw,naw,code
 open_tools,code,naw_Latn,naw,"code, shortened to naw"
 open_tools,code,naz,naz,code
 open_tools,code,nb,nb,code
 open_tools,code,nb-NO,nb,"code, shortened to nb"
+open_tools,code,nba,nba,code
 open_tools,code,nba_Latn,nba,"code, shortened to nba"
 open_tools,code,nbc_Latn,nbc,"code, shortened to nbc"
 open_tools,code,nbe_Latn,nbe,"code, shortened to nbe"
+open_tools,code,nbl,nr,ISO 639-3 code
 open_tools,code,nbl_Latn,nr,"ISO 639-3 code, shortened to nbl"
 open_tools,code,nbq_Latn,nbq,"code, shortened to nbq"
 open_tools,code,nbu_Latn,nbu,"code, shortened to nbu"
@@ -28507,12 +28677,15 @@ open_tools,code,ncl_Latn,ncl,"code, shortened to ncl"
 open_tools,code,ncq_Laoo,ncq,"code, shortened to ncq"
 open_tools,code,ncr,ncr,code
 open_tools,code,nct_Latn,nct,"code, shortened to nct"
+open_tools,code,ncu,ncu,code
 open_tools,code,ncu_Latn,ncu,"code, shortened to ncu"
 open_tools,code,ncx,ncx,code
 open_tools,code,ncx_Latn,ncx,"code, shortened to ncx"
 open_tools,code,nd,nd,code
 open_tools,code,ndb,ndb,code
+open_tools,code,ndc,ndc,code
 open_tools,code,ndc_Latn,ndc,"code, shortened to ndc"
+open_tools,code,nde,nd,ISO 639-3 code
 open_tools,code,nde_Latn,nd,"ISO 639-3 code, shortened to nde"
 open_tools,code,ndg,ndg,code
 open_tools,code,ndh,ndh,code
@@ -28523,6 +28696,7 @@ open_tools,code,ndj,ndj,code
 open_tools,code,ndj_Latn,ndj,"code, shortened to ndj"
 open_tools,code,ndk,ndk,code
 open_tools,code,ndm,ndm,code
+open_tools,code,ndo,ng,ISO 639-3 code
 open_tools,code,ndo_Latn,ng,"ISO 639-3 code, shortened to ndo"
 open_tools,code,ndp,ndp,code
 open_tools,code,ndp_Latn,ndp,"code, shortened to ndp"
@@ -28534,6 +28708,7 @@ open_tools,code,ndu,ndu,code
 open_tools,code,ndv,ndv,code
 open_tools,code,ndy,ndy,code
 open_tools,code,ndy_Latn,ndy,"code, shortened to ndy"
+open_tools,code,ndz,ndz,code
 open_tools,code,ndz_Latn,ndz,"code, shortened to ndz"
 open_tools,code,ne,ne,code
 open_tools,code,ne-NP,ne,"code, shortened to ne"
@@ -28550,9 +28725,11 @@ open_tools,code,nfu,nfu,code
 open_tools,code,ng,ng,code
 open_tools,code,ngb,ngb,code
 open_tools,code,ngb_Latn,ngb,"code, shortened to ngb"
+open_tools,code,ngc,ngc,code
 open_tools,code,ngc_Latn,ngc,"code, shortened to ngc"
 open_tools,code,nge,nge,code
 open_tools,code,ngj,ngj,code
+open_tools,code,ngl,ngl,code
 open_tools,code,ngl_Latn,ngl,"code, shortened to ngl"
 open_tools,code,ngn,ngn,code
 open_tools,code,ngo,,not matched
@@ -28579,6 +28756,7 @@ open_tools,code,nhn,nhn,code
 open_tools,code,nho_Latn,nho,"code, shortened to nho"
 open_tools,code,nhp,nhp,code
 open_tools,code,nhq,nhq,code
+open_tools,code,nhr,nhr,code
 open_tools,code,nhr_Latn,nhr,"code, shortened to nhr"
 open_tools,code,nht,nht,code
 open_tools,code,nhu,nhu,code
@@ -28602,6 +28780,7 @@ open_tools,code,nii_Latn,nii,"code, shortened to nii"
 open_tools,code,nij_Latn,nij,"code, shortened to nij"
 open_tools,code,nim,nim,code
 open_tools,code,nim_Latn,nim,"code, shortened to nim"
+open_tools,code,nin,nin,code
 open_tools,code,nin_Latn,nin,"code, shortened to nin"
 open_tools,code,nio_Cyrl,nio,"code, shortened to nio"
 open_tools,code,niq_Latn,niq,"code, shortened to niq"
@@ -28620,6 +28799,7 @@ open_tools,code,njn_Latn,njn,"code, shortened to njn"
 open_tools,code,njo_Latn,njo,"code, shortened to njo"
 open_tools,code,njy,njy,code
 open_tools,code,njz_Latn,njz,"code, shortened to njz"
+open_tools,code,nka,nka,code
 open_tools,code,nkc,nkc,code
 open_tools,code,nkf_Latn,nkf,"code, shortened to nkf"
 open_tools,code,nki_Latn,nki,"code, shortened to nki"
@@ -28627,6 +28807,9 @@ open_tools,code,nko,nko,code
 open_tools,code,nko_Latn,nko,"code, shortened to nko"
 open_tools,code,nkt,nkt,code
 open_tools,code,nl,nl,code
+open_tools,code,nl-BE,nl,"code, shortened to nl"
+open_tools,code,nl-NL,nl,"code, shortened to nl"
+open_tools,code,nl-NL-formal,nl,"code, shortened to nl"
 open_tools,code,nl_NL,nl,"code, shortened to nl"
 open_tools,code,nla,nla,code
 open_tools,code,nla_Latn,nla,"code, shortened to nla"
@@ -28663,6 +28846,7 @@ open_tools,code,nno_Latn,nn,"ISO 639-3 code, shortened to nno"
 open_tools,code,nnp_Latn,nnp,"code, shortened to nnp"
 open_tools,code,nnq,nnq,code
 open_tools,code,nnq_Latn,nnq,"code, shortened to nnq"
+open_tools,code,nnw,nnw,code
 open_tools,code,nnw_Latn,nnw,"code, shortened to nnw"
 open_tools,code,nnz,nnz,code
 open_tools,code,no,nb,"macrolanguage, to its chosen member"
@@ -28689,6 +28873,7 @@ open_tools,code,nov_Latn,,not matched
 open_tools,code,now,now,code
 open_tools,code,noy,noy,code
 open_tools,code,nph_Latn,nph,"code, shortened to nph"
+open_tools,code,npi,ne,member scored with its macrolanguage
 open_tools,code,npi_Deva,ne,"member scored with its macrolanguage, shortened to npi"
 open_tools,code,npi_Latn,ne,"member scored with its macrolanguage, shortened to npi"
 open_tools,code,npl,npl,code
@@ -28703,6 +28888,7 @@ open_tools,code,nrf_Latn,nrf,"code, shortened to nrf"
 open_tools,code,nri_Latn,nri,"code, shortened to nri"
 open_tools,code,nrm_Latn,nrm,"code, shortened to nrm"
 open_tools,code,nsa_Latn,nsa,"code, shortened to nsa"
+open_tools,code,nse,nse,code
 open_tools,code,nse_Latn,nse,"code, shortened to nse"
 open_tools,code,nsh,nsh,code
 open_tools,code,nsk,nsk,code
@@ -28719,6 +28905,7 @@ open_tools,code,nsu_Latn,nsu,"code, shortened to nsu"
 open_tools,code,nsz,nsz,code
 open_tools,code,ntk,ntk,code
 open_tools,code,ntp_Latn,ntp,"code, shortened to ntp"
+open_tools,code,ntr,ntr,code
 open_tools,code,ntr_Latn,ntr,"code, shortened to ntr"
 open_tools,code,ntu_Latn,ntu,"code, shortened to ntu"
 open_tools,code,nuj,nuj,code
@@ -28736,6 +28923,7 @@ open_tools,code,nv,nv,code
 open_tools,code,nv-Latn,nv,"code, shortened to nv"
 open_tools,code,nvm_Latn,nvm,"code, shortened to nvm"
 open_tools,code,nvo,nvo,code
+open_tools,code,nwb,nwb,code
 open_tools,code,nwb_Latn,nwb,"code, shortened to nwb"
 open_tools,code,nwe,nwe,code
 open_tools,code,nwi_Latn,nwi,"code, shortened to nwi"
@@ -28745,8 +28933,12 @@ open_tools,code,nxd_Latn,nxd,"code, shortened to nxd"
 open_tools,code,nxi,nxi,code
 open_tools,code,nxq-Lisu,nxq,"code, shortened to nxq"
 open_tools,code,ny,ny,code
+open_tools,code,nya,ny,ISO 639-3 code
 open_tools,code,nya_Latn,ny,"ISO 639-3 code, shortened to nya"
+open_tools,code,nyb,nyb,code
 open_tools,code,nyc,nyc,code
+open_tools,code,nyd,nyd,code
+open_tools,code,nyf,nyf,code
 open_tools,code,nyf-Latn,nyf,"code, shortened to nyf"
 open_tools,code,nyf_Latn,nyf,"code, shortened to nyf"
 open_tools,code,nyg,nyg,code
@@ -28759,6 +28951,7 @@ open_tools,code,nyn,nyn,code
 open_tools,code,nyn_Latn,nyn,"code, shortened to nyn"
 open_tools,code,nyo,nyo,code
 open_tools,code,nyo_Latn,nyo,"code, shortened to nyo"
+open_tools,code,nyu,nyu,code
 open_tools,code,nyu_Latn,nyu,"code, shortened to nyu"
 open_tools,code,nyy,nyy,code
 open_tools,code,nyy_Latn,nyy,"code, shortened to nyy"
@@ -28783,9 +28976,11 @@ open_tools,code,oci,oc,ISO 639-3 code
 open_tools,code,oci_Latn,oc,"ISO 639-3 code, shortened to oci"
 open_tools,code,ocu,ocu,code
 open_tools,code,odk,odk,code
+open_tools,code,odu,odu,code
 open_tools,code,odu-Latn,odu,"code, shortened to odu"
 open_tools,code,ogb-Latn,ogb,"code, shortened to ogb"
 open_tools,code,ogc-Latn,ogc,"code, shortened to ogc"
+open_tools,code,ogo,ogo,code
 open_tools,code,ogo-Latn,ogo,"code, shortened to ogo"
 open_tools,code,ogo_Latn,ogo,"code, shortened to ogo"
 open_tools,code,ohu-Hung,,not matched
@@ -28795,7 +28990,9 @@ open_tools,code,ojb_Cans,ojb,"code, shortened to ojb"
 open_tools,code,ojb_Latn,ojb,"code, shortened to ojb"
 open_tools,code,ojs,ojs,code
 open_tools,code,oka,oka,code
+open_tools,code,oke,oke,code
 open_tools,code,oke_Latn,oke,"code, shortened to oke"
+open_tools,code,okr,okr,code
 open_tools,code,okr-Latn,okr,"code, shortened to okr"
 open_tools,code,oku,oku,code
 open_tools,code,oku_Latn,oku,"code, shortened to oku"
@@ -28825,8 +29022,10 @@ open_tools,code,or_IN,or,"code, shortened to or"
 open_tools,code,orc,orc,code
 open_tools,code,orc-Latn,orc,"code, shortened to orc"
 open_tools,code,ori,or,ISO 639-3 code
+open_tools,code,orm,om,ISO 639-3 code
 open_tools,code,oru,oru,code
 open_tools,code,orv_Cyrl,,not matched
+open_tools,code,ory,or,member scored with its macrolanguage
 open_tools,code,ory_Latn,or,"member scored with its macrolanguage, shortened to ory"
 open_tools,code,ory_Orya,or,"member scored with its macrolanguage, shortened to ory"
 open_tools,code,os,os,code
@@ -28894,6 +29093,7 @@ open_tools,code,pcd,pcd,code
 open_tools,code,pcd_Latn,pcd,"code, shortened to pcd"
 open_tools,code,pci-Orya,pci,"code, shortened to pci"
 open_tools,code,pck_Latn,pck,"code, shortened to pck"
+open_tools,code,pcm,pcm,code
 open_tools,code,pcm_Latn,pcm,"code, shortened to pcm"
 open_tools,code,pdc,pdc,code
 open_tools,code,pdc_Latn,pdc,"code, shortened to pdc"
@@ -28901,6 +29101,7 @@ open_tools,code,pdt,pdt,code
 open_tools,code,pdt_Latn,pdt,"code, shortened to pdt"
 open_tools,code,pdu,pdu,code
 open_tools,code,peg,peg,code
+open_tools,code,pem,pem,code
 open_tools,code,pem_Latn,pem,"code, shortened to pem"
 open_tools,code,peo,,not matched
 open_tools,code,pes,fa,member scored with its macrolanguage
@@ -28931,11 +29132,14 @@ open_tools,code,piu-Latn-419,piu,"code, shortened to piu"
 open_tools,code,piw,piw,code
 open_tools,code,pjt-Latn,pjt,"code, shortened to pjt"
 open_tools,code,pjt_Latn,pjt,"code, shortened to pjt"
+open_tools,code,pkb,pkb,code
 open_tools,code,pkb-Latn,pkb,"code, shortened to pkb"
 open_tools,code,pkb_Latn,pkb,"code, shortened to pkb"
+open_tools,code,pko,pko,code
 open_tools,code,pko-Latn,pko,"code, shortened to pko"
 open_tools,code,pkp-Latn,pkp,"code, shortened to pkp"
 open_tools,code,pl,pl,code
+open_tools,code,pl-PL,pl,"code, shortened to pl"
 open_tools,code,pl_PL,pl,"code, shortened to pl"
 open_tools,code,plc-Latn,plc,"code, shortened to plc"
 open_tools,code,plg_Latn,plg,"code, shortened to plg"
@@ -29004,9 +29208,11 @@ open_tools,code,psi,psi,code
 open_tools,code,pss_Latn,pss,"code, shortened to pss"
 open_tools,code,pst,pst,code
 open_tools,code,pt,pt,code
+open_tools,code,pt-AO,pt,"code, shortened to pt"
 open_tools,code,pt-BR,pt,"code, shortened to pt"
 open_tools,code,pt-br,pt,"code, shortened to pt"
 open_tools,code,pt-PT,pt,"code, shortened to pt"
+open_tools,code,pt-PT-ao90,pt,"code, shortened to pt"
 open_tools,code,pt_BR,pt,"code, shortened to pt"
 open_tools,code,pt_PT,pt,"code, shortened to pt"
 open_tools,code,ptp_Latn,ptp,"code, shortened to ptp"
@@ -29104,6 +29310,7 @@ open_tools,code,qya,,not matched
 open_tools,code,rab,rab,code
 open_tools,code,rad,rad,code
 open_tools,code,rad_Latn,rad,"code, shortened to rad"
+open_tools,code,rag,rag,code
 open_tools,code,rai_Latn,rai,"code, shortened to rai"
 open_tools,code,raj,rwr,crosswalk.csv
 open_tools,code,rap_Latn,rap,"code, shortened to rap"
@@ -29120,6 +29327,7 @@ open_tools,code,rcf_Latn,rcf,"code, shortened to rcf"
 open_tools,code,reg,reg,code
 open_tools,code,rej-Rjng,rej,"code, shortened to rej"
 open_tools,code,rej_Latn,rej,"code, shortened to rej"
+open_tools,code,rel,rel,code
 open_tools,code,rel-Latn,rel,"code, shortened to rel"
 open_tools,code,rel_Latn,rel,"code, shortened to rel"
 open_tools,code,rgn,rgn,code
@@ -29157,10 +29365,12 @@ open_tools,code,rmy_Latn,rmy,"code, shortened to rmy"
 open_tools,code,rn,rn,code
 open_tools,code,rnd,rnd,code
 open_tools,code,rnd_Latn,rnd,"code, shortened to rnd"
+open_tools,code,rng,rng,code
 open_tools,code,rng_Latn,rng,"code, shortened to rng"
 open_tools,code,rnl_Latn,rnl,"code, shortened to rnl"
 open_tools,code,rnw,rnw,code
 open_tools,code,ro,ro,code
+open_tools,code,ro-RO,ro,"code, shortened to ro"
 open_tools,code,roa,,not matched
 open_tools,code,rof,rof,code
 open_tools,code,roh_Latn,rm,"ISO 639-3 code, shortened to roh"
@@ -29181,6 +29391,7 @@ open_tools,code,rtm_Latn,rtm,"code, shortened to rtm"
 open_tools,code,ru,ru,code
 open_tools,code,ru-Latn,ru,"code, shortened to ru"
 open_tools,code,ru-lv,ru,"code, shortened to ru"
+open_tools,code,ru-RU,ru,"code, shortened to ru"
 open_tools,code,ru_RU,ru,"code, shortened to ru"
 open_tools,code,rub,rub,code
 open_tools,code,rub_Latn,rub,"code, shortened to rub"
@@ -29224,6 +29435,7 @@ open_tools,code,sa-Tirh,sa,"code, shortened to sa"
 open_tools,code,sa_IN,sa,"code, shortened to sa"
 open_tools,code,saa,saa,code
 open_tools,code,sab_Latn,sab,"code, shortened to sab"
+open_tools,code,sag,sg,ISO 639-3 code
 open_tools,code,sag_Latn,sg,"ISO 639-3 code, shortened to sag"
 open_tools,code,sah,sah,code
 open_tools,code,sah-Cyrl-RU,sah,"code, shortened to sah"
@@ -29252,6 +29464,7 @@ open_tools,code,saz,saz,code
 open_tools,code,sba,sba,code
 open_tools,code,sba_Latn,sba,"code, shortened to sba"
 open_tools,code,sbb-Latn-419,sbb,"code, shortened to sbb"
+open_tools,code,sbd,sbd,code
 open_tools,code,sbd_Latn,sbd,"code, shortened to sbd"
 open_tools,code,sbe_Latn,sbe,"code, shortened to sbe"
 open_tools,code,sbj,sbj,code
@@ -29260,8 +29473,10 @@ open_tools,code,sbl-Latn,sbl,"code, shortened to sbl"
 open_tools,code,sbl_Latn,sbl,"code, shortened to sbl"
 open_tools,code,sbm,sbm,code
 open_tools,code,sbp,sbp,code
+open_tools,code,sbs,sbs,code
 open_tools,code,sbs_Latn,sbs,"code, shortened to sbs"
 open_tools,code,sbu-Tibt,sbu,"code, shortened to sbu"
+open_tools,code,sby,sby,code
 open_tools,code,sby_Latn,sby,"code, shortened to sby"
 open_tools,code,sc,sc,code
 open_tools,code,SCANDINAVIA,,not matched
@@ -29296,6 +29511,7 @@ open_tools,code,se-Latn,se,"code, shortened to se"
 open_tools,code,seb,seb,code
 open_tools,code,sec,sec,code
 open_tools,code,see-Latn,see,"code, shortened to see"
+open_tools,code,sef,sef,code
 open_tools,code,seg,seg,code
 open_tools,code,seh,seh,code
 open_tools,code,seh_Latn,seh,"code, shortened to seh"
@@ -29306,7 +29522,9 @@ open_tools,code,sel_Cyrl,sel,"code, shortened to sel"
 open_tools,code,sem,,not matched
 open_tools,code,ses,ses,code
 open_tools,code,ses_Latn,ses,"code, shortened to ses"
+open_tools,code,sev,sev,code
 open_tools,code,sey_Latn,sey,"code, shortened to sey"
+open_tools,code,sfw,sfw,code
 open_tools,code,sfw_Latn,sfw,"code, shortened to sfw"
 open_tools,code,sg,sg,code
 open_tools,code,sga,,not matched
@@ -29327,6 +29545,8 @@ open_tools,code,she,she,code
 open_tools,code,shi,shi,code
 open_tools,code,shi-Latn,shi,"code, shortened to shi"
 open_tools,code,shi_Latn,shi,"code, shortened to shi"
+open_tools,code,shj,shj,code
+open_tools,code,shk,shk,code
 open_tools,code,shk_Latn,shk,"code, shortened to shk"
 open_tools,code,shn,shn,code
 open_tools,code,shn-Tale,shn,"code, shortened to shn"
@@ -29343,11 +29563,14 @@ open_tools,code,shy,shy,code
 open_tools,code,shy-Tfng,shy,"code, shortened to shy"
 open_tools,code,shz,shz,code
 open_tools,code,si,si,code
+open_tools,code,si-LK,si,"code, shortened to si"
 open_tools,code,si_LK,si,"code, shortened to si"
 open_tools,code,sid,sid,code
 open_tools,code,sid-Ethi,sid,"code, shortened to sid"
 open_tools,code,sid_Latn,sid,"code, shortened to sid"
+open_tools,code,sig,sig,code
 open_tools,code,sig_Latn,sig,"code, shortened to sig"
+open_tools,code,sil,sil,code
 open_tools,code,sil_Latn,sil,"code, shortened to sil"
 open_tools,code,sim_Latn,sim,"code, shortened to sim"
 open_tools,code,simple,,not matched
@@ -29371,6 +29594,7 @@ open_tools,code,sjs-Latn,sjs,"code, shortened to sjs"
 open_tools,code,sju,sju,code
 open_tools,code,sju_Latn,sju,"code, shortened to sju"
 open_tools,code,sk,sk,code
+open_tools,code,sk-SK,sk,"code, shortened to sk"
 open_tools,code,sk_SK,sk,"code, shortened to sk"
 open_tools,code,skg_Latn,skg,"code, shortened to skg"
 open_tools,code,skj,skj,code
@@ -29380,6 +29604,7 @@ open_tools,code,skr-Guru,skr,"code, shortened to skr"
 open_tools,code,skr-Mult,skr,"code, shortened to skr"
 open_tools,code,skr_Arab,skr,"code, shortened to skr"
 open_tools,code,sl,sl,code
+open_tools,code,sl-SI,sl,"code, shortened to sl"
 open_tools,code,sl_SI,sl,"code, shortened to sl"
 open_tools,code,sla,,not matched
 open_tools,code,slc-Latn,slc,"code, shortened to slc"
@@ -29412,6 +29637,7 @@ open_tools,code,sms_Latn,sms,"code, shortened to sms"
 open_tools,code,smt_Latn,smt,"code, shortened to smt"
 open_tools,code,smy,smy,code
 open_tools,code,sn,sn,code
+open_tools,code,sna,sn,ISO 639-3 code
 open_tools,code,sna_Latn,sn,"ISO 639-3 code, shortened to sna"
 open_tools,code,snc_Latn,snc,"code, shortened to snc"
 open_tools,code,snd,sd,ISO 639-3 code
@@ -29420,11 +29646,13 @@ open_tools,code,snd_Deva,sd,"ISO 639-3 code, shortened to snd"
 open_tools,code,snd_Latn,sd,"ISO 639-3 code, shortened to snd"
 open_tools,code,snf,snf,code
 open_tools,code,snf_Latn,snf,"code, shortened to snf"
+open_tools,code,sng,sng,code
 open_tools,code,snk,snk,code
 open_tools,code,snl-Latn,snl,"code, shortened to snl"
 open_tools,code,snn-Latn-419,snn,"code, shortened to snn"
 open_tools,code,snn_Latn,snn,"code, shortened to snn"
 open_tools,code,snp_Latn,snp,"code, shortened to snp"
+open_tools,code,snw,snw,code
 open_tools,code,snw_Latn,snw,"code, shortened to snw"
 open_tools,code,sny_Latn,sny,"code, shortened to sny"
 open_tools,code,so,so,code
@@ -29436,11 +29664,14 @@ open_tools,code,sog,,not matched
 open_tools,code,sog-Mani,,not matched
 open_tools,code,sog-Sogo,,not matched
 open_tools,code,sok,sok,code
+open_tools,code,som,so,ISO 639-3 code
 open_tools,code,som_Latn,so,"ISO 639-3 code, shortened to som"
 open_tools,code,son,,not matched
+open_tools,code,sop,sop,code
 open_tools,code,sop_Latn,sop,"code, shortened to sop"
 open_tools,code,soq_Latn,soq,"code, shortened to soq"
 open_tools,code,sor,sor,code
+open_tools,code,sot,st,ISO 639-3 code
 open_tools,code,sot_Latn,st,"ISO 639-3 code, shortened to sot"
 open_tools,code,sox,sox,code
 open_tools,code,soy,soy,code
@@ -29471,8 +29702,10 @@ open_tools,code,sr,sr,code
 open_tools,code,sr-Glag,sr,"code, shortened to sr"
 open_tools,code,sr-Latn,sr,"code, shortened to sr"
 open_tools,code,sr-ME,sr,"code, shortened to sr"
+open_tools,code,sr-RS,sr,"code, shortened to sr"
 open_tools,code,srb-Orya,srb,"code, shortened to srb"
 open_tools,code,srb-Sora,srb,"code, shortened to srb"
+open_tools,code,srd,sc,ISO 639-3 code
 open_tools,code,srd_Latn,sc,"ISO 639-3 code, shortened to srd"
 open_tools,code,sri-Latn-419,sri,"code, shortened to sri"
 open_tools,code,sri_Latn,sri,"code, shortened to sri"
@@ -29502,6 +29735,7 @@ open_tools,code,ssf,ssf,code
 open_tools,code,ssg_Latn,ssg,"code, shortened to ssg"
 open_tools,code,ssl,ssl,code
 open_tools,code,ssp,,not matched
+open_tools,code,ssw,ss,ISO 639-3 code
 open_tools,code,ssw_Latn,ss,"ISO 639-3 code, shortened to ssw"
 open_tools,code,ssx_Latn,ssx,"code, shortened to ssx"
 open_tools,code,ssy,ssy,code
@@ -29533,6 +29767,7 @@ open_tools,code,suq,suq,code
 open_tools,code,suq-Ethi,suq,"code, shortened to suq"
 open_tools,code,sur,sur,code
 open_tools,code,sur_Latn,sur,"code, shortened to sur"
+open_tools,code,sus,sus,code
 open_tools,code,sus_Arab,sus,"code, shortened to sus"
 open_tools,code,sus_Latn,sus,"code, shortened to sus"
 open_tools,code,suw,suw,code
@@ -29557,7 +29792,9 @@ open_tools,code,swe_Latn,sv,"ISO 639-3 code, shortened to swe"
 open_tools,code,swf,swf,code
 open_tools,code,swg,swg,code
 open_tools,code,swg_Latn,swg,"code, shortened to swg"
+open_tools,code,swh,sw,member scored with its macrolanguage
 open_tools,code,swh_Latn,sw,"member scored with its macrolanguage, shortened to swh"
+open_tools,code,swk,swk,code
 open_tools,code,swk_Latn,swk,"code, shortened to swk"
 open_tools,code,swl,,not matched
 open_tools,code,swn-Latn,swn,"code, shortened to swn"
@@ -29565,6 +29802,7 @@ open_tools,code,swp_Latn,swp,"code, shortened to swp"
 open_tools,code,swq,swq,code
 open_tools,code,swv,swv,code
 open_tools,code,swy,swy,code
+open_tools,code,sxb,sxb,code
 open_tools,code,sxb_Latn,sxb,"code, shortened to sxb"
 open_tools,code,sxn_Latn,sxn,"code, shortened to sxn"
 open_tools,code,sxr,sxr,code
@@ -29589,11 +29827,14 @@ open_tools,code,szv,szv,code
 open_tools,code,szy,szy,code
 open_tools,code,szy_Latn,szy,"code, shortened to szy"
 open_tools,code,ta,ta,code
+open_tools,code,ta-IN,ta,"code, shortened to ta"
 open_tools,code,ta-Latn,ta,"code, shortened to ta"
+open_tools,code,ta-LK,ta,"code, shortened to ta"
 open_tools,code,ta_IN,ta,"code, shortened to ta"
 open_tools,code,tab,tab,code
 open_tools,code,tab_Cyrl,tab,"code, shortened to tab"
 open_tools,code,tac_Latn,tac,"code, shortened to tac"
+open_tools,code,tah,ty,ISO 639-3 code
 open_tools,code,tah_Latn,ty,"ISO 639-3 code, shortened to tah"
 open_tools,code,taj,taj,code
 open_tools,code,taj-Tibt,taj,"code, shortened to taj"
@@ -29640,7 +29881,9 @@ open_tools,code,tbz_Latn,tbz,"code, shortened to tbz"
 open_tools,code,tca-Latn-419,tca,"code, shortened to tca"
 open_tools,code,tca_Latn,tca,"code, shortened to tca"
 open_tools,code,tcb-Latn,tcb,"code, shortened to tcb"
+open_tools,code,tcc,tcc,code
 open_tools,code,tcc_Latn,tcc,"code, shortened to tcc"
+open_tools,code,tcd,tcd,code
 open_tools,code,tce-Latn,tce,"code, shortened to tce"
 open_tools,code,tcf_Latn,tcf,"code, shortened to tcf"
 open_tools,code,tcs,tcs,code
@@ -29662,6 +29905,7 @@ open_tools,code,tdx_Latn,tdx,"code, shortened to tdx"
 open_tools,code,te,te,code
 open_tools,code,te_IN,te,"code, shortened to te"
 open_tools,code,tea,tea,code
+open_tools,code,ted,ted,code
 open_tools,code,ted_Latn,ted,"code, shortened to ted"
 open_tools,code,tee_Latn,tee,"code, shortened to tee"
 open_tools,code,tel,te,ISO 639-3 code
@@ -29676,6 +29920,7 @@ open_tools,code,tes,tes,code
 open_tools,code,tet,tet,code
 open_tools,code,tet_Latn,tet,"code, shortened to tet"
 open_tools,code,tew_Latn,tew,"code, shortened to tew"
+open_tools,code,tex,tex,code
 open_tools,code,tez-Latn,tez,"code, shortened to tez"
 open_tools,code,tfr_Latn,tfr,"code, shortened to tfr"
 open_tools,code,tg,tg,code
@@ -29689,6 +29934,7 @@ open_tools,code,tgp_Latn,tgp,"code, shortened to tgp"
 open_tools,code,tgt-Hano,tgt,"code, shortened to tgt"
 open_tools,code,tgt-Latn,tgt,"code, shortened to tgt"
 open_tools,code,tgt-Tagb,tgt,"code, shortened to tgt"
+open_tools,code,tgw,tgw,code
 open_tools,code,tgx,tgx,code
 open_tools,code,th,th,code
 open_tools,code,th_TH,th,"code, shortened to th"
@@ -29696,6 +29942,7 @@ open_tools,code,tha,th,ISO 639-3 code
 open_tools,code,tha_Thai,th,"ISO 639-3 code, shortened to tha"
 open_tools,code,the,the,code
 open_tools,code,thf,thf,code
+open_tools,code,thk,thk,code
 open_tools,code,thk-Latn,thk,"code, shortened to thk"
 open_tools,code,thk_Latn,thk,"code, shortened to thk"
 open_tools,code,thl,thl,code
@@ -29735,6 +29982,7 @@ open_tools,code,tk,tk,code
 open_tools,code,tk-Arab,tk,"code, shortened to tk"
 open_tools,code,tk-Cyrl,tk,"code, shortened to tk"
 open_tools,code,tk-Latn,tk,"code, shortened to tk"
+open_tools,code,tke,tke,code
 open_tools,code,tke_Latn,tke,"code, shortened to tke"
 open_tools,code,tkl_Latn,tkl,"code, shortened to tkl"
 open_tools,code,tkr_Cyrl,tkr,"code, shortened to tkr"
@@ -29777,7 +30025,9 @@ open_tools,code,tob-Latn,tob,"code, shortened to tob"
 open_tools,code,tob_Latn,tob,"code, shortened to tob"
 open_tools,code,toc_Latn,toc,"code, shortened to toc"
 open_tools,code,tod_Latn,tod,"code, shortened to tod"
+open_tools,code,tog,tog,code
 open_tools,code,tog_Latn,tog,"code, shortened to tog"
+open_tools,code,toh,toh,code
 open_tools,code,toh_Latn,toh,"code, shortened to toh"
 open_tools,code,toi,toi,code
 open_tools,code,toi_Latn,toi,"code, shortened to toi"
@@ -29792,6 +30042,7 @@ open_tools,code,toz,toz,code
 open_tools,code,tpa_Latn,tpa,"code, shortened to tpa"
 open_tools,code,tpi,tpi,code
 open_tools,code,tpi_Latn,tpi,"code, shortened to tpi"
+open_tools,code,tpm,tpm,code
 open_tools,code,tpm_Latn,tpm,"code, shortened to tpm"
 open_tools,code,tpn_Latn,tpn,"code, shortened to tpn"
 open_tools,code,tpp_Latn,tpp,"code, shortened to tpp"
@@ -29801,6 +30052,7 @@ open_tools,code,tpw_Latn,tpw,"code, shortened to tpw"
 open_tools,code,tpz_Latn,tpz,"code, shortened to tpz"
 open_tools,code,tqo_Latn,tqo,"code, shortened to tqo"
 open_tools,code,tr,tr,code
+open_tools,code,tr-TR,tr,"code, shortened to tr"
 open_tools,code,tr_TR,tr,"code, shortened to tr"
 open_tools,code,trc_Latn,trc,"code, shortened to trc"
 open_tools,code,trj,trj,code
@@ -29818,6 +30070,7 @@ open_tools,code,trv_Latn,trv,"code, shortened to trv"
 open_tools,code,trw,trw,code
 open_tools,code,ts,ts,code
 open_tools,code,tsb,tsb,code
+open_tools,code,tsc,tsc,code
 open_tools,code,tsc_Latn,tsc,"code, shortened to tsc"
 open_tools,code,tsd,tsd,code
 open_tools,code,tsg,tsg,code
@@ -29828,12 +30081,15 @@ open_tools,code,tsi-Latn,tsi,"code, shortened to tsi"
 open_tools,code,tsj-Tibt,tsj,"code, shortened to tsj"
 open_tools,code,tsn,tn,ISO 639-3 code
 open_tools,code,tsn_Latn,tn,"ISO 639-3 code, shortened to tsn"
+open_tools,code,tso,ts,ISO 639-3 code
 open_tools,code,tso_Latn,ts,"ISO 639-3 code, shortened to tso"
 open_tools,code,tsu,tsu,code
+open_tools,code,tsw,tsw,code
 open_tools,code,tsw_Latn,tsw,"code, shortened to tsw"
 open_tools,code,tsz_Latn,tsz,"code, shortened to tsz"
 open_tools,code,tt,tt,code
 open_tools,code,tt-Cyrl,tt,"code, shortened to tt"
+open_tools,code,tt-RU,tt,"code, shortened to tt"
 open_tools,code,ttc_Latn,ttc,"code, shortened to ttc"
 open_tools,code,tte_Latn,tte,"code, shortened to tte"
 open_tools,code,ttf,ttf,code
@@ -29845,6 +30101,7 @@ open_tools,code,ttq-Latn,ttq,"code, shortened to ttq"
 open_tools,code,ttq-Tfng,ttq,"code, shortened to ttq"
 open_tools,code,ttq_Latn,ttq,"code, shortened to ttq"
 open_tools,code,ttq_Tfng,ttq,"code, shortened to ttq"
+open_tools,code,ttr,ttr,code
 open_tools,code,ttr-Latn,ttr,"code, shortened to ttr"
 open_tools,code,tuc_Latn,tuc,"code, shortened to tuc"
 open_tools,code,tue_Latn,tue,"code, shortened to tue"
@@ -29857,6 +30114,7 @@ open_tools,code,tuk,tk,ISO 639-3 code
 open_tools,code,tuk_Arab,tk,"ISO 639-3 code, shortened to tuk"
 open_tools,code,tuk_Cyrl,tk,"ISO 639-3 code, shortened to tuk"
 open_tools,code,tuk_Latn,tk,"ISO 639-3 code, shortened to tuk"
+open_tools,code,tul,tul,code
 open_tools,code,tul_Latn,tul,"code, shortened to tul"
 open_tools,code,tum,tum,code
 open_tools,code,tum_Latn,tum,"code, shortened to tum"
@@ -29867,6 +30125,7 @@ open_tools,code,tur,tr,ISO 639-3 code
 open_tools,code,tur_Latn,tr,"ISO 639-3 code, shortened to tur"
 open_tools,code,tus-Latn,tus,"code, shortened to tus"
 open_tools,code,tut,,not matched
+open_tools,code,tuv,tuv,code
 open_tools,code,tuv_Latn,tuv,"code, shortened to tuv"
 open_tools,code,tuy-Latn-419,tuy,"code, shortened to tuy"
 open_tools,code,tvk_Latn,tvk,"code, shortened to tvk"
@@ -29879,6 +30138,7 @@ open_tools,code,twb_Latn,twb,"code, shortened to twb"
 open_tools,code,twd,twd,code
 open_tools,code,twh,twh,code
 open_tools,code,twh-Tavt,twh,"code, shortened to twh"
+open_tools,code,twi,ak,member scored with its macrolanguage
 open_tools,code,twi_Latn,ak,"member scored with its macrolanguage, shortened to twi"
 open_tools,code,twn,twn,code
 open_tools,code,twn-Latn-419,twn,"code, shortened to twn"
@@ -29915,6 +30175,7 @@ open_tools,code,udm_Cyrl,udm,"code, shortened to udm"
 open_tools,code,udu_Latn,udu,"code, shortened to udu"
 open_tools,code,ug,ug,code
 open_tools,code,ug-Arab,ug,"code, shortened to ug"
+open_tools,code,ug-CN,ug,"code, shortened to ug"
 open_tools,code,uga,,not matched
 open_tools,code,uig,ug,ISO 639-3 code
 open_tools,code,uig_Arab,ug,"ISO 639-3 code, shortened to uig"
@@ -30119,6 +30380,7 @@ open_tools,code,usa_Latn,usa,"code, shortened to usa"
 open_tools,code,ush,ush,code
 open_tools,code,usk,usk,code
 open_tools,code,usp_Latn,usp,"code, shortened to usp"
+open_tools,code,uth,uth,code
 open_tools,code,uth_Latn,uth,"code, shortened to uth"
 open_tools,code,uvh_Latn,uvh,"code, shortened to uvh"
 open_tools,code,uvl_Latn,uvl,"code, shortened to uvl"
@@ -30126,13 +30388,16 @@ open_tools,code,uz,uz,code
 open_tools,code,uz-Cyrl,uz,"code, shortened to uz"
 open_tools,code,uz-Latn,uz,"code, shortened to uz"
 open_tools,code,uz-Sogd,uz,"code, shortened to uz"
+open_tools,code,uz-UZ,uz,"code, shortened to uz"
 open_tools,code,uzb,uz,ISO 639-3 code
 open_tools,code,uzb_cyrl,uz,"ISO 639-3 code, shortened to uzb"
+open_tools,code,uzn,uz,member scored with its macrolanguage
 open_tools,code,uzn-Cyrl,uz,"member scored with its macrolanguage, shortened to uzn"
 open_tools,code,uzn-Sogd,uz,"member scored with its macrolanguage, shortened to uzn"
 open_tools,code,uzn_Cyrl,uz,"member scored with its macrolanguage, shortened to uzn"
 open_tools,code,uzn_Latn,uz,"member scored with its macrolanguage, shortened to uzn"
 open_tools,code,uzs_Arab,uzs,"code, shortened to uzs"
+open_tools,code,vag,vag,code
 open_tools,code,vag_Latn,vag,"code, shortened to vag"
 open_tools,code,vai,vai,code
 open_tools,code,vai-Latn,vai,"code, shortened to vai"
@@ -30145,6 +30410,7 @@ open_tools,code,vec,vec,code
 open_tools,code,vec-Latn,vec,"code, shortened to vec"
 open_tools,code,vec_Latn,vec,"code, shortened to vec"
 open_tools,code,vem,vem,code
+open_tools,code,ven,ve,ISO 639-3 code
 open_tools,code,ven_Latn,ve,"ISO 639-3 code, shortened to ven"
 open_tools,code,vep,vep,code
 open_tools,code,vep_Latn,vep,"code, shortened to vep"
@@ -30158,13 +30424,16 @@ open_tools,code,vid,vid,code
 open_tools,code,vid_Latn,vid,"code, shortened to vid"
 open_tools,code,vie,vi,ISO 639-3 code
 open_tools,code,vie_Latn,vi,"ISO 639-3 code, shortened to vie"
+open_tools,code,vif,vif,code
 open_tools,code,vin,vin,code
 open_tools,code,viv_Latn,viv,"code, shortened to viv"
 open_tools,code,vkj,vkj,code
 open_tools,code,vls,vls,code
 open_tools,code,vls_Latn,vls,"code, shortened to vls"
 open_tools,code,vmf,vmf,code
+open_tools,code,vmk,vmk,code
 open_tools,code,vmk_Latn,vmk,"code, shortened to vmk"
+open_tools,code,vmw,vmw,code
 open_tools,code,vmw_Latn,vmw,"code, shortened to vmw"
 open_tools,code,vmy_Latn,vmy,"code, shortened to vmy"
 open_tools,code,vo,,not matched
@@ -30202,6 +30471,7 @@ open_tools,code,wbm_Latn,wbm,"code, shortened to wbm"
 open_tools,code,wbp_Latn,wbp,"code, shortened to wbp"
 open_tools,code,wbr,wbr,code
 open_tools,code,wca-Latn-419,wca,"code, shortened to wca"
+open_tools,code,wec,wec,code
 open_tools,code,wed_Latn,wed,"code, shortened to wed"
 open_tools,code,weh,weh,code
 open_tools,code,wep,wep,code
@@ -30211,6 +30481,7 @@ open_tools,code,wes_Latn,wes,"code, shortened to wes"
 open_tools,code,wew_Latn,wew,"code, shortened to wew"
 open_tools,code,whg_Latn,whg,"code, shortened to whg"
 open_tools,code,whk_Latn,whk,"code, shortened to whk"
+open_tools,code,wib,wib,code
 open_tools,code,wib_Latn,wib,"code, shortened to wib"
 open_tools,code,wim_Latn,wim,"code, shortened to wim"
 open_tools,code,wiu_Latn,wiu,"code, shortened to wiu"
@@ -30223,6 +30494,7 @@ open_tools,code,wlx,wlx,code
 open_tools,code,wlx_Latn,wlx,"code, shortened to wlx"
 open_tools,code,wme,wme,code
 open_tools,code,wmt_Latn,wmt,"code, shortened to wmt"
+open_tools,code,wmw,wmw,code
 open_tools,code,wmw_Latn,wmw,"code, shortened to wmw"
 open_tools,code,wnc_Latn,wnc,"code, shortened to wnc"
 open_tools,code,wnu_Latn,wnu,"code, shortened to wnu"
@@ -30234,6 +30506,7 @@ open_tools,code,wof,wof,code
 open_tools,code,wok,wok,code
 open_tools,code,wol,wo,ISO 639-3 code
 open_tools,code,wol_Latn,wo,"ISO 639-3 code, shortened to wol"
+open_tools,code,won,won,code
 open_tools,code,wos_Latn,wos,"code, shortened to wos"
 open_tools,code,wrk_Latn,wrk,"code, shortened to wrk"
 open_tools,code,wrs_Latn,wrs,"code, shortened to wrs"
@@ -30268,6 +30541,7 @@ open_tools,code,xed,xed,code
 open_tools,code,xed_Latn,xed,"code, shortened to xed"
 open_tools,code,xex,,not matched
 open_tools,code,xh,xh,code
+open_tools,code,xho,xh,ISO 639-3 code
 open_tools,code,xho_Latn,xh,"ISO 639-3 code, shortened to xho"
 open_tools,code,xhr,,not matched
 open_tools,code,xis,xis,code
@@ -30293,14 +30567,17 @@ open_tools,code,xnn-Latn,xnn,"code, shortened to xnn"
 open_tools,code,xnn_Latn,xnn,"code, shortened to xnn"
 open_tools,code,xnr,xnr,code
 open_tools,code,xnr-Takr,xnr,"code, shortened to xnr"
+open_tools,code,xnz,xnz,code
 open_tools,code,xnz-Copt,xnz,"code, shortened to xnz"
 open_tools,code,xog,xog,code
 open_tools,code,xog_Latn,xog,"code, shortened to xog"
 open_tools,code,xom,xom,code
+open_tools,code,xon,xon,code
 open_tools,code,xon_Latn,xon,"code, shortened to xon"
 open_tools,code,xpe,xpe,code
 open_tools,code,xpr,,not matched
 open_tools,code,xpu,,not matched
+open_tools,code,xrb,xrb,code
 open_tools,code,xrb_Latn,xrb,"code, shortened to xrb"
 open_tools,code,xsa,,not matched
 open_tools,code,xsa-Sarb,,not matched
@@ -30317,6 +30594,7 @@ open_tools,code,xsr_Deva,xsr,"code, shortened to xsr"
 open_tools,code,xsu-Latn-419,xsu,"code, shortened to xsu"
 open_tools,code,xsu_Latn,xsu,"code, shortened to xsu"
 open_tools,code,xsy,xsy,code
+open_tools,code,xtc,xtc,code
 open_tools,code,xtd_Latn,xtd,"code, shortened to xtd"
 open_tools,code,xtm_Latn,xtm,"code, shortened to xtm"
 open_tools,code,xtn_Latn,xtn,"code, shortened to xtn"
@@ -30332,10 +30610,12 @@ open_tools,code,yab-Latn-419,yab,"code, shortened to yab"
 open_tools,code,yad_Latn,yad,"code, shortened to yad"
 open_tools,code,yae-Latn-419,yae,"code, shortened to yae"
 open_tools,code,yak-Latn,yak,"code, shortened to yak"
+open_tools,code,yal,yal,code
 open_tools,code,yal_Latn,yal,"code, shortened to yal"
 open_tools,code,yam,yam,code
 open_tools,code,yam_Latn,yam,"code, shortened to yam"
 open_tools,code,yan_Latn,yan,"code, shortened to yan"
+open_tools,code,yao,yao,code
 open_tools,code,yao_Latn,yao,"code, shortened to yao"
 open_tools,code,yap,yap,code
 open_tools,code,yap-Latn,yap,"code, shortened to yap"
@@ -30349,6 +30629,7 @@ open_tools,code,yav,yav,code
 open_tools,code,yaz,yaz,code
 open_tools,code,yaz-Latn,yaz,"code, shortened to yaz"
 open_tools,code,yaz_Latn,yaz,"code, shortened to yaz"
+open_tools,code,yba,yba,code
 open_tools,code,ybb,ybb,code
 open_tools,code,ybb_Latn,ybb,"code, shortened to ybb"
 open_tools,code,ybe-Ougr,ybe,"code, shortened to ybe"
@@ -30377,12 +30658,14 @@ open_tools,code,yna-Plrd,yna,"code, shortened to yna"
 open_tools,code,yo,yo,code
 open_tools,code,yo-Latn,yo,"code, shortened to yo"
 open_tools,code,yog-Latn,yog,"code, shortened to yog"
+open_tools,code,yom,yom,code
 open_tools,code,yom_Latn,yom,"code, shortened to yom"
 open_tools,code,yon_Latn,yon,"code, shortened to yon"
 open_tools,code,yor,yo,ISO 639-3 code
 open_tools,code,yor_Latn,yo,"ISO 639-3 code, shortened to yor"
 open_tools,code,yot-Latn-419,yot,"code, shortened to yot"
 open_tools,code,yrb_Latn,yrb,"code, shortened to yrb"
+open_tools,code,yre,yre,code
 open_tools,code,yre_Latn,yre,"code, shortened to yre"
 open_tools,code,yrk,yrk,code
 open_tools,code,yrk_Cyrl,yrk,"code, shortened to yrk"
@@ -30442,6 +30725,7 @@ open_tools,code,zay,zay,code
 open_tools,code,zay-Ethi,zay,"code, shortened to zay"
 open_tools,code,zca,zca,code
 open_tools,code,zca_Latn,zca,"code, shortened to zca"
+open_tools,code,zdj,zdj,code
 open_tools,code,zdj_Latn,zdj,"code, shortened to zdj"
 open_tools,code,zea,zea,code
 open_tools,code,zea_Latn,zea,"code, shortened to zea"
@@ -30455,6 +30739,7 @@ open_tools,code,zh,cmn,crosswalk.csv
 open_tools,code,ZH,cmn,crosswalk.csv
 open_tools,code,zh-Bopo,cmn,"crosswalk.csv, shortened to zh"
 open_tools,code,zh-CN,cmn,crosswalk.csv
+open_tools,code,zh-HK,yue,crosswalk.csv
 open_tools,code,zh-Latn,cmn,"crosswalk.csv, shortened to zh"
 open_tools,code,zh-Latn-CN,cmn,"crosswalk.csv, shortened to zh-cn"
 open_tools,code,zh-Phag-CN,cmn,"crosswalk.csv, shortened to zh-cn"
@@ -30550,6 +30835,7 @@ open_tools,code,zty,zty,code
 open_tools,code,zty_Latn,zty,"code, shortened to zty"
 open_tools,code,zu,zu,code
 open_tools,code,zu_ZA,zu,"code, shortened to zu"
+open_tools,code,zul,zu,ISO 639-3 code
 open_tools,code,zul_Latn,zu,"ISO 639-3 code, shortened to zul"
 open_tools,code,zuy,zuy,code
 open_tools,code,zwa,zwa,code
@@ -30562,46 +30848,141 @@ open_tools,code,zyb_Latn,za,"member scored with its macrolanguage, shortened to 
 open_tools,code,zyj,zyj,code
 open_tools,code,zyp_Latn,zyp,"code, shortened to zyp"
 open_tools,code,zza,diq,"macrolanguage, to its most-spoken member"
+open_tools,speech locale,afr,af,ISO 639-3 code
+open_tools,speech locale,amh,am,ISO 639-3 code
 open_tools,speech locale,ar-JO,apc,crosswalk_speech.csv
+open_tools,speech locale,arb,ar,member scored with its macrolanguage
+open_tools,speech locale,ary,ary,code
+open_tools,speech locale,arz,arz,code
+open_tools,speech locale,asm,as,ISO 639-3 code
+open_tools,speech locale,azj,az,member scored with its macrolanguage
+open_tools,speech locale,bel,be,ISO 639-3 code
+open_tools,speech locale,ben,bn,ISO 639-3 code
+open_tools,speech locale,bos,bs,ISO 639-3 code
+open_tools,speech locale,bul,bg,ISO 639-3 code
 open_tools,speech locale,ca-ES,ca,"code, shortened to ca"
+open_tools,speech locale,cat,ca,ISO 639-3 code
+open_tools,speech locale,ceb,ceb,code
+open_tools,speech locale,ces,cs,ISO 639-3 code
+open_tools,speech locale,ckb,ckb,code
+open_tools,speech locale,cmn,cmn,code
 open_tools,speech locale,cs-CZ,cs,"code, shortened to cs"
 open_tools,speech locale,cy-GB,cy,"code, shortened to cy"
+open_tools,speech locale,cym,cy,ISO 639-3 code
 open_tools,speech locale,da-DK,da,"code, shortened to da"
+open_tools,speech locale,dan,da,ISO 639-3 code
 open_tools,speech locale,de-DE,de,"code, shortened to de"
+open_tools,speech locale,deu,de,ISO 639-3 code
 open_tools,speech locale,el-GR,el,"code, shortened to el"
+open_tools,speech locale,ell,el,ISO 639-3 code
+open_tools,speech locale,eng,en,ISO 639-3 code
 open_tools,speech locale,es-AR,es,"code, shortened to es"
 open_tools,speech locale,es-ES,es,"code, shortened to es"
 open_tools,speech locale,es-MX,es,"code, shortened to es"
+open_tools,speech locale,est,et,ISO 639-3 code
+open_tools,speech locale,eus,eu,ISO 639-3 code
 open_tools,speech locale,fa-IR,fa,"code, shortened to fa"
 open_tools,speech locale,fi-FI,fi,"code, shortened to fi"
+open_tools,speech locale,fin,fi,ISO 639-3 code
 open_tools,speech locale,fr-FR,fr,"code, shortened to fr"
+open_tools,speech locale,fra,fr,ISO 639-3 code
+open_tools,speech locale,gaz,om,member scored with its macrolanguage
+open_tools,speech locale,gle,ga,ISO 639-3 code
+open_tools,speech locale,glg,gl,ISO 639-3 code
+open_tools,speech locale,guj,gu,ISO 639-3 code
+open_tools,speech locale,heb,he,ISO 639-3 code
 open_tools,speech locale,hi-IN,hi,"code, shortened to hi"
+open_tools,speech locale,hin,hi,ISO 639-3 code
+open_tools,speech locale,hrv,hr,ISO 639-3 code
 open_tools,speech locale,hu-HU,hu,"code, shortened to hu"
+open_tools,speech locale,hun,hu,ISO 639-3 code
+open_tools,speech locale,hye,hy,ISO 639-3 code
+open_tools,speech locale,ibo,ig,ISO 639-3 code
+open_tools,speech locale,ind,id,ISO 639-3 code
 open_tools,speech locale,is-IS,is,"code, shortened to is"
+open_tools,speech locale,isl,is,ISO 639-3 code
 open_tools,speech locale,it-IT,it,"code, shortened to it"
+open_tools,speech locale,ita,it,ISO 639-3 code
+open_tools,speech locale,jav,jv,ISO 639-3 code
+open_tools,speech locale,jpn,ja,ISO 639-3 code
 open_tools,speech locale,ka-GE,ka,"code, shortened to ka"
+open_tools,speech locale,kan,kn,ISO 639-3 code
+open_tools,speech locale,kat,ka,ISO 639-3 code
+open_tools,speech locale,kaz,kk,ISO 639-3 code
+open_tools,speech locale,khk,mn,member scored with its macrolanguage
+open_tools,speech locale,khm,km,ISO 639-3 code
+open_tools,speech locale,kir,ky,ISO 639-3 code
 open_tools,speech locale,kk-KZ,kk,"code, shortened to kk"
+open_tools,speech locale,kor,ko,ISO 639-3 code
+open_tools,speech locale,lao,lo,ISO 639-3 code
 open_tools,speech locale,lb-LU,lb,"code, shortened to lb"
+open_tools,speech locale,lit,lt,ISO 639-3 code
+open_tools,speech locale,lug,lg,ISO 639-3 code
+open_tools,speech locale,luo,luo,code
 open_tools,speech locale,lv-LV,lv,"code, shortened to lv"
+open_tools,speech locale,lvs,lv,member scored with its macrolanguage
+open_tools,speech locale,mai,mai,code
+open_tools,speech locale,mal,ml,ISO 639-3 code
+open_tools,speech locale,mar,mr,ISO 639-3 code
+open_tools,speech locale,mkd,mk,ISO 639-3 code
 open_tools,speech locale,ml-IN,ml,"code, shortened to ml"
+open_tools,speech locale,mlt,mt,ISO 639-3 code
+open_tools,speech locale,mni,mni,code
+open_tools,speech locale,mya,my,ISO 639-3 code
 open_tools,speech locale,ne-NP,ne,"code, shortened to ne"
 open_tools,speech locale,nl-BE,nl,"code, shortened to nl"
 open_tools,speech locale,nl-NL,nl,"code, shortened to nl"
+open_tools,speech locale,nld,nl,ISO 639-3 code
+open_tools,speech locale,nno,nn,ISO 639-3 code
 open_tools,speech locale,no-NO,nb,"macrolanguage, to its chosen member, shortened to no"
+open_tools,speech locale,nob,nb,ISO 639-3 code
+open_tools,speech locale,npi,ne,member scored with its macrolanguage
+open_tools,speech locale,nya,ny,ISO 639-3 code
+open_tools,speech locale,ory,or,member scored with its macrolanguage
+open_tools,speech locale,pan,pa,ISO 639-3 code
+open_tools,speech locale,pbt,pbt,code
+open_tools,speech locale,pes,fa,member scored with its macrolanguage
 open_tools,speech locale,pl-PL,pl,"code, shortened to pl"
+open_tools,speech locale,pol,pl,ISO 639-3 code
+open_tools,speech locale,por,pt,ISO 639-3 code
 open_tools,speech locale,pt-BR,pt,"code, shortened to pt"
 open_tools,speech locale,pt-PT,pt,"code, shortened to pt"
 open_tools,speech locale,ro-RO,ro,"code, shortened to ro"
+open_tools,speech locale,ron,ro,ISO 639-3 code
 open_tools,speech locale,ru-RU,ru,"code, shortened to ru"
+open_tools,speech locale,rus,ru,ISO 639-3 code
 open_tools,speech locale,sk-SK,sk,"code, shortened to sk"
 open_tools,speech locale,sl-SI,sl,"code, shortened to sl"
+open_tools,speech locale,slk,sk,ISO 639-3 code
+open_tools,speech locale,slv,sl,ISO 639-3 code
+open_tools,speech locale,sna,sn,ISO 639-3 code
+open_tools,speech locale,snd,sd,ISO 639-3 code
+open_tools,speech locale,som,so,ISO 639-3 code
+open_tools,speech locale,spa,es,ISO 639-3 code
 open_tools,speech locale,sr-RS,sr,"code, shortened to sr"
+open_tools,speech locale,srp,sr,ISO 639-3 code
 open_tools,speech locale,sv-SE,sv,"code, shortened to sv"
 open_tools,speech locale,sw-CD,swc,crosswalk.csv
+open_tools,speech locale,swe,sv,ISO 639-3 code
+open_tools,speech locale,swh,sw,member scored with its macrolanguage
+open_tools,speech locale,tam,ta,ISO 639-3 code
+open_tools,speech locale,tel,te,ISO 639-3 code
+open_tools,speech locale,tgk,tg,ISO 639-3 code
+open_tools,speech locale,tgl,fil,member scored with its macrolanguage
+open_tools,speech locale,tha,th,ISO 639-3 code
 open_tools,speech locale,tr-TR,tr,"code, shortened to tr"
+open_tools,speech locale,tur,tr,ISO 639-3 code
 open_tools,speech locale,uk-UA,uk,"code, shortened to uk"
+open_tools,speech locale,ukr,uk,ISO 639-3 code
+open_tools,speech locale,urd,ur,ISO 639-3 code
+open_tools,speech locale,uzn,uz,member scored with its macrolanguage
 open_tools,speech locale,vi-VN,vi,"code, shortened to vi"
+open_tools,speech locale,vie,vi,ISO 639-3 code
+open_tools,speech locale,yor,yo,ISO 639-3 code
+open_tools,speech locale,yue,yue,code
 open_tools,speech locale,zh-CN,cmn,crosswalk.csv
+open_tools,speech locale,zsm,ms,member scored with its macrolanguage
+open_tools,speech locale,zul,zu,ISO 639-3 code
 openai_docs,name,Afrikaans,af,name
 openai_docs,name,Albanian,sq,name
 openai_docs,name,Amharic,am,name
@@ -32855,6 +33236,7 @@ opus,code,zyb,za,member scored with its macrolanguage
 opus,code,zyp,zyp,code
 opus,code,zz,,not matched
 opus,code,zza,diq,"macrolanguage, to its most-spoken member"
+regional,code,ab,ab,code
 regional,code,ace,ace,code
 regional,code,ach,ach,code
 regional,code,acm,acm,code
@@ -32872,6 +33254,25 @@ regional,code,amh,am,ISO 639-3 code
 regional,code,an,an,code
 regional,code,apc,apc,code
 regional,code,ar,ar,code
+regional,code,ar-ae,ar,"code, shortened to ar"
+regional,code,ar-bh,ar,"code, shortened to ar"
+regional,code,ar-dz,ar,"code, shortened to ar"
+regional,code,ar-eg,ar,"code, shortened to ar"
+regional,code,ar-il,ar,"code, shortened to ar"
+regional,code,ar-iq,ar,"code, shortened to ar"
+regional,code,ar-jo,ar,"code, shortened to ar"
+regional,code,ar-kw,ar,"code, shortened to ar"
+regional,code,ar-lb,ar,"code, shortened to ar"
+regional,code,ar-ly,ar,"code, shortened to ar"
+regional,code,ar-ma,ar,"code, shortened to ar"
+regional,code,ar-mr,ar,"code, shortened to ar"
+regional,code,ar-om,ar,"code, shortened to ar"
+regional,code,ar-ps,ar,"code, shortened to ar"
+regional,code,ar-qa,ar,"code, shortened to ar"
+regional,code,ar-sd,ar,"code, shortened to ar"
+regional,code,ar-sy,ar,"code, shortened to ar"
+regional,code,ar-td,ar,"code, shortened to ar"
+regional,code,ar-tn,ar,"code, shortened to ar"
 regional,code,arq,arq,code
 regional,code,ars,ars,code
 regional,code,ary,ary,code
@@ -32890,6 +33291,7 @@ regional,code,bfa,bfa,code
 regional,code,bg,bg,code
 regional,code,bho,bho,code
 regional,code,bi,bi,code
+regional,code,bm,bm,code
 regional,code,bn,bn,code
 regional,code,br,br,code
 regional,code,bra,bra,code
@@ -32897,8 +33299,11 @@ regional,code,brx,brx,code
 regional,code,bs,bs,code
 regional,code,byn,byn,code
 regional,code,ca,ca,code
+regional,code,cbk,cbk,code
 regional,code,ceb,ceb,code
 regional,code,cgg,cgg,code
+regional,code,ch,ch,code
+regional,code,chm,mhr,"macrolanguage, to its most-spoken member"
 regional,code,chr,chr,code
 regional,code,cnh,cnh,code
 regional,code,cnr,cnr,code
@@ -32916,6 +33321,7 @@ regional,code,dga,dga,code
 regional,code,din,dik,crosswalk.csv
 regional,code,doi,dgo,"macrolanguage, to its most-spoken member"
 regional,code,dsb,dsb,code
+regional,code,dtp,dtp,code
 regional,code,dv,dv,code
 regional,code,ee,ee,code
 regional,code,el,el,code
@@ -32927,22 +33333,27 @@ regional,code,et,et,code
 regional,code,eu,eu,code
 regional,code,ewe,ee,ISO 639-3 code
 regional,code,fa,fa,code
+regional,code,fa-af,prs,crosswalk.csv
 regional,code,fat,fat,code
 regional,code,ff,ff,code
 regional,code,fi,fi,code
 regional,code,fil,fil,code
+regional,code,fj,fj,code
 regional,code,fo,fo,code
 regional,code,fr,fr,code
 regional,code,ful,ff,ISO 639-3 code
 regional,code,fur,fur,code
+regional,code,fvr,fvr,code
 regional,code,fy,fy,code
 regional,code,ga,ga,code
 regional,code,gaa,gaa,code
 regional,code,gd,gd,code
+regional,code,gil,gil,code
 regional,code,gl,gl,code
 regional,code,gn,gn,code
 regional,code,gom,gom,code
 regional,code,gon,gno,"macrolanguage, to its most-spoken member"
+regional,code,gos,gos,code
 regional,code,gu,gu,code
 regional,code,gur,gur,code
 regional,code,gv,gv,code
@@ -32961,10 +33372,12 @@ regional,code,ht,ht,code
 regional,code,hu,hu,code
 regional,code,hup,hup,code
 regional,code,hy,hy,code
+regional,code,iba,iba,code
 regional,code,ibo,ig,ISO 639-3 code
 regional,code,id,id,code
 regional,code,ig,ig,code
 regional,code,ikx,ikx,code
+regional,code,ilo,ilo,code
 regional,code,inh,inh,code
 regional,code,is,is,code
 regional,code,it,it,code
@@ -32976,6 +33389,8 @@ regional,code,kab,kab,code
 regional,code,kau,kr,ISO 639-3 code
 regional,code,kdi,kdi,code
 regional,code,kdj,kdj,code
+regional,code,kdx,kdx,code
+regional,code,kek,kek,code
 regional,code,keo,keo,code
 regional,code,kg,kg,code
 regional,code,kha,kha,code
@@ -33027,17 +33442,22 @@ regional,code,mi,mi,code
 regional,code,mk,mk,code
 regional,code,ml,ml,code
 regional,code,mlg,mg,ISO 639-3 code
+regional,code,mn,mn,code
 regional,code,mni,mni,code
 regional,code,mr,mr,code
 regional,code,ms,ms,code
 regional,code,mt,mt,code
+regional,code,mus,mus,code
 regional,code,my,my,code
 regional,code,myx,myx,code
 regional,code,nap,nap,code
 regional,code,nb,nb,code
 regional,code,nbl,nr,ISO 639-3 code
+regional,code,nch,nch,code
 regional,code,nds,nds,code
 regional,code,ne,ne,code
+regional,code,ngu,ngu,code
+regional,code,niu,niu,code
 regional,code,nl,nl,code
 regional,code,nn,nn,code
 regional,code,no,nb,"macrolanguage, to its chosen member"
@@ -33045,6 +33465,7 @@ regional,code,nqo,nqo,code
 regional,code,nr,nr,code
 regional,code,nso,nso,code
 regional,code,nuj,nuj,code
+regional,code,nv,nv,code
 regional,code,ny,ny,code
 regional,code,nya,ny,ISO 639-3 code
 regional,code,nyn,nyn,code
@@ -33061,11 +33482,14 @@ regional,code,pam,pam,code
 regional,code,pap,pap,code
 regional,code,pcm,pcm,code
 regional,code,pl,pl,code
+regional,code,pmn,pmn,code
 regional,code,pok,pok,code
 regional,code,ps,ps,code
 regional,code,pt,pt,code
 regional,code,qu,qu,code
+regional,code,quc,quc,code
 regional,code,rm,rm,code
+regional,code,rn,rn,code
 regional,code,ro,ro,code
 regional,code,rom,rmy,crosswalk.csv
 regional,code,ru,ru,code
@@ -33082,6 +33506,7 @@ regional,code,scn,scn,code
 regional,code,sco,sco,code
 regional,code,sd,sd,code
 regional,code,se,se,code
+regional,code,sg,sg,code
 regional,code,shn,shn,code
 regional,code,si,si,code
 regional,code,sk,sk,code
@@ -33114,13 +33539,21 @@ regional,code,ti,ti,code
 regional,code,tk,tk,code
 regional,code,tl,fil,member scored with its macrolanguage
 regional,code,tlj,tlj,code
+regional,code,to,to,code
+regional,code,toi,toi,code
+regional,code,tpi,tpi,code
 regional,code,tr,tr,code
 regional,code,ts,ts,code
 regional,code,tsn,tn,ISO 639-3 code
 regional,code,tt,tt,code
 regional,code,ttj,ttj,code
+regional,code,tvl,tvl,code
 regional,code,tw,ak,member scored with its macrolanguage
+regional,code,ty,ty,code
+regional,code,tyv,tyv,code
+regional,code,udm,udm,code
 regional,code,uk,uk,code
+regional,code,umb,umb,code
 regional,code,ur,ur,code
 regional,code,uz,uz,code
 regional,code,ve,ve,code

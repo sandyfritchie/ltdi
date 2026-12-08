@@ -12,9 +12,13 @@ Russia and Central Asia
                        aistudio.yandex.ru/en/docs/speechkit/tts/voices (synthesis)
 East Asia
   Baidu Translate      ai.baidu.com/ai-doc/MT/4kqryjku9 (Baidu's own codes, mapped to ISO below)
-  Alibaba Qwen-MT      alibabacloud.com/help/en/model-studio/machine-translation (qwen-mt-plus); from
-                       method 2.3 a major service (Alibaba Cloud sells worldwide), read here with the rest
+  Alibaba Cloud MT     alibabacloud.com/help/en/machine-translation/developer-reference/machine-translation-language-code-list
+                       (general Machine Translation, 214 entries) unioned with Qwen-MT regional Arabic/European varieties
+                       (alibabacloud.com/help/en/model-studio/machine-translation); from method 2.3 a major service
   Naver Papago         api.ncloud-docs.com/docs/en/ai-naver-papagonmt-translation
+Europe
+  Tilde                help.tilde.ai/tilde-mt/language-support (TildeOpen proprietary LLM: 33 European languages;
+                       the General NMT tier is left out since its list mirrors Azure Translator)
 India
   Bhashini             bhashini.gov.in/ulca/model/explore-models: the Government of India's language platform; its
                        model registry (ULCA), read through the registry's public search (POST
@@ -22,12 +26,14 @@ India
                        hosted models and each one's language. Test entries (submitter "tester") are left out.
   Sarvam AI            docs.sarvam.ai/api-reference-docs/getting-started/models (Saaras speech
                        recognition, Bulbul v3 speech synthesis, Sarvam-Translate)
+  Reverie              docs.reverieinc.com/usage-guides/{localization,speech-to-text,text-to-speech}
 Africa
   Lelapa AI Vulavula   docs.lelapa.ai/overview/language-support
   GhanaNLP Khaya       khaya-sdk.readthedocs.io/en/latest/languages/ (the Khaya-AI organisation's SDK)
   Sunbird AI           docs.sunbird.ai/languages (Uganda)
   Intron Sahara        docs.voice.intron.io/docs/stt/supported-languages and
                        docs.voice.intron.io/docs/tts/supported-languages-and-accents (Nigeria)
+  Lesan AI             lesan.ai/services.html (Translation API for Ethiopian and Eritrean languages)
 """
 
 from __future__ import annotations
@@ -38,7 +44,10 @@ from ..records import Record
 from ._common import ltdi_codes
 
 RETRIEVED = "2026-11-12"
-RETRIEVED_BY = {"bhashini": "2026-11-23", "intron": "2026-11-23"}  # lists read later than the rest
+RETRIEVED_BY = {
+    "bhashini": "2026-11-23", "intron": "2026-11-23",
+    "alibaba": "2026-12-08", "tilde": "2026-12-08", "reverie": "2026-12-08", "lesan": "2026-12-08",
+}  # lists read later than the rest
 
 
 def _codes(s: str) -> list[str]:
@@ -95,11 +104,18 @@ BAIDU_CODES = {
     "zaz": "zza", "zul": "zu", "jav": "jv",
 }
 
-ALIBABA = "https://www.alibabacloud.com/help/en/model-studio/machine-translation"
-ALIBABA_CODES = """en, zh, ru, ja, ko, es, fr, pt, de, it, th, vi, id, ms, ar, hi, he, my, ta, ur, bn, pl, nl, ro, tr,
-km, lo, yue, cs, el, sv, hu, da, fi, uk, bg, sr, te, af, hy, as, ast, eu, be, bs, ca, ceb, hr, arz, et, gl, ka, gu,
-is, jv, kn, kk, lv, lt, lb, mk, mai, mt, mr, acm, ary, ars, ne, az, apc, uz, nb, nn, oc, or, pag, scn, sd, si, sk, sl,
-ajp, sw, tl, acq, sq, aeb, vec, war, cy, fa"""
+ALIBABA = "https://www.alibabacloud.com/help/en/machine-translation/developer-reference/machine-translation-language-code-list"
+# General Machine Translation table (214 rows, updated 2026-06-02; leaving out constructed languages tlh/jbo/vo/ie/lfn/io/ia,
+# family/macro groupings ber/hbs, and duplicate script zh-tw) unioned with Qwen-MT regional varieties (arz/acm/ary/ars/apc/ajp/acq/aeb/vec/nb/nn)
+ALIBABA_CODES = """ab, sq, ak, ar, an, am, as, az, ast, nch, ee, ay, ga, et, oj, oc, or, om, os, tpi, ba, eu, be, bm, pag,
+bg, se, bem, byn, bi, bal, is, pl, bs, fa, bho, br, ch, cbk, cv, ts, tt, da, shn, tet, de, nds, sco, dv, kdx, dtp, ru,
+fo, fr, sa, fil, fj, fi, fur, fvr, kg, km, ngu, kl, ka, gos, gu, gn, kk, ht, ko, ha, nl, cnr, hup, gil, rn, quc, ky, gl,
+ca, cs, kab, kn, kr, csb, kha, kw, xh, co, mus, crh, qu, ks, ku, la, ltg, lv, lo, lt, li, ln, lg, lb, rue, rw, ro, rm,
+rom, mg, gv, mt, mr, ml, ms, chm, mk, mh, kek, mai, mfe, mi, mn, bn, my, hmn, umb, nv, af, ne, niu, no, pmn, pap, pa,
+pt, ps, ny, tw, chr, ja, sv, sm, sg, si, hsb, eo, sl, sw, so, sk, tl, tg, ty, te, ta, th, to, toi, ti, tvl, tyv, tr, tk,
+wa, war, cy, ve, wo, udm, ur, uz, es, fy, szl, he, hil, haw, el, sd, hu, sn, ceb, syr, su, hy, ace, iba, ig, ilo, iu,
+it, yi, hi, id, inh, en, yo, vi, zza, jv, zh, yue, zu,
+arz, acm, ary, ars, apc, ajp, acq, aeb, vec, nb, nn, hr, scn, sr, uk"""
 
 PAPAGO = "https://api.ncloud-docs.com/docs/en/ai-naver-papagonmt-translation"
 PAPAGO_CODES = "ko, en, ja, zh-CN, vi, th, id, fr, es, ru, de, it"
@@ -144,17 +160,35 @@ hr, hu, ig, it, lt, lv, lg, mt, nl, nso, nyn, om, pcm, pl, pt, ro, ru, rw, sk, s
 yo, zu, luo, kr, ki, nup, ti"""
 INTRON_TTS_CODES = "af, am, en, ha, ig, rw, lg, om, pcm, sn, sw, wo, yo"
 
+TILDE = "https://help.tilde.ai/tilde-mt/language-support"
+# TildeOpen proprietary model (33 European languages; Tilde's code "me" is Montenegrin cnr)
+TILDE_MT = "bg, cs, de, en, et, fi, fr, hu, is, it, lt, lv, nl, pl, pt, ro, ru, sk, sl, es, sr, sv, tr, uk, sq, bs, hr, da, ga, mk, mt, cnr, no"
+
+REVERIE_MT_URL = "https://docs.reverieinc.com/usage-guides/localization/supported-languages"
+REVERIE_STT_URL = "https://docs.reverieinc.com/usage-guides/speech-to-text/supported-languages"
+REVERIE_TTS_URL = "https://docs.reverieinc.com/usage-guides/text-to-speech/supported-speakers"
+REVERIE_MT = "hi, en, as, bn, gu, kn, kok, ml, mr, mai, or, pa, ta, te, ne, ur"
+REVERIE_ASR = "en, hi, bn, gu, kn, ml, mr, pa, ta, te, as, or"  # code-switched *_en entries left out
+REVERIE_TTS = "hi, bn, kn, ml, ta, te, gu, or, as, mr, pa, en"
+
+LESAN = "https://lesan.ai/services.html"
+LESAN_MT = "am, ti, en"  # Translation API ("amharic and tigrinya", paired with English)
+
 # (indicator, source, url, labels, labels are names rather than codes)
 LISTS = [
     ("mt_yandex", "Yandex Translate", YANDEX_TRANSLATE, _codes(YANDEX_TRANSLATE_NAMES), True),
     ("asr_yandex", "Yandex SpeechKit", YANDEX_STT, _codes(YANDEX_STT_CODES), False),
     ("tts_yandex", "Yandex SpeechKit", YANDEX_TTS, _codes(YANDEX_TTS_CODES), False),
     ("mt_baidu", "Baidu Translate", BAIDU, list(BAIDU_CODES.values()), False),
-    ("mt_alibaba", "Alibaba Cloud Qwen-MT", ALIBABA, _codes(ALIBABA_CODES), False),
+    ("mt_alibaba", "Alibaba Cloud Machine Translation and Qwen-MT", ALIBABA, _codes(ALIBABA_CODES), False),
     ("mt_papago", "Naver Papago", PAPAGO, _codes(PAPAGO_CODES), False),
+    ("mt_tilde", "Tilde (TildeOpen)", TILDE, _codes(TILDE_MT), False),
     ("asr_sarvam", "Sarvam AI Saaras", SARVAM, _codes(SARVAM_23), False),
     ("tts_sarvam", "Sarvam AI Bulbul", SARVAM, _codes(SARVAM_TTS), False),
     ("mt_sarvam", "Sarvam-Translate", SARVAM, _codes(SARVAM_23), False),
+    ("mt_reverie", "Reverie Localization API", REVERIE_MT_URL, _codes(REVERIE_MT), False),
+    ("asr_reverie", "Reverie Speech-to-Text", REVERIE_STT_URL, _codes(REVERIE_ASR), False),
+    ("tts_reverie", "Reverie Text-to-Speech", REVERIE_TTS_URL, _codes(REVERIE_TTS), False),
     ("asr_lelapa", "Lelapa AI Vulavula", LELAPA, _codes(LELAPA_ASR), False),
     ("mt_lelapa", "Lelapa AI Vulavula", LELAPA, _codes(LELAPA_MT), False),
     ("mt_khaya", "GhanaNLP Khaya", KHAYA, _codes(KHAYA_MT), False),
@@ -168,6 +202,7 @@ LISTS = [
     ("mt_bhashini", "Bhashini (ULCA model registry)", BHASHINI, _codes(BHASHINI_MT), False),
     ("asr_intron", "Intron Sahara", INTRON_STT, _codes(INTRON_ASR), False),
     ("tts_intron", "Intron Sahara", INTRON_TTS, _codes(INTRON_TTS_CODES), False),
+    ("mt_lesan", "Lesan AI Translation API", LESAN, _codes(LESAN_MT), False),
 ]
 SPEECH = ("asr_", "tts_")  # speech locales name the variety spoken there (crosswalk.to_ltdi)
 # Provider codes that mean something else in ISO 639-3: Khaya's atw is Akuapem Twi (ISO atw is Atsugewi,

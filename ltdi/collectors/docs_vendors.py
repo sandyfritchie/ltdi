@@ -2,8 +2,8 @@
 
   ABBYY        FineReader Engine's predefined recognition languages usable for OCR (programming languages
                and other formal languages in the same table don't resolve to a language and drop out)
-  Mistral AI   Mistral OCR's languages, from the OCR table of the languages page whose language-model
-               table llm_lists.py transcribes
+  Mistral AI   Mistral language models' and Mistral OCR's languages, from the two tables of
+               docs.mistral.ai/resources/languages (English, implicit in the regional LLM table, is added)
   Cohere       Command A+'s 48 languages (its model card on Hugging Face, which the docs' changelog repeats)
                for LLMs, and Command A Translate's 23 for translation
   xAI          Grok speech to text (grok-voice-transcribe) and text to speech
@@ -39,6 +39,7 @@ ANDROID_PAGE = "https://android.googlesource.com/platform/frameworks/base/+/refs
 
 META = {  # indicator: (source, url, fewest languages a healthy read gives)
     "ocr_abbyy": ("ABBYY FineReader Engine recognition languages", ABBYY, 100),
+    "llm_app_mistral": ("Mistral language models' languages", MISTRAL, 40),
     "ocr_mistral": ("Mistral OCR languages", MISTRAL, 30),
     "llm_app_cohere": ("Cohere Command A+ languages", COHERE_LLM, 40),
     "mt_cohere": ("Cohere Command A Translate languages", COHERE_MT, 20),
@@ -96,14 +97,15 @@ def abbyy() -> tuple[set[str], int]:
     return out, n
 
 
-def mistral_ocr() -> tuple[set[str], int]:
+def mistral() -> tuple[set[str], int, set[str], int]:
     t = plain(text(MISTRAL))
-    t = t[t.index("|OCR|"):]
-    t = t[:t.index("|Performance")] if "|Performance" in t else t
-    names = []
-    for region, langs in re.findall(r"\|(European|Middle Eastern|South Asian|Southeast Asian|East Asian|Central Asian)\|([^|]+)", t):
-        names += split(langs)
-    return named(names, "ocr_mistral"), len(names)
+    region_pat = r"\|(European|Middle Eastern|South Asian|Southeast Asian|East Asian|Central Asian|African)\|([^|]+)"
+    llm_sec = t[t.index("|Language models|"):t.index("|OCR|")]
+    llm_names = [n for _, langs in re.findall(region_pat, llm_sec) for n in split(langs)]
+    ocr_sec = t[t.index("|OCR|"):]
+    ocr_sec = ocr_sec[:ocr_sec.index("|Performance")] if "|Performance" in ocr_sec else ocr_sec
+    ocr_names = [n for _, langs in re.findall(region_pat, ocr_sec) for n in split(langs)]
+    return named(llm_names + ["English"], "llm_app_mistral"), len(llm_names), named(ocr_names, "ocr_mistral"), len(ocr_names)
 
 
 def cohere() -> tuple[set[str], int, set[str], int]:
@@ -181,7 +183,7 @@ def collect() -> list[Record]:
     from .. import DATA
     from ..records import read_records
     found, entries, kept = {}, {}, set()
-    for fn, inds in ((abbyy, ["ocr_abbyy"]), (mistral_ocr, ["ocr_mistral"]), (cohere, ["llm_app_cohere", "mt_cohere"]),
+    for fn, inds in ((abbyy, ["ocr_abbyy"]), (mistral, ["llm_app_mistral", "ocr_mistral"]), (cohere, ["llm_app_cohere", "mt_cohere"]),
                      (xai, ["asr_xai", "tts_xai"]), (bixby, ["va_bixby"]), (android, ["ui_android"])):
         try:
             got = fn()

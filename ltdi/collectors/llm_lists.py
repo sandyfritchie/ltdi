@@ -1,8 +1,9 @@
-"""Official language lists of the other global LLM services: Claude, Meta AI (Llama), Mistral and Qwen.
+"""Official language lists of the other global LLM services: Claude, Meta AI (Llama), Qwen and Tiny Aya.
 
 Each is the provider's own published list, transcribed from the page on the retrieval date (most of these
-pages aren't reachable by the collectors' fetcher); check them against the pages each edition. The lists
-are of different kinds, as the providers publish them, and say so in the service's "kind":
+pages aren't reachable by the collectors' fetcher; Mistral moved to docs_vendors.py); check them against
+the pages each edition. The lists are of different kinds, as the providers publish them, and say so in
+the service's "kind":
 
   Claude      The apps' language setting (the interface), read from the setting itself (Settings, Language)
               on the date in DATES: 35 languages. support.claude.com "How to use Claude in your preferred
@@ -13,9 +14,6 @@ are of different kinds, as the providers publish them, and say so in the service
   Meta AI     Llama 4's model card: its 12 supported languages, the model behind Meta AI. Meta publishes
               no current list for the Meta AI app itself. The card says Llama 4 was pre-trained on 200
               languages and that use beyond the 12 is out of scope unless fine-tuned.
-  Mistral     docs.mistral.ai "Languages": the language models' "languages with strong expected
-              performance", which "can also perform well in additional languages not listed". English,
-              not named in the regional table, is added.
   Qwen        The Qwen3 announcement's table of 119 languages and dialects, the latest list Qwen has
               published. Qwen3.5 (2026) says it supports 201 but publishes no list.
   Tiny Aya    docs.cohere.com "Tiny Aya": the open-weight model's supported languages (Cohere Labs,
@@ -53,16 +51,6 @@ CLAUDE_NOTE = ("Read from the Claude app's Language setting on 24 November 2026:
 LLAMA = "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md"
 LLAMA_LANGS = "Arabic, English, French, German, Hindi, Indonesian, Italian, Portuguese, Spanish, Tagalog, Thai, Vietnamese"
 
-MISTRAL = "https://docs.mistral.ai/resources/languages"
-# The "Language models" table, by region (the OCR table below it is for Mistral OCR, not counted here)
-MISTRAL_LANGS = """French, German, Spanish, Portuguese, Italian, Dutch, Polish, Czech, Danish, Finnish, Greek, Norwegian,
-Romanian, Swedish, Croatian, Serbian, Ukrainian, Catalan, Breton,
-Arabic, Farsi, Hebrew, Turkish, Urdu,
-Hindi, Bengali, Gujarati, Kannada, Marathi, Nepali, Punjabi, Tamil, Telugu,
-Indonesian, Lao, Malaysian, Tagalog, Thai, Vietnamese,
-Chinese, Japanese, Korean, Russian"""
-MISTRAL_EXTRA = ["English"]
-
 QWEN = "https://qwenlm.github.io/blog/qwen3/"
 # By family, as the table gives them; a language with varieties in brackets is listed once per variety
 QWEN_LANGS = """English, French, Portuguese, German, Romanian, Swedish, Danish, Bulgarian, Russian, Czech, Greek, Ukrainian,
@@ -97,7 +85,6 @@ LISTS = (
     ("llm_app_claude", "Claude app's language setting", CLAUDE, CLAUDE_LANGS, []),
     ("va_claude_voice", "Claude voice mode's language setting", CLAUDE_VOICE, CLAUDE_VOICE_LANGS, []),
     ("llm_app_meta", "Llama 4 supported languages (Meta AI)", LLAMA, LLAMA_LANGS, []),
-    ("llm_app_mistral", "Mistral language models' languages", MISTRAL, MISTRAL_LANGS, MISTRAL_EXTRA),
     ("llm_app_qwen", "Qwen3 languages and dialects", QWEN, QWEN_LANGS, []),
     ("llm_open_aya", "Tiny Aya supported languages (Cohere Labs)", TINY_AYA, TINY_AYA_LANGS, []),
 )

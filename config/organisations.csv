@@ -101,3 +101,18 @@ bench_gigaspeechbench,SpeechColab,Open-source research consortium,https://github
 bench_sunbird_speech,Sunbird AI,Nonprofit research lab,https://sunbird.ai/,https://huggingface.co/datasets/Sunbird/speech-benchmark
 bench_seahelm,AI Singapore,National AI research programme,https://sea-lion.ai/,https://github.com/aisingapore/SEA-HELM
 bench_americasnlp,AmericasNLP workshop community,Research community,https://turing.iimas.unam.mx/americasnlp/,https://github.com/AmericasNLP/americasnlp2025
+ui_wordpress,WordPress Polyglots volunteers,Volunteer community,https://make.wordpress.org/polyglots/,https://api.wordpress.org/translations/core/1.0/
+ocr_open_surya,Datalab (Surya),Company,https://www.datalab.to/,https://github.com/datalab-to/surya
+lid_afrolid,UBC Deep Learning and NLP Group,University research lab,https://nlp.cs.ubc.ca/,https://github.com/UBC-NLP/afrolid
+tts_open_seamless,Meta AI,Company research lab,https://ai.meta.com/,https://github.com/facebookresearch/seamless_communication
+tts_open_cosyvoice,Alibaba FunAudioLLM,Company research lab,https://github.com/FunAudioLLM/CosyVoice,https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B
+asr_open_seamless,Meta AI,Company research lab,https://ai.meta.com/,https://github.com/facebookresearch/seamless_communication
+asr_open_cohere,Cohere Labs,Company research lab,https://cohere.com/research,https://huggingface.co/CohereLabs/cohere-transcribe-2.0
+mt_open_indictrans2,AI4Bharat (IIT Madras),University research lab,https://ai4bharat.iitm.ac.in/,https://github.com/AI4Bharat/IndicTrans2
+mt_open_seamless,Meta AI,Company research lab,https://ai.meta.com/,https://github.com/facebookresearch/seamless_communication
+mt_open_apertium,Apertium contributors,Open-source community,https://www.apertium.org/,https://apertium.org/apy/listPairs
+mt_tilde,Tilde,Company,https://tilde.ai/,https://help.tilde.ai/tilde-mt/language-support
+mt_reverie,Reverie Language Technologies,Company,https://reverieinc.com/,https://docs.reverieinc.com/usage-guides/localization/supported-languages
+asr_reverie,Reverie Language Technologies,Company,https://reverieinc.com/,https://docs.reverieinc.com/usage-guides/speech-to-text/supported-languages
+tts_reverie,Reverie Language Technologies,Company,https://reverieinc.com/,https://docs.reverieinc.com/usage-guides/text-to-speech/supported-speakers
+mt_lesan,Lesan AI,Company,https://lesan.ai/,https://lesan.ai/services.html

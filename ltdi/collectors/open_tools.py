@@ -1,23 +1,38 @@
 """Open-source language tools, read from their public language lists.
 
   ui_firefox          Firefox: shipped interface translations (browser/locales/all-locales)
+  ui_libreoffice      LibreOffice: shipped interface translations (solenv/inc/langlist.mk)
+  ui_wordpress        WordPress: shipped core interface language packs (api.wordpress.org/translations/core/1.0/)
   ocr_open_tesseract  Tesseract OCR: trained models in tessdata_best
+  ocr_open_easyocr    EasyOCR: supported recognition languages (easyocr/config.py)
+  ocr_open_surya      Surya OCR: 91 evaluated languages (static/docs/multilingual.md)
   proof_hunspell      Spell-check dictionaries shipped with LibreOffice (Hunspell format)
   proof_languagetool  LanguageTool: grammar and style checker language modules
   lid_glotlid         GlotLID v3: open language identification model (labels with test scores)
   lid_cld3            CLD3: compact open language identification model
+  lid_afrolid         AfroLID: open neural language identification for 517 African languages
   kb_open_keyman      Keyman: open keyboard layouts (language tags in each package's .kps file)
+  kb_open_xkb         Linux XKB: standard and extra keyboard layouts (xkeyboard-config)
   mt_open_madlad      MADLAD-400 MT (Google): open translation model; only the languages its paper evaluates
                       (FLORES-200, NTREX and Gatones tables) and that are in MADLAD-400, as its authors note
                       they could evaluate only some of the 400+ it was trained on
+  mt_open_indictrans2 IndicTrans2 (AI4Bharat): open translation model for 22 scheduled Indian languages and English
+  mt_open_seamless    SeamlessM4T v2 (Meta): open multilingual text translation (95 languages)
+  mt_open_apertium    Apertium: open rule-based machine translation (shipped APy language pairs)
+  asr_open_seamless   SeamlessM4T v2 (Meta): open multilingual speech recognition (95 languages)
+  asr_open_cohere     Cohere Transcribe 2: open-weight 2B speech recognition model (14 languages)
   tts_open_espeak     eSpeak NG: open text-to-speech (docs/languages.md), the voices of the NVDA screen reader and
                       many others
+  tts_open_piper      Piper: open neural text-to-speech voices (VOICES.md)
+  tts_open_seamless   SeamlessM4T v2 (Meta): open multilingual text-to-speech (36 languages)
+  tts_open_cosyvoice  CosyVoice 2 (Alibaba FunAudioLLM): open neural text-to-speech (9 languages)
 
 Run:  python -m ltdi.collectors open_tools   (reads four repos with git; needs git)
 """
 
 from __future__ import annotations
 
+import ast
 import json
 import re
 
@@ -58,6 +73,20 @@ ny, oc, om, or, pa, pag, pap, pl, ps, pt, pt_PT, qu, quc, quy, rn, ro, ru, rw, s
 sl, sm, sn, so, sq, sr, ss, st, su, sv, sw, ta, te, tg, th, ti, tiv, tk, tn, to, tpi, tr, ts, tt, ug, uk, ur,
 uz, ve, vec, vi, war, wo, xh, yi, yo, yua, yue, zh, zu, zza"""
 KEYMAN, KEYMAN_COMMIT = "https://github.com/keymanapp/keyboards", "87aca49ac813fd7ff68a2c9ef030440e99b49af8"
+INDICTRANS2 = "https://raw.githubusercontent.com/AI4Bharat/IndicTrans2/4f08e39cc6bf13cd62e2445dc725f22bff1a9219/README.md"
+INDICTRANS2_PAGE = "https://github.com/AI4Bharat/IndicTrans2"
+SEAMLESS = "https://raw.githubusercontent.com/facebookresearch/seamless_communication/bbef466fb2071367c67b9b4e0e48d51952b464f5/demo/m4tv2/lang_list.py"
+SEAMLESS_PAGE = "https://github.com/facebookresearch/seamless_communication"
+APERTIUM = "https://apertium.org/apy/listPairs"
+SURYA = "https://raw.githubusercontent.com/datalab-to/surya/6fc90ac40405ff0128f77df0a839d6abc82cc8d5/static/docs/multilingual.md"
+SURYA_PAGE = "https://github.com/datalab-to/surya"
+WORDPRESS = "https://api.wordpress.org/translations/core/1.0/"
+AFROLID = "https://raw.githubusercontent.com/UBC-NLP/afrolid/61c3e07bb92dfee8ceaad6fdeffd0e22db5c924d/supported-languages"
+AFROLID_PAGE = "https://github.com/UBC-NLP/afrolid"
+COSYVOICE_API = "https://huggingface.co/api/models/FunAudioLLM/CosyVoice2-0.5B"
+COSYVOICE_PAGE = "https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B"
+COHERE_ASR_API = "https://huggingface.co/api/models/CohereLabs/cohere-transcribe-2.0"
+COHERE_ASR_PAGE = "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
 
 # EasyOCR uses non-ISO codes in devanagari/cyrillic/other lists: mah=Magahi, ang=Angika (not Marshallese/Old English)
 EASYOCR_ALIAS = {"mah": "mag", "ang": "anp", "ch_sim": "cmn", "ch_tra": "cmn",
@@ -66,19 +95,29 @@ EASYOCR_ALIAS = {"mah": "mag", "ang": "anp", "ch_sim": "cmn", "ch_tra": "cmn",
 SOURCES = {
     "ui_firefox": ("Firefox interface translations", FIREFOX),
     "ui_libreoffice": ("LibreOffice interface translations", LIBREOFFICE),
+    "ui_wordpress": ("WordPress core interface translations", WORDPRESS),
     "ocr_open_tesseract": ("Tesseract OCR (tessdata_best)", TESSERACT),
     "ocr_open_easyocr": ("EasyOCR", EASYOCR),
+    "ocr_open_surya": ("Surya OCR", SURYA_PAGE),
     "proof_hunspell": ("LibreOffice spelling dictionaries (Hunspell)", DICTIONARIES),
     "proof_languagetool": ("LanguageTool language modules", LANGUAGETOOL),
     "lid_glotlid": ("GlotLID v3", GLOTLID),
     "lid_cld3": ("CLD3", CLD3),
+    "lid_afrolid": ("AfroLID", AFROLID_PAGE),
     "kb_open_keyman": ("Keyman keyboards", KEYMAN),
     "kb_open_xkb": ("Linux XKB keyboard layouts (xkeyboard-config)", XKB_BASE),
     "tts_open_espeak": ("eSpeak NG voices", ESPEAK),
     "tts_open_piper": ("Piper neural TTS voices", PIPER),
+    "tts_open_seamless": ("SeamlessM4T v2 TTS", SEAMLESS_PAGE),
+    "tts_open_cosyvoice": ("CosyVoice 2", COSYVOICE_PAGE),
+    "asr_open_seamless": ("SeamlessM4T v2 ASR", SEAMLESS_PAGE),
+    "asr_open_cohere": ("Cohere Transcribe 2", COHERE_ASR_PAGE),
     "mt_open_mint": ("Wikimedia MinT (open hosted translation)", MINT),
     "mt_open_tartunlp": ("TartuNLP Neurotõlge (open Uralic/Finno-Ugric MT)", TARTUNLP),
     "mt_open_opusmt": ("OPUS-MT (Helsinki-NLP)", "https://huggingface.co/Helsinki-NLP"),
+    "mt_open_indictrans2": ("IndicTrans2 (AI4Bharat)", INDICTRANS2_PAGE),
+    "mt_open_seamless": ("SeamlessM4T v2 MT", SEAMLESS_PAGE),
+    "mt_open_apertium": ("Apertium", APERTIUM),
 }
 
 
@@ -108,15 +147,23 @@ def _opusmt() -> set[str]:
 def lists() -> dict[str, set[str]]:
     firefox = fetch_text(FIREFOX).split()
     libreoffice = [x.strip() for x in re.findall(r"^\s*([a-zA-Z]{2,3}(?:-[A-Za-z0-9]+)*)\s*\\?$", fetch_text(LIBREOFFICE), re.M)] + ["en"]
+    wp_tags = [x["language"].replace("_", "-") for x in fetch_json(WORDPRESS).get("translations", [])]
+    wordpress = {"en"} | {
+        "cmn" if t.lower().startswith("zh-") else c
+        for t in wp_tags
+        if (c := to_ltdi(t) or to_ltdi(t.split("-")[0]))
+    }
     tess = [n.removesuffix(".traineddata") for n in git_tree(TESSERACT, TESSERACT_COMMIT) if n.endswith(".traineddata")]
     tess = [n for n in tess if n not in ("osd", "equ")]  # orientation and equation models, not languages
     eo_txt = fetch_text(EASYOCR)
     easyocr = [EASYOCR_ALIAS.get(tok, tok)
                for _, body in re.findall(r"(\w+_lang_list)\s*=\s*(\[[^\]]+\])", eo_txt, re.S)
                for tok in re.findall(r"'([^']+)'", body)]
+    surya = re.findall(r"^\|\s*`([a-z]{2,3}(?:-[A-Za-z]+)?)`\s*\|", fetch_text(SURYA), flags=re.M)
     dicts = [n for n in git_tree(DICTIONARIES, DICTIONARIES_COMMIT, dirs=True) if not n.startswith(".") and n != "util"]
     lt = [n for n in git_tree(LANGUAGETOOL, LANGUAGETOOL_COMMIT, "languagetool-language-modules", dirs=True) if n != "all"]
     glot = re.findall(r"^\|\s*\d+\s*\|\s*([a-z]{3}_[A-Z][a-z]{3})\s*\|", fetch_text(GLOTLID), flags=re.M)
+    afrolid = [line.split("\t")[0].strip() for line in fetch_text(AFROLID).splitlines()[1:] if line.strip()]
     espeak = re.findall(r"^\|[^|]*\|\s*`([a-z]{2,3}(?:-[A-Za-z0-9-]+)?)`\s*\|", fetch_text(ESPEAK), flags=re.M)
     piper_tags = re.findall(r"`([a-z]{2,3}_[A-Z]{2})`", fetch_text(PIPER))
     piper = {c for t in piper_tags if (c := to_ltdi(t.replace("_", "-"), speech=True))}
@@ -125,6 +172,19 @@ def lists() -> dict[str, set[str]]:
     mint_tags = set(mint_data.keys()) | {t for ts in mint_data.values() for t in ts}
     tartu_data = fetch_json(TARTUNLP)
     tartu_tags = {x for d in tartu_data.get("domains", []) for pair in d.get("languages", []) for x in pair.split("-")}
+    it2_sec = fetch_text(INDICTRANS2).split("Here is the list of languages supported by the IndicTrans2 models:", 1)[1].split("</table>", 1)[0]
+    it2_tags = [m.split("_")[0] for m in re.findall(r"\(([a-z]{3}_[A-Z][a-z]{3})\)", it2_sec)]
+    sm_lists = {
+        n.targets[0].id: [e.value for e in n.value.elts if isinstance(e, ast.Constant)]
+        for n in ast.parse(fetch_text(SEAMLESS)).body
+        if isinstance(n, ast.Assign) and isinstance(n.value, ast.List)
+    }
+    sm_text = sm_lists["text_source_language_codes"]
+    sm_tts = sm_lists["s2st_target_language_codes"]
+    ap_pairs = fetch_json(APERTIUM).get("responseData") or []
+    ap_tags = {p[k].split("_")[0] for p in ap_pairs for k in ("sourceLanguage", "targetLanguage")}
+    cosy_tags = (fetch_json(COSYVOICE_API).get("cardData") or {}).get("language") or []
+    cohere_asr_tags = (fetch_json(COHERE_ASR_API).get("cardData") or {}).get("language") or []
     cld3 = re.findall(r"^\|?\s*([a-z]{2,3}(?:-Latn)?)\s*\|", fetch_text(CLD3), flags=re.M)
     keyman: dict[str, int] = {}
     for text in git_files(KEYMAN, "/release/**/*.kps", KEYMAN_COMMIT).values():
@@ -140,17 +200,27 @@ def lists() -> dict[str, set[str]]:
         "kb_open_xkb": present(xkb_isos),
         "ui_firefox": present(firefox),
         "ui_libreoffice": present(libreoffice),
+        "ui_wordpress": wordpress,
         "ocr_open_tesseract": present(tess),
         "ocr_open_easyocr": present(easyocr),
+        "ocr_open_surya": present(surya),
         "proof_hunspell": present(dicts),
         "proof_languagetool": present(lt),
         "lid_glotlid": present(glot),
         "lid_cld3": present(cld3),
+        "lid_afrolid": present(afrolid),
         "tts_open_espeak": present(espeak),
         "tts_open_piper": piper,
+        "tts_open_seamless": {c for t in sm_tts if (c := to_ltdi(t, speech=True))},
+        "tts_open_cosyvoice": present(cosy_tags),
+        "asr_open_seamless": {c for t in sm_text if (c := to_ltdi(t, speech=True))},
+        "asr_open_cohere": present(cohere_asr_tags),
         "mt_open_mint": present(mint_tags),
         "mt_open_tartunlp": present(tartu_tags),
         "mt_open_opusmt": _opusmt(),
+        "mt_open_indictrans2": present(it2_tags),
+        "mt_open_seamless": present(sm_text),
+        "mt_open_apertium": present(ap_tags),
     }
 
 

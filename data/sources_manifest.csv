@@ -72,6 +72,7 @@ docs_vendors,https://docs.mistral.ai/resources/languages,8ded7807067951591ed4065
 docs_vendors,https://docs.x.ai/developers/model-capabilities/audio/speech-to-text.md,77d16fdecbb2ce75e94f4d9094d4650a90a062c978d5586571500038151efdd7,2026-12-07
 docs_vendors,https://docs.x.ai/developers/model-capabilities/audio/text-to-speech.md,deb957ac7c5564141962ba54e2fdb891c7d70d29d5d674c971f189aa06e5a772,2026-12-07
 docs_vendors,https://huggingface.co/CohereLabs/command-a-plus-05-2026/raw/main/README.md,507c57ee705b109f326392c9687d9e14b2697b88790f3048ca86faf91fb58b02,2026-12-07
+docs_vendors,https://news.samsung.com/ca/samsung-expands-language-support-across-ai-experiences-on-galaxy,313b8c328ac204118e271dd79e05eddfbea39a17170ca3d738c23683d601dc30,2026-12-07
 fineweb2,https://raw.githubusercontent.com/huggingface/fineweb-2/d0defb24f193bb9a5a11b8b14524a03c4858e1b6/fineweb2-language-distribution.csv,0c6e6fbcef62cb034aff493187dee8d327c6bb2c08bb14a81a9c7221b091e0a5,2026-12-06
 flores200,https://raw.githubusercontent.com/facebookresearch/flores/a6c830c6e1051fb4ac1a44b32358f00463f332bd/flores200/README.md,74ccbbe29feba9d92cb3ee472387579ab2aa5c0299d47dcec7614b2c06cd49fc,2026-11-08
 flores_plus,https://huggingface.co/api/datasets/openlanguagedata/flores_plus/tree/286d1e920e5ad8cf3a5bbbb5baac111d13d082de/dev,95755e7054ac85efccd2ce8555e169891eebb04332314e8e5afc69739b742510,2026-12-01
@@ -116,7 +117,9 @@ more_vendors,https://www.samsung.com/sa_en/galaxy-ai/,444486b793e6186a003ec68d45
 mt_quality,https://github.com/cmu-llab/gpt_mt_benchmark@0326b5217cb998e63b8ee90e7830c37cce16eb9b,0326b5217cb998e63b8ee90e7830c37cce16eb9b,2026-12-05
 oldi_seed,https://huggingface.co/api/datasets/openlanguagedata/oldi_seed/tree/ba216439cfc272bbc940c5ab1cec5556937604a3/seed,7fb4d68c4421b7804cf18465713e8348c068bb0a95741547e95b41a4763b13ef,2026-12-01
 omnilingual,https://raw.githubusercontent.com/facebookresearch/omnilingual-asr/81f51e224ce9e74b02cc2a3eaf21b2d91d743455/per_language_results_table_7B_llm_asr.csv,b0a3a09db02735b3ec878823b306c126081ada7000e949660e067e4091f02450,2026-11-12
+open_tools,https://apertium.org/apy/listPairs,74eaa6a07914af9e42ded278c4eee5e413f9328cfeff61b42503f357bcb3c6e9,2026-12-08
 open_tools,https://api.tartunlp.ai/translation/v2,db726a4dc6be02bbe163f34ec87315a78568272b95c9a17905b32832bff0e6b3,2026-12-08
+open_tools,https://api.wordpress.org/translations/core/1.0/,68df8a846826403fec292f39d4b09360e3cbbd33edc80f059d7c4923da4e8782,2026-12-08
 open_tools,https://cxserver.wikimedia.org/v2/list/mt,e243cc1a518c19271b6ea35477efe641e56f147ebfcddd66675aacdbd362adc2,2026-12-08
 open_tools,https://github.com/LibreOffice/dictionaries@c0865a85eb67dc377f2cf8e8fe2c4fa9e53f0dcb,c0865a85eb67dc377f2cf8e8fe2c4fa9e53f0dcb,2026-12-08
 open_tools,https://github.com/keymanapp/keyboards@87aca49ac813fd7ff68a2c9ef030440e99b49af8,87aca49ac813fd7ff68a2c9ef030440e99b49af8,2026-12-08
@@ -124,10 +127,16 @@ open_tools,https://github.com/languagetool-org/languagetool@108f3543d4e413413700
 open_tools,https://github.com/tesseract-ocr/tessdata_best@e12c65a915945e4c28e237a9b52bc4a8f39a0cec,e12c65a915945e4c28e237a9b52bc4a8f39a0cec,2026-12-08
 open_tools,https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/raw/2ec770a0085bf776de749e185ca40e50213fb21f/rules/base.extras.xml,7651e1c3a6bf0754c5fb99db0f52d3e2e72268a13c2023a4260cf6f95164dd06,2026-12-08
 open_tools,https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/raw/2ec770a0085bf776de749e185ca40e50213fb21f/rules/base.xml,6f91828664dcac28531050bc04e775f5eb71397e3e09929a44baa6867bf7617b,2026-12-08
+open_tools,https://huggingface.co/api/models/CohereLabs/cohere-transcribe-2.0,719aa9c274e5b50e5f1bfb5a843814b4ae695b46184cfede791f8dc6196865a5,2026-12-08
+open_tools,https://huggingface.co/api/models/FunAudioLLM/CosyVoice2-0.5B,2fe3ef7c9cfdb806d538061b4e775eecc8b23b7ea9faee3a933df56a0ad515ff,2026-12-08
+open_tools,https://raw.githubusercontent.com/AI4Bharat/IndicTrans2/4f08e39cc6bf13cd62e2445dc725f22bff1a9219/README.md,be2736641ba492bbd0fa15daceee6c4381542ce572d01187983f8368f73be8cb,2026-12-08
 open_tools,https://raw.githubusercontent.com/JaidedAI/EasyOCR/2f77e2e8125d666af859a57d49014731ecbf40c6/easyocr/config.py,9c36d6c674fe32b05bda27192211ff6b63bf22f00b8439d40d33b35e3e2c1f8d,2026-12-08
 open_tools,https://raw.githubusercontent.com/LibreOffice/core/9d1a20a4ec164b14171fa055c594c62422a72178/solenv/inc/langlist.mk,fc80f53b2c49f118d895e8d8cbf9a940f3ef2b9c856229551935a54f072b1d83,2026-12-08
+open_tools,https://raw.githubusercontent.com/UBC-NLP/afrolid/61c3e07bb92dfee8ceaad6fdeffd0e22db5c924d/supported-languages,2a628130bd57e4b2cf2288b89f71e4f985914e11aa056c3417076f3034a5d5c9,2026-12-08
 open_tools,https://raw.githubusercontent.com/cisnlp/GlotLID/8e1992af81842155d2a48d9087b223bca66b1f13/languages-v3.md,25d579570712a73c7176a02dc8651ddcf8b8aa09ae76306b6738ea50acd2dad8,2026-12-08
+open_tools,https://raw.githubusercontent.com/datalab-to/surya/6fc90ac40405ff0128f77df0a839d6abc82cc8d5/static/docs/multilingual.md,d84cb92dda5ba96d15bba016806e5790cae3d218cb39b1b847a3bf44b34db5b2,2026-12-08
 open_tools,https://raw.githubusercontent.com/espeak-ng/espeak-ng/ee9fa7cc4704d683020526f47a9655f14c8d5f4c/docs/languages.md,a19e70ac02055d7f899f60546055dfeebbcccfeed6bc6f51d34adcdefb365f76,2026-12-08
+open_tools,https://raw.githubusercontent.com/facebookresearch/seamless_communication/bbef466fb2071367c67b9b4e0e48d51952b464f5/demo/m4tv2/lang_list.py,e501665415b67d5b03e97848cbc53f64a38408f9fb08ec8d2ba0c8b357f5aa25,2026-12-08
 open_tools,https://raw.githubusercontent.com/google/cld3/b48dc46512566f5a2d41118c8c1116c4f96dc661/README.md,c041b3244dea8af795f880308456b0ec7aa312bfce52ce631497cc4f877ad116,2026-12-08
 open_tools,https://raw.githubusercontent.com/mozilla-firefox/firefox/6beeccd5eef3aa453b1a9bd267f6410b0f38121e/browser/locales/all-locales,c033a681e45e42882da3cde20c25da51b6ffc33fda43ec25982d42e881276e27,2026-12-08
 open_tools,https://raw.githubusercontent.com/rhasspy/piper/73c04d81d5590ecc46e522de3601ce7fb29fc2be/VOICES.md,4ce53d3bfb2460ab7ef2bc42c2a651912bf270da700afd62c81390fcaed133a5,2026-12-08

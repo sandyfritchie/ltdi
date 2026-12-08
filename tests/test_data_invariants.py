@@ -117,3 +117,29 @@ def test_speaker_counts_are_possible():
         same = Counter(c["speakers"] for c in cs if c["speakers"] >= 500_000)
         bad += [(l["code"], "", f"{n:,} repeated in {k} countries") for n, k in same.items() if k >= 3]
     assert not bad, bad[:20]
+
+
+def test_derived_records_match_languages_json():
+    """records derived from data/languages.json (scripts, fonts, connectivity, mobile_os) must be
+    re-run whenever languages.json changes, so no living language loses its script, font, or reach rows."""
+    import json
+    langs = json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
+    all_codes = {l["code"] for l in langs}
+    has_script = {l["code"] for l in langs if l.get("scripts")}
+    with (DATA / "countries.csv").open(encoding="utf-8") as f:
+        inet_ctries = {r["country"] for r in csv.DictReader(f) if r["indicator"] == "internet"}
+    has_inet_ctry = {
+        l["code"] for l in langs
+        if not l.get("extinct") and any(c.get("speakers") and c["code"] in inet_ctries for c in l.get("countries") or [])
+    }
+    for fn, required in (
+        ("scripts.csv", has_script),
+        ("fonts.csv", has_script),
+        ("connectivity.csv", has_inet_ctry),
+        ("mobile_os.csv", has_inet_ctry),
+    ):
+        with (DATA / "records" / fn).open(encoding="utf-8") as f:
+            seen = {r["language"] for r in csv.DictReader(f)} - {"*"}
+        assert not (required - seen), f"{fn} missing languages from languages.json: {sorted(required - seen)[:10]}"
+        assert not (seen - all_codes), f"{fn} has stale languages not in languages.json: {sorted(seen - all_codes)[:10]}"
+
