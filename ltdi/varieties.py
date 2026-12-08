@@ -64,6 +64,29 @@ def historical(name: str, lang: set[str]) -> bool:
     return 0 < i < len(w) and set(w[i:]) <= lang
 
 
+def without_language(name: str, languages: list[str]) -> str:
+    """The variety's name without its language's ("Kenyan English" is Kenyan, "Ijebu Yoruba" Ijebu), so a
+    list doesn't repeat it; a name that is the language's alone stays."""
+    phrases = []
+    for lang in languages:
+        lang = re.sub(r"\s*\(.*?\)", "", lang).strip()
+        if not lang:
+            continue
+        head, comma, rest = lang.partition(", ")
+        phrases += [lang, f"{rest} {head}"] if comma else [lang]
+        phrases.append(head if comma else lang.split()[-1])  # its main word: Punjabi in "Punjabi, Western"
+    out = name
+    for ph in sorted(set(phrases), key=len, reverse=True):
+        out = re.sub(rf"(?<![\w'])({re.escape(ph)})(?![\w'])", " ", out, flags=re.I)
+    out = re.sub(r"\s+", " ", re.sub(r"\(\s*\)", " ", out)).strip(" -,:")
+    out = re.sub(r"\s+([,)])", r"\1", out)
+    # left with too little to name it ("Spanish of Equatorial Guinea" isn't "of Equatorial Guinea")
+    if len(out) <= 1 or out.lower() in {"village", "island", "dialect", "speech", "variety", "of", "nuclear"} or (
+            out != name and re.match(r"(of|from|in|de|da|do|ba)\b", out) and not re.match(r"(of|from|in|de|da|do|ba)\b", name)):
+        return name
+    return out
+
+
 def words(name: str) -> set[str]:
     return set(re.split(r"[^a-z0-9]+", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower())) - {""}
 
@@ -142,6 +165,12 @@ def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
     lname = {iso: words(rs[0]["LanguageName"]) for iso, rs in R.items()}
     for iso, gs in G.items():
         lname.setdefault(iso, set()).update(words(glot_name.get(gs[0]["Language_ID"], "")))
+    # each language's names, left out of its varieties' names as shown
+    lnames: dict[str, list[str]] = defaultdict(list)
+    for iso, rs in R.items():
+        lnames[iso].append(rs[0]["LanguageName"])
+    for iso, gs in G.items():
+        lnames[iso].append(glot_name.get(gs[0]["Language_ID"], ""))
     out, report = [], []
     rolv_keys: dict[str, dict[str, str]] = {}  # every ROLV name and other name -> ISO, for the other-language check
     for iso in sorted(set(R) | set(G)):
@@ -151,7 +180,7 @@ def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
         shown = display_names([r["VarietyName"] for r in R.get(iso, [])])
         seen: dict[str, dict] = {}
         for r, name in zip(R.get(iso, []), shown):
-            row = {"language": code or "", "iso_639_3": iso, "name": name, "source_name": r["VarietyName"],
+            row = {"language": code or "", "iso_639_3": iso, "name": without_language(name, lnames[iso]), "source_name": r["VarietyName"],
                    "country": r["CountryCode"].lower(), "location": r["LocationName"], "rolv_code": r["ROLVCode"],
                    "language_tag": r["LanguageTag"], "glottocode": "", "other_names": "; ".join(r["alt"]), "sources": "rolv"}
             rows.append(row)
@@ -171,8 +200,7 @@ def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
                     hit["glottocode"], hit["sources"] = g["ID"], "rolv; glottolog"
                     matched += 1
                 continue
-            name = re.sub(r"\s*\((?:[^)]*)\)$", "", g["Name"]) or g["Name"]
-            row = {"language": code or "", "iso_639_3": iso, "name": name, "source_name": g["Name"], "country": "",
+            row = {"language": code or "", "iso_639_3": iso, "name": without_language(g["Name"], lnames[iso]), "source_name": g["Name"], "country": "",
                    "location": "", "rolv_code": "", "language_tag": "", "glottocode": g["ID"], "other_names": "",
                    "sources": "glottolog"}
             rows.append(row)

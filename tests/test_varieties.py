@@ -4,12 +4,24 @@ and the table built from them."""
 import csv
 
 from ltdi import DATA
-from ltdi.varieties import COLUMNS, OUT, display_names, historical, key, same, words
+from ltdi.varieties import COLUMNS, OUT, display_names, historical, key, same, without_language, words
 
 
 def test_the_languages_own_prefix_is_dropped_and_another_kept_less_the_repeat():
     names = ["Yoruba: Egba", "Yoruba: Ekiti", "Yoruba-Akoko: Ibaka", "Iyara: Ijumu", "Wo"]
     assert display_names(names) == ["Egba", "Ekiti", "Ibaka (Akoko)", "Ijumu (Iyara)", "Wo"]
+
+
+def test_a_varietys_name_leaves_out_its_languages():
+    assert without_language("Kenyan English", ["English"]) == "Kenyan"
+    assert without_language("Ila (Yoruba)", ["Yoruba"]) == "Ila"
+    assert without_language("Majhi Western Punjabi", ["Punjabi, Western"]) == "Majhi"
+    assert without_language("Lahnda Punjabi", ["Punjabi, Western"]) == "Lahnda"
+    assert without_language("English", ["English"]) == "English"  # nothing else to it
+    assert without_language("Standard Hebrew", ["Hebrew"]) == "Standard"
+    assert without_language("Spanish of Equatorial Guinea", ["Spanish"]) == "Spanish of Equatorial Guinea"
+    assert without_language("Karata village", ["Karata"]) == "Karata village"
+    assert without_language("del Norte", ["Amuzgo, Guerrero"]) == "del Norte"
 
 
 def test_names_match_without_accents_brackets_or_the_languages_name():
