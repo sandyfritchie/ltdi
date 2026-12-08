@@ -2,7 +2,7 @@
 
   ui_firefox          Firefox: shipped interface translations (browser/locales/all-locales)
   ui_libreoffice      LibreOffice: shipped interface translations (solenv/inc/langlist.mk) at least UI_COMPLETE %
-                      translated (its Weblate's statistics)
+                      translated on its development branch (its Weblate's statistics)
   ui_wordpress        WordPress: shipped core interface language packs (api.wordpress.org/translations/core/1.0/),
                       built only once a locale's front end is 90% translated and its admin 75%
   ocr_open_tesseract  Tesseract OCR: trained models in tessdata_best
@@ -86,8 +86,11 @@ SURYA_PAGE = "https://github.com/datalab-to/surya"
 WORDPRESS = "https://api.wordpress.org/translations/core/1.0/"
 # A language can be in LibreOffice's build list with only a small part of its interface translated: it counts only
 # from this share of its strings (Firefox's list is of locales it ships; WordPress builds a pack only for a locale
-# mostly translated)
-UI_COMPLETE = 80
+# mostly translated). The statistics are for the development branch, which holds strings added since the last
+# release, so a maintained translation sits a little below its shipped one (Arabic 73%, Korean 76%)
+UI_COMPLETE = 70
+# LibreOffice build tags whose Weblate code differs
+LIBREOFFICE_WEBLATE = {"zh-cn": ["zh-hans", "zh-cn"], "zh-tw": ["zh-hant", "zh-tw"], "nb": ["nb-no", "nb"], "pa-in": ["pa", "pa-in"]}
 LIBREOFFICE_STATS = "https://translations.documentfoundation.org/api/projects/libo_ui-master/languages/"
 
 
@@ -176,9 +179,10 @@ def lists() -> dict[str, set[str]]:
     firefox = fetch_text(FIREFOX).split()
     lo_done, lo_pct = _weblate_stats(LIBREOFFICE_STATS)
     lo_all = [x.strip() for x in re.findall(r"^\s*([a-zA-Z]{2,3}(?:-[A-Za-z0-9]+)*)\s*\\?$", fetch_text(LIBREOFFICE), re.M)]
-    print("  LibreOffice translated: " + ", ".join(f"{t} {lo_pct[_tag(t)]:.0f}%" if _tag(t) in lo_pct else f"{t} (no statistics)"
+    weblate = lambda t: next((w for w in LIBREOFFICE_WEBLATE.get(_tag(t), [_tag(t)]) if w in lo_pct), None)
+    print("  LibreOffice translated: " + ", ".join(f"{t} {lo_pct[w]:.0f}%" if (w := weblate(t)) else f"{t} (no statistics)"
                                                   for t in lo_all), file=sys.stderr)
-    libreoffice = [t for t in lo_all if _tag(t) in lo_done] + ["en"]
+    libreoffice = [t for t in lo_all if weblate(t) in lo_done] + ["en"]
     wp_tags = [x["language"].replace("_", "-") for x in fetch_json(WORDPRESS).get("translations", [])]
     wordpress = {"en"} | {
         "cmn" if t.lower().startswith("zh-") else c
