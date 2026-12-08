@@ -1,0 +1,36 @@
+# Downloads GRN's Registry of Language Varieties (ltdi/collectors/rolv.py): the code, alternate name and
+# changes lists, into data/sources/rolv_*.csv. GRN's site isn't reachable from every network, so it runs
+# here. Run by hand (Actions -> ROLV varieties -> Run workflow) until the monthly workflows are set up.
+# The lists don't feed the site yet, so it commits them without rebuilding.
+name: ROLV varieties
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rolv
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.11"
+      - name: Download
+        run: python -m ltdi.collectors.rolv --fetch | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git add data/sources/rolv_*.csv
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "ROLV varieties: lists from run ${{ github.run_id }}"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          exit 1
