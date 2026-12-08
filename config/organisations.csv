@@ -88,3 +88,16 @@ speech_wazobiaspeech_african_voices_nigeria,Data Science Nigeria and EqualyzAI,N
 ui_mediawiki,translatewiki.net volunteers (Wikimedia's MediaWiki),Volunteer community,https://translatewiki.net/,https://translatewiki.net/wiki/Translating:MediaWiki
 mt_open_madlad,Google Research,Company research lab,https://research.google/,https://github.com/google-research/google-research/tree/master/madlad_400
 speech_wazobiaspeech_scripted_african_voices_nigeria,Data Science Nigeria and EqualyzAI,Non-profit and company,https://www.datasciencenigeria.org/,https://huggingface.co/Africanvoice
+speech_ksc2,"Institute of Smart Systems and Artificial Intelligence (ISSAI), Nazarbayev University",University research institute,https://issai.nu.edu.kz/,https://huggingface.co/datasets/issai/Kazakh_Speech_Corpus_2
+speech_aishell_1,Beijing Shell Shell Technology (AISHELL),Company,https://www.aishelltech.com/,https://www.openslr.org/33/
+speech_aishell_3,Beijing Shell Shell Technology (AISHELL),Company,https://www.aishelltech.com/,https://www.openslr.org/93/
+speech_zeroth_korean,Zeroth Project (via OpenSLR),Open-source project,https://github.com/goodatlas/zeroth,https://www.openslr.org/40/
+speech_parlamentparla,Barcelona Supercomputing Center (Projecte AINA),Research centre,https://www.bsc.es/,https://huggingface.co/datasets/projecte-aina/parlament_parla
+speech_parlaspeech_4_0,CLARIN.SI and Jožef Stefan Institute,Research infrastructure,https://clarinsi.github.io/parlaspeech/,https://clarinsi.github.io/parlaspeech/
+speech_bembaspeech,University of Zambia and collaborators,University research project,https://github.com/csikasote/BembaSpeech,https://github.com/csikasote/BembaSpeech
+speech_jsut,University of Tokyo (Saruwatari Lab),University research lab,https://sites.google.com/site/shinnosuketakamichi/publication/jsut,https://sites.google.com/site/shinnosuketakamichi/publication/jsut
+bench_euroeval,Alexandra Institute and European NLP contributors,Research institute and community,https://euroeval.com/,https://github.com/EuroEval/EuroEval
+bench_gigaspeechbench,SpeechColab,Open-source research consortium,https://github.com/SpeechColab,https://github.com/SpeechColab/GigaSpeechBench
+bench_sunbird_speech,Sunbird AI,Nonprofit research lab,https://sunbird.ai/,https://huggingface.co/datasets/Sunbird/speech-benchmark
+bench_seahelm,AI Singapore,National AI research programme,https://sea-lion.ai/,https://github.com/aisingapore/SEA-HELM
+bench_americasnlp,AmericasNLP workshop community,Research community,https://turing.iimas.unam.mx/americasnlp/,https://github.com/AmericasNLP/americasnlp2025

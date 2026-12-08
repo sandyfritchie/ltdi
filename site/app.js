@@ -682,6 +682,11 @@ function docKit(l) {
     size: doc.unimorph[1] ? `${big(doc.unimorph[1])} forms` : 'Covered', licence: 'CC BY-SA 3.0', commercial: 'yes',
     link: `https://github.com/unimorph/${encodeURIComponent(doc.unimorph[0])}`,
   });
+  if (doc.wiktionary) out.push({
+    id: 'doc_wiktionary', name: 'Wiktionary (kaikki.org)', what: 'Structured dictionary extract from Wiktionary',
+    size: `${big(doc.wiktionary[1])} senses`, licence: 'CC BY-SA 4.0', commercial: 'yes',
+    link: `https://kaikki.org/dictionary/${encodeURIComponent(doc.wiktionary[0])}/index.html`,
+  });
   if (doc.grn && l.iso_639_3) out.push({
     id: 'doc_grn', name: 'Global Recordings Network', what: 'Spoken audio recordings and variety index',
     size: 'Audio archive', licence: 'Varies', commercial: 'no',
@@ -1124,8 +1129,8 @@ const qualityOK = (id, q) => { const t = TEST_OF[id]; if (!t) return false;
   return q === 'pub' ? t.test_public !== 'no' : q === 'ind' ? t.quality_by === 'independent' : true; };
 // Readiness: for each technology, the ingredients a team would look for before building, and whether
 // each is recorded here. o.com counts only commercially usable data and models; o.q is the quality filter.
-const KB_ALL = ['kb_gboard', 'kb_apple', 'kb_swiftkey', 'kb_open_keyman'];
-const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_global_piqa', 'llm_mmlu_prox'];
+const KB_ALL = ['kb_gboard', 'kb_apple', 'kb_swiftkey', 'kb_open_keyman', 'kb_open_xkb'];
+const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_global_piqa', 'llm_mmlu_prox', 'llm_bouquet'];
 // a dataset whose terms rule out a technology or that is unsuited to it (resources.csv not_for: Swivuriso's terms and
 // YODAS2's YouTube audio, for text-to-speech)
 const notFor = (i, t) => ((RES[i] || {}).not_for || '').split(' ').includes(t);
@@ -1160,7 +1165,7 @@ function readiness(l, t, o = { com: false, q: 'all' }) {
 }
 function qualityText(f, q) {
   if (!f) return '';
-  if (f.unit === '% WER') return depthText(f, q.quality);
+  if (f.unit === '% WER' || f.unit === '% CER') return depthText(f, q.quality);
   if (f.unit === 'WER band') return f.note.replace(/, as .*/, '');  // 'Word error rate 25-50%'
   const v = f.value, poor = +q.quality_poor, good = +q.quality_good;
   const band = (v - poor) / (good - poor) >= 1 ? 'good' : (v - poor) / (good - poor) > 0.4 ? 'fair' : 'low';
@@ -1200,6 +1205,7 @@ const DICON = {
 function depthText(f, ind) {
   if (!f) return '';
   if (f.unit === '% WER') return f.value >= 100 ? 'No published error rate' : `${Math.round(f.value)}% word error rate`;
+  if (f.unit === '% CER') return f.value >= 100 ? 'No published error rate' : `${Math.round(f.value)}% character error rate`;
   if (f.unit === 'levels of 2') {
     if (ind === 'ocr_google_level') return f.value >= 2 ? '' : 'Experimental';
     return f.value >= 2 ? 'Fully translated' : 'Partly translated';
@@ -1395,7 +1401,7 @@ const SRC_LINK = { 'Apple iOS QuickType keyboard features': 'Features', 'Azure T
   'Unicode CLDR': 'Coverage', 'SIL Locale Data Repository (SLDR)': 'Locale', 'MADLAD-400 (clean)': 'MADLAD-400', 'Universal Dependencies 2.19': 'Universal Dependencies',
   'Open speech datasets': 'Datasets', 'PanLex (2024-03-01 dump)': 'PanLex', 'Public benchmarks': 'Benchmarks',
   'Corpus Crawler word-frequency lists': 'Corpus Crawler', 'StatCounter Global Stats': 'StatCounter', 'Wikimedia pageviews': 'Pageviews' };
-const srcText = (src, prov) => SRC_LINK[src] || (/^(?:Global PIQA|MMLU-ProX|AfroBench): /.test(src) ? src.split(':')[0] : prov ? 'Languages' : src);
+const srcText = (src, prov) => SRC_LINK[src] || (/^(?:Global PIQA|MMLU-ProX|AfroBench|BOUQuET|GigaSpeechBench): /.test(src) ? src.split(':')[0] : prov ? 'Languages' : src);
 // a row's links, each address once: a source's first page under its short name, its others under their last part
 const host = u => (u.match(/^https?:\/\/(?:www\.)?([^/]+)/) || [, u])[1];
 const lastPart = u => { const p = (u.match(/\/([^/?#]+)\/?(?:[?#].*)?$/) || [, host(u)])[1]; return /^\d+$/.test(p) ? 'More' : p.length > 16 ? p.slice(0, 15) + '…' : p; };
@@ -1424,12 +1430,15 @@ function svcFacts(id, facts) {
   if (dp) { const t = depthText(dp, DEPTH_OF[id]); if (t) parts.push(t); out.notes.push(dp.note); out.extra.push(dp); }
   const q = QUALITY_OF[id], qf = on && q ? facts[q.quality] : null;
   if (qf) {
-    // word error rates as WER (a key under the table)
-    const fig = qf.unit === '% WER' ? depthText(qf, q.quality).replace('% word error rate', '% WER') : qf.unit === 'WER band' ? qf.note.replace(/, as .*/, '').replace(/^Word error rate /, 'WER ') : `${Math.round(qf.value)} ${qf.unit}, ${qualityText(qf, q).toLowerCase()}`;
+    // word/character error rates as WER/CER (a key under the table)
+    const fig = qf.unit === '% WER' ? depthText(qf, q.quality).replace('% word error rate', '% WER')
+      : qf.unit === '% CER' ? depthText(qf, q.quality).replace('% character error rate', '% CER')
+      : qf.unit === 'WER band' ? qf.note.replace(/, as .*/, '').replace(/^Word error rate /, 'WER ')
+      : `${Math.round(qf.value)} ${qf.unit}, ${qualityText(qf, q).toLowerCase()}`;
     parts.push(fig);
     if (qf.unit !== 'WER band') { out.notes.push(qf.note); out.extra.push(qf); }  // a band: the service's own page, one link
   }
-  const figure = ['% of English', 'accuracy', 'chrF', 'chrF++'].includes(f.unit) || (qf && !(qf.unit === '% WER' && qf.value >= 100));
+  const figure = ['% of English', 'accuracy', 'chrF', 'chrF++'].includes(f.unit) || (qf && !((qf.unit === '% WER' || qf.unit === '% CER') && qf.value >= 100));
   const t = TEST_OF[id];
   if (figure && t && t.test_public !== 'no') out.notes.push(`Test set: ${t.test_set.replace(/^the /, '')}${t.test_size ? ` (${t.test_size})` : ''}.`);
   const said = parts.join('; ').toLowerCase();
@@ -1440,7 +1449,8 @@ function svcFacts(id, facts) {
 }
 const markKey = used => [used.includes(MARKS.own) ? `${MARKS.own} Measured by its provider, so shown but not scored` : '',
   used.includes(MARKS.hidden) ? `${MARKS.hidden} On test data that isn\u2019t public, so the figure can\u2019t be checked` : '',
-  used.includes('W') ? 'WER = word error rate' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  used.includes('W') ? 'WER = word error rate' : '',
+  used.includes('C') ? 'CER = character error rate' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
 // a disclosure triangle, drawn the same for every drop-down in the panels
 const TW = '<span class="tw" aria-hidden="true"></span>';
 // Every source on the page in one table, at its foot: a group for each technology, then the data measures,
@@ -1464,7 +1474,7 @@ function sourcesPanel(l) {
         const f = facts[id];
         if (!f) continue;
         const x = svcFacts(id, facts);
-        marks += x.marks + (/WER/.test(x.detail) ? 'W' : '');
+        marks += x.marks + (/WER/.test(x.detail) ? 'W' : '') + (/CER/.test(x.detail) ? 'C' : '');
         rows.push(provRow((SVC[id] || [])[0] || DATA.labels[id] || id, f, { detailCol: true, detail: x.detail, notes: x.notes, extra: x.extra, prov: (SVC[id] || [])[2] }));
       }
       if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${esc(t.label)}</th></tr>${rows.join('')}</tbody>`);
@@ -1596,6 +1606,8 @@ function dimPanel(l, key, color) {
       <small><a class="dt-link" href="https://phoible.org/languages/${encodeURIComponent(doc.phoible)}" target="_blank" rel="noopener">PHOIBLE</a></small></div>`);
     if (doc.unimorph) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${doc.unimorph[1] ? esc(big(doc.unimorph[1])) + ' forms' : 'Morphology'}</b></span>
       <small><a class="dt-link" href="https://github.com/unimorph/${encodeURIComponent(doc.unimorph[0])}" target="_blank" rel="noopener">UniMorph</a></small></div>`);
+    if (doc.wiktionary) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${esc(big(doc.wiktionary[1]))} senses</b></span>
+      <small><a class="dt-link" href="https://kaikki.org/dictionary/${encodeURIComponent(doc.wiktionary[0])}/index.html" target="_blank" rel="noopener">Wiktionary (kaikki.org)</a></small></div>`);
     if (doc.grn && l.iso_639_3) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Audio recordings</b></span>
       <small><a class="dt-link" href="https://globalrecordings.net/en/iso/${encodeURIComponent(l.iso_639_3)}" target="_blank" rel="noopener">Global Recordings Network</a></small></div>`);
     if (l.iso_639_3) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Archives</b></span>

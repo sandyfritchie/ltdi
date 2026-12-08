@@ -7,3 +7,4 @@ aclclp_tat_tts,nan,Taiwanese Across Taiwan TTS (TAT-TTS),National Taipei Univers
 aclclp_hat,hak,Hakka Across Taiwan (HAT): Sixian and Hailu read speech,Hakka Affairs Council (Taiwan),speech recognition,696,"Licence agreement; handling fee NT$1,000 an accent",yes,https://www.aclclp.org.tw/use_mat_c.php,ACLCLP
 aclclp_hat_media,hak,Hakka Across Taiwan (HAT): Sixian broadcast speech,Hakka Affairs Council (Taiwan),speech recognition,280,"Licence agreement; handling fee NT$1,000",yes,https://www.aclclp.org.tw/use_mat_c.php,ACLCLP
 aclclp_hat_tts,hak,Hakka Across Taiwan (HAT): Sixian and Hailu TTS,Hakka Affairs Council (Taiwan),text-to-speech,120,"Licence agreement; handling fee NT$1,000 an accent",yes,https://www.aclclp.org.tw/use_mat_c.php,ACLCLP
+elra_iroyinspeech,yo,ÌròyìnSpeech,Yoruba read speech,speech recognition,42,"ELRA-S0492 (academic and commercial licences via ELRA)",yes,https://arxiv.org/abs/2307.16071,ELRA

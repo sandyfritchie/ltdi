@@ -38,6 +38,9 @@ PHOIBLE_URL = f"https://raw.githubusercontent.com/cldf-datasets/phoible/{PHOIBLE
 UNIMORPH_COMMIT = "382fc6aea9f4b3c9667feb365446a373d2e4efdf"
 UNIMORPH_URL = f"https://raw.githubusercontent.com/unimorph/unimorph.github.io/{UNIMORPH_COMMIT}/_data/languages.yml"
 
+KAIKKI_URL = "https://kaikki.org/dictionary/index.html"
+KAIKKI_SKIP = ("All languages", "Proto-", "Old ", "Middle ", "Ancient ", "Classical ", "Translingual")
+
 OUT = DATA / "documentation.json"
 
 
@@ -64,10 +67,38 @@ def _unimorph() -> dict[str, tuple[str, int]]:
     return out
 
 
+def _wiktionary(living: set[str]) -> dict[str, tuple[str, int]]:
+    """{ltdi_code: (kaikki_slug, senses)} from kaikki.org Wiktionary extracts (>=500 senses)."""
+    import html
+    import re
+    import urllib.parse
+    from .names import resolve
+    text = fetch_text(KAIKKI_URL)
+    out: dict[str, tuple[str, int]] = {}
+    for href, raw_name, senses_s in re.findall(
+        r'<li><a href="([^/"]+)/index\.html">([^<]+?)\s*\((\d[\d,]*)\s+senses?\)</a></li>', text
+    ):
+        name = html.unescape(raw_name).strip()
+        if any(name.startswith(p) for p in KAIKKI_SKIP):
+            continue
+        senses = int(senses_s.replace(",", ""))
+        if senses < 500:
+            continue
+        c = resolve(name)
+        if not c or c not in living:
+            continue
+        slug = urllib.parse.unquote(href)
+        if c not in out or senses > out[c][1]:
+            out[c] = (slug, senses)
+    return out
+
+
 def build() -> dict[str, dict]:
     langs = json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
+    living = {l["code"] for l in langs if not l.get("extinct")}
     med_by_gc = glotto_med()
     unimorph = _unimorph()
+    wiktionary = _wiktionary(living)
 
     # Lexibank 2: max concept count & dataset count per glottocode / ISO
     lb_gc: dict[str, tuple[int, int]] = {}  # gc -> (max_concepts, n_datasets)
@@ -156,6 +187,8 @@ def build() -> dict[str, dict]:
             entry["phoible"] = pid
         if code in unimorph:
             entry["unimorph"] = [unimorph[code][0], unimorph[code][1]]
+        if code in wiktionary:
+            entry["wiktionary"] = [wiktionary[code][0], wiktionary[code][1]]
         if iso and iso in grn_iso:
             entry["grn"] = 1
         if entry:
@@ -175,8 +208,10 @@ def main() -> None:
           f"Grambank={sum('grambank' in v for v in r_out.values())}, "
           f"PHOIBLE={sum('phoible' in v for v in r_out.values())}, "
           f"UniMorph={sum('unimorph' in v for v in r_out.values())}, "
+          f"Wiktionary={sum('wiktionary' in v for v in r_out.values())}, "
           f"GRN={sum('grn' in v for v in r_out.values())})")
 
 
 if __name__ == "__main__":
     main()
+

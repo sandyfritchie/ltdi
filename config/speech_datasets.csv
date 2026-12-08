@@ -135,7 +135,7 @@ AfriVoices-KE scripted,mas,51,CC BY 4.0,https://arxiv.org/abs/2604.08448,Kenyan 
 AfriVoices-KE scripted,niq,61,CC BY 4.0,https://arxiv.org/abs/2604.08448,"Kenyan Next Voices scripted Kalenjin (122 hours of Nandi and Kipsigis, half counted for each); access by request form",published
 AfriVoices-KE scripted,sgc,61,CC BY 4.0,https://arxiv.org/abs/2604.08448,"Kenyan Next Voices scripted Kalenjin (122 hours of Nandi and Kipsigis, half counted for each); access by request form",published
 African Next Voices Bambara,bm,159,CC BY 4.0,https://huggingface.co/datasets/RobotsMali/afvoices,"RobotsMali's spontaneous speech, the 159 hours with human-corrected transcripts; 264 more hours have machine transcripts only and aren't counted",published
-OpenSLR read speech,kk,330,CC BY 4.0,https://www.openslr.org/102/,"ISSAI's Kazakh Speech Corpus, crowdsourced (its stated hours)",published
+KSC2,kk,1200,MIT,https://huggingface.co/datasets/issai/Kazakh_Speech_Corpus_2,"ISSAI's Kazakh Speech Corpus 2, crowdsourced and broadcast speech (subsumes KSC / OpenSLR 102)",published
 OpenSLR read speech,bo,33.5,CC BY 4.0,https://www.openslr.org/158/,NICT's Lhasa Tibetan read speech (its stated hours),published
 OpenSLR read speech,hy,70,CC BY 4.0,https://www.openslr.org/160/,Armenian crowdsourced read speech (its stated hours),published
 Bloom Library,bm,0.4,CC BY-SA 4.0 or CC0,https://huggingface.co/datasets/sil-ai/bloom-speech,Read speech aligned with the text of illustrated books from bloomlibrary.org (SIL); hours measured from its audio,measured
@@ -652,3 +652,14 @@ WaZoBiaSpeech (African Voices Nigeria),ig,504.9,CC BY 4.0,https://huggingface.co
 WaZoBiaSpeech (African Voices Nigeria),yo,509.6,CC BY 4.0,https://huggingface.co/datasets/Africanvoice/yoruba_african_voices,"Unscripted speech, with human transcripts (Data Science Nigeria and EqualyzAI): the card's total split all of it unscripted in its files; gated: accept its terms on Hugging Face",published
 WaZoBiaSpeech (African Voices Nigeria),pcm,939.8,CC BY 4.0,https://huggingface.co/datasets/Africanvoice/naija_african_voices,"Unscripted speech, with human transcripts (Data Science Nigeria and EqualyzAI): the card's total split by clip counts: 28,104 scripted clips, 342,245 unscripted; gated: accept its terms on Hugging Face",published
 WaZoBiaSpeech scripted (African Voices Nigeria),pcm,77.2,CC BY 4.0,https://huggingface.co/datasets/Africanvoice/naija_african_voices,"Scripted speech read aloud, with human transcripts (Data Science Nigeria and EqualyzAI): the card's total split by clip counts: 28,104 scripted clips, 342,245 unscripted; gated: accept its terms on Hugging Face",published
+AISHELL-1,cmn,178,Apache 2.0,https://www.openslr.org/33/,Read Mandarin speech from 400 speakers (SLR33; stated hours),published
+AISHELL-3,cmn,85,Apache 2.0,https://www.openslr.org/93/,Multi-speaker Mandarin read speech from 218 speakers (SLR93; stated hours),published
+Zeroth-Korean,ko,51.6,CC BY 4.0,https://www.openslr.org/40/,Read Korean speech from 115 speakers (SLR40; stated hours),published
+ParlamentParla,ca,611.7,CC BY 4.0,https://huggingface.co/datasets/projecte-aina/parlament_parla,"Parliament of Catalonia speeches aligned with transcripts (Projecte AINA / BSC): 211.5 hours clean and 400.2 hours other",published
+ParlaSpeech 4.0,hr,3100,CC BY-SA 4.0,https://clarinsi.github.io/parlaspeech/,Croatian national parliament speeches aligned with transcripts (CLARIN.SI; distinct from VoxPopuli European Parliament),published
+ParlaSpeech 4.0,cs,1200,CC BY-SA 4.0,https://clarinsi.github.io/parlaspeech/,Czech national parliament speeches aligned with transcripts (CLARIN.SI; distinct from VoxPopuli European Parliament),published
+ParlaSpeech 4.0,pl,1000,CC BY-SA 4.0,https://clarinsi.github.io/parlaspeech/,Polish national parliament speeches aligned with transcripts (CLARIN.SI; distinct from VoxPopuli European Parliament),published
+ParlaSpeech 4.0,sr,900,CC BY-SA 4.0,https://clarinsi.github.io/parlaspeech/,Serbian national parliament speeches aligned with transcripts (CLARIN.SI),published
+ParlaSpeech 4.0,sl,4100,CC BY-SA 4.0,https://clarinsi.github.io/parlaspeech/,Slovenian national parliament speeches aligned with transcripts (CLARIN.SI; distinct from VoxPopuli European Parliament),published
+BembaSpeech,bem,24.5,CC BY-NC-ND 4.0,https://github.com/csikasote/BembaSpeech,"Read Bemba speech (14,438 utterances, 24.5 hours); non-commercial licence",published
+JSUT,ja,10,CC BY-SA 4.0 (non-commercial research),https://sites.google.com/site/shinnosuketakamichi/publication/jsut,Single-speaker Japanese read speech (University of Tokyo); non-commercial research licence,published

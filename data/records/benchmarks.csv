@@ -1,4 +1,19 @@
 language,indicator,value,unit,source,url,retrieved,method,note
+*,bench_americasnlp,0,bool,AmericasNLP,https://github.com/AmericasNLP/americasnlp2025,2026-12-07,download,
+agr,bench_americasnlp,1,bool,AmericasNLP,https://github.com/AmericasNLP/americasnlp2025,2026-12-07,download,
+ay,bench_americasnlp,1,bool,AmericasNLP,https://github.com/AmericasNLP/americasnlp2025,2026-12-07,download,
+bzd,bench_americasnlp,1,bool,AmericasNLP,https://github.com/AmericasNLP/americasnlp2025,2026-12-07,download,
+cni,bench_americasnlp,1,bool,AmericasNLP,https://github.com/AmericasNLP/americasnlp2025,2026-12-07,download,
+ctp,bench_americasnlp,1,bool,AmericasNLP,https://github.com/AmericasNLP/americasnlp2025,2026-12-07,download,
+es,bench_americasnlp,1,bool,AmericasNLP,https://github.com/AmericasNLP/americasnlp2025,2026-12-07,download,
+gn,bench_americasnlp,1,bool,AmericasNLP,https://github.com/AmericasNLP/americasnlp2025,2026-12-07,download,
+guc,bench_americasnlp,1,bool,AmericasNLP,https://github.com/AmericasNLP/americasnlp2025,2026-12-07,download,
+hch,bench_americasnlp,1,bool,AmericasNLP,https://github.com/AmericasNLP/americasnlp2025,2026-12-07,download,
+nlv,bench_americasnlp,1,bool,AmericasNLP,https://github.com/AmericasNLP/americasnlp2025,2026-12-07,download,
+qu,bench_americasnlp,1,bool,AmericasNLP,https://github.com/AmericasNLP/americasnlp2025,2026-12-07,download,
+shp,bench_americasnlp,1,bool,AmericasNLP,https://github.com/AmericasNLP/americasnlp2025,2026-12-07,download,
+tar,bench_americasnlp,1,bool,AmericasNLP,https://github.com/AmericasNLP/americasnlp2025,2026-12-07,download,
+yua,bench_americasnlp,1,bool,AmericasNLP,https://github.com/AmericasNLP/americasnlp2025,2026-12-07,download,
 *,bench_belebele,0,bool,Belebele,,2026-12-07,download,
 acm,bench_belebele,1,bool,Belebele,,2026-12-07,download,
 af,bench_belebele,1,bool,Belebele,,2026-12-07,download,
@@ -384,6 +399,39 @@ yue,bench_bouquet,1,bool,BOUQuET,https://huggingface.co/datasets/facebook/bouque
 zai,bench_bouquet,1,bool,BOUQuET,https://huggingface.co/datasets/facebook/bouquet,2026-12-07,download,
 zne,bench_bouquet,1,bool,BOUQuET,https://huggingface.co/datasets/facebook/bouquet,2026-12-07,download,
 zu,bench_bouquet,1,bool,BOUQuET,https://huggingface.co/datasets/facebook/bouquet,2026-12-07,download,
+*,bench_euroeval,0,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+be,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+bg,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+bs,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+ca,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+cs,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+da,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+de,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+el,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+en,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+es,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+et,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+fi,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+fo,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+fr,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+hr,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+hu,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+is,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+it,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+lb,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+lt,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+lv,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+nb,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+nl,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+pl,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+pt,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+ro,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+sk,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+sl,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+sq,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+sr,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+sv,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
+uk,bench_euroeval,1,bool,EuroEval,https://github.com/EuroEval/EuroEval,2026-12-07,download,
 *,bench_fleurs,0,bool,FLEURS,,2026-12-07,download,
 af,bench_fleurs,1,bool,FLEURS,,2026-12-07,download,
 am,bench_fleurs,1,bool,FLEURS,,2026-12-07,download,
@@ -705,6 +753,29 @@ yo,bench_flores_plus,1,bool,FLORES+,,2026-12-07,download,
 yue,bench_flores_plus,1,bool,FLORES+,,2026-12-07,download,
 zgh,bench_flores_plus,1,bool,FLORES+,,2026-12-07,download,
 zu,bench_flores_plus,1,bool,FLORES+,,2026-12-07,download,
+*,bench_gigaspeechbench,0,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+acm,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+afb,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+apc,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+arq,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+ars,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+ary,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+arz,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+cjy,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+cmn,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+en,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+fil,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+gan,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+hsn,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+id,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+ja,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+ko,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+ms,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+nan,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+th,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+vi,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+wuu,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
+yue,bench_gigaspeechbench,1,bool,GigaSpeechBench,https://github.com/SpeechColab/GigaSpeechBench,2026-12-07,download,
 *,bench_global_mmlu,0,bool,Global-MMLU,https://huggingface.co/datasets/CohereLabs/Global-MMLU,2026-12-07,download,
 am,bench_global_mmlu,1,bool,Global-MMLU,https://huggingface.co/datasets/CohereLabs/Global-MMLU,2026-12-07,download,
 ar,bench_global_mmlu,1,bool,Global-MMLU,https://huggingface.co/datasets/CohereLabs/Global-MMLU,2026-12-07,download,
@@ -1118,6 +1189,67 @@ xh,bench_ntrex,1,bool,NTREX-128,https://github.com/MicrosoftTranslator/NTREX,202
 yo,bench_ntrex,1,bool,NTREX-128,https://github.com/MicrosoftTranslator/NTREX,2026-12-07,download,
 yue,bench_ntrex,1,bool,NTREX-128,https://github.com/MicrosoftTranslator/NTREX,2026-12-07,download,
 zu,bench_ntrex,1,bool,NTREX-128,https://github.com/MicrosoftTranslator/NTREX,2026-12-07,download,
+*,bench_seahelm,0,bool,SEA-HELM,https://github.com/aisingapore/SEA-HELM,2026-12-07,download,
+cmn,bench_seahelm,1,bool,SEA-HELM,https://github.com/aisingapore/SEA-HELM,2026-12-07,download,
+en,bench_seahelm,1,bool,SEA-HELM,https://github.com/aisingapore/SEA-HELM,2026-12-07,download,
+fil,bench_seahelm,1,bool,SEA-HELM,https://github.com/aisingapore/SEA-HELM,2026-12-07,download,
+id,bench_seahelm,1,bool,SEA-HELM,https://github.com/aisingapore/SEA-HELM,2026-12-07,download,
+ms,bench_seahelm,1,bool,SEA-HELM,https://github.com/aisingapore/SEA-HELM,2026-12-07,download,
+my,bench_seahelm,1,bool,SEA-HELM,https://github.com/aisingapore/SEA-HELM,2026-12-07,download,
+ta,bench_seahelm,1,bool,SEA-HELM,https://github.com/aisingapore/SEA-HELM,2026-12-07,download,
+th,bench_seahelm,1,bool,SEA-HELM,https://github.com/aisingapore/SEA-HELM,2026-12-07,download,
+vi,bench_seahelm,1,bool,SEA-HELM,https://github.com/aisingapore/SEA-HELM,2026-12-07,download,
+*,bench_sunbird_speech,0,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+ach,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+af,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+ak,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+am,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+bem,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+bm,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+bxk,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+cgg,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+dag,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+dga,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+ee,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+en,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+ff,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+fr,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+ha,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+ig,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+kab,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+ki,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+koo,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+kpo,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+kr,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+led,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+lg,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+lgg,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+ln,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+lth,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+luo,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+mg,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+myx,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+nr,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+ny,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+nyn,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+om,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+pcm,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+ruc,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+rw,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+rwm,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+sgc,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+sn,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+so,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+st,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+sw,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+teo,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+tn,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+ttj,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+wo,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+xh,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+xog,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+yo,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
+zu,bench_sunbird_speech,1,bool,Sunbird Speech Benchmark,https://huggingface.co/datasets/Sunbird/speech-benchmark,2026-12-07,download,
 *,bench_wmt24pp,0,bool,WMT24++,https://huggingface.co/datasets/google/wmt24pp,2026-12-07,download,
 ar,bench_wmt24pp,1,bool,WMT24++,https://huggingface.co/datasets/google/wmt24pp,2026-12-07,download,
 bg,bench_wmt24pp,1,bool,WMT24++,https://huggingface.co/datasets/google/wmt24pp,2026-12-07,download,
@@ -1186,354 +1318,380 @@ th,bench_xnli,1,bool,XNLI,https://huggingface.co/datasets/facebook/xnli,2026-12-
 tr,bench_xnli,1,bool,XNLI,https://huggingface.co/datasets/facebook/xnli,2026-12-07,download,
 ur,bench_xnli,1,bool,XNLI,https://huggingface.co/datasets/facebook/xnli,2026-12-07,download,
 vi,bench_xnli,1,bool,XNLI,https://huggingface.co/datasets/facebook/xnli,2026-12-07,download,
-*,eval_benchmarks,0,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,None
-aa,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-abl,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ace,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-acm,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, FLORES+, Belebele"
-acq,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, FLORES+"
-aeb,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, FLORES+"
-af,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"MMLU-ProX, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-afb,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-agr,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-aiq,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ak,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, BOUQuET, FLORES+"
-am,eval_benchmarks,8,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, IrokoBench, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-ami,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-an,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-ane,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-apc,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, FLORES+, Belebele"
-apd,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-ar,eval_benchmarks,11,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, XNLI, Global PIQA, MMLU-ProX, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-arh,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-arn,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-arq,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-ars,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, FLORES+, Belebele"
-ary,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, FLORES+"
-arz,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, FLORES+, Belebele"
-as,eval_benchmarks,5,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, FLORES+, Belebele, FLEURS"
-ast,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"FLORES+, FLEURS"
-awa,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-ay,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-ayz,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-az,eval_benchmarks,7,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-azb,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-azm,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-azz,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ba,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+"
-ban,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-bas,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-bba,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-bcc,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-be,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, FLEURS"
-bem,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"NTREX-128, FLORES+"
-bft,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-bg,eval_benchmarks,9,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, XNLI, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-bgc,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-bhb,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-bho,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, FLORES+"
-bjn,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-bm,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, FLORES+, Belebele"
-bn,eval_benchmarks,13,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
-bo,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele"
-br,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-bra,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-brh,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-brx,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-bs,eval_benchmarks,5,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, FLORES+, FLEURS"
-bsh,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-bsk,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET"
-btx,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-bug,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-ca,eval_benchmarks,7,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-cak,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ccp,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-ce,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ceb,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele, FLEURS"
-chr,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-cja,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-cjk,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-ckb,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-ckl,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ckm,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-cmn,eval_benchmarks,13,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, XNLI, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-crh,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-crk,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-cs,eval_benchmarks,9,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-cux,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-cv,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-cy,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, FLEURS"
-da,eval_benchmarks,7,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-daq,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-dar,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-de,eval_benchmarks,13,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, XNLI, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-dgo,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-dhd,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-dik,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-diq,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-djc,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-dje,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET"
-dtm,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-dts,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-dua,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-dv,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128"
-dyu,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-dz,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+"
-ee,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, NTREX-128, FLORES+"
-ekp,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-el,eval_benchmarks,10,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, XNLI, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-en,eval_benchmarks,15,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, XNLI, MGSM, IrokoBench, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
-enb,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-enl,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-eo,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-es,eval_benchmarks,13,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, XNLI, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-et,eval_benchmarks,8,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-eto,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-eu,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele"
-ewo,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-fa,eval_benchmarks,9,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-ff,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLEURS
-fi,eval_benchmarks,8,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-fia,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-fil,eval_benchmarks,9,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-fj,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"NTREX-128, FLORES+"
-fo,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, FLORES+"
-fon,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-fr,eval_benchmarks,14,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, XNLI, MGSM, IrokoBench, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-frp,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-fuc,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128"
-fur,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-fuv,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
-fvr,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-fy,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ga,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, FLEURS"
-gax,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-gd,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-gil,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-gkp,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-gl,eval_benchmarks,5,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, FLORES+, FLEURS"
-gn,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
-gom,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-gu,eval_benchmarks,8,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
-guc,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-guz,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-gxx,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ha,eval_benchmarks,8,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, IrokoBench, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-haw,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-he,eval_benchmarks,9,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-heh,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-hi,eval_benchmarks,13,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, XNLI, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
-hne,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-hr,eval_benchmarks,8,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-ht,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
-hu,eval_benchmarks,9,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-hve,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-hy,eval_benchmarks,7,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-id,eval_benchmarks,11,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-idu,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-ig,eval_benchmarks,8,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, IrokoBench, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-ijc,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ilo,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
-irk,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-is,eval_benchmarks,7,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-iso,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-it,eval_benchmarks,11,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-ja,eval_benchmarks,12,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-jmc,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-jnj,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-jv,eval_benchmarks,5,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, FLORES+, Belebele, FLEURS"
-ka,eval_benchmarks,7,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-kaa,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-kab,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-kac,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
-kai,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-kam,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, FLEURS"
-kbp,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-kea,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele, FLEURS"
-kek,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-khq,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-khw,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ki,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-kjh,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-kk,eval_benchmarks,7,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-kl,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-kls,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-km,eval_benchmarks,5,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-kmb,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-kn,eval_benchmarks,8,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
-knw,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ko,eval_benchmarks,11,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-kr,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-krt,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-kru,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ks,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-ksf,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ktu,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-ku,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+"
-kuj,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-kwy,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-kxp,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ky,eval_benchmarks,7,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-lb,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"NTREX-128, FLORES+, FLEURS"
-led,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-lg,eval_benchmarks,5,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, BOUQuET, FLORES+, Belebele, FLEURS"
-lgg,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-li,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-lij,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-lir,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-lld,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-lmo,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-ln,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, Global PIQA, BOUQuET, FLORES+, Belebele, FLEURS"
-lo,eval_benchmarks,5,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-loa,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-loh,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-lt,eval_benchmarks,9,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-ltg,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-lua,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-luo,eval_benchmarks,5,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, FLORES+, Belebele, FLEURS"
-lus,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-lv,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-maf,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-mag,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-mai,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-mam,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-mas,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-mey,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128"
-mfe,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-mg,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele"
-mhr,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-mi,eval_benchmarks,5,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-mie,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-min,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-miq,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-mk,eval_benchmarks,7,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-ml,eval_benchmarks,9,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
-mn,eval_benchmarks,5,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-mni,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, FLORES+"
-mos,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-mr,eval_benchmarks,9,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, MMLU-ProX, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
-ms,eval_benchmarks,8,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-mt,eval_benchmarks,5,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-mtq,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-mww,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,NTREX-128
-my,eval_benchmarks,5,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-myv,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-mzl,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-nag,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-naq,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-nb,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-nd,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,NTREX-128
-ne,eval_benchmarks,9,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-nhe,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-nl,eval_benchmarks,9,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-nlv,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-nn,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, FLORES+"
-nqo,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-nso,eval_benchmarks,5,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-nus,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-ny,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-oc,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"FLORES+, FLEURS"
-om,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-or,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, MILU, FLORES+, Belebele, FLEURS"
-pa,eval_benchmarks,8,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
-pag,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-pap,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-pbs,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-pbt,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
-pcm,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET"
-pl,eval_benchmarks,9,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-prs,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"NTREX-128, FLORES+"
-ps,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"NTREX-128, FLEURS"
-pt,eval_benchmarks,11,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-qu,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-quc,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-quh,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-rm,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-rn,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-ro,eval_benchmarks,8,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-rob,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ru,eval_benchmarks,12,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, XNLI, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-rw,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele"
-rwr,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-sa,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, FLORES+"
-sat,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-sba,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-sc,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-scn,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-sd,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-se,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-seh,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-sg,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-sgc,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-shi,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,NTREX-128
-shn,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
-si,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele"
-sif,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-sk,eval_benchmarks,7,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-skr,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-sl,eval_benchmarks,7,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-sm,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"NTREX-128, FLORES+"
-sn,eval_benchmarks,7,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, IrokoBench, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-so,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-sq,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele"
-sr,eval_benchmarks,10,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-sro,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ss,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele"
-st,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, BOUQuET, FLORES+, Belebele"
-su,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, FLORES+, Belebele"
-sv,eval_benchmarks,8,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-sw,eval_benchmarks,13,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, XNLI, MGSM, IrokoBench, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-swv,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-szl,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-ta,eval_benchmarks,9,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
-taq,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-tda,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-te,eval_benchmarks,12,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
-tg,eval_benchmarks,5,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-th,eval_benchmarks,10,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"XNLI, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-ti,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele"
-tig,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-tk,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"NTREX-128, FLORES+"
-tn,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele"
-to,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,NTREX-128
-toc,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-tpi,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-tpl,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-tr,eval_benchmarks,10,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, XNLI, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-ts,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
-tsg,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-tsz,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-tt,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+"
-tui,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-tum,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-ty,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,NTREX-128
-tyv,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-tzh,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-tzm,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-udm,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-ug,eval_benchmarks,4,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, FLORES+"
-uk,eval_benchmarks,10,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-umb,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, FLEURS"
-ur,eval_benchmarks,10,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, XNLI, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-urh,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
-uz,eval_benchmarks,7,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-uzs,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-ve,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128"
-vec,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-vi,eval_benchmarks,11,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, XNLI, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
-vmw,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-war,eval_benchmarks,3,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
-wlv,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-wo,eval_benchmarks,7,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, MMLU-ProX, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-wuu,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-xh,eval_benchmarks,6,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-xuu,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-ydg,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-yi,eval_benchmarks,2,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
-yo,eval_benchmarks,10,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, IrokoBench, Global PIQA, MMLU-ProX, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
-yua,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-yue,eval_benchmarks,5,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, FLORES+, FLEURS"
-zai,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-zgh,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
-zne,eval_benchmarks,1,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
-zu,eval_benchmarks,9,benchmarks of 15,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
+*,eval_benchmarks,0,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,None
+aa,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+abl,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ace,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+ach,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+acm,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, GigaSpeechBench, FLORES+, Belebele"
+acq,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, FLORES+"
+aeb,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, FLORES+"
+af,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"MMLU-ProX, BOUQuET, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+afb,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, GigaSpeechBench"
+agr,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, AmericasNLP"
+aiq,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ak,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, BOUQuET, Sunbird Speech Benchmark, FLORES+"
+am,eval_benchmarks,9,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, IrokoBench, Global PIQA, BOUQuET, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+ami,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+an,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+ane,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+apc,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, GigaSpeechBench, FLORES+, Belebele"
+apd,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+ar,eval_benchmarks,11,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, XNLI, Global PIQA, MMLU-ProX, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
+arh,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+arn,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+arq,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, GigaSpeechBench"
+ars,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, GigaSpeechBench, FLORES+, Belebele"
+ary,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, GigaSpeechBench, FLORES+"
+arz,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, GigaSpeechBench, FLORES+, Belebele"
+as,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, FLORES+, Belebele, FLEURS"
+ast,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"FLORES+, FLEURS"
+awa,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+ay,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, AmericasNLP, FLORES+"
+ayz,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+az,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+azb,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+azm,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+azz,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ba,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+"
+ban,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+bas,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+bba,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+bcc,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
+be,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, EuroEval, FLORES+, FLEURS"
+bem,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"NTREX-128, Sunbird Speech Benchmark, FLORES+"
+bft,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+bg,eval_benchmarks,10,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, XNLI, Global PIQA, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+bgc,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
+bhb,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+bho,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, FLORES+"
+bjn,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+bm,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, Sunbird Speech Benchmark, FLORES+, Belebele"
+bn,eval_benchmarks,13,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
+bo,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele"
+br,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+bra,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
+brh,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+brx,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+bs,eval_benchmarks,6,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, EuroEval, FLORES+, FLEURS"
+bsh,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+bsk,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET"
+btx,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
+bug,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+bxk,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+bzd,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,AmericasNLP
+ca,eval_benchmarks,8,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+cak,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ccp,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+ce,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ceb,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele, FLEURS"
+cgg,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+chr,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+cja,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+cjk,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+cjy,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,GigaSpeechBench
+ckb,eval_benchmarks,6,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+ckl,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ckm,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
+cmn,eval_benchmarks,15,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, XNLI, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, GigaSpeechBench, SEA-HELM, FLORES+, Belebele, FLEURS"
+cni,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,AmericasNLP
+crh,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+crk,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+cs,eval_benchmarks,10,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+ctp,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,AmericasNLP
+cux,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+cv,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+cy,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, FLEURS"
+da,eval_benchmarks,8,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+dag,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+daq,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+dar,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+de,eval_benchmarks,14,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, XNLI, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+dga,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+dgo,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+dhd,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
+dik,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+diq,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+djc,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+dje,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET"
+dtm,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+dts,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+dua,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+dv,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128"
+dyu,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+dz,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+"
+ee,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, NTREX-128, Sunbird Speech Benchmark, FLORES+"
+ekp,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
+el,eval_benchmarks,11,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, XNLI, Global PIQA, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+en,eval_benchmarks,19,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, XNLI, MGSM, IrokoBench, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, MILU, NTREX-128, EuroEval, GigaSpeechBench, Sunbird Speech Benchmark, SEA-HELM, FLORES+, Belebele, FLEURS"
+enb,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+enl,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+eo,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+es,eval_benchmarks,15,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, XNLI, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, EuroEval, AmericasNLP, FLORES+, Belebele, FLEURS"
+et,eval_benchmarks,9,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+eto,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+eu,eval_benchmarks,6,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele"
+ewo,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+fa,eval_benchmarks,9,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
+ff,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Sunbird Speech Benchmark, FLEURS"
+fi,eval_benchmarks,9,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+fia,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+fil,eval_benchmarks,11,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, GigaSpeechBench, SEA-HELM, FLORES+, Belebele, FLEURS"
+fj,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"NTREX-128, FLORES+"
+fo,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, EuroEval, FLORES+"
+fon,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+fr,eval_benchmarks,16,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, XNLI, MGSM, IrokoBench, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, EuroEval, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+frp,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+fuc,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128"
+fur,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+fuv,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
+fvr,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+fy,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ga,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, FLEURS"
+gan,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,GigaSpeechBench
+gax,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+gd,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+gil,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+gkp,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+gl,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, FLORES+, FLEURS"
+gn,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, AmericasNLP, FLORES+, Belebele"
+gom,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+gu,eval_benchmarks,8,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
+guc,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, AmericasNLP"
+guz,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+gxx,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ha,eval_benchmarks,9,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, IrokoBench, Global PIQA, BOUQuET, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+haw,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
+hch,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,AmericasNLP
+he,eval_benchmarks,9,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
+heh,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+hi,eval_benchmarks,13,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, XNLI, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
+hne,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+hr,eval_benchmarks,9,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+hsn,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,GigaSpeechBench
+ht,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
+hu,eval_benchmarks,10,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+hve,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+hy,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+id,eval_benchmarks,13,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, GigaSpeechBench, SEA-HELM, FLORES+, Belebele, FLEURS"
+idu,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
+ig,eval_benchmarks,9,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, IrokoBench, Global PIQA, BOUQuET, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+ijc,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ilo,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
+irk,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+is,eval_benchmarks,8,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+iso,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
+it,eval_benchmarks,12,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+ja,eval_benchmarks,13,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, GigaSpeechBench, FLORES+, Belebele, FLEURS"
+jmc,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+jnj,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+jv,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, FLORES+, Belebele, FLEURS"
+ka,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+kaa,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+kab,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Sunbird Speech Benchmark, FLORES+"
+kac,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
+kai,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+kam,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, FLEURS"
+kbp,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+kea,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele, FLEURS"
+kek,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+khq,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+khw,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ki,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Sunbird Speech Benchmark, FLORES+"
+kjh,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+kk,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+kl,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+kls,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+km,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+kmb,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+kn,eval_benchmarks,8,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
+knw,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ko,eval_benchmarks,12,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, GigaSpeechBench, FLORES+, Belebele, FLEURS"
+koo,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+kpo,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+kr,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, Sunbird Speech Benchmark, FLORES+"
+krt,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+kru,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ks,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+ksf,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ktu,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+ku,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+"
+kuj,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+kwy,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+kxp,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ky,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+lb,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"NTREX-128, EuroEval, FLORES+, FLEURS"
+led,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, Sunbird Speech Benchmark"
+lg,eval_benchmarks,6,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, BOUQuET, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+lgg,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, Sunbird Speech Benchmark"
+li,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+lij,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+lir,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+lld,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+lmo,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+ln,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, Global PIQA, BOUQuET, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+lo,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+loa,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+loh,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+lt,eval_benchmarks,10,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+ltg,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+lth,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+lua,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+luo,eval_benchmarks,6,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+lus,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+lv,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+maf,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+mag,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+mai,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+mam,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+mas,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+mey,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128"
+mfe,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+mg,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, Global PIQA, BOUQuET, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele"
+mhr,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+mi,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+mie,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+min,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+miq,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+mk,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+ml,eval_benchmarks,9,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
+mn,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+mni,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, FLORES+"
+mos,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+mr,eval_benchmarks,9,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, MMLU-ProX, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
+ms,eval_benchmarks,10,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, BOUQuET, NTREX-128, GigaSpeechBench, SEA-HELM, FLORES+, Belebele, FLEURS"
+mt,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+mtq,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+mww,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,NTREX-128
+my,eval_benchmarks,6,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, SEA-HELM, FLORES+, Belebele, FLEURS"
+myv,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+myx,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+mzl,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+nag,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
+nan,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,GigaSpeechBench
+naq,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+nb,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+nd,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,NTREX-128
+ne,eval_benchmarks,9,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+nhe,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+nl,eval_benchmarks,10,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+nlv,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, AmericasNLP"
+nn,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, FLORES+"
+nqo,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+nr,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+nso,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+nus,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+ny,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, BOUQuET, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+nyn,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+oc,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"FLORES+, FLEURS"
+om,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, BOUQuET, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+or,eval_benchmarks,6,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, MILU, FLORES+, Belebele, FLEURS"
+pa,eval_benchmarks,8,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
+pag,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+pap,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+pbs,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+pbt,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
+pcm,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, Sunbird Speech Benchmark"
+pl,eval_benchmarks,10,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+prs,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"NTREX-128, FLORES+"
+ps,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"NTREX-128, FLEURS"
+pt,eval_benchmarks,12,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+qu,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, AmericasNLP, FLORES+"
+quc,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+quh,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+rm,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+rn,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+ro,eval_benchmarks,9,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, Global PIQA, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+rob,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ru,eval_benchmarks,12,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, XNLI, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
+ruc,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+rw,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, Global PIQA, BOUQuET, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele"
+rwm,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+rwr,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
+sa,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, FLORES+"
+sat,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+sba,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+sc,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+scn,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+sd,eval_benchmarks,6,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+se,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+seh,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+sg,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+sgc,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, Sunbird Speech Benchmark"
+shi,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,NTREX-128
+shn,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
+shp,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,AmericasNLP
+si,eval_benchmarks,6,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele"
+sif,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+sk,eval_benchmarks,8,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+skr,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+sl,eval_benchmarks,8,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+sm,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"NTREX-128, FLORES+"
+sn,eval_benchmarks,8,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, IrokoBench, BOUQuET, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+so,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, BOUQuET, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+sq,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, EuroEval, FLORES+, Belebele"
+sr,eval_benchmarks,11,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+sro,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ss,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele"
+st,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, BOUQuET, Sunbird Speech Benchmark, FLORES+, Belebele"
+su,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, FLORES+, Belebele"
+sv,eval_benchmarks,9,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, Global PIQA, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+sw,eval_benchmarks,14,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, XNLI, MGSM, IrokoBench, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+swv,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
+szl,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+ta,eval_benchmarks,10,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, WMT24++, MILU, NTREX-128, SEA-HELM, FLORES+, Belebele, FLEURS"
+taq,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+tar,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,AmericasNLP
+tda,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+te,eval_benchmarks,12,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, MILU, NTREX-128, FLORES+, Belebele, FLEURS"
+teo,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+tg,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+th,eval_benchmarks,12,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"XNLI, MGSM, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, GigaSpeechBench, SEA-HELM, FLORES+, Belebele, FLEURS"
+ti,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+, Belebele"
+tig,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+tk,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"NTREX-128, FLORES+"
+tn,eval_benchmarks,5,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele"
+to,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,NTREX-128
+toc,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+tpi,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+tpl,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+tr,eval_benchmarks,10,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, XNLI, Global PIQA, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
+ts,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
+tsg,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+tsz,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+tt,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128, FLORES+"
+ttj,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+tui,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+tum,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+ty,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,NTREX-128
+tyv,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+tzh,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+tzm,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+udm,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+ug,eval_benchmarks,4,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, FLORES+"
+uk,eval_benchmarks,11,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, EuroEval, FLORES+, Belebele, FLEURS"
+umb,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, FLEURS"
+ur,eval_benchmarks,10,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, XNLI, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, FLORES+, Belebele, FLEURS"
+urh,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Global PIQA
+uz,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"INCLUDE, Global PIQA, BOUQuET, NTREX-128, FLORES+, Belebele, FLEURS"
+uzs,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+ve,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, NTREX-128"
+vec,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+vi,eval_benchmarks,13,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, INCLUDE, XNLI, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, GigaSpeechBench, SEA-HELM, FLORES+, Belebele, FLEURS"
+vmw,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+war,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+, Belebele"
+wlv,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+wo,eval_benchmarks,8,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, MMLU-ProX, BOUQuET, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+wuu,eval_benchmarks,3,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, GigaSpeechBench, FLORES+"
+xh,eval_benchmarks,7,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, BOUQuET, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+xog,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,Sunbird Speech Benchmark
+xuu,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+ydg,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+yi,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, FLORES+"
+yo,eval_benchmarks,11,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global-MMLU, MMMLU, IrokoBench, Global PIQA, MMLU-ProX, BOUQuET, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"
+yua,eval_benchmarks,2,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"BOUQuET, AmericasNLP"
+yue,eval_benchmarks,6,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"Global PIQA, BOUQuET, NTREX-128, GigaSpeechBench, FLORES+, FLEURS"
+zai,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+zgh,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,FLORES+
+zne,eval_benchmarks,1,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,BOUQuET
+zu,eval_benchmarks,10,benchmarks of 20,Public benchmarks,https://github.com/sandyfritchie/ltdi/blob/main/ltdi/collectors/benchmarks.py,2026-12-07,download,"IrokoBench, Global PIQA, MMLU-ProX, BOUQuET, WMT24++, NTREX-128, Sunbird Speech Benchmark, FLORES+, Belebele, FLEURS"

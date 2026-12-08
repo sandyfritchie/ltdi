@@ -172,6 +172,7 @@ belebele,code,zsm_Latn,ms,"member scored with its macrolanguage, shortened to zs
 belebele,code,zul_Latn,zu,"ISO 639-3 code, shortened to zul"
 benchmarks,code,aar-Latn,aa,"ISO 639-3 code, shortened to aar"
 benchmarks,code,abl-Latn,abl,"code, shortened to abl"
+benchmarks,code,ach,ach,code
 benchmarks,code,acm,acm,code
 benchmarks,code,acq,acq,code
 benchmarks,code,aeb,aeb,code
@@ -179,8 +180,10 @@ benchmarks,code,af,af,code
 benchmarks,code,afb,afb,code
 benchmarks,code,afr,af,ISO 639-3 code
 benchmarks,code,afr-Latn,af,"ISO 639-3 code, shortened to afr"
+benchmarks,code,agr,agr,code
 benchmarks,code,agr-Latn,agr,"code, shortened to agr"
 benchmarks,code,aiq-Arab,aiq,"code, shortened to aiq"
+benchmarks,code,aka,ak,ISO 639-3 code
 benchmarks,code,als,sq,member scored with its macrolanguage
 benchmarks,code,als-Latn,sq,"member scored with its macrolanguage, shortened to als"
 benchmarks,code,am,am,code
@@ -204,6 +207,7 @@ benchmarks,code,arz-Arab,arz,"code, shortened to arz"
 benchmarks,code,arz-Latn,arz,"code, shortened to arz"
 benchmarks,code,asm,as,ISO 639-3 code
 benchmarks,code,asm-Beng,as,"ISO 639-3 code, shortened to asm"
+benchmarks,code,aym,ay,ISO 639-3 code
 benchmarks,code,ayr-Latn,ay,"member scored with its macrolanguage, shortened to ayr"
 benchmarks,code,ayz-Latn,ayz,"code, shortened to ayz"
 benchmarks,code,azb-Arab,azb,"code, shortened to azb"
@@ -225,6 +229,7 @@ benchmarks,code,bem,bem,code
 benchmarks,code,ben,bn,ISO 639-3 code
 benchmarks,code,ben-Beng,bn,"ISO 639-3 code, shortened to ben"
 benchmarks,code,ben-Latn,bn,"ISO 639-3 code, shortened to ben"
+benchmarks,code,ber,,not matched
 benchmarks,code,bft-Arab,bft,"code, shortened to bft"
 benchmarks,code,bg,bg,code
 benchmarks,code,bg-BG,bg,"code, shortened to bg"
@@ -248,6 +253,7 @@ benchmarks,code,bsk-Arab,bsk,"code, shortened to bsk"
 benchmarks,code,btx,btx,code
 benchmarks,code,bul,bg,ISO 639-3 code
 benchmarks,code,bul-Cyrl,bg,"ISO 639-3 code, shortened to bul"
+benchmarks,code,bzd,bzd,code
 benchmarks,code,ca-ES,ca,"code, shortened to ca"
 benchmarks,code,cak-Latn,cak,"code, shortened to cak"
 benchmarks,code,cat,ca,ISO 639-3 code
@@ -255,6 +261,7 @@ benchmarks,code,cat-Latn,ca,"ISO 639-3 code, shortened to cat"
 benchmarks,code,ceb-Latn,ceb,"code, shortened to ceb"
 benchmarks,code,ces,cs,ISO 639-3 code
 benchmarks,code,ces-Latn,cs,"ISO 639-3 code, shortened to ces"
+benchmarks,code,cgg,cgg,code
 benchmarks,code,che-Cyrl,ce,"ISO 639-3 code, shortened to che"
 benchmarks,code,chr-Cher,chr,"code, shortened to chr"
 benchmarks,code,chv-Cyrl,cv,"ISO 639-3 code, shortened to chv"
@@ -267,14 +274,17 @@ benchmarks,code,ckm,ckm,code
 benchmarks,code,cmn,cmn,code
 benchmarks,code,cmn-Hans,cmn,crosswalk.csv
 benchmarks,code,cmn-Hant,cmn,crosswalk.csv
+benchmarks,code,cni,cni,code
 benchmarks,code,crk-Cans,crk,"code, shortened to crk"
 benchmarks,code,crk-Latn,crk,"code, shortened to crk"
 benchmarks,code,cs,cs,code
 benchmarks,code,cs-CZ,cs,"code, shortened to cs"
+benchmarks,code,ctp,ctp,code
 benchmarks,code,cux-Latn,cux,"code, shortened to cux"
 benchmarks,code,cym,cy,ISO 639-3 code
 benchmarks,code,cym-Latn,cy,"ISO 639-3 code, shortened to cym"
 benchmarks,code,da-DK,da,"code, shortened to da"
+benchmarks,code,dag,dag,code
 benchmarks,code,dan,da,ISO 639-3 code
 benchmarks,code,dan-Latn,da,"ISO 639-3 code, shortened to dan"
 benchmarks,code,daq-Deva,daq,"code, shortened to daq"
@@ -282,6 +292,7 @@ benchmarks,code,de,de,code
 benchmarks,code,de-DE,de,"code, shortened to de"
 benchmarks,code,deu,de,ISO 639-3 code
 benchmarks,code,deu-Latn,de,"ISO 639-3 code, shortened to deu"
+benchmarks,code,dga,dga,code
 benchmarks,code,dgo-Deva,dgo,"code, shortened to dgo"
 benchmarks,code,dhd,dhd,code
 benchmarks,code,dik-Latn,dik,"code, shortened to dik"
@@ -341,6 +352,7 @@ benchmarks,code,fra-Latn,fr,"ISO 639-3 code, shortened to fra"
 benchmarks,code,fry-Latn,fy,"ISO 639-3 code, shortened to fry"
 benchmarks,code,fuc,fuc,code
 benchmarks,code,fuc-Latn,fuc,"code, shortened to fuc"
+benchmarks,code,ful,ff,ISO 639-3 code
 benchmarks,code,fuv-Latn,fuv,"code, shortened to fuv"
 benchmarks,code,fvr-Latn,fvr,"code, shortened to fvr"
 benchmarks,code,gax-Latn,gax,"code, shortened to gax"
@@ -353,7 +365,9 @@ benchmarks,code,gle-Latn,ga,"ISO 639-3 code, shortened to gle"
 benchmarks,code,glg,gl,ISO 639-3 code
 benchmarks,code,glg-Latn,gl,"ISO 639-3 code, shortened to glg"
 benchmarks,code,gom-Deva,gom,"code, shortened to gom"
+benchmarks,code,grn,gn,ISO 639-3 code
 benchmarks,code,gu-IN,gu,"code, shortened to gu"
+benchmarks,code,guc,guc,code
 benchmarks,code,guc-Latn,guc,"code, shortened to guc"
 benchmarks,code,gug-Latn,gn,"member scored with its macrolanguage, shortened to gug"
 benchmarks,code,guj,gu,ISO 639-3 code
@@ -365,6 +379,7 @@ benchmarks,code,hat-Latn,ht,"ISO 639-3 code, shortened to hat"
 benchmarks,code,hau,ha,ISO 639-3 code
 benchmarks,code,hau-Latn,ha,"ISO 639-3 code, shortened to hau"
 benchmarks,code,haw,haw,code
+benchmarks,code,hch,hch,code
 benchmarks,code,he,he,code
 benchmarks,code,he-IL,he,"code, shortened to he"
 benchmarks,code,heb,he,ISO 639-3 code
@@ -415,6 +430,7 @@ benchmarks,code,jnj-Latn,jnj,"code, shortened to jnj"
 benchmarks,code,jpn,ja,ISO 639-3 code
 benchmarks,code,jpn-Jpan,ja,"ISO 639-3 code, shortened to jpn"
 benchmarks,code,kaa-Cyrl,kaa,"code, shortened to kaa"
+benchmarks,code,kab,kab,code
 benchmarks,code,kac-Latn,kac,"code, shortened to kac"
 benchmarks,code,kai-Latn,kai,"code, shortened to kai"
 benchmarks,code,kal-Latn,kl,"ISO 639-3 code, shortened to kal"
@@ -423,6 +439,7 @@ benchmarks,code,kan,kn,ISO 639-3 code
 benchmarks,code,kan-Knda,kn,"ISO 639-3 code, shortened to kan"
 benchmarks,code,kat,ka,ISO 639-3 code
 benchmarks,code,kat-Geor,ka,"ISO 639-3 code, shortened to kat"
+benchmarks,code,kau,kr,ISO 639-3 code
 benchmarks,code,kaz,kk,ISO 639-3 code
 benchmarks,code,kaz-Cyrl,kk,"ISO 639-3 code, shortened to kaz"
 benchmarks,code,kea-Latn,kea,"code, shortened to kea"
@@ -432,11 +449,13 @@ benchmarks,code,khm,km,ISO 639-3 code
 benchmarks,code,khm-Khmr,km,"ISO 639-3 code, shortened to khm"
 benchmarks,code,khq-Latn,khq,"code, shortened to khq"
 benchmarks,code,khw-Arab,khw,"code, shortened to khw"
+benchmarks,code,kik,ki,ISO 639-3 code
 benchmarks,code,kin,rw,ISO 639-3 code
 benchmarks,code,kin-Latn,rw,"ISO 639-3 code, shortened to kin"
 benchmarks,code,kir,ky,ISO 639-3 code
 benchmarks,code,kir-Cyrl,ky,"ISO 639-3 code, shortened to kir"
 benchmarks,code,kjh-Cyrl,kjh,"code, shortened to kjh"
+benchmarks,code,kln,sgc,"macrolanguage, to its most-spoken member"
 benchmarks,code,kls-Arab,kls,"code, shortened to kls"
 benchmarks,code,kmb-Latn,kmb,"code, shortened to kmb"
 benchmarks,code,kmr,ku,member scored with its macrolanguage
@@ -446,8 +465,10 @@ benchmarks,code,knc-Arab,kr,"member scored with its macrolanguage, shortened to 
 benchmarks,code,knw-Latn,knw,"code, shortened to knw"
 benchmarks,code,ko,ko,code
 benchmarks,code,ko-KR,ko,"code, shortened to ko"
+benchmarks,code,koo,koo,code
 benchmarks,code,kor,ko,ISO 639-3 code
 benchmarks,code,kor-Kore,ko,"ISO 639-3 code, shortened to kor"
+benchmarks,code,kpo,kpo,code
 benchmarks,code,krt-Latn,krt,"code, shortened to krt"
 benchmarks,code,kru-Deva,kru,"code, shortened to kru"
 benchmarks,code,ksf-Latn,ksf,"code, shortened to ksf"
@@ -459,7 +480,9 @@ benchmarks,code,ky,ky,code
 benchmarks,code,lao,lo,ISO 639-3 code
 benchmarks,code,lao-Laoo,lo,"ISO 639-3 code, shortened to lao"
 benchmarks,code,lav,lv,ISO 639-3 code
+benchmarks,code,led,led,code
 benchmarks,code,led-Latn,led,"code, shortened to led"
+benchmarks,code,lgg,lgg,code
 benchmarks,code,lgg-Latn,lgg,"code, shortened to lgg"
 benchmarks,code,lij-Latn,lij,"code, shortened to lij"
 benchmarks,code,lim-Latn,li,"ISO 639-3 code, shortened to lim"
@@ -473,11 +496,13 @@ benchmarks,code,loa-Latn,loa,"code, shortened to loa"
 benchmarks,code,loh-Latn,loh,"code, shortened to loh"
 benchmarks,code,lt,lt,code
 benchmarks,code,lt-LT,lt,"code, shortened to lt"
+benchmarks,code,lth,lth,code
 benchmarks,code,ltz,lb,ISO 639-3 code
 benchmarks,code,lug,lg,ISO 639-3 code
 benchmarks,code,lug-Latn,lg,"ISO 639-3 code, shortened to lug"
 benchmarks,code,luo,luo,code
 benchmarks,code,luo-Latn,luo,"code, shortened to luo"
+benchmarks,code,luy,bxk,"macrolanguage, to its most-spoken member"
 benchmarks,code,lv-LV,lv,"code, shortened to lv"
 benchmarks,code,lvs-Latn,lv,"member scored with its macrolanguage, shortened to lvs"
 benchmarks,code,maf-Latn,maf,"code, shortened to maf"
@@ -510,11 +535,15 @@ benchmarks,code,mri-Latn,mi,"ISO 639-3 code, shortened to mri"
 benchmarks,code,ms,ms,code
 benchmarks,code,msa,ms,ISO 639-3 code
 benchmarks,code,mtq-Latn,mtq,"code, shortened to mtq"
+benchmarks,code,my,my,code
 benchmarks,code,mya,my,ISO 639-3 code
 benchmarks,code,mya-Mymr,my,"ISO 639-3 code, shortened to mya"
+benchmarks,code,myx,myx,code
 benchmarks,code,mzl-Latn,mzl,"code, shortened to mzl"
 benchmarks,code,nag,nag,code
+benchmarks,code,nah,,not matched
 benchmarks,code,naq-Latn,naq,"code, shortened to naq"
+benchmarks,code,nbl,nr,ISO 639-3 code
 benchmarks,code,nde,nd,ISO 639-3 code
 benchmarks,code,ne,ne,code
 benchmarks,code,nep,ne,ISO 639-3 code
@@ -523,6 +552,7 @@ benchmarks,code,nl,nl,code
 benchmarks,code,nl-NL,nl,"code, shortened to nl"
 benchmarks,code,nld,nl,ISO 639-3 code
 benchmarks,code,nld-Latn,nl,"ISO 639-3 code, shortened to nld"
+benchmarks,code,nlv,nlv,code
 benchmarks,code,nlv-Latn,nlv,"code, shortened to nlv"
 benchmarks,code,nno,nn,ISO 639-3 code
 benchmarks,code,nno-Latn,nn,"ISO 639-3 code, shortened to nno"
@@ -536,9 +566,11 @@ benchmarks,code,nus-Latn,nus,"code, shortened to nus"
 benchmarks,code,ny,ny,code
 benchmarks,code,nya,ny,ISO 639-3 code
 benchmarks,code,nya-Latn,ny,"ISO 639-3 code, shortened to nya"
+benchmarks,code,nyn,nyn,code
 benchmarks,code,orm,om,ISO 639-3 code
 benchmarks,code,ory,or,member scored with its macrolanguage
 benchmarks,code,ory-Orya,or,"member scored with its macrolanguage, shortened to ory"
+benchmarks,code,oto,,not matched
 benchmarks,code,pa-IN,pa,crosswalk.csv
 benchmarks,code,pan,pa,ISO 639-3 code
 benchmarks,code,pan-Guru,pa,crosswalk.csv
@@ -564,6 +596,7 @@ benchmarks,code,pt-PT,pt,"code, shortened to pt"
 benchmarks,code,pus,ps,ISO 639-3 code
 benchmarks,code,quc-Latn,quc,"code, shortened to quc"
 benchmarks,code,quh-Latn,quh,"code, shortened to quh"
+benchmarks,code,quy,qu,member scored with its macrolanguage
 benchmarks,code,quz-Latn,qu,"member scored with its macrolanguage, shortened to quz"
 benchmarks,code,ro,ro,code
 benchmarks,code,ro-RO,ro,"code, shortened to ro"
@@ -573,8 +606,10 @@ benchmarks,code,ron,ro,ISO 639-3 code
 benchmarks,code,ron-Latn,ro,"ISO 639-3 code, shortened to ron"
 benchmarks,code,ru,ru,code
 benchmarks,code,ru-RU,ru,"code, shortened to ru"
+benchmarks,code,ruc,ruc,code
 benchmarks,code,rus,ru,ISO 639-3 code
 benchmarks,code,rus-Cyrl,ru,"ISO 639-3 code, shortened to rus"
+benchmarks,code,rwm,rwm,code
 benchmarks,code,rwr,rwr,code
 benchmarks,code,san,sa,ISO 639-3 code
 benchmarks,code,sat-Olck,sat,"code, shortened to sat"
@@ -583,6 +618,7 @@ benchmarks,code,scn-Latn,scn,"code, shortened to scn"
 benchmarks,code,sgc-Latn,sgc,"code, shortened to sgc"
 benchmarks,code,shi,shi,code
 benchmarks,code,shn-Mymr,shn,"code, shortened to shn"
+benchmarks,code,shp,shp,code
 benchmarks,code,si,si,code
 benchmarks,code,sif-Latn,sif,"code, shortened to sif"
 benchmarks,code,sin,si,ISO 639-3 code
@@ -632,6 +668,7 @@ benchmarks,code,swh,sw,member scored with its macrolanguage
 benchmarks,code,swh-Latn,sw,"member scored with its macrolanguage, shortened to swh"
 benchmarks,code,swv,swv,code
 benchmarks,code,szl-Latn,szl,"code, shortened to szl"
+benchmarks,code,ta,ta,code
 benchmarks,code,ta-IN,ta,"code, shortened to ta"
 benchmarks,code,tah,ty,ISO 639-3 code
 benchmarks,code,tam,ta,ISO 639-3 code
@@ -639,6 +676,7 @@ benchmarks,code,tam-Latn,ta,"ISO 639-3 code, shortened to tam"
 benchmarks,code,tam-Taml,ta,"ISO 639-3 code, shortened to tam"
 benchmarks,code,taq-Latn,taq,"code, shortened to taq"
 benchmarks,code,taq-Tfng,taq,"code, shortened to taq"
+benchmarks,code,tar,tar,code
 benchmarks,code,tat,tt,ISO 639-3 code
 benchmarks,code,tat-Cyrl,tt,"ISO 639-3 code, shortened to tat"
 benchmarks,code,tda-Latn,tda,"code, shortened to tda"
@@ -647,6 +685,7 @@ benchmarks,code,te-IN,te,"code, shortened to te"
 benchmarks,code,tel,te,ISO 639-3 code
 benchmarks,code,tel-Latn,te,"ISO 639-3 code, shortened to tel"
 benchmarks,code,tel-Telu,te,"ISO 639-3 code, shortened to tel"
+benchmarks,code,teo,teo,code
 benchmarks,code,tgk-Cyrl,tg,"ISO 639-3 code, shortened to tgk"
 benchmarks,code,tgl,fil,member scored with its macrolanguage
 benchmarks,code,tgl-Latn,fil,"member scored with its macrolanguage, shortened to tgl"
@@ -657,6 +696,7 @@ benchmarks,code,tha-Thai,th,"ISO 639-3 code, shortened to tha"
 benchmarks,code,tig-Ethi,tig,"code, shortened to tig"
 benchmarks,code,tir,ti,ISO 639-3 code
 benchmarks,code,tir-Ethi,ti,"ISO 639-3 code, shortened to tir"
+benchmarks,code,tl,fil,member scored with its macrolanguage
 benchmarks,code,toc-Latn,toc,"code, shortened to toc"
 benchmarks,code,ton,to,ISO 639-3 code
 benchmarks,code,tpi-Latn,tpi,"code, shortened to tpi"
@@ -668,6 +708,7 @@ benchmarks,code,tsn,tn,ISO 639-3 code
 benchmarks,code,tsn-Latn,tn,"ISO 639-3 code, shortened to tsn"
 benchmarks,code,tso-Latn,ts,"ISO 639-3 code, shortened to tso"
 benchmarks,code,tsz-Latn,tsz,"code, shortened to tsz"
+benchmarks,code,ttj,ttj,code
 benchmarks,code,tui-Latn,tui,"code, shortened to tui"
 benchmarks,code,tuk,tk,ISO 639-3 code
 benchmarks,code,tur,tr,ISO 639-3 code
@@ -707,6 +748,7 @@ benchmarks,code,wol-Latn,wo,"ISO 639-3 code, shortened to wol"
 benchmarks,code,wuu-Hans,wuu,"code, shortened to wuu"
 benchmarks,code,xho,xh,ISO 639-3 code
 benchmarks,code,xho-Latn,xh,"ISO 639-3 code, shortened to xho"
+benchmarks,code,xog,xog,code
 benchmarks,code,xuu-Latn,xuu,"code, shortened to xuu"
 benchmarks,code,ydd-Hebr,yi,"member scored with its macrolanguage, shortened to ydd"
 benchmarks,code,ydg-Arab,ydg,"code, shortened to ydg"
@@ -730,54 +772,86 @@ benchmarks,code,zu-ZA,zu,"code, shortened to zu"
 benchmarks,code,zul,zu,ISO 639-3 code
 benchmarks,code,zul-Latn,zu,"ISO 639-3 code, shortened to zul"
 benchmarks,name,Albanian,sq,name
+benchmarks,name,albanian,sq,name
 benchmarks,name,Arabic,ar,name
 benchmarks,name,Armenian,hy,name
 benchmarks,name,Azerbaijani,az,name
 benchmarks,name,Basque,eu,name
 benchmarks,name,Belarusian,be,name
+benchmarks,name,belarusian,be,name
 benchmarks,name,Bengali,bn,name
+benchmarks,name,bosnian,bs,name
 benchmarks,name,Bulgarian,bg,name
+benchmarks,name,bulgarian,bg,name
+benchmarks,name,catalan,ca,name
 benchmarks,name,Chinese,cmn,name
 benchmarks,name,Croatian,hr,name
+benchmarks,name,croatian,hr,name
+benchmarks,name,czech,cs,name
+benchmarks,name,danish,da,name
 benchmarks,name,Dutch,nl,name
+benchmarks,name,dutch,nl,name
 benchmarks,name,Dutch - Flemish,,not matched
 benchmarks,name,Dutch-Flemish,,not matched
 benchmarks,name,English,en,name
+benchmarks,name,english,en,name
 benchmarks,name,Estonian,et,name
+benchmarks,name,estonian,et,name
+benchmarks,name,faroese,fo,name
 benchmarks,name,Finnish,fi,name
+benchmarks,name,finnish,fi,name
 benchmarks,name,French,fr,name
+benchmarks,name,french,fr,name
 benchmarks,name,Georgian,ka,name
 benchmarks,name,German,de,name
+benchmarks,name,german,de,name
 benchmarks,name,Greek,el,name
+benchmarks,name,greek,el,name
 benchmarks,name,Gujarati,gu,name
 benchmarks,name,Hebrew,he,name
 benchmarks,name,Hindi,hi,name
 benchmarks,name,Hungarian,hu,name
+benchmarks,name,hungarian,hu,name
+benchmarks,name,icelandic,is,name
 benchmarks,name,Indonesian,id,name
 benchmarks,name,Italian,it,name
+benchmarks,name,italian,it,name
 benchmarks,name,Japanese,ja,name
 benchmarks,name,Kannada,kn,name
 benchmarks,name,Kazakh,kk,name
 benchmarks,name,Korean,ko,name
+benchmarks,name,latvian,lv,name
 benchmarks,name,Lithuanian,lt,name
+benchmarks,name,lithuanian,lt,name
+benchmarks,name,luxembourgish,lb,name
 benchmarks,name,Malay,ms,name
 benchmarks,name,Malayalam,ml,name
 benchmarks,name,Marathi,mr,name
 benchmarks,name,Nepali,ne,name
 benchmarks,name,North Macedonian,mk,name
+benchmarks,name,norwegian,nb,name
 benchmarks,name,Odia,or,name
 benchmarks,name,Persian,fa,name
 benchmarks,name,Polish,pl,name
+benchmarks,name,polish,pl,name
 benchmarks,name,Portuguese,pt,name
+benchmarks,name,portuguese,pt,name
 benchmarks,name,Punjabi,pa,name
+benchmarks,name,romanian,ro,name
 benchmarks,name,Russian,ru,name
 benchmarks,name,Serbian,sr,name
+benchmarks,name,serbian,sr,name
+benchmarks,name,slovak,sk,name
+benchmarks,name,slovene,sl,name
 benchmarks,name,Spanish,es,name
+benchmarks,name,spanish,es,name
+benchmarks,name,swedish,sv,name
 benchmarks,name,Tagalog,fil,name
 benchmarks,name,Tamil,ta,name
 benchmarks,name,Telugu,te,name
 benchmarks,name,Turkish,tr,name
 benchmarks,name,Ukrainian,uk,name
+benchmarks,name,ukrainian,uk,name
 benchmarks,name,Urdu,ur,name
 benchmarks,name,Uzbek,uz,name
 benchmarks,name,Vietnamese,vi,name

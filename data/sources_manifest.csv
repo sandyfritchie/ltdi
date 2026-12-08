@@ -1,9 +1,11 @@
 collector,url,sha256,fetched
 afrobench,https://raw.githubusercontent.com/McGill-NLP/AfroBench/78aaa6e9794cf0a009be7ff451e5e204eb16bdd7/results/flores%20-%20en_xx%200-shot.csv,24e515b3d3f5a186e0f77600b85bfd8968723eb380376effc8e19f1a74ab61a8,2026-11-12
 belebele,https://raw.githubusercontent.com/facebookresearch/belebele/918890beb2290a8d3ef2d7a90369925959e1bacf/README.md,f7a9aead9af9056c96837eeb8eafa301ec37a4512e52520f1c3d7903b69ce145,2026-11-08
+benchmarks,https://github.com/EuroEval/EuroEval@543568805a71b552062e24b2bc549fffefaaada2,543568805a71b552062e24b2bc549fffefaaada2,2026-12-08
 benchmarks,https://github.com/MicrosoftTranslator/NTREX@468c6b69c7f6a75d31d4743d9daba2af566cc18d,468c6b69c7f6a75d31d4743d9daba2af566cc18d,2026-12-08
 benchmarks,https://huggingface.co/api/datasets/CohereLabs/Global-MMLU,ee91da2e5b30b07738d94f560e2488dc9cb48f8ee8d98d44d4c29f1761d5e00c,2026-12-07
 benchmarks,https://huggingface.co/api/datasets/CohereLabs/include-base-44,26be052251d8415eac32a4e77ecbf3327d6c0a2d524e119daefaa39bd0c5ed18,2026-12-07
+benchmarks,https://huggingface.co/api/datasets/Sunbird/speech-benchmark,a2a3b3ec193fafeda05a34f4b3a4fd1b39af3bce79070a642711159c29d2b8b5,2026-12-08
 benchmarks,https://huggingface.co/api/datasets/ai4bharat/MILU,cc7aa445aa772fadc7829e092ae9d9d7dc1e1fd847a085bb3bef255d51a89012,2026-12-08
 benchmarks,https://huggingface.co/api/datasets/facebook/bouquet,75bf29cb156108d92194fa6730c919f595a6f51df77eeec87036924b0ca163c3,2026-12-08
 benchmarks,https://huggingface.co/api/datasets/facebook/xnli,8ad23612ea55a10a7029b0f91b17ccfd8f594d0aeaa0e62a0260d4fc9dc9de67,2026-12-07
@@ -13,6 +15,10 @@ benchmarks,https://huggingface.co/api/datasets/li-lab/MMLU-ProX,12fc7a7e3be179f4
 benchmarks,https://huggingface.co/api/datasets/masakhane/afrixnli,dde6e3c981d6d00903882211e77c4036c44c179caee742fd127530e9947a13c8,2026-12-07
 benchmarks,https://huggingface.co/api/datasets/mrlbenchmarks/global-piqa-nonparallel,870a1a61f9ebb6ff54f41331c01c0b093c71c0d2dd792fefb8ed17e9446da1f1,2026-12-07
 benchmarks,https://huggingface.co/api/datasets/openai/MMMLU,d9e63c4abed6b5d0f4ee4d8195ea79723f1582fe2bfec4f32a7b30aac4183c83,2026-12-07
+benchmarks,https://raw.githubusercontent.com/AmericasNLP/americasnlp2025/6adf0e48492857d7bf4dfd7707dbc3ebf3fd8f08/ST1_MachineTranslation/README.md,70947633ff03dffc4efb8f802064b2328417c002b75c27e830229a07745915a7,2026-12-08
+benchmarks,https://raw.githubusercontent.com/AmericasNLP/americasnlp2026/7ff73013eca06cc54ac1bdaa4e6edbd4154d08f0/README.md,b2004b61d30c1d016cf0e2f53a91548d3de47ddb3eac070408ee1a7af1c74676,2026-12-08
+benchmarks,https://raw.githubusercontent.com/SpeechColab/GigaSpeechBench/5f59505/README.md,b5a81d7338dfac56ef6b144364f321d3315b245f392a659d6b3f78bd8dc2b2e4,2026-12-08
+benchmarks,https://raw.githubusercontent.com/aisingapore/SEA-HELM/9be3986d00185dc6d6ec362b71542ed29642a6be/seahelm_tasks/task_config.yaml,faf15476213654a1bd2eb2ce07e72b37c7a7565ad9f9fbfd2b17518923e26ee7,2026-12-08
 bouquet_results,https://huggingface.co/spaces/facebook/bouquet/raw/d46eb19de65febdb21edd7a7f801a2cdc70ab60d/data/mt_benchmark/DeepSeek-V4-Pro-0813__reasoning_low/scores.csv,87cdb4994c19dfad4b69cb0f4199c4442bcd2d9dd8de8452479a50a4800bf893,2026-12-08
 bouquet_results,https://huggingface.co/spaces/facebook/bouquet/raw/d46eb19de65febdb21edd7a7f801a2cdc70ab60d/data/mt_benchmark/Kimi-K3.1-Pro__reasoning_low/scores.csv,1254eb1824b4a25f969fc66fbf74a418529f6b83416b9eee96aef203cca73152,2026-12-08
 bouquet_results,https://huggingface.co/spaces/facebook/bouquet/raw/d46eb19de65febdb21edd7a7f801a2cdc70ab60d/data/mt_benchmark/Qwen3.5-397B-A17B__reasoning_budget2048/scores.csv,9a15d6cefd40979cf614c3095cc066b405656441d47fadaf222ed487ee33b2f0,2026-12-08
@@ -70,6 +76,7 @@ fineweb2,https://raw.githubusercontent.com/huggingface/fineweb-2/d0defb24f193bb9
 flores200,https://raw.githubusercontent.com/facebookresearch/flores/a6c830c6e1051fb4ac1a44b32358f00463f332bd/flores200/README.md,74ccbbe29feba9d92cb3ee472387579ab2aa5c0299d47dcec7614b2c06cd49fc,2026-11-08
 flores_plus,https://huggingface.co/api/datasets/openlanguagedata/flores_plus/tree/286d1e920e5ad8cf3a5bbbb5baac111d13d082de/dev,95755e7054ac85efccd2ce8555e169891eebb04332314e8e5afc69739b742510,2026-12-01
 flores_plus,https://huggingface.co/api/datasets/openlanguagedata/flores_plus/tree/286d1e920e5ad8cf3a5bbbb5baac111d13d082de/devtest,e45e7dbea241c075024c0960efec3986ae3cfe648fbef289001ff451acfc3802,2026-12-01
+gigaspeechbench,https://raw.githubusercontent.com/SpeechColab/GigaSpeechBench/5f59505/README.md,b5a81d7338dfac56ef6b144364f321d3315b245f392a659d6b3f78bd8dc2b2e4,2026-12-08
 hf_models,https://huggingface.co/api/models,2437 language tags,2026-12-08
 llm_results,https://raw.githubusercontent.com/mmluprox/mmluprox.github.io/ce9b9aba794613e3796d5eeb34c6f9a6d2c2074f/index.html,59db1c55208937b1cdd4bf016f6d5e83ed17cbeef1fd33e47e134ec534efbbfa,2026-12-07
 llm_results,https://raw.githubusercontent.com/mrlbenchmarks/global-piqa/bc0400baa847beb058862e161a6bdf040a7d9967/eval_results/results_per_language.csv,ebd3012a9b3182f22832628a6fbc6958614673d2c8a47e783384189462cc22b8,2026-12-07

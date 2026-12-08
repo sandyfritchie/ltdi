@@ -636,6 +636,9 @@ SPEECH_KIND = {
     "speech_wazobiaspeech_african_voices_nigeria": "spontaneous", "speech_wazobiaspeech_scripted_african_voices_nigeria": "read",
     "speech_afrivoice_digital_umuganda": "spontaneous", "speech_afrivoice_scripted_digital_umuganda": "read",
     "speech_shrutilipi": "broadcast", "speech_yodas": "broadcast", "speech_voxpopuli": "broadcast",
+    "speech_parlamentparla": "broadcast", "speech_parlaspeech_4_0": "broadcast",
+    "speech_aishell_1": "read", "speech_aishell_3": "read", "speech_zeroth_korean": "read",
+    "speech_ksc2": "read", "speech_bembaspeech": "read", "speech_jsut": "read",
     "speech_fleurs": "benchmark",
 }
 

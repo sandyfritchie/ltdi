@@ -382,6 +382,11 @@ function docKit(l) {
     size: doc.unimorph[1] ? `${big(doc.unimorph[1])} forms` : 'Covered', licence: 'CC BY-SA 3.0', commercial: 'yes',
     link: `https://github.com/unimorph/${encodeURIComponent(doc.unimorph[0])}`,
   });
+  if (doc.wiktionary) out.push({
+    id: 'doc_wiktionary', name: 'Wiktionary (kaikki.org)', what: 'Structured dictionary extract from Wiktionary',
+    size: `${big(doc.wiktionary[1])} senses`, licence: 'CC BY-SA 4.0', commercial: 'yes',
+    link: `https://kaikki.org/dictionary/${encodeURIComponent(doc.wiktionary[0])}/index.html`,
+  });
   if (doc.grn && l.iso_639_3) out.push({
     id: 'doc_grn', name: 'Global Recordings Network', what: 'Spoken audio recordings and variety index',
     size: 'Audio archive', licence: 'Varies', commercial: 'no',
