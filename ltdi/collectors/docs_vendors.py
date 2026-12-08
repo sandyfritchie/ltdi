@@ -69,6 +69,7 @@ ABBYY_NAMES = {"Chukcha": ["ckt"], "Kasub": ["csb"], "Sunda": ["su"], "Rhaeto-Ro
                "Sioux (Dakota)": ["dak"], "Ido": ["io"], "Occidental": ["ie"], "Bugotu": ["bgt"],
                "NorwegianNynorsk and NorwegianBokmal": ["nn", "nb"], "Norwegian (Nynorsk)": ["nn"],
                "Maya": ["yua"], "Mongol": ["mn"], "Buryat": ["bxr"], "Armenian (Western)": ["hyw"],
+               "Ojibway": ["oj"],
                # names that could be any of several languages: left out rather than guessed
                "Zapotec": [], "Romany": []}
 
@@ -80,7 +81,8 @@ def abbyy() -> tuple[set[str], int]:
         if len(cells) < 3 or cells[2] != "+":
             continue
         n += 1
-        name = cells[1]
+        name = re.sub(r"\[\d+\]\([^)]+\)", "", cells[1])
+        name = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", name).strip()
         _read.add(name)
         if name in ABBYY_NAMES:
             out.update(ABBYY_NAMES[name])
@@ -156,6 +158,7 @@ def android() -> tuple[set[str], int]:
     names = re.findall(r'"name":\s*"(values-[^"]+)"', text(ANDROID))
     base = {m.group(1) for n in names if (m := re.fullmatch(r"values-([a-z]{2,3})", n))}
     chinese = {f"zh-{m.group(1)}" for n in names if (m := re.fullmatch(r"values-zh-r([A-Z]{2})", n))}
+    bcp47 = {m.group(1).replace("+", "-") for n in names if (m := re.fullmatch(r"values-b\+([A-Za-z0-9+]+)", n))}
     out = {"en"}  # the default resources (values/) are English
     if chinese:  # written Chinese, whichever region: Hong Kong's is Traditional Chinese text, not Cantonese
         out.add("cmn")
@@ -164,7 +167,12 @@ def android() -> tuple[set[str], int]:
         got = code({"in": "id", "iw": "he", "tl": "fil"}.get(c, c))
         if got:
             out.add(got)
-    return out, len(base) + len(chinese) + 1
+    for tag in sorted(bcp47):
+        _read.add(tag)
+        got = "cmn" if tag.lower().startswith("zh-") else code(tag)
+        if got:
+            out.add(got)
+    return out, len(base) + len(chinese) + len(bcp47) + 1
 
 
 def collect() -> list[Record]:

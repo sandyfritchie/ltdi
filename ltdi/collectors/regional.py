@@ -170,8 +170,9 @@ LISTS = [
     ("tts_intron", "Intron Sahara", INTRON_TTS, _codes(INTRON_TTS_CODES), False),
 ]
 SPEECH = ("asr_", "tts_")  # speech locales name the variety spoken there (crosswalk.to_ltdi)
-# Provider codes that mean something else in ISO 639-3: Khaya's atw is Akuapem Twi (ISO atw is Atsugewi, California)
-PROVIDER_CODES = {"atw": "tw"}
+# Provider codes that mean something else in ISO 639-3: Khaya's atw is Akuapem Twi (ISO atw is Atsugewi,
+# California) and Khaya's lxn is Konkomba (Likoonli, ISO xon)
+PROVIDER_CODES = {"atw": "tw", "lxn": "xon"}
 
 
 def resolved(labels: list[str], names: bool, speech: bool) -> tuple[set[str], list[str]]:
@@ -186,10 +187,12 @@ def resolved(labels: list[str], names: bool, speech: bool) -> tuple[set[str], li
 
 
 def collect() -> list[Record]:
+    from .vendors import with_standard
     codes = ltdi_codes()
     out = []
     for ind, source, url, labels, names in LISTS:
         have, missing = resolved(labels, names, ind.startswith(SPEECH))
+        have = with_standard(ind, have)
         if missing:
             print(f"  {ind}: not matched {missing}")
         day = next((d for k, d in RETRIEVED_BY.items() if ind.endswith("_" + k)), RETRIEVED)

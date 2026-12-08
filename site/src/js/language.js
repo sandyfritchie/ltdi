@@ -508,6 +508,23 @@ function dimPanel(l, key, color) {
     if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.massive_utterances}<b>${big(ms.value)} requests</b></span>
         <small><a class="dt-link" href="${safeUrl(ms.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored.</div></div>`);
     body += tileRows('data', dtiles, 'More');
+    const doc = l.doc || {};
+    const dlinks = [];
+    if (doc.med_label && l.glottocode) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${esc(doc.med_label)}</b></span>
+      <small><a class="dt-link" href="https://glottolog.org/resource/languoid/id/${encodeURIComponent(l.glottocode)}" target="_blank" rel="noopener">Glottolog description</a></small></div>`);
+    if (doc.lexibank) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${esc(big(doc.lexibank[0]))} concepts</b></span>
+      <small><a class="dt-link" href="https://lexibank.clld.org/" target="_blank" rel="noopener">Lexibank 2 wordlists (${doc.lexibank[1]})</a></small></div>`);
+    if (doc.wals) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Typology</b></span>
+      <small><a class="dt-link" href="https://wals.info/languoid/lect/wals_code_${encodeURIComponent(doc.wals)}" target="_blank" rel="noopener">WALS</a></small></div>`);
+    if (doc.grambank) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Grammar features</b></span>
+      <small><a class="dt-link" href="https://grambank.clld.org/languages/${encodeURIComponent(doc.grambank)}" target="_blank" rel="noopener">Grambank</a></small></div>`);
+    if (doc.phoible) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Phoneme inventory</b></span>
+      <small><a class="dt-link" href="https://phoible.org/languages/${encodeURIComponent(doc.phoible)}" target="_blank" rel="noopener">PHOIBLE</a></small></div>`);
+    if (doc.unimorph) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${doc.unimorph[1] ? esc(big(doc.unimorph[1])) + ' forms' : 'Morphology'}</b></span>
+      <small><a class="dt-link" href="https://github.com/unimorph/${encodeURIComponent(doc.unimorph[0])}" target="_blank" rel="noopener">UniMorph</a></small></div>`);
+    if (l.iso_639_3) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Archives</b></span>
+      <small><a class="dt-link" href="http://www.language-archives.org/language/${encodeURIComponent(l.iso_639_3)}" target="_blank" rel="noopener">OLAC</a></small></div>`);
+    if (dlinks.length) body += `<p class="prov-sub">Linguistic documentation (not scored)</p><div class="tiles">${dlinks.join('')}</div>`;
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
   const open = panelOpen.has(key);

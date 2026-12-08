@@ -169,16 +169,18 @@ def coverage(scores: dict) -> dict:
     areas = json.loads((DATA / "areas.json").read_text(encoding="utf-8"))["paths"] if (DATA / "areas.json").exists() else {}
     census = {r["language"] for r in csv.DictReader((DATA / "census_languages.csv").open(encoding="utf-8"))} \
         if (DATA / "census_languages.csv").exists() else set()
+    doc = json.loads((DATA / "documentation.json").read_text(encoding="utf-8")) if (DATA / "documentation.json").exists() else {}
     meta = [
         ["Speaker count (LinguaMeta; Wikipedia where it has none)", sum(1 for l in ranked if l.get("speakers"))],
         ["Script (LinguaMeta; QQ where it has none)", sum(1 for l in ranked if l.get("script_names"))],
-        ["Endonym (LinguaMeta; CLDR or Wikipedia where it has none)", sum(1 for l in ranked if l.get("autonym"))],
+        ["Endonym (LinguaMeta; CLDR, SLDR, Wikidata or Wikipedia where it has none)", sum(1 for l in ranked if l.get("autonym"))],
         ["Script encoded in Unicode (reported, not scored)", count["script_encoded"]],
         ["Endangerment level (LinguaMeta; Glottolog where it has none)", sum(1 for l in ranked if l.get("endangerment"))],
-        ["Location on the map (LinguaMeta)", len(codes & geo_points)],
+        ["Location on the map (LinguaMeta; Glottolog where it has none)", len(codes & geo_points)],
         ["Area on the map (Glottography)", len(codes & set(areas))],
-        ["Speakers in another country from its census (UN Statistics Division, US Census Bureau)", len(codes & census)],
-        ["Writing sample: Article 1 of the UDHR (UDHR in XML; Wikisource where it has none)", len(udhr_samples())],
+        ["Linguistic documentation (Glottolog, Lexibank, WALS, Grambank, PHOIBLE, UniMorph; not scored)", len(codes & set(doc))],
+        ["Speakers in another country from its census (UN Statistics Division, US Census Bureau, UK ONS)", len(codes & census)],
+        ["Writing sample: Article 1 of the UDHR (UDHR in XML; Wikisource where it has none)", len(codes & set(udhr_samples()))],
         ["Article 1 of the UDHR read aloud (Wikimedia Commons)", len(codes & set(udhr_audio()))],
     ]
     return {"n": len(codes), "meta": meta,
@@ -547,8 +549,9 @@ def what_label(scores: dict):
     bench = {"bench_global_mmlu": "Global-MMLU", "bench_mmmlu": "MMMLU", "bench_include": "INCLUDE", "bench_xnli": "XNLI",
              "bench_mgsm": "MGSM", "bench_irokobench": "IrokoBench", "llm_afrobench_gpt4o": "AfroBench results",
              "llm_afrobench_gemini": "AfroBench results", "bench_global_piqa": "Global PIQA",
-             "bench_mmlu_prox": "MMLU-ProX", "ud_treebank_words": "Universal Dependencies treebank",
-             "wikipedia_articles": "Wikipedia"}
+             "bench_mmlu_prox": "MMLU-ProX", "bench_bouquet": "BOUQuET", "bench_ntrex": "NTREX-128",
+             "bench_wmt24pp": "WMT24++", "bench_milu": "MILU", "llm_bouquet": "BOUQuET results",
+             "ud_treebank_words": "Universal Dependencies treebank", "wikipedia_articles": "Wikipedia"}
 
     def label(i: str) -> str:
         if i in bench:
@@ -738,6 +741,10 @@ def main() -> None:
     for code, hear in udhr_audio().items():
         if code in details:
             details[code]["hear"] = hear
+    if (DATA / "documentation.json").exists():
+        for code, doc in json.loads((DATA / "documentation.json").read_text(encoding="utf-8")).items():
+            if code in details:
+                details[code]["doc"] = doc
     out = SITE / "data" / "lang"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)

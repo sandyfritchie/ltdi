@@ -60,7 +60,7 @@ def code(label: str, speech: bool = False, name: str = "") -> str | None:
     crosswalk.to_ltdi). name, the source's own wording for the row, is no longer needed."""
     # "zh-HK (yue-HK)": the code in brackets is the more specific one (Amazon Transcribe's Cantonese)
     label = re.sub(r"^\s*([A-Za-z-]+)\s*\(([A-Za-z]{2,3}-[A-Za-z]{2,4})\)\s*$", r"\2 or \1", label)
-    for part in label.split(" or "):
+    for part in re.split(r"\s+or\s+|,", label):
         part = part.strip().replace("_", "-")
         if not part:
             continue
@@ -372,7 +372,7 @@ def collect() -> list[Record]:
     for r in table(AZURE_SPEECH + "?tabs=stt", heading="MAI-Transcribe"):
         if (c := code(r["Language code"], speech=True, name=row_text(r))) and any(v.startswith(TICK) for v in r.values()):
             stt.setdefault(c, set()).add("MAI-Transcribe")
-    asr = {c for c, f in stt.items() if f & {"real-time", "batch", "fast transcription"}}
+    asr = {c for c, f in stt.items() if f & {"real-time", "batch", "fast transcription", "MAI-Transcribe"}}
     mark("asr_azure", asr)
     _features(found, notes, "asr_azure_features", {c: stt[c] for c in asr})
     mark("tts_azure", _codes(table(AZURE_SPEECH + "?tabs=tts", heading="Text to speech voices"), "Locale (BCP-47)",
@@ -390,7 +390,10 @@ def collect() -> list[Record]:
             if r.get(col, "").startswith(TICK):
                 mt[c].add(col.lower())
     for r in table(AZURE_MT, heading="Document translation"):
-        if (c := code(r["Language Code"])) in mt:
+        c = code(r["Language Code"])
+        if c == "ku" and "Central" in r.get("Language", ""):
+            c = "ckb"
+        if c in mt:
             if r.get("Supported for target language?") == "Yes":
                 mt[c].add("scanned documents")
             elif r.get("Supported for source language?") == "Yes":

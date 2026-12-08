@@ -23,6 +23,7 @@ from ..crosswalk import to_ltdi
 from ..http import note
 from ..records import Record
 from ._common import ltdi_codes
+from .wikipedia import EDITION_CODE
 
 REPO = "https://github.com/wikimedia/mediawiki"
 NEW, NEW_DAY = "d94bb4a26739278a5f125a3ba57af1af62d3705c", "2026-11-23"
@@ -62,13 +63,17 @@ def measure() -> dict[str, tuple[int, float, str]]:
     for code, msgs in new.items():
         if code in SKIP or code.endswith("-formal"):
             continue
-        ltdi = to_ltdi(code) or to_ltdi(code.split("-")[0])
+        mapped = EDITION_CODE.get(code, code)
+        ltdi = to_ltdi(mapped) or to_ltdi(mapped.split("-")[0])
         if not ltdi:
             continue
         before = old.get(code, {})
         changed = sum(1 for k, v in msgs.items() if k != "@metadata" and before.get(k) != v)
         share = sum(1 for k in english if k in msgs) / len(english)
-        if (changed, share) > best.get(ltdi, (-1, 0, ""))[:2]:
+        prev = best.get(ltdi)
+        key = (changed >= ACTIVE or share >= COMPLETE, changed, share)
+        prev_key = (prev[0] >= ACTIVE or prev[1] >= COMPLETE, prev[0], prev[1]) if prev else (False, -1, 0.0)
+        if key > prev_key:
             best[ltdi] = (changed, share, code)
     return best
 

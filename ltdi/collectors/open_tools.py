@@ -18,21 +18,32 @@ Run:  python -m ltdi.collectors open_tools   (reads four repos with git; needs g
 
 from __future__ import annotations
 
+import json
 import re
 
-from ..http import fetch_text
+from ..crosswalk import to_ltdi
+from ..http import fetch_json, fetch_text, request
 from ..records import Record
 from . import present
 from ._common import git_files, git_tree, presence
 
 # Every source is pinned to the commit read (update a pin deliberately, and re-run the collector)
 FIREFOX = "https://raw.githubusercontent.com/mozilla-firefox/firefox/6beeccd5eef3aa453b1a9bd267f6410b0f38121e/browser/locales/all-locales"
+LIBREOFFICE = "https://raw.githubusercontent.com/LibreOffice/core/9d1a20a4ec164b14171fa055c594c62422a72178/solenv/inc/langlist.mk"
 TESSERACT, TESSERACT_COMMIT = "https://github.com/tesseract-ocr/tessdata_best", "e12c65a915945e4c28e237a9b52bc4a8f39a0cec"
+EASYOCR = "https://raw.githubusercontent.com/JaidedAI/EasyOCR/2f77e2e8125d666af859a57d49014731ecbf40c6/easyocr/config.py"
 DICTIONARIES, DICTIONARIES_COMMIT = "https://github.com/LibreOffice/dictionaries", "c0865a85eb67dc377f2cf8e8fe2c4fa9e53f0dcb"
 LANGUAGETOOL, LANGUAGETOOL_COMMIT = "https://github.com/languagetool-org/languagetool", "108f3543d4e413413700e1c9259a81460a7f05a5"
 GLOTLID = "https://raw.githubusercontent.com/cisnlp/GlotLID/8e1992af81842155d2a48d9087b223bca66b1f13/languages-v3.md"
 CLD3 = "https://raw.githubusercontent.com/google/cld3/b48dc46512566f5a2d41118c8c1116c4f96dc661/README.md"
 ESPEAK = "https://raw.githubusercontent.com/espeak-ng/espeak-ng/ee9fa7cc4704d683020526f47a9655f14c8d5f4c/docs/languages.md"
+PIPER = "https://raw.githubusercontent.com/rhasspy/piper/73c04d81d5590ecc46e522de3601ce7fb29fc2be/VOICES.md"
+XKB_COMMIT = "2ec770a0085bf776de749e185ca40e50213fb21f"
+XKB_BASE = f"https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/raw/{XKB_COMMIT}/rules/base.xml"
+XKB_EXTRAS = f"https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/raw/{XKB_COMMIT}/rules/base.extras.xml"
+MINT = "https://cxserver.wikimedia.org/v2/list/mt"
+TARTUNLP = "https://api.tartunlp.ai/translation/v2"
+OPUSMT = "https://huggingface.co/api/models?author=Helsinki-NLP&search=opus-mt-&limit=1000"
 MADLAD_MT = "https://arxiv.org/abs/2309.04662"
 MADLAD_MT_DAY = "2026-11-23"
 # Read from the paper's evaluation tables (appendix, ar5iv.labs.arxiv.org/html/2309.04662) and its language table;
@@ -48,29 +59,72 @@ sl, sm, sn, so, sq, sr, ss, st, su, sv, sw, ta, te, tg, th, ti, tiv, tk, tn, to,
 uz, ve, vec, vi, war, wo, xh, yi, yo, yua, yue, zh, zu, zza"""
 KEYMAN, KEYMAN_COMMIT = "https://github.com/keymanapp/keyboards", "87aca49ac813fd7ff68a2c9ef030440e99b49af8"
 
+# EasyOCR uses non-ISO codes in devanagari/cyrillic/other lists: mah=Magahi, ang=Angika (not Marshallese/Old English)
+EASYOCR_ALIAS = {"mah": "mag", "ang": "anp", "ch_sim": "cmn", "ch_tra": "cmn",
+                 "rs_cyrillic": "sr", "rs_latin": "sr", "tjk": "tg"}
+
 SOURCES = {
     "ui_firefox": ("Firefox interface translations", FIREFOX),
+    "ui_libreoffice": ("LibreOffice interface translations", LIBREOFFICE),
     "ocr_open_tesseract": ("Tesseract OCR (tessdata_best)", TESSERACT),
+    "ocr_open_easyocr": ("EasyOCR", EASYOCR),
     "proof_hunspell": ("LibreOffice spelling dictionaries (Hunspell)", DICTIONARIES),
     "proof_languagetool": ("LanguageTool language modules", LANGUAGETOOL),
     "lid_glotlid": ("GlotLID v3", GLOTLID),
     "lid_cld3": ("CLD3", CLD3),
     "kb_open_keyman": ("Keyman keyboards", KEYMAN),
+    "kb_open_xkb": ("Linux XKB keyboard layouts (xkeyboard-config)", XKB_BASE),
     "tts_open_espeak": ("eSpeak NG voices", ESPEAK),
+    "tts_open_piper": ("Piper neural TTS voices", PIPER),
+    "mt_open_mint": ("Wikimedia MinT (open hosted translation)", MINT),
+    "mt_open_tartunlp": ("TartuNLP Neurotõlge (open Uralic/Finno-Ugric MT)", TARTUNLP),
+    "mt_open_opusmt": ("OPUS-MT (Helsinki-NLP)", "https://huggingface.co/Helsinki-NLP"),
 }
 
 
 KEYBOARDS: dict[str, int] = {}  # Keyman packages per language, filled by lists()
 
 
+def _opusmt() -> set[str]:
+    url, tags = OPUSMT, set()
+    for _ in range(5):
+        body, headers = request(url, timeout=60)
+        rows = json.loads(body)
+        for m in rows:
+            name = m["id"].split("/", 1)[-1]
+            if not name.startswith("opus-mt-"):
+                continue
+            rest = name.removeprefix("opus-mt-").removeprefix("tc-big-").removeprefix("tc-base-")
+            parts = rest.split("-")
+            if len(parts) == 2:
+                tags.update(parts)
+        nxt = re.search(r'<([^>]+)>;\s*rel="next"', headers.get("Link", ""))
+        if not nxt or len(rows) < 1000:
+            break
+        url = nxt.group(1)
+    return present(tags)
+
+
 def lists() -> dict[str, set[str]]:
     firefox = fetch_text(FIREFOX).split()
+    libreoffice = [x.strip() for x in re.findall(r"^\s*([a-zA-Z]{2,3}(?:-[A-Za-z0-9]+)*)\s*\\?$", fetch_text(LIBREOFFICE), re.M)] + ["en"]
     tess = [n.removesuffix(".traineddata") for n in git_tree(TESSERACT, TESSERACT_COMMIT) if n.endswith(".traineddata")]
     tess = [n for n in tess if n not in ("osd", "equ")]  # orientation and equation models, not languages
+    eo_txt = fetch_text(EASYOCR)
+    easyocr = [EASYOCR_ALIAS.get(tok, tok)
+               for _, body in re.findall(r"(\w+_lang_list)\s*=\s*(\[[^\]]+\])", eo_txt, re.S)
+               for tok in re.findall(r"'([^']+)'", body)]
     dicts = [n for n in git_tree(DICTIONARIES, DICTIONARIES_COMMIT, dirs=True) if not n.startswith(".") and n != "util"]
     lt = [n for n in git_tree(LANGUAGETOOL, LANGUAGETOOL_COMMIT, "languagetool-language-modules", dirs=True) if n != "all"]
     glot = re.findall(r"^\|\s*\d+\s*\|\s*([a-z]{3}_[A-Z][a-z]{3})\s*\|", fetch_text(GLOTLID), flags=re.M)
     espeak = re.findall(r"^\|[^|]*\|\s*`([a-z]{2,3}(?:-[A-Za-z0-9-]+)?)`\s*\|", fetch_text(ESPEAK), flags=re.M)
+    piper_tags = re.findall(r"`([a-z]{2,3}_[A-Z]{2})`", fetch_text(PIPER))
+    piper = {c for t in piper_tags if (c := to_ltdi(t.replace("_", "-"), speech=True))}
+    xkb_isos = set(re.findall(r"<iso639Id>([^<]+)</iso639Id>", fetch_text(XKB_BASE) + fetch_text(XKB_EXTRAS)))
+    mint_data = fetch_json(MINT).get("MinT", {})
+    mint_tags = set(mint_data.keys()) | {t for ts in mint_data.values() for t in ts}
+    tartu_data = fetch_json(TARTUNLP)
+    tartu_tags = {x for d in tartu_data.get("domains", []) for pair in d.get("languages", []) for x in pair.split("-")}
     cld3 = re.findall(r"^\|?\s*([a-z]{2,3}(?:-Latn)?)\s*\|", fetch_text(CLD3), flags=re.M)
     keyman: dict[str, int] = {}
     for text in git_files(KEYMAN, "/release/**/*.kps", KEYMAN_COMMIT).values():
@@ -81,13 +135,26 @@ def lists() -> dict[str, set[str]]:
             keyman[code] = keyman.get(code, 0) + 1
     KEYBOARDS.clear()
     KEYBOARDS.update(keyman)
-    return {"kb_open_keyman": set(keyman), "ui_firefox": present(firefox), "ocr_open_tesseract": present(tess), "proof_hunspell": present(dicts),
-            "proof_languagetool": present(lt), "lid_glotlid": present(glot), "lid_cld3": present(cld3),
-            "tts_open_espeak": present(espeak)}
+    return {
+        "kb_open_keyman": set(keyman),
+        "kb_open_xkb": present(xkb_isos),
+        "ui_firefox": present(firefox),
+        "ui_libreoffice": present(libreoffice),
+        "ocr_open_tesseract": present(tess),
+        "ocr_open_easyocr": present(easyocr),
+        "proof_hunspell": present(dicts),
+        "proof_languagetool": present(lt),
+        "lid_glotlid": present(glot),
+        "lid_cld3": present(cld3),
+        "tts_open_espeak": present(espeak),
+        "tts_open_piper": piper,
+        "mt_open_mint": present(mint_tags),
+        "mt_open_tartunlp": present(tartu_tags),
+        "mt_open_opusmt": _opusmt(),
+    }
 
 
 def madlad_mt() -> list[Record]:
-    from ..crosswalk import to_ltdi
     from ._common import ltdi_codes
     have = set()
     for c in (c.strip() for c in MADLAD_MT_CODES.replace("\n", " ").split(",")):

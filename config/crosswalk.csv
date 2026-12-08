@@ -40,3 +40,43 @@ bua,bxr,Buriat: CLDR's and OPUS's is the Cyrillic standard of Russia (Russia Bur
 din,dik,"Dinka: Southwestern Dinka, the largest variety"
 rom,rmy,"Romani: Vlax Romani, usually described as the largest group"
 syr,-,"Syriac: CLDR's and others' syr is the Classical Syriac script and liturgical language, not a spoken Neo-Aramaic language"
+alb,sq,ISO 639-2/B code for Albanian
+arm,hy,ISO 639-2/B code for Armenian
+baq,eu,ISO 639-2/B code for Basque
+bur,my,ISO 639-2/B code for Burmese
+cze,cs,ISO 639-2/B code for Czech
+dut,nl,ISO 639-2/B code for Dutch
+fre,fr,ISO 639-2/B code for French
+geo,ka,ISO 639-2/B code for Georgian
+ger,de,ISO 639-2/B code for German
+gre,el,ISO 639-2/B code for Greek
+ice,is,ISO 639-2/B code for Icelandic
+mac,mk,ISO 639-2/B code for Macedonian
+mao,mi,ISO 639-2/B code for Maori
+may,ms,ISO 639-2/B code for Malay
+per,fa,ISO 639-2/B code for Persian
+rum,ro,ISO 639-2/B code for Romanian
+slo,sk,ISO 639-2/B code for Slovak
+tib,bo,ISO 639-2/B code for Tibetan
+wel,cy,ISO 639-2/B code for Welsh
+scc,sr,Retired ISO 639-2/B code for Serbian
+scr,hr,Retired ISO 639-2/B code for Croatian
+daf,dnj,Retired ISO 639-3 code for Dan (split; Western Dan is primary)
+kzj,dtp,Retired ISO 639-3 code merged into Kadazan Dusun
+bhk,fbl,Retired ISO 639-3 code for Albay Bikol (West Albay Bikol)
+qut,quc,Retired ISO 639-3 code merged into K'iche'
+eml,egl,Retired ISO 639-3 code for Emiliano-Romagnolo (Wikimedia/OPUS)
+bat-smg,sgs,Wikimedia/OPUS code for Samogitian
+fiu-vro,vro,Wikimedia/OPUS code for Võro
+roa-rup,rup,Wikimedia/OPUS code for Aromanian
+roa-tara,nap,Wikimedia/OPUS code for Tarantino (Neapolitan)
+map-bms,jv,Wikimedia/OPUS code for Banyumasan (Javanese)
+be-tarask,be,Belarusian Taraškievica orthography
+cbk-zam,cbk,Wikimedia code for Zamboanga Chavacano
+zh-min-nan,nan,Grandfathered tag for Min Nan Chinese
+bh,bho,Deprecated Bihari group code (Wikipedia/OPUS uses it for Bhojpuri)
+me,cnr,Non-standard country code used for Montenegrin in OPUS
+jp,ja,Non-standard country code used for Japanese in some lists
+zhs,cmn,Simplified Chinese shorthand
+zht,cmn,Traditional Chinese shorthand
+

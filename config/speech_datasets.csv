@@ -4,11 +4,25 @@ Shrutilipi,bn,440,CC BY 4.0,https://arxiv.org/abs/2208.12666,All India Radio new
 Shrutilipi,ta,790,CC BY 4.0,https://arxiv.org/abs/2208.12666,All India Radio news bulletins aligned with transcripts,published
 Shrutilipi,ur,190,CC BY 4.0,https://arxiv.org/abs/2208.12666,All India Radio news bulletins aligned with transcripts,published
 Shrutilipi,pa,90,CC BY 4.0,https://arxiv.org/abs/2208.12666,All India Radio news bulletins aligned with transcripts,published
+Shrutilipi,gu,460,CC BY 4.0,https://arxiv.org/abs/2305.15386,All India Radio news bulletins aligned with transcripts,published
+Shrutilipi,kn,459,CC BY 4.0,https://arxiv.org/abs/2305.15386,All India Radio news bulletins aligned with transcripts,published
+Shrutilipi,ml,359,CC BY 4.0,https://arxiv.org/abs/2305.15386,All India Radio news bulletins aligned with transcripts,published
+Shrutilipi,mr,1015,CC BY 4.0,https://arxiv.org/abs/2305.15386,All India Radio news bulletins aligned with transcripts,published
+Shrutilipi,or,601,CC BY 4.0,https://arxiv.org/abs/2305.15386,All India Radio news bulletins aligned with transcripts,published
+Shrutilipi,sa,27,CC BY 4.0,https://arxiv.org/abs/2305.15386,All India Radio news bulletins aligned with transcripts,published
+Shrutilipi,te,390,CC BY 4.0,https://arxiv.org/abs/2305.15386,All India Radio news bulletins aligned with transcripts,published
 Kathbath,hi,150.2,CC BY 4.0,https://github.com/AI4Bharat/IndicSUPERB,Read speech,published
 Kathbath,bn,115.8,CC BY 4.0,https://github.com/AI4Bharat/IndicSUPERB,Read speech,published
 Kathbath,ta,185.1,CC BY 4.0,https://github.com/AI4Bharat/IndicSUPERB,Read speech,published
 Kathbath,ur,86.7,CC BY 4.0,https://github.com/AI4Bharat/IndicSUPERB,Read speech,published
 Kathbath,pa,136.9,CC BY 4.0,https://github.com/AI4Bharat/IndicSUPERB,Read speech,published
+Kathbath,gu,129.3,CC BY 4.0,https://github.com/AI4Bharat/IndicSUPERB,Read speech,published
+Kathbath,kn,165.8,CC BY 4.0,https://github.com/AI4Bharat/IndicSUPERB,Read speech (AAAI 2023 Table 2: 166h),published
+Kathbath,ml,147.3,CC BY 4.0,https://github.com/AI4Bharat/IndicSUPERB,Read speech,published
+Kathbath,mr,185.2,CC BY 4.0,https://github.com/AI4Bharat/IndicSUPERB,Read speech,published
+Kathbath,or,111.6,CC BY 4.0,https://github.com/AI4Bharat/IndicSUPERB,Read speech,published
+Kathbath,sa,115.5,CC BY 4.0,https://github.com/AI4Bharat/IndicSUPERB,Read speech,published
+Kathbath,te,154.9,CC BY 4.0,https://github.com/AI4Bharat/IndicSUPERB,Read speech,published
 Vaani,hi,1003.8,CC BY 4.0,https://huggingface.co/datasets/ARTPARK-IISc/Vaani,"Transcribed hours (Hindi), from the dataset card's per-language table, of about 2,120 transcribed hours overall; gated: accept its terms on Hugging Face",published
 Vaani,te,184.5,CC BY 4.0,https://huggingface.co/datasets/ARTPARK-IISc/Vaani,"Transcribed hours (Telugu), from the dataset card's per-language table; gated: accept its terms on Hugging Face",published
 Vaani,bn,162.4,CC BY 4.0,https://huggingface.co/datasets/ARTPARK-IISc/Vaani,"Transcribed hours (Bengali), from the dataset card's per-language table; gated: accept its terms on Hugging Face",published
@@ -78,9 +92,13 @@ NaijaVoices,ha,605.27,CC BY-NC-SA 4.0,https://arxiv.org/abs/2505.20564,Read spee
 NaijaVoices,ig,626.33,CC BY-NC-SA 4.0,https://arxiv.org/abs/2505.20564,Read speech; non-commercial licence,published
 NaijaVoices,yo,606.94,CC BY-NC-SA 4.0,https://arxiv.org/abs/2505.20564,Read speech; non-commercial licence,published
 Multilingual LibriSpeech,en,44659.74,CC BY 4.0,https://www.openslr.org/94/,Audiobooks (training hours),published
+Multilingual LibriSpeech,de,1966.51,CC BY 4.0,https://www.openslr.org/94/,Audiobooks (training hours),published
+Multilingual LibriSpeech,nl,1554.24,CC BY 4.0,https://www.openslr.org/94/,Audiobooks (training hours),published
 Multilingual LibriSpeech,fr,1076.58,CC BY 4.0,https://www.openslr.org/94/,Audiobooks (training hours),published
 Multilingual LibriSpeech,es,917.68,CC BY 4.0,https://www.openslr.org/94/,Audiobooks (training hours),published
+Multilingual LibriSpeech,it,247.38,CC BY 4.0,https://www.openslr.org/94/,Audiobooks (training hours),published
 Multilingual LibriSpeech,pt,160.96,CC BY 4.0,https://www.openslr.org/94/,Audiobooks (training hours),published
+Multilingual LibriSpeech,pl,103.65,CC BY 4.0,https://www.openslr.org/94/,Audiobooks (training hours),published
 VoxPopuli,en,543,CC0,https://huggingface.co/datasets/facebook/voxpopuli,European Parliament speeches aligned with their transcripts,published
 VoxPopuli,de,282,CC0,https://huggingface.co/datasets/facebook/voxpopuli,European Parliament speeches aligned with their transcripts,published
 VoxPopuli,fr,211,CC0,https://huggingface.co/datasets/facebook/voxpopuli,European Parliament speeches aligned with their transcripts,published

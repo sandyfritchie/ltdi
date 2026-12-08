@@ -53,6 +53,9 @@ ACS_URL = ("https://www2.census.gov/programs-surveys/demo/tables/language-use/20
            "2017-2021-acs-lang-tables-nation.xlsx")
 ACS_PAGE = "https://www.census.gov/data/tables/time-series/demo/language-use/2017-2021-lang-tables.html"
 ACS_OUT = SOURCES / "acs_2017_2021_languages_us.csv"
+ONS_URL = "https://www.nomisweb.co.uk/output/census/2021/census2021-ts024.zip"
+ONS_PAGE = "https://www.nomisweb.co.uk/datasets/c2021ts024"
+ONS_OUT = SOURCES / "ons_2021_ts024_ew.csv"
 MIN_SPEAKERS = 1000  # smaller counts are mostly sampling noise (and add little to a country's view)
 # Tables that don't count speakers, left out
 SKIP = {
@@ -63,6 +66,7 @@ SKIP = {
     "Ireland": "counts ability to speak Irish only",
     "Ghana": "lists ethnic groups",
     "United States of America": "the US Census Bureau's American Community Survey 2017-2021 is used instead",
+    "United Kingdom of Great Britain and Northern Ireland": "ONS Census 2021 Table TS024 (England and Wales) is used instead of the 2011 UNSD table",
 }
 COUNTRY = {  # UN names pycountry doesn't resolve
     "China, Hong Kong SAR": "hk", "China, Macao SAR": "mo", "Bolivia (Plurinational State of)": "bo",
@@ -70,7 +74,7 @@ COUNTRY = {  # UN names pycountry doesn't resolve
     "United Kingdom of Great Britain and Northern Ireland": "gb", "United States of America": "us",
     "Falkland Islands (Malvinas)": "fk", "Brunei Darussalam": "bn", "Åland Islands": "ax",
 }
-NOT_LANGUAGES = re.compile(r"^(total|others?\b.*|all other.*|not stated|unknown|none|no language|not reported|"
+NOT_LANGUAGES = re.compile(r"^(total|others?\b.*|all other.*|any other.*|not stated|unknown|none|no language|not reported|"
                            r"undeclared|non-indigenous|native|.* and .*|.*, .*|.*n\.e\.c\.?\*?)$", re.I)
 
 
@@ -107,6 +111,14 @@ def fetch_acs():
     with ACS_OUT.open("w", encoding="utf-8", newline="") as f:
         csv.writer(f).writerows(rows)
     print(f"ACS: {len(rows)} rows")
+
+
+def fetch_uk_ons():
+    with zipfile.ZipFile(io.BytesIO(fetch(ONS_URL, cache=False))) as z:
+        text = z.read("census2021-ts024-ctry.csv").decode("utf-8-sig", errors="replace")
+    SOURCES.mkdir(parents=True, exist_ok=True)
+    ONS_OUT.write_text(text, encoding="utf-8")
+    print(f"ONS TS024: {len(text.splitlines())} rows")
 
 
 # ------------------------------------------------------------------------------------------- read
@@ -198,11 +210,13 @@ def resolve(table: list[tuple[str, float]], idx, manual, langs, unmatched, cc: s
     out: dict[str, float] = defaultdict(float)
     umbrellas = []
     for name, n in table:
-        if not n or NOT_LANGUAGES.match(name):
+        if not n:
             continue
         key = _norm(name)
         codes = manual.get((cc, key), manual.get(("", key)))  # this country's own entry first
         if codes is None:
+            if NOT_LANGUAGES.match(name):
+                continue
             found = idx.get(key, set())
             if len(found) != 1:
                 unmatched[name] += n
@@ -225,6 +239,28 @@ def resolve(table: list[tuple[str, float]], idx, manual, langs, unmatched, cc: s
     return out
 
 
+def uk_ons_table() -> list[tuple[str, float]]:
+    """ONS Census 2021 Table TS024 (England and Wales, residents aged 3+), leaf categories only."""
+    if not ONS_OUT.exists():
+        return []
+    rows = list(csv.reader(ONS_OUT.open(encoding="utf-8")))
+    head = rows[0]
+    ew = next((r for r in rows[1:] if len(r) > 1 and r[1] == "England and Wales"), None)
+    if not ew:
+        return []
+    out = []
+    for i in range(4, len(head)):
+        h = head[i]
+        # skip parent group totals (those followed by child columns starting with "<h>: ")
+        if any(other.startswith(h + ": ") for other in head[i + 1:]):
+            continue
+        name = h.rsplit(": ", 1)[-1].strip()
+        n = _num(ew[i])
+        if n:
+            out.append((name, n))
+    return out
+
+
 def build() -> list[dict]:
     idx, langs = language_index()
     manual = manual_names()
@@ -243,6 +279,10 @@ def build() -> list[dict]:
         if n >= MIN_SPEAKERS:
             rows.append({"country": "us", "language": code, "speakers": round(n), "year": "2017-2021",
                          "source": "US Census Bureau, American Community Survey 2017-2021", "url": ACS_PAGE})
+    for code, n in resolve(uk_ons_table(), idx, manual, langs, unmatched, "gb").items():
+        if n >= MIN_SPEAKERS:
+            rows.append({"country": "gb", "language": code, "speakers": round(n), "year": "2021",
+                         "source": "UK Office for National Statistics, Census 2021 (England and Wales)", "url": ONS_PAGE})
     top = sorted(unmatched.items(), key=lambda kv: -kv[1])[:40]
     print("largest unmatched names:", ", ".join(f"{k} ({v:,.0f})" for k, v in top))
     return rows
@@ -253,7 +293,7 @@ def main(argv=None):
     ap.add_argument("--fetch", action="store_true", help="download the census sources into data/sources/")
     args = ap.parse_args(argv)
     if args.fetch:
-        for f in (fetch_undata, fetch_acs):
+        for f in (fetch_undata, fetch_acs, fetch_uk_ons):
             try:
                 f()
             except Exception as e:  # one source down shouldn't lose the other

@@ -300,23 +300,22 @@ def region_views() -> dict[str, dict]:
 
 
 def main() -> None:
+    from .backbone import records as backbone_records, scope as backbone_scope
+    from .glottolog import coordinates as glotto_coords
+
     with (CONFIG / "language_overrides.csv").open(encoding="utf-8") as f:
         slice_rows = {r["code"]: r for r in csv.DictReader(f)}
-    with (CONFIG / "macrolanguages.csv").open(encoding="utf-8") as f:
-        scored_macros = {r["macro"] for r in csv.DictReader(f) if r["unit"] in ("macro", "unit")}
-    data_dir = linguameta_dir()
-    records = {}
-    for path in sorted(data_dir.glob("*.json")):
-        if path.name in ("locales.json", "scripts.json"):  # LinguaMeta's tables, not languages
-            continue
-        d = json.loads(path.read_text(encoding="utf-8"))
-        code = d.get("bcp_47_code") or path.stem
-        records[code] = d
+    records = backbone_records()
+
+    by_gc, by_iso = glotto_coords()
+    in_scope = set(backbone_scope(records))
+    langs_by_code = {l["code"]: l for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))} \
+        if (DATA / "languages.json").exists() else {}
 
     out = []
     for code, d in records.items():
         scope = d.get("language_scope", {}).get("scope")
-        if scope == "MACROLANGUAGE" and code not in slice_rows and code not in scored_macros:
+        if scope == "MACROLANGUAGE" and code not in slice_rows and code not in in_scope:
             continue
         origin = (slice_rows.get(code) or {}).get("origin") or None
         p = point(d, origin)
@@ -324,8 +323,21 @@ def main() -> None:
             for m in d.get("individual_language_bcp_47_codes", []):
                 if m in records and (p := point(records[m])):
                     break
-        if p is None and origin:  # no location at all: where the most-spoken language of the origin country sits
-            p = country_point(records, origin)
+        if p is None:  # fall back to Glottolog 5.4 coordinates by glottocode, then ISO 639-3
+            lang_meta = langs_by_code.get(code, {})
+            gc = d.get("glottocode") or lang_meta.get("glottocode") or ""
+            iso = (d.get("iso_639_3_code") or lang_meta.get("iso_639_3") or "").lower()
+            p = by_gc.get(gc) or by_iso.get(iso)
+            if p is None:
+                for m in d.get("individual_language_bcp_47_codes", []):
+                    md = records.get(m, {})
+                    p = by_gc.get(md.get("glottocode") or "") or by_iso.get((md.get("iso_639_3_code") or "").lower())
+                    if p is not None:
+                        break
+        if p is None:  # no point at all: where the most-spoken language of the origin or primary country sits
+            cc = origin or (langs_by_code.get(code, {}).get("countries") or [{}])[0].get("code")
+            if cc:
+                p = country_point(records, cc)
         if p is None:
             continue
         name = next((n["name"] for n in d.get("name_data", []) if n.get("bcp_47_code") == "en" and n.get("is_canonical")),

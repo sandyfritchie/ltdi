@@ -2403,7 +2403,7 @@ bn,mt_azure_features,4,features of 6,Azure Translator language features,https://
 bo,mt_azure_features,1.5,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,"Has: auto language detection, scanned documents (source only)"
 bs,mt_azure_features,4,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,"Has: auto language detection, custom translator, dictionary, scanned documents"
 ca,mt_azure_features,5,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,"Has: auto language detection, custom translator, dictionary, llm translation, scanned documents"
-ckb,mt_azure_features,1,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,Has: auto language detection
+ckb,mt_azure_features,1.5,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,"Has: auto language detection, scanned documents (source only)"
 cmn,mt_azure_features,5,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,"Has: auto language detection, custom translator, dictionary, llm translation, scanned documents"
 cs,mt_azure_features,5,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,"Has: auto language detection, custom translator, dictionary, llm translation, scanned documents"
 cy,mt_azure_features,4,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,"Has: auto language detection, custom translator, dictionary, scanned documents"
@@ -2444,7 +2444,7 @@ kk,mt_azure_features,2,features of 6,Azure Translator language features,https://
 km,mt_azure_features,1.5,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,"Has: auto language detection, scanned documents (source only)"
 kn,mt_azure_features,4,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,"Has: auto language detection, custom translator, llm translation, scanned documents"
 ko,mt_azure_features,5,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,"Has: auto language detection, custom translator, dictionary, llm translation, scanned documents"
-ku,mt_azure_features,1.5,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,"Has: scanned documents, scanned documents (source only)"
+ku,mt_azure_features,1,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,Has: scanned documents
 ky,mt_azure_features,2,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,"Has: auto language detection, scanned documents"
 lo,mt_azure_features,1.5,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,"Has: auto language detection, scanned documents (source only)"
 lt,mt_azure_features,5,features of 6,Azure Translator language features,https://learn.microsoft.com/azure/ai-services/Translator/language-support,2026-12-07,scrape,"Has: auto language detection, custom translator, dictionary, llm translation, scanned documents"
@@ -2533,6 +2533,7 @@ ar,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.c
 ast,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2026-12-07,scrape,
 awa,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2026-12-07,scrape,
 az,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2026-12-07,scrape,
+be,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2026-12-07,scrape,
 bfy,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2026-12-07,scrape,
 bfz,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2026-12-07,scrape,
 bg,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2026-12-07,scrape,
@@ -2660,6 +2661,7 @@ smn,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.
 sms,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2026-12-07,scrape,
 so,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2026-12-07,scrape,
 sq,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2026-12-07,scrape,
+sr,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2026-12-07,scrape,
 srx,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2026-12-07,scrape,
 sv,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2026-12-07,scrape,
 sw,ocr_azure,1,bool,Azure AI Vision OCR (printed text),https://learn.microsoft.com/azure/ai-services/computer-vision/language-support,2026-12-07,scrape,

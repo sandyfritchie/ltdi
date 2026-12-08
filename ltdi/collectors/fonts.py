@@ -57,7 +57,11 @@ PAGE = f"https://github.com/{NOTO}/tree/{NOTO_COMMIT}/fonts"
 HYPERGLOT = "https://github.com/rosettatype/hyperglot"
 MISSING_SHOWN = 12
 # LTDI script codes that Unicode reports under another script
-SCRIPT_ALIAS = {"hans": "hani", "hant": "hani", "jpan": "hani", "kore": "hang"}
+SCRIPT_ALIAS = {
+    "hans": "hani", "hant": "hani", "jpan": "hani", "kore": "hang",
+    "syre": "syrc", "syrn": "syrc", "syrj": "syrc",
+    "latf": "latn", "latg": "latn", "cyrs": "cyrl", "aran": "arab",
+}
 
 
 def _clone(repo: str, commit: str, name: str, sparse: str | None = None) -> Path:
@@ -186,9 +190,9 @@ def web_letters() -> dict[str, tuple[str, set[str], set[str]]]:
     out = {}
     for code, r in best_rows.items():
         sc = r["subset"].split("_")[-1]
-        # its own script's letters, shared letters, and combining marks used with its script
-        # (Arabic vowel marks in a Latin-script language's text belong to quoted Arabic)
-        own = {ch for ch in r["letters"] if fud.script(ch) in (sc, "Zyyy")
+        # its own script's letters and combining marks used with its script (exclude Zyyy Common
+        # characters like Arabic tatweel U+0640 or spacing caron U+02C7 that appear in quoted foreign text)
+        own = {ch for ch in r["letters"] if fud.script(ch) == sc
                or (fud.script(ch) == "Zinh" and (sc in fud.script_extension(ch) or fud.script_extension(ch) == {"Zinh"})
                    and unicodedata.category(ch) == "Mn" and not 0xFE00 <= ord(ch) <= 0xFE0F)}
         other = set(r["letters"]) - own
@@ -196,23 +200,38 @@ def web_letters() -> dict[str, tuple[str, set[str], set[str]]]:
     return out
 
 
+def _check_font(path_str: str) -> tuple[str, list[tuple[str, str]]]:
+    from hyperglot.checker import FontChecker
+    logging.disable(logging.WARNING)
+    res = FontChecker(path_str).get_supported_languages(check=["base"], decomposed=True, marks=True, shaping=True)
+    stem = Path(path_str).stem
+    return stem, [(iso, script) for script, langs in res.items() for iso in langs]
+
+
 def hyperglot_support(paths: list[Path]) -> tuple[dict, dict[tuple[str, str], str]]:
     """(Hyperglot's languages, {(ISO 639-3, script): a Noto font supporting that orthography})"""
-    from hyperglot.checker import FontChecker
+    from concurrent.futures import ProcessPoolExecutor
     from hyperglot.languages import Languages
     logging.disable(logging.WARNING)
     cache = CACHE / f"hyperglot-noto-{NOTO_COMMIT[:12]}.json"
-    if cache.exists():  # the check takes a quarter of an hour; the fonts are pinned
+    if cache.exists():  # the check takes several minutes; the fonts are pinned
         return Languages(), {tuple(k.split("|")): v for k, v in json.loads(cache.read_text()).items()}
+    part = CACHE / f"hyperglot-noto-{NOTO_COMMIT[:12]}.part.json"
+    done: dict[str, list[list[str]]] = json.loads(part.read_text()) if part.exists() else {}
+    todo = [str(p) for p in paths if p.stem not in done]
+    if todo:
+        with ProcessPoolExecutor() as pool:
+            for i, (stem, pairs) in enumerate(pool.map(_check_font, todo), 1):
+                done[stem] = [[iso, script] for iso, script in pairs]
+                if i % 20 == 0 or i == len(todo):
+                    part.write_text(json.dumps(done))
+                    print(f"  {len(done)}/{len(paths)} fonts checked", flush=True)
     ok: dict[tuple[str, str], str] = {}
-    for i, p in enumerate(paths):
-        res = FontChecker(str(p)).get_supported_languages(check=["base"], decomposed=True, marks=True, shaping=True)
-        for script, langs in res.items():
-            for iso in langs:
-                ok.setdefault((iso, script), p.stem)
-        if i % 25 == 0:
-            print(f"  {i}/{len(paths)} fonts checked", flush=True)
+    for p in paths:
+        for iso, script in done.get(p.stem, []):
+            ok.setdefault((iso, script), p.stem)
     cache.write_text(json.dumps({"|".join(k): v for k, v in ok.items()}))
+    part.unlink(missing_ok=True)
     return Languages(), ok
 
 
@@ -302,4 +321,9 @@ def collect() -> list[Record]:
                 out.append(Record(code, "font_noto", 1, "bool", src_s, PAGE,
                                   note=f"The script is covered ({fonts_for[0]}); the language's own characters "
                                        "aren't listed in Hyperglot or CLDR, so weren't checked"))
+            elif not main:
+                out.append(Record(code, "font_noto", 0, "bool", src_s, PAGE, note="No script recorded"))
+            else:
+                out.append(Record(code, "font_noto", 0, "bool", src_s, PAGE,
+                                  note=f"No Noto font covers script {main}"))
     return out

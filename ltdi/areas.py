@@ -40,6 +40,26 @@ FILE = "cldf/contemporary/languages.geojson"
 OFFICIAL_REPO = "https://github.com/Glottography/wikipedia2024officiallang"
 OFFICIAL_TAG = "v2.0"
 OFFICIAL_FILE = "cldf/languages.geojson"
+# Regional Glottography CLDF atlases used ONLY for languages absent from Asher & Moseley (2007)
+# contemporary and qualifying official-language areas; ordered broadly by coverage/recency.
+REGIONAL_REPOS = [
+    ("https://github.com/Glottography/wurm1981pacific", "v2.0", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/carling2025diacl", "v2.0", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/bowern2021australia", "v2.0.2", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/haynie2019modern", "v2.0", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/goddard1999native", "v2.0", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/queixalos2000linguas", "v2.0", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/edwards2020metathesis", "v2.0", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/grierson1903lsi", "v2.0.1", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/eriksen2011nature", "v2.0", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/suttles1985northwest", "v2.0", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/rantanen2021uralic", "v3.0", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/bouckaert2012indoeuropean", "v2.0", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/dedio2019britain", "v2.0", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/messineo2011aproximacion", "v2.0", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/steever2019dravidian", "v2.0", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/allen2016resource", "v2.0", "cldf/languages.geojson"),
+]
 SWITCH_MARGIN = 0.15  # F-score the official-language area must gain over the atlas's
 SWITCH_MIN = 0.3
 # always drawn across the countries where they're official, as on both maps the atlas draws them only where
@@ -82,12 +102,26 @@ def fit(lang: dict, geom, shapes: dict, tree, codes: list, population: dict) -> 
 def glottocode_to_ltdi() -> dict[str, str]:
     from .backbone import records
     from .crosswalk import to_ltdi
+    from .glottolog import classification
 
     out = {}
+    if (DATA / "languages.json").exists():
+        for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8")):
+            if l.get("glottocode"):
+                out.setdefault(l["glottocode"], l["code"])
     for code, rec in records().items():
         gc, ltdi = rec.get("glottocode"), to_ltdi(code)
         if gc and ltdi:
             out.setdefault(gc, ltdi)
+    # Dialect-level polygons map up to their parent language when the dialect itself isn't in LTDI
+    parent_of = classification()
+    for gc, ancestors in parent_of.items():
+        if gc in out:
+            continue
+        for anc in reversed(ancestors):
+            if anc in out:
+                out[gc] = out[anc]
+                break
     return out
 
 
@@ -195,7 +229,7 @@ def main() -> None:
 
     atlas, unmatched = gather(source())
     official, _ = gather(source(OFFICIAL_REPO, OFFICIAL_TAG, OFFICIAL_FILE))
-    # which area fits the language's countries better, for languages in both
+    # which area fits the language's countries better, for languages in both or official-only
     basemap()
     shapes = {k: v.buffer(0) for k, v in country_shapes().items()}
     ccodes = list(shapes)
@@ -206,7 +240,7 @@ def main() -> None:
                       if r["indicator"] == "population" and r["value"]}
     chosen = {code: prepare(g) for code, g in atlas.items()}
     switched = []
-    for code in sorted(set(official) & (set(atlas) | ALWAYS_OFFICIAL)):
+    for code in sorted(set(official)):
         alt = prepare(official[code]).buffer(0)
         f_atlas = fit(langs[code], chosen[code].buffer(0), shapes, tree, ccodes, population) if code in chosen else 0.0
         f_alt = fit(langs[code], alt, shapes, tree, ccodes, population)
@@ -214,6 +248,20 @@ def main() -> None:
             chosen[code] = alt
             switched.append(code)
             print(f"  {code}: official-language area ({f_alt:.2f}) over the atlas's ({f_atlas:.2f})")
+    # Regional Glottography atlases fill gaps left by Asher & Moseley (2007) contemporary + official
+    regional_added = 0
+    for repo, tag, path in REGIONAL_REPOS:
+        reg, _ = gather(source(repo, tag, path))
+        added_here = 0
+        for code, geoms in reg.items():
+            if code in chosen:
+                continue
+            g = prepare(geoms)
+            if svg_path(g):
+                chosen[code] = g
+                added_here += 1
+        regional_added += added_here
+        print(f"  +{added_here} from {repo.rsplit('/', 1)[-1]} ({tag})")
     paths, area, simplified = {}, {}, {}
     for code, g in sorted(chosen.items()):
         p = svg_path(g)
@@ -222,7 +270,7 @@ def main() -> None:
     out = {"paths": paths, "area": area, "labels": labels(simplified), "official": switched}
     (DATA / "areas.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
     size = (DATA / "areas.json").stat().st_size
-    print(f"areas for {len(paths)} languages ({unmatched} atlas areas not matched), {size / 1e6:.1f} MB")
+    print(f"areas for {len(paths)} languages (+{regional_added} regional; {unmatched} atlas areas not matched), {size / 1e6:.1f} MB")
 
 
 if __name__ == "__main__":

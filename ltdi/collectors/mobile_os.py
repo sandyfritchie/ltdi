@@ -139,17 +139,22 @@ def collect() -> list[Record]:
     if not SOURCE.exists():
         return []
     os_by = {r["country"]: r for r in csv.DictReader(SOURCE.open(encoding="utf-8"))}
-    online = {}
+    online, pop = {}, {}
     if (DATA / "countries.csv").exists():
-        online = {r["country"]: float(r["value"]) / 100 for r in csv.DictReader((DATA / "countries.csv").open(encoding="utf-8"))
-                  if r["indicator"] == "internet"}
+        for r in csv.DictReader((DATA / "countries.csv").open(encoding="utf-8")):
+            if r["indicator"] == "internet":
+                online[r["country"]] = float(r["value"]) / 100
+            elif r["indicator"] == "population":
+                pop[r["country"]] = float(r["value"])
     langs = json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
     out = []
     for l in langs:
         tot, acc, used = 0.0, defaultdict(float), []
+        by_pop = bool(l.get("speakers")) and not any(c.get("speakers") for c in l["countries"])
         for c in l["countries"]:
             r = os_by.get(c["code"])
-            w = (c.get("speakers") or 0) * online.get(c["code"], 0)
+            base = pop.get(c["code"], 0) if by_pop else (c.get("speakers") or 0)
+            w = base * online.get(c["code"], 0)
             if not r or not w:
                 continue
             tot += w
@@ -159,11 +164,12 @@ def collect() -> list[Record]:
         if not tot:
             continue
         used.sort(reverse=True)
-        top = os_by[used[0][1]].get("page") or PAGE  # the page of the country with most speakers online
-        used = [c.upper() for _, c in used]
-        span = next(iter(os_by.values()))
-        where = (f"Mobile page views, {span['from']} to {span['to']}, weighted by speakers online in {len(used)} "
-                 f"{'country' if len(used) == 1 else 'countries'}: {', '.join(used[:8])}{'…' if len(used) > 8 else ''}")
+        top_row = os_by[used[0][1]]
+        top = top_row.get("page") or PAGE  # the page of the country with most speakers online
+        used_codes = [c.upper() for _, c in used]
+        by_what = "population online" if by_pop else "speakers online"
+        where = (f"Mobile page views, {top_row['from']} to {top_row['to']}, weighted by {by_what} in {len(used_codes)} "
+                 f"{'country' if len(used_codes) == 1 else 'countries'}: {', '.join(used_codes[:8])}{'…' if len(used_codes) > 8 else ''}")
         out += [Record(l["code"], f"mobile_{k}_share", round(acc[k] / tot, 3), "share", "StatCounter Global Stats", top,
                        method="download", note=where) for k in ("android", "ios")]
     return out

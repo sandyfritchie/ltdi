@@ -377,8 +377,9 @@ def main() -> None:
     held = held_scripts()
     reviewed = endangerment_overrides()
     levels = endangerment() | reviewed
-    from .glottolog import aes, suspect
+    from .glottolog import aes, iso_to_glottocode, suspect
     glotto = aes()
+    iso_gc = iso_to_glottocode()
     members: dict[str, list[str]] = {}
     for m, unit in absorbed_by().items():
         members.setdefault(unit, []).append(m)
@@ -407,11 +408,14 @@ def main() -> None:
             lang["autonyms"] = [[lang["scripts"][0], lang["autonym"]]] + [
                 [sc, e["others"][sc]["autonym"]] for sc in lang["scripts"][1:] if sc in e["others"]]
             lang["autonyms_source"] = {sc: [e["others"][sc]["source"], e["others"][sc]["url"]] for sc, _ in lang["autonyms"][1:]}
-        if not lang["glottocode"] and members.get(code):
+        macro_members = members.get(code) or lang.get("members") or []
+        if not lang["glottocode"] and lang.get("iso_639_3") in iso_gc:
+            lang["glottocode"] = iso_gc[lang["iso_639_3"]]
+        if not lang["glottocode"] and macro_members:
             # a macrolanguage scored as the language vendors mean by it takes that language's glottocode
             # (Azerbaijani North Azerbaijani's), the most-spoken one where it absorbs more than one
-            m = max(members[code], key=lambda m: recs.get(m, {}).get("total_population") or 0)
-            lang["glottocode"] = recs.get(m, {}).get("glottocode")
+            m = max(macro_members, key=lambda m: recs.get(m, {}).get("total_population") or 0)
+            lang["glottocode"] = recs.get(m, {}).get("glottocode") or iso_gc.get(recs.get(m, {}).get("iso_639_3_code") or "")
         if not lang["speakers"] and row.get("speakers") != "-" and code in wiki:
             add_wikipedia_count(lang, wiki[code])
         level, source = levels.get(code, ""), "review" if code in reviewed else "linguameta"
@@ -420,11 +424,11 @@ def main() -> None:
             # An assessment that seems to rest on a variety or community is held for review
             if not suspect(comment, lang.get("iso_639_3"), lang["name"]):
                 level, source = g_level, "glottolog"
-        if not level and members.get(code):
-            # A macrolanguage with no level of its own takes its most-spoken absorbed member's
-            # (Guarani from Paraguayan Guarani, Kongo from Koongo)
-            for m in sorted(members[code], key=lambda m: -(recs.get(m, {}).get("total_population") or 0)):
-                gc = recs.get(m, {}).get("glottocode")
+        if not level and macro_members:
+            # A macrolanguage with no level of its own takes its most-spoken member's
+            # (Guarani from Paraguayan Guarani, Kongo from Koongo, Fulah from Pulaar/Adamawa Fulfulde)
+            for m in sorted(macro_members, key=lambda m: -(recs.get(m, {}).get("total_population") or 0)):
+                gc = recs.get(m, {}).get("glottocode") or iso_gc.get(recs.get(m, {}).get("iso_639_3_code") or "")
                 level = levels.get(m) or (glotto.get(gc) or ("", ""))[0]
                 if level:
                     source = "member"

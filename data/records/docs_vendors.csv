@@ -223,6 +223,7 @@ nn,ocr_abbyy,1,bool,ABBYY FineReader Engine recognition languages,https://docs.a
 nog,ocr_abbyy,1,bool,ABBYY FineReader Engine recognition languages,https://docs.abbyy.com/fine-reader/engine/specifications/predefined-languages.md,2026-12-07,scrape,
 ny,ocr_abbyy,1,bool,ABBYY FineReader Engine recognition languages,https://docs.abbyy.com/fine-reader/engine/specifications/predefined-languages.md,2026-12-07,scrape,
 oc,ocr_abbyy,1,bool,ABBYY FineReader Engine recognition languages,https://docs.abbyy.com/fine-reader/engine/specifications/predefined-languages.md,2026-12-07,scrape,
+oj,ocr_abbyy,1,bool,ABBYY FineReader Engine recognition languages,https://docs.abbyy.com/fine-reader/engine/specifications/predefined-languages.md,2026-12-07,scrape,
 os,ocr_abbyy,1,bool,ABBYY FineReader Engine recognition languages,https://docs.abbyy.com/fine-reader/engine/specifications/predefined-languages.md,2026-12-07,scrape,
 pap,ocr_abbyy,1,bool,ABBYY FineReader Engine recognition languages,https://docs.abbyy.com/fine-reader/engine/specifications/predefined-languages.md,2026-12-07,scrape,
 pl,ocr_abbyy,1,bool,ABBYY FineReader Engine recognition languages,https://docs.abbyy.com/fine-reader/engine/specifications/predefined-languages.md,2026-12-07,scrape,

@@ -388,21 +388,70 @@ fm,chk,48174,2000,"UN Statistics Division, Micronesia (Federated States of) cens
 fm,kos,6622,2000,"UN Statistics Division, Micronesia (Federated States of) census 2000",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
 fm,yap,5132,2000,"UN Statistics Division, Micronesia (Federated States of) census 2000",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
 fm,en,1322,2000,"UN Statistics Division, Micronesia (Federated States of) census 2000",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
-gb,en,58249154,2011,"UN Statistics Division, United Kingdom of Great Britain and Northern Ireland census 2011",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
-gb,pl,660138,2011,"UN Statistics Division, United Kingdom of Great Britain and Northern Ireland census 2011",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
-gb,ur,303669,2011,"UN Statistics Division, United Kingdom of Great Britain and Northern Ireland census 2011",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
-gb,pa,303621,2011,"UN Statistics Division, United Kingdom of Great Britain and Northern Ireland census 2011",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
-gb,bn,235731,2011,"UN Statistics Division, United Kingdom of Great Britain and Northern Ireland census 2011",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
-gb,gu,218577,2011,"UN Statistics Division, United Kingdom of Great Britain and Northern Ireland census 2011",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
-gb,ar,181708,2011,"UN Statistics Division, United Kingdom of Great Britain and Northern Ireland census 2011",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
-gb,fr,166998,2011,"UN Statistics Division, United Kingdom of Great Britain and Northern Ireland census 2011",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
-gb,cmn,162698,2011,"UN Statistics Division, United Kingdom of Great Britain and Northern Ireland census 2011",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
-gb,pt,142622,2011,"UN Statistics Division, United Kingdom of Great Britain and Northern Ireland census 2011",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
-gb,es,134149,2011,"UN Statistics Division, United Kingdom of Great Britain and Northern Ireland census 2011",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
-gb,ta,108581,2011,"UN Statistics Division, United Kingdom of Great Britain and Northern Ireland census 2011",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
-gb,tr,106581,2011,"UN Statistics Division, United Kingdom of Great Britain and Northern Ireland census 2011",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
-gb,it,102248,2011,"UN Statistics Division, United Kingdom of Great Britain and Northern Ireland census 2011",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
-gb,so,92754,2011,"UN Statistics Division, United Kingdom of Great Britain and Northern Ireland census 2011",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
+gb,en,52569816,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,pl,611845,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ro,471954,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,pa,290745,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ur,269849,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,pt,224719,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,es,215062,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ar,203998,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,bn,199495,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,gu,188956,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,it,160010,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,cmn,149091,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ta,125363,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,fr,120259,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,lt,119656,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,tr,112978,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,bg,111431,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ru,91255,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,fa,87713,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,hu,87356,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,el,76675,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ne,74368,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ku,66443,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ml,65008,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,so,62240,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,fil,60899,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,yue,55555,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,sq,52328,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,hi,51260,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,sk,49924,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ps,48705,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,de,46421,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,lv,38359,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,te,31249,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,cs,30028,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,th,22966,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ti,22825,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,phr,22798,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ja,22548,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ak,19757,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,nl,19064,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,vi,18518,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,uk,14088,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,si,13013,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,sv,12503,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ko,12117,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ig,11074,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,mr,11022,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,am,10834,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,sn,10773,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,sw,10154,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,yo,9942,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ms,8014,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,af,7489,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,cy,7349,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,he,6672,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,da,6020,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,ln,5492,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,yi,5356,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,fi,4741,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,et,2640,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,sl,2360,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,lg,2148,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
+gb,mt,1490,2021,"UK Office for National Statistics, Census 2021 (England and Wales)",https://www.nomisweb.co.uk/datasets/c2021ts024
 ge,ka,3254852,2014,"UN Statistics Division, Georgia census 2014",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
 ge,az,231436,2014,"UN Statistics Division, Georgia census 2014",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27
 ge,hy,144812,2014,"UN Statistics Division, Georgia census 2014",https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27

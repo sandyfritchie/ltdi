@@ -53,18 +53,33 @@ def _get(url: str):
     return json.loads(body), headers
 
 
+def _card_langs(m: dict) -> list[str]:
+    """Language tags declared in the model card's YAML frontmatter (not framework/task tags)."""
+    raw = (m.get("cardData") or {}).get("language")
+    if isinstance(raw, str):
+        return [raw]
+    if isinstance(raw, list):
+        return [x for x in raw if isinstance(x, str)]
+    return []
+
+
 def models_for(tag: str) -> list[list]:
-    """[[model id, downloads], ...] for models with the tag and at most FOCUSED languages, down to
-    MIN_DOWNLOADS (multilingual models are dropped here, to keep the cache small)."""
+    """[[model id, downloads], ...] for models declaring `tag` as a language in cardData.language
+    and with at most FOCUSED languages in all, down to MIN_DOWNLOADS (multilingual models and
+    non-language framework/architecture tags like vit, jax, moe, act, trl, llm, tts are dropped)."""
     q = urllib.parse.urlencode({"filter": tag, "sort": "downloads", "direction": "-1", "limit": "1000"})
-    url, out = f"{API}?{q}&expand[]=downloads&expand[]=tags", []
+    url, out = f"{API}?{q}&expand[]=downloads&expand[]=cardData", []
+    want = tag.lower()
     for _ in range(PAGES):
         rows, headers = _get(url)
         for m in rows:
             if (m.get("downloads") or 0) < MIN_DOWNLOADS:
                 return out
-            langs = {to_ltdi(t) for t in m.get("tags", []) if _is_lang(t)} - {None}
-            if len(langs) <= FOCUSED:
+            card_langs = _card_langs(m)
+            if want not in {t.lower() for t in card_langs}:
+                continue
+            langs = {to_ltdi(t) for t in card_langs} - {None}
+            if 1 <= len(langs) <= FOCUSED:
                 out.append([m["id"], m.get("downloads") or 0])
         nxt = re.search(r'<([^>]+)>;\s*rel="next"', headers.get("Link", ""))
         if not nxt or len(rows) < 1000:
@@ -73,22 +88,37 @@ def models_for(tag: str) -> list[list]:
     return out
 
 
-_LANG_TAGS: set[str] = set()
-
-
-def _is_lang(tag: str) -> bool:
-    return tag in _LANG_TAGS
+def _tags_by_lang() -> dict[str, set[str]]:
+    import csv
+    from .. import DATA
+    tags_by_lang: dict[str, set[str]] = defaultdict(set)
+    hub_csv = DATA / "records" / "hf_hub.csv"
+    if http.cache_fresh(CACHE / "hf_datasets.json") or not hub_csv.exists():
+        for labels in listing().values():
+            for t in labels:
+                if (c := to_ltdi(t)):
+                    tags_by_lang[c].add(t)
+        return tags_by_lang
+    for path in (hub_csv, DATA / "records" / "hf_models.csv"):
+        if not path.exists():
+            continue
+        with path.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                note = r.get("note") or ""
+                if not note.startswith("Tags: "):
+                    continue
+                for t in note.removeprefix("Tags: ").split(","):
+                    t = t.strip()
+                    if t and (c := to_ltdi(t)):
+                        tags_by_lang[c].add(t)
+    return tags_by_lang
 
 
 def collect() -> list[Record]:
-    tags_by_lang: dict[str, set[str]] = defaultdict(set)
-    for labels in listing().values():
-        for t in labels:
-            if (c := to_ltdi(t)):
-                tags_by_lang[c].add(t)
-    _LANG_TAGS.update(t for ts in tags_by_lang.values() for t in ts)
+    tags_by_lang = _tags_by_lang()
+    all_tags = {t for ts in tags_by_lang.values() for t in ts}
     cache = json.loads(CACHED.read_text(encoding="utf-8")) if http.cache_fresh(CACHED) else {}  # --refresh, --max-age
-    todo = sorted(_LANG_TAGS - set(cache))
+    todo = sorted(all_tags - set(cache))
     CACHE.mkdir(parents=True, exist_ok=True)
 
     def save():  # write then rename, so an interrupted run never leaves a broken cache
@@ -96,7 +126,7 @@ def collect() -> list[Record]:
         tmp.write_text(json.dumps(cache), encoding="utf-8")
         tmp.replace(CACHED)
     from concurrent.futures import ThreadPoolExecutor, as_completed
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=5) as pool:
         jobs = {pool.submit(models_for, t): t for t in todo}
         for i, job in enumerate(as_completed(jobs)):
             cache[jobs[job]] = job.result()

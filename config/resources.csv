@@ -66,3 +66,11 @@ massive_utterances,MASSIVE,"Virtual assistant requests as text, professionally t
 font_noto,Noto fonts,Free fonts that display the language's writing correctly,SIL Open Font License 1.1,yes,https://notofonts.github.io/,
 parallel_sentences,"OPUS, SMOL and GATITOS","Sentence pairs with English, gathered from many open corpora",Varies by corpus,varies,https://opus.nlpl.eu/,
 ui_mediawiki,MediaWiki localisation (translatewiki.net),Volunteer interface translations for the software behind Wikipedia,GPL 2.0 or later,yes,https://translatewiki.net/,
+kb_open_xkb,Linux XKB keyboard layouts (xkeyboard-config),Standard open-source keyboard layouts shipped on Linux desktops,MIT,yes,https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config,
+ui_libreoffice,LibreOffice interface translations,Volunteer-translated desktop office suite interface,MPL 2.0,yes,https://translations.documentfoundation.org/,
+tts_open_piper,Piper TTS,Fast local neural text-to-speech voices,MIT,yes,https://github.com/rhasspy/piper,
+ocr_open_easyocr,EasyOCR,Open-source deep-learning optical character recognition,Apache 2.0,yes,https://github.com/JaidedAI/EasyOCR,
+mt_open_mint,Wikimedia MinT,Open-source hosted machine translation service used across Wikimedia projects,Apache 2.0 / MIT,yes,https://www.mediawiki.org/wiki/MinT,
+mt_open_tartunlp,TartuNLP Neurotõlge,Open neural machine translation for Finno-Ugric and Uralic languages (University of Tartu),MIT,yes,https://neurotolge.ee/,
+mt_open_opusmt,OPUS-MT (Helsinki-NLP),Open neural machine translation models trained on OPUS parallel corpora,CC BY 4.0,yes,https://huggingface.co/Helsinki-NLP,
+

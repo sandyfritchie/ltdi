@@ -1,4 +1,4 @@
-"""Published LLM results in many languages, shown on language pages but not scored.
+"""Published LLM results in many languages (Global PIQA is scored; MMLU-ProX is shown where Global PIQA has no result).
 
   llm_global_piqa   Global PIQA (2025-26): physical commonsense questions written by native speakers,
                     in 133 language varieties with frontier results; the best of the three frontier models evaluated
