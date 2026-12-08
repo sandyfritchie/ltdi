@@ -127,7 +127,7 @@ open_tools,https://github.com/languagetool-org/languagetool@108f3543d4e413413700
 open_tools,https://github.com/tesseract-ocr/tessdata_best@e12c65a915945e4c28e237a9b52bc4a8f39a0cec,e12c65a915945e4c28e237a9b52bc4a8f39a0cec,2026-12-08
 open_tools,https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/raw/2ec770a0085bf776de749e185ca40e50213fb21f/rules/base.extras.xml,7651e1c3a6bf0754c5fb99db0f52d3e2e72268a13c2023a4260cf6f95164dd06,2026-12-08
 open_tools,https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/raw/2ec770a0085bf776de749e185ca40e50213fb21f/rules/base.xml,6f91828664dcac28531050bc04e775f5eb71397e3e09929a44baa6867bf7617b,2026-12-08
-open_tools,https://huggingface.co/api/models/CohereLabs/cohere-transcribe-2.0,719aa9c274e5b50e5f1bfb5a843814b4ae695b46184cfede791f8dc6196865a5,2026-12-08
+open_tools,https://huggingface.co/api/models/CohereLabs/cohere-transcribe-2.0,4015553b75cac4e532fc57bc2e6a6de2e56e68dbfde8b72d45cec797ffdb7e23,2026-12-08
 open_tools,https://huggingface.co/api/models/FunAudioLLM/CosyVoice2-0.5B,2fe3ef7c9cfdb806d538061b4e775eecc8b23b7ea9faee3a933df56a0ad515ff,2026-12-08
 open_tools,https://raw.githubusercontent.com/AI4Bharat/IndicTrans2/4f08e39cc6bf13cd62e2445dc725f22bff1a9219/README.md,be2736641ba492bbd0fa15daceee6c4381542ce572d01187983f8368f73be8cb,2026-12-08
 open_tools,https://raw.githubusercontent.com/JaidedAI/EasyOCR/2f77e2e8125d666af859a57d49014731ecbf40c6/easyocr/config.py,9c36d6c674fe32b05bda27192211ff6b63bf22f00b8439d40d33b35e3e2c1f8d,2026-12-08
@@ -140,6 +140,7 @@ open_tools,https://raw.githubusercontent.com/facebookresearch/seamless_communica
 open_tools,https://raw.githubusercontent.com/google/cld3/b48dc46512566f5a2d41118c8c1116c4f96dc661/README.md,c041b3244dea8af795f880308456b0ec7aa312bfce52ce631497cc4f877ad116,2026-12-08
 open_tools,https://raw.githubusercontent.com/mozilla-firefox/firefox/6beeccd5eef3aa453b1a9bd267f6410b0f38121e/browser/locales/all-locales,c033a681e45e42882da3cde20c25da51b6ffc33fda43ec25982d42e881276e27,2026-12-08
 open_tools,https://raw.githubusercontent.com/rhasspy/piper/73c04d81d5590ecc46e522de3601ce7fb29fc2be/VOICES.md,4ce53d3bfb2460ab7ef2bc42c2a651912bf270da700afd62c81390fcaed133a5,2026-12-08
+open_tools,https://translations.documentfoundation.org/api/projects/libo_ui-master/languages/,714f79e792ab3acc3f7b357a9de0f840b2465a14fcb19c4d44f94a63a8a2a340,2026-12-08
 openai_mmmlu,https://raw.githubusercontent.com/openai/simple-evals/652c89d0ca9df547706735883097e9537d40dc47/README.md,d9647c4a0e34cd9b2b528ff6986141734aac6f5f2f18a068eeadb2af0b29786f,2026-11-08
 openai_mmmlu,https://raw.githubusercontent.com/openai/simple-evals/652c89d0ca9df547706735883097e9537d40dc47/multilingual_mmlu_benchmark_results.md,3a1c41d16aa5774ccc5f5c0b70542f1c26dc818ba6efc1fdecef912c9a38e782,2026-11-08
 opus,https://opus.nlpl.eu/opusapi/?source=aa&target=en&preprocessing=moses&version=latest,364af5257d60a0bd14c36e493d4f5390bf71951cadfa592df3b697d2211ef84d,2026-12-07

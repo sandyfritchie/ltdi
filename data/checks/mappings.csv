@@ -27748,7 +27748,6 @@ open_tools,code,kmp,kmp,code
 open_tools,code,kmq,kmq,code
 open_tools,code,kmr,ku,member scored with its macrolanguage
 open_tools,code,kmr-Arab,ku,"member scored with its macrolanguage, shortened to kmr"
-open_tools,code,kmr-Latn,ku,"member scored with its macrolanguage, shortened to kmr"
 open_tools,code,kmr-Yezi,ku,"member scored with its macrolanguage, shortened to kmr"
 open_tools,code,kmr_Cyrl,ku,"member scored with its macrolanguage, shortened to kmr"
 open_tools,code,kmr_Latn,ku,"member scored with its macrolanguage, shortened to kmr"
@@ -29418,7 +29417,6 @@ open_tools,code,sa-Bhks,sa,"code, shortened to sa"
 open_tools,code,sa-Brah,sa,"code, shortened to sa"
 open_tools,code,sa-Deva,sa,"code, shortened to sa"
 open_tools,code,sa-Gran,sa,"code, shortened to sa"
-open_tools,code,sa-IN,sa,"code, shortened to sa"
 open_tools,code,sa-Kawi,sa,"code, shortened to sa"
 open_tools,code,sa-Khar,sa,"code, shortened to sa"
 open_tools,code,sa-Knda,sa,"code, shortened to sa"
@@ -29781,7 +29779,6 @@ open_tools,code,svc,svc,code
 open_tools,code,sw,sw,code
 open_tools,code,sw-Arab,sw,"code, shortened to sw"
 open_tools,code,sw-CD,swc,crosswalk.csv
-open_tools,code,sw-TZ,sw,"code, shortened to sw"
 open_tools,code,sw_TZ,sw,"code, shortened to sw"
 open_tools,code,swa,sw,ISO 639-3 code
 open_tools,code,swb_Latn,swb,"code, shortened to swb"
