@@ -126,9 +126,14 @@ def tier(facts: dict[str, Record], tech: dict) -> float | None:
     return p
 
 
-def measured(facts: dict[str, Record], tech: dict) -> float | None:
+def measured(facts: dict[str, Record], tech: dict, listed: bool = True) -> float | None:
+    """Mean of the measured benchmark results, each scaled between its min and max. For a language no app
+    lists, a result below its min doesn't count where the technology says so (offered_from_min): a poor
+    score doesn't show the models handle the language."""
+    low = set(tech.get("offered_from_min", ())) if not listed else set()
     vals = [normalise(facts[i].value, {"scale": "linear", **spec})
-            for i, spec in tech.get("measured", {}).items() if i in facts]
+            for i, spec in tech.get("measured", {}).items()
+            if i in facts and not (i in low and (facts[i].value or 0) < spec["min"])]
     return round(math.fsum(vals) / len(vals), 3) if vals else None
 
 
@@ -160,7 +165,7 @@ def tech_score(facts: dict[str, Record], tech: dict) -> float | None:
         # like any other service (down to QUALITY_FLOOR); unmeasured counts in full, so being measured
         # never lowers a language below its unmeasured peers. A language the apps don't list but a
         # benchmark has measured counts as offered at the base level: the models do handle it.
-        m = measured(facts, tech)
+        m = measured(facts, tech, listed=bool(t))
         if m is None:
             return t
         avail = t if t else ANY

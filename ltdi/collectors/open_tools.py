@@ -1,8 +1,10 @@
 """Open-source language tools, read from their public language lists.
 
   ui_firefox          Firefox: shipped interface translations (browser/locales/all-locales)
-  ui_libreoffice      LibreOffice: shipped interface translations (solenv/inc/langlist.mk)
+  ui_libreoffice      LibreOffice: shipped interface translations (solenv/inc/langlist.mk) at least UI_COMPLETE %
+                      translated (its Weblate's statistics)
   ui_wordpress        WordPress: shipped core interface language packs (api.wordpress.org/translations/core/1.0/)
+                      at least UI_COMPLETE % translated (translate.wordpress.org's statistics)
   ocr_open_tesseract  Tesseract OCR: trained models in tessdata_best
   ocr_open_easyocr    EasyOCR: supported recognition languages (easyocr/config.py)
   ocr_open_surya      Surya OCR: 91 evaluated languages (static/docs/multilingual.md)
@@ -81,6 +83,36 @@ APERTIUM = "https://apertium.org/apy/listPairs"
 SURYA = "https://raw.githubusercontent.com/datalab-to/surya/6fc90ac40405ff0128f77df0a839d6abc82cc8d5/static/docs/multilingual.md"
 SURYA_PAGE = "https://github.com/datalab-to/surya"
 WORDPRESS = "https://api.wordpress.org/translations/core/1.0/"
+# A language can be in LibreOffice's build list, or have a WordPress pack, with only a small part of the interface
+# translated: either counts only from this share of its strings (Firefox's list is of locales it ships)
+UI_COMPLETE = 80
+LIBREOFFICE_STATS = "https://translations.documentfoundation.org/api/projects/libo_ui-master/languages/"
+WORDPRESS_STATS = "https://translate.wordpress.org/api/projects/wp/dev/"
+
+
+def _tag(t: str) -> str:
+    return t.replace("_", "-").lower()
+
+
+def weblate_complete(data) -> set[str]:
+    """Tags at least UI_COMPLETE % translated in a Weblate project's language statistics."""
+    rows = data if isinstance(data, list) else data.get("results", [])
+    return {_tag(r["code"]) for r in rows if (r.get("translated_percent") or 0) >= UI_COMPLETE}
+
+
+def glotpress_complete(data) -> set[str]:
+    """WordPress locales at least UI_COMPLETE % translated in a GlotPress project's translation sets."""
+    return {_tag(s.get("wp_locale") or s.get("locale") or "") for s in data.get("translation_sets", [])
+            if (s.get("percent_translated") or 0) >= UI_COMPLETE} - {""}
+
+
+def _weblate_stats(url: str) -> set[str]:
+    out, data = set(), fetch_json(url)
+    out |= weblate_complete(data)
+    while isinstance(data, dict) and data.get("next"):  # a paginated response
+        data = fetch_json(data["next"])
+        out |= weblate_complete(data)
+    return out
 AFROLID = "https://raw.githubusercontent.com/UBC-NLP/afrolid/61c3e07bb92dfee8ceaad6fdeffd0e22db5c924d/supported-languages"
 AFROLID_PAGE = "https://github.com/UBC-NLP/afrolid"
 COSYVOICE_API = "https://huggingface.co/api/models/FunAudioLLM/CosyVoice2-0.5B"
@@ -146,8 +178,12 @@ def _opusmt() -> set[str]:
 
 def lists() -> dict[str, set[str]]:
     firefox = fetch_text(FIREFOX).split()
-    libreoffice = [x.strip() for x in re.findall(r"^\s*([a-zA-Z]{2,3}(?:-[A-Za-z0-9]+)*)\s*\\?$", fetch_text(LIBREOFFICE), re.M)] + ["en"]
-    wp_tags = [x["language"].replace("_", "-") for x in fetch_json(WORDPRESS).get("translations", [])]
+    lo_done = _weblate_stats(LIBREOFFICE_STATS)
+    libreoffice = [x.strip() for x in re.findall(r"^\s*([a-zA-Z]{2,3}(?:-[A-Za-z0-9]+)*)\s*\\?$", fetch_text(LIBREOFFICE), re.M)
+                   if _tag(x.strip()) in lo_done] + ["en"]
+    wp_done = glotpress_complete(fetch_json(WORDPRESS_STATS))
+    wp_tags = [x["language"].replace("_", "-") for x in fetch_json(WORDPRESS).get("translations", [])
+               if _tag(x["language"]) in wp_done]
     wordpress = {"en"} | {
         "cmn" if t.lower().startswith("zh-") else c
         for t in wp_tags

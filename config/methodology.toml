@@ -214,6 +214,10 @@ label = "LLMs"
 # lowers a language below its unmeasured peers. A language no app lists but a
 # benchmark has measured counts as offered at the base level (0.25).
 weight = 1
+# Measured results that show the models handle a language only at or above their poor mark (their
+# min): below it, a result discounts a language the apps list but doesn't make an unlisted one offered.
+# BOUQuET's translation scores (best of six models) are recorded whatever they are.
+offered_from_min = ["llm_bouquet"]
 # Lists of an app's language setting (the languages its interface is translated
 # into) count where they name a language and are left out where they don't: the
 # companies say their assistants can be used in languages beyond the setting.

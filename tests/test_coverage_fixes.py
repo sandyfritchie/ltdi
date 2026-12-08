@@ -68,3 +68,24 @@ def test_autonyms_are_not_labels_in_another_language():
     rows = [r for r in csv.reader((CONFIG / "autonyms.csv").open(encoding="utf-8")) if r and not r[0].startswith("#")]
     bad = [r[:3] for r in rows[1:] if len(r) > 3 and r[3].startswith("Wikidata") and re.match(r"(?i)(bahasa|basa)\s", r[2])]
     assert not bad, bad[:5]
+
+
+def test_interface_translations_count_only_when_mostly_complete():
+    from ltdi.collectors.open_tools import glotpress_complete, weblate_complete
+    assert weblate_complete([{"code": "ve", "translated_percent": 42.1}, {"code": "pt_BR", "translated_percent": 99}]) == {"pt-br"}
+    assert weblate_complete({"results": [{"code": "fo", "translated_percent": 80}], "next": None}) == {"fo"}
+    sets = {"translation_sets": [{"wp_locale": "ven", "percent_translated": 10}, {"wp_locale": "pt_BR", "percent_translated": 100}]}
+    assert glotpress_complete(sets) == {"pt-br"}
+
+
+def test_a_poor_bouquet_result_discounts_a_listed_language_but_doesnt_make_an_unlisted_one_offered():
+    from ltdi.config import load_config
+    from ltdi.records import Record
+    from ltdi.score import tech_score
+    llm = load_config()["dimensions"]["tech"]["technologies"]["llm"]
+    poor = Record("xx", "llm_bouquet", 15.0, "chrF++", "BOUQuET", "")
+    good = Record("xx", "llm_bouquet", 50.0, "chrF++", "BOUQuET", "")
+    listed = {i: Record("xx", i, 1, "bool", "", "") for i in llm["consumer"][:1]}
+    assert tech_score({"llm_bouquet": poor}, llm) in (None, 0, 0.0)
+    assert tech_score({"llm_bouquet": good}, llm) > 0
+    assert tech_score({**listed, "llm_bouquet": poor}, llm) < tech_score(listed, llm)

@@ -9,9 +9,9 @@ on the BOUQuET sentence-level benchmark (854 sentences across 8 domains and regi
   llm_bouquet              Best ChrF++ from English among six independently evaluated
                            non-Meta frontier and open LLMs (Qwen3.5 397B, Gemma 4 31B,
                            Command A+, DeepSeek-V4 Pro, Kimi K3.1 Pro, GPT-OSS 120B).
-                           Recorded only where the best model reaches at least USABLE_MIN
-                           (25 ChrF++), so languages where models output gibberish aren't
-                           credited as offered.
+                           Recorded whatever it is: below USABLE_MIN (25 ChrF++, the poor mark) it
+                           discounts a language the LLM apps list but doesn't make an unlisted one
+                           offered (offered_from_min in config/methodology.toml).
 
 Meta's own models (Llama, OMT-LLaMA, OMT-NLLB, NLLB-200, Muse) are left out of the independent
 indicators so every figure meets LTDI's independent-measurement requirement.
@@ -101,15 +101,13 @@ def collect() -> list[Record]:
                 note="English to target ChrF++ on BOUQuET (854 sentences across 8 domains), evaluated by Meta",
             ))
 
-    # 2. Best independently evaluated non-Meta LLM per language (only where usable, >= USABLE_MIN)
+    # 2. Best independently evaluated non-Meta LLM per language, whatever it is (see offered_from_min)
     best_llm: dict[str, tuple[float, str]] = {}
     for model, label in LLM_MODELS.items():
         for c, v in _scores(model, scripts).items():
             if v > best_llm.get(c, (-1.0, ""))[0]:
                 best_llm[c] = (v, label)
     for c, (v, label) in sorted(best_llm.items()):
-        if v < USABLE_MIN:
-            continue
         out.append(Record(
             c, "llm_bouquet", round(v, 1), "chrF++",
             f"BOUQuET: {label} ({RETRIEVED_YEAR})", PAGE,
