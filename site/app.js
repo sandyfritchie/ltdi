@@ -87,6 +87,19 @@ const topOpps = () => TOPP ??= getJSON(`data/top_opportunities.json?v=${DATA.v}`
 // users scaled to the language's speakers in the countries chosen, then priority = reach x (gap x need x
 // weight) [x momentum], as for the global list
 let COPP = null;
+// Each language's variety names, for search (data/varnames.json), fetched when three letters are first typed;
+// the search then runs again with them
+let VARP = null;
+function loadVarNames() {
+  if (VARP) return;
+  VARP = getJSON(`data/varnames.json?v=${DATA.v}`).then(m => {
+    for (const [c, v] of Object.entries(m)) if (BY[c] && !BY[c].vn) BY[c].vn = v;
+    VARP = true;
+    const a = document.activeElement;
+    if (a?.matches?.('input.pick, #go') && a.value.trim().length >= 3) a.dispatchEvent(new Event('input', { bubbles: true }));
+  }).catch(() => { VARP = null; });
+}
+document.addEventListener('input', e => { if (e.target.matches?.('input.pick, #go') && e.target.value.trim().length >= 3) loadVarNames(); });
 // The over-time history, for the Charts page only (data/history.json), fetched when that first opens
 let HIST = null, HISTP;
 const histData = () => HISTP ??= getJSON(`data/history.json?v=${DATA.v}`).catch(() => { HISTP = null; return null; }).then(h => (HIST = h));
@@ -116,7 +129,7 @@ async function need(...codes) {
     DATA.facts[c] = decode({ ...facts, ...d.facts });
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
                        glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source,
-                       samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [] });
+                       samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [], ...(d.vn ? { vn: d.vn } : {}) });
     // each opportunity's fields as most languages have them (DATA.opp_usual), then its own
     l.opportunities = d.opportunities.map(own => { const o = { ...(DATA.opp_usual || {})[own.key], ...own };
       if (o.checked === '=') o.checked = o.evidence;
@@ -133,12 +146,13 @@ function pickMatches(q) {
     if (n.includes(q)) return 2;
     if (a.includes(q)) return 3;
     if (altNames(l).some(x => x.toLowerCase().includes(q))) return 4;
+    if (varHit(l, q)) return 5;
     return 9;
   };
   // A language found only by another name shows that one name ("also Cantonese"), as the ranking does
   return ALL.map(l => [rank(l), l]).filter(([r]) => r < 9)
     .sort((x, y) => x[0] - y[0] || (y[1].speakers || 0) - (x[1].speakers || 0)).slice(0, 12)
-    .map(([r, l]) => ({ l, also: r === 4 ? altNames(l).find(x => x.toLowerCase().includes(q)) : null }));
+    .map(([r, l]) => ({ l, also: r === 4 ? altNames(l).find(x => x.toLowerCase().includes(q)) : r === 5 ? varHit(l, q) : null }));
 }
 (function wirePickers() {
   const listOf = inp => document.getElementById(inp.id + '-list');
@@ -904,10 +918,13 @@ function rankSummary(ls) {
 // Search by name, autonym, code or any other English name LinguaMeta records ("Cantonese" finds Yue
 // Chinese, "Buryat" the Buriat languages)
 const altNames = l => l._alt ??= (l.alt ? l.alt.split('|') : []);
+// and by a variety's name ("Egba" finds Yoruba): a word of it starting with what's typed, three letters or more
+const varNames = l => l.vn ? (l._vn ??= l.vn.split(';').sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))) : [];
+const varHit = (l, q) => q.length >= 3 ? varNames(l).find(v => v.toLowerCase().split(/[\s:'-]+/).some(w => w.startsWith(q)) || v.toLowerCase().startsWith(q)) : undefined;
 const matches = (l, q) => [l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
-  || altNames(l).some(a => a.toLowerCase().includes(q));
+  || altNames(l).some(a => a.toLowerCase().includes(q)) || !!varHit(l, q);
 const altHit = (l, q) => q && ![l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
-  ? altNames(l).find(a => a.toLowerCase().includes(q)) : null;
+  ? altNames(l).find(a => a.toLowerCase().includes(q)) || varHit(l, q) || null : null;
 
 // The key for the last column: opportunities, or the chosen provider's support
 const rankKey = () => provider === 'All'
@@ -1726,13 +1743,22 @@ function countryLine(names, all) {
   return all ? `${esc(text)} <button type="button" class="linkish" data-more="0">less</button>`
              : `${esc(text)} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
 }
+// "Egba, Ekiti, Ijebu, Ijesha, Ikale, Ila, Ilaje, Iworro and 39 more"
+const VAR_SHOWN = 8;
+function varietyLine(names, all) {
+  const n = names.length - VAR_SHOWN;
+  if (n <= 1) return esc(names.join(', '));
+  return all ? `${esc(names.join(', '))} <button type="button" class="linkish" data-more="0">less</button>`
+             : `${esc(names.slice(0, VAR_SHOWN).join(', '))} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
+}
 function placePanel(l) {
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
   return `<section class="ipanel place">${miniMap(l)}
     <div class="pfacts">${names.length ? `<div class="pfact"><span class="plab">Countries</span><span id="ctry">${countryLine(names, false)}</span></div>` : ''}
     ${!l.samples && !hearBlock(l) && l.script_names.length ? `<div class="pfact"><span class="plab">${wsLabel(l)}</span><span>${writingSystem(l)}</span></div>` : ''}
     ${fam ? `<div class="pfact"><span class="plab">Family</span><span${path ? ` title="${esc(path)}"` : ''}>${esc(fam)}</span></div>` : ''}
-    ${!['none', 'not_endangered'].includes(end) ? `<div class="pfact"><span class="plab">Endangerment</span><span>${esc(END_LABEL[end])}</span></div>` : ''}</div></section>`;
+    ${!['none', 'not_endangered'].includes(end) ? `<div class="pfact"><span class="plab">Endangerment</span><span>${esc(END_LABEL[end])}</span></div>` : ''}
+    ${varNames(l).length ? `<div class="pfact pvar"><span class="plab">Varieties (${varNames(l).length.toLocaleString()})</span><span id="vars">${varietyLine(varNames(l), false)}</span></div>` : ''}</div></section>`;
 }
 // Opportunities as a panel of compact cards, like the services on the technology panel: what to do, the one figure
 // that matters, a link to the starter kit; coloured by kind of action, highest priority first
@@ -1815,6 +1841,8 @@ async function language(code) {
   bindHear();
   const ctry = $('#ctry');
   if (ctry) { const names = countryNames(l); ctry.onclick = e => { const b = e.target.closest('[data-more]'); if (b) ctry.innerHTML = countryLine(names, b.dataset.more === '1'); }; }
+  const vars = $('#vars');
+  if (vars) vars.onclick = e => { const b = e.target.closest('[data-more]'); if (b) vars.innerHTML = varietyLine(varNames(l), b.dataset.more === '1'); };
   bindTechPanel();
   $('#view').querySelectorAll('.lpanel .lp-face, .lpanel .lp-head').forEach(b => b.onclick = e => {
     if (e.target.closest('select, .xall')) return;  // the tech panel's provider menu and Show all
@@ -2752,6 +2780,7 @@ const REFS = [
   ["Chang, Tyler A., Catherine Arnett, et al.", "2025", "Global PIQA: Evaluating Physical Commonsense Reasoning Across 100+ Languages and Cultures", "arXiv:2510.24081", "https://arxiv.org/abs/2510.24081"],
   ["Conneau, Alexis, Min Ma, Simran Khanuja, Yu Zhang, Vera Axelrod, Siddharth Dalmia, Jason Riesa, Clara Rivera and Ankur Bapna", "2023", "FLEURS: Few-Shot Learning Evaluation of Universal Representations of Speech", "2022 IEEE Spoken Language Technology Workshop (SLT)", "https://arxiv.org/abs/2205.12446"],
   ["van Esch, Daan, Sandy Ritchie, Sebastian Ruder, Julia Kreutzer, Clara Rivera, Ishank Saxena and Isaac Caswell", "2024", "Connecting Language Technologies with Rich, Diverse Data Sources Covering Thousands of Languages", "Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024): 3729–3746", "https://aclanthology.org/2024.lrec-main.331/"],
+  ["Global Recordings Network", "2026", "Registry of Language Varieties (ROLV)", "Used with permission", "https://globalrecordings.net/en/rolv"],
   ["Hammarström, Harald, Robert Forkel, Martin Haspelmath and Sebastian Bank", "2026", "Glottolog 5.4", "Leipzig: Max Planck Institute for Evolutionary Anthropology", "https://glottolog.org"],
   ["Joshi, Pratik, Sebastin Santy, Amar Budhiraja, Kalika Bali and Monojit Choudhury", "2020", "The State and Fate of Linguistic Diversity and Inclusion in the NLP World", "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020): 6282–6293", "https://aclanthology.org/2020.acl-main.560/"],
   ["Kargaran, Amir Hossein, Ayyoob Imani, François Yvon and Hinrich Schütze", "2023", "GlotLID: Language Identification for Low-Resource Languages", "Findings of the Association for Computational Linguistics: EMNLP 2023: 6155–6218", "https://aclanthology.org/2023.findings-emnlp.410/"],
@@ -2946,7 +2975,7 @@ function about() {
     <h3>Data for your own tools</h3>
     <p>Each language is also a JSON file at a stable address, such as <span class="code">https://langtechindex.org/api/v1/languages/yo.json</span>, with its scores, the technologies and services that cover it, every recorded value with its source, its countries and locales, family, engineering flags and opportunities. <span class="code">api/v1/index.json</span> lists every language, <span class="code">api/v1/languages.ndjson.gz</span> has all of them in one file, <span class="code">api/v1/lookup.json</span> finds a language by its ISO 639-3 code, Glottocode or name, and <span class="code">api/v1/schema.json</span> describes the files. Within version 1, fields are only added, never renamed or removed; values change with each edition, and a change of method raises the methodology version. Anything that would break a reader goes to version 2, with version 1 kept beside it for at least one edition.</p>
     <h3>Sources and credits</h3>
-    <p>Language metadata from LinguaMeta, with scripts from <a href="https://github.com/WPoelman/qwanqwa" target="_blank" rel="noopener">QQ</a> (CC BY-SA 4.0, so data derived from it carries the same licence), endangerment from Glottolog where LinguaMeta gives none, and speaker counts from Wikipedia where neither does. Census figures from the UN Statistics Division, the US Census Bureau and national statistics offices; connectivity from the World Bank. Language areas from <a href="https://glottography.github.io" target="_blank" rel="noopener">Glottography</a> (CC BY 4.0); map from Natural Earth. Writing samples from <a href="https://github.com/eric-muller/udhr" target="_blank" rel="noopener">UDHR in XML</a>, and each script's type from SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a> (CC BY-SA 4.0); recordings of Article 1 from <a href="https://commons.wikimedia.org/wiki/Category:Audio_recordings_of_Article_1_of_the_Universal_Declaration_of_Human_Rights" target="_blank" rel="noopener">Wikimedia Commons</a>, many read for LibriVox, under the licence each language page gives. Every other value names its source on the language's page. The method builds on van Esch, Ritchie et al. (2024), <a href="https://aclanthology.org/2024.lrec-main.331/" target="_blank" rel="noopener">Connecting Language Technologies with Rich, Diverse Data Sources Covering Thousands of Languages</a>.</p>
+    <p>Language metadata from LinguaMeta, with scripts from <a href="https://github.com/WPoelman/qwanqwa" target="_blank" rel="noopener">QQ</a> (CC BY-SA 4.0, so data derived from it carries the same licence), endangerment from Glottolog where LinguaMeta gives none, and speaker counts from Wikipedia where neither does. Each language's varieties are those listed in Global Recordings Network's Registry of Language Varieties, used with GRN's permission, and Glottolog's dialects, as one list. Census figures from the UN Statistics Division, the US Census Bureau and national statistics offices; connectivity from the World Bank. Language areas from <a href="https://glottography.github.io" target="_blank" rel="noopener">Glottography</a> (CC BY 4.0); map from Natural Earth. Writing samples from <a href="https://github.com/eric-muller/udhr" target="_blank" rel="noopener">UDHR in XML</a>, and each script's type from SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a> (CC BY-SA 4.0); recordings of Article 1 from <a href="https://commons.wikimedia.org/wiki/Category:Audio_recordings_of_Article_1_of_the_Universal_Declaration_of_Human_Rights" target="_blank" rel="noopener">Wikimedia Commons</a>, many read for LibriVox, under the licence each language page gives. Every other value names its source on the language's page. The method builds on van Esch, Ritchie et al. (2024), <a href="https://aclanthology.org/2024.lrec-main.331/" target="_blank" rel="noopener">Connecting Language Technologies with Rich, Diverse Data Sources Covering Thousands of Languages</a>.</p>
     <h3>References</h3>
     <ul class="refs">${REFS.map(([a, y, t, v, u]) => `<li>${esc(a)}${y ? ` (${y})` : ''}. ${esc(t)}.${v ? ` ${esc(v)}.` : ''} <a href="${u}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\//, '').replace(/\/$/, ''))}</a></li>`).join('')}</ul>
   </article>`;
@@ -3132,12 +3161,12 @@ function planCodes(cs, l) {
 }
 const OFFICIAL_LABEL = { o: 'Official', d: 'Official in practice', r: 'Official in a region' };
 function planCSV(P, sl = false) {
-  const head = ['rank', 'code', 'name', 'family', 'branch', 'official_in', 'wikipedia_views_12_months', 'hf_models', 'hf_model_downloads_30_days', 'scripts', 'engineering_flags', 'countries', 'locales', 'online_in_5_years', 'online_today', 'cumulative_share', 'ready', 'missing', 'ready_to_build', 'other_services_offering', 'open_models', 'data', 'hours_read', 'hours_spontaneous', 'hours_media', 'in_fleurs', 'in_common_voice_test', 'in_flores_plus', 'target', 'short_of_target'];
+  const head = ['rank', 'code', 'name', 'family', 'branch', 'official_in', 'wikipedia_views_12_months', 'hf_models', 'hf_model_downloads_30_days', 'scripts', 'engineering_flags', 'countries', 'varieties', 'locales', 'online_in_5_years', 'online_today', 'cumulative_share', 'ready', 'missing', 'ready_to_build', 'other_services_offering', 'open_models', 'data', 'hours_read', 'hours_spontaneous', 'hours_media', 'in_fleurs', 'in_common_voice_test', 'in_flores_plus', 'target', 'short_of_target'];
   const q = v => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v;
   // in the order on screen
   const lines = [head.join(',')].concat(planSorted(P.rows, P.T, sl).map((r, i) => { const c = planCells(r, P.T, sl);
     return [i + 1, r.l.code, r.l.name, famName(r.l), branchName(r.l), Object.entries(r.l._of).map(([cc, st]) => cc.toUpperCase() + (st === 'o' ? '' : ':' + st)).join(' '),
-      r.l.wv || '', r.l.hm || '', r.l.hd || '', c.scripts.join(' '), flagLabels(r.l).join('; '), c.countries.map(x => x.toUpperCase()).join(' '), c.locales.join(' '),
+      r.l.wv || '', r.l.hm || '', r.l.hd || '', c.scripts.join(' '), flagLabels(r.l).join('; '), c.countries.map(x => x.toUpperCase()).join(' '), r.l.nv || 0, c.locales.join(' '),
       Math.round(r.r5), Math.round(r.r0), r.share.toFixed(4), `${r.rd.n} of ${r.rd.of}`, r.rd.items.filter(x => !x.ok).map(x => x.label).join('; '), READY[plan.t] ? (isReady(r.l) ? 'yes' : 'no') : '', c.others, c.models, c.data, ...(c.kinds ? [...c.kinds.slice(0, 3).map(h => h.toFixed(1)), c.kinds[3] >= 0.05 ? 'yes' : 'no', flag(r.l, 'c') ? 'yes' : 'no', inFlores(r.l) ? 'yes' : 'no'] : ['', '', '', '', '', '']), planTarget(), c.short].map(q).join(','); }));
   return lines.join('\n') + '\n';
 }
@@ -3215,7 +3244,7 @@ async function builderPack(langs) {
   await need(...langs.map(l => l.code));
   return langs.map(l => ({
     code: l.code, name: l.name, autonym: l.autonym || '', family: famName(l), scripts: l._sc,
-    engineering: flagLabels(l), speakers: l.speakers ?? null,
+    engineering: flagLabels(l), speakers: l.speakers ?? null, varieties: varNames(l),
     technologies: Object.fromEntries(PLAN_TECHS.map(t => [t, LEVEL_WORD[levelOf(l, t)] || LEVEL_WORD.none])),
     better_supported_relatives: (l.kin || []).filter(c => BY[c]).map(c => ({ code: c, name: BY[c].name })),
     huggingface: (l.hf || []).map(([indicator, repo, config]) => ({ indicator, repo, config, load: `load_dataset("${repo}"${config ? `, "${config}"` : ''})` })),
@@ -3223,8 +3252,8 @@ async function builderPack(langs) {
   }));
 }
 function packCSV(pack) {
-  const head = ['code', 'name', 'autonym', 'family', 'scripts', 'engineering', 'speakers', ...PLAN_TECHS, 'better_supported_relatives', 'huggingface_datasets', 'page'];
-  return csvText([head, ...pack.map(p => [p.code, p.name, p.autonym, p.family, p.scripts.join(' '), p.engineering.join('; '), p.speakers ?? '',
+  const head = ['code', 'name', 'autonym', 'family', 'scripts', 'engineering', 'speakers', 'varieties', ...PLAN_TECHS, 'better_supported_relatives', 'huggingface_datasets', 'page'];
+  return csvText([head, ...pack.map(p => [p.code, p.name, p.autonym, p.family, p.scripts.join(' '), p.engineering.join('; '), p.speakers ?? '', p.varieties.join('; '),
     ...PLAN_TECHS.map(t => p.technologies[t]), p.better_supported_relatives.map(r => r.code).join(' '),
     p.huggingface.map(h => h.config ? `${h.repo}:${h.config}` : h.repo).join(' '), p.page])]);
 }
@@ -3289,7 +3318,7 @@ function shortlistPage() {
 // a missing value (null) sorts last either way
 const PLAN_SORTS = {
   name: [1, r => r.l.name], code: [1, r => r.l.code], script: [1, (r, c) => c.scripts[0] || null],
-  countries: [1, (r, c) => c.countries[0] || null], reach: [-1, r => r.r5],
+  countries: [1, (r, c) => c.countries[0] || null], vars: [-1, r => r.l.nv || null], reach: [-1, r => r.r5],
   models: [-1, (r, c) => c.models === '—' ? 0 : c.models.split(', ').length],
   qual: [1, r => { const Q = PLAN_QCOL[plan.t], v = Q && r.l.qv && r.l.qv[Q[0]]; return v ?? null; }],
   read: [-1, (r, c) => c.kinds ? c.kinds[0] : null], spont: [-1, (r, c) => c.kinds ? c.kinds[1] : null],
@@ -3319,7 +3348,7 @@ function planHead(T, P, who, scopeName, sl) {
   const data = voice
     ? `<th class="num pc-h"${psAria('read')}>${psBtn('read', 'Read (h)')}</th><th class="num pc-h"${psAria('spont')}>${psBtn('spont', 'Spont&shy;aneous (h)')}</th><th class="num pc-h"${psAria('media')}>${psBtn('media', 'Media (h)')}</th><th class="pc-fl"${psAria('test')} title="Whether a public speech test set covers the language: FLEURS, Google's open speech benchmark (sentences from FLORES read aloud, in 102 languages), or Common Voice's test split">${psBtn('test', 'Test set')}</th><th class="pc-fl"${psAria('flores')} title="Whether the language is in FLORES+, the Open Language Data Initiative's continuation of Meta's FLORES-200: about 2,000 sentences professionally translated from English, the text FLEURS speakers read aloud">${psBtn('flores', 'In FLORES')}</th>`
     : `<th class="num pc-h"${psAria('data')}>${psBtn('data', plan.t === 'mt' ? 'Sentence pairs with English' : 'Words of web text')}</th>`;
-  return `<table class="plantab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang"${psAria('name')}>${psBtn('name', 'Language')}</th><th class="pc-code"${psAria('code')}>${psBtn('code', 'Code')}</th><th class="pc-code"${psAria('script')}>${psBtn('script', 'Script')}</th><th class="pc-cty"${psAria('countries')}>${psBtn('countries', 'Countries')}</th><th class="num pc-now"${psAria('reach')}>${psBtn('reach', 'Online in 5 yrs')}</th><th class="pc-mod"${psAria('models')}>${psBtn('models', 'Open models')}</th>${PLAN_QCOL[plan.t] ? `<th class="num pc-q"${psAria('qual')}>${psBtn('qual', PLAN_QCOL[plan.t][1])}</th>` : ''}${data}${voice ? `<th class="num pc-need" title="Read, spontaneous and media hours together, not counting test sets"${psAria('total')}>${psBtn('total', 'Total hours')}</th>`
+  return `<table class="plantab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang"${psAria('name')}>${psBtn('name', 'Language')}</th><th class="pc-code"${psAria('code')}>${psBtn('code', 'Code')}</th><th class="pc-code"${psAria('script')}>${psBtn('script', 'Script')}</th><th class="pc-cty"${psAria('countries')}>${psBtn('countries', 'Countries')}</th><th class="num pc-var"${psAria('vars')}>${psBtn('vars', 'Var&shy;ieties')}</th><th class="num pc-now"${psAria('reach')}>${psBtn('reach', 'Online in 5 yrs')}</th><th class="pc-mod"${psAria('models')}>${psBtn('models', 'Open models')}</th>${PLAN_QCOL[plan.t] ? `<th class="num pc-q"${psAria('qual')}>${psBtn('qual', PLAN_QCOL[plan.t][1])}</th>` : ''}${data}${voice ? `<th class="num pc-need" title="Read, spontaneous and media hours together, not counting test sets"${psAria('total')}>${psBtn('total', 'Total hours')}</th>`
     : `<th class="num pc-need" title="How much more open data it needs to reach the target, ${esc(magn(planTarget()))} ${esc(U.label)}"${psAria('short')}>${psBtn('short', `Short of ${esc(magn(planTarget()))}`)}</th>`}${READY[plan.t] ? `<th class="pc-fl" title="${esc(READY[plan.t][1])}"${psAria('ready')}>${psBtn('ready', 'Ready to build')}</th>` : ''}</tr></thead>`;
 }
 function planRow(r, i, T, sl) {
@@ -3330,7 +3359,7 @@ function planRow(r, i, T, sl) {
   const tip = k => { const t = speechSources(l, k); return t ? ` title="${esc(t)}"` : ''; };
   const data = voice ? c.kinds.slice(0, 3).map((v, k) => `<td class="num${v >= 0.05 ? ' pc-src' : ''}"${tip(k)}>${h(v)}</td>`).join('') + `<td class="pc-fl"${(t => t ? ` title="${esc(t)}"` : '')([c.kinds[3] >= 0.05 ? 'FLEURS' : '', flag(l, 'c') ? 'Common Voice' : ''].filter(Boolean).join(', '))}>${hasTest(l) ? '<span aria-label="yes">✓</span>' : '<span class="muted" aria-label="no">—</span>'}</td><td class="pc-fl">${inFlores(l) ? '<span aria-label="yes">✓</span>' : '<span class="muted" aria-label="no">—</span>'}</td>`
     : `<td class="num">${(plan.t === 'mt' ? l.ps : l.ww) ? big(plan.t === 'mt' ? l.ps : l.ww) : '—'}</td>`;
-  return `<tr><td class="num">${i + 1}</td><td class="pc-ln">${slButton(l)}<a href="${LH(l.code)}" title="${esc([famName(l), branchName(l)].filter(Boolean).join(' › '))}">${esc(l.name)}</a></td><td class="pc-m">${l.code}</td><td class="pc-m">${c.scripts.join(' ') || '—'}</td><td class="pc-m" title="${esc(c.locales.join(' '))}">${planCodes(c.countries, l)}</td><td class="num">${onCell}</td><td class="small">${esc(c.models)}</td>${PLAN_QCOL[plan.t] ? `<td class="num">${c.qual}</td>` : ''}${data}${voice ? `<td class="num" title="${esc(c.short ? `${hShort(c.short)} hours short of the target, ${magn(planTarget())}` : `Meets the target, ${magn(planTarget())} hours`)}">${trainHours(c.kinds) >= 0.05 ? hShort(trainHours(c.kinds)) : '—'}</td>`
+  return `<tr><td class="num">${i + 1}</td><td class="pc-ln">${slButton(l)}<a href="${LH(l.code)}" title="${esc([famName(l), branchName(l)].filter(Boolean).join(' › '))}">${esc(l.name)}</a></td><td class="pc-m">${l.code}</td><td class="pc-m">${c.scripts.join(' ') || '—'}</td><td class="pc-m" title="${esc(c.locales.join(' '))}">${planCodes(c.countries, l)}</td><td class="num">${l.nv || '<span class="muted">—</span>'}</td><td class="num">${onCell}</td><td class="small">${esc(c.models)}</td>${PLAN_QCOL[plan.t] ? `<td class="num">${c.qual}</td>` : ''}${data}${voice ? `<td class="num" title="${esc(c.short ? `${hShort(c.short)} hours short of the target, ${magn(planTarget())}` : `Meets the target, ${magn(planTarget())} hours`)}">${trainHours(c.kinds) >= 0.05 ? hShort(trainHours(c.kinds)) : '—'}</td>`
     : `<td class="num${c.short ? '' : ' muted'}">${esc(c.need)}</td>`}${READY[plan.t] ? `<td class="pc-fl">${isReady(l) ? '<span aria-label="yes">✓</span>' : '<span class="muted" aria-label="no">—</span>'}</td>` : ''}</tr>`;
 }
 const planRecognised = P => `${P.supported.size.toLocaleString()} recognised${P.unknown.length ? `; not recognised: ${esc(P.unknown.slice(0, 12).join(', '))}${P.unknown.length > 12 ? ' …' : ''}` : ''}.`;

@@ -8,7 +8,7 @@ import {
   COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryIn, famScriptFromParams, famScriptParams, famSel, familyPicker, inFamily, inScript, scriptPicker, scriptSel, countryPicker, countrySel, inCountry, inRegion, narrowed, pruneCountries,
   regionPicker, regionSel, reopen, reopenCountries, setCountryQuery, vOn, vOnline5, wireCountries
 } from './opportunities.js';
-import { TIER_KEYS, TIER_LABEL, pctBand, tierPicker, tierSel, wireMsel } from './ranking.js';
+import { TIER_KEYS, TIER_LABEL, pctBand, tierPicker, tierSel, varNames, wireMsel } from './ranking.js';
 import { PROV_ORDER, SVC, branchName, famName, flagLabels, notFor, readiness } from './language.js';
 import { levelOf } from './charts-map.js';
 const PLAN_TECHS = ['speech_input', 'tts', 'mt', 'llm', 'keyboard', 'interface', 'ocr', 'proofing', 'assistant'];
@@ -186,12 +186,12 @@ function planCodes(cs, l) {
 }
 const OFFICIAL_LABEL = { o: 'Official', d: 'Official in practice', r: 'Official in a region' };
 function planCSV(P, sl = false) {
-  const head = ['rank', 'code', 'name', 'family', 'branch', 'official_in', 'wikipedia_views_12_months', 'hf_models', 'hf_model_downloads_30_days', 'scripts', 'engineering_flags', 'countries', 'locales', 'online_in_5_years', 'online_today', 'cumulative_share', 'ready', 'missing', 'ready_to_build', 'other_services_offering', 'open_models', 'data', 'hours_read', 'hours_spontaneous', 'hours_media', 'in_fleurs', 'in_common_voice_test', 'in_flores_plus', 'target', 'short_of_target'];
+  const head = ['rank', 'code', 'name', 'family', 'branch', 'official_in', 'wikipedia_views_12_months', 'hf_models', 'hf_model_downloads_30_days', 'scripts', 'engineering_flags', 'countries', 'varieties', 'locales', 'online_in_5_years', 'online_today', 'cumulative_share', 'ready', 'missing', 'ready_to_build', 'other_services_offering', 'open_models', 'data', 'hours_read', 'hours_spontaneous', 'hours_media', 'in_fleurs', 'in_common_voice_test', 'in_flores_plus', 'target', 'short_of_target'];
   const q = v => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v;
   // in the order on screen
   const lines = [head.join(',')].concat(planSorted(P.rows, P.T, sl).map((r, i) => { const c = planCells(r, P.T, sl);
     return [i + 1, r.l.code, r.l.name, famName(r.l), branchName(r.l), Object.entries(r.l._of).map(([cc, st]) => cc.toUpperCase() + (st === 'o' ? '' : ':' + st)).join(' '),
-      r.l.wv || '', r.l.hm || '', r.l.hd || '', c.scripts.join(' '), flagLabels(r.l).join('; '), c.countries.map(x => x.toUpperCase()).join(' '), c.locales.join(' '),
+      r.l.wv || '', r.l.hm || '', r.l.hd || '', c.scripts.join(' '), flagLabels(r.l).join('; '), c.countries.map(x => x.toUpperCase()).join(' '), r.l.nv || 0, c.locales.join(' '),
       Math.round(r.r5), Math.round(r.r0), r.share.toFixed(4), `${r.rd.n} of ${r.rd.of}`, r.rd.items.filter(x => !x.ok).map(x => x.label).join('; '), READY[plan.t] ? (isReady(r.l) ? 'yes' : 'no') : '', c.others, c.models, c.data, ...(c.kinds ? [...c.kinds.slice(0, 3).map(h => h.toFixed(1)), c.kinds[3] >= 0.05 ? 'yes' : 'no', flag(r.l, 'c') ? 'yes' : 'no', inFlores(r.l) ? 'yes' : 'no'] : ['', '', '', '', '', '']), planTarget(), c.short].map(q).join(','); }));
   return lines.join('\n') + '\n';
 }
@@ -269,7 +269,7 @@ async function builderPack(langs) {
   await need(...langs.map(l => l.code));
   return langs.map(l => ({
     code: l.code, name: l.name, autonym: l.autonym || '', family: famName(l), scripts: l._sc,
-    engineering: flagLabels(l), speakers: l.speakers ?? null,
+    engineering: flagLabels(l), speakers: l.speakers ?? null, varieties: varNames(l),
     technologies: Object.fromEntries(PLAN_TECHS.map(t => [t, LEVEL_WORD[levelOf(l, t)] || LEVEL_WORD.none])),
     better_supported_relatives: (l.kin || []).filter(c => BY[c]).map(c => ({ code: c, name: BY[c].name })),
     huggingface: (l.hf || []).map(([indicator, repo, config]) => ({ indicator, repo, config, load: `load_dataset("${repo}"${config ? `, "${config}"` : ''})` })),
@@ -277,8 +277,8 @@ async function builderPack(langs) {
   }));
 }
 function packCSV(pack) {
-  const head = ['code', 'name', 'autonym', 'family', 'scripts', 'engineering', 'speakers', ...PLAN_TECHS, 'better_supported_relatives', 'huggingface_datasets', 'page'];
-  return csvText([head, ...pack.map(p => [p.code, p.name, p.autonym, p.family, p.scripts.join(' '), p.engineering.join('; '), p.speakers ?? '',
+  const head = ['code', 'name', 'autonym', 'family', 'scripts', 'engineering', 'speakers', 'varieties', ...PLAN_TECHS, 'better_supported_relatives', 'huggingface_datasets', 'page'];
+  return csvText([head, ...pack.map(p => [p.code, p.name, p.autonym, p.family, p.scripts.join(' '), p.engineering.join('; '), p.speakers ?? '', p.varieties.join('; '),
     ...PLAN_TECHS.map(t => p.technologies[t]), p.better_supported_relatives.map(r => r.code).join(' '),
     p.huggingface.map(h => h.config ? `${h.repo}:${h.config}` : h.repo).join(' '), p.page])]);
 }
@@ -343,7 +343,7 @@ export function shortlistPage() {
 // a missing value (null) sorts last either way
 const PLAN_SORTS = {
   name: [1, r => r.l.name], code: [1, r => r.l.code], script: [1, (r, c) => c.scripts[0] || null],
-  countries: [1, (r, c) => c.countries[0] || null], reach: [-1, r => r.r5],
+  countries: [1, (r, c) => c.countries[0] || null], vars: [-1, r => r.l.nv || null], reach: [-1, r => r.r5],
   models: [-1, (r, c) => c.models === '—' ? 0 : c.models.split(', ').length],
   qual: [1, r => { const Q = PLAN_QCOL[plan.t], v = Q && r.l.qv && r.l.qv[Q[0]]; return v ?? null; }],
   read: [-1, (r, c) => c.kinds ? c.kinds[0] : null], spont: [-1, (r, c) => c.kinds ? c.kinds[1] : null],
@@ -373,7 +373,7 @@ function planHead(T, P, who, scopeName, sl) {
   const data = voice
     ? `<th class="num pc-h"${psAria('read')}>${psBtn('read', 'Read (h)')}</th><th class="num pc-h"${psAria('spont')}>${psBtn('spont', 'Spont&shy;aneous (h)')}</th><th class="num pc-h"${psAria('media')}>${psBtn('media', 'Media (h)')}</th><th class="pc-fl"${psAria('test')} title="Whether a public speech test set covers the language: FLEURS, Google's open speech benchmark (sentences from FLORES read aloud, in 102 languages), or Common Voice's test split">${psBtn('test', 'Test set')}</th><th class="pc-fl"${psAria('flores')} title="Whether the language is in FLORES+, the Open Language Data Initiative's continuation of Meta's FLORES-200: about 2,000 sentences professionally translated from English, the text FLEURS speakers read aloud">${psBtn('flores', 'In FLORES')}</th>`
     : `<th class="num pc-h"${psAria('data')}>${psBtn('data', plan.t === 'mt' ? 'Sentence pairs with English' : 'Words of web text')}</th>`;
-  return `<table class="plantab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang"${psAria('name')}>${psBtn('name', 'Language')}</th><th class="pc-code"${psAria('code')}>${psBtn('code', 'Code')}</th><th class="pc-code"${psAria('script')}>${psBtn('script', 'Script')}</th><th class="pc-cty"${psAria('countries')}>${psBtn('countries', 'Countries')}</th><th class="num pc-now"${psAria('reach')}>${psBtn('reach', 'Online in 5 yrs')}</th><th class="pc-mod"${psAria('models')}>${psBtn('models', 'Open models')}</th>${PLAN_QCOL[plan.t] ? `<th class="num pc-q"${psAria('qual')}>${psBtn('qual', PLAN_QCOL[plan.t][1])}</th>` : ''}${data}${voice ? `<th class="num pc-need" title="Read, spontaneous and media hours together, not counting test sets"${psAria('total')}>${psBtn('total', 'Total hours')}</th>`
+  return `<table class="plantab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang"${psAria('name')}>${psBtn('name', 'Language')}</th><th class="pc-code"${psAria('code')}>${psBtn('code', 'Code')}</th><th class="pc-code"${psAria('script')}>${psBtn('script', 'Script')}</th><th class="pc-cty"${psAria('countries')}>${psBtn('countries', 'Countries')}</th><th class="num pc-var"${psAria('vars')}>${psBtn('vars', 'Var&shy;ieties')}</th><th class="num pc-now"${psAria('reach')}>${psBtn('reach', 'Online in 5 yrs')}</th><th class="pc-mod"${psAria('models')}>${psBtn('models', 'Open models')}</th>${PLAN_QCOL[plan.t] ? `<th class="num pc-q"${psAria('qual')}>${psBtn('qual', PLAN_QCOL[plan.t][1])}</th>` : ''}${data}${voice ? `<th class="num pc-need" title="Read, spontaneous and media hours together, not counting test sets"${psAria('total')}>${psBtn('total', 'Total hours')}</th>`
     : `<th class="num pc-need" title="How much more open data it needs to reach the target, ${esc(magn(planTarget()))} ${esc(U.label)}"${psAria('short')}>${psBtn('short', `Short of ${esc(magn(planTarget()))}`)}</th>`}${READY[plan.t] ? `<th class="pc-fl" title="${esc(READY[plan.t][1])}"${psAria('ready')}>${psBtn('ready', 'Ready to build')}</th>` : ''}</tr></thead>`;
 }
 function planRow(r, i, T, sl) {
@@ -384,7 +384,7 @@ function planRow(r, i, T, sl) {
   const tip = k => { const t = speechSources(l, k); return t ? ` title="${esc(t)}"` : ''; };
   const data = voice ? c.kinds.slice(0, 3).map((v, k) => `<td class="num${v >= 0.05 ? ' pc-src' : ''}"${tip(k)}>${h(v)}</td>`).join('') + `<td class="pc-fl"${(t => t ? ` title="${esc(t)}"` : '')([c.kinds[3] >= 0.05 ? 'FLEURS' : '', flag(l, 'c') ? 'Common Voice' : ''].filter(Boolean).join(', '))}>${hasTest(l) ? '<span aria-label="yes">✓</span>' : '<span class="muted" aria-label="no">—</span>'}</td><td class="pc-fl">${inFlores(l) ? '<span aria-label="yes">✓</span>' : '<span class="muted" aria-label="no">—</span>'}</td>`
     : `<td class="num">${(plan.t === 'mt' ? l.ps : l.ww) ? big(plan.t === 'mt' ? l.ps : l.ww) : '—'}</td>`;
-  return `<tr><td class="num">${i + 1}</td><td class="pc-ln">${slButton(l)}<a href="${LH(l.code)}" title="${esc([famName(l), branchName(l)].filter(Boolean).join(' › '))}">${esc(l.name)}</a></td><td class="pc-m">${l.code}</td><td class="pc-m">${c.scripts.join(' ') || '—'}</td><td class="pc-m" title="${esc(c.locales.join(' '))}">${planCodes(c.countries, l)}</td><td class="num">${onCell}</td><td class="small">${esc(c.models)}</td>${PLAN_QCOL[plan.t] ? `<td class="num">${c.qual}</td>` : ''}${data}${voice ? `<td class="num" title="${esc(c.short ? `${hShort(c.short)} hours short of the target, ${magn(planTarget())}` : `Meets the target, ${magn(planTarget())} hours`)}">${trainHours(c.kinds) >= 0.05 ? hShort(trainHours(c.kinds)) : '—'}</td>`
+  return `<tr><td class="num">${i + 1}</td><td class="pc-ln">${slButton(l)}<a href="${LH(l.code)}" title="${esc([famName(l), branchName(l)].filter(Boolean).join(' › '))}">${esc(l.name)}</a></td><td class="pc-m">${l.code}</td><td class="pc-m">${c.scripts.join(' ') || '—'}</td><td class="pc-m" title="${esc(c.locales.join(' '))}">${planCodes(c.countries, l)}</td><td class="num">${l.nv || '<span class="muted">—</span>'}</td><td class="num">${onCell}</td><td class="small">${esc(c.models)}</td>${PLAN_QCOL[plan.t] ? `<td class="num">${c.qual}</td>` : ''}${data}${voice ? `<td class="num" title="${esc(c.short ? `${hShort(c.short)} hours short of the target, ${magn(planTarget())}` : `Meets the target, ${magn(planTarget())} hours`)}">${trainHours(c.kinds) >= 0.05 ? hShort(trainHours(c.kinds)) : '—'}</td>`
     : `<td class="num${c.short ? '' : ' muted'}">${esc(c.need)}</td>`}${READY[plan.t] ? `<td class="pc-fl">${isReady(l) ? '<span aria-label="yes">✓</span>' : '<span class="muted" aria-label="no">—</span>'}</td>` : ''}</tr>`;
 }
 const planRecognised = P => `${P.supported.size.toLocaleString()} recognised${P.unknown.length ? `; not recognised: ${esc(P.unknown.slice(0, 12).join(', '))}${P.unknown.length > 12 ? ' …' : ''}` : ''}.`;

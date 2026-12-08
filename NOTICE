@@ -19,6 +19,9 @@ values from, as each source states them:
 - QQ (qwanqwa; Poelman, Chen & de Lhoneux): data CC BY-SA 4.0, software Apache 2.0. Data derived
   from QQ is why the Index's data is CC BY-SA 4.0. https://github.com/WPoelman/qwanqwa
 - Glottolog: CC BY 4.0. https://glottolog.org
+- Global Recordings Network's Registry of Language Varieties (ROLV): the code, alternate name and
+  changes lists, used and redistributed with GRN's permission (Graydon Colville, Copyright Manager,
+  December 2026). https://globalrecordings.net/en/rolv
 - Glottography, Asher & Moseley's Atlas of the World's Languages (contemporary version) and
   Wikipedia's official languages by country: CC BY 4.0. https://glottography.github.io
 - Unicode CLDR: Unicode License v3. https://www.unicode.org/license.txt

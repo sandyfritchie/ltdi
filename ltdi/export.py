@@ -7,6 +7,8 @@ python -m ltdi.export), from the committed data and config, to
 
 Tables (README.md, written below, describes every column):
     languages           one row per language or variety
+    varieties           each language's dialects and regional varieties (GRN's Registry of Language
+                        Varieties and Glottolog, as one list)
     technologies        the technologies tracked
     services            each product, open model or benchmark checked
     service_languages   which service offers or measures which language, with its source
@@ -64,6 +66,18 @@ TABLES: dict[str, list[tuple[str, str, str]]] = {
          "discretionary or none"),
         ("better_supported_relatives", "string", "Up to three related languages with a higher score, written in the same main script, best first, from its own "
          "Glottolog group or the one above it (groups of up to 100 languages), separated by ;"),
+        ("varieties", "integer", "Dialects and regional varieties listed in the varieties table"),
+    ],
+    "varieties": [
+        ("language", "string", "languages.code"), ("name", "string", "The variety's name"),
+        ("iso_639_3", "string", "The ISO 639-3 language its sources place it under (a member, for a language scored as one with others)"),
+        ("country", "string", "Country where it's mainly spoken, ISO 3166 code (GRN)"),
+        ("location", "string", "Where it's mainly spoken (GRN)"),
+        ("other_names", "string", "Other names and spellings, separated by ; (GRN)"),
+        ("rolv_code", "string", "Code in GRN's Registry of Language Varieties"),
+        ("language_tag", "string", "BCP 47 tag for the variety (GRN)"),
+        ("glottocode", "string", "Glottolog code"),
+        ("sources", "string", "rolv (GRN's Registry of Language Varieties), glottolog, or both, separated by ;"),
     ],
     "technologies": [
         ("id", "string", "Technology id"), ("name", "string", "Name"),
@@ -224,6 +238,9 @@ def build(scores: dict) -> dict[str, list[dict]]:
     access = {(r["indicator"], r["language"]): r for r in _csv_rows(DATA / "dataset_access.csv")}
     techs = scores["config"]["dimensions"]["tech"]["technologies"]
     out: dict[str, list[dict]] = {t: [] for t in TABLES}
+    from .varieties import read as read_varieties
+    scored = {l["code"] for l in scores["languages"]}
+    varieties = {c: v for c, v in read_varieties().items() if c in scored}
     used: set[str] = set()  # indicators exported in a table of their own
 
     for l in scores["languages"]:
@@ -239,7 +256,11 @@ def build(scores: dict) -> dict[str, list[dict]]:
             "lookalike_letters": ";".join(f"{a}>{b}" for a, b in eng.get(l["code"], {}).get("lookalikes", [])),
             "script_behaviours": beh.get(((l.get("scripts") or [""])[0]), {}).get("behaviour", ""),
             "word_spaces": beh.get(((l.get("scripts") or [""])[0]), {}).get("word_spaces", ""),
-            "better_supported_relatives": ";".join(rel.get(l["code"], []))})
+            "better_supported_relatives": ";".join(rel.get(l["code"], [])),
+            "varieties": len(varieties.get(l["code"], []))})
+    for code in sorted(varieties):
+        for v in varieties[code]:
+            out["varieties"].append({k: v[k].replace("; ", ";") if k in ("sources", "other_names") else v[k] for k, _, _ in TABLES["varieties"]})
 
     listed_only = set()
     for t, spec in techs.items():

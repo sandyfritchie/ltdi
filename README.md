@@ -309,6 +309,23 @@ history (`ltdi/collectors/history.py`) comes from sources with a public record:
 | Commercial translation | Git history of DeepL's docs language table, from May 2025 |
 | Open translation model, open speech recognition model, reading benchmark | NLLB-200, Whisper and Belebele release dates, with today's language lists |
 
+## Varieties
+
+Each language's dialects and regional varieties (`ltdi/varieties.py`, `data/varieties.csv`) come from Global
+Recordings Network's Registry of Language Varieties (ROLV), used with GRN's permission, and Glottolog's
+dialects (the lowest level of its tree), as one list. GRN publishes the registry as three lists: codes,
+alternate names and changes. `.github/workflows/rolv.yml` downloads them into `data/sources/rolv_*.csv`
+(`python -m ltdi.collectors.rolv --fetch`); where GRN's site refuses the download, files saved by hand
+convert the same way (`--from <folder>`). Codes whose latest change retired them are left out, and each
+language goes to the Index language it's scored as. A Glottolog dialect whose name matches a ROLV variety's
+name or other name in the same language, leaving out accents, brackets and the language's own name, or
+differs only by an ending of up to three letters (Nigeria, Nigerian English), is listed once; stages of a
+language (Middle Cornish) are left out. `data/checks/varieties_match.csv` gives each language's counts by
+source, the dialects Glottolog places under a language that ROLV places under another, and codes with no
+Index language. A language's page lists its varieties, Plan and Shortlist count them, search finds a
+language by a variety's name, and the database and API list them with their codes, places and other names.
+The count isn't part of the score: it reflects how well a language is catalogued as well as how varied it is.
+
 ## Plan
 
 The Plan tab (`#plan`) answers a product team's question: given what we support today, which languages
@@ -741,6 +758,7 @@ Works and standards the Index draws on (also listed on the About page):
 - Chang, Tyler A., Catherine Arnett, et al. (2025). Global PIQA: Evaluating Physical Commonsense Reasoning Across 100+ Languages and Cultures. arXiv:2510.24081. https://arxiv.org/abs/2510.24081
 - Conneau, Alexis, Min Ma, Simran Khanuja, Yu Zhang, Vera Axelrod, Siddharth Dalmia, Jason Riesa, Clara Rivera and Ankur Bapna (2023). FLEURS: Few-Shot Learning Evaluation of Universal Representations of Speech. 2022 IEEE Spoken Language Technology Workshop (SLT). https://arxiv.org/abs/2205.12446
 - van Esch, Daan, Sandy Ritchie, Sebastian Ruder, Julia Kreutzer, Clara Rivera, Ishank Saxena and Isaac Caswell (2024). Connecting Language Technologies with Rich, Diverse Data Sources Covering Thousands of Languages. Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024): 3729–3746. https://aclanthology.org/2024.lrec-main.331/
+- Global Recordings Network (2026). Registry of Language Varieties (ROLV). Used with permission. https://globalrecordings.net/en/rolv
 - Hammarström, Harald, Robert Forkel, Martin Haspelmath and Sebastian Bank (2026). Glottolog 5.4. Leipzig: Max Planck Institute for Evolutionary Anthropology. https://glottolog.org
 - Joshi, Pratik, Sebastin Santy, Amar Budhiraja, Kalika Bali and Monojit Choudhury (2020). The State and Fate of Linguistic Diversity and Inclusion in the NLP World. Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020): 6282–6293. https://aclanthology.org/2020.acl-main.560/
 - Kargaran, Amir Hossein, Ayyoob Imani, François Yvon and Hinrich Schütze (2023). GlotLID: Language Identification for Low-Resource Languages. Findings of the Association for Computational Linguistics: EMNLP 2023: 6155–6218. https://aclanthology.org/2023.findings-emnlp.410/

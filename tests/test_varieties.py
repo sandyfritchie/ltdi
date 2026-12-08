@@ -1,0 +1,53 @@
+"""Each language's varieties (ltdi/varieties.py): names shown, names matched across ROLV and Glottolog,
+and the table built from them."""
+
+import csv
+
+from ltdi import DATA
+from ltdi.varieties import COLUMNS, OUT, display_names, historical, key, same, words
+
+
+def test_the_languages_own_prefix_is_dropped_and_another_kept_less_the_repeat():
+    names = ["Yoruba: Egba", "Yoruba: Ekiti", "Yoruba-Akoko: Ibaka", "Iyara: Ijumu", "Wo"]
+    assert display_names(names) == ["Egba", "Ekiti", "Ibaka (Akoko)", "Ijumu (Iyara)", "Wo"]
+
+
+def test_names_match_without_accents_brackets_or_the_languages_name():
+    drop = words("Yoruba")
+    assert key("Ila (Yoruba)", drop) == key("Yoruba: Ila", drop) == "ila"
+    assert key("Ìjẹ̀bú", drop) == key("Ijebu dialect", drop)
+    assert key("Yoruba", drop) == "yoruba"  # the language's name alone isn't emptied
+
+
+def test_a_country_matches_its_adjective():
+    drop = words("English")
+    assert same(key("English: Nigeria", drop), key("Nigerian English", drop))
+    assert same(key("India", drop), key("Indian English", drop))
+    assert not same("ila", "ilaje")
+    assert not same("devon", "devonshire")
+
+
+def test_stages_of_a_language_are_not_varieties():
+    assert historical("Middle Cornish", words("Cornish"))
+    assert historical("Early Middle Korean", words("Korean"))
+    assert not historical("Middle Ob Khanty", words("Khanty"))
+    assert not historical("Old Yellowknife Chipewyan", words("Chipewyan"))
+
+
+def test_the_table_lists_each_variety_once_with_its_sources():
+    if not OUT.exists():
+        return
+    rows = list(csv.DictReader(OUT.open(encoding="utf-8")))
+    assert rows and list(rows[0]) == COLUMNS
+    codes = [r["rolv_code"] for r in rows if r["rolv_code"]]
+    assert len(codes) == len(set(codes))
+    glotto = [r["glottocode"] for r in rows if r["glottocode"]]
+    assert len(glotto) == len(set(glotto))
+    assert {r["sources"] for r in rows} <= {"rolv", "glottolog", "rolv; glottolog"}
+    yo = [r for r in rows if r["language"] == "yo"]
+    assert len(yo) >= 45 and "Egba" in {r["name"] for r in yo}
+    # retired codes are left out (Fon: Agbome, retired in 2023)
+    assert not any(r["source_name"] == "Fon: Agbome" for r in rows)
+    # the report covers every language
+    report = DATA / "checks" / "varieties_match.csv"
+    assert report.exists()

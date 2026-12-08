@@ -90,6 +90,8 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
         sid = sources.setdefault((f["source"], url, f["retrieved"], f["method"]), len(sources))
         return {"value": f["value"], "source": sid, **({"note": f["note"]} if f["note"] and f["note"] != usual[i] else {})}
 
+    from .varieties import read as read_varieties
+    varieties = read_varieties()
     index, docs = [], []
     for l in scores["languages"]:
         code = l["code"]
@@ -115,6 +117,11 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
             **({"recording": {"url": audio[code]["mp3"], "seconds": audio[code]["seconds"], "licence": audio[code]["licence"],
                               "reader": audio[code]["artist"] or None, "page": audio[code]["page"]}} if code in audio else {}),
             "better_supported_relatives": rel.get(code, []),
+            # its dialects and regional varieties (ltdi.varieties: GRN's Registry of Language Varieties and Glottolog)
+            "varieties": [{"name": v["name"], "country": v["country"] or None, "location": v["location"] or None,
+                           "other_names": [n for n in v["other_names"].split("; ") if n], "rolv_code": v["rolv_code"] or None,
+                           "language_tag": v["language_tag"] or None, "glottocode": v["glottocode"] or None}
+                          for v in varieties.get(code, [])],
             # places people live: not CLDR's pseudo-locales (XA) or uninhabited territories (Antarctica, say),
             # and, for locales, not its codes for parts of other countries (the Canary Islands, say)
             "countries": [{"code": c["code"], "speakers": c.get("speakers"), "scripts": c.get("scripts") or [],
@@ -221,6 +228,11 @@ SCHEMA = {
                                      "reader": _str, "page": {"type": "string"}}},
         "better_supported_relatives": {"type": "array", "items": {"type": "string"},
                                        "description": "Up to three better-scored languages written in the same main script, from its own Glottolog group or the one above it"},
+        "varieties": {"type": "array", "description": "Its dialects and regional varieties, from GRN's Registry of Language Varieties and Glottolog, as one list",
+                      "items": {"type": "object", "properties": {"name": {"type": "string"},
+                                "country": {**_str, "description": "ISO 3166-1 alpha-2, lower case, where it's mainly spoken"},
+                                "location": _str, "other_names": {"type": "array", "items": {"type": "string"}},
+                                "rolv_code": _str, "language_tag": {**_str, "description": "BCP 47"}, "glottocode": _str}}},
         "countries": {"type": "array", "items": {"type": "object", "properties": {
             "code": {"type": "string", "description": "ISO 3166-1 alpha-2, lower case"}, "speakers": _num,
             "scripts": {"type": "array", "items": {"type": "string"}},

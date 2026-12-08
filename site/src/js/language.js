@@ -4,7 +4,7 @@ import {
   tierChip
 } from './core.js';
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
-import { END_LABEL, endKey, ranking } from './ranking.js';
+import { END_LABEL, endKey, ranking, varNames } from './ranking.js';
 import { bindMiniMap, miniMap } from './charts-map.js';
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
 import { slButton } from './plan-shortlist.js';
@@ -715,13 +715,22 @@ function countryLine(names, all) {
   return all ? `${esc(text)} <button type="button" class="linkish" data-more="0">less</button>`
              : `${esc(text)} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
 }
+// "Egba, Ekiti, Ijebu, Ijesha, Ikale, Ila, Ilaje, Iworro and 39 more"
+const VAR_SHOWN = 8;
+function varietyLine(names, all) {
+  const n = names.length - VAR_SHOWN;
+  if (n <= 1) return esc(names.join(', '));
+  return all ? `${esc(names.join(', '))} <button type="button" class="linkish" data-more="0">less</button>`
+             : `${esc(names.slice(0, VAR_SHOWN).join(', '))} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
+}
 function placePanel(l) {
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
   return `<section class="ipanel place">${miniMap(l)}
     <div class="pfacts">${names.length ? `<div class="pfact"><span class="plab">Countries</span><span id="ctry">${countryLine(names, false)}</span></div>` : ''}
     ${!l.samples && !hearBlock(l) && l.script_names.length ? `<div class="pfact"><span class="plab">${wsLabel(l)}</span><span>${writingSystem(l)}</span></div>` : ''}
     ${fam ? `<div class="pfact"><span class="plab">Family</span><span${path ? ` title="${esc(path)}"` : ''}>${esc(fam)}</span></div>` : ''}
-    ${!['none', 'not_endangered'].includes(end) ? `<div class="pfact"><span class="plab">Endangerment</span><span>${esc(END_LABEL[end])}</span></div>` : ''}</div></section>`;
+    ${!['none', 'not_endangered'].includes(end) ? `<div class="pfact"><span class="plab">Endangerment</span><span>${esc(END_LABEL[end])}</span></div>` : ''}
+    ${varNames(l).length ? `<div class="pfact pvar"><span class="plab">Varieties (${varNames(l).length.toLocaleString()})</span><span id="vars">${varietyLine(varNames(l), false)}</span></div>` : ''}</div></section>`;
 }
 // Opportunities as a panel of compact cards, like the services on the technology panel: what to do, the one figure
 // that matters, a link to the starter kit; coloured by kind of action, highest priority first
@@ -804,6 +813,8 @@ export async function language(code) {
   bindHear();
   const ctry = $('#ctry');
   if (ctry) { const names = countryNames(l); ctry.onclick = e => { const b = e.target.closest('[data-more]'); if (b) ctry.innerHTML = countryLine(names, b.dataset.more === '1'); }; }
+  const vars = $('#vars');
+  if (vars) vars.onclick = e => { const b = e.target.closest('[data-more]'); if (b) vars.innerHTML = varietyLine(varNames(l), b.dataset.more === '1'); };
   bindTechPanel();
   $('#view').querySelectorAll('.lpanel .lp-face, .lpanel .lp-head').forEach(b => b.onclick = e => {
     if (e.target.closest('select, .xall')) return;  // the tech panel's provider menu and Show all

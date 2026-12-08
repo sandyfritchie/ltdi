@@ -192,10 +192,13 @@ function rankSummary(ls) {
 // Search by name, autonym, code or any other English name LinguaMeta records ("Cantonese" finds Yue
 // Chinese, "Buryat" the Buriat languages)
 export const altNames = l => l._alt ??= (l.alt ? l.alt.split('|') : []);
+// and by a variety's name ("Egba" finds Yoruba): a word of it starting with what's typed, three letters or more
+export const varNames = l => l.vn ? (l._vn ??= l.vn.split(';').sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))) : [];
+export const varHit = (l, q) => q.length >= 3 ? varNames(l).find(v => v.toLowerCase().split(/[\s:'-]+/).some(w => w.startsWith(q)) || v.toLowerCase().startsWith(q)) : undefined;
 const matches = (l, q) => [l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
-  || altNames(l).some(a => a.toLowerCase().includes(q));
+  || altNames(l).some(a => a.toLowerCase().includes(q)) || !!varHit(l, q);
 const altHit = (l, q) => q && ![l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
-  ? altNames(l).find(a => a.toLowerCase().includes(q)) : null;
+  ? altNames(l).find(a => a.toLowerCase().includes(q)) || varHit(l, q) || null : null;
 
 // The key for the last column: opportunities, or the chosen provider's support
 const rankKey = () => provider === 'All'

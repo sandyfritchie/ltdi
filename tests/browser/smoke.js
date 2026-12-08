@@ -114,6 +114,16 @@ const fail = [];
   await p.goForward(); await p.waitForTimeout(1200);
   const [addr, n] = await p.evaluate(() => [location.hash, document.querySelector('#nfilters').textContent]);
   if (addr !== '#charts' || n !== '0') fail.push(`Back then Forward to #charts: at ${addr} with ${n} filters`);
+  // Varieties: listed on a language's page, the rest shown in place; a variety's name finds its language
+  await p.goto(BASE + '/language/yo'); await p.waitForSelector('#vars');
+  const vlab = await p.$eval('.pvar .plab', e => e.textContent);
+  await p.click('#vars [data-more="1"]'); await p.waitForTimeout(200);
+  if (!/^Varieties \(\d+\)$/.test(vlab) || !(await p.$eval('#vars', e => e.textContent.includes('Egba') && e.textContent.includes('less')))) fail.push(`Yoruba's varieties: "${vlab}"`);
+  await p.fill('#go', ''); await p.type('#go', 'Egba'); await p.waitForTimeout(1500);
+  const egba = await p.$$eval('#go-list li[role=option]', ls => ls.map(l => l.textContent).join(' | '));
+  if (!/Yoruba[\s\S]*also Egba/.test(egba)) fail.push(`searching Egba: ${egba || 'nothing'}`);
+  await p.goto(BASE + '/#plan?t=speech_input'); await p.waitForTimeout(1200);
+  if (!(await p.$('[data-psort="vars"]'))) fail.push('Plan: no Varieties column');
   await p.close();
   // the language page: its tiles open (and pass the accessibility check open, in both themes), four facts fit a phone,
   // a sample in two scripts with its romanisation, the player after leaving and coming back, and the printed page

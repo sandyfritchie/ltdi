@@ -1,0 +1,229 @@
+"""Each language's varieties: dialects and regional forms, from every source, as one list.
+
+  GRN's Registry of Language Varieties (ltdi/collectors/rolv.py; data/sources/rolv_*.csv): each variety's
+      name, country and place, other names, and code, with retired codes left out
+  Glottolog (pinned release, ltdi/glottolog.py): its dialects, the lowest level of its tree only (its
+      dialect groups, Northwest Yoruba say, are made of the dialects listed)
+
+A Glottolog dialect whose name matches a ROLV variety's name or other name in the same language is the
+same variety, listed once; one that matches none is added. Each language goes to the Index language it's
+scored as (ltdi.crosswalk, and the members a macrolanguage or merge absorbs).
+
+  python -m ltdi.varieties   -> data/varieties.csv, and data/checks/varieties_match.csv (by language: how
+                                many varieties each source lists and how many matched; varieties that
+                                Glottolog places under another language; codes with no Index language)
+"""
+
+from __future__ import annotations
+
+import csv
+import re
+import unicodedata
+from collections import Counter, defaultdict
+
+from . import DATA
+
+SOURCES = DATA / "sources"
+OUT = DATA / "varieties.csv"
+REPORT = DATA / "checks" / "varieties_match.csv"
+COLUMNS = ["language", "iso_639_3", "name", "source_name", "country", "location", "rolv_code", "language_tag",
+           "glottocode", "other_names", "sources"]
+
+
+def _read(path) -> list[dict]:
+    with path.open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def key(name: str, drop: set[str] = frozenset()) -> str:
+    """A name for matching: no accents, case, punctuation, brackets, the word dialect, or the language's name."""
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"\(.*?\)", " ", s)
+    words = [w for w in re.split(r"[^a-z0-9]+", s) if w and w not in {"dialect", "dialects", "variety"}]
+    return "".join([w for w in words if w not in drop] or words)  # "Yoruba" alone stays Yoruba
+
+
+def same(a: str, b: str) -> bool:
+    """Matching keys, or one the other plus an ending of up to three letters ("Nigeria", "Nigerian English")."""
+    if a == b:
+        return True
+    short, long_ = sorted((a, b), key=len)
+    return len(short) >= 5 and long_.startswith(short) and len(long_) - len(short) <= 3
+
+
+PERIOD = {"old", "middle", "early", "late", "classical", "ancient", "medieval", "archaic"}
+
+
+def historical(name: str, lang: set[str]) -> bool:
+    """A stage of the language rather than a variety spoken now: "Middle Cornish", "Early Middle Korean"
+    (not "Middle Ob Khanty", where Middle is part of a place)."""
+    w = [x for x in re.split(r"[^a-z]+", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()) if x]
+    i = 0
+    while i < len(w) and w[i] in PERIOD:
+        i += 1
+    return 0 < i < len(w) and set(w[i:]) <= lang
+
+
+def words(name: str) -> set[str]:
+    return set(re.split(r"[^a-z0-9]+", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower())) - {""}
+
+
+def _prefix(name: str) -> tuple[str, str]:
+    """("Yoruba-Akoko", "Ibaka") for "Yoruba-Akoko: Ibaka"; ("", name) without a colon."""
+    head, sep, tail = name.rpartition(": ")
+    return (head, tail) if sep else ("", name)
+
+
+def display_names(names: list[str]) -> list[str]:
+    """Each ROLV variety's name without the language's own prefix, which most of them share ("Yoruba: Egba"
+    is Egba); another follows in brackets, less any part that repeats the language's ("Yoruba-Akoko: Ibaka"
+    is Ibaka (Akoko))."""
+    heads = Counter(h for h, _ in map(_prefix, names) if h)
+    main = heads.most_common(1)[0][0] if heads else ""
+    out = []
+    for n in names:
+        h, t = _prefix(n)
+        if not h or h == main:
+            out.append(t)
+        else:
+            out.append(f"{t} ({re.sub(rf'^{re.escape(main)}[- ]', '', h) if main else h})")
+    return out
+
+
+def rolv() -> list[dict]:
+    """ROLV's current varieties, with their other names; a code whose latest change retired it is left out."""
+    codes = _read(SOURCES / "rolv_codes.csv")
+    last: dict[str, dict] = {}
+    for r in sorted(_read(SOURCES / "rolv_changes.csv"), key=lambda r: r["Date"]):
+        last[r["ROLVCode"]] = r
+    alt: dict[str, list[str]] = defaultdict(list)
+    for r in _read(SOURCES / "rolv_alternate_names.csv"):
+        alt[r["ROLVCode"]].append(r["AlternateName"].strip())
+    out = []
+    for r in codes:
+        if last.get(r["ROLVCode"], {}).get("ChangeType") == "R":
+            continue
+        out.append(r | {"alt": [a for a in dict.fromkeys(alt[r["ROLVCode"]]) if a and a != r["VarietyName"]]})
+    return out
+
+
+def glottolog() -> tuple[dict[str, list[dict]], dict[str, str]]:
+    """({ISO 639-3: its Glottolog dialects at the lowest level}, {glottocode: ISO 639-3} for every dialect)."""
+    from .glottolog import _root, classification
+    rows = _read(_root() / "cldf/languages.csv")
+    iso = {r["ID"]: r["ISO639P3code"] for r in rows if r["Level"] == "language" and r["ISO639P3code"]}
+    path = classification()
+    dialects = [r for r in rows if r["Level"] == "dialect" and r["Language_ID"] in iso]
+    parents = {path[r["ID"]][-1] for r in dialects if path.get(r["ID"])}
+    by: dict[str, list[dict]] = defaultdict(list)
+    for r in dialects:
+        if r["ID"] not in parents:
+            by[iso[r["Language_ID"]]].append(r)
+    return by, {r["ID"]: iso[r["Language_ID"]] for r in dialects}
+
+
+def index_code(iso: str, scored: set[str]) -> str | None:
+    from .backbone import absorbed_by
+    from .crosswalk import to_ltdi
+    code = to_ltdi(iso) or iso
+    code = absorbed_by().get(code, code)
+    return code if code in scored else None
+
+
+def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
+    """(the varieties table, the match report)"""
+    from .glottolog import names as gnames
+    glot_name = gnames()
+    R = defaultdict(list)
+    for r in rolv():
+        R[r["LanguageCode"]].append(r)
+    G, _ = glottolog()
+    # each language's name words, left out when matching ("Ila (Yoruba)" is Ila, "Ijebu Yoruba" Ijebu)
+    lname = {iso: words(rs[0]["LanguageName"]) for iso, rs in R.items()}
+    for iso, gs in G.items():
+        lname.setdefault(iso, set()).update(words(glot_name.get(gs[0]["Language_ID"], "")))
+    out, report = [], []
+    rolv_keys: dict[str, dict[str, str]] = {}  # every ROLV name and other name -> ISO, for the other-language check
+    for iso in sorted(set(R) | set(G)):
+        code = index_code(iso, scored)
+        drop = lname.get(iso, set())
+        rows = []
+        shown = display_names([r["VarietyName"] for r in R.get(iso, [])])
+        seen: dict[str, dict] = {}
+        for r, name in zip(R.get(iso, []), shown):
+            row = {"language": code or "", "iso_639_3": iso, "name": name, "source_name": r["VarietyName"],
+                   "country": r["CountryCode"].lower(), "location": r["LocationName"], "rolv_code": r["ROLVCode"],
+                   "language_tag": r["LanguageTag"], "glottocode": "", "other_names": "; ".join(r["alt"]), "sources": "rolv"}
+            rows.append(row)
+            for n in [r["VarietyName"], _prefix(r["VarietyName"])[1], *r["alt"], *(_prefix(a)[1] for a in r["alt"])]:
+                k = key(n, drop)
+                if k:
+                    seen.setdefault(k, row)
+                    rolv_keys.setdefault(k, {})[iso] = iso
+        matched = 0
+        for g in sorted(G.get(iso, []), key=lambda g: g["Name"]):
+            if historical(g["Name"], drop):
+                continue
+            k = key(g["Name"], drop)
+            hit = seen.get(k) or next((v for s_, v in seen.items() if k and same(k, s_)), None)
+            if k and hit:
+                if not hit["glottocode"]:
+                    hit["glottocode"], hit["sources"] = g["ID"], "rolv; glottolog"
+                    matched += 1
+                continue
+            name = re.sub(r"\s*\((?:[^)]*)\)$", "", g["Name"]) or g["Name"]
+            row = {"language": code or "", "iso_639_3": iso, "name": name, "source_name": g["Name"], "country": "",
+                   "location": "", "rolv_code": "", "language_tag": "", "glottocode": g["ID"], "other_names": "",
+                   "sources": "glottolog"}
+            rows.append(row)
+            if k:
+                seen[k] = row
+        out += rows
+        report.append({"iso_639_3": iso, "language": code or "", "kind": "counts",
+                       "detail": f"rolv {len(R.get(iso, []))}, glottolog {len(G.get(iso, []))}, matched {matched}, listed {len(rows)}"})
+        if not code:
+            report.append({"iso_639_3": iso, "language": "", "kind": "no Index language",
+                           "detail": f"{len(rows)} varieties not shown"})
+    # a Glottolog dialect that matches a ROLV variety of another language only: the language boundary is uncertain
+    for iso, gs in G.items():
+        for g in gs:
+            k = key(g["Name"], lname.get(iso, set()))
+            others = set(rolv_keys.get(k, {})) - {iso}
+            if len(k) >= 4 and others and iso not in rolv_keys.get(k, {}):
+                report.append({"iso_639_3": iso, "language": index_code(iso, scored) or "", "kind": "other language in ROLV",
+                               "detail": f"{g['Name']} ({g['ID']}) is under {', '.join(sorted(others))} in ROLV"})
+    out.sort(key=lambda r: (r["language"] or "~", r["iso_639_3"], r["name"].lower()))
+    return out, report
+
+
+def read() -> dict[str, list[dict]]:
+    """{Index code: its varieties}, from data/varieties.csv (empty if not built)."""
+    if not OUT.exists():
+        return {}
+    by: dict[str, list[dict]] = defaultdict(list)
+    for r in _read(OUT):
+        if r["language"]:
+            by[r["language"]].append(r)
+    return dict(by)
+
+
+def main() -> None:
+    import json
+    scored = {l["code"] for l in json.loads((DATA / "scores.json").read_text(encoding="utf-8"))["languages"]}
+    rows, report = build(scored)
+    with OUT.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, COLUMNS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    with REPORT.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, ["iso_639_3", "language", "kind", "detail"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(report)
+    shown = [r for r in rows if r["language"]]
+    src = Counter(r["sources"] for r in shown)
+    print(f"wrote {OUT.name}: {len(shown)} varieties of {len({r['language'] for r in shown})} Index languages "
+          f"({', '.join(f'{k} {v}' for k, v in sorted(src.items()))}); {len(rows) - len(shown)} under no Index language")
+
+
+if __name__ == "__main__":
+    main()

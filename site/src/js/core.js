@@ -1,7 +1,7 @@
 // The public site loads its data as data/index.js (window.LTDI_DATA, LTDI_MAP, LTDI_LANGS) and gives each
 // language its own address, /language/<code>; the preview inlines the data and uses #lang-<code>.
 import { countryIn, inView } from './opportunities.js';
-import { TIER_DESC, TIER_LABEL, altNames } from './ranking.js';
+import { TIER_DESC, TIER_LABEL, altNames, varHit } from './ranking.js';
 import { GEO, mapPage, setMapFocus, setMapFocusFresh } from './charts-map.js';
 import { route } from './routing.js';
 export const DATA = window.LTDI_DATA || JSON.parse(document.getElementById('ltdi-data').textContent);
@@ -90,6 +90,19 @@ export const topOpps = () => TOPP ??= getJSON(`data/top_opportunities.json?v=${D
 // users scaled to the language's speakers in the countries chosen, then priority = reach x (gap x need x
 // weight) [x momentum], as for the global list
 let COPP = null;
+// Each language's variety names, for search (data/varnames.json), fetched when three letters are first typed;
+// the search then runs again with them
+let VARP = null;
+function loadVarNames() {
+  if (VARP) return;
+  VARP = getJSON(`data/varnames.json?v=${DATA.v}`).then(m => {
+    for (const [c, v] of Object.entries(m)) if (BY[c] && !BY[c].vn) BY[c].vn = v;
+    VARP = true;
+    const a = document.activeElement;
+    if (a?.matches?.('input.pick, #go') && a.value.trim().length >= 3) a.dispatchEvent(new Event('input', { bubbles: true }));
+  }).catch(() => { VARP = null; });
+}
+document.addEventListener('input', e => { if (e.target.matches?.('input.pick, #go') && e.target.value.trim().length >= 3) loadVarNames(); });
 // The over-time history, for the Charts page only (data/history.json), fetched when that first opens
 export let HIST = null, HISTP;
 export const histData = () => HISTP ??= getJSON(`data/history.json?v=${DATA.v}`).catch(() => { HISTP = null; return null; }).then(h => (HIST = h));
@@ -119,7 +132,7 @@ export async function need(...codes) {
     DATA.facts[c] = decode({ ...facts, ...d.facts });
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
                        glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source,
-                       samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [] });
+                       samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [], ...(d.vn ? { vn: d.vn } : {}) });
     // each opportunity's fields as most languages have them (DATA.opp_usual), then its own
     l.opportunities = d.opportunities.map(own => { const o = { ...(DATA.opp_usual || {})[own.key], ...own };
       if (o.checked === '=') o.checked = o.evidence;
@@ -136,12 +149,13 @@ function pickMatches(q) {
     if (n.includes(q)) return 2;
     if (a.includes(q)) return 3;
     if (altNames(l).some(x => x.toLowerCase().includes(q))) return 4;
+    if (varHit(l, q)) return 5;
     return 9;
   };
   // A language found only by another name shows that one name ("also Cantonese"), as the ranking does
   return ALL.map(l => [rank(l), l]).filter(([r]) => r < 9)
     .sort((x, y) => x[0] - y[0] || (y[1].speakers || 0) - (x[1].speakers || 0)).slice(0, 12)
-    .map(([r, l]) => ({ l, also: r === 4 ? altNames(l).find(x => x.toLowerCase().includes(q)) : null }));
+    .map(([r, l]) => ({ l, also: r === 4 ? altNames(l).find(x => x.toLowerCase().includes(q)) : r === 5 ? varHit(l, q) : null }));
 }
 (function wirePickers() {
   const listOf = inp => document.getElementById(inp.id + '-list');

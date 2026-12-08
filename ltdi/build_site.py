@@ -379,6 +379,8 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
                 continue
             for cfg in r["subset"].split() or [""]:
                 hf[r["language"]].append([r["indicator"], repo, cfg])
+    from .varieties import read as read_varieties
+    variety_rows = read_varieties()
     for l in scores["languages"]:
         facts = encode(l["code"], scores["facts"].get(l["code"], {}))
         opps = []
@@ -391,6 +393,7 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
                               **({"licensed": licensed[l["code"]]} if l["code"] in licensed else {}),
                               **({"hf": hf[l["code"]]} if l["code"] in hf else {}),
                               **({"kin": kin[l["code"]]} if l["code"] in kin else {}),
+                              **({"vn": ";".join(r["name"] for r in variety_rows[l["code"]])} if l["code"] in variety_rows else {}),
                               "reach_by_country": l["reach_by_country"],
                               # where it's mainly spoken: not the countries only a census adds (immigrant and
                               # diaspora communities), unless those are all there are
@@ -409,6 +412,9 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
             "offers": [svc_index[i] for i in l["offers"]],
             "opportunity_count": len(opps),
             "alt": "|".join(l.get("alt_names") or []),  # other names, for search
+            # how many varieties it has (ltdi.varieties: ROLV and Glottolog), for Plan and the shortlist; their
+            # names are in its own file, for its page, and in data/varnames.json, for search
+            **({"nv": len(variety_rows[l["code"]])} if l["code"] in variety_rows else {}),
             # its countries, with LinguaMeta's speakers in each where known ("us:319000000 gb:64000000 jm"),
             # for the country and region filters and the speakers counted in them
             "cc": " ".join(c["code"] + (f":{c['speakers']}" if c.get("speakers") else "")
@@ -768,6 +774,10 @@ def main() -> None:
         b = json.loads((DATA / "borders.json").read_text(encoding="utf-8"))
         mini = {"countries": {k: simplify_path(v, 0.1) for k, v in b["countries"].items()}, "other": simplify_path(b["other"], 0.1)}
         (SITE / "data" / "borders_mini.json").write_text(_dump(mini), encoding="utf-8")
+    # each language's variety names, fetched for search when three letters are first typed
+    text = _dump({c: d["vn"] for c, d in sorted(details.items()) if d.get("vn")})
+    build.update(text.encode())
+    (SITE / "data" / "varnames.json").write_text(text, encoding="utf-8")
     # each country's own top opportunities, fetched when the country filter is first used
     text = _dump(country_opportunities(scores))
     build.update(text.encode())
