@@ -639,7 +639,8 @@ const KIT_GROUP = [[/^asr_open_/, 'Speech-to-text models'], [/^tts_open_/, 'Text
   [/^llm_/, 'LLMs'], [/^mt_open_/, 'Translation models'], [/^ocr_open_/, 'Text recognition models'],
   [/^kb_open_/, 'Keyboard layouts'], [/^proof_/, 'Spell-checkers'], [/^ui_/, 'Volunteer translations'],
   [/^massive_/, 'Voice assistant data'], [/^(speech_fleurs|flores|belebele)/, 'Test sets'], [/^(cv_|speech_|open_speech)/, 'Speech data'],
-  [/^(parallel_|oldi_seed)/, 'Parallel text'], [/^(web_text|wikipedia|ud_)/, 'Text'], [/^cldr/, 'Locale data'], [/^font_/, 'Fonts']];
+  [/^(parallel_|oldi_seed)/, 'Parallel text'], [/^(web_text|wikipedia|ud_)/, 'Text'], [/^cldr/, 'Locale data'], [/^font_/, 'Fonts'],
+  [/^doc_/, 'Linguistic documentation']];
 function kitGroups(kit) {
   const out = new Map();
   for (const k of kit) {
@@ -647,6 +648,45 @@ function kitGroups(kit) {
     out.set(g, [...(out.get(g) || []), k]);
   }
   return [...out];
+}
+function docKit(l) {
+  const doc = l.doc || {}, out = [];
+  if (doc.med_label && l.glottocode) out.push({
+    id: 'doc_glottolog', name: 'Glottolog', what: 'Bibliography and most extensive description',
+    size: doc.med_label, licence: 'CC BY 4.0', commercial: 'yes',
+    link: `https://glottolog.org/resource/languoid/id/${encodeURIComponent(l.glottocode)}`,
+  });
+  if (doc.lexibank) out.push({
+    id: 'doc_lexibank', name: 'Lexibank 2', what: 'Standardised comparative phonetic wordlists',
+    size: `${big(doc.lexibank[0])} concepts (${doc.lexibank[1]} ${doc.lexibank[1] === 1 ? 'wordlist' : 'wordlists'})`,
+    licence: 'Varies', commercial: 'varies', link: 'https://lexibank.clld.org/',
+  });
+  if (doc.grambank) out.push({
+    id: 'doc_grambank', name: 'Grambank', what: 'Structural grammar features',
+    size: 'Covered', licence: 'CC BY 4.0', commercial: 'yes',
+    link: `https://grambank.clld.org/languages/${encodeURIComponent(doc.grambank)}`,
+  });
+  if (doc.wals) out.push({
+    id: 'doc_wals', name: 'WALS', what: 'Typological features (phonology, grammar, lexicon)',
+    size: 'Covered', licence: 'CC BY 4.0', commercial: 'yes',
+    link: `https://wals.info/languoid/lect/wals_code_${encodeURIComponent(doc.wals)}`,
+  });
+  if (doc.phoible) out.push({
+    id: 'doc_phoible', name: 'PHOIBLE', what: 'Phoneme inventory',
+    size: 'Covered', licence: 'CC BY-SA 3.0', commercial: 'yes',
+    link: `https://phoible.org/languages/${encodeURIComponent(doc.phoible)}`,
+  });
+  if (doc.unimorph) out.push({
+    id: 'doc_unimorph', name: 'UniMorph', what: 'Inflected morphological paradigms',
+    size: doc.unimorph[1] ? `${big(doc.unimorph[1])} forms` : 'Covered', licence: 'CC BY-SA 3.0', commercial: 'yes',
+    link: `https://github.com/unimorph/${encodeURIComponent(doc.unimorph[0])}`,
+  });
+  if (l.iso_639_3) out.push({
+    id: 'doc_olac', name: 'OLAC', what: 'Catalogue of archival recordings, grammars and texts',
+    size: 'Archive index', licence: 'Varies', commercial: 'varies',
+    link: `http://www.language-archives.org/language/${encodeURIComponent(l.iso_639_3)}`,
+  });
+  return out;
 }
 
 async function oppDetail(id) {
@@ -671,9 +711,10 @@ async function oppDetail(id) {
   // in five years: of the speakers then, as on the language page (its speaker growth)
   const grow = ((DATA.facts[l.code] || {}).speaker_growth_5y || {}).value || 1;
   const share = (n, v) => v == null ? '—' : `${people(n * v)} <span class="pct p${pctBand(v)}">(${Math.round(v * 100)}%)</span>`;
-  const kit = o.kit.length ? `<div class="tablebox"><table class="otab">
+  const allKit = o.key === 'document' ? [...o.kit, ...docKit(l)] : o.kit;
+  const kit = allKit.length ? `<div class="tablebox"><table class="otab">
       <thead><tr><th>Resource</th><th>What it is</th><th>Quantity/Availability</th><th>Licence</th><th>Commercial use</th></tr></thead>
-      <tbody>${kitGroups(o.kit).map(([g, ks], _, all) => (all.length > 1 ? `<tr class="kgroup"><th colspan="5" scope="colgroup">${esc(g)}</th></tr>` : '')
+      <tbody>${kitGroups(allKit).map(([g, ks], _, all) => (all.length > 1 ? `<tr class="kgroup"><th colspan="5" scope="colgroup">${esc(g)}</th></tr>` : '')
         + ks.map(k => `<tr><td><a href="${safeUrl(k.link)}" target="_blank" rel="noopener">${esc(k.name)}</a></td><td>${esc(k.what)}</td><td class="nw">${esc(k.size)}</td><td class="nw">${esc(k.licence || '—')}</td><td class="nw${k.commercial === 'yes' ? ' yn-yes' : k.commercial === 'no' ? ' yn-no' : ''}">${esc(COMMERCIAL[k.commercial] || '—')}</td></tr>`).join('')).join('')}</tbody></table></div>`
     : '<p class="note">No open resources found yet in the sources tracked.</p>';
   // for builders: the writing system's engineering flags, close better-supported relatives in the same
