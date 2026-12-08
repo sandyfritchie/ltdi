@@ -253,7 +253,9 @@ def apply_overrides(lang: dict, row: dict, locales: dict[str, dict]) -> None:
         lang["script_names"] = [SCRIPT.get(sc, sc.title()) for sc in lang["scripts"]]
     if row.get("region"):
         lang["region"] = row["region"]
-    if row.get("autonym"):
+    if row.get("autonym") == "-":
+        lang["autonym"] = None
+    elif row.get("autonym"):
         lang["autonym"] = row["autonym"]
 
 

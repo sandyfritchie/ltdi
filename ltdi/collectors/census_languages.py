@@ -56,6 +56,17 @@ ACS_OUT = SOURCES / "acs_2017_2021_languages_us.csv"
 ONS_URL = "https://www.nomisweb.co.uk/output/census/2021/census2021-ts024.zip"
 ONS_PAGE = "https://www.nomisweb.co.uk/datasets/c2021ts024"
 ONS_OUT = SOURCES / "ons_2021_ts024_ew.csv"
+IBGE_URL = ("https://servicodados.ibge.gov.br/api/v3/agregados/10423/periodos/2022/variaveis/13245"
+            "?localidades=N1[all]&classificacao=2105[all]|2106[80278]|1336[57961]|1440[58106]")
+IBGE_PAGE = "https://sidra.ibge.gov.br/tabela/10423"
+IBGE_OUT = SOURCES / "ibge_2022_10423_br.csv"
+ABS_URL = ("https://www.abs.gov.au/statistics/people/people-and-communities/cultural-diversity-census/"
+           "2021/Cultural%20diversity%20data%20summary.xlsx")
+ABS_PAGE = "https://www.abs.gov.au/statistics/people/people-and-communities/cultural-diversity-census/2021"
+ABS_OUT = SOURCES / "abs_2021_lanp_au.csv"
+STATCAN_URL = "https://www150.statcan.gc.ca/n1/tbl/csv/98100175-eng.zip"
+STATCAN_PAGE = "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810017501"
+STATCAN_OUT = SOURCES / "statcan_2021_98100175_ca.csv"
 MIN_SPEAKERS = 1000  # smaller counts are mostly sampling noise (and add little to a country's view)
 # Tables that don't count speakers, left out
 SKIP = {
@@ -67,6 +78,8 @@ SKIP = {
     "Ghana": "lists ethnic groups",
     "United States of America": "the US Census Bureau's American Community Survey 2017-2021 is used instead",
     "United Kingdom of Great Britain and Northern Ireland": "ONS Census 2021 Table TS024 (England and Wales) is used instead of the 2011 UNSD table",
+    "Australia": "ABS Census 2021 Table 5 (Language used at home) is used instead of the UNSD subset",
+    "Canada": "Statistics Canada Census 2021 Table 98-10-0175-01 (Mother tongue) is used instead of the UNSD subset",
 }
 COUNTRY = {  # UN names pycountry doesn't resolve
     "China, Hong Kong SAR": "hk", "China, Macao SAR": "mo", "Bolivia (Plurinational State of)": "bo",
@@ -119,6 +132,65 @@ def fetch_uk_ons():
     SOURCES.mkdir(parents=True, exist_ok=True)
     ONS_OUT.write_text(text, encoding="utf-8")
     print(f"ONS TS024: {len(text.splitlines())} rows")
+
+
+def fetch_br_ibge():
+    res = json.loads(fetch(IBGE_URL, cache=False))[0]["resultados"]
+    rows = [["category_id", "category", "language", "speakers"]]
+    for s in res:
+        cid, cat = next(iter(s["classificacoes"][0]["categoria"].items()))
+        m = re.match(r"^\d+\.\d+\.\d+\.\s+(.+)$", cat)
+        if not m:
+            continue
+        val = s["series"][0]["serie"].get("2022", "")
+        if _num(str(val)):
+            rows.append([cid, cat, m.group(1).strip(), str(val)])
+    SOURCES.mkdir(parents=True, exist_ok=True)
+    with IBGE_OUT.open("w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerows(rows)
+    print(f"IBGE 10423 (Brazil 2022): {len(rows) - 1} leaf languages")
+
+
+def fetch_au_abs():
+    from openpyxl import load_workbook
+    wb = load_workbook(io.BytesIO(fetch(ABS_URL, cache=False)), read_only=True, data_only=True)
+    ws = wb["Table 5"]
+    rows = [["language", "speakers"]]
+    total_col = None
+    for row in ws.iter_rows(values_only=True):
+        if total_col is None:
+            for i, c in enumerate(row):
+                if c and str(c).strip().startswith("Total("):
+                    total_col = i
+                    break
+            continue
+        if not row or not row[0]:
+            continue
+        name = str(row[0]).strip()
+        v = row[total_col] if total_col < len(row) else None
+        if isinstance(v, (int, float)) and v > 0:
+            rows.append([name, str(int(v))])
+    SOURCES.mkdir(parents=True, exist_ok=True)
+    with ABS_OUT.open("w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerows(rows)
+    print(f"ABS 2021 Table 5 (Australia): {len(rows) - 1} rows")
+
+
+def fetch_ca_statcan():
+    with zipfile.ZipFile(io.BytesIO(fetch(STATCAN_URL, cache=False))) as z:
+        with z.open("98100175.csv") as f:
+            r = csv.reader(io.TextIOWrapper(f, encoding="utf-8-sig"))
+            next(r)
+            rows = [["language", "speakers"]]
+            for row in r:
+                if len(row) > 7 and row[1] == "Canada" and row[3].startswith("Total") and row[4].startswith("Total"):
+                    val = _num(row[7])
+                    if val:
+                        rows.append([row[5].strip(), str(int(val))])
+    SOURCES.mkdir(parents=True, exist_ok=True)
+    with STATCAN_OUT.open("w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerows(rows)
+    print(f"StatCan 2021 98-10-0175 (Canada): {len(rows) - 1} rows")
 
 
 # ------------------------------------------------------------------------------------------- read
@@ -261,6 +333,34 @@ def uk_ons_table() -> list[tuple[str, float]]:
     return out
 
 
+def _simple_table(path) -> list[tuple[str, float]]:
+    if not path.exists():
+        return []
+    out = []
+    for r in csv.DictReader(path.open(encoding="utf-8")):
+        n = _num(r.get("speakers", ""))
+        if n:
+            out.append((r["language"].strip(), n))
+    return out
+
+
+def br_ibge_table() -> list[tuple[str, float]]:
+    """IBGE Censo Demografico 2022 Table 10423 (Indigenous languages spoken at home, age 2+)."""
+    return _simple_table(IBGE_OUT)
+
+
+def au_abs_table() -> list[tuple[str, float]]:
+    """ABS Census 2021 Table 5 (Language used at home, Australia total)."""
+    return [(k, v) for k, v in _simple_table(ABS_OUT)
+            if not k.startswith(("(", "©")) and "not stated" not in k.lower() and "inadequately" not in k.lower()]
+
+
+def ca_statcan_table() -> list[tuple[str, float]]:
+    """Statistics Canada Census 2021 Table 98-10-0175-01 (Mother tongue, Canada total), excluding group headings."""
+    skip_re = re.compile(r"(languages$|responses$|total\b|n\.o\.s\.|n\.i\.e\.|non-official|non-indigenous)", re.I)
+    return [(k, v) for k, v in _simple_table(STATCAN_OUT) if not skip_re.search(k)]
+
+
 def build() -> list[dict]:
     idx, langs = language_index()
     manual = manual_names()
@@ -283,6 +383,18 @@ def build() -> list[dict]:
         if n >= MIN_SPEAKERS:
             rows.append({"country": "gb", "language": code, "speakers": round(n), "year": "2021",
                          "source": "UK Office for National Statistics, Census 2021 (England and Wales)", "url": ONS_PAGE})
+    for code, n in resolve(br_ibge_table(), idx, manual, langs, unmatched, "br").items():
+        if n >= MIN_SPEAKERS:
+            rows.append({"country": "br", "language": code, "speakers": round(n), "year": "2022",
+                         "source": "IBGE, Censo Demográfico 2022 (Etnias e línguas indígenas)", "url": IBGE_PAGE})
+    for code, n in resolve(au_abs_table(), idx, manual, langs, unmatched, "au").items():
+        if n >= MIN_SPEAKERS:
+            rows.append({"country": "au", "language": code, "speakers": round(n), "year": "2021",
+                         "source": "Australian Bureau of Statistics, Census 2021 (Table 5)", "url": ABS_PAGE})
+    for code, n in resolve(ca_statcan_table(), idx, manual, langs, unmatched, "ca").items():
+        if n >= MIN_SPEAKERS:
+            rows.append({"country": "ca", "language": code, "speakers": round(n), "year": "2021",
+                         "source": "Statistics Canada, Census 2021 (Table 98-10-0175-01)", "url": STATCAN_PAGE})
     top = sorted(unmatched.items(), key=lambda kv: -kv[1])[:40]
     print("largest unmatched names:", ", ".join(f"{k} ({v:,.0f})" for k, v in top))
     return rows
@@ -293,7 +405,7 @@ def main(argv=None):
     ap.add_argument("--fetch", action="store_true", help="download the census sources into data/sources/")
     args = ap.parse_args(argv)
     if args.fetch:
-        for f in (fetch_undata, fetch_acs, fetch_uk_ons):
+        for f in (fetch_undata, fetch_acs, fetch_uk_ons, fetch_br_ibge, fetch_au_abs, fetch_ca_statcan):
             try:
                 f()
             except Exception as e:  # one source down shouldn't lose the other

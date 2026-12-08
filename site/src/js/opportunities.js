@@ -382,6 +382,11 @@ function docKit(l) {
     size: doc.unimorph[1] ? `${big(doc.unimorph[1])} forms` : 'Covered', licence: 'CC BY-SA 3.0', commercial: 'yes',
     link: `https://github.com/unimorph/${encodeURIComponent(doc.unimorph[0])}`,
   });
+  if (doc.grn && l.iso_639_3) out.push({
+    id: 'doc_grn', name: 'Global Recordings Network', what: 'Spoken audio recordings and variety index',
+    size: 'Audio archive', licence: 'Varies', commercial: 'no',
+    link: `https://globalrecordings.net/en/iso/${encodeURIComponent(l.iso_639_3)}`,
+  });
   if (l.iso_639_3) out.push({
     id: 'doc_olac', name: 'OLAC', what: 'Catalogue of archival recordings, grammars and texts',
     size: 'Archive index', licence: 'Varies', commercial: 'varies',

@@ -1,0 +1,440 @@
+language,speakers
+Afrikaans,49375
+"Celtic, nec",42
+"Celtic, nfd",24
+Danish,5019
+Dutch,27784
+English,18303662
+Estonian,2075
+Finnish,5530
+Frisian,53
+Gaelic (Scotland),994
+German,70247
+Icelandic,290
+Irish,1875
+Letzeburgish,54
+Norwegian,2640
+"Scandinavian, nec",19
+"Scandinavian, nfd",3
+Swedish,9659
+Welsh,1737
+Yiddish,1488
+Total,18482571
+Basque,85
+Catalan,614
+French,70740
+Greek,229643
+"Iberian Romance, nec",28
+"Iberian Romance, nfd",29
+Italian,228042
+Latin,383
+Maltese,26555
+"Other Southern European Languages, nec",71
+Portuguese,67327
+Spanish,171370
+Total,794897
+Albanian,10851
+Aromunian (Macedo-Romanian),53
+Belorussian,275
+Bosnian,17216
+Bulgarian,2855
+Croatian,54115
+Czech,7884
+"Czechoslovakian, so described",125
+"East Slavic, nfd",6
+"Eastern European Languages, nfd",123
+Hungarian,17043
+Latvian,2274
+Lithuanian,1933
+Macedonian,66173
+"Other Eastern European Languages, nec",4
+Polish,45379
+Romanian,12833
+Romany,181
+Russian,54883
+Serbian,57297
+"Serbo-Croatian/Yugoslavian, so described",4339
+Slovak,5532
+Slovene,3442
+"South Slavic, nfd",7
+Ukrainian,6643
+Total,371451
+Arabic,367159
+Armenian,10978
+Assyrian Neo-Aramaic,38534
+Azeri,566
+Balochi,357
+Chaldean Neo-Aramaic,21684
+Dari,29828
+Georgian,233
+Hazaraghi,41678
+Hebrew,11504
+"Iranic, nec",51
+"Iranic, nfd",208
+Kurdish,9893
+Mandaean (Mandaic),89
+"Middle Eastern Semitic Languages, nec",52
+"Middle Eastern Semitic Languages, nfd",3
+"Other Southwest and Central Asian Languages, nec",13
+Pashto,12654
+Persian (excluding Dari),72498
+Tatar,125
+"Turkic, nec",143
+"Turkic, nfd",6
+Turkish,64924
+Turkmen,399
+Uygur,1629
+Uzbek,673
+Total,685875
+Assamese,582
+Bengali,70116
+Dhivehi,505
+"Dravidian, nec",157
+Fijian Hindustani,4769
+Gujarati,81334
+Hindi,197132
+"Indo-Aryan, nec",1237
+"Indo-Aryan, nfd",786
+Kannada,14717
+Kashmiri,383
+Konkani,3646
+Malayalam,78738
+Marathi,22263
+Nepali,133068
+Oriya,1401
+Other Southern Asian Languages,6982
+Punjabi,239033
+Sindhi,2635
+Sinhalese,85869
+"Southern Asian Languages, nfd",4647
+Tamil,95404
+Telugu,59406
+Tulu,907
+Urdu,111873
+Total,1217575
+Acehnese,133
+Balinese,239
+Bikol,141
+Bisaya,6406
+Burmese,18849
+"Burmese and Related Languages, nec",4827
+"Burmese and Related Languages, nfd",1142
+Cebuano,4732
+Chin Haka,6394
+Filipino,90853
+Hmong,3120
+Iban,84
+Ilokano,841
+Ilonggo (Hiligaynon),1148
+Indonesian,73179
+Javanese,81
+Karen,13181
+Khmer,40037
+Lao,9792
+Malay,21324
+Mon,319
+"Mon-Khmer, nec",66
+Other Southeast Asian Languages,68
+Pampangan,382
+Rohingya,2265
+"Southeast Asian Austronesian Languages, nec",395
+"Southeast Asian Austronesian Languages, nfd",5438
+"Southeast Asian Languages, nfd",6
+Tagalog,131195
+"Tai, nec",48
+Tetum,1486
+Thai,66576
+Timorese,593
+Vietnamese,320758
+Zomi,1886
+Total,827994
+Cantonese,295281
+"Chinese, nec",18
+"Chinese, nfd",8538
+"Eastern Asian Languages, nfd",3
+Hakka,9137
+Japanese,58757
+Korean,115531
+Mandarin,685274
+Min Nan,20059
+Mongolian,5241
+"Other Eastern Asian Languages, nec",55
+Tibetan,2402
+Wu,4195
+Total,1204488
+"Aboriginal English, so described",1444
+Adnymathanha,262
+Alawa,5
+Alyawarr,1951
+Anindilyakwa,1516
+"Anmatyerr, nfd",230
+Antikarinya,7
+Arabana,31
+"Arandic, nfd",8
+"Arnhem Land and Daly River Region Languages, nfd",4
+"Arrernte, nec",7
+"Arrernte, nfd",1437
+"Australian Indigenous Languages, nfd",4432
+Badimaya,20
+Bandjalang,460
+Banyjima,136
+Bardi,384
+Batjala,89
+Bidjara,62
+Bilinarra,79
+Bunuba,149
+Burarra,1229
+"Burarran, nfd",10
+"Cape York Peninsula Languages, nec",2701
+"Cape York Peninsula Languages, nfd",180
+Central Anmatyerr,487
+Daatiwuy,19
+Dalabon,28
+Dhalwangu,13
+Dhanggatti,135
+"Dhangu, nfd",10
+Dharawal,103
+"Dhuwal, nec",18
+"Dhuwal, nfd",41
+"Dhuwala, nfd",36
+Dhuwaya,144
+Diyari,34
+Djabugay,81
+Djabwurrung,23
+Djambarrpuyngu,3870
+Djapu,28
+"Djinang, nec",8
+"Djinang, nfd",111
+Djinba,15
+Dyirbal,24
+Eastern Anmatyerr,137
+Eastern Arrernte,490
+Galpu,130
+Gamilaraay,1065
+Ganalbingu,37
+Garrwa,147
+Girramay,50
+Githabul,28
+Golumala,6
+Gooniyandi,205
+Gudanji,19
+Gudjal,4
+Gumatj,102
+Gumbaynggir,309
+Gundjeihmi,12
+Gun-nartpa,50
+Gupapuyngu,108
+Gurindji,623
+Gurindji Kriol,25
+Gurr-goni,40
+Guugu Yimidhirr,806
+Iwaidja,154
+Jaminjung,6
+Jaru,557
+Jawoyn,15
+Jingulu,40
+Kalaw Kawaw Ya/Kalaw Lagaw Ya,888
+Kanai,30
+Karajarri,50
+Kariyarra,29
+Kaurna,130
+Kayardild,43
+Kaytetye,109
+Kija,266
+"Kimberley Area Languages, nec",103
+"Kimberley Area Languages, nfd",4
+Koko-Bera,18
+Kriol,7478
+Kukatha,90
+Kukatja,457
+Kuku Yalanji,388
+Kunbarlang,5
+Kune,257
+Kuninjku,423
+Kunwinjku,1494
+Kuuk Thayorre,174
+Kuuku-Ya'u,38
+Lardil,301
+Larrakiya,41
+Liyagalawumirr,12
+Luritja,1300
+Madarrpa,6
+Malak Malak,7
+Malngin,16
+Mangala,38
+Mangarrayi,10
+Manyjilyjarra,65
+Maringarr,8
+Marra,34
+Marridan (Maridan),5
+Marrithiyel,13
+Martu Wangka,814
+Maung,360
+Mayali,71
+Meriam Mir,259
+Miriwoong,168
+Mirning,13
+Mudburra,125
+Murrinh Patha,2081
+Muruwari,24
+Na-kara,55
+Narungga,94
+Ndjebbana (Gunavidji),367
+Ngaanyatjarra,1051
+Ngaliwurru,90
+Ngandi,6
+Ngan'gikurunggurr,99
+Ngarinyin,59
+Ngarinyman,313
+Ngarluma,83
+Ngarrindjeri,468
+Ngatjumaya,20
+"Nhangu, nec",3
+Nungali,10
+Nunggubuyu,283
+Nyamal,42
+Nyangumarta,240
+Nyikina,46
+Nyungar,1536
+"Other Australian Indigenous Languages, nec",2917
+"Other Yolngu Matha, nec",14
+Paakantyi,111
+Palyku/Nyiyaparli,12
+Pintupi,271
+Pitjantjatjara,3458
+Rembarrnga,51
+Rirratjingu,9
+Ritharrngu,12
+Tiwi,2103
+Tjupany,24
+"Torres Strait Island Languages, nfd",497
+Waanyi,26
+Wagilak,9
+Wagiman,28
+Wajarri,300
+Walmajarri,291
+Wambaya,24
+Wangkajunga,6
+Wangkatha,355
+Wangurri,27
+Wanyjirra,5
+Wardaman,16
+Warlmanpa,37
+Warlpiri,2624
+Warnman,9
+Warramiri,21
+Warumungu,424
+Wergaia,16
+Western Arrarnta,907
+"Western Desert Languages, nfd",3
+Wik Mungkan,952
+Wik Ngathan,7
+Wiradjuri,1544
+Worla,6
+Worrorra,8
+Wunambal,4
+Wurlaki,33
+Yankunytjatjara,598
+Yanyuwa,47
+Yawuru,152
+Yidiny,52
+Yindjibarndi,383
+Yinhawangka,12
+"Yolngu Matha, nfd",1786
+Yorta Yorta,151
+Yugambeh,208
+Yulparija,33
+Yumplatok (Torres Strait Creole),7776
+Total,78656
+Acholi,1082
+"African Languages, nec",2790
+"African Languages, nfd",1481
+Akan,4073
+American Languages,93
+Amharic,8161
+Anuak,387
+Auslan,16242
+Bari,773
+Bassa,41
+Bemba,841
+Bislama,1631
+Dan (Gio-Dan),177
+Dinka,12114
+Ewe,555
+Fijian,10398
+Fulfulde,591
+Ga,257
+Gilbertese,535
+Harari,662
+Hausa,263
+Igbo,3210
+Invented Languages,116
+Key Word Sign Australia,518
+Kikuyu,185
+Kinyarwanda (Rwanda),1413
+Kirundi (Rundi),3253
+Kiwai,28
+Kpelle,32
+Krahn,61
+Krio,2309
+Liberian (Liberian English),139
+Lingala,313
+Loma (Lorma),61
+Luganda,649
+Luo,125
+Madi,935
+Mandinka,646
+Mann,88
+Maori (Cook Island),5389
+Maori (New Zealand),14618
+Mauritian Creole,1905
+Moro (Nuba Moro),103
+Motu (HiriMotu),680
+Nauruan,296
+Ndebele,1676
+Niue,837
+Norf'k-Pitcairn,907
+Nuer,1825
+Nyanja (Chichewa),417
+"Oceanian Pidgins and Creoles, nec",169
+"Oceanian Pidgins and Creoles, nfd",5
+Oromo,4310
+"Other Languages, nfd",23
+"Pacific Austronesian Languages, nec",297
+"Pacific Austronesian Languages, nfd",51
+"Papua New Guinea Languages, nec",146
+"Papua New Guinea Languages, nfd",383
+Rotuman,378
+Samoan,49025
+Seychelles Creole,46
+Shilluk,203
+Shona,13785
+"Sign Languages, nec",66
+"Sign Languages, nfd",1550
+Solomon Islands Pijin,404
+Somali,15137
+Swahili,17568
+Themne,37
+Tigre,209
+Tigrinya,6253
+Tok Pisin (Neomelanesian),3627
+Tokelauan,825
+Tongan,20757
+Tswana,559
+Tuvaluan,333
+Xhosa,152
+Yapese,14
+Yoruba,4020
+Zulu,652
+Total,246886
+Inadequately described,18150
+"Non-verbal, so described",24625
+"Swiss, so described",603
+"Cypriot, so described",232
+"Creole, nfd",7832
+"French Creole, nfd",2999
+"Spanish Creole, nfd",70
+"Portuguese Creole, nfd",14
+"Pidgin, nfd",2449
+Not stated,1455423
+Total,25422788

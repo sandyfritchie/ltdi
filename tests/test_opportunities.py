@@ -153,6 +153,16 @@ class GateTests(unittest.TestCase):
                    asr_google=0, asr_whisper_fleurs_wer=100, cldr_coverage=0, ui_ios=0, ocr_google=0, belebele=0)
         self.assertEqual([o["key"] for o in find(fs)], ["document"])
 
+    def test_documented_language_gets_stage_b_steps(self):
+        fs = facts(web_text_words=0, wikipedia_articles=0, cv_validated_hours=0, asr_google=0)
+        stage_a = find(fs, doc={"med": "wordlist_or_less", "med_label": "Wordlist or less"})[0]
+        stage_b = find(fs, doc={"med": "long_grammar", "med_label": "Long grammar"})[0]
+        self.assertEqual(stage_a["key"], "document")
+        self.assertEqual(stage_b["key"], "document")
+        self.assertNotEqual(stage_a["steps"], stage_b["steps"])
+        self.assertIn("Long grammar", stage_b["fact"])
+        self.assertIn("keyboard layout", stage_b["detail"])
+
     def test_wikipedia_card_needs_an_edition(self):
         self.assertNotIn("wiki-community", self.keys(web_text_words=1e5, wikipedia_articles=0, wikipedia_active_editors=0))
         self.assertIn("wiki-community", self.keys(web_text_words=1e5, wikipedia_articles=900, wikipedia_active_editors=3))

@@ -129,7 +129,8 @@ async function need(...codes) {
     DATA.facts[c] = decode({ ...facts, ...d.facts });
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
                        glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source,
-                       samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [], doc: d.doc, ...(d.vn ? { vn: d.vn } : {}) });
+                       samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [], doc: d.doc,
+                       ...(d.lit ? { lit: d.lit } : {}), ...(d.vn ? { vn: d.vn } : {}) });
     // each opportunity's fields as most languages have them (DATA.opp_usual), then its own
     l.opportunities = d.opportunities.map(own => { const o = { ...(DATA.opp_usual || {})[own.key], ...own };
       if (o.checked === '=') o.checked = o.evidence;
@@ -680,6 +681,11 @@ function docKit(l) {
     id: 'doc_unimorph', name: 'UniMorph', what: 'Inflected morphological paradigms',
     size: doc.unimorph[1] ? `${big(doc.unimorph[1])} forms` : 'Covered', licence: 'CC BY-SA 3.0', commercial: 'yes',
     link: `https://github.com/unimorph/${encodeURIComponent(doc.unimorph[0])}`,
+  });
+  if (doc.grn && l.iso_639_3) out.push({
+    id: 'doc_grn', name: 'Global Recordings Network', what: 'Spoken audio recordings and variety index',
+    size: 'Audio archive', licence: 'Varies', commercial: 'no',
+    link: `https://globalrecordings.net/en/iso/${encodeURIComponent(l.iso_639_3)}`,
   });
   if (l.iso_639_3) out.push({
     id: 'doc_olac', name: 'OLAC', what: 'Catalogue of archival recordings, grammars and texts',
@@ -1482,10 +1488,10 @@ function sourcesPanel(l) {
       detail: esc(facts[id].unit === 'share' ? `${Math.round(facts[id].value * 100)}%` : big(facts[id].value)) }));
   if ((l.samples || []).some(sm => sm[7])) info.push(`<tr><td><b>Transliteration</b></td><td><a href="https://unicode-org.github.io/icu/userguide/transforms/general/" target="_blank" rel="noopener">ICU transforms</a></td>
     <td></td><td class="det"></td><td>${l.code === 'ko' ? 'Revised Romanization' : l.code === 'el' ? 'ELOT 743' : 'CLDR\u2019s romanisation rules'}</td></tr>`);
-  for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${sm[8] ? esc(sm[4]) : `${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml`}" target="_blank" rel="noopener">${esc(sm[8] || 'UDHR in XML')}</a></td>
-    <td></td><td class="det">Article 1</td><td>${esc(sm[3])}</td></tr>`);
+  for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${sm[8] ? safeUrl(sm[4]) : `${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml`}" target="_blank" rel="noopener">${esc(sm[8] || 'UDHR in XML')}</a></td>
+    <td></td><td class="det">${esc(sm[9] ? (sm[8] === 'Wikipedia' ? 'Opening sentence' : 'Example sentence') : 'Article 1')}</td><td>${esc(sm[3])}</td></tr>`);
   if (l.hear && l.hear.mp3) info.push(`<tr><td><b>Recording</b></td><td><a href="${safeUrl(l.hear.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></td>
-    <td></td><td class="det">Article 1</td><td>${esc(l.hear.licence || '')}</td></tr>`);
+    <td></td><td class="det">${esc(l.hear.source === 'Wikitongues' ? 'Oral history (Wikitongues)' : 'Article 1')}</td><td>${esc(l.hear.licence || '')}</td></tr>`);
   // the same columns as the table above, named for screen readers
   const infoTable = info.length ? `<div class="prov-speech"><h4>Language information</h4><div class="ptable"><table class="pt-main">${PT_COLS}${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes']).replace('<thead>', '<thead class="sr">')}<tbody>${info.join('')}</tbody></table></div></div>` : '';
   if (groups.length) body = `<div class="ptable"><table class="pt-main">${PT_COLS}${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
@@ -1590,6 +1596,8 @@ function dimPanel(l, key, color) {
       <small><a class="dt-link" href="https://phoible.org/languages/${encodeURIComponent(doc.phoible)}" target="_blank" rel="noopener">PHOIBLE</a></small></div>`);
     if (doc.unimorph) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${doc.unimorph[1] ? esc(big(doc.unimorph[1])) + ' forms' : 'Morphology'}</b></span>
       <small><a class="dt-link" href="https://github.com/unimorph/${encodeURIComponent(doc.unimorph[0])}" target="_blank" rel="noopener">UniMorph</a></small></div>`);
+    if (doc.grn && l.iso_639_3) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Audio recordings</b></span>
+      <small><a class="dt-link" href="https://globalrecordings.net/en/iso/${encodeURIComponent(l.iso_639_3)}" target="_blank" rel="noopener">Global Recordings Network</a></small></div>`);
     if (l.iso_639_3) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Archives</b></span>
       <small><a class="dt-link" href="http://www.language-archives.org/language/${encodeURIComponent(l.iso_639_3)}" target="_blank" rel="noopener">OLAC</a></small></div>`);
     const docExtra = dlinks.length ? `<p class="prov-sub">Linguistic documentation (not scored)</p><div class="dgrid">${dlinks.join('')}</div>` : '';
@@ -1613,7 +1621,8 @@ function codesRow(l) {
 }
 
 // A writing sample: Article 1 of the Universal Declaration of Human Rights, from UDHR in XML (the
-// translations the UN human rights office collects, in one form), with the English for comparison
+// translations the UN human rights office collects, in one form), with the English for comparison;
+// or a Tatoeba sentence / Wikipedia opening sentence where no UDHR translation exists
 const UDHR = 'https://github.com/eric-muller/udhr';
 const UDHR_COMMIT = '588b3f4b2d0467aff54842a4b926551b69d5a66a';
 // one for each of its scripts there's a text in, in the order of its writing systems
@@ -1622,19 +1631,28 @@ function sampleBlock(l) {
   const multi = l._sc.length > 1;
   // the first says what it is, the rest just their script: "Article 1 of the Universal Declaration of Human Rights,
   // in Simplified Han script", "In Traditional Han script"
-  return l.samples.map(([text, tag, dir, name, f, script, sname, latin], i) => {
+  return l.samples.map(([text, tag, dir, name, f, script, sname, latin, src, en], i) => {
     const tagged = multi || (l._sc.length && !sameScript(script, l._sc[0]));  // its script, where it isn't the only one
     const sn = esc(scriptName(sname || script));
-    const caption = i ? `In ${sn} script` : `Article 1 of the Universal Declaration of Human Rights${tagged ? `, in ${sn} script` : ''}`;
+    let caption, title;
+    if (en) {
+      caption = src === 'Wikipedia'
+        ? `${esc(en)}${tagged ? `, in ${sn} script` : ''}`
+        : `\u201c${esc(en)}\u201d \u00b7 ${esc(src || 'Writing sample')}${tagged ? `, in ${sn} script` : ''}`;
+      title = esc(name || src || '');
+    } else {
+      caption = i ? `In ${sn} script` : `Article 1 of the Universal Declaration of Human Rights${tagged ? `, in ${sn} script` : ''}`;
+      title = l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.';
+    }
     return `<figure class="sample">
     <blockquote lang="${esc(tag)}" dir="${dir === 'rtl' ? 'rtl' : 'ltr'}">${esc(text)}</blockquote>
     ${latin && latin !== (l.samples[i - 1] || [])[7] ? `<p class="translit" lang="${esc(tag.split('-')[0])}-Latn">${esc(latin)}</p>` : ''}
-    <figcaption title="${l.code === 'en' ? '' : 'All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.'}">${caption}</figcaption>
+    <figcaption title="${title}">${caption}</figcaption>
   </figure>`;
   }).join('');
 }
-// Hear the language: Article 1 of the Universal Declaration of Human Rights read aloud, from Wikimedia Commons, with
-// its waveform (ltdi.collectors.udhr_audio), coloured in as it plays; a click on the waveform goes to that point
+// Hear the language: Article 1 of the Universal Declaration of Human Rights read aloud, or a Wikitongues oral
+// history recording, from Wikimedia Commons, with its waveform coloured in as it plays; a click seeks
 const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 function waveSvg(peaks) {
   const vs = peaks ? [...peaks].map(c => parseInt(c, 36) / 35) : Array(72).fill(0.15), H = 32;
@@ -1646,20 +1664,24 @@ function waveSvg(peaks) {
 function hearBlock(l) {
   const h = l.hear;
   if (!h || !h.mp3) return '';
+  const wt = h.source === 'Wikitongues';
   // a Creative Commons licence that asks for credit is shown with the recording, as it requires
   const cc = /^CC BY/.test(h.licence || '') ? `, ${esc(h.licence)}` : '';
-  const who = h.artist && !/^(unknown|anonymous)/i.test(h.artist) ? `Read by <a href="${safeUrl(h.page)}" target="_blank" rel="noopener">${esc(h.artist)}</a>`
+  const hasName = h.artist && !/^(unknown|anonymous|wikitongues)/i.test(h.artist);
+  const who = hasName ? `${wt ? 'Spoken' : 'Read'} by <a href="${safeUrl(h.page)}" target="_blank" rel="noopener">${esc(h.artist)}</a>`
     : `<a href="${safeUrl(h.page)}" target="_blank" rel="noopener">Recording</a>`;
   const wave = waveSvg(h.peaks), secs = Math.round(h.seconds);
-  return `<div class="hear" role="group" aria-label="Hear Article 1 read aloud">${l.samples ? '' : `
-    <p class="hear-cap">Article 1 of the Universal Declaration of Human Rights</p>`}
+  const cap = wt ? '<p class="hear-cap">Oral history recording (Wikitongues)</p>'
+    : (l.samples ? '' : '<p class="hear-cap">Article 1 of the Universal Declaration of Human Rights</p>');
+  const where = wt ? 'via Wikitongues on Wikimedia Commons' : 'on Wikimedia Commons';
+  return `<div class="hear" role="group" aria-label="${wt ? 'Hear an oral history recording' : 'Hear Article 1 read aloud'}">${cap}
     <div class="player" data-src="${esc(h.mp3)}" data-secs="${h.seconds}">
       <button type="button" class="play" aria-label="Play"><span class="ico" aria-hidden="true"></span></button>
       <div class="wave" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="${secs}" aria-valuenow="0" aria-valuetext="0:00 of ${mmss(secs)}">
         <div class="w-base">${wave}</div><div class="w-done">${wave}</div></div>
       <span class="ptime">${mmss(secs)}</span>
     </div>
-    <div class="hear-src">${who} on Wikimedia Commons${cc}</div></div>`;
+    <div class="hear-src">${who} ${where}${cc}</div></div>`;
 }
 let hearAudio = null;
 // Each time a page is drawn, its player gets a fresh audio object bound to its own elements: an earlier one
@@ -1794,11 +1816,13 @@ function varietyLine(names, all) {
 }
 function placePanel(l) {
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
+  const lit = (l.lit || []).slice(0, 3).map(([cc, pct]) => `${pct}% in ${esc(COUNTRY_NAMES[cc] || cc.toUpperCase())}`).join('; ');
   return `<section class="ipanel place">${miniMap(l)}
     <div class="pfacts">${names.length ? `<div class="pfact"><span class="plab">Countries</span><span id="ctry">${countryLine(names, false)}</span></div>` : ''}
     ${!l.samples && !hearBlock(l) && l.script_names.length ? `<div class="pfact"><span class="plab">${wsLabel(l)}</span><span>${writingSystem(l)}</span></div>` : ''}
     ${fam ? `<div class="pfact"><span class="plab">Family</span><span${path ? ` title="${esc(path)}"` : ''}>${esc(fam)}</span></div>` : ''}
     ${!['none', 'not_endangered'].includes(end) ? `<div class="pfact"><span class="plab">Endangerment</span><span>${esc(END_LABEL[end])}</span></div>` : ''}
+    ${lit ? `<div class="pfact"><span class="plab">Literacy</span><span>${lit} <span class="muted">(CLDR)</span></span></div>` : ''}
     ${varNames(l).length ? `<div class="pfact pvar"><span class="plab">Varieties (${varNames(l).length.toLocaleString()})</span><span id="vars">${varietyLine(varNames(l), false)}</span></div>` : ''}</div></section>`;
 }
 // Opportunities as a panel of compact cards, like the services on the technology panel: what to do, the one figure
@@ -2963,7 +2987,7 @@ function about() {
     </ul>
     <h4>Countries</h4>
     <ul>
-      <li>LinguaMeta lists the languages traditionally spoken in each country. Immigrant and diaspora languages come from national censuses: the UN Statistics Division's census tables and, for the United States, the American Community Survey. Many countries with large immigrant communities have no usable census figures on language (France, Germany, Spain, Italy, the Netherlands, the Gulf states, Japan, Brazil and Nigeria among them), so their views show only the languages LinguaMeta lists.</li>
+      <li>LinguaMeta lists the languages traditionally spoken in each country. Immigrant, diaspora and uncounted Indigenous languages come from national censuses: the UN Statistics Division's census tables, the US American Community Survey, the UK ONS 2021 Census, Australia's ABS 2021 Census, Statistics Canada's 2021 Census, and Brazil's IBGE 2022 Indigenous language census. Many countries with large immigrant communities have no usable census figures on language (France, Germany, Spain, Italy, the Netherlands, the Gulf states, Japan and Nigeria among them), so their views show only the languages LinguaMeta lists.</li>
       <li>Censuses ask different questions (mother tongue, language spoken at home, main language), some are old, and some group languages ("Chinese"), so census counts aren't comparable between countries. They change only the country and region views, never the scores.</li>
     </ul>
     <h4>Data</h4>

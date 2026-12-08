@@ -266,7 +266,7 @@ export function about() {
     </ul>
     <h4>Countries</h4>
     <ul>
-      <li>LinguaMeta lists the languages traditionally spoken in each country. Immigrant and diaspora languages come from national censuses: the UN Statistics Division's census tables and, for the United States, the American Community Survey. Many countries with large immigrant communities have no usable census figures on language (France, Germany, Spain, Italy, the Netherlands, the Gulf states, Japan, Brazil and Nigeria among them), so their views show only the languages LinguaMeta lists.</li>
+      <li>LinguaMeta lists the languages traditionally spoken in each country. Immigrant, diaspora and uncounted Indigenous languages come from national censuses: the UN Statistics Division's census tables, the US American Community Survey, the UK ONS 2021 Census, Australia's ABS 2021 Census, Statistics Canada's 2021 Census, and Brazil's IBGE 2022 Indigenous language census. Many countries with large immigrant communities have no usable census figures on language (France, Germany, Spain, Italy, the Netherlands, the Gulf states, Japan and Nigeria among them), so their views show only the languages LinguaMeta lists.</li>
       <li>Censuses ask different questions (mother tongue, language spoken at home, main language), some are old, and some group languages ("Chinese"), so census counts aren't comparable between countries. They change only the country and region views, never the scores.</li>
     </ul>
     <h4>Data</h4>

@@ -21368,7 +21368,7 @@
  {
   "code": "bcp",
   "name": "Bali",
-  "autonym": null,
+  "autonym": "Dhibali",
   "iso_639_3": "bcp",
   "glottocode": "bali1274",
   "scope": "LANGUAGE",
@@ -21393,6 +21393,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bcp.json",
   "note": "Speaker count from Wikipedia's Bali language (DRC) article (500,000, 2018).",
+  "autonym_source": [
+   "Wikipedia: Bali (infobox native name)",
+   "https://en.wikipedia.org/wiki/Bali_language_%28DRC%29"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -22500,7 +22504,7 @@
  {
   "code": "bdt",
   "name": "Bokoto",
-  "autonym": null,
+  "autonym": "Ɓòkòtò",
   "iso_639_3": "bdt",
   "glottocode": "boko1261",
   "scope": "LANGUAGE",
@@ -22525,6 +22529,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bdt.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Bokoto (infobox native name)",
+   "https://en.wikipedia.org/wiki/Bokoto_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -34811,7 +34819,7 @@
  {
   "code": "brf",
   "name": "Bira",
-  "autonym": null,
+  "autonym": "Kibira",
   "iso_639_3": "brf",
   "glottocode": "bera1259",
   "scope": "LANGUAGE",
@@ -34836,6 +34844,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/brf.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Bira (infobox native name)",
+   "https://en.wikipedia.org/wiki/Bira_language"
+  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -40632,7 +40644,7 @@
   "iso_639_3": "bxm",
   "glottocode": "mong1330",
   "scope": "LANGUAGE",
-  "speakers": null,
+  "speakers": 35000,
   "members": [],
   "scripts": [
    "cyrl"
@@ -40644,10 +40656,7 @@
    {
     "code": "mn",
     "name": "Mongolia",
-    "speakers": null,
-    "scripts": [
-     "cyrl"
-    ]
+    "speakers": 35000
    }
   ],
   "region": "Rest of Asia",
@@ -40821,7 +40830,7 @@
   "iso_639_3": "bxr",
   "glottocode": "russ1264",
   "scope": "LANGUAGE",
-  "speakers": null,
+  "speakers": 353113,
   "members": [],
   "scripts": [
    "cyrl"
@@ -40831,23 +40840,12 @@
   ],
   "countries": [
    {
-    "code": "mn",
-    "name": "Mongolia",
-    "speakers": null,
-    "scripts": [
-     "cyrl"
-    ]
-   },
-   {
     "code": "ru",
     "name": "Russia",
-    "speakers": null,
-    "scripts": [
-     "cyrl"
-    ]
+    "speakers": 353113
    }
   ],
-  "region": "Rest of Asia",
+  "region": "Europe",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bxr.json",
   "note": "",
   "extinct": false,
@@ -40904,7 +40902,7 @@
   "iso_639_3": "bxu",
   "glottocode": "chin1476",
   "scope": "LANGUAGE",
-  "speakers": null,
+  "speakers": 65000,
   "members": [],
   "scripts": [],
   "script_names": [],
@@ -40912,17 +40910,7 @@
    {
     "code": "cn",
     "name": "China",
-    "speakers": null
-   },
-   {
-    "code": "mn",
-    "name": "Mongolia",
-    "speakers": null
-   },
-   {
-    "code": "ru",
-    "name": "Russia",
-    "speakers": null
+    "speakers": 65000
    }
   ],
   "region": "Rest of Asia",
@@ -60057,7 +60045,7 @@
  {
   "code": "djm",
   "name": "Jamsay Dogon",
-  "autonym": null,
+  "autonym": "Dyamsay tegu",
   "iso_639_3": "djm",
   "glottocode": "jams1239",
   "scope": "LANGUAGE",
@@ -60082,6 +60070,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/djm.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Jamsay Dogon (infobox native name)",
+   "https://en.wikipedia.org/wiki/Jamsai_Dogon"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -108009,7 +108001,7 @@
  {
   "code": "keo",
   "name": "Kakwa",
-  "autonym": null,
+  "autonym": "Kakuwâ",
   "iso_639_3": "keo",
   "glottocode": "kakw1240",
   "scope": "LANGUAGE",
@@ -108034,6 +108026,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/keo.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Kakwa (infobox native name)",
+   "https://en.wikipedia.org/wiki/Kakwa_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -130656,7 +130652,7 @@
  {
   "code": "leh",
   "name": "Lenje",
-  "autonym": null,
+  "autonym": "Chilenje",
   "iso_639_3": "leh",
   "glottocode": "lenj1248",
   "scope": "LANGUAGE",
@@ -130681,6 +130677,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/leh.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Lenje (infobox native name)",
+   "https://en.wikipedia.org/wiki/Lenje_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -133887,7 +133887,7 @@
  {
   "code": "lko",
   "name": "Khayo",
-  "autonym": null,
+  "autonym": "Olukhayo",
   "iso_639_3": "lko",
   "glottocode": "khay1238",
   "scope": "LANGUAGE",
@@ -133912,6 +133912,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lko.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Khayo (infobox native name)",
+   "https://en.wikipedia.org/wiki/Khayo_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -172782,7 +172786,7 @@
  {
   "code": "nlv",
   "name": "Orizaba Nahuatl",
-  "autonym": null,
+  "autonym": "Āwilisāpan Nāwatl",
   "iso_639_3": "nlv",
   "glottocode": "oriz1235",
   "scope": "LANGUAGE",
@@ -172807,6 +172811,10 @@
   "region": "Americas",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nlv.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Orizaba Nahuatl (infobox native name)",
+   "https://en.wikipedia.org/wiki/Orizaba_Nahuatl"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -176735,7 +176743,7 @@
  {
   "code": "nrm",
   "name": "Narom",
-  "autonym": "Normaund",
+  "autonym": null,
   "iso_639_3": "nrm",
   "glottocode": "naro1251",
   "scope": "LANGUAGE",
@@ -181169,7 +181177,7 @@
  {
   "code": "nzb",
   "name": "Njebi",
-  "autonym": null,
+  "autonym": "Yinjebi",
   "iso_639_3": "nzb",
   "glottocode": "njeb1242",
   "scope": "LANGUAGE",
@@ -181194,6 +181202,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nzb.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Njebi (infobox native name)",
+   "https://en.wikipedia.org/wiki/Njebi_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -189883,7 +189895,7 @@
  {
   "code": "pga",
   "name": "Sudanese Creole Arabic",
-  "autonym": null,
+  "autonym": "arabi juba",
   "iso_639_3": "pga",
   "glottocode": "suda1237",
   "scope": "LANGUAGE",
@@ -189908,6 +189920,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/pga.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Sudanese Creole Arabic (infobox native name)",
+   "https://en.wikipedia.org/wiki/Juba_Arabic"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -197884,7 +197900,7 @@
  {
   "code": "puu",
   "name": "Punu",
-  "autonym": null,
+  "autonym": "Yipunu",
   "iso_639_3": "puu",
   "glottocode": "punu1239",
   "scope": "LANGUAGE",
@@ -197909,6 +197925,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/puu.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Punu (infobox native name)",
+   "https://en.wikipedia.org/wiki/Punu_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -204584,7 +204604,7 @@
  {
   "code": "rnd",
   "name": "Ruund",
-  "autonym": null,
+  "autonym": "Chiluwunda",
   "iso_639_3": "rnd",
   "glottocode": "ruun1238",
   "scope": "LANGUAGE",
@@ -204609,6 +204629,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/rnd.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Ruund (infobox native name)",
+   "https://en.wikipedia.org/wiki/Ruund_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -205884,7 +205908,7 @@
  {
   "code": "ruc",
   "name": "Ruuli",
-  "autonym": null,
+  "autonym": "Luduuli",
   "iso_639_3": "ruc",
   "glottocode": "ruul1235",
   "scope": "LANGUAGE",
@@ -205909,6 +205933,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ruc.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Ruuli (infobox native name)",
+   "https://en.wikipedia.org/wiki/Ruuli_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -211153,7 +211181,7 @@
  {
   "code": "sfw",
   "name": "Sehwi",
-  "autonym": null,
+  "autonym": "Esahie",
   "iso_639_3": "sfw",
   "glottocode": "sehw1238",
   "scope": "LANGUAGE",
@@ -211178,6 +211206,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/sfw.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Sehwi (infobox native name)",
+   "https://en.wikipedia.org/wiki/Sehwi_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -222974,7 +223006,7 @@
  {
   "code": "suw",
   "name": "Sumbwa",
-  "autonym": null,
+  "autonym": "Kisumbwa",
   "iso_639_3": "suw",
   "glottocode": "sumb1240",
   "scope": "LANGUAGE",
@@ -222999,6 +223031,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/suw.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Sumbwa (infobox native name)",
+   "https://en.wikipedia.org/wiki/Sumbwa_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -229264,7 +229300,7 @@
  {
   "code": "teg",
   "name": "Teke-Tege",
-  "autonym": null,
+  "autonym": "Tɛgɛ",
   "iso_639_3": "teg",
   "glottocode": "teke1275",
   "scope": "LANGUAGE",
@@ -229289,6 +229325,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/teg.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Teke-Tege (infobox native name)",
+   "https://en.wikipedia.org/wiki/North_Teke_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -231663,7 +231703,7 @@
  {
   "code": "thz",
   "name": "Tayart Tamajeq",
-  "autonym": null,
+  "autonym": "Tayərt",
   "iso_639_3": "thz",
   "glottocode": "taya1257",
   "scope": "LANGUAGE",
@@ -231688,6 +231728,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/thz.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Tayart Tamajeq (infobox native name)",
+   "https://en.wikipedia.org/wiki/Air_Tamajeq_language"
+  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -236522,7 +236566,7 @@
  {
   "code": "tog",
   "name": "Tonga",
-  "autonym": null,
+  "autonym": "ChiTonga",
   "iso_639_3": "tog",
   "glottocode": "tong1321",
   "scope": "LANGUAGE",
@@ -236547,6 +236591,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tog.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Tonga (infobox native name)",
+   "https://en.wikipedia.org/wiki/Tonga_language_%28Malawi%29"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -242003,7 +242051,7 @@
  {
   "code": "tvd",
   "name": "Tsuvadi",
-  "autonym": null,
+  "autonym": "tsɨVaɗi",
   "iso_639_3": "tvd",
   "glottocode": "tsuv1239",
   "scope": "LANGUAGE",
@@ -242028,6 +242076,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/tvd.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Tsuvadi (infobox native name)",
+   "https://en.wikipedia.org/wiki/Vadi_language"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -265039,7 +265091,7 @@
  {
   "code": "xnj",
   "name": "Ngoni",
-  "autonym": null,
+  "autonym": "Chingoni",
   "iso_639_3": "xnj",
   "glottocode": "tanz1241",
   "scope": "LANGUAGE",
@@ -265061,6 +265113,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/xnj.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Ngoni (infobox native name)",
+   "https://en.wikipedia.org/wiki/Ngoni_language_%28Tanzania%29"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "glottolog",
@@ -265171,7 +265227,7 @@
  {
   "code": "xnq",
   "name": "Ngoni",
-  "autonym": null,
+  "autonym": "Xingoni",
   "iso_639_3": "xnq",
   "glottocode": "moza1251",
   "scope": "LANGUAGE",
@@ -265193,6 +265249,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/xnq.json",
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Ngoni (infobox native name)",
+   "https://en.wikipedia.org/wiki/Ngoni_language_%28Mozambique%29"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "glottolog",
@@ -273972,7 +274032,7 @@
  {
   "code": "ymk",
   "name": "Makwe",
-  "autonym": null,
+  "autonym": "Kimakwe",
   "iso_639_3": "ymk",
   "glottocode": "makw1236",
   "scope": "LANGUAGE",
@@ -274002,6 +274062,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ymk.json",
   "note": "Speaker count from Wikipedia's Makwe language article (147,700, 2009–2017).",
+  "autonym_source": [
+   "Wikipedia: Makwe (infobox native name)",
+   "https://en.wikipedia.org/wiki/Makwe_language"
+  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",

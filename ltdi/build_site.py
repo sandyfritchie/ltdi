@@ -107,18 +107,34 @@ def udhr_samples() -> dict[str, list[list[str]]]:
         if r["language"] not in out:
             out[r["language"]] = [[r["text"], r["bcp47"], r["dir"], r["name"], r["url"], r["script"],
                                    names.get(r["script"].lower(), r["script"]), r["latin"], r["source"]]]
+    # Non-UDHR writing samples (Tatoeba / Wikipedia) for languages with no UDHR Article 1 text
+    non_udhr = DATA / "writing_samples.csv"
+    for r in csv.DictReader(non_udhr.open(encoding="utf-8")) if non_udhr.exists() else []:
+        if r["language"] not in out and r.get("text"):
+            out[r["language"]] = [[r["text"], r["bcp47"], r["dir"], r["credit"], r["url"], r["script"],
+                                   names.get(r["script"].lower(), r["script"]), "", r["source"], r["english"]]]
     return out
 
 
 def udhr_audio() -> dict[str, dict]:
-    """{language: {"mp3", "artist", "page", "licence", "seconds"}}: Article 1 of the Universal Declaration of Human
-    Rights read aloud, from Wikimedia Commons (data/udhr_audio.csv, ltdi.collectors.udhr_audio)."""
+    """{language: {"mp3", "artist", "page", "licence", "seconds", ...}}: Article 1 of the Universal Declaration of Human
+    Rights read aloud (data/udhr_audio.csv), or Wikitongues oral history recordings (data/wikitongues_audio.csv) where
+    no UDHR recording exists, all from Wikimedia Commons."""
+    out: dict[str, dict] = {}
     path = DATA / "udhr_audio.csv"
-    if not path.exists():
-        return {}
-    return {r["language"]: {"mp3": r["mp3"], "artist": r["artist"], "page": r["page"], "licence": r["licence"],
-                            "seconds": float(r["seconds"] or 0), "peaks": r.get("peaks") or ""}
-            for r in csv.DictReader(path.open(encoding="utf-8")) if r["mp3"]}
+    if path.exists():
+        for r in csv.DictReader(path.open(encoding="utf-8")):
+            if r["mp3"]:
+                out[r["language"]] = {"mp3": r["mp3"], "artist": r["artist"], "page": r["page"], "licence": r["licence"],
+                                      "seconds": float(r["seconds"] or 0), "peaks": r.get("peaks") or ""}
+    wt = DATA / "wikitongues_audio.csv"
+    if wt.exists():
+        for r in csv.DictReader(wt.open(encoding="utf-8")):
+            if r["mp3"] and r["language"] not in out:
+                out[r["language"]] = {"mp3": r["mp3"], "artist": r["artist"], "page": r["page"], "licence": r["licence"],
+                                      "seconds": float(r["seconds"] or 0), "peaks": r.get("peaks") or "",
+                                      "source": r.get("source") or "Wikitongues"}
+    return out
 
 
 def coverage(scores: dict) -> dict:
@@ -178,10 +194,10 @@ def coverage(scores: dict) -> dict:
         ["Endangerment level (LinguaMeta; Glottolog where it has none)", sum(1 for l in ranked if l.get("endangerment"))],
         ["Location on the map (LinguaMeta; Glottolog where it has none)", len(codes & geo_points)],
         ["Area on the map (Glottography)", len(codes & set(areas))],
-        ["Linguistic documentation (Glottolog, Lexibank, WALS, Grambank, PHOIBLE, UniMorph; not scored)", len(codes & set(doc))],
-        ["Speakers in another country from its census (UN Statistics Division, US Census Bureau, UK ONS)", len(codes & census)],
-        ["Writing sample: Article 1 of the UDHR (UDHR in XML; Wikisource where it has none)", len(codes & set(udhr_samples()))],
-        ["Article 1 of the UDHR read aloud (Wikimedia Commons)", len(codes & set(udhr_audio()))],
+        ["Linguistic documentation (Glottolog, Lexibank, WALS, Grambank, PHOIBLE, UniMorph, GRN; not scored)", len(codes & set(doc))],
+        ["Speakers in another country from its census (UNSD, US Census, UK ONS, IBGE, ABS, StatCan)", len(codes & census)],
+        ["Writing sample (UDHR in XML, Wikisource, Tatoeba, Wikipedia)", len(codes & set(udhr_samples()))],
+        ["Spoken audio sample (UDHR and Wikitongues on Wikimedia Commons)", len(codes & set(udhr_audio()))],
     ]
     return {"n": len(codes), "meta": meta,
             "data": [[i["label"], count[k]] for k, i in dims["data"]["indicators"].items()],
@@ -331,8 +347,9 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
         for r in csv.DictReader((DATA / "sensitivity.csv").open(encoding="utf-8")):
             rr[r["code"]] = [int(r["rank_p5"]), int(r["rank_p95"])]
     fam, isolates = families
-    from .demand import official
+    from .demand import language_literacy, official
     off = official()  # CLDR: official status by country (ltdi.demand)
+    lang_lit = language_literacy()  # CLDR: in-language literacy by country
     node_id: dict[str, int] = {}
     for p in fam.values():
         for g in p:
@@ -389,10 +406,17 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
             o = {k: v for k, v in o.items() if k not in ("teams", "missing", "starter", "id", *hoisted[o["key"]])}
             o["kit"] = [[k["indicator"], k["size"]] for k in o["kit"]]
             opps.append(o)
+        lit_map = lang_lit.get(l["code"])
+        lit_list = None
+        if lit_map:
+            spk_by_cc = {c["code"]: (c.get("speakers") or 0) for c in l["countries"]}
+            lit_list = [[cc, round(pct)] for cc, pct in sorted(lit_map.items(), key=lambda x: (-spk_by_cc.get(x[0], 0), x[0]))
+                        if cc not in NOT_PLACES]
         details[l["code"]] = {"dimensions": l["dimensions"], "facts": facts, "opportunities": opps,
                               **({"licensed": licensed[l["code"]]} if l["code"] in licensed else {}),
                               **({"hf": hf[l["code"]]} if l["code"] in hf else {}),
                               **({"kin": kin[l["code"]]} if l["code"] in kin else {}),
+                              **({"lit": lit_list} if lit_list else {}),
                               # once each: a name can come from two of the languages scored as one (Asante, in Twi and Akan)
                               **({"vn": ";".join(dict.fromkeys(r["name"] for r in variety_rows[l["code"]]))} if l["code"] in variety_rows else {}),
                               "reach_by_country": l["reach_by_country"],

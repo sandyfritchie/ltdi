@@ -521,14 +521,23 @@ def _va_needs(f: dict[str, Record], x: dict, offered: dict) -> list[list[str]]:
 DOCUMENT_STEPS = [["Record speakers, with consent", "Conversations, stories and word lists."],
                   ["Transcribe and translate the recordings", "With speakers, into a major language."],
                   ["Archive them openly", "In an endangered-language archive such as ELAR or PARADISEC."]]
+DOCUMENT_STEPS_STAGE_B = [
+    ["Check existing documentation and orthography",
+     "Start from the published grammar, lexicon or archive holdings in Glottolog and OLAC, and confirm spelling conventions with speakers."],
+    ["Create locale data and a keyboard layout",
+     "Publish a character set in SIL SLDR and a layout in Keyman or CLDR Keyboards so speakers can type easily."],
+    ["Build a first open text and speech collection",
+     "Digitise or transcribe everyday speech and texts with speakers' consent under an open licence."],
+]
+STAGE_B_MED = {"long_grammar", "grammar", "grammar_sketch", "phonology_or_text", "dictionary"}
 
 
 class _Lang:
     """What the rules know about one language: its facts, what's offered and what's available, and the
     cards found so far (out). find() runs the rules in turn; each adds its cards with add()."""
 
-    def __init__(self, f: dict[str, Record], std_name: str | None = None):
-        self.f, self.std_name, self.out = f, std_name, []
+    def __init__(self, f: dict[str, Record], std_name: str | None = None, doc: dict | None = None):
+        self.f, self.std_name, self.doc, self.out = f, std_name, doc or {}, []
         self.x = _effort_context(f)
         self.tech_cfg = load_config()["dimensions"]["tech"]["technologies"]
         # Open speech datasets for this language, largest first; they replace Common Voice in starter kits
@@ -648,13 +657,28 @@ def _rules_nothing_recorded(c: _Lang) -> bool:
     tagged_only = 0 < (_v(f, "hf_datasets") or 0) < 1
     if services_on or any(_v(f, i) for i in data_inds if not (i == "hf_datasets" and tagged_only)):
         return False
-    c.add("document", "collect", "data", "No data or technology found: start with documentation",
-          ("Apart from a few large multilingual collections that tag it among dozens of languages, none"
-           if tagged_only else "None") + " of the sources tracked records text, speech or any tool for this "
-          "language. Recordings and texts made with its speakers are where every technology starts. Some may "
-          "already exist in archives that no source here counts.", 1.0, [], "Nothing recorded yet")
-    for o in c.out:
-        o["steps"] = DOCUMENT_STEPS
+    med = c.doc.get("med")
+    if med in STAGE_B_MED:
+        label = c.doc.get("med_label") or "Linguistic description"
+        c.add("document", "collect", "data",
+              "Linguistic documentation exists, but no open digital data or tools yet",
+              f"Glottolog records a {label.lower()} for this language, but "
+              + ("apart from a few large multilingual collections that tag it among dozens of languages, none"
+                 if tagged_only else "none")
+              + " of the sources tracked records open text, speech or tools. Turning existing linguistic work "
+              "into a settled orthography, locale data, a keyboard layout and a first open text or speech "
+              "collection is the fastest path to technology.",
+              1.0, [], f"Nothing recorded yet ({label})")
+        for o in c.out:
+            o["steps"] = DOCUMENT_STEPS_STAGE_B
+    else:
+        c.add("document", "collect", "data", "No data or technology found: start with documentation",
+              ("Apart from a few large multilingual collections that tag it among dozens of languages, none"
+               if tagged_only else "None") + " of the sources tracked records text, speech or any tool for this "
+              "language. Recordings and texts made with its speakers are where every technology starts. Some may "
+              "already exist in archives that no source here counts.", 1.0, [], "Nothing recorded yet")
+        for o in c.out:
+            o["steps"] = DOCUMENT_STEPS
     return True
 
 
@@ -1034,13 +1058,13 @@ _RULES = (_rules_keyboard, _rules_speech_input, _rules_translation, _rules_llms,
 
 
 def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None = None,
-         std_name: str | None = None) -> list[dict]:
+         std_name: str | None = None, doc: dict | None = None) -> list[dict]:
     """All opportunities for one language's facts, each with a rule key, type, technology, title,
     detail, gap, evidence, teams, starter kit (indicators of open resources) and what's still missing.
     For a spoken variety served through the standard its speakers write, f has the standard's text
     technologies; own (its own facts) and std_name (the standard's name) add translation and LLM cards
     where no service lists the variety itself."""
-    c = _Lang(f, std_name)
+    c = _Lang(f, std_name, doc)
     if _rules_nothing_recorded(c):
         return c.out
     _rules_coverage(c)

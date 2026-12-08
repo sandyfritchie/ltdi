@@ -1,0 +1,308 @@
+category_id,category,language,speakers
+79906,1.1.1. Bororo,Bororo,1391
+79907,1.1.2. Umutina,Umutina,100
+79909,1.2.1. Brobó,Brobó,80
+79911,1.3.1. Apinayé,Apinayé,2657
+79912,1.3.2. Gavião Kykatejê,Gavião Kykatejê,84
+79913,1.3.3. Gavião Parkatêjê,Gavião Parkatêjê,173
+79914,1.3.4. Gavião Pykopjê,Gavião Pykopjê,20
+79915,1.3.5. Jê não especificado,Jê não especificado,813
+79916,1.3.6. Kaingang,Kaingang,27482
+79917,1.3.7. Kanela Apanyekrá,Kanela Apanyekrá,759
+79918,1.3.8. Kanela não especificado,Kanela não especificado,69
+79919,1.3.9. Kanela Rankokamekrá,Kanela Rankokamekrá,2313
+79920,1.3.10. Kayapó,Kayapó,8525
+79921,1.3.11. Kisêdjê,Kisêdjê,587
+79922,1.3.12. Krahô,Krahô,3623
+79923,1.3.13. Kreepyn-Katejê,Kreepyn-Katejê,4
+79924,1.3.14. Krenyê,Krenyê,39
+79925,1.3.15. Krikati,Krikati,1127
+79926,1.3.16. Mebêngôkre Kayapó,Mebêngôkre Kayapó,1291
+79927,1.3.17. Menkrangnoti,Menkrangnoti,63
+79928,1.3.18. Mentuktire,Mentuktire,18
+79929,1.3.19. Panará,Panará,560
+79930,1.3.20. Tapayuna,Tapayuna,144
+79931,1.3.21. Timbira,Timbira,195
+79932,1.3.22. Xacriabá,Xacriabá,263
+79933,1.3.23. Xavante,Xavante,21772
+79934,1.3.24. Xerente,Xerente,4005
+79935,1.3.25. Xikrin,Xikrin,2391
+79936,1.3.26. Xokléng,Xokléng,975
+79938,1.4.1. Kamakã,Kamakã,37
+79940,1.5.1. Karajá,Karajá,3571
+79941,1.5.2. Karajá Javaé,Karajá Javaé,1715
+79942,1.5.3. Xambioá,Xambioá,91
+79944,1.6.1. Dzubokuá,Dzubokuá,354
+79945,1.6.2. Kariri,Kariri,61
+79946,1.6.3. Kipéa,Kipéa,359
+79947,1.6.4. Xocó,Xocó,11
+79949,1.7.1. Krenák,Krenák,263
+79951,1.8.1. Maxakali,Maxakali,2409
+79952,1.8.2. Pataxó,Pataxó,5426
+79953,1.8.3. Pataxó Hã-Hã-Hãe,Pataxó Hã-Hã-Hãe,416
+79955,1.9.1. Ofayé,Ofayé,34
+79957,1.10.1. Rikbaktsa,Rikbaktsa,515
+79959,1.11.1. Yathê,Yathê,3250
+79966,1.12.1. Macro-Jê não especificado,Macro-Jê não especificado,180
+79969,2.1.1. Karitiana,Karitiana,313
+79971,2.2.1. Xipáya,Xipáya,261
+79972,2.2.2. Yudjá,Yudjá,212
+79974,2.3.1. Sateré-Mawé,Sateré-Mawé,15421
+79976,2.4.1. Aruá,Aruá,104
+79977,2.4.2. Gavião de Rondônia,Gavião de Rondônia,741
+79978,2.4.3. Paiter,Paiter,871
+79979,2.4.4. Salamãy,Salamãy,1
+79980,2.4.5. Tupi-Mondé,Tupi-Mondé,2530
+79981,2.4.6. Zoró,Zoró,784
+79983,2.5.1. Kuruáya,Kuruáya,112
+79984,2.5.2. Munduruku,Munduruku,12961
+79986,2.6.1. Puroborá,Puroborá,12
+79988,2.7.1. Arara de Rondônia (Arara Karo),Arara de Rondônia (Arara Karo),351
+79989,2.7.2. Ramarama não especificado,Ramarama não especificado,11
+79991,2.8.1. Ajuru,Ajuru,44
+79992,2.8.2. Akuntsu,Akuntsu,3
+79993,2.8.3. Makuráp,Makuráp,86
+79994,2.8.4. Sakurabiat,Sakurabiat,53
+79995,2.8.5. Tuparí,Tuparí,404
+79997,2.9.1. Amanayé,Amanayé,76
+79998,2.9.2. Anambé,Anambé,35
+79999,2.9.3. Apiaká,Apiaká,59
+80000,2.9.4. Araweté,Araweté,519
+80001,2.9.5. Asurini do Tocantins,Asurini do Tocantins,172
+80002,2.9.6. Asurini do Xingu,Asurini do Xingu,270
+80003,2.9.7. Avá Guarani,Avá Guarani,3503
+80004,2.9.8. Avá-Canoeiro,Avá-Canoeiro,34
+80005,2.9.9. Awa Guajá,Awa Guajá,626
+80006,2.9.10. Aweti,Aweti,267
+80007,2.9.11. Guajajara,Guajajara,29212
+80008,2.9.12. Guarani,Guarani,8235
+80009,2.9.13. Guarani Kaiowá,Guarani Kaiowá,38658
+80010,2.9.14. Guarani Mbya,Guarani Mbya,8538
+80011,2.9.15. Guarani Nhandeva,Guarani Nhandeva,6284
+80012,2.9.16. Jiahui,Jiahui,92
+80013,2.9.17. Juma,Juma,3
+80014,2.9.18. Ka'apor,Ka'apor,3816
+80015,2.9.19. Kaiabi (Kawaiwete),Kaiabi (Kawaiwete),1861
+80016,2.9.20. Kamayurá,Kamayurá,106
+80017,2.9.21. Kambéba,Kambéba,551
+80018,2.9.22. Kawahíba dos Amondáwa,Kawahíba dos Amondáwa,125
+80019,2.9.23. Kawahíba dos Karipuna,Kawahíba dos Karipuna,7
+80020,2.9.24. Kokama,Kokama,2476
+80021,2.9.25. Nheengatu,Nheengatu,13070
+80022,2.9.26. Parakanã (Awaeté Xeenga),Parakanã (Awaeté Xeenga),1995
+80023,2.9.27. Parintintim,Parintintim,101
+80024,2.9.28. Suruí do Pará,Suruí do Pará,504
+80025,2.9.29. Tapirapé,Tapirapé,972
+80026,2.9.30. Tembé,Tembé,1273
+80027,2.9.31. Tenetehára,Tenetehára,457
+80028,2.9.32. Tenharim,Tenharim,713
+80029,2.9.33. Tupi-Guarani,Tupi-Guarani,1143
+80030,2.9.34. Tupi-Kawahiwa não especificado,Tupi-Kawahiwa não especificado,55
+80031,2.9.35. Tupi-Potiguara,Tupi-Potiguara,1203
+80032,2.9.36. Wajãpi,Wajãpi,1618
+80033,2.9.37. Xetá,Xetá,11
+80034,2.9.38. Zo'é,Zo'é,311
+80036,2.10.1. Tupi não especificado,Tupi não especificado,1475
+80039,3.1.1. Arawá,Arawá,20
+80040,3.1.2. Banawá,Banawá,227
+80041,3.1.3. Dení,Dení,1660
+80042,3.1.4. Jamamadi,Jamamadi,555
+80043,3.1.5. Jarawára,Jarawára,162
+80044,3.1.6. Kulina Madijá,Kulina Madijá,6633
+80045,3.1.7. Paumarí,Paumarí,542
+80046,3.1.8. Suruwaha,Suruwaha,165
+80048,3.2.1. Apurinã,Apurinã,1862
+80049,3.2.2. Ashaninka,Ashaninka,1675
+80050,3.2.3. Baniwa,Baniwa,6338
+80051,3.2.4. Enawenê-Nawê,Enawenê-Nawê,955
+80052,3.2.5. Kaixana,Kaixana,109
+80053,3.2.6. Kinikinau,Kinikinau,23
+80054,3.2.7. Kuripako,Kuripako,2056
+80055,3.2.8. Manchineri,Manchineri,1338
+80056,3.2.9. Mawayána,Mawayána,10
+80057,3.2.10. Mehináku,Mehináku,326
+80058,3.2.11. Palikur,Palikur,1541
+80059,3.2.12. Paresí,Paresí,1964
+80060,3.2.13. Tariana,Tariana,257
+80061,3.2.14. Terena,Terena,9570
+80062,3.2.15. Wapixana,Wapixana,5191
+80063,3.2.16. Warekena,Warekena,9
+80064,3.2.17. Waura,Waura,610
+80065,3.2.18. Wayuu,Wayuu,27
+80066,3.2.19. Yawalapití,Yawalapití,14
+80067,3.2.20. Aruak não especificado,Aruak não especificado,162
+80069,3.3.1. Bora não especificado,Bora não especificado,4
+80070,3.3.2. Miránha,Miránha,86
+80072,3.4.1. Chiquitáno,Chiquitáno,137
+80074,3.5.1. Kadiwéu,Kadiwéu,891
+80076,3.6.1. Arikapú,Arikapú,15
+80077,3.6.2. Djeoromitxí-Jaboti,Djeoromitxí-Jaboti,69
+80079,3.7.1. Akawaio,Akawaio,17
+80080,3.7.2. Akuriyó,Akuriyó,5
+80081,3.7.3. Apalai,Apalai,899
+80082,3.7.4. Arara do Pará,Arara do Pará,559
+80083,3.7.5. Arekuna,Arekuna,50
+80084,3.7.6. Bakairi,Bakairi,996
+80085,3.7.7. Faruk'woto,Faruk'woto,89
+80086,3.7.8. Galibi Kali'na,Galibi Kali'na,113
+80087,3.7.9. Hixkaryana,Hixkaryana,1216
+80088,3.7.10. Ikpeng,Ikpeng,574
+80089,3.7.11. Ingarikó,Ingarikó,1705
+80090,3.7.12. Kalapalo,Kalapalo,846
+80091,3.7.13. Kamarakoto,Kamarakoto,38
+80092,3.7.14. Karib não especificado,Karib não especificado,456
+80093,3.7.15. Katwena,Katwena,90
+80094,3.7.16. Katxuyana,Katxuyana,674
+80095,3.7.17. Kuikuro,Kuikuro,778
+80096,3.7.18. Makuxí,Makuxí,7530
+80097,3.7.19. Matipú,Matipú,9
+80098,3.7.20. Nahukuá,Nahukuá,156
+80099,3.7.21. Patamóna,Patamóna,450
+80100,3.7.22. Taurepang,Taurepang,2170
+80101,3.7.23. Tiriyó,Tiriyó,2043
+80102,3.7.24. Tunayana,Tunayana,10
+80103,3.7.25. Wai Wai,Wai Wai,3603
+80104,3.7.26. Waimiri Atroari,Waimiri Atroari,2242
+80105,3.7.27. Wayana,Wayana,462
+80106,3.7.28. Xerewyana,Xerewyana,11
+80107,3.7.29. Ye'kwana,Ye'kwana,908
+80109,3.8.1. Kanamarí,Kanamarí,3558
+80110,3.8.2. Katawixí,Katawixí,1
+80111,3.8.3. Katukina do Rio Biá (Pedá Djapá),Katukina do Rio Biá (Pedá Djapá),755
+80113,3.9.1. Múra,Múra,437
+80114,3.9.2. Pirahã,Pirahã,801
+80115,3.9.3. Warapakai,Warapakai,33
+80117,3.10.1. Dâw,Dâw,144
+80118,3.10.2. Hupd'äh,Hupd'äh,2209
+80119,3.10.3. Nadëb,Nadëb,686
+80120,3.10.4. Puinave,Puinave,9
+80121,3.10.5. Yuhupdëh,Yuhupdëh,754
+80123,3.11.1. Alantesú,Alantesú,91
+80124,3.11.2. Hahaintesu,Hahaintesu,92
+80125,3.11.3. Halotesu,Halotesu,19
+80126,3.11.4. Kithaulu,Kithaulu,13
+80127,3.11.5. Latundê,Latundê,7
+80128,3.11.6. Mamaindê,Mamaindê,341
+80129,3.11.7. Manduka,Manduka,18
+80130,3.11.8. Nambikwára,Nambikwára,1048
+80131,3.11.9. Negarotê,Negarotê,163
+80132,3.11.10. Sabanê,Sabanê,36
+80133,3.11.11. Tawandê,Tawandê,32
+80134,3.11.12. Waikisu,Waikisu,29
+80135,3.11.13. Wasusu,Wasusu,129
+80137,3.12.1. Arara do Acre (Arara Shawãdawa),Arara do Acre (Arara Shawãdawa),208
+80138,3.12.2. Kaxarari,Kaxarari,326
+80139,3.12.3. Kaxinawá,Kaxinawá,9493
+80140,3.12.4. Korubo,Korubo,204
+80141,3.12.5. Kulina Pano,Kulina Pano,76
+80142,3.12.6. Marúbo,Marúbo,2171
+80143,3.12.7. Mastanawa,Mastanawa,5
+80144,3.12.8. Matís,Matís,575
+80145,3.12.9. Matsés,Matsés,1374
+80146,3.12.10. Mayoruna,Mayoruna,1105
+80147,3.12.11. Noke Vana,Noke Vana,950
+80148,3.12.12. Nukiní,Nukiní,83
+80149,3.12.13. Pano não especificado,Pano não especificado,42
+80150,3.12.14. Poyanáwa,Poyanáwa,252
+80151,3.12.15. Shanenáwa,Shanenáwa,415
+80152,3.12.16. Yamináwa,Yamináwa,1461
+80153,3.12.17. Yawanawá,Yawanawá,519
+80155,3.13.1. Arapaso,Arapaso,9
+80156,3.13.2. Bará,Bará,57
+80157,3.13.3. Barasána,Barasána,36
+80158,3.13.4. Desána,Desána,261
+80159,3.13.5. Karapanã,Karapanã,23
+80160,3.13.6. Kubeo,Kubeo,646
+80161,3.13.7. Makúna,Makúna,178
+80162,3.13.8. Mirititapuia,Mirititapuia,3
+80163,3.13.9. Piratapuia (Waikhana),Piratapuia (Waikhana),200
+80164,3.13.10. Siriano (Siriãmahsã),Siriano (Siriãmahsã),33
+80165,3.13.11. Tanimuka,Tanimuka,12
+80166,3.13.12. Tukano,Tukano,12435
+80167,3.13.13. Tuyúca,Tuyúca,751
+80168,3.13.14. Wanano,Wanano,761
+80170,3.14.1. Kujubim,Kujubim,7
+80171,3.14.2. Torá,Torá,4
+80172,3.14.3. Txapakura não especificado,Txapakura não especificado,1088
+80173,3.14.4. Oro At,Oro At,182
+80174,3.14.5. Oro Eo,Oro Eo,147
+80175,3.14.6. Oro Mon,Oro Mon,18
+80176,3.14.7. Oro Náo,Oro Náo,1892
+80177,3.14.8. Oro Waram,Oro Waram,476
+80178,3.14.9. Oro Waram Xijein,Oro Waram Xijein,81
+80179,3.14.10. Oro Win,Oro Win,20
+80180,3.14.11. Pakaa Nova (Wari'),Pakaa Nova (Wari'),80
+80182,3.15.1. Witóto,Witóto,27
+80184,3.16.1. Ninám,Ninám,888
+80185,3.16.2. Sanumá,Sanumá,3561
+80186,3.16.3. Xiriana,Xiriana,645
+80187,3.16.4. Xirixana,Xirixana,175
+80188,3.16.5. Yanomami,Yanomami,19174
+80189,3.16.6. Yanomán,Yanomán,531
+80192,4.1.1. Aikanã,Aikanã,200
+80193,4.1.2. Akroá Gamela,Akroá Gamela,17
+80194,4.1.3. Guató,Guató,70
+80195,4.1.4. Irántxe,Irántxe,24
+80196,4.1.5. Kanoé,Kanoé,17
+80197,4.1.6. Kwazá,Kwazá,25
+80198,4.1.7. Menkü (Myky Manoki),Menkü (Myky Manoki),144
+80199,4.1.8. Ruãynyn'reue,Ruãynyn'reue,38
+80200,4.1.9. Tikúna,Tikúna,51978
+80201,4.1.10. Trumái,Trumái,208
+80202,4.1.11. Xukuru,Xukuru,370
+80203,4.1.12. Xukurú-Kariri,Xukurú-Kariri,33
+80206,5.1.1. Creole do Amapá,Creole do Amapá,96
+80207,5.1.2. Kheuól Galibí Marwórno,Kheuól Galibí Marwórno,679
+80208,5.1.3. Kheuól Karipuna,Kheuól Karipuna,1726
+80209,5.1.4. Patuá (Crioula),Patuá (Crioula),1875
+80212,6.1.1. Aconã,Aconã,59
+80213,6.1.2. Anacé,Anacé,14
+80214,6.1.3. Arapium,Arapium,10
+80215,6.1.4. Atikum,Atikum,137
+80216,6.1.5. Borari,Borari,12
+80217,6.1.6. Botocudo,Botocudo,6
+80218,6.1.7. Bremem Taipwenya,Bremem Taipwenya,32
+80219,6.1.8. Kaimbé,Kaimbé,3
+80220,6.1.9. Kambiwá,Kambiwá,21
+80221,6.1.10. Kambiwá-Pipipã,Kambiwá-Pipipã,1
+80222,6.1.11. Kanindé,Kanindé,3
+80223,6.1.12. Kapinawá,Kapinawá,28
+80224,6.1.13. Karapotó,Karapotó,12
+80225,6.1.14. Kariri-Xocó,Kariri-Xocó,127
+80226,6.1.15. Kaxixó,Kaxixó,4
+80227,6.1.16. Kiriri,Kiriri,23
+80228,6.1.17. Kumaruara,Kumaruara,9
+80229,6.1.18. Kwaytikindo (Puri),Kwaytikindo (Puri),67
+80230,6.1.19. Maraguá,Maraguá,69
+80231,6.1.20. Maytapu,Maytapu,9
+80232,6.1.21. Nawa,Nawa,41
+80233,6.1.22. Paiaku (Jenipapo-Kanindé),Paiaku (Jenipapo-Kanindé),27
+80234,6.1.23. Pankará,Pankará,32
+80235,6.1.24. Pankararé,Pankararé,31
+80236,6.1.25. Pankararú,Pankararú,190
+80237,6.1.26. Pitaguari,Pitaguari,54
+80238,6.1.27. Sabujá,Sabujá,16
+80239,6.1.28. Tabajara,Tabajara,47
+80240,6.1.29. Tapajós,Tapajós,14
+80241,6.1.30. Tapeba,Tapeba,96
+80242,6.1.31. Tapuia,Tapuia,62
+80243,6.1.32. Tremembé,Tremembé,43
+80244,6.1.33. Truká,Truká,79
+80245,6.1.34. Tupinambá,Tupinambá,1877
+80246,6.1.35. Tupinambarana,Tupinambarana,13
+80247,6.1.36. Tupiniquim,Tupiniquim,86
+80248,6.1.37. Tuxá,Tuxá,41
+80249,6.1.38. Tuxi,Tuxi,4
+80250,6.1.39. Wassú,Wassú,10
+80251,6.1.40. Ybutritê,Ybutritê,29
+80252,6.1.41. Ypy,Ypy,54
+80255,7.1.1. Língua de Sinais Kiriri,Língua de Sinais Kiriri,1
+80256,7.1.2. Língua de Sinais Terena,Língua de Sinais Terena,1
+80257,7.1.3. Língua de Sinais Urubu Ka’apor,Língua de Sinais Urubu Ka’apor,9
+80260,8.1.1. Aimara,Aimara,1292
+80261,8.1.2. Eñepá,Eñepá,53
+80262,8.1.3. Mapuche,Mapuche,25
+80263,8.1.4. Outra língua das Américas,Outra língua das Américas,71
+80264,8.1.5. Quechua,Quechua,770
+80265,8.1.6. Quíchua,Quíchua,130
+80267,8.1.7. Warao,Warao,4329

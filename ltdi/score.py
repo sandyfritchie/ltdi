@@ -437,6 +437,7 @@ def main() -> None:
     text_techs = set(cfg.get("written_standard", {}).get("technologies", []))
     std_tech: dict[str, dict] = {}
     names = {l["code"]: l["name"] for l in langs}
+    docs = json.loads((DATA / "documentation.json").read_text(encoding="utf-8")) if (DATA / "documentation.json").exists() else {}
     for lang in langs:
         code = lang["code"]
         facts_l = by_lang.get(code, {})
@@ -455,7 +456,8 @@ def main() -> None:
         opp_facts = {i: f for i, f in eff.items() if i not in data_inds} | {i: f for i, f in facts_l.items() if i in data_inds}
         # An extinct language keeps its page and scores but has no speakers to reach, so no opportunities
         std_name = names.get(std) if inherited_here else None
-        opps = [] if lang.get("extinct") else rank(lang, find(opp_facts, own=facts_l if std_name else None, std_name=std_name),
+        opps = [] if lang.get("extinct") else rank(lang, find(opp_facts, own=facts_l if std_name else None,
+                                                              std_name=std_name, doc=docs.get(code)),
                                                    s, opp_facts, floors)
         if std_name:  # the standard's own text gaps (a service that lacks Arabic OCR) are the standard's cards, not the
             # variety's: it keeps only the cards for adapting the standard's tools ("-variety") for those technologies

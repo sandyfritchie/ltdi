@@ -157,4 +157,87 @@ gb,British Sign Language,-,Sign language (not in LTDI spoken-language scope)
 gb,Any sign communication system,-,Sign language
 gb,Northern European language (non EU),-,Group label
 gb,Oceanic or Australian language,-,Group label
-
+br,Tikúna,tca,IBGE Censo 2022 Table 10423
+br,Guarani Kaiowá,kgk,IBGE Censo 2022 Table 10423
+br,Guajajara,gub,IBGE Censo 2022 Table 10423
+br,Munduruku,myu,IBGE Censo 2022 Table 10423
+br,Tukano,tuo,IBGE Censo 2022 Table 10423
+br,Terena,ter,IBGE Censo 2022 Table 10423
+br,Guarani Mbya,gun,IBGE Censo 2022 Table 10423
+br,Makuxí,mbc,IBGE Censo 2022 Table 10423
+br,Kulina Madijá,cul,IBGE Censo 2022 Table 10423
+br,Guarani Nhandeva,nhd,IBGE Censo 2022 Table 10423
+br,Avá Guarani,nhd,IBGE Censo 2022 Table 10423
+br,Wapixana,wap,IBGE Censo 2022 Table 10423
+br,Xerente,xer,IBGE Censo 2022 Table 10423
+br,Yathê,fun,IBGE Censo 2022 Table 10423 (Fulniô)
+br,Kokama,cod,IBGE Censo 2022 Table 10423
+br,Maxakali,mbl,IBGE Censo 2022 Table 10423
+br,Kanela Rankokamekrá,ram,IBGE Censo 2022 Table 10423 (Canela)
+br,Hupd'äh,jup,IBGE Censo 2022 Table 10423 (Hupdë)
+br,Taurepang,aoc,IBGE Censo 2022 Table 10423 (Pemon)
+br,Kuripako,kpc,IBGE Censo 2022 Table 10423
+br,Parakanã (Awaeté Xeenga),pak,IBGE Censo 2022 Table 10423
+br,Oro Náo,pav,IBGE Censo 2022 Table 10423 (Pakaásnovos / Wari')
+br,Kheuól Karipuna,kmv,IBGE Censo 2022 Table 10423 (Karipúna Creole French)
+br,Kaiabi (Kawaiwete),kyz,IBGE Censo 2022 Table 10423
+br,Karajá Javaé,kpj,IBGE Censo 2022 Table 10423 (Karajá)
+br,Ingarikó,pbc,IBGE Censo 2022 Table 10423 (Patamona / Kapóng)
+br,Wajãpi,oym,IBGE Censo 2022 Table 10423 (Wayampi)
+br,Yamináwa,yaa,IBGE Censo 2022 Table 10423
+br,Manchineri,mpd,IBGE Censo 2022 Table 10423
+br,Aimara,ay,IBGE Censo 2022 Table 10423
+br,Mebêngôkre Kayapó,txu,IBGE Censo 2022 Table 10423
+br,Krikati,xri,IBGE Censo 2022 Table 10423
+br,Nambikwára,nab,IBGE Censo 2022 Table 10423
+br,Pataxó,-,Extinct in LTDI (pth)
+br,Tupinambá,-,Extinct in LTDI (tpn)
+br,Tupi não especificado,-,Group label
+br,Txapakura não especificado,-,Group label
+br,Tupi-Guarani,-,Group label
+br,Tupi-Mondé,-,Group label
+br,Tupi-Potiguara,-,Group label
+br,Patuá (Crioula),-,Ambiguous creole label
+au,Persian (excluding Dari),fa,ABS Census 2021
+au,Hazaraghi,haz,ABS Census 2021
+au,Auslan,-,Sign language (not in LTDI spoken-language scope)
+au,Maori (New Zealand),mi,ABS Census 2021
+au,Dinka,dib dik dip diw dks,ABS Census 2021 (macrolanguage)
+au,Yumplatok (Torres Strait Creole),tcs,ABS Census 2021
+au,Chin Haka,cnh,ABS Census 2021
+au,Maori (Cook Island),rar,ABS Census 2021
+au,Fijian Hindustani,hif,ABS Census 2021
+au,Tok Pisin (Neomelanesian),tpi,ABS Census 2021
+au,Kirundi (Rundi),rn,ABS Census 2021
+au,Uygur,ug,ABS Census 2021
+au,Kunwinjku,gup,ABS Census 2021 (Gunwinggu)
+au,Kinyarwanda (Rwanda),rw,ABS Census 2021
+au,Luritja,piu,ABS Census 2021 (Pintupi-Luritja)
+au,Ilonggo (Hiligaynon),hil,ABS Census 2021
+ca,Punjabi (Panjabi),pa,StatCan Census 2021 Table 98-10-0175-01
+ca,Yue (Cantonese),yue,StatCan Census 2021 Table 98-10-0175-01
+ca,Khmer (Cambodian),km,StatCan Census 2021 Table 98-10-0175-01
+ca,Sinhala (Sinhalese),si,StatCan Census 2021 Table 98-10-0175-01
+ca,Akan (Twi),ak,StatCan Census 2021 Table 98-10-0175-01
+ca,Wu (Shanghainese),wuu,StatCan Census 2021 Table 98-10-0175-01
+ca,Rundi (Kirundi),rn,StatCan Census 2021 Table 98-10-0175-01
+ca,Innu (Montagnais),moe,StatCan Census 2021 Table 98-10-0175-01
+ca,Slovene (Slovenian),sl,StatCan Census 2021 Table 98-10-0175-01
+ca,Kinyarwanda (Rwanda),rw,StatCan Census 2021 Table 98-10-0175-01
+ca,Kacchi,kfr,StatCan Census 2021 Table 98-10-0175-01
+ca,Nehiyawewin (Plains Cree),crk,StatCan Census 2021 Table 98-10-0175-01
+ca,American Sign Language,-,Sign language (not in LTDI spoken-language scope)
+ca,Iyiyiw-Ayimiwin (Northern East Cree),crl,StatCan Census 2021 Table 98-10-0175-01
+ca,Vlaams (Flemish),vls,StatCan Census 2021 Table 98-10-0175-01
+ca,Nihithawiwin (Woods Cree),cwd,StatCan Census 2021 Table 98-10-0175-01
+ca,Nehinawewin (Swampy Cree),csw,StatCan Census 2021 Table 98-10-0175-01
+ca,Bikol,bcl,StatCan Census 2021 Table 98-10-0175-01
+ca,Bilen,byn,StatCan Census 2021 Table 98-10-0175-01
+ca,Éwé,ee,StatCan Census 2021 Table 98-10-0175-01
+ca,Ganda,lg,StatCan Census 2021 Table 98-10-0175-01
+ca,Saulteau (Western Ojibway),ojw,StatCan Census 2021 Table 98-10-0175-01
+ca,Dinka,dib dik dip diw dks,StatCan Census 2021 Table 98-10-0175-01
+ca,Bamanankan,bm,StatCan Census 2021 Table 98-10-0175-01
+ca,Tlicho (Dogrib),dgr,StatCan Census 2021 Table 98-10-0175-01
+ca,Merina,mg,StatCan Census 2021 Table 98-10-0175-01
+ca,Coptic,-,Extinct/liturgical in LTDI (cop)

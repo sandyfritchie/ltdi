@@ -30,6 +30,18 @@ OVERRIDES = {
     # when adequate arrangements have been made therefor." CLDR marks Yoruba official, not Hausa or Igbo.
     ("ha", "ng"): ("o", "Constitution of the Federal Republic of Nigeria 1999, section 55"),
     ("ig", "ng"): ("o", "Constitution of the Federal Republic of Nigeria 1999, section 55"),
+    # CLDR assigns Afghanistan's official status to Persian (fa) rather than Dari (prs).
+    ("prs", "af"): ("o", "Constitution of Afghanistan 2004, article 16"),
+    # Oromo and Afar are official regional languages and federal working languages of Ethiopia (2020).
+    ("om", "et"): ("o", "Ethiopia Council of Ministers federal working language resolution (2020); Oromia Constitution"),
+    ("aa", "et"): ("o", "Ethiopia Council of Ministers federal working language resolution (2020); Afar Constitution"),
+    # Seychellois Creole is one of Seychelles' three national/official languages alongside English and French.
+    ("crs", "sc"): ("o", "Constitution of the Republic of Seychelles 1993, article 4"),
+    # Cook Islands Maori is an official language of the Cook Islands alongside English.
+    ("rar", "ck"): ("o", "Te Reo Maori Act 2003 (Cook Islands)"),
+    # Mali (2023 Constitution, art. 31) and Burkina Faso (2023 Constitutional amendment) made national languages official.
+    ("bm", "ml"): ("o", "Constitution of the Republic of Mali 2023, article 31"),
+    ("mos", "bf"): ("o", "Constitution of Burkina Faso (amended December 2023), article 35"),
 }
 OVERRIDE_URL = "https://nigeriareposit.nln.gov.ng/handle/20.500.14186/466"  # National Library of Nigeria's copy
 
