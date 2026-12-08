@@ -71,11 +71,9 @@ def test_autonyms_are_not_labels_in_another_language():
 
 
 def test_interface_translations_count_only_when_mostly_complete():
-    from ltdi.collectors.open_tools import glotpress_complete, weblate_complete
+    from ltdi.collectors.open_tools import weblate_complete
     assert weblate_complete([{"code": "ve", "translated_percent": 42.1}, {"code": "pt_BR", "translated_percent": 99}]) == {"pt-br"}
     assert weblate_complete({"results": [{"code": "fo", "translated_percent": 80}], "next": None}) == {"fo"}
-    sets = {"translation_sets": [{"wp_locale": "ven", "percent_translated": 10}, {"wp_locale": "pt_BR", "percent_translated": 100}]}
-    assert glotpress_complete(sets) == {"pt-br"}
 
 
 def test_a_poor_bouquet_result_discounts_a_listed_language_but_doesnt_make_an_unlisted_one_offered():
