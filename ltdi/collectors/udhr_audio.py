@@ -35,7 +35,7 @@ CATEGORIES = ["Category:Audio recordings of Article 1 of the Universal Declarati
               "Category:Audiorecordings of Article 1 of the Universal Declaration of Human Rights"]
 OUT = DATA / "udhr_audio.csv"
 FIELDS = ["language", "file", "mp3", "seconds", "licence", "artist", "how", "page", "peaks"]
-MIN_SECONDS, MAX_SECONDS = 6, 120  # Article 1 read aloud: about 10 to 40 seconds
+MIN_SECONDS, MAX_SECONDS = 6, 25  # Article 1 read aloud: concise formal readings up to 25 seconds
 
 
 def api(params: dict) -> dict:

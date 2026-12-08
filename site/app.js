@@ -1496,7 +1496,7 @@ function sourcesPanel(l) {
   for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${sm[8] ? safeUrl(sm[4]) : `${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml`}" target="_blank" rel="noopener">${esc(sm[8] || 'UDHR in XML')}</a></td>
     <td></td><td class="det">${esc(sm[9] ? (sm[8] === 'Wikipedia' ? 'Opening sentence' : 'Example sentence') : 'Article 1')}</td><td>${esc(sm[3])}</td></tr>`);
   if (l.hear && l.hear.mp3) info.push(`<tr><td><b>Recording</b></td><td><a href="${safeUrl(l.hear.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></td>
-    <td></td><td class="det">${esc(l.hear.source === 'Wikitongues' ? 'Oral history (Wikitongues)' : 'Article 1')}</td><td>${esc(l.hear.licence || '')}</td></tr>`);
+    <td></td><td class="det">Article 1</td><td>${esc(l.hear.licence || '')}</td></tr>`);
   // the same columns as the table above, named for screen readers
   const infoTable = info.length ? `<div class="prov-speech"><h4>Language information</h4><div class="ptable"><table class="pt-main">${PT_COLS}${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes']).replace('<thead>', '<thead class="sr">')}<tbody>${info.join('')}</tbody></table></div></div>` : '';
   if (groups.length) body = `<div class="ptable"><table class="pt-main">${PT_COLS}${head(['Item', 'Source', 'Retrieved', 'Detail', 'Notes'])}${groups.join('')}</table></div>${marks ? `<p class="mkey">${markKey(marks)}</p>` : ''}`;
@@ -1656,8 +1656,8 @@ function sampleBlock(l) {
   </figure>`;
   }).join('');
 }
-// Hear the language: Article 1 of the Universal Declaration of Human Rights read aloud, or a Wikitongues oral
-// history recording, from Wikimedia Commons, with its waveform coloured in as it plays; a click seeks
+// Hear the language: Article 1 of the Universal Declaration of Human Rights read aloud, from Wikimedia Commons,
+// with its waveform coloured in as it plays; a click seeks
 const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 function waveSvg(peaks) {
   const vs = peaks ? [...peaks].map(c => parseInt(c, 36) / 35) : Array(72).fill(0.15), H = 32;
@@ -1669,24 +1669,20 @@ function waveSvg(peaks) {
 function hearBlock(l) {
   const h = l.hear;
   if (!h || !h.mp3) return '';
-  const wt = h.source === 'Wikitongues';
   // a Creative Commons licence that asks for credit is shown with the recording, as it requires
   const cc = /^CC BY/.test(h.licence || '') ? `, ${esc(h.licence)}` : '';
-  const hasName = h.artist && !/^(unknown|anonymous|wikitongues)/i.test(h.artist);
-  const who = hasName ? `${wt ? 'Spoken' : 'Read'} by <a href="${safeUrl(h.page)}" target="_blank" rel="noopener">${esc(h.artist)}</a>`
+  const who = h.artist && !/^(unknown|anonymous)/i.test(h.artist) ? `Read by <a href="${safeUrl(h.page)}" target="_blank" rel="noopener">${esc(h.artist)}</a>`
     : `<a href="${safeUrl(h.page)}" target="_blank" rel="noopener">Recording</a>`;
   const wave = waveSvg(h.peaks), secs = Math.round(h.seconds);
-  const cap = wt ? '<p class="hear-cap">Oral history recording (Wikitongues)</p>'
-    : (l.samples ? '' : '<p class="hear-cap">Article 1 of the Universal Declaration of Human Rights</p>');
-  const where = wt ? 'via Wikitongues on Wikimedia Commons' : 'on Wikimedia Commons';
-  return `<div class="hear" role="group" aria-label="${wt ? 'Hear an oral history recording' : 'Hear Article 1 read aloud'}">${cap}
+  return `<div class="hear" role="group" aria-label="Hear Article 1 read aloud">${l.samples ? '' : `
+    <p class="hear-cap">Article 1 of the Universal Declaration of Human Rights</p>`}
     <div class="player" data-src="${esc(h.mp3)}" data-secs="${h.seconds}">
       <button type="button" class="play" aria-label="Play"><span class="ico" aria-hidden="true"></span></button>
       <div class="wave" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="${secs}" aria-valuenow="0" aria-valuetext="0:00 of ${mmss(secs)}">
         <div class="w-base">${wave}</div><div class="w-done">${wave}</div></div>
       <span class="ptime">${mmss(secs)}</span>
     </div>
-    <div class="hear-src">${who} ${where}${cc}</div></div>`;
+    <div class="hear-src">${who} on Wikimedia Commons${cc}</div></div>`;
 }
 let hearAudio = null;
 // Each time a page is drawn, its player gets a fresh audio object bound to its own elements: an earlier one

@@ -143,3 +143,15 @@ def test_derived_records_match_languages_json():
         assert not (required - seen), f"{fn} missing languages from languages.json: {sorted(required - seen)[:10]}"
         assert not (seen - all_codes), f"{fn} has stale languages not in languages.json: {sorted(seen - all_codes)[:10]}"
 
+
+def test_audio_matches_text_and_is_short():
+    """Audio samples stay concise (<= 25s) and are never paired with a non-matching writing sample."""
+    from ltdi.build_site import udhr_audio, udhr_samples
+    audio = udhr_audio()
+    samples = udhr_samples()
+    too_long = [(c, a["seconds"]) for c, a in audio.items() if not (0 < a["seconds"] <= 25)]
+    assert not too_long, f"audio clips exceeding 25s: {too_long[:10]}"
+    mismatched = [c for c in audio if c in samples and any(len(sm) >= 10 and sm[9] for sm in samples[c])]
+    assert not mismatched, f"languages pairing non-UDHR text with UDHR audio: {mismatched}"
+
+
