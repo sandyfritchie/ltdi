@@ -54,13 +54,12 @@ def links(page: str, base: str = PAGE) -> dict[str, str]:
 
 
 def rows(data) -> list[dict]:
-    """The list's rows as dicts, whether it's a list of objects, a list with a header row, or either
-    wrapped in an object."""
-    if isinstance(data, dict):
-        lists = [v for v in data.values() if isinstance(v, list)]
-        if len(lists) != 1:
-            raise ValueError(f"expected one list in the object, found keys {list(data)[:10]}")
-        data = lists[0]
+    """The list's rows as dicts, whether it's a list of objects or a list with a header row, either one
+    wrapped in objects of one key."""
+    while isinstance(data, dict):  # GRN's: {"data": {"ROLVCodes": [...]}}
+        if len(data) != 1:
+            raise ValueError(f"expected one key in the object, found {list(data)[:10]}")
+        data = next(iter(data.values()))
     if not data:
         return []
     if isinstance(data[0], dict):
