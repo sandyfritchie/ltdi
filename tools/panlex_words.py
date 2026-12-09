@@ -262,7 +262,13 @@ These files exist to show what PanLex holds for each language, now that PanLex's
 Built by tools/panlex_words.py."""
 
 
+# GitHub allows about 500 uploads an hour (its secondary rate limit), so files go up one at a time, spaced
+# out, and those already there at the same size are skipped: a run that stops partway can be run again
+SPACING = 7.5
+
+
 def upload(out: Path, index: list[dict]) -> None:
+    import time
     for tag, lo, hi in RELEASES:
         body = RELEASE_NOTES.format(lo=lo, hi=hi, dataset=DATASET, revision=REVISION)
         title = f"PanLex words and translations, languages {lo}–{hi}"
@@ -270,9 +276,42 @@ def upload(out: Path, index: list[dict]) -> None:
             subprocess.run(["gh", "release", "create", tag, "-R", REPO, "--title", title, "--notes", body, "--latest=false"], check=True)
         else:
             subprocess.run(["gh", "release", "edit", tag, "-R", REPO, "--title", title, "--notes", body], check=True)
-        paths = [str(out / ASSET.format(code=r["language"])) for r in index if release_for(r["language"]) == tag]
-        for i in range(0, len(paths), 50):
-            subprocess.run(["gh", "release", "upload", tag, "-R", REPO, "--clobber", *paths[i:i + 50]], check=True)
+        rid = subprocess.run(["gh", "api", f"repos/{REPO}/releases/tags/{tag}", "--jq", ".id"],
+                             check=True, capture_output=True, text=True).stdout.strip()
+        have = dict(line.split("\t") for line in subprocess.run(
+            ["gh", "api", "--paginate", f"repos/{REPO}/releases/{rid}/assets?per_page=100", "--jq", '.[] | "\\(.name)\t\\(.size)"'],
+            check=True, capture_output=True, text=True).stdout.split("\n") if line)
+        for r in index:
+            if release_for(r["language"]) != tag:
+                continue
+            path = out / ASSET.format(code=r["language"])
+            if have.get(path.name) == str(path.stat().st_size):
+                continue
+            for attempt in range(10):
+                if not subprocess.run(["gh", "release", "upload", tag, "-R", REPO, "--clobber", str(path)]).returncode:
+                    break
+                time.sleep(60 * (attempt + 1))
+            else:
+                raise RuntimeError(f"couldn't upload {path.name}")
+            time.sleep(SPACING)
+
+
+def summary(index: list[dict]) -> None:
+    from collections import Counter
+    n = sum(r["entries"] for r in index)
+    small = [r for r in index if r["entries"] <= 100_000]
+    print(f"{len(index)} files; {n:,} entries; translated: English {sum(r['english'] for r in index) / n:.0%}, "
+          f"either {sum(r['with_either'] for r in index) / n:.0%}", file=sys.stderr)
+    share = lambda k: sorted(r[k] / r["entries"] for r in small)
+    for k in ("english", "with_either"):
+        v = share(k)
+        print(f"  languages up to 100,000 entries ({len(v)}), {k}: median {v[len(v) // 2]:.0%}, "
+              f"quartiles {v[len(v) // 4]:.0%}–{v[3 * len(v) // 4]:.0%}", file=sys.stderr)
+    print("  third languages:", Counter(r["third"] or "none" for r in index).most_common(25), file=sys.stderr)
+    for code in ("mxk", "ifk", "aa", "qu", "ay"):
+        r = next((r for r in index if r["language"] == code), None)
+        if r:
+            print("  ", r, file=sys.stderr)
 
 
 def main() -> None:
@@ -290,7 +329,7 @@ def main() -> None:
         return
     write_index(index)
     relink(index)
-    print(f"{len(index)} files; {sum(r['entries'] for r in index):,} entries", file=sys.stderr)
+    summary(index)
     if a.upload:
         upload(a.out, index)
 
