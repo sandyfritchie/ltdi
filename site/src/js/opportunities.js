@@ -9,9 +9,9 @@ import { AREAS, GEO, onMap, provMissing, provider, providerSelect, setProvider }
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
 import { slButton } from './plan-shortlist.js';
 const WEIGHT = {
-  '5y': { key: 'priority_5y', label: 'Users in five years', note: 'speakers expected to be online in five years, with a boost where that number is growing fast' },
-  now: { key: 'priority_now', label: 'Users today', note: 'speakers who are online today' },
-  speakers: { key: 'priority', label: 'All speakers', note: 'every speaker, online or not' },
+  '5y': { key: 'priority_5y', label: 'Users in five years', note: 'projected online speakers in five years, boosted for fast-growing languages' },
+  now: { key: 'priority_now', label: 'Users today', note: 'speakers online today' },
+  speakers: { key: 'priority', label: 'All speakers', note: 'all speakers, online or not' },
 };
 export let weight = '5y';
 export const prio = o => o[WEIGHT[weight].key] ?? o.priority;
@@ -235,7 +235,7 @@ export const reopenCountries = wrap => { const d = $(`#${wrap} details`); if (!d
 // above it where the list spans languages
 function oppItem(o, l) {
   return `<a class="otile ocard" href="#opp-${o.id}" title="${esc(o.title)}">
-    <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORTS[o.size] || ''}</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}</a>`;
+    <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Estimated effort from open resources"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORTS[o.size] || ''}</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}</a>`;
 }
 
 // Grouped by language, each language where its best opportunity ranks; languages whose one opportunity is
@@ -306,7 +306,7 @@ export async function opportunities(lang) {
     </div>`}
     <div class="viewbar">
       ${providerSelect('opsel')}
-      <select id="tmsel" aria-label="What your team works on"><option value="all">Every team (${forTeams.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k] || team === k).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
+      <select id="tmsel" aria-label="Team focus"><option value="all">Every team (${forTeams.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k] || team === k).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
       <select id="efsel" aria-label="Effort"><option value="all">Any effort (${forEfforts.length.toLocaleString()})</option>${Object.entries(EFFORTS).map(([k, t]) => `<option value="${k}"${effort === k ? ' selected' : ''}>${t} (${ecount[k].toLocaleString()})</option>`).join('')}</select>
       ${focus ? '' : `<label class="switch"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>`}
       <button type="button" class="dlink hide-sm" id="op-csv">Download CSV</button>
@@ -332,7 +332,7 @@ export async function opportunities(lang) {
   const more = $('#showmore'); if (more) more.onclick = () => { shownGroups += GROUPS_MORE; opportunities(lang); };
   const every = $('#showall'); if (every) every.onclick = () => { shownGroups = groups.length; opportunities(lang); };
   const da = $('#docall'); if (da) da.onclick = () => { docAll = true; opportunities(lang); };
-  navBox('opps', 'Find a language name or code', focus ? `${focus.name} (${focus.code})` : '');
+  navBox('opps', 'Find a language or code', focus ? `${focus.name} (${focus.code})` : '');
 }
 
 // The kind of resource, for the starter kit's subheadings (shown when a kit holds more than one kind)
@@ -419,10 +419,10 @@ export async function oppDetail(id) {
   const share = (n, v) => v == null ? '—' : `${people(n * v)} <span class="pct p${pctBand(v)}">(${Math.round(v * 100)}%)</span>`;
   const allKit = o.key === 'document' ? [...o.kit, ...docKit(l)] : o.kit;
   const kit = allKit.length ? `<div class="tablebox"><table class="otab">
-      <thead><tr><th>Resource</th><th>What it is</th><th>Quantity/Availability</th><th>Licence</th><th>Commercial use</th></tr></thead>
+      <thead><tr><th>Resource</th><th>What it is</th><th>Amount</th><th>Licence</th><th>Commercial use</th></tr></thead>
       <tbody>${kitGroups(allKit).map(([g, ks], _, all) => (all.length > 1 ? `<tr class="kgroup"><th colspan="5" scope="colgroup">${esc(g)}</th></tr>` : '')
         + ks.map(k => `<tr><td><a href="${safeUrl(k.link)}" target="_blank" rel="noopener">${esc(k.name)}</a></td><td>${esc(k.what)}</td><td class="nw">${esc(k.size)}</td><td class="nw">${esc(k.licence || '—')}</td><td class="nw${k.commercial === 'yes' ? ' yn-yes' : k.commercial === 'no' ? ' yn-no' : ''}">${esc(COMMERCIAL[k.commercial] || '—')}</td></tr>`).join('')).join('')}</tbody></table></div>`
-    : '<p class="note">No open resources found yet in the sources tracked.</p>';
+    : '<p class="note">No open resources found in tracked sources.</p>';
   // for builders: the writing system's engineering flags, close better-supported relatives in the same
   // script, and load_dataset() lines for the kit's datasets on Hugging Face
   const kitInds = new Set(o.kit.flatMap(k => k.indicator === 'web_text_words' ? ['web_text_fineweb2', 'web_text_madlad'] : [k.indicator]));
@@ -466,8 +466,8 @@ export async function oppDetail(id) {
     <section class="srcpanel"><details class="prov"><summary>${TW}<span class="dd-title">Sources</span></summary>${checked ? `<div class="ptable"><table class="pt-main osrc-t">
       <colgroup>${[24, 18, 12, 46].map(w => `<col style="width:${w}%">`).join('')}</colgroup>
       <thead><tr><th scope="col">Source</th><th scope="col">For ${esc(l.name)}</th><th scope="col">Retrieved</th><th scope="col">Notes</th></tr></thead>
-      <tbody>${checked}</tbody></table></div>` : '<p class="note">Every data and technology source tracked here; none records anything for this language.</p>'}${dataLinks(l.code)}</details></section>
-    <p class="note">Something here out of date, or a resource we've missed? <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">Send a correction on GitHub</a> or email <span class="email">${CORRECTIONS_EMAIL}</span>.</p>`;
+      <tbody>${checked}</tbody></table></div>` : '<p class="note">None of the tracked sources record anything for this language.</p>'}${dataLinks(l.code)}</details></section>
+    <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${l.name} [${l.code}] `)}&language=${encodeURIComponent(`${l.name} [${l.code}]`)}" target="_blank" rel="noopener">report a correction on GitHub</a>.</p>`;
   $('#back').onclick = () => { go('lang-' + l.code); };
   document.querySelectorAll('.obuild a[data-lang]').forEach(a => a.onclick = e => { e.preventDefault(); go('lang-' + a.dataset.lang); });
   if ($('#copyload')) $('#copyload').onclick = async e => {

@@ -309,9 +309,9 @@ function markScrollables() {
 }
 // ---------------------------------------------------------- opportunities
 const WEIGHT = {
-  '5y': { key: 'priority_5y', label: 'Users in five years', note: 'speakers expected to be online in five years, with a boost where that number is growing fast' },
-  now: { key: 'priority_now', label: 'Users today', note: 'speakers who are online today' },
-  speakers: { key: 'priority', label: 'All speakers', note: 'every speaker, online or not' },
+  '5y': { key: 'priority_5y', label: 'Users in five years', note: 'projected online speakers in five years, boosted for fast-growing languages' },
+  now: { key: 'priority_now', label: 'Users today', note: 'speakers online today' },
+  speakers: { key: 'priority', label: 'All speakers', note: 'all speakers, online or not' },
 };
 let weight = '5y';
 const prio = o => o[WEIGHT[weight].key] ?? o.priority;
@@ -535,7 +535,7 @@ const reopenCountries = wrap => { const d = $(`#${wrap} details`); if (!d) retur
 // above it where the list spans languages
 function oppItem(o, l) {
   return `<a class="otile ocard" href="#opp-${o.id}" title="${esc(o.title)}">
-    <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORTS[o.size] || ''}</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}</a>`;
+    <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Estimated effort from open resources"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORTS[o.size] || ''}</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}${provider !== 'All' ? provMissing(o, l, provider).map(n => `<small class="opp-prov"><span class="xmark" aria-label="Not in">\u2717</span>${esc(n)}</small>`).join('') : ''}</a>`;
 }
 
 // Grouped by language, each language where its best opportunity ranks; languages whose one opportunity is
@@ -606,7 +606,7 @@ async function opportunities(lang) {
     </div>`}
     <div class="viewbar">
       ${providerSelect('opsel')}
-      <select id="tmsel" aria-label="What your team works on"><option value="all">Every team (${forTeams.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k] || team === k).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
+      <select id="tmsel" aria-label="Team focus"><option value="all">Every team (${forTeams.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k] || team === k).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
       <select id="efsel" aria-label="Effort"><option value="all">Any effort (${forEfforts.length.toLocaleString()})</option>${Object.entries(EFFORTS).map(([k, t]) => `<option value="${k}"${effort === k ? ' selected' : ''}>${t} (${ecount[k].toLocaleString()})</option>`).join('')}</select>
       ${focus ? '' : `<label class="switch"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>`}
       <button type="button" class="dlink hide-sm" id="op-csv">Download CSV</button>
@@ -632,7 +632,7 @@ async function opportunities(lang) {
   const more = $('#showmore'); if (more) more.onclick = () => { shownGroups += GROUPS_MORE; opportunities(lang); };
   const every = $('#showall'); if (every) every.onclick = () => { shownGroups = groups.length; opportunities(lang); };
   const da = $('#docall'); if (da) da.onclick = () => { docAll = true; opportunities(lang); };
-  navBox('opps', 'Find a language name or code', focus ? `${focus.name} (${focus.code})` : '');
+  navBox('opps', 'Find a language or code', focus ? `${focus.name} (${focus.code})` : '');
 }
 
 // The kind of resource, for the starter kit's subheadings (shown when a kit holds more than one kind)
@@ -719,10 +719,10 @@ async function oppDetail(id) {
   const share = (n, v) => v == null ? '—' : `${people(n * v)} <span class="pct p${pctBand(v)}">(${Math.round(v * 100)}%)</span>`;
   const allKit = o.key === 'document' ? [...o.kit, ...docKit(l)] : o.kit;
   const kit = allKit.length ? `<div class="tablebox"><table class="otab">
-      <thead><tr><th>Resource</th><th>What it is</th><th>Quantity/Availability</th><th>Licence</th><th>Commercial use</th></tr></thead>
+      <thead><tr><th>Resource</th><th>What it is</th><th>Amount</th><th>Licence</th><th>Commercial use</th></tr></thead>
       <tbody>${kitGroups(allKit).map(([g, ks], _, all) => (all.length > 1 ? `<tr class="kgroup"><th colspan="5" scope="colgroup">${esc(g)}</th></tr>` : '')
         + ks.map(k => `<tr><td><a href="${safeUrl(k.link)}" target="_blank" rel="noopener">${esc(k.name)}</a></td><td>${esc(k.what)}</td><td class="nw">${esc(k.size)}</td><td class="nw">${esc(k.licence || '—')}</td><td class="nw${k.commercial === 'yes' ? ' yn-yes' : k.commercial === 'no' ? ' yn-no' : ''}">${esc(COMMERCIAL[k.commercial] || '—')}</td></tr>`).join('')).join('')}</tbody></table></div>`
-    : '<p class="note">No open resources found yet in the sources tracked.</p>';
+    : '<p class="note">No open resources found in tracked sources.</p>';
   // for builders: the writing system's engineering flags, close better-supported relatives in the same
   // script, and load_dataset() lines for the kit's datasets on Hugging Face
   const kitInds = new Set(o.kit.flatMap(k => k.indicator === 'web_text_words' ? ['web_text_fineweb2', 'web_text_madlad'] : [k.indicator]));
@@ -766,8 +766,8 @@ async function oppDetail(id) {
     <section class="srcpanel"><details class="prov"><summary>${TW}<span class="dd-title">Sources</span></summary>${checked ? `<div class="ptable"><table class="pt-main osrc-t">
       <colgroup>${[24, 18, 12, 46].map(w => `<col style="width:${w}%">`).join('')}</colgroup>
       <thead><tr><th scope="col">Source</th><th scope="col">For ${esc(l.name)}</th><th scope="col">Retrieved</th><th scope="col">Notes</th></tr></thead>
-      <tbody>${checked}</tbody></table></div>` : '<p class="note">Every data and technology source tracked here; none records anything for this language.</p>'}${dataLinks(l.code)}</details></section>
-    <p class="note">Something here out of date, or a resource we've missed? <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">Send a correction on GitHub</a> or email <span class="email">${CORRECTIONS_EMAIL}</span>.</p>`;
+      <tbody>${checked}</tbody></table></div>` : '<p class="note">None of the tracked sources record anything for this language.</p>'}${dataLinks(l.code)}</details></section>
+    <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${l.name} [${l.code}] `)}&language=${encodeURIComponent(`${l.name} [${l.code}]`)}" target="_blank" rel="noopener">report a correction on GitHub</a>.</p>`;
   $('#back').onclick = () => { go('lang-' + l.code); };
   document.querySelectorAll('.obuild a[data-lang]').forEach(a => a.onclick = e => { e.preventDefault(); go('lang-' + a.dataset.lang); });
   if ($('#copyload')) $('#copyload').onclick = async e => {
@@ -843,10 +843,10 @@ function sortBtn(key, inner = SORTS[key][0]) {
 function rankHead() {
   const aria = k => sortBy === k ? ` aria-sort="${(sortDir === SORTS[k][2]) === (SORTS[k][2] > 0) ? 'ascending' : 'descending'}"` : '';
   return `<th class="c-rank"${aria('rank')}>${sortBtn('rank')}</th><th class="c-name"${aria('name')}>${sortBtn('name')}</th>
-    <th class="num hide-sm hide-nar c-spk"${aria('speakers')}>${sortBtn('speakers')}</th><th class="num hide-sm c-onl" title="Estimated speakers online today, and their share of all speakers"${aria('online')}>${sortBtn('online')}</th>
+    <th class="num hide-sm hide-nar c-spk"${aria('speakers')}>${sortBtn('speakers')}</th><th class="num hide-sm c-onl" title="Estimated online speakers today and share of total speakers"${aria('online')}>${sortBtn('online')}</th>
     <th class="c-dim">Dimensions</th>
     <th class="num c-ltdi"${aria('ltdi')}>${sortBtn('ltdi')}</th><th class="c-tier hide-sm hide-tab"${aria('tier')}>${sortBtn('tier')}</th>
-    <th class="hide-sm c-gaps" title="${provider === 'All' ? 'Each technology: offered, open model only, or none found' : `Each technology: offered by ${esc(PROV_ALL[provider])}, not for this language, or no such service`}"${aria('gaps')}>${sortBtn('gaps')}</th>`;
+    <th class="hide-sm c-gaps" title="${provider === 'All' ? 'Technology status: offered, open model only, or none found' : `${esc(PROV_ALL[provider])}: offered, missing for this language, or no service`}"${aria('gaps')}>${sortBtn('gaps')}</th>`;
 }
 const RANK_PAGE = 100;  // rows shown at first and added by "Show 100 more"; searching shows every match
 // The last column: every technology's icon in its place, the six main ones above the other five.
@@ -871,7 +871,7 @@ function provCell(l) {
     // linked where there's an opportunity
     const on = ids.some(id => ownOffers(l, id)), names = ids.map(id => SVC[id][0]).join(', ');
     const gap = !on && ids.some(id => !ownOffers(l, id) && !(t.listed_only || []).includes(id));
-    const what = `${t.label} (${names}): ${on ? 'offered' : gap ? 'not for this language' : 'not in its language setting, which doesn\u2019t list every language it handles'}`;
+    const what = `${t.label} (${names}): ${on ? 'offered' : gap ? 'not for this language' : 'not in app language settings (may still work)'}`;
     // a red icon opens the opportunity behind it: for a language with nothing recorded yet, documenting it
     const card = gap && provGap(l, k) && (rankOpp.card.get(l.code + ' ' + k) || rankOpp.doc.get(l.code));
     const inner = `${TICON[k]}<span class="sr">${esc(what)}</span>`;
@@ -952,11 +952,11 @@ function rankSummary(ls) {
     </div>
     <div class="rsum-tiers">
       <div class="eyebrow">Share by tier</div>
-      ${row('Languages', 'n', ls.length)}${row('Speakers', 'sp', sp, 'Total is higher than the population because some people speak multiple languages')}
+      ${row('Languages', 'n', ls.length)}${row('Speakers', 'sp', sp, 'Exceeds total population because multilingual speakers are counted in each language')}
       <div class="tbar-key">${tiers.map(t => `<span${TIER_DESC[t] ? ` title="${esc(TIER_DESC[t])}"` : ''}><i style="background:var(${TIERC[t]})"></i>${label[t]}</span>`).join('')}</div>
     </div>
     <div class="rsum-gaps">
-      <div class="eyebrow" title="No commercial service found; an open model alone doesn't count">Speakers with no commercial service</div>
+      <div class="eyebrow" title="No commercial service found (open models excluded)">Speakers with no commercial service</div>
       <div class="rgaps">${gaps}</div>
     </div>
 `;
@@ -997,7 +997,7 @@ function ranking() {
     <div class="legend">
       ${DIMS.map(([k, , c]) => `<span><i class="sw" style="background:var(${c})"></i>${k === 'tech' ? 'Technology' : 'Data'}</span>`).join('\n      ')}
       <span id="rkey" class="rkey">${rankKey()}</span>
-      <label class="switch keysw hide-sm" title="Show only languages with an opportunity, in the order of the Opportunities tab"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
+      <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
       <button type="button" class="dlink hide-sm" id="rk-csv">Download CSV</button>
     </div>
     <div class="tablebox"><table class="ranktab">
@@ -1042,7 +1042,7 @@ function ranking() {
   draw();
   // a region choice changes the countries offered, so the country drop-down is drawn again too
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
-  navBox('filter', 'Find a language name or code', query);
+  navBox('filter', 'Find a language or code', query);
   // typed: drawn once the typing pauses, not on every keystroke
   let typing; setNavFilter(v => { query = v; clearTimeout(typing); typing = setTimeout(draw, 120); });
   $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
@@ -1139,23 +1139,23 @@ function readiness(l, t, o = { com: false, q: 'all' }) {
   const voice = ['tts_open_mms', 'tts_open_piper', 'tts_open_seamless', 'tts_open_cosyvoice'].some(has);
   const mtModel = ['mt_open_nllb', 'mt_open_madlad', 'mt_open_indictrans2', 'mt_open_seamless', 'mt_open_opusmt', 'mt_open_tartunlp', 'mt_open_mint', 'mt_open_apertium'].some(has);
   const llmResult = LLM_RESULTS.some(id => l._offers.has(id) && qualityOK(id, o.q));
-  const unicode = ['Its script is in Unicode', fl('u')], cldr = ['Locale data in CLDR', fl('l')], text1m = ok => ['A million words of web text' + ok, ww >= 1e6];
+  const unicode = ['Script encoded in Unicode', fl('u')], cldr = ['Locale data in CLDR', fl('l')], text1m = ok => ['1M+ words of web text' + ok, ww >= 1e6];
   const list = {
-    speech_input: [[`100 hours or more of ${use}speech data`, hours], ['An open speech-to-text model' + (o.com ? ' licensed for commercial use' : ''), asrModel],
-      ['A public test set (FLEURS or Common Voice)', fl('f') || fl('c')], text1m(', for a language model')],
-    tts: [[`10 hours or more of ${use}speech data`, hours], ['Open text-to-speech' + (o.com ? ' licensed for commercial use' : ''), voice],
-      ['A keyboard to type text with', KB_ALL.some(id => l._offers.has(id))], text1m(', for text normalisation')],
-    mt: [['100,000 sentence pairs with English', (l.ps || 0) >= 1e5], ['The FLORES+ evaluation set', fl('F')],
-      ['An open translation model' + (o.com ? ' licensed for commercial use' : ''), mtModel]],
-    llm: [['100 million words of web text', ww >= 1e8], ['Covered by a public benchmark', fl('b')], ['A published LLM result', llmResult]],
-    keyboard: [unicode, ['An open keyboard layout (Keyman or XKB)', has('kb_open_keyman') || has('kb_open_xkb')], ['A spell-check dictionary or a million words of text', has('proof_hunspell') || ww >= 1e6],
-      ['A word-frequency list, for predictions (Corpus Crawler)', fl('w')], cldr],
+    speech_input: [[`100+ hours of ${use}speech data`, hours], ['Open speech-to-text model' + (o.com ? ' (commercial licence)' : ''), asrModel],
+      ['Public test set (FLEURS or Common Voice)', fl('f') || fl('c')], text1m(' (for a language model)')],
+    tts: [[`10+ hours of ${use}speech data`, hours], ['Open text-to-speech' + (o.com ? ' (commercial licence)' : ''), voice],
+      ['Keyboard available', KB_ALL.some(id => l._offers.has(id))], text1m(' (for text normalisation)')],
+    mt: [['100K+ English sentence pairs', (l.ps || 0) >= 1e5], ['FLORES+ evaluation set', fl('F')],
+      ['Open translation model' + (o.com ? ' (commercial licence)' : ''), mtModel]],
+    llm: [['100M+ words of web text', ww >= 1e8], ['Public benchmark', fl('b')], ['Published LLM benchmark result', llmResult]],
+    keyboard: [unicode, ['Open keyboard layout (Keyman or XKB)', has('kb_open_keyman') || has('kb_open_xkb')], ['Spell-check dictionary or 1M+ words of text', has('proof_hunspell') || ww >= 1e6],
+      ['Word-frequency list for predictions (Corpus Crawler)', fl('w')], cldr],
     interface: [unicode, cldr, ['Volunteer localisers (Firefox, LibreOffice, WordPress or MediaWiki)', ['ui_firefox', 'ui_libreoffice', 'ui_wordpress', 'ui_mediawiki'].some(id => l._offers.has(id))]],
-    ocr: [unicode, ['A Noto font', fl('n')], ['An open OCR model (Tesseract, EasyOCR or Surya)', ['ocr_open_tesseract', 'ocr_open_easyocr', 'ocr_open_surya'].some(has)], text1m(', for training')],
-    proofing: [['An open spell checker (Hunspell or LanguageTool)', has('proof_hunspell') || has('proof_languagetool')], text1m(''),
-      ['A word-frequency list (Corpus Crawler)', fl('w')], ['A Universal Dependencies treebank', fl('d')]],
-    assistant: [['An open speech-to-text model' + (o.com ? ' licensed for commercial use' : ''), asrModel], ['Open text-to-speech' + (o.com ? ' licensed for commercial use' : ''), voice],
-      ['An LLM benchmark result or AI app listing', llmResult || ['llm_app_gemini', 'llm_app_copilot', 'llm_app_chatgpt'].some(id => l._offers.has(id))]],
+    ocr: [unicode, ['Noto font', fl('n')], ['Open OCR model (Tesseract, EasyOCR or Surya)', ['ocr_open_tesseract', 'ocr_open_easyocr', 'ocr_open_surya'].some(has)], text1m(' (for training)')],
+    proofing: [['Open spell checker (Hunspell or LanguageTool)', has('proof_hunspell') || has('proof_languagetool')], text1m(''),
+      ['Word-frequency list (Corpus Crawler)', fl('w')], ['Universal Dependencies treebank', fl('d')]],
+    assistant: [['Open speech-to-text model' + (o.com ? ' (commercial licence)' : ''), asrModel], ['Open text-to-speech' + (o.com ? ' (commercial licence)' : ''), voice],
+      ['LLM benchmark result or AI app listing', llmResult || ['llm_app_gemini', 'llm_app_copilot', 'llm_app_chatgpt'].some(id => l._offers.has(id))]],
   }[t] || [];
   return { items: list.map(([label, ok]) => ({ label, ok: !!ok })), n: list.filter(x => x[1]).length, of: list.length };
 }
@@ -1241,7 +1241,7 @@ function svcTile(id, facts) {  // a language's own support only: a written stand
   const lo = !on && LISTED_ONLY.has(id);  // an app's language setting: absence isn't a gap
   const measured = ['% of English', 'accuracy', 'chrF', 'chrF++'].includes(f.unit);
   // figures, features and levels are in "Sources", not on the tile; hover still has the source
-  const hover = [f.source, lo ? 'Not in the app\u2019s language setting. The provider says the assistant can be used in other languages too, so the Index leaves this out rather than counting it as missing.' : ''].filter(Boolean).join('\n');
+  const hover = [f.source, lo ? 'Not in the app\u2019s language setting. Because the assistant may still work in unlisted languages, this is omitted rather than counted as missing.' : ''].filter(Boolean).join('\n');
   const res = measured && on ? result(f) : '';
   return `<a class="tile ${res ? 'res' : on ? 'on' : 'off'}"${pv} href="${safeUrl(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
     ${res ? '' : `<span class="mark" aria-hidden="true">${on ? '✓' : '–'}</span>`}
@@ -1311,10 +1311,10 @@ const licNotes = (steward, task, where) => { const d = DIST[where] || where;
 function speechDetail(l, facts) {
   const sets = speechSets(l, facts);
   const usable = l.sh && l.shc < l.sh
-    ? `<p>${l.shc >= 0.05 ? `${fmtHours(l.shc)} of the ${fmtHours(l.sh)} are licensed for commercial use.` : `None of the ${fmtHours(l.sh)} are licensed for commercial use.`}</p>` : '';
+    ? `<p>${l.shc >= 0.05 ? `${fmtHours(l.shc)} of ${fmtHours(l.sh)} allow commercial use.` : `None of the ${fmtHours(l.sh)} allow commercial use.`}</p>` : '';
   const lic = l.licensed && l.licensed.length
     ? `<p class="prov-sub">Non-open data</p>${ptable(['Dataset', 'Hours', 'Access', 'Notes'], licensedShown(l.licensed).map(([name, steward, task, h, licence, paid, url, where]) =>
-      `<tr><td><a href="${safeUrl(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${esc(licPrice(licence) || (paid === 'yes' ? 'For a fee' : 'Data licence'))}</td><td>${esc(licNotes(steward, task, where))}</td></tr>`), 'pt-speech')}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more, listed in the database download</span></p>` : ''}` : '';
+      `<tr><td><a href="${safeUrl(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${esc(licPrice(licence) || (paid === 'yes' ? 'For a fee' : 'Data licence'))}</td><td>${esc(licNotes(steward, task, where))}</td></tr>`), 'pt-speech')}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more in the database download</span></p>` : ''}` : '';
   if (!sets && !usable && !lic) return '';
   return `<div class="prov-speech"><h4>Speech data</h4>${usable}${sets}${lic}</div>`;  // its heading as the table's groups
 }
@@ -1443,8 +1443,8 @@ function svcFacts(id, facts) {
   out.marks = figure ? marksOf(id) : '';
   return out;
 }
-const markKey = used => [used.includes(MARKS.own) ? `${MARKS.own} Measured by its provider, so shown but not scored` : '',
-  used.includes(MARKS.hidden) ? `${MARKS.hidden} On test data that isn\u2019t public, so the figure can\u2019t be checked` : '',
+const markKey = used => [used.includes(MARKS.own) ? `${MARKS.own} Provider-reported; shown for reference, not scored` : '',
+  used.includes(MARKS.hidden) ? `${MARKS.hidden} Private test set; cannot be independently verified` : '',
   used.includes('W') ? 'WER = word error rate' : '',
   used.includes('C') ? 'CER = character error rate' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
 // a disclosure triangle, drawn the same for every drop-down in the panels
@@ -1485,7 +1485,7 @@ function sourcesPanel(l) {
       add(spec.label, ik);
       if (spec.narrowed_by) add(spec.label + ' · Bible-site share', spec.narrowed_by);
     }
-    add('Word-frequency list (not scored; in the keyboard and spelling checklists)', 'wordlist_corpuscrawler');
+    add('Word-frequency list (not scored; used in readiness checklists)', 'wordlist_corpuscrawler');
     if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${esc(CFG.data.label)}</th></tr>${rows.join('')}</tbody>`);
   }
   // after the speech data, the sources of the figures and the sentence at the top of the page, in the same columns
@@ -1621,9 +1621,9 @@ function codesRow(l) {
   // no labels: each says what it is on hover
   const code = (title, href, text) => `<a class="code" href="${href}" target="_blank" rel="noopener" title="${title}">${esc(text)}</a>`;
   return `<span class="codes" aria-label="Codes">${[
-    code('BCP 47 tag: in the IANA subtag registry', `https://r12a.github.io/app-subtags/?check=${encodeURIComponent(l.code)}`, l.code),
-    l.iso_639_3 ? code('ISO 639-3 code: in the SIL registry', `https://iso639-3.sil.org/code/${encodeURIComponent(l.iso_639_3)}`, l.iso_639_3) : '',
-    l.glottocode ? code('Glottocode: on Glottolog', `https://glottolog.org/resource/languoid/id/${encodeURIComponent(l.glottocode)}`, l.glottocode) : ''].filter(Boolean).join(' · ')}</span>`;
+    code('BCP 47 tag (IANA subtag registry)', `https://r12a.github.io/app-subtags/?check=${encodeURIComponent(l.code)}`, l.code),
+    l.iso_639_3 ? code('ISO 639-3 code (SIL registry)', `https://iso639-3.sil.org/code/${encodeURIComponent(l.iso_639_3)}`, l.iso_639_3) : '',
+    l.glottocode ? code('Glottocode (Glottolog)', `https://glottolog.org/resource/languoid/id/${encodeURIComponent(l.glottocode)}`, l.glottocode) : ''].filter(Boolean).join(' · ')}</span>`;
 }
 
 // A writing sample: Article 1 of the Universal Declaration of Human Rights, from UDHR in XML (the
@@ -1735,7 +1735,7 @@ function scoreNotes(l) {
   const out = [];
   if (l.raw) {  // nothing recorded at all reads 0.000, as any other language beneath the floor does
     const un = Math.sqrt(DIMS.reduce((p, [k]) => p * (k in l.raw ? l.raw[k] : l.scores[k]), 1));
-    out.push(`<div class="snote" title="${esc(rawText(l))}. Ranks use the unfloored scores, so any recorded resource counts.">${un.toFixed(3)} before the floor</div>`);
+    out.push(`<div class="snote" title="${esc(rawText(l))}. Rankings use unfloored scores so any recorded resource counts.">${un.toFixed(3)} before the floor</div>`);
   }
   return out.join('');
 }
@@ -1867,13 +1867,13 @@ function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
   // the technology's icon by the title, as on the technology tiles; the figure only
   const card = o => `<a class="otile ocard" href="#opp-${o.id}">
-      <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORT_NAME[o.size] || ''} effort</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
+      <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Estimated effort from open resources"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORT_NAME[o.size] || ''} effort</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
   const open = panelOpen.has('opps');
   return `<section class="dim lpanel opps-panel${open ? ' open' : ''}" data-panel="opps" style="--c:var(--opp)">
     ${panelFace('Opportunities', os.length.toLocaleString(), oppIcons(os), open)}<div class="lp-full"${open ? '' : ' hidden'}>
     <div class="lp-head"><h3>${panelTitle('Opportunities')}</h3>${os.length ? `<span class="hs">${os.length}</span>` : ''}</div>
     ${os.length ? tileRows('opps', os.map(card), 'More', 'otiles dgrid')
-      : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</div></section>`;
+      : `<p class="note">${l.extinct ? 'None listed (no speakers recorded).' : 'No opportunities found from tracked indicators.'}</p>`}</div></section>`;
 }
 // The closed tiles first, then the open panels, each in this order: what's on screen is the Tab order
 const PANEL_ORDER = ['tech', 'data', 'opps'];
@@ -1901,7 +1901,7 @@ async function language(code) {
     <div class="lpanels">${PANEL_ORDER.filter(k => !panelOpen.has(k)).concat(PANEL_ORDER.filter(k => panelOpen.has(k)))
       .map(k => k === 'opps' ? oppPanel(l) : dimPanel(l, k, DIMS.find(d => d[0] === k)[2])).join('')}</div>
     ${sourcesPanel(l)}
-    <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${l.name} [${l.code}] `)}&language=${encodeURIComponent(`${l.name} [${l.code}]`)}" target="_blank" rel="noopener">send a correction on GitHub</a>.</p>`;
+    <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${l.name} [${l.code}] `)}&language=${encodeURIComponent(`${l.name} [${l.code}]`)}" target="_blank" rel="noopener">report a correction on GitHub</a>.</p>`;
   bindMiniMap(l);
   bindHear();
   const ctry = $('#ctry');
@@ -2230,7 +2230,7 @@ function mapSection() {
       ${F && !F.extinct && areasOn && !AREAS.paths[F.code] && fp ? `<circle class="sdot hit" cx="${fp[2]}" cy="${fp[3]}" r="${rs.toFixed(1)}" fill="var(${TIERC[tierKey(F)]})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"/>` : ''}
       ${F && !F.extinct && (fp || (areasOn && AREAS.paths[F.code])) ? '<circle id="focusring" r="0"/>' : ''}
     </svg></div>
-    <p class="maphint">Drag to move · double-click or + to zoom in · Ctrl or ⌘ and scroll to zoom</p>
+    <p class="maphint">Drag to pan · double-click or + to zoom · Ctrl/⌘ + scroll to zoom</p>
   </section>`;
 }
 function bindMap() {
@@ -2643,32 +2643,32 @@ function charts() {
     <circle id="strip-hit" r="7" fill="none" stroke="var(--ink)" stroke-width="2" visibility="hidden" pointer-events="none"/>
   </svg>`;
   const fmtS = v => v == null ? '—' : P ? Math.round(v * 100) + '%' : v.toFixed(3);
-  const stripTable = `<div class="tablebox"><table><thead><tr><th>Region</th><th class="num">Languages</th><th class="num">Mean ${P ? 'share' : 'LTDI'}</th><th class="num">Mean, by speakers</th><th>Highest</th><th>Lowest</th></tr></thead><tbody>${stripRows.map(([r, n, mean, wmean, hi, lo]) =>
+  const stripTable = `<div class="tablebox"><table><thead><tr><th>Region</th><th class="num">Languages</th><th class="num">Mean ${P ? 'share' : 'LTDI'}</th><th class="num">Speaker-weighted mean</th><th>Highest</th><th>Lowest</th></tr></thead><tbody>${stripRows.map(([r, n, mean, wmean, hi, lo]) =>
     `<tr><td>${esc(r)}</td><td class="num">${n.toLocaleString()}</td><td class="num">${fmtS(mean)}</td><td class="num">${fmtS(wmean)}</td><td>${esc(hi)}</td><td>${esc(lo)}</td></tr>`).join('')}</tbody></table></div>`;
 
   $('#view').innerHTML = `<h2 class="sronly">Charts</h2>
     <div class="controls"><span id="cregwrap">${regionPicker()}</span><span id="cctrywrap">${countryPicker()}</span><span id="ctierwrap">${tierPicker()}</span><span id="cfamwrap">${familyPicker()}</span><span id="cscwrap">${scriptPicker()}</span>${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
       <button type="button" class="reset" id="cresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !P ? ' hidden' : ''}>Reset filters</button></div>
     <section class="chart">
-      <h3>How many languages each technology reaches today</h3>
+      <h3>Languages reached by each technology</h3>
       <div class="legend ord">${legendOrd}</div>
       ${covRows(rows.map(r => r.html), 'n')}
 
       <details class="tbl"><summary>Show as a table</summary>${table1}</details>
     </section>
     <section class="chart">
-      <h3>How many speakers each technology reaches today</h3>
+      <h3>Speakers reached by each technology</h3>
       <div class="legend ord">${legendOrd}</div>
       ${covRows(rowsS, 's')}
       <details class="tbl"><summary>Show as a table</summary>${tableS}</details>
     </section>
     <section class="chart">
-      <div class="plan-tablehead"><h3>Where each language stands</h3><span class="chips" role="group" aria-label="Which languages">${[['all', 'All languages spoken there'], ['home', 'Languages from the region']].map(([k, lab]) => `<button type="button" class="chip" data-sm="${k}" aria-pressed="${stripMode === k}">${lab}</button>`).join('')}</span></div>
+      <div class="plan-tablehead"><h3>${P ? 'Provider coverage by region' : 'Scores by region'}</h3><span class="chips" role="group" aria-label="Which languages">${[['all', 'Spoken in region'], ['home', 'From the region']].map(([k, lab]) => `<button type="button" class="chip" data-sm="${k}" aria-pressed="${stripMode === k}">${lab}</button>`).join('')}</span></div>
       ${strip}
       <details class="tbl"><summary>Show as a table</summary>${stripTable}</details>
     </section>
     ${P && !Object.keys(H ? H.series : {}).some(k => SERIES_PROV[k] === provider) ? '' : `<section class="chart">
-      <div class="plan-tablehead"><h3>How support has grown since 2019</h3><span class="chips" role="group" aria-label="Count">${[['langs', 'Languages'], ['speakers', 'Speakers']].map(([k, lab]) => `<button type="button" class="chip" data-hm="${k}" aria-pressed="${histMode === k}">${lab}</button>`).join('')}</span></div>
+      <div class="plan-tablehead"><h3>Support growth since 2019</h3><span class="chips" role="group" aria-label="Count">${[['langs', 'Languages'], ['speakers', 'Speakers']].map(([k, lab]) => `<button type="button" class="chip" data-hm="${k}" aria-pressed="${histMode === k}">${lab}</button>`).join('')}</span></div>
       ${multiples}
       <details class="tbl"><summary>Show as a table</summary>${table2}</details>
     </section>
@@ -2696,7 +2696,7 @@ function charts() {
 // The map has the region, country and tier filters; the search box finds a language on it
 function mapPage() {
   if (!GEO && window.LTDI_MAP_URL) {  // the map's file is still on its way: draw the page when it arrives
-    $('#view').innerHTML = '<div id="mapwait" class="muted" role="status" style="min-height:70vh">Loading the map\u2026</div>';
+    $('#view').innerHTML = '<div id="mapwait" class="muted" role="status" style="min-height:70vh">Loading map\u2026</div>';
     loadGeo();
     return;
   }
@@ -2716,7 +2716,7 @@ function mapPage() {
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   // a language found on the map (with the search box, or from a language page's small map) stays in the box
   const F = mapFocus && BY[mapFocus];
-  navBox('map', 'Find a language name or code', F ? `${F.name} (${F.code})` : '');
+  navBox('map', 'Find a language or code', F ? `${F.name} (${F.code})` : '');
 }
 // for other modules, which can read these bindings but not assign them
 function setMapFocus(v) { mapFocus = v; }
@@ -2731,16 +2731,16 @@ function inclusionSection() {
   const companies = [...new Set([...by('consumer'), ...by('regional')].map(s => s.provider))].sort((a, b) => PROV_ORDER.indexOf(a) - PROV_ORDER.indexOf(b));
   const regional = [...new Set(by('regional').map(s => s.provider))].sort((a, b) => PROV_ORDER.indexOf(a) - PROV_ORDER.indexOf(b));
   return `<h3>What's included and why</h3>
-    <p>The Index tracks ${by('consumer').length + by('regional').length} commercial services from ${companies.length} providers (${companies.map(p => esc(PROV_ALL[p] || p)).join(', ')}), ${by('open').length} open models and tools, and ${by('measured').length} published LLM benchmark results. Every service, with what it counts for, is in <a href="${REPO_URL}/blob/main/config/services.csv" target="_blank" rel="noopener">config/services.csv</a>.</p>
-    <p>A service is included when it's a product or open tool people and developers use across many languages, and its maker publishes an official list of the languages it supports (or, for a benchmark, results per language) that can be read, cited and re-checked. Lists are read from those official pages, not from testing the products, so a service that works in a language it doesn't list isn't counted for it. Services that cover only some regions (from ${regional.map(p => esc(PROV_ALL[p] || p)).join(', ')}) are included for the languages they list, and count together as one extra service, so a language they don't serve isn't marked down for it.</p>
-    <p>Services known to be missing, because their makers publish no list of languages, include Samsung Keyboard, the Facebook, WhatsApp and Google Search interfaces, and models whose makers give a number of languages but no names (Gemma, Muse Glimmer and DeepSeek). They'll be added where an official language list can be read reliably; to propose one, send a link to its official language list (see below).</p>`;
+    <p>The Index tracks ${by('consumer').length + by('regional').length} commercial services from ${companies.length} providers (${companies.map(p => esc(PROV_ALL[p] || p)).join(', ')}), ${by('open').length} open models and tools, and ${by('measured').length} published LLM benchmarks. Full details are in <a href="${REPO_URL}/blob/main/config/services.csv" target="_blank" rel="noopener">config/services.csv</a>.</p>
+    <p>We include widely used products and open tools whose makers publish an official, verifiable language list (or per-language benchmark results). Because we read official lists rather than testing products, unlisted languages aren't counted even if a tool handles them. Regional providers (${regional.map(p => esc(PROV_ALL[p] || p)).join(', ')}) count together as one extra service for the languages they list, so languages outside their regions aren't penalised.</p>
+    <p>Some major products are omitted because they publish no language list: Samsung Keyboard, the Facebook, WhatsApp and Google Search interfaces, and models that state a language count without naming them (Gemma, Muse Glimmer, DeepSeek). If an official list exists, send us a link below.</p>`;
 }
 // How much ranks depend on the method's working choices (ltdi.sensitivity)
 function stabilitySection() {
   const S = DATA.sensitivity;
   if (!S) return '';
   return `<h3>How stable the ranks are</h3>
-    <p>The weights, goalposts and floor are working choices. To see how much the ranking depends on them, every language was re-scored ${S.draws.toLocaleString()} times with different choices drawn at random: each weight from half to one and a half times its value, each data goal up to ten times higher or lower, and the floor from 0.025 to 0.075. The table shows how far ranks move in 90% of these re-scorings.</p>
+    <p>The weights, goals and floor are working choices. To test how sensitive the ranking is, we re-scored every language ${S.draws.toLocaleString()} times with random variations: each weight between 0.5× and 1.5× its default, each data goal up to 10× higher or lower, and the floor between 0.025 and 0.075. The table shows how far ranks move across 90% of runs.</p>
     <div class="tablebox"><table class="covtab"><thead><tr><th>Ranks</th><th class="num">Languages</th><th class="num">Typical range</th><th class="num">Within ±10% of rank</th></tr></thead>
     <tbody>${S.bands.map(b => `<tr><td>${esc(b.ranks)}</td><td class="num">${b.languages.toLocaleString()}</td><td class="num">${b.median_range.toLocaleString()} places</td><td class="num">${Math.round(b.within_10pct * 100)}%</td></tr>`).join('')}</tbody></table></div>`;
 }
@@ -2762,23 +2762,23 @@ function validationSection() {
   const J = V.joshi, D = V.dls, B = V.between;
   const pair = (a, b, r) => `<tr><td>${a}</td><td>${b}</td><td class="num">${r.toFixed(2)}</td></tr>`;
   return `<h3>How it compares with other classifications</h3>
-    <p>Two earlier studies classify languages by their digital resources. LTDI broadly agrees with both: its median score never falls from one of their groups to the next. No two such measures agree exactly, since each draws on different, incomplete sources from a different year.</p>
+    <p>LTDI broadly agrees with two earlier classifications of digital language resources: its median score rises consistently across their groups. Exact agreement isn't expected, as each draws on different sources from different years.</p>
     <h4>Joshi et al. (2020), resource classes</h4>
-    <p class="note"><a href="${esc(J.source)}" target="_blank" rel="noopener">The State and Fate of Linguistic Diversity and Inclusion in the NLP World</a>: six classes by labelled and unlabelled data. ${J.n.toLocaleString()} ranked languages have a class; rank correlation with LTDI ${J.spearman.toFixed(2)}.</p>
+    <p class="note"><a href="${esc(J.source)}" target="_blank" rel="noopener">The State and Fate of Linguistic Diversity and Inclusion in the NLP World</a>: six classes based on labelled and unlabelled data. Covers ${J.n.toLocaleString()} ranked languages (rank correlation: ${J.spearman.toFixed(2)}).</p>
     ${table(J, 'Class')}${dis(J, o => `class ${o}`)}
     <h4>Simons, Thomas and White (2022), Digital Language Support</h4>
-    <p class="note"><a href="${esc(D.paper)}" target="_blank" rel="noopener">Assessing Digital Language Support on a Global Scale</a>: five levels from 143 tools' language lists, ${esc(D.as_of)}. Only a 10% sample is public (<a href="${esc(D.source)}" target="_blank" rel="noopener">sil-ai/dls-results</a>), of which ${D.n.toLocaleString()} languages match ranked ones; rank correlation with their score ${D.spearman.toFixed(2)}, with their level ${D.spearman_level.toFixed(2)}.</p>
+    <p class="note"><a href="${esc(D.paper)}" target="_blank" rel="noopener">Assessing Digital Language Support on a Global Scale</a>: five levels from 143 tools (${esc(D.as_of)}). Only a 10% sample is public (<a href="${esc(D.source)}" target="_blank" rel="noopener">sil-ai/dls-results</a>), matching ${D.n.toLocaleString()} ranked languages (rank correlation: ${D.spearman.toFixed(2)} by score, ${D.spearman_level.toFixed(2)} by level).</p>
     ${table(D, 'Level')}${dis(D, o => o)}
     ${B ? `<h4>All three compared</h4>
-    <p>The useful question is whether LTDI differs from them more than they differ from each other. On the ${B.n} languages all three cover, LTDI agrees with each study more closely than the two studies agree with each other (rank correlations; 1 would be the same order):</p>
+    <p>Across the ${B.n} languages all three studies cover, LTDI correlates more closely with each study than the two studies do with each other (Spearman rank correlation; 1.0 is identical):</p>
     <div class="tablebox vpair"><table class="covtab"><thead><tr><th>Measure</th><th>Compared with</th><th class="num">Correlation</th></tr></thead>
     <tbody>${pair('Joshi et al.', 'Digital Language Support', B.joshi_dls)}${pair('LTDI', 'Joshi et al.', B.ltdi_joshi)}${pair('LTDI', 'Digital Language Support', B.ltdi_dls)}</tbody></table></div>` : ''}`;
 }
 // How a service's languages are counted, said wherever a count appears (About, Charts, For providers)
-const COUNTING_NOTE = "Each count is the number of distinct languages in the provider's own published list, read from the page linked on every language's profile. A list often has several entries for one language: English for each country, a language in two scripts, or both a language and its varieties. Those count once here, so a count is usually lower than the company's own figure, which may count them separately.";
+const COUNTING_NOTE = "Each count reflects the distinct languages in a provider's published list, linked on every language profile. Providers often list regional locales, separate scripts or sub-varieties as individual entries; we count each language once, so our totals are usually lower than a provider's headline number.";
 const CORRECTIONS_EMAIL = 'corrections@langtechindex.org';
 const SUPPORT_EMAIL = 'support@langtechindex.org';
-const INDEPENDENCE = "The Index is maintained by Sandy Ritchie, an independent researcher previously at Google and Google DeepMind. The Index has no funding from, and no affiliation with, any company or organisation whose products or data it tracks, and every company is counted by the same rules.";
+const INDEPENDENCE = "The Index is maintained by Sandy Ritchie, an independent researcher formerly at Google and Google DeepMind. It receives no funding from, and has no affiliation with, any organisation it tracks, and applies the same rules to every provider.";
 // Services listed by provider, alphabetically (open source and benchmarks last), then by name
 const provRank = p => { const i = PROV_ORDER.indexOf(p); return i < 0 ? PROV_ORDER.length : i; };
 const svcSort = (a, b) => provRank(a[1]) - provRank(b[1]) || a[0].localeCompare(b[0]);
@@ -2794,47 +2794,47 @@ function providersPage() {
     .map(([name, prov, r, n, ent], i) => `<tr>${i ? '' : `<td rowspan="${svcs.filter(x => x[2] !== 'quality').length}">${esc(label)}</td>`}<td>${esc(name)}${prov && PROV_ALL[prov] && !name.includes(PROV_ALL[prov]) && prov !== 'open' ? ` <span class="muted">${esc(PROV_ALL[prov])}</span>` : ''}${kindOf(label, name, prov)}</td><td>${role(r)}</td><td class="num">${n.toLocaleString()}</td><td class="num">${ent > n ? ent.toLocaleString() : ''}</td></tr>`).join('')).join('');
   $('#view').innerHTML = `<article class="about">
     <h2>For providers</h2>
-    <p class="lede">If your organisation provides a service the Index tracks, this page explains how its numbers are made and how to correct them.</p>
+    <p class="lede">How we count each provider's language support, which services are included, and how to send updates or corrections.</p>
     <h3>How a product's languages are counted</h3>
     <p>${COUNTING_NOTE}</p>
-    <p>Lists are read from the provider's own public pages: most automatically, when the site is rebuilt, and a few by hand where no page can be read automatically. Each language's profile links the exact page each value comes from, with the date it was read. A product counts for a language when its list names the language, whatever it calls it; a list that names only a country (Siri's, say) counts the country's main language. A speech locale counts for the variety spoken in that country: "Arabic (Egypt), ar-EG" counts for Egyptian Arabic, and a country's text-to-speech voice for both the variety and the standard language.</p>
-    <p>The Index counts what providers document, so a product whose languages aren't written down anywhere can't be counted, however widely it ships. Where no list exists, the Index uses the nearest official source: Android's languages are read from the translations in the Android Open Source Project, and Meta AI's from Llama 4's model card.</p>
+    <p>We read lists from providers' public pages—automatically on each build where possible, and by hand where not—and record the exact URL and date on every language profile. A product counts for any language its list names. Country-only lists (such as Siri's) map to each country's main language. Speech locales map to the variety spoken in that country (for example, ar-EG counts for Egyptian Arabic), while country-specific text-to-speech voices count for both the variety and the standard language.</p>
+    <p>We only count documented support. Where a provider publishes no list, we use the nearest official source: Android translations from the Android Open Source Project, and Meta AI's languages from the Llama 4 model card.</p>
     <h3>Published quality</h3>
-    <p>Where a service's accuracy for a language has been measured independently of its provider, in the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years, the measurement scales the service's credit, from half for poor results to full for good ones. Figures a company publishes about its own service are shown on each language's page but don't change scores, so publishing accuracy never costs a company anything, and figures older than ${numWord(DATA.config.dimensions.tech.quality_max_age)} years are left out.</p>
-    <p>For LLMs, the count is the languages each provider documents, from its official list: for some providers the languages of its chat app's interface, for others the languages its model supports, as each publishes them (the table below says which). A language-setting list names the languages an app's interface is translated into (ChatGPT's, Claude's and Grok's App Store listing), and OpenAI and Anthropic say their assistants can be used in others too, so a language missing from such a list isn't counted against the app: it counts where it names a language and is left out where it doesn't. A model may also work, unevenly, in languages its company doesn't list; the Index counts what each company commits to, the one thing it can check the same way for every company.</p>
+    <p>Where an independent evaluation from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years measures a service's accuracy, that result scales its credit from half (poor) to full (good). Providers' own accuracy figures appear on language profiles for reference without affecting scores, and results older than ${numWord(DATA.config.dimensions.tech.quality_max_age)} years are excluded.</p>
+    <p>For LLMs, we record each provider's official language list—whether app interface languages or supported model languages (specified in the table below). Because app-setting lists (ChatGPT, Claude, Grok) don't cover every language an assistant handles, languages absent from those lists are omitted rather than counted as missing. Models may also work unevenly in unlisted languages; counting documented support keeps the rules consistent across providers.</p>
     <h3>Which providers count, and how</h3>
-    <p>A service counts as worldwide when its provider offers it worldwide, rather than mainly in some countries or regions, and publishes a list of the languages it supports. Every such service the Index has found is tracked; if one is missing, say so (below) and it will be added from the next edition.</p>
-    <p>For each technology, a language is widely available when at least half of the worldwide services tracked offer it, or at least ${numWord(DATA.config.dimensions.tech.full_min)} of them do; the second test keeps the bar from rising each time another service is tracked. A widely available language counts as well served if it's comfortably Medium or above overall, with an LTDI of at least ${DATA.config.dimensions.tech.served_min}. Below that it also has to have the open data the technology is built from (for speech, at least 1,000 hours of open transcribed speech; for translation, a million sentence pairs; for LLMs, a billion words of web text), with no independent measurement in the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years showing poor accuracy for it. Every other language is underrepresented for that technology, so being listed by several companies doesn't by itself take a language off that list. Services covering only some regions count together as one extra service where any of them offers a language. Open models count for less than commercial services, and never as a worldwide service.</p>
-    <div class="tablebox"><table class="covtab provtab"><thead><tr><th>Technology</th><th>Service</th><th>Counted as</th><th class="num">Languages</th><th class="num">Entries in its list</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="note">Languages are counted among the ${(DATA.coverage || {}).n?.toLocaleString() || ''} ranked languages. Entries in a list are shown where they're known.</p>
+    <p>A service counts as worldwide if it is offered globally and publishes a language list. Tell us below if we have missed one.</p>
+    <p>A language is considered widely available for a technology when at least half of tracked worldwide services—or at least ${numWord(DATA.config.dimensions.tech.full_min)} of them—support it; the fixed floor stops the bar rising as we add services. A widely available language counts as well served if its LTDI score is at least ${DATA.config.dimensions.tech.served_min}. Below that threshold, it also needs sufficient open data (1,000 hours of transcribed speech, a million sentence pairs, or a billion words of web text) and no independent measurement from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years showing poor accuracy. All other languages are treated as underrepresented for that technology. Regional services count together as one extra service for the languages they offer. Open models carry less weight than commercial services and never count as worldwide services.</p>
+    <div class="tablebox"><table class="covtab provtab"><thead><tr><th>Technology</th><th>Service</th><th>Counted as</th><th class="num">Languages</th><th class="num">List entries</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="note">Counts are among the ${(DATA.coverage || {}).n?.toLocaleString() || ''} ranked languages. List entries are shown where known.</p>
     <h3>Correcting a count, or sending an updated list</h3>
-    <p>If a product's row is wrong or out of date, or you've launched new languages, email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">open a correction on GitHub</a> with a link to the public page that lists them, and they'll be added. The page can be anything public and official: documentation, a help article or an announcement. A list sent as a spreadsheet or file is welcome too, as long as it matches what you publish, since every value on the site links to its public source. Updates go into the site as soon as they're checked, and into the next edition's archive.</p>
+    <p>To fix an error or report newly launched languages, email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">open a correction on GitHub</a> with a link to the official public page (documentation, help article or announcement). Spreadsheets or data files are welcome if they match a published source, as every value on the site links to one. Verified updates go live promptly and are archived in the next edition.</p>
     <h3>What providers can do</h3>
     <ul>
-      <li><b>Publish a complete language list for each product</b>, with a code for each entry (BCP-47, such as sw or ar-EG) and the variety's name where a locale is a distinct variety ("Egyptian Arabic", not "Arabic (Egypt)"). A machine-readable table on a documentation page is easiest to keep in step with launches.</li>
-      <li><b>Say what each list means:</b> the languages a model is meant to work in, the languages an app's interface is translated into, or both.</li>
-      <li><b>Publish per-language accuracy on a public test set</b>, such as FLEURS for speech or FLORES+ for translation, and better still have it measured independently. Only independent figures change scores, but your own help users judge where a product is ready.</li>
-      <li><b>Look at the opportunities.</b> The Opportunities page lists, for each language, the services that don't offer it yet and the open data that could get them started; filter it by company to see your own.</li>
-      <li><b>Release data and models openly.</b> Open speech, text and evaluation data for underrepresented languages raise every provider's starting point, and count towards the data dimension for those languages.</li>
+      <li><b>Publish a complete language list for each product</b> using BCP-47 codes (such as sw or ar-EG) and distinct variety names ("Egyptian Arabic", not "Arabic (Egypt)"). A machine-readable table on a documentation page is easiest to keep current.</li>
+      <li><b>State what each list means:</b> model capabilities, app interface translations, or both.</li>
+      <li><b>Publish per-language accuracy on public benchmarks</b> such as FLEURS (speech) or FLORES+ (translation)—ideally independently evaluated. Only independent figures affect scores, but self-reported numbers still help users judge readiness.</li>
+      <li><b>Review the Opportunities tab</b> to see where your products have gaps and which open datasets are ready to build from; filter by company to view your own.</li>
+      <li><b>Release open data and models.</b> Open speech, text and evaluation sets raise the baseline for every provider and improve a language's data score.</li>
     </ul>
-    <p>Every change to the data, including each correction, is in the repository's public history, with its source.</p>
+    <p>Every data change and correction is recorded with its source in the repository's public history.</p>
     <h3>Who makes the Index</h3>
-    <p>${INDEPENDENCE} The method is open: the code, every value with its source, and every past edition are on <a href="${REPO_URL}" target="_blank" rel="noopener">GitHub</a>, so any count can be checked or reproduced.</p>
+    <p>${INDEPENDENCE} All code, sourced values and past editions are open on <a href="${REPO_URL}" target="_blank" rel="noopener">GitHub</a>.</p>
   </article>`;
 }
 // What the Index is for, how far each source reaches, and the limits of the data, sources and views
 const REPO_URL = 'https://github.com/sandyfritchie/ltdi';
 // The database download (ltdi/export.py writes the files and data/database.json when the site is published)
 const DB_TABLES = [
-  ['languages', 'One row per language or variety: codes, names, speakers, countries, scripts, endangerment'],
+  ['languages', 'One row per language or variety: codes, names, speakers, countries, scripts and endangerment'],
   ['technologies', 'The technologies tracked'],
-  ['services', 'Each product, open model and benchmark result checked, with its maker and where its list is read'],
-  ['service_languages', 'Which service offers which language, with the page it was read from, the date, and any published quality figure'],
-  ['datasets', 'Each dataset: what it holds, who shares it, its licence, whether it allows commercial use'],
-  ['dataset_languages', 'How much of each dataset each language has, how that was counted, and where to get it'],
-  ['language_facts', 'Every other recorded value: Wikipedia, Hugging Face, fonts, Unicode, service features, connectivity'],
-  ['not_collected', "Values the Index didn't collect for a language, so their absence means nothing"],
-  ['indicators', 'What each value means, its unit, and the table it is in'],
+  ['services', 'Every product, open model and benchmark checked, with its provider and source URL'],
+  ['service_languages', 'Which services cover which languages, with source URL, date and any published quality figure'],
+  ['datasets', 'Each dataset: contents, steward, licence and commercial-use status'],
+  ['dataset_languages', 'Amount of data per language, how it was counted, and where to access it'],
+  ['language_facts', 'All other recorded values: Wikipedia, Hugging Face, fonts, Unicode, service features and connectivity'],
+  ['not_collected', 'Indicators not collected for a language, distinguishing uncollected data from zero'],
+  ['indicators', 'Indicator definitions, units and target tables'],
 ];
 let DB_INFO = null;
 // Works and standards the Index draws on: [authors, year, title, venue, address] (the README lists the same)
@@ -2898,27 +2898,27 @@ function downloadPage() {
   };
   $('#view').innerHTML = `<article class="about dbpage">
     <h2>Download the database</h2>
-    <p class="lede">Every data point the Index records, as plain tables for your own analysis or for finding data to build with: which products and open models support each language, what open data exists for it and where to get it, and the other facts on each language's page, each with its source and date.</p>
+    <p class="lede">Every recorded value in the Index as plain tables: service support, open datasets and where to find them, and all language facts—each with its source and retrieval date.</p>
     <div class="dbfiles">
-      <a class="dbfile" href="${csvFile}" download><span class="dbfmt">CSV</span><span><b>Tables as CSV files</b><br><span class="muted small">One file per table, with a README describing every column and a Data Package description · zip, <span data-db-size="csv"></span></span></span></a>
-      <a class="dbfile" href="${sqlFile}" download><span class="dbfmt">SQL</span><span><b>One SQLite database</b><br><span class="muted small">The same tables, indexed, for SQL or any SQLite tool · zip, <span data-db-size="sqlite"></span></span></span></a>
+      <a class="dbfile" href="${csvFile}" download><span class="dbfmt">CSV</span><span><b>Tables as CSV files</b><br><span class="muted small">One file per table, with column README and Data Package metadata · zip, <span data-db-size="csv"></span></span></span></a>
+      <a class="dbfile" href="${sqlFile}" download><span class="dbfmt">SQL</span><span><b>One SQLite database</b><br><span class="muted small">Indexed SQLite database with the same tables · zip, <span data-db-size="sqlite"></span></span></span></a>
     </div>
-    <p class="muted small">Edition ${esc(ed)}, rebuilt with every edition. Licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, like the rest of the site's data. The Index's own scores aren't in it: they're in the <a href="#about">scores table on the About page</a>.</p>
+    <p class="muted small">Edition ${esc(ed)}, rebuilt for every edition under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Index scores aren't included here—download them from the <a href="#about">About page</a>.</p>
     <h3>What's in it</h3>
     <div class="tablebox"><table class="covtab dbcols"><thead><tr><th>Table</th><th class="num">Rows</th><th>Each row</th></tr></thead><tbody>
       ${DB_TABLES.map(([t, d]) => `<tr><td><span class="code">${t}</span></td><td class="num" data-db-rows="${t}"></td><td>${d}</td></tr>`).join('')}
     </tbody></table></div>
-    <p>Every table joins to <span class="code">languages</span> on the language's code, the same one in each language page's address. The columns of each table:</p>
+    <p>Every table joins to <span class="code">languages</span> on the language code used in page URLs. Column definitions:</p>
     ${DB_TABLES.map(([t]) => `<details class="prov"><summary><span class="code">${t}</span></summary><div data-db-cols="${t}"></div></details>`).join('')}
     <h3>Getting the data itself</h3>
-    <p>For each dataset and language, <span class="code">dataset_languages</span> says where to get it: <span class="code">repository</span> names where it's hosted (<span class="code">huggingface:google/fleurs</span>, <span class="code">commonvoice</span>, <span class="code">openslr</span>, <span class="code">mozilladatacollective</span>, or a website), <span class="code">subset</span> is what that repository calls the language (a Hugging Face config such as <span class="code">ha_ng</span>, a folder, a locale, or a download address), and <span class="code">access_url</span> is a page to start from. With the Hugging Face <span class="code">datasets</span> library, a repository and subset load as <span class="code">load_dataset("google/fleurs", "ha_ng")</span>. Some datasets ask you to accept their terms on their page first, and each keeps its own licence: check <span class="code">datasets.licence</span> and the dataset's own page before you use it. Datasets sold or shared under a data licence agreement are listed with <span class="code">access</span> set to <span class="code">licence</span> and aren't counted in the Index.</p>
-    <p>For example, every openly licensed speech dataset for Hausa that permits commercial use, largest first:</p>
+    <p>In <span class="code">dataset_languages</span>, <span class="code">repository</span> identifies the host (<span class="code">huggingface:google/fleurs</span>, <span class="code">commonvoice</span>, <span class="code">openslr</span>, <span class="code">mozilladatacollective</span>, or a website), <span class="code">subset</span> gives the language identifier (a Hugging Face config such as <span class="code">ha_ng</span>, a folder or a locale), and <span class="code">access_url</span> links to the source page. With Hugging Face <span class="code">datasets</span>, these load as <span class="code">load_dataset("google/fleurs", "ha_ng")</span>. Some datasets require accepting terms on their host page; always check <span class="code">datasets.licence</span> and the original page before use. Paid or restricted corpora have <span class="code">access</span> set to <span class="code">licence</span> and are excluded from scores.</p>
+    <p>Example: all open speech datasets for Hausa that allow commercial use, largest first:</p>
     <pre class="dbcode">SELECT d.name, dl.amount, dl.unit, d.licence, dl.repository, dl.subset
 FROM dataset_languages dl JOIN datasets d ON d.id = dl.dataset
 WHERE dl.language = 'ha' AND d.category = 'speech'
   AND d.counted AND d.commercial_use = 'yes'
 ORDER BY dl.amount DESC;</pre>
-    <p>Or, in Python with pandas, the languages with more than 100 hours of open speech and no speech-to-text from a worldwide service:</p>
+    <p>Or in Python (pandas): languages with over 100 hours of open speech and no worldwide speech-to-text service:</p>
     <pre class="dbcode">import pandas as pd
 t = lambda n: pd.read_csv(f"ltdi-database-${esc(ed)}/{n}.csv")
 langs, facts, svc, offers = t("languages"), t("language_facts"), t("services"), t("service_languages")
@@ -2928,11 +2928,11 @@ served = set(offers[offers.service.isin(worldwide_asr) &amp; (offers.listing == 
 print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code", "name", "speakers"]])</pre>
     <h3>Reading it carefully</h3>
     <ul>
-      <li>A language with no row in <span class="code">service_languages</span> for a service isn't in that service's list. A language with no row in <span class="code">dataset_languages</span> for a dataset has none of it, or none the Index could find. Where a value wasn't collected for a language at all, <span class="code">not_collected</span> says so.</li>
-      <li>Amounts are as each source states them or as the Index measured them, and <span class="code">how_counted</span> says which: <span class="code">measured</span> from every clip or document, <span class="code">sampled</span> from a sample and scaled up, <span class="code">published</span> by the dataset's makers, <span class="code">listing</span> read from a catalogue's text, or <span class="code">counted</span> from the source's own files.</li>
-      <li>Datasets overlap: some are collections of others, and the same recordings can appear in more than one. The <span class="code">open_speech_hours</span> value in <span class="code">language_facts</span> is the Index's own total with known overlaps removed, so use it rather than summing a language's rows.</li>
-      <li>A service's list counts what the provider documents, not how well the service works. A speech locale (ar-EG) counts for the variety spoken in that country (Egyptian Arabic); a country's text-to-speech voice counts for both the variety and the standard language. Published quality figures are in <span class="code">result</span>, with who measured them and when.</li>
-      <li>Values come from the sources named in each row, read on the date in <span class="code">retrieved</span>. Corrections are welcome: see <a href="#about">About</a>.</li>
+      <li>No row in <span class="code">service_languages</span> means the service doesn't list the language; no row in <span class="code">dataset_languages</span> means no data was found. Uncollected values are listed in <span class="code">not_collected</span>.</li>
+      <li><span class="code">how_counted</span> records how each amount was obtained: <span class="code">measured</span> across all files, <span class="code">sampled</span> and scaled up, <span class="code">published</span> by the makers, <span class="code">listing</span> from catalogue text, or <span class="code">counted</span> from source files.</li>
+      <li>Datasets can overlap. Use <span class="code">open_speech_hours</span> in <span class="code">language_facts</span> for deduplicated totals rather than summing rows in <span class="code">dataset_languages</span>.</li>
+      <li>Service lists reflect documented support, not quality. Speech locales (like ar-EG) map to local varieties (Egyptian Arabic); country TTS voices count for both the variety and the standard. Quality figures appear in <span class="code">result</span> with evaluator and date.</li>
+      <li>Every row cites its source and retrieval date (<span class="code">retrieved</span>). See <a href="#about">About</a> to report corrections.</li>
     </ul>
     <h3>Cite</h3>
     <p class="cite">${esc(dbCite())}</p>
@@ -2957,27 +2957,29 @@ function about() {
   const nArea = (C.meta.find(m => /Area on the map/.test(m[0])) || [0, 0])[1];
   $('#view').innerHTML = `<article class="about">
     <h2>About the Index</h2>
-    <p class="lede">The Language Technology Development Index tracks how well technology supports each of the world's languages, and how much data exists to build more. This edition, ${esc(DATA.edition)} (method version ${esc(DATA.config.meta.methodology_version)}), covers ${LANGS.length.toLocaleString()} living languages, each scored from 0 to 1 on two dimensions, data and technology, and placed in a tier.</p>
+    <p class="lede">The Language Technology Development Index tracks how well technology supports the world's languages, and how much open data exists to build more. Edition ${esc(DATA.edition)} (method ${esc(DATA.config.meta.methodology_version)}) scores ${LANGS.length.toLocaleString()} living languages from 0 to 1 on data and technology, placing each in a tier.</p>
     <h3>What it's for</h3>
     <ul class="aims">
-      <li><b>The whole picture.</b> Every language with a record, not only the hundred or so that technology providers and benchmarks usually report on, so the gap between the best- and least-served languages is visible.</li>
-      <li><b>Opportunities you can act on.</b> Which technologies, services and kinds of data a language lacks, one language at a time, with the Opportunities pages suggesting where builders, researchers and funders could make the most difference.</li>
-      <li><b>Speakers, not just languages.</b> How many people each language reaches, where they live and how many are online, so the views can be weighed by people as well as by languages.</li>
-      <li><b>Checkable.</b> Every value on a language's page links to its source, and the code and data are open on <a href="${REPO_URL}" target="_blank" rel="noopener">GitHub</a>.</li>
-      <li><b>Change over time.</b> Where a source keeps a record, the Charts show how support has grown since 2019.</li>
+      <li><b>The whole picture.</b> Every language with a record—not just the hundred or so usually covered by tech providers and benchmarks—making the gap between best- and least-served languages visible.</li>
+      <li><b>Actionable opportunities.</b> A language-by-language breakdown of missing tools and data, highlighting where builders, researchers and funders can make the biggest difference.</li>
+      <li><b>Speakers as well as languages.</b> Speaker counts, locations and internet access let you weigh coverage by population, not just language count.</li>
+      <li><b>Transparent and verifiable.</b> Every value links to its source, and all code and data are open on <a href="${REPO_URL}" target="_blank" rel="noopener">GitHub</a>.</li>
+      <li><b>Progress over time.</b> Where historical records exist, the Charts tab tracks how support has grown since 2019.</li>
     </ul>
     <h3>Scope and approach</h3>
     <p>The Index covers languages spoken and written today, including constructed and classical languages still in use, such as Esperanto, Latin and Sanskrit. Extinct languages keep their pages but aren't ranked. It doesn't yet cover sign languages: the technologies and data it tracks are for speech and text, and sign language technology needs measures of its own.</p>
     <p>A low score describes what the services and sources tracked here offer, not what a language or its speakers need. Some communities don't want technology built for their language, or want to build it themselves, and some restrict who may use their recordings and texts, especially of sacred or ceremonial language. The Opportunities pages show where technology is missing, not where it should be built without the people who speak the language.</p>
     <p>Work on a language should be led by its speakers or done with them, and, where they apply, should follow the <a href="https://www.gida-global.org/care" target="_blank" rel="noopener">CARE Principles for Indigenous Data Governance</a>: collective benefit, authority to control, responsibility and ethics. Only openly licensed or published data is counted here, and even open data should be used as its makers and communities intend.</p>
     <h3>How a language is scored</h3>
-    <p>Each dimension averages a few indicators, each scaled from 0 to 1 between a floor and a goal (most on a logarithmic scale, so the first thousand sentences count for more than the millionth). The two are combined with a geometric mean, LTDI = √(data × technology), as in the UN's Human Development Index, so a gap in either pulls the score down: a language with excellent data but no keyboard can't score highly. A technology scores by the share of the services checked that list the language, weighted by how fully each does (features, voice types) and adjusted for quality only where it has been measured independently, with open models counting for less than commercial services. Because it's a share, adding a service that doesn't list a language lowers that language's score. Locale data (CLDR's dates, numbers and names, which software needs before it can support a language) counts as a technology, at half weight, since it's a prerequisite rather than a product; without CLDR coverage, a locale in SIL's own repository (SLDR) counts for half of CLDR's basic level. Voice assistants also count half, since an assistant is built mostly from speech-to-text, text-to-speech and language models, which are already counted. Language identification counts half too, and scores in full when any identifier tracked, open or commercial, recognises the language: it's a building block inside other technologies, and what matters is whether a language's text can be found at all. Whether a language's script is encoded in Unicode is reported but not scored, as nearly every recorded script is.</p>
-    <p>Each dimension has a floor of ${DATA.config.meta.floor}, so a language with nothing recorded in one still has a score, but ranks use the unfloored values: any language with something recorded ranks above every language with nothing, and a language's page shows its score before the floor where the floor lifts it.</p>
-    <p>The top three tiers are set by score: ${DATA.config.tiers.cutoffs.map(([, t, c]) => `${t} from ${c}`).join(', ')}. Below Medium, where scores are close together and small differences mean little, a language's tier says what's recorded for it: ${DATA.config.tiers.stages.map(([, t, d]) => `<b>${esc(t)}</b>, ${esc(d.charAt(0).toLowerCase() + d.slice(1))}`).join('; ')}. These stages say what exists, not how much, so they aren't ordered by score: a language with open tools only can outscore one with a single commercial service.</p>
-    <p>A spoken variety whose speakers typically write a standard language (Swiss German, Kölsch and Egyptian Arabic, say) is scored, ranked and shown on what exists for it alone; the standard's written data and text technologies count for the standard. Dari and Southern Pashto are the exceptions: their written form is the standard itself (Persian as written in Afghanistan, standard Pashto), which sources label as Persian and Pashto, so those resources count as their own.</p>
-    <p>A variety is on this list when its speakers' schooling, press and official writing are in the standard, so what is written in the variety itself is mostly informal (Cantonese in Hong Kong's messaging, Swiss German in texts). Varieties with a written standard, literature or official status of their own, such as Saraiki, Western Punjabi, Low German, Scots, Sicilian, Neapolitan, Venetian and Montenegrin, are scored as languages in their own right, however close they are to a larger language.</p>
+    <p>Each dimension averages indicators scaled from 0 to 1 (mostly logarithmically, so the first thousand sentences count more than the millionth). The overall score is their geometric mean, LTDI = √(data × technology), following the UN Human Development Index. Because of the geometric mean, a gap in either dimension pulls the score down: a language with abundant data but no keyboard cannot score highly.</p>
+    <p>Each technology scores by the share of checked services that list the language, weighted by depth (such as features or voice types) and adjusted where independent quality measurements exist. Open models carry less weight than commercial services. Because scoring uses a share, adding a new service that omits a language lowers its score.</p>
+    <p>Three foundational technologies carry half weight: locale data (CLDR dates, numbers and names; or SIL's SLDR at half of CLDR's basic level when CLDR has none), voice assistants (since they largely combine speech-to-text, text-to-speech and LLMs already scored), and language identification. Language identification scores in full when any tracked tool—open or commercial—recognises the language, as what matters is whether its text can be detected at all. Unicode script encoding is reported but not scored, as nearly every documented script is already encoded.</p>
+    <p>Each dimension has a floor of ${DATA.config.meta.floor} so an empty dimension doesn't zero out the LTDI score. Ranks, however, use unfloored values: any language with recorded data or technology outranks those with none, and language pages show the unfloored score wherever the floor applies.</p>
+    <p>The top three tiers use score thresholds: ${DATA.config.tiers.cutoffs.map(([, t, c]) => `${t} from ${c}`).join(', ')}. Below Medium, where small score differences mean little, tiers reflect what is recorded: ${DATA.config.tiers.stages.map(([, t, d]) => `<b>${esc(t)}</b>, ${esc(d.charAt(0).toLowerCase() + d.slice(1))}`).join('; ')}. Because these stages describe type rather than volume, a language with open tools only can outscore one with a single commercial service.</p>
+    <p>Spoken varieties whose speakers normally write a standard language (such as Swiss German, Kölsch or Egyptian Arabic) are scored and ranked on their own resources alone; the standard's written data and text tools count for the standard. Dari and Southern Pashto are exceptions, as their written forms are standard Persian and Pashto and sources label them accordingly.</p>
+    <p>A variety is treated this way when schooling, media and official writing use the standard and writing in the variety itself is mostly informal (such as Cantonese or Swiss German in messaging). Varieties with their own written standard, literature or official status—including Saraiki, Western Punjabi, Low German, Scots, Sicilian, Neapolitan, Venetian and Montenegrin—are scored as languages in their own right.</p>
     <h3>Why something is missing for a language</h3>
-    <p>Most sources cover only a small share of the world's languages, so most values on most pages are missing. A missing value nearly always means a source doesn't list or measure the language, not that the language has nothing: a language may have speech data in an archive no source here counts, or a keyboard that isn't in any app store. These are the ${N.toLocaleString()} ranked languages each source covers.</p>
+    <p>Most sources cover only a fraction of the world's languages, so most values are missing. Absence usually means a source doesn't track the language, not that nothing exists—it may have archived speech data or an unlisted keyboard. Below is the coverage of each source across the ${N.toLocaleString()} ranked languages.</p>
     <h4>Language information</h4>
     ${table(C.meta.map(([l, n]) => row(esc(l), n)).join(''), 'What the page shows')}
     <h4>Data</h4>
@@ -2986,77 +2988,76 @@ function about() {
     ${table(techRows, 'Technology')}
 
     <h3>The Plan tab's columns</h3>
-    <p>Online in 5 yrs is the number of a language's speakers expected to be online in five years, with their share of its speakers. Countries are ISO 3166 codes, most speakers first, leaving out countries where only immigrant communities speak it, so the code, script and a country give a locale (pnb-Arab-PK).</p>
-    <p>Open models are those listed for the language; the commercial-use switch leaves out those whose licence doesn't permit commercial use. Their makers publish quality figures, each on their own test data, which say too little to compare languages by, so they aren't shown.</p>
-    <p>Speech is counted in hours of speech data in the open datasets tracked, in three kinds. Read: Common Voice, Kathbath, NaijaVoices, Multilingual LibriSpeech, NCHLT Speech, WAXAL's studio recordings, Bloom Library, KSC2, AISHELL-1 and AISHELL-3, Zeroth-Korean, BembaSpeech, JSUT, OpenSLR's read speech, the scripted parts of AfriVoices-KE, WaZoBiaSpeech and AfriVoice, and read speech shared on the Mozilla Data Collective (BibleTTS, Digital Divide Data and others). Spontaneous, people speaking in their own words: Common Voice Spontaneous Speech, WAXAL, AfriVoice, WaZoBiaSpeech, Swivuriso, AfriVoices-KE, RobotsMali's Bambara, the Omnilingual ASR Corpus, IndicVoices, SPRING-INX, Vaani, OpenSLR's unscripted speech, and conversation shared on the Mozilla Data Collective. Media: Shrutilipi's radio news, OpenSLR's broadcast news, VoxPopuli's European Parliament speeches, ParlamentParla and ParlaSpeech 4.0's national parliamentary speeches, and YouTube videos with their uploaders' subtitles in YODAS2, counted by the share of a sample of subtitles that is in the language. Total hours adds the three. A tick under Test set means a public speech test set covers the language: FLEURS, Google's test set of about 12 hours of read speech in each of 102 languages, or Common Voice's test split; test sets stay out of training, so they don't count towards the data target.</p>
-    <p>Sentence pairs with English are those in OPUS, plus those professionally translated for Google's SMOL and GATITOS. Words of web text are those in FineWeb-2, or MADLAD-400 or HPLT 3.0 where one holds more. Short of the target is how many more are needed to reach a million sentence pairs, or 100 million words of web text. With the commercial-use switch on, only speech datasets whose licence permits commercial use are counted; OPUS corpora carry their own licences, which aren't checked.</p>
-    <p>Ready to build marks languages with enough data to build from and a public test set to measure the result by. Speech-to-text: 100 hours or more of speech, not counting test sets, and FLEURS or Common Voice's test split. Text-to-speech: 10 hours or more of speech suited to voices; a voice is judged by listening, so no recorded test set is needed. Translation: 100,000 sentence pairs with English and FLORES+. LLMs: 100 million words of web text and Belebele or FLORES+. With the commercial-use switch on, the hours count only speech licensed for commercial use. Sorting by it puts these languages first, each group by reach.</p>
-    <p>The CSV adds each language's readiness and the commercial services that offer it.</p>
+    <p><b>Online in 5 yrs</b> estimates speakers online in five years and their share of all speakers. <b>Countries</b> uses ISO 3166 codes ordered by speaker count, excluding immigrant-only populations so the language, script and country form a standard locale (such as pnb-Arab-PK).</p>
+    <p><b>Open models</b> lists open models covering the language; turning on the commercial-use switch excludes non-commercial licences. Self-reported model benchmarks aren't shown because they use inconsistent test sets.</p>
+    <p><b>Speech</b> totals open speech data across three categories—<b>Read</b> (studio and scripted datasets such as Common Voice, Kathbath, NaijaVoices, Multilingual LibriSpeech, NCHLT, WAXAL, Bloom Library, OpenSLR and Mozilla Data Collective), <b>Spontaneous</b> (conversational speech such as Common Voice Spontaneous Speech, IndicVoices, SPRING-INX, Vaani, AfriVoice, WaZoBiaSpeech, Swivuriso and the Omnilingual ASR Corpus), and <b>Media</b> (radio, parliamentary recordings and subtitled YouTube audio from Shrutilipi, VoxPopuli, ParlaSpeech and YODAS2, filtered for language accuracy). <b>Total hours</b> sums all three. <b>Test set</b> indicates coverage by FLEURS or Common Voice's test split; test sets are excluded from training totals.</p>
+    <p><b>Sentence pairs</b> combines OPUS with Google's professionally translated SMOL and GATITOS sets. <b>Words of web text</b> takes the largest count among FineWeb-2, MADLAD-400 and HPLT 3.0. <b>Short of target</b> shows the gap to one million sentence pairs or 100 million words. With the commercial-use switch on, only commercially licensed speech datasets are counted (individual OPUS corpus licences aren't checked).</p>
+    <p><b>Ready to build</b> flags languages with enough data to start building plus a public evaluation set: 100+ speech hours and FLEURS or Common Voice for speech-to-text; 10+ voice-suited speech hours for text-to-speech (evaluated by listening); 100,000+ sentence pairs and FLORES+ for translation; and 100M+ web words plus Belebele or FLORES+ for LLMs. Sorting by this column puts ready languages first, ordered by reach. The CSV download also includes readiness checklists and commercial coverage.</p>
     <h3>Caveats and shortcomings</h3>
     <h4>Languages and speakers</h4>
     <ul>
-      <li>The list of languages, their codes, names, countries, speaker counts, scripts and endangerment levels come from <a href="https://github.com/google-research/url-nlp/tree/main/linguameta" target="_blank" rel="noopener">LinguaMeta</a>, which brings together several sources of different dates. Speaker counts for widely used languages often include second-language speakers (English's 1.27 billion), and for others only first-language speakers, so they aren't strictly comparable.</li>
-      <li>What counts as a language follows LinguaMeta, by ISO 639-3 code. Some macrolanguages are scored as one language (Arabic, Swahili, Persian), with a note on the language's page; spoken varieties whose speakers write a standard language (Yue Chinese and Mandarin, say) are ranked on their own resources.</li>
-      <li>Without a speaker count, a language's opportunities can't be ranked by reach.</li>
-      <li>Endangerment levels are UNESCO's, from LinguaMeta, or, where it has none, from Glottolog's Agglomerated Endangerment Status, mapped as LinguaMeta maps it: not endangered is safe, threatened is vulnerable, shifting is definitely endangered, moribund is severely endangered, nearly extinct is critically endangered, and extinct is extinct. They sometimes belong to a minority variety rather than the whole language; clear cases are corrected. A language listed as extinct with no speakers recorded keeps its page but is left out of the ranking, totals and charts.</li>
+      <li>Language codes, names, countries, speaker counts, scripts and endangerment come from <a href="https://github.com/google-research/url-nlp/tree/main/linguameta" target="_blank" rel="noopener">LinguaMeta</a>, which compiles sources from different dates. Speaker counts include second-language speakers for major languages (such as English's 1.27 billion) but often only first-language speakers for others, so figures aren't strictly comparable.</li>
+      <li>Language boundaries follow LinguaMeta and ISO 639-3. Some macrolanguages (Arabic, Swahili, Persian) are scored as single entries, noted on their pages; spoken varieties whose speakers write a standard language (such as Yue Chinese and Mandarin) are ranked on their own resources.</li>
+      <li>Languages without a speaker count cannot be ranked by reach in Opportunities.</li>
+      <li>Endangerment uses UNESCO levels from LinguaMeta, falling back to Glottolog's Agglomerated Endangerment Status (mapped from safe through to extinct). Clear cases where a minority variety's status was applied to a whole language are corrected. Extinct languages with no recorded speakers keep their pages but are excluded from rankings, totals and charts.</li>
     </ul>
     <h4>Countries</h4>
     <ul>
-      <li>LinguaMeta lists the languages traditionally spoken in each country. Immigrant, diaspora and uncounted Indigenous languages come from national censuses: the UN Statistics Division's census tables, the US American Community Survey, the UK ONS 2021 Census, Australia's ABS 2021 Census, Statistics Canada's 2021 Census, and Brazil's IBGE 2022 Indigenous language census. Many countries with large immigrant communities have no usable census figures on language (France, Germany, Spain, Italy, the Netherlands, the Gulf states, Japan and Nigeria among them), so their views show only the languages LinguaMeta lists.</li>
-      <li>Censuses ask different questions (mother tongue, language spoken at home, main language), some are old, and some group languages ("Chinese"), so census counts aren't comparable between countries. They change only the country and region views, never the scores.</li>
+      <li>LinguaMeta lists languages traditionally spoken in each country. Immigrant, diaspora and additional Indigenous populations come from national censuses (UNSD, US ACS, UK ONS 2021, Australia ABS 2021, Statistics Canada 2021 and Brazil IBGE 2022). Many countries with large diaspora communities lack usable census language data (including France, Germany, Spain, Italy, the Netherlands, the Gulf states, Japan and Nigeria), so their views show LinguaMeta's lists only.</li>
+      <li>Censuses vary in question wording, date and language grouping (such as "Chinese"), so counts aren't comparable across countries. Census figures affect country and region views only, never scores.</li>
     </ul>
     <h4>Data</h4>
     <ul>
-      <li>Web-crawled text for underrepresented languages is often not in the language at all (Kreutzer et al., 2022). FineWeb-2 filters by language identification, MADLAD-400's authors checked a sample of every language by hand, and HPLT 3.0's language labels aren't audited, so the Index checks a sample of each of its languages with GlotLID and counts only the share in the language (it counts whichever of the three holds most for a language, never more than one); text mostly from Bible sites counts for less; OPUS's web-mined corpora are checked by language identification on a random sample, which catches the wrong language but not poor translations, so OPUS counts are an upper bound. Google's SMOL and GATITOS, translated by professionals for languages with little else, count in full.</li>
-      <li>Wikipedia article counts include bot-generated stubs, so articles count only up to a limit per active editor. Hugging Face datasets are counted by their language tags, and datasets tagged with dozens of languages count in part.</li>
-      <li>Open speech hours add up datasets of very different kinds: read speech, crowd-sourced recordings and video with uploaded subtitles. An hour of one person reading the Bible in a studio counts the same as an hour of many people talking about their day. Towards building a voice, YODAS2's YouTube audio doesn't count, since it often has music and sound effects under the speech and subtitles that don't match it. Each language's page lists where its hours come from, under Sources, and how each figure was obtained: measured from the audio, as the makers publish it, or read from a listing. Only transcripts made or corrected by people count: hours transcribed by a model (GigaSpeech 2, WenetSpeech, YouTube's automatic captions, model-labelled sets) are left out. Datasets shared on the Mozilla Data Collective count with the hours each states, and only where they're free to download under an open or non-commercial licence; those sold for a fee or under a data licence agreement are listed on each language's page but not counted, as are corpora sold by other distributors, such as the Linguistic Data Consortium, ELRA and ACLCLP.</li>
-      <li>Openly available non-commercial models and corpora (such as NLLB-200, SeamlessM4T v2, MMS-TTS, Tiny Aya, NaijaVoices, BembaSpeech and JSUT) count in the main index because they are free for researchers and language communities to download and build on; product teams can exclude non-commercial resources with the Plan tab's Commercially usable switch, and every dataset's commercial-use status is listed under Sources and in the downloadable database.</li>
-      <li>Font support is checked but not scored: Noto displays nearly every language whose letters are known.</li>
+      <li>Web-crawled text for underrepresented languages often contains wrong-language noise (Kreutzer et al., 2022). We take the largest count among FineWeb-2 (LID-filtered), MADLAD-400 (manually audited) and HPLT 3.0 (sampled and verified here with GlotLID). Text dominated by Bible sites is discounted. Web-mined OPUS corpora are LID-sampled to filter out wrong languages, though this doesn't catch poor translations, making OPUS totals an upper bound. Google's professionally translated SMOL and GATITOS count in full.</li>
+      <li>Wikipedia article counts are capped per active editor to limit bot-generated stubs. Hugging Face datasets tagged with over 20 languages count fractionally.</li>
+      <li>Open speech hours combine very different recordings—studio reads, crowdsourced clips and subtitled video—equally. For text-to-speech, YODAS2 YouTube audio is excluded due to background music and imprecise subtitles. Only human-transcribed or human-corrected speech counts; machine-transcribed sets (such as GigaSpeech 2, WenetSpeech and auto-captions) are excluded. Free datasets on Mozilla Data Collective count at their stated hours; paid or restricted corpora (including LDC, ELRA and ACLCLP) are listed on language pages for reference but excluded from scores. Each language's Sources section shows dataset breakdowns and how hours were measured.</li>
+      <li>Open non-commercial models and datasets (such as NLLB-200, SeamlessM4T v2, MMS-TTS, Tiny Aya, NaijaVoices, BembaSpeech and JSUT) count in the main index because researchers and communities can use them freely. Product teams can filter them out on the Plan tab with the commercial-use switch, and commercial-use status is listed under Sources and in the database download.</li>
+      <li>Font coverage is checked but not scored: Google Noto already renders nearly every language with a documented character set.</li>
     </ul>
     <h4>Technology</h4>
     <ul>
-      <li>Coverage is read from each provider's published language lists, which can lag behind or run ahead of what a product actually does, and "supported" means different things to different providers. A few lists are read by hand where no page could be read automatically.</li>
-      <li>Quality is published for few languages. Only results measured independently of the service's provider, in the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years, change scores: a weak result counts for less, down to half. Elsewhere a listed service counts in full, however well it works. Companies' own recent figures are shown on language pages but not scored; older results are left out. So for most services and languages the Index records whether a language is offered, not how well it works.</li>
-      <li>LLM support means the languages each provider documents for its chat app or models, from its official list: the ChatGPT, Claude, Copilot, Gemini and Grok apps, Apple Intelligence's and Galaxy AI's writing tools, and the model lists of Llama 4, Mistral, Qwen3, Command A+ and Amazon Nova. ChatGPT's, Claude's and Grok's lists are the languages of their apps' settings, so they count where they name a language and are left out where they don't. A model may also work, unevenly, in languages its list doesn't name; the Index counts what each company commits to, which it can check the same way for every company.</li>
-      <li>Services covering only some regions count together as one extra service, and only for the languages they offer.</li>
-      <li>Voice assistants count each provider's assistant across its old and new generations: Google Assistant or Gemini for Home on speakers and displays, Siri, Alexa or Alexa+, and Bixby, along with the AI apps' voice modes (ChatGPT Voice, Claude voice mode and Copilot Voice). Gemini for Home and Alexa+ are in early access and so far cover only languages the older assistants already had. Amazon publishes no language list for Alexa+, so its languages are the ones Amazon's launch announcements name, or a country's main language where they name only the country. The row counts half as much as other technologies.</li>
-      <li>Independent quality measurements that change scores currently come from AfroBench's translation results for GPT-4o and Gemini 1.5 Pro (2025), Global PIQA (2026; best of Gemini 3.1 Pro, GPT-5.4 and Claude Sonnet 4.6), BOUQuET (2026; translation quality from English for MADLAD-400 MT and six independently evaluated non-Meta frontier and open LLMs), and GigaSpeechBench (2026; word and character error rates across six speech-to-text services). Each reflects particular models at one point in time, so newer models may do better. Companies' own results, such as Claude Fable 5.2 on Global-MMLU (2026) and OpenAI o3 on MMMLU (2025), are shown but not scored, as are MMLU-ProX's results (2025) for languages Global PIQA doesn't cover.</li>
-      <li>Speech services name varieties by country (ar-EG), so a country's speech locale counts for the variety spoken there (Egyptian Arabic), and a country's text-to-speech voice for both the variety and the standard language.</li>
+      <li>Support is read from providers' published language lists, which can lag behind or overstate actual capabilities, and "supported" means different things to different companies. A few lists without machine-readable pages are read by hand.</li>
+      <li>Quality data is scarce. Only independent evaluations from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years adjust scores—reducing credit down to half for poor results. Unmeasured services count in full. Providers' own recent figures appear on language pages without affecting scores; older results are excluded. For most services, the Index measures availability rather than quality.</li>
+      <li>LLM support tracks official lists across chat apps (ChatGPT, Claude, Copilot, Gemini, Grok), writing tools (Apple Intelligence, Galaxy AI) and models (Llama 4, Mistral, Qwen3, Command A+, Amazon Nova). Because ChatGPT, Claude and Grok list app interface languages only, unlisted languages are omitted rather than penalised. Models may work unevenly beyond their official lists; counting documented support keeps the standard consistent.</li>
+      <li>Regional providers count together as one extra service, only for the languages they offer.</li>
+      <li>Voice assistants combine each provider's current and next-generation assistants (Google Assistant / Gemini for Home, Siri, Alexa / Alexa+, Bixby) plus AI voice modes (ChatGPT Voice, Claude voice mode, Copilot Voice). Gemini for Home and Alexa+ are in early access; Alexa+ languages come from Amazon's launch announcements. This row carries half weight.</li>
+      <li>Scored independent quality results currently come from AfroBench (2025, GPT-4o and Gemini 1.5 Pro translation), Global PIQA (2026, best of Gemini 3.1 Pro, GPT-5.4 and Claude Sonnet 4.6), BOUQuET (2026, MADLAD-400 MT and six non-Meta LLMs) and GigaSpeechBench (2026, ASR error rates across six services). Each is a snapshot of specific models and may lag behind newer releases. Self-reported results (Claude Fable 5.2 on Global-MMLU, OpenAI o3 on MMMLU) and MMLU-ProX (2025) are shown for reference only.</li>
+      <li>Country-coded speech locales (such as ar-EG) map to the local variety (Egyptian Arabic); country TTS voices count for both the variety and the standard language.</li>
     </ul>
     <h4>Reach</h4>
-    <ul><li>People online are estimated from the World Bank's national averages for each country a language is spoken in, which overstate connectivity for rural and minority-language speakers.</li>
-      <li>Speakers add up each language's speakers, so a person who speaks three languages counts three times, and the world's total is higher than its population. People and Online count people instead: in each country, the speakers of the languages in view are added up to at most the country's population (and, online, its people online), and the countries are then added up. Within a country, the count assumes speakers of different languages are different people until the population is reached, so it's an upper estimate: in India, the languages of one tier can add up to more people than actually speak them.</li></ul>
+    <ul><li>Online speaker estimates use World Bank national averages, which overstate internet access among rural and minority-language speakers.</li>
+      <li><b>Speakers</b> sums each language individually, so multilingual people are counted once per language and global totals exceed world population. <b>People</b> and <b>Online</b> cap each country's sum at its total population (or online population) before adding countries together. Within a country, speakers of different languages are still treated as distinct up to that cap, making it an upper estimate.</li></ul>
     <h4>Maps</h4>
     <ul>
-      <li>Language areas come from Glottography's digitisation of Asher and Moseley's <i>Atlas of the World's Languages</i> (2007), drawn for a world map, so they're coarse and many overlap; ${nArea.toLocaleString()} languages have one. For <span id="offnames">${officialNames() || 'a few languages'}</span>, whose countries the atlas fits poorly, the areas are where they're official, from Wikipedia's list via Glottography.</li>
-      <li>On the Languages map, each language is a single dot at a point LinguaMeta gives for it, so a language spoken across several countries appears in only one of them.</li>
-      <li>The share of land in each tier counts, in each place, the best-covered language spoken there, so it shows where people can find some technology in a language they speak, not that everyone there can.</li>
+      <li>Language areas come from Glottography's digitisation of Asher and Moseley's <i>Atlas of the World's Languages</i> (2007), covering ${nArea.toLocaleString()} languages; areas are coarse and often overlap. For <span id="offnames">${officialNames() || 'a few languages'}</span>, areas reflect official status (Wikipedia via Glottography).</li>
+      <li>On the Languages map, each language appears as one point from LinguaMeta, so cross-border languages show in only one country.</li>
+      <li>Land share by tier reflects the highest-tier language spoken in each place, showing where at least one supported language is present—not that every resident is served.</li>
     </ul>
     <h4>Language pages</h4>
-    <ul><li>The writing sample is Article 1 of the Universal Declaration of Human Rights where a translation exists, or an example sentence from Tatoeba or Wikipedia where neither a UDHR translation nor a UDHR recording is available. Recordings are Article 1 read aloud (up to 25 seconds), from Wikimedia Commons, and are never paired with a non-matching text.</li></ul>
+    <ul><li>Writing samples show Article 1 of the Universal Declaration of Human Rights where available, or an example sentence from Tatoeba or Wikipedia if neither a UDHR text nor recording exists. Recordings are Article 1 read aloud (up to 25 seconds) from Wikimedia Commons, and are never paired with non-matching text.</li></ul>
     <h4>Opportunities</h4>
-    <ul><li>Opportunities are gaps in the sources tracked here, ranked by the impact on the community if the technology existed: how many people could use it, how big the gap is and the technology's weight in the index. Each also has an effort size, S to XL, from the open models, data and test sets available for the language. The sizes are rough guides, not estimates, and a gap may already be filled by something no source here records.</li>
-      <li>The Plan tab ranks the languages a product doesn't yet support by the people they'd reach online in five years. That's an estimate from LinguaMeta's speaker counts and national connectivity averages, so it favours large languages and overstates reach in rural areas; it says nothing about demand, cost or competition. "Commercially usable" follows each dataset's and model's published licence, and isn't legal advice.</li>
-      <li>Each kind of opportunity is suggested only where its first step is possible: text technologies and benchmarks need some written text, a Wikipedia card needs a Wikipedia. Where none fits, a technology that no worldwide service tracked offers still gets a card for its first step. A language with nothing recorded gets a single card about documentation and first recordings with its speakers. Before a language is chosen, the list groups the cards by language, those that would reach the most people first.</li></ul>
+    <ul><li>Opportunities highlight gaps in tracked sources, ranked by potential community impact (reach, gap size and technology weight). Effort tags (S to XL) reflect available open models, data and test sets as rough guides, not project estimates; gaps may already be filled by untracked tools.</li>
+      <li>The Plan tab ranks unsupported languages by projected online speakers in five years. Because estimates rely on LinguaMeta speaker counts and national connectivity averages, they favour large languages and overstate rural reach, and ignore demand, cost or competition. "Commercially usable" reflects published licences and is not legal advice.</li>
+      <li>Opportunities appear only where a practical first step exists (for example, text tools require written text). Unserved technologies still receive a first-step card, while languages with nothing recorded get a single documentation card. Before you select a language, cards are grouped by language and ordered by reach.</li></ul>
 
     ${stabilitySection()}
     ${validationSection()}
     ${inclusionSection()}
     <h3>Independence and accuracy</h3>
-    <p>${INDEPENDENCE} It's offered as a way to explore the current state of technology and data for the world's languages, not as an authoritative record. There are very likely mistakes and omissions: it brings together only what could be found in open repositories and public documentation, and much work on many languages isn't published in either. For more detail on any language, follow the links to the source material on its page, or do your own research.</p>
+    <p>${INDEPENDENCE} The Index is a starting point for exploring language technology and data, not an authoritative record. Errors and omissions are inevitable because it relies on public documentation and open repositories, while much language work lives elsewhere. Follow the source links on each page for full detail.</p>
     <h3>Corrections and feedback</h3>
-    <p>If you spot a mistake, work on a product whose row is out of date, or know of a source we've missed, please email <span class="email">${CORRECTIONS_EMAIL}</span>, or, if you'd rather it be public, <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">open an issue on GitHub</a> using the correction or new-source form. A link to the page that documents the change is the quickest way to get it fixed; corrections go into the next build with the source cited. Companies whose products are tracked will find how their numbers are made on the <a href="#providers">For providers</a> page. For anything else, email <span class="email">${SUPPORT_EMAIL}</span>.</p>
+    <p>Found an error, an outdated product row, or a missing source? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">open an issue on GitHub</a>. Including a link to an official source is the fastest way to get it updated; verified changes enter the next build with citations. Providers can see how counts work on <a href="#providers">For providers</a>. For anything else, email <span class="email">${SUPPORT_EMAIL}</span>.</p>
     ${PATHS && window.goatcounter ? `<h3>Privacy</h3>
-    <p>The site counts visits with <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, which sets no cookies and records no personal information: only which page was opened, the referring site, and the browser, screen size and country in general terms. Nothing else is collected.</p>` : ''}
+    <p>We count visits with <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, which uses no cookies and collects no personal data—only page path, referrer, browser, screen size and approximate country.</p>` : ''}
 
     <h3>Download and cite</h3>
-    <p><b><a href="#download">Download the whole database</a></b>: every recorded value, with its source, and where to get each dataset, as CSV files or one SQLite file.</p>
-    <p>The scores for this edition are a <a href="data/ltdi-${DATA.edition}.csv" target="_blank" rel="noopener">CSV file</a>: one row per language, with its rank, tier, both dimensions before and after the floor, each technology's score, and, for spoken varieties, the standard their speakers write (<a href="data/ltdi-${DATA.edition}.json" target="_blank" rel="noopener">column descriptions and the method's hashes</a>). A second <a href="data/ltdi-${DATA.edition}-services.csv" target="_blank" rel="noopener">services table</a> gives, for every language, what each service and benchmark tracked records: 1 where it's offered, 0 where it isn't, or the measured result. Every value with its source, date and note is in the repository's <a href="${REPO_URL}/tree/main/data/records" target="_blank" rel="noopener">data/records</a> folder, and every edition in <a href="${REPO_URL}/tree/main/data/editions" target="_blank" rel="noopener">data/editions</a>, so editions can be compared. The data is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> and the code MIT.</p>
+    <p><b><a href="#download">Download the full database</a></b> (CSV or SQLite): every recorded value, source and dataset location.</p>
+    <p>Edition scores are available as a <a href="data/ltdi-${DATA.edition}.csv" target="_blank" rel="noopener">CSV file</a> (rank, tier, floored and unfloored dimensions, technology scores and written standards; see <a href="data/ltdi-${DATA.edition}.json" target="_blank" rel="noopener">schema and method hashes</a>) alongside a <a href="data/ltdi-${DATA.edition}-services.csv" target="_blank" rel="noopener">services table</a> listing every service and benchmark per language. Raw records live in <a href="${REPO_URL}/tree/main/data/records" target="_blank" rel="noopener">data/records</a> and past editions in <a href="${REPO_URL}/tree/main/data/editions" target="_blank" rel="noopener">data/editions</a>. Data is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; code is MIT.</p>
     <p class="cite">${esc(citeText())}</p>
     <h3>Data for your own tools</h3>
-    <p>Each language is also a JSON file at a stable address, such as <span class="code">https://langtechindex.org/api/v1/languages/yo.json</span>, with its scores, the technologies and services that cover it, every recorded value with its source, its countries and locales, family, engineering flags and opportunities. <span class="code">api/v1/index.json</span> lists every language, <span class="code">api/v1/languages.ndjson.gz</span> has all of them in one file, <span class="code">api/v1/lookup.json</span> finds a language by its ISO 639-3 code, Glottocode or name, and <span class="code">api/v1/schema.json</span> describes the files. Within version 1, fields are only added, never renamed or removed; values change with each edition, and a change of method raises the methodology version. Anything that would break a reader goes to version 2, with version 1 kept beside it for at least one edition.</p>
+    <p>Every language has a stable JSON endpoint, such as <span class="code">https://langtechindex.org/api/v1/languages/yo.json</span>, containing scores, service coverage, sourced facts, countries, locales, family, engineering flags and opportunities. Also available: <span class="code">api/v1/index.json</span> (all languages), <span class="code">api/v1/languages.ndjson.gz</span> (bulk archive), <span class="code">api/v1/lookup.json</span> (lookup by ISO 639-3, Glottocode or name) and <span class="code">api/v1/schema.json</span>. Within v1, fields are only ever added, never renamed or removed; breaking changes move to v2 while v1 stays live for at least one edition.</p>
     <h3>Sources and credits</h3>
-    <p>Language metadata from LinguaMeta, with scripts from <a href="https://github.com/WPoelman/qwanqwa" target="_blank" rel="noopener">QQ</a> (CC BY-SA 4.0, so data derived from it carries the same licence), endangerment from Glottolog where LinguaMeta gives none, and speaker counts from Wikipedia where neither does. Each language's varieties are those listed in Global Recordings Network's Registry of Language Varieties, used with GRN's permission, and Glottolog's dialects, as one list. Census figures from the UN Statistics Division, the US Census Bureau and national statistics offices; connectivity from the World Bank. Language areas from <a href="https://glottography.github.io" target="_blank" rel="noopener">Glottography</a> (CC BY 4.0); map from Natural Earth. Writing samples from <a href="https://github.com/eric-muller/udhr" target="_blank" rel="noopener">UDHR in XML</a>, Wikisource, Tatoeba and Wikipedia, and each script's type from SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a> (CC BY-SA 4.0); recordings of Article 1 from <a href="https://commons.wikimedia.org/wiki/Category:Audio_recordings_of_Article_1_of_the_Universal_Declaration_of_Human_Rights" target="_blank" rel="noopener">Wikimedia Commons</a>, many read for LibriVox, under the licence each language page gives. Every other value names its source on the language's page. The method builds on van Esch, Ritchie et al. (2024), <a href="https://aclanthology.org/2024.lrec-main.331/" target="_blank" rel="noopener">Connecting Language Technologies with Rich, Diverse Data Sources Covering Thousands of Languages</a>.</p>
+    <p>Metadata comes from LinguaMeta, with scripts from <a href="https://github.com/WPoelman/qwanqwa" target="_blank" rel="noopener">QQ</a> (CC BY-SA 4.0), fallback endangerment from Glottolog and fallback speaker counts from Wikipedia. Varieties combine Global Recordings Network's Registry of Language Varieties (used with permission) and Glottolog dialects. Census data comes from UNSD, the US Census Bureau and national statistics offices; connectivity from the World Bank. Map areas come from <a href="https://glottography.github.io" target="_blank" rel="noopener">Glottography</a> (CC BY 4.0) on a Natural Earth base map. Writing samples come from <a href="https://github.com/eric-muller/udhr" target="_blank" rel="noopener">UDHR in XML</a>, Wikisource, Tatoeba and Wikipedia; script types from SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a> (CC BY-SA 4.0); Article 1 recordings from <a href="https://commons.wikimedia.org/wiki/Category:Audio_recordings_of_Article_1_of_the_Universal_Declaration_of_Human_Rights" target="_blank" rel="noopener">Wikimedia Commons</a> (many via LibriVox). All other sources are cited on each language page. The methodology builds on van Esch, Ritchie et al. (2024), <a href="https://aclanthology.org/2024.lrec-main.331/" target="_blank" rel="noopener">Connecting Language Technologies with Rich, Diverse Data Sources Covering Thousands of Languages</a>.</p>
     <h3>References</h3>
     <ul class="refs">${REFS.map(([a, y, t, v, u]) => `<li>${esc(a)}${y ? ` (${y})` : ''}. ${esc(t)}.${v ? ` ${esc(v)}.` : ''} <a href="${u}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\//, '').replace(/\/$/, ''))}</a></li>`).join('')}</ul>
   </article>`;
@@ -3101,10 +3102,10 @@ const usableTrain = l => trainHours(speechKinds(l));
 const hasTest = l => flag(l, 'f') || flag(l, 'c');  // FLEURS, or Common Voice's test split
 const READY = {
   speech_input: [l => usableTrain(l) >= 100 && hasTest(l),
-    '100 hours or more of speech data, not counting test sets (licensed for commercial use, with that switch on), and a public test set (FLEURS or Common Voice)'],
-  tts: [l => usableTrain(l) >= 10, '10 hours or more of speech data suited to voices (licensed for commercial use, with that switch on)'],
-  mt: [l => (l.ps || 0) >= 1e5 && inFlores(l), '100,000 sentence pairs or more with English, and the FLORES+ evaluation set'],
-  llm: [l => (l.ww || 0) >= 1e8 && (flag(l, 'B') || inFlores(l)), '100 million words of web text or more, and a public test set (Belebele or FLORES+)'],
+    '100+ hours of training speech (commercial licences only when switched on) plus FLEURS or Common Voice test set'],
+  tts: [l => usableTrain(l) >= 10, '10+ hours of voice-suited speech (commercial licences only when switched on)'],
+  mt: [l => (l.ps || 0) >= 1e5 && inFlores(l), '100,000+ English sentence pairs plus FLORES+'],
+  llm: [l => (l.ww || 0) >= 1e8 && (flag(l, 'B') || inFlores(l)), '100M+ words of web text plus Belebele or FLORES+'],
 };
 const isReady = l => READY[plan.t] ? READY[plan.t][0](l) : null;
 // The datasets behind one kind's hours, for the cell's hover text: name, hours and licence, largest first
@@ -3212,7 +3213,7 @@ function cellsFor(r, T, sl = false) {
     kinds = speechKinds(l); have = trainHours(kinds);
     const parts = kinds.map((h, i) => h >= 0.05 ? `${hShort(h)} h ${SPEECH_KIND_LABELS[i]}` : '').filter(Boolean);
     const usable = !plan.com && l.skc ? trainHours(withoutBarred(l, l.skc, true)) : null;
-    data = parts.length ? parts.join(' · ') + (usable != null ? ` (${hShort(usable)} h of the training data usable commercially)` : '') : '—';
+    data = parts.length ? parts.join(' · ') + (usable != null ? ` (${hShort(usable)} h commercially usable)` : '') : '—';
   } else if (plan.t === 'mt') { have = l.ps || 0; data = l.ps ? big(l.ps) + ' sentence pairs' : '—'; }
   else { have = l.ww || 0; data = l.ww ? big(l.ww) + ' words of web text' : '—'; }
   const target = planTarget(), short = Math.max(0, target - have);
@@ -3350,15 +3351,15 @@ function shortlistPage() {
       <h2 class="plan-h">Shortlist</h2>
       <div class="sl-controls">
         <label class="plan-l">Technology <select id="sl-t">${PLAN_TECHS.map(k => `<option value="${k}"${plan.t === k ? ' selected' : ''}>${esc(CFG.tech.technologies[k].label)}</option>`).join('')}</select></label>
-        <label class="switch" title="Count only open data and models whose licence permits commercial use"><input type="checkbox" role="switch" id="sl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>
+        <label class="switch" title="Count only commercially licensed open data and models"><input type="checkbox" role="switch" id="sl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>
       </div>
-      <form class="sl-add" id="sl-form"><input id="sl-in" type="text" autocomplete="off" aria-label="Languages to add" placeholder="Add languages: codes or names, such as yo, ha, Igbo"><button type="submit" class="chip">Add</button></form>
+      <form class="sl-add" id="sl-form"><input id="sl-in" type="text" autocomplete="off" aria-label="Languages to add" placeholder="Add languages by code or name (e.g. yo, ha, Igbo)"><button type="submit" class="chip">Add</button></form>
       <p class="note sl-msg" id="sl-msg" aria-live="polite"></p>
     </section>
     <section class="chart">
-      <div class="plan-tablehead"><h3>${n ? `${n} ${n === 1 ? 'language' : 'languages'}: ${people(sum5)} ${who} in five years (${pct(sum5 / (P.total || 1))} of ${narrowed() ? `all in ${esc(countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c]).join(', ') : [...regionSel].join(', '))}` : 'the world\u2019s'}), ${people(sum0)} today` : 'No languages yet'}</h3><span>${n ? `<a class="chip" id="sl-cmp" href="${slCompare()}">Compare these</a>` : '<button type="button" class="chip" id="sl-cmp" disabled>Compare these</button>'} <button type="button" class="chip" id="sl-csv"${n ? '' : ' disabled'}>Download CSV</button> <button type="button" class="chip" id="sl-link"${n ? '' : ' disabled'}>Copy link</button> <button type="button" class="chip" id="sl-clear" style="min-width:8.5em"${n ? '' : ' disabled'}>Clear</button></span></div>
+      <div class="plan-tablehead"><h3>${n ? `${n} ${n === 1 ? 'language' : 'languages'} · ${people(sum5)} online in 5 yrs (${pct(sum5 / (P.total || 1))}${narrowed() ? ` in ${esc(countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c]).join(', ') : [...regionSel].join(', '))}` : ' globally'}), ${people(sum0)} today` : 'No languages yet'}</h3><span>${n ? `<a class="chip" id="sl-cmp" href="${slCompare()}">Compare these</a>` : '<button type="button" class="chip" id="sl-cmp" disabled>Compare these</button>'} <button type="button" class="chip" id="sl-csv"${n ? '' : ' disabled'}>Download CSV</button> <button type="button" class="chip" id="sl-link"${n ? '' : ' disabled'}>Copy link</button> <button type="button" class="chip" id="sl-clear" style="min-width:8.5em"${n ? '' : ' disabled'}>Clear</button></span></div>
       ${n ? `<div class="tablebox">${planHead(T, P, who, narrowed() ? 'the places chosen' : 'the world', true)}<tbody>${planSorted(P.rows, T, true).map((r, i) => planRow(r, i, T, true)).join('')}</tbody></table></div>`
-          : `<p class="note">Nothing on the shortlist. Open the <a href="#plan">Plan tab</a> and select + beside the languages you want to compare, or add them above.</p>`}
+          : `<p class="note">Your shortlist is empty. Select + beside languages on the <a href="#plan">Plan tab</a>, or add them above.</p>`}
     </section>
     ${n ? `<section class="chart">
       <div class="plan-tablehead"><h3>Technologies</h3><span><button type="button" class="chip" id="sl-pack-csv">Builder pack (CSV)</button> <button type="button" class="chip" id="sl-pack-json">Builder pack (JSON)</button></span></div>
@@ -3390,7 +3391,7 @@ function shortlistPage() {
   };
   $('#sl-clear').onclick = e => {
     if (e.target.dataset.armed) { shortlist = []; saveShortlist(); redraw(); }
-    else { e.target.dataset.armed = '1'; flash(e.target, 'Select to confirm', 3000); }
+    else { e.target.dataset.armed = '1'; flash(e.target, 'Confirm clear', 3000); }
   };
 }
 
@@ -3416,7 +3417,7 @@ function planSorted(rows, T, sl) {
 }
 function psBtn(key, label) {
   const on = plan.s === key, S = PLAN_SORTS[key], dir = plan.d || S[0];
-  return `<button type="button" class="sort" data-psort="${key}" aria-pressed="${on}" title="Sort by this column${on ? ' (select again to reverse)' : ''}">${label}<span class="arr" aria-hidden="true">${on ? (dir > 0 ? '▲' : '▼') : ''}</span></button>`;
+  return `<button type="button" class="sort" data-psort="${key}" aria-pressed="${on}" title="Sort column${on ? ' (select again to reverse)' : ''}">${label}<span class="arr" aria-hidden="true">${on ? (dir > 0 ? '▲' : '▼') : ''}</span></button>`;
 }
 const psAria = key => plan.s === key ? ` aria-sort="${(plan.d || PLAN_SORTS[key][0]) > 0 ? 'ascending' : 'descending'}"` : '';
 function planSortClick(key) {
@@ -3427,10 +3428,10 @@ function planSortClick(key) {
 function planHead(T, P, who, scopeName, sl) {
   const voice = PLAN_VOICE.has(plan.t), U = PLAN_TARGETS[planUnit(plan.t)];
   const data = voice
-    ? `<th class="num pc-h"${psAria('read')}>${psBtn('read', 'Read (h)')}</th><th class="num pc-h"${psAria('spont')}>${psBtn('spont', 'Spont&shy;aneous (h)')}</th><th class="num pc-h"${psAria('media')}>${psBtn('media', 'Media (h)')}</th><th class="pc-fl"${psAria('test')} title="Whether a public speech test set covers the language: FLEURS, Google's open speech benchmark (sentences from FLORES read aloud, in 102 languages), or Common Voice's test split">${psBtn('test', 'Test set')}</th><th class="pc-fl"${psAria('flores')} title="Whether the language is in FLORES+, the Open Language Data Initiative's continuation of Meta's FLORES-200: about 2,000 sentences professionally translated from English, the text FLEURS speakers read aloud">${psBtn('flores', 'In FLORES')}</th>`
+    ? `<th class="num pc-h"${psAria('read')}>${psBtn('read', 'Read (h)')}</th><th class="num pc-h"${psAria('spont')}>${psBtn('spont', 'Spont&shy;aneous (h)')}</th><th class="num pc-h"${psAria('media')}>${psBtn('media', 'Media (h)')}</th><th class="pc-fl"${psAria('test')} title="Covered by a public speech test set (FLEURS or Common Voice)">${psBtn('test', 'Test set')}</th><th class="pc-fl"${psAria('flores')} title="Covered by FLORES+ (~2,000 professionally translated evaluation sentences)">${psBtn('flores', 'In FLORES')}</th>`
     : `<th class="num pc-h"${psAria('data')}>${psBtn('data', plan.t === 'mt' ? 'Sentence pairs with English' : 'Words of web text')}</th>`;
-  return `<table class="plantab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang"${psAria('name')}>${psBtn('name', 'Language')}</th><th class="pc-code"${psAria('code')}>${psBtn('code', 'Code')}</th><th class="pc-code"${psAria('script')}>${psBtn('script', 'Script')}</th><th class="pc-cty"${psAria('countries')}>${psBtn('countries', 'Countries')}</th><th class="num pc-var"${psAria('vars')}>${psBtn('vars', 'Var&shy;ieties')}</th><th class="num pc-now"${psAria('reach')}>${psBtn('reach', 'Online in 5 yrs')}</th><th class="pc-mod"${psAria('models')}>${psBtn('models', 'Open models')}</th>${PLAN_QCOL[plan.t] ? `<th class="num pc-q"${psAria('qual')}>${psBtn('qual', PLAN_QCOL[plan.t][1])}</th>` : ''}${data}${voice ? `<th class="num pc-need" title="Read, spontaneous and media hours together, not counting test sets"${psAria('total')}>${psBtn('total', 'Total hours')}</th>`
-    : `<th class="num pc-need" title="How much more open data it needs to reach the target, ${esc(magn(planTarget()))} ${esc(U.label)}"${psAria('short')}>${psBtn('short', `Short of ${esc(magn(planTarget()))}`)}</th>`}${READY[plan.t] ? `<th class="pc-fl" title="${esc(READY[plan.t][1])}"${psAria('ready')}>${psBtn('ready', 'Ready to build')}</th>` : ''}</tr></thead>`;
+  return `<table class="plantab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang"${psAria('name')}>${psBtn('name', 'Language')}</th><th class="pc-code"${psAria('code')}>${psBtn('code', 'Code')}</th><th class="pc-code"${psAria('script')}>${psBtn('script', 'Script')}</th><th class="pc-cty"${psAria('countries')}>${psBtn('countries', 'Countries')}</th><th class="num pc-var"${psAria('vars')}>${psBtn('vars', 'Var&shy;ieties')}</th><th class="num pc-now"${psAria('reach')}>${psBtn('reach', 'Online in 5 yrs')}</th><th class="pc-mod"${psAria('models')}>${psBtn('models', 'Open models')}</th>${PLAN_QCOL[plan.t] ? `<th class="num pc-q"${psAria('qual')}>${psBtn('qual', PLAN_QCOL[plan.t][1])}</th>` : ''}${data}${voice ? `<th class="num pc-need" title="Read, spontaneous and media hours combined (excluding test sets)"${psAria('total')}>${psBtn('total', 'Total hours')}</th>`
+    : `<th class="num pc-need" title="Additional open data needed to reach ${esc(magn(planTarget()))} ${esc(U.label)}"${psAria('short')}>${psBtn('short', `Short of ${esc(magn(planTarget()))}`)}</th>`}${READY[plan.t] ? `<th class="pc-fl" title="${esc(READY[plan.t][1])}"${psAria('ready')}>${psBtn('ready', 'Ready to build')}</th>` : ''}</tr></thead>`;
 }
 function planRow(r, i, T, sl) {
   const c = planCells(r, T, sl), l = r.l, voice = PLAN_VOICE.has(plan.t);
@@ -3440,7 +3441,7 @@ function planRow(r, i, T, sl) {
   const tip = k => { const t = speechSources(l, k); return t ? ` title="${esc(t)}"` : ''; };
   const data = voice ? c.kinds.slice(0, 3).map((v, k) => `<td class="num${v >= 0.05 ? ' pc-src' : ''}"${tip(k)}>${h(v)}</td>`).join('') + `<td class="pc-fl"${(t => t ? ` title="${esc(t)}"` : '')([c.kinds[3] >= 0.05 ? 'FLEURS' : '', flag(l, 'c') ? 'Common Voice' : ''].filter(Boolean).join(', '))}>${hasTest(l) ? '<span aria-label="yes">✓</span>' : '<span class="muted" aria-label="no">—</span>'}</td><td class="pc-fl">${inFlores(l) ? '<span aria-label="yes">✓</span>' : '<span class="muted" aria-label="no">—</span>'}</td>`
     : `<td class="num">${(plan.t === 'mt' ? l.ps : l.ww) ? big(plan.t === 'mt' ? l.ps : l.ww) : '—'}</td>`;
-  return `<tr><td class="num">${i + 1}</td><td class="pc-ln">${slButton(l)}<a href="${LH(l.code)}" title="${esc([famName(l), branchName(l)].filter(Boolean).join(' › '))}">${esc(l.name)}</a></td><td class="pc-m">${l.code}</td><td class="pc-m">${c.scripts.join(' ') || '—'}</td><td class="pc-m" title="${esc(c.locales.join(' '))}">${planCodes(c.countries, l)}</td><td class="num">${l.nv || '<span class="muted">—</span>'}</td><td class="num">${onCell}</td><td class="small">${esc(c.models)}</td>${PLAN_QCOL[plan.t] ? `<td class="num">${c.qual}</td>` : ''}${data}${voice ? `<td class="num" title="${esc(c.short ? `${hShort(c.short)} hours short of the target, ${magn(planTarget())}` : `Meets the target, ${magn(planTarget())} hours`)}">${trainHours(c.kinds) >= 0.05 ? hShort(trainHours(c.kinds)) : '—'}</td>`
+  return `<tr><td class="num">${i + 1}</td><td class="pc-ln">${slButton(l)}<a href="${LH(l.code)}" title="${esc([famName(l), branchName(l)].filter(Boolean).join(' › '))}">${esc(l.name)}</a></td><td class="pc-m">${l.code}</td><td class="pc-m">${c.scripts.join(' ') || '—'}</td><td class="pc-m" title="${esc(c.locales.join(' '))}">${planCodes(c.countries, l)}</td><td class="num">${l.nv || '<span class="muted">—</span>'}</td><td class="num">${onCell}</td><td class="small">${esc(c.models)}</td>${PLAN_QCOL[plan.t] ? `<td class="num">${c.qual}</td>` : ''}${data}${voice ? `<td class="num" title="${esc(c.short ? `${hShort(c.short)} hours short of ${magn(planTarget())} target` : `Meets ${magn(planTarget())}-hour target`)}">${trainHours(c.kinds) >= 0.05 ? hShort(trainHours(c.kinds)) : '—'}</td>`
     : `<td class="num${c.short ? '' : ' muted'}">${esc(c.need)}</td>`}${READY[plan.t] ? `<td class="pc-fl">${isReady(l) ? '<span aria-label="yes">✓</span>' : '<span class="muted" aria-label="no">—</span>'}</td>` : ''}</tr>`;
 }
 const planRecognised = P => `${P.supported.size.toLocaleString()} recognised${P.unknown.length ? `; not recognised: ${esc(P.unknown.slice(0, 12).join(', '))}${P.unknown.length > 12 ? ' …' : ''}` : ''}.`;
@@ -3482,12 +3483,12 @@ function planPage() {
       <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size ? ' hidden' : ''}>Reset filters</button>
     </div>
     <div class="viewbar">
-      <select id="pl-from" aria-label="Starting from" title="The languages you already support. The table below ranks the ones you don't yet support by the people they'd reach online in five years.">${plan.picked ? '' : '<option value="" selected disabled hidden>Starting from well-served languages</option>'}<option value="none"${plan.from === 'none' ? ' selected' : ''}>Starting from nothing</option><option value="under"${plan.picked && plan.from === 'under' ? ' selected' : ''} title="Every language offered by most worldwide services and either comfortably Medium or above overall or with enough open data for the technology">Starting from well-served languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>Starting from a list I paste</option><optgroup label="Starting from this list">${svcOpts}</optgroup></select>
+      <select id="pl-from" aria-label="Starting from" title="Languages you already support. The table ranks remaining languages by projected online speakers in five years.">${plan.picked ? '' : '<option value="" selected disabled hidden>Starting from well-served languages</option>'}<option value="none"${plan.from === 'none' ? ' selected' : ''}>Starting from nothing</option><option value="under"${plan.picked && plan.from === 'under' ? ' selected' : ''} title="Languages offered by most worldwide services and either Medium+ overall or backed by sufficient open data">Starting from well-served languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>Starting from a list I paste</option><optgroup label="Starting from this list">${svcOpts}</optgroup></select>
       <select id="pl-t" aria-label="Technology">${PLAN_TECHS.map(k => `<option value="${k}"${plan.t === k ? ' selected' : ''}>${esc(CFG.tech.technologies[k].label)}</option>`).join('')}</select>
-      <label class="switch" title="Count spoken varieties whose speakers mostly read and write a major standard language (Wu, Egyptian Arabic, Bhojpuri)"><input type="checkbox" role="switch" id="pl-ex"${plan.ex ? '' : ' checked'}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
-      <label class="switch" title="Count only open data and models whose licence permits commercial use"><input type="checkbox" role="switch" id="pl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>
+      <label class="switch" title="Include spoken varieties whose speakers mostly read and write a major standard (e.g. Wu, Egyptian Arabic, Bhojpuri)"><input type="checkbox" role="switch" id="pl-ex"${plan.ex ? '' : ' checked'}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
+      <label class="switch" title="Count only commercially licensed open data and models"><input type="checkbox" role="switch" id="pl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>
     </div>
-    ${plan.from === 'list' ? `<div class="plan-paste"><textarea id="pl-codes" rows="3" placeholder="Paste the languages you already support, as codes or names separated by commas, tabs or new lines (en, es, yo, Hausa …). The table below then gives a prioritised list of the next languages you could add.">${esc(plan.codes)}</textarea>
+    ${plan.from === 'list' ? `<div class="plan-paste"><textarea id="pl-codes" rows="3" placeholder="Paste languages you already support (codes or names separated by commas, tabs or new lines, e.g. en, es, yo, Hausa) to prioritise which to add next.">${esc(plan.codes)}</textarea>
       <p class="note" id="pl-rec">${planRecognised(P)}</p></div>` : ''}
     ${planTable(P, scopeName)}`;
   const redraw = () => { history.replaceState(history.state, '', planHash()); const y = scrollY; planPage(); scrollTo(0, y); };
@@ -3608,7 +3609,7 @@ function comparePage() {
     <div class="controls"><span id="cmregwrap">${regionPicker()}</span><span id="cmctrywrap">${countryPicker()}</span><span id="cmtierwrap">${tierPicker()}</span><span id="cmfamwrap">${familyPicker()}</span><span id="cmscwrap">${scriptPicker()}</span>
       <button type="button" class="reset" id="cmresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !cmp.langs ? ' hidden' : ''}>Reset filters</button></div>
     <div class="viewbar"><select id="cm-m" aria-label="Compare"><option value="p"${cmp.m === 'p' ? ' selected' : ''}>Compare providers</option><option value="t"${cmp.m === 't' ? ' selected' : ''}>Compare technologies</option></select>
-        ${what}${add}<label class="switch" title="Only the languages some columns have and others don't"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label><label class="switch"><input type="checkbox" role="switch" id="cm-none"${cmp.none ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show languages none of them support</label></div>
+        ${what}${add}<label class="switch" title="Show only languages where columns differ"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label><label class="switch"><input type="checkbox" role="switch" id="cm-none"${cmp.none ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include unsupported languages</label></div>
     <section class="chart">
       <div class="plan-tablehead"><h3>${esc(cmp.m === 'p' ? CFG.tech.technologies[cmp.t].label : cmpProvName(cmp.p))}: ${esc(cmpScope())} by ${cmp.m === 'p' ? 'provider' : 'technology'}</h3><span>${slChip()} <button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
       <div class="tablebox"><table class="plantab cmptab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang">Language</th><th class="pc-code">Code</th><th class="num cm-spk">Speakers</th>${cols.map(head).join('')}</tr></thead>
@@ -3689,11 +3690,11 @@ function notFound(raw) {
   const near = q.length >= 3 ? ALL.filter(l => names(l).some(n => n.startsWith(q) || (q.length >= 4 && edits(q, n, q.length >= 7 ? 2 : 1) <= (q.length >= 7 ? 2 : 1))))
     .sort((a, b) => (b.speakers || 0) - (a.speakers || 0)).slice(0, 8) : [];
   $('#view').innerHTML = `<section class="chart">
-    <h2 class="plan-h">${raw != null ? 'No language at this address' : 'Page not found'}</h2>
-    <p class="sub">${raw != null ? `The Index has no language with the code or name <b>${esc(q || raw)}</b>. Language pages use the codes in the Index: ISO 639-1 where there is one (<a href="/language/yo">/language/yo</a> for Yoruba), otherwise ISO 639-3. An ISO 639-3 code or a language's name works too.`
-      : `There's nothing at <span class="code">${esc(location.pathname)}</span>.`} The search box above finds any language by name or code.</p>
-    ${near.length ? `<h3 class="panel-h">Did you mean</h3><ul class="rel-list">${near.map(l => `<li><a href="${LH(l.code)}">${esc(l.name)}</a> <span class="code">${l.code}</span> ${tierChip(l)}</li>`).join('')}</ul>` : ''}
-    <p class="note"><a href="/#ranking">See all languages</a></p></section>`;
+    <h2 class="plan-h">${raw != null ? 'Language not found' : 'Page not found'}</h2>
+    <p class="sub">${raw != null ? `No language matches <b>${esc(q || raw)}</b>. Language URLs use BCP 47 codes—ISO 639-1 where available (like <a href="/language/yo">/language/yo</a> for Yoruba), otherwise ISO 639-3—or a language name.`
+      : `Nothing exists at <span class="code">${esc(location.pathname)}</span>.`} Use the search box above to find any language.</p>
+    ${near.length ? `<h3 class="panel-h">Did you mean:</h3><ul class="rel-list">${near.map(l => `<li><a href="${LH(l.code)}">${esc(l.name)}</a> <span class="code">${l.code}</span> ${tierChip(l)}</li>`).join('')}</ul>` : ''}
+    <p class="note"><a href="/#ranking">View all languages</a></p></section>`;
 }
 // Visits are counted on the public site with GoatCounter, when pages.py sets it up: no cookies and nothing
 // personal, just the view's address (without a shortlist's codes or a plan's settings)
@@ -3739,7 +3740,7 @@ function route() {
   let m;
   if (h !== 'map') { setMapFocus(null); setMapView(null); }
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
-  navBox('go', 'Find a language name or code');  // each view may give the box another job
+  navBox('go', 'Find a language or code');  // each view may give the box another job
   if (missing !== undefined) notFound(missing);
   else if ((m = h.match(/^lang-([a-z0-9]+)$/)) && BY[m[1]]) language(m[1]);
   else if (m) notFound(m[1]);  // #lang-xx for a code the Index doesn't have

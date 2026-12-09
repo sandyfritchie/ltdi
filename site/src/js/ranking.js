@@ -70,10 +70,10 @@ function sortBtn(key, inner = SORTS[key][0]) {
 function rankHead() {
   const aria = k => sortBy === k ? ` aria-sort="${(sortDir === SORTS[k][2]) === (SORTS[k][2] > 0) ? 'ascending' : 'descending'}"` : '';
   return `<th class="c-rank"${aria('rank')}>${sortBtn('rank')}</th><th class="c-name"${aria('name')}>${sortBtn('name')}</th>
-    <th class="num hide-sm hide-nar c-spk"${aria('speakers')}>${sortBtn('speakers')}</th><th class="num hide-sm c-onl" title="Estimated speakers online today, and their share of all speakers"${aria('online')}>${sortBtn('online')}</th>
+    <th class="num hide-sm hide-nar c-spk"${aria('speakers')}>${sortBtn('speakers')}</th><th class="num hide-sm c-onl" title="Estimated online speakers today and share of total speakers"${aria('online')}>${sortBtn('online')}</th>
     <th class="c-dim">Dimensions</th>
     <th class="num c-ltdi"${aria('ltdi')}>${sortBtn('ltdi')}</th><th class="c-tier hide-sm hide-tab"${aria('tier')}>${sortBtn('tier')}</th>
-    <th class="hide-sm c-gaps" title="${provider === 'All' ? 'Each technology: offered, open model only, or none found' : `Each technology: offered by ${esc(PROV_ALL[provider])}, not for this language, or no such service`}"${aria('gaps')}>${sortBtn('gaps')}</th>`;
+    <th class="hide-sm c-gaps" title="${provider === 'All' ? 'Technology status: offered, open model only, or none found' : `${esc(PROV_ALL[provider])}: offered, missing for this language, or no service`}"${aria('gaps')}>${sortBtn('gaps')}</th>`;
 }
 const RANK_PAGE = 100;  // rows shown at first and added by "Show 100 more"; searching shows every match
 // The last column: every technology's icon in its place, the six main ones above the other five.
@@ -98,7 +98,7 @@ function provCell(l) {
     // linked where there's an opportunity
     const on = ids.some(id => ownOffers(l, id)), names = ids.map(id => SVC[id][0]).join(', ');
     const gap = !on && ids.some(id => !ownOffers(l, id) && !(t.listed_only || []).includes(id));
-    const what = `${t.label} (${names}): ${on ? 'offered' : gap ? 'not for this language' : 'not in its language setting, which doesn\u2019t list every language it handles'}`;
+    const what = `${t.label} (${names}): ${on ? 'offered' : gap ? 'not for this language' : 'not in app language settings (may still work)'}`;
     // a red icon opens the opportunity behind it: for a language with nothing recorded yet, documenting it
     const card = gap && provGap(l, k) && (rankOpp.card.get(l.code + ' ' + k) || rankOpp.doc.get(l.code));
     const inner = `${TICON[k]}<span class="sr">${esc(what)}</span>`;
@@ -179,11 +179,11 @@ function rankSummary(ls) {
     </div>
     <div class="rsum-tiers">
       <div class="eyebrow">Share by tier</div>
-      ${row('Languages', 'n', ls.length)}${row('Speakers', 'sp', sp, 'Total is higher than the population because some people speak multiple languages')}
+      ${row('Languages', 'n', ls.length)}${row('Speakers', 'sp', sp, 'Exceeds total population because multilingual speakers are counted in each language')}
       <div class="tbar-key">${tiers.map(t => `<span${TIER_DESC[t] ? ` title="${esc(TIER_DESC[t])}"` : ''}><i style="background:var(${TIERC[t]})"></i>${label[t]}</span>`).join('')}</div>
     </div>
     <div class="rsum-gaps">
-      <div class="eyebrow" title="No commercial service found; an open model alone doesn't count">Speakers with no commercial service</div>
+      <div class="eyebrow" title="No commercial service found (open models excluded)">Speakers with no commercial service</div>
       <div class="rgaps">${gaps}</div>
     </div>
 `;
@@ -224,7 +224,7 @@ export function ranking() {
     <div class="legend">
       ${DIMS.map(([k, , c]) => `<span><i class="sw" style="background:var(${c})"></i>${k === 'tech' ? 'Technology' : 'Data'}</span>`).join('\n      ')}
       <span id="rkey" class="rkey">${rankKey()}</span>
-      <label class="switch keysw hide-sm" title="Show only languages with an opportunity, in the order of the Opportunities tab"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
+      <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
       <button type="button" class="dlink hide-sm" id="rk-csv">Download CSV</button>
     </div>
     <div class="tablebox"><table class="ranktab">
@@ -269,7 +269,7 @@ export function ranking() {
   draw();
   // a region choice changes the countries offered, so the country drop-down is drawn again too
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
-  navBox('filter', 'Find a language name or code', query);
+  navBox('filter', 'Find a language or code', query);
   // typed: drawn once the typing pauses, not on every keystroke
   let typing; setNavFilter(v => { query = v; clearTimeout(typing); typing = setTimeout(draw, 120); });
   $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };

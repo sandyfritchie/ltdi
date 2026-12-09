@@ -44,11 +44,11 @@ function notFound(raw) {
   const near = q.length >= 3 ? ALL.filter(l => names(l).some(n => n.startsWith(q) || (q.length >= 4 && edits(q, n, q.length >= 7 ? 2 : 1) <= (q.length >= 7 ? 2 : 1))))
     .sort((a, b) => (b.speakers || 0) - (a.speakers || 0)).slice(0, 8) : [];
   $('#view').innerHTML = `<section class="chart">
-    <h2 class="plan-h">${raw != null ? 'No language at this address' : 'Page not found'}</h2>
-    <p class="sub">${raw != null ? `The Index has no language with the code or name <b>${esc(q || raw)}</b>. Language pages use the codes in the Index: ISO 639-1 where there is one (<a href="/language/yo">/language/yo</a> for Yoruba), otherwise ISO 639-3. An ISO 639-3 code or a language's name works too.`
-      : `There's nothing at <span class="code">${esc(location.pathname)}</span>.`} The search box above finds any language by name or code.</p>
-    ${near.length ? `<h3 class="panel-h">Did you mean</h3><ul class="rel-list">${near.map(l => `<li><a href="${LH(l.code)}">${esc(l.name)}</a> <span class="code">${l.code}</span> ${tierChip(l)}</li>`).join('')}</ul>` : ''}
-    <p class="note"><a href="/#ranking">See all languages</a></p></section>`;
+    <h2 class="plan-h">${raw != null ? 'Language not found' : 'Page not found'}</h2>
+    <p class="sub">${raw != null ? `No language matches <b>${esc(q || raw)}</b>. Language URLs use BCP 47 codes—ISO 639-1 where available (like <a href="/language/yo">/language/yo</a> for Yoruba), otherwise ISO 639-3—or a language name.`
+      : `Nothing exists at <span class="code">${esc(location.pathname)}</span>.`} Use the search box above to find any language.</p>
+    ${near.length ? `<h3 class="panel-h">Did you mean:</h3><ul class="rel-list">${near.map(l => `<li><a href="${LH(l.code)}">${esc(l.name)}</a> <span class="code">${l.code}</span> ${tierChip(l)}</li>`).join('')}</ul>` : ''}
+    <p class="note"><a href="/#ranking">View all languages</a></p></section>`;
 }
 // Visits are counted on the public site with GoatCounter, when pages.py sets it up: no cookies and nothing
 // personal, just the view's address (without a shortlist's codes or a plan's settings)
@@ -94,7 +94,7 @@ export function route() {
   let m;
   if (h !== 'map') { setMapFocus(null); setMapView(null); }
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
-  navBox('go', 'Find a language name or code');  // each view may give the box another job
+  navBox('go', 'Find a language or code');  // each view may give the box another job
   if (missing !== undefined) notFound(missing);
   else if ((m = h.match(/^lang-([a-z0-9]+)$/)) && BY[m[1]]) language(m[1]);
   else if (m) notFound(m[1]);  // #lang-xx for a code the Index doesn't have

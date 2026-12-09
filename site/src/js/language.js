@@ -64,23 +64,23 @@ export function readiness(l, t, o = { com: false, q: 'all' }) {
   const voice = ['tts_open_mms', 'tts_open_piper', 'tts_open_seamless', 'tts_open_cosyvoice'].some(has);
   const mtModel = ['mt_open_nllb', 'mt_open_madlad', 'mt_open_indictrans2', 'mt_open_seamless', 'mt_open_opusmt', 'mt_open_tartunlp', 'mt_open_mint', 'mt_open_apertium'].some(has);
   const llmResult = LLM_RESULTS.some(id => l._offers.has(id) && qualityOK(id, o.q));
-  const unicode = ['Its script is in Unicode', fl('u')], cldr = ['Locale data in CLDR', fl('l')], text1m = ok => ['A million words of web text' + ok, ww >= 1e6];
+  const unicode = ['Script encoded in Unicode', fl('u')], cldr = ['Locale data in CLDR', fl('l')], text1m = ok => ['1M+ words of web text' + ok, ww >= 1e6];
   const list = {
-    speech_input: [[`100 hours or more of ${use}speech data`, hours], ['An open speech-to-text model' + (o.com ? ' licensed for commercial use' : ''), asrModel],
-      ['A public test set (FLEURS or Common Voice)', fl('f') || fl('c')], text1m(', for a language model')],
-    tts: [[`10 hours or more of ${use}speech data`, hours], ['Open text-to-speech' + (o.com ? ' licensed for commercial use' : ''), voice],
-      ['A keyboard to type text with', KB_ALL.some(id => l._offers.has(id))], text1m(', for text normalisation')],
-    mt: [['100,000 sentence pairs with English', (l.ps || 0) >= 1e5], ['The FLORES+ evaluation set', fl('F')],
-      ['An open translation model' + (o.com ? ' licensed for commercial use' : ''), mtModel]],
-    llm: [['100 million words of web text', ww >= 1e8], ['Covered by a public benchmark', fl('b')], ['A published LLM result', llmResult]],
-    keyboard: [unicode, ['An open keyboard layout (Keyman or XKB)', has('kb_open_keyman') || has('kb_open_xkb')], ['A spell-check dictionary or a million words of text', has('proof_hunspell') || ww >= 1e6],
-      ['A word-frequency list, for predictions (Corpus Crawler)', fl('w')], cldr],
+    speech_input: [[`100+ hours of ${use}speech data`, hours], ['Open speech-to-text model' + (o.com ? ' (commercial licence)' : ''), asrModel],
+      ['Public test set (FLEURS or Common Voice)', fl('f') || fl('c')], text1m(' (for a language model)')],
+    tts: [[`10+ hours of ${use}speech data`, hours], ['Open text-to-speech' + (o.com ? ' (commercial licence)' : ''), voice],
+      ['Keyboard available', KB_ALL.some(id => l._offers.has(id))], text1m(' (for text normalisation)')],
+    mt: [['100K+ English sentence pairs', (l.ps || 0) >= 1e5], ['FLORES+ evaluation set', fl('F')],
+      ['Open translation model' + (o.com ? ' (commercial licence)' : ''), mtModel]],
+    llm: [['100M+ words of web text', ww >= 1e8], ['Public benchmark', fl('b')], ['Published LLM benchmark result', llmResult]],
+    keyboard: [unicode, ['Open keyboard layout (Keyman or XKB)', has('kb_open_keyman') || has('kb_open_xkb')], ['Spell-check dictionary or 1M+ words of text', has('proof_hunspell') || ww >= 1e6],
+      ['Word-frequency list for predictions (Corpus Crawler)', fl('w')], cldr],
     interface: [unicode, cldr, ['Volunteer localisers (Firefox, LibreOffice, WordPress or MediaWiki)', ['ui_firefox', 'ui_libreoffice', 'ui_wordpress', 'ui_mediawiki'].some(id => l._offers.has(id))]],
-    ocr: [unicode, ['A Noto font', fl('n')], ['An open OCR model (Tesseract, EasyOCR or Surya)', ['ocr_open_tesseract', 'ocr_open_easyocr', 'ocr_open_surya'].some(has)], text1m(', for training')],
-    proofing: [['An open spell checker (Hunspell or LanguageTool)', has('proof_hunspell') || has('proof_languagetool')], text1m(''),
-      ['A word-frequency list (Corpus Crawler)', fl('w')], ['A Universal Dependencies treebank', fl('d')]],
-    assistant: [['An open speech-to-text model' + (o.com ? ' licensed for commercial use' : ''), asrModel], ['Open text-to-speech' + (o.com ? ' licensed for commercial use' : ''), voice],
-      ['An LLM benchmark result or AI app listing', llmResult || ['llm_app_gemini', 'llm_app_copilot', 'llm_app_chatgpt'].some(id => l._offers.has(id))]],
+    ocr: [unicode, ['Noto font', fl('n')], ['Open OCR model (Tesseract, EasyOCR or Surya)', ['ocr_open_tesseract', 'ocr_open_easyocr', 'ocr_open_surya'].some(has)], text1m(' (for training)')],
+    proofing: [['Open spell checker (Hunspell or LanguageTool)', has('proof_hunspell') || has('proof_languagetool')], text1m(''),
+      ['Word-frequency list (Corpus Crawler)', fl('w')], ['Universal Dependencies treebank', fl('d')]],
+    assistant: [['Open speech-to-text model' + (o.com ? ' (commercial licence)' : ''), asrModel], ['Open text-to-speech' + (o.com ? ' (commercial licence)' : ''), voice],
+      ['LLM benchmark result or AI app listing', llmResult || ['llm_app_gemini', 'llm_app_copilot', 'llm_app_chatgpt'].some(id => l._offers.has(id))]],
   }[t] || [];
   return { items: list.map(([label, ok]) => ({ label, ok: !!ok })), n: list.filter(x => x[1]).length, of: list.length };
 }
@@ -166,7 +166,7 @@ function svcTile(id, facts) {  // a language's own support only: a written stand
   const lo = !on && LISTED_ONLY.has(id);  // an app's language setting: absence isn't a gap
   const measured = ['% of English', 'accuracy', 'chrF', 'chrF++'].includes(f.unit);
   // figures, features and levels are in "Sources", not on the tile; hover still has the source
-  const hover = [f.source, lo ? 'Not in the app\u2019s language setting. The provider says the assistant can be used in other languages too, so the Index leaves this out rather than counting it as missing.' : ''].filter(Boolean).join('\n');
+  const hover = [f.source, lo ? 'Not in the app\u2019s language setting. Because the assistant may still work in unlisted languages, this is omitted rather than counted as missing.' : ''].filter(Boolean).join('\n');
   const res = measured && on ? result(f) : '';
   return `<a class="tile ${res ? 'res' : on ? 'on' : 'off'}"${pv} href="${safeUrl(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
     ${res ? '' : `<span class="mark" aria-hidden="true">${on ? '✓' : '–'}</span>`}
@@ -236,10 +236,10 @@ const licNotes = (steward, task, where) => { const d = DIST[where] || where;
 function speechDetail(l, facts) {
   const sets = speechSets(l, facts);
   const usable = l.sh && l.shc < l.sh
-    ? `<p>${l.shc >= 0.05 ? `${fmtHours(l.shc)} of the ${fmtHours(l.sh)} are licensed for commercial use.` : `None of the ${fmtHours(l.sh)} are licensed for commercial use.`}</p>` : '';
+    ? `<p>${l.shc >= 0.05 ? `${fmtHours(l.shc)} of ${fmtHours(l.sh)} allow commercial use.` : `None of the ${fmtHours(l.sh)} allow commercial use.`}</p>` : '';
   const lic = l.licensed && l.licensed.length
     ? `<p class="prov-sub">Non-open data</p>${ptable(['Dataset', 'Hours', 'Access', 'Notes'], licensedShown(l.licensed).map(([name, steward, task, h, licence, paid, url, where]) =>
-      `<tr><td><a href="${safeUrl(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${esc(licPrice(licence) || (paid === 'yes' ? 'For a fee' : 'Data licence'))}</td><td>${esc(licNotes(steward, task, where))}</td></tr>`), 'pt-speech')}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more, listed in the database download</span></p>` : ''}` : '';
+      `<tr><td><a href="${safeUrl(url)}" target="_blank" rel="noopener">${esc(name)}</a></td><td class="num">${h !== '' ? esc(fmtH(+h)) : ''}</td><td class="nw">${esc(licPrice(licence) || (paid === 'yes' ? 'For a fee' : 'Data licence'))}</td><td>${esc(licNotes(steward, task, where))}</td></tr>`), 'pt-speech')}${l.licensed.length > LICENSED_SHOWN ? `<p class="mkey"><span>And ${l.licensed.length - LICENSED_SHOWN} more in the database download</span></p>` : ''}` : '';
   if (!sets && !usable && !lic) return '';
   return `<div class="prov-speech"><h4>Speech data</h4>${usable}${sets}${lic}</div>`;  // its heading as the table's groups
 }
@@ -368,8 +368,8 @@ function svcFacts(id, facts) {
   out.marks = figure ? marksOf(id) : '';
   return out;
 }
-const markKey = used => [used.includes(MARKS.own) ? `${MARKS.own} Measured by its provider, so shown but not scored` : '',
-  used.includes(MARKS.hidden) ? `${MARKS.hidden} On test data that isn\u2019t public, so the figure can\u2019t be checked` : '',
+const markKey = used => [used.includes(MARKS.own) ? `${MARKS.own} Provider-reported; shown for reference, not scored` : '',
+  used.includes(MARKS.hidden) ? `${MARKS.hidden} Private test set; cannot be independently verified` : '',
   used.includes('W') ? 'WER = word error rate' : '',
   used.includes('C') ? 'CER = character error rate' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
 // a disclosure triangle, drawn the same for every drop-down in the panels
@@ -410,7 +410,7 @@ function sourcesPanel(l) {
       add(spec.label, ik);
       if (spec.narrowed_by) add(spec.label + ' · Bible-site share', spec.narrowed_by);
     }
-    add('Word-frequency list (not scored; in the keyboard and spelling checklists)', 'wordlist_corpuscrawler');
+    add('Word-frequency list (not scored; used in readiness checklists)', 'wordlist_corpuscrawler');
     if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${esc(CFG.data.label)}</th></tr>${rows.join('')}</tbody>`);
   }
   // after the speech data, the sources of the figures and the sentence at the top of the page, in the same columns
@@ -546,9 +546,9 @@ function codesRow(l) {
   // no labels: each says what it is on hover
   const code = (title, href, text) => `<a class="code" href="${href}" target="_blank" rel="noopener" title="${title}">${esc(text)}</a>`;
   return `<span class="codes" aria-label="Codes">${[
-    code('BCP 47 tag: in the IANA subtag registry', `https://r12a.github.io/app-subtags/?check=${encodeURIComponent(l.code)}`, l.code),
-    l.iso_639_3 ? code('ISO 639-3 code: in the SIL registry', `https://iso639-3.sil.org/code/${encodeURIComponent(l.iso_639_3)}`, l.iso_639_3) : '',
-    l.glottocode ? code('Glottocode: on Glottolog', `https://glottolog.org/resource/languoid/id/${encodeURIComponent(l.glottocode)}`, l.glottocode) : ''].filter(Boolean).join(' · ')}</span>`;
+    code('BCP 47 tag (IANA subtag registry)', `https://r12a.github.io/app-subtags/?check=${encodeURIComponent(l.code)}`, l.code),
+    l.iso_639_3 ? code('ISO 639-3 code (SIL registry)', `https://iso639-3.sil.org/code/${encodeURIComponent(l.iso_639_3)}`, l.iso_639_3) : '',
+    l.glottocode ? code('Glottocode (Glottolog)', `https://glottolog.org/resource/languoid/id/${encodeURIComponent(l.glottocode)}`, l.glottocode) : ''].filter(Boolean).join(' · ')}</span>`;
 }
 
 // A writing sample: Article 1 of the Universal Declaration of Human Rights, from UDHR in XML (the
@@ -660,7 +660,7 @@ function scoreNotes(l) {
   const out = [];
   if (l.raw) {  // nothing recorded at all reads 0.000, as any other language beneath the floor does
     const un = Math.sqrt(DIMS.reduce((p, [k]) => p * (k in l.raw ? l.raw[k] : l.scores[k]), 1));
-    out.push(`<div class="snote" title="${esc(rawText(l))}. Ranks use the unfloored scores, so any recorded resource counts.">${un.toFixed(3)} before the floor</div>`);
+    out.push(`<div class="snote" title="${esc(rawText(l))}. Rankings use unfloored scores so any recorded resource counts.">${un.toFixed(3)} before the floor</div>`);
   }
   return out.join('');
 }
@@ -792,13 +792,13 @@ function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
   // the technology's icon by the title, as on the technology tiles; the figure only
   const card = o => `<a class="otile ocard" href="#opp-${o.id}">
-      <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Effort, from what's openly available"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORT_NAME[o.size] || ''} effort</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
+      <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Estimated effort from open resources"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORT_NAME[o.size] || ''} effort</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
   const open = panelOpen.has('opps');
   return `<section class="dim lpanel opps-panel${open ? ' open' : ''}" data-panel="opps" style="--c:var(--opp)">
     ${panelFace('Opportunities', os.length.toLocaleString(), oppIcons(os), open)}<div class="lp-full"${open ? '' : ' hidden'}>
     <div class="lp-head"><h3>${panelTitle('Opportunities')}</h3>${os.length ? `<span class="hs">${os.length}</span>` : ''}</div>
     ${os.length ? tileRows('opps', os.map(card), 'More', 'otiles dgrid')
-      : `<p class="note">${l.extinct ? 'None listed; no speakers recorded.' : 'No opportunities found in the indicators collected so far.'}</p>`}</div></section>`;
+      : `<p class="note">${l.extinct ? 'None listed (no speakers recorded).' : 'No opportunities found from tracked indicators.'}</p>`}</div></section>`;
 }
 // The closed tiles first, then the open panels, each in this order: what's on screen is the Tab order
 const PANEL_ORDER = ['tech', 'data', 'opps'];
@@ -826,7 +826,7 @@ export async function language(code) {
     <div class="lpanels">${PANEL_ORDER.filter(k => !panelOpen.has(k)).concat(PANEL_ORDER.filter(k => panelOpen.has(k)))
       .map(k => k === 'opps' ? oppPanel(l) : dimPanel(l, k, DIMS.find(d => d[0] === k)[2])).join('')}</div>
     ${sourcesPanel(l)}
-    <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${l.name} [${l.code}] `)}&language=${encodeURIComponent(`${l.name} [${l.code}]`)}" target="_blank" rel="noopener">send a correction on GitHub</a>.</p>`;
+    <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${l.name} [${l.code}] `)}&language=${encodeURIComponent(`${l.name} [${l.code}]`)}" target="_blank" rel="noopener">report a correction on GitHub</a>.</p>`;
   bindMiniMap(l);
   bindHear();
   const ctry = $('#ctry');

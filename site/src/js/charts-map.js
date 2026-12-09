@@ -277,7 +277,7 @@ function mapSection() {
       ${F && !F.extinct && areasOn && !AREAS.paths[F.code] && fp ? `<circle class="sdot hit" cx="${fp[2]}" cy="${fp[3]}" r="${rs.toFixed(1)}" fill="var(${TIERC[tierKey(F)]})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"/>` : ''}
       ${F && !F.extinct && (fp || (areasOn && AREAS.paths[F.code])) ? '<circle id="focusring" r="0"/>' : ''}
     </svg></div>
-    <p class="maphint">Drag to move · double-click or + to zoom in · Ctrl or ⌘ and scroll to zoom</p>
+    <p class="maphint">Drag to pan · double-click or + to zoom · Ctrl/⌘ + scroll to zoom</p>
   </section>`;
 }
 function bindMap() {
@@ -690,32 +690,32 @@ export function charts() {
     <circle id="strip-hit" r="7" fill="none" stroke="var(--ink)" stroke-width="2" visibility="hidden" pointer-events="none"/>
   </svg>`;
   const fmtS = v => v == null ? '—' : P ? Math.round(v * 100) + '%' : v.toFixed(3);
-  const stripTable = `<div class="tablebox"><table><thead><tr><th>Region</th><th class="num">Languages</th><th class="num">Mean ${P ? 'share' : 'LTDI'}</th><th class="num">Mean, by speakers</th><th>Highest</th><th>Lowest</th></tr></thead><tbody>${stripRows.map(([r, n, mean, wmean, hi, lo]) =>
+  const stripTable = `<div class="tablebox"><table><thead><tr><th>Region</th><th class="num">Languages</th><th class="num">Mean ${P ? 'share' : 'LTDI'}</th><th class="num">Speaker-weighted mean</th><th>Highest</th><th>Lowest</th></tr></thead><tbody>${stripRows.map(([r, n, mean, wmean, hi, lo]) =>
     `<tr><td>${esc(r)}</td><td class="num">${n.toLocaleString()}</td><td class="num">${fmtS(mean)}</td><td class="num">${fmtS(wmean)}</td><td>${esc(hi)}</td><td>${esc(lo)}</td></tr>`).join('')}</tbody></table></div>`;
 
   $('#view').innerHTML = `<h2 class="sronly">Charts</h2>
     <div class="controls"><span id="cregwrap">${regionPicker()}</span><span id="cctrywrap">${countryPicker()}</span><span id="ctierwrap">${tierPicker()}</span><span id="cfamwrap">${familyPicker()}</span><span id="cscwrap">${scriptPicker()}</span>${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
       <button type="button" class="reset" id="cresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !P ? ' hidden' : ''}>Reset filters</button></div>
     <section class="chart">
-      <h3>How many languages each technology reaches today</h3>
+      <h3>Languages reached by each technology</h3>
       <div class="legend ord">${legendOrd}</div>
       ${covRows(rows.map(r => r.html), 'n')}
 
       <details class="tbl"><summary>Show as a table</summary>${table1}</details>
     </section>
     <section class="chart">
-      <h3>How many speakers each technology reaches today</h3>
+      <h3>Speakers reached by each technology</h3>
       <div class="legend ord">${legendOrd}</div>
       ${covRows(rowsS, 's')}
       <details class="tbl"><summary>Show as a table</summary>${tableS}</details>
     </section>
     <section class="chart">
-      <div class="plan-tablehead"><h3>Where each language stands</h3><span class="chips" role="group" aria-label="Which languages">${[['all', 'All languages spoken there'], ['home', 'Languages from the region']].map(([k, lab]) => `<button type="button" class="chip" data-sm="${k}" aria-pressed="${stripMode === k}">${lab}</button>`).join('')}</span></div>
+      <div class="plan-tablehead"><h3>${P ? 'Provider coverage by region' : 'Scores by region'}</h3><span class="chips" role="group" aria-label="Which languages">${[['all', 'Spoken in region'], ['home', 'From the region']].map(([k, lab]) => `<button type="button" class="chip" data-sm="${k}" aria-pressed="${stripMode === k}">${lab}</button>`).join('')}</span></div>
       ${strip}
       <details class="tbl"><summary>Show as a table</summary>${stripTable}</details>
     </section>
     ${P && !Object.keys(H ? H.series : {}).some(k => SERIES_PROV[k] === provider) ? '' : `<section class="chart">
-      <div class="plan-tablehead"><h3>How support has grown since 2019</h3><span class="chips" role="group" aria-label="Count">${[['langs', 'Languages'], ['speakers', 'Speakers']].map(([k, lab]) => `<button type="button" class="chip" data-hm="${k}" aria-pressed="${histMode === k}">${lab}</button>`).join('')}</span></div>
+      <div class="plan-tablehead"><h3>Support growth since 2019</h3><span class="chips" role="group" aria-label="Count">${[['langs', 'Languages'], ['speakers', 'Speakers']].map(([k, lab]) => `<button type="button" class="chip" data-hm="${k}" aria-pressed="${histMode === k}">${lab}</button>`).join('')}</span></div>
       ${multiples}
       <details class="tbl"><summary>Show as a table</summary>${table2}</details>
     </section>
@@ -743,7 +743,7 @@ export function charts() {
 // The map has the region, country and tier filters; the search box finds a language on it
 export function mapPage() {
   if (!GEO && window.LTDI_MAP_URL) {  // the map's file is still on its way: draw the page when it arrives
-    $('#view').innerHTML = '<div id="mapwait" class="muted" role="status" style="min-height:70vh">Loading the map\u2026</div>';
+    $('#view').innerHTML = '<div id="mapwait" class="muted" role="status" style="min-height:70vh">Loading map\u2026</div>';
     loadGeo();
     return;
   }
@@ -763,7 +763,7 @@ export function mapPage() {
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   // a language found on the map (with the search box, or from a language page's small map) stays in the box
   const F = mapFocus && BY[mapFocus];
-  navBox('map', 'Find a language name or code', F ? `${F.name} (${F.code})` : '');
+  navBox('map', 'Find a language or code', F ? `${F.name} (${F.code})` : '');
 }
 // for other modules, which can read these bindings but not assign them
 export function setMapFocus(v) { mapFocus = v; }

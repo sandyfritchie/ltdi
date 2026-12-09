@@ -183,17 +183,17 @@ def coverage(scores: dict) -> dict:
         if (DATA / "census_languages.csv").exists() else set()
     doc = json.loads((DATA / "documentation.json").read_text(encoding="utf-8")) if (DATA / "documentation.json").exists() else {}
     meta = [
-        ["Speaker count (LinguaMeta; Wikipedia where it has none)", sum(1 for l in ranked if l.get("speakers"))],
-        ["Script (LinguaMeta; QQ where it has none)", sum(1 for l in ranked if l.get("script_names"))],
-        ["Endonym (LinguaMeta; CLDR, SLDR, Wikidata or Wikipedia where it has none)", sum(1 for l in ranked if l.get("autonym"))],
-        ["Script encoded in Unicode (reported, not scored)", count["script_encoded"]],
-        ["Endangerment level (LinguaMeta; Glottolog where it has none)", sum(1 for l in ranked if l.get("endangerment"))],
-        ["Location on the map (LinguaMeta; Glottolog where it has none)", len(codes & geo_points)],
+        ["Speaker count (LinguaMeta, fallback Wikipedia)", sum(1 for l in ranked if l.get("speakers"))],
+        ["Script (LinguaMeta, fallback QQ)", sum(1 for l in ranked if l.get("script_names"))],
+        ["Endonym (LinguaMeta, CLDR, SLDR, Wikidata, Wikipedia)", sum(1 for l in ranked if l.get("autonym"))],
+        ["Unicode script encoding (not scored)", count["script_encoded"]],
+        ["Endangerment level (LinguaMeta, fallback Glottolog)", sum(1 for l in ranked if l.get("endangerment"))],
+        ["Map location (LinguaMeta, fallback Glottolog)", len(codes & geo_points)],
         ["Area on the map (Glottography)", len(codes & set(areas))],
         ["Linguistic documentation (Glottolog, Lexibank, WALS, Grambank, PHOIBLE, UniMorph, Wiktionary; not scored)", len(codes & set(doc))],
-        ["Speakers in another country from its census (UNSD, US Census, UK ONS, IBGE, ABS, StatCan)", len(codes & census)],
+        ["Census diaspora speakers (UNSD, US, UK, Brazil, Australia, Canada)", len(codes & census)],
         ["Writing sample (UDHR in XML, Wikisource, Tatoeba, Wikipedia)", len(codes & set(udhr_samples()))],
-        ["Article 1 of the UDHR read aloud (Wikimedia Commons)", len(codes & set(udhr_audio()))],
+        ["UDHR Article 1 recording (Wikimedia Commons)", len(codes & set(udhr_audio()))],
     ]
     return {"n": len(codes), "meta": meta,
             "data": [[i["label"], count[k]] for k, i in dims["data"]["indicators"].items()],
