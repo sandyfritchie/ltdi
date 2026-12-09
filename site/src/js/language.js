@@ -60,8 +60,9 @@ export function readiness(l, t, o = { com: false, q: 'all' }) {
   const barred = Object.entries(l.sd || {}).reduce((n, [i, v]) => n + (notFor(i, t) && !(o.com && (RES[i] || {}).commercial !== 'yes') ? v : 0), 0);
   // the hours Plan's Ready to build asks for: 100 to train speech-to-text, 10 for a voice
   const need = t === 'speech_input' ? 100 : 10, hours = ((o.com ? l.shc : l.sh) || 0) - barred >= need, use = o.com ? 'commercially usable ' : 'open ';
-  const asrModel = ['asr_open_whisper', 'asr_open_mms', 'asr_open_omnilingual'].some(has);
-  const voice = has('tts_open_mms');
+  const asrModel = ['asr_open_whisper', 'asr_open_mms', 'asr_open_omnilingual', 'asr_open_seamless', 'asr_open_cohere'].some(has);
+  const voice = ['tts_open_mms', 'tts_open_piper', 'tts_open_seamless', 'tts_open_cosyvoice'].some(has);
+  const mtModel = ['mt_open_nllb', 'mt_open_madlad', 'mt_open_indictrans2', 'mt_open_seamless', 'mt_open_opusmt', 'mt_open_tartunlp', 'mt_open_mint', 'mt_open_apertium'].some(has);
   const llmResult = LLM_RESULTS.some(id => l._offers.has(id) && qualityOK(id, o.q));
   const unicode = ['Its script is in Unicode', fl('u')], cldr = ['Locale data in CLDR', fl('l')], text1m = ok => ['A million words of web text' + ok, ww >= 1e6];
   const list = {
@@ -70,12 +71,12 @@ export function readiness(l, t, o = { com: false, q: 'all' }) {
     tts: [[`10 hours or more of ${use}speech data`, hours], ['Open text-to-speech' + (o.com ? ' licensed for commercial use' : ''), voice],
       ['A keyboard to type text with', KB_ALL.some(id => l._offers.has(id))], text1m(', for text normalisation')],
     mt: [['100,000 sentence pairs with English', (l.ps || 0) >= 1e5], ['The FLORES+ evaluation set', fl('F')],
-      ['An open translation model' + (o.com ? ' licensed for commercial use' : ''), has('mt_open_nllb') || has('mt_open_madlad')]],
+      ['An open translation model' + (o.com ? ' licensed for commercial use' : ''), mtModel]],
     llm: [['100 million words of web text', ww >= 1e8], ['Covered by a public benchmark', fl('b')], ['A published LLM result', llmResult]],
-    keyboard: [unicode, ['An open keyboard layout (Keyman)', has('kb_open_keyman')], ['A spell-check dictionary or a million words of text', has('proof_hunspell') || ww >= 1e6],
+    keyboard: [unicode, ['An open keyboard layout (Keyman or XKB)', has('kb_open_keyman') || has('kb_open_xkb')], ['A spell-check dictionary or a million words of text', has('proof_hunspell') || ww >= 1e6],
       ['A word-frequency list, for predictions (Corpus Crawler)', fl('w')], cldr],
-    interface: [unicode, cldr, ['Volunteer localisers (Firefox or MediaWiki is translated)', l._offers.has('ui_firefox') || l._offers.has('ui_mediawiki')]],
-    ocr: [unicode, ['A Noto font', fl('n')], ['An open OCR model (Tesseract)', has('ocr_open_tesseract')], text1m(', for training')],
+    interface: [unicode, cldr, ['Volunteer localisers (Firefox, LibreOffice, WordPress or MediaWiki)', ['ui_firefox', 'ui_libreoffice', 'ui_wordpress', 'ui_mediawiki'].some(id => l._offers.has(id))]],
+    ocr: [unicode, ['A Noto font', fl('n')], ['An open OCR model (Tesseract, EasyOCR or Surya)', ['ocr_open_tesseract', 'ocr_open_easyocr', 'ocr_open_surya'].some(has)], text1m(', for training')],
     proofing: [['An open spell checker (Hunspell or LanguageTool)', has('proof_hunspell') || has('proof_languagetool')], text1m(''),
       ['A word-frequency list (Corpus Crawler)', fl('w')], ['A Universal Dependencies treebank', fl('d')]],
     assistant: [['An open speech-to-text model' + (o.com ? ' licensed for commercial use' : ''), asrModel], ['Open text-to-speech' + (o.com ? ' licensed for commercial use' : ''), voice],
@@ -825,7 +826,7 @@ export async function language(code) {
     <div class="lpanels">${PANEL_ORDER.filter(k => !panelOpen.has(k)).concat(PANEL_ORDER.filter(k => panelOpen.has(k)))
       .map(k => k === 'opps' ? oppPanel(l) : dimPanel(l, k, DIMS.find(d => d[0] === k)[2])).join('')}</div>
     ${sourcesPanel(l)}
-    <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">send a correction on GitHub</a>.</p>`;
+    <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${l.name} [${l.code}] `)}&language=${encodeURIComponent(`${l.name} [${l.code}]`)}" target="_blank" rel="noopener">send a correction on GitHub</a>.</p>`;
   bindMiniMap(l);
   bindHear();
   const ctry = $('#ctry');

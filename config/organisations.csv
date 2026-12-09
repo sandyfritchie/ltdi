@@ -116,3 +116,11 @@ mt_reverie,Reverie Language Technologies,Company,https://reverieinc.com/,https:/
 asr_reverie,Reverie Language Technologies,Company,https://reverieinc.com/,https://docs.reverieinc.com/usage-guides/speech-to-text/supported-languages
 tts_reverie,Reverie Language Technologies,Company,https://reverieinc.com/,https://docs.reverieinc.com/usage-guides/text-to-speech/supported-speakers
 mt_lesan,Lesan AI,Company,https://lesan.ai/,https://lesan.ai/services.html
+lid_cld3,Google Research,Company research lab,https://research.google/,https://github.com/google/cld3
+kb_open_xkb,xkeyboard-config contributors (freedesktop.org),Open-source community,https://www.freedesktop.org/,https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config
+ui_libreoffice,The Document Foundation and LibreOffice volunteers,Nonprofit and volunteer community,https://www.documentfoundation.org/,https://translations.documentfoundation.org/
+tts_open_piper,Open Home Foundation (Rhasspy / Piper),Open-source project,https://github.com/rhasspy/piper,https://github.com/rhasspy/piper/blob/master/VOICES.md
+ocr_open_easyocr,Jaided AI,Company,https://www.jaided.ai/,https://github.com/JaidedAI/EasyOCR
+mt_open_mint,Wikimedia Foundation Language Team,Nonprofit,https://www.wikimedia.org/,https://www.mediawiki.org/wiki/MinT
+mt_open_tartunlp,University of Tartu (TartuNLP),University research lab,https://nlp.cs.ut.ee/,https://neurotolge.ee/
+mt_open_opusmt,University of Helsinki (Helsinki-NLP),University research lab,https://blogs.helsinki.fi/language-technology/,https://huggingface.co/Helsinki-NLP

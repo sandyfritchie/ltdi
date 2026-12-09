@@ -54,63 +54,65 @@ TEAMS = {
 
 # A voice assistant's starter kit: the open models its effort is judged from (speech-to-text, text-to-speech
 # and LLMs; see EFFORT), then open speech to adapt them with
-VA_KIT = ["asr_open_omnilingual", "asr_open_whisper", "tts_open_mms", "tts_open_espeak",
+VA_KIT = ["asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless",
+          "tts_open_piper", "tts_open_cosyvoice", "tts_open_mms", "tts_open_seamless", "tts_open_espeak",
           "llm_app_qwen", "llm_open_aya", "llm_app_meta", "massive_utterances", "cv_validated_hours"]
 
 # Per rule: which teams can act, which open resources to start from, and what's still missing.
 RULES = {
-    "kb-platform": {"teams": ["keyboards", "standards"], "starter": ["kb_open_keyman", "cldr_coverage", "web_text_words"],
+    "kb-platform": {"teams": ["keyboards", "standards"], "starter": ["kb_open_keyman", "kb_open_xkb", "cldr_coverage", "web_text_words"],
         "missing": "An openly licensed version of the layout in CLDR Keyboards format, then a launch on the "
                    "remaining platforms."},
     "kb-none": {"teams": ["keyboards", "standards"], "starter": ["font_noto", "web_text_words"],
         "missing": "A layout designed with speakers, covering every letter and mark the language uses, published "
                    "in CLDR Keyboards format so any platform can adopt it."},
-    "kb-open": {"teams": ["keyboards", "standards"], "starter": ["kb_open_keyman", "cldr_coverage", "web_text_words"],
+    "kb-open": {"teams": ["keyboards", "standards"], "starter": ["kb_open_keyman", "kb_open_xkb", "cldr_coverage", "web_text_words"],
         "missing": "Agreement from speakers on one layout, converted to CLDR Keyboards format, then a launch on the "
                    "phone keyboards."},
     "kb-features": {"teams": ["keyboards"], "starter": ["web_text_words", "wikipedia_articles"],
         "missing": "A word list and prediction model built from the web text, and native speakers to review the "
                    "suggestions."},
-    "asr-vendors": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper"],
+    "asr-vendors": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless"],
         "missing": "Launches in the remaining services, each checked against a held-out test set in the main "
                    "regional accents."},
-    "asr-none": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper"],
+    "asr-none": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless"],
         "missing": "A production model and a launch. If the open recordings come from few speakers, more varied "
                    "voices first."},
     "asr-measure": {"teams": ["evaluation", "speech"], "starter": ["cv_validated_hours", "flores_plus"],
         "missing": "A public test set of read speech (FLORES sentences can serve as prompts) and published error "
                    "rates for open and commercial models."},
-    "asr-improve": {"teams": ["speech", "data"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper"],
+    "asr-improve": {"teams": ["speech", "data"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless"],
         "missing": "More speech data in everyday domains, and fine-tuning of open models on it."},
     "asr-collect": {"teams": ["data", "funding", "speech"], "starter": ["cv_validated_hours", "web_text_words"],
         "missing": "Tens of hours of speech data from many speakers, collected with informed consent and an "
                    "open licence."},
-    "tts-vendors": {"teams": ["tts"], "starter": ["tts_open_mms", "cv_validated_hours"],
+    "tts-vendors": {"teams": ["tts"], "starter": ["tts_open_piper", "tts_open_cosyvoice", "tts_open_mms", "tts_open_seamless", "cv_validated_hours"],
         "missing": "Launches in the remaining services, with native speakers rating naturalness and how numbers "
                    "and names are read."},
-    "tts-share": {"teams": ["tts"], "starter": ["tts_open_mms", "cv_validated_hours", "cldr_coverage"],
+    "tts-share": {"teams": ["tts"], "starter": ["tts_open_piper", "tts_open_cosyvoice", "tts_open_mms", "tts_open_seamless", "cv_validated_hours", "cldr_coverage"],
         "missing": "Studio-quality recordings from one or two voice talents for a production voice, plus rules for "
                    "reading numbers and dates aloud."},
-    "kb-first": {"teams": ["keyboards", "standards"], "starter": ["font_noto", "kb_open_keyman", "web_text_words"],
+    "kb-first": {"teams": ["keyboards", "standards"], "starter": ["font_noto", "kb_open_keyman", "kb_open_xkb", "web_text_words"],
         "missing": "A layout designed with speakers, covering every letter and mark the language uses, published "
                    "in CLDR Keyboards format so any platform can adopt it."},
-    "asr-first": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper"],
+    "asr-first": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless"],
         "missing": "Transcribed recordings from many speakers, then a model and a launch."},
-    "tts-first": {"teams": ["tts"], "starter": ["tts_open_mms", "cv_validated_hours", "cldr_coverage"],
+    "tts-first": {"teams": ["tts"], "starter": ["tts_open_piper", "tts_open_cosyvoice", "tts_open_mms", "tts_open_seamless", "cv_validated_hours", "cldr_coverage"],
         "missing": "Studio-quality recordings from one or two voice talents, plus rules for reading numbers and "
                    "dates aloud."},
-    "mt-first": {"teams": ["translation"], "starter": ["parallel_sentences", "oldi_seed", "mt_open_madlad", "mt_open_nllb", "flores_plus", "wikipedia_articles"],
+    "mt-first": {"teams": ["translation"], "starter": ["parallel_sentences", "oldi_seed", "mt_open_madlad", "mt_open_indictrans2", "mt_open_opusmt", "mt_open_tartunlp", "mt_open_mint", "mt_open_apertium", "mt_open_nllb", "mt_open_seamless", "flores_plus", "wikipedia_articles"],
         "missing": "Sentence pairs with a major language to train on, and a test set such as FLORES+ to measure "
                    "quality."},
     "llm-first": {"teams": ["llm", "data"], "starter": ["llm_open_aya", "web_text_words", "wikipedia_articles", "flores_plus"],
         "missing": "Text in the language to train or adapt a model on, and native speakers to test it on everyday "
                    "tasks."},
-    "va-first": {"teams": ["assistants", "speech", "llm"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "tts_open_mms"],
+    "va-first": {"teams": ["assistants", "speech", "llm"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "tts_open_piper", "tts_open_mms"],
         "missing": "Speech-to-text, text-to-speech and an LLM that work in the language, then spoken-command data "
                    "(how people actually phrase requests) and local content such as names, places and services."},
-    "mt-vendors": {"teams": ["translation"], "starter": ["mt_open_madlad", "mt_open_nllb", "oldi_seed", "flores_plus", "wikipedia_articles"],
-        "missing": "Launches in the remaining services. NLLB-200's licence is non-commercial; MADLAD-400's (Apache 2.0) "
-                   "allows a product to build on it where it covers the language. FLORES+ gives a shared yardstick for quality."},
+    "mt-vendors": {"teams": ["translation"], "starter": ["mt_open_madlad", "mt_open_indictrans2", "mt_open_opusmt", "mt_open_tartunlp", "mt_open_mint", "mt_open_apertium", "mt_open_nllb", "mt_open_seamless", "oldi_seed", "flores_plus", "wikipedia_articles"],
+        "missing": "Launches in the remaining services. NLLB-200 and SeamlessM4T v2 are non-commercial; MADLAD-400, "
+                   "IndicTrans2, OPUS-MT, TartuNLP and Apertium carry open licences that allow products to build on them. "
+                   "FLORES+ gives a shared yardstick for quality."},
     "llm-measure": {"teams": ["evaluation", "llm"], "starter": ["flores_plus", "belebele", "web_text_words"],
         "missing": "Professionally translated benchmark items, for example a Global-MMLU or MMMLU edition, and "
                    "published results for leading models."},
@@ -135,19 +137,19 @@ RULES = {
         "missing": "Native speakers contributing through the CLDR Survey Tool to reach modern coverage."},
     "text-collect": {"teams": ["data", "funding"], "starter": ["web_text_words", "wikipedia_articles"],
         "missing": "Digitised books, news and public-sector text, with OCR where needed and clear licences."},
-    "ui-platforms": {"teams": ["standards"], "starter": ["ui_firefox", "ui_mediawiki", "cldr_coverage"],
+    "ui-platforms": {"teams": ["standards"], "starter": ["ui_firefox", "ui_libreoffice", "ui_wordpress", "ui_mediawiki", "cldr_coverage"],
         "missing": "Translators and reviewers for the remaining platforms, and a shared glossary of interface terms "
                    "so the same button reads the same everywhere."},
-    "ui-community": {"teams": ["standards"], "starter": ["ui_firefox", "ui_mediawiki", "cldr_coverage"],
+    "ui-community": {"teams": ["standards"], "starter": ["ui_firefox", "ui_libreoffice", "ui_wordpress", "ui_mediawiki", "cldr_coverage"],
         "missing": "Permission to reuse the volunteer translations and terminology, and paid review before a "
                    "platform launch."},
     "ui-none": {"teams": ["standards", "funding"], "starter": ["cldr_coverage", "web_text_words"],
         "missing": "A localisation community: a terminology list, a few paid translators, and an open project "
                    "(such as a browser or office suite) to start on."},
-    "ocr-vendors": {"teams": ["ocr"], "starter": ["ocr_open_tesseract", "web_text_words"],
+    "ocr-vendors": {"teams": ["ocr"], "starter": ["ocr_open_tesseract", "ocr_open_easyocr", "ocr_open_surya", "web_text_words"],
         "missing": "Launches in the remaining services, tested on scanned books and phone photos of signs and "
                    "forms."},
-    "ocr-open": {"teams": ["ocr"], "starter": ["ocr_open_tesseract", "web_text_words"],
+    "ocr-open": {"teams": ["ocr"], "starter": ["ocr_open_tesseract", "ocr_open_easyocr", "ocr_open_surya", "web_text_words"],
         "missing": "A production model trained on the open model's data or on rendered text, and a test set of "
                    "real scans."},
     "ocr-collect": {"teams": ["ocr", "data", "funding"], "starter": ["web_text_words", "cldr_coverage"],
