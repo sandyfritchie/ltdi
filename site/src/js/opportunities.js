@@ -257,7 +257,7 @@ function oppGroup(g) {
   if (!g.doc) return `<section class="ogroup"><h2 class="ogh"><a href="${LH(g.l.code)}">${esc(g.l.name)}</a>${spk(g)}</h2>
     <div class="otiles" style="--c:var(--opp)">${g.items.map(o => oppItem(o, g.l)).join('')}</div></section>`;
   const names = docAll ? g.langs : g.langs.slice(0, DOC_SHOWN);
-  return `<section class="ogroup"><h2 class="ogh">Start documenting it</h2>
+  return `<section class="ogroup"><h2 class="ogh">Start documenting</h2>
     <div class="ochips" style="--c:var(--opp)">${names.map(x => `<a class="ochip" href="#opp-${x.items[0].id}">${esc(x.l.name)}${spk(x)}</a>`).join('')}${g.langs.length > names.length ? `<button type="button" class="chip" id="docall">And ${(g.langs.length - names.length).toLocaleString()} more</button>` : ''}</div></section>`;
 }
 
@@ -312,7 +312,7 @@ export async function opportunities(lang) {
       <button type="button" class="dlink hide-sm" id="op-csv">Download CSV</button>
     </div>
     ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${byTeam.length} ${byTeam.length === 1 ? 'opportunity' : 'opportunities'}</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : '<h2 class="sronly">Opportunities</h2>'}
-    ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">Nothing matches these filters.</p>'}
+    ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">No opportunities match these filters.</p>'}
     ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button type="button" class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button type="button" class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
   if ($('#op-var')) $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   // every opportunity the filters and menus leave in, in the list's order

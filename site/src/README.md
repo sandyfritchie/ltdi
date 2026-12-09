@@ -1,30 +1,21 @@
-# The page's source
+# Site source
 
-`python -m ltdi.build_site` assembles these into the site: `page.html` with each `<!--#include …-->`
-line replaced by that file, `<!--#modules js/main.js-->` by the app's modules joined into one script,
-then the data filled in. The result is the preview (`site/artifact.html`,
-everything inline) and the public site's `index.html`, `app.css` and `app.js`.
+`python -m ltdi.build_site` builds the site from these files: it replaces each `<!--#include …-->` in `page.html` with that file, joins the ES modules listed in `<!--#modules js/main.js-->` into one script, and embeds the data. Output goes to the self-contained preview (`site/artifact.html`) and the public site (`index.html`, `app.css` and `app.js`).
 
-| File | What it holds |
+| File | Role |
 |---|---|
-| `page.html` | The page's head, the header and tabs, and where the styles and script go |
-| `styles.css` | All the styles, with the colour tokens for light and dark at the top |
-| `fonts.css` | The public site's own copies of its fonts (`site/fonts/`, written by `tools/web_fonts.py`), put at the top of `app.css`; the preview keeps Google Fonts |
-| `js/main.js` | The app's modules, in the order they run |
-| `js/core.js` | Data loading and decoding, addresses, the language pickers, number formats, filters |
-| `js/opportunities.js` | The Opportunities tab and each opportunity's detail |
-| `js/ranking.js` | The ranking table, its filters and summary |
-| `js/language.js` | A language's page |
-| `js/charts-map.js` | Tooltips, the provider picker, the map (and each language's mini map), the Charts tab and the Map tab |
-| `js/about.js` | The About tab |
-| `js/plan-shortlist.js` | The Plan tab and the shortlist |
-| `js/compare.js` | The Compare tab |
-| `js/routing.js` | The not-found page, visit counting, and which view each address opens |
+| `page.html` | Document head, header, navigation tabs and script/style placeholders |
+| `styles.css` | Stylesheet, with light and dark colour tokens at the top |
+| `fonts.css` | Self-hosted fonts for the public site (`site/fonts/`, built by `tools/web_fonts.py`), prepended to `app.css`; the preview uses Google Fonts |
+| `js/main.js` | Module load order |
+| `js/core.js` | Data loading and decoding, routing helpers, language pickers, formatting and filters |
+| `js/opportunities.js` | Opportunities tab and opportunity detail pages |
+| `js/ranking.js` | Ranking table, filters and summary |
+| `js/language.js` | Individual language pages |
+| `js/charts-map.js` | Tooltips, provider picker, world and mini maps, Charts tab and Map tab |
+| `js/about.js` | About, For providers and Download pages |
+| `js/plan-shortlist.js` | Plan tab and shortlist |
+| `js/compare.js` | Compare tab |
+| `js/routing.js` | 404 page, GoatCounter analytics and view routing |
 
-The script is ES modules: each file imports what it uses from the others and exports what they use.
-The build joins them into one script without a bundler (`join_modules` in `ltdi/build_site.py`): it
-takes them in `main.js`'s order, drops the import lines and the `export` keywords, so they share one
-scope, and a module can use at load time what an earlier one defines. Write imports as
-`import { a, b } from './x.js';` and export declarations (`export function f`, `export const X`); a
-module can't assign a name it imports, so the owner exports a setter (`setProvider`). `node
-tests/js/modules.mjs` checks all of this as a browser would (Check runs it).
+The JavaScript is written as standard ES modules, joined without a bundler by `join_modules` in `ltdi/build_site.py`. It concatenates files in `main.js` order and strips `import` lines and `export` keywords so they share one scope. Use `import { a, b } from './x.js';` and direct `export` declarations (`export function f`, `export const X`). Because imported bindings are read-only in ES modules, export a setter (such as `setProvider`) when another module needs to update shared state. Run `node tests/js/modules.mjs` (also run by CI) to verify imports and exports.

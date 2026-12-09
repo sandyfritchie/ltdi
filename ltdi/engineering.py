@@ -30,11 +30,11 @@ from .http import fetch_json
 
 FLAGS = {
     "rtl": "Written right to left",
-    "shaping": "Complex shaping: letters change form with their neighbours",
-    "nospace": "No spaces between words, so text must be split into words",
-    "ime": "Typed with an input method, not a keyboard layout alone",
-    "scripts": "Written in more than one script",
-    "lookalike": "Its web text uses look-alike letters from another script",
+    "shaping": "Complex shaping (letters change shape with neighbouring characters)",
+    "nospace": "No spaces between words (requires word segmentation)",
+    "ime": "Requires an input method rather than a plain keyboard layout",
+    "scripts": "Written in multiple scripts",
+    "lookalike": "Web text uses look-alike letters from another script",
 }
 
 # Letters of other scripts that pass for Latin ones in running text: what each stands in for

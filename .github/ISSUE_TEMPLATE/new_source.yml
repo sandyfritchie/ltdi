@@ -1,5 +1,5 @@
 name: New source or service
-description: Propose a product, open model, dataset or benchmark for the Index to track
+description: Suggest a product, open model, dataset or benchmark for the Index
 title: "New source: [name]"
 labels: [new source]
 body:
@@ -7,13 +7,13 @@ body:
     id: name
     attributes:
       label: Name
-      description: The product, model, dataset or benchmark, and who makes it
+      description: Product, model, dataset or benchmark, and its provider
     validations:
       required: true
   - type: dropdown
     id: kind
     attributes:
-      label: What it is
+      label: Category
       options:
         - Commercial service
         - Regional provider
@@ -27,11 +27,11 @@ body:
     id: list
     attributes:
       label: Official language list
-      description: A link to the maker's own list of supported languages (or per-language results). The Index only reads official, citable lists.
+      description: Link to the provider's published language list or per-language results. We only track official, verifiable sources.
     validations:
       required: true
   - type: textarea
     id: notes
     attributes:
-      label: Anything else
-      description: How many languages it covers, licence, how the list is kept up to date
+      label: Additional notes
+      description: Language count, licence and how the list is maintained

@@ -717,9 +717,9 @@ def static_summary(scores: dict) -> str:
                    for l in ranked[:20])
     ed = scores["edition"]
     return (f'<noscript><div class="static"><p>The Language Technology Development Index scores {len(ranked):,} living languages '
-            f"on how well technology supports them and how much data exists to build more. This page needs JavaScript; "
-            f'the scores are also a <a href="data/ltdi-{ed}.csv">CSV file</a> (edition {ed}, CC BY-SA 4.0), and the code and data '
-            f'are on <a href="https://github.com/sandyfritchie/ltdi">GitHub</a>.</p>'
+            f"on technology support and open data. Enable JavaScript to explore the site, or download edition {ed} scores as a "
+            f'<a href="data/ltdi-{ed}.csv">CSV file</a> (CC BY-SA 4.0); all code and data are on '
+            f'<a href="https://github.com/sandyfritchie/ltdi">GitHub</a>.</p>'
             f"<table><thead><tr><th>Rank</th><th>Language</th><th>LTDI</th><th>Tier</th></tr></thead><tbody>{rows}</tbody></table></div></noscript>")
 
 

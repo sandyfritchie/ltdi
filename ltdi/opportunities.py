@@ -61,129 +61,91 @@ VA_KIT = ["asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_op
 # Per rule: which teams can act, which open resources to start from, and what's still missing.
 RULES = {
     "kb-platform": {"teams": ["keyboards", "standards"], "starter": ["kb_open_keyman", "kb_open_xkb", "cldr_coverage", "web_text_words"],
-        "missing": "An openly licensed version of the layout in CLDR Keyboards format, then a launch on the "
-                   "remaining platforms."},
+        "missing": "An open layout in CLDR Keyboards format, then launches on the remaining platforms."},
     "kb-none": {"teams": ["keyboards", "standards"], "starter": ["font_noto", "web_text_words"],
-        "missing": "A layout designed with speakers, covering every letter and mark the language uses, published "
-                   "in CLDR Keyboards format so any platform can adopt it."},
+        "missing": "A layout designed with speakers covering every letter and mark, published in CLDR Keyboards format so any platform can adopt it."},
     "kb-open": {"teams": ["keyboards", "standards"], "starter": ["kb_open_keyman", "kb_open_xkb", "cldr_coverage", "web_text_words"],
-        "missing": "Agreement from speakers on one layout, converted to CLDR Keyboards format, then a launch on the "
-                   "phone keyboards."},
+        "missing": "Community agreement on a layout, converted to CLDR Keyboards format, then launches on phone keyboards."},
     "kb-features": {"teams": ["keyboards"], "starter": ["web_text_words", "wikipedia_articles"],
-        "missing": "A word list and prediction model built from the web text, and native speakers to review the "
-                   "suggestions."},
+        "missing": "A word list and prediction model built from web text, reviewed by native speakers."},
     "asr-vendors": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless"],
-        "missing": "Launches in the remaining services, each checked against a held-out test set in the main "
-                   "regional accents."},
+        "missing": "Launches on the remaining services, tested on held-out speech across main regional accents."},
     "asr-none": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless"],
-        "missing": "A production model and a launch. If the open recordings come from few speakers, more varied "
-                   "voices first."},
+        "missing": "A production model and launch—plus more speaker diversity if existing recordings come from few voices."},
     "asr-measure": {"teams": ["evaluation", "speech"], "starter": ["cv_validated_hours", "flores_plus"],
-        "missing": "A public test set of read speech (FLORES sentences can serve as prompts) and published error "
-                   "rates for open and commercial models."},
+        "missing": "A public read-speech test set (FLORES sentences work well as prompts) and published error rates for open and commercial models."},
     "asr-improve": {"teams": ["speech", "data"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless"],
-        "missing": "More speech data in everyday domains, and fine-tuning of open models on it."},
+        "missing": "More everyday speech data and fine-tuning of open models."},
     "asr-collect": {"teams": ["data", "funding", "speech"], "starter": ["cv_validated_hours", "web_text_words"],
-        "missing": "Tens of hours of speech data from many speakers, collected with informed consent and an "
-                   "open licence."},
+        "missing": "Tens of hours of speech from diverse speakers, collected with informed consent under an open licence."},
     "tts-vendors": {"teams": ["tts"], "starter": ["tts_open_piper", "tts_open_cosyvoice", "tts_open_mms", "tts_open_seamless", "cv_validated_hours"],
-        "missing": "Launches in the remaining services, with native speakers rating naturalness and how numbers "
-                   "and names are read."},
+        "missing": "Launches on the remaining services, with native speakers rating naturalness and how numbers and names are read."},
     "tts-share": {"teams": ["tts"], "starter": ["tts_open_piper", "tts_open_cosyvoice", "tts_open_mms", "tts_open_seamless", "cv_validated_hours", "cldr_coverage"],
-        "missing": "Studio-quality recordings from one or two voice talents for a production voice, plus rules for "
-                   "reading numbers and dates aloud."},
+        "missing": "Studio recordings from one or two voice talents, plus rules for reading numbers and dates aloud."},
     "kb-first": {"teams": ["keyboards", "standards"], "starter": ["font_noto", "kb_open_keyman", "kb_open_xkb", "web_text_words"],
-        "missing": "A layout designed with speakers, covering every letter and mark the language uses, published "
-                   "in CLDR Keyboards format so any platform can adopt it."},
+        "missing": "A layout designed with speakers covering every letter and mark, published in CLDR Keyboards format so any platform can adopt it."},
     "asr-first": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless"],
-        "missing": "Transcribed recordings from many speakers, then a model and a launch."},
+        "missing": "Transcribed speech from many speakers, then a trained model and launch."},
     "tts-first": {"teams": ["tts"], "starter": ["tts_open_piper", "tts_open_cosyvoice", "tts_open_mms", "tts_open_seamless", "cv_validated_hours", "cldr_coverage"],
-        "missing": "Studio-quality recordings from one or two voice talents, plus rules for reading numbers and "
-                   "dates aloud."},
+        "missing": "Studio recordings from one or two voice talents, plus rules for reading numbers and dates aloud."},
     "mt-first": {"teams": ["translation"], "starter": ["parallel_sentences", "oldi_seed", "mt_open_madlad", "mt_open_indictrans2", "mt_open_opusmt", "mt_open_tartunlp", "mt_open_mint", "mt_open_apertium", "mt_open_nllb", "mt_open_seamless", "flores_plus", "wikipedia_articles"],
-        "missing": "Sentence pairs with a major language to train on, and a test set such as FLORES+ to measure "
-                   "quality."},
+        "missing": "Parallel sentence pairs with a major language for training, plus a test set such as FLORES+."},
     "llm-first": {"teams": ["llm", "data"], "starter": ["llm_open_aya", "web_text_words", "wikipedia_articles", "flores_plus"],
-        "missing": "Text in the language to train or adapt a model on, and native speakers to test it on everyday "
-                   "tasks."},
+        "missing": "Open text to train or adapt a model, and native speakers to evaluate everyday tasks."},
     "va-first": {"teams": ["assistants", "speech", "llm"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "tts_open_piper", "tts_open_mms"],
-        "missing": "Speech-to-text, text-to-speech and an LLM that work in the language, then spoken-command data "
-                   "(how people actually phrase requests) and local content such as names, places and services."},
+        "missing": "Working speech-to-text, text-to-speech and an LLM, followed by natural spoken-command data and local names, places and services."},
     "mt-vendors": {"teams": ["translation"], "starter": ["mt_open_madlad", "mt_open_indictrans2", "mt_open_opusmt", "mt_open_tartunlp", "mt_open_mint", "mt_open_apertium", "mt_open_nllb", "mt_open_seamless", "oldi_seed", "flores_plus", "wikipedia_articles"],
-        "missing": "Launches in the remaining services. NLLB-200 and SeamlessM4T v2 are non-commercial; MADLAD-400, "
-                   "IndicTrans2, OPUS-MT, TartuNLP and Apertium carry open licences that allow products to build on them. "
-                   "FLORES+ gives a shared yardstick for quality."},
+        "missing": "Launches on the remaining services. NLLB-200 and SeamlessM4T v2 are non-commercial; MADLAD-400, IndicTrans2, OPUS-MT, TartuNLP and Apertium permit commercial use. FLORES+ provides a shared quality benchmark."},
     "llm-measure": {"teams": ["evaluation", "llm"], "starter": ["flores_plus", "belebele", "web_text_words"],
-        "missing": "Professionally translated benchmark items, for example a Global-MMLU or MMMLU edition, and "
-                   "published results for leading models."},
+        "missing": "Professionally translated benchmark items (such as Global-MMLU or MMMLU) and published results for leading models."},
     "llm-apps": {"teams": ["llm", "evaluation"], "starter": ["belebele", "flores_plus"],
-        "missing": "Testing by native speakers on everyday tasks, then listing the language in the apps' "
-                   "supported languages."},
+        "missing": "Native-speaker testing on everyday tasks, then adding the language to official app lists."},
     "mt-variety": {"teams": ["translation", "data"], "starter": ["web_text_words", "wikipedia_articles"],
-        "missing": "Text written in the variety as people use it, with translations into the standard, and native "
-                   "speakers to test models on it."},
+        "missing": "Everyday text written in the variety with translations into the standard, plus native-speaker evaluation."},
     "kb-variety": {"teams": ["keyboards", "data"], "starter": ["web_text_words", "wikipedia_articles"],
-        "missing": "Text written in the variety as people type it in messages and online, for its word lists, "
-                   "predictions and autocorrect, and native speakers to test them."},
+        "missing": "Everyday messages and informal writing in the variety for word lists, predictions and autocorrect, reviewed by native speakers."},
     "llm-variety": {"teams": ["llm", "data"], "starter": ["web_text_words", "wikipedia_articles"],
-        "missing": "Text written in the variety as people use it, and native speakers to test models on everyday "
-                   "tasks in it."},
+        "missing": "Everyday text written in the variety, plus native-speaker evaluation on common tasks."},
     "llm-improve": {"teams": ["llm", "data"], "starter": ["web_text_words", "wikipedia_articles"],
-        "missing": "More high-quality text and instruction data, and evaluation by native speakers."},
+        "missing": "More high-quality text and instruction data, evaluated by native speakers."},
     "llm-reading": {"teams": ["evaluation"], "starter": ["flores_plus"],
-        "missing": "Belebele's questions translated into this language. Belebele is built on FLORES-200 passages, "
-                   "so where those exist only the questions are needed."},
+        "missing": "Translations of Belebele's questions. Where FLORES-200 passages already exist, only the questions need translating."},
     "cldr": {"teams": ["standards", "keyboards"], "starter": ["cldr_coverage", "sldr_locale"],
-        "missing": "Native speakers contributing through the CLDR Survey Tool to reach modern coverage."},
+        "missing": "Native-speaker contributions through the CLDR Survey Tool to reach modern coverage."},
     "text-collect": {"teams": ["data", "funding"], "starter": ["web_text_words", "wikipedia_articles"],
-        "missing": "Digitised books, news and public-sector text, with OCR where needed and clear licences."},
+        "missing": "Digitised books, news and public-sector text with clear licences (using OCR where needed)."},
     "ui-platforms": {"teams": ["standards"], "starter": ["ui_firefox", "ui_libreoffice", "ui_wordpress", "ui_mediawiki", "cldr_coverage"],
-        "missing": "Translators and reviewers for the remaining platforms, and a shared glossary of interface terms "
-                   "so the same button reads the same everywhere."},
+        "missing": "Translators and reviewers for the remaining platforms, plus a shared interface glossary for consistent terminology."},
     "ui-community": {"teams": ["standards"], "starter": ["ui_firefox", "ui_libreoffice", "ui_wordpress", "ui_mediawiki", "cldr_coverage"],
-        "missing": "Permission to reuse the volunteer translations and terminology, and paid review before a "
-                   "platform launch."},
+        "missing": "Licence clearance to reuse volunteer translations and terminology, plus paid review before launch."},
     "ui-none": {"teams": ["standards", "funding"], "starter": ["cldr_coverage", "web_text_words"],
-        "missing": "A localisation community: a terminology list, a few paid translators, and an open project "
-                   "(such as a browser or office suite) to start on."},
+        "missing": "A localisation community: a shared glossary, funded translators and an open project (such as a browser or office suite) to start on."},
     "ocr-vendors": {"teams": ["ocr"], "starter": ["ocr_open_tesseract", "ocr_open_easyocr", "ocr_open_surya", "web_text_words"],
-        "missing": "Launches in the remaining services, tested on scanned books and phone photos of signs and "
-                   "forms."},
+        "missing": "Launches on the remaining services, tested on scanned books and phone photos of signs and forms."},
     "ocr-open": {"teams": ["ocr"], "starter": ["ocr_open_tesseract", "ocr_open_easyocr", "ocr_open_surya", "web_text_words"],
-        "missing": "A production model trained on the open model's data or on rendered text, and a test set of "
-                   "real scans."},
+        "missing": "A production model trained on real or rendered text, evaluated on real document scans."},
     "ocr-collect": {"teams": ["ocr", "data", "funding"], "starter": ["web_text_words", "cldr_coverage"],
-        "missing": "A few thousand scanned or photographed pages with transcriptions, under an open licence. "
-                   "Text rendered in common fonts can bootstrap a first model."},
+        "missing": "A few thousand openly licensed scanned or photographed pages with transcripts; rendered text can bootstrap an initial model."},
     "proof-vendors": {"teams": ["proofing"], "starter": ["proof_hunspell", "proof_languagetool", "web_text_words"],
-        "missing": "Launches in the remaining writing tools, with a word list and grammar rules checked by speakers."},
+        "missing": "Launches on the remaining writing tools, backed by a speaker-checked word list and grammar rules."},
     "proof-share": {"teams": ["proofing"], "starter": ["proof_hunspell", "proof_languagetool"],
-        "missing": "Checking the open dictionary's licence and quality with native speakers, then packaging it "
-                   "for the office suites and phone keyboards."},
+        "missing": "Licence and quality review of the open dictionary with native speakers, then packaging for office suites and keyboards."},
     "proof-build": {"teams": ["proofing", "data"], "starter": ["web_text_words", "wikipedia_articles"],
-        "missing": "A word list built from the web text and reviewed by native speakers, in the open Hunspell "
-                   "format that most spell-checkers read."},
+        "missing": "A speaker-reviewed word list built from web text and published in Hunspell format."},
     "va-vendors": {"teams": ["assistants"], "starter": VA_KIT,
-        "missing": "Launches on the remaining assistants, with test commands from speakers of the main regional "
-                   "accents."},
+        "missing": "Launches on the remaining assistants, tested with spoken commands across main regional accents."},
     "va-ready": {"teams": ["assistants", "speech"], "starter": VA_KIT,
-        "missing": "Spoken-command data (how people actually phrase requests), and local content such as names, "
-                   "places and services."},
+        "missing": "Natural spoken-command data, plus local names, places and services."},
     "va-none": {"teams": ["assistants", "speech", "llm"], "starter": VA_KIT,
-        "missing": "Speech-to-text, text-to-speech and an LLM that work in the language, then spoken-command data "
-                   "(how people actually phrase requests) and local content such as names, places and services."},
+        "missing": "Working speech-to-text, text-to-speech and an LLM, followed by natural spoken-command data and local names, places and services."},
     "llm-none": {"teams": ["llm", "data"], "starter": ["llm_open_aya", "llm_app_qwen", "web_text_words", "wikipedia_articles", "flores_plus"],
-        "missing": "A model trained or adapted on more text in the language, tested by native speakers on everyday "
-                   "tasks, then listed in the apps' supported languages."},
+        "missing": "A model trained or adapted on more text, tested by native speakers on everyday tasks, then added to official app lists."},
     "lid-none": {"teams": ["data", "evaluation"], "starter": ["web_text_words", "wikipedia_articles"],
-        "missing": "A few thousand sentences of verified text, contributed to an open language identification "
-                   "model's training set."},
+        "missing": "A few thousand verified sentences contributed to an open language identifier's training data."},
     "wiki-community": {"teams": ["data", "funding"], "starter": ["wikipedia_articles", "wikipedia_active_editors"],
         "missing": "Editor training and outreach with universities and community groups."},
     "document": {"teams": ["data", "funding"], "starter": [],
-        "missing": "Work with speakers who want their language recorded: recordings of everyday speech with "
-                   "transcriptions and translations, a word list, and agreement on how to write it where there's "
-                   "no settled spelling, all with consent and an open licence, deposited in a language archive."},
+        "missing": "Community-led documentation with consent and an open licence: everyday speech recordings with transcripts and translations, a word list, and agreed spelling conventions, deposited in a language archive."},
 }
 
 # Coverage rules: one per technology and situation, applied by the same code.
@@ -195,70 +157,60 @@ RULES = {
 COVERAGE = {
     "kb-platform": ("keyboard", "some", "share",
         lambda c: "A keyboard layout exists but isn't on every keyboard tracked",
-        lambda c: f"A layout ships on {c['n']} of {c['of']} keyboards tracked. Contributing it to CLDR Keyboards, the "
-                  "open interchange format for layouts, would let any platform adopt it."),
+        lambda c: f"Ships on {c['n']} of {c['of']} tracked keyboards. Publishing the layout in CLDR Keyboards format lets any platform adopt it."),
     "kb-none": ("keyboard", "none", "share",
         lambda c: "No keyboard layout found in the sources tracked",
-        lambda c: "No phone keyboard or open layout collection tracked has a layout for this language. Its "
-                  "script is in Unicode, so a layout can be designed with speakers and shared in CLDR Keyboards "
-                  "format for any platform to adopt."),
+        lambda c: "No tracked phone keyboard or open collection has a layout. The script is encoded in Unicode, so a layout can be designed with speakers and published in CLDR Keyboards format."),
     "kb-open": ("keyboard", "open", "share",
         lambda c: "Open keyboard layouts exist, but no phone keyboard tracked",
-        lambda c: "Community layouts are published under an open licence. Converting one to CLDR Keyboards format "
-                  "would let phone keyboards adopt it."),
+        lambda c: "Open community layouts already exist. Converting one to CLDR Keyboards format lets phone keyboards adopt it."),
     "asr-vendors": ("speech_input", "some", "share",
         lambda c: f"Speech-to-text is offered by {c['n']} of {c['of']} services sold worldwide" if c["n"] or not c.get("reg")
         else f"Speech-to-text is offered regionally, not yet by any of the {c['of']} services sold worldwide",
-        lambda c: f"Some services already recognise this language. Open training data includes {_hours(c['hours'])} "
-                  f"of speech data {c['sets']}."),
+        lambda c: f"Already supported by some services, with {_hours(c['hours'])} of open speech data {c['sets']}."),
     "asr-none": ("speech_input", "open", "share",
         lambda c: "No speech-to-text service found among those tracked, though open resources exist",
-        lambda c: f"Open datasets hold {_hours(c['hours'])} of speech data"
-                  + (", and an open model lists the language" if c["open"] else "") + "."),
+        lambda c: f"Open datasets hold {_hours(c['hours'])} of speech"
+                  + (", and an open model lists this language" if c["open"] else "") + "."),
     "tts-vendors": ("tts", "some", "share",
         lambda c: f"Text-to-speech is offered by {c['n']} of {c['of']} services sold worldwide" if c["n"] or not c.get("reg")
         else f"Text-to-speech is offered regionally, not yet by any of the {c['of']} services sold worldwide",
-        lambda c: "Some cloud services already have a voice for this language"
-                  + (", and an open model can speak it." if c["open"] else ".")),
+        lambda c: "Already supported by some cloud services"
+                  + (", and covered by an open model." if c["open"] else ".")),
     "tts-share": ("tts", "open", "share",
         lambda c: "No cloud text-to-speech voice found among those tracked, though open resources exist",
-        lambda c: "None of the cloud services checked has a voice for this language. "
-                  + ("An open text-to-speech model already speaks it. " if c["open"] else "")
-                  + f"Open datasets hold {_hours(c['hours'])} of speech data a voice could be built from."),
+        lambda c: "No tracked cloud service offers a voice yet. "
+                  + ("An open model already speaks it. " if c["open"] else "")
+                  + f"Open datasets hold {_hours(c['hours'])} of voice-suited speech."),
     "ui-platforms": ("interface", "some", "share",
         lambda c: f"The interface is translated on {c['n']} of {c['of']} platforms tracked",
-        lambda c: "People can already use some phone and computer platforms in this language. Shared terminology "
-                  "would make the remaining ones faster to translate."),
+        lambda c: "Already translated on some phone and desktop platforms. Shared terminology speeds up localising the rest."),
     "ui-community": ("interface", "open", "share",
         lambda c: f"Volunteers translate {_and(c['open_names'])}, but no platform tracked",
-        lambda c: f"A volunteer community already translates {_and(c['open_names'])}, with terminology a platform "
-                  "could build on."),
+        lambda c: f"Volunteers already translate {_and(c['open_names'])}, giving platforms a glossary and community to build on."),
     "ui-none": ("interface", "none", "share",
         lambda c: "Not found as an interface language on the platforms and open projects tracked",
-        lambda c: "None of the phone and computer platforms tracked can be set to this language, so their apps are used in a second language."),
+        lambda c: "None of the tracked phone or desktop platforms offers this interface language, forcing speakers to navigate apps in a second language."),
     "ocr-vendors": ("ocr", "some", "share",
         lambda c: f"Text recognition is offered by {c['n']} of {c['of']} services sold worldwide",
         lambda c: "Some services already read printed text in this language"
                   + (", and an open OCR model covers it." if c["open"] else ".")),
     "ocr-open": ("ocr", "open", "share",
         lambda c: "An open text recognition model exists, but no service sold worldwide",
-        lambda c: "An open OCR model reads printed text in this language. Text recognition also turns printed books "
-                  "into training data for every other technology."),
+        lambda c: "An open OCR model already reads printed text here. OCR also unlocks printed books as training data for other technologies."),
     "ocr-collect": ("ocr", "none", "collect",
         lambda c: "No text recognition found, open or commercial, in the services tracked",
-        lambda c: "Without text recognition, printed books, signs and forms can't be read by phone cameras or digitised at scale."),
+        lambda c: "Without OCR, printed books, signs and forms cannot be scanned by phone cameras or digitised at scale."),
     "proof-vendors": ("proofing", "some", "share",
         lambda c: f"Spelling and grammar checking is offered by {c['n']} of {c['of']} writing tools tracked",
         lambda c: "Some writing tools already check this language"
                   + (", and an open spell-checker covers it." if c["open"] else ".")),
     "proof-share": ("proofing", "open", "share",
         lambda c: "An open spell-checker exists that more writing tools could adopt",
-        lambda c: "An open dictionary or grammar checker covers this language, but none of the widely used "
-                  "writing tools tracked checks it yet."),
+        lambda c: "An open dictionary or grammar checker exists, but no tracked mainstream writing tool includes it yet."),
     "va-vendors": ("assistant", "some", "share",
         lambda c: f"{c['n']} of {c['of']} voice assistants tracked understand this language",
-        lambda c: "One assistant already works in this language, so speech-to-text, text-to-speech and language "
-                  "understanding have been shown to be feasible."),
+        lambda c: "At least one assistant already supports this language, proving that speech and language understanding are viable."),
 }
 OPEN_HOURS = {"speech_input": 20, "tts": 10}  # this much open speech also counts as an open resource
 
@@ -478,9 +430,9 @@ def _bench_note(f: dict[str, Record]) -> str:
     """Which benchmarks include the language, though the model results tracked here don't."""
     have = [n for i, n in BENCH_NAMES.items() if _v(f, i)]
     if have:
-        return (f"{_and(have)} include{'s' if len(have) == 1 else ''} it, but the published model results tracked "
-                "here (OpenAI's MMMLU, Anthropic's Global-MMLU, AfroBench, Global PIQA and MMLU-ProX) don't.")
-    return "No benchmark tracked includes it yet; reading and translation tests such as Belebele and FLORES+ are the usual start."
+        return (f"Included in {_and(have)}, but absent from tracked published results "
+                "(OpenAI MMMLU, Anthropic Global-MMLU, AfroBench, Global PIQA and MMLU-ProX).")
+    return "Not yet in any tracked benchmark; reading and translation sets such as Belebele and FLORES+ are the usual start."
 
 
 def _va_needs(f: dict[str, Record], x: dict, offered: dict) -> list[list[str]]:
@@ -490,44 +442,42 @@ def _va_needs(f: dict[str, Record], x: dict, offered: dict) -> list[list[str]]:
     wers = sorted((r.value, r.note if r.unit == "WER band" else f"{r.value:.0f}% word error rate ({r.source})")
                   for i, r in f.items() if i.startswith("asr_") and i.endswith("_wer") and r.value is not None)
     if not (offered.get("speech_input") or x["speech_input"]):
-        rows.append(["Build speech-to-text", "No speech-to-text model found, open or commercial."])
+        rows.append(["Build speech-to-text", "No open or commercial speech-to-text model found."])
     elif wers and wers[0][0] > 25:
         rows.append(["Improve speech-to-text",
-                     f"Publicly available quality scores indicate low quality: {wers[0][1][0].lower() + wers[0][1][1:]}."])
+                     f"Published benchmarks show low accuracy: {wers[0][1][0].lower() + wers[0][1][1:]}."])
     if not (offered.get("tts") or x["tts"]):
-        rows.append(["Build a text-to-speech voice", "No voice found, open or commercial."])
+        rows.append(["Build a text-to-speech voice", "No open or commercial voice found."])
     elif _v(f, "tts_open_espeak") and not any(_v(f, i) for i in TTS_OPEN if i != "tts_open_espeak"):
-        rows.append(["Build a more natural text-to-speech voice", "The only open text-to-speech is eSpeak's, which sounds robotic."])
+        rows.append(["Build a natural text-to-speech voice", "Only eSpeak NG's robotic formant voice is openly available."])
     # an LLM: only where no worldwide provider lists the language (one that does is the assistant's LLM)
     llms = [OPEN_LLM_NAMES[i] for i in OPEN_LLM if _v(f, i)]
     if offered.get("llm"):
         pass
     elif not llms:
-        rows.append(["Build an LLM", "None of the open LLMs tracked lists this language."])
+        rows.append(["Build an LLM", "No tracked open LLM lists this language."])
     elif not any(_v(f, i) for i in LLM):
         rows.append(["Benchmark available open LLMs",
                      f"{_and(llms)} list{'s' if len(llms) == 1 else ''} it. " + _bench_note(f)])
     if _v(f, "massive_utterances"):
         rows.append(["Record voice assistant data",
-                     f"MASSIVE has about {_abbr(_v(f, 'massive_utterances'))} assistant requests in this language as text, "
-                     "translated from English. Recordings of speakers saying them, and of requests the way people would "
-                     "naturally phrase them, with local names, places and services, would give a spoken set."])
+                     f"MASSIVE provides ~{_abbr(_v(f, 'massive_utterances'))} translated text requests. "
+                     "Record speakers saying these and natural local requests, including local names, places and services."])
     else:
         rows.append(["Collect voice assistant data",
-                     "Recordings of people making requests the way they'd naturally say them (setting timers, calling and "
-                     "messaging, asking questions), transcribed and labelled with what they want done, plus local names, "
-                     "places and services."])
+                     "Record, transcribe and intent-label natural spoken requests (timers, calls, messages, questions) "
+                     "with local names, places and services."])
     return rows
 
 
-DOCUMENT_STEPS = [["Record speakers, with consent", "Conversations, stories and word lists."],
-                  ["Transcribe and translate the recordings", "With speakers, into a major language."],
-                  ["Archive them openly", "In an endangered-language archive such as ELAR or PARADISEC."]]
+DOCUMENT_STEPS = [["Record speakers with consent", "Conversations, stories and word lists."],
+                  ["Transcribe and translate", "Work with speakers to transcribe and translate into a major language."],
+                  ["Archive openly", "Deposit in an endangered-language archive such as ELAR or PARADISEC."]]
 DOCUMENT_STEPS_STAGE_B = [
-    ["Check existing documentation and orthography",
-     "Start from the published grammar, lexicon or archive holdings in Glottolog and OLAC, and confirm spelling conventions with speakers."],
+    ["Review existing documentation and spelling",
+     "Start from published grammars, lexicons or archive holdings in Glottolog and OLAC, and confirm spelling conventions with speakers."],
     ["Create locale data and a keyboard layout",
-     "Publish a character set in SIL SLDR and a layout in Keyman or CLDR Keyboards so speakers can type easily."],
+     "Publish a character set in SIL SLDR and a layout in Keyman or CLDR Keyboards so speakers can type."],
     ["Build a first open text and speech collection",
      "Digitise or transcribe everyday speech and texts with speakers' consent under an open licence."],
 ]
@@ -642,9 +592,9 @@ class _Lang:
 
     def launch(self, name: str, noun: str) -> list[str]:
         n, k = self.offered.get(name, 0), self.n_of.get(name, 0)
-        return [f"Launch it in the {noun} that lack it",
-                f"{k - n} of the {k} worldwide {noun} tracked " + ("doesn't" if k - n == 1 else "don't") + " offer it yet." if n else
-                f"None of the {k} worldwide {noun} tracked offers it yet."]
+        return [f"Launch on remaining {noun}",
+                f"{k - n} of {k} tracked worldwide {noun} " + ("doesn't" if k - n == 1 else "don't") + " offer it yet." if n else
+                f"None of the {k} tracked worldwide {noun} offers it yet."]
 
 
 def _rules_nothing_recorded(c: _Lang) -> bool:
@@ -665,20 +615,20 @@ def _rules_nothing_recorded(c: _Lang) -> bool:
         c.add("document", "collect", "data",
               "Linguistic documentation exists, but no open digital data or tools yet",
               f"Glottolog records a {label.lower()} for this language, but "
-              + ("apart from a few large multilingual collections that tag it among dozens of languages, none"
+              + ("beyond a few large multilingual collections that tag it, none"
                  if tagged_only else "none")
-              + " of the sources tracked records open text, speech or tools. Turning existing linguistic work "
-              "into a settled orthography, locale data, a keyboard layout and a first open text or speech "
-              "collection is the fastest path to technology.",
+              + " of the tracked sources holds open text, speech or tools. Turning existing linguistic work "
+              "into an agreed orthography, locale data, a keyboard layout and an initial open text or speech "
+              "collection is the fastest path to digital support.",
               1.0, [], f"Nothing recorded yet ({label})")
         for o in c.out:
             o["steps"] = DOCUMENT_STEPS_STAGE_B
     else:
         c.add("document", "collect", "data", "No data or technology found: start with documentation",
-              ("Apart from a few large multilingual collections that tag it among dozens of languages, none"
-               if tagged_only else "None") + " of the sources tracked records text, speech or any tool for this "
-              "language. Recordings and texts made with its speakers are where every technology starts. Some may "
-              "already exist in archives that no source here counts.", 1.0, [], "Nothing recorded yet")
+              ("Beyond a few large multilingual collections that tag it, none"
+               if tagged_only else "None") + " of the tracked sources records text, speech or tools for this "
+              "language. Recordings and texts created with speakers are where every technology begins; some may "
+              "already sit in archives outside tracked sources.", 1.0, [], "Nothing recorded yet")
         for o in c.out:
             o["steps"] = DOCUMENT_STEPS
     return True
@@ -719,8 +669,8 @@ def _rules_keyboard(c: _Lang) -> None:
     feats, words = c.v("kb_apple_features"), c.words
     if c.v("kb_apple") and feats is not None and feats < 2 and words >= 1e7:
         c.add("kb-features", "share", "keyboard", "Predictive text and autocorrect could be built from web text",
-              f"The iOS keyboard has {feats:.0f} of 4 typing features. The open web corpora tracked hold about {_words(words)} words "
-              "of openly licensed web text, enough to train word prediction.",
+              f"The iOS keyboard offers {feats:.0f} of 4 typing features. Open web corpora hold ~{_words(words)} words, "
+              "enough to train word prediction.",
               (4 - feats) / 4, ["kb_apple_features", "web_text_words"],
               f"{feats:.0f} of 4 keyboard features, {_words(words)} words of web text available")
 
@@ -731,17 +681,15 @@ def _rules_speech_input(c: _Lang) -> None:
     if wer is not None and wer >= 100:
         if cv or any(c.v(i) for i in ASR_OPEN):  # something to measure
             c.add("asr-measure", "measure", "speech_input", "Not in the speech-to-text error rates tracked here",
-                  "The language isn't in the published FLEURS error-rate breakdowns we track, so builders can't "
-                  "tell how usable open speech-to-text is.",
+                  "Absent from tracked FLEURS error-rate tables, leaving builders without a baseline for open speech-to-text quality.",
                   1.0, ["asr_whisper_fleurs_wer"], "No published error rate")
     elif wer is not None and wer >= 25:
         c.add("asr-improve", "improve", "speech_input", f"Speech-to-text makes about {wer:.0f} errors per 100 words",
-              "Measured on FLEURS with a leading open model. Below about 15% is comfortably usable for dictation.",
+              "Measured on FLEURS with a leading open model. Under ~15% word error rate is comfortable for dictation.",
               (wer - 10) / 40, ["asr_whisper_fleurs_wer"], f"{wer:.0f}% word error rate, {c.available('speech_input')}")
     if cv < 20:
         c.add("asr-collect", "collect", "speech_input", f"Only {_hours(cv)} of open speech data found" if cv else "No open speech data found in the datasets tracked",
-              "Counted across the open speech datasets we track. Image-prompted field collection has worked at "
-              "scale for Indian and African languages.",
+              "Summed across tracked open speech datasets. Image-prompted field collection has scaled well for Indian and African languages.",
               1 - cv / 20, ["open_speech_hours"], c.line("speech_input"))
 
 
@@ -751,8 +699,7 @@ def _rules_translation(c: _Lang) -> None:
     if mt_n < len(MT) and (c.v("mt_open_nllb") or mt_n or mt_reg):
         c.add("mt-vendors", "share", "mt", f"Translation is offered by {mt_n} of {len(MT)} services sold worldwide" if mt_n or not mt_reg
               else f"Translation is offered regionally, not yet by any of the {len(MT)} services sold worldwide",
-              "An open model and the FLORES+ evaluation set already cover this language, so the main "
-              "remaining step is a product launch.",
+              "Both an open model and the FLORES+ evaluation set already cover this language, making product launch the main remaining step.",
               (len(MT) - mt_n) / (len(MT) + mt_reg), MT + ["mt_open_nllb", "flores_plus"],
               c.line("mt"))
 
@@ -763,8 +710,7 @@ def _rules_llms(c: _Lang) -> None:
     llm, weak = [i for i in LLM if i in f], []
     if not llm and c.has_text:
         c.add("llm-measure", "measure", "llm", "Not in the LLM benchmark results tracked here",
-              f"None of the {len(LLM)} published LLM benchmark results we track covers this language. Adding it "
-              "would give builders and buyers a baseline.",
+              f"None of the {len(LLM)} tracked LLM benchmarks covers this language. Adding it gives builders and buyers a baseline.",
               1.0, LLM, "No benchmark results")
     else:
         rel = c.v("llm_global_mmlu_rel")
@@ -781,18 +727,17 @@ def _rules_llms(c: _Lang) -> None:
     if any(i in f for i in apps) and apps_n < len(apps) and (apps_n or llm):
         c.add("llm-apps", "share", "llm", (f"Listed by {apps_n} of {len(apps)} providers" if apps_n
                                           else "Not in the LLM providers' language lists tracked"),
-              ("Some assistants already list it. " if apps_n else "")
-              + ("Benchmarks show models already work in it, so listing it could be a short step."
-                 if llm and not weak else "Listing it would tell speakers they can rely on it."),
+              ("Already listed by some assistants. " if apps_n else "")
+              + ("Benchmarks show models perform well here, so official listing should be straightforward."
+                 if llm and not weak else "Adding it to official lists lets speakers know they can rely on it."),
               (len(apps) - apps_n) / len(apps), APPS + llm, c.line("llm"))
     elif any(i in f for i in apps) and not apps_n and c.has_text:
         c.add("llm-none", "share", "llm", "Not in the LLM providers' language lists tracked",
-              "None of the worldwide LLM providers tracked lists this language, and no LLM benchmark "
-              "tracked covers it, so there's no sign that any model works in it yet.",
+              "No tracked worldwide LLM provider lists this language, and no tracked benchmark evaluates it yet.",
               1.0, APPS + OPEN_LLM + LLM, c.line("llm"))
     if not c.v("belebele") and c.has_text:
         c.add("llm-reading", "measure", "llm", "Not in Belebele, the reading-comprehension benchmark tracked here",
-              "Belebele, the widest multilingual reading benchmark, doesn't include this language yet.",
+              "Belebele, the broadest multilingual reading benchmark, does not include this language yet.",
               0.5, ["belebele"], "Not in Belebele yet")
 
 
@@ -802,8 +747,7 @@ def _rules_proofing(c: _Lang) -> None:
     if any(i in c.f for i in PROOF) and not any(c.v(i) for i in PROOF) \
             and not (c.v("proof_hunspell") or c.v("proof_languagetool")) and words >= 1e7:
         c.add("proof-build", "share", "proofing", "A spell-checker could be built from web text",
-              f"No spell-checker was found in the sources tracked. The open web corpora tracked hold about {_words(words)} words, "
-              "enough for a first word list.",
+              f"No spell-checker found in tracked sources. Open web corpora hold ~{_words(words)} words, enough for an initial word list.",
               1.0, PROOF + ["proof_hunspell", "web_text_words"], c.line("proofing"))
 
 
@@ -812,13 +756,11 @@ def _rules_assistant(c: _Lang) -> None:
     f, offered = c.f, c.offered
     if any(i in f for i in VA) and not offered["assistant"] and offered["speech_input"] and offered["tts"]:
         c.add("va-ready", "share", "assistant", "The building blocks for a voice assistant exist",
-              "Commercial speech-to-text and text-to-speech both exist, but no assistant tracked "
-              "understands spoken requests in this language yet.",
+              "Commercial speech-to-text and text-to-speech both exist, yet no tracked voice assistant supports spoken requests.",
               1.0, VA + ASR + TTS, f"{c.exists('assistant')}, commercial speech-to-text and text-to-speech available")
     elif any(i in f for i in VA) and not offered["assistant"] and (c.cv or any(c.v(i) for i in ASR + ASR_OPEN)):
         c.add("va-none", "share", "assistant", "No voice assistant tracked understands this language",
-              f"None of the {len(VA)} voice assistants tracked understands spoken requests in this language, "
-              "and commercial speech-to-text or text-to-speech is missing too.",
+              f"None of the {len(VA)} tracked voice assistants supports spoken requests here, and commercial speech-to-text or text-to-speech is also missing.",
               1.0, VA + ASR_OPEN + TTS_OPEN + OPEN_LLM, c.line("assistant"))
 
 
@@ -826,8 +768,7 @@ def _rules_langid(c: _Lang) -> None:
     """Language identification: no identifier tracked, open or commercial, recognises it"""
     if any(i in c.f for i in LID) and not any(c.v(i) for i in LID) and c.words:
         c.add("lid-none", "share", "langid", "Not recognised by the language identifiers tracked",
-              "Web-scale data collection starts by identifying each page's language, so text in this language "
-              "is lost from open datasets.",
+              "Web-scale collection starts with language identification, so pages in this language are dropped from open corpora.",
               1.0, LID + ["web_text_words"], f"Not identified by any of the {len(LID)} identifiers tracked, {c.available('langid')}")
 
 
@@ -844,7 +785,7 @@ def _rules_locale(c: _Lang) -> None:
         else:
             title = "No locale in Unicode CLDR"  # add one
         c.add("cldr", "standardise", "locale", title,
-              "Complete CLDR data (names, dates, numbers, character sets) underpins interface localisation, "
+              "Complete CLDR data (names, dates, numbers and character sets) underpins interface localisation, "
               "keyboards and reading numbers aloud in text-to-speech.",
               (3 - cldr) / 3, ["cldr_coverage", *(["sldr_locale"] if c.v("sldr_locale") else [])],
               f"{['', 'Basic', 'Moderate'][int(cldr)]} coverage" if cldr
@@ -856,21 +797,18 @@ def _rules_text_data(c: _Lang) -> None:
     words, articles = c.words, c.articles
     if words and words < 1e8:
         c.add("text-collect", "collect", "data", f"Only about {_words(words)} words of open web text found",
-              "Little text online limits language models and word prediction. Digitising books and news archives "
-              "is often the fastest route.",
+              "Scarce online text limits language models and predictive typing. Digitising books and news archives is often the fastest route.",
               1 - math.log10(max(words, 1e4) / 1e4) / 4, ["web_text_words"],
               f"{_words(words)} words of web text" + (f" and {articles:,.0f} Wikipedia articles" if articles else "") + " available")
     elif not c.has_text and "web_text_words" in c.f:
         c.add("text-collect", "collect", "data", "No web text found in the sources tracked",
-              "Keyboards, spell-checkers, translation and language models all start from text. Books, news, "
-              "community writing and transcribed recordings, digitised and published under an open licence, "
-              "are the first step.", 1.0, ["web_text_words", "wikipedia_articles"], "No web text or Wikipedia found")
+              "Keyboards, spell-checkers, translation and LLMs all start from text. Digitising books, news, community writing "
+              "and transcripts under an open licence is the first step.", 1.0, ["web_text_words", "wikipedia_articles"], "No web text or Wikipedia found")
         c.out[-1]["short"] = "Collect text"
     editors = c.v("wikipedia_active_editors")
     if editors is not None and editors < 100 and c.has_wiki:
         c.add("wiki-community", "collect", "data", f"Wikipedia has {editors:.0f} active editors",
-              "A small editing community limits new web text. Edit-a-thons and translation drives with "
-              "universities have grown communities elsewhere.",
+              "A small editing community limits new online text. Edit-a-thons and university translation drives have helped grow communities elsewhere.",
               1 - editors / 100, ["wikipedia_active_editors"], f"{editors:.0f} active editors, {articles:,.0f} articles")
 
 
@@ -887,7 +825,7 @@ def _rules_first_steps(c: _Lang) -> None:
         n = c.offered[name]
         regional = [i for i in t.get("regional", []) if c.v(i)]
         c.add(key, "share", name, title,
-              f"None of the {len(cons)} worldwide {noun} tracked offers this language"
+              f"None of the {len(cons)} tracked worldwide {noun} offers this language"
               + (f"; {_and([SERVICE_NAMES.get(i, i) for i in regional])} {'does' if len(regional) == 1 else 'do'}"
                  if regional and not n else "")
               + ".", (len(cons) - n) / len(cons), cons + t.get("regional", []) + t.get("open", []), c.line(name))
@@ -899,13 +837,12 @@ def _rules_varieties(c: _Lang, own: dict[str, Record] | None) -> None:
     std_name = c.std_name
     if own is None or not std_name:
         return
-    for tech, key, what in (("keyboard", "kb-variety", f"Speakers can type with keyboards for {std_name}, but no keyboard "
-                             "tracked lists this variety, so prediction and autocorrect follow the standard, not the way "
-                             "people write it in messages."),
-                            ("mt", "mt-variety", f"Speakers can use translation in {std_name}, but no service tracked "
-                             "lists this variety, so text written the way people speak it isn't translated as such."),
-                            ("llm", "llm-variety", f"Speakers can use LLMs in {std_name}, but no provider tracked lists "
-                             "this variety, so models may misread it as people write it in messages and online.")):
+    for tech, key, what in (("keyboard", "kb-variety", f"Speakers can use keyboards for {std_name}, but no tracked keyboard "
+                             "lists this variety, so predictions and autocorrect fight informal spellings."),
+                            ("mt", "mt-variety", f"Translation works for {std_name}, but no tracked service "
+                             "lists this variety, so everyday spoken-style writing is poorly handled."),
+                            ("llm", "llm-variety", f"LLMs support {std_name}, but no tracked provider lists "
+                             "this variety, so models may misread everyday messages and informal posts.")):
         ids = _consumer(tech) + _consumer(tech, "regional")
         if any(c.v(i) for i in ids) and not any(_v(own, i) for i in ids):
             c.add(key, "improve", tech, f"Offered in {std_name}, not for this variety", what, 0.5, ids, f"Offered in {std_name} only")
@@ -916,35 +853,34 @@ def _rules_varieties(c: _Lang, own: dict[str, Record] | None) -> None:
 def _steps_asr(c: _Lang, key: str) -> list[list[str]]:
     cv, s = c.cv, []
     if key != "asr-measure" and (key in ("asr-first", "asr-none", "asr-collect", "asr-improve") or cv < 100):
-        s.append(["Collect high-quality speech data",
-                  "Transcribed recordings from many speakers of different ages, regions and accents, with consent "
-                  "and an open licence. " + (f"{_hours(cv)} found in open datasets so far." if cv else
-                                             "None found in the open datasets tracked so far.")])
+        s.append(["Collect diverse speech data",
+                  "Transcribed recordings across ages, regions and accents, with consent and an open licence. "
+                  + (f"{_hours(cv)} found in open datasets so far." if cv else "None found in tracked open datasets yet.")])
     if key == "asr-collect":
         return s
-    s.append(["Test on FLEURS", "FLEURS has read speech in this language: a shared yardstick for word error rate."]
+    s.append(["Test on FLEURS", "FLEURS provides read speech in this language as a shared benchmark for word error rate."]
              if c.v("speech_fleurs") else
-             ["Create a test set", "A few hours of speech from speakers kept out of training, to measure word error rate."])
+             ["Create a test set", "A few hours of held-out speech from separate speakers to measure word error rate."])
     if key == "asr-measure":
         return s
     if key == "asr-improve":
-        s.append(["Retrain and compare", "Against the current model on the same test set, by accent and topic."])
+        s.append(["Retrain and compare", "Compare against the baseline on the same test set across accents and topics."])
         return s
     names = c.open_names("speech_input")
-    s.append(["Train and test a speech-to-text model",
-              "Fine-tuning an open multilingual model" + (f" ({_and(names)} lists it)" if names else "")
-              + " is the usual start. Below about 15% word error rate is comfortable for dictation."])
+    s.append(["Train and test a model",
+              "Fine-tuning an open multilingual model" + (f" ({_and(names)} already lists it)" if names else "")
+              + " is the usual start. Under ~15% word error rate is comfortable for dictation."])
     s.append(c.launch("speech_input", "speech-to-text services"))
     return s
 
 
 def _steps_tts(c: _Lang, key: str) -> list[list[str]]:
     names = c.open_names("tts")
-    return [["Record studio-quality speech", "Several hours from one or two voice talents, licensed for commercial use."],
-            ["Write text normalisation rules", "How numbers, dates, currencies and abbreviations are read aloud"
-             + (", starting from its CLDR locale data." if c.x["cldr"] else ".")],
-            ["Train and test a voice", "Listening tests with native speakers for naturalness and pronunciation"
-             + (f"; {_and(names)} already speak{'s' if len(names) == 1 else ''} it, a baseline to beat." if names else ".")],
+    return [["Record studio speech", "Several hours from one or two voice talents, licensed for commercial use."],
+            ["Write text normalisation rules", "Rules for reading numbers, dates, currencies and abbreviations aloud"
+             + (", starting from CLDR locale data." if c.x["cldr"] else ".")],
+            ["Train and evaluate a voice", "Native-speaker listening tests for naturalness and pronunciation"
+             + (f"; {_and(names)} provides a baseline." if len(names) == 1 else f"; {_and(names)} provide a baseline." if names else ".")],
             c.launch("tts", "text-to-speech services")]
 
 
@@ -952,64 +888,62 @@ def _steps_variety(c: _Lang, key: str) -> list[list[str]]:
     tech, std_name = key.split("-")[0], c.std_name
     if tech == "kb":
         ids = _consumer("keyboard") + _consumer("keyboard", "regional")
-        return [["Collect text written in it", "Messages and social media, written the way people speak."],
-                ["Build its word list and predictions", f"On {std_name}'s layout: the variety's spellings for "
-                 "prediction and autocorrect, trained on that text."],
-                ["Test with native speakers", "Typing everyday messages, rated for how often it corrects them wrongly."],
-                ["List it in the keyboards", f"None of the {len(ids)} keyboards tracked lists it yet; they list {std_name}."]]
+        return [["Collect informal text", "Messages and social media written the way people speak."],
+                ["Build word list and predictions", f"Keep {std_name}'s layout, but train prediction and autocorrect on the variety's spellings."],
+                ["Test with native speakers", "Measure unwanted autocorrections on everyday typing."],
+                ["List on keyboards", f"None of the {len(ids)} tracked keyboards lists it yet (they list {std_name})."]]
     ids = _consumer(tech) + _consumer(tech, "regional")
-    return [["Collect text written in it", "Messages, social media and transcribed speech, written the way people "
-             "speak" + (f", with translations into {std_name}." if tech == "mt" else ".")],
-            ["Create a test set", "Sentences written in the variety, translated by speakers, kept out of training."]
-            if tech == "mt" else ["Test with native speakers", "Everyday tasks in the variety, rated for accuracy and fluency."],
-            ["Adapt a model", f"Fine-tune a multilingual model that handles {std_name} on the variety's text, then test again."],
-            ["List it in the products", f"None of the {len(ids)} services tracked lists it yet; they list {std_name}."]]
+    return [["Collect informal text", "Messages, social media and transcribed speech"
+             + (f", paired with translations into {std_name}." if tech == "mt" else ".")],
+            ["Create a test set", "Held-out sentences in the variety, translated by native speakers."]
+            if tech == "mt" else ["Test with native speakers", "Rate accuracy and fluency on everyday tasks in the variety."],
+            ["Adapt a model", f"Fine-tune a multilingual model covering {std_name} on the variety's text, then re-evaluate."],
+            ["List in products", f"None of the {len(ids)} tracked services lists it yet (they list {std_name})."]]
 
 
 def _steps_mt(c: _Lang, key: str) -> list[list[str]]:
     parallel = c.parallel
-    return [["Collect sentence pairs", "Sentences translated to or from English or another major language. "
+    return [["Collect sentence pairs", "Parallel sentences with English or another major language. "
              + (f"{_words(parallel)} found so far" if parallel else "None found so far")
-             + ("; OLDI-Seed's 6,000 professionally translated sentences are a clean start" if c.x["seed"] else "")
-             + "; a million or more makes a usable model."],
-            ["Test on FLORES+", "FLORES+ has professionally translated sentences in this language: a shared "
-             "yardstick for quality."] if c.x["flores"] else
-            ["Create a test set", "A few thousand sentences translated by professionals, kept out of training."],
-            ["Train and test a translation model", "Fine-tuning an open multilingual model is the usual start"
-             + (" (NLLB-200 covers it, under a non-commercial licence)." if c.v("mt_open_nllb") else ".")],
+             + ("; OLDI-Seed's 6,000 professional sentences are a clean start" if c.x["seed"] else "")
+             + "; a million or more builds a reliable model."],
+            ["Test on FLORES+", "FLORES+ provides professionally translated sentences as a shared quality benchmark."] if c.x["flores"] else
+            ["Create a test set", "A few thousand professionally translated held-out sentences."],
+            ["Train and test a model", "Fine-tuning an open multilingual model is the usual start"
+             + (" (NLLB-200 covers it under a non-commercial licence)." if c.v("mt_open_nllb") else ".")],
             c.launch("mt", "translation services")]
 
 
 def _steps_llm(c: _Lang, key: str) -> list[list[str]]:
     words, offered, n_of, s = c.words, c.offered, c.n_of, []
     if key in ("llm-none", "llm-first", "llm-improve"):
-        s.append(["Collect text", (f"{_words(words)} words of web text found. " if words else "No web text found. ")
-                  + "Books, news and transcribed speech under open licences add more."])
+        s.append(["Collect open text", (f"{_words(words)} words of web text found. " if words else "No web text found. ")
+                  + "Openly licensed books, news and transcripts add clean training data."])
     if key in ("llm-none", "llm-first", "llm-measure") or not any(c.v(i) for i in LLM):
-        s.append(["Benchmark models in it", _bench_note(c.f)])
+        s.append(["Benchmark models", _bench_note(c.f)])
     elif key == "llm-reading":
-        s.append(["Translate Belebele's questions", "Belebele asks multiple-choice questions about FLORES passages"
-                  + (", which FLORES+ already has in this language." if c.x["flores"] else "; the passages need translating too.")])
+        s.append(["Translate Belebele questions", "Belebele asks multiple-choice questions on FLORES passages"
+                  + (" (already available in FLORES+)." if c.x["flores"] else " (the passages need translating too).")])
     if key in ("llm-measure", "llm-reading"):
         return s
-    s.append(["Test with native speakers", "Everyday tasks (questions, writing, summarising) rated for accuracy and fluency."])
+    s.append(["Test with native speakers", "Rate accuracy and fluency on everyday tasks (questions, writing, summarising)."])
     if key in ("llm-none", "llm-first", "llm-improve"):
-        s.append(["Adapt a multilingual model", "More of the language in pretraining or fine-tuning, then test again."])
-    s.append(["List it in the apps", f"{n_of['llm'] - offered['llm']} of the {n_of['llm']} worldwide LLM providers tracked "
-              + ("doesn't" if n_of['llm'] - offered['llm'] == 1 else "don't") + " list it yet." if offered["llm"] else f"None of the {n_of['llm']} worldwide LLM providers tracked lists it yet."])
+        s.append(["Adapt a multilingual model", "Add more text during pretraining or fine-tuning, then re-evaluate."])
+    s.append(["Add to official lists", f"{n_of['llm'] - offered['llm']} of {n_of['llm']} tracked worldwide LLM providers "
+              + ("doesn't" if n_of['llm'] - offered['llm'] == 1 else "don't") + " list it yet." if offered["llm"] else f"None of the {n_of['llm']} tracked worldwide LLM providers lists it yet."])
     return s
 
 
 def _steps_kb(c: _Lang, key: str) -> list[list[str]]:
     s = []
     if key == "kb-features":
-        return [["Build a word list", f"From web text ({_words(c.words)} words found) and dictionaries."],
-                ["Add predictive text and autocorrect", "In the keyboards that already have a layout for it."]]
+        return [["Build a word list", f"Combine web text ({_words(c.words)} words found) and dictionaries."],
+                ["Add predictive text and autocorrect", "Ship predictions on keyboards that already offer a layout."]]
     if key in ("kb-none", "kb-first"):
         if not c.v("script_encoded"):
-            s.append(["Encode its script in Unicode", "A layout needs every letter in Unicode first."])
-        s.append(["Design a layout with speakers", "Every letter and mark the language uses, tested for everyday typing."])
-    s.append(["Publish it in CLDR Keyboards format", "The open interchange format any platform can adopt."])
+            s.append(["Encode the script in Unicode", "Every character must be in Unicode before platforms can build a layout."])
+        s.append(["Design a layout with speakers", "Cover every letter and mark, tested for everyday typing."])
+    s.append(["Publish in CLDR Keyboards format", "The open interchange format any platform can adopt."])
     s.append(c.launch("keyboard", "keyboards"))
     return s
 
@@ -1017,28 +951,28 @@ def _steps_kb(c: _Lang, key: str) -> list[list[str]]:
 def _steps_proof(c: _Lang, key: str) -> list[list[str]]:
     s = []
     if key == "proof-build":
-        s.append(["Build a word list", f"From web text ({_words(c.words)} words found) and dictionaries, checked by speakers."
-                  if c.words else "From dictionaries and texts, checked by speakers."])
-        s.append(["Publish it as an open dictionary", "In the Hunspell format word processors and browsers read."])
+        s.append(["Build a word list", f"Compile from web text ({_words(c.words)} words found) and dictionaries, reviewed by speakers."
+                  if c.words else "Compile from dictionaries and texts, reviewed by speakers."])
+        s.append(["Publish an open dictionary", "Package in Hunspell format for browsers and word processors."])
     s.append(c.launch("proofing", "writing tools"))
     return s
 
 
 # Steps that don't depend on the rule within the family, by family or by rule key
 _FIXED_STEPS = {
-    "ui": lambda c: [["Agree terminology", "Shared translations for common interface words, with speakers and translators."],
-                     ["Translate the interface", "The platform's menus and messages, reviewed by speakers."],
+    "ui": lambda c: [["Agree terminology", "Create a shared glossary of common UI terms with speakers and translators."],
+                     ["Translate the interface", "Localise menus and messages, reviewed by native speakers."],
                      c.launch("interface", "platforms")],
-    "ocr": lambda c: [["Collect scanned pages with transcriptions", "Printed books, newspapers and forms, in the fonts people use."],
-                      ["Train and test text recognition", "Character error rate on pages kept out of training."],
+    "ocr": lambda c: [["Collect scanned pages and transcripts", "Printed books, newspapers and forms in everyday fonts."],
+                      ["Train and evaluate OCR", "Measure character error rate on held-out scans."],
                       c.launch("ocr", "text recognition services")],
-    "lid": lambda c: [["Collect example sentences", "A few thousand, from varied sources, in the scripts the language uses."],
-                      ["Add it to the language identifiers", "GlotLID and CLD3 take new languages from sample text."]],
-    "cldr": lambda c: [["Complete its CLDR locale data", "Names of months, days and numbers, and formats, through the CLDR survey."]],
+    "lid": lambda c: [["Collect example sentences", "A few thousand verified sentences across varied domains and scripts."],
+                      ["Submit to language identifiers", "GlotLID and CLD3 accept new languages from sample text."]],
+    "cldr": lambda c: [["Complete CLDR locale data", "Contribute month, day, number and format data via the CLDR Survey Tool."]],
     "text-collect": lambda c: [["Digitise printed text", "Books, newspapers and community writing, with permission."],
-                               ["Publish it under an open licence", "So every technology can be trained on it."]],
-    "wiki-community": lambda c: [["Run edit-a-thons and translation drives", "With universities, libraries and community groups."],
-                                 ["Support new editors", "Training and mentoring in the first months."]],
+                               ["Publish under an open licence", "Makes the text reusable across every technology."]],
+    "wiki-community": lambda c: [["Run edit-a-thons and translation drives", "Partner with universities, libraries and community groups."],
+                                 ["Support new editors", "Provide onboarding and mentoring in the first months."]],
     "document": lambda c: list(DOCUMENT_STEPS),
 }
 _STEPS = {"asr": _steps_asr, "tts": _steps_tts, "mt": _steps_mt, "llm": _steps_llm, "kb": _steps_kb, "proof": _steps_proof}

@@ -410,7 +410,7 @@ function sourcesPanel(l) {
       add(spec.label, ik);
       if (spec.narrowed_by) add(spec.label + ' · Bible-site share', spec.narrowed_by);
     }
-    add('Word-frequency list (not scored; used in readiness checklists)', 'wordlist_corpuscrawler');
+    add('Word-frequency list (not scored)', 'wordlist_corpuscrawler');
     if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${esc(CFG.data.label)}</th></tr>${rows.join('')}</tbody>`);
   }
   // after the speech data, the sources of the figures and the sentence at the top of the page, in the same columns
@@ -419,7 +419,7 @@ function sourcesPanel(l) {
       detail: esc(facts[id].unit === 'share' ? `${Math.round(facts[id].value * 100)}%` : big(facts[id].value)) }));
   // the speaker count: where it's from, and the date its source gives (LinguaMeta's: the sum of its figures by country)
   const ss = l.speakers_source && (l.speakers_source.by === 'LinguaMeta' ? { by: 'LinguaMeta', url: l.source,
-    note: `The sum of its figures by country, from ${l.speakers_source.from}; no dates given` } : l.speakers_source);
+    note: `Sum of country figures from ${l.speakers_source.from} (undated)` } : l.speakers_source);
   if (ss && l.speakers) info.unshift(`<tr><td><b>Speakers</b></td><td>${ss.url ? `<a href="${safeUrl(ss.url)}" target="_blank" rel="noopener">${esc(ss.by)}</a>` : esc(ss.by === 'Correction' ? 'Corrected' : ss.by)}</td>
     <td></td><td class="det">${esc(l.speakers.toLocaleString())}${ss.date ? ` (${esc(ss.date)})` : ''}</td><td>${esc(ss.note || '')}</td></tr>`);
   if ((l.samples || []).some(sm => sm[7])) info.push(`<tr><td><b>Transliteration</b></td><td><a href="https://unicode-org.github.io/icu/userguide/transforms/general/" target="_blank" rel="noopener">ICU transforms</a></td>
@@ -517,7 +517,7 @@ function dimPanel(l, key, color) {
     }
     const ms = facts.massive_utterances;
     if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.massive_utterances}<b>${big(ms.value)} requests</b></span>
-        <small><a class="dt-link" href="${safeUrl(ms.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored.</div></div>`);
+        <small><a class="dt-link" href="${safeUrl(ms.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored</div></div>`);
     const doc = l.doc || {};
     const dlinks = [];
     if (doc.med_label && l.glottocode) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${esc(doc.med_label)}</b></span>
@@ -676,7 +676,7 @@ function peoplePanel(l) {
   const pct = v => `${Math.round(v * 100)}%`, wp = f.wikipedia_pageviews && f.wikipedia_pageviews.value;
   const stats = [[sp ? people(sp) : '—', 'speakers'],
     sp && f.reach_voice_share && [people(sp * f.reach_voice_share.value), 'online'],
-    wp && [big(wp), 'Wikipedia page views a year'],
+    wp && [big(wp), 'Wikipedia views / yr'],
     f.mobile_android_share && f.mobile_ios_share && [`${pct(f.mobile_android_share.value)} / ${pct(f.mobile_ios_share.value)}`, 'Android / iOS']].filter(Boolean);
   // the speaker count's source, where it isn't LinguaMeta's, on hover over the count and its label
   const tip = (lab) => lab === 'speakers' && sp && l.speakers_note ? ` title="${esc(l.speakers_note)}"` : '';

@@ -1,5 +1,5 @@
 name: Correction
-description: A value for a language is wrong or out of date
+description: Report an incorrect or outdated value for a language
 title: "Correction: [language] [what's wrong]"
 labels: [correction]
 body:
@@ -7,25 +7,25 @@ body:
     id: language
     attributes:
       label: Language
-      description: Its name and code as shown on its page (for example "Yoruba [yo]")
+      description: Name and code as shown on its page (for example, "Yoruba [yo]")
     validations:
       required: true
   - type: input
     id: value
     attributes:
       label: What's wrong
-      description: The service, dataset or field, what the Index shows, and what it should show
+      description: Which service, dataset or field is wrong, what the Index shows, and what it should show
     validations:
       required: true
   - type: input
     id: source
     attributes:
       label: Source
-      description: A link to the official page or data that documents the correct value
+      description: Link to the official page or dataset showing the correct value
     validations:
       required: true
   - type: textarea
     id: notes
     attributes:
-      label: Anything else
-      description: Dates, regional differences, or context that would help
+      label: Additional notes
+      description: Dates, regional differences or helpful context

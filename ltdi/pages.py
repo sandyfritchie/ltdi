@@ -89,11 +89,11 @@ def dataset_jsonld(edition: str, n_ranked: int) -> str:
     d = {
         "@context": "https://schema.org", "@type": "Dataset",
         "name": "Language Technology Development Index (LTDI)", "alternateName": "LTDI",
-        "description": (f"Scores for {n_ranked:,} living languages on how well technology supports them (keyboards, "
-                        "speech-to-text, text-to-speech, translation, LLMs, text recognition, spelling and grammar, "
-                        "interfaces, voice assistants, language identification and locale data) and how much data "
-                        "exists to build more (web text, parallel text, open speech, Wikipedia and treebanks), with "
-                        "each language's gaps and opportunities. Every value is linked to its source."),
+        "description": (f"Scores for {n_ranked:,} living languages on technology support (keyboards, "
+                        "speech-to-text, text-to-speech, translation, LLMs, OCR, spelling and grammar, "
+                        "interfaces, voice assistants, language identification and locale data) and open data "
+                        "(web text, parallel text, speech, Wikipedia and treebanks), plus gaps and opportunities. "
+                        "Every value links to its source."),
         "url": f"{SITE_URL}/", "sameAs": "https://github.com/sandyfritchie/ltdi",
         "version": edition, "dateModified": edition, "license": LICENCE_URL, "isAccessibleForFree": True,
         "creator": {"@type": "Person", "name": "Sandy Ritchie"},
@@ -176,8 +176,8 @@ def describe(l: dict, cfg: dict, n_ranked: int) -> tuple[str, str, str]:
               f"<p>{escape(desc)}</p>"
               + (f"<p>Spoken in {escape(', '.join(countries))}.</p>" if countries else "")
               + (f"<p>Commercial services cover: {escape(', '.join(offered))}.</p>" if offered else "")
-              + f'<p>This page needs JavaScript for the full profile. The scores for every language are also a '
-                f'<a href="/data/ltdi-{cfg["meta"]["edition"]}.csv">CSV file</a>, and this language as '
+              + f'<p>Enable JavaScript for the full profile, or download all scores as '
+                f'<a href="/data/ltdi-{cfg["meta"]["edition"]}.csv">CSV</a> and this language as '
                 f'<a href="/api/v1/languages/{escape(l["code"])}.json">JSON</a>.</p></div></noscript>')
     return title, desc, static
 
@@ -189,17 +189,16 @@ def view_pages(scores: dict, n_ranked: int) -> list[tuple[str, str, str, str]]:
     ed = scores["edition"]
     csv_link = f'<a href="/data/ltdi-{ed}.csv">CSV file</a>'
     about_desc = (f"How the Language Technology Development Index scores {n_ranked:,} living languages on data and "
-                  "technology: its sources, method, tiers and caveats.")
+                  "technology: sources, methodology, tiers and caveats.")
     about = (f'<noscript><div class="static"><h2>About the Index</h2><p>{escape(about_desc)}</p>'
-             "<p>Each language is scored from 0 to 1 on two dimensions: data (web text, parallel text with English, "
-             "open speech, Wikipedia and treebanks) and technology (keyboards, speech-to-text, text-to-speech, "
-             "translation, LLMs, text recognition, spelling and grammar, interfaces, voice assistants, language "
-             "identification and locale data: most by the share of the services tracked that offer the language, "
-             "language identification by whether any tracked tool recognises it, and locale data by its CLDR "
-             "coverage). The two are combined with a geometric mean, so a gap in either pulls the score down.</p>"
-             f"<p>This page needs JavaScript for the full methodology. The scores for edition {escape(ed)} are a {csv_link} "
-             '(CC BY-SA 4.0), and the code and data are on <a href="https://github.com/sandyfritchie/ltdi">GitHub</a>.</p>'
-             "</div></noscript>")
+             "<p>Each language is scored from 0 to 1 on open data (web text, parallel text, speech, Wikipedia "
+             "and treebanks) and technology support (keyboards, speech-to-text, text-to-speech, translation, "
+             "LLMs, OCR, spelling and grammar, interfaces, voice assistants, language identification and CLDR "
+             "locale data). The two dimensions are combined with a geometric mean so a gap in either pulls the "
+             "score down.</p>"
+             f"<p>Enable JavaScript for the full methodology. Edition {escape(ed)} scores are available as a "
+             f'{csv_link} (CC BY-SA 4.0), with all code and data on '
+             '<a href="https://github.com/sandyfritchie/ltdi">GitHub</a>.</p></div></noscript>')
     # the languages first in the Opportunities view as it opens: ranked by the people their opportunities
     # would reach in five years, varieties of a written standard left out (the view's switch is off), the
     # languages with only a documentation card at the end, and each with all its cards
@@ -212,13 +211,12 @@ def view_pages(scores: dict, n_ranked: int) -> list[tuple[str, str, str, str]]:
     top = [g for g in groups.values() if not all(o.get("key") == "document" for o in g[1])][:20]
     n_all = sum(len(l.get("opportunities") or []) for l in scores["languages"])
     n_langs = sum(1 for l in scores["languages"] if l.get("opportunities"))
-    opp_desc = (f"Where builders, researchers and funders could make the most difference: {n_all:,} gaps in "
-                f"language technology and data across {n_langs:,} languages, ranked by the people they would reach.")
+    opp_desc = (f"Where builders, researchers and funders can make the most difference: {n_all:,} gaps in "
+                f"language technology and data across {n_langs:,} languages, ranked by reach.")
     items = "".join(f'<li><a href="/language/{escape(l["code"])}">{escape(l["name"])}</a>: '
                     + escape("; ".join(o.get("short") or o["title"] for o in os)) + "</li>" for l, os in top)
     opp = (f'<noscript><div class="static"><h2>Opportunities</h2><p>{escape(opp_desc)}</p><ol>{items}</ol>'
-           "<p>This page needs JavaScript for the full list, with filters and each opportunity's evidence and "
-           "starter kit.</p></div></noscript>")
+           "<p>Enable JavaScript for filters, evidence and starter kits.</p></div></noscript>")
     return [("about", "About · Language Technology Development Index", about_desc, about),
             ("opportunities", "Opportunities · Language Technology Development Index", opp_desc, opp)]
 
