@@ -2801,9 +2801,9 @@ const SCRIPT_TYPES = [
   ['syllabary', 'Syllabary',
     'Each character represents a whole syllable—usually a consonant plus a vowel—with no shared base shape linking syllables that start with the same consonant.',
     [
-      ['Japanese kana', 'hiragana',
-        [['か', 'ka', { lang: 'ja' }], ['き', 'ki', { lang: 'ja' }], ['く', 'ku', { lang: 'ja' }], ['け', 'ke', { lang: 'ja' }], ['こ', 'ko', { lang: 'ja' }]],
-        'Unlike an abugida, these five <i>k-</i> syllables share no common consonant shape—each is learned as an unrelated sign.'],
+      ['Yi', 'Sichuan Yi (Nuosu)',
+        [['ꀠ', 'ba', { lang: 'ii' }], ['ꀘ', 'bi', { lang: 'ii' }], ['ꀧ', 'bo', { lang: 'ii' }], ['ꀮ', 'bu', { lang: 'ii' }]],
+        'Unlike an abugida, these four <i>b-</i> syllables share no base shape for <i>b</i>. Standardised Sichuan Yi has 819 distinct signs—one per syllable and tone (such as <bdi lang="ii">ꆈꌠꉙ</bdi>, <i>Nuosu hxop</i> ‘Yi language’).'],
       ['Cherokee', '<bdi lang="chr">ᏣᎳᎩ</bdi> <i>Tsalagi</i> ‘Cherokee’',
         [['Ꮳ', 'tsa', { lang: 'chr' }], '+', ['Ꮃ', 'la', { lang: 'chr' }], '+', ['Ꭹ', 'gi', { lang: 'chr' }], '=', ['ᏣᎳᎩ', '<i>Tsalagi</i>', { lang: 'chr', res: true }]],
         'Three syllable signs spell the language’s own name. Because Cherokee has about 85 distinct syllables, every one fits into a compact syllabary.'],
