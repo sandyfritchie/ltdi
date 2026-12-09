@@ -683,34 +683,15 @@ function peoplePanel(l) {
   return `<section class="ipanel ppl"><div class="dgrid" style="--n:${stats.length}">${stats.map(([n, lab]) => `<div class="pstat"${tip(lab)}><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
 // The second: its writing. The script as a heading over a sentence written in it; a few words spoken
-// "Script Devanagari (abugida)": the type from SIL, with a line on what it means on hover; none for
-// Latin and Cyrillic, the alphabets of thousands of languages
-const SCRIPT_TYPE = {
-  abugida: 'In abugidas, each letter represents a consonant with a built-in vowel, which diacritics change or remove.',
-  abjad: 'In abjads, letters represent consonants; vowels are left out or shown with diacritics.',
-  alphabet: 'In alphabets, letters represent both consonants and vowels.',
-  syllabary: 'In syllabaries, each character represents a whole syllable.',
-  'logo-syllabary': 'In logo-syllabaries, characters represent words or parts of words, and some also represent sounds.',
-  featural: 'In featural scripts, the shapes of letters represent how each sound is made.',
-};
 // "Han (Simplified)" as "Simplified Han", so it reads in brackets
-const scriptName = n => n.replace(/^(.+) \((.+)\)$/, '$2 $1');
+export const scriptName = n => n.replace(/^(.+) \((.+)\)$/, '$2 $1');
 // the same script, counting Han for Simplified or Traditional Han
 const sameScript = (a, b) => a.toLowerCase() === b.toLowerCase() || (a === 'Hani' && /^Han[st]$/.test(b)) || (b === 'Hani' && /^Han[st]$/.test(a));
-// its scripts (all of them, in order), each with its type, and one note on the types; the sample's where none is listed
-const TYPE_PLURAL = { abugida: 'abugidas', abjad: 'abjads', alphabet: 'alphabets', syllabary: 'syllabaries',
-  'logo-syllabary': 'logo-syllabaries', featural: 'featural scripts' };
+// its scripts, all of them, in order; the sample's where none is listed
 function writingSystem(l) {
-  const list = l._sc.length ? l._sc.map((c, i) => [c, l.script_names[i] || c])
-    : l.samples ? [[l.samples[0][5], l.samples[0][6] || l.samples[0][5]]] : [];
-  if (!list.length) return '';
-  const types = list.map(([c]) => (DATA.script_types || {})[c.toLowerCase()]);
-  const tips = [...new Set(types.filter(t => SCRIPT_TYPE[t]))].map(t => SCRIPT_TYPE[t]).join(' ');
-  // all of one type: the type once, after the last ("Simplified Han, Traditional Han (logo-syllabaries)")
-  const one = list.length > 1 && types[0] && types.every(t => t === types[0]);
-  const names = one ? `${list.map(([, n]) => esc(scriptName(n))).join(', ')} (${esc(TYPE_PLURAL[types[0]] || types[0])})`
-    : list.map(([, n], i) => `${esc(scriptName(n))}${types[i] ? ` (${esc(types[i])})` : ''}`).join(', ');
-  return `${names}${tips ? infoTip('Script types', esc(tips)) : ''}`;
+  const list = l._sc.length ? l._sc.map((c, i) => l.script_names[i] || c)
+    : l.samples ? [l.samples[0][6] || l.samples[0][5]] : [];
+  return list.map(n => esc(scriptName(n))).join(', ');
 }
 const wsLabel = l => l._sc.length > 1 ? 'Scripts' : 'Script';
 function voicePanel(l) {

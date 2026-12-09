@@ -287,6 +287,9 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .dbcols td:first-child { width: 1%; }
 @media (max-width: 560px) { .dbcols td, .dbcols th { padding-inline: 6px; } }
 .covtab { width: 100%; }
+.scripttab td { vertical-align: top; }
+.scripttab td:first-child { white-space: nowrap; }
+.scripttab td:nth-child(2) { width: 32%; }
 .covtab td.covbar, .covtab th.covbar { width: 34%; }
 .covtab tr.grp td { vertical-align: top; }
 .provtab td[rowspan] { vertical-align: top; font-weight: 600; }

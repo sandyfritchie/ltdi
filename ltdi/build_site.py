@@ -524,8 +524,17 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
     from .engineering import FLAGS
     index["flags"] = {FLAG_LETTER[k]: [k, v] for k, v in FLAGS.items()}
     # each script's type (abugida, abjad...), from SIL (config/script_types.csv, tools/script_types.py): Latin and Cyrillic not
-    index["script_types"] = {r["script"]: r["type"] for r in csv.DictReader(
+    script_types = {r["script"]: r["type"] for r in csv.DictReader(
         (x for x in (CONFIG / "script_types.csv").open(encoding="utf-8") if not x.startswith("#")))}
+    # the About page's table of scripts by type: each script's name and how many languages are written in it
+    # (Latin and Cyrillic, which SIL's list leaves out, are alphabets)
+    from .backbone import script_names
+    used = Counter(sc.lower() for l in scores["languages"] for sc in set(l.get("scripts") or []))
+    kind = {"latn": "alphabet", "cyrl": "alphabet"} | script_types
+    full = {k.lower(): v for k, v in script_names().items()}
+    index["script_table"] = {t: sorted(([full.get(sc, sc.title()), n] for sc, n in used.items() if kind.get(sc) == t),
+                                       key=lambda x: (-x[1], x[0]))
+                             for t in ("alphabet", "abugida", "abjad", "syllabary", "logo-syllabary", "featural")}
     index["speech_kind"] = {i: SPEECH_KINDS.index(k) for i, k in SPEECH_KIND.items()}
     # codes of languages scored under another (North Azerbaijani azj under Azerbaijani az), so their addresses open it
     from .backbone import absorbed_by

@@ -2,7 +2,7 @@
 // What's tracked, the rule for including a service, and what's known to be missing
 import { $, DATA, LANGS, LH, PATHS, curRoute, esc, numWord } from './core.js';
 import { TIER_KEYS, TIER_LABEL } from './ranking.js';
-import { PROV_ALL, PROV_ORDER } from './language.js';
+import { PROV_ALL, PROV_ORDER, scriptName } from './language.js';
 import { TIERC, loadGeo, officialNames } from './charts-map.js';
 function inclusionSection() {
   const S = DATA.services;
@@ -55,6 +55,24 @@ function validationSection() {
 }
 // How a service's languages are counted, said wherever a count appears (About, Charts, For providers)
 const COUNTING_NOTE = "Each count reflects the distinct languages in a provider's published list, linked on every language profile. Providers often list regional locales, separate scripts or sub-varieties as individual entries; we count each language once, so our totals are usually lower than a provider's headline number.";
+// Scripts by type (SIL's Writing Systems Technical Resources), with how many languages are written in each
+const SCRIPT_TYPES = [
+  ['alphabet', 'Alphabet', 'Letters represent both consonants and vowels.'],
+  ['abugida', 'Abugida', 'Each letter represents a consonant with a built-in vowel, which diacritics change or remove.'],
+  ['abjad', 'Abjad', 'Letters represent consonants; vowels are left out or shown with diacritics.'],
+  ['syllabary', 'Syllabary', 'Each character represents a whole syllable.'],
+  ['logo-syllabary', 'Logo-syllabary', 'Characters represent words or parts of words, and some also represent sounds.'],
+  ['featural', 'Featural', 'The shapes of letters represent how each sound is made.'],
+];
+function scriptSection() {
+  const T = DATA.script_table || {};
+  const rows = SCRIPT_TYPES.filter(([k]) => (T[k] || []).length).map(([k, label, how]) =>
+    `<tr><td><b>${label}</b></td><td>${how}</td><td>${T[k].map(([n, c]) => `${esc(scriptName(n))} (${c.toLocaleString()})`).join(', ')}</td></tr>`).join('');
+  return `<h3>Writing systems</h3>
+    <p>Scripts by type, from SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a>, with the number of languages in the Index written in each.</p>
+    <div class="tablebox"><table class="covtab scripttab"><thead><tr><th>Type</th><th>How it works</th><th>Scripts (languages)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 export const CORRECTIONS_EMAIL = 'corrections@langtechindex.org';
 const SUPPORT_EMAIL = 'support@langtechindex.org';
 const INDEPENDENCE = "The Index is maintained by Sandy Ritchie, an independent researcher formerly at Google and Google DeepMind. It receives no funding from, and has no affiliation with, any organisation it tracks, and applies the same rules to every provider.";
@@ -266,6 +284,7 @@ export function about() {
     <h4>Technology</h4>
     ${table(techRows, 'Technology')}
 
+    ${scriptSection()}
     <h3>The Plan tab's columns</h3>
     <p><b>Online in 5 yrs</b> estimates speakers online in five years and their share of all speakers. <b>Countries</b> uses ISO 3166 codes ordered by speaker count, excluding immigrant-only populations so the language, script and country form a standard locale (such as pnb-Arab-PK).</p>
     <p><b>Open models</b> lists open models covering the language; turning on the commercial-use switch excludes non-commercial licences. Self-reported model benchmarks aren't shown because they use inconsistent test sets.</p>

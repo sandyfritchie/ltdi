@@ -1758,34 +1758,15 @@ function peoplePanel(l) {
   return `<section class="ipanel ppl"><div class="dgrid" style="--n:${stats.length}">${stats.map(([n, lab]) => `<div class="pstat"${tip(lab)}><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
 // The second: its writing. The script as a heading over a sentence written in it; a few words spoken
-// "Script Devanagari (abugida)": the type from SIL, with a line on what it means on hover; none for
-// Latin and Cyrillic, the alphabets of thousands of languages
-const SCRIPT_TYPE = {
-  abugida: 'In abugidas, each letter represents a consonant with a built-in vowel, which diacritics change or remove.',
-  abjad: 'In abjads, letters represent consonants; vowels are left out or shown with diacritics.',
-  alphabet: 'In alphabets, letters represent both consonants and vowels.',
-  syllabary: 'In syllabaries, each character represents a whole syllable.',
-  'logo-syllabary': 'In logo-syllabaries, characters represent words or parts of words, and some also represent sounds.',
-  featural: 'In featural scripts, the shapes of letters represent how each sound is made.',
-};
 // "Han (Simplified)" as "Simplified Han", so it reads in brackets
 const scriptName = n => n.replace(/^(.+) \((.+)\)$/, '$2 $1');
 // the same script, counting Han for Simplified or Traditional Han
 const sameScript = (a, b) => a.toLowerCase() === b.toLowerCase() || (a === 'Hani' && /^Han[st]$/.test(b)) || (b === 'Hani' && /^Han[st]$/.test(a));
-// its scripts (all of them, in order), each with its type, and one note on the types; the sample's where none is listed
-const TYPE_PLURAL = { abugida: 'abugidas', abjad: 'abjads', alphabet: 'alphabets', syllabary: 'syllabaries',
-  'logo-syllabary': 'logo-syllabaries', featural: 'featural scripts' };
+// its scripts, all of them, in order; the sample's where none is listed
 function writingSystem(l) {
-  const list = l._sc.length ? l._sc.map((c, i) => [c, l.script_names[i] || c])
-    : l.samples ? [[l.samples[0][5], l.samples[0][6] || l.samples[0][5]]] : [];
-  if (!list.length) return '';
-  const types = list.map(([c]) => (DATA.script_types || {})[c.toLowerCase()]);
-  const tips = [...new Set(types.filter(t => SCRIPT_TYPE[t]))].map(t => SCRIPT_TYPE[t]).join(' ');
-  // all of one type: the type once, after the last ("Simplified Han, Traditional Han (logo-syllabaries)")
-  const one = list.length > 1 && types[0] && types.every(t => t === types[0]);
-  const names = one ? `${list.map(([, n]) => esc(scriptName(n))).join(', ')} (${esc(TYPE_PLURAL[types[0]] || types[0])})`
-    : list.map(([, n], i) => `${esc(scriptName(n))}${types[i] ? ` (${esc(types[i])})` : ''}`).join(', ');
-  return `${names}${tips ? infoTip('Script types', esc(tips)) : ''}`;
+  const list = l._sc.length ? l._sc.map((c, i) => l.script_names[i] || c)
+    : l.samples ? [l.samples[0][6] || l.samples[0][5]] : [];
+  return list.map(n => esc(scriptName(n))).join(', ');
 }
 const wsLabel = l => l._sc.length > 1 ? 'Scripts' : 'Script';
 function voicePanel(l) {
@@ -2783,6 +2764,24 @@ function validationSection() {
 }
 // How a service's languages are counted, said wherever a count appears (About, Charts, For providers)
 const COUNTING_NOTE = "Each count reflects the distinct languages in a provider's published list, linked on every language profile. Providers often list regional locales, separate scripts or sub-varieties as individual entries; we count each language once, so our totals are usually lower than a provider's headline number.";
+// Scripts by type (SIL's Writing Systems Technical Resources), with how many languages are written in each
+const SCRIPT_TYPES = [
+  ['alphabet', 'Alphabet', 'Letters represent both consonants and vowels.'],
+  ['abugida', 'Abugida', 'Each letter represents a consonant with a built-in vowel, which diacritics change or remove.'],
+  ['abjad', 'Abjad', 'Letters represent consonants; vowels are left out or shown with diacritics.'],
+  ['syllabary', 'Syllabary', 'Each character represents a whole syllable.'],
+  ['logo-syllabary', 'Logo-syllabary', 'Characters represent words or parts of words, and some also represent sounds.'],
+  ['featural', 'Featural', 'The shapes of letters represent how each sound is made.'],
+];
+function scriptSection() {
+  const T = DATA.script_table || {};
+  const rows = SCRIPT_TYPES.filter(([k]) => (T[k] || []).length).map(([k, label, how]) =>
+    `<tr><td><b>${label}</b></td><td>${how}</td><td>${T[k].map(([n, c]) => `${esc(scriptName(n))} (${c.toLocaleString()})`).join(', ')}</td></tr>`).join('');
+  return `<h3>Writing systems</h3>
+    <p>Scripts by type, from SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a>, with the number of languages in the Index written in each.</p>
+    <div class="tablebox"><table class="covtab scripttab"><thead><tr><th>Type</th><th>How it works</th><th>Scripts (languages)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
 const CORRECTIONS_EMAIL = 'corrections@langtechindex.org';
 const SUPPORT_EMAIL = 'support@langtechindex.org';
 const INDEPENDENCE = "The Index is maintained by Sandy Ritchie, an independent researcher formerly at Google and Google DeepMind. It receives no funding from, and has no affiliation with, any organisation it tracks, and applies the same rules to every provider.";
@@ -2994,6 +2993,7 @@ function about() {
     <h4>Technology</h4>
     ${table(techRows, 'Technology')}
 
+    ${scriptSection()}
     <h3>The Plan tab's columns</h3>
     <p><b>Online in 5 yrs</b> estimates speakers online in five years and their share of all speakers. <b>Countries</b> uses ISO 3166 codes ordered by speaker count, excluding immigrant-only populations so the language, script and country form a standard locale (such as pnb-Arab-PK).</p>
     <p><b>Open models</b> lists open models covering the language; turning on the commercial-use switch excludes non-commercial licences. Self-reported model benchmarks aren't shown because they use inconsistent test sets.</p>
