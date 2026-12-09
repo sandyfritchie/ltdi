@@ -33,7 +33,7 @@ DATASET = "cointegrated/panlex-meanings"
 REVISION = "0422f0e60f39a5ed9306ee637555789fdc5b5837"  # pinned: the 2024-03-01 PanLex dump
 TREE = f"https://huggingface.co/api/datasets/{DATASET}/tree/{REVISION}/data?expand=false"
 FILE = f"https://huggingface.co/datasets/{DATASET}/resolve/{REVISION}/data/{{name}}"
-PAGE = "https://vocab.panlex.org/{uid}"
+BLOB = f"https://huggingface.co/datasets/{DATASET}/blob/{REVISION}/data/{{stem}}.tsv"
 SOURCE = "PanLex (2024-03-01 dump)"
 MIN_BYTES = 30_000
 
@@ -74,6 +74,19 @@ def _count(name: str, r) -> tuple[str, int, int, list[str]]:
     return name.removesuffix(".tsv"), len(exprs), rows, sorted(uids)
 
 
+def link(code: str, stem: str) -> str:
+    """A language's own word list (tools/panlex_words.py, data/panlex_words.csv): PanLex's pages are offline.
+    Languages too large for one link to the dump's file."""
+    import csv
+    from pathlib import Path
+    index = Path(__file__).resolve().parents[2] / "data" / "panlex_words.csv"
+    if index.exists():
+        for r in csv.DictReader(open(index, newline="", encoding="utf-8")):
+            if r["language"] == code:
+                return r["url"]
+    return BLOB.format(stem=stem)
+
+
 def collect() -> list[Record]:
     fs = files()
     if len(fs) < 7000:
@@ -87,7 +100,7 @@ def collect() -> list[Record]:
         code = to_ltdi(iso)
         if code and n and n > best.get(code, (0,))[0]:  # a macrolanguage and a member can share a code: the larger
             best[code] = (n, rows, uids, iso)
-    found = [Record(code, "lexicon_panlex", n, "expressions", SOURCE, PAGE.format(uid=uids[0] if uids else iso + "-000"),
+    found = [Record(code, "lexicon_panlex", n, "expressions", SOURCE, link(code, iso),
                     note=f"{n:,} expressions in {rows:,} entries (an expression with one of its meanings), "
                          f"in {len(uids)} {'variety' if len(uids) == 1 else 'varieties'}")
              for code, (n, rows, uids, iso) in sorted(best.items())]

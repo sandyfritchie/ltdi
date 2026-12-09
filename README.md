@@ -68,6 +68,7 @@ The site bundles a compact index of all languages (scores, coverage, gaps and to
 | `data/editions/` | Archived edition tables (`<edition>.csv`) and metadata (`<edition>.json`: method version, config/record hashes, column schema) |
 | `tools/og_image.py` | Generates social preview cards (`site/og.png` and per-language cards in `site/og/`) |
 | `tools/validate.py` | Compares LTDI with Joshi et al. and SIL DLS (`data/validation.json`, shown on About) |
+| `tools/panlex_words.py` | One CSV per language of its PanLex words with English and third-language translations, uploaded to the `panlex-words-*` releases (Actions → PanLex word lists); lists them in `data/panlex_words.csv` and points the PanLex links at them |
 | `tools/edition_diff.py` | Splits score changes between commits into methodology changes vs data changes |
 | `site/src/` | Site source: HTML, CSS and ES modules (see `site/src/README.md`) |
 | `site/` | Built static site |
