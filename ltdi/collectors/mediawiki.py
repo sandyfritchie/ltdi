@@ -23,7 +23,7 @@ from ..crosswalk import to_ltdi
 from ..http import note
 from ..records import Record
 from ._common import ltdi_codes
-from .wikipedia import EDITION_CODE
+from .wikipedia import EDITION_CODE, SEVERAL
 
 REPO = "https://github.com/wikimedia/mediawiki"
 NEW, NEW_DAY = "d94bb4a26739278a5f125a3ba57af1af62d3705c", "2026-11-23"
@@ -61,7 +61,7 @@ def measure() -> dict[str, tuple[int, float, str]]:
     english = [k for k in new["en"] if k != "@metadata"]
     best: dict[str, tuple[int, float, str]] = {}
     for code, msgs in new.items():
-        if code in SKIP or code.endswith("-formal"):
+        if code in SKIP | SEVERAL or code.endswith("-formal"):
             continue
         mapped = EDITION_CODE.get(code, code)
         ltdi = to_ltdi(mapped) or to_ltdi(mapped.split("-")[0])

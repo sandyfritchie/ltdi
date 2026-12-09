@@ -215241,10 +215241,18 @@
   "speakers": 7300000,
   "members": [],
   "scripts": [
-   "olck"
+   "olck",
+   "latn",
+   "beng",
+   "orya",
+   "deva"
   ],
   "script_names": [
-   "Ol Chiki"
+   "Ol Chiki",
+   "Latin",
+   "Bengali",
+   "Oriya",
+   "Devanagari"
   ],
   "countries": [
    {

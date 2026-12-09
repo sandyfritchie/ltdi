@@ -34,8 +34,12 @@ EDITION_CODE = {
     "zh-yue": "yue", "zh-min-nan": "nan", "zh-classical": "lzh",
     "be-tarask": "be", "bat-smg": "sgs", "fiu-vro": "vro", "roa-rup": "rup",
     "cbk-zam": "cbk", "map-bms": "jv", "nds-nl": "nds", "roa-tara": "nap", "eml": "egl",
-    "nrm": "nrf", "nah": "nhe", "bh": "bho",  # bh is the Bihari group code; the edition is Bhojpuri
+    "nrm": "nrf", "bh": "bho",  # bh is the Bihari group code; the edition is Bhojpuri
 }
+# Editions written in several languages of the Index, credited to none of them rather than to one: Nahuatl (a group
+# of some 30 languages), Emilian-Romagnol (Emilian and Romagnol), Dutch Low Saxon (Gronings, Drents, Twents,
+# Sallands and others; Low German has its own edition) and Dinka (five Dinka languages)
+SEVERAL = {"nah", "eml", "nds-nl", "din"}
 
 
 PER_EDITOR = 1000   # articles counted per active editor
@@ -64,7 +68,7 @@ def editions() -> dict[str, list[tuple[str, int, int]]]:
             if len(row) < len(head):
                 continue
             wiki = row[col["Wiki"]].strip()
-            code = None if wiki in SKIP else to_ltdi(EDITION_CODE.get(wiki, wiki))
+            code = None if wiki in SKIP | SEVERAL else to_ltdi(EDITION_CODE.get(wiki, wiki))
             if code:
                 out[code].append((wiki, _int(row[col["Articles"]]), _int(row[col["Active users"]])))
     return out

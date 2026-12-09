@@ -21627,7 +21627,6 @@ mediawiki,code,dag,dag,code
 mediawiki,code,de,de,code
 mediawiki,code,de-ch,de,"code, shortened to de"
 mediawiki,code,dga,dga,code
-mediawiki,code,din,dik,crosswalk.csv
 mediawiki,code,diq,diq,code
 mediawiki,code,dlg,dlg,code
 mediawiki,code,dsb,dsb,code
@@ -21836,7 +21835,6 @@ mediawiki,code,nb,nb,code
 mediawiki,code,nds,nds,code
 mediawiki,code,ne,ne,code
 mediawiki,code,new,new,code
-mediawiki,code,nhe,nhe,code
 mediawiki,code,nia,nia,code
 mediawiki,code,nit,nit,code
 mediawiki,code,niu,niu,code
@@ -40154,7 +40152,6 @@ wikipedia,code,da,da,code
 wikipedia,code,dag,dag,code
 wikipedia,code,de,de,code
 wikipedia,code,dga,dga,code
-wikipedia,code,din,dik,crosswalk.csv
 wikipedia,code,diq,diq,code
 wikipedia,code,dsb,dsb,code
 wikipedia,code,dtp,dtp,code
@@ -40162,7 +40159,6 @@ wikipedia,code,dty,dty,code
 wikipedia,code,dv,dv,code
 wikipedia,code,dz,dz,code
 wikipedia,code,ee,ee,code
-wikipedia,code,egl,egl,code
 wikipedia,code,el,el,code
 wikipedia,code,en,en,code
 wikipedia,code,eo,eo,code
@@ -40299,7 +40295,6 @@ wikipedia,code,nap,nap,code
 wikipedia,code,nds,nds,code
 wikipedia,code,ne,ne,code
 wikipedia,code,new,new,code
-wikipedia,code,nhe,nhe,code
 wikipedia,code,nia,nia,code
 wikipedia,code,nl,nl,code
 wikipedia,code,nn,nn,code

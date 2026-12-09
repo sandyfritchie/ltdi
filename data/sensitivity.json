@@ -20,8 +20,8 @@
   {
    "ranks": "201–1,000",
    "languages": 803,
-   "median_range": 290,
-   "within_10pct": 0.142
+   "median_range": 289,
+   "within_10pct": 0.146
   },
   {
    "ranks": "1,001 and below",
@@ -112,7 +112,7 @@
     },
     {
      "name": "North Ndebele",
-     "from": 258,
+     "from": 257,
      "to": 234
     },
     {
@@ -257,8 +257,8 @@
    "moved_10_in_top_300": 0,
    "largest": {
     "name": "Western Mari",
-    "from": 259,
-    "to": 266
+    "from": 258,
+    "to": 265
    }
   },
   {

@@ -3206,7 +3206,7 @@ vendors,https://support.microsoft.com/en-us/swiftkey-keyboard/what-languages-are
 vendors,https://www.apple.com/ios/feature-availability/,e194ee5d9a12e60e3f3dba611eafbc3838b3b1e5a46b6ecbf80dffeb128217a6,2026-12-07
 whisper,https://raw.githubusercontent.com/openai/whisper/86098128c0b4f24f0e2aa2994de830614b474227/language-breakdown.svg,5fa9b48cc7e134988b026a5983529551971dc94affbef170640389d104e8be57,2026-11-08
 whisper,https://raw.githubusercontent.com/openai/whisper/86098128c0b4f24f0e2aa2994de830614b474227/whisper/tokenizer.py,3b48e361a7e95b4ec0356ca6d72bba635778aa10269153136ee7bc34cae30b85,2026-11-08
-wikipedia,https://meta.wikimedia.org/wiki/List_of_Wikipedias/sortable,f727f016369bcc1642eb3c897356d36593cf1026dc91d5636231879b8445c283,2026-12-07
+wikipedia,https://meta.wikimedia.org/wiki/List_of_Wikipedias/sortable,a4d05e5195c586a9b73df9d27816dc38a6eb175c4df2c029a7dba6c6d0152446,2026-12-08
 wikipedia_views,https://meta.wikimedia.org/wiki/List_of_Wikipedias/sortable,f727f016369bcc1642eb3c897356d36593cf1026dc91d5636231879b8445c283,2026-12-07
 wikipedia_views,https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/ab.wikipedia/all-access/user/monthly/2025120100/2026113000,8fabfb673c75c7ff1de37227f4419354ebbd5388dc663017c1853077531809d9,2026-12-07
 wikipedia_views,https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/ace.wikipedia/all-access/user/monthly/2025120100/2026113000,907a8a7443599a8b5e6c5c9937791212c87a019259ce0a0d14e6146a8146dcd0,2026-12-07
