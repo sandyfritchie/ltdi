@@ -781,8 +781,11 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 /* fixed column widths, so switching a control never reflows the table: the columns every technology has
    keep their widths, and the open data columns (four or one, by technology) share what's left */
 .plantab { table-layout: fixed; width: 100%; min-width: 1000px; }
-.plantab .pc-n { width: 2.4rem; } .plantab .pc-lang { width: 9.25rem; } .plantab thead tr { height: 4rem; }  /* room for the speech columns' two-line headings */ .plantab td.pc-ln { font-size: 14px; line-height: 1.35; } .plantab .pc-code { width: 3rem; }
-.plantab .pc-now { width: 7.4em; } .plantab .pc-q { width: 4.8em; } .plantab .pc-fl { text-align: center; width: 3rem; } .plantab th.pc-fl, .plantab td.pc-fl { padding-left: 3px; padding-right: 3px; } .plantab th.pc-fl button.sort { justify-content: center; } .plantab .pc-mod { width: 8.4em; } .plantab .pc-cty { width: 6em; } .plantab .pc-var { width: 3.4em; }
+/* widths that keep each one-word heading whole and the others to two lines, from the headings' own widths
+   (with room for the sort arrow), so the table fits the page; Open models takes what's left */
+.plantab .pc-n { width: 2.2rem; } .plantab .pc-lang { width: 7.75rem; } .plantab td.pc-ln { font-size: 14px; line-height: 1.35; } .plantab .pc-code { width: 44px; } .plantab .pc-code + .pc-code { width: 56px; }
+.plantab .pc-cty, .plantab .pc-var { width: 78px; } .plantab .pc-now { width: 100px; } .plantab .pc-need { width: 96px; } .plantab .pc-h { width: 116px; } .plantab .pc-q { width: 5rem; }
+.plantab .pc-fl { text-align: center; width: 44px; } .plantab .pc-flo { width: 56px; } .plantab .pc-rdy { width: 72px; } .plantab th.pc-fl, .plantab td.pc-fl { padding-left: 3px; padding-right: 3px; } .plantab th.pc-fl button.sort { justify-content: center; }
 .plantab .pc-m { font: 12.5px/1.9 var(--font-mono); color: var(--ink); }
 /* Compare: a column per provider or technology, all the same width */
 /* columns keep their widths as others are added: the table grows to the right, and scrolls once it's wider
