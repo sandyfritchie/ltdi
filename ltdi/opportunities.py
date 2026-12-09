@@ -52,11 +52,14 @@ TEAMS = {
     "funding": "Funding",
 }
 
+# Open LLMs made for a region's languages (collectors/open_llms.py)
+OPEN_REGIONAL_LLM = ["llm_open_afriquellm", "llm_open_sunflower", "llm_open_inkuba", "llm_open_sealion", "llm_open_sailor", "llm_open_sarvam"]
+
 # A voice assistant's starter kit: the open models its effort is judged from (speech-to-text, text-to-speech
 # and LLMs; see EFFORT), then open speech to adapt them with
 VA_KIT = ["asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless",
           "tts_open_piper", "tts_open_cosyvoice", "tts_open_mms", "tts_open_seamless", "tts_open_espeak",
-          "llm_app_qwen", "llm_open_aya", "llm_app_meta", "massive_utterances", "cv_validated_hours"]
+          "llm_app_qwen", "llm_open_aya", "llm_app_meta", *OPEN_REGIONAL_LLM, "massive_utterances", "cv_validated_hours"]
 
 # Per rule: which teams can act, which open resources to start from, and what's still missing.
 RULES = {
@@ -90,7 +93,7 @@ RULES = {
         "missing": "Studio recordings from one or two voice talents, plus rules for reading numbers and dates aloud."},
     "mt-first": {"teams": ["translation"], "starter": ["parallel_sentences", "oldi_seed", "mt_open_madlad", "mt_open_indictrans2", "mt_open_opusmt", "mt_open_tartunlp", "mt_open_mint", "mt_open_apertium", "mt_open_nllb", "mt_open_seamless", "flores_plus", "wikipedia_articles"],
         "missing": "Parallel sentence pairs with a major language for training, plus a test set such as FLORES+."},
-    "llm-first": {"teams": ["llm", "data"], "starter": ["llm_open_aya", "web_text_words", "wikipedia_articles", "flores_plus"],
+    "llm-first": {"teams": ["llm", "data"], "starter": ["llm_open_aya", *OPEN_REGIONAL_LLM, "web_text_words", "wikipedia_articles", "flores_plus"],
         "missing": "Open text to train or adapt a model, and native speakers to evaluate everyday tasks."},
     "va-first": {"teams": ["assistants", "speech", "llm"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "tts_open_piper", "tts_open_mms"],
         "missing": "Working speech-to-text, text-to-speech and an LLM, followed by natural spoken-command data and local names, places and services."},
@@ -138,7 +141,7 @@ RULES = {
         "missing": "Natural spoken-command data, plus local names, places and services."},
     "va-none": {"teams": ["assistants", "speech", "llm"], "starter": VA_KIT,
         "missing": "Working speech-to-text, text-to-speech and an LLM, followed by natural spoken-command data and local names, places and services."},
-    "llm-none": {"teams": ["llm", "data"], "starter": ["llm_open_aya", "llm_app_qwen", "web_text_words", "wikipedia_articles", "flores_plus"],
+    "llm-none": {"teams": ["llm", "data"], "starter": ["llm_open_aya", *OPEN_REGIONAL_LLM, "llm_app_qwen", "web_text_words", "wikipedia_articles", "flores_plus"],
         "missing": "A model trained or adapted on more text, tested by native speakers on everyday tasks, then added to official app lists."},
     "lid-none": {"teams": ["data", "evaluation"], "starter": ["web_text_words", "wikipedia_articles"],
         "missing": "A few thousand verified sentences contributed to an open language identifier's training data."},
@@ -247,7 +250,7 @@ SHORT_OPEN = {"asr-none": ("speech_input", "More speech-to-text"),
 # open data and shared test sets. A company's own models aren't counted, since they differ by company.
 SIZES = {"S": 1, "M": 2, "L": 3, "XL": 4}  # breaks ties in rank, smallest first
 # Open-weight LLMs whose makers publish a list of languages (Gemma, DeepSeek and others publish none)
-OPEN_LLM = ["llm_open_aya", "llm_app_qwen", "llm_app_meta"]
+OPEN_LLM = ["llm_open_aya", "llm_app_qwen", "llm_app_meta", *OPEN_REGIONAL_LLM]
 
 
 # Benchmarks and locale data: no card of their own; each joins the still-needed list of the first card
@@ -417,7 +420,7 @@ NOUN = {"keyboard": ("keyboards", "On"), "interface": ("platforms", "On"), "llm"
 NEG = {"On": "Not on", "Listed by": "Not listed by", "Offered by": "Not offered by"}
 
 
-OPEN_LLM_NAMES = {"llm_app_qwen": "Qwen3", "llm_open_aya": "Tiny Aya", "llm_app_meta": "Llama 4"}
+OPEN_LLM_NAMES = {"llm_app_qwen": "Qwen3", "llm_open_aya": "Tiny Aya", "llm_app_meta": "Llama 4", "llm_open_afriquellm": "AfriqueLLM", "llm_open_sunflower": "Sunflower", "llm_open_inkuba": "InkubaLM", "llm_open_sealion": "SEA-LION", "llm_open_sailor": "Sailor2", "llm_open_sarvam": "Sarvam-105B"}
 
 
 BENCH_NAMES = {"bench_global_mmlu": "Global-MMLU", "bench_include": "INCLUDE", "bench_mmmlu": "MMMLU",

@@ -10,6 +10,7 @@ afrobench,code,bem,bem,code
 afrobench,code,cjk,cjk,code
 afrobench,code,dik,dik,code
 afrobench,code,dyu,dyu,code
+afrobench,code,eng,en,ISO 639-3 code
 afrobench,code,ewe,ee,ISO 639-3 code
 afrobench,code,fon,fon,code
 afrobench,code,fra,fr,ISO 639-3 code
@@ -34,13 +35,17 @@ afrobench,code,mos,mos,code
 afrobench,code,nso,nso,code
 afrobench,code,nus,nus,code
 afrobench,code,nya,ny,ISO 639-3 code
+afrobench,code,orm,om,ISO 639-3 code
+afrobench,code,pcm,pcm,code
 afrobench,code,plt,mg,member scored with its macrolanguage
+afrobench,code,por,pt,ISO 639-3 code
 afrobench,code,run,rn,ISO 639-3 code
 afrobench,code,sag,sg,ISO 639-3 code
 afrobench,code,sna,sn,ISO 639-3 code
 afrobench,code,som,so,ISO 639-3 code
 afrobench,code,sot,st,ISO 639-3 code
 afrobench,code,ssw,ss,ISO 639-3 code
+afrobench,code,swa,sw,ISO 639-3 code
 afrobench,code,swh,sw,member scored with its macrolanguage
 afrobench,code,taq,taq,code
 afrobench,code,tir,ti,ISO 639-3 code
@@ -50,6 +55,7 @@ afrobench,code,tum,tum,code
 afrobench,code,twi,ak,member scored with its macrolanguage
 afrobench,code,tzm,tzm,code
 afrobench,code,umb,umb,code
+afrobench,code,vai,vai,code
 afrobench,code,wol,wo,ISO 639-3 code
 afrobench,code,xho,xh,ISO 639-3 code
 afrobench,code,yor,yo,ISO 639-3 code
@@ -25459,6 +25465,145 @@ omnilingual,code,zul,zu,ISO 639-3 code
 omnilingual,code,zyb,za,member scored with its macrolanguage
 omnilingual,code,zyp,zyp,code
 omnilingual,code,zza,diq,"macrolanguage, to its most-spoken member"
+open_llms,code,ach,ach,code
+open_llms,code,adh,adh,code
+open_llms,code,aeb,aeb,code
+open_llms,code,afr,af,ISO 639-3 code
+open_llms,code,aka,ak,ISO 639-3 code
+open_llms,code,alz,alz,code
+open_llms,code,amh,am,ISO 639-3 code
+open_llms,code,ary,ary,code
+open_llms,code,arz,arz,code
+open_llms,code,as,as,code
+open_llms,code,bam,bm,ISO 639-3 code
+open_llms,code,bem,bem,code
+open_llms,code,bfa,bfa,code
+open_llms,code,bn,bn,code
+open_llms,code,brx,brx,code
+open_llms,code,ceb,ceb,code
+open_llms,code,cgg,cgg,code
+open_llms,code,dag,dag,code
+open_llms,code,dga,dga,code
+open_llms,code,dik,dik,code
+open_llms,code,din,dik,crosswalk.csv
+open_llms,code,doi,dgo,"macrolanguage, to its most-spoken member"
+open_llms,code,dyu,dyu,code
+open_llms,code,en,en,code
+open_llms,code,eng,en,ISO 639-3 code
+open_llms,code,ewe,ee,ISO 639-3 code
+open_llms,code,fil,fil,code
+open_llms,code,fon,fon,code
+open_llms,code,fra,fr,ISO 639-3 code
+open_llms,code,ful,ff,ISO 639-3 code
+open_llms,code,fuv,fuv,code
+open_llms,code,gaz,om,member scored with its macrolanguage
+open_llms,code,gu,gu,code
+open_llms,code,gwr,gwr,code
+open_llms,code,ha,ha,code
+open_llms,code,hau,ha,ISO 639-3 code
+open_llms,code,hi,hi,code
+open_llms,code,ibo,ig,ISO 639-3 code
+open_llms,code,id,id,code
+open_llms,code,ikx,ikx,code
+open_llms,code,ilo,ilo,code
+open_llms,code,jv,jv,code
+open_llms,code,kab,kab,code
+open_llms,code,kam,kam,code
+open_llms,code,kau,kr,ISO 639-3 code
+open_llms,code,kbp,kbp,code
+open_llms,code,kdi,kdi,code
+open_llms,code,kdj,kdj,code
+open_llms,code,kea,kea,code
+open_llms,code,keo,keo,code
+open_llms,code,kik,ki,ISO 639-3 code
+open_llms,code,kin,rw,ISO 639-3 code
+open_llms,code,kln,sgc,"macrolanguage, to its most-spoken member"
+open_llms,code,km,km,code
+open_llms,code,kmb,kmb,code
+open_llms,code,kn,kn,code
+open_llms,code,knc,kr,member scored with its macrolanguage
+open_llms,code,kok,gom,"macrolanguage, to its most-spoken member"
+open_llms,code,kon,kg,ISO 639-3 code
+open_llms,code,koo,koo,code
+open_llms,code,kpo,kpo,code
+open_llms,code,kpz,kpz,code
+open_llms,code,ks,ks,code
+open_llms,code,laj,laj,code
+open_llms,code,led,led,code
+open_llms,code,lgg,lgg,code
+open_llms,code,lin,ln,ISO 639-3 code
+open_llms,code,lo,lo,code
+open_llms,code,lsm,lsm,code
+open_llms,code,lua,lua,code
+open_llms,code,luc,luc,code
+open_llms,code,lug,lg,ISO 639-3 code
+open_llms,code,luo,luo,code
+open_llms,code,luy,bxk,"macrolanguage, to its most-spoken member"
+open_llms,code,mai,mai,code
+open_llms,code,mhi,mhi,code
+open_llms,code,ml,ml,code
+open_llms,code,mlg,mg,ISO 639-3 code
+open_llms,code,mni,mni,code
+open_llms,code,mos,mos,code
+open_llms,code,mr,mr,code
+open_llms,code,ms,ms,code
+open_llms,code,my,my,code
+open_llms,code,myx,myx,code
+open_llms,code,nbl,nr,ISO 639-3 code
+open_llms,code,ne,ne,code
+open_llms,code,nqo,nqo,code
+open_llms,code,nso,nso,code
+open_llms,code,nuj,nuj,code
+open_llms,code,nya,ny,ISO 639-3 code
+open_llms,code,nyn,nyn,code
+open_llms,code,nyo,nyo,code
+open_llms,code,or,or,code
+open_llms,code,orm,om,ISO 639-3 code
+open_llms,code,pa,pa,code
+open_llms,code,pcm,pcm,code
+open_llms,code,pko,pko,code
+open_llms,code,plt,mg,member scored with its macrolanguage
+open_llms,code,rub,rub,code
+open_llms,code,ruc,ruc,code
+open_llms,code,run,rn,ISO 639-3 code
+open_llms,code,rwm,rwm,code
+open_llms,code,sa,sa,code
+open_llms,code,sag,sg,ISO 639-3 code
+open_llms,code,sat,sat,code
+open_llms,code,sd,sd,code
+open_llms,code,sna,sn,ISO 639-3 code
+open_llms,code,som,so,ISO 639-3 code
+open_llms,code,sot,st,ISO 639-3 code
+open_llms,code,ssw,ss,ISO 639-3 code
+open_llms,code,su,su,code
+open_llms,code,sw,sw,code
+open_llms,code,swa,sw,ISO 639-3 code
+open_llms,code,swh,sw,member scored with its macrolanguage
+open_llms,code,ta,ta,code
+open_llms,code,taq,taq,code
+open_llms,code,te,te,code
+open_llms,code,teo,teo,code
+open_llms,code,th,th,code
+open_llms,code,tir,ti,ISO 639-3 code
+open_llms,code,tl,fil,member scored with its macrolanguage
+open_llms,code,tlj,tlj,code
+open_llms,code,tsn,tn,ISO 639-3 code
+open_llms,code,tso,ts,ISO 639-3 code
+open_llms,code,ttj,ttj,code
+open_llms,code,twi,ak,member scored with its macrolanguage
+open_llms,code,tzm,tzm,code
+open_llms,code,ur,ur,code
+open_llms,code,vi,vi,code
+open_llms,code,war,war,code
+open_llms,code,wol,wo,ISO 639-3 code
+open_llms,code,xh,xh,code
+open_llms,code,xho,xh,ISO 639-3 code
+open_llms,code,xog,xog,code
+open_llms,code,yo,yo,code
+open_llms,code,yor,yo,ISO 639-3 code
+open_llms,code,zh,cmn,crosswalk.csv
+open_llms,code,zu,zu,code
+open_llms,code,zul,zu,ISO 639-3 code
 open_tools,code,aaa-Latn,aaa,"code, shortened to aaa"
 open_tools,code,aae,aae,code
 open_tools,code,aai_Latn,aai,"code, shortened to aai"

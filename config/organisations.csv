@@ -35,6 +35,8 @@ bench_mgsm,Google Research,Company research lab,https://github.com/google-resear
 bench_irokobench,Masakhane,Research community,https://www.masakhane.io/,https://huggingface.co/datasets/masakhane/afrixnli
 llm_afrobench_gpt4o,McGill NLP and Masakhane,University lab and research community,https://github.com/McGill-NLP/AfroBench,https://github.com/McGill-NLP/AfroBench
 llm_afrobench_gemini,McGill NLP and Masakhane,University lab and research community,https://github.com/McGill-NLP/AfroBench,https://github.com/McGill-NLP/AfroBench
+llm_afrobench_tasks_gpt4o,McGill NLP and Masakhane,University lab and research community,https://github.com/McGill-NLP/AfroBench,https://github.com/McGill-NLP/AfroBench
+llm_afrobench_tasks_gemini,McGill NLP and Masakhane,University lab and research community,https://github.com/McGill-NLP/AfroBench,https://github.com/McGill-NLP/AfroBench
 bench_global_piqa,Multilingual Representation Learning (MRL) workshop,Research community,https://mrlbenchmarks.github.io/,https://arxiv.org/abs/2510.24081
 bench_mmlu_prox,University of Tokyo and co-authors,University lab,https://mmluprox.github.io/,https://aclanthology.org/2025.emnlp-main.79
 ud_treebank_words,Universal Dependencies contributors,Research community,https://universaldependencies.org/,https://universaldependencies.org/
@@ -74,6 +76,12 @@ speech_bloom_library,SIL International (Bloom Library),Nonprofit,https://bloomli
 speech_bloom_library_non_commercial,SIL International (Bloom Library),Nonprofit,https://bloomlibrary.org/,https://huggingface.co/datasets/sil-ai/bloom-speech
 speech_spring_inx,"SPRING Lab, IIT Madras",University research lab,https://asr.iitm.ac.in/,https://asr.iitm.ac.in/dataset
 llm_open_aya,Cohere Labs,Company research lab,https://cohere.com/research,https://docs.cohere.com/docs/tiny-aya
+llm_open_afriquellm,McGill NLP,University research lab,https://mcgill-nlp.github.io/,https://huggingface.co/McGill-NLP/AfriqueQwen3.5-9B-50Langs
+llm_open_sunflower,Sunbird AI,Company,https://sunbird.ai/,https://huggingface.co/Sunbird/Sunflower-Qwen3.8-27B
+llm_open_inkuba,Lelapa AI,Company,https://lelapa.ai/,https://huggingface.co/lelapa/InkubaLM-0.4B
+llm_open_sealion,AI Singapore,National research programme,https://aisingapore.org/,https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-27B
+llm_open_sailor,Sea AI Lab,Company research lab,https://sail.sea.com/,https://huggingface.co/sail/Sailor2-20B-Chat
+llm_open_sarvam,Sarvam AI,Company,https://www.sarvam.ai/,https://huggingface.co/sarvamai/sarvam-105b
 tts_open_espeak,eSpeak NG contributors,Open-source project,https://github.com/espeak-ng/espeak-ng,https://github.com/espeak-ng/espeak-ng/blob/master/docs/languages.md
 speech_afrivoice_digital_umuganda,Digital Umuganda,Company,https://digitalumuganda.com/,https://huggingface.co/DigitalUmuganda
 speech_afrivoice_scripted_digital_umuganda,Digital Umuganda,Company,https://digitalumuganda.com/,https://huggingface.co/datasets/DigitalUmuganda/Afrivoice_Kinyarwanda

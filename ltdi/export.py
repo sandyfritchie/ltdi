@@ -135,7 +135,8 @@ PROVIDERS = {"google": "Google", "microsoft": "Microsoft", "amazon": "Amazon", "
              "abbyy": "ABBYY", "cohere": "Cohere", "grammarly": "Grammarly", "xai": "xAI", "samsung": "Samsung", "open": "Open source", "yandex": "Yandex",
              "baidu": "Baidu", "naver": "Naver", "sarvam": "Sarvam AI", "lelapa": "Lelapa AI", "ghananlp": "GhanaNLP",
              "sunbird": "Sunbird AI", "bhashini": "Bhashini", "intron": "Intron",
-             "tilde": "Tilde", "reverie": "Reverie", "lesan": "Lesan AI"}
+             "tilde": "Tilde", "reverie": "Reverie", "lesan": "Lesan AI", "mcgill": "McGill NLP",
+             "aisingapore": "AI Singapore", "sea": "Sea AI Lab"}
 
 LABELS = {  # indicators the site labels in its own text
     "open_speech_hours": "Open transcribed speech across all datasets, deduplicated (hours)",

@@ -1,5 +1,11 @@
 collector,url,sha256,fetched
-afrobench,https://raw.githubusercontent.com/McGill-NLP/AfroBench/78aaa6e9794cf0a009be7ff451e5e204eb16bdd7/results/flores%20-%20en_xx%200-shot.csv,24e515b3d3f5a186e0f77600b85bfd8968723eb380376effc8e19f1a74ab61a8,2026-11-12
+afrobench,https://raw.githubusercontent.com/McGill-NLP/AfroBench/78aaa6e9794cf0a009be7ff451e5e204eb16bdd7/results/afrimgsm%20-%200-shot.csv,ebdda79bd2b552bae4e4effa3e0a5e9fba3aeaf810b833f1b9df4ffd4822fe56,2026-12-09
+afrobench,https://raw.githubusercontent.com/McGill-NLP/AfroBench/78aaa6e9794cf0a009be7ff451e5e204eb16bdd7/results/afrimmlu%20-%200-shot.csv,abfd93476ef688952dbbd11928a55cf8d680e90adf2e669c48acde67485a9152,2026-12-09
+afrobench,https://raw.githubusercontent.com/McGill-NLP/AfroBench/78aaa6e9794cf0a009be7ff451e5e204eb16bdd7/results/belebele%20-%200-shot.csv,a1fb2e8b6468797905ba0ef7c1ea2ebb8a960745d7b9592453dd3ee6a0e41aea,2026-12-09
+afrobench,https://raw.githubusercontent.com/McGill-NLP/AfroBench/78aaa6e9794cf0a009be7ff451e5e204eb16bdd7/results/flores%20-%20en_xx%200-shot.csv,24e515b3d3f5a186e0f77600b85bfd8968723eb380376effc8e19f1a74ab61a8,2026-12-06
+afrobench,https://raw.githubusercontent.com/McGill-NLP/AfroBench/78aaa6e9794cf0a009be7ff451e5e204eb16bdd7/results/injongointent%20-%200-shot.csv,1b3980fd123bd99fbb63f645a8da2054f448221da3d9bc91596ff5a626cf1d9c,2026-12-09
+afrobench,https://raw.githubusercontent.com/McGill-NLP/AfroBench/78aaa6e9794cf0a009be7ff451e5e204eb16bdd7/results/masakhanews%20-%200-shot.csv,f2310991ea923b4bfdf664baa0f7dc77f19b51a22a27da8b93a1ac1ebff7471f,2026-12-09
+afrobench,https://raw.githubusercontent.com/McGill-NLP/AfroBench/78aaa6e9794cf0a009be7ff451e5e204eb16bdd7/results/sib%20-%200-shot.csv,79038a13588c6b4b690a6d4f63c23ac57bd56bba483b830162d4b10258762f4c,2026-12-09
 belebele,https://raw.githubusercontent.com/facebookresearch/belebele/918890beb2290a8d3ef2d7a90369925959e1bacf/README.md,f7a9aead9af9056c96837eeb8eafa301ec37a4512e52520f1c3d7903b69ce145,2026-11-08
 benchmarks,https://github.com/EuroEval/EuroEval@543568805a71b552062e24b2bc549fffefaaada2,543568805a71b552062e24b2bc549fffefaaada2,2026-12-08
 benchmarks,https://github.com/MicrosoftTranslator/NTREX@468c6b69c7f6a75d31d4743d9daba2af566cc18d,468c6b69c7f6a75d31d4743d9daba2af566cc18d,2026-12-08

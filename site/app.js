@@ -1095,7 +1095,7 @@ const MEASURED_IDS = new Set(DATA.services.filter(s => s.role === 'measured').ma
 // a benchmark tile's figure, on its own line under the model's name
 const result = f => (f.unit === 'chrF' || f.unit === 'chrF++') ? `${Math.round(f.value)} ${f.unit}` : f.unit === 'accuracy' ? `${Math.round(f.value * 100)}%` : f.unit === '% of English' ? `${Math.round(f.value)}% of EN` : '';  // short, to share a line with the benchmark's name
 // Providers in alphabetical order, open source last; tiles, menus and keys all follow it
-const PROV = dict([...Object.entries({ google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', cohere: 'Cohere', grammarly: 'Grammarly', xai: 'xAI', samsung: 'Samsung' ,  yandex: 'Yandex', baidu: 'Baidu', naver: 'Naver', sarvam: 'Sarvam AI', lelapa: 'Lelapa AI', ghananlp: 'GhanaNLP', sunbird: 'Sunbird AI', bhashini: 'Bhashini', intron: 'Intron', tilde: 'Tilde', reverie: 'Reverie', lesan: 'Lesan AI'  })]
+const PROV = dict([...Object.entries({ google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', cohere: 'Cohere', grammarly: 'Grammarly', xai: 'xAI', samsung: 'Samsung' ,  yandex: 'Yandex', baidu: 'Baidu', naver: 'Naver', sarvam: 'Sarvam AI', lelapa: 'Lelapa AI', ghananlp: 'GhanaNLP', sunbird: 'Sunbird AI', bhashini: 'Bhashini', intron: 'Intron', tilde: 'Tilde', reverie: 'Reverie', lesan: 'Lesan AI', mcgill: 'McGill NLP', aisingapore: 'AI Singapore', sea: 'Sea AI Lab'  })]
   .sort((a, b) => a[1].localeCompare(b[1], 'en', { sensitivity: 'base' })).concat([['open', 'Open source']]));
 const PROV_ALL = PROV;
 const PROV_ORDER = Object.keys(PROV);
@@ -1125,7 +1125,7 @@ const qualityOK = (id, q) => { const t = TEST_OF[id]; if (!t) return false;
 // Readiness: for each technology, the ingredients a team would look for before building, and whether
 // each is recorded here. o.com counts only commercially usable data and models; o.q is the quality filter.
 const KB_ALL = ['kb_gboard', 'kb_apple', 'kb_swiftkey', 'kb_open_keyman', 'kb_open_xkb'];
-const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_global_piqa', 'llm_mmlu_prox', 'llm_bouquet'];
+const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_afrobench_tasks_gpt4o', 'llm_afrobench_tasks_gemini', 'llm_global_piqa', 'llm_mmlu_prox', 'llm_bouquet'];
 // a dataset whose terms rule out a technology or that is unsuited to it (resources.csv not_for: Swivuriso's terms and
 // YODAS2's YouTube audio, for text-to-speech)
 const notFor = (i, t) => ((RES[i] || {}).not_for || '').split(' ').includes(t);
@@ -1216,7 +1216,7 @@ function depthText(f, ind) {
   return showValue(f);
 }
 // Benchmarks of some languages only (AfroBench: African languages; Global PIQA; BOUQuET) show a tile only where they have a result
-const ONLY_IF_MEASURED = new Set(['llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_global_piqa', 'llm_bouquet']);
+const ONLY_IF_MEASURED = new Set(['llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_afrobench_tasks_gpt4o', 'llm_afrobench_tasks_gemini', 'llm_global_piqa', 'llm_bouquet']);
 // Providers covering only some regions appear only where they offer the language: a row of 'not yet' tiles for every
 // language would be noise
 const LISTED_ONLY = new Set(Object.values(DATA.config.dimensions.tech.technologies).flatMap(t => t.listed_only || []));
@@ -3121,7 +3121,7 @@ function about() {
       <li>LLM support tracks official lists for chat apps (ChatGPT, Claude, Copilot, Gemini, Grok), writing tools (Apple Intelligence, Galaxy AI) and models (Llama 4, Mistral, Qwen3, Command A+, Amazon Nova). ChatGPT, Claude and Grok list interface languages only, so unlisted languages are omitted rather than penalised. Models may work unevenly beyond their lists; counting documented support keeps the rule consistent.</li>
       <li>Regional providers count together as one extra service, only for the languages they offer.</li>
       <li>Voice assistants combine current and next-generation assistants (Google Assistant / Gemini for Home, Siri, Alexa / Alexa+, Bixby) with AI voice modes (ChatGPT Voice, Claude voice mode, Copilot Voice). Gemini for Home and Alexa+ are in early access (Alexa+ languages come from launch announcements). This row carries half weight.</li>
-      <li>Scored independent benchmarks currently come from AfroBench (2025, GPT-4o and Gemini 1.5 Pro translation), Global PIQA (2026, best of Gemini 3.1 Pro, GPT-5.4 and Claude Sonnet 4.6), BOUQuET (2026, MADLAD-400 and six LLMs) and GigaSpeechBench (2026, ASR error rates across six services). Each reflects specific model snapshots and may lag newer releases. Self-reported figures (Claude Fable 5.2 on Global-MMLU, OpenAI o3 on MMMLU) and MMLU-ProX (2025) are shown for reference only.</li>
+      <li>Scored independent benchmarks currently come from AfroBench (2025, GPT-4o and Gemini 1.5 Pro on translation and six other tasks), Global PIQA (2026, best of Gemini 3.1 Pro, GPT-5.4 and Claude Sonnet 4.6), BOUQuET (2026, MADLAD-400 and six LLMs) and GigaSpeechBench (2026, ASR error rates across six services). Each reflects specific model snapshots and may lag newer releases. Self-reported figures (Claude Fable 5.2 on Global-MMLU, OpenAI o3 on MMMLU) and MMLU-ProX (2025) are shown for reference only.</li>
       <li>Country-coded speech locales (such as ar-EG) map to the local variety (Egyptian Arabic); country TTS voices count for both the variety and the standard language.</li>
     </ul>
     <h4>Reach</h4>

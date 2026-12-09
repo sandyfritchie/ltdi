@@ -20,7 +20,7 @@ const MEASURED_IDS = new Set(DATA.services.filter(s => s.role === 'measured').ma
 // a benchmark tile's figure, on its own line under the model's name
 const result = f => (f.unit === 'chrF' || f.unit === 'chrF++') ? `${Math.round(f.value)} ${f.unit}` : f.unit === 'accuracy' ? `${Math.round(f.value * 100)}%` : f.unit === '% of English' ? `${Math.round(f.value)}% of EN` : '';  // short, to share a line with the benchmark's name
 // Providers in alphabetical order, open source last; tiles, menus and keys all follow it
-export const PROV = dict([...Object.entries({ google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', cohere: 'Cohere', grammarly: 'Grammarly', xai: 'xAI', samsung: 'Samsung' ,  yandex: 'Yandex', baidu: 'Baidu', naver: 'Naver', sarvam: 'Sarvam AI', lelapa: 'Lelapa AI', ghananlp: 'GhanaNLP', sunbird: 'Sunbird AI', bhashini: 'Bhashini', intron: 'Intron', tilde: 'Tilde', reverie: 'Reverie', lesan: 'Lesan AI'  })]
+export const PROV = dict([...Object.entries({ google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', cohere: 'Cohere', grammarly: 'Grammarly', xai: 'xAI', samsung: 'Samsung' ,  yandex: 'Yandex', baidu: 'Baidu', naver: 'Naver', sarvam: 'Sarvam AI', lelapa: 'Lelapa AI', ghananlp: 'GhanaNLP', sunbird: 'Sunbird AI', bhashini: 'Bhashini', intron: 'Intron', tilde: 'Tilde', reverie: 'Reverie', lesan: 'Lesan AI', mcgill: 'McGill NLP', aisingapore: 'AI Singapore', sea: 'Sea AI Lab'  })]
   .sort((a, b) => a[1].localeCompare(b[1], 'en', { sensitivity: 'base' })).concat([['open', 'Open source']]));
 export const PROV_ALL = PROV;
 export const PROV_ORDER = Object.keys(PROV);
@@ -50,7 +50,7 @@ const qualityOK = (id, q) => { const t = TEST_OF[id]; if (!t) return false;
 // Readiness: for each technology, the ingredients a team would look for before building, and whether
 // each is recorded here. o.com counts only commercially usable data and models; o.q is the quality filter.
 const KB_ALL = ['kb_gboard', 'kb_apple', 'kb_swiftkey', 'kb_open_keyman', 'kb_open_xkb'];
-const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_global_piqa', 'llm_mmlu_prox', 'llm_bouquet'];
+const LLM_RESULTS = ['llm_global_mmlu_rel', 'llm_mmmlu_openai', 'llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_afrobench_tasks_gpt4o', 'llm_afrobench_tasks_gemini', 'llm_global_piqa', 'llm_mmlu_prox', 'llm_bouquet'];
 // a dataset whose terms rule out a technology or that is unsuited to it (resources.csv not_for: Swivuriso's terms and
 // YODAS2's YouTube audio, for text-to-speech)
 export const notFor = (i, t) => ((RES[i] || {}).not_for || '').split(' ').includes(t);
@@ -141,7 +141,7 @@ function depthText(f, ind) {
   return showValue(f);
 }
 // Benchmarks of some languages only (AfroBench: African languages; Global PIQA; BOUQuET) show a tile only where they have a result
-const ONLY_IF_MEASURED = new Set(['llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_global_piqa', 'llm_bouquet']);
+const ONLY_IF_MEASURED = new Set(['llm_afrobench_gpt4o', 'llm_afrobench_gemini', 'llm_afrobench_tasks_gpt4o', 'llm_afrobench_tasks_gemini', 'llm_global_piqa', 'llm_bouquet']);
 // Providers covering only some regions appear only where they offer the language: a row of 'not yet' tiles for every
 // language would be noise
 const LISTED_ONLY = new Set(Object.values(DATA.config.dimensions.tech.technologies).flatMap(t => t.listed_only || []));

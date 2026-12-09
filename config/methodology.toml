@@ -139,7 +139,7 @@ weight = 0.1
 # quality, with a poor and a good mark), it counts in full at or above the good
 # mark, down to half at or below the poor mark. Unmeasured services count in
 # full, so being measured never helps a language's rivals. At present AfroBench's
-# LLM translation results (2025) and Global PIQA (2026) qualify (services.csv rows
+# LLM results (2025: translation, and other tasks as a share of English) and Global PIQA (2026) qualify (services.csv rows
 # with role "measured"). Makers' own
 # figures (Whisper's FLEURS word error rates, Omnilingual ASR's character error
 # rates, ElevenLabs' and AssemblyAI's bands, Anthropic's and OpenAI's benchmark
@@ -206,7 +206,8 @@ label = "LLMs"
 # Availability in the official language lists (the Gemini, Copilot, ChatGPT, Claude
 # and Grok apps; Apple Intelligence's and Galaxy AI's writing tools; Meta AI's Llama 4,
 # Mistral's, Qwen3's, Command A+'s and Amazon Nova's model lists; Cohere Labs' open
-# Tiny Aya, as an open model; a presence
+# Tiny Aya and open models made for a region's languages (AfriqueLLM, Sunflower, InkubaLM,
+# SEA-LION, Sailor2, Sarvam), as open models; a presence
 # score over them), times a quality factor from the measured
 # benchmarks: their mean, each scaled linearly between its min and max, counts
 # from half (poor) to full (good), as published quality does for translation
