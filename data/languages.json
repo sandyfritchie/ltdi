@@ -38363,7 +38363,7 @@
   "iso_639_3": "boo",
   "glottocode": "tiem1235",
   "scope": "LANGUAGE",
-  "speakers": 230000,
+  "speakers": 2500,
   "members": [],
   "scripts": [
    "latn"
@@ -38375,7 +38375,7 @@
    {
     "code": "ml",
     "name": "Mali",
-    "speakers": 230000,
+    "speakers": 2500,
     "scripts": [
      "latn"
     ]
@@ -38384,10 +38384,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/boo.json",
   "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/boo.json",
+   "by": "Correction",
+   "url": "",
    "date": "",
-   "note": "The sum of its figures by country, from Wikipedia; no dates given"
+   "note": "Wikipedia, Bozo language: 2,500 (1991); LinguaMeta gave three Bozo varieties 230,000 each, the figure for all Bozo except Tiéyaxo"
   },
   "note": "",
   "extinct": false,
@@ -38802,7 +38802,7 @@
   "iso_639_3": "boz",
   "glottocode": "tiey1235",
   "scope": "LANGUAGE",
-  "speakers": 230000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn",
@@ -38816,7 +38816,7 @@
    {
     "code": "ml",
     "name": "Mali",
-    "speakers": 230000,
+    "speakers": null,
     "scripts": [
      "latn"
     ]
@@ -38824,12 +38824,7 @@
   ],
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/boz.json",
-  "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/boz.json",
-   "date": "",
-   "note": "The sum of its figures by country, from Google Research; no dates given"
-  },
+  "speakers_source": null,
   "note": "",
   "extinct": false,
   "endangerment": "not_endangered",
@@ -50281,7 +50276,7 @@
   "iso_639_3": "bzx",
   "glottocode": "hain1253",
   "scope": "LANGUAGE",
-  "speakers": 230000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn"
@@ -50293,7 +50288,7 @@
    {
     "code": "ml",
     "name": "Mali",
-    "speakers": 230000,
+    "speakers": null,
     "scripts": [
      "latn"
     ]
@@ -50301,12 +50296,7 @@
   ],
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bzx.json",
-  "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/bzx.json",
-   "date": "",
-   "note": "The sum of its figures by country, from Wikipedia; no dates given"
-  },
+  "speakers_source": null,
   "note": "",
   "extinct": false,
   "endangerment": "not_endangered",
@@ -89300,7 +89290,7 @@
   "iso_639_3": "gbo",
   "glottocode": "nort2810",
   "scope": "LANGUAGE",
-  "speakers": 390000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn"
@@ -89312,7 +89302,7 @@
    {
     "code": "lr",
     "name": "Liberia",
-    "speakers": 390000,
+    "speakers": null,
     "scripts": [
      "latn"
     ]
@@ -89326,12 +89316,7 @@
   ],
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/gbo.json",
-  "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/gbo.json",
-   "date": "",
-   "note": "The sum of its figures by country, from Google Research; no dates given"
-  },
+  "speakers_source": null,
   "note": "",
   "extinct": false,
   "endangerment": "not_endangered",
@@ -91147,7 +91132,7 @@
   "iso_639_3": "gec",
   "glottocode": "gbol1235",
   "scope": "LANGUAGE",
-  "speakers": 390000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn"
@@ -91159,7 +91144,7 @@
    {
     "code": "lr",
     "name": "Liberia",
-    "speakers": 390000,
+    "speakers": null,
     "scripts": [
      "latn"
     ]
@@ -91173,12 +91158,7 @@
   ],
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/gec.json",
-  "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/gec.json",
-   "date": "",
-   "note": "The sum of its figures by country, from Google Research; no dates given"
-  },
+  "speakers_source": null,
   "note": "",
   "extinct": false,
   "endangerment": "not_endangered",
@@ -98038,7 +98018,7 @@
   "iso_639_3": "grv",
   "glottocode": "cent2041",
   "scope": "LANGUAGE",
-  "speakers": 390000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn"
@@ -98050,7 +98030,7 @@
    {
     "code": "lr",
     "name": "Liberia",
-    "speakers": 390000,
+    "speakers": null,
     "scripts": [
      "latn"
     ]
@@ -98058,12 +98038,7 @@
   ],
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/grv.json",
-  "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/grv.json",
-   "date": "",
-   "note": "The sum of its figures by country, from Wikipedia; no dates given"
-  },
+  "speakers_source": null,
   "note": "",
   "extinct": false,
   "endangerment": "not_endangered",
@@ -98168,7 +98143,7 @@
   "iso_639_3": "gry",
   "glottocode": "barc1235",
   "scope": "LANGUAGE",
-  "speakers": 390000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn"
@@ -98180,7 +98155,7 @@
    {
     "code": "lr",
     "name": "Liberia",
-    "speakers": 390000,
+    "speakers": null,
     "scripts": [
      "latn"
     ]
@@ -98188,12 +98163,7 @@
   ],
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/gry.json",
-  "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/gry.json",
-   "date": "",
-   "note": "The sum of its figures by country, from Wikipedia; no dates given"
-  },
+  "speakers_source": null,
   "note": "",
   "extinct": false,
   "endangerment": "not_endangered",
@@ -111289,7 +111259,7 @@
   "iso_639_3": "ifa",
   "glottocode": "amga1235",
   "scope": "LANGUAGE",
-  "speakers": 130000,
+  "speakers": 27100,
   "members": [],
   "scripts": [
    "latn"
@@ -111301,7 +111271,7 @@
    {
     "code": "ph",
     "name": "Philippines",
-    "speakers": 130000,
+    "speakers": 27100,
     "scripts": [
      "latn"
     ]
@@ -111310,10 +111280,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ifa.json",
   "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ifa.json",
+   "by": "Correction",
+   "url": "",
    "date": "",
-   "note": "The sum of its figures by country, from Google Research; no dates given"
+   "note": "Wikipedia, Ifugao language: 27,100 (2000); LinguaMeta gave three varieties all Ifugao's 130,000"
   },
   "note": "",
   "autonym_source": [
@@ -111337,7 +111307,7 @@
   "iso_639_3": "ifb",
   "glottocode": "bata1298",
   "scope": "LANGUAGE",
-  "speakers": 130000,
+  "speakers": 10100,
   "members": [],
   "scripts": [
    "latn"
@@ -111349,7 +111319,7 @@
    {
     "code": "ph",
     "name": "Philippines",
-    "speakers": 130000,
+    "speakers": 10100,
     "scripts": [
      "latn"
     ]
@@ -111358,10 +111328,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ifb.json",
   "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ifb.json",
+   "by": "Correction",
+   "url": "",
    "date": "",
-   "note": "The sum of its figures by country, from Google Research; no dates given"
+   "note": "Wikipedia, Ifugao language: 10,100 (2002); LinguaMeta gave three varieties all Ifugao's 130,000"
   },
   "note": "",
   "autonym_source": [
@@ -111577,7 +111547,7 @@
   "iso_639_3": "ifu",
   "glottocode": "mayo1262",
   "scope": "LANGUAGE",
-  "speakers": 130000,
+  "speakers": 30000,
   "members": [],
   "scripts": [
    "latn"
@@ -111589,7 +111559,7 @@
    {
     "code": "ph",
     "name": "Philippines",
-    "speakers": 130000,
+    "speakers": 30000,
     "scripts": [
      "latn"
     ]
@@ -111598,10 +111568,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ifu.json",
   "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/ifu.json",
+   "by": "Correction",
+   "url": "",
    "date": "",
-   "note": "The sum of its figures by country, from Google Research; no dates given"
+   "note": "Wikipedia, Ifugao language: 30,000 (2007); LinguaMeta gave three varieties all Ifugao's 130,000"
   },
   "note": "",
   "autonym_source": [
@@ -120259,7 +120229,7 @@
   "iso_639_3": "jmc",
   "glottocode": "mach1266",
   "scope": "LANGUAGE",
-  "speakers": 430000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn"
@@ -120271,7 +120241,7 @@
    {
     "code": "tz",
     "name": "Tanzania",
-    "speakers": 430000,
+    "speakers": null,
     "scripts": [
      "latn"
     ]
@@ -120279,12 +120249,7 @@
   ],
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/jmc.json",
-  "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/jmc.json",
-   "date": "",
-   "note": "The sum of its figures by country, from CLDR; no dates given"
-  },
+  "speakers_source": null,
   "note": "",
   "extinct": false,
   "endangerment": "not_endangered",
@@ -133462,7 +133427,7 @@
   "iso_639_3": "kkg",
   "glottocode": "maba1279",
   "scope": "LANGUAGE",
-  "speakers": 110000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn"
@@ -133474,17 +133439,12 @@
    {
     "code": "ph",
     "name": "Philippines",
-    "speakers": 110000
+    "speakers": null
    }
   ],
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kkg.json",
-  "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kkg.json",
-   "date": "",
-   "note": "The sum of its figures by country, from Wikipedia; no dates given"
-  },
+  "speakers_source": null,
   "note": "",
   "extinct": false,
   "endangerment": "not_endangered",
@@ -135696,7 +135656,7 @@
   "iso_639_3": "kmd",
   "glottocode": "madu1248",
   "scope": "LANGUAGE",
-  "speakers": 110000,
+  "speakers": 1500,
   "members": [],
   "scripts": [
    "latn"
@@ -135708,16 +135668,16 @@
    {
     "code": "ph",
     "name": "Philippines",
-    "speakers": 110000
+    "speakers": 1500
    }
   ],
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kmd.json",
   "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kmd.json",
+   "by": "Correction",
+   "url": "",
    "date": "",
-   "note": "The sum of its figures by country, from Wikipedia; no dates given"
+   "note": "Wikipedia, Kalinga language: 1,500 (1990); LinguaMeta gave three varieties all Kalinga's 110,000"
   },
   "note": "",
   "extinct": false,
@@ -148695,7 +148655,7 @@
   "iso_639_3": "kyb",
   "glottocode": "butb1235",
   "scope": "LANGUAGE",
-  "speakers": 110000,
+  "speakers": 15000,
   "members": [],
   "scripts": [
    "latn"
@@ -148707,7 +148667,7 @@
    {
     "code": "ph",
     "name": "Philippines",
-    "speakers": 110000,
+    "speakers": 15000,
     "scripts": [
      "latn"
     ]
@@ -148716,10 +148676,10 @@
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kyb.json",
   "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kyb.json",
+   "by": "Correction",
+   "url": "",
    "date": "",
-   "note": "The sum of its figures by country, from Wikipedia; no dates given"
+   "note": "Wikipedia, Kalinga language: 15,000; LinguaMeta gave three varieties all Kalinga's 110,000"
   },
   "note": "",
   "autonym_source": [
@@ -242028,7 +241988,7 @@
   "iso_639_3": "rof",
   "glottocode": "romb1244",
   "scope": "LANGUAGE",
-  "speakers": 430000,
+  "speakers": 202000,
   "members": [],
   "scripts": [
    "latn"
@@ -242040,7 +242000,7 @@
    {
     "code": "tz",
     "name": "Tanzania",
-    "speakers": 430000,
+    "speakers": 202000,
     "scripts": [
      "latn"
     ]
@@ -242057,10 +242017,10 @@
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/rof.json",
   "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/rof.json",
+   "by": "Correction",
+   "url": "",
    "date": "",
-   "note": "The sum of its figures by country, from CLDR; no dates given"
+   "note": "Wikipedia, Rombo language: 202,000 (2009); LinguaMeta gave Rombo, Machame and Vunjo 430,000 each"
   },
   "note": "",
   "extinct": false,
@@ -298115,7 +298075,7 @@
   "iso_639_3": "vun",
   "glottocode": "vunj1238",
   "scope": "LANGUAGE",
-  "speakers": 430000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn"
@@ -298127,7 +298087,7 @@
    {
     "code": "tz",
     "name": "Tanzania",
-    "speakers": 430000,
+    "speakers": null,
     "scripts": [
      "latn"
     ]
@@ -298141,12 +298101,7 @@
   ],
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/vun.json",
-  "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/vun.json",
-   "date": "",
-   "note": "The sum of its figures by country, from CLDR; no dates given"
-  },
+  "speakers_source": null,
   "note": "",
   "extinct": false,
   "endangerment": "not_endangered",
