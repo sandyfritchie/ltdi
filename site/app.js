@@ -128,7 +128,7 @@ async function need(...codes) {
     }));
     DATA.facts[c] = decode({ ...facts, ...d.facts });
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
-                       glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source,
+                       glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, speakers_source: d.speakers_source,
                        samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [], doc: d.doc,
                        ...(d.vn ? { vn: d.vn } : {}) });
     // each opportunity's fields as most languages have them (DATA.opp_usual), then its own
@@ -1492,6 +1492,11 @@ function sourcesPanel(l) {
   const info = [['Online today', 'reach_voice_share'], ['Online in five years', 'reach_voice_share_5y'], ['iOS share of mobile', 'mobile_ios_share'],
     ['Wikipedia page views', 'wikipedia_pageviews']].filter(([, id]) => facts[id]).map(([label, id]) => provRow(label, facts[id], { detailCol: true,
       detail: esc(facts[id].unit === 'share' ? `${Math.round(facts[id].value * 100)}%` : big(facts[id].value)) }));
+  // the speaker count: where it's from, and the date its source gives (LinguaMeta's: the sum of its figures by country)
+  const ss = l.speakers_source && (l.speakers_source.by === 'LinguaMeta' ? { by: 'LinguaMeta', url: l.source,
+    note: `The sum of its figures by country, from ${l.speakers_source.from}; no dates given` } : l.speakers_source);
+  if (ss && l.speakers) info.unshift(`<tr><td><b>Speakers</b></td><td>${ss.url ? `<a href="${safeUrl(ss.url)}" target="_blank" rel="noopener">${esc(ss.by)}</a>` : esc(ss.by === 'Correction' ? 'Corrected' : ss.by)}</td>
+    <td></td><td class="det">${esc(l.speakers.toLocaleString())}${ss.date ? ` (${esc(ss.date)})` : ''}</td><td>${esc(ss.note || '')}</td></tr>`);
   if ((l.samples || []).some(sm => sm[7])) info.push(`<tr><td><b>Transliteration</b></td><td><a href="https://unicode-org.github.io/icu/userguide/transforms/general/" target="_blank" rel="noopener">ICU transforms</a></td>
     <td></td><td class="det"></td><td>${l.code === 'ko' ? 'Revised Romanization' : l.code === 'el' ? 'ELOT 743' : 'CLDR\u2019s romanisation rules'}</td></tr>`);
   for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${sm[8] ? safeUrl(sm[4]) : `${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml`}" target="_blank" rel="noopener">${esc(sm[8] || 'UDHR in XML')}</a></td>
@@ -2996,7 +3001,7 @@ function about() {
     <h3>Caveats and shortcomings</h3>
     <h4>Languages and speakers</h4>
     <ul>
-      <li>Language codes, names, countries, speaker counts, scripts and endangerment come from <a href="https://github.com/google-research/url-nlp/tree/main/linguameta" target="_blank" rel="noopener">LinguaMeta</a>, which compiles sources from different dates. Speaker counts aim to include second-language speakers: for the 250 most spoken languages, Wikipedia's total is used where it's larger than LinguaMeta's. Most others count only first-language speakers, so figures aren't strictly comparable.</li>
+      <li>Language codes, names, countries, speaker counts, scripts and endangerment come from <a href="https://github.com/google-research/url-nlp/tree/main/linguameta" target="_blank" rel="noopener">LinguaMeta</a>, which compiles sources from different dates. Speaker counts aim to include second-language speakers: for the 250 most spoken languages, Wikipedia's total is used where it's larger than LinguaMeta's. Most others count only first-language speakers, so figures aren't strictly comparable. All counts are rough: sources disagree, censuses ask different questions and rely on self-reporting, and many figures are decades old. Each language page gives its count's source and date where known.</li>
       <li>Language boundaries follow LinguaMeta and ISO 639-3. Some macrolanguages (Arabic, Swahili, Persian) are scored as single entries, noted on their pages; spoken varieties whose speakers write a standard language (such as Yue Chinese and Mandarin) are ranked on their own resources.</li>
       <li>Languages without a speaker count cannot be ranked by reach in Opportunities.</li>
       <li>Endangerment uses UNESCO levels from LinguaMeta, falling back to Glottolog's Agglomerated Endangerment Status (mapped from safe through to extinct). Clear cases where a minority variety's status was applied to a whole language are corrected. Extinct languages with no recorded speakers keep their pages but are excluded from rankings, totals and charts.</li>

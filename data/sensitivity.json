@@ -57,9 +57,9 @@
      "to": 74
     },
     {
-     "name": "Myanmar (Burmese)",
-     "from": 80,
-     "to": 78
+     "name": "Macedonian",
+     "from": 62,
+     "to": 60
     }
    ]
   },
@@ -116,12 +116,12 @@
      "to": 234
     },
     {
-     "name": "Yucateco",
+     "name": "Yucatec Maya",
      "from": 239,
      "to": 256
     },
     {
-     "name": "Masai",
+     "name": "Maasai",
      "from": 285,
      "to": 271
     }

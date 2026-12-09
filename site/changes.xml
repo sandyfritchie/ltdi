@@ -19,7 +19,7 @@
     <title>Annotated grammar data (Universal Dependencies): 8 languages added</title>
     <updated>2026-06-30T00:00:00Z</updated>
     <link href="https://langtechindex.org/#charts"/>
-    <content type="text">Dec 2025 to Jun 2026: Assamese, Brahui, Dimli, Gorontalo, Kadiwéu, Nepali, Punjabi (Gurmukhi), Ruuli</content>
+    <content type="text">Dec 2025 to Jun 2026: Assamese, Brahui, Gorontalo, Kadiwéu, Nepali, Punjabi (Gurmukhi), Ruuli, Southern Zaza</content>
   </entry>
   <entry>
     <id>tag:langtechindex.org,2026:changes/2026-06/cv_10h/add</id>
@@ -40,7 +40,7 @@
     <title>Commercial translation (DeepL): 82 languages added</title>
     <updated>2025-12-31T00:00:00Z</updated>
     <link href="https://langtechindex.org/#charts"/>
-    <content type="text">Jun to Dec 2025: Achinese, Afrikaans, Albanian, Aragonese, Armenian, Assamese, Aymara, Azerbaijani, Bashkir, Basque, Belarusian, Bengali, Bhojpuri, Bosnian, Breton, Catalan, Cebuano, Croatian, Dari, Esperanto, Filipino, Galician, Georgian, Guarani, Gujarati, Haitian Creole, Hausa, Hindi, Icelandic, Igbo, Irish, Javanese, Kazakh, Konkani (gom), Konkani (knn), Kurmanji Kurdish, Kyrgyz, Latin, Lingala, Lombard, Luxembourgish, Macedonian, Maithili, Malagasy, Malay, Malayalam, Maltese, Maori, Marathi, Mongolian, Myanmar (Burmese), Nepali, Occitan, Oromo, Pampanga, Pangasinan, Pashto, Persian, Punjabi (Gurmukhi), Quechua, Sanskrit, Serbian, Sesotho, Sicilian, Sorani Kurdish, Sundanese, Swahili, Tajik, Tamil, Tatar, Telugu, Tsonga, Tswana, Turkmen, Urdu, Uzbek, Welsh, Wolof, Xhosa, Yiddish, Yue Chinese, Zulu</content>
+    <content type="text">Jun to Dec 2025: Acehnese, Afrikaans, Albanian, Aragonese, Armenian, Assamese, Aymara, Azerbaijani, Bashkir, Basque, Belarusian, Bengali, Bhojpuri, Bosnian, Breton, Burmese, Catalan, Cebuano, Croatian, Dari, Esperanto, Filipino, Galician, Georgian, Guarani, Gujarati, Haitian Creole, Hausa, Hindi, Icelandic, Igbo, Irish, Javanese, Kazakh, Konkani (gom), Konkani (knn), Kurmanji Kurdish, Kyrgyz, Latin, Lingala, Lombard, Luxembourgish, Macedonian, Maithili, Malagasy, Malay, Malayalam, Maltese, Maori, Marathi, Mongolian, Nepali, Occitan, Oromo, Pampanga, Pangasinan, Pashto, Persian, Punjabi (Gurmukhi), Quechua, Sanskrit, Serbian, Sesotho, Sicilian, Sorani Kurdish, Sundanese, Swahili, Tajik, Tamil, Tatar, Telugu, Tsonga, Tswana, Turkmen, Urdu, Uzbek, Welsh, Wolof, Xhosa, Yiddish, Yue Chinese, Zulu</content>
   </entry>
   <entry>
     <id>tag:langtechindex.org,2026:changes/2025-12/cv_10h/add</id>
@@ -166,7 +166,7 @@
     <title>Full locale data (CLDR modern coverage): 11 languages added</title>
     <updated>2022-12-31T00:00:00Z</updated>
     <link href="https://langtechindex.org/#charts"/>
-    <content type="text">Jun to Dec 2022: Cherokee, Hausa, Igbo, Konkani, Lower Sorbian, Nigerian Pidgin, Quechua, Scots Gaelic, Tonga, Upper Sorbian, Yoruba</content>
+    <content type="text">Jun to Dec 2022: Cherokee, Hausa, Igbo, Konkani, Lower Sorbian, Nigerian Pidgin, Quechua, Scots Gaelic, Tongan, Upper Sorbian, Yoruba</content>
   </entry>
   <entry>
     <id>tag:langtechindex.org,2026:changes/2022-06/ud/add</id>

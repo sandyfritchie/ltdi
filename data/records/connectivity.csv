@@ -399,7 +399,7 @@ awx,reach_voice_share,0.1881,share,World Bank,https://data.worldbank.org/indicat
 awy,reach_voice_share,0.7278,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Speakers who use the internet. Weighted by speakers in 1 country: ID
 axk,reach_voice_share,0.4214,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,"Speakers who use the internet. Weighted by population in 3 countries: CF, CG, CM"
 axx,reach_voice_share,0.8201,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Speakers who use the internet. Weighted by speakers in 1 country: NC
-ay,reach_voice_share,0.8011,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,"Speakers who use the internet. Weighted by speakers in 2 countries: BO, PE"
+ay,reach_voice_share,0.8054,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,"Speakers who use the internet. Weighted by speakers in 2 countries: BO, PE"
 aya,reach_voice_share,0.1881,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Speakers who use the internet. Weighted by speakers in 1 country: PG
 ayb,reach_voice_share,0.3398,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Speakers who use the internet. Weighted by speakers in 1 country: BJ
 aye,reach_voice_share,0.4121,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Speakers who use the internet. Weighted by speakers in 1 country: NG
@@ -6776,7 +6776,7 @@ awx,reach_voice_share_5y,0.2374,share,World Bank,https://data.worldbank.org/indi
 awy,reach_voice_share_5y,0.8322,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Internet use projected 5 years ahead on its recent trend. Weighted by speakers in 1 country: ID
 axk,reach_voice_share_5y,0.5009,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,"Internet use projected 5 years ahead on its recent trend. Weighted by population in 3 countries: CF, CG, CM"
 axx,reach_voice_share_5y,0.9049,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Internet use projected 5 years ahead on its recent trend. Weighted by speakers in 1 country: NC
-ay,reach_voice_share_5y,0.8903,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,"Internet use projected 5 years ahead on its recent trend. Weighted by speakers in 2 countries: BO, PE"
+ay,reach_voice_share_5y,0.8936,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,"Internet use projected 5 years ahead on its recent trend. Weighted by speakers in 2 countries: BO, PE"
 aya,reach_voice_share_5y,0.2374,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Internet use projected 5 years ahead on its recent trend. Weighted by speakers in 1 country: PG
 ayb,reach_voice_share_5y,0.4566,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Internet use projected 5 years ahead on its recent trend. Weighted by speakers in 1 country: BJ
 aye,reach_voice_share_5y,0.5058,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Internet use projected 5 years ahead on its recent trend. Weighted by speakers in 1 country: NG
@@ -13153,7 +13153,7 @@ awx,speaker_growth_5y,1.0904,factor,World Bank,https://data.worldbank.org/indica
 awy,speaker_growth_5y,1.0399,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Population growth over 5 years. Weighted by speakers in 1 country: ID
 axk,speaker_growth_5y,1.1391,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,"Population growth over 5 years. Weighted by population in 3 countries: CF, CG, CM"
 axx,speaker_growth_5y,1.0467,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Population growth over 5 years. Weighted by speakers in 1 country: NC
-ay,speaker_growth_5y,1.0664,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,"Population growth over 5 years. Weighted by speakers in 2 countries: BO, PE"
+ay,speaker_growth_5y,1.0634,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,"Population growth over 5 years. Weighted by speakers in 2 countries: BO, PE"
 aya,speaker_growth_5y,1.0904,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Population growth over 5 years. Weighted by speakers in 1 country: PG
 ayb,speaker_growth_5y,1.1261,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Population growth over 5 years. Weighted by speakers in 1 country: BJ
 aye,speaker_growth_5y,1.1075,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Population growth over 5 years. Weighted by speakers in 1 country: NG

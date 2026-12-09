@@ -1,80 +1,80 @@
-code,l1,l2,total,article,as_written
-en,380000000,1077000000,1457000000,English language,L1: 380 million L2: 1.077 billion (2021) Total: 1.457 billion
-cmn,990000000,194000000,1184000000,Mandarin Chinese,L1: 990 million L2: 194 million (no date) Total: 1.184 billion (2022)
-es,519115000,116628000,635744000,Spanish language,L1: 519.115 million L2: 116.628 million (2025) Total: 635.744 million (2025)
-hi,345365030,263760000,609125030,Hindi,L1: 345.365030 million L2: 263.760000 million (2020) Total: 609.125030 million (2011–2020)
-ar,410549950,69973000,480522950,Arabic,410.549950 million native speakers of all varieties 69.973000 million L2 users of all varieties (2020–2024)
-fr,74170080,237744330,311914410,French language,L1: 74.170080 million L2: 237.744330 million (2012–2022) Total: 311.914410 million
-ur,77681140,168319100,246000240,Urdu,L1: 77.681140 million L2: 168.319100 million (2011–2020) Total: 246.000240 million (2011–2023)
-bn,241827340,42522450,284349790,Bengali language,L1: 241.827340 million L2: 42.522450 million (2011–2023) Total: 284.349790 million (2011–2023)
-pt,249544530,17085880,266630410,Portuguese language,L1: 249.544530 million L2: 17.085880 million (2022) Total: 266.630410 million (2012–2022)
-id,75161170,177268100,252429270,Indonesian language,"L1: 75.161170 million L2: 177.268100 million (2020) Total: 252.429270 million (2020) • 279.3 million (2025, Statistics Indonesia, age 5+) {{cite web"
-ru,145000000,65200000,210200000,Russian language,L1: 145 million (2026) L2: 65.2 million (2026) Total: 210 million (2026)
-sw,5265080,92393400,97658480,Swahili,L1: 5.265080 million (2019–2023) L2: 92.393400 million
-de,75572140,59052300,134624440,Standard German,L1: 75.572140 million L2: 59.052300 million Total: 134.624440 million
-fa,91154770,35485140,126639910,Persian language,L1: 91.154770 million L2: 35.485140 million (2020–2023) Total: 126.639910 million (2020–2024)
-pcm,4650000,116000000,120650000,Nigerian Pidgin,L1: 4.650000 million L2: 116.000000 million
-arz,83567230,35000000,118567230,Egyptian Arabic,L1: 83.567230 million L2: 35.000000 million (2024) Total: 118.567230 million (2024)
-mr,83247270,16015600,99262870,Marathi language,L1: 83.247270 million L2: 16.015600 million (2011)
-vi,86130550,10853000,96983550,Vietnamese language,L1: 86.130550 million (2019–2023) L2: 10.853000 million (2024) Total: 96.983550 million (2019–2024)
-te,82966790,13015000,95981790,Telugu language,L1: 82.966790 million L2: 13.015000 million (2011 census)
-ha,58044460,36368020,94412480,Hausa language,L1: 58.044460 million L2: 36.368020 million (2021–2024) Total: 94.412480 million (2021–2024)
-tr,85186380,6072500,91258880,Turkish language,L1: 85.186380 million L2: 6.072500 million (2019) Total: 91.258880 million (2006–2021)
-ta,78721340,7623000,86344340,Tamil language,L1: 78.721340 million L2: 7.623000 million (2011) Total: 86.344340 million (2011–2019)
-it,64821529,3080100,68000000,Italian language,L1: 64.821530 million L2: 3.080100–21 million Total: 68.000000–85.000000 million
-gu,56953120,5000000,62000000,Gujarati language,L1: 56.953120 million L2: 5.000000 million (2011 census) Total: 62 million (2011)
-am,34883130,25117900,60001530,Amharic,L1: 34.883130 million L2: 25.117900 million (2019) Total: 60.001530 million (2019–2020)
-kn,43697430,15009260,58706690,Kannada,L1: 43.697430 million L2: 15.009260 million (2011)
-ps,51337760,4928500,56266260,Pashto,L1: 51.337760 million L2: 4.928500 million (2022)
-apd,41309810,11000000,52309810,Sudanese Arabic,L1: 41.309810 million L2: 11.000000 million (2022) Total: 52.309810 million (2022–2024)
-apc,57559810,2863000,60422810,Levantine Arabic,Total: 60.422810 million L1: 57.559810 million L2: 2.863000 million
-yo,47858670,2024600,49883270,Yoruba language,L1: 47.858670 million L2: 2.024600 million (no date) Total: 49.883270 million (2023)
-nan,33995290,11816000,45811290,Southern Min,L1: 33.995290 million L2: 11.816000 million (2020) Total: 45.811290 million (2020–2022)
-my,32900000,10001840,42901840,Burmese language,L1: 32.9 million L2: 10.001840 million (no date)
-pl,39709620,2092000,42629030,Polish language,L1: 39.709620 million L2: 2.092000 million (2021) Total: 42.629030 million (2021)
-ml,37367500,812700,38180200,Malayalam,"L1: 37.367500 million L2: 812,700 (2011) Total: 38.120200 million (2011)"
-or,34461520,3600000,38061520,Odia language,L1: 34.461520 million L2: 3.6 million (2001)
-arq,35895440,5740000,41635440,Algerian Arabic,L1: 35.895440 million L2: 5.740000 million (2022) Total: 41.635440 million (2022)
-ln,20522160,20014140,40536300,Lingala,L1: 20.522160 million L2: 20.014140 million (2021)
-ary,30593000,9620000,40213000,Moroccan Arabic,L1: 30.593000 million L2: 9.620000 million (2020) Total: 40.213000 million (2020)
-ff,36854740,2680000,39534740,Fula language,L1: 36.854740 million L2: 2.680000 million (2019)
-uk,32124580,6895280,39019860,Ukrainian language,L1: 32.124580 million L2: 6.895280 million (2023) Total: 39.019860 million (2023)
-prs,15206330,18214000,33420330,Dari,L1: 15.206330 million L2: 18.214000 million (2023) Total: 33.420330 million (2023–2024)
-ne,18970460,13504300,32474760,Nepali language,L1: 18.970460 million L2: 13.504300 million (2021 census) Total: 31.979760 million
-nl,25000000,5000000,30000000,Dutch language,25 million Total (L1 plus L2 speakers): 30 million (2021)
-zu,12104600,15700000,27804600,Zulu language,L1: 12.104600 million L2: 15.700000 million (2002) Total: 27.804600 million
-as,15327990,8320240,23648230,Assamese language,L1: 15.327990 million L2: 8.320240 million (2011) Total: 23.648230 million (2011)
-km,19477730,1041900,20519630,Khmer language,L1: 19.477730 million L2: 1.041900 million (2024) Total: 20.519630 million (2019–2024)
-si,18211690,2011100,20222790,Sinhala language,L1: 18.211690 million L2: 2.011100 million (2021) Total: 20.222790 million (2021)
-xh,8000000,11000000,19000000,Xhosa language,8 million 11 million L2 speakers (2002)
-wo,8214320,9534480,17748800,Wolof language,L1: 8.214320 million L2: 9.534480 million (2023) Total: 17.748800 million (2022–2023)
-af,7200000,10300000,17500000,Afrikaans,7.2 million (2016) 10.3 million L2 speakers in South Africa
-pbt,14907430,3490000,18397430,Southern Pashto,L1: 14.907430 million L2: 3.490000 million (2021)
-bm,4186390,10002460,14188850,Bambara language,L1: 4.186390 million L2: 10.002460 million (2012)
-sn,9617410,4482270,14099680,Shona language,L1: 9.617410 million L2: 4.482270 million (2023) Total: 14.099680 million (2010–2023)
-st,5600000,7900000,13500000,Sotho language,5.6 million 7.9 million L2 speakers in South Africa (2002)
-sv,9924200,3150000,13074200,Swedish language,Native: 9.924200 million L2 speakers: 3.150000 million
-cs,9757710,2708500,12466210,Czech language,L1: 9.757710 million L2: 2.708500 million (2012) Total: 12.466210 million (2012–2021)
-nso,3230000,9100000,12330000,Northern Sotho,3.23 million 9.1 million L2 speakers (2002)
-syl,10020000,1500000,11520000,Sylheti language,L1: 10.020000 million L2: 1.5 million (no date)
-swc,2043000,9100000,11143000,Congo Swahili,L1: 2.043000 million (2019) L2: 9.100000 million (1991) Total: 11.143000 million (2019)
-lg,5614750,5390000,11004750,Luganda,"L1: 5.614750 million A group photo of Luganda Wikipedians, during a training at Luganda Wikipedia Campaign at Hive Colub.jpg L2: 5.390000 million (2014)"
-ak,8883670,1008300,9891970,Twi-Fante language,L1: 8.883670 million L2: 1.008300 million (no date)
-ilo,8700000,2000000,11000000,Ilocano language,L1: 8.7 million L2: 2 million (2000) Total: 11 million (2022) 3rd most spoken native language in the Philippines
-kg,5955500,5000000,10955500,Kongo language,L1: 5.955500 million L2: 5.000000 million (2021)
-ibb,6328600,4500000,10828600,Ibibio language,L1: 6.328600 million L2: 4.500000 million (2013)
-be,5094000,1287000,6381000,Belarusian language,5.094 million 1.287 million L2 speakers (2009 census)
-ca,4141310,5100000,9241310,Catalan language,L1: 4.141310 million L2: 5.100000 million Total: 9.241310 million
-tk,6797920,1000000,7797920,Turkmen language,L1: 6.797920 million L2: 1.00000 million (2021) Total: 7.797920 million (2021–2023)
-kri,856050,6920820,7776870,Krio language,"L1: 856,050 L2: 6.920820 million (2021)"
-sk,5388870,2050800,7439670,Slovak language,L1: 5.388870 million L2: 2.050800 million (2012)
-tn,4070000,2700000,6770000,Tswana language,4.07 million in South Africa (2011) 1.07 million in Botswana unknown numbers in Namibia and Zimbabwe 2.7 million L2 speakers in South Africa (2002)
-hr,5146970,1304100,6451070,Croatian language,L1: 5.146970 million L2: 1.304100 million (2012)
-fub,2993600,2680000,5673600,Adamawa Fulfulde,L1: 2.993600 million L2: 2.680000 million (2019)
-kam,4600000,600000,5200000,Kamba language,"4.6 million 600,000 L2 speakers"
-tpi,125740,4000000,4125740,Tok Pisin,"125,740 L2 speakers: 4,000,000"
-lo,3685170,803000,4488170,Lao language,"L1: 3.685170 million L2: 803,000 (no date)"
-bug,3527800,500000,4027800,Buginese language,"L1: 3.527800 million L2: 500,000 Total speakers: 4 million"
-ka,3760570,154000,3914570,Georgian language,"L1: 3.760570 million L2: 154,000 (2014)"
-bxg,,3500000,3500000,Bangala language,"""few"" L2: 3.5 million (1991)"
-efi,758000,2000000,2758000,Efik language,"L1: 758,000 L2: 2 million (1989)"
+code,l1,l2,total,date,article,as_written
+en,380000000,1077000000,1457000000,2021,English language,L1: 380 million L2: 1.077 billion (2021) Total: 1.457 billion
+cmn,990000000,194000000,1184000000,2022,Mandarin Chinese,L1: 990 million L2: 194 million (no date) Total: 1.184 billion (2022)
+es,519115000,116628000,635744000,2025,Spanish language,L1: 519.115 million L2: 116.628 million (2025) Total: 635.744 million (2025)
+hi,345365030,263760000,609125030,2011 census,Hindi,L1: 345.365030 million L2: 263.760000 million (2020) Total: 609.125030 million (2011–2020)
+ar,410549950,69973000,480522950,2020–2024,Arabic,410.549950 million native speakers of all varieties 69.973000 million L2 users of all varieties (2020–2024)
+fr,74170080,237744330,311914410,2012–2024,French language,L1: 74.170080 million L2: 237.744330 million (2012–2022) Total: 311.914410 million
+ur,77681140,168319100,246000240,2011–2023,Urdu,L1: 77.681140 million L2: 168.319100 million (2011–2020) Total: 246.000240 million (2011–2023)
+bn,241827340,42522450,284349790,2011–2023,Bengali language,L1: 241.827340 million L2: 42.522450 million (2011–2023) Total: 284.349790 million (2011–2023)
+pt,249544530,17085880,266630410,2012–2022,Portuguese language,L1: 249.544530 million L2: 17.085880 million (2022) Total: 266.630410 million (2012–2022)
+id,75161170,177268100,252429270,2020,Indonesian language,"L1: 75.161170 million L2: 177.268100 million (2020) Total: 252.429270 million (2020) • 279.3 million (2025, Statistics Indonesia, age 5+) {{cite web"
+ru,145000000,65200000,210200000,,Russian language,L1: 145 million (2026) L2: 65.2 million (2026) Total: 210 million (2026)
+sw,5265080,92393400,97658480,2019–2021,Swahili,L1: 5.265080 million (2019–2023) L2: 92.393400 million
+de,75572140,59052300,134624440,2019,Standard German,L1: 75.572140 million L2: 59.052300 million Total: 134.624440 million
+fa,91154770,35485140,126639910,2023–2024,Persian language,L1: 91.154770 million L2: 35.485140 million (2020–2023) Total: 126.639910 million (2020–2024)
+pcm,4650000,116000000,120650000,2020,Nigerian Pidgin,L1: 4.650000 million L2: 116.000000 million
+arz,83567230,35000000,118567230,2024,Egyptian Arabic,L1: 83.567230 million L2: 35.000000 million (2024) Total: 118.567230 million (2024)
+mr,83247270,16015600,99262870,2011,Marathi language,L1: 83.247270 million L2: 16.015600 million (2011)
+vi,86130550,10853000,96983550,,Vietnamese language,L1: 86.130550 million (2019–2023) L2: 10.853000 million (2024) Total: 96.983550 million (2019–2024)
+te,82966790,13015000,95981790,2011 census,Telugu language,L1: 82.966790 million L2: 13.015000 million (2011 census)
+ha,58044460,36368020,94412480,2023–2024,Hausa language,L1: 58.044460 million L2: 36.368020 million (2021–2024) Total: 94.412480 million (2021–2024)
+tr,85186380,6072500,91258880,2006–2021,Turkish language,L1: 85.186380 million L2: 6.072500 million (2019) Total: 91.258880 million (2006–2021)
+ta,78721340,7623000,86344340,2011–2019,Tamil language,L1: 78.721340 million L2: 7.623000 million (2011) Total: 86.344340 million (2011–2019)
+it,64821529,3080100,68000000,2022,Italian language,L1: 64.821530 million L2: 3.080100–21 million Total: 68.000000–85.000000 million
+gu,56953120,5000000,62000000,2011 census,Gujarati language,L1: 56.953120 million L2: 5.000000 million (2011 census) Total: 62 million (2011)
+am,34883130,25117900,60001530,2020,Amharic,L1: 34.883130 million L2: 25.117900 million (2019) Total: 60.001530 million (2019–2020)
+kn,43697430,15009260,58706690,2011,Kannada,L1: 43.697430 million L2: 15.009260 million (2011)
+ps,51337760,4928500,56266260,2017–2023,Pashto,L1: 51.337760 million L2: 4.928500 million (2022)
+apd,41309810,11000000,52309810,2022–2024,Sudanese Arabic,L1: 41.309810 million L2: 11.000000 million (2022) Total: 52.309810 million (2022–2024)
+apc,57559810,2863000,60422810,2008–2024,Levantine Arabic,Total: 60.422810 million L1: 57.559810 million L2: 2.863000 million
+yo,47858670,2024600,49883270,2023,Yoruba language,L1: 47.858670 million L2: 2.024600 million (no date) Total: 49.883270 million (2023)
+nan,33995290,11816000,45811290,2020–2022,Southern Min,L1: 33.995290 million L2: 11.816000 million (2020) Total: 45.811290 million (2020–2022)
+my,32900000,10001840,42901840,2019,Burmese language,L1: 32.9 million L2: 10.001840 million (no date)
+pl,39709620,2092000,42629030,2021,Polish language,L1: 39.709620 million L2: 2.092000 million (2021) Total: 42.629030 million (2021)
+ml,37367500,812700,38180200,2011,Malayalam,"L1: 37.367500 million L2: 812,700 (2011) Total: 38.120200 million (2011)"
+or,34461520,3600000,38061520,2011–2019,Odia language,L1: 34.461520 million L2: 3.6 million (2001)
+arq,35895440,5740000,41635440,2022,Algerian Arabic,L1: 35.895440 million L2: 5.740000 million (2022) Total: 41.635440 million (2022)
+ln,20522160,20014140,40536300,2021,Lingala,L1: 20.522160 million L2: 20.014140 million (2021)
+ary,30593000,9620000,40213000,2020,Moroccan Arabic,L1: 30.593000 million L2: 9.620000 million (2020) Total: 40.213000 million (2020)
+ff,36854740,2680000,39534740,2014–2021,Fula language,L1: 36.854740 million L2: 2.680000 million (2019)
+uk,32124580,6895280,39019860,2023,Ukrainian language,L1: 32.124580 million L2: 6.895280 million (2023) Total: 39.019860 million (2023)
+prs,15206330,18214000,33420330,2024,Dari,L1: 15.206330 million L2: 18.214000 million (2023) Total: 33.420330 million (2023–2024)
+ne,18970460,13504300,32474760,2011–2021,Nepali language,L1: 18.970460 million L2: 13.504300 million (2021 census) Total: 31.979760 million
+nl,25000000,5000000,30000000,2021,Dutch language,25 million Total (L1 plus L2 speakers): 30 million (2021)
+zu,12104600,15700000,27804600,2013–2017,Zulu language,L1: 12.104600 million L2: 15.700000 million (2002) Total: 27.804600 million
+as,15327990,8320240,23648230,2011,Assamese language,L1: 15.327990 million L2: 8.320240 million (2011) Total: 23.648230 million (2011)
+km,19477730,1041900,20519630,2019,Khmer language,L1: 19.477730 million L2: 1.041900 million (2024) Total: 20.519630 million (2019–2024)
+si,18211690,2011100,20222790,2021,Sinhala language,L1: 18.211690 million L2: 2.011100 million (2021) Total: 20.222790 million (2021)
+xh,8000000,11000000,19000000,2013,Xhosa language,8 million 11 million L2 speakers (2002)
+wo,8214320,9534480,17748800,2022–2023,Wolof language,L1: 8.214320 million L2: 9.534480 million (2023) Total: 17.748800 million (2022–2023)
+af,7200000,10300000,17500000,2011,Afrikaans,7.2 million (2016) 10.3 million L2 speakers in South Africa
+pbt,14907430,3490000,18397430,2017,Southern Pashto,L1: 14.907430 million L2: 3.490000 million (2021)
+bm,4186390,10002460,14188850,2012,Bambara language,L1: 4.186390 million L2: 10.002460 million (2012)
+sn,9617410,4482270,14099680,2010–2023,Shona language,L1: 9.617410 million L2: 4.482270 million (2023) Total: 14.099680 million (2010–2023)
+st,5600000,7900000,13500000,2001–2011,Sotho language,5.6 million 7.9 million L2 speakers in South Africa (2002)
+sv,9924200,3150000,13074200,2012–2021,Swedish language,Native: 9.924200 million L2 speakers: 3.150000 million
+cs,9757710,2708500,12466210,2021,Czech language,L1: 9.757710 million L2: 2.708500 million (2012) Total: 12.466210 million (2012–2021)
+nso,3230000,9100000,12330000,2022 Census,Northern Sotho,3.23 million 9.1 million L2 speakers (2002)
+syl,10020000,1500000,11520000,2003–2017,Sylheti language,L1: 10.020000 million L2: 1.5 million (no date)
+swc,2043000,9100000,11143000,,Congo Swahili,L1: 2.043000 million (2019) L2: 9.100000 million (1991) Total: 11.143000 million (2019)
+lg,5614750,5390000,11004750,2014,Luganda,"L1: 5.614750 million A group photo of Luganda Wikipedians, during a training at Luganda Wikipedia Campaign at Hive Colub.jpg L2: 5.390000 million (2014)"
+ak,8883670,1008300,9891970,2013,Twi-Fante language,L1: 8.883670 million L2: 1.008300 million (no date)
+ilo,8700000,2000000,11000000,2020,Ilocano language,L1: 8.7 million L2: 2 million (2000) Total: 11 million (2022) 3rd most spoken native language in the Philippines
+kg,5955500,5000000,10955500,1982–2021,Kongo language,L1: 5.955500 million L2: 5.000000 million (2021)
+ibb,6328600,4500000,10828600,2020,Ibibio language,L1: 6.328600 million L2: 4.500000 million (2013)
+be,5094000,1287000,6381000,2019 census,Belarusian language,5.094 million 1.287 million L2 speakers (2009 census)
+ca,4141310,5100000,9241310,2022,Catalan language,L1: 4.141310 million L2: 5.100000 million Total: 9.241310 million
+tk,6797920,1000000,7797920,2023,Turkmen language,L1: 6.797920 million L2: 1.00000 million (2021) Total: 7.797920 million (2021–2023)
+kri,856050,6920820,7776870,2021,Krio language,"L1: 856,050 L2: 6.920820 million (2021)"
+sk,5388870,2050800,7439670,2012–2021,Slovak language,L1: 5.388870 million L2: 2.050800 million (2012)
+tn,4070000,2700000,6770000,1993,Tswana language,4.07 million in South Africa (2011) 1.07 million in Botswana unknown numbers in Namibia and Zimbabwe 2.7 million L2 speakers in South Africa (2002)
+hr,5146970,1304100,6451070,2021–2023,Croatian language,L1: 5.146970 million L2: 1.304100 million (2012)
+fub,2993600,2680000,5673600,2019,Adamawa Fulfulde,L1: 2.993600 million L2: 2.680000 million (2019)
+kam,4600000,600000,5200000,2019 census,Kamba language,"4.6 million 600,000 L2 speakers"
+tpi,125740,4000000,4125740,2004–2016,Tok Pisin,"125,740 L2 speakers: 4,000,000"
+lo,3685170,803000,4488170,2015,Lao language,"L1: 3.685170 million L2: 803,000 (no date)"
+bug,3527800,500000,4027800,2015 UNSD,Buginese language,"L1: 3.527800 million L2: 500,000 Total speakers: 4 million"
+ka,3760570,154000,3914570,2020,Georgian language,"L1: 3.760570 million L2: 154,000 (2014)"
+bxg,,3500000,3500000,no date,Bangala language,"""few"" L2: 3.5 million (1991)"
+efi,758000,2000000,2758000,2023,Efik language,"L1: 758,000 L2: 2 million (1989)"

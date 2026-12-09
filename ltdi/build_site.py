@@ -35,6 +35,17 @@ SHARD_SIZE = 50  # languages per detail file (opening a language loads its file:
 
 SUMMARY = ("code", "name", "autonym", "iso_639_3", "speakers", "region", "ltdi", "rank", "tied", "tier", "gaps", "endangerment")
 PROFILE = ("glottocode", "script_names", "note", "source")  # shown only on the language's own page
+
+
+def compact_source(l: dict) -> dict | None:
+    """Where the speaker count comes from, for the language page; LinguaMeta's address and wording are the page's
+    to fill in (most languages have them), so its entry carries only the sources it names"""
+    s = l.get("speakers_source")
+    if not s or not l.get("speakers"):
+        return None
+    if s["by"] == "LinguaMeta":
+        return {"by": "LinguaMeta", "from": s["note"].removeprefix("The sum of its figures by country, from ").removesuffix("; no dates given")}
+    return {k: v for k, v in s.items() if v}
 # Left out of a language's country list: places with no permanent population, and CLDR's
 # pseudo-regions (LinguaMeta lists them without speaker counts)
 # Region filter: one letter per region group, as the page reads them
@@ -412,7 +423,7 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
                               # diaspora communities), unless those are all there are
                               "countries": [c["name"] for c in l["countries"] if c["code"] not in NOT_PLACES
                                             and (not c.get("census_only") or all(x.get("census_only") for x in l["countries"]))],
-                              **{k: l.get(k) for k in PROFILE}}
+                              **{k: l.get(k) for k in PROFILE}, "speakers_source": compact_source(l)}
         langs.append({k: l.get(k) for k in SUMMARY} | ({"autonym": " · ".join(n for _, n in l["autonyms"])} if l.get("autonyms") else {}) | {
             "scores": {k: d["score"] for k, d in l["dimensions"].items()},
             # unfloored dimension scores, shown where the floor lifts a dimension (and used for the rank)

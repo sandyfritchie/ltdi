@@ -139,9 +139,9 @@ def main_l2() -> None:
             continue
         total = max(total or 0, (l1 or 0) + l2) or None
         rows.append({"code": l["code"], "l1": int(l1 or 0) or "", "l2": int(l2), "total": int(total),
-                     "article": title, "as_written": text[:200]})
+                     "date": clean(field(box, "date")), "article": title, "as_written": text[:200]})
     with OUT_L2.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["code", "l1", "l2", "total", "article", "as_written"])
+        w = csv.DictWriter(f, fieldnames=["code", "l1", "l2", "total", "date", "article", "as_written"])
         w.writeheader()
         w.writerows(rows)
     print(f"{len(top)} languages; {len(rows)} with a second-language count written to {OUT_L2.relative_to(DATA.parent)}")

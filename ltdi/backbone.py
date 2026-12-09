@@ -150,6 +150,11 @@ def fix_apostrophes(name: str) -> str:
     return re.sub(r"(?<=[A-Za-z]['’])[A-Z]", lambda m: m.group().lower(), name)
 
 
+WIKI = "https://en.wikipedia.org/wiki/"
+# Where LinguaMeta's figures by country come from, as its speaker_data names them
+SPEAKER_SOURCE = {"WIKIPEDIA": "Wikipedia", "CLDR": "CLDR", "GOOGLE_RESEARCH": "Google Research"}
+
+
 def load_language(code: str, locales: dict[str, dict], d: dict) -> dict:
 
     def name_in(lang: str) -> str | None:
@@ -164,6 +169,7 @@ def load_language(code: str, locales: dict[str, dict], d: dict) -> dict:
 
     scripts: dict[str, bool] = {}
     countries: dict[str, int | None] = {}
+    sources: set[str] = set()
     in_country: dict[str, set[str]] = {}  # the scripts it's written in in each country, for locale codes
     for lsl in d.get("language_script_locale", []):
         s = lsl.get("script", {})
@@ -174,6 +180,8 @@ def load_language(code: str, locales: dict[str, dict], d: dict) -> dict:
         loc = lsl.get("locale", {}).get("iso_3166_code")
         if loc and loc != "xxxx" and len(loc) == 2:
             n = lsl.get("speaker_data", {}).get("number_of_speakers")
+            if n:
+                sources.add(SPEAKER_SOURCE.get(lsl["speaker_data"].get("source"), lsl["speaker_data"].get("source") or ""))
             countries[loc] = max(countries.get(loc) or 0, n or 0) or None
             if used:
                 in_country.setdefault(loc, set()).add(sc)
@@ -202,6 +210,9 @@ def load_language(code: str, locales: dict[str, dict], d: dict) -> dict:
             None,
         ),
         "source": f"{LINGUAMETA}/{code}.json",
+        "speakers_source": {"by": "LinguaMeta", "url": f"{LINGUAMETA}/{code}.json", "date": "",
+                            "note": f"The sum of its figures by country, from {' and '.join(sorted(sources - {''}))}; no dates given"}
+        if d.get("total_population") else None,
     }
 
 
@@ -238,10 +249,14 @@ def apply_overrides(lang: dict, row: dict, locales: dict[str, dict]) -> None:
             lang["speakers"] = sum(c["speakers"] or 0 for c in lang["countries"]) or None
         lang["region"] = next((region_group(locales[c["code"]]["region"], locales[c["code"]]["subregion"])
                                for c in lang["countries"] if locales.get(c["code"], {}).get("region")), lang["region"])
+    if row.get("speakers") not in (None, "", "-") or re.search(r":\d", row.get("countries") or ""):
+        # a corrected figure: where it comes from is in the row's reason
+        lang["speakers_source"] = {"by": "Correction", "url": "", "date": "", "note": row.get("why") or ""}
     if row.get("speakers") == "-":
         lang["speakers"] = None
         for c in lang["countries"]:
             c["speakers"] = None
+        lang["speakers_source"] = None
     elif row.get("speakers"):
         old, lang["speakers"] = lang["speakers"], int(row["speakers"])
         if not row.get("countries") and old:  # a corrected total: scale the per-country counts to match
@@ -265,6 +280,9 @@ def add_wikipedia_count(lang: dict, row: dict) -> None:
     lang["speakers"] = int(row["speakers"])
     if len(lang["countries"]) == 1:
         lang["countries"][0]["speakers"] = lang["speakers"]
+    lang["speakers_source"] = {"by": "Wikipedia", "url": WIKI + row["article"].replace(" ", "_"),
+                               "date": row["date"] if row["date"] != "no date" else "",
+                               "note": f"{row['article']} article; LinguaMeta gives no figure"}
     when = f", {row['date']}" if row["date"] else ""
     src = f"Speaker count from Wikipedia's {row['article']} article ({lang['speakers']:,}{when})."
     lang["note"] = f"{lang['note']} {src}".strip()
@@ -276,7 +294,12 @@ def add_second_language(lang: dict, row: dict) -> None:
     total = int(row["total"])
     if total <= (lang["speakers"] or 0):
         return
+    old = lang["speakers"]
     lang["speakers"] = total
+    lang["speakers_source"] = {"by": "Wikipedia", "url": WIKI + row["article"].replace(" ", "_"),
+                               "date": row.get("date") if row.get("date") != "no date" else "",
+                               "note": f"{row['article']} article: first- and second-language speakers"
+                                       + (f", larger than the {old:,} otherwise used" if old else "")}
     src = f"Speaker count, first and second language, from Wikipedia's {row['article']} article ({total:,})."
     lang["note"] = f"{lang['note']} {src}".strip()
 

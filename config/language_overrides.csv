@@ -12,7 +12,7 @@ ja,Japanese,,,,,,,,,
 id,Indonesian,,,,,,,,,
 ur,Urdu,,,,,,,,,
 ta,Tamil,,,,,,,,,
-pa,Punjabi (Gurmukhi),,,,,in:37000000,guru,,"Punjabi as written in Gurmukhi, mainly in India. Punjabi written in Shahmukhi, mainly in Pakistan, is Punjabi (Shahmukhi). LinguaMeta's 163 million Punjabi speakers in Pakistan are left out here, as they're counted there.",
+pa,Punjabi (Gurmukhi),,,,,in:37000000,guru,,"Punjabi as written in Gurmukhi, mainly in India. Punjabi written in Shahmukhi, mainly in Pakistan, is Punjabi (Shahmukhi). LinguaMeta's 163 million Punjabi speakers in Pakistan are left out here, as they're counted there.",LinguaMeta's figure for India; its Pakistan figure is counted for Punjabi (Shahmukhi)
 sw,Swahili,,,,,,,,,
 ha,Hausa,,,,,,,,,
 yo,Yoruba,,,,,,,,,
@@ -36,51 +36,51 @@ zyn,,,,,,,latn,,,
 cnp,,,,,1760000,cn:1760000,hans,,,"Qín Yuǎnxióng (2007), Fāngyán 2007(2): 177-189, as cited in de Sousa (2016, Brill)"
 csp,,,,,2190000,cn:2190000,hans,,,"Qín Yuǎnxióng (2007), Fāngyán 2007(2): 177-189, as cited in de Sousa (2016, Brill)"
 ms,,,,,,,latn arab,zlm,"Malay (ms) and the individual language Malay (zlm) are scored as one language: services, datasets and benchmarks list Malay under either code.",
-tcn,,,,,2700,np:2700,,,,
-soi,,,,,20000,,,,,
-tgw,,,,,138000,,,,,
-nyg,,,,,8400,,,,,
-wbq,,,,,198000,,,,,
-mgy,,,,,29000,,,,,
-scu,,,,,2400,,,,,
-kaq,,,,,50,,,,,
-see,,,,,100,,,,,
-wgy,,,,,3,,,,,
-jua,,,,,3,,,,,
-pcp,,,,,3,,,,,
-lkd,,,,,1,,,,,
-xtw,,,,,1,,,,,
-ygm,,,,,20,,,,,
-ixc,,,,,2,,,,,
-nez,,,,,20,,,,,
-asz,,,,,5,,,,,
-tli,,,,,50,,,,,
-adw,,,,,81,,,,,
-rey,,,,,12,,,,,
-itz,,,,,36,,,,,
-ltn,,,,,19,,,,,
-kkm,,,,,8,,,,,
-neg,,,,,6,,,,,
-klb,,,,,4,,,,,
-pyn,,,,,1,,,,,
-chr,,,,,1520,,,,,
-jbe,,,,,200,,,,,
-thp,,,,,230,,,,,
-iru,,,,,11870,,,,,
-nkb,,,,,2000,,,,,
-ars,,,,,18544530,,,,,
-pms,,,,,2000000,,,,,
-fur,,,,,420000,,,,,
-bra,,,,,1556314,,,,,
-mki,,,,,1816400,,,,,
-guk,,,,,161000,,latn ethi,,,
-bdm,,,,,54800,,,,,
-klw,,,,,2400,,,,,
-dim,,,,,10700,,,,,
-nmi,,,,,1500,,,,,
-kzr,,,,,17000,,,,,
+tcn,,,,,2700,np:2700,,,,"Wikipedia, Tichurong language: 2,700 (2019)"
+soi,,,,,20000,,,,,"Wikipedia, Sonha language: 20,000 (2020)"
+tgw,,,,,138000,,,,,"Wikipedia, Tagwana language: 138,000 (1993)"
+nyg,,,,,8400,,,,,"Wikipedia, Nyindu language: 8,400 (2002)"
+wbq,,,,,198000,,,,,"Wikipedia, Waddar language: 198,000 (2011 census)"
+mgy,,,,,29000,,,,,"Wikipedia, Mbunga language: 29,000 (1987)"
+scu,,,,,2400,,,,,"Wikipedia, Shumcho language: 2,400 (2022)"
+kaq,,,,,50,,,,,"Wikipedia, Capanahua language: 50 (2007)"
+see,,,,,100,,,,,"Wikipedia, Seneca language: 100 (2007)"
+wgy,,,,,3,,,,,"Wikipedia, Warrgamay language: 3 (1981)"
+jua,,,,,3,,,,,"Wikipedia, Juma dialect: 3 (2024)"
+pcp,,,,,3,,,,,"Wikipedia, Pakawara language: 3 (2018)"
+lkd,,,,,1,,,,,"Wikipedia, Lakondê language: 1 (2012)"
+xtw,,,,,1,,,,,"Wikipedia, Tawandê language: 1 (2012)"
+ygm,,,,,20,,,,,"Wikipedia, Tandɨ language: 20 (2020)"
+ixc,,,,,2,,,,,"Wikipedia, Ixcatec language: 2 (2025)"
+nez,,,,,20,,,,,"Wikipedia, Nez Perce language: 20 (2007)"
+asz,,,,,5,,,,,"Wikipedia, As language: 5 (2020)"
+tli,,,,,50,,,,,"Wikipedia, Tlingit language: 50 (23 June 2022)"
+adw,,,,,81,,,,,"Wikipedia, Amondawa dialect: 81 (2017)"
+rey,,,,,12,,,,,"Wikipedia, Reyesano language: 12 (2011)"
+itz,,,,,36,,,,,"Wikipedia, Itzaʼ language: 36 (2023)"
+ltn,,,,,19,,,,,"Wikipedia, Latundê language: 19 (2012)"
+kkm,,,,,8,,,,,"Wikipedia, Kiong language: 8 (2010)"
+neg,,,,,6,,,,,"Wikipedia, Negidal language: 6 (2017)"
+klb,,,,,4,,,,,"Wikipedia, Kiliwa language: 4 (2018)"
+pyn,,,,,1,,,,,"Wikipedia, Poyanawa language: 1 (2023)"
+chr,,,,,1520,,,,,"Wikipedia, Cherokee language: 1,520 (2018–2019)"
+jbe,,,,,200,,,,,"Wikipedia, Judeo-Berber language: 200 (2023)"
+thp,,,,,230,,,,,"Wikipedia, Thompson language: 230 (2021 census)"
+iru,,,,,11870,,,,,"Wikipedia, Irula language: 11,870 (2011 census)"
+nkb,,,,,2000,,,,,"Wikipedia, Uipo language: 2,000 (2024)"
+ars,,,,,18544530,,,,,"Wikipedia, Najdi Arabic: 18,544,530 (2018–2023)"
+pms,Piedmontese,,,,2000000,,,,,"Wikipedia, Piedmontese language: 2,000,000 (2012)"
+fur,,,,,420000,,,,,"Wikipedia, Friulian language: 420,000 (2014)"
+bra,,,,,1556314,,,,,"Wikipedia, Braj Bhasha: 1,556,314 (2011 census)"
+mki,,,,,1816400,,,,,"Wikipedia, Thari language: 1,816,400 (2024)"
+guk,,,,,161000,,latn ethi,,,"Wikipedia, Gumuz language: 161,000 (2007 census)"
+bdm,,,,,54800,,,,,"Wikipedia, Yedina language: 54,800 (1993 census)"
+klw,,,,,2400,,,,,"Wikipedia, Lindu language: 2,400 (2000)"
+dim,,,,,10700,,,,,"Wikipedia, Dime language: 10,700 (2007 census)"
+nmi,,,,,1500,,,,,"Wikipedia, Nyam language: 1,500 (2006)"
+kzr,,,,,17000,,,,,"Wikipedia, Karang language: 17,000 (2007)"
 mni,,,,,,,mtei beng,,,
-az,,,,az,,az:9100000 ru:130000 ge:231436,latn cyrl,,,
+az,,,,az,,az:9100000 ru:130000 ge:231436,latn cyrl,,,LinguaMeta's figures for North Azerbaijani (azj): Azerbaijan and Russia; Georgia from its 2014 census. South Azerbaijani in Iran has its own page
 hak,,,,,,,hans hant latn,,,
 cdo,,,,,,,hans latn,,,
 cpx,,,,,,,hans latn,,,
@@ -92,7 +92,7 @@ bgq,,,,,,,deva arab,,,
 blt,,,,,,,tavt laoo,,,
 rmz,,,,,,,mymr beng,,,
 rmn,,,,,,,latn cyrl,,,
-khb,,,,,,,talu lana,,,
+khb,Tai Lü,,,,,,talu lana,,,
 ssy,,,,,,,latn ethi,,,
 lzz,,,,,,,latn geor,,,
 ess,,,,,,,latn cyrl,,,
@@ -126,9 +126,9 @@ enh,,,,,,,cyrl,,,
 clw,,,,,,,cyrl,,,
 kxk,,,,,,mm:21350,mymr,,,SIL estimate (Myanmar's 2014 census did not release language counts)
 kuf,,,,,,,latn laoo,,,
-shi,,,,,,,tfng latn arab,,,
+shi,Tashelhit,,,,,,tfng latn arab,,,
 bej,,,,,,,arab latn,,,
-shy,,,,,,,latn arab,,,
+shy,Shawiya,,,,,,latn arab,,,
 mrg,,,,,,,latn beng,,,
 gbl,,,,,,,gujr deva,,,
 dho,,,,,,,gujr deva,,,
@@ -223,7 +223,7 @@ nrm,,-,,,,,,,,"LinguaMeta copied Norman Wikipedia's autonym ('Normaund', nrm.wik
 bxr,,,,,353113,ru:353113,,,,"Hyperglot (2010 Russian Census, via Wikipedia Buryat language): 353,113 speakers; macrolanguage bua is not in the Index"
 bxu,,,,,65000,cn:65000,,,,"Hyperglot (via Wikipedia Buryat language): 65,000 speakers; macrolanguage bua is not in the Index"
 bxm,,,,,35000,mn:35000,,,,"Hyperglot (2010, via Wikipedia Buryat language): 35,000 speakers; macrolanguage bua is not in the Index"
-lth,,,,,116000,,,,,"LinguaMeta's 1.5 million is Acholi's (2014 census). Joshua Project 116,000; GRN 111,000"
+lth,,,,,116000,,,,,"LinguaMeta's 1.5 million is Acholi's (2014 census); Joshua Project: 116,000"
 pwr,,,,,325772,,,,,"LinguaMeta's 2 million matches Khandesi, Od and Wagdi. Wikipedia, Powari language: 325,772 (2011 census)"
 vas,,,,,187000,,,,,"LinguaMeta's 1.2 million matches Bhilali and Surjapuri. Wikipedia, Vasavi language: 187,000 (2011)"
 hac,,,,,300000,,,,,"LinguaMeta's 1.2 million matches Bakhtiari. Wikipedia, Gorani language: 300,000 (2008)"
@@ -235,3 +235,33 @@ qvo,,,,,-,,,,,"LinguaMeta gives each Kichwa variety (qud quw qvo qxl qup) 1.2 mi
 qxl,,,,,-,,,,,"LinguaMeta gives each Kichwa variety (qud quw qvo qxl qup) 1.2 million, more than all Kichwa (Wikipedia: 454,750); no figure for the variety"
 qup,,,,,-,,,,,"LinguaMeta gives each Kichwa variety (qud quw qvo qxl qup) 1.2 million, more than all Kichwa (Wikipedia: 454,750); no figure for the variety"
 sat,,,,,,,olck latn beng orya deva,,,
+ay,,,,,,+bo:770000 +pe:450010,,,,"Censuses: Bolivia 2024, language first learned to speak (more than 770,000); Peru 2017, mother tongue (450,010, UN Statistics Division). LinguaMeta: 2.3 million and 510,000 (CLDR)"
+to,Tongan,,,,,,,,,
+yua,Yucatec Maya,,,,,,,,,
+vmf,East Franconian,,,,,,,,,
+pfl,Palatine German,,,,,,,,,
+ksh,Colognian,,,,,,,,,
+vls,West Flemish,,,,,,,,,
+kek,Q'eqchi',,,,,,,,,
+caa,Ch'orti',,,,,,,,,
+miq,Miskito,,,,,,,,,
+kea,Cape Verdean Creole,,,,,,,,,
+mfe,Mauritian Creole,,,,,,,,,
+cri,Forro,,,,,,,,,
+krj,Karay-a,,,,,,,,,
+diq,Southern Zaza,,,,,,,,,
+kl,Greenlandic,,,,,,,,,
+my,Burmese,,,,,,,,,
+mos,Mooré,,,,,,,,,
+sid,Sidama,,,,,,,,,
+ace,Acehnese,,,,,,,,,
+mas,Maasai,,,,,,,,,
+tem,Temne,,,,,,,,,
+bin,Edo,,,,,,,,,
+li,Limburgish,,,,,,,,,
+kbp,Kabiye,,,,,,,,,
+mey,Hassaniya Arabic,,,,,,,,,
+pga,Juba Arabic,,,,,,,,,
+kxd,Brunei Malay,,,,,,,,,
+nat,Hungworo,,,,,,,,,
+cjy,Jin Chinese,,,,,,,,,
