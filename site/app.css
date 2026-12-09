@@ -357,11 +357,48 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .dbcols td:first-child { width: 1%; }
 @media (max-width: 560px) { .dbcols td, .dbcols th { padding-inline: 6px; } }
 .covtab { width: 100%; }
-.scripttab td { vertical-align: top; }
-.scripttab td:first-child { white-space: nowrap; }
-.scripttab td:nth-child(2) { width: 50%; }
-.scripttab .sx { display: block; margin-top: .45em; color: var(--muted); }
-.scripttab .sx span[lang] { color: var(--ink); font-size: 1.1em; }
+.ws-types { display: grid; gap: 14px; margin-top: 12px; }
+.ws-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.ws-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.about .ws-head h4 { margin: 0; font: 700 18px/1.2 var(--font-display); font-stretch: 88%; color: var(--ink); }
+.ws-meta { font: 500 12px var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.about .ws-desc { margin: 6px 0 12px; font-size: 15px; line-height: 1.5; color: var(--ink); max-width: 72ch; }
+.ws-exs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 680px) { .ws-exs { grid-template-columns: minmax(0, 1fr); } }
+.ws-ex { background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ws-ex-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 13px; line-height: 1.35; }
+.ws-ex-h b { font-weight: 600; color: var(--ink); }
+.ws-ex-h .muted { color: var(--muted); }
+.ws-ex-h bdi { color: var(--ink); font-size: 1.08em; }
+.ws-glyphs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ws-grp { display: inline-flex; align-items: center; gap: 6px; }
+.ws-g { display: inline-flex; flex-direction: column; align-items: center; min-width: 2.4em; padding: 4px 8px 5px; border: 1px solid var(--rule); border-radius: 5px; background: var(--surface); }
+.ws-g.res { border-color: color-mix(in srgb, var(--writing) 55%, var(--rule)); background: color-mix(in srgb, var(--writing) 8%, var(--surface)); }
+.ws-ch { font-size: 20px; line-height: 1.3; color: var(--ink); }
+.ws-rd { font-size: 12px; line-height: 1.25; color: var(--muted); text-align: center; white-space: nowrap; }
+.ws-rd small { display: block; font-size: 11px; }
+.ws-op { color: var(--muted); font-weight: 600; font-size: 14px; padding: 0 1px; }
+.ws-sep { width: 1px; height: 28px; background: var(--rule); margin: 0 4px; }
+@media (max-width: 480px) {
+  .ws-glyphs, .ws-grp { gap: 5px; }
+  .ws-g { min-width: 2.05em; padding: 4px 6px 5px; }
+  .ws-sep { display: none; }
+  .ws-grp + .ws-sep + .ws-grp { flex-basis: 100%; }
+}
+.about .ws-ex-p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); max-width: none; }
+.ws-ex-p bdi { color: var(--ink); font-size: 1.08em; }
+.ws-scripts { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 6px; }
+.ws-slab { font: 500 11px/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ws-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ws-chip { display: inline-flex; align-items: baseline; gap: 6px; font-size: 13px; line-height: 1.4; padding: 2px 9px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); text-decoration: none; }
+.ws-chip:hover, .ws-chip:focus-visible { border-color: var(--accent); color: var(--accent); }
+.ws-cnt { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ws-chip:hover .ws-cnt { color: var(--accent); }
+details.ws-more { margin-top: 2px; }
+details.ws-more > summary { display: inline-flex; font-size: 13px; font-weight: 600; color: var(--accent); padding: 2px 0; }
+details.ws-more > summary::after { content: " ▾"; font-size: 11px; margin-inline-start: 4px; }
+details.ws-more[open] > summary::after { content: " ▴"; }
+details.ws-more > .ws-chips { margin-top: 6px; }
 .covtab td.covbar, .covtab th.covbar { width: 34%; }
 .covtab tr.grp td { vertical-align: top; }
 .provtab td[rowspan] { vertical-align: top; font-weight: 600; }

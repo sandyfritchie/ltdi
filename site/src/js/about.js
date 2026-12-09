@@ -55,41 +55,113 @@ function validationSection() {
 }
 // How a service's languages are counted, said wherever a count appears (About, Charts, For providers)
 const COUNTING_NOTE = "Each count reflects the distinct languages in a provider's published list, linked on every language profile. Providers often list regional locales, separate scripts or sub-varieties as individual entries; we count each language once, so our totals are usually lower than a provider's headline number.";
-// Scripts by type (SIL's Writing Systems Technical Resources), with how many languages are written in each
+// Scripts by type (SIL's Writing Systems Technical Resources), with examples and counts in the Index
+// Each example: [scriptTitle, subtitleHtml, items, contextHtml]
+// Items: [glyph, readingHtml, opts?] or an operator string ('+', '=', '→', '|')
 const SCRIPT_TYPES = [
-  ['alphabet', 'Alphabet', 'Letters represent both consonants and vowels.', [
-    'Greek <span lang="el">λόγος</span> <i>logos</i>: <span lang="el">λ</span> l, <span lang="el">ό</span> o, <span lang="el">γ</span> g, <span lang="el">ο</span> o, <span lang="el">ς</span> s',
-    'Ol Chiki <span lang="sat">ᱥᱟᱱᱛᱟᱲᱤ</span> <i>santaṛi</i> ‘Santali’: <span lang="sat">ᱥ</span> s, <span lang="sat">ᱟ</span> a, <span lang="sat">ᱱ</span> n, <span lang="sat">ᱛ</span> t, <span lang="sat">ᱟ</span> a, <span lang="sat">ᱲ</span> ṛ, <span lang="sat">ᱤ</span> i']],
-  ['abugida', 'Abugida', 'Each letter represents a consonant with a built-in vowel, which diacritics change or remove.', [
-    'Devanagari <span lang="hi">क</span> ka, <span lang="hi">कि</span> ki, <span lang="hi">कु</span> ku, <span lang="hi">के</span> ke; <span lang="hi">क्</span> k, with the vowel removed',
-    'Canadian Syllabics (Inuktitut) <span lang="iu">ᐱ</span> pi, <span lang="iu">ᐳ</span> pu, <span lang="iu">ᐸ</span> pa: one shape, turned for each vowel']],
-  ['abjad', 'Abjad', 'Letters represent consonants; vowels are left out or shown with diacritics.', [
-    'Arabic <span lang="ar">كتب</span> ktb for <i>kataba</i> ‘he wrote’; with its vowels marked, <span lang="ar">كَتَبَ</span>',
-    'Syriac <span lang="syr">ܟܬܒ</span> ktb, the same root']],
-  ['syllabary', 'Syllabary', 'Each character represents a whole syllable.', [
-    'Japanese kana <span lang="ja">か</span> ka, <span lang="ja">き</span> ki, <span lang="ja">く</span> ku: no shape in common',
-    'Cherokee <span lang="chr">Ꭰ</span> a, <span lang="chr">Ꭱ</span> e, <span lang="chr">Ꭲ</span> i; <span lang="chr">ᏣᎳᎩ</span> <i>tsa-la-gi</i> ‘Cherokee’']],
-  ['logo-syllabary', 'Logo-syllabary', 'Characters represent words or parts of words, and some also represent sounds.', [
-    'Chinese <span lang="zh">妈</span> <i>mā</i> ‘mother’: <span lang="zh">女</span> ‘woman’ for the meaning, <span lang="zh">马</span> <i>mǎ</i> ‘horse’ for the sound',
-    'Japanese <span lang="ja">山</span> ‘mountain’, read <i>yama</i> as a Japanese word or <i>san</i> as a Chinese one']],
-  ['featural', 'Featural', 'The shapes of letters represent how each sound is made.', [
-    'Korean <span lang="ko">한</span> <i>han</i>: <span lang="ko">ㅎ</span> h, <span lang="ko">ㅏ</span> a and <span lang="ko">ㄴ</span> n in one block',
-    '<span lang="ko">ㄱ</span> g pictures the back of the tongue raised; <span lang="ko">ㅋ</span> k adds a stroke for the puff of air']],
+  ['alphabet', 'Alphabet',
+    'Consonants and vowels are written as separate, equal letters in sequence. Because each sound gets its own letter, most alphabets need only 20 to 40 characters.',
+    [
+      ['Greek', '<bdi lang="el">λόγος</bdi> <i>lógos</i> ‘word’',
+        [['λ', 'l', { lang: 'el' }], ['ό', 'o', { lang: 'el' }], ['γ', 'g', { lang: 'el' }], ['ο', 'o', { lang: 'el' }], ['ς', 's', { lang: 'el' }]],
+        'Every consonant and vowel appears as an independent letter from left to right. Latin and Cyrillic work the same way.'],
+      ['Georgian', '<bdi lang="ka">ენა</bdi> <i>ena</i> ‘language’',
+        [['ე', 'e', { lang: 'ka' }], ['ნ', 'n', { lang: 'ka' }], ['ა', 'a', { lang: 'ka' }]],
+        'Alphabets don’t have to resemble Latin or have capital letters: modern Georgian uses a single case and maps each letter directly to one sound.'],
+    ]],
+  ['abugida', 'Abugida',
+    'Each base letter encodes a consonant with a built-in default vowel. Attached marks—or systematic rotations of the shape—change or remove that vowel.',
+    [
+      ['Devanagari', 'Hindi',
+        [['क', 'ka', { lang: 'hi' }], ['कि', 'ki', { lang: 'hi' }], ['कु', 'ku', { lang: 'hi' }], ['के', 'ke', { lang: 'hi' }], ['क्', 'k', { lang: 'hi' }]],
+        'Bare <bdi lang="hi">क</bdi> already reads <i>ka</i>. Vowel marks attach around it to change the vowel, while a stroke underneath (<i>halant</i>) strips the vowel away.'],
+      ['Canadian Syllabics', 'Inuktitut',
+        [['ᐱ', 'pi', { lang: 'iu' }], ['ᐳ', 'pu', { lang: 'iu' }], ['ᐸ', 'pa', { lang: 'iu' }], ['ᑉ', 'p', { lang: 'iu' }]],
+        'Instead of adding diacritics, one consonant shape rotates for each vowel—up for <i>i</i>, right for <i>u</i>, left for <i>a</i>—with a smaller raised form for bare <i>p</i>.'],
+    ]],
+  ['abjad', 'Abjad',
+    'Letters primarily write consonants (and long vowels). Readers infer short vowels from context, though optional marks can show them explicitly.',
+    [
+      ['Arabic', 'root <bdi lang="ar" dir="rtl">كتب</bdi> <i>k–t–b</i> · right to left',
+        [['كتب', '<i>k–t–b</i>', { lang: 'ar', dir: 'rtl' }], '→', ['كَتَبَ', '<i>kataba</i> ‘wrote’', { lang: 'ar', dir: 'rtl', res: true }], ['كُتُب', '<i>kutub</i> ‘books’', { lang: 'ar', dir: 'rtl', res: true }]],
+        'Everyday text writes only the consonant root; short-vowel marks are added in dictionaries, children’s books and religious texts.'],
+      ['Hebrew', 'root <bdi lang="he" dir="rtl">ספר</bdi> <i>s–f–r</i> · right to left',
+        [['ספר', '<i>s–f–r</i>', { lang: 'he', dir: 'rtl' }], '→', ['סֵפֶר', '<i>sefer</i> ‘book’', { lang: 'he', dir: 'rtl', res: true }], ['סַפָּר', '<i>sapar</i> ‘barber’', { lang: 'he', dir: 'rtl', res: true }]],
+        'Without vowel dots (<i>niqqud</i>), the same three consonant letters spell different words; readers tell them apart from the sentence.'],
+    ]],
+  ['syllabary', 'Syllabary',
+    'Each character represents a whole syllable—usually a consonant plus a vowel—with no shared base shape linking syllables that start with the same consonant.',
+    [
+      ['Japanese kana', 'hiragana',
+        [['か', 'ka', { lang: 'ja' }], ['き', 'ki', { lang: 'ja' }], ['く', 'ku', { lang: 'ja' }], ['け', 'ke', { lang: 'ja' }], ['こ', 'ko', { lang: 'ja' }]],
+        'Unlike an abugida, these five <i>k-</i> syllables share no common consonant shape—each is learned as an unrelated sign.'],
+      ['Cherokee', '<bdi lang="chr">ᏣᎳᎩ</bdi> <i>Tsalagi</i> ‘Cherokee’',
+        [['Ꮳ', 'tsa', { lang: 'chr' }], '+', ['Ꮃ', 'la', { lang: 'chr' }], '+', ['Ꭹ', 'gi', { lang: 'chr' }], '=', ['ᏣᎳᎩ', '<i>Tsalagi</i>', { lang: 'chr', res: true }]],
+        'Three syllable signs spell the language’s own name. Because Cherokee has about 85 distinct syllables, every one fits into a compact syllabary.'],
+    ]],
+  ['logo-syllabary', 'Logo-syllabary',
+    'Characters represent words or units of meaning (morphemes), often pairing a meaning clue with a phonetic clue—or combining meaning signs with syllabic ones.',
+    [
+      ['Han', 'Chinese phono-semantic compound',
+        [['女', '‘woman’<small>meaning</small>', { lang: 'zh' }], '+', ['马', '<i>mǎ</i> ‘horse’<small>sound</small>', { lang: 'zh' }], '=', ['妈', '<i>mā</i><small>‘mother’</small>', { lang: 'zh', res: true }]],
+        'Most Chinese characters pair a meaning radical with a sound hint. Because they encode meaning, Mandarin and Cantonese readers can read the same text.'],
+      ['Japanese', 'kanji + kana',
+        [['食', '‘eat’<small>kanji</small>', { lang: 'ja' }], '+', ['べる', '<i>-beru</i><small>kana</small>', { lang: 'ja' }], '=', ['食べる', '<i>taberu</i><small>‘to eat’</small>', { lang: 'ja', res: true }]],
+        'Japanese blends Han characters (<i>kanji</i>) for word stems with syllabic <i>kana</i> for grammar—here <bdi lang="ja">食</bdi> gives the meaning and <bdi lang="ja">べる</bdi> marks the verb ending.'],
+    ]],
+  ['featural', 'Featural',
+    'Letter shapes systematically reflect how each sound is made in the mouth—such as tongue position and airflow—rather than using arbitrary symbols.',
+    [
+      ['Hangul', 'Korean phonetic shapes',
+        [[['ㄱ', 'g', { lang: 'ko' }], '→', ['ㅋ', 'k', { lang: 'ko' }]], '|', [['ㄴ', 'n', { lang: 'ko' }], '→', ['ㄷ', 'd', { lang: 'ko' }], '→', ['ㅌ', 't', { lang: 'ko' }]]],
+        '<bdi lang="ko">ㄱ</bdi> traces the back of the tongue raised to the soft palate, and <bdi lang="ko">ㄴ</bdi> shows the tongue tip behind the teeth; extra strokes mark harder stops or a puff of air.'],
+      ['Hangul', 'syllable blocks',
+        [['ㅎ', 'h', { lang: 'ko' }], '+', ['ㅏ', 'a', { lang: 'ko' }], '+', ['ㄴ', 'n', { lang: 'ko' }], '=', ['한', '<i>han</i>', { lang: 'ko', res: true }]],
+        'Instead of writing letters in a flat line, Hangul stacks each syllable’s letters into a square block—so <bdi lang="ko">한글</bdi> (<i>Hangul</i>) packs six letters into two blocks.'],
+    ]],
 ];
+function wsToken(it) {
+  if (it === '|') return '<span class="ws-sep" aria-hidden="true"></span>';
+  if (typeof it === 'string') return `<span class="ws-op" aria-hidden="true">${esc(it)}</span>`;
+  if (Array.isArray(it[0])) return `<span class="ws-grp">${it.map(wsToken).join('')}</span>`;
+  const [ch, rd, o = {}] = it;
+  const attrs = `${o.lang ? ` lang="${o.lang}"` : ''}${o.dir ? ` dir="${o.dir}"` : ''}`;
+  return `<span class="ws-g${o.res ? ' res' : ''}"><bdi class="ws-ch"${attrs}>${esc(ch)}</bdi><span class="ws-rd">${rd}</span></span>`;
+}
+function wsExample([title, sub, items, note]) {
+  return `<div class="ws-ex"><div class="ws-ex-h"><b>${esc(title)}</b>${sub ? `<span class="muted">${sub}</span>` : ''}</div><div class="ws-glyphs">${items.map(wsToken).join('')}</div><p class="ws-ex-p">${note}</p></div>`;
+}
 function scriptSection() {
   const T = DATA.script_table || {}, by = {};
   for (const l of LANGS) for (const sc of l._sc) (by[sc] = by[sc] || []).push(l);
-  // each script on its line, most used first: its count linking to the ranking filtered by it, or the one language
-  // written in it, linking to that language's page
-  const line = sc => { const ls = by[sc], n = esc(scriptName((DATA.script_names || {})[sc] || sc));
-    return ls.length === 1 ? `${n}: <a href="${LH(ls[0].code)}">${esc(ls[0].name)}</a>`
-      : `${n}: <a href="#ranking?sc=${sc}">${ls.length.toLocaleString()}</a>`; };
-  const rows = SCRIPT_TYPES.map(([k, label, how, ex]) => [label, how, ex, (T[k] || []).filter(sc => by[sc]).sort((a, b) => by[b].length - by[a].length)])
-    .filter(([, , , scs]) => scs.length).map(([label, how, ex, scs]) =>
-    `<tr><td><b>${label}</b></td><td>${how}${ex.map(e => `<span class="sx">${e}</span>`).join('')}</td><td>${scs.map(line).join('<br>')}</td></tr>`).join('');
+  const CHIP_LIMIT = 9;
+  // each script links to the ranking filtered by it, or directly to its sole language
+  const chip = sc => {
+    const ls = by[sc], name = scriptName((DATA.script_names || {})[sc] || sc);
+    if (ls.length === 1) {
+      const same = ls[0].name.toLowerCase() === name.toLowerCase();
+      return `<a class="ws-chip" href="${LH(ls[0].code)}" title="${esc(`View ${ls[0].name} (only language in the Index written in ${name})`)}">${esc(name)} <span class="ws-cnt">${same ? '1' : esc(ls[0].name)}</span></a>`;
+    }
+    return `<a class="ws-chip" href="#ranking?sc=${sc}" title="${esc(`Filter ranking by ${name} (${ls.length.toLocaleString()} languages)`)}">${esc(name)} <span class="ws-cnt">${ls.length.toLocaleString()}</span></a>`;
+  };
+  const cards = SCRIPT_TYPES.map(([k, label, how, exs]) => {
+    const scs = (T[k] || []).filter(sc => by[sc]).sort((a, b) => by[b].length - by[a].length);
+    if (!scs.length) return '';
+    const langN = new Set(scs.flatMap(sc => by[sc].map(l => l.code))).size;
+    const meta = `${scs.length} ${scs.length === 1 ? 'script' : 'scripts'} · ${langN.toLocaleString()} ${langN === 1 ? 'language' : 'languages'}`;
+    const cut = scs.length > CHIP_LIMIT + 2 ? CHIP_LIMIT : scs.length;
+    const shown = scs.slice(0, cut).map(chip).join('');
+    const rest = scs.slice(cut).map(chip).join('');
+    return `<section class="ws-card">
+      <div class="ws-head"><h4>${esc(label)}</h4><span class="ws-meta">${meta}</span></div>
+      <p class="ws-desc">${how}</p>
+      <div class="ws-exs">${exs.map(wsExample).join('')}</div>
+      <div class="ws-scripts"><span class="ws-slab">Scripts</span><div class="ws-chips">${shown}</div>${rest ? `<details class="more ws-more"><summary>Show ${scs.length - cut} more scripts</summary><div class="ws-chips">${rest}</div></details>` : ''}</div>
+    </section>`;
+  }).filter(Boolean).join('');
   return `<h3>Writing systems</h3>
-    <p>Scripts by type, from SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a>, with the number of languages in the Index written in each.</p>
-    <div class="tablebox"><table class="covtab scripttab"><thead><tr><th>Type</th><th>How it works</th><th>Scripts (languages)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    <p>Scripts grouped by type using SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a>. Select any script to filter the Ranking by languages written in it.</p>
+    <div class="ws-types">${cards}</div>`;
 }
 
 export const CORRECTIONS_EMAIL = 'corrections@langtechindex.org';
