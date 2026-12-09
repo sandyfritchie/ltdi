@@ -2766,12 +2766,24 @@ function validationSection() {
 const COUNTING_NOTE = "Each count reflects the distinct languages in a provider's published list, linked on every language profile. Providers often list regional locales, separate scripts or sub-varieties as individual entries; we count each language once, so our totals are usually lower than a provider's headline number.";
 // Scripts by type (SIL's Writing Systems Technical Resources), with how many languages are written in each
 const SCRIPT_TYPES = [
-  ['alphabet', 'Alphabet', 'Letters represent both consonants and vowels.'],
-  ['abugida', 'Abugida', 'Each letter represents a consonant with a built-in vowel, which diacritics change or remove.'],
-  ['abjad', 'Abjad', 'Letters represent consonants; vowels are left out or shown with diacritics.'],
-  ['syllabary', 'Syllabary', 'Each character represents a whole syllable.'],
-  ['logo-syllabary', 'Logo-syllabary', 'Characters represent words or parts of words, and some also represent sounds.'],
-  ['featural', 'Featural', 'The shapes of letters represent how each sound is made.'],
+  ['alphabet', 'Alphabet', 'Letters represent both consonants and vowels.', [
+    'Greek <span lang="el">λόγος</span> <i>logos</i>: <span lang="el">λ</span> l, <span lang="el">ό</span> o, <span lang="el">γ</span> g, <span lang="el">ο</span> o, <span lang="el">ς</span> s',
+    'Ol Chiki <span lang="sat">ᱥᱟᱱᱛᱟᱲᱤ</span> <i>santaṛi</i> ‘Santali’: <span lang="sat">ᱥ</span> s, <span lang="sat">ᱟ</span> a, <span lang="sat">ᱱ</span> n, <span lang="sat">ᱛ</span> t, <span lang="sat">ᱟ</span> a, <span lang="sat">ᱲ</span> ṛ, <span lang="sat">ᱤ</span> i']],
+  ['abugida', 'Abugida', 'Each letter represents a consonant with a built-in vowel, which diacritics change or remove.', [
+    'Devanagari <span lang="hi">क</span> ka, <span lang="hi">कि</span> ki, <span lang="hi">कु</span> ku, <span lang="hi">के</span> ke; <span lang="hi">क्</span> k, with the vowel removed',
+    'Canadian Syllabics (Inuktitut) <span lang="iu">ᐱ</span> pi, <span lang="iu">ᐳ</span> pu, <span lang="iu">ᐸ</span> pa: one shape, turned for each vowel']],
+  ['abjad', 'Abjad', 'Letters represent consonants; vowels are left out or shown with diacritics.', [
+    'Arabic <span lang="ar">كتب</span> ktb for <i>kataba</i> ‘he wrote’; with its vowels marked, <span lang="ar">كَتَبَ</span>',
+    'Syriac <span lang="syr">ܟܬܒ</span> ktb, the same root']],
+  ['syllabary', 'Syllabary', 'Each character represents a whole syllable.', [
+    'Japanese kana <span lang="ja">か</span> ka, <span lang="ja">き</span> ki, <span lang="ja">く</span> ku: no shape in common',
+    'Cherokee <span lang="chr">Ꭰ</span> a, <span lang="chr">Ꭱ</span> e, <span lang="chr">Ꭲ</span> i; <span lang="chr">ᏣᎳᎩ</span> <i>tsa-la-gi</i> ‘Cherokee’']],
+  ['logo-syllabary', 'Logo-syllabary', 'Characters represent words or parts of words, and some also represent sounds.', [
+    'Chinese <span lang="zh">妈</span> <i>mā</i> ‘mother’: <span lang="zh">女</span> ‘woman’ for the meaning, <span lang="zh">马</span> <i>mǎ</i> ‘horse’ for the sound',
+    'Japanese <span lang="ja">山</span> ‘mountain’, read <i>yama</i> as a Japanese word or <i>san</i> as a Chinese one']],
+  ['featural', 'Featural', 'The shapes of letters represent how each sound is made.', [
+    'Korean <span lang="ko">한</span> <i>han</i>: <span lang="ko">ㅎ</span> h, <span lang="ko">ㅏ</span> a and <span lang="ko">ㄴ</span> n in one block',
+    '<span lang="ko">ㄱ</span> g pictures the back of the tongue raised; <span lang="ko">ㅋ</span> k adds a stroke for the puff of air']],
 ];
 function scriptSection() {
   const T = DATA.script_table || {}, by = {};
@@ -2779,11 +2791,11 @@ function scriptSection() {
   // each script on its line, most used first: its count linking to the ranking filtered by it, or the one language
   // written in it, linking to that language's page
   const line = sc => { const ls = by[sc], n = esc(scriptName((DATA.script_names || {})[sc] || sc));
-    return ls.length === 1 ? `${n} (<a href="${LH(ls[0].code)}">${esc(ls[0].name)}</a>)`
-      : `${n} (<a href="#ranking?sc=${sc}">${ls.length.toLocaleString()}</a>)`; };
-  const rows = SCRIPT_TYPES.map(([k, label, how]) => [label, how, (T[k] || []).filter(sc => by[sc]).sort((a, b) => by[b].length - by[a].length)])
-    .filter(([, , scs]) => scs.length).map(([label, how, scs]) =>
-    `<tr><td><b>${label}</b></td><td>${how}</td><td>${scs.map(line).join('<br>')}</td></tr>`).join('');
+    return ls.length === 1 ? `${n}: <a href="${LH(ls[0].code)}">${esc(ls[0].name)}</a>`
+      : `${n}: <a href="#ranking?sc=${sc}">${ls.length.toLocaleString()}</a>`; };
+  const rows = SCRIPT_TYPES.map(([k, label, how, ex]) => [label, how, ex, (T[k] || []).filter(sc => by[sc]).sort((a, b) => by[b].length - by[a].length)])
+    .filter(([, , , scs]) => scs.length).map(([label, how, ex, scs]) =>
+    `<tr><td><b>${label}</b></td><td>${how}${ex.map(e => `<span class="sx">${e}</span>`).join('')}</td><td>${scs.map(line).join('<br>')}</td></tr>`).join('');
   return `<h3>Writing systems</h3>
     <p>Scripts by type, from SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a>, with the number of languages in the Index written in each.</p>
     <div class="tablebox"><table class="covtab scripttab"><thead><tr><th>Type</th><th>How it works</th><th>Scripts (languages)</th></tr></thead><tbody>${rows}</tbody></table></div>`;

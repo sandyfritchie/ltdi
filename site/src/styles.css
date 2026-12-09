@@ -289,7 +289,9 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .covtab { width: 100%; }
 .scripttab td { vertical-align: top; }
 .scripttab td:first-child { white-space: nowrap; }
-.scripttab td:nth-child(2) { width: 32%; }
+.scripttab td:nth-child(2) { width: 50%; }
+.scripttab .sx { display: block; margin-top: .45em; color: var(--muted); }
+.scripttab .sx span[lang] { color: var(--ink); font-size: 1.1em; }
 .covtab td.covbar, .covtab th.covbar { width: 34%; }
 .covtab tr.grp td { vertical-align: top; }
 .provtab td[rowspan] { vertical-align: top; font-weight: 600; }
