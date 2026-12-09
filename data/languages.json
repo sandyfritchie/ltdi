@@ -72816,7 +72816,7 @@
   "iso_639_3": "doc",
   "glottocode": "nort2735",
   "scope": "LANGUAGE",
-  "speakers": 1500000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn"
@@ -72828,7 +72828,7 @@
    {
     "code": "cn",
     "name": "China",
-    "speakers": 1500000,
+    "speakers": null,
     "scripts": [
      "latn"
     ]
@@ -72842,12 +72842,7 @@
   ],
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/doc.json",
-  "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/doc.json",
-   "date": "",
-   "note": "The sum of its figures by country, from Google Research; no dates given"
-  },
+  "speakers_source": null,
   "note": "",
   "extinct": false,
   "endangerment": "vulnerable",
@@ -135663,7 +135658,7 @@
   "iso_639_3": "kmc",
   "glottocode": "sout2741",
   "scope": "LANGUAGE",
-  "speakers": 1500000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn"
@@ -135675,7 +135670,7 @@
    {
     "code": "cn",
     "name": "China",
-    "speakers": 1500000,
+    "speakers": null,
     "scripts": [
      "latn"
     ]
@@ -135683,12 +135678,7 @@
   ],
   "region": "Rest of Asia",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kmc.json",
-  "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/kmc.json",
-   "date": "",
-   "note": "The sum of its figures by country, from Google Research; no dates given"
-  },
+  "speakers_source": null,
   "note": "",
   "extinct": false,
   "endangerment": "not_endangered",

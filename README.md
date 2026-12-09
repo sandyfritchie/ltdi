@@ -33,6 +33,7 @@ python -m ltdi.wikipedia_speakers --l2   # first- plus second-language totals fo
 python -m ltdi.qq              # scripts from QQ where LinguaMeta has none -> data/qq.csv (pip install qwanqwa)
 python -m ltdi.backbone        # every LinguaMeta language (macrolanguage rules in config/macrolanguages.csv)
 python tools/check_speakers.py # counts more than 10x off Wikipedia's -> .cache/speaker_check.csv, to check
+python tools/speaker_copies.py # counts shared by related languages in one country, not yet seen (--write records them)
                                #   and correct in config/language_overrides.csv
 python -m ltdi.collectors      # the collectors -> data/records/*.csv (git, plus the sites each one names)
 python -m ltdi.collectors --monthly   # the slow Hugging Face and Wikipedia ones (GitHub Actions, monthly)
