@@ -131,7 +131,7 @@ export async function need(...codes) {
     }));
     DATA.facts[c] = decode({ ...facts, ...d.facts });
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
-                       glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, speakers_source: d.speakers_source,
+                       glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, speakers_source: d.speakers_source, speakers_note: d.speakers_note,
                        samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [], doc: d.doc,
                        ...(d.vn ? { vn: d.vn } : {}) });
     // each opportunity's fields as most languages have them (DATA.opp_usual), then its own

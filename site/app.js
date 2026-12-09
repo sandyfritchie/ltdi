@@ -128,7 +128,7 @@ async function need(...codes) {
     }));
     DATA.facts[c] = decode({ ...facts, ...d.facts });
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
-                       glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, speakers_source: d.speakers_source,
+                       glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, speakers_source: d.speakers_source, speakers_note: d.speakers_note,
                        samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [], doc: d.doc,
                        ...(d.vn ? { vn: d.vn } : {}) });
     // each opportunity's fields as most languages have them (DATA.opp_usual), then its own
@@ -1753,7 +1753,9 @@ function peoplePanel(l) {
     sp && f.reach_voice_share && [people(sp * f.reach_voice_share.value), 'online'],
     wp && [big(wp), 'Wikipedia page views a year'],
     f.mobile_android_share && f.mobile_ios_share && [`${pct(f.mobile_android_share.value)} / ${pct(f.mobile_ios_share.value)}`, 'Android / iOS']].filter(Boolean);
-  return `<section class="ipanel ppl"><div class="dgrid" style="--n:${stats.length}">${stats.map(([n, lab]) => `<div class="pstat"><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
+  // the speaker count's source, where it isn't LinguaMeta's, on hover over the count and its label
+  const tip = (lab) => lab === 'speakers' && sp && l.speakers_note ? ` title="${esc(l.speakers_note)}"` : '';
+  return `<section class="ipanel ppl"><div class="dgrid" style="--n:${stats.length}">${stats.map(([n, lab]) => `<div class="pstat"${tip(lab)}><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
 // The second: its writing. The script as a heading over a sentence written in it; a few words spoken
 // "Script Devanagari (abugida)": the type from SIL, with a line on what it means on hover; none for

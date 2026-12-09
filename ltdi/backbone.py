@@ -285,7 +285,7 @@ def add_wikipedia_count(lang: dict, row: dict) -> None:
                                "note": f"{row['article']} article; LinguaMeta gives no figure"}
     when = f", {row['date']}" if row["date"] else ""
     src = f"Speaker count from Wikipedia's {row['article']} article ({lang['speakers']:,}{when})."
-    lang["note"] = f"{lang['note']} {src}".strip()
+    lang["speakers_note"] = src  # shown on hover over the count
 
 
 def add_second_language(lang: dict, row: dict) -> None:
@@ -301,7 +301,7 @@ def add_second_language(lang: dict, row: dict) -> None:
                                "note": f"{row['article']} article: first- and second-language speakers"
                                        + (f", larger than the {old:,} otherwise used" if old else "")}
     src = f"Speaker count, first and second language, from Wikipedia's {row['article']} article ({total:,})."
-    lang["note"] = f"{lang['note']} {src}".strip()
+    lang["speakers_note"] = src  # shown on hover over the count
 
 
 def held_scripts() -> set[str]:
