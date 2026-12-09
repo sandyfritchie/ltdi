@@ -2774,9 +2774,16 @@ const SCRIPT_TYPES = [
   ['featural', 'Featural', 'The shapes of letters represent how each sound is made.'],
 ];
 function scriptSection() {
-  const T = DATA.script_table || {};
-  const rows = SCRIPT_TYPES.filter(([k]) => (T[k] || []).length).map(([k, label, how]) =>
-    `<tr><td><b>${label}</b></td><td>${how}</td><td>${T[k].map(([n, c]) => `${esc(scriptName(n))} (${c.toLocaleString()})`).join(', ')}</td></tr>`).join('');
+  const T = DATA.script_table || {}, by = {};
+  for (const l of LANGS) for (const sc of l._sc) (by[sc] = by[sc] || []).push(l);
+  // each script on its line, most used first: its count linking to the ranking filtered by it, or the one language
+  // written in it, linking to that language's page
+  const line = sc => { const ls = by[sc], n = esc(scriptName((DATA.script_names || {})[sc] || sc));
+    return ls.length === 1 ? `${n} (<a href="${LH(ls[0].code)}">${esc(ls[0].name)}</a>)`
+      : `${n} (<a href="#ranking?sc=${sc}">${ls.length.toLocaleString()}</a>)`; };
+  const rows = SCRIPT_TYPES.map(([k, label, how]) => [label, how, (T[k] || []).filter(sc => by[sc]).sort((a, b) => by[b].length - by[a].length)])
+    .filter(([, , scs]) => scs.length).map(([label, how, scs]) =>
+    `<tr><td><b>${label}</b></td><td>${how}</td><td>${scs.map(line).join('<br>')}</td></tr>`).join('');
   return `<h3>Writing systems</h3>
     <p>Scripts by type, from SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a>, with the number of languages in the Index written in each.</p>
     <div class="tablebox"><table class="covtab scripttab"><thead><tr><th>Type</th><th>How it works</th><th>Scripts (languages)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
