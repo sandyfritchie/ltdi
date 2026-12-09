@@ -29,6 +29,7 @@ open speech datasets, the Hugging Face Hub and public benchmarks.
 
 ```
 python -m ltdi.wikipedia_speakers   # speaker counts from Wikipedia infoboxes where LinguaMeta has none
+python -m ltdi.wikipedia_speakers --l2   # first- plus second-language totals for the 250 most spoken
 python -m ltdi.qq              # scripts from QQ where LinguaMeta has none -> data/qq.csv (pip install qwanqwa)
 python -m ltdi.backbone        # every LinguaMeta language (macrolanguage rules in config/macrolanguages.csv)
 python tools/check_speakers.py # counts more than 10x off Wikipedia's -> .cache/speaker_check.csv, to check
@@ -606,6 +607,13 @@ the coalition workstream it fits.
   infoboxes fill 834 of those counts (most of the rest are extinct, or their article covers several languages). QQ gives
   scripts for about 690 more; another 71 are held in `config/qq_scripts_held.csv` until checked (several scripts, or a
   rare one): remove a row once checked, and put any correction in `config/language_overrides.csv` (scripts column). Without speakers, opportunities can't be ranked by reach.
+- Speaker counts aim to count everyone who speaks the language. For the 250 most spoken, Wikipedia's first- plus
+  second-language total (`data/wikipedia_l2.csv`) is used where larger than LinguaMeta's; per-country counts stay
+  LinguaMeta's. Countries Glottolog lists that LinguaMeta doesn't are added without a count (constructed languages
+  excepted), and count toward online reach only for a language with no other countries.
+- Umbrella macrolanguages whose resources are filed under their members (Pashto, Cree, Inupiaq, Fula, Ojibwa, Sardinian,
+  Kanuri, Kongo: `[macrolanguage]` in `config/methodology.toml`) take their most-spoken member's value for an indicator
+  they have none of, or 0.
 - Published quality discounts a service where it's poor, but only where it was measured independently in the
   last two years (`quality_year` and `quality_by` in `config/services.csv`). Vendors' own recent figures
   (ElevenLabs' and AssemblyAI's WER bands) are shown but not scored. Results more than two years old, such as
@@ -625,6 +633,9 @@ the coalition workstream it fits.
   and gives a level for some widely used languages LinguaMeta doesn't assess (reviewed by the project lead).
   Where LinguaMeta gives no level, Glottolog's current one is used (`ltdi/glottolog.py`, release pinned), unless
   its assessment names a different variety; a macrolanguage with none takes its most-spoken absorbed member's.
+  Where LinguaMeta, Glottolog and the UNESCO Atlas (from Wikidata's P1999) differ by more than one step, the level
+  was reviewed (December 2026; `data/checks/endangerment_review.csv`): the middle of the three where all exist,
+  otherwise Glottolog's when it assesses the language itself, except where it calls a language with speakers extinct.
 - A language listed as extinct but with speakers recorded is "Revitalizing" (Cornish, Manx, Wampanoag), or takes
   Glottolog's level where that isn't extinct; second-language-only languages (N'Ko) get no level.
 - A language is extinct when LinguaMeta's endangerment level says so and no speaker count is recorded (a few languages

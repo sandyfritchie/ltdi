@@ -74,6 +74,13 @@ def names() -> dict[str, str]:
 
 
 @lru_cache(maxsize=1)
+def countries() -> dict[str, list[str]]:
+    """{glottocode: the countries Glottolog lists it as spoken in, lower-case ISO 3166 codes}"""
+    with (_root() / "cldf" / "languages.csv").open(encoding="utf-8") as f:
+        return {r["ID"]: [c.lower() for c in r["Countries"].split(";") if c] for r in csv.DictReader(f) if r["Countries"]}
+
+
+@lru_cache(maxsize=1)
 def classification() -> dict[str, list[str]]:
     """{glottocode: its ancestors' glottocodes, family first}; isolates and unclassified languages have none.
     Glottolog's classification value is the path from the top-level family down to the parent."""

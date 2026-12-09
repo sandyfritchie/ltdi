@@ -303,3 +303,9 @@ technologies = ["keyboard", "mt", "llm", "interface", "ocr", "proofing", "locale
 # aloud, which readers of it understand, but it isn't how they speak, so the standard's score counts at this
 # share of its value (a floor under the variety's own)
 partial = { tts = 0.5 }
+
+[macrolanguage]
+# Umbrella macrolanguages whose records are mostly filed under their members (Pashto's web text under Southern
+# Pashto): an indicator with no value of its own, or 0, takes its most-spoken member's that has one. Not for a
+# macrolanguage that stands for its standard (Arabic, Malay, Persian, Swahili), whose members are other languages
+fill_from_members = ["ps", "cr", "ik", "ff", "oj", "sc", "kr", "kg"]

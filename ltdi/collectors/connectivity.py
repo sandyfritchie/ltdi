@@ -159,7 +159,10 @@ def collect() -> list[Record]:
         # Weight countries by their speakers; where a language has a speaker total but no count for any
         # country, by each listed country's population instead
         by_pop = l.get("speakers") and not any(c.get("speakers") for c in l["countries"])
-        for c in l["countries"]:
+        # countries added from Glottolog without a count weigh in only for a language with no others
+        # (a whole country's population would otherwise swamp a small language's)
+        listed = [c for c in l["countries"] if c.get("source") != "glottolog"] or l["countries"]
+        for c in listed:
             r = rates(data.get(c["code"], {}))
             pop = (data.get(c["code"], {}).get("population") or [(0, 0)])[-1][1]
             w = pop if by_pop else c.get("speakers")

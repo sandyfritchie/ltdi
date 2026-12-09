@@ -270,6 +270,17 @@ def add_wikipedia_count(lang: dict, row: dict) -> None:
     lang["note"] = f"{lang['note']} {src}".strip()
 
 
+def add_second_language(lang: dict, row: dict) -> None:
+    """Total speakers, first and second language, from Wikipedia (ltdi.wikipedia_speakers --l2), where larger
+    than LinguaMeta's count, which is often first-language only (Hausa, Lingala). Per-country counts are kept."""
+    total = int(row["total"])
+    if total <= (lang["speakers"] or 0):
+        return
+    lang["speakers"] = total
+    src = f"Speaker count, first and second language, from Wikipedia's {row['article']} article ({total:,})."
+    lang["note"] = f"{lang['note']} {src}".strip()
+
+
 def held_scripts() -> set[str]:
     path = CONFIG / "qq_scripts_held.csv"
     if not path.exists():
@@ -372,6 +383,10 @@ def main() -> None:
     if (DATA / "wikipedia_speakers.csv").exists():
         with (DATA / "wikipedia_speakers.csv").open(encoding="utf-8") as f:
             wiki = {r["code"]: r for r in csv.DictReader(f)}
+    l2 = {}
+    if (DATA / "wikipedia_l2.csv").exists():
+        with (DATA / "wikipedia_l2.csv").open(encoding="utf-8") as f:
+            l2 = {r["code"]: r for r in csv.DictReader(f)}
     qq = {}
     if (DATA / "qq.csv").exists():
         with (DATA / "qq.csv").open(encoding="utf-8") as f:
@@ -379,8 +394,9 @@ def main() -> None:
     held = held_scripts()
     reviewed = endangerment_overrides()
     levels = endangerment() | reviewed
-    from .glottolog import aes, iso_to_glottocode, suspect
+    from .glottolog import aes, classification, countries as glotto_countries, iso_to_glottocode, suspect
     glotto = aes()
+    g_countries = glotto_countries()
     iso_gc = iso_to_glottocode()
     members: dict[str, list[str]] = {}
     for m, unit in absorbed_by().items():
@@ -420,6 +436,20 @@ def main() -> None:
             lang["glottocode"] = recs.get(m, {}).get("glottocode") or iso_gc.get(recs.get(m, {}).get("iso_639_3_code") or "")
         if not lang["speakers"] and row.get("speakers") != "-" and code in wiki:
             add_wikipedia_count(lang, wiki[code])
+        if code in l2 and not row.get("speakers"):  # not where an override gives a reviewed count
+            add_second_language(lang, l2[code])
+        # the countries Glottolog lists that LinguaMeta doesn't, without a count (Northern Sami's Sweden and
+        # Finland, Hausa's Niger): where it's spoken, for the map and country pages. Not where an override
+        # gives the whole list
+        # Constructed languages have no homeland (Glottolog lists Esperanto in Poland, where it was created)
+        artificial = (classification().get(lang.get("glottocode") or "") or [""])[0] == "arti1236"
+        if not artificial and not (row.get("countries") and not row["countries"].startswith("+")):
+            have = {c["code"] for c in lang["countries"]}
+            for cc in g_countries.get(lang.get("glottocode") or "", []):
+                if cc not in have and cc not in NOT_PLACES and len(cc) == 2:
+                    lang["countries"].append({"code": cc, "name": COUNTRY.get(cc) or locales.get(cc, {}).get("name", cc),
+                                              "speakers": None, "source": "glottolog"})
+                    have.add(cc)
         level, source = levels.get(code, ""), "review" if code in reviewed else "linguameta"
         if not level and lang.get("glottocode") in glotto:
             g_level, comment = glotto[lang["glottocode"]]

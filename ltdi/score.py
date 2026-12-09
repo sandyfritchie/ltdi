@@ -409,6 +409,34 @@ def stale_quality(cfg: dict) -> set[str]:
             and (sv.get("quality") or sv["role"] == "measured")}
 
 
+def fill_from_members(by_lang: dict[str, dict[str, Record]], langs: list[dict], macros: list[str]) -> int:
+    """[macrolanguage] fill_from_members: an indicator a macrolanguage has no value for, or 0, takes its most-spoken
+    member's that has one (Pashto's web text is recorded under Southern Pashto). Returns how many it filled."""
+    info = {l["code"]: l for l in langs}
+    n = 0
+    for l in langs:
+        if l["code"] not in macros:
+            continue
+        members = sorted((m for m in l.get("members") or [] if m in by_lang),
+                         key=lambda m: -(info.get(m, {}).get("speakers") or 0))
+        own = by_lang.setdefault(l["code"], {})
+        def take(ind: str, r: Record, m: str) -> None:
+            name = info.get(m, {}).get("name", m)
+            own[ind] = dataclasses.replace(r, language=l["code"],
+                                           note=f"{name}'s figure. {r.note}".strip() if r.note else f"{name}'s figure.")
+        for m in members:
+            for ind, r in by_lang[m].items():
+                # a 0 is replaced only where more is better: not an error rate, nor a share such as the Bible's
+                # part of web text, which goes with the web text it describes
+                lower = r.unit == "share" or ind.endswith(("_err", "_wer"))
+                if ind not in own or (own[ind].value == 0 and r.value > 0 and not lower):
+                    take(ind, r, m)
+                    n += 1
+                    if ind == "web_text_words" and "web_text_bible_share" in by_lang[m]:
+                        take("web_text_bible_share", by_lang[m]["web_text_bible_share"], m)
+    return n
+
+
 def main() -> None:
     cfg = load_config()
     langs = json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
@@ -419,6 +447,7 @@ def main() -> None:
     for r in records:
         if r.indicator not in stale:
             by_lang[r.language][r.indicator] = r
+    fill_from_members(by_lang, langs, cfg.get("macrolanguage", {}).get("fill_from_members", []))
     # A spoken variety is scored, ranked and shown on its own records; what its speakers can use through the
     # standard they write (Kölsch through German) only shapes its opportunities
     effective = defaultdict(dict, {c: dict(f) for c, f in by_lang.items()})
