@@ -10,8 +10,8 @@
   --yes: #1c5cab; --no: #b4481a; --cross: #c62828;
   --writing: #b07a1c;
   --data: #1f6f5c;
-  --tech: #334155;
-  --pv-on: #334155; --pv-on-ink: #fff; --pv-pale: #dce4ee; --pv-pale-ink: #1e293b;  /* technology chips: offered, open only */
+  --tech: #3a3a3a;
+  --pv-on: #3a3a3a; --pv-on-ink: #fff; --pv-pale: #e4e4e4; --pv-pale-ink: #262626;  /* technology chips: offered, open only */
   --track: #e6ebe9;
   --ord-full: #184f95; --ord-part: #2d74cf; --ord-open: #86b6ef; --ord-none: #e3e8e6;
   --on-full: #ffffff; --on-part: #ffffff; --on-open: #0d2a4d;
@@ -29,7 +29,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #101614; --surface: #17201d; --ink: #e5ece9; --muted: #98a6a1; --rule: #2a3632;
-    --accent: #7db4dc; --writing: #d9a54a; --data: #3f9a82; --tech: #94a3b8; --opp: #7db4dc; --opp-ink: #7db4dc; --opp-on: #0f1a20; --pv-on: #94a3b8; --pv-on-ink: #0f172a; --pv-pale: #2b394a; --pv-pale-ink: #e2e8f0; --yes: #8db8ea; --no: #e9a061; --cross: #ef7a7a;
+    --accent: #7db4dc; --writing: #d9a54a; --data: #3f9a82; --tech: #bdbdbd; --opp: #7db4dc; --opp-ink: #7db4dc; --opp-on: #0f1a20; --pv-on: #bdbdbd; --pv-on-ink: #1a1a1a; --pv-pale: #383838; --pv-pale-ink: #e6e6e6; --yes: #8db8ea; --no: #e9a061; --cross: #ef7a7a;
     --track: #24302c; color-scheme: dark;
     --ord-full: #9ec5f4; --ord-part: #5598e7; --ord-open: #256abf; --ord-none: #26322e;
     --on-full: #0d2a4d; --on-part: #0d2a4d; --on-open: #ffffff;
@@ -41,7 +41,7 @@
 }
 :root[data-theme="dark"] {
   --bg: #101614; --surface: #17201d; --ink: #e5ece9; --muted: #98a6a1; --rule: #2a3632;
-  --accent: #7db4dc; --writing: #d9a54a; --data: #3f9a82; --tech: #94a3b8; --opp: #7db4dc; --opp-ink: #7db4dc; --opp-on: #0f1a20; --pv-on: #94a3b8; --pv-on-ink: #0f172a; --pv-pale: #2b394a; --pv-pale-ink: #e2e8f0; --yes: #8db8ea; --no: #e9a061; --cross: #ef7a7a;
+  --accent: #7db4dc; --writing: #d9a54a; --data: #3f9a82; --tech: #bdbdbd; --opp: #7db4dc; --opp-ink: #7db4dc; --opp-on: #0f1a20; --pv-on: #bdbdbd; --pv-on-ink: #1a1a1a; --pv-pale: #383838; --pv-pale-ink: #e6e6e6; --yes: #8db8ea; --no: #e9a061; --cross: #ef7a7a;
   --track: #24302c; color-scheme: dark;
   --ord-full: #9ec5f4; --ord-part: #5598e7; --ord-open: #256abf; --ord-none: #26322e;
   --on-full: #0d2a4d; --on-part: #0d2a4d; --on-open: #ffffff;
