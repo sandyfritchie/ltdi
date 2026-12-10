@@ -458,8 +458,8 @@ function tileRows(key, tiles, what, cls = 'dgrid', extra = '') {
     ${more.length ? `<div class="${cls}">${more.join('')}</div>` : ''}${extra}</details>` : ''}`;
 }
 // What a data measure is made of, as tiles linking to each part's source: the corpora, treebanks and web crawls its
-// collector records (l.pt), the speech datasets, the benchmarks, and for the dictionary, PanLex's word list, English
-// Wiktionary's entries for the language and the Wiktionary written in it (neither scored). Nothing where there's only the one source the tile names.
+// collector records (l.pt), the speech datasets, the benchmarks, and for the dictionary, PanLex's word list, Kaikki
+// (English Wiktionary's entries for the language) and the Wiktionary written in it (neither scored). Nothing where there's only the one source the tile names.
 const partTile = (name, value, url, note) => `<${url ? `a href="${safeUrl(url)}" target="_blank" rel="noopener"` : 'div'} class="tile on part">
     <div><b>${esc(name)}</b><small>${esc([value, note].filter(Boolean).join(' · '))}</small></div></${url ? 'a' : 'div'}>`;
 const UNIT_WORD = { words: 'words', 'sentence pairs': 'pairs' };
@@ -468,8 +468,8 @@ function measureParts(l, ik, facts) {
   const f = facts[ik];
   if (ik === 'lexicon_panlex') {  // PanLex, and Wiktionary's entries for the language and the edition written in it
     const ew = (l.doc || {}).wiktionary, w = facts.wiktionary_entries;
-    const more = [...(ew ? [partTile('English Wiktionary', `${big(ew[1])} senses`, `https://en.wiktionary.org/wiki/Category:${encodeURIComponent(ew[0].replace(/ /g, '_'))}_lemmas`, 'Defined in English; not scored')] : []),
-      ...(w && w.value ? [partTile(`Wiktionary in ${l.name}`, `${big(w.value)} entries`, w.url, 'Words of all languages; not scored')] : [])];
+    const more = [...(ew ? [partTile('Kaikki', `${big(ew[1])} senses`, `https://kaikki.org/dictionary/${encodeURIComponent(ew[0])}/index.html`, 'Defined in English; not scored')] : []),
+      ...(w && w.value ? [partTile(`${l.name} Wiktionary`, `${big(w.value)} entries`, w.url, 'Words of all languages; not scored')] : [])];
     return more.length ? [...(f && f.value ? [partTile('PanLex', `${big(f.value)} ${f.unit}`, f.url.split(' ')[0], 'Words with translations (CSV)')] : []), ...more] : [];
   }
   if (!f || !f.value) return [];
