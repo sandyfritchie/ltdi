@@ -32,7 +32,6 @@ let provFocus = null, openFor = null;
 const techOpen = new Set();  // the technologies whose services are shown
 const dataOpen = new Set();  // the data measures whose parts are shown
 const panelOpen = new Set();  // the Technology, Data and Opportunities panels opened out from their tiles (kept between languages)
-const moreOpen = new Set();  // the panels (tech, data, opps) whose tiles past the first row are shown
 export const ROLE_OF = Object.fromEntries(DATA.services.map(s => [s.id, s.role]));
 const DEPTH_OF = Object.fromEntries(DATA.services.filter(s => s.depth).map(s => [s.id, s.depth]));
 // A published quality measure that discounts a service where it's poor (services.csv: quality)
@@ -450,12 +449,9 @@ function sourcesPanel(l) {
   if (!body && !speech && !infoTable) return '';
   return `<section class="srcpanel"><details class="prov"><summary>${TW}<span class="dd-title">Sources</span></summary>${body}${speech}${infoTable}${dataLinks(l.code)}</details></section>`;
 }
-// A panel's tiles: the first row of five shown, the rest behind a drop-down like the panel's others
-const ROW = 5;
-function tileRows(key, tiles, what, cls = 'dgrid', extra = '') {
-  const more = tiles.slice(ROW);
-  return `<div class="${cls}">${tiles.slice(0, ROW).join('')}</div>${more.length || extra ? `<details class="more" data-more-of="${key}"${moreOpen.has(key) ? ' open' : ''}><summary>${TW}<span class="dd-title">${esc(what)}</span></summary>
-    ${more.length ? `<div class="${cls}">${more.join('')}</div>` : ''}${extra}</details>` : ''}`;
+// A panel's tiles, all shown: the panel itself is what opens; extra (the data panel's documentation) after them
+function tileRows(tiles, cls = 'dgrid', extra = '') {
+  return `<div class="${cls}">${tiles.join('')}</div>${extra}`;
 }
 // What a data measure is made of, as tiles linking to each part's source: the corpora, treebanks and web crawls its
 // collector records (l.pt), the speech datasets, the benchmarks, and for the dictionary, PanLex's word list, Kaikki
@@ -542,7 +538,7 @@ function dimPanel(l, key, color) {
         <small>${esc(techStatus(l, tk, t, facts))}</small>${s == null ? '' : bar(s)}</button>
         <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</div></div>`);
     }
-    body += tileRows('tech', tiles, 'More');
+    body += tileRows(tiles);
   } else {
     const dtiles = [];
     const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };
@@ -590,7 +586,7 @@ function dimPanel(l, key, color) {
     if (l.iso_639_3) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Archives</b></span>
       <small><a class="dt-link" href="http://www.language-archives.org/language/${encodeURIComponent(l.iso_639_3)}" target="_blank" rel="noopener">OLAC</a></small></div>`);
     const docExtra = dlinks.length ? `<p class="prov-sub">Linguistic documentation</p><div class="dgrid">${dlinks.join('')}</div>` : '';
-    body += tileRows('data', dtiles, 'More', 'dgrid', docExtra);
+    body += tileRows(dtiles, 'dgrid', docExtra);
   }
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
   const open = panelOpen.has(key);
@@ -838,7 +834,7 @@ function oppPanel(l) {
   return `<section class="dim lpanel opps-panel${open ? ' open' : ''}" data-panel="opps" style="--c:var(--opp)">
     ${panelFace('Opportunities', os.length.toLocaleString(), oppIcons(os), open)}<div class="lp-full"${open ? '' : ' hidden'}>
     <div class="lp-head"><h3>${panelTitle('Opportunities')}</h3>${os.length ? `<span class="hs">${os.length}</span>` : ''}</div>
-    ${os.length ? tileRows('opps', os.map(card), 'More', 'otiles dgrid')
+    ${os.length ? tileRows(os.map(card), 'otiles dgrid')
       : `<p class="note">${l.extinct ? 'None listed (no speakers recorded).' : 'No opportunities found from tracked indicators.'}</p>`}</div></section>`;
 }
 // The closed tiles first, then the open panels, each in this order: what's on screen is the Tab order
@@ -849,7 +845,7 @@ function arrangePanels(box) {
     .forEach(s => box.appendChild(s));
 }
 export async function language(code) {
-  if (code !== openFor) { provFocus = null; techOpen.clear(); dataOpen.clear(); moreOpen.clear(); openFor = code; }
+  if (code !== openFor) { provFocus = null; techOpen.clear(); dataOpen.clear(); openFor = code; }
   const l = BY[code];
   if (!l) return ranking();
   const r = curRoute();
@@ -885,7 +881,6 @@ export async function language(code) {
     arrangePanels(sec.parentNode);
     (open ? sec.querySelector('.lp-close') : sec.querySelector('.lp-face')).focus();
   });
-  $('#view').querySelectorAll('details.more').forEach(d => d.addEventListener('toggle', () => { d.open ? moreOpen.add(d.dataset.moreOf) : moreOpen.delete(d.dataset.moreOf); }));
   const lpsel = $('#lpsel');
   if (lpsel) lpsel.onchange = () => {
     provFocus = lpsel.value || null;
@@ -923,13 +918,8 @@ function bindTechPanel() {
     t.classList.toggle('open', open); t.querySelector('.dt-btn').setAttribute('aria-expanded', String(open)); t.querySelector('.dt-body').hidden = !open;
   };
   tiles.forEach(t => t.querySelector('.dt-btn').onclick = () => { setOpen(t, !techOpen.has(t.dataset.tk)); label(); });
-  // Show all opens every technology, those under More technologies too; Hide all closes them again
-  if (xall) xall.onclick = () => {
-    const open = xall.textContent === 'Show all', more = sec.querySelector('details.more');
-    tiles.forEach(t => setOpen(t, open));
-    if (more) more.open = open;
-    label();
-  };
+  // Show all opens every technology; Hide all closes them again
+  if (xall) xall.onclick = () => { tiles.forEach(t => setOpen(t, xall.textContent === 'Show all')); label(); };
   label();
 }
 
