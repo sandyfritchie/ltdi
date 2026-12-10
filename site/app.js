@@ -831,7 +831,7 @@ function wireMsel(wrap, make, sel, size, draw) {
 const techSel = new Set();
 let techWant = 'off';
 const setTechWant = v => { techWant = TECH_STATES.some(([k]) => k === v) ? v : 'off'; };
-const TECH_STATES = [['off', 'None found'], ['pale', 'Open model only'], ['on', 'Offered']];
+const TECH_STATES = [['off', 'None found'], ['pale', 'Open source only'], ['on', 'Offered']];
 const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'LLMs',
   assistant: 'Voice assistant', interface: 'Interface', ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', locale: 'Locale data' };
 const techName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
@@ -1006,7 +1006,7 @@ const altHit = (l, q) => q && ![l.name, l.autonym, l.code, l.iso_639_3].some(s =
 const rankKey = () => provider === 'All'
   ? `<span class="hide-sm">Technologies:</span>
       <span class="hide-sm"><span class="pv-i on">${TICON.tts}</span>Offered</span>
-      <span class="hide-sm"><span class="pv-i pale">${TICON.tts}</span>Open model only</span>
+      <span class="hide-sm"><span class="pv-i pale">${TICON.tts}</span>Open source only</span>
       <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>None found</span>`
   : `<span class="hide-sm">${esc(PROV_ALL[provider])}:</span>
       <span class="hide-sm"><span class="pv-i on">${TICON.tts}</span>Offered</span>
@@ -1430,7 +1430,7 @@ const fmtDay = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString(
 // A source's link in a word or two: the row names the item and provider, so a service's page is just its
 // Languages page unless it's something more particular; data sources keep their names
 const SRC_LINK = { 'Apple iOS QuickType keyboard features': 'Features', 'Azure Translator language features': 'Features',
-  'Azure speech to text features': 'Features', 'DeepL language features': 'Features', 'Google Cloud TTS voice types': 'Voice types',
+  'Azure speech-to-text features': 'Features', 'DeepL language features': 'Features', 'Google Cloud TTS voice types': 'Voice types',
   "AssemblyAI's published word error rate band": 'Error rates', "ElevenLabs's published word error rate band": 'Error rates',
   'Apple iOS VoiceOver voices': 'Voices', 'eSpeak NG voices': 'Voices', 'Keyman keyboards': 'Keyboards',
   'Azure AI Vision OCR (handwriting)': 'Handwriting', 'Azure AI Vision OCR (printed text)': 'Printed text',
@@ -1614,7 +1614,7 @@ const DATA_FIRST = ['web_text_words', 'parallel_sentences', 'wikipedia_articles'
 // cards count them, and whether services covering some regions do; failing that, an open model; or what CLDR and
 // Shorter names on the technology tiles, so each fits on one line beside its score
 // A technology's icon coloured by what's found, as in the Ranking: offered, open model only, none found
-const STATE = { full: ['on', 'Offered'], part: ['on', 'Offered'], open: ['pale', 'Open model only'] };
+const STATE = { full: ['on', 'Offered'], part: ['on', 'Offered'], open: ['pale', 'Open source only'] };
 const stateIcon = (l, tk) => { const [c, w] = STATE[l.levels[tk]] || ['off', 'None found'];
   return `<span class="pv-i ${c}">${TICON[tk] || ''}<span class="sr">${w}</span></span>`; };
 const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface' };
@@ -2128,7 +2128,7 @@ function bindTips(root) {
   root.addEventListener('focusout', tipHide);
 }
 
-const LEVELS = [['full', 'Widely available'], ['part', 'In some services'], ['open', 'Open model only'], ['none', 'None found']];
+const LEVELS = [['full', 'Widely available'], ['part', 'In some services'], ['open', 'Open source only'], ['none', 'None found']];
 const levelOf = (l, key) => l.levels[key];  // worked out when scoring: full, part, open or none
 
 // ---- provider filter (Charts) ----------------------------------------------
@@ -3019,7 +3019,7 @@ const svcSort = (a, b) => provRank(a[1]) - provRank(b[1]) || a[0].localeCompare(
 // For providers: how a company's numbers are made, which companies count, and how to correct them
 function providersPage() {
   const C = DATA.coverage || { tech: [] }, T = DATA.config.dimensions.tech.technologies;
-  const role = r => ({ consumer: 'Worldwide', regional: 'Some regions', open: 'Open model', quality: 'Benchmark' })[r] || r;
+  const role = r => ({ consumer: 'Worldwide', regional: 'Some regions', open: 'Open source', quality: 'Benchmark' })[r] || r;
   // LLM lists differ in kind (an app's interface languages, or a model's), so say which each is
   const kindOf = (label, name, prov) => { if (label !== T.llm.label) return '';
     const s = DATA.services.find(x => x.technology === 'llm' && x.role === 'consumer' && x.name === name && x.provider === prov);
@@ -3118,6 +3118,201 @@ const REFS = [
   ["Unicode Consortium", "2026", "Unicode Common Locale Data Repository (CLDR), version 49", "", "https://cldr.unicode.org"]
 ];
 const dbCite = () => `Ritchie, Sandy (${DATA.edition.slice(0, 4)}). Language Technology Development Index (LTDI) database, edition ${DATA.edition}. https://langtechindex.org/#download`;
+// The Glossary: every technical term and acronym the site uses, grouped, alphabetical within each group
+// (tiers and a technology's states in their own order)
+function glossaryTerms() {
+  const T = DATA.config.dimensions.tech, floor = DATA.config.meta.floor, yrs = numWord(T.quality_max_age);
+  const stage = Object.fromEntries(DATA.config.tiers.stages.map(([k, t, d]) => [t, d]));
+  const cut = Object.fromEntries(DATA.config.tiers.cutoffs.map(([k, t, c]) => [t, c]));
+  return [
+    ['The Index', [
+      ['Data', 'One of the Index\'s two dimensions, also called data availability: how much open data exists in the language, such as web text, transcribed speech and translated sentences.'],
+      ['Dimension', 'One of the two halves of the score: data or technology. Each averages its indicators.'],
+      ['Edition', `A dated release of the Index, with its scores fixed. This is edition ${esc(DATA.edition)}; the method version numbers the scoring rules it used.`],
+      ['Floor', `The ${floor} each dimension is given at least, so that a language with no data, say, doesn't score zero overall. Ranks use the values before the floor.`],
+      ['Geometric mean', 'The square root of two numbers multiplied together. Unlike an ordinary average, it stays low when either number is low, so a language needs both data and technology to score well.'],
+      ['Indicator', 'A single measure within a dimension, such as hours of open speech or Wikipedia articles, scaled from 0 to 1 before it is averaged.'],
+      ['Logarithmic scale', 'How most indicators are scaled: each tenfold increase adds the same amount, so the first thousand sentences count for more than the millionth.'],
+      ['LTDI (Language Technology Development Index)', 'A score from 0 to 1 for each language: the geometric mean of its data and technology scores, √(data × technology). Also the name of the Index itself.'],
+      ['Rank', 'A language\'s position by score; = marks a tie. Extinct languages keep their pages but aren\'t ranked.'],
+      ['Technology', 'The Index\'s other dimension, also called technology support: how many of the tracked services offer the language, across eleven technologies.'],
+      ['Tier', 'A band of languages. The top three tiers are set by score; below them, tiers describe what is recorded (Commercial, Keyboard only, Open only, Data only, None recorded), since small differences in low scores mean little.'],
+    ]],
+    ['Tiers', [
+      ['Very high', `A score of ${cut['Very high']} or more.`],
+      ['High', `A score of ${cut['High']} or more, below Very high.`],
+      ['Medium', `A score of ${cut['Medium']} or more, below High.`],
+      ['Commercial', `${esc(stage['Commercial'])}.`],
+      ['Keyboard only', `${esc(stage['Keyboard only'])}.`],
+      ['Open only', `${esc(stage['Open only'])}.`],
+      ['Data only', `${esc(stage['Data only'])}.`],
+      ['None recorded', `${esc(stage['None recorded'])}.`],
+    ], true],
+    ['How available a technology is', [
+      ['Widely available', `At least half of the tracked worldwide services, or at least ${numWord(T.full_min)} of them, offer the technology for the language.`],
+      ['In some services', 'Some tracked commercial services offer the technology for the language, but fewer than needed for widely available.'],
+      ['Offered', 'At least one tracked commercial service offers the technology for the language.'],
+      ['Open source only', 'The technology exists for the language only as an open model or tool, with no commercial service.'],
+      ['None found', 'No tracked service or open tool offers the technology for the language.'],
+      ['Well served', `A language is well served for a technology when the technology is widely available for it and either its LTDI score is at least ${T.served_min}, or it has enough open data to build on (1,000 hours of transcribed speech, a million sentence pairs or a billion words of web text) and no independent evaluation from the last ${yrs} years shows poor accuracy.`],
+      ['Underrepresented', 'A language that isn\'t well served for a technology.'],
+    ], true],
+    ['Technologies', [
+      ['ASR (automatic speech recognition)', 'Another name for speech-to-text.'],
+      ['Interface language', 'Whether operating systems and apps (iOS, Android, Windows, Microsoft 365, and open projects such as Firefox, LibreOffice, MediaWiki and WordPress) can show their menus and messages in the language.'],
+      ['Keyboards', 'Layouts for typing the language on phones and computers: Gboard, Apple\'s iOS keyboard and SwiftKey, and open layouts from Keyman and Linux XKB.'],
+      ['Language identification (Language ID, LID)', 'Software that recognises which language a text is written in, needed to find and filter text in the language on the web. Scored in full when any tracked tool recognises the language, at half weight.'],
+      ['LLMs (large language models)', 'AI models that read and write text, used in chat apps and writing tools such as ChatGPT, Claude, Gemini and Copilot. The Index tracks the languages each app or model officially supports.'],
+      ['Locale data', 'The formats a computer needs to work in a language: dates, numbers, currencies, and the names of languages and countries. Comes from CLDR, or from SIL\'s SLDR where CLDR has none. Scored at half weight.'],
+      ['MT (machine translation)', 'Another name for translation by software.'],
+      ['OCR (optical character recognition)', 'Text recognition: turning images of printed or handwritten text into editable text.'],
+      ['Speech-to-text', 'Software that transcribes spoken language into text, also called speech recognition or ASR.'],
+      ['Spelling and grammar', 'Spell-checkers and grammar checkers, such as those in Microsoft 365, Chrome, macOS, Grammarly and LanguageTool.'],
+      ['Text recognition', 'See OCR.'],
+      ['Text-to-speech (TTS)', 'Software that reads text aloud in a synthetic voice.'],
+      ['Translation', 'Automatic translation between the language and others, by commercial services such as Google Translate and DeepL or open models such as NLLB-200.'],
+      ['Unicode', 'The standard that gives every character of the world\'s writing systems a number, so text can be stored and shown on any device. Reported but not scored, since nearly every documented script is encoded.'],
+      ['Voice assistant', 'A spoken assistant, such as Siri, Alexa, Google Assistant, Bixby, or the voice modes of ChatGPT, Claude and Copilot. Scored at half weight, since it mostly combines speech-to-text, text-to-speech and LLMs.'],
+    ]],
+    ['Services and providers', [
+      ['Benchmark', 'A public test set for measuring how well technology works in a language, such as FLORES+ for translation or FLEURS for speech-to-text. A language\'s data score counts how many benchmarks include it.'],
+      ['Depth', 'How much of a service a language gets, such as the number of voice types or features, where the provider publishes it. It weights that service\'s credit.'],
+      ['Independent evaluation', `A measurement of a service\'s accuracy by someone other than its maker. Those from the last ${yrs} years scale the service\'s credit from half (poor) to full (good); unmeasured services count in full.`],
+      ['Open model', 'A model whose weights are published for anyone to download and run, such as Whisper or NLLB-200. Open models count for less than commercial services, and some licences forbid commercial use.'],
+      ['Open source', 'On menus and tiles, the open models and tools tracked, whoever made them, grouped as if one provider.'],
+      ['Provider', 'A company or organisation whose services are tracked.'],
+      ['Regional provider', 'A company serving some regions only, such as Yandex, Baidu, Sarvam AI or Lelapa AI. Regional providers count together as one extra service, only for the languages they offer.'],
+      ['Self-reported results', 'Accuracy figures a provider publishes for its own service. Shown on language pages for reference, but not scored.'],
+      ['Service', 'A product or model offering a technology, such as Google Translate or Whisper.'],
+      ['Worldwide service', 'A commercial service sold worldwide with a published language list.'],
+    ]],
+    ['Languages', [
+      ['Autonym', 'A language\'s name for itself, such as Yorùbá or Deutsch.'],
+      ['BCP 47 tag', 'The standard code for a language on computers and the web, built from a language code and optionally a script and country, such as pnb-Arab-PK (Western Punjabi in Arabic script, as used in Pakistan). Its parts are listed in the IANA subtag registry.'],
+      ['Endangerment', 'How threatened a language is, on UNESCO\'s levels: not endangered, vulnerable, definitely, severely or critically endangered, and extinct; revitalizing marks languages being brought back into use. From LinguaMeta, or Glottolog\'s Agglomerated Endangerment Status (AES) where LinguaMeta has none.'],
+      ['Family', 'The group of related languages a language belongs to, from Glottolog, such as Atlantic-Congo or Indo-European.'],
+      ['Glottocode', 'Glottolog\'s identifier for a language, dialect or family, such as stan1295 for German.'],
+      ['ISO 639-1 and ISO 639-3', 'The international standards for language codes: two letters for major languages (de) and three letters for all (deu). SIL International maintains ISO 639-3.'],
+      ['ISO 3166', 'The international standard for country codes, such as NG for Nigeria.'],
+      ['ISO 15924', 'The international standard for script codes, such as Arab or Latn.'],
+      ['Locale', 'A language as used in a particular country or script, written as a BCP 47 tag such as ar-EG (Egyptian Arabic) or pnb-Arab-PK.'],
+      ['Macrolanguage', 'A group of closely related languages that ISO 639-3 also treats as one language, such as Arabic, Quechua or Malagasy. The Index scores some as single entries, such as Arabic, Swahili and Persian.'],
+      ['Member language', 'A language belonging to a macrolanguage, such as Egyptian Arabic within Arabic.'],
+      ['Official (regional)', 'Official in part of a country, such as Irish in Northern Ireland or Catalan in Catalonia.'],
+      ['Script', 'A writing system, such as Latin, Arabic or Devanagari. Some languages are written in more than one.'],
+      ['Speakers', 'People who speak the language as a first or second language where sources count both; otherwise first-language speakers only.'],
+      ['Android / iOS', 'The share of phones running each system among the language\'s speakers online, from StatCounter\'s figures for the countries where it\'s spoken.'],
+      ['Speakers online', 'Speakers who use the internet, estimated from each country\'s share of people online (World Bank). Online in 5 yrs projects the same five years ahead.'],
+      ['Variety', 'A distinct form of a language, such as a regional dialect.'],
+      ['Written standard', 'For a spoken variety whose speakers normally write another, standard language (Swiss German, Egyptian Arabic, Cantonese), that standard. The variety is scored on its own resources; the standard\'s written data and text tools count for the standard.'],
+    ]],
+    ['Data', [
+      ['Annotated text', 'Text in which each word is tagged with its grammar, counted here from Universal Dependencies treebanks.'],
+      ['Corpus', 'A collection of text or speech gathered for study or for training technology.'],
+      ['Dictionary entries', 'Words with their translations, counted from PanLex.'],
+      ['Media speech', 'Speech from broadcasts, parliaments and subtitled video, such as VoxPopuli and YODAS2.'],
+      ['Open data', 'Data published under a licence that lets anyone use it, sometimes for non-commercial purposes only.'],
+      ['Parallel text', 'The same text in two languages, aligned sentence by sentence, used to build translation. Counted in sentence pairs with English.'],
+      ['Read speech', 'Recordings of people reading set sentences aloud, such as Common Voice.'],
+      ['Sentence pairs', 'Sentences in the language matched with their English translations, from OPUS and Google\'s SMOL and GATITOS.'],
+      ['Speech hours', 'Hours of openly licensed, human-transcribed recordings in the language: read, spontaneous and media speech, excluding test sets.'],
+      ['Spontaneous speech', 'Recordings of unscripted, conversational speech, such as Common Voice Spontaneous Speech and IndicVoices.'],
+      ['Test set', 'Data kept apart from training to measure how well technology works, such as FLEURS for speech. Not counted in training totals.'],
+      ['Treebank', 'A collection of sentences annotated with their grammatical structure.'],
+      ['Web text', 'Text in the language found on the web, in words, taking the largest count among FineWeb-2, MADLAD-400 and HPLT 3.0.'],
+    ]],
+    ['Measuring quality', [
+      ['CER (character error rate)', 'The share of characters a speech-to-text system gets wrong; lower is better. Often used for languages written without spaces between words.'],
+      ['chrF and chrF++', 'Scores for translation quality based on matching sequences of characters (and, for chrF++, words) against a human translation, from 0 to 100; higher is better.'],
+      ['WER (word error rate)', 'The share of words a speech-to-text system gets wrong; lower is better.'],
+    ]],
+    ['Plan, Shortlist and Opportunities', [
+      ['Commercial-use switch', 'Counts only data and models whose licences allow commercial use. Individual OPUS licences aren\'t checked.'],
+      ['Countries (Plan)', 'Where the language is spoken, as ISO 3166 codes by speaker count, excluding immigrant-only populations so that language, script and country form a standard locale.'],
+      ['Effort', 'A rough guide to the size of an opportunity, from S (small) to XL (very large), based on the open models, data and test sets already available. Not a project estimate.'],
+      ['In FLORES', 'The language is in FLORES+, so translation into it can be evaluated.'],
+      ['Online in 5 yrs', 'Speakers projected to be online in five years, and their share of all speakers.'],
+      ['Open models (Plan)', 'The open models that support the language. Self-reported benchmark results aren\'t shown, since they use inconsistent test sets.'],
+      ['Opportunity', 'A gap in a language\'s technology or data with a practical first step, ranked by its potential impact: reach, gap size and the technology\'s weight in the Index.'],
+      ['Reach', 'How many people a technology could serve in the language: its speakers, those online today, or those expected online in five years.'],
+      ['Ready to build', 'The language has enough open data and a public test set to start building: 100+ speech hours plus FLEURS or Common Voice (speech-to-text); 10+ hours of speech suited to voices (text-to-speech, evaluated by listening); 100,000+ sentence pairs plus FLORES+ (translation); 100 million+ words of web text plus Belebele or FLORES+ (LLMs).'],
+      ['Short of target', 'The open data still needed to reach 1 million sentence pairs or 100 million words of web text.'],
+      ['Shortlist', 'Languages you\'ve picked on the Plan tab to compare side by side.'],
+      ['Team', 'The kind of team an opportunity suits, such as Data collection, Evaluation and benchmarks, or Standards and localisation.'],
+      ['Starter kit', 'The open data, models and test sets listed on an opportunity\'s page as a starting point.'],
+    ]],
+    ['Charts and maps', [
+      ['Region', 'One of six groupings of countries: Africa, South Asia, Rest of Asia, Europe, the Americas and Oceania.'],
+      ['Speaker-weighted mean', 'An average of languages\' scores in which each counts by its number of speakers, so large languages count for more.'],
+    ]],
+    ['Sources, datasets and benchmarks', [
+      ['AfroBench', 'A benchmark of LLMs on translation and other tasks in 60+ African languages (2025).'],
+      ['AOSP', 'The Android Open Source Project: the open code Android is built from, whose language resources show what Android supports.'],
+      ['Belebele', 'A reading-comprehension benchmark in 120+ languages from Meta.'],
+      ['BOUQuET', 'A translation benchmark from Meta covering many underrepresented languages (2025).'],
+      ['CLDR (Common Locale Data Repository)', 'Unicode\'s collection of locale data, used by nearly all operating systems and browsers. Its coverage levels (basic, moderate, modern) measure how complete a language\'s data is.'],
+      ['Common Voice', 'Mozilla\'s crowdsourced collection of read speech, now on the Mozilla Data Collective.'],
+      ['FineWeb-2', 'Hugging Face\'s web text collection in 1,000+ languages.'],
+      ['FLEURS', 'A speech benchmark of the same sentences read aloud in 100+ languages, from Google.'],
+      ['FLORES+', 'About 2,000 sentences professionally translated into 200+ languages, used to evaluate translation and LLMs.'],
+      ['GATITOS', 'Google\'s professionally translated words and short phrases for 170+ languages.'],
+      ['GigaSpeechBench', 'A benchmark of speech-to-text services on real-world speech (2026).'],
+      ['Global PIQA', 'A benchmark of everyday physical reasoning written natively in 100+ languages (2026).'],
+      ['Census sources (UNSD, ACS, ONS, ABS, IBGE)', 'The UN Statistics Division and the national statistics offices of the US (American Community Survey), the UK, Australia and Brazil, whose censuses give speaker counts by country. Census figures affect country and region views only, never scores.'],
+      ['Glottography', 'Digitised maps of where languages are spoken, used for the language areas on the map.'],
+      ['Glottolog', 'A catalogue of the world\'s languages, dialects and families, with references to their documentation.'],
+      ['HPLT', 'High Performance Language Technologies: a European project publishing web text and models in many languages.'],
+      ['Hugging Face Hub', 'The main website for sharing AI models and datasets.'],
+      ['LinguaMeta', 'An open collection of facts about 7,500+ languages (codes, names, speakers, countries, scripts) from Google Research, the Index\'s main source of language information.'],
+      ['MADLAD-400', 'Google\'s audited web text collection in 400+ languages, and the translation model trained on it.'],
+      ['MMLU', 'A multiple-choice test of knowledge across many subjects. Translated and adapted versions include MMMLU, Global-MMLU and MMLU-ProX.'],
+      ['MMS (Massively Multilingual Speech)', 'Meta\'s open speech-to-text and text-to-speech models for 1,000+ languages (MMS-TTS is the text-to-speech part).'],
+      ['NLLB-200', 'Meta\'s open translation model for 200 languages (No Language Left Behind), licensed for non-commercial use.'],
+      ['OPUS', 'A collection of parallel text gathered from the web and other sources by the University of Helsinki.'],
+      ['PanLex', 'A database of word translations across thousands of languages.'],
+      ['QQ (Qwanqwa)', 'An open dataset of language codes and the scripts each language is written in.'],
+      ['SIL International', 'A language development organisation that maintains ISO 639-3, the Keyman keyboards and the SLDR.'],
+      ['SLDR', 'SIL\'s Locale Data Repository: locale data for languages CLDR doesn\'t cover.'],
+      ['SMOL', 'Google\'s professionally translated sentences and documents for 100+ underrepresented languages.'],
+      ['UDHR', 'The Universal Declaration of Human Rights. Its Article 1, translated into many languages, is the writing sample and recording on language pages.'],
+      ['Universal Dependencies (UD)', 'A collection of treebanks in 100+ languages annotated in one consistent way.'],
+      ['Whisper', 'OpenAI\'s open speech-to-text model for about 100 languages.'],
+      ['Wiktionary', 'Wikimedia\'s collaborative dictionary, with an edition written in each of many languages. Kaikki publishes its entries in a machine-readable form.'],
+      ['YODAS2', 'Speech from YouTube videos with their subtitles, in many languages.'],
+    ]],
+    ['Linguistic documentation', [
+      ['Grambank', 'A database of nearly 200 grammatical features for 2,400+ languages.'],
+      ['Grammar sketch', 'A short description of a language\'s grammar, shorter than a full grammar; one of Glottolog\'s levels of description, from wordlist to long grammar.'],
+      ['Lexibank', 'A collection of standardised wordlists comparing basic vocabulary across languages.'],
+      ['OLAC', 'The Open Language Archives Community: a catalogue searching the holdings of many language archives at once.'],
+      ['PHOIBLE', 'A database of the sound systems (phoneme inventories) of 2,000+ languages.'],
+      ['Phoneme', 'One of the distinct sounds a language uses to tell words apart.'],
+      ['Typology', 'The comparison of languages by their structural features, such as word order.'],
+      ['UniMorph', 'A collection of word forms (such as plurals and verb tenses) with their grammatical tags.'],
+      ['WALS', 'The World Atlas of Language Structures: a database of grammatical and sound features across 2,600+ languages.'],
+    ]],
+    ['Licences and files', [
+      ['API', 'An interface for programs: here, the Index\'s data for each language as JSON files at stable addresses.'],
+      ['CC0', 'A Creative Commons dedication placing a work in the public domain: free to use for any purpose.'],
+      ['CC BY', 'A Creative Commons licence allowing any use, including commercial, with credit to the source. CC BY-SA also requires sharing adaptations under the same licence.'],
+      ['CC BY-NC and CC BY-ND', 'Creative Commons licences that forbid commercial use (NC) or adapted versions (ND). The Index counts NC data and models as open, and the commercial-use switch leaves them out.'],
+      ['CSV', 'Comma-separated values: a plain table file that opens in any spreadsheet.'],
+      ['JSON', 'A plain-text format for structured data, read by most programming languages.'],
+      ['LDC and ELRA', 'The Linguistic Data Consortium and the European Language Resources Association, which sell or license speech and text collections. Their data is listed for reference but not counted, since it isn\'t open.'],
+      ['NOODL', 'The Nwulite Obodo Open Data License, used for some African speech data, which restricts commercial use; treated like a non-commercial licence.'],
+      ['SQLite', 'A database in a single file, readable with many free tools.'],
+    ]],
+  ];
+}
+const gslug = t => 'g-' + t.toLowerCase().replace(/\(.*?\)/g, '').normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function glossaryPage() {
+  $('#view').innerHTML = `<article class="about gloss">
+    <h2>Glossary</h2>
+    ${glossaryTerms().map(([h, ts, ordered]) => `<h3>${esc(h)}</h3>
+    <dl>${(ordered ? ts : ts.slice().sort((a, b) => a[0].localeCompare(b[0], 'en', { sensitivity: 'base' }))).map(([t, d]) => `<dt id="${gslug(t)}">${esc(t)}</dt><dd>${d}</dd>`).join('')}</dl>`).join('')}
+  </article>`;
+}
+
 function downloadPage() {
   const ed = DATA.edition, csvFile = `data/ltdi-database-${ed}.zip`, sqlFile = `data/ltdi-database-${ed}-sqlite.zip`;
   const mb = b => b ? `${(b / 1e6).toFixed(1)} MB` : '';
@@ -3194,6 +3389,7 @@ function about() {
   $('#view').innerHTML = `<article class="about">
     <h2>About the Index</h2>
     <p class="lede">The Language Technology Development Index tracks how well technology supports the world's languages, and how much open data exists to build more. Edition ${esc(DATA.edition)} (method ${esc(DATA.config.meta.methodology_version)}) scores ${LANGS.length.toLocaleString()} living languages from 0 to 1 on data and technology, placing each in a tier.</p>
+    <p>Terms used across the site are defined in the <a href="#glossary">Glossary</a>.</p>
     <h3>What it's for</h3>
     <ul class="aims">
       <li><b>The whole picture.</b> Every language with a record—not just the hundred or so usually covered by tech providers and benchmarks—making the gap between best- and least-served languages visible.</li>
@@ -3205,7 +3401,7 @@ function about() {
     <h3>Scope and approach</h3>
     <p>The Index covers languages spoken and written today, including constructed and classical languages still in use, such as Esperanto, Latin and Sanskrit. Extinct languages keep their pages but aren't ranked. It doesn't yet cover sign languages: the technologies and data it tracks are for speech and text, and sign language technology needs measures of its own.</p>
     <p>A low score describes what the services and sources tracked here offer, not what a language or its speakers need. Some communities don't want technology built for their language, or want to build it themselves, and some restrict who may use their recordings and texts, especially of sacred or ceremonial language. The Opportunities pages show where technology is missing, not where it should be built without the people who speak the language.</p>
-    <p>Work on a language should be led by its speakers or done with them, and, where they apply, should follow the <a href="https://www.gida-global.org/care" target="_blank" rel="noopener">CARE Principles for Indigenous Data Governance</a>: collective benefit, authority to control, responsibility and ethics. Only openly licensed or published data is counted here, and even open data should be used as its makers and communities intend. Language pages link to each language's PanLex words and their translations; if a community would rather its language's list weren't offered here, email <span class="email">${CORRECTIONS_EMAIL}</span> and we'll remove it.</p>
+    <p>Work on a language should be led by its speakers or done with them, and, where they apply, should follow the <a href="https://doi.org/10.5334/dsj-2020-043" target="_blank" rel="noopener">CARE Principles for Indigenous Data Governance</a>: collective benefit, authority to control, responsibility and ethics. Only openly licensed or published data is counted here, and even open data should be used as its makers and communities intend. Language pages link to each language's PanLex words and their translations; if a community would rather its language's list weren't offered here, email <span class="email">${CORRECTIONS_EMAIL}</span> and we'll remove it.</p>
     <h3>How a language is scored</h3>
     <p>Each dimension averages indicators scaled from 0 to 1 (mostly logarithmically, so the first thousand sentences count more than the millionth). The overall score is their geometric mean, LTDI = √(data × technology), following the UN Human Development Index. Because of the geometric mean, a gap in either dimension pulls the score down: a language with abundant data but no keyboard cannot score highly.</p>
     <p>Each technology scores by the share of checked services that list the language, weighted by depth (such as features or voice types) and adjusted where independent quality measurements exist. Open models carry less weight than commercial services. Because scoring uses a share, adding a new service that omits a language lowers its score.</p>
@@ -3224,12 +3420,6 @@ function about() {
     ${table(techRows, 'Technology')}
 
     ${scriptSection()}
-    <h3>The Plan tab's columns</h3>
-    <p><b>Online in 5 yrs</b> projects speakers online in five years and their share of all speakers. <b>Countries</b> lists ISO 3166 codes by speaker count, excluding immigrant-only populations so language, script and country form a standard locale (such as pnb-Arab-PK).</p>
-    <p><b>Open models</b> lists open models supporting the language; the commercial-use switch excludes non-commercial licences. Self-reported benchmarks aren't shown because they use inconsistent test sets.</p>
-    <p><b>Speech hours</b> adds up open speech of three kinds, kept apart in the CSV download: <b>Read</b> (scripted sets such as Common Voice, Kathbath, NaijaVoices and Multilingual LibriSpeech), <b>Spontaneous</b> (conversational speech such as Common Voice Spontaneous Speech, IndicVoices, Vaani and AfriVoice), and <b>Media</b> (radio, parliamentary audio and filtered subtitled video from Shrutilipi, VoxPopuli, ParlaSpeech and YODAS2). <b>Test set</b> flags FLEURS or Common Voice test coverage; test sets are excluded from training totals.</p>
-    <p><b>Sentence pairs</b> combines OPUS with Google's professionally translated SMOL and GATITOS sets. <b>Words of web text</b> takes the largest count among FineWeb-2, MADLAD-400 and HPLT 3.0. <b>Short of target</b> shows the gap to 1 million sentence pairs or 100 million words. With the commercial-use switch on, only commercially licensed speech sets count (individual OPUS licences aren't checked).</p>
-    <p><b>Ready to build</b> flags languages with enough data and a public evaluation set to start building: 100+ speech hours plus FLEURS or Common Voice (speech-to-text); 10+ voice-suited speech hours (text-to-speech, evaluated by listening); 100,000+ sentence pairs plus FLORES+ (translation); and 100M+ web words plus Belebele or FLORES+ (LLMs). Sorting by this column puts ready languages first, ordered by reach. The CSV export adds readiness checklists and commercial coverage.</p>
     <h3>Caveats and shortcomings</h3>
     <h4>Languages and speakers</h4>
     <ul>
@@ -3559,7 +3749,7 @@ function shortlistRows() {
 }
 // Support by technology on the shortlist (as Compare marks it, with open models only as Open)
 const SL_MARK = { full: '<span class="cm-on" aria-label="Widely available">✓</span>', part: '<span aria-label="In some services">Some</span>',
-  open: '<span aria-label="Open model only">Open</span>', none: '<span class="muted" aria-label="None found">–</span>' };
+  open: '<span aria-label="Open source only">Open</span>', none: '<span class="muted" aria-label="None found">–</span>' };
 const LEVEL_WORD = { full: 'widely available', part: 'in some services', open: 'open model only', none: 'none found' };
 // The builder pack: for each language on the shortlist, what a team starting on it needs in one file
 async function builderPack(langs) {
@@ -3990,6 +4180,7 @@ function route() {
   else if (h === 'map') mapPage();
   else if (h === 'about') about();
   else if (h === 'providers') providersPage();
+  else if (h === 'glossary') glossaryPage();
   else if (h === 'download') downloadPage();
   else if (h === 'opportunities') opportunities();
   else if ((m = h.match(/^opportunities-([a-z0-9]+)$/))) opportunities(m[1]);
@@ -4001,12 +4192,12 @@ function route() {
   // The Opportunities tab always opens the full list, with the filters left as they were
   const otab = document.getElementById('tab-opportunities');
   if (otab) otab.setAttribute('href', PATHS ? '/opportunities' : '#opportunities');
-  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : ['charts', 'map', 'about'].includes(h) ? h : h === 'providers' || h === 'download' ? 'about' : (h === '' || h === 'ranking') ? 'ranking' : '';
+  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : ['charts', 'map', 'about'].includes(h) ? h : h === 'providers' || h === 'download' || h === 'glossary' ? 'about' : (h === '' || h === 'ranking') ? 'ranking' : '';
   tipHide();
-  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', about: 'About', providers: 'For providers', download: 'Download the database' };
+  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', about: 'About', providers: 'For providers', download: 'Download the database', glossary: 'Glossary' };
   document.title = missing !== undefined || (lm && !BY[lm[1]]) ? 'Not found · Language Technology Development Index'
     : lm && BY[lm[1]] ? `${BY[lm[1]].name}: language technology support · LTDI`
-    : TT[['providers', 'download'].includes(h) ? h : tab] ? `${TT[['providers', 'download'].includes(h) ? h : tab]} · Language Technology Development Index` : 'Language Technology Development Index';
+    : TT[['providers', 'download', 'glossary'].includes(h) ? h : tab] ? `${TT[['providers', 'download', 'glossary'].includes(h) ? h : tab]} · Language Technology Development Index` : 'Language Technology Development Index';
   countView();
   for (const t of ['ranking', 'map', 'charts', 'opportunities', 'plan', 'compare', 'about']) {
     const a = document.getElementById('tab-' + t);

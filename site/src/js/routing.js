@@ -11,7 +11,7 @@ import { PROV, hearAudio, language } from './language.js';
 import {
   charts, loadGeo, mapPage, pinBar, provider, setMapFocus, setMapView, setProvider, tipHide
 } from './charts-map.js';
-import { about, downloadPage, providersPage } from './about.js';
+import { about, downloadPage, glossaryPage, providersPage } from './about.js';
 import { planFromHash, planPage, shortlistPage, slFromHash } from './plan-shortlist.js';
 import { cmpFromHash, comparePage } from './compare.js';
 function resolveLang(raw) {
@@ -103,6 +103,7 @@ export function route() {
   else if (h === 'map') mapPage();
   else if (h === 'about') about();
   else if (h === 'providers') providersPage();
+  else if (h === 'glossary') glossaryPage();
   else if (h === 'download') downloadPage();
   else if (h === 'opportunities') opportunities();
   else if ((m = h.match(/^opportunities-([a-z0-9]+)$/))) opportunities(m[1]);
@@ -114,12 +115,12 @@ export function route() {
   // The Opportunities tab always opens the full list, with the filters left as they were
   const otab = document.getElementById('tab-opportunities');
   if (otab) otab.setAttribute('href', PATHS ? '/opportunities' : '#opportunities');
-  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : ['charts', 'map', 'about'].includes(h) ? h : h === 'providers' || h === 'download' ? 'about' : (h === '' || h === 'ranking') ? 'ranking' : '';
+  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : ['charts', 'map', 'about'].includes(h) ? h : h === 'providers' || h === 'download' || h === 'glossary' ? 'about' : (h === '' || h === 'ranking') ? 'ranking' : '';
   tipHide();
-  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', about: 'About', providers: 'For providers', download: 'Download the database' };
+  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', about: 'About', providers: 'For providers', download: 'Download the database', glossary: 'Glossary' };
   document.title = missing !== undefined || (lm && !BY[lm[1]]) ? 'Not found · Language Technology Development Index'
     : lm && BY[lm[1]] ? `${BY[lm[1]].name}: language technology support · LTDI`
-    : TT[['providers', 'download'].includes(h) ? h : tab] ? `${TT[['providers', 'download'].includes(h) ? h : tab]} · Language Technology Development Index` : 'Language Technology Development Index';
+    : TT[['providers', 'download', 'glossary'].includes(h) ? h : tab] ? `${TT[['providers', 'download', 'glossary'].includes(h) ? h : tab]} · Language Technology Development Index` : 'Language Technology Development Index';
   countView();
   for (const t of ['ranking', 'map', 'charts', 'opportunities', 'plan', 'compare', 'about']) {
     const a = document.getElementById('tab-' + t);

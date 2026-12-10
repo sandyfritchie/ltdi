@@ -212,8 +212,8 @@ ALEXA_PLUS = sorted({c for cs in ALEXA_PLUS_SOURCES.values() for c in cs})
 # indicator: (unit, source, url)
 META = {
     "asr_google": ("bool", "Google Cloud Speech-to-Text", GOOGLE_STT),
-    "asr_azure": ("bool", "Azure AI Speech (speech to text)", AZURE_SPEECH + "?tabs=stt"),
-    "asr_azure_features": ("features of 10", "Azure speech to text features", AZURE_SPEECH + "?tabs=stt"),
+    "asr_azure": ("bool", "Azure AI Speech (speech-to-text)", AZURE_SPEECH + "?tabs=stt"),
+    "asr_azure_features": ("features of 10", "Azure speech-to-text features", AZURE_SPEECH + "?tabs=stt"),
     "asr_apple": ("bool", "Apple iOS dictation", APPLE + "#dictation"),
     "asr_amazon": ("bool", "Amazon Transcribe", TRANSCRIBE),
     "asr_youtube": ("bool", "YouTube automatic captions", YOUTUBE),
@@ -221,7 +221,7 @@ META = {
     "mt_apple": ("bool", "Apple Translate app", APPLE + "#translate-translate-app"),
     "tts_google": ("bool", "Google Cloud Text-to-Speech", " ".join(GOOGLE_TTS)),
     "tts_google_voice_types": ("types of 9", "Google Cloud TTS voice types", " ".join(GOOGLE_TTS)),
-    "tts_azure": ("bool", "Azure AI Speech (text to speech)", AZURE_SPEECH + "?tabs=tts"),
+    "tts_azure": ("bool", "Azure AI Speech (text-to-speech)", AZURE_SPEECH + "?tabs=tts"),
     "tts_amazon": ("bool", "Amazon Polly", POLLY),
     "mt_amazon": ("bool", "Amazon Translate", AMAZON_MT),
     "mt_azure": ("bool", "Azure AI Translator", AZURE_MT),
@@ -460,7 +460,7 @@ def collect() -> list[Record]:
             feats[c].add(feat)
     _features(found, notes, "kb_apple_features", {c: feats.get(c, set()) for c in found["kb_apple"]})
     mark("ocr_apple", named(apple("live-text-live-text"), "ocr_apple"))
-    # VoiceOver reads the screen aloud in each of these voices: Apple's text to speech on iPhone
+    # VoiceOver reads the screen aloud in each of these voices: Apple's text-to-speech on iPhone
     mark("tts_apple", named(apple("accessibility-voiceover"), "tts_apple", speech=True))
     mark("mt_apple", named(apple("translate-translate-app"), "mt_apple"))
 

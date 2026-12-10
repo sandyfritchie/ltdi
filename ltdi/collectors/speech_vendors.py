@@ -3,16 +3,16 @@
 Each list is read from the provider's own documentation, in the Markdown version of the page that each
 documentation site publishes (the page's URL with .md added):
 
-  ElevenLabs   speech to text: Scribe's supported languages, with any named only in the accuracy table
-               (Yoruba); text to speech: Eleven v4's and Eleven v3's supported languages
-  Deepgram     speech to text: Nova-3, Nova-2 and the older general models (Nova, Enhanced, Base); not
+  ElevenLabs   speech-to-text: Scribe's supported languages, with any named only in the accuracy table
+               (Yoruba); text-to-speech: Eleven v4's and Eleven v3's supported languages
+  Deepgram     speech-to-text: Nova-3, Nova-2 and the older general models (Nova, Enhanced, Base); not
                Deepgram's hosted Whisper, which is OpenAI's model and counted as Whisper. Text to speech:
                Aura's languages
-  AssemblyAI   speech to text: the languages named in Universal-2's accuracy table. The page says Universal-2
+  AssemblyAI   speech-to-text: the languages named in Universal-2's accuracy table. The page says Universal-2
                supports 99 languages but lists them only in a table drawn by script, which can't be read,
                so the 83 named in the accuracy table are counted
-  Speechmatics speech to text: the transcription languages (not the bilingual packs, whose languages are
-               listed singly). Its text to speech, in preview with English voices only, isn't counted
+  Speechmatics speech-to-text: the transcription languages (not the bilingual packs, whose languages are
+               listed singly). Its text-to-speech, in preview with English voices only, isn't counted
 
 ElevenLabs and AssemblyAI also publish each language's word error rate as a band ("Moderate (>25% to ≤50%
 WER)"). Each band is recorded at its midpoint (37.5 for 25-50%; 60 for "over 50%"), as asr_elevenlabs_wer
@@ -40,12 +40,12 @@ ASSEMBLY = "https://www.assemblyai.com/docs/pre-recorded-audio/supported-languag
 SPEECHMATICS = "https://docs.speechmatics.com/speech-to-text/languages.md"
 
 META = {  # indicator: (source, url)
-    "asr_elevenlabs": ("ElevenLabs Scribe speech to text", ELEVEN_STT),
-    "tts_elevenlabs": ("ElevenLabs text to speech (Eleven v4, Eleven v3)", ELEVEN_TTS_V4),
-    "asr_deepgram": ("Deepgram speech to text (Nova-3, Nova-2)", DEEPGRAM_STT),
-    "tts_deepgram": ("Deepgram Aura text to speech", DEEPGRAM_TTS),
-    "asr_assemblyai": ("AssemblyAI speech to text (Universal-2)", ASSEMBLY),
-    "asr_speechmatics": ("Speechmatics speech to text", SPEECHMATICS),
+    "asr_elevenlabs": ("ElevenLabs Scribe speech-to-text", ELEVEN_STT),
+    "tts_elevenlabs": ("ElevenLabs text-to-speech (Eleven v4, Eleven v3)", ELEVEN_TTS_V4),
+    "asr_deepgram": ("Deepgram speech-to-text (Nova-3, Nova-2)", DEEPGRAM_STT),
+    "tts_deepgram": ("Deepgram Aura text-to-speech", DEEPGRAM_TTS),
+    "asr_assemblyai": ("AssemblyAI speech-to-text (Universal-2)", ASSEMBLY),
+    "asr_speechmatics": ("Speechmatics speech-to-text", SPEECHMATICS),
 }
 
 

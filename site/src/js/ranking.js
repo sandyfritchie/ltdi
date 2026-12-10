@@ -57,7 +57,7 @@ export function wireMsel(wrap, make, sel, size, draw) {
 export const techSel = new Set();
 export let techWant = 'off';
 export const setTechWant = v => { techWant = TECH_STATES.some(([k]) => k === v) ? v : 'off'; };
-export const TECH_STATES = [['off', 'None found'], ['pale', 'Open model only'], ['on', 'Offered']];
+export const TECH_STATES = [['off', 'None found'], ['pale', 'Open source only'], ['on', 'Offered']];
 export const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'LLMs',
   assistant: 'Voice assistant', interface: 'Interface', ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', locale: 'Locale data' };
 const techName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
@@ -232,7 +232,7 @@ const altHit = (l, q) => q && ![l.name, l.autonym, l.code, l.iso_639_3].some(s =
 const rankKey = () => provider === 'All'
   ? `<span class="hide-sm">Technologies:</span>
       <span class="hide-sm"><span class="pv-i on">${TICON.tts}</span>Offered</span>
-      <span class="hide-sm"><span class="pv-i pale">${TICON.tts}</span>Open model only</span>
+      <span class="hide-sm"><span class="pv-i pale">${TICON.tts}</span>Open source only</span>
       <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>None found</span>`
   : `<span class="hide-sm">${esc(PROV_ALL[provider])}:</span>
       <span class="hide-sm"><span class="pv-i on">${TICON.tts}</span>Offered</span>

@@ -323,7 +323,7 @@ export const fmtDay = d => { try { return new Date(d + 'T12:00:00').toLocaleDate
 // A source's link in a word or two: the row names the item and provider, so a service's page is just its
 // Languages page unless it's something more particular; data sources keep their names
 const SRC_LINK = { 'Apple iOS QuickType keyboard features': 'Features', 'Azure Translator language features': 'Features',
-  'Azure speech to text features': 'Features', 'DeepL language features': 'Features', 'Google Cloud TTS voice types': 'Voice types',
+  'Azure speech-to-text features': 'Features', 'DeepL language features': 'Features', 'Google Cloud TTS voice types': 'Voice types',
   "AssemblyAI's published word error rate band": 'Error rates', "ElevenLabs's published word error rate band": 'Error rates',
   'Apple iOS VoiceOver voices': 'Voices', 'eSpeak NG voices': 'Voices', 'Keyman keyboards': 'Keyboards',
   'Azure AI Vision OCR (handwriting)': 'Handwriting', 'Azure AI Vision OCR (printed text)': 'Printed text',
@@ -507,7 +507,7 @@ const DATA_FIRST = ['web_text_words', 'parallel_sentences', 'wikipedia_articles'
 // cards count them, and whether services covering some regions do; failing that, an open model; or what CLDR and
 // Shorter names on the technology tiles, so each fits on one line beside its score
 // A technology's icon coloured by what's found, as in the Ranking: offered, open model only, none found
-const STATE = { full: ['on', 'Offered'], part: ['on', 'Offered'], open: ['pale', 'Open model only'] };
+const STATE = { full: ['on', 'Offered'], part: ['on', 'Offered'], open: ['pale', 'Open source only'] };
 const stateIcon = (l, tk) => { const [c, w] = STATE[l.levels[tk]] || ['off', 'None found'];
   return `<span class="pv-i ${c}">${TICON[tk] || ''}<span class="sr">${w}</span></span>`; };
 const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface' };

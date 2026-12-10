@@ -262,7 +262,7 @@ function shortlistRows() {
 }
 // Support by technology on the shortlist (as Compare marks it, with open models only as Open)
 const SL_MARK = { full: '<span class="cm-on" aria-label="Widely available">✓</span>', part: '<span aria-label="In some services">Some</span>',
-  open: '<span aria-label="Open model only">Open</span>', none: '<span class="muted" aria-label="None found">–</span>' };
+  open: '<span aria-label="Open source only">Open</span>', none: '<span class="muted" aria-label="None found">–</span>' };
 const LEVEL_WORD = { full: 'widely available', part: 'in some services', open: 'open model only', none: 'none found' };
 // The builder pack: for each language on the shortlist, what a team starting on it needs in one file
 async function builderPack(langs) {

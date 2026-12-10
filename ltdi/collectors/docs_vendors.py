@@ -6,7 +6,7 @@
                docs.mistral.ai/resources/languages (English, implicit in the regional LLM table, is added)
   Cohere       Command A+'s 48 languages (its model card on Hugging Face, which the docs' changelog repeats)
                for LLMs, and Command A Translate's 23 for translation
-  xAI          Grok speech to text (grok-voice-transcribe) and text to speech
+  xAI          Grok speech-to-text (grok-voice-transcribe) and text-to-speech
   Samsung      Bixby's languages, from the footnote of Samsung's October 2026 announcement
   Android      the languages Android's system interface is translated into: the values-<language> resource
                folders of the Android Open Source Project's framework (Google publishes no list of Android's
@@ -43,8 +43,8 @@ META = {  # indicator: (source, url, fewest languages a healthy read gives)
     "ocr_mistral": ("Mistral OCR languages", MISTRAL, 30),
     "llm_app_cohere": ("Cohere Command A+ languages", COHERE_LLM, 40),
     "mt_cohere": ("Cohere Command A Translate languages", COHERE_MT, 20),
-    "asr_xai": ("xAI Grok speech to text", XAI_STT, 30),
-    "tts_xai": ("xAI Grok text to speech", XAI_TTS, 15),
+    "asr_xai": ("xAI Grok speech-to-text", XAI_STT, 30),
+    "tts_xai": ("xAI Grok text-to-speech", XAI_TTS, 15),
     "va_bixby": ("Samsung Bixby languages", BIXBY, 10),
     "ui_android": ("Android system translations (AOSP framework resources)", ANDROID_PAGE, 60),
 }

@@ -50,7 +50,7 @@ function bindTips(root) {
   root.addEventListener('focusout', tipHide);
 }
 
-const LEVELS = [['full', 'Widely available'], ['part', 'In some services'], ['open', 'Open model only'], ['none', 'None found']];
+const LEVELS = [['full', 'Widely available'], ['part', 'In some services'], ['open', 'Open source only'], ['none', 'None found']];
 export const levelOf = (l, key) => l.levels[key];  // worked out when scoring: full, part, open or none
 
 // ---- provider filter (Charts) ----------------------------------------------

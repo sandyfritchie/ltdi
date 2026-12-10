@@ -60,7 +60,7 @@ def collect() -> list[Record]:
                   "va_chatgpt_voice": len(set(_names(VOICE_LANGS)))})
     for ind, source, url, names in (
             ("llm_app_chatgpt", "ChatGPT supported languages", CHATGPT, _names(CHATGPT_LANGS) + CHATGPT_EXTRA),
-            ("tts_openai", "OpenAI API text to speech", TTS, _names(TTS_LANGS))):
+            ("tts_openai", "OpenAI API text-to-speech", TTS, _names(TTS_LANGS))):
         have = named(names, ind)
         out += [Record(c, ind, int(c in have), "bool", source, url, RETRIEVED, "manual") for c in ltdi_codes()]
     have = named(_names(VOICE_LANGS), "va_chatgpt_voice")
