@@ -1565,14 +1565,20 @@ function tileRows(key, tiles, what, cls = 'dgrid', extra = '') {
     ${more.length ? `<div class="${cls}">${more.join('')}</div>` : ''}${extra}</details>` : ''}`;
 }
 // What a data measure is made of, as tiles linking to each part's source: the corpora, treebanks and web crawls its
-// collector records (l.pt), the speech datasets, the benchmarks, and for the dictionary, PanLex's word list and the
-// Wiktionary written in the language (not scored). Nothing where there's only the one source the tile names.
+// collector records (l.pt), the speech datasets, the benchmarks, and for the dictionary, PanLex's word list, English
+// Wiktionary's entries for the language and the Wiktionary written in it (neither scored). Nothing where there's only the one source the tile names.
 const partTile = (name, value, url, note) => `<${url ? `a href="${safeUrl(url)}" target="_blank" rel="noopener"` : 'div'} class="tile on part">
     <div><b>${esc(name)}</b><small>${esc([value, note].filter(Boolean).join(' · '))}</small></div></${url ? 'a' : 'div'}>`;
 const UNIT_WORD = { words: 'words', 'sentence pairs': 'pairs' };
 const USE = { yes: 'Commercial use', no: 'Non-commercial', varies: 'Licences vary' };
 function measureParts(l, ik, facts) {
   const f = facts[ik];
+  if (ik === 'lexicon_panlex') {  // PanLex, and Wiktionary's entries for the language and the edition written in it
+    const ew = (l.doc || {}).wiktionary, w = facts.wiktionary_entries;
+    const more = [...(ew ? [partTile('English Wiktionary', `${big(ew[1])} senses`, `https://en.wiktionary.org/wiki/Category:${encodeURIComponent(ew[0].replace(/ /g, '_'))}_lemmas`, 'Defined in English; not scored')] : []),
+      ...(w && w.value ? [partTile(`Wiktionary in ${l.name}`, `${big(w.value)} entries`, w.url, 'Words of all languages; not scored')] : [])];
+    return more.length ? [...(f && f.value ? [partTile('PanLex', `${big(f.value)} ${f.unit}`, f.url.split(' ')[0], 'Words with translations (CSV)')] : []), ...more] : [];
+  }
   if (!f || !f.value) return [];
   const pt = (l.pt || {})[ik] || [];
   if (ik === 'web_text_words' && pt.length > 1) {  // the largest is the one counted
@@ -1584,11 +1590,6 @@ function measureParts(l, ik, facts) {
     .map(([i, h]) => partTile((RES[i] || {}).name || facts[i].source, fmtHours(h), (facts[i].url || '').split(' ')[0], USE[(RES[i] || {}).commercial] || ''));
   if (ik === 'eval_benchmarks') return Object.entries(facts).filter(([i, x]) => i.startsWith('bench_') && x.value)
     .sort((a, b) => a[1].source.localeCompare(b[1].source)).map(([, x]) => partTile(x.source, '', (x.url || '').split(' ')[0], ''));
-  if (ik === 'lexicon_panlex') {
-    const w = facts.wiktionary_entries;
-    return w && w.value ? [partTile('PanLex', `${big(f.value)} ${f.unit}`, f.url.split(' ')[0], 'Words with translations (CSV)'),
-      partTile(`Wiktionary in ${l.name}`, `${big(w.value)} entries`, w.url, 'Words of all languages; not scored')] : [];
-  }
   return [];
 }
 // the data tiles' order: the five headline measures first
@@ -1693,8 +1694,6 @@ function dimPanel(l, key, color) {
       <small><a class="dt-link" href="https://phoible.org/languages/${encodeURIComponent(doc.phoible)}" target="_blank" rel="noopener">PHOIBLE</a></small></div>`);
     if (doc.unimorph) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${doc.unimorph[1] ? esc(big(doc.unimorph[1])) + ' forms' : 'Morphology'}</b></span>
       <small><a class="dt-link" href="https://github.com/unimorph/${encodeURIComponent(doc.unimorph[0])}" target="_blank" rel="noopener">UniMorph</a></small></div>`);
-    if (doc.wiktionary) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${esc(big(doc.wiktionary[1]))} senses</b></span>
-      <small><a class="dt-link" href="https://kaikki.org/dictionary/${encodeURIComponent(doc.wiktionary[0])}/index.html" target="_blank" rel="noopener">Wiktionary (kaikki.org)</a></small></div>`);
     if (l.iso_639_3) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Archives</b></span>
       <small><a class="dt-link" href="http://www.language-archives.org/language/${encodeURIComponent(l.iso_639_3)}" target="_blank" rel="noopener">OLAC</a></small></div>`);
     const docExtra = dlinks.length ? `<p class="prov-sub">Linguistic documentation</p><div class="dgrid">${dlinks.join('')}</div>` : '';
