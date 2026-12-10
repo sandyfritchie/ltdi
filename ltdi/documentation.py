@@ -163,12 +163,15 @@ def build() -> dict[str, dict]:
     # Grambank: ID per glottocode / ISO
     gb_gc: dict[str, str] = {}
     gb_iso: dict[str, str] = {}
+    gb_lvl: dict[str, list[str]] = defaultdict(list)  # a language Grambank codes only through a dialect (Min Nan)
     for r in _rows(GRAMBANK_URL):
         gid = (r.get("ID") or "").strip()
         gc = (r.get("Glottocode") or "").strip()
         iso = (r.get("ISO639P3code") or "").strip().lower()
         if gid and gc:
             gb_gc.setdefault(gc, gid)
+        if gid and (lvl := (r.get("Language_level_ID") or "").strip()) and lvl != gc:
+            gb_lvl[lvl].append(gid)
         if gid and iso:
             gb_iso.setdefault(iso, gid)
 
@@ -204,7 +207,7 @@ def build() -> dict[str, dict]:
             entry["lexibank"] = [lb[0], lb[1]]  # [max concepts, datasets]
         if wid := max(wals_gc.get(gc) or wals_iso.get(iso) or [""], key=lambda w: wals_n.get(w, 0)):
             entry["wals"] = [wid, wals_n.get(wid, 0)]  # [code, features]
-        if gid := (gb_gc.get(gc) or gb_iso.get(iso)):
+        if gid := (gb_gc.get(gc) or gb_iso.get(iso) or max(gb_lvl.get(gc) or [""], key=lambda g: gb_n.get(g, 0))):
             entry["grambank"] = [gid, gb_n.get(gid, 0)]  # [id, features answered]
         if pid := (ph_gc.get(gc) or ph_iso.get(iso)):
             entry["phoible"] = [pid, ph_n.get(pid, 0)]  # [id, phonemes]
