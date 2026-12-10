@@ -770,7 +770,6 @@ function voicePanel(l) {
 }
 // The third: where it's spoken, on the small map and as a list of countries (most speakers first, official
 // where it is, in any part of the country), with its family and any endangerment beside them
-const CTRY_SHOWN = 6;
 // the countries where it's spoken natively (LinguaMeta's), not those that census counts of immigrants add; official ones first
 let CODE_OF = null;
 function countryNames(l) {
@@ -780,41 +779,41 @@ function countryNames(l) {
            regional: new Set(l.countries.filter(n => off(n) === 'r')) };
 }
 // "Official in Serbia, Montenegro; also Germany, Austria", each group most speakers first
-function countryLine(names, all) {
-  const n = names.length - CTRY_SHOWN, cut = all || n <= 1 ? Infinity : CTRY_SHOWN;
+function countryLine(names, all, shown = names.length) {
+  const n = names.length - shown, cut = all || n <= 0 ? Infinity : shown;
   // a regional status (Catalan in Spain) is marked, as Plan does
   const off = names.off.slice(0, cut).map(n => names.regional.has(n) ? `${n} (regional)` : n), rest = names.rest.slice(0, Math.max(0, cut - off.length));
   const text = [off.length ? `Official in ${off.join(', ')}` : '', rest.length ? `${off.length ? 'also ' : ''}${rest.join(', ')}` : ''].filter(Boolean).join('; ');
-  if (n <= 1) return esc(text);
-  return all ? `${esc(text)} <button type="button" class="linkish" data-more="0">less</button>`
-             : `${esc(text)} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
+  if (all) return `${esc(text)} <button type="button" class="linkish" data-more="0">less</button>`;
+  if (n <= 0) return esc(text);
+  return `${esc(text)} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
 }
 // "Egba, Ekiti, Ijebu, Ijesha, Ikale, Ila, Ilaje, Iworro and 39 more"
-const VAR_SHOWN = 8;
-function varietyLine(names, all) {
-  const n = names.length - VAR_SHOWN;
-  if (n <= 1) return esc(names.join(', '));
-  return all ? `${esc(names.join(', '))} <button type="button" class="linkish" data-more="0">less</button>`
-             : `${esc(names.slice(0, VAR_SHOWN).join(', '))} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
+function varietyLine(names, all, shown = names.length) {
+  const n = names.length - shown;
+  if (all) return `${esc(names.join(', '))} <button type="button" class="linkish" data-more="0">less</button>`;
+  if (n <= 0) return esc(names.join(', '));
+  return `${esc(names.slice(0, shown).join(', '))} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
 }
 // A macrolanguage's member languages, each linking to its page: "Egyptian Arabic [arz], Sudanese Arabic [apd] … and 19 more",
 // as many as fit on two lines (fitMembers), or all of them
-function memberLine(codes, all, shown = VAR_SHOWN) {
+function memberLine(codes, all, shown = codes.length) {
   const ls = codes.map(c => BY[c]).filter(Boolean).sort((a, b) => (b.speakers || 0) - (a.speakers || 0) || a.name.localeCompare(b.name));
   const link = m => `<a href="#lang-${encodeURIComponent(m.code)}">${esc(m.name)}</a> [${esc(m.code)}]`;
   const n = ls.length - shown;
   if (all || n <= 0) return ls.map(link).join(', ') + (all && ls.length > shown ? ' <button type="button" class="linkish" data-more="0">less</button>' : '');
   return `${ls.slice(0, shown).map(link).join(', ')} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
 }
-// the most member languages that fit on two lines, "and N more" included
-function fitMembers(el, codes) {
-  const line = parseFloat(getComputedStyle(el).lineHeight) || 20;
-  let shown = codes.length;
-  el.innerHTML = memberLine(codes, false, shown);
-  const tooTall = () => el.getBoundingClientRect().height > line * 2.5;
-  while (shown > 1 && (tooTall() || shown === codes.length - 1)) el.innerHTML = memberLine(codes, false, --shown);  // never "and 1 more"
+// as many items as fit on `lines` lines, "and N more" included (never "and 1 more"); line(shown) draws them
+function fitLines(el, total, line, lines) {
+  const lh = parseFloat(getComputedStyle(el).lineHeight) || 20;
+  let shown = total;
+  el.innerHTML = line(shown);
+  const tooTall = () => el.getBoundingClientRect().height > lh * (lines + 0.5);
+  while (shown > 1 && (tooTall() || shown === total - 1)) el.innerHTML = line(--shown);
   return shown;
 }
+const fitMembers = (el, codes) => fitLines(el, codes.length, k => memberLine(codes, false, k), 2);
 function placePanel(l) {
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
   return `<section class="ipanel place">${miniMap(l)}
@@ -906,9 +905,18 @@ export async function language(code) {
   bindMiniMap(l);
   bindHear();
   const ctry = $('#ctry');
-  if (ctry) { const names = countryNames(l); ctry.onclick = e => { const b = e.target.closest('[data-more]'); if (b) ctry.innerHTML = countryLine(names, b.dataset.more === '1'); }; }
+  // countries and varieties one line each, until "and N more"
+  if (ctry) {
+    const names = countryNames(l), fit = () => fitLines(ctry, names.length, k => countryLine(names, false, k), 1);
+    fit();
+    ctry.onclick = e => { const b = e.target.closest('[data-more]'); if (b) b.dataset.more === '1' ? ctry.innerHTML = countryLine(names, true) : fit(); };
+  }
   const vars = $('#vars');
-  if (vars) vars.onclick = e => { const b = e.target.closest('[data-more]'); if (b) vars.innerHTML = varietyLine(varNames(l), b.dataset.more === '1'); };
+  if (vars) {
+    const names = varNames(l), fit = () => fitLines(vars, names.length, k => varietyLine(names, false, k), 1);
+    fit();
+    vars.onclick = e => { const b = e.target.closest('[data-more]'); if (b) b.dataset.more === '1' ? vars.innerHTML = varietyLine(names, true) : fit(); };
+  }
   const mems = $('#mems');
   if (mems) {
     let shown = fitMembers(mems, l.mem);
