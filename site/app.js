@@ -1218,6 +1218,16 @@ const TICON = {
 // A data tile's figure, its unit in full (21.3 hours, not 21.3 h)
 // on a tile, under a label that says the rest ("Wikipedia active editors"): "220 editors", "1.0B pairs"
 const tileValue = f => showValue(f).replace(/ h$/, ' hours').replace(/ active editors$/, ' editors').replace(/ sentence pairs$/, ' pairs');
+// The linguistic documentation tiles' icons
+const DOC_ICON = {
+  grammar: ICON('<path d="M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0z"/><path d="M20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/>'),
+  words: ICON('<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="5" cy="6.5" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="17.5" r="1"/>'),
+  typology: ICON('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.5 5.2 3.5 8.5s-1 6.2-3.5 8.5c-2.5-2.3-3.5-5.2-3.5-8.5s1-6.2 3.5-8.5z"/>'),
+  grammar_features: ICON('<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/>'),
+  sounds: ICON('<path d="M4 12h1.5M7.5 8v8M10.5 5v14M13.5 9v6M16.5 6.5v11M19.5 10.5v3"/>'),
+  forms: ICON('<path d="M12 3.5l8 4.5-8 4.5-8-4.5z"/><path d="M4 12.5l8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/>'),
+  archives: ICON('<rect x="3.5" y="4" width="17" height="4.5" rx="1"/><path d="M5 8.5V20h14V8.5M10 12h4"/>'),
+};
 // The data tiles' icons, one for each kind of data
 const DICON = {
   web_text_words: ICON('<path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 11.5h7M9 14.5h7M9 17.5h4.5"/>'),
@@ -1690,20 +1700,17 @@ function dimPanel(l, key, color) {
         <small><a class="dt-link" href="${safeUrl(ms.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored</div></div>`);
     const doc = l.doc || {};
     const dlinks = [];
-    if (doc.med_label && l.glottocode) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${esc(doc.med_label.replace(/ \(.*\)$/, ''))}</b></span>
-      <small><a class="dt-link" href="https://glottolog.org/resource/languoid/id/${encodeURIComponent(l.glottocode)}" target="_blank" rel="noopener">Glottolog description</a></small></div>`);
-    if (doc.lexibank) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${esc(big(doc.lexibank[0]))} concepts</b></span>
-      <small><a class="dt-link" href="https://lexibank.clld.org/" target="_blank" rel="noopener">Lexibank 2 wordlists (${doc.lexibank[1]})</a></small></div>`);
-    if (doc.wals) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Typology</b></span>
-      <small><a class="dt-link" href="https://wals.info/languoid/lect/wals_code_${encodeURIComponent(doc.wals)}" target="_blank" rel="noopener">WALS</a></small></div>`);
-    if (doc.grambank) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Grammar features</b></span>
-      <small><a class="dt-link" href="https://grambank.clld.org/languages/${encodeURIComponent(doc.grambank)}" target="_blank" rel="noopener">Grambank</a></small></div>`);
-    if (doc.phoible) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Phoneme inventory</b></span>
-      <small><a class="dt-link" href="https://phoible.org/languages/${encodeURIComponent(doc.phoible)}" target="_blank" rel="noopener">PHOIBLE</a></small></div>`);
-    if (doc.unimorph) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${doc.unimorph[1] ? esc(big(doc.unimorph[1])) + ' forms' : 'Morphology'}</b></span>
-      <small><a class="dt-link" href="https://github.com/unimorph/${encodeURIComponent(doc.unimorph[0])}" target="_blank" rel="noopener">UniMorph</a></small></div>`);
-    if (l.iso_639_3) dlinks.push(`<div class="dtile"><span class="dt-h"><b>Archives</b></span>
-      <small><a class="dt-link" href="http://www.language-archives.org/language/${encodeURIComponent(l.iso_639_3)}" target="_blank" rel="noopener">OLAC</a></small></div>`);
+    // each resource as a data tile: its icon, a figure, and what it is, linking to it
+    const docTile = (icon, head, what, url) => dlinks.push(`<div class="dtile"><span class="dt-h">${DOC_ICON[icon]}<b>${esc(head)}</b></span>
+      <small><a class="dt-link" href="${safeUrl(url)}" target="_blank" rel="noopener" aria-label="${esc(`${what}, ${head}`)}">${esc(what)}</a></small></div>`);
+    const n = (x, one, many) => `${big(x)} ${x === 1 ? one : many}`;
+    if (doc.med_label && l.glottocode) docTile('grammar', doc.med_label.replace(/ \(.*\)$/, ''), "Glottolog's fullest source", `https://glottolog.org/resource/languoid/id/${encodeURIComponent(l.glottocode)}`);
+    if (doc.lexibank) docTile('words', n(doc.lexibank[0], 'concept', 'concepts'), `Lexibank: ${n(doc.lexibank[1], 'wordlist', 'wordlists')}`, 'https://lexibank.clld.org/');
+    if (doc.wals) docTile('typology', doc.wals[1] ? n(doc.wals[1], 'feature', 'features') : 'Typology', 'WALS typology data', `https://wals.info/languoid/lect/wals_code_${encodeURIComponent(doc.wals[0])}`);
+    if (doc.grambank) docTile('grammar_features', n(doc.grambank[1], 'feature', 'features'), 'Grambank grammar', `https://grambank.clld.org/languages/${encodeURIComponent(doc.grambank[0])}`);
+    if (doc.phoible) docTile('sounds', n(doc.phoible[1], 'phoneme', 'phonemes'), 'PHOIBLE sound system', `https://phoible.org/languages/${encodeURIComponent(doc.phoible[0])}`);
+    if (doc.unimorph) docTile('forms', doc.unimorph[1] ? n(doc.unimorph[1], 'form', 'forms') : 'Morphology', 'UniMorph word forms', `https://github.com/unimorph/${encodeURIComponent(doc.unimorph[0])}`);
+    if (l.iso_639_3) docTile('archives', 'Archives', 'OLAC catalogue search', `http://www.language-archives.org/language/${encodeURIComponent(l.iso_639_3)}`);
     const docExtra = dlinks.length ? `<p class="prov-sub">Linguistic documentation</p><div class="dgrid">${dlinks.join('')}</div>` : '';
     body += tileRows(dtiles, 'dgrid', docExtra);
   }

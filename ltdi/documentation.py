@@ -35,6 +35,29 @@ GRAMBANK_TAG = "v1.0.3"
 GRAMBANK_URL = f"https://raw.githubusercontent.com/grambank/grambank/{GRAMBANK_TAG}/cldf/languages.csv"
 PHOIBLE_TAG = "v2.0.1"
 PHOIBLE_URL = f"https://raw.githubusercontent.com/cldf-datasets/phoible/{PHOIBLE_TAG}/cldf/languages.csv"
+# their values, for each language's count: WALS features coded, Grambank features answered (not "?"), and the
+# phonemes in PHOIBLE's first inventory of the language
+WALS_VALUES = WALS_URL.replace("languages.csv", "values.csv")
+GRAMBANK_VALUES = GRAMBANK_URL.replace("languages.csv", "values.csv")
+PHOIBLE_VALUES = PHOIBLE_URL.replace("languages.csv", "values.csv")
+
+
+def _counts(url: str, keep=lambda r: True, by=lambda r: r["Language_ID"]) -> dict[str, int]:
+    out: dict[str, int] = defaultdict(int)
+    for r in _rows(url):
+        if keep(r):
+            out[by(r)] += 1
+    return out
+
+
+def _phonemes() -> dict[str, int]:
+    """{glottocode: phonemes in the language's first PHOIBLE inventory}"""
+    per = _counts(PHOIBLE_VALUES, by=lambda r: (r["Language_ID"], int(r["Contribution_ID"])))
+    first: dict[str, tuple[int, int]] = {}
+    for (lang, inv), n in per.items():
+        if lang not in first or inv < first[lang][0]:
+            first[lang] = (inv, n)
+    return {lang: n for lang, (_, n) in first.items()}
 UNIMORPH_COMMIT = "382fc6aea9f4b3c9667feb365446a373d2e4efdf"
 UNIMORPH_URL = f"https://raw.githubusercontent.com/unimorph/unimorph.github.io/{UNIMORPH_COMMIT}/_data/languages.yml"
 
@@ -98,7 +121,12 @@ def build() -> dict[str, dict]:
     living = {l["code"] for l in langs if not l.get("extinct")}
     med_by_gc = glotto_med()
     unimorph = _unimorph()
-    wiktionary = _wiktionary(living)
+    try:
+        wiktionary = _wiktionary(living)
+    except Exception as e:  # kaikki.org unreachable: keep the last build's entries rather than dropping them
+        print(f"documentation: kaikki.org not read ({e}); keeping the last build's Wiktionary entries")
+        old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+        wiktionary = {c: tuple(v["wiktionary"]) for c, v in old.items() if "wiktionary" in v}
 
     # Lexibank 2: max concept count & dataset count per glottocode / ISO
     lb_gc: dict[str, tuple[int, int]] = {}  # gc -> (max_concepts, n_datasets)
@@ -156,6 +184,10 @@ def build() -> dict[str, dict]:
         if pid and iso:
             ph_iso.setdefault(iso, pid)
 
+    wals_n = _counts(WALS_VALUES)
+    gb_n = _counts(GRAMBANK_VALUES, keep=lambda r: r["Value"] not in ("?", ""))
+    ph_n = _phonemes()
+
     out: dict[str, dict] = {}
     for l in langs:
         code = l["code"]
@@ -171,11 +203,11 @@ def build() -> dict[str, dict]:
         if lb := (lb_gc.get(gc) or lb_iso.get(iso)):
             entry["lexibank"] = [lb[0], lb[1]]  # [max concepts, datasets]
         if wid := (wals_gc.get(gc) or wals_iso.get(iso)):
-            entry["wals"] = wid
+            entry["wals"] = [wid, wals_n.get(wid, 0)]  # [code, features]
         if gid := (gb_gc.get(gc) or gb_iso.get(iso)):
-            entry["grambank"] = gid
+            entry["grambank"] = [gid, gb_n.get(gid, 0)]  # [id, features answered]
         if pid := (ph_gc.get(gc) or ph_iso.get(iso)):
-            entry["phoible"] = pid
+            entry["phoible"] = [pid, ph_n.get(pid, 0)]  # [id, phonemes]
         if code in unimorph:
             entry["unimorph"] = [unimorph[code][0], unimorph[code][1]]
         if code in wiktionary:
