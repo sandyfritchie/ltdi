@@ -53,6 +53,34 @@ export function wireMsel(wrap, make, sel, size, draw) {
   d.onclick = e => { if (e.target.closest('.msel-clear')) { sel.clear(); $(`#${wrap}`).innerHTML = make(); wireMsel(wrap, make, sel, size, draw);
     Promise.resolve(draw()).then(() => refocus('summary')); } };
 }
+// The technology filter: languages where every chosen technology is in the chosen state (none found, say)
+export const techSel = new Set();
+export let techWant = 'off';
+export const setTechWant = v => { techWant = TECH_STATES.some(([k]) => k === v) ? v : 'off'; };
+export const TECH_STATES = [['off', 'None found'], ['pale', 'Open model only'], ['on', 'Offered']];
+export const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'LLMs',
+  assistant: 'Voice assistant', interface: 'Interface', ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', locale: 'Locale data' };
+const techName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
+const inTech = l => !techSel.size || [...techSel].every(k => techState(l, k) === techWant);
+function techPicker() {
+  const ks = Object.keys(CFG.tech.technologies), label = !techSel.size ? 'All technologies'
+    : `${TECH_STATES.find(([k]) => k === techWant)[1]}: ${ks.filter(k => techSel.has(k)).map(techName).join(', ')}`;
+  return `<details class="msel" id="techsel"><summary aria-label="All technologies">${esc(label)}</summary><div class="msel-pop">
+    <div class="msel-st" role="radiogroup" aria-label="Status">${TECH_STATES.map(([k, t]) => `<label><input type="radio" name="techst" value="${k}"${techWant === k ? ' checked' : ''}><i class="st-${k}"></i>${esc(t)}</label>`).join('')}</div>
+    ${ks.map(k => `<label><input type="checkbox" value="${k}"${techSel.has(k) ? ' checked' : ''}>${TICON[k]}${esc(techName(k))}</label>`).join('')}
+    ${techSel.size ? '<button type="button" class="msel-clear">Show all technologies</button>' : ''}</div></details>`;
+}
+function wireTech(draw) {
+  const d = $('#techwrap details');
+  const redraw = focus => { $('#techwrap').innerHTML = techPicker(); $('#techwrap details').open = true; wireTech(draw);
+    draw(); const el = document.querySelector(`#techwrap ${focus}`); if (el) el.focus({ preventScroll: true }); };
+  d.onchange = e => {
+    const v = e.target.value;
+    if (e.target.type === 'radio') techWant = v; else if (e.target.checked) techSel.add(v); else techSel.delete(v);
+    redraw(`input[value="${CSS.escape(v)}"]${e.target.type === 'radio' ? '[type=radio]' : '[type=checkbox]'}`);
+  };
+  d.onclick = e => { if (e.target.closest('.msel-clear')) { techSel.clear(); $('#techwrap').innerHTML = techPicker(); wireTech(draw); draw(); $('#techwrap summary').focus(); } };
+}
 // Sortable columns: [key, label, value for sorting, natural direction (1 = ascending first)]
 const GAP_WEIGHT = { none: 2, open: 1 };  // a technology with nothing found counts twice one with an open model only
 const SORTS = {
@@ -217,6 +245,7 @@ export function ranking() {
       <span id="ctrywrap">${countryPicker()}</span>
       <span id="tierwrap">${tierPicker()}</span>
       <span id="famwrap">${familyPicker()}</span><span id="scwrap">${scriptPicker()}</span>
+      <span id="techwrap">${techPicker()}</span>
       ${providerSelect('rpsel')}
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
     </div>
@@ -227,6 +256,7 @@ export function ranking() {
       <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
       <button type="button" class="dlink hide-sm" id="rk-csv">Download CSV</button>
     </div>
+    <div class="legend tkey hide-sm">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</div>
     <div class="tablebox"><table class="ranktab">
       <thead><tr id="rankhead"></tr></thead>
       <tbody id="rows"></tbody>
@@ -239,14 +269,14 @@ export function ranking() {
     if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
     if (seq !== drawn || !document.getElementById('rows')) return;  // a later change has drawn already, or another view
     const q = query.trim().toLowerCase();
-    const all = LANGS.filter(l => inView(l)
+    const all = LANGS.filter(l => inView(l) && inTech(l)
       && (!showGaps || gapCount(l) > 0) && (!q || matches(l, q)));  // a red or pale icon; ordered as on the Opportunities tab
     if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
     inTable = all;
     $('#rsum').innerHTML = rankSummary(all);
-    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && provider === 'All' && !showGaps && !q;
+    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !techSel.size && provider === 'All' && !showGaps && !q;
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
     $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button type="button" class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
@@ -272,10 +302,11 @@ export function ranking() {
   navBox('filter', 'Find a language or code', query);
   // typed: drawn once the typing pauses, not on every keystroke
   let typing; setNavFilter(v => { query = v; clearTimeout(typing); typing = setTimeout(draw, 120); });
-  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
+  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); techSel.clear(); techWant = 'off'; setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireMsel('famwrap', familyPicker, famSel, FAMILIES.length, draw);
   wireMsel('scwrap', scriptPicker, scriptSel, SCRIPTS.length, draw);
+  wireTech(draw);
   wireCountries('ctrywrap', draw);
   $('#rpsel').onchange = e => { setProvider(e.target.value); draw(); };
   $('#gapsw').onchange = e => { showGaps = e.target.checked; draw(); };

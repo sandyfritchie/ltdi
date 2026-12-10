@@ -428,6 +428,11 @@ def main() -> None:
     for code in scope(recs):
         lang = load_language(code, locales, recs[code])
         row = over.get(code, {})
+        # where the countries and scripts came from, for the language page's Sources (in the order they're added)
+        src = {"countries": ["linguameta"] if lang["countries"] else [], "scripts": ["linguameta"] if lang["scripts"] else []}
+        for k in ("countries", "scripts"):
+            if row.get(k):
+                src[k] = ([] if k == "scripts" or not row[k].startswith("+") else src[k]) + ["correction"]
         lang["name"] = row.get("name") or lang["name"] or code
         lang["note"] = row.get("note") or macros.get(code, {}).get("note") or ""
         apply_overrides(lang, row, locales)
@@ -438,6 +443,8 @@ def main() -> None:
         if gone and lang.get("speakers"):
             lang["speakers"] = max(0, lang["speakers"] - gone) or None
         if lang["scripts"] and code in more_scripts:  # SIL's, after its own
+            if any(sc not in lang["scripts"] for sc in more_scripts[code]):
+                src["scripts"].append("sil")
             lang["scripts"] = lang["scripts"] + [sc for sc in more_scripts[code] if sc not in lang["scripts"]]
             lang["script_names"] = [SCRIPT.get(sc, sc.title()) for sc in lang["scripts"]]
         e = endonyms.get(code, {})
@@ -473,6 +480,8 @@ def main() -> None:
                     lang["countries"].append({"code": cc, "name": COUNTRY.get(cc) or locales.get(cc, {}).get("name", cc),
                                               "speakers": None, "source": "glottolog"})
                     have.add(cc)
+                    if "glottolog" not in src["countries"]:
+                        src["countries"].append("glottolog")
         level, source = levels.get(code, ""), "review" if code in reviewed else "linguameta"
         if not level and lang.get("glottocode") in glotto:
             g_level, comment = glotto[lang["glottocode"]]
@@ -496,6 +505,9 @@ def main() -> None:
             lang["endangerment_source"] = source
         if code in qq:
             add_qq(lang, qq[code], code in held)
+            if lang.get("script_source") == "qq":
+                src["scripts"] = ["qq"]
+        lang["fact_sources"] = {k: v for k, v in src.items() if v and lang[k]}
         lang["alt_names"] = alt_names(code, lang["name"], recs, members.get(code, []))
         langs.append(lang)
     DATA.mkdir(exist_ok=True)

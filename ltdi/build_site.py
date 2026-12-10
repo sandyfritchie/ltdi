@@ -34,7 +34,7 @@ SHARD_SIZE = 50  # languages per detail file (opening a language loads its file:
 
 
 SUMMARY = ("code", "name", "autonym", "iso_639_3", "speakers", "region", "ltdi", "rank", "tied", "tier", "gaps", "endangerment")
-PROFILE = ("glottocode", "script_names", "note", "source", "speakers_note")  # shown only on the language's own page
+PROFILE = ("glottocode", "script_names", "note", "source", "speakers_note", "fact_sources", "endangerment_source")  # shown only on the language's own page
 
 
 def compact_source(l: dict) -> dict | None:

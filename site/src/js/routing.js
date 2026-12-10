@@ -1,12 +1,12 @@
 // A language address that isn't a code the Index uses: its ISO 639-3 code, a code scored under it, name, own name or another name
 import {
-  $, ALL, BY, DATA, HIST, LH, PATHS, VIEW_PATH, curRoute, curView, dict, esc, go, histData, markScrollables, navBox,
+  $, ALL, BY, CFG, DATA, HIST, LH, PATHS, VIEW_PATH, curRoute, curView, dict, esc, go, histData, markScrollables, navBox,
   tierChip
 } from './core.js';
 import {
   COUNTRY_NAMES, REGIONS, countrySel, famScriptFromParams, famScriptParams, famSel, oppDetail, oppFromHash, oppParams, scriptSel, opportunities, pruneCountries, regionSel
 } from './opportunities.js';
-import { TIER_LABEL, altNames, ranking, tierSel } from './ranking.js';
+import { TIER_LABEL, altNames, ranking, setTechWant, techSel, techWant, tierSel } from './ranking.js';
 import { PROV, hearAudio, language } from './language.js';
 import {
   charts, loadGeo, mapPage, pinBar, provider, setMapFocus, setMapView, setProvider, tipHide
@@ -179,7 +179,9 @@ export function filterParams(withProvider, country = 'c') {
 // with its own settings, which show exactly what their address says
 export function filtersFromHash(h, country = 'c', withProvider = true, full = false) {
   const q = new URLSearchParams(h.split('?')[1] || '');
-  if (!full && !['r', country, 'tier', 'p', 'fam', 'sc'].some(k => q.has(k))) return;
+  if (!full && !['r', country, 'tier', 'p', 'fam', 'sc', 'tech'].some(k => q.has(k))) return;
+  techSel.clear(); (q.get('tech') || '').split(',').filter(k => CFG.tech.technologies[k]).forEach(k => techSel.add(k));
+  setTechWant({ none: 'off', open: 'pale', offered: 'on' }[q.get('ts')] || 'off');
   regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
   countrySel.clear(); (q.get(country) || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
   pruneCountries();
@@ -192,6 +194,10 @@ function filtersToAddress() {
   const h = curRoute(), base = h.split('?')[0];
   if (!(base in FILTER_VIEWS) || (!PATHS ? false : location.pathname !== '/' && !VIEW_PATH.test(location.pathname))) return;
   const params = filterParams(FILTER_VIEWS[base]);
+  if ((base === 'ranking' || base === '') && techSel.size) {  // the Ranking's technology filter: #ranking?tech=keyboard&ts=open
+    params.set('tech', [...techSel].join(','));
+    if (techWant !== 'off') params.set('ts', { pale: 'open', on: 'offered' }[techWant]);
+  }
   if (base === 'opportunities') oppParams(params);
   const q = params.toString().replace(/%2C/g, ',').replace(/%7C/g, '|'), want = q ? `#${base || 'ranking'}?${q}` : base ? `#${base}` : '';
   // a view with its own page keeps it while no filter is on (/opportunities), and moves to /#opportunities?r=... with one
@@ -204,7 +210,7 @@ function countFilters() {
   const side = document.getElementById('side'), out = document.getElementById('nfilters');
   if (!out) return;
   const pickers = side && side.querySelector('.msel'), ps = side && side.querySelector('select[id$="psel"]');
-  out.textContent = (pickers ? [regionSel, countrySel, tierSel, famSel, scriptSel].filter(s => s.size).length : 0) + (ps && provider !== 'All' ? 1 : 0);
+  out.textContent = (pickers ? [regionSel, countrySel, tierSel, famSel, scriptSel, ...(side.querySelector('#techsel') ? [techSel] : [])].filter(s => s.size).length : 0) + (ps && provider !== 'All' ? 1 : 0);
   filtersToAddress();
 }
 // after a filter's own handler has redrawn the view (Opportunities' team, effort and varieties menus too)

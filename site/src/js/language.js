@@ -422,6 +422,20 @@ function sourcesPanel(l) {
     note: `Sum of country figures from ${l.speakers_source.from} (undated)` } : l.speakers_source);
   if (ss && l.speakers) info.unshift(`<tr><td><b>Speakers</b></td><td>${ss.url ? `<a href="${safeUrl(ss.url)}" target="_blank" rel="noopener">${esc(ss.by)}</a>` : esc(ss.by === 'Correction' ? 'Corrected' : ss.by)}</td>
     <td></td><td class="det">${esc(l.speakers.toLocaleString())}${ss.date ? ` (${esc(ss.date)})` : ''}</td><td>${esc(ss.note || '')}</td></tr>`);
+  // where the facts at the top come from: countries, writing system, family and endangerment
+  const GL = l.glottocode && `https://glottolog.org/resource/languoid/id/${encodeURIComponent(l.glottocode)}`;
+  const FACT_SRC = { linguameta: ['LinguaMeta', l.source], glottolog: ['Glottolog 5.4', GL], correction: ['Corrected', ''],
+    qq: ['QQ', 'https://github.com/WPoelman/qwanqwa'], sil: ['SIL WSTR', 'https://github.com/silnrsi/wstr'],
+    review: ['Reviewed by LTDI', ''], member: ['Its most-spoken member', ''] };
+  const srcCell = keys => keys.map(k => FACT_SRC[k]).filter(Boolean).map(([n, u]) => u ? `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n)).join(' · ');
+  const factRow = (item, keys, detail) => keys.length ? `<tr><td><b>${item}</b></td><td>${srcCell(keys)}</td><td></td><td class="det">${esc(detail)}</td><td></td></tr>` : '';
+  const fs = l.fact_sources || {}, end = endKey(l), nC = countryNames(l).length;
+  const facts0 = [
+    factRow('Countries', fs.countries || [], nC ? `${nC} ${nC === 1 ? 'country' : 'countries'}` : ''),
+    factRow(wsLabel(l), l.script_names.length ? fs.scripts || [] : [], l.script_names.join(', ')),
+    factRow('Family', famName(l) && GL ? ['glottolog'] : [], famName(l) || ''),
+    factRow('Endangerment', l.endangerment_source && !['none', 'not_endangered'].includes(end) ? [l.endangerment_source] : [], END_LABEL[end] || '')].filter(Boolean);
+  info.splice(ss && l.speakers ? 1 : 0, 0, ...facts0);
   if ((l.samples || []).some(sm => sm[7])) info.push(`<tr><td><b>Transliteration</b></td><td><a href="https://unicode-org.github.io/icu/userguide/transforms/general/" target="_blank" rel="noopener">ICU transforms</a></td>
     <td></td><td class="det"></td><td>${l.code === 'ko' ? 'Revised Romanization' : l.code === 'el' ? 'ELOT 743' : 'CLDR\u2019s romanisation rules'}</td></tr>`);
   for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${sm[8] ? safeUrl(sm[4]) : `${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml`}" target="_blank" rel="noopener">${esc(sm[8] || 'UDHR in XML')}</a></td>
@@ -447,6 +461,10 @@ const DATA_FIRST = ['web_text_words', 'parallel_sentences', 'wikipedia_articles'
 // A technology tile's one line: how many of the worldwide services tracked offer the language, as the opportunity
 // cards count them, and whether services covering some regions do; failing that, an open model; or what CLDR and
 // Shorter names on the technology tiles, so each fits on one line beside its score
+// A technology's icon coloured by what's found, as in the Ranking: offered, open model only, none found
+const STATE = { full: ['on', 'Offered'], part: ['on', 'Offered'], open: ['pale', 'Open model only'] };
+const stateIcon = (l, tk) => { const [c, w] = STATE[l.levels[tk]] || ['off', 'None found'];
+  return `<span class="pv-i ${c}">${TICON[tk] || ''}<span class="sr">${w}</span></span>`; };
 const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface' };
 // the identifiers show
 const SVC_NOUN = { keyboard: 'keyboards', llm: 'providers', assistant: 'assistants', interface: 'platforms' };
@@ -491,7 +509,7 @@ function dimPanel(l, key, color) {
       // services it rests on, and the other tiles move down beneath it
       tiles.push(`<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
         <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-${tk}">
-        <span class="dt-h">${TICON[tk] || ''}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${sv}</span></span>
+        <span class="dt-h">${stateIcon(l, tk)}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${sv}</span></span>
         <small>${esc(techStatus(l, tk, t, facts))}</small>${s == null ? '' : bar(s)}</button>
         <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</div></div>`);
     }

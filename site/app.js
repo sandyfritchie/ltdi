@@ -129,6 +129,7 @@ async function need(...codes) {
     DATA.facts[c] = decode({ ...facts, ...d.facts });
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
                        glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, speakers_source: d.speakers_source, speakers_note: d.speakers_note,
+                       fact_sources: d.fact_sources || {}, endangerment_source: d.endangerment_source,
                        samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [], doc: d.doc,
                        ...(d.vn ? { vn: d.vn } : {}) });
     // each opportunity's fields as most languages have them (DATA.opp_usual), then its own
@@ -826,6 +827,34 @@ function wireMsel(wrap, make, sel, size, draw) {
   d.onclick = e => { if (e.target.closest('.msel-clear')) { sel.clear(); $(`#${wrap}`).innerHTML = make(); wireMsel(wrap, make, sel, size, draw);
     Promise.resolve(draw()).then(() => refocus('summary')); } };
 }
+// The technology filter: languages where every chosen technology is in the chosen state (none found, say)
+const techSel = new Set();
+let techWant = 'off';
+const setTechWant = v => { techWant = TECH_STATES.some(([k]) => k === v) ? v : 'off'; };
+const TECH_STATES = [['off', 'None found'], ['pale', 'Open model only'], ['on', 'Offered']];
+const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'LLMs',
+  assistant: 'Voice assistant', interface: 'Interface', ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', locale: 'Locale data' };
+const techName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
+const inTech = l => !techSel.size || [...techSel].every(k => techState(l, k) === techWant);
+function techPicker() {
+  const ks = Object.keys(CFG.tech.technologies), label = !techSel.size ? 'All technologies'
+    : `${TECH_STATES.find(([k]) => k === techWant)[1]}: ${ks.filter(k => techSel.has(k)).map(techName).join(', ')}`;
+  return `<details class="msel" id="techsel"><summary aria-label="All technologies">${esc(label)}</summary><div class="msel-pop">
+    <div class="msel-st" role="radiogroup" aria-label="Status">${TECH_STATES.map(([k, t]) => `<label><input type="radio" name="techst" value="${k}"${techWant === k ? ' checked' : ''}><i class="st-${k}"></i>${esc(t)}</label>`).join('')}</div>
+    ${ks.map(k => `<label><input type="checkbox" value="${k}"${techSel.has(k) ? ' checked' : ''}>${TICON[k]}${esc(techName(k))}</label>`).join('')}
+    ${techSel.size ? '<button type="button" class="msel-clear">Show all technologies</button>' : ''}</div></details>`;
+}
+function wireTech(draw) {
+  const d = $('#techwrap details');
+  const redraw = focus => { $('#techwrap').innerHTML = techPicker(); $('#techwrap details').open = true; wireTech(draw);
+    draw(); const el = document.querySelector(`#techwrap ${focus}`); if (el) el.focus({ preventScroll: true }); };
+  d.onchange = e => {
+    const v = e.target.value;
+    if (e.target.type === 'radio') techWant = v; else if (e.target.checked) techSel.add(v); else techSel.delete(v);
+    redraw(`input[value="${CSS.escape(v)}"]${e.target.type === 'radio' ? '[type=radio]' : '[type=checkbox]'}`);
+  };
+  d.onclick = e => { if (e.target.closest('.msel-clear')) { techSel.clear(); $('#techwrap').innerHTML = techPicker(); wireTech(draw); draw(); $('#techwrap summary').focus(); } };
+}
 // Sortable columns: [key, label, value for sorting, natural direction (1 = ascending first)]
 const GAP_WEIGHT = { none: 2, open: 1 };  // a technology with nothing found counts twice one with an open model only
 const SORTS = {
@@ -990,6 +1019,7 @@ function ranking() {
       <span id="ctrywrap">${countryPicker()}</span>
       <span id="tierwrap">${tierPicker()}</span>
       <span id="famwrap">${familyPicker()}</span><span id="scwrap">${scriptPicker()}</span>
+      <span id="techwrap">${techPicker()}</span>
       ${providerSelect('rpsel')}
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
     </div>
@@ -1000,6 +1030,7 @@ function ranking() {
       <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
       <button type="button" class="dlink hide-sm" id="rk-csv">Download CSV</button>
     </div>
+    <div class="legend tkey hide-sm">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</div>
     <div class="tablebox"><table class="ranktab">
       <thead><tr id="rankhead"></tr></thead>
       <tbody id="rows"></tbody>
@@ -1012,14 +1043,14 @@ function ranking() {
     if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
     if (seq !== drawn || !document.getElementById('rows')) return;  // a later change has drawn already, or another view
     const q = query.trim().toLowerCase();
-    const all = LANGS.filter(l => inView(l)
+    const all = LANGS.filter(l => inView(l) && inTech(l)
       && (!showGaps || gapCount(l) > 0) && (!q || matches(l, q)));  // a red or pale icon; ordered as on the Opportunities tab
     if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
     inTable = all;
     $('#rsum').innerHTML = rankSummary(all);
-    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && provider === 'All' && !showGaps && !q;
+    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !techSel.size && provider === 'All' && !showGaps && !q;
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
     $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button type="button" class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
@@ -1045,10 +1076,11 @@ function ranking() {
   navBox('filter', 'Find a language or code', query);
   // typed: drawn once the typing pauses, not on every keystroke
   let typing; setNavFilter(v => { query = v; clearTimeout(typing); typing = setTimeout(draw, 120); });
-  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
+  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); techSel.clear(); techWant = 'off'; setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireMsel('famwrap', familyPicker, famSel, FAMILIES.length, draw);
   wireMsel('scwrap', scriptPicker, scriptSel, SCRIPTS.length, draw);
+  wireTech(draw);
   wireCountries('ctrywrap', draw);
   $('#rpsel').onchange = e => { setProvider(e.target.value); draw(); };
   $('#gapsw').onchange = e => { showGaps = e.target.checked; draw(); };
@@ -1497,6 +1529,20 @@ function sourcesPanel(l) {
     note: `Sum of country figures from ${l.speakers_source.from} (undated)` } : l.speakers_source);
   if (ss && l.speakers) info.unshift(`<tr><td><b>Speakers</b></td><td>${ss.url ? `<a href="${safeUrl(ss.url)}" target="_blank" rel="noopener">${esc(ss.by)}</a>` : esc(ss.by === 'Correction' ? 'Corrected' : ss.by)}</td>
     <td></td><td class="det">${esc(l.speakers.toLocaleString())}${ss.date ? ` (${esc(ss.date)})` : ''}</td><td>${esc(ss.note || '')}</td></tr>`);
+  // where the facts at the top come from: countries, writing system, family and endangerment
+  const GL = l.glottocode && `https://glottolog.org/resource/languoid/id/${encodeURIComponent(l.glottocode)}`;
+  const FACT_SRC = { linguameta: ['LinguaMeta', l.source], glottolog: ['Glottolog 5.4', GL], correction: ['Corrected', ''],
+    qq: ['QQ', 'https://github.com/WPoelman/qwanqwa'], sil: ['SIL WSTR', 'https://github.com/silnrsi/wstr'],
+    review: ['Reviewed by LTDI', ''], member: ['Its most-spoken member', ''] };
+  const srcCell = keys => keys.map(k => FACT_SRC[k]).filter(Boolean).map(([n, u]) => u ? `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n)).join(' · ');
+  const factRow = (item, keys, detail) => keys.length ? `<tr><td><b>${item}</b></td><td>${srcCell(keys)}</td><td></td><td class="det">${esc(detail)}</td><td></td></tr>` : '';
+  const fs = l.fact_sources || {}, end = endKey(l), nC = countryNames(l).length;
+  const facts0 = [
+    factRow('Countries', fs.countries || [], nC ? `${nC} ${nC === 1 ? 'country' : 'countries'}` : ''),
+    factRow(wsLabel(l), l.script_names.length ? fs.scripts || [] : [], l.script_names.join(', ')),
+    factRow('Family', famName(l) && GL ? ['glottolog'] : [], famName(l) || ''),
+    factRow('Endangerment', l.endangerment_source && !['none', 'not_endangered'].includes(end) ? [l.endangerment_source] : [], END_LABEL[end] || '')].filter(Boolean);
+  info.splice(ss && l.speakers ? 1 : 0, 0, ...facts0);
   if ((l.samples || []).some(sm => sm[7])) info.push(`<tr><td><b>Transliteration</b></td><td><a href="https://unicode-org.github.io/icu/userguide/transforms/general/" target="_blank" rel="noopener">ICU transforms</a></td>
     <td></td><td class="det"></td><td>${l.code === 'ko' ? 'Revised Romanization' : l.code === 'el' ? 'ELOT 743' : 'CLDR\u2019s romanisation rules'}</td></tr>`);
   for (const sm of l.samples || []) info.push(`<tr><td><b>Writing sample</b></td><td><a href="${sm[8] ? safeUrl(sm[4]) : `${UDHR}/blob/${UDHR_COMMIT}/data/udhr/udhr_${esc(sm[4])}.xml`}" target="_blank" rel="noopener">${esc(sm[8] || 'UDHR in XML')}</a></td>
@@ -1522,6 +1568,10 @@ const DATA_FIRST = ['web_text_words', 'parallel_sentences', 'wikipedia_articles'
 // A technology tile's one line: how many of the worldwide services tracked offer the language, as the opportunity
 // cards count them, and whether services covering some regions do; failing that, an open model; or what CLDR and
 // Shorter names on the technology tiles, so each fits on one line beside its score
+// A technology's icon coloured by what's found, as in the Ranking: offered, open model only, none found
+const STATE = { full: ['on', 'Offered'], part: ['on', 'Offered'], open: ['pale', 'Open model only'] };
+const stateIcon = (l, tk) => { const [c, w] = STATE[l.levels[tk]] || ['off', 'None found'];
+  return `<span class="pv-i ${c}">${TICON[tk] || ''}<span class="sr">${w}</span></span>`; };
 const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface' };
 // the identifiers show
 const SVC_NOUN = { keyboard: 'keyboards', llm: 'providers', assistant: 'assistants', interface: 'platforms' };
@@ -1566,7 +1616,7 @@ function dimPanel(l, key, color) {
       // services it rests on, and the other tiles move down beneath it
       tiles.push(`<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
         <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-${tk}">
-        <span class="dt-h">${TICON[tk] || ''}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${sv}</span></span>
+        <span class="dt-h">${stateIcon(l, tk)}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${sv}</span></span>
         <small>${esc(techStatus(l, tk, t, facts))}</small>${s == null ? '' : bar(s)}</button>
         <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</div></div>`);
     }
@@ -3929,7 +3979,9 @@ function filterParams(withProvider, country = 'c') {
 // with its own settings, which show exactly what their address says
 function filtersFromHash(h, country = 'c', withProvider = true, full = false) {
   const q = new URLSearchParams(h.split('?')[1] || '');
-  if (!full && !['r', country, 'tier', 'p', 'fam', 'sc'].some(k => q.has(k))) return;
+  if (!full && !['r', country, 'tier', 'p', 'fam', 'sc', 'tech'].some(k => q.has(k))) return;
+  techSel.clear(); (q.get('tech') || '').split(',').filter(k => CFG.tech.technologies[k]).forEach(k => techSel.add(k));
+  setTechWant({ none: 'off', open: 'pale', offered: 'on' }[q.get('ts')] || 'off');
   regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
   countrySel.clear(); (q.get(country) || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
   pruneCountries();
@@ -3942,6 +3994,10 @@ function filtersToAddress() {
   const h = curRoute(), base = h.split('?')[0];
   if (!(base in FILTER_VIEWS) || (!PATHS ? false : location.pathname !== '/' && !VIEW_PATH.test(location.pathname))) return;
   const params = filterParams(FILTER_VIEWS[base]);
+  if ((base === 'ranking' || base === '') && techSel.size) {  // the Ranking's technology filter: #ranking?tech=keyboard&ts=open
+    params.set('tech', [...techSel].join(','));
+    if (techWant !== 'off') params.set('ts', { pale: 'open', on: 'offered' }[techWant]);
+  }
   if (base === 'opportunities') oppParams(params);
   const q = params.toString().replace(/%2C/g, ',').replace(/%7C/g, '|'), want = q ? `#${base || 'ranking'}?${q}` : base ? `#${base}` : '';
   // a view with its own page keeps it while no filter is on (/opportunities), and moves to /#opportunities?r=... with one
@@ -3954,7 +4010,7 @@ function countFilters() {
   const side = document.getElementById('side'), out = document.getElementById('nfilters');
   if (!out) return;
   const pickers = side && side.querySelector('.msel'), ps = side && side.querySelector('select[id$="psel"]');
-  out.textContent = (pickers ? [regionSel, countrySel, tierSel, famSel, scriptSel].filter(s => s.size).length : 0) + (ps && provider !== 'All' ? 1 : 0);
+  out.textContent = (pickers ? [regionSel, countrySel, tierSel, famSel, scriptSel, ...(side.querySelector('#techsel') ? [techSel] : [])].filter(s => s.size).length : 0) + (ps && provider !== 'All' ? 1 : 0);
   filtersToAddress();
 }
 // after a filter's own handler has redrawn the view (Opportunities' team, effort and varieties menus too)

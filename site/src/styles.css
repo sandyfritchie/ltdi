@@ -95,6 +95,9 @@ button.reset[hidden] { display: none; }
   border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: var(--surface); color: var(--ink); font: 14px var(--font-body); }
 .msel-find:focus { outline: none; border-bottom-color: var(--ink); }
 .msel-pop label i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.msel-pop label .ticon { width: 16px; height: 16px; color: var(--muted); }
+.msel-st { padding-bottom: 4px; margin-bottom: 4px; border-bottom: 1px solid var(--rule); }
+.msel-pop i.st-on { background: var(--pv-on); } .msel-pop i.st-pale { background: var(--pv-pale); } .msel-pop i.st-off { background: #c62828; }
 .msel-clear { display: block; width: 100%; margin-top: 4px; padding: 6px 8px; font: 13px var(--font-body); color: var(--accent, var(--muted));
   background: none; border: 0; border-top: 1px solid var(--rule); text-align: left; cursor: pointer; }
 /* The filters, in a panel over the content on the left, shown and hidden by the button beside the tabs; it
@@ -181,6 +184,7 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 @media (max-width: 640px) { .rsum { padding: 12px 14px; } .rsum-totals b { font-size: 22px; } }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend.tkey { gap: 6px 14px; } .legend.tkey .ticon { width: 14px; height: 14px; color: var(--muted); }
 .legend.ord { display: grid; }  /* two keys in one place (Charts: all providers, or one): the one not in use hidden */
 .legend.ord > .lgset { grid-area: 1 / 1; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .legend.ord > .lgset[aria-hidden="true"] { visibility: hidden; }
@@ -589,6 +593,7 @@ a.tile:hover { border-color: var(--muted); }
 .dt-v { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--c); font-variant-numeric: tabular-nums; }
 .dtile small { font-size: 12px; color: var(--muted); }
 .dtile .ticon { width: 18px; height: 18px; }
+.dt-h .pv-i { flex: none; } .dt-h .pv-i .ticon { width: 14px; height: 14px; color: inherit; }
 /* a data tile is a link to its source: the label's link covers the tile */
 .dtile:has(> small > .dt-link) { position: relative; }
 .dtile:has(> small > .dt-link):hover { border-color: var(--c); }
