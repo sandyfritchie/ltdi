@@ -66,9 +66,44 @@ def historical(name: str, lang: set[str]) -> bool:
 
 
 # other names for a language that its varieties' names carry: Guanhua is Mandarin ("Beijing Guanhua" is Beijing)
-OTHER_NAMES = {"cmn": ["Mandarin", "Guanhua"]}
+OTHER_NAMES = {
+    "cmn": ["Mandarin", "Guanhua"], "kmr": ["Kurmanji"], "cld": ["Christian"], "lsd": ["Jewish Neo-Aramaic"],
+    "pav": ["Wari'"], "dtk": ["Kan"], "myx": ["Lugisu"], "lnd": ["Lundaye", "Lun Daye", "Lun Dayah"],
+    "bwi": ["Baniwa"], "cqd": ["Hmong"], "vmf": ["East Franconian", "Franconian"], "bbj": ["Ghomala"],
+    "liv": ["Livonian"], "mbn": ["Macaguan", "Macaguane"], "mui": ["Malay"], "pnt": ["Romeyka"],
+    "vls": ["West"], "aht": ["Ahtna"], "aun": ["Aunalei"], "awi": ["Awin"], "bel": ["Belarusan"],
+    "bee": ["Boli"], "bss": ["Bakossi"], "bvb": ["Bobe"], "clm": ["Klallam"], "cuu": ["Tai"],
+    "tyr": ["Tai", "Tày"], "egl": ["Romagnolo"], "emi": ["Mussau"], "fuf": ["Fula"], "guu": ["Yanomami"],
+    "ike": ["Eskimo"], "kxp": ["Bhil"], "lmn": ["Lamani"], "lud": ["Ludic"], "mdd": ["Mboum"],
+    "mfe": ["Mauritian Creole", "Creole"], "mns": ["Vogul"], "ona": ["Selknam"], "ore": ["Maihiki"],
+    "oyb": ["Oi"], "qxl": ["Highland"], "qxr": ["Highland"], "sro": ["Campidanese", "Campidenese"],
+    "sss": ["So"], "swc": ["Kingwana"], "tmd": ["Waibuk"], "tts": ["Isan"], "won": ["Wonk"],
+    "xsu": ["Sanöma"], "ycl": ["Lolopho"], "ywu": ["Yi"], "zau": ["Zanskari"],
+}
 # a ROLV variety under an older spelling of a Glottolog one's name: listed once, as the newer, the older among its other names
 OLDER_SPELLING = {"cmn": {"Hankow": "Wuhan", "Nanking": "Nanjing"}}
+
+
+def merge_same(rows: list[dict]) -> list[dict]:
+    """One row per name ("Alqosh" and "Christian Alqosh" once the language's word is gone), the first's
+    fields filled in from the others and their source names among its other names."""
+    norm = lambda n: unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().lower()
+    kept: dict[str, dict] = {}
+    for r in rows:
+        k = norm(r["name"])
+        if k not in kept:
+            kept[k] = r
+            continue
+        h = kept[k]
+        for f in ("country", "location", "rolv_code", "language_tag", "glottocode"):
+            h[f] = h[f] or r[f]
+        names = [x for x in (h["other_names"].split("; ") if h["other_names"] else [])]
+        for n in [r["source_name"], *(r["other_names"].split("; ") if r["other_names"] else [])]:
+            if n and n not in names and n != h["source_name"]:
+                names.append(n)
+        h["other_names"] = "; ".join(names)
+        h["sources"] = "; ".join(sorted(set(h["sources"].split("; ")) | set(r["sources"].split("; ")), key=["rolv", "glottolog"].index))
+    return list(kept.values())
 
 
 def without_language(name: str, languages: list[str]) -> str:
@@ -91,8 +126,8 @@ def without_language(name: str, languages: list[str]) -> str:
     out = re.sub(r"\s+", " ", re.sub(r"\(\s*\)", " ", out)).strip(" -,:.")
     out = re.sub(r"\s+([,)])", r"\1", out)
     # what's left of a bracket the language's name was taken from: "Andahuaylas ( : Ayacucho)" is Andahuaylas (Ayacucho)
-    out = re.sub(r"\(\s*[,:;&/]\s*", "(", out)
-    out = re.sub(r"\s*[,:;&/]\s*\)", ")", out)
+    out = re.sub(r"\(\s*[,:;&/-]\s*", "(", out)
+    out = re.sub(r"\s*[,:;&/-]\s*\)", ")", out)
     out = re.sub(r"\s*\(\s*\)", "", out)
     if out != name.strip().rstrip("."):  # what joined it to the language's name goes too: "Hoava & Kusaghe" is Hoava
         out = re.sub(r"^[&/]\s*|\s*[&/]$", "", out)
@@ -232,7 +267,7 @@ def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
             rows.append(row)
             if k:
                 seen[k] = row
-        out += [r for r in rows if r["name"] and not r["source_name"].lower().startswith("nuclear ")]
+        out += merge_same([r for r in rows if r["name"] and not r["source_name"].lower().startswith("nuclear ")])
         report.append({"iso_639_3": iso, "language": code or "", "kind": "counts",
                        "detail": f"rolv {len(R.get(iso, []))}, glottolog {len(G.get(iso, []))}, matched {matched}, listed {len(rows)}"})
         if not code:
