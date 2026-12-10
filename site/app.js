@@ -280,7 +280,7 @@ function showValue(f) {
   if (f.unit === 'sentence pairs') return big(v) + ' sentence pairs';
   if (f.unit === 'expressions') return big(v) + ' expressions';
   if (f.unit === 'datasets') return big(v) + ' datasets';
-  if (f.unit === 'datasets, weighted') return `${v >= 1000 ? big(v) : v >= 1 ? Math.round(v) : 'Under 1'} ${v >= 1.5 ? 'datasets' : 'dataset'}, weighted`;
+  if (f.unit === 'datasets, weighted') return `${v >= 1000 ? big(v) : v >= 1 ? Math.round(v) : 'Under 1'} ${v >= 1.5 ? 'datasets' : 'dataset'}`;
   if (/^benchmarks of \d+$/.test(f.unit)) return `${v} of ${f.unit.split(' ').pop()}`;
   return v;
 }
@@ -1216,7 +1216,8 @@ const TICON = {
   locale: ICON('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8.5 3v4M15.5 3v4M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 16.5h2M11 16.5h2"/>'),
 };
 // A data tile's figure, its unit in full (21.3 hours, not 21.3 h)
-const tileValue = f => showValue(f).replace(/ h$/, ' hours');
+// on a tile, under a label that says the rest ("Wikipedia active editors"): "220 editors", "1.0B pairs"
+const tileValue = f => showValue(f).replace(/ h$/, ' hours').replace(/ active editors$/, ' editors').replace(/ sentence pairs$/, ' pairs');
 // The data tiles' icons, one for each kind of data
 const DICON = {
   web_text_words: ICON('<path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 11.5h7M9 14.5h7M9 17.5h4.5"/>'),
@@ -1254,7 +1255,11 @@ const ONLY_IF_MEASURED = new Set(['llm_afrobench_gpt4o', 'llm_afrobench_gemini',
 const LISTED_ONLY = new Set(Object.values(DATA.config.dimensions.tech.technologies).flatMap(t => t.listed_only || []));
 const regionalOn = (t, facts) => (t.regional || []).filter(id => facts[id] && facts[id].value);
 // Shorter names on the provider tiles, so each fits on one line (the provider is named above it)
-const TILE_NAME = { va_google_assistant: 'Assistant', va_claude_voice: 'Voice mode', lid_azure: 'Azure Language', ocr_abbyy: 'FineReader' };
+const TILE_NAME = { va_google_assistant: 'Assistant', va_claude_voice: 'Voice mode', lid_azure: 'Azure Language', ocr_abbyy: 'FineReader',
+  asr_open_cohere: 'Transcribe 2', bench_sunbird_speech: 'Sunbird benchmark' };
+// and shorter kinds beneath them, for the same reason
+const TILE_KIND = { mt_alibaba: 'Qwen-MT', mt_open_mint: 'Open, hosted', mt_open_tartunlp: 'Open Uralic MT',
+  llm_afrobench_tasks_gpt4o: 'AfroBench', llm_afrobench_tasks_gemini: 'AfroBench' };
 // and shorter descriptions: no bracketed detail, benchmark year or long product name (all in the sources below)
 const tileKind = k => k.replace(/ \(.*\)$/, '').replace(/, \d{4}$/, '').replace('Open model language list', 'Model language list')
   .replace('Live Translate and Interpreter', 'Live Translate').replace('AfroBench translation', 'AfroBench').replace('BOUQuET translation', 'BOUQuET');
@@ -1262,7 +1267,7 @@ function svcTile(id, facts) {  // a language's own support only: a written stand
   const f = facts[id];
   let [name, kind, prov] = SVC[id] || [id, '', ''];
   if (TILE_NAME[id]) name = TILE_NAME[id];
-  kind = tileKind(kind);
+  kind = TILE_KIND[id] || tileKind(kind);
   // a benchmark's best result across several providers' models: the tile names the model ("Global PIQA: GPT-5.4 (2026)")
   const best = !prov && f && MEASURED_IDS.has(id) && (f.source || '').match(/^[^:]+: (.+) \(\d{4}\)$/);
   if (best) name = best[1];
@@ -1563,27 +1568,32 @@ function tileRows(tiles, cls = 'dgrid', extra = '') {
 // What a data measure is made of, as tiles linking to each part's source: the corpora, treebanks and web crawls its
 // collector records (l.pt), the speech datasets, the benchmarks, and for the dictionary, PanLex's word list, Kaikki
 // (English Wiktionary's entries for the language) and the Wiktionary written in it (neither scored). Nothing where there's only the one source the tile names.
+// a part's name without what its note already says ("Bloom Library (SIL; non-commercial)" -> "Bloom Library")
+const PART_NAME = { 'Common Voice Spontaneous Speech': 'CV Spontaneous', 'Sunbird Speech Benchmark': 'Sunbird benchmark', 'MADLAD-400 (clean)': 'MADLAD-400' };
+const partName = n => PART_NAME[n] || n.replace(/ \(.*\)$/, '');
 const partTile = (name, value, url, note) => `<${url ? `a href="${safeUrl(url)}" target="_blank" rel="noopener"` : 'div'} class="tile on part">
-    <div><b>${esc(name)}</b><small>${esc([value, note].filter(Boolean).join(' · '))}</small></div></${url ? 'a' : 'div'}>`;
+    <div><b>${esc(partName(name))}</b><small>${esc([value, note].filter(Boolean).join(' · '))}</small></div></${url ? 'a' : 'div'}>`;
 const UNIT_WORD = { words: 'words', 'sentence pairs': 'pairs' };
+// a collector's note on a part, in a word or two ("Web-mined; 94% in the language" -> "Web-mined")
+const PART_NOTE = n => (n || '').replace(/;.*$/, '').replace('Professionally translated', 'Professional');
 const USE = { yes: 'Commercial use', no: 'Non-commercial', varies: 'Licences vary' };
 function measureParts(l, ik, facts) {
   const f = facts[ik];
   if (ik === 'lexicon_panlex') {  // PanLex, and Wiktionary's entries for the language and the edition written in it
     const ew = (l.doc || {}).wiktionary, w = facts.wiktionary_entries;
-    const more = [...(ew ? [partTile('Kaikki', `${big(ew[1])} senses`, `https://kaikki.org/dictionary/${encodeURIComponent(ew[0])}/index.html`, 'Defined in English; not scored')] : []),
-      ...(w && w.value ? [partTile(`${l.name} Wiktionary`, `${big(w.value)} entries`, w.url, 'Words of all languages; not scored')] : [])];
-    return more.length ? [...(f && f.value ? [partTile('PanLex', `${big(f.value)} ${f.unit}`, f.url.split(' ')[0], 'Words with translations (CSV)')] : []), ...more] : [];
+    const more = [...(ew ? [partTile('Kaikki', `${big(ew[1])} senses`, `https://kaikki.org/dictionary/${encodeURIComponent(ew[0])}/index.html`, 'Not scored')] : []),
+      ...(w && w.value ? [partTile(`${l.name} Wiktionary`, `${big(w.value)} entries`, w.url, 'Not scored')] : [])];
+    return more.length ? [...(f && f.value ? [partTile('PanLex', `${big(f.value)} ${f.unit}`, f.url.split(' ')[0], 'Word list')] : []), ...more] : [];
   }
   if (!f || !f.value) return [];
   const pt = (l.pt || {})[ik] || [];
   if (ik === 'web_text_words' && pt.length > 1) {  // the largest is the one counted
     const top = Math.max(...pt.map(p => p[1] || 0));
-    return pt.map(([name, v, url, note]) => partTile(name.replace(' (clean)', ''), `${big(v)} words`, url, v === top ? 'Counted' : 'Not counted: smaller'));
+    return pt.map(([name, v, url]) => partTile(name, `${big(v)} words`, url, v === top ? 'Counted' : 'Smaller'));
   }
-  if (pt.length && ik !== 'web_text_words') return pt.map(([name, v, url, note]) => partTile(name, v == null ? '' : `${big(v)} ${UNIT_WORD[f.unit] || f.unit}`, url, note));
+  if (pt.length && ik !== 'web_text_words') return pt.map(([name, v, url, note]) => partTile(name, v == null ? '' : `${big(v)} ${UNIT_WORD[f.unit] || f.unit}`, url, PART_NOTE(note)));
   if (ik === 'open_speech_hours') return Object.entries(l.sd || {}).filter(([i, h]) => facts[i] && h).sort((a, b) => b[1] - a[1])
-    .map(([i, h]) => partTile((RES[i] || {}).name || facts[i].source, fmtHours(h), (facts[i].url || '').split(' ')[0], USE[(RES[i] || {}).commercial] || ''));
+    .map(([i, h]) => partTile((RES[i] || {}).name || facts[i].source, h >= 1000 ? `${big(h)} hours` : fmtHours(h), (facts[i].url || '').split(' ')[0], USE[(RES[i] || {}).commercial] || ''));
   if (ik === 'eval_benchmarks') return Object.entries(facts).filter(([i, x]) => i.startsWith('bench_') && x.value)
     .sort((a, b) => a[1].source.localeCompare(b[1].source)).map(([, x]) => partTile(x.source, '', (x.url || '').split(' ')[0], ''));
   return [];
@@ -1599,7 +1609,7 @@ const stateIcon = (l, tk) => { const [c, w] = STATE[l.levels[tk]] || ['off', 'No
   return `<span class="pv-i ${c}">${TICON[tk] || ''}<span class="sr">${w}</span></span>`; };
 const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface' };
 // the identifiers show
-const SVC_NOUN = { keyboard: 'keyboards', llm: 'providers', assistant: 'assistants', interface: 'platforms' };
+const SVC_NOUN = { keyboard: 'keyboards', llm: 'LLMs', assistant: 'assistants', interface: 'platforms', ocr: 'tools', proofing: 'tools', langid: 'tools' };
 function techStatus(l, tk, t, facts) {
   const on = id => { const f = facts[id]; return !!f && (f.unit === 'bool' ? !!f.value : true); };
   if (t.indicator) {  // locale data: CLDR's coverage level, or SIL's locale data where CLDR has none
@@ -1607,10 +1617,12 @@ function techStatus(l, tk, t, facts) {
     return !lv && t.also && on(t.also.indicator) ? "In SIL's locale data" : CLDR_LEVEL[lv];
   }
   if (t.any_tool) return [...(t.consumer || []), ...(t.open || []), ...(t.regional || [])].some(on) ? 'Recognised' : 'Not recognised';
-  const cons = t.consumer || [];
-  const n = cons.filter(on).length, reg = (t.regional || []).some(on);
-  if (n) return `${n} of ${cons.length} ${SVC_NOUN[tk] || 'services'}${reg ? ' + regional' : ''}`;
-  return reg ? 'Regional services only' : (t.open || []).some(on) ? 'Open model only' : 'None found';
+  // of everything tracked that offers it everywhere (companies' and open tools); regional services, each
+  // tracked only where it's offered, are added on
+  const all = [...(t.consumer || []), ...(t.open || [])];
+  const n = all.filter(on).length, reg = (t.regional || []).some(on);
+  if (n) return `${n} of ${all.length} ${SVC_NOUN[tk] || 'services'}${reg ? ' + regional' : ''}`;
+  return reg ? 'Regional services only' : 'None found';
 }
 // Technology, Data and Opportunities: three tiles side by side, each its figure top right and beneath, the score's
 // bar or the opportunities' technologies; a click opens one out across the row into the full panel, and a click on
@@ -1655,7 +1667,7 @@ function dimPanel(l, key, color) {
       // web text comes from FineWeb-2, MADLAD-400 or HPLT 3.0, whichever holds most: the label names the one counted
       const name = ik === 'web_text_words' && f && f.source && ik in facts && f.source !== 'FineWeb' ? `Web text (${f.source.replace(' (clean)', '')} words)` : spec.label;
       // on one line: the label without its bracketed source or unit, which the link's page gives
-      const short = name.replace(/ \(.*\)$/, '').replace(' covering the language', '');
+      const short = name.replace(/ \(.*\)$/, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'Hugging Face datasets');
       // the whole tile links to the source: the label's link reaches across it (.dt-link)
       // its name read with the figure ("Web text, 1.2B words"), as the tile shows them
       const lab = f ? `<a class="dt-link" href="${safeUrl(f.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="${esc(`${short}, ${tileValue(f)}`)}">${esc(short)}</a>` : esc(short);
@@ -1678,7 +1690,7 @@ function dimPanel(l, key, color) {
         <small><a class="dt-link" href="${safeUrl(ms.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored</div></div>`);
     const doc = l.doc || {};
     const dlinks = [];
-    if (doc.med_label && l.glottocode) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${esc(doc.med_label)}</b></span>
+    if (doc.med_label && l.glottocode) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${esc(doc.med_label.replace(/ \(.*\)$/, ''))}</b></span>
       <small><a class="dt-link" href="https://glottolog.org/resource/languoid/id/${encodeURIComponent(l.glottocode)}" target="_blank" rel="noopener">Glottolog description</a></small></div>`);
     if (doc.lexibank) dlinks.push(`<div class="dtile"><span class="dt-h"><b>${esc(big(doc.lexibank[0]))} concepts</b></span>
       <small><a class="dt-link" href="https://lexibank.clld.org/" target="_blank" rel="noopener">Lexibank 2 wordlists (${doc.lexibank[1]})</a></small></div>`);
@@ -1908,7 +1920,7 @@ function avail(s) {
   if (data[0]) return `${data[0][1]}h of speech`;
   if (data[1]) return `${data[1][1]} words`;
   if (data[2]) return `${data[2][1]} sentence pairs`;
-  if (/^commercial speech-to-text and text-to-speech/.test(s)) return 'commercial speech parts';
+  if (/^commercial speech-to-text and text-to-speech/.test(s)) return 'speech offered';
   if (/speech-to-text|LLM/.test(s)) {  // a voice assistant's open parts
     const n = (s.match(/open/g) || []).length;
     return s.startsWith('no ') ? 'no open parts' : `${n} open part${n === 1 ? '' : 's'}`;
@@ -1928,7 +1940,7 @@ function brief(fact) {
   let head = first;
   if ((m = first.match(/^Not (?:\w+ by|on) (?:any of )?the (one|\d+) (\w+) tracked$/))) head = m[1] === 'one' ? '0 of 1 service' : `0 of ${m[1]} ${m[2]}`;
   else head = first.replace(/^(?:Offered by|Listed by|On) /, '').replace(/^regional providers only$/, 'Regional only')
-    .replace(/ keyboard features$/, ' features').replace(/ accuracy on /, ' on ');
+    .replace(/ keyboard features$/, ' features').replace(/ accuracy on /, ' on ').replace(/ word error rate$/, ' WER');
   return rest ? `${head}, ${avail(rest)}` : head;
 }
 
