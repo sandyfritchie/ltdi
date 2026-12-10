@@ -54,14 +54,16 @@ REGIONAL_REPOS = [
     ("https://github.com/Glottography/eriksen2011nature", "v2.0", "cldf/languages.geojson"),
     ("https://github.com/Glottography/suttles1985northwest", "v2.0", "cldf/languages.geojson"),
     ("https://github.com/Glottography/rantanen2021uralic", "v3.0", "cldf/languages.geojson"),
-    ("https://github.com/Glottography/bouckaert2012indoeuropean", "v2.0", "cldf/languages.geojson"),
+    # Britain before Indo-European: the latter draws Scots over the Gaelic-speaking Highlands
     ("https://github.com/Glottography/dedio2019britain", "v2.0", "cldf/languages.geojson"),
+    ("https://github.com/Glottography/bouckaert2012indoeuropean", "v2.0", "cldf/languages.geojson"),
     ("https://github.com/Glottography/messineo2011aproximacion", "v2.0", "cldf/languages.geojson"),
     ("https://github.com/Glottography/steever2019dravidian", "v2.0", "cldf/languages.geojson"),
     ("https://github.com/Glottography/allen2016resource", "v2.0", "cldf/languages.geojson"),
 ]
 SWITCH_MARGIN = 0.15  # F-score the official-language area must gain over the atlas's
 SWITCH_MIN = 0.3
+FALLBACK_MIN = 0.1  # for a language the atlases don't draw at all
 # always drawn across the countries where they're official, as on both maps the atlas draws them only where
 # they're the main language (Arabic, the standard language, not at all: the atlas draws the spoken varieties)
 ALWAYS_OFFICIAL = {"en", "fr", "es", "pt", "ar"}
@@ -262,6 +264,12 @@ def main() -> None:
                 added_here += 1
         regional_added += added_here
         print(f"  +{added_here} from {repo.rsplit('/', 1)[-1]} ({tag})")
+    # a language with no other area keeps its official-language one at a looser fit (Aymara across Bolivia)
+    for code in sorted(set(official) - set(chosen)):
+        alt = prepare(official[code]).buffer(0)
+        if fit(langs[code], alt, shapes, tree, ccodes, population) >= FALLBACK_MIN:
+            chosen[code] = alt
+            switched.append(code)
     paths, area, simplified = {}, {}, {}
     for code, g in sorted(chosen.items()):
         p = svg_path(g)
