@@ -121,7 +121,7 @@ const fail = [];
   if (vlab !== 'Varieties' || !(await p.$eval('#vars', e => e.textContent.includes('Egba') && e.textContent.includes('less')))) fail.push(`Yoruba's varieties: "${vlab}"`);
   await p.fill('#go', ''); await p.type('#go', 'Egba'); await p.waitForTimeout(1500);
   const egba = await p.$$eval('#go-list li[role=option]', ls => ls.map(l => l.textContent).join(' | '));
-  if (!/Yoruba[\s\S]*also Egba/.test(egba)) fail.push(`searching Egba: ${egba || 'nothing'}`);
+  if (!/Yoruba[\s\S]*including Egba/.test(egba)) fail.push(`searching Egba: ${egba || 'nothing'}`);
   await p.goto(BASE + '/#plan?t=speech_input'); await p.waitForTimeout(1200);
   if (!(await p.$('[data-psort="vars"]'))) fail.push('Plan: no Varieties column');
   await p.close();
