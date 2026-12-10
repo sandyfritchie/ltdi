@@ -8,7 +8,7 @@ aab,aab,Tesu,Alumu-Tesu: Tesu,ng,"Nigeria, Nassarawa",7263,aab-x-HIS07263,tesu12
 aae,aae,Calabrian,"Albanian, Arbereshe: Calabrian",it,Italy,6860,aae-x-HIS06860,cala1254,"Albanian, Arbereshe: Calabrian Albanian; Calabrian Albanian",rolv; glottolog
 aae,aae,Campo Marino,"Albanian, Arbereshe: Campo Marino",it,Italy,6861,aae-x-HIS06861,camp1260,"Albanian, Arbereshe: Campo Marino Albanian; Campo Marino Albanian",rolv; glottolog
 aae,aae,Central Mountain,"Albanian, Arbereshe: Central Mountain",it,Italy,6862,aae-x-HIS06862,cent1955,"Albanian, Arbereshe: Central Mountain Albanian; Central Mountain Albanian",rolv; glottolog
-aae,aae,Molise (Arbëreshë),"Albanian, Arbëreshë: Molise",it,Italy,24174,aae-x-HIS24174,,Molise Albanian,rolv
+aae,aae,Molise,"Albanian, Arbëreshë: Molise",it,Italy,24174,aae-x-HIS24174,,Molise Albanian,rolv
 aae,aae,Sicilian,"Albanian, Arbereshe: Sicilian",it,Italy,6863,aae-x-HIS06863,sici1247,"Albanian, Arbereshe: Sicilian Albanian; Sicilian Albanian",rolv; glottolog
 aai,aai,Arifama,Miniafia-Oyan: Arifama,pg,"Papua New Guinea, Northern",31856,aai-x-HIS31856,arif1240,Arifama,rolv; glottolog
 aai,aai,Karoto,Miniafia-Oyan: Karoto,pg,"Papua New Guinea, Northern",2436,aai-x-HIS02436,,: Karoto; Karajeembo; Karoto,rolv
@@ -191,19 +191,19 @@ adr,adr,Watan,Watan,,,,,wata1254,,glottolog
 adr,adr,West,Adonara: West,id,"Indonesia, Nusa Tenggara Timur (East)",6685,adr-x-HIS06685,,Adonara: West Adonara; West Adonara,rolv
 adx,adx,Arik,Arik,,,,,arik1266,,glottolog
 adx,adx,Chabcha,Chabcha,,,,,chab1239,,glottolog
-adx,adx,Golog (Amdo),Amdo: Golog,cn,"China, Gansu",22373,adx-x-HIS22373,,Amdo Tibetan: Chinghai; Amdo: Qinghai.; Anduo; Guoluo Tibetan,rolv
+adx,adx,Golog,Amdo: Golog,cn,"China, Gansu",22373,adx-x-HIS22373,,Amdo Tibetan: Chinghai; Amdo: Qinghai.; Anduo; Guoluo Tibetan,rolv
 adx,adx,Hbrogpa,"Tibetan, Amdo: Hbrogpa",cn,"China, Gansu",6954,adx-x-HIS06954,,Amdo: Hbrogpa; Hbrogpa; Muqu,rolv
 adx,adx,Huang-chung-hsien,Huang-chung-hsien,,,,,huan1253,,glottolog
 adx,adx,Labrang,Labrang,,,,,rong1261,,glottolog
 adx,adx,Literary,"Tibetan, Amdo: Literary",cn,"China, Gansu",21182,adx-x-HIS21182,,,rolv
-adx,adx,Luhuo (Amdo),Amdo: Luhuo,cn,"China, Gansu",22434,adx-x-HIS22434,,Tibetan: Amdo: Luhuo,rolv
+adx,adx,Luhuo,Amdo: Luhuo,cn,"China, Gansu",22434,adx-x-HIS22434,,Tibetan: Amdo: Luhuo,rolv
 adx,adx,Mdzorganrabar,Mdzorganrabar,,,,,mdzo1234,,glottolog
 adx,adx,Mkharmar,Mkharmar,,,,,mkha1234,,glottolog
 adx,adx,Ndzorge,Ndzorge,,,,,ndzo1234,,glottolog
 adx,adx,Ngakhok,Ngakhok,,,,,ngak1234,,glottolog
 adx,adx,Padma,Padma,,,,,padm1234,,glottolog
 adx,adx,Panang,"Tibetan, Amdo: Panang",cn,"China, Gansu",15459,adx-x-HIS15459,,Banag; Banang; Panags; Panakha; Pananag; Panang; Sbanag; Sbranag,rolv
-adx,adx,Qinghai (Amdo),Amdo: Qinghai,cn,"China, Gansu",6255,adx-x-HIS06255,,"An duo; Tibetan: An duo; Zang: An duo; Zang: Anduo; 安多, 玻巴",rolv
+adx,adx,Qinghai,Amdo: Qinghai,cn,"China, Gansu",6255,adx-x-HIS06255,,"An duo; Tibetan: An duo; Zang: An duo; Zang: Anduo; 安多, 玻巴",rolv
 adx,adx,Rebkong,Rebkong,,,,,rebk1234,,glottolog
 adx,adx,Rkangtsha,Rkangtsha,,,,,rkan1234,,glottolog
 adx,adx,Rmagsar,Rmagsar,,,,,rmag1234,,glottolog
@@ -215,7 +215,7 @@ adx,adx,Rtahu,"Tibetan, Amdo: Rtahu",cn,"China, Gansu",6957,adx-x-HIS06957,,Amdo
 adx,adx,Rtsekhog,Rtsekhog,,,,,rtse1234,,glottolog
 adx,adx,Sertha/Golok,Sertha/Golok,,,,,sert1234,,glottolog
 adx,adx,Shando,Shando,,,,,shan1295,,glottolog
-adx,adx,South Nomadic (Amdo),Amdo: South Nomadic,cn,"China, Gansu",22435,adx-x-HIS22435,,Tibetan: Amdo: South Nomadic (Xichuan),rolv
+adx,adx,South Nomadic,Amdo: South Nomadic,cn,"China, Gansu",22435,adx-x-HIS22435,,Tibetan: Amdo: South Nomadic (Xichuan),rolv
 adx,adx,Themchen,Themchen,,,,,them1242,,glottolog
 ady,ady,Abadzex,Adyghe: Abadzex,ru,Russia,6687,ady-x-HIS06687,abad1240,Abadekh; Abadzakh; Abadzeg; Abadzekh; Abadzex; Abzakh,rolv; glottolog
 ady,ady,Abazakh,Adyghe: Abazakh,tr,Türkiye,28641,ady-x-HIS28641,,Abazakh,rolv
@@ -436,7 +436,7 @@ aix,aix,Bao,Psohoh: Bao,pg,"Papua New Guinea, West New Britain",15779,aix-x-HIS1
 aix,aix,Psohoh,Psohoh,pg,"Papua New Guinea, West New Britain",15777,aix-x-HIS15777,apso1237,Apsokok; Bao; Psokhok; Psokok,rolv; glottolog
 ajg,ajg,Dogbo,Aja: Dogbo,bj,"Benin, Mono, Kouffo",4726,ajg-x-HIS04726,dogb1238,Adja: Dogbo; Aja-Gbe: Dogbo-Gbe; Dogbo,rolv; glottolog
 ajg,ajg,Dogo,Aja: Dogo,tg,Togo,24232,ajg-x-HIS24232,,Dogo,rolv
-ajg,ajg,Gbe (Adja),Adja: Gbe,bj,Benin,23909,ajg-x-HIS23909,,Gbe,rolv
+ajg,ajg,Gbe,Adja: Gbe,bj,Benin,23909,ajg-x-HIS23909,,Gbe,rolv
 ajg,ajg,Hwe,Aja: Hwe,tg,Togo,24990,ajg-x-HIS24990,hwee1238,Ehoue; Hwe,rolv; glottolog
 ajg,ajg,Hwegbe,Aja: Hwegbe,tg,Togo,4727,ajg-x-HIS04727,,Adja: Aja-Gbe; Adza: Ajagbe; Aja-Gbe; Aja-Gbe: Hwegbe,rolv
 ajg,ajg,Sikpi,Aja: Sikpi,bj,"Benin, Mono, Kouffo",24233,ajg-x-HIS24233,sikp1238,Shikpi; Sikpi,rolv; glottolog
@@ -632,7 +632,7 @@ any,any,Bona,Anyin: Bona,ci,Côte d'Ivoire,7046,any-x-HIS07046,bona1251,Bona,rol
 any,any,Juablin,Anyin: Juablin,ci,Côte d'Ivoire,7047,any-x-HIS07047,djua1238,Anyin Juablin; Anyin: Djuablin; Djuablin; Juablin,rolv; glottolog
 any,any,Moronou,Anyin: Moronou,ci,Côte d'Ivoire,7049,any-x-HIS07049,moro1280,Moronou,rolv; glottolog
 any,any,Ndenye,Anyin: Ndenye,ci,Côte d'Ivoire,7048,any-x-HIS07048,inde1240,Anyin Ndenye; Anyin: Indenie; Indenie; Ndenye,rolv; glottolog
-any,any,Samwi (Agni),Agni: Samwi,ci,Côte d'Ivoire,2674,any-x-HIS02674,sanv1241,Anyi; Anyi: Sanwi; Anyin: Sanvi; Sanvi; Sanwi,rolv; glottolog
+any,any,Samwi,Agni: Samwi,ci,Côte d'Ivoire,2674,any-x-HIS02674,sanv1241,Anyi; Anyi: Sanwi; Anyin: Sanvi; Sanvi; Sanwi,rolv; glottolog
 any,any,Sannvin,Anyin: Sannvin,ci,Côte d'Ivoire,31855,any-x-HIS31855,,Sannivin; Sannvin,rolv
 anz,anz,Akiblik,Akiblik,,,,,akib1234,,glottolog
 anz,anz,Coastal,Coastal Anem,,,,,coas1322,,glottolog
@@ -1173,7 +1173,7 @@ bca,bca,Heqing,"Bai, Central: Heqing",cn,"China, Guizhou",24331,bca-x-HIS24331,h
 bca,bca,Jianchuan,"Bai, Central: Jianchuan",cn,"China, Guizhou",7542,bca-x-HIS07542,jian1239,Bai: Jianchuan; Jianchuan; 白:剑川; 白:劍川,rolv; glottolog
 bca,bca,Kuyao,Bai: Kuyao,cn,"China, Guizhou",6161,bca-x-HIS06161,,Bai: Ku Yao; 白: 裤瑶; 白: 褲瑤,rolv
 bca,bca,Lanping,"Bai, Central: Lanping",cn,"China, Guizhou",24333,bca-x-HIS24333,lanp1241,Lanping,rolv; glottolog
-bca,bca,Luquan (Yi:),Yi: Bai: Luquan,cn,"China, Guizhou",20159,bca-x-HIS20159,,,rolv
+bca,bca,Luquan (Yi),Yi: Bai: Luquan,cn,"China, Guizhou",20159,bca-x-HIS20159,,,rolv
 bca,bca,Minjia,Minjia,cn,"China, Guizhou",22365,bca-x-HIS22365,,Bai: Majia; Bai: Manjia; Minjia Hwa; Minjia: Minjiaren; Minjiaren,rolv
 bca,bca,Yunlong,"Bai, Central: Yunlong",cn,"China, Guizhou",24334,bca-x-HIS24334,yunl1238,Yunlong,rolv; glottolog
 bcc,bcc,Barahuwi,"Balochi, Southern: Barahuwi",om,Oman,7619,bcc-x-HIS07619,bara1352,Barahuwi,rolv; glottolog
@@ -1183,8 +1183,8 @@ bcc,bcc,Huuti,"Balochi, Southern: Huuti",om,Oman,7622,bcc-x-HIS07622,huut1238,Hu
 bcc,bcc,Karachi,Karachi Balochi,,,,,kara1513,,glottolog
 bcc,bcc,Kechi,"Balochi, Southern: Kechi",pk,"Pakistan, Balochistan",7623,bcc-x-HIS07623,kech1244,Kechi; Keci,rolv; glottolog
 bcc,bcc,Koroshi,"Balochi, Southern: Koroshi",ir,Iran,24335,bcc-x-HIS24335,,Koroshi,rolv
-bcc,bcc,"Makrani (Baluchi, Southern)","Baluchi, Southern: Makrani",ir,Iran,3564,bcc-x-HIS03564,makr1243,"Balochi, Southern: Makrani; Baluchi Makrani; Lotuni; Makrani; Zadgaali; بلوچی جنوبی; مَکرانی",rolv; glottolog
-bcc,bcc,Rind (Baluchi),Baluchi: Rind,pk,"Pakistan, Balochistan",4502,bcc-x-HIS04502,,"Balochi; Balochi, Southern; Baloci; Baluchi: Pakistan; Baluci; Makrani; Rind; بلچي",rolv
+bcc,bcc,Makrani,"Baluchi, Southern: Makrani",ir,Iran,3564,bcc-x-HIS03564,makr1243,"Balochi, Southern: Makrani; Baluchi Makrani; Lotuni; Makrani; Zadgaali; بلوچی جنوبی; مَکرانی",rolv; glottolog
+bcc,bcc,Rind,Baluchi: Rind,pk,"Pakistan, Balochistan",4502,bcc-x-HIS04502,,"Balochi; Balochi, Southern; Baloci; Baluchi: Pakistan; Baluci; Makrani; Rind; بلچي",rolv
 bcf,bcf,Gama,Bamu: Gama,pg,"Papua New Guinea, Gulf",7651,bcf-x-HIS07651,gama1254,Gama,rolv; glottolog
 bcf,bcf,Lower,Bamu: Lower,pg,"Papua New Guinea, Western",385,bcf-x-HIS00385,lowe1421,Bamu: Lower Bamu; Bamu: Owela; Iowa; Lower Bamu; Owela; Owera,rolv; glottolog
 bcf,bcf,Nuhiro,Bamu: Nuhiro,pg,"Papua New Guinea, Gulf",7652,bcf-x-HIS07652,nuhi1238,Nuhiro,rolv; glottolog
@@ -1533,10 +1533,10 @@ bgg,bgg,Namphri,Bugun: Namphri,in,"India, Arunachal Pradesh",30754,bgg-x-HIS3075
 bgg,bgg,Oboyguno,Bugun: Oboyguno,in,"India, Arunachal Pradesh",30758,bgg-x-HIS30758,,'Oboyguno,rolv
 bgg,bgg,Singchung,Bugun: Singchung,in,"India, Arunachal Pradesh",30755,bgg-x-HIS30755,sing1271,Singchung,rolv; glottolog
 bgg,bgg,Wangho,Bugun: Wangho,in,"India, Arunachal Pradesh",30757,bgg-x-HIS30757,wang1301,Wangho,rolv; glottolog
-bgn,bgn,Afghanistan (Baluchi),Baluchi: Afghanistan,af,Afghanistan,3391,bgn-x-HIS03391,afgh1241,"Balochi, Western",rolv; glottolog
+bgn,bgn,Afghanistan,Baluchi: Afghanistan,af,Afghanistan,3391,bgn-x-HIS03391,afgh1241,"Balochi, Western",rolv; glottolog
 bgn,bgn,"Baluchi, Pakistan","Baluchi, Pakistan",pk,"Pakistan, Balochistan",855,bgn-x-HIS00855,sara1309,"Balochi; Balochi, Western; Baloci; Baluchi; Baluchi: Pakistan; Baluci; Western Sarawani; بلچي",rolv; glottolog
 bgn,bgn,Bampuri,Bampuri,,,,,bamp1234,,glottolog
-bgn,bgn,Iran (Baluchi),Baluchi: Iran,ir,Iran,3321,bgn-x-HIS03321,,"Balochi, Western: Iran; بلوچی غربی",rolv
+bgn,bgn,Iran,Baluchi: Iran,ir,Iran,3321,bgn-x-HIS03321,,"Balochi, Western: Iran; بلوچی غربی",rolv
 bgn,bgn,Iranshahr,Iranshahr,,,,,iran1270,,glottolog
 bgn,bgn,Kalati,Kalati Balochi,,,,,kala1413,,glottolog
 bgn,bgn,Lashari,"Balochi, Western: Lashari",pk,"Pakistan, Balochistan",24402,bgn-x-HIS24402,,Lashari,rolv
@@ -1756,7 +1756,7 @@ bjo,bjo,Bongo,"Banda, Mid-Southern: Bongo",cf,Central African Republic,7660,bjo-
 bjo,bjo,Dukpu,"Banda, Mid-Southern: Dukpu",cf,Central African Republic,7661,bjo-x-HIS07661,dukp1238,Dukpu,rolv; glottolog
 bjo,bjo,Wasa,"Banda, Mid-Southern: Wasa",cf,Central African Republic,7662,bjo-x-HIS07662,wasa1245,Ouassa; Wasa,rolv; glottolog
 bjo,bjo,Yakpa,"Banda, Mid-Southern: Yakpa",cd,"Congo, Democratic Republic of, Equateur",1495,bjo-x-HIS01495,yakp1238,Yakpa,rolv; glottolog
-bjt,bjt,Blip (Balanta),Balanta: Blip,sn,Senegal,1865,bjt-x-HIS01865,,Blip; Ganja,rolv
+bjt,bjt,Blip,Balanta: Blip,sn,Senegal,1865,bjt-x-HIS01865,,Blip; Ganja,rolv
 bjt,bjt,Fganja,Balanta-Ganja: Fganja,sn,Senegal,7599,bjt-x-HIS07599,fgan1238,Fganja; Ganja,rolv; glottolog
 bjt,bjt,Fjaalib,Balanta-Ganja: Fjaalib,sn,Senegal,7600,bjt-x-HIS07600,fjaa1238,Blip; Fjaalib,rolv; glottolog
 bjv,bjv,Bebote,Bedjond: Bebote,td,"Chad, Moyen-Chari",7913,bjv-x-HIS07913,bebo1242,Bedjond: Bébote; Bébote,rolv; glottolog
@@ -1804,7 +1804,7 @@ bky,bky,Basua,Bokyi: Basua,ng,"Nigeria, Cross River",8248,bky-x-HIS08248,basu124
 bky,bky,Boje,Bokyi: Boje,ng,"Nigeria, Cross River",8249,bky-x-HIS08249,boje1238,Boje; Bojie,rolv; glottolog
 bky,bky,Boki,Boki,ng,"Nigeria, Cross River",1744,bky-x-HIS01744,boki1239,Bokyi; Byoki; Etokum; Nfua; Nki; Okii; Osikom; Osukam; Uki; Vaaneroki,rolv; glottolog
 bky,bky,Boorim,Bokyi: Boorim,ng,"Nigeria, Cross River",8251,bky-x-HIS08251,boor1238,Boorim,rolv; glottolog
-bky,bky,Eastern (Boki),Boki: Eastern,ng,"Nigeria, Cross River",2279,bky-x-HIS02279,east2399,Bokyi: Eastern Bokyi; East Boki; Eastern Boki; Eastern Bokyi,rolv; glottolog
+bky,bky,Eastern,Boki: Eastern,ng,"Nigeria, Cross River",2279,bky-x-HIS02279,east2399,Bokyi: Eastern Bokyi; East Boki; Eastern Boki; Eastern Bokyi,rolv; glottolog
 bky,bky,Irruan,Bokyi: Irruan,ng,"Nigeria, Cross River",8252,bky-x-HIS08252,irru1238,Eerwee; Erwan; Irruan,rolv; glottolog
 bky,bky,Iruan,Iruan,,,,,irua1238,,glottolog
 bky,bky,Kwakwagom,Bokyi: Kwakwagom,ng,"Nigeria, Cross River",8254,bky-x-HIS08254,kwak1265,Kwakwagom,rolv; glottolog
@@ -1914,7 +1914,7 @@ bmu,bmu,Sioari,Burum Mindik: Sioari,pg,"Papua New Guinea, Morobe",4407,bmu-x-HIS
 bmu,bmu,Somba,Burum-Mindik: Somba,pg,"Papua New Guinea, Morobe",8550,bmu-x-HIS08550,somb1238,Somba; Somba-Siawari: Somba,rolv; glottolog
 bmv,bmv,Bom,Bom,cm,"Cameroon, Nord-Ouest",4400,bmv-x-HIS04400,,Bum,rolv
 bmx,bmx,Iragupi,Baimak: Iragupi,pg,"Papua New Guinea, Madang",30360,bmx-x-HIS30360,,Iragupi,rolv
-bn,ben,Bagani (Bangla),Bangla: Bagani,bd,"Bangladesh, Sylhet",21155,bn-x-HIS21155,,Bengali: Bangani; Jangly,rolv
+bn,ben,Bagani,Bangla: Bagani,bd,"Bangladesh, Sylhet",21155,bn-x-HIS21155,,Bengali: Bangani; Jangly,rolv
 bn,ben,Bangla,Bangla,bd,Bangladesh,3263,bn-x-HIS03263,,Bangla: Bangladesh; Bengali; Bengali: Bangladesh; বাংলা; 孟加拉語; 孟加拉语; 벵골어,rolv
 bn,ben,Barik,Barik,,,,,bari1281,,glottolog
 bn,ben,Barisal,Bengali: Barisal,bd,Bangladesh,24365,bn-x-HIS24365,,Barisal,rolv
@@ -1930,7 +1930,7 @@ bn,ben,Manbhuiyan,Bengali: Manbhuiyan,in,"India, West Bengal",6446,bn-x-HIS06446
 bn,ben,Manbhumi,Manbhumi,,,,,manb1234,,glottolog
 bn,ben,Muchi (Manbhum),Bengali: Manbhum: Muchi,in,"India, West Bengal",20012,bn-x-HIS20012,,बंगाली: मानभूम: मुछि; বাংলা,rolv
 bn,ben,Musalmani,"Bengali, Musalmani",in,"India, West Bengal",597,bn-x-HIS00597,muss1245,Bengali: Musselmani; Musselmani; बंगाली: मुसल्मानी,rolv; glottolog
-bn,ben,Muslim (Bangla),Bangla: Muslim,bd,Bangladesh,3261,bn-x-HIS03261,,Bengali; Bengali: Muslim; বাংলা; বাংলা-এম,rolv
+bn,ben,Muslim,Bangla: Muslim,bd,Bangladesh,3261,bn-x-HIS03261,,Bengali; Bengali: Muslim; বাংলা; বাংলা-এম,rolv
 bn,ben,Nepali,Bengali: Nepali,np,Nepal,22508,bn-x-HIS22508,,Bangali Nepali,rolv
 bn,ben,Rabidas,Rabidas,bd,Bangladesh,20042,bn-x-HIS20042,,Rabi das; Robidas; रबिदास; বাংলা; রবিদাস,rolv
 bn,ben,Rajshahi,Rajshahi,,,,,rajs1238,,glottolog
@@ -1938,7 +1938,7 @@ bn,ben,Rarhi,Rarhi,,,,,cent1983,,glottolog
 bn,ben,Rishi,Rishi,bd,Bangladesh,20043,bn-x-HIS20043,,Khasol; ऋषि; ঋষী; বাংলা,rolv
 bn,ben,Samaria,Samaria,,,,,sama1293,,glottolog
 bn,ben,Saraki,Saraki,,,,,sara1311,,glottolog
-bn,ben,Singh (Bangla),Bangla: Singh,bd,"Bangladesh, Dhaka",5093,bn-x-HIS05093,,Bengali: Singh; Singh; বাংলা,rolv
+bn,ben,Singh,Bangla: Singh,bd,"Bangladesh, Dhaka",5093,bn-x-HIS05093,,Bengali: Singh; Singh; বাংলা,rolv
 bn,ben,Siripuria,Siripuria,,,,,siri1268,,glottolog
 bn,ben,Sundarbani,Sundarbani,,,,,sund1256,,glottolog
 bn,ben,Vanga,Vanga,,,,,vang1242,,glottolog
@@ -2188,7 +2188,7 @@ brv,brv,Dong Luang,"Bru, Western: Dong Luang",th,"Thailand, Northeastern, Ubon R
 brv,brv,Khok Sa-at,"Bru, Western: Khok Sa-at",th,"Thailand, Northeastern, Ubon Ratchathani",27540,brv-x-HIS27540,,Bru Khok Sa-at; Bru Sakon Nakhorn,rolv
 brv,brv,Woen Buek,"Bru, Western: Woen Buek",th,"Thailand, Northeastern, Ubon Ratchathani",27539,brv-x-HIS27539,,Bru Khong Chiam; Bru Woen Buek; Bru Wyn Buek,rolv
 brx,brx,Chote,Bodo: Chote,in,"India, Assam",3838,brx-x-HIS03838,chot1240,Bara; Bodi; Boro; Boroni; Chote; Kachari; Mache; Mech; Meche; Mechi; Meci; बोडो: छोटे,rolv; glottolog
-brx,brx,Lower Assam (Boro),Boro: Lower Assam,in,"India, Assam",6478,brx-x-HIS06478,,बोरो: निचला आसाम,rolv
+brx,brx,Lower Assam,Boro: Lower Assam,in,"India, Assam",6478,brx-x-HIS06478,,बोरो: निचला आसाम,rolv
 brx,brx,South Bank Assam,Bodo: South Bank Assam,in,"India, Assam",3890,brx-x-HIS03890,,Bodo: So. Bank Assam; Boro; Boroni; Kachari; South Bank Assam; बोडो: आसाम दक्षिणी किनारा,rolv
 bs,bos,Ijekavian,Bosnian: Ijekavian,hr,Croatia,24495,bs-x-HIS24495,,Ijekavian,rolv
 bs,bos,Ikavian,Bosnian: Ikavian,hr,Croatia,24496,bs-x-HIS24496,,Ikavian,rolv
@@ -2239,7 +2239,7 @@ bsj,bsj,Naaban,Bangwinji: Naaban,ng,"Nigeria, Bauchi",7733,bsj-x-HIS07733,naab12
 bsk,bsk,Hunza,Burushaski: Hunza,pk,"Pakistan, Baltistan, Gilgit",8557,bsk-x-HIS08557,hunz1248,Hunza,rolv; glottolog
 bsk,bsk,Nagar,Burushaski: Nagar,pk,"Pakistan, Baltistan, Gilgit",8558,bsk-x-HIS08558,naga1398,Nagar; Nagir,rolv; glottolog
 bsk,bsk,Yasin,Burushaski: Yasin,pk,"Pakistan, Baltistan, Gilgit",8559,bsk-x-HIS08559,yasi1237,Werchikwar; Yasin,rolv; glottolog
-bsn,bsn,Barasana (Eduria),Barasana-Eduria: Barasana,co,"Colombia, Amazonas",7768,bsn-x-HIS07768,,Barasana; Barasana-Eduria; Edulia; Eduria; Paneroa; Southern Barasano; Yebamasa,rolv
+bsn,bsn,Barasana,Barasana-Eduria: Barasana,co,"Colombia, Amazonas",7768,bsn-x-HIS07768,,Barasana; Barasana-Eduria; Edulia; Eduria; Paneroa; Southern Barasano; Yebamasa,rolv
 bsn,bsn,Comematsa,Barasana: Comematsa,co,Colombia,7769,bsn-x-HIS07769,come1252,Comematsa,rolv; glottolog
 bsn,bsn,Eduria (Eduira),Barasana-Eduira: Eduria,co,"Colombia, Amazonas",25000,bsn-x-HIS25000,,Eduria; Erulia,rolv
 bsn,bsn,Janera,Barasana: Janera,co,Colombia,7770,bsn-x-HIS07770,jane1236,Janera,rolv; glottolog
@@ -2461,8 +2461,8 @@ bww,bww,Kiba,Bwa: Kiba,cd,"Congo, Democratic Republic of",8581,bww-x-HIS08581,ki
 bww,bww,Libango,Libango,cd,"Congo, Democratic Republic of, Equateur",1363,bww-x-HIS01363,,Boa; Boua; Bua; Bwa: Libango; Kibua; Kibwa; Libenge; Libua; Libwali,rolv
 bww,bww,Libati,Libati,cd,"Congo, Democratic Republic of, Equateur",1378,bww-x-HIS01378,bati1250,Bwa; Bwa: Bati,rolv; glottolog
 bww,bww,Libua,Libua,cd,"Congo, Democratic Republic of, Equateur",1374,bww-x-HIS01374,,Baboa; Bwa; Liboa; Libwa; Pakabete,rolv
-bww,bww,Libuali (Libua),Libua: Libuali,cd,"Congo, Democratic Republic of, Equateur",1362,bww-x-HIS01362,lebo1244,Baboa; Bwa; Bwa: Leboa-Le; Leboa-Le,rolv; glottolog
-bww,bww,Linganzolo (Libua),Libua: Linganzolo,cd,"Congo, Democratic Republic of, Equateur",1356,bww-x-HIS01356,,Bwa: Linganzolo; Linganzolo,rolv
+bww,bww,Libuali,Libua: Libuali,cd,"Congo, Democratic Republic of, Equateur",1362,bww-x-HIS01362,lebo1244,Baboa; Bwa; Bwa: Leboa-Le; Leboa-Le,rolv; glottolog
+bww,bww,Linganzolo,Libua: Linganzolo,cd,"Congo, Democratic Republic of, Equateur",1356,bww-x-HIS01356,,Bwa: Linganzolo; Linganzolo,rolv
 bww,bww,Lingbandi (Libati),Libati: Lingbandi,cd,"Congo, Democratic Republic of, Equateur",1352,bww-x-HIS01352,,Bwa: Lingbandi; Lingbandi,rolv
 bww,bww,Yewu,Bwa: Yewu,cd,"Congo, Democratic Republic of",8582,bww-x-HIS08582,yewu1238,Boa-yewu; Yewu; ɓʉwa-yewu,rolv; glottolog
 bwx,bwx,Baonao,"Bunu, Bu-Nao: Baonao",cn,"China, Guangxi Zhuang",28467,bwx-x-HIS28467,,Baonao,rolv
@@ -2517,7 +2517,7 @@ byc,byc,Ugbem,Ubaghara: Ugbem,ng,"Nigeria, Cross River",17881,byc-x-HIS17881,ugb
 byc,byc,Utuma,Ubaghara: Utuma,ng,"Nigeria, Cross River",2954,byc-x-HIS02954,utum1238,Ubaghara: Utima; Utama; Utamu; Utima; Utuma,rolv; glottolog
 byd,byd,Bajare,Bajare,id,"Indonesia, Kalimantan Barat",5036,byd-x-HIS05036,,,rolv
 byd,byd,Bampape,Bampape,id,"Indonesia, Kalimantan Barat",5035,byd-x-HIS05035,,,rolv
-byd,byd,Belangin (Benyadu),Benyadu: Belangin,id,"Indonesia, Kalimantan Barat",3792,byd-x-HIS03792,,Balangin; Belangin,rolv
+byd,byd,Belangin,Benyadu: Belangin,id,"Indonesia, Kalimantan Barat",3792,byd-x-HIS03792,,Balangin; Belangin,rolv
 byd,byd,Bemoyap,Bemoyap,id,"Indonesia, Kalimantan Barat",4873,byd-x-HIS04873,,,rolv
 byd,byd,Bemoyo,Bemoyo,id,"Indonesia, Kalimantan Barat",5072,byd-x-HIS05072,,,rolv
 byd,byd,Benakde (Melayu),Melayu: Benakde,id,"Indonesia, Kalimantan Barat",5044,byd-x-HIS05044,,Benakde; Malay: Benakde,rolv
@@ -2551,14 +2551,14 @@ bze,bze,Korondougou,"Bozo, Jenaama: Korondougou",ml,Mali,8347,bze-x-HIS08347,kor
 bze,bze,Kotya,"Bozo, Jenaama: Kotya",ml,"Mali, Mopti",8346,bze-x-HIS08346,koty1238,"Bozo, Sorogama: Kotya; Kotya; Kotyaxo",rolv; glottolog
 bze,bze,Pondori,"Bozo, Jenaama: Pondori",ml,Mali,8348,bze-x-HIS08348,pond1250,"Bozo, Sorogama: Northern Pondori; Pondori",rolv; glottolog
 bzf,bzf,East,Boikin: East Boikin,pg,"Papua New Guinea, East Sepik",8235,bzf-x-HIS08235,east2525,East Boikin,rolv; glottolog
-bzf,bzf,Haripmor (Boiken),Boiken: Haripmor,pg,"Papua New Guinea, Sandaun, East Sepik",3249,bzf-x-HIS03249,hari1250,Boiken: Kusambuk; Boiken: Munji; Boiken: Tuanambe; Boikin; Haripmor; Kusambuk; Munji; Tuanambe,rolv; glottolog
+bzf,bzf,Haripmor,Boiken: Haripmor,pg,"Papua New Guinea, Sandaun, East Sepik",3249,bzf-x-HIS03249,hari1250,Boiken: Kusambuk; Boiken: Munji; Boiken: Tuanambe; Boikin; Haripmor; Kusambuk; Munji; Tuanambe,rolv; glottolog
 bzf,bzf,Island Boikin,Boikin: Island Boikin,pg,"Papua New Guinea, East Sepik",8236,bzf-x-HIS08236,isla1275,Island Boikin,rolv; glottolog
 bzf,bzf,Kunai,Kunai,,,,,kuna1263,,glottolog
 bzf,bzf,Kwangei,Kwangei,pg,"Papua New Guinea, Sandaun, East Sepik",584,bzf-x-HIS00584,,,rolv
 bzf,bzf,Kwusaun,Boikin: Kwusaun,pg,"Papua New Guinea, East Sepik",8238,bzf-x-HIS08238,kwus1239,Kwusaun,rolv; glottolog
-bzf,bzf,Munji (Boiken),Boiken: Munji,pg,"Papua New Guinea, East Sepik",20936,bzf-x-HIS20936,munj1245,Munji,rolv; glottolog
+bzf,bzf,Munji,Boiken: Munji,pg,"Papua New Guinea, East Sepik",20936,bzf-x-HIS20936,munj1245,Munji,rolv; glottolog
 bzf,bzf,West,Boikin: West,pg,"Papua New Guinea, East Sepik",8239,bzf-x-HIS08239,west2606,Boikin: West Boikin; West Boikin,rolv; glottolog
-bzf,bzf,Yangoru (Boiken),Boiken: Yangoru,pg,"Papua New Guinea, Sandaun, East Sepik",569,bzf-x-HIS00569,cent2125,Boikin; Central Boikin; Yangaru; Yangoru,rolv; glottolog
+bzf,bzf,Yangoru,Boiken: Yangoru,pg,"Papua New Guinea, Sandaun, East Sepik",569,bzf-x-HIS00569,cent2125,Boikin; Central Boikin; Yangaru; Yangoru,rolv; glottolog
 bzg,bzg,Favorlang,Favorlang,,,,,favo1235,,glottolog
 bzg,bzg,Poavosa,Babuza: Poavosa,tw,Taiwan,7485,bzg-x-HIS07485,poav1237,Poavosa,rolv; glottolog
 bzg,bzg,Taokas,Babuza: Taokas,tw,Taiwan,17206,bzg-x-HIS17206,taok1237,Taokas,rolv; glottolog
@@ -2915,7 +2915,7 @@ clj,clj,Phuntha Stream,"Chin, Laitu: Phuntha Stream",mm,Myanmar,24653,clj-x-HIS2
 clj,clj,Yaw Stream,"Chin, Laitu: Yaw Stream",mm,Myanmar,24654,clj-x-HIS24654,,Yaw Stream,rolv
 clk,clk,Midu,Idu-Mishmi: Midu,in,"India, Arunachal Pradesh",24656,clk-x-HIS24656,midu1234,Midu,rolv; glottolog
 clk,clk,Mithu,Idu-Mishmi: Mithu,in,"India, Arunachal Pradesh",24655,clk-x-HIS24655,mith1237,Mithu,rolv; glottolog
-clk,clk,Sulikota (Mishmi),Mishmi: Sulikota,in,"India, Assam",2846,clk-x-HIS02846,,Chulikata; Chulikota; Idu; Sulikota; मिश्मी:सुलिकोटा,rolv
+clk,clk,Sulikota,Mishmi: Sulikota,in,"India, Assam",2846,clk-x-HIS02846,,Chulikata; Chulikota; Idu; Sulikota; मिश्मी:सुलिकोटा,rolv
 clm,clm,Becher Bay Klallam,Becher Bay Klallam,,,,,bech1239,,glottolog
 clm,clm,Eastern Klallam,Eastern Klallam,,,,,east2823,,glottolog
 clm,clm,Western Klallam,Western Klallam,,,,,west2897,,glottolog
@@ -2938,7 +2938,7 @@ cmn,cmn,Chengdu Mandarin,Chengdu Mandarin,,,,,chen1267,,glottolog
 cmn,cmn,Chihi,Chinese: Chihi,cn,"China, Henan",19402,zh-Hans-x-HIS19402,,,rolv
 cmn,cmn,Guangxi Nanning (Pinghua),Pinghua: Guangxi Nanning,cn,"China, Guangxi Zhuang",6331,zh-Hans-x-HIS06331,,"Guangxi Nanning; จีนกวางสี หนานหนิง; 广西南宁话,通用白话; 廣西南甯話,通用白話",rolv
 cmn,cmn,Guiliu,Guiliu,cn,"China, Guangxi Zhuang",6039,zh-Hans-x-HIS06039,,Chinese: Guangxi; Chinese: Guiliu; Chinese: Guiliu Guangxi; Chinese: Hua; Chinesisch; Guanhua; Guoyu; Hanyu; Hoton; Huayu; Hui; Hui-Zu; Hytad; Kuoyu; Mandarin; Northern Chinese; Putonghua; Qotong; Standard Chinese; Xui; กุยเลียว; 中文; 官話：北方話; 桂柳话,rolv
-cmn,cmn,Guiyanghua (Mandarin),Mandarin: Guiyanghua,cn,"China, Guizhou",4574,zh-Hans-x-HIS04574,guiy1236,"Chinese, Mandarin: Guizhou; Chuanlan; Guiyanghua; 官話：北方話; 穿兰; 穿蘭; 穿青",rolv; glottolog
+cmn,cmn,Guiyanghua,Mandarin: Guiyanghua,cn,"China, Guizhou",4574,zh-Hans-x-HIS04574,guiy1236,"Chinese, Mandarin: Guizhou; Chuanlan; Guiyanghua; 官話：北方話; 穿兰; 穿蘭; 穿青",rolv; glottolog
 cmn,cmn,Ha'erbin Mandarin,Ha'erbin Mandarin,,,,,haer1234,,glottolog
 cmn,cmn,Hankow,Chinese: Hankow,cn,China,19404,zh-Hans-x-HIS19404,,,rolv
 cmn,cmn,Hefei Mandarin,Hefei Mandarin,,,,,hefe1234,,glottolog
@@ -2948,7 +2948,7 @@ cmn,cmn,Hubei Chongyanghua,Chinese: Hubei Chongyanghua,cn,"China, Hubei",6276,zh
 cmn,cmn,Hubei Dangyanghua,Chinese: Hubei Dangyanghua,cn,"China, Hubei",6278,zh-Hans-x-HIS06278,,Dangyanghua; Hubei Dangyanghua; จีน เหอเป่ย ตังแย่งหัว; 汉语：湖北当阳话; 漢語：湖北當陽話,rolv
 cmn,cmn,Hubei Wuhandayehua,Chinese: Hubei Wuhandayehua,cn,"China, Hubei",6277,zh-Hans-x-HIS06277,,Dayehua; Hubei Wuhandayehua; จีน เหอเป่ย วูฮั่นตาเยหัว; 汉语：湖北大冶话; 漢語：湖北大冶話,rolv
 cmn,cmn,Hui,"Chinese, Mandarin: Hui",cn,"China, Ningxia Hui",20057,zh-Hans-x-HIS20057,,Hui; ฮุย; 回族語; 回族语; 귀,rolv
-cmn,cmn,Indonesia (Mandarin),Mandarin: Indonesia,id,"Indonesia, Papua",5066,zh-Hans-x-HIS05066,,,rolv
+cmn,cmn,Indonesia,Mandarin: Indonesia,id,"Indonesia, Papua",5066,zh-Hans-x-HIS05066,,,rolv
 cmn,cmn,Ji-Lu Guanhua,"Chinese, Mandarin: Ji-Lu Guanhua",th,"Thailand, Krung Thep",24660,zh-Hans-x-HIS24660,,Hebei-Shandong Mandarin; Ji-Lu Guanhua,rolv
 cmn,cmn,Jiang-Huai Guanhua,"Chinese, Mandarin: Jiang-Huai Guanhua",cn,"China, Anhui",8836,zh-Hans-x-HIS08836,,"Chinese, Mandarin: Jinghuai Guanhua; Eastern Mandarin; Jiang-Huai Guanhua; Jiangxia Guanhua; Jinghuai Guanhua; Lower Yangtze Mandarin; Lower Yangze Mandarin",rolv
 cmn,cmn,Jiao-Liao Guanhua,"Chinese, Mandarin: Jiao-Liao Guanhua",th,"Thailand, Krung Thep",24659,zh-Hans-x-HIS24659,,Jiao-Liao Guanhua; Jiaoliao Mandarin,rolv
@@ -2959,7 +2959,7 @@ cmn,cmn,Kunming,Kunming Chinese,,,,,kunm1234,,glottolog
 cmn,cmn,Lan-Yin Guanhua,"Chinese, Mandarin: Lan-Yin Guanhua",th,"Thailand, Krung Thep",24662,zh-Hans-x-HIS24662,,Lan-Yin Guanhua; Lanyin Mandarin,rolv
 cmn,cmn,Lanzhou Mandarin,Lanzhou Mandarin,,,,,lanz1234,,glottolog
 cmn,cmn,Liansan,Chinese: Liansan,cn,"China, Guangdong, Liansan xian",6143,zh-Hans-x-HIS06143,,Liansan; Liansan Chinese; Liansanhua; จีน เหลียนซาน; 汉: 连山; 漢:連山,rolv
-cmn,cmn,Ling Lang (Mandarin),Mandarin: Ling Lang,cn,"China, Yunnan",22432,zh-Hans-x-HIS22432,,Ling Lang Mandarin,rolv
+cmn,cmn,Ling Lang,Mandarin: Ling Lang,cn,"China, Yunnan",22432,zh-Hans-x-HIS22432,,Ling Lang Mandarin,rolv
 cmn,cmn,Min Zhou,Chinese: Min Zhou,cn,"China, Gansu",6239,zh-Hans-x-HIS06239,,Min Zhou; จีน มินโจ; 官話：北方話; 汉:岷州; 漢:岷州,rolv
 cmn,cmn,Nanjing Mandarin,Nanjing Mandarin,,,,,nanj1234,,glottolog
 cmn,cmn,Nanking,Chinese: Nanking,cn,"China, Jiangsu",19407,zh-Hans-x-HIS19407,,,rolv
@@ -2970,7 +2970,7 @@ cmn,cmn,Rongcheng Mandarin,Rongcheng Mandarin,,,,,rong1271,,glottolog
 cmn,cmn,Shantung,Chinese: Shantung,cn,"China, Shandong",19410,zh-Hans-x-HIS19410,,,rolv
 cmn,cmn,Shenyang Mandarin,Shenyang Mandarin,,,,,shen1252,,glottolog
 cmn,cmn,Sichuan,Chinese: Sichuan,cn,"China, Sichuan",4837,zh-Hans-x-HIS04837,,Mandarin: Sichuan; Sichuan; จีน ซื่อชวน; 四川話; 四川话; 官話：北方話,rolv
-cmn,cmn,Taiwan (Mandarin),Mandarin: Taiwan,tw,Taiwan,5127,zh-Hans-x-HIS05127,taib1240,"Chinese, Mandarin: Taibei Mandarin; 官話：北方話",rolv; glottolog
+cmn,cmn,Taiwan,Mandarin: Taiwan,tw,Taiwan,5127,zh-Hans-x-HIS05127,taib1240,"Chinese, Mandarin: Taibei Mandarin; 官話：北方話",rolv; glottolog
 cmn,cmn,Thongxin (Ningxia),Chinese: Ningxia: Thongxin,cn,"China, Ningxia Hui",4684,zh-Hans-x-HIS04684,,"Chinese, Mandarin: Thongxin; Thongxin; 回; 官話：北方話",rolv
 cmn,cmn,Tianjin Mandarin,Tianjin Mandarin,,,,,tian1238,,glottolog
 cmn,cmn,Wenshan,"Chinese, Mandarin: Wenshan",cn,"China, Yunnan, Wenshan Zhuang Miao",6482,zh-Hans-x-HIS06482,,"Chinese, Wenshan; Chinese: Wenshan; Wenshan; 官話：北方話; 汉, 普通话, 国语, 文山; 漢, 普通話, 國語, 文山",rolv
@@ -2978,7 +2978,7 @@ cmn,cmn,Wuhan Mandarin,Wuhan Mandarin,,,,,wuha1234,,glottolog
 cmn,cmn,Wulumuqi Mandarin,Wulumuqi Mandarin,,,,,wulu1243,,glottolog
 cmn,cmn,Xi'an Mandarin,Xi'an Mandarin,,,,,xian1253,,glottolog
 cmn,cmn,Xibei Guanhua,"Chinese, Mandarin: Xibei Guanhua",cn,"China, Xinjiang Uyghur",8838,zh-Hans-x-HIS08838,,Northwestern Mandarin; Xibei Guanhua,rolv
-cmn,cmn,Xichang (Mandarin),Mandarin: Xichang,cn,"China, Sichuan",22433,zh-Hans-x-HIS22433,,"Xichang Mandarin, Xichuan",rolv
+cmn,cmn,Xichang,Mandarin: Xichang,cn,"China, Sichuan",22433,zh-Hans-x-HIS22433,,"Xichang Mandarin, Xichuan",rolv
 cmn,cmn,Xining Mandarin,Xining Mandarin,,,,,xini1234,,glottolog
 cmn,cmn,Xunhua (Hui),Hui: Xunhua,cn,"China, Qinghai, Xining (Hsi-ning)",22372,zh-Hans-x-HIS22372,,Hui: Qinghai: Haidong: Xunhua; Hui: Sunhwa; Sunhwa Hui,rolv
 cmn,cmn,Yangzhou Mandarin,Yangzhou Mandarin,,,,,yang1306,,glottolog
@@ -3095,7 +3095,7 @@ cqd,cqd,Northern Hua,Northern Hua Miao,,,,,nort3244,,glottolog
 cqd,cqd,Pingtang,"Miao, Chuanqiandian Cluster: Pingtang",cn,"China, Guizhou",21194,cqd-x-HIS21194,,Hmong: Pingtang,rolv
 cqd,cqd,Pingyan,Miao: Pingyan,cn,"China, Guizhou",21189,cqd-x-HIS21189,,,rolv
 cqd,cqd,Qing,Miao: Qing,cn,"China, Yunnan",21015,cqd-x-HIS21015,,"Mengzuo; Miao, Chuanqiandian Cluster: Qing Miao; Qing Miao; Qing Miao: KaiYuan: WuLongGu; Qing Miao: WuLongGu; QingMiao: WuLongGu",rolv
-cqd,cqd,Quianxi-Pingba-Qingzhen (Chuanqiandian),"Miao, Chuanqiandian: Quianxi-Pingba-Qingzhen",cn,"China, Guizhou",21195,cqd-x-HIS21195,,Hmong: Quianxi-Pingba-Qingzhen; Quianxi-Pingba-Qingzhen,rolv
+cqd,cqd,Quianxi-Pingba-Qingzhen,"Miao, Chuanqiandian: Quianxi-Pingba-Qingzhen",cn,"China, Guizhou",21195,cqd-x-HIS21195,,Hmong: Quianxi-Pingba-Qingzhen; Quianxi-Pingba-Qingzhen,rolv
 cqd,cqd,Wangmo,Miao: Wangmo,cn,"China, Guizhou",21191,cqd-x-HIS21191,,,rolv
 cqd,cqd,Wangmo-Luodian,Miao: Wangmo-Luodian,cn,"China, Guizhou",21192,cqd-x-HIS21192,,,rolv
 cqd,cqd,Western Sichuan Hmong,Western Sichuan Hmong,,,,,west3015,,glottolog
@@ -4496,8 +4496,8 @@ fil,tgl,Bulacan,Tagalog: Bulacan,ph,Philippines,17032,tl-x-HIS17032,bula1257,Bul
 fil,tgl,Lubang,Tagalog: Lubang,ph,Philippines,17033,tl-x-HIS17033,luba1251,Lubang; Tagálog: Lubang,rolv; glottolog
 fil,tgl,Manila,Manila,ph,Philippines,17034,tl-x-HIS17034,mani1245,Tagalog: Manila; Tagálog: Manila,rolv; glottolog
 fil,tgl,Marinduque,Tagalog: Marinduque,ph,Philippines,17035,tl-x-HIS17035,mari1431,Marinduque; Tagálog: Marinduque,rolv; glottolog
-fil,tgl,Puray (Tagálog),Tagálog: Puray,ph,Philippines,26167,tl-x-HIS26167,,Puray,rolv
-fil,tgl,Tanay-paete (Tagálog),Tagálog: Tanay-paete,ph,Philippines,17036,tl-x-HIS17036,tana1284,Tagalog: Tanay-paete; Tanay-Paete,rolv; glottolog
+fil,tgl,Puray,Tagálog: Puray,ph,Philippines,26167,tl-x-HIS26167,,Puray,rolv
+fil,tgl,Tanay-paete,Tagálog: Tanay-paete,ph,Philippines,17036,tl-x-HIS17036,tana1284,Tagalog: Tanay-paete; Tanay-Paete,rolv; glottolog
 fil,tgl,Tayabas,Tagalog: Tayabas,ph,Philippines,17037,tl-x-HIS17037,taya1253,Tagálog: Tayabas; Tayabas,rolv; glottolog
 fip,fip,Kwa,Fipa: Kwa,tz,Tanzania,9829,fip-x-HIS09829,kwaa1264,Icikwa; Kwa,rolv; glottolog
 fip,fip,Kwaafi,Fipa: Kwaafi,tz,Tanzania,9830,fip-x-HIS09830,,Fipa: Kwafi; Icikwaafi; Kwaafi; Kwafi; Wafipa,rolv
@@ -4674,18 +4674,18 @@ fuf,fuf,Kebu Fula,Kebu Fula,sl,Sierra Leone,9952,fuf-x-HIS09952,,Futa Jalon: Kab
 fuf,fuf,Krio Fula,Pular: Krio Fula,sl,Sierra Leone,9953,fuf-x-HIS09953,krio1246,Fuuta Jalon: Krio Fula; Krio Fula,rolv; glottolog
 fuh,fuh,Barani,Fulfulde: Northeastern Burkina Faso: Barani,bf,"Burkina Faso, Houé",4850,fuh-x-HIS04850,bara1358,"Barain; Barani; Baranire; Fulfulde, Northeastern Burkina Faso; Fulfulde, Western Niger: Barani; Fulfulde: Barani",rolv; glottolog
 fuh,fuh,Barkoundouba,Fulfulde: Northeastern Burkina Faso: Barkoundouba,bf,Burkina Faso,9934,fuh-x-HIS09934,bark1244,"Barkoundouba; Fulfulde Barkoundouba; Fulfulde, Northeastern Burkina Faso: Barkoundouba",rolv; glottolog
-fuh,fuh,Bitinkoore (Western Niger),"Fulfulde, Western Niger: Bitinkoore",ne,Niger,9945,fuh-x-HIS09945,biti1244,Bitinkoore; Fulfulde Bitinkoore,rolv; glottolog
+fuh,fuh,Bitinkoore,"Fulfulde, Western Niger: Bitinkoore",ne,Niger,9945,fuh-x-HIS09945,biti1244,Bitinkoore; Fulfulde Bitinkoore,rolv; glottolog
 fuh,fuh,Bogandé,Fulfulde: Northeastern Burkina Faso: Bogandé,bf,Burkina Faso,9935,fuh-x-HIS09935,boga1246,"Bogandé; Fulfulde Bogande; Fulfulde, Northeastern Burkina Faso: Bogande; Fulfulde, Northeastern Burkina Faso: Bogandé; Fulfulde, Western Niger: Bogande",rolv; glottolog
-fuh,fuh,Dallol (Western Niger),"Fulfulde, Western Niger: Dallol",ne,Niger,9946,fuh-x-HIS09946,dall1239,Dallol; Fulfulde Dallol,rolv; glottolog
+fuh,fuh,Dallol,"Fulfulde, Western Niger: Dallol",ne,Niger,9946,fuh-x-HIS09946,dall1239,Dallol; Fulfulde Dallol,rolv; glottolog
 fuh,fuh,Fada Ngurma,Fulfulde: Northeastern Burkina Faso: Fada Ngurma,bf,Burkina Faso,9936,fuh-x-HIS09936,fada1249,"Fada Ngurma; Fulfulde Fada Ngurma; Fulfulde, Northeastern Burkina Faso: Fada Ngurma",rolv; glottolog
-fuh,fuh,Gourmantche (Western Niger),"Fulfulde, Western Niger: Gourmantche",bf,"Burkina Faso, Gourma",4851,fuh-x-HIS04851,gour1242,"Fulfulde, Northeastern Burkina Faso; Fulfulde: Gourmantche; Gourmantche",rolv; glottolog
-fuh,fuh,Jelgoore (Western Niger),"Fulfulde, Western Niger: Jelgoore",bf,Burkina Faso,4426,fuh-x-HIS04426,jelg1238,Djibo; Fulfulde: Jelgoore; Jelgooji; Jelgoore,rolv; glottolog
+fuh,fuh,Gourmantche,"Fulfulde, Western Niger: Gourmantche",bf,"Burkina Faso, Gourma",4851,fuh-x-HIS04851,gour1242,"Fulfulde, Northeastern Burkina Faso; Fulfulde: Gourmantche; Gourmantche",rolv; glottolog
+fuh,fuh,Jelgoore,"Fulfulde, Western Niger: Jelgoore",bf,Burkina Faso,4426,fuh-x-HIS04426,jelg1238,Djibo; Fulfulde: Jelgoore; Jelgooji; Jelgoore,rolv; glottolog
 fuh,fuh,Liptaakoore,Fulfulde: Northeastern Burkina Faso: Liptaakoore,bf,"Burkina Faso, Sèno",6013,fuh-x-HIS06013,lipt1238,"Dori; Fulfulde Liptako; Fulfulde, Northeastern Burkina Faso: Liptaakoore; Fulfulde, Western Niger: Liptaakoore; Fulfulde: Jelgoore: Liptaakoor; Fulfulde: Liptaako; Liptaakoor",rolv; glottolog
 fuh,fuh,Northeastern Burkina Faso,Fulfulde: Northeastern Burkina Faso,bf,Burkina Faso,9932,fuh-x-HIS09932,,"Fula; Fulani; Fulbe; Fulfulde, Northeastern Burkina Faso; Peulh",rolv
 fuh,fuh,Ouhiguyua,Fulfulde: Northeastern Burkina Faso: Ouhiguyua,bf,Burkina Faso,9940,fuh-x-HIS09940,ouhi1238,"Fulfulde Ouhiguyua; Fulfulde, Northeastern Burkina Faso: Ouhiguyua; Ouhiguyua",rolv; glottolog
 fuh,fuh,Seeba-yaga,Fulfulde: Northeastern Burkina Faso: Seeba-yaga,bf,Burkina Faso,9941,fuh-x-HIS09941,seeb1238,"Fulfulde Seeba-Yaga; Fulfulde, Northeastern Burkina Faso: Seeba-yaga; Seeba-Yaga; Yaaga",rolv; glottolog
 fuh,fuh,Sokoto,Sokoto,,,,,soko1247,,glottolog
-fuh,fuh,Tera (Western Niger),"Fulfulde, Western Niger: Tera",ne,Niger,24922,fuh-x-HIS24922,,Tera,rolv
+fuh,fuh,Tera,"Fulfulde, Western Niger: Tera",ne,Niger,24922,fuh-x-HIS24922,,Tera,rolv
 fuh,fuh,Tessaoua,Fulfulde: Tessaoua,ne,Niger,1790,fuh-x-HIS01790,,"East Niger; Fulani: Tessaoua; Fulfulde, Sokoto: Tessaoua; Tessaoua",rolv
 fuj,fuj,Kau,Kau,,,,,kauu1239,,glottolog
 fuj,fuj,Nyaro,Nyaro,,,,,nyar1248,,glottolog
@@ -4722,7 +4722,7 @@ fy,fry,Wâldfrysk,Frisian: Wâldfrysk,nl,"Netherlands, Friesland, Sneek",24913,f
 ga,gle,Connacht,Irish: Connacht,ie,Ireland,9971,ga-x-HIS09971,conn1243,"Connacht; Gaelic, Irish: Connacht; Western Irish",rolv; glottolog
 ga,gle,Donegal,Irish: Donegal,ie,Ireland,9972,ga-x-HIS09972,done1238,"Donegal; Gaelic, Irish: Donegal; Northern Irish; Ulster",rolv; glottolog
 ga,gle,Munster-Leinster,Irish: Munster-Leinster,ie,Ireland,9974,ga-x-HIS09974,muns1250,"Gaelic, Irish: Munster; Munster; Munster-Leinster; Southern Irish",rolv; glottolog
-ga,gle,"Ulster (Gaelic,)","Gaelic, Irish: Ulster",ie,Ireland,9975,ga-x-HIS09975,,Ulster,rolv
+ga,gle,Ulster,"Gaelic, Irish: Ulster",ie,Ireland,9975,ga-x-HIS09975,,Ulster,rolv
 gab,gab,Darbe,Gabri: Darbe,td,"Chad, Tandjilé",9963,gab-x-HIS09963,,Darbé; Gabri: Darbé,rolv
 gab,gab,Dormon,Gabri: Dormon,td,"Chad, Tandjilé",9964,gab-x-HIS09964,,Dormon,rolv
 gab,gab,Moulgi,Moulgi,td,"Chad, Tandjilé",4920,gab-x-HIS04920,,Gabri: Moulgi,rolv
@@ -5189,7 +5189,7 @@ gos,gos,Veenkoloniaals,Veenkoloniaals,nl,"Netherlands, Groningen, Groningen  Met
 gos,gos,West,Gronings: West,nl,"Netherlands, Groningen, Delfzijl",10356,gos-x-HIS10356,west2360,Gronings: West Groningen; West Groningen; West Gronings,rolv; glottolog
 gos,gos,Westerwold,Westerwold,nl,"Netherlands, Groningen, Delfzijl",18287,gos-x-HIS18287,west2359,Westerwolds,rolv; glottolog
 gpa,gpa,Gupa,Gupa-Abawa: Gupa,ng,"Nigeria, Abuja Capital Territory",10452,gpa-x-HIS10452,,Gupa,rolv
-gpa,gpa,Nganima (Abawa),Abawa: Nganima,ng,"Nigeria, Abuja Capital Territory",2127,gpa-x-HIS02127,,Ganagana; Gupa-Abawa; Nganima; Nupe: Ganagana; Nupe: Nupe Central: Ebe,rolv
+gpa,gpa,Nganima,Abawa: Nganima,ng,"Nigeria, Abuja Capital Territory",2127,gpa-x-HIS02127,,Ganagana; Gupa-Abawa; Nganima; Nupe: Ganagana; Nupe: Nupe Central: Ebe,rolv
 gqa,gqa,Gabin,Ga'anda: Gabin,ng,"Nigeria, Adamawa",23949,gqa-x-HIS23949,gabi1247,Kaɓәn; Kaɓәnca,rolv; glottolog
 gqa,gqa,Kabinda,Ga'anda: Kabinda,ng,"Nigeria, Adamawa",9962,gqa-x-HIS09962,,Gaanda: Gabin; Gabin,rolv
 gqr,gqr,Bodo,Bodo (Gor),,,,,bodo1273,,glottolog
@@ -5329,7 +5329,7 @@ gul,gul,Gullah,English: Gullah,us,"United States of America, Georgia",3947,gul-x
 gun,gun,Argentina,"Guaraní, Mbyá: Argentina",ar,Argentina,28770,gun-x-HIS28770,,,rolv
 gun,gun,Baticola,"Guaraní, Mbyá: Baticola",br,"Brazil, Paraná",10378,gun-x-HIS10378,bati1254,Baticola,rolv; glottolog
 gun,gun,Paraguay,"Guaraní, Mbyá: Paraguay",py,Paraguay,22331,gun-x-HIS22331,,"Guarani, Mbua de Paraguay",rolv
-gun,gun,"Tambéopé (Guarani, Mbya)","Guarani, Mbya: Tambéopé",br,"Brazil, Paraná",10379,gun-x-HIS10379,tamb1258,Tambéopé,rolv; glottolog
+gun,gun,Tambéopé,"Guarani, Mbya: Tambéopé",br,"Brazil, Paraná",10379,gun-x-HIS10379,tamb1258,Tambéopé,rolv; glottolog
 gup,gup,Gumadir,Gunwinggu: Gumadir,au,Australia,10444,gup-x-HIS10444,,Gumadir,rolv
 gup,gup,Gunei,Gunwinggu: Gunei,au,Australia,10446,gup-x-HIS10446,kune1235,Gunei; Kune; Kune Dulerayek; Kune Narayek,rolv; glottolog
 gup,gup,Kundedjnjenghmi,Kundedjnjenghmi,,,,,kund1258,,glottolog
@@ -5346,7 +5346,7 @@ gur,gur,Frafra,Farefare: Frafra,bf,"Burkina Faso, Naouri",20819,gur-x-HIS20819,f
 gur,gur,Gurenne,Farefare: Gurenne,gh,"Ghana, Upper East",25051,gur-x-HIS25051,gude1239,Gudeni,rolv; glottolog
 gur,gur,Gurune,Gurune,,,,,guru1262,,glottolog
 gur,gur,Nabt (Gurenne),Gurenne: Nabt,gh,"Ghana, Upper East",4527,gur-x-HIS04527,,Frafra; Frafra: Nabt; Gurune: Nabt; Mampruli: Nabit; Nabdam; Nabde; Nabdem; Nabdug; Nabit; Nabnam; Nabrug; Nabt; Nabte; Namnam; Nangodi; Nankani: Nabt,rolv
-gur,gur,Nankam (Frafra),Frafra: Nankam,gh,"Ghana, Upper East",4406,gur-x-HIS04406,,Gurenne: Naani; Naani; Nankam; Nankani; Nankanse,rolv
+gur,gur,Nankam,Frafra: Nankam,gh,"Ghana, Upper East",4406,gur-x-HIS04406,,Gurenne: Naani; Naani; Nankam; Nankani; Nankanse,rolv
 gur,gur,Nankani,Farefare: Nankani,bf,Burkina Faso,20820,gur-x-HIS20820,nank1249,Farefare: Nankana; Nankana; Nankani.,rolv; glottolog
 gur,gur,Ninkare,Farefare: Ninkare,bf,Burkina Faso,20095,gur-x-HIS20095,,Ninkare,rolv
 gur,gur,Talni,Farefare: Talni,gh,"Ghana, Upper East",6302,gur-x-HIS06302,taln1239,Farefare: Talensi; Frafra: Talni; Gurenne: Talni; Nankani: Talni; Taleni; Talensi; Talni,rolv; glottolog
@@ -5405,7 +5405,7 @@ gwi,gwi,Arctic Red River,Gwichin: Arctic Red River,ca,"Canada, Northwest Territo
 gwi,gwi,Arctic Village,Gwichin: Arctic Village,ca,"Canada, Northwest Territories",10507,gwi-x-HIS10507,,Arctic Village Gwich'in; Gwichin: Arctic Village Gwich'in,rolv
 gwi,gwi,Canadian Kutchin,Canadian Kutchin,,,,,cana1271,,glottolog
 gwi,gwi,Fort Yukon,Gwich'in: Fort Yukon,ca,"Canada, Northwest Territories",122,gwi-x-HIS00122,,Fort Yukon Gwich'in; Fort Yukon Kutchin; Gwich'in; Gwich'in: Fort Yukon Gwich'in; Takudh,rolv
-gwi,gwi,Loucheux (Takudh),Takudh: Loucheux,ca,"Canada, Northwest Territories",20823,gwi-x-HIS20823,,Gwich'in: Western Canada Gwich'in; Loucheux; Takudh; Tukudh; Western Canada Gwich'in,rolv
+gwi,gwi,Loucheux,Takudh: Loucheux,ca,"Canada, Northwest Territories",20823,gwi-x-HIS20823,,Gwich'in: Western Canada Gwich'in; Loucheux; Takudh; Tukudh; Western Canada Gwich'in,rolv
 gwi,gwi,Western Canada,Gwichin: Western Canada,ca,"Canada, Northwest Territories",26526,gwi-x-HIS26526,,Western Canada Gwich'in,rolv
 gwj,gwj,Khute,Gwi: Khute,bw,Botswana,10505,gwj-x-HIS10505,khut1242,Khute; |Gwi Khute,rolv; glottolog
 gwm,gwm,Mpakwithi,Awngthim: Mpakwithi,au,Australia,25059,gwm-x-HIS25059,,Mpakwithi,rolv
@@ -5520,17 +5520,17 @@ haj,haj,Banai,Hajong: Banai,in,"India, Assam",25725,haj-x-HIS25725,,Banai,rolv
 haj,haj,Bangladesh,Hajong: Bangladesh,bd,Bangladesh,27245,haj-x-HIS27245,,Hazong; Hažong,rolv
 haj,haj,Dalu,Hajong: Dalu,in,"India, Assam",25727,haj-x-HIS25727,,Dalu,rolv
 hak,hak,Changting,Changting,,,,,chan1325,,glottolog
-hak,hak,Guangdong Shaoguan Guitou (Kejia),Kejia: Guangdong Shaoguan Guitou,cn,"China, Guangdong",5124,hak-x-HIS05124,,Guangdong Shaoguan Guitou; Hakka: Guangdong Shaoguan Guitou; 客家:广东 韶关 桂头; 客家:廣東 韶關 桂頭,rolv
+hak,hak,Guangdong Shaoguan Guitou,Kejia: Guangdong Shaoguan Guitou,cn,"China, Guangdong",5124,hak-x-HIS05124,,Guangdong Shaoguan Guitou; Hakka: Guangdong Shaoguan Guitou; 客家:广东 韶关 桂头; 客家:廣東 韶關 桂頭,rolv
 hak,hak,Hai-Lu,"Chinese, Hakka: Hai-Lu",tw,Taiwan,8819,hak-x-HIS08819,hail1247,Hai-Lu; Hailu; Hi-Lu; Hoilluk; Hoiluk,rolv; glottolog
-hak,hak,Ho Po Kah (Hakka),Hakka: Ho Po Kah,my,"Malaysia, Sarawak",4403,hak-x-HIS04403,,Ho Po Kah,rolv
+hak,hak,Ho Po Kah,Hakka: Ho Po Kah,my,"Malaysia, Sarawak",4403,hak-x-HIS04403,,Ho Po Kah,rolv
 hak,hak,Huizhou,"Chinese, Hakka: Huizhou",cn,China,8820,hak-x-HIS08820,huiz1243,Huizhou; 汉语族:惠州客家話; 漢語族:惠州客家話,rolv; glottolog
 hak,hak,Khe-Hakka,Khe-Hakka,id,"Indonesia, Kalimantan Barat",4867,hak-x-HIS04867,,"Chinese, Hakka: Indonesia; Hakka: Indonesia; จีนแคะ",rolv
 hak,hak,Liancheng,Liancheng,,,,,lian1259,,glottolog
 hak,hak,Liudui-Pingtung,Liudui-Pingtung,,,,,liud1234,,glottolog
 hak,hak,Loong Chun,"Chinese, Hakka: Loong Chun",tw,Taiwan,25067,hak-x-HIS25067,,Loong Chun,rolv
-hak,hak,Mei Shen (Hakka),Hakka: Mei Shen,tw,Taiwan,1992,hak-x-HIS01992,,Meixien; Yue-Tai; ហាក់កា​,rolv
+hak,hak,Mei Shen,Hakka: Mei Shen,tw,Taiwan,1992,hak-x-HIS01992,,Meixien; Yue-Tai; ហាក់កា​,rolv
 hak,hak,Meixian,Meixian,,,,,yuet1238,,glottolog
-hak,hak,Miaoli (Hakka),Hakka: Miaoli,tw,Taiwan,4369,hak-x-HIS04369,,Miaoli,rolv
+hak,hak,Miaoli,Hakka: Miaoli,tw,Taiwan,4369,hak-x-HIS04369,,Miaoli,rolv
 hak,hak,Mingxi,Mingxi,,,,,ming1255,,glottolog
 hak,hak,Ning-Long,"Chinese, Hakka: Ning-Long",cn,China,8821,hak-x-HIS08821,ning1269,Longnan; Ning-Long,rolv; glottolog
 hak,hak,Ninghua,Ninghua,,,,,ning1278,,glottolog
@@ -5732,7 +5732,7 @@ hni,hni,Luobi,Luobi,,,,,luob1237,,glottolog
 hni,hni,Luomian,Luomian,,,,,luom1234,,glottolog
 hni,hni,Ximeluo,Hani: Ximeluo,cn,"China, Yunnan",6071,hni-x-HIS06071,,Enu; Haqniqdoq; Ximeluo; 哈尼:峨努,rolv
 hnj,hnj,Ba,Miao: Ba,cn,"China, Guizhou",6184,hnj-x-HIS06184,,Ba; Blue Meo; Blue Miao; Chuanchientien Miao; Chuanqiandian Miao; Green Miao; Hmong Bua; Hmong Leng; Hmong Njwa; Meo; Sichuan-Guizhou-Yunnan Hmong; Tak Meo; Tak Miao; Western Hmong; Western Miao; 苗: Ba,rolv
-hnj,hnj,Blue (Hmong),Hmong: Blue,mm,"Myanmar, Shan State",492,hnj-x-HIS00492,,"Blue; Blue Meo; Hmong Njua: Tak Miao; Hmong, Njua; Meo Lai; Meo: Blue; Miao; Miao: Blue; Striped Miao; ม้งเขียว; 赫蒙巨額; 赫蒙巨额",rolv
+hnj,hnj,Blue,Hmong: Blue,mm,"Myanmar, Shan State",492,hnj-x-HIS00492,,"Blue; Blue Meo; Hmong Njua: Tak Miao; Hmong, Njua; Meo Lai; Meo: Blue; Miao; Miao: Blue; Striped Miao; ม้งเขียว; 赫蒙巨額; 赫蒙巨额",rolv
 hnj,hnj,Ching,Miao: Ching,cn,"China, Guizhou",6166,hnj-x-HIS06166,,Ching; Forest Miao; Hmong Vron; Longhorn Miao; 赫蒙润; 赫蒙潤,rolv
 hnj,hnj,Xiao,Miao: Xiao,cn,"China, Guizhou",6354,hnj-x-HIS06354,,Xiao; 苗: Xiao,rolv
 hnn,hnn,Binli,Hanunoo: Binli,ph,"Philippines, Luzon, Mimaropa Region",20833,hnn-x-HIS20833,binl1237,Binli,rolv; glottolog
@@ -5771,7 +5771,7 @@ how,how,Bukong (Hani),Hani: Bukong,cn,"China, Yunnan",4853,how-x-HIS04853,,Bukon
 how,how,Hao-Bai,Honi: Hao-Bai,cn,"China, Yunnan",20835,how-x-HIS20835,,,rolv
 hpo,hpo,North,Hpon: North,mm,Myanmar,26943,hpo-x-HIS26943,nort2721,North Hpon,rolv; glottolog
 hpo,hpo,South,Hpon: South,mm,Myanmar,26944,hpo-x-HIS26944,sout2727,South Hpon,rolv; glottolog
-hr,hrv,Burgenland (Serbo-),Serbo-Croatian: Burgenland Croatian,at,Austria,16548,hr-x-HIS16548,,Burgenland,rolv
+hr,hrv,Burgenland,Serbo-Croatian: Burgenland Croatian,at,Austria,16548,hr-x-HIS16548,,Burgenland,rolv
 hr,hrv,Chakavski,Croatian: Chakavski,hr,Croatia,9034,hr-x-HIS09034,,Chakavski; Hrvatski: Chakavski,rolv
 hr,hrv,Kaykavski,Croatian: Kaykavski,hr,Croatia,9035,hr-x-HIS09035,,Hrvatski: Kajkavski; Kaykavski,rolv
 hr,hrv,Shtokavski,Croatian: Shtokavski,hr,Croatia,9036,hr-x-HIS09036,,Hrvatski: Shtokavski; Ijekavski; Shtokavski,rolv
@@ -6317,7 +6317,7 @@ itd,itd,Sembakung,Sembakung,,,,,semb1242,,glottolog
 itd,itd,Sesayap,"Tidung, Southern: Sesayap",id,"Indonesia, Kalimantan Utara",25854,itd-x-HIS25854,sesa1244,Sesajap; Sesayap,rolv; glottolog
 itd,itd,Sibuku,"Tidung, Southern: Sibuku",id,"Indonesia, Kalimantan Utara",17478,itd-x-HIS17478,,Sibuku; Tidong: Sibuku,rolv
 itd,itd,Tarakan,"Tidung, Southern: Tarakan",id,"Indonesia, Kalimantan Utara",25099,itd-x-HIS25099,tara1317,Tarakan; Terakan,rolv; glottolog
-ite,ite,Bolivia (More),More: Bolivia,bo,"Bolivia, El Beni",6438,ite-x-HIS06438,,Itene; Itenez,rolv
+ite,ite,Bolivia,More: Bolivia,bo,"Bolivia, El Beni",6438,ite-x-HIS06438,,Itene; Itenez,rolv
 ite,ite,Itoreauhip,Itene: Itoreauhip,bo,Bolivia,11005,ite-x-HIS11005,itor1239,Itoreauhip,rolv; glottolog
 itk,itk,Corfiote Italkian,Judeo-Italian: Corfiote Italkian,gr,Greece,26738,itk-x-HIS26738,,Corfiote Italkian,rolv
 itl,itl,Sedanka,Itelmen: Sedanka,ru,Russia,11001,itl-x-HIS11001,seda1263,Sedanka,rolv; glottolog
@@ -6697,28 +6697,28 @@ jur,jur,Yudjá Moderno,Yudjá Moderno,,,,,yudj1234,,glottolog
 jur,jur,Yudjá Setentrional,Yudjá Setentrional,,,,,yudj1235,,glottolog
 jv,jav,Bagelen,Bagelen,,,,,bage1239,,glottolog
 jv,jav,Banten,Javanese: Banten,id,"Indonesia, Banten, Serang",11119,jv-x-HIS11119,bant1291,Banten; Jaseng; Jawa Serang; Jawa Serang Wetan,rolv; glottolog
-jv,jav,Banyumas (Jawa),Jawa: Banyumas,id,"Indonesia, Jawa Barat (West)",3796,jv-x-HIS03796,bany1247,Banyumas; Basa Jawa,rolv; glottolog
+jv,jav,Banyumas,Jawa: Banyumas,id,"Indonesia, Jawa Barat (West)",3796,jv-x-HIS03796,bany1247,Banyumas; Basa Jawa,rolv; glottolog
 jv,jav,Blora,Blora,,,,,blor1234,,glottolog
-jv,jav,Cirebon (Jawa),Jawa: Cirebon,id,"Indonesia, Jawa Barat (West)",1157,jv-x-HIS01157,cire1240,Cheribon; Cirebon; Djawa: Tjeribon; Javanese: Cirebon; Jawa: Tjeribon; Tjeribon; Tjirebon,rolv; glottolog
-jv,jav,Indramayu (Jawa),Jawa: Indramayu,id,"Indonesia, Jawa Barat (West)",4120,jv-x-HIS04120,indr1248,Indramayu,rolv; glottolog
+jv,jav,Cirebon,Jawa: Cirebon,id,"Indonesia, Jawa Barat (West)",1157,jv-x-HIS01157,cire1240,Cheribon; Cirebon; Djawa: Tjeribon; Javanese: Cirebon; Jawa: Tjeribon; Tjeribon; Tjirebon,rolv; glottolog
+jv,jav,Indramayu,Jawa: Indramayu,id,"Indonesia, Jawa Barat (West)",4120,jv-x-HIS04120,indr1248,Indramayu,rolv; glottolog
 jv,jav,Indramayu Lajer,Indramayu Lajer,id,"Indonesia, Jawa Tengah (Central)",4522,jv-x-HIS04522,,Djawa; Javanese: Indramayu Lajer; Jawa,rolv
 jv,jav,Jawa Halus,Javanese: Jawa Halus,id,"Indonesia, Jawa Tengah (Central)",11122,jv-x-HIS11122,jawa1239,Jawa Halus,rolv; glottolog
 jv,jav,Jawa Timur (Ngoko),Ngoko: Jawa Timur,id,"Indonesia, Jawa Timur (East)",19506,jv-x-HIS19506,,Ngoko,rolv
 jv,jav,Jombang,Jombang,,,,,jomb1234,,glottolog
 jv,jav,Kedu,Kedu,,,,,kedu1234,,glottolog
-jv,jav,Kromo Madyo (Jawa),Jawa: Kromo Madyo,id,"Indonesia, Jawa Tengah (Central)",4631,jv-x-HIS04631,,Javanese: Kromo Madyo; Jawa Madya; Jawa: Madya; Kromo Madya; Kromo Madyo; basa Jawa,rolv
+jv,jav,Kromo Madyo,Jawa: Kromo Madyo,id,"Indonesia, Jawa Tengah (Central)",4631,jv-x-HIS04631,,Javanese: Kromo Madyo; Jawa Madya; Jawa: Madya; Kromo Madya; Kromo Madyo; basa Jawa,rolv
 jv,jav,Kudus,Kudus,,,,,east2801,,glottolog
 jv,jav,Madiunan,Madiunan,,,,,madi1264,,glottolog
 jv,jav,Malang-Pasuruan,Javanese: Malang-Pasuruan,id,"Indonesia, Jawa Tengah (Central)",11123,jv-x-HIS11123,mala1493,Malang-Pasuruan,rolv; glottolog
 jv,jav,Manuk,Javanese: Manuk,id,"Indonesia, Jawa Tengah (Central)",11124,jv-x-HIS11124,,Manuk,rolv
-jv,jav,Ngoko Surabaya (Jawa),Jawa: Ngoko Surabaya,id,"Indonesia, Jawa Timur (East)",4122,jv-x-HIS04122,sura1245,Surabaya; basa Jawa,rolv; glottolog
+jv,jav,Ngoko Surabaya,Jawa: Ngoko Surabaya,id,"Indonesia, Jawa Timur (East)",4122,jv-x-HIS04122,sura1245,Surabaya; basa Jawa,rolv; glottolog
 jv,jav,Pasisir,Javanese: Pasisir,id,"Indonesia, Jawa Tengah (Central)",11125,jv-x-HIS11125,,Pasisir,rolv
 jv,jav,Pekalongan,Pekalongan,,,,,peka1244,,glottolog
 jv,jav,Pemalang,Pemalang,,,,,pema1234,,glottolog
 jv,jav,Semarang (Central),Semarang (Central Javanese),,,,,sema1270,,glottolog
 jv,jav,Surakarta,Javanese: Surakarta,id,"Indonesia, Jawa Tengah (Central)",11126,jv-x-HIS11126,solo1259,Javanese: Solo; Sawlaw; Solo.; Surakarta,rolv; glottolog
 jv,jav,Tegal,Javanese: Tegal,id,"Indonesia, Jawa Tengah (Central)",11128,jv-x-HIS11128,tega1246,Tegal,rolv; glottolog
-jv,jav,Yogya (Jawa),Jawa: Yogya,id,"Indonesia, Jawa Tengah (Central)",4121,jv-x-HIS04121,,Javanese; Javanese: Solo; Jawa: Jogja; Solo; basa Jawa,rolv
+jv,jav,Yogya,Jawa: Yogya,id,"Indonesia, Jawa Tengah (Central)",4121,jv-x-HIS04121,,Javanese; Javanese: Solo; Jawa: Jogja; Solo; basa Jawa,rolv
 jwi,jwi,Jwira,Jwira-Pepesa: Jwira,gh,"Ghana, Western",4673,jwi-x-HIS04673,jwir1242,Egila; Jwira; Jwira-Pepesa; Pepesa-Jwira,rolv; glottolog
 jwi,jwi,Pepesa,Jwira-Pepesa: Pepesa,gh,"Ghana, Western",4525,jwi-x-HIS04525,pepe1238,Pepenza; Pepesa,rolv; glottolog
 jya,jya,Central,Jiarong: Central,cn,"China, Sichuan",21205,jya-x-HIS21205,,,rolv
@@ -6840,7 +6840,7 @@ kbo,kbo,Eastern,Keliko: Eastern,ss,"South Sudan, Central Equatorial State",11777
 kbo,kbo,Western,Keliko: Western,ss,South Sudan,11778,kbo-x-HIS11778,west2490,Keliko: Western Kaliko; Keliko: Western Keliko; Western Keliko,rolv; glottolog
 kbp,kbp,Boufale,Kabye: Boufale,tg,Togo,6025,kbp-x-HIS06025,bouf1238,Boufale; Kabiye: Boufale,rolv; glottolog
 kbp,kbp,Kabr,Kabye: Kabr,tg,Togo,26176,kbp-x-HIS26176,,Kabr,rolv
-kbp,kbp,Kewe (Kabiye),Kabiye: Kewe,tg,Togo,26174,kbp-x-HIS26174,kewe1235,Kewe,rolv; glottolog
+kbp,kbp,Kewe,Kabiye: Kewe,tg,Togo,26174,kbp-x-HIS26174,kewe1235,Kewe,rolv; glottolog
 kbp,kbp,Kidjang,Kabiyè: Kidjang,tg,Togo,29719,kbp-x-HIS29719,kija1238,Kabiye: Kijang; Kidjang,rolv; glottolog
 kbp,kbp,Kijang-Koumea,Kabye: Kijang-Koumea,tg,Togo,26178,kbp-x-HIS26178,,Kabye: Kidjan'n-Koumea; Kijang-Landa,rolv
 kbp,kbp,Kijang-Landa,Kabye: Kijang-Landa,tg,Togo,26177,kbp-x-HIS26177,,Kabye: Kidjan'n-Landa; Kijang-Landa,rolv
@@ -7059,7 +7059,7 @@ kfb,kfb,Pulgaon,"Kolami, Northwestern: Pulgaon",in,"India, Maharashtra",12142,kf
 kfb,kfb,Wani,Kolami: Wani,in,"India, Maharashtra",12143,kfb-x-HIS12143,wani1241,"Kolami Naiki; Kolami, Northwestern: Wani; Wani; कोलामी: वानी",rolv; glottolog
 kfc,kfc,Jhordia,Porja: Jhordia,in,"India, Andhra Pradesh",3414,kfc-x-HIS03414,,Jhordia; पोर्जा:झोरडिया,rolv
 kfc,kfc,Konda,Porja: Konda,in,"India, Andhra Pradesh",3415,kfc-x-HIS03415,kubi1237,Konda; Konda-Dora; Porja: Kubi; पोर्जा:कोंडा,rolv; glottolog
-kfc,kfc,Porja (Konda),Konda: Porja,in,"India, Andhra Pradesh",29504,kfc-x-HIS29504,,Konda-Dora: Parji; Parji,rolv
+kfc,kfc,Porja,Konda: Porja,in,"India, Andhra Pradesh",29504,kfc-x-HIS29504,,Konda-Dora: Parji; Parji,rolv
 kfd,kfd,Ande,"Koraga, Korra: Ande",in,"India, Karnataka",25749,kfd-x-HIS25749,ande1246,Ande,rolv; glottolog
 kfd,kfd,Onti,"Koraga, Korra: Onti",in,"India, Karnataka",25750,kfd-x-HIS25750,onti1237,Onti,rolv; glottolog
 kfd,kfd,Tappu,"Koraga, Korra: Tappu",in,"India, Karnataka",25751,kfd-x-HIS25751,tapp1239,Tappu,rolv; glottolog
@@ -7149,10 +7149,10 @@ kgg,kgg,Gorkha,Kusunda: Gorkha,np,Nepal,32116,kgg-x-HIS32116,,Gorkha,rolv
 kgg,kgg,Rolpa-Dang,Kusunda: Rolpa-Dang,np,Nepal,32115,kgg-x-HIS32115,,Rolpa-Dang,rolv
 kgg,kgg,Tanahun,Kusunda: Tanahun,np,Nepal,32117,kgg-x-HIS32117,,Tanahun,rolv
 kgj,kgj,Char Hajar,Kham: Char Hajar,np,"Nepal, Rapti",2676,kgj-x-HIS02676,,Char Hajar; Charhajar; Gamale; Rukhum,rolv
-kgj,kgj,Ghusbanggi (Gamale),"Kham, Gamale: Ghusbanggi",np,Nepal,11912,kgj-x-HIS11912,ghus1238,Ghusbanggi,rolv; glottolog
+kgj,kgj,Ghusbanggi,"Kham, Gamale: Ghusbanggi",np,Nepal,11912,kgj-x-HIS11912,ghus1238,Ghusbanggi,rolv; glottolog
 kgj,kgj,Jelbangi,Kham: Jelbangi,np,"Nepal, Rapti",3190,kgj-x-HIS03190,,Boktan: Dialekh; Dialekh; Dialekn; Jalbangi; Jelbangi; Magar: Bhoktan,rolv
 kgj,kgj,Sat Gaun Khola,Kham: Sat Gaun Khola,np,Nepal,2678,kgj-x-HIS02678,,Kham: Sarkhaun Khola; Sarkhaun Khola; Sat Gau Khola; Sat Gaun Khola,rolv
-kgj,kgj,Tamali (Gamale),"Kham, Gamale: Tamali",np,Nepal,11913,kgj-x-HIS11913,tama1326,Tamali,rolv; glottolog
+kgj,kgj,Tamali,"Kham, Gamale: Tamali",np,Nepal,11913,kgj-x-HIS11913,tama1326,Tamali,rolv; glottolog
 kgk,kgk,Tembekuá,Tembekuá,,,,,temb1275,,glottolog
 kgk,kgk,Teüi,Teüi,,,,,teui1238,,glottolog
 kgn,kgn,Kalāsuri-Khoynarudi,Kalāsuri-Khoynarudi,,,,,kala1409,,glottolog
@@ -7200,7 +7200,7 @@ khg,khg,Deqinxian (Khamba),Khamba: Deqinxian,cn,"China, Yunnan, Deqing",6072,khg
 khg,khg,Derge (Dege),Derge (Dege),,,,,derg1234,,glottolog
 khg,khg,dNgo,dNgo,,,,,dngo1236,,glottolog
 khg,khg,East Yunling Mountain,East Yunling Mountain,,,,,east2887,,glottolog
-khg,khg,Eastern (Khams),Khams: Eastern,cn,"China, Sichuan, Garze Tibetan",11923,khg-x-HIS11923,,Eastern Khams; Khams: Eastern Khams,rolv
+khg,khg,Eastern,Khams: Eastern,cn,"China, Sichuan, Garze Tibetan",11923,khg-x-HIS11923,,Eastern Khams; Khams: Eastern Khams,rolv
 khg,khg,Ganzi/Dege ( Kham),Tibetan Kham: Ganzi/Dege,cn,"China, Xizang (Tibet)",22338,khg-x-HIS22338,,"Tibetan Kham, Ganzi/Dege; 康方言甘孜話; 康方言甘孜话",rolv
 khg,khg,Gertse,Gertse,,,,,gert1234,,glottolog
 khg,khg,Hor of Hor,Hor of Hor,,,,,horo1250,,glottolog
@@ -7215,7 +7215,7 @@ khg,khg,Minyak Rabgang,Minyak Rabgang,,,,,miny1241,,glottolog
 khg,khg,Muli-Dabpa,Muli-Dabpa,,,,,mili1236,,glottolog
 khg,khg,Nakchu of Hor,Nakchu of Hor,,,,,nakc1234,,glottolog
 khg,khg,Nangchen,Nangchen Tibetan,,,,,nort2707,,glottolog
-khg,khg,Northern (Khams),Khams: Northern,cn,"China, Qinghai, Yushu Zangzu",11926,khg-x-HIS11926,,Khams: Northern Khams; Northern Khams,rolv
+khg,khg,Northern,Khams: Northern,cn,"China, Qinghai, Yushu Zangzu",11926,khg-x-HIS11926,,Khams: Northern Khams; Northern Khams,rolv
 khg,khg,Nyarong (Xinlong),Nyarong (Xinlong),,,,,nyar1249,,glottolog
 khg,khg,Pambar,Pambar,,,,,pamb1246,,glottolog
 khg,khg,Phyakphreng / sDerong,"Tibetan, Khams: Phyakphreng / sDerong",cn,"China, Xizang (Tibet)",21200,khg-x-HIS21200,,,rolv
@@ -7309,7 +7309,7 @@ kip,kip,Tapnanggi,"Kham, Sheshi: Tapnanggi",np,Nepal,11918,kip-x-HIS11918,tapn12
 kit,kit,Em,Em,,,,,emmm1234,,glottolog
 kit,kit,Ende,Agob: Ende,pg,"Papua New Guinea, Western",4106,kit-x-HIS04106,agob1245,Agob; Dabu; Ende,rolv; glottolog
 kit,kit,Kawam,Agob: Kawam,pg,"Papua New Guinea, Western",6735,kit-x-HIS06735,kawa1281,Kawam,rolv; glottolog
-kiu,kiu,Dersim (Zaza),Zaza: Dersim,tr,Türkiye,12048,kiu-x-HIS12048,,Alevica; Dersim; Dersimki; Dimilki; Northern Zaza; So-Be; So-Bê; Zazaki; Zone Ma; Zonê Ma,rolv
+kiu,kiu,Dersim,Zaza: Dersim,tr,Türkiye,12048,kiu-x-HIS12048,,Alevica; Dersim; Dersimki; Dimilki; Northern Zaza; So-Be; So-Bê; Zazaki; Zone Ma; Zonê Ma,rolv
 kiu,kiu,Hozat,"Zazaki, Northern: Hozat",tr,Türkiye,28907,kiu-x-HIS28907,,Hozat,rolv
 kiu,kiu,Tunceli,Tunceli,,,,,tunc1238,,glottolog
 kiu,kiu,Varto,"Zazaki, Northern: Varto",tr,Türkiye,12050,kiu-x-HIS12050,vart1238,Kirmanjki: Varto; Varto,rolv; glottolog
@@ -7773,7 +7773,7 @@ kpq,kpq,Sela,Korupun-Sela: Sela,id,"Indonesia, Papua",12295,kpq-x-HIS12295,sela1
 kpq,kpq,Sisibna,Korupun-Sela: Sisibna,id,"Indonesia, Papua",12296,kpq-x-HIS12296,sisi1248,Gobugdua; Sisibna,rolv; glottolog
 kpr,kpr,Goto,Goto,pg,"Papua New Guinea, Northern",2435,kpr-x-HIS02435,,Kailikaili; Korafi; Korape; Kwarafe,rolv
 kpr,kpr,Korafe,Korafe-Yegha: Korafe,pg,"Papua New Guinea, Northern",20869,kpr-x-HIS20869,kora1295,Korafe,rolv; glottolog
-kpr,kpr,Northern (Korafe),Korafe: Northern,pg,"Papua New Guinea, Northern",2437,kpr-x-HIS02437,,Korafe; Korape; Northern,rolv
+kpr,kpr,Northern,Korafe: Northern,pg,"Papua New Guinea, Northern",2437,kpr-x-HIS02437,,Korafe; Korape; Northern,rolv
 kpr,kpr,Yegha,Korafe-Yegha: Yegha,pg,"Papua New Guinea, Northern",2438,kpr-x-HIS02438,,Korafe: Yega; Korape; Mokorua; Mokoruwa; Yega; Yegha,rolv
 kps,kps,Afsia,Tehit: Afsia,id,"Indonesia, Papua Barat",28954,kps-x-HIS28954,,Afsia,rolv
 kps,kps,Fkar,Tehit: Fkar,id,"Indonesia, Papua Barat",17292,kps-x-HIS17292,fkar1237,Fkar; Salmeit,rolv; glottolog
@@ -8100,7 +8100,7 @@ ku,kmr,Shikaki,"Kurdi, Kurmanji: Shikaki",sy,"Syria, Halab, Afrin",28370,kmr-x-H
 ku,kmr,Sivas,Sivas,,,,,siva1240,,glottolog
 ku,kmr,Southern Kurmanji,"Kurdish, Northern: Southern Kurmanji",sy,Syria,28920,kmr-x-HIS28920,,"Kurdish, Northern: Southwestern Kurmanji; Southern Kurmanji",rolv
 ku,kmr,Southwestern Kurmanji,"Kurdish, Northern: Southwestern Kurmanji",sy,Syria,28924,kmr-x-HIS28924,,Southwestern Kurmanji,rolv
-ku,kmr,Standard (Kurmanji),Kurmanji: Standard,sy,Syria,22520,kmr-x-HIS22520,,"Kermanci, Standard; Kermancî, Standard; Kurmanji: Fus-ha",rolv
+ku,kmr,Standard,Kurmanji: Standard,sy,Syria,22520,kmr-x-HIS22520,,"Kermanci, Standard; Kermancî, Standard; Kurmanji: Fus-ha",rolv
 ku,kmr,Surchi,"Kurdi, Kurmanji: Surchi",iq,Iraq,12563,kmr-x-HIS12563,surc1239,Kurmanji: Surchi; Southeastern Kurmanji; Surchi,rolv; glottolog
 ku,kmr,Syria,Kurdish: Syria,sy,Syria,22301,kmr-x-HIS22301,,,rolv
 ku,kmr,Urfa Kurmanji,Urfa Kurmanji,,,,,urfa1239,,glottolog
@@ -8243,7 +8243,7 @@ kwe,kwe,Serikenam,Kwerba: Serikenam,id,"Indonesia, Papua",12627,kwe-x-HIS12627,s
 kwg,kwg,Kuruwer,Kaba Deme: Kuruwer,td,"Chad, Moyen-Chari",11233,kwg-x-HIS11233,kuru1304,Kuruwer; Kuware,rolv; glottolog
 kwg,kwg,Mara,Kaba Deme: Mara,td,"Chad, Moyen-Chari",11234,kwg-x-HIS11234,mara1395,Mara,rolv; glottolog
 kwg,kwg,Siime,Siime,,,,,siim1238,,glottolog
-kwg,kwg,"Sime (Kaba, Sara)","Kaba Deme, Sara: Sime",td,"Chad, Moyen-Chari",11235,kwg-x-HIS11235,,Sime,rolv
+kwg,kwg,Sime,"Kaba Deme, Sara: Sime",td,"Chad, Moyen-Chari",11235,kwg-x-HIS11235,,Sime,rolv
 kwh,kwh,Adi,Kowiai: Adi,id,"Indonesia, Papua Barat",12322,kwh-x-HIS12322,,Adi,rolv
 kwh,kwh,Adijaya,Kowiai: Adijaya,id,"Indonesia, Papua Barat",25871,kwh-x-HIS25871,adij1237,Adijaya,rolv; glottolog
 kwh,kwh,Keroi,Kowiai: Keroi,id,"Indonesia, Papua Barat",25872,kwh-x-HIS25872,kero1244,Keroi,rolv; glottolog
@@ -8415,7 +8415,7 @@ lad,lad,Judezmo,Ladino: Judezmo,il,Israel,12671,lad-x-HIS12671,jude1254,Jidyo; J
 lae,lae,Central,Pattani: Central,in,"India, Himachal Pradesh",15556,lae-x-HIS15556,cent2002,Central Pattani; Pattani: Central Pattani; पट्टानी : केन्द्रीय पट्टानी,rolv; glottolog
 lae,lae,Chamba-Lahuli,Pattani: Chamba-Lahuli,in,"India, Himachal Pradesh",15557,lae-x-HIS15557,cham1308,Chamba-Lahuli; Chamba-Lajuli; Pattani: Chamba-Lajuli; पट्टानी : चंबा - लाजुली,rolv; glottolog
 lae,lae,Eastern,Pattani: Eastern,in,"India, Himachal Pradesh",15558,lae-x-HIS15558,east2348,Eastern Pattani; Pattani: Eastern Pattani; पट्टानी : पूर्वी पट्टानी,rolv; glottolog
-lae,lae,Lahouli (Chamba),Chamba: Lahouli,in,"India, Himachal Pradesh",3363,lae-x-HIS03363,,Lahouli; Lahuli: Chamba; Western Pattani; चम्बा: लाहौली,rolv
+lae,lae,Lahouli,Chamba: Lahouli,in,"India, Himachal Pradesh",3363,lae-x-HIS03363,,Lahouli; Lahuli: Chamba; Western Pattani; चम्बा: लाहौली,rolv
 lae,lae,Patani (Manchet),Manchet: Patani,in,"India, Himachal Pradesh",2426,lae-x-HIS02426,,Lahouli; Lahouli: Manchet; Lahuli: Tinan; Manched; Mancheti; Papni; Patani; Pattan; Swongla; मनचेत: पटानी,rolv
 laf,laf,Amira,Lafofa: Amira,sd,Sudan,29740,laf-x-HIS29740,,Amira,rolv
 laf,laf,Jebel El Amira,Lafofa: Jebel El Amira,sd,Sudan,12674,laf-x-HIS12674,jebe1248,El Amira; Jebel El Amira,rolv; glottolog
@@ -8678,8 +8678,8 @@ lgz,lgz,Bokoy,Ligenza: Bokoy,cd,"Congo, Democratic Republic of",12941,lgz-x-HIS1
 lgz,lgz,Bolupi,Ligenza: Bolupi,cd,"Congo, Democratic Republic of",12942,lgz-x-HIS12942,bolu1241,Bolupi,rolv; glottolog
 lgz,lgz,Elowa,Ligenza: Elowa,cd,"Congo, Democratic Republic of",12943,lgz-x-HIS12943,elow1238,Elowa,rolv; glottolog
 lhi,lhi,Bakeo,Lahu Shi: Bakeo,cn,"China, Yunnan",20144,lhi-x-HIS20144,,Bakeo; Lahu Bakeo; Lahu: Shi: Barkeo; ลาหู่ชิ บาเกียว; 拉祜: 西: Barkeo,rolv
-lhi,lhi,Balan (Lahu:),Lahu: Shi: Balan,cn,"China, Yunnan",20145,lhi-x-HIS20145,,Banlan; Lahu Shi Balan; Lahu Shi: Banlan; 拉祜: 西: Balan,rolv
-lhi,lhi,Yellow (Lahu),Lahu: Yellow,cn,"China, Yunnan",565,lhi-x-HIS00565,,Kucong; Lahu Shi; Yellow; ลาหู่เหลือง; 苦聪; 苦聰,rolv
+lhi,lhi,Balan,Lahu: Shi: Balan,cn,"China, Yunnan",20145,lhi-x-HIS20145,,Banlan; Lahu Shi Balan; Lahu Shi: Banlan; 拉祜: 西: Balan,rolv
+lhi,lhi,Yellow,Lahu: Yellow,cn,"China, Yunnan",565,lhi-x-HIS00565,,Kucong; Lahu Shi; Yellow; ลาหู่เหลือง; 苦聪; 苦聰,rolv
 lhu,lhu,Na,Lahu: Na,cn,"China, Yunnan",85,lhu-x-black,naaa1244,Black Lahu; Khucong; Lahu: Black; Lahu: Dam; Loheirn; Musser Dam; Na; Northern Lahu; ลาหู่นา; 拉祜,rolv; glottolog
 lhu,lhu,Nyi,Lahu: Nyi,th,Thailand,566,lhu-x-HIS00566,nyii1239,Lahu Nyi; Lahu: Red; Lahunyi; Luhishi; Luhushi; Musseh Daeng; Nyi; Red Lahu; Southern Lahu; ล่าหู่นี; 拉祜,rolv; glottolog
 lhu,lhu,Shehleh,Lahu: Shehleh,cn,"China, Yunnan",12683,lhu-x-HIS12683,lahu1254,Lahu Phung; Lahu Shehleh; Shehleh; ลาหู่แซแล; 拉祜:,rolv; glottolog
@@ -8777,7 +8777,7 @@ lji,lji,Barang-Barang,Laiyolo: Barang-Barang,id,"Indonesia, Sulawesi Selatan (So
 ljl,ljl,Eastern,Eastern Li'o,,,,,east2840,,glottolog
 ljl,ljl,Western,Western Li'o,,,,,west2925,,glottolog
 ljp,ljp,Krui,Lampung Api: Krui,id,"Indonesia, Sumatera Selatan (South)",12355,ljp-x-HIS12355,krui1237,Kroe; Kru'i; Krui; Lanpung Krui; Njo; Western Lampung,rolv; glottolog
-ljp,ljp,Paminggir (Lampung),Lampung: Paminggir,id,"Indonesia, Sumatera Selatan (South)",5153,ljp-x-HIS05153,,Paminggir,rolv
+ljp,ljp,Paminggir,Lampung: Paminggir,id,"Indonesia, Sumatera Selatan (South)",5153,ljp-x-HIS05153,,Paminggir,rolv
 ljp,ljp,Pubian,Lampung Api: Pubian,id,"Indonesia, Sumatera Selatan (South)",15783,ljp-x-HIS15783,pubi1237,Lampung Pubian; Pubian,rolv; glottolog
 ljp,ljp,Southern Pesisir,Lampung Api: Southern Pesisir,id,"Indonesia, Sumatera Selatan (South)",15609,ljp-x-HIS15609,sout3392,"Pesisir, Southern; Southern Pesisir",rolv; glottolog
 lkn,lkn,Qatareu,Lakon: Qatareu,vu,Vanuatu,27209,lkn-x-HIS27209,,Qatareu,rolv
@@ -9189,7 +9189,7 @@ maa,maa,San Pedro Ocopetatillo,"Mazatec, San Jerónimo Tecóatl: San Pedro Ocope
 maa,maa,San San Jerónimo,San San Jerónimo Mazatec,,,,,sans1275,,glottolog
 maa,maa,Santa Ana Ateixtlahuaca,"Mazatec, San Jerónimo Tecóatl: Santa Ana Ateixtlahuaca",mx,"Mexico, Oaxaca, Teotitlan",22447,maa-x-HIS22447,,An xo'boo; Mazatec de Ateixtlahuaca; Mazatec: Santa Ana Ateixtlahuaca; Mazateco de Ateixtlahuaca,rolv
 maa,maa,Santa Cruz Acatepec (Mazateco),Mazateco: Santa Cruz Acatepec,mx,"Mexico, Oaxaca, Teotitlan",22445,maa-x-HIS22445,,"En naxi llanazo; Mazatec, San Jerónimo Tecóatl: Santa Cruz Acatepec; Mazatec: Santa Cruz Acatepec; Mazateco de Acatepec; Santa Cruz Acatepec Mazatec",rolv
-maa,maa,Santa Cruz Ocopetatillo (San Jeronimo Tecóatl),"Mazatec, San Jeronimo Tecóatl: Santa Cruz Ocopetatillo",mx,"Mexico, Oaxaca",29757,maa-x-HIS29757,sant1455,"Mazatec, San
+maa,maa,Santa Cruz Ocopetatillo,"Mazatec, San Jeronimo Tecóatl: Santa Cruz Ocopetatillo",mx,"Mexico, Oaxaca",29757,maa-x-HIS29757,sant1455,"Mazatec, San
  Jeronimo Tecóatl: Santa Cruz Ocopetatillo Mazatec; Santa Cruz Ocopetatillo Mazatec",rolv; glottolog
 mad,mad,Bangkala'an,Madura: Bangkala'an,id,"Indonesia, Kalimantan Selatan (South)",4623,mad-x-HIS04623,bang1364,Bangkala'an; Bangkalaan; Bangkalan; Madura: Bangkalan; Madura: Bangkalon,rolv; glottolog
 mad,mad,Bawean,Madura: Bawean,id,"Indonesia, Jawa Timur (East)",13255,mad-x-HIS13255,bawe1237,Babean; Bawean; Bhebien; Boyanese,rolv; glottolog
@@ -9285,7 +9285,7 @@ mbh,mbh,Umua,Mangseng: Umua,pg,"Papua New Guinea, East New Britain",13619,mbh-x-
 mbi,mbi,Arkan Valley,Arkan Valley,,,,,arka1238,,glottolog
 mbi,mbi,Livunganen,"Manobo, Ilianen: Livunganen",ph,"Philippines, Unknown Location, Cotabato",13645,mbi-x-HIS13645,livu1240,Livunganen,rolv; glottolog
 mbi,mbi,Puleniyan,Puleniyan,,,,,pule1237,,glottolog
-mbj,mbj,Kuyabi (Nadeb),Nadeb: Kuyabi,nz,"New Zealand, Manawatu-Wanganui",25203,mbj-x-HIS25203,,Kuyabi; Kuyawi,rolv
+mbj,mbj,Kuyabi,Nadeb: Kuyabi,nz,"New Zealand, Manawatu-Wanganui",25203,mbj-x-HIS25203,,Kuyabi; Kuyawi,rolv
 mbj,mbj,Parana Bua-Bua,Nadëb: Parana Bua-Bua,br,"Brazil, Amazonas",29762,mbj-x-HIS29762,para1323,Parana Bua-Bua,rolv; glottolog
 mbj,mbj,Rio Negro,Nadëb: Rio Negro,br,"Brazil, Amazonas",29764,mbj-x-HIS29764,rion1246,Nadëb: Rio Negro Nadeb; Rio Negro Nadeb,rolv; glottolog
 mbj,mbj,Rocado,Nadëb: Rocado,br,"Brazil, Amazonas",29765,mbj-x-HIS29765,roca1234,Nadëb: Rocado Nadeb; Rocado Nadeb,rolv; glottolog
@@ -9500,7 +9500,7 @@ mel,mel,Dalat,"Melanau, Central: Dalat",my,Malaysia,13974,mel-x-HIS13974,dala123
 mel,mel,Igan,"Melanau, Central: Igan",my,Malaysia,13975,mel-x-HIS13975,igan1242,Igan; Melanau: Igan,rolv; glottolog
 mel,mel,Mukah-Oya,"Melanau, Central: Mukah-Oya",my,Malaysia,13976,mel-x-HIS13976,muka1237,Melanau: Mukah-Oya; Muka; Mukah; Mukah-Oya; Oga; Oya; Oya',rolv; glottolog
 mel,mel,Prehan,"Melanau, Central: Prehan",my,Malaysia,13977,mel-x-HIS13977,preh1243,Melanau: Prehan; Prehan,rolv; glottolog
-mel,mel,Sarikei ( Central),Melanau Central: Sarikei,my,Malaysia,13978,mel-x-HIS13978,sari1247,Melanau: Sarikei; Sarikei,rolv; glottolog
+mel,mel,Sarikei,Melanau Central: Sarikei,my,Malaysia,13978,mel-x-HIS13978,sari1247,Melanau: Sarikei; Sarikei,rolv; glottolog
 mel,mel,Segahan,"Melanau, Central: Segahan",my,Malaysia,13979,mel-x-HIS13979,sega1246,Melanau: Segahan; Segahan,rolv; glottolog
 mel,mel,Segalang,"Melanau, Central: Segalang",my,Malaysia,13980,mel-x-HIS13980,sega1245,Melanau: Segalang; Segalang,rolv; glottolog
 mel,mel,Siteng,"Melanau, Central: Siteng",my,Malaysia,13981,mel-x-HIS13981,site1237,Melanau: Siteng; Siteng,rolv; glottolog
@@ -9741,7 +9741,7 @@ mij,mij,Ngun,Mungbam: Ngun,cm,"Cameroon, Nord-Ouest",25214,mij-x-HIS25214,ngun12
 mik,mik,Hitchiti,Mikasuki: Hitchiti,us,United States of America,14076,mik-x-HIS14076,hitc1239,Hitchiti,rolv; glottolog
 mil,mil,Estetla,"Mixtec, Penoles: Estetla",mx,"Mexico, Oaxaca, Etla",2731,mil-x-HIS02731,,"Estetla; Mixteco, Penoles; Mixteco: Eastern",rolv
 mil,mil,San Mateo Tepantepec,"Mixtec, Penoles: San Mateo Tepantepec",mx,"Mexico, Oaxaca, Etla, Santa Maria Penoles",20892,mil-x-HIS20892,sanm1297,"Mixtec, Peñoles: San Mateo Tepantepec; San Mateo Tepantepec; Tepantepec",rolv; glottolog
-mil,mil,Santa Maria Penoles (Peñoles),"Mixtec, Peñoles: Santa Maria Penoles",mx,"Mexico, Oaxaca, Etla",29796,mil-x-HIS29796,sant1445,Santa Maria Penoles,rolv; glottolog
+mil,mil,Santa Maria Penoles,"Mixtec, Peñoles: Santa Maria Penoles",mx,"Mexico, Oaxaca, Etla",29796,mil-x-HIS29796,sant1445,Santa Maria Penoles,rolv; glottolog
 mil,mil,Santiago Tlazoyaltepec,Santiago Tlazoyaltepec,,,,,sant1446,,glottolog
 mim,mim,Atlamajalcingo,"Mixtec, Alacatlatzala: Atlamajalcingo",mx,"Mexico, Guerrero",6431,mim-x-HIS06431,atla1271,"Atlamajalcingo del Monte; Mixtec, Alacatlatzala: Atlamajalcingo del Monte; Mixteco de Atlamajalcingo",rolv; glottolog
 mim,mim,Cahuatache,"Mixtec, Alacatlatzala: Cahuatache",mx,"Mexico, Guerrero",6200,mim-x-HIS06200,,Cahuatache; Highland Guerrero Mixtec; Mixteco de Alacatlatzala; Mixteco de Guerrero Central Alto; To'on Savi,rolv
@@ -10029,7 +10029,7 @@ mnm,mnm,Bululaha & Malapaina,Bululaha & Malapaina,sb,"Solomon Islands, Malaita",
 mnn,mnn,Bunong,Bunong,,,,,buno1240,,glottolog
 mnn,mnn,Prang,Prang (Southern Mnong),,,,,pran1245,,glottolog
 mnp,mnp,Chong'an,Chong'an,,,,,chon1289,,glottolog
-mnp,mnp,Hockchia (Min Pei),Min Pei: Hockchia,sg,Singapore,507,mnp-x-HIS00507,,"Chinese, Min Pei: Hockchia; Hockchew; Hockchia; Hokchia; 闽北",rolv
+mnp,mnp,Hockchia,Min Pei: Hockchia,sg,Singapore,507,mnp-x-HIS00507,,"Chinese, Min Pei: Hockchia; Hockchew; Hockchia; Hokchia; 闽北",rolv
 mnp,mnp,Jian'ou,Min Bei: Jian'ou,cn,"China, Fujian",32469,mnp-x-HIS32469,jian1240,"Chinese, Min Bei: Jian'ou; Eastern ""Northern Min""; Jian'ou",rolv; glottolog
 mnp,mnp,Jianyang,Min Bei: Jianyang,cn,"China, Fujian",26929,mnp-x-HIS26929,jian1241,"Chinese, Min Bei: Jianyang; Chinese, Min Bei: Northwestern; Northwestern Min Bei; Western ""Northern Min""",rolv; glottolog
 mnp,mnp,Shaojiang,Min Bei: Shaojiang,sg,Singapore,25222,mnp-x-HIS25222,,"Chinese, Min Bei: Shaojiang; Shao-Jiang Min; Shaojiang; Shaojiang Chinese",rolv
@@ -10184,7 +10184,7 @@ mrg,mrg,Hills Miri,Hills Miri,in,"India, Assam",20073,mrg-x-HIS20073,miny1240,"H
 mrg,mrg,Minyong,Mishing: Minyong,in,"India, Assam",31213,mrg-x-HIS31213,miny1239,Minyong,rolv; glottolog
 mrg,mrg,Miri (Arunachal Pradesh),Miri (Arunachal Pradesh),,,,,miri1271,,glottolog
 mrg,mrg,Padam,Mishing: Padam,in,"India, Assam",31214,mrg-x-HIS31214,pada1257,Padam,rolv; glottolog
-mrg,mrg,Sili (Miri),Miri: Sili,in,"India, Assam",687,mrg-x-HIS00687,,Mising: Sili; OpenMising: Sili; Sili; xx; मीरी:सिली,rolv
+mrg,mrg,Sili,Miri: Sili,in,"India, Assam",687,mrg-x-HIS00687,,Mising: Sili; OpenMising: Sili; Sili; xx; मीरी:सिली,rolv
 mrh,mrh,Hawthai,Hawthai,,,,,hlaw1238,,glottolog
 mrh,mrh,Hlawthai,"Chin, Mara: Hlawthai",in,"India, Mizoram",8783,mrh-x-HIS08783,,Hlawthai,rolv
 mrh,mrh,Myanmar,"Chin, Mara: Myanmar",in,"India, Mizoram",5027,mrh-x-HIS05027,,"Chin, Mara; Lakher; Mara: Myanmar; Maram; Mira; Zao; मारा: मयनमार",rolv
@@ -10387,17 +10387,17 @@ mve,mve,Jogi,Marwari: Jogi,pk,"Pakistan, Punjab",20548,mve-x-HIS20548,,مارو�
 mve,mve,Meghwar,Marwari Meghwar,pk,"Pakistan, Punjab",13796,mve-x-HIS13796,marw1257,Marwari: Meghwar,rolv; glottolog
 mve,mve,Northern,Marwari: Northern Marwari,pk,"Pakistan, Punjab",20750,mve-x-HIS20750,nort2653,"Marwari, Northern; Northern Marwari; مارواڑی شمالی",rolv; glottolog
 mve,mve,Southern,Southern Marwari,pk,"Pakistan, Punjab",20751,mve-x-HIS20751,sout2655,Marwari: Southern Marwari; جنوبی مارواڑی,rolv; glottolog
-mvf,mvf,A La Shan Meng (Inner),Inner Mongolian: A La Shan Meng,cn,"China, Nei Mongol",6222,mvf-x-HIS06222,,A La Shan Meng; Menggu; Monggol; Mongol; Mongolian: A La Shan Meng; Peripheral Mongolian: Mingan; Peripheral Mongolian: Ulanchab; Southern-Eastern Mongolian; 周边蒙古语阿拉善盟话; 周邊蒙古語阿拉善盟話,rolv
-mvf,mvf,Chahar (Inner),Inner Mongolian: Chahar,cn,"China, Nei Mongol",4947,mvf-x-HIS04947,chah1241,"Chaha'er; Chahar; Chaheer Mongolian; Chakhar; Mongolian, Peripheral: Chahar; Qahar; 蒙古",rolv; glottolog
+mvf,mvf,A La Shan Meng,Inner Mongolian: A La Shan Meng,cn,"China, Nei Mongol",6222,mvf-x-HIS06222,,A La Shan Meng; Menggu; Monggol; Mongol; Mongolian: A La Shan Meng; Peripheral Mongolian: Mingan; Peripheral Mongolian: Ulanchab; Southern-Eastern Mongolian; 周边蒙古语阿拉善盟话; 周邊蒙古語阿拉善盟話,rolv
+mvf,mvf,Chahar,Inner Mongolian: Chahar,cn,"China, Nei Mongol",4947,mvf-x-HIS04947,chah1241,"Chaha'er; Chahar; Chaheer Mongolian; Chakhar; Mongolian, Peripheral: Chahar; Qahar; 蒙古",rolv; glottolog
 mvf,mvf,Ejine,"Mongolian, Peripheral: Ejine",cn,"China, Nei Mongol",14238,mvf-x-HIS14238,ejin1238,Ejine,rolv; glottolog
 mvf,mvf,Jirim,"Mongolian, Peripheral: Jirim",cn,"China, Nei Mongol, Hulunbuir",14239,mvf-x-HIS14239,jiri1239,Gorlos; Jalait; Jirim; Kalaqin; Khorchin; 中部蒙古語:科爾沁; 中部蒙古语:科尔沁,rolv; glottolog
 mvf,mvf,Jo-Uda,"Mongolian, Peripheral: Jo-Uda",cn,"China, Nei Mongol, Chifeng",14241,mvf-x-HIS14241,joud1238,Bairin; Balin; Jo-Uda; Keshikten; Naiman; 巴林,rolv; glottolog
 mvf,mvf,Jostu,"Mongolian, Peripheral: Jostu",cn,"China, Nei Mongol",14240,mvf-x-HIS14240,jost1238,Eastern Tumut; Jostu; Ke'erqin; Kharachin; Kharchin; Kharchin-Tumut,rolv; glottolog
 mvf,mvf,Ordos,"Mongolian, Peripheral: Ordos",cn,"China, Nei Mongol, Ordos",14242,mvf-x-HIS14242,ordo1245,E'erduos; E'erduosite; Ordos; 蒙古語:鄂爾多斯; 蒙古语:鄂尔多斯,rolv; glottolog
-mvf,mvf,Syringol (Inner),Inner Mongolian: Syringol,cn,"China, Nei Mongol",6223,mvf-x-HIS06223,shil1261,"Mongolian, Peripheral: Shiling; Shilingol; Ujumchin; 内蒙:錫林郭勒; 内蒙:锡林郭勒",rolv; glottolog
+mvf,mvf,Syringol,Inner Mongolian: Syringol,cn,"China, Nei Mongol",6223,mvf-x-HIS06223,shil1261,"Mongolian, Peripheral: Shiling; Shilingol; Ujumchin; 内蒙:錫林郭勒; 内蒙:锡林郭勒",rolv; glottolog
 mvf,mvf,Tumut,"Mongolian, Peripheral: Tumut",cn,"China, Nei Mongol",14243,mvf-x-HIS14243,tumu1241,Tumet; Tumut,rolv; glottolog
 mvf,mvf,Ulanchab,"Mongolian, Peripheral: Ulanchab",cn,"China, Nei Mongol, Ulanqab",14245,mvf-x-HIS14245,ulan1238,"Mingan; Mongolian, Peripheral: Mingan; Mongolian, Peripheral: Urat; Ulanchab; Urat",rolv; glottolog
-mvf,mvf,Zhe Li Mu Meng (Inner),Inner Mongolian: Zhe Li Mu Meng,cn,"China, Nei Mongol",6221,mvf-x-HIS06221,,Mongolian: Zhe Li Mu Meng; Zhe Li Mu Meng; 周边蒙古语哲里木盟话; 周邊蒙古語哲裏木盟話,rolv
+mvf,mvf,Zhe Li Mu Meng,Inner Mongolian: Zhe Li Mu Meng,cn,"China, Nei Mongol",6221,mvf-x-HIS06221,,Mongolian: Zhe Li Mu Meng; Zhe Li Mu Meng; 周边蒙古语哲里木盟话; 周邊蒙古語哲裏木盟話,rolv
 mvg,mvg,Tetaltepec y el Alto,"Mixtec, Yucuane: Tetaltepec y el Alto",mx,"Mexico, Oaxaca",2826,mvg-x-HIS02826,,Mixteco: Tetaltepec y el Alto; Tetaltepec y el Alto,rolv
 mvi,mvi,Ikema-Jima,Miyako: Ikema-Jima,jp,Japan,32058,mvi-x-HIS32058,ikem1235,,rolv; glottolog
 mvi,mvi,Irabu-Jima,Miyako: Irabu-Jima,jp,Japan,14137,mvi-x-HIS14137,irab1238,Irabu-Jima; 宮古:伊良部島,rolv; glottolog
@@ -10478,10 +10478,10 @@ mww,mww,Hmong Gu Mba,Hmong Daw: Hmong Gu Mba,la,Laos,10654,mww-x-HIS10654,hmon13
 mww,mww,Hmong Shuad,Hmong Shuad,cn,China,20040,mww-x-HIS20040,,Bai Miao; Chuan Miao; Man Trang; Meo Kao; Mán Tráng; Pe Miao; Peh Miao; White Lum; White Meo; White Miao; ม้งชวด; 白苗話漢苗方言; 白苗话汉苗方言,rolv
 mww,mww,Longlin Binya,Miao: Longlin Binya,cn,"China, Guangxi Zhuang",6127,mww-x-HIS06127,,Cingsui Miao: Longlin Binya; Longlin Binya; Miao: Cingsui: Longlin Binya; 白苗話隆林binya方言; 白苗话隆林binya方言,rolv
 mww,mww,Mong Leng,Mong Leng,,,,,mong1333,,glottolog
-mww,mww,Nanxi (Mong),Mong: Nanxi,cn,"China, Yunnan",10661,mww-x-HIS10661,,Hmong: Nanxi; Miao; Mong,rolv
+mww,mww,Nanxi,Mong: Nanxi,cn,"China, Yunnan",10661,mww-x-HIS10661,,Hmong: Nanxi; Miao; Mong,rolv
 mww,mww,Petchabun Miao,Petchabun Miao,,,,,petc1238,,glottolog
 mww,mww,Pian Longlin,Miao: Pian Longlin,cn,"China, Guangxi Zhuang",6048,mww-x-HIS06048,,Hmong: Pian Longlin; Miao: Pian Longlin Changmo; Pian Longlin; Pian Miao; 苗:Pian 隆林,rolv
-mww,mww,White (Hmong),Hmong: White,cn,"China, Guizhou",491,mww-x-HIS00491,,Daw; Hmong Daw; Hmong: White Lum; Meo Kao; Meo: White; Meo: White Lum; Miao; Miao: Chuan; Miao: White; White; White Lum; White Meo; ม้งขาว; 赫蒙兜,rolv
+mww,mww,White,Hmong: White,cn,"China, Guizhou",491,mww-x-HIS00491,,Daw; Hmong Daw; Hmong: White Lum; Meo Kao; Meo: White; Meo: White Lum; Miao; Miao: Chuan; Miao: White; White; White Lum; White Meo; ม้งขาว; 赫蒙兜,rolv
 mww,mww,Xi,Hmong Daw: Xi,vn,"Vietnam, North West, Son La",10655,mww-x-HIS10655,hmon1335,Hmong Xi; Meo Do,rolv; glottolog
 mwz,mwz,Mongoli,Moingi: Mongoli,cd,"Congo, Democratic Republic of",30417,mwz-x-HIS30417,,Mongoli,rolv
 mxb,mxb,San Martin del Rio,"Mixtec, Tezoatlan: San Martin del Rio",mx,"Mexico, Oaxaca",21241,mxb-x-HIS21241,,"Mixteco: Tezoatlan, San Martin del Rio",rolv
@@ -10734,7 +10734,7 @@ nan,nan,Taiwanese,Taiwanese,tw,Taiwan,1997,nan-x-HIS01997,xiam1236,"Amoy; Chines
 nan,nan,Teochew,Teochew,cn,"China, Guangdong, Chaozhou",186,nan-x-HIS00186,,"Chao Chow; Chinese, Min Nan: Chao-Shan; Chinese, Min Nan: Teochew; Swatow; จีนแต้จิ๋ว; 潮州話／潮汕話; 潮州话／潮汕话",rolv
 nan,nan,Zhenan Min,Zhenan Min,,,,,zhen1239,,glottolog
 nan,nan,Zhongshan,"Chinese, Min Nan: Zhongshan",cn,"China, Fujian",31170,nan-x-HIS31170,,Zhongshan,rolv
-nap,nap,Castelmezzano (Napoletano),Napoletano: Castelmezzano,it,Italy,31171,nap-x-HIS31171,cast1245,Castelmezzano,rolv; glottolog
+nap,nap,Castelmezzano,Napoletano: Castelmezzano,it,Italy,31171,nap-x-HIS31171,cast1245,Castelmezzano,rolv; glottolog
 nap,nap,Lucano,Napoletano-Calabrese: Lucano,it,Italy,29875,nap-x-HIS29875,,Lucano; Napoletano: Lucano,rolv
 nap,nap,Molisano,Molisano,,,,,moli1245,,glottolog
 nap,nap,Napoletano,Napoletano-Calabrese: Napoletano,it,Italy,14714,nap-x-HIS14714,napo1241,Napoletano; Neapolitan; Tirrenic,rolv; glottolog
@@ -10752,7 +10752,7 @@ nar,nar,Anagohom,Iguta: Anagohom,ng,"Nigeria, Plateau",27468,nar-x-HIS27468,,Ana
 nar,nar,Andigwong,Iguta: Andigwong,ng,"Nigeria, Plateau",27469,nar-x-HIS27469,,Andigwong,rolv
 nar,nar,Andirigizah,Iguta: Andirigizah,ng,"Nigeria, Plateau",27470,nar-x-HIS27470,,Andirigizah,rolv
 nar,nar,Andoho,Iguta: Andoho,ng,"Nigeria, Plateau",27471,nar-x-HIS27471,,Andoho; Zangam,rolv
-nas,nas,Kongara (Nasioi),Nasioi: Kongara,pg,"Papua New Guinea, North Solomons",3582,nas-x-HIS03582,kong1294,Aunge; Kieta; Kongara; Kongarana',rolv; glottolog
+nas,nas,Kongara,Nasioi: Kongara,pg,"Papua New Guinea, North Solomons",3582,nas-x-HIS03582,kong1294,Aunge; Kieta; Kongara; Kongarana',rolv; glottolog
 nas,nas,Orami,Naasioi: Orami,pg,"Papua New Guinea, North Solomons",14486,nas-x-HIS14486,oram1238,Guava; Orami,rolv; glottolog
 nas,nas,Pakia-Sideronsi,Naasioi: Pakia-Sideronsi,pg,"Papua New Guinea, North Solomons",14487,nas-x-HIS14487,paki1245,Pakia-Sideronsi,rolv; glottolog
 nas,nas,Pirung,Naasioi: Pirung,pg,"Papua New Guinea, North Solomons",32199,nas-x-HIS32199,,Pirung,rolv
@@ -10846,7 +10846,7 @@ ncu,ncu,Northern,Chumburung: Northern,gh,Ghana,8948,ncu-x-HIS08948,nort2769,Band
 ncu,ncu,Southern,Chumburung: Southern,gh,Ghana,8949,ncu-x-HIS08949,sout2780,Bejamse; Borae; Chinderi; Chumburung: Southern Chumburung; Gurubi; Lonto; Southern Chumburung,rolv; glottolog
 ncu,ncu,Yeji (Chumuru),Chumuru: Yeji,gh,"Ghana, Brong-Ahafo",4918,ncu-x-HIS04918,yeji1238,Chumurung: Yeji; Yedji; Yeji,rolv; glottolog
 ncz,ncz,Taensa,Natchez: Taensa,us,United States of America,26445,ncz-x-HIS26445,,Taensa,rolv
-ndc,ndc,Chishanga (Shona),Shona: Chishanga,mz,Mozambique,1797,ndc-x-HIS01797,,Chishanga; Mashanga; Ndau: Changa; Sanga; Shona: Southeastern,rolv
+ndc,ndc,Chishanga,Shona: Chishanga,mz,Mozambique,1797,ndc-x-HIS01797,,Chishanga; Mashanga; Ndau: Changa; Sanga; Shona: Southeastern,rolv
 ndc,ndc,Danda,Danda,,,,,dand1239,,glottolog
 ndc,ndc,Dondo,Ndau: Dondo,mz,Mozambique,14772,ndc-x-HIS14772,dond1246,Chibabava; Cidondo; Dondo; Ndau Costal; Wadondo,rolv; glottolog
 ndc,ndc,eShanga,eShanga,mz,Mozambique,14776,ndc-x-HIS14776,shan1279,Changa; Chichanga; Chisenji; Chixanga; Cimashanga; Mashanga; Ndau: Shanga; Senji; Shanga; Xanga,rolv; glottolog
@@ -11465,58 +11465,58 @@ nst,nst,Gakat,"Naga, Tangshang: Gakat",mm,Myanmar,27616,nst-x-HIS27616,,Gakat; G
 nst,nst,Gaqchan,"Naga, Tangshang: Gaqchan",mm,Myanmar,14593,nst-x-HIS14593,,"Gaqchan; Gashan; Naga, Tase: Gashan",rolv
 nst,nst,Gawkchung,"Naga, Tangshang: Gawkchung",mm,Myanmar,27595,nst-x-HIS27595,,Gawkchung; Kochong,rolv
 nst,nst,Hacheng,"Naga, Tangshang: Hacheng",mm,Myanmar,27617,nst-x-HIS27617,,Hacheng; Hakyai; Haqcheng; Haqchum,rolv
-nst,nst,Hachum (Tangsa),"Naga, Tangsa: Hachum",mm,Myanmar,27599,nst-x-HIS27599,,Chumnyu; Chumsa; Gachung; Hachum; Haqchum,rolv
+nst,nst,Hachum,"Naga, Tangsa: Hachum",mm,Myanmar,27599,nst-x-HIS27599,,Chumnyu; Chumsa; Gachung; Hachum; Haqchum,rolv
 nst,nst,Hahcheng,Hahcheng,,,,,hahc1235,,glottolog
 nst,nst,Hakhu,"Naga, Tangshang: Hakhu",mm,Myanmar,27618,nst-x-HIS27618,,Gakhi; Hachi; Hakhii; Hakhu; Haqkhi; Hatse,rolv
 nst,nst,Hakhun,"Naga, Tangshang: Hakhun",mm,Myanmar,21147,nst-x-HIS21147,,Gakhi; Gakhun; Hakhun; Haqkhun; Hatse; Tangsa: Hakhun; Tangsa: Hakun; तांग्सा: हाखून,rolv
 nst,nst,Haman,"Naga, Tangshang: Haman",mm,Myanmar,27591,nst-x-HIS27591,,Gaman; Haman; Haqman,rolv
 nst,nst,Hapaw,"Naga, Tangshang: Hapaw",mm,Myanmar,27623,nst-x-HIS27623,,Hapaw,rolv
 nst,nst,Hasik,"Naga, Tangshang: Hasik",mm,Myanmar,21267,nst-x-HIS21267,,"Awla; Awlay; Haqsik; Hasik; Laju; Lazu Naga; Naga, Tase: Hasik; Ollo Naga; Tangsa; Tangshang",rolv
-nst,nst,Have (Tangsa),"Naga, Tangsa: Have",in,"India, Arunachal Pradesh",14594,nst-x-HIS14594,,"Have; Havoy; Naga, Tase: Have",rolv
+nst,nst,Have,"Naga, Tangsa: Have",in,"India, Arunachal Pradesh",14594,nst-x-HIS14594,,"Have; Havoy; Naga, Tase: Have",rolv
 nst,nst,Henchin,"Naga, Tangshang: Henchin",mm,Myanmar,27589,nst-x-HIS27589,,Henchin; Sanching; Shangchein,rolv
-nst,nst,Higsho (Tangsa),"Naga, Tangsa: Higsho",in,"India, Arunachal Pradesh",25804,nst-x-HIS25804,,Higsho,rolv
-nst,nst,Higtsii (Tangsa),"Naga, Tangsa: Higtsii",in,"India, Arunachal Pradesh",25805,nst-x-HIS25805,,Higtsii,rolv
+nst,nst,Higsho,"Naga, Tangsa: Higsho",in,"India, Arunachal Pradesh",25804,nst-x-HIS25804,,Higsho,rolv
+nst,nst,Higtsii,"Naga, Tangsa: Higtsii",in,"India, Arunachal Pradesh",25805,nst-x-HIS25805,,Higtsii,rolv
 nst,nst,Hokuq,"Naga, Tangshang: Hokuq",mm,Myanmar,27588,nst-x-HIS27588,,Hokuq,rolv
 nst,nst,Jongi,"Naga, Tangshang: Jongi",mm,Myanmar,27597,nst-x-HIS27597,,Dongai; Donghee; Dongi; Jongi,rolv
-nst,nst,Kaisan (Tangsa),"Naga, Tangsa: Kaisan",mm,Myanmar,27830,nst-x-HIS27830,,,rolv
+nst,nst,Kaisan,"Naga, Tangsa: Kaisan",mm,Myanmar,27830,nst-x-HIS27830,,,rolv
 nst,nst,Kaishan,"Naga, Tangshang: Kaishan",mm,Myanmar,27605,nst-x-HIS27605,,"Kaisan; Kaishan; Naga, Tangsa: Kaisan",rolv
 nst,nst,"Kaishan, Chamkok","Naga: Kaishan, Chamkok",mm,Myanmar,27592,nst-x-HIS27592,,Chamkok; Tamko; Thamkok,rolv
 nst,nst,"Kaishan, Pangmi","Naga: Kaishan, Pangmi",mm,Myanmar,20171,nst-x-HIS20171,,"Kaishan; Kaishan, Pangmi; Naga, Tase: Kaisan; Naga, Tase: Kaishan; Naga, Tase: Kaishan, Pangmi; नागा, त्से: काइशन; နာဂ: Kaishan, Pangmi",rolv
 nst,nst,Khalak,"Naga, Tangshang: Khalak",mm,Myanmar,14595,nst-x-HIS14595,hkal1241,"Hkalak; Hkaluk; Khalak; Naga, Tase: Hkaluk",rolv; glottolog
 nst,nst,Khemsing,"Naga, Tangshang: Khemsing",mm,Myanmar,14596,nst-x-HIS14596,,"Khemsing; Naga, Tase: Khemsing; Sanke; नागा, त्से: खेमसिंग",rolv
-nst,nst,Kimsing (Tangsa),"Naga, Tangsa: Kimsing",mm,Myanmar,25806,nst-x-HIS25806,kims1240,Chamchang; Kimsing,rolv; glottolog
+nst,nst,Kimsing,"Naga, Tangsa: Kimsing",mm,Myanmar,25806,nst-x-HIS25806,kims1240,Chamchang; Kimsing,rolv; glottolog
 nst,nst,Kon,"Naga, Tangshang: Kon",mm,Myanmar,21271,nst-x-HIS21271,,"Chawang; Kon; Kyawan; Naga, Tase: Yawngkon; Tangsa; Tangshang; Yawngkon; Yongkon",rolv
-nst,nst,Kotlum (Tangsa),"Naga, Tangsa: Kotlum",mm,Myanmar,27601,nst-x-HIS27601,,Kawlum; Kotlum,rolv
+nst,nst,Kotlum,"Naga, Tangsa: Kotlum",mm,Myanmar,27601,nst-x-HIS27601,,Kawlum; Kotlum,rolv
 nst,nst,Kumka,"Naga, Tangshang: Kumka",mm,Myanmar,27585,nst-x-HIS27585,,Kumga; Kumka,rolv
 nst,nst,Lakki,"Naga, Tangshang: Lakki",mm,Myanmar,27596,nst-x-HIS27596,,Lakai; Lakki; Lanchein,rolv
 nst,nst,Lama,"Naga, Tangshang: Lama",mm,Myanmar,27590,nst-x-HIS27590,,Lama,rolv
 nst,nst,Langching,"Naga, Tangshang: Langching",mm,Myanmar,28369,nst-x-HIS28369,,,rolv
 nst,nst,Langshin,"Naga, Tangshang: Langshin",mm,Myanmar,14597,nst-x-HIS14597,,"Langshin; Lochang; Naga, Tase: Langshin",rolv
 nst,nst,Lochhang,Lochhang,,,,,lang1315,,glottolog
-nst,nst,Longphi (Tangsa),"Naga, Tangsa: Longphi",in,"India, Arunachal Pradesh",18852,nst-x-HIS18852,long1383,"Longkhi; Naga, Tase: Longphi",rolv; glottolog
+nst,nst,Longphi,"Naga, Tangsa: Longphi",in,"India, Arunachal Pradesh",18852,nst-x-HIS18852,long1383,"Longkhi; Naga, Tase: Longphi",rolv; glottolog
 nst,nst,Lonyung,"Naga, Tangshang: Lonyung",mm,Myanmar,27593,nst-x-HIS27593,,Galawn; Galun; Lawnyung; Lonyung,rolv
 nst,nst,Lumnu,"Naga, Tangshang: Lumnu",mm,Myanmar,21274,nst-x-HIS21274,,"Lumnu; Naga, Tase: Lumnu; Tangsa; Tangshang",rolv
-nst,nst,Lungchang (Tangsa),"Naga, Tangsa: Lungchang",in,"India, Arunachal Pradesh",14599,nst-x-HIS14599,,"Lungchang; Naga, Tase: Lungchang",rolv
+nst,nst,Lungchang,"Naga, Tangsa: Lungchang",in,"India, Arunachal Pradesh",14599,nst-x-HIS14599,,"Lungchang; Naga, Tase: Lungchang",rolv
 nst,nst,Lungkhi,"Naga, Tangshang: Lungkhi",mm,Myanmar,21272,nst-x-HIS21272,,"Longkhai; Lungkhe; Lungkhi; Naga, Tase: Longkhai; Tangshang",rolv
 nst,nst,Lungri,"Naga, Tangshang: Lungri",mm,Myanmar,14598,nst-x-HIS14598,long1382,"Longri; Lungri; Naga, Tangsa; Naga, Tase: Longri",rolv; glottolog
-nst,nst,Lungri (Tangsa),"Naga, Tangsa: Lungri",mm,Myanmar,14600,nst-x-HIS14600,,"Lungri; Naga, Tangshang: Lungri; Naga, Tase: Lungri",rolv
+nst,nst,Lungri,"Naga, Tangsa: Lungri",mm,Myanmar,14600,nst-x-HIS14600,,"Lungri; Naga, Tangshang: Lungri; Naga, Tase: Lungri",rolv
 nst,nst,Maitai,"Naga, Tangshang: Maitai",mm,Myanmar,27611,nst-x-HIS27611,,Maitai; Meitei; Mitay,rolv
 nst,nst,Maitai-Jiingi,Maitai-Jiingi,,,,,miti1241,,glottolog
 nst,nst,Miku,"Naga, Tangshang: Miku",mm,Myanmar,27610,nst-x-HIS27610,,Maihku; Miku,rolv
-nst,nst,Miti (Tangsa),"Naga, Tangsa: Miti",in,"India, Arunachal Pradesh",25807,nst-x-HIS25807,,Miti,rolv
-nst,nst,Moklum (Tangsa),"Naga, Tangsa: Moklum",in,"India, Arunachal Pradesh",14602,nst-x-HIS14602,,"Moklum; Muklum; Naga, Tangsa: Muklom; Naga, Tase: Moklum; Tangsa: Muklom; नागा, त्से: मोकल्म",rolv
-nst,nst,Mosang (Tangsa),"Naga, Tangsa: Mosang",in,"India, Arunachal Pradesh",25808,nst-x-HIS25808,,"Hewa; Mawshang; Mosang; Moshang; Naga, Tangsa: Moshang",rolv
+nst,nst,Miti,"Naga, Tangsa: Miti",in,"India, Arunachal Pradesh",25807,nst-x-HIS25807,,Miti,rolv
+nst,nst,Moklum,"Naga, Tangsa: Moklum",in,"India, Arunachal Pradesh",14602,nst-x-HIS14602,,"Moklum; Muklum; Naga, Tangsa: Muklom; Naga, Tase: Moklum; Tangsa: Muklom; नागा, त्से: मोकल्म",rolv
+nst,nst,Mosang,"Naga, Tangsa: Mosang",in,"India, Arunachal Pradesh",25808,nst-x-HIS25808,,"Hewa; Mawshang; Mosang; Moshang; Naga, Tangsa: Moshang",rolv
 nst,nst,Muishaung,Muishaung,,,,,mosa1240,,glottolog
-nst,nst,Mungray (Tangsa),"Naga, Tangsa: Mungray",in,"India, Arunachal Pradesh",25809,nst-x-HIS25809,,Morang; Mungray,rolv
+nst,nst,Mungray,"Naga, Tangsa: Mungray",in,"India, Arunachal Pradesh",25809,nst-x-HIS25809,,Morang; Mungray,rolv
 nst,nst,Mungre,"Naga, Tangshang: Mungre",mm,Myanmar,14601,nst-x-HIS14601,mung1264,"Mawrang; Mungre; Naga, Tase: Mawrang",rolv; glottolog
-nst,nst,Musang (Tangsa),Tangsa: Musang,in,"India, Arunachal Pradesh",3007,nst-x-HIS03007,,Longphi; Lunghpyi; Tangsi: Lunghpyi; तंगसा: मुसंग,rolv
-nst,nst,Nahen (Tangsa),"Naga, Tangsa: Nahen",mm,Myanmar,27602,nst-x-HIS27602,,Nahen; Nahim; Nahin,rolv
+nst,nst,Musang,Tangsa: Musang,in,"India, Arunachal Pradesh",3007,nst-x-HIS03007,,Longphi; Lunghpyi; Tangsi: Lunghpyi; तंगसा: मुसंग,rolv
+nst,nst,Nahen,"Naga, Tangsa: Nahen",mm,Myanmar,27602,nst-x-HIS27602,,Nahen; Nahim; Nahin,rolv
 nst,nst,Ngaimong,"Naga, Tangshang: Ngaimong",mm,Myanmar,27598,nst-x-HIS27598,ngem1252,Maimong; Ngaimau; Ngaimong,rolv; glottolog
-nst,nst,Ngemu (Tangsa),"Naga, Tangsa: Ngemu",in,"India, Arunachal Pradesh",25810,nst-x-HIS25810,,Ngemu,rolv
-nst,nst,Phong (Tangsa),"Naga, Tangsa: Phong",in,"India, Arunachal Pradesh",25811,nst-x-HIS25811,,Phong,rolv
+nst,nst,Ngemu,"Naga, Tangsa: Ngemu",in,"India, Arunachal Pradesh",25810,nst-x-HIS25810,,Ngemu,rolv
+nst,nst,Phong,"Naga, Tangsa: Phong",in,"India, Arunachal Pradesh",25811,nst-x-HIS25811,,Phong,rolv
 nst,nst,Pingku,"Naga, Tangshang: Pingku",mm,Myanmar,21269,nst-x-HIS21269,,"Naga, Tase: Pingku; Pingku; Pyengoo; Tangsa; Tangshang",rolv
 nst,nst,Ponthai,"Naga, Tangshang: Ponthai",mm,Myanmar,31452,nst-x-HIS31452,,Ponthai,rolv
-nst,nst,Ranchi (Tangsa),"Naga, Tangsa: Ranchi",mm,Myanmar,27600,nst-x-HIS27600,,Ranchi; Rangchein,rolv
+nst,nst,Ranchi,"Naga, Tangsa: Ranchi",mm,Myanmar,27600,nst-x-HIS27600,,Ranchi; Rangchein,rolv
 nst,nst,Ranu,"Naga, Tangshang: Ranu",mm,Myanmar,27608,nst-x-HIS27608,,Ranu,rolv
 nst,nst,Rara,"Naga, Tangshang: Rara",mm,Myanmar,27621,nst-x-HIS27621,,"Naga, Tangsa: Rara",rolv
 nst,nst,Rasa,"Naga, Tangshang: Rasa",mm,Myanmar,21273,nst-x-HIS21273,,"Naga, Tase: Rasa; Rasa; Tangsa; Tangshang",rolv
@@ -11524,24 +11524,24 @@ nst,nst,Rera,"Naga, Tangshang: Rera",mm,Myanmar,14606,nst-x-HIS14606,,"Naga, Tas
 nst,nst,Riha,"Naga, Tangshang: Riha",mm,Myanmar,27606,nst-x-HIS27606,,Lulum; Riha,rolv
 nst,nst,Ringkhu,"Naga, Tangshang: Ringkhu",mm,Myanmar,27603,nst-x-HIS27603,,Rangkhu; Ringkhu,rolv
 nst,nst,Rinkhu,Rinkhu,,,,,rink1234,,glottolog
-nst,nst,Ronrang (Tangsa),"Naga, Tangsa: Ronrang",in,"India, Arunachal Pradesh",14605,nst-x-HIS14605,ronr1238,"Naga, Tase: Rongrang; Rongrang; Ronrang",rolv; glottolog
-nst,nst,Sangwal (Tangsa),"Naga, Tangsa: Sangwal",in,"India, Arunachal Pradesh",25812,nst-x-HIS25812,,Sangwal,rolv
+nst,nst,Ronrang,"Naga, Tangsa: Ronrang",in,"India, Arunachal Pradesh",14605,nst-x-HIS14605,ronr1238,"Naga, Tase: Rongrang; Rongrang; Ronrang",rolv; glottolog
+nst,nst,Sangwal,"Naga, Tangsa: Sangwal",in,"India, Arunachal Pradesh",25812,nst-x-HIS25812,,Sangwal,rolv
 nst,nst,Sanke (Tansa),"Naga, Tansa: Sanke",in,"India, Arunachal Pradesh",18853,nst-x-HIS18853,sank1250,"Naga, Tase: Sanke; Sanke; Sechu; Shangge; Shangkey; Shechu",rolv; glottolog
 nst,nst,Sansik,"Naga, Tangshang: Sansik",mm,Myanmar,21270,nst-x-HIS21270,,"Naga, Tase: Sansik; Sandzik; Sansik; Sheiknyo; Siknyo; Sikpo; Tangsa; Tangshang",rolv
 nst,nst,Shangti,"Naga, Tangshang: Shangti",mm,Myanmar,27607,nst-x-HIS27607,,Shangthi; Shangti,rolv
 nst,nst,Shangwan,"Naga, Tangshang: Shangwan",mm,Myanmar,27622,nst-x-HIS27622,sang1326,Changwan; Shangvan; Shangwal; Shangwan; Shawvel,rolv; glottolog
-nst,nst,Shanke (Tangsa),Tangsa: Shanke,mm,Myanmar,3008,nst-x-HIS03008,,Naga Tase: Sanke; Sanke; तांग्सा: शांके,rolv
+nst,nst,Shanke,Tangsa: Shanke,mm,Myanmar,3008,nst-x-HIS03008,,Naga Tase: Sanke; Sanke; तांग्सा: शांके,rolv
 nst,nst,Shecyü,"Naga, Tangshang: Shecyü",mm,Myanmar,1131,nst-x-HIS01131,,"Naga, Tase: Sangche; Naga, Tase: Sanke; Naga, Tase: Shecyu; Rangpan; Sangche; See Naga; Shaekjeng; Shaekyeu; Shang Gei Naga; Shanke; Shecyü; Shekyu; Sheucheu; Shograng; Tangsa; Tase; Tasey",rolv
 nst,nst,Shokra,"Naga, Tangshang: Shokra",mm,Myanmar,27609,nst-x-HIS27609,,Sawkrang; Shaukra; Shograng; Shokra,rolv
-nst,nst,Taipi (Tangsa),"Naga, Tangsa: Taipi",in,"India, Arunachal Pradesh",14610,nst-x-HIS14610,,"Naga, Tase: Taipi; Taipi",rolv
-nst,nst,Tikhak (Tangsa),"Naga, Tangsa: Tikhak",in,"India, Arunachal Pradesh",14611,nst-x-HIS14611,,"Naga, Tase: Tikhak; Tikhak; नागा, तसे:तिखक",rolv
+nst,nst,Taipi,"Naga, Tangsa: Taipi",in,"India, Arunachal Pradesh",14610,nst-x-HIS14610,,"Naga, Tase: Taipi; Taipi",rolv
+nst,nst,Tikhak,"Naga, Tangsa: Tikhak",in,"India, Arunachal Pradesh",14611,nst-x-HIS14611,,"Naga, Tase: Tikhak; Tikhak; नागा, तसे:तिखक",rolv
 nst,nst,Toke,"Naga, Tangshang: Toke",mm,Myanmar,27613,nst-x-HIS27613,,Tawkay; Toke,rolv
-nst,nst,Tonglim (Tangsa),"Naga, Tangsa: Tonglim",in,"India, Arunachal Pradesh",25813,nst-x-HIS25813,,Tangrim; Tonglim,rolv
-nst,nst,Tutsa (Tangsa),"Naga, Tangsa: Tutsa",in,"India, Arunachal Pradesh",25814,nst-x-HIS25814,,Tutcha; Tutsa,rolv
+nst,nst,Tonglim,"Naga, Tangsa: Tonglim",in,"India, Arunachal Pradesh",25813,nst-x-HIS25813,,Tangrim; Tonglim,rolv
+nst,nst,Tutsa,"Naga, Tangsa: Tutsa",in,"India, Arunachal Pradesh",25814,nst-x-HIS25814,,Tutcha; Tutsa,rolv
 nst,nst,Yangno,"Naga, Tangshang: Yangno",mm,Myanmar,27594,nst-x-HIS27594,,Yangno,rolv
 nst,nst,Yoglei,Yoglei,,,,,yogl1238,,glottolog
-nst,nst,Yogli (Tangsa),"Naga, Tangsa: Yogli",in,"India, Arunachal Pradesh",14613,nst-x-HIS14613,,"Joglei; Jugli; Naga, Tase: Yogli; Yogli",rolv
-nst,nst,Yongkuk (Tangsa),"Naga, Tangsa: Yongkuk",in,"India, Arunachal Pradesh",25815,nst-x-HIS25815,,Yongkuk; Yukok,rolv
+nst,nst,Yogli,"Naga, Tangsa: Yogli",in,"India, Arunachal Pradesh",14613,nst-x-HIS14613,,"Joglei; Jugli; Naga, Tase: Yogli; Yogli",rolv
+nst,nst,Yongkuk,"Naga, Tangsa: Yongkuk",in,"India, Arunachal Pradesh",25815,nst-x-HIS25815,,Yongkuk; Yukok,rolv
 nsw,nsw,Bura (Espiritu Santo),Bura (Espiritu Santo),,,,,bura1300,,glottolog
 nsw,nsw,Sinia,Balen: Sinia,vu,Vanuatu,29890,nsw-x-HIS29890,sini1246,Sinia,rolv; glottolog
 ntd,ntd,Labuk (Tidund),Labuk (Tidund),,,,,labu1253,,glottolog
@@ -11626,7 +11626,7 @@ nuk,nuk,Kyuquot,Nuu-chah-nulth: Kyuquot,ca,"Canada, British Columbia",25713,nuk-
 nuk,nuk,Moachat,Moachat,,,,,moac1234,,glottolog
 nuk,nuk,Mowachaht,Nuu-chah-nulth: Mowachaht,ca,"Canada, British Columbia",25714,nuk-x-HIS25714,,Mowachaht,rolv
 nuk,nuk,Muchalaht,Nuu-chah-nulth: Muchalaht,ca,"Canada, British Columbia",25703,nuk-x-HIS25703,,Muchalaht,rolv
-nuk,nuk,Nitinat (Nootka),Nootka: Nitinat,ca,"Canada, British Columbia",4821,nuk-x-HIS04821,,Didinaht; Ditinat; Nitinaht; Nitinat; Nitnat; Nootka: Nitnat,rolv
+nuk,nuk,Nitinat,Nootka: Nitinat,ca,"Canada, British Columbia",4821,nuk-x-HIS04821,,Didinaht; Ditinat; Nitinaht; Nitinat; Nitnat; Nootka: Nitnat,rolv
 nuk,nuk,Nuchatlaht,Nuu-chah-nulth: Nuchatlaht,ca,"Canada, British Columbia",25704,nuk-x-HIS25704,,Nuchatlaht,rolv
 nuk,nuk,Nuchatlet,Nuchatlet,,,,,nuch1234,,glottolog
 nuk,nuk,Tla-o-qui-aht,Nuu-chah-nulth: Tla-o-qui-aht,ca,"Canada, British Columbia",25705,nuk-x-HIS25705,,Tla-o-qui-aht,rolv
@@ -11706,15 +11706,15 @@ nxr,nxr,Daupka,Ninggerum: Daupka,pg,"Papua New Guinea, Western",14999,nxr-x-HIS1
 nxr,nxr,Kasuwa,Ninggerum: Kasuwa,pg,"Papua New Guinea, Western",15000,nxr-x-HIS15000,kasu1252,Kasuwa,rolv; glottolog
 nxr,nxr,Ningerum,Ningerum,pg,"Papua New Guinea, Western",3938,nxr-x-HIS03938,,Kasiwa; Kativa; Muyu; Ninggeroem; Ninggerum; Ninggirum; Ninggrum; Niyium; Obgwo; Orgwo; Tedi; Tidi,rolv
 ny,nya,Angoni,Nyanja: Angoni,mz,Mozambique,25313,ny-x-HIS25313,,Angoni,rolv
-ny,nya,Eastern (Chinyanja),Chinyanja: Eastern,mw,Malawi,19414,ny-x-HIS19414,,,rolv
+ny,nya,Eastern,Chinyanja: Eastern,mw,Malawi,19414,ny-x-HIS19414,,,rolv
 ny,nya,Kunda,Chichewa: Kunda,zm,Zambia,25314,ny-x-HIS25314,,Kunda,rolv
 ny,nya,Manganja,Chichewa: Manganja,mw,Malawi,15171,ny-x-HIS15171,mang1391,Cimanganja; Cinyanja: Manganja; Manganja; Nyanja: Manganja; Waganga,rolv; glottolog
 ny,nya,Ngoni,Chichewa: Ngoni,mw,Malawi,15172,ny-x-HIS15172,ngon1270,Cingoni; Ngoni; Nyanja: Ngoni,rolv; glottolog
 ny,nya,Nyasa,Chichewa: Nyasa,mw,Malawi,15175,ny-x-HIS15175,nyas1241,Nyanja: Nyasa; Nyasa,rolv; glottolog
 ny,nya,Nyawuhango,Nyanja: Nyawuhango,mw,Malawi,30528,ny-x-HIS30528,,Chichewa: Nyawuhango; Nyawuhango,rolv
 ny,nya,Peta,Chichewa: Peta,mw,Malawi,15176,ny-x-HIS15176,peta1244,Chipeta; Cipeta; Malawi; Marave; Maravi; Nyanja: Peta; Peta,rolv; glottolog
-ny,nya,Southern (Chinyanja),Chinyanja: Southern,mw,Malawi,19415,ny-x-HIS19415,,,rolv
-ny,nya,Western (Chinyanja),Chinyanja: Western,mw,Malawi,19416,ny-x-HIS19416,,,rolv
+ny,nya,Southern,Chinyanja: Southern,mw,Malawi,19415,ny-x-HIS19415,,,rolv
+ny,nya,Western,Chinyanja: Western,mw,Malawi,19416,ny-x-HIS19416,,,rolv
 ny,nya,Zambia,Chichewa: Zambia,zm,Zambia,4605,ny-x-HIS04605,,Cewa; Chewa; Nyanja: Chichewa; chiCheŵa,rolv
 nyc,nyc,Gbati-ri,Nyanga-li: Gbati-ri,cd,"Congo, Democratic Republic of",10099,nyc-x-HIS10099,,Gbati-ri; Gbote,rolv
 nyd,nyd,Bunyala,Luyia: Bunyala,ke,"Kenya, Nyanza",1095,nyd-x-HIS01095,,Bunyala; Kakalelwe; Lewi Lunyala; Lunyala; Oluluyia,rolv
@@ -11771,8 +11771,8 @@ nys,nys,Pinjarup,Pinjarup,,,,,pinj1244,,glottolog
 nys,nys,Wajuk,Wajuk,,,,,waju1234,,glottolog
 nys,nys,Wardandi,Wardandi,,,,,ward1248,,glottolog
 nyu,nyu,Malawi,Nyungwe: Malawi,mw,Malawi,28838,nyu-x-HIS28838,,,rolv
-nyy,nyy,Bandya (Ngonde),Ngonde: Bandya,tz,Tanzania,28852,nyy-x-HIS28852,,Bandya,rolv
-nyy,nyy,Kukwe (Nyakyusa Ngonde),Nyakyusa Ngonde: Kukwe,tz,Tanzania,20612,nyy-x-HIS20612,,Ngumba,rolv
+nyy,nyy,Bandya,Ngonde: Bandya,tz,Tanzania,28852,nyy-x-HIS28852,,Bandya,rolv
+nyy,nyy,Kukwe,Nyakyusa Ngonde: Kukwe,tz,Tanzania,20612,nyy-x-HIS20612,,Ngumba,rolv
 nyy,nyy,Mwamba,Mwamba,,,,,mwam1244,,glottolog
 nyy,nyy,Ngonde,Ngonde,mw,Malawi,1051,nyy-x-HIS01051,kukw1245,Ikingonde; Ikinyakyusa; Ikinyikyusa; IkyaNgonde; Kinyakyusa; Konde; Konde: Ngonde; Kukwe; Mombe; Nkhonde; Nkonda; Nkonde; Nyakusa; Nyakyusa-Ngonde: Ngonde; Nyekyosa; Nyikyusa; Sochile; Sokile; Sokili,rolv; glottolog
 nyy,nyy,Nyakyusa,Nyakyusa,tz,"Tanzania, Mbeya",1058,nyy-x-HIS01058,nyak1261,Kinyakyusa; Nyakusa-Ngonde; Nyakyusa-Ngonde: Nyakyusa; Nycacusa,rolv; glottolog
@@ -11816,8 +11816,8 @@ oc,oci,Bearnais,Occitan: Bearnais,fr,France,10058,oc-x-HIS10058,bear1240,Biarnes
 oc,oci,Cisalpine,Occitan: Cisalpine,it,Italy,27911,oc-x-HIS27911,,Cisalpine,rolv
 oc,oci,Dauphinois,Dauphinois,,,,,daup1248,,glottolog
 oc,oci,Gascon,Occitan: Gascon,es,Spain,10052,oc-x-HIS10052,,Gascon,rolv
-oc,oci,Gavot (Provencal),Provencal: Gavot,fr,France,15770,oc-x-HIS15770,gavo1238,Alpin; Forcalquieren; Gapian; Gavot; Valeien,rolv; glottolog
-oc,oci,Grasse (Provencal),Provencal: Grasse,fr,France,19441,oc-x-HIS19441,,,rolv
+oc,oci,Gavot,Provencal: Gavot,fr,France,15770,oc-x-HIS15770,gavo1238,Alpin; Forcalquieren; Gapian; Gavot; Valeien,rolv; glottolog
+oc,oci,Grasse,Provencal: Grasse,fr,France,19441,oc-x-HIS19441,,,rolv
 oc,oci,Guyennais (Languedocien),Languedocien: Guyennais,fr,France,12755,oc-x-HIS12755,guye1238,Guyennais,rolv; glottolog
 oc,oci,Haut-Auvergnat,Occitan: Haut-Auvergnat,fr,France,7357,oc-x-HIS07357,haut1245,Haut-Auvergnat,rolv; glottolog
 oc,oci,Haut-Languedocien,Occitan: Haut-Languedocien,fr,France,12756,oc-x-HIS12756,haut1244,Haut-Languedocien,rolv; glottolog
@@ -11826,14 +11826,14 @@ oc,oci,Landais,Landais,,,,,land1254,,glottolog
 oc,oci,Languedocien,Occitan: Languedocien,fr,France,12753,oc-x-HIS12753,,Langadoc; Languedoc; Languedocien; Lengadocian; Lengadoucian,rolv
 oc,oci,Languedocien Moyen,Occitan: Languedocien Moyen,fr,France,12757,oc-x-HIS12757,lang1310,Languedocien Moyen,rolv; glottolog
 oc,oci,Limousin,Occitan: Limousin,fr,France,12968,oc-x-HIS12968,,Lemosin; Limousin,rolv
-oc,oci,Maritime (Provencal),Provencal: Maritime,fr,France,15771,oc-x-HIS15771,mari1412,Maritime Provencal; Maritime Provençal; Marseillais; Provencal: Maritime Provencal; Provencal: Maritime Provençal; Toulonnais; Varois,rolv; glottolog
+oc,oci,Maritime,Provencal: Maritime,fr,France,15771,oc-x-HIS15771,mari1412,Maritime Provencal; Maritime Provençal; Marseillais; Provencal: Maritime Provencal; Provencal: Maritime Provençal; Toulonnais; Varois,rolv; glottolog
 oc,oci,Mijaranés Aranés,Mijaranés Aranés,,,,,mija1240,,glottolog
 oc,oci,Naut Aranés,Naut Aranés,,,,,naut1238,,glottolog
 oc,oci,Niçard,Niçard,,,,,nica1249,,glottolog
 oc,oci,Provencal,Occitan: Provencal,fr,France,15768,oc-x-HIS15768,,Alpine Provencal; Mistralien; Prouvencau; Prouvençau; Provencal; Provencau; Provenzale,rolv
-oc,oci,Rhodanien (Provencal),Provencal: Rhodanien,fr,France,15773,oc-x-HIS15773,rhod1240,Nimois; Rhodanien,rolv; glottolog
+oc,oci,Rhodanien,Provencal: Rhodanien,fr,France,15773,oc-x-HIS15773,rhod1240,Nimois; Rhodanien,rolv; glottolog
 oc,oci,Transalpin,Transalpin,,,,,tran1278,,glottolog
-oc,oci,Vivaro-alpine (Provencal),Provencal: Vivaro-alpine,fr,France,25317,oc-x-HIS25317,viva1235,Vivaro-alpine; Vivaroalpenc; vivaroaupenc,rolv; glottolog
+oc,oci,Vivaro-alpine,Provencal: Vivaro-alpine,fr,France,25317,oc-x-HIS25317,viva1235,Vivaro-alpine; Vivaroalpenc; vivaroaupenc,rolv; glottolog
 oca,oca,Dukaiya,Ocaina: Dukaiya,pe,Peru,15227,oca-x-HIS15227,duka1249,Dukaiya; Dyo'xaiya,rolv; glottolog
 oca,oca,Ibo'tsa,Ocaina: Ibo'tsa,pe,Peru,15228,oca-x-HIS15228,ibot1242,Ibo'tsa,rolv; glottolog
 odk,odk,"Od, Rajput","Od, Rajput",in,"India, Rajasthan",23780,odk-x-HIS23780,,,rolv
@@ -11981,7 +11981,7 @@ or,ory,Agria,Odia: Agria,in,"India, Odisha",31505,ory-x-HIS31505,,Agria,rolv
 or,ory,Bori Kui,Odia: Bori Kui,in,"India, Odisha",31417,ory-x-HIS31417,,Bori Kui,rolv
 or,ory,Desia Bhatri,Odia: Desia Bhatri,in,"India, Odisha",31491,ory-x-HIS31491,,Desia Bhatri,rolv
 or,ory,Desia Dom,Odia: Desia Dom,in,"India, Odisha",31490,ory-x-HIS31490,,Desia Dom,rolv
-or,ory,Dombo (Oriya),Oriya: Dombo,in,"India, Odisha",3409,ory-x-HIS03409,,Desia Oriya; Dombo; Koraput; Oriya: Koraput Oriya; उड़िया: दोमबो,rolv
+or,ory,Dombo,Oriya: Dombo,in,"India, Odisha",3409,ory-x-HIS03409,,Desia Oriya; Dombo; Koraput; Oriya: Koraput Oriya; उड़िया: दोमबो,rolv
 or,ory,Dongria Khand,Odia: Dongria Khand,in,"India, Odisha",31492,ory-x-HIS31492,,Dongria Khand,rolv
 or,ory,Durua,Odia: Durua,in,"India, Odisha",31493,ory-x-HIS31493,,Durua,rolv
 or,ory,Ganjami,Odia: Ganjami,in,"India, Odisha",28980,ory-x-HIS28980,,Ganjami,rolv
@@ -11996,19 +11996,19 @@ or,ory,Kotia Kui,Odia: Kotia Kui,in,"India, Odisha",31499,ory-x-HIS31499,,Kotia 
 or,ory,Kudmi,Odia: Kudmi,in,"India, Odisha",31500,ory-x-HIS31500,,Kudmi,rolv
 or,ory,Kuduk,Odia: Kuduk,in,"India, Odisha",31501,ory-x-HIS31501,,Kuduk,rolv
 or,ory,Midnapore Oriya,Midnapore Oriya,,,,,midn1239,,glottolog
-or,ory,Mughalbandi (Oriya),Oriya: Mughalbandi,in,"India, Odisha",15321,ory-x-HIS15321,mugh1242,Mughalbandi; Odia Proper; Oriya Proper; Standard Odia; Standard Oriya,rolv; glottolog
+or,ory,Mughalbandi,Oriya: Mughalbandi,in,"India, Odisha",15321,ory-x-HIS15321,mugh1242,Mughalbandi; Odia Proper; Oriya Proper; Standard Odia; Standard Oriya,rolv; glottolog
 or,ory,North Balasore Oriya,North Balasore Oriya,,,,,nort2660,,glottolog
 or,ory,Northwestern Oriya,Northwestern Oriya,,,,,nort2659,,glottolog
 or,ory,Nukha Dora,Odia: Nukha Dora,in,"India, Odisha",31502,ory-x-HIS31502,,Nukha Dora,rolv
-or,ory,Ondonia (Oriya),Oriya: Ondonia,in,"India, Odisha",3412,ory-x-HIS03412,,Ondonia; उड़िया: ओनदोनिया,rolv
+or,ory,Ondonia,Oriya: Ondonia,in,"India, Odisha",3412,ory-x-HIS03412,,Ondonia; उड़िया: ओनदोनिया,rolv
 or,ory,Orissa (Kumar),Kumar: Orissa,in,"India, Odisha",3407,ory-x-HIS03407,,Kanuari; Orissa; कुमार: उड़ीसा; ଓଡ଼ିଆ,rolv
 or,ory,Pahadia,Odia: Pahadia,in,"India, Odisha",31503,ory-x-HIS31503,,Pahadia,rolv
 or,ory,Sabar Dora,Odia: Sabar Dora,in,"India, Odisha",31504,ory-x-HIS31504,,Sabar Dora,rolv
-or,ory,Sambalpuri (Oriya),Oriya: Sambalpuri,in,"India, Odisha",3410,ory-x-HIS03410,,Dom; Oriya: Western Oriya; Sambalpuri; उड़िया: सम्बलपुरी; ଓଡ଼ିଆ,rolv
+or,ory,Sambalpuri,Oriya: Sambalpuri,in,"India, Odisha",3410,ory-x-HIS03410,,Dom; Oriya: Western Oriya; Sambalpuri; उड़िया: सम्बलपुरी; ଓଡ଼ିଆ,rolv
 or,ory,Southern,Odia: Southern,in,"India, Odisha",15324,ory-x-HIS15324,sout2666,Oriya: Southern Oriya; Southern Odia; Southern Oriya; उड़िया: दक्षिणी उड़िया,rolv; glottolog
 or,ory,Sundargadi,Odia: Sundargadi,in,"India, Odisha",28981,ory-x-HIS28981,,Sundargadi,rolv
 or,ory,Tikur Kandh,Odia: Tikur Kandh,in,"India, Odisha",31506,ory-x-HIS31506,,Tikur Kandh,rolv
-or,ory,Western (Oriya),Oriya: Western,in,"India, Odisha",18856,ory-x-HIS18856,,Oriya: Western Oriya; Sambalpuri; Western Oriya; उड़िया: पश्चिमी उड़िया; ଓଡ଼ିଆ,rolv
+or,ory,Western,Oriya: Western,in,"India, Odisha",18856,ory-x-HIS18856,,Oriya: Western Oriya; Sambalpuri; Western Oriya; उड़िया: पश्चिमी उड़िया; ଓଡ଼ିଆ,rolv
 orc,orc,(Kenya),Orma (Kenya),,,,,waat1239,,glottolog
 orc,orc,Munyoyaya,Afan: Munyoyaya,ke,"Kenya, Kilifi",15325,orc-x-HIS15325,muny1242,Afan Munyoyaya; Korokoro; Mnyoyaya; Munyo; Munyo Yaya; Orma: Munyo,rolv; glottolog
 ore,ore,Nebaji,Orejon: Nebaji,pe,"Peru, Loreto",15314,ore-x-HIS15314,,Nebaji,rolv
@@ -12027,7 +12027,7 @@ orh,orh,Selpechen,Oroqen: Selpechen,cn,"China, Heilongjiang",27019,orh-x-HIS2701
 orh,orh,Shengli,Shengli,,,,,shen1253,,glottolog
 orh,orh,Western,Western Oroqen,,,,,west2935,,glottolog
 oro,oro,Kaipi,Kaipi,pg,"Papua New Guinea, Gulf",5003,oro-x-HIS05003,,Orokolo: Kaipi,rolv
-ort,ort,Araku (Kotia),Kotia: Araku,in,"India, Andhra Pradesh, Vishakapatnam",4814,ort-x-HIS04814,,Adivasi; Aruku; Benatho Oriya; Kotia; Kotia: Aruku; Oriya Kotia; Tribal Kotia; कोटिया: अरुकु,rolv
+ort,ort,Araku,Kotia: Araku,in,"India, Andhra Pradesh, Vishakapatnam",4814,ort-x-HIS04814,,Adivasi; Aruku; Benatho Oriya; Kotia; Kotia: Aruku; Oriya Kotia; Tribal Kotia; कोटिया: अरुकु,rolv
 ort,ort,Kotpad,Desia: Kotpad,in,"India, Andhra Pradesh",4560,ort-x-HIS04560,,Adiwasi Oriya; Kotia Oriya; Kotiya; Kotpad; Tribal Oriya; देसिया: कोटपाड,rolv
 ort,ort,Lamtaput,Desia: Lamtaput,in,"India, Andhra Pradesh",4559,ort-x-HIS04559,,Lamtaput; देसिया: लमतापुत,rolv
 ort,ort,Nandapur,Desia: Nandapur,in,"India, Andhra Pradesh",4192,ort-x-HIS04192,,Nandapur; Oriya: Koraput: Nandapur; देसिया: नन्दापुर,rolv
@@ -12296,8 +12296,8 @@ pho,pho,White Khoany,Phunoi: White Khoany,la,Laos,15635,pho-x-HIS15635,whit1264,
 phr,phr,Chibhali,Pahari-Potwari: Chibhali,pk,Pakistan,15408,phr-x-HIS15408,chib1247,Chibhali,rolv; glottolog
 phr,phr,Mirpur Panjabi,Mirpur Panjabi,,,,,mirp1238,,glottolog
 phr,phr,Mirpuri,Pahari-Potwari: Mirpuri,pk,Pakistan,15479,phr-x-HIS15479,,"Mirpur; Mirpuri; Panjabi, Mirpur; Punjabi",rolv
-phr,phr,Murree Hills (Pahari),Pahari: Murree Hills,pk,"Pakistan, Azad Jammu and Kashmir",882,phr-x-HIS00882,,Murree Hills; Pahari-Potwari: Murree Hills,rolv
-phr,phr,Pahari (Punjabi),Punjabi: Pahari,pk,"Pakistan, Azad Jammu and Kashmir",768,phr-x-HIS00768,paha1252,Dhundi-Kairali; Gurmukhi; Pahari; Pahari-Potwari: Pahari; Panjabi: Thandiani; Punjabi-Pahari; Punjabi: Thandiani; Thandiani; Thandiani Pahari,rolv; glottolog
+phr,phr,Murree Hills,Pahari: Murree Hills,pk,"Pakistan, Azad Jammu and Kashmir",882,phr-x-HIS00882,,Murree Hills; Pahari-Potwari: Murree Hills,rolv
+phr,phr,Pahari,Punjabi: Pahari,pk,"Pakistan, Azad Jammu and Kashmir",768,phr-x-HIS00768,paha1252,Dhundi-Kairali; Gurmukhi; Pahari; Pahari-Potwari: Pahari; Panjabi: Thandiani; Punjabi-Pahari; Punjabi: Thandiani; Thandiani; Thandiani Pahari,rolv; glottolog
 phr,phr,Pothwari,Pahari-Potwari: Pothwari,pk,Pakistan,15410,phr-x-HIS15410,poth1238,Chhachhi; Pothwari; Potwari; پہاڑی پوٹھوہاری: پوٹھوہاری,rolv; glottolog
 phr,phr,Punchhi,Pahari-Potwari: Punchhi,pk,"Pakistan, Azad Jammu and Kashmir",3362,phr-x-HIS03362,punc1239,Pahari-Potwari: Poonchi; Pahari: Poonch; Poonchi; Pounchy; Punchhi; पहाड़ी: पूँछ,rolv; glottolog
 phr,phr,Shah-Mansuri,Shah-Mansuri,,,,,shah1256,,glottolog
@@ -12358,7 +12358,7 @@ plg,plg,Chaco,Pilaga: Chaco,ar,"Argentina, Chaco",15665,plg-x-HIS15665,chac1252,
 plg,plg,Toba,Pilaga: Toba,ar,"Argentina, Chaco",1941,plg-x-HIS01941,toba1270,Pilaga: Toba-Pilaga; Pilagá; Pilagá: Toba; Sombrero Negro; Toba del Oeste; Toba-Pilaga; Toba: Pilaga; Toba: Salteño,rolv; glottolog
 plk,plk,Jalkoti,"Shina, Kohistani: Jalkoti",pk,Pakistan,16623,plk-x-HIS16623,jalk1241,Jalkot; Jalkoti,rolv; glottolog
 plk,plk,Kolai,"Shina, Kohistani: Kolai",pk,Pakistan,16624,plk-x-HIS16624,kola1284,Kolai; Koli,rolv; glottolog
-plk,plk,Palasi (Kohistani),Kohistani: Palasi,pk,"Pakistan, Kpk",3563,plk-x-HIS03563,pala1333,Khili; Kohistani Shina; Kohistani: Palasi & Patan; Kohistani: Pattan; Kohiste; Mair; Maiya; Maiyon; Maiyã; Palas; Palasi; Shuthun,rolv; glottolog
+plk,plk,Palasi,Kohistani: Palasi,pk,"Pakistan, Kpk",3563,plk-x-HIS03563,pala1333,Khili; Kohistani Shina; Kohistani: Palasi & Patan; Kohistani: Pattan; Kohiste; Mair; Maiya; Maiyon; Maiyã; Palas; Palasi; Shuthun,rolv; glottolog
 pll,pll,Ywama,"Palung, Samlung: Ywama",mm,Myanmar,27719,pll-x-HIS27719,,Ywama,rolv
 plv,plv,Taut Bato,"Palawano, Southwest: Taut Bato",ph,"Philippines, Luzon, Mimaropa Region, Palawan",30086,plv-x-HIS30086,,Taaw't Bato; Taut Bato,rolv
 plw,plw,South,"Palawano, Brookes Point: South",ph,"Philippines, Luzon, Mimaropa Region, Palawan",15423,plw-x-HIS15423,sout2917,"Bugsuk Palawano; Palawano, Brookes Point: South Palawano; South Palawano",rolv; glottolog
@@ -12730,7 +12730,7 @@ pwr,pwr,Kumbhari,Powari: Kumbhari,in,"India, Madhya Pradesh",25825,pwr-x-HIS2582
 pwr,pwr,Lodhi (Indo-European),Lodhi (Indo-European),,,,,lodh1245,,glottolog
 pwr,pwr,Marari,Powari: Marari,in,"India, Madhya Pradesh",25826,pwr-x-HIS25826,mara1376,Marari,rolv; glottolog
 pwr,pwr,Vyneganga,Powari: Vyneganga,in,"India, Madhya Pradesh",25827,pwr-x-HIS25827,vyne1238,Vyneganga Powari,rolv; glottolog
-pww,pww,Hod (Pwo),"Karen, Pwo: Hod",th,"Thailand, Northern, Chiang Mai",490,pww-x-HIS00490,omko1238,"Karen, Pwo Northern: Omkoi; Karen: Pwo: Hod; Omkoi; Pwo; Pwo: Hod; กะเหรี่ยงโป ฮอด",rolv; glottolog
+pww,pww,Hod,"Karen, Pwo: Hod",th,"Thailand, Northern, Chiang Mai",490,pww-x-HIS00490,omko1238,"Karen, Pwo Northern: Omkoi; Karen: Pwo: Hod; Omkoi; Pwo; Pwo: Hod; กะเหรี่ยงโป ฮอด",rolv; glottolog
 pww,pww,Mae Ping,"Karen, Pwo Northern: Mae Ping",th,Thailand,11628,pww-x-HIS11628,maep1238,Mae Ping; กะเหรี่ยงโปเหนือ แม่ปิง,rolv; glottolog
 pww,pww,Mae Sarieng,"Karen, Pwo Northern: Mae Sarieng",th,"Thailand, Northern, Chiang Mai",11629,pww-x-HIS11629,maes1238,Mae Sarieng; กะเหรี่ยงโปเหนือ แม่สะเรียง,rolv; glottolog
 pye,pye,Dugbo,"Krumen, Pye: Dugbo",ci,Côte d'Ivoire,12358,pye-x-HIS12358,dugb1238,Dugbo,rolv; glottolog
@@ -12745,16 +12745,16 @@ pym,pym,Gam,Gam,ng,"Nigeria, Plateau",2449,pym-x-HIS02449,,Fyam,rolv
 pyu,pyu,Katipol,Puyuma: Katipol,tw,Taiwan,15818,pyu-x-HIS15818,pina1251,Katipol; Pinan; Pyuma: Pinan,rolv; glottolog
 pyu,pyu,Nanwang,Puyuma: Nanwang,tw,Taiwan,15817,pyu-x-HIS15817,nanw1237,Nanwang,rolv; glottolog
 pzh,pzh,Kaxabu,Pazeh: Kaxabu,tw,Taiwan,27204,pzh-x-HIS27204,kaha1242,Kahabu; Kakabu; Kaxabu; Kulon-Pazeh: Kaxabu,rolv; glottolog
-qu,quy,Andahuaylas (Ayacucho),Quechua: Ayacucho: Andahuaylas,pe,"Peru, Ayacucho",4005,quy-x-HIS04005,anda1285,"Andahuaylas; Quechua, Andahuaylas; Quechua: Andahuaylas",rolv; glottolog
+qu,quy,Andahuaylas,Quechua: Ayacucho: Andahuaylas,pe,"Peru, Ayacucho",4005,quy-x-HIS04005,anda1285,"Andahuaylas; Quechua, Andahuaylas; Quechua: Andahuaylas",rolv; glottolog
 qu,quy,Huancavelica,"Quechua, Ayacucho: Huancavelica",pe,Peru,15848,quy-x-HIS15848,huan1249,Huancavelica,rolv; glottolog
 qu,quz,Caylloma,"Quechua, Cuzco: Caylloma",pe,"Peru, Apurimac",15856,quz-x-HIS15856,cayl1238,"Caylloma Quechua; Quechua Arequipa: Caylloma; Quechua, Arequipa: Caylloma; Quechua, Cusco: Caylloma Quechua",rolv; glottolog
 quc,quc,Boca Costa,K'iche': Boca Costa,gt,Guatemala,31013,quc-x-HIS31013,,Boca Costa; Quiche de Nahuala; Quiche de Santa Clara La Laguna; Quiché de Samayac; Quiché de San José El Ídolo; Quiché de San Pablo Jocopilas,rolv
 quc,quc,Chichicastenango,Quiche: Chichicastenango,gt,Guatemala,4796,quc-x-HIS04796,,"Chichicastenango; East Central Quiche; Eastern; Eastern Kiche; Q'iche; Quiche, Eastern, Chichicastenango; q'iché",rolv
 quc,quc,Chiquimula & Momostenango,Quiche: Chiquimula & Momostenango,gt,Guatemala,3471,quc-x-HIS03471,,"Chiquimula; Chiquimula & Momostenango; El Palmar Quiche; Highland Quiche; Los Altos Quiche; Momostenango; Momostenango Quiche; Mountain Quiche; Quiche, Central; Quiche: Central; Quiche: Central: Chiquimula/Momostenango",rolv
-quc,quc,Cunen (Kiche),Kiche: Cunen,gt,Guatemala,4968,quc-x-HIS04968,,"Chiul Quiche; Chuil Quiche; Chuil Quiché; Cunen; Cunen Kiche; Cunen Quiche; Cunenteco; Cunenteco K'iche'; Cunenteco Quiche; Cunenteco Quiché; Cunén Quiché; Northern Quiche; Northern Quiché; Q'iche; Quiche; Quiche, Cunen; Quiche: Northern; q'iché",rolv
+quc,quc,Cunen,Kiche: Cunen,gt,Guatemala,4968,quc-x-HIS04968,,"Chiul Quiche; Chuil Quiche; Chuil Quiché; Cunen; Cunen Kiche; Cunen Quiche; Cunenteco; Cunenteco K'iche'; Cunenteco Quiche; Cunenteco Quiché; Cunén Quiché; Northern Quiche; Northern Quiché; Q'iche; Quiche; Quiche, Cunen; Quiche: Northern; q'iché",rolv
 quc,quc,Joyabaj,Quiche: Joyabaj,gt,Guatemala,3473,quc-x-HIS03473,,Joyabaj; Joyabaj Kiche; Joyabaj Quiche; Q'iche; q'iché,rolv
 quc,quc,San Andres Sajacabaja,Quiche: San Andres Sajacabaja,gt,Guatemala,4815,quc-x-HIS04815,,"Quiche, San Andres; San Andres Kiche; San Andres Sajcabaja Quiche",rolv
-quc,quc,Totonicapán (Kiche),Kiche: Totonicapán,gt,Guatemala,27187,quc-x-HIS27187,,Totonicapán,rolv
+quc,quc,Totonicapán,Kiche: Totonicapán,gt,Guatemala,27187,quc-x-HIS27187,,Totonicapán,rolv
 quc,quc,West Central,K'iche': West Central,gt,Guatemala,4782,quc-x-HIS04782,,Cantel Quiche; Q'iche; Quiche: Cantel; Southwestern Quiche; West Central Kiche; q'iché,rolv
 qud,qud,Cayambe,"Quichua, Calderon: Cayambe",ec,Ecuador,21208,qud-x-HIS21208,,Quichua Cayambe; Quichua de Cayambe,rolv
 qud,qud,Cotopaxi,Cotopaxi Quichua,,,,,coto1253,,glottolog
@@ -12810,7 +12810,7 @@ qvw,qvw,West Waylla,West Waylla,,,,,west2638,,glottolog
 qvz,qvz,Tigre Quechua,Tigre Quechua,,,,,tigr1253,,glottolog
 qwh,qwh,Huailas,Huailas,,,,,huai1241,,glottolog
 qwh,qwh,Huaraz,"Quechua, Ancash: Huaraz",pe,"Peru, Ancash",1537,qwh-x-HIS01537,huar1256,Ancash; Huaraz,rolv; glottolog
-qwh,qwh,"Yungay (Ancash, Huaylas)","Quechua, Ancash, Huaylas: Yungay",pe,"Peru, Ancash",15840,qwh-x-HIS15840,yung1256,Yungay,rolv; glottolog
+qwh,qwh,Yungay,"Quechua, Ancash, Huaylas: Yungay",pe,"Peru, Ancash",15840,qwh-x-HIS15840,yung1256,Yungay,rolv; glottolog
 qwt,qwt,Clatskanie,Clatskanie,,,,,clat1234,,glottolog
 qwt,qwt,Suwal,Suwal,,,,,suwa1242,,glottolog
 qwt,qwt,Willapa,Willapa,,,,,will1244,,glottolog
@@ -13022,8 +13022,8 @@ rkt,rkt,Bahe,Bahe,,,,,bahe1242,,glottolog
 rkt,rkt,Rangpuri (Bangladesh),Rangpuri (Bangladesh),,,,,rang1272,,glottolog
 rm,roh,Ladin Sura,Romansch: Ladin Sura,ch,Switzerland,19428,rm-x-HIS19428,,,rolv
 rm,roh,Ladin Sut,Romansch: Ladin Sut,ch,Switzerland,19429,rm-x-HIS19429,,,rolv
-rm,roh,Oberland (Rumantsch),Rumantsch: Oberland,ch,Switzerland,2908,rm-x-HIS02908,,Oberland; Rheto-Romance: Oberland; Romanche; Romanche: Oberland; Surselvish; rumantsch,rolv
-rm,roh,Puter (Romanche),Romanche: Puter,ch,Switzerland,2907,rm-x-HIS02907,uppe1396,Engadina Ota; Ladinish; Ladinish: Upper; Puter; Rheto-Romance: Upper Engadine; Romanche: Upper Engadine; Romansch: Upper Engadine; Rumantsch: Engiadina Ota; Upper Engadine; rumantsch,rolv; glottolog
+rm,roh,Oberland,Rumantsch: Oberland,ch,Switzerland,2908,rm-x-HIS02908,,Oberland; Rheto-Romance: Oberland; Romanche; Romanche: Oberland; Surselvish; rumantsch,rolv
+rm,roh,Puter,Romanche: Puter,ch,Switzerland,2907,rm-x-HIS02907,uppe1396,Engadina Ota; Ladinish; Ladinish: Upper; Puter; Rheto-Romance: Upper Engadine; Romanche: Upper Engadine; Romansch: Upper Engadine; Rumantsch: Engiadina Ota; Upper Engadine; rumantsch,rolv; glottolog
 rm,roh,Rumantsch Grischun,Rumantsch Grischun,,,,,ruma1247,,glottolog
 rm,roh,Scharans Sutsilvan,Scharans Sutsilvan,,,,,scha1237,,glottolog
 rm,roh,Surmiran,Romansh: Surmiran,ch,Switzerland,16069,rm-x-HIS16069,surs1244,Albula; Romansch: Sursilvan; Surmiran; Surselva; Sursilvan; Sutsilvan-Hinterrhein,rolv; glottolog
@@ -13105,7 +13105,7 @@ rmo,rmo,Manuche,"Romani, Sinte: Manuche",pl,Poland,16029,rmo-x-HIS16029,,Manouch
 rmo,rmo,Piedmont Sinti,"Romani, Sinte: Piedmont Sinti",de,Germany,16030,rmo-x-HIS16030,pied1241,"Piedmont Sintí; Piedmontese Sinti; Romani, Sinte: Piedmont Sintí",rolv; glottolog
 rmo,rmo,Praistiki,Praistiki,,,,,prai1243,,glottolog
 rmo,rmo,Serbian,"Romani, Sinte: Serbian",de,Germany,16032,rmo-x-HIS16032,,"Romani, Sinte: Serbian Romani; Serbian Romani",rolv
-rmo,rmo,South German (Romany),Romany: South German,de,Germany,2653,rmo-x-HIS02653,,"Gypsy; Manouche; Manuche; Romani, Sinte; Rommanes; Rommanese; Romski: Juzno Nemacki; Sinte; Sinti; Sintí; South German; Tsigane; Ziguener",rolv
+rmo,rmo,South German,Romany: South German,de,Germany,2653,rmo-x-HIS02653,,"Gypsy; Manouche; Manuche; Romani, Sinte; Rommanes; Rommanese; Romski: Juzno Nemacki; Sinte; Sinti; Sintí; South German; Tsigane; Ziguener",rolv
 rmo,rmo,Venetian,"Romani, Sinte: Venetian",it,Italy,27912,rmo-x-HIS27912,,"Romani, Sinte: Venetian Sinti; Venetian Sinti",rolv
 rmo,rmo,Witembergaria,Witembergaria,,,,,wite1234,,glottolog
 rmp,rmp,Ari-Nai,Rempi: Ari-Nai,pg,"Papua New Guinea, Madang",30277,rmp-x-HIS30277,,Ari-Nai,rolv
@@ -13371,7 +13371,7 @@ saz,saz,Southern,Saurashtra: Southern,in,"India, Tamil Nadu",16375,saz-x-HIS1637
 sba,sba,Bemar,Ngambay: Bemar,td,"Chad, Logone Occidental",14858,sba-x-HIS14858,bema1240,Bemar; Daba de Gore; Daba de Goré,rolv; glottolog
 sba,sba,Benoye,Ngambay: Benoye,td,"Chad, Logone Occidental",14859,sba-x-HIS14859,beno1238,Benoye,rolv; glottolog
 sba,sba,Kere,Ngambay: Kere,td,"Chad, Logone Occidental",14860,sba-x-HIS14860,kere1284,Kere,rolv; glottolog
-sba,sba,Kilang Dogo (Ngambai),Ngambai: Kilang Dogo,td,"Chad, Logone Occidental",4922,sba-x-HIS04922,,Kilang Dogo; Ngambay: Kilang Dogo,rolv
+sba,sba,Kilang Dogo,Ngambai: Kilang Dogo,td,"Chad, Logone Occidental",4922,sba-x-HIS04922,,Kilang Dogo; Ngambay: Kilang Dogo,rolv
 sba,sba,Lara,Ngambay: Lara,td,"Chad, Logone Occidental",14861,sba-x-HIS14861,lara1259,Lara,rolv; glottolog
 sba,sba,Murum,Ngambay: Murum,td,"Chad, Logone Occidental",14862,sba-x-HIS14862,muru1268,Mouroum; Murum,rolv; glottolog
 sbd,sbd,Toma,"Samo, Southern: Toma",bf,Burkina Faso,20636,sbd-x-HIS20636,toma1246,Makaa; Nyaana; Toma,rolv; glottolog
@@ -14073,7 +14073,7 @@ srb,srb,Sabar,Sabar,in,"India, Odisha",6378,srb-x-HIS06378,,Kharia; Khedia; Lodh
 srb,srb,Tea Garden (Saura: Assam & Saura),Saura: Assam & Saura: Tea Garden,in,"India, Odisha",739,srb-x-HIS00739,,Assam & Saura: Tea Garden; Savara; Sora; सौरा: आसाम & सौरा: चाय बाग़,rolv
 src,src,Barbaricino,"Sardinian, Logudorese: Barbaricino",it,Italy,16353,src-x-HIS16353,barb1262,Barbaricino,rolv; glottolog
 src,src,Northern,"Sardinian, Logudorese: Northern",it,Italy,16354,src-x-HIS16354,nort2610,"Northern Logudorese; Sardinian, Logudorese: Northern Logudorese",rolv; glottolog
-src,src,Nuorese (Sardo),Sardo: Nuorese,it,"Italy, Sardegna",3210,src-x-HIS03210,nuor1238,"Nuorese; Sardinian, Logudorese: Nuorese",rolv; glottolog
+src,src,Nuorese,Sardo: Nuorese,it,"Italy, Sardegna",3210,src-x-HIS03210,nuor1238,"Nuorese; Sardinian, Logudorese: Nuorese",rolv; glottolog
 src,src,Southwestern,"Sardinian, Logudorese: Southwestern",it,Italy,16355,src-x-HIS16355,sout2614,"Sardinian, Logudorese: Southwestern Logudorese; Southwestern Logudorese",rolv; glottolog
 srl,srl,Eastern,Isirawa: Eastern Isirawa,id,"Indonesia, Papua",10957,srl-x-HIS10957,east1857,Eastern Isirawa,rolv; glottolog
 srl,srl,Mararena (Saweri Sirifa),Saweri Sirifa: Mararena,id,"Indonesia, Papua",1183,srl-x-HIS01183,,Isirawa: Mararena; Mararena,rolv
@@ -15248,7 +15248,7 @@ trn,trn,Javierano,Trinitario: Javierano,bo,Bolivia,17642,trn-x-HIS17642,,Javiera
 trn,trn,Loreto,Trinitario: Loreto,bo,Bolivia,20677,trn-x-HIS20677,lore1245,Loretano; Loreto; Trinitariio: Loreto,rolv; glottolog
 trp,trp,Debbarma,Kok Borok: Debbarma,bd,"Bangladesh, Chittagong",12120,trp-x-HIS12120,debb1238,Debbarma; Kokborok: Debbarma; कोक बोरोक:देबरमा,rolv; glottolog
 trp,trp,Jamatia,Kok Borok: Jamatia,in,"India, Assam",12122,trp-x-HIS12122,jama1260,Jamatia; Jamatiya,rolv; glottolog
-trp,trp,Khagrachari (Kokborok),Kokborok: Khagrachari,bd,"Bangladesh, Chittagong",12121,trp-x-HIS12121,,Kokborok-Khagrachari; Kokborok: Khagrach; Tibira: Khagrachari; Tipra: Khagrachari; Tripuri; Tripuri-Khagrachari,rolv
+trp,trp,Khagrachari,Kokborok: Khagrachari,bd,"Bangladesh, Chittagong",12121,trp-x-HIS12121,,Kokborok-Khagrachari; Kokborok: Khagrach; Tibira: Khagrachari; Tipra: Khagrachari; Tripuri; Tripuri-Khagrachari,rolv
 trp,trp,Noatia,Kok Borok: Noatia,in,"India, Assam",12123,trp-x-HIS12123,noat1238,Noatia; कोक बोरोक: नोअतिअ,rolv; glottolog
 trp,trp,Riang (Bru),Riang (Bru),,,,,hala1254,,glottolog
 trp,trp,Rupini,Rupini,,,,,rupi1234,,glottolog
@@ -15533,7 +15533,7 @@ tzh,tzh,Sibal (Bachajon),"Tzeltal, Bachajon: Sibal",mx,"Mexico, Chiapas",1796,tz
 tzh,tzh,Tenango,Tzeltal: Tenango,mx,"Mexico, Chiapas",2454,tzh-x-HIS02454,tena1239,Tenango; Tsendal; Tzendal,rolv; glottolog
 tzh,tzh,Tenejapa,Tzeltal: Tenejapa,mx,"Mexico, Chiapas",2455,tzh-x-HIS02455,,Tenejapa; Tsendal; Tzendal,rolv
 tzj,tzj,Eastern,Tz'utujil: Eastern,gt,"Guatemala, Solola",19301,tzj-x-HIS19301,,Eastern; Santiago Atitlan; Tz'utujil: Oriental,rolv
-tzj,tzj,Western (Tzutujil),Tzutujil: Western,gt,"Guatemala, Solola",374,tzj-x-HIS00374,,"S Pedro La Laguna Tzutujil; Stgo La Laguna Tzutujil; Tz'utujil: Occidental; Tzutujil, Western; Tzutujil: Occidental; Western; Western Tzutujil; Zacapula",rolv
+tzj,tzj,Western,Tzutujil: Western,gt,"Guatemala, Solola",374,tzj-x-HIS00374,,"S Pedro La Laguna Tzutujil; Stgo La Laguna Tzutujil; Tz'utujil: Occidental; Tzutujil, Western; Tzutujil: Occidental; Western; Western Tzutujil; Zacapula",rolv
 tzm,tzm,Central Atlas,Central Atlas,,,,,cent2195,,glottolog
 tzm,tzm,Central/ Southcentral,"Tamazight, Central Atlas: Central/ Southcentral",ma,Morocco,30433,tzm-x-HIS30433,,Ait Ouirra Shilha; Central Berber; Central/ Southcentral Tamazight; Shilha; Shilha of the Atlas,rolv
 tzm,tzm,Northern,"Tamazight, Central Atlas: Northern",ma,Morocco,30431,tzm-x-HIS30431,,Central Shilha; Middle Atlas Berber; Moroccan Amazigh; Northern Tamazight; Shilha; Tmazight,rolv
@@ -15788,7 +15788,7 @@ ver,ver,Gweri,Verre: Gweri,ng,"Nigeria, Adamawa",23860,ver-x-HIS23860,,Gweri,rol
 ver,ver,Momi,Verre: Momi,ng,"Nigeria, Adamawa",24018,ver-x-HIS24018,,Momi; Ziri,rolv
 ver,ver,Nassarawa Koma,Jango of Nassarawa Koma,,,,,jang1259,,glottolog
 ver,ver,Soncha,Jango of Soncha,,,,,jang1258,,glottolog
-ver,ver,Ugi (Vere),Vere: Ugi,ng,"Nigeria, Adamawa",4988,ver-x-HIS04988,,Mom Jango: Ugi; Ugi,rolv
+ver,ver,Ugi,Vere: Ugi,ng,"Nigeria, Adamawa",4988,ver-x-HIS04988,,Mom Jango: Ugi; Ugi,rolv
 ver,ver,Wombi,Verre: Wombi,ng,"Nigeria, Adamawa",23859,ver-x-HIS23859,,Verre: Mombi; Verre:Mombi; Wombi,rolv
 vi,vie,Binh Dinh,Vietnamese: Binh Dinh,vn,"Vietnam, South Central Coast, Binh Dinh",24043,vi-x-HIS24043,,Binh Dinh; Tiếng Việt Bình Định; Vietnamese: Binh Dihn,rolv
 vi,vie,Da Nang,Vietnamese: Da Nang,vn,"Vietnam, South Central Coast, Da Nang",24047,vi-x-HIS24047,,Danang; Tiếng Việt Đà Nẵng; Vietnamese: Danang,rolv
@@ -15989,9 +15989,9 @@ wed,wed,Topura,Wedau: Topura.,pg,"Papua New Guinea, Milne Bay",2296,wed-x-HIS022
 wed,wed,Yapoa,Wedau: Yapoa,pg,"Papua New Guinea, Milne Bay",18259,wed-x-HIS18259,yapo1246,Yapoa,rolv; glottolog
 weo,weo,East,Wemale: East,id,"Indonesia, Maluku",25969,weo-x-HIS25969,,East Wemale,rolv
 weo,weo,Horale,Horale,,,,,hora1237,,glottolog
-weo,weo,Kasieh (North),"Wemale, North: Kasieh",id,"Indonesia, Maluku",18272,weo-x-HIS18272,kasi1255,Kasieh,rolv; glottolog
+weo,weo,Kasieh,"Wemale, North: Kasieh",id,"Indonesia, Maluku",18272,weo-x-HIS18272,kasi1255,Kasieh,rolv; glottolog
 weo,weo,South,Wemale: South,id,"Indonesia, Maluku",18274,weo-x-HIS18274,,Honitetu; South Wemale; Tala,rolv
-weo,weo,Uwenpantai (North),"Wemale, North: Uwenpantai",id,"Indonesia, Maluku",18273,weo-x-HIS18273,uwen1237,Uwenpantai,rolv; glottolog
+weo,weo,Uwenpantai,"Wemale, North: Uwenpantai",id,"Indonesia, Maluku",18273,weo-x-HIS18273,uwen1237,Uwenpantai,rolv; glottolog
 weo,weo,West,Wemale: West,id,"Indonesia, Maluku",25971,weo-x-HIS25971,,West Wemale,rolv
 weo,weo,West-Central,Wemale: West-Central,id,"Indonesia, Maluku",25970,weo-x-HIS25970,,West-Central Wemale,rolv
 wep,wep,Achterhoeks,Achterhoeks,,,,,acht1238,,glottolog
@@ -16253,7 +16253,7 @@ xal,xal,Darkhat,Darkhat,,,,,dark1243,,glottolog
 xal,xal,Deed Mongol,Deed Mongol,,,,,deed1234,,glottolog
 xal,xal,Dorbot,Kalmyk-Oirat: Dorbot,mn,Mongolia,11421,xal-x-HIS11421,dorb1242,Derbet; Dorbod; Dörböd; Dörböt; Kalmyk-Oirat: Dörböt,rolv; glottolog
 xal,xal,Durbet,Kalmyk-Oirat: Durbet,mn,Mongolia,27082,xal-x-HIS27082,,Durbet; Kalmyk-Oirat: Dörböt,rolv
-xal,xal,Elute (Mongolian),Mongolian: Elute,mn,Mongolia,6040,xal-x-HIS06040,,Eleuth; Elute; Elyut; Kalmyk-Oirat: Olot; Olot; Oold; хальмг,rolv
+xal,xal,Elute,Mongolian: Elute,mn,Mongolia,6040,xal-x-HIS06040,,Eleuth; Elute; Elyut; Kalmyk-Oirat: Olot; Olot; Oold; хальмг,rolv
 xal,xal,Jungarian Oirat,Jungarian Oirat,,,,,jung1241,,glottolog
 xal,xal,Khoshuud,Khoshuud,,,,,khos1234,,glottolog
 xal,xal,Khoton,Kalmyk-Oirat: Khoton,mn,Mongolia,11424,xal-x-HIS11424,khot1255,Hoton; Khoton,rolv; glottolog
@@ -16425,7 +16425,7 @@ xky,xky,Long Bangan,Long Bangan,,,,,long1401,,glottolog
 xky,xky,Lunan,Lunan,,,,,luna1245,,glottolog
 xky,xky,Uma Baka,Uma' Lasan: Uma Baka,my,Malaysia,11863,xky-x-HIS11863,,Long Bulan; Uma Baha; Uma' Baka,rolv
 xky,xky,Uma Bakah,Uma Bakah,,,,,umab1240,,glottolog
-xky,xky,Uma' Alim (Kenyah),Kenyah: Uma' Alim,id,"Indonesia, Kalimantan Timur (East)",21125,xky-x-HIS21125,,Dayak Kenyah Umak Alim; Kenjah: Uma' Lim; Uma' Alim; Uma' Lasan,rolv
+xky,xky,Uma' Alim,Kenyah: Uma' Alim,id,"Indonesia, Kalimantan Timur (East)",21125,xky-x-HIS21125,,Dayak Kenyah Umak Alim; Kenjah: Uma' Lim; Uma' Alim; Uma' Lasan,rolv
 xmc,xmc,Makhuwana,Makhuwana,,,,,makh1263,,glottolog
 xmc,xmc,Naharra,Naharra,,,,,naha1263,,glottolog
 xmc,xmc,Nampamela,Nampamela,,,,,namp1238,,glottolog
@@ -16496,7 +16496,7 @@ xre,xre,Cukôjkamekra,Cukôjkamekra,,,,,cuko1234,,glottolog
 xre,xre,Krẽjê of Bacabal,Krẽjê of Bacabal,,,,,krej1234,,glottolog
 xri,xri,Krikati,Krikati,br,"Brazil, Maranhão",2321,xri-x-HIS02321,,"Gaviao do Maranhoa - Timbira; Gaviao: Maranhao; Gavião, Maranhão: Timbira; Karakati; Karakatí; Krakati; Krikati & Timbira; Krikati-Gaviao; Krikati-Timbira; Krinkati; Krinkati-Gaviao; Krĩkatí; Maranhao",rolv
 xri,xri,Timbira,Timbira,br,"Brazil, Maranhão",2323,xri-x-HIS02323,,"Gaviao do Maranhoa - Timbira; Gavião, Maranhão: Timbira; Krikati-Timbira; Krinkati: Timbira",rolv
-xsb,xsb,Candelaria (Zambal),Zambal: Candelaria,ph,"Philippines, Luzon, Central Luzon",2148,xsb-x-HIS02148,,Candelaria; Sambal; Sambal: Candelaria; Sambali,rolv
+xsb,xsb,Candelaria,Zambal: Candelaria,ph,"Philippines, Luzon, Central Luzon",2148,xsb-x-HIS02148,,Candelaria; Sambal; Sambal: Candelaria; Sambali,rolv
 xsb,xsb,Iba,Sambal: Iba,ph,"Philippines, Luzon, Central Luzon",32380,xsb-x-HIS32380,ibaa1241,Iba,rolv; glottolog
 xsb,xsb,Masinloc,Cambal: Masinloc,ph,"Philippines, Luzon, Central Luzon",26229,xsb-x-HIS26229,masi1267,Masinloc,rolv; glottolog
 xsb,xsb,Santa Cruz,Cambal: Santa Cruz,ph,"Philippines, Luzon, Central Luzon",26230,xsb-x-HIS26230,sant1416,Santa Cruz,rolv; glottolog
@@ -16665,7 +16665,7 @@ ybi,ybi,Hedangna,Yamphu: Hedangna,np,Nepal,26436,ybi-x-HIS26436,,Hedangna Yamphu
 ybi,ybi,Seduwa,Yamphu: Seduwa,np,Nepal,26433,ybi-x-HIS26433,,Seduwa Yamphu,rolv
 ybo,ybo,Baded,Yabong: Baded,pg,"Papua New Guinea, Madang",27642,ybo-x-HIS27642,,Baded,rolv
 ybo,ybo,Mase,Yabong: Mase,pg,"Papua New Guinea, Madang",27641,ybo-x-HIS27641,,Mase,rolv
-ycl,ycl,Gaoshan (Yi),Yi: Gaoshan,cn,"China, Yunnan",6194,ycl-x-HIS06194,,Gaoshanzu; Gesu; 彝: Gaoshan,rolv
+ycl,ycl,Gaoshan,Yi: Gaoshan,cn,"China, Yunnan",6194,ycl-x-HIS06194,,Gaoshanzu; Gesu; 彝: Gaoshan,rolv
 ycl,ycl,Hezhang (Baiyi),Baiyi: Hezhang,cn,"China, Guizhou",18554,ycl-x-HIS18554,,Baiyi; Baiyi: Guizhou Hezhang,rolv
 ycl,ycl,Hezhang xian (Baiyi),Baiyi: Hezhang xian,cn,"China, Guizhou",6224,ycl-x-HIS06224,,Bai Yi: He zhang xian; 白彝:赫章县; 白彝:赫章縣,rolv
 ycl,ycl,Hua Gong Ji Yi,Lolopo: Hua Gong Ji Yi,cn,"China, Yunnan",22291,ycl-x-HIS22291,,Hua Gong Ji Yi,rolv
@@ -16726,8 +16726,8 @@ yia,yia,Northern Inggarda,Northern Inggarda,,,,,nort2755,,glottolog
 yia,yia,Southern Inggarda,Southern Inggarda,,,,,sout2764,,glottolog
 yig,yig,Bijie,Wasa Nasu: Bijie,cn,"China, Guizhou",18558,yig-x-HIS18558,biji1244,Bijie; Dian Dongbei,rolv; glottolog
 yig,yig,Dafang,Wasa Nasu: Dafang,cn,"China, Guizhou",27049,yig-x-HIS27049,dafa1241,Dafang,rolv; glottolog
-yig,yig,Gese Gaofeng (Yi),Yi: Gese Gaofeng,cn,"China, Yunnan",4977,yig-x-HIS04977,,"Eastern Yi: Bai Yi; Gese Gaofeng; Yi, Guizhou: Gese Gaofeng; 葛色",rolv
-yig,yig,Guangxi Longlin (Yi),Yi: Guangxi Longlin,cn,"China, Guangxi Zhuang",6056,yig-x-HIS06056,,"Guangxi Longlin; Nasu, Panxian; 彝:广西隆林; 彝:廣西隆林",rolv
+yig,yig,Gese Gaofeng,Yi: Gese Gaofeng,cn,"China, Yunnan",4977,yig-x-HIS04977,,"Eastern Yi: Bai Yi; Gese Gaofeng; Yi, Guizhou: Gese Gaofeng; 葛色",rolv
+yig,yig,Guangxi Longlin,Yi: Guangxi Longlin,cn,"China, Guangxi Zhuang",6056,yig-x-HIS06056,,"Guangxi Longlin; Nasu, Panxian; 彝:广西隆林; 彝:廣西隆林",rolv
 yig,yig,Qian Xi,Wasa Nasu: Qian Xi,cn,"China, Guizhou",18559,yig-x-HIS18559,qian1262,Qian Xi,rolv; glottolog
 yig,yig,Weining Xian (Baiyi),Baiyi: Weining Xian,cn,"China, Guizhou, Qiandongnan Miao Dong",6162,yig-x-HIS06162,,Weining Xian; Yi: Guizhou; 白彝: 威宁县; 白彝: 威寧縣,rolv
 yih,yih,Midwestern,"Yiddish, Western: Midwestern Yiddish",de,Germany,18575,yih-x-HIS18575,midw1242,Midwestern Yiddish,rolv; glottolog

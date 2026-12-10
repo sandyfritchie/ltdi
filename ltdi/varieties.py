@@ -16,6 +16,7 @@ scored as (ltdi.crosswalk, and the members a macrolanguage or merge absorbs).
 
 from __future__ import annotations
 
+import json
 import csv
 import re
 import unicodedata
@@ -85,6 +86,7 @@ def without_language(name: str, languages: list[str]) -> str:
     out = re.sub(r"\s+([,)])", r"\1", out)
     # what's left of a bracket the language's name was taken from: "Andahuaylas ( : Ayacucho)" is Andahuaylas (Ayacucho)
     out = re.sub(r"\(\s*[,:;&/]\s*", "(", out)
+    out = re.sub(r"\s*[,:;&/]\s*\)", ")", out)
     out = re.sub(r"\s*\(\s*\)", "", out)
     if out != name.strip().rstrip("."):  # what joined it to the language's name goes too: "Hoava & Kusaghe" is Hoava
         out = re.sub(r"^[&/]\s*|\s*[&/]$", "", out)
@@ -108,16 +110,17 @@ def _prefix(name: str) -> tuple[str, str]:
     return (head, tail) if sep else ("", name)
 
 
-def display_names(names: list[str]) -> list[str]:
+def display_names(names: list[str], language: set[str] = frozenset()) -> list[str]:
     """Each ROLV variety's name without the language's own prefix, which most of them share ("Yoruba: Egba"
     is Egba); another follows in brackets, less any part that repeats the language's ("Yoruba-Akoko: Ibaka"
-    is Ibaka (Akoko))."""
+    is Ibaka (Akoko)). A prefix made only of words from the language's names (`language`) goes too: "Gaelic, Irish:
+    Ulster" is Ulster, "Lahu: Shi: Balan" Balan."""
     heads = Counter(h for h, _ in map(_prefix, names) if h)
     main = heads.most_common(1)[0][0] if heads else ""
     out = []
     for n in names:
         h, t = _prefix(n)
-        if not h or h == main:
+        if not h or h == main or (language and words(h) <= language):
             out.append(t)
         else:
             out.append(f"{t} ({re.sub(rf'^{re.escape(main)}[- ]', '', h) if main else h})")
@@ -172,6 +175,7 @@ def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
     for r in rolv():
         R[r["LanguageCode"]].append(r)
     G, _ = glottolog()
+    alt = {l["code"]: l.get("alt_names") or [] for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
     # each language's name words, left out when matching ("Ila (Yoruba)" is Ila, "Ijebu Yoruba" Ijebu)
     lname = {iso: words(rs[0]["LanguageName"]) for iso, rs in R.items()}
     for iso, gs in G.items():
@@ -188,7 +192,7 @@ def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
         code = index_code(iso, scored)
         drop = lname.get(iso, set())
         rows = []
-        shown = display_names([r["VarietyName"] for r in R.get(iso, [])])
+        shown = display_names([r["VarietyName"] for r in R.get(iso, [])], lname.get(iso, set()) | {w for a in alt.get(code, []) for w in words(a)})
         seen: dict[str, dict] = {}
         for r, name in zip(R.get(iso, []), shown):
             row = {"language": code or "", "iso_639_3": iso, "name": without_language(name, lnames[iso]) if name else "", "source_name": r["VarietyName"],

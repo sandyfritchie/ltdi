@@ -10,6 +10,8 @@ from ltdi.varieties import COLUMNS, OUT, display_names, historical, key, same, w
 def test_the_languages_own_prefix_is_dropped_and_another_kept_less_the_repeat():
     names = ["Yoruba: Egba", "Yoruba: Ekiti", "Yoruba-Akoko: Ibaka", "Iyara: Ijumu", "Wo"]
     assert display_names(names) == ["Egba", "Ekiti", "Ibaka (Akoko)", "Ijumu (Iyara)", "Wo"]
+    assert display_names(["Irish: Connacht", "Gaelic, Irish: Ulster"], {"irish", "gaelic"}) == ["Connacht", "Ulster"]
+    assert display_names(["Lahu Shi: Bakeo", "Lahu: Shi: Balan", "Yoruba-Akoko: Ibaka"], {"lahu", "shi"}) == ["Bakeo", "Balan", "Ibaka (Yoruba-Akoko)"]
 
 
 def test_a_varietys_name_leaves_out_its_languages():
