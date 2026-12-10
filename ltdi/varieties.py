@@ -83,6 +83,9 @@ def without_language(name: str, languages: list[str]) -> str:
         out = re.sub(rf"(?<![\w'])({re.escape(ph)})(?![\w'])", " ", out, flags=re.I)
     out = re.sub(r"\s+", " ", re.sub(r"\(\s*\)", " ", out)).strip(" -,:.")
     out = re.sub(r"\s+([,)])", r"\1", out)
+    # what's left of a bracket the language's name was taken from: "Andahuaylas ( : Ayacucho)" is Andahuaylas (Ayacucho)
+    out = re.sub(r"\(\s*[,:;&/]\s*", "(", out)
+    out = re.sub(r"\s*\(\s*\)", "", out)
     if out != name.strip().rstrip("."):  # what joined it to the language's name goes too: "Hoava & Kusaghe" is Hoava
         out = re.sub(r"^[&/]\s*|\s*[&/]$", "", out)
     # "Tehuelche del Norte" is Norte, so ROLV's "Amuzgo, Guerrero: del Norte" is too

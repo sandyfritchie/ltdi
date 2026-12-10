@@ -37,6 +37,14 @@ SUMMARY = ("code", "name", "autonym", "iso_639_3", "speakers", "region", "ltdi",
 PROFILE = ("glottocode", "script_names", "note", "source", "speakers_note", "fact_sources", "endangerment_source")  # shown only on the language's own page
 
 
+# Macrolanguages whose pages list their member languages (each with a page of its own), and whose members'
+# pages name them. Not Kurmanji Kurdish or Twi, scored as one member: their ISO macrolanguage's other
+# members (Central Kurdish, Fante) aren't varieties of them.
+MEMBER_ROWS = {"ar", "qu", "za", "ff", "cr", "oj", "sc"}
+# Languages whose name-only varieties aren't listed: Arabic's (Classical and Siculo-Arabic, both historical)
+# would sit oddly beside its member languages
+NO_VARIETIES = {"ar"}
+
 def compact_source(l: dict) -> dict | None:
     """Where the speaker count comes from, for the language page; LinguaMeta's address and wording are the page's
     to fill in (most languages have them), so its entry carries only the sources it names"""
@@ -404,6 +412,12 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
                 hf[r["language"]].append([r["indicator"], repo, cfg])
     from .varieties import read as read_varieties
     variety_rows = read_varieties()
+    for c in NO_VARIETIES:
+        variety_rows.pop(c, None)
+    # a macrolanguage's member languages with pages of their own, linked from its page, and it from theirs
+    by_code = {l["code"]: l for l in scores["languages"]}
+    members = {c: [m for m in (by_code[c].get("members") or []) if m in by_code] for c in MEMBER_ROWS if c in by_code}
+    macro_of = {m: c for c, ms in members.items() for m in ms}
     # what each measure is made of (data/records/parts/), for the data tiles: [part, value, page, note], largest first
     from .records import read_parts
     measure_parts = {c: {i: [[r["part"], float(r["value"]) if r["value"] else None, r["url"], r["note"]] for r in rs]
@@ -421,6 +435,8 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
                               **({"hf": hf[l["code"]]} if l["code"] in hf else {}),
                               **({"kin": kin[l["code"]]} if l["code"] in kin else {}),
                               **({"pt": measure_parts[l["code"]]} if l["code"] in measure_parts else {}),
+                              **({"mem": members[l["code"]]} if members.get(l["code"]) else {}),
+                              **({"mac": macro_of[l["code"]]} if l["code"] in macro_of else {}),
                               # once each: a name can come from two of the languages scored as one (Asante, in Twi and Akan)
                               **({"vn": ";".join(dict.fromkeys(r["name"] for r in variety_rows[l["code"]]))} if l["code"] in variety_rows else {}),
                               "reach_by_country": l["reach_by_country"],

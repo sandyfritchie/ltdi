@@ -797,6 +797,15 @@ function varietyLine(names, all) {
   return all ? `${esc(names.join(', '))} <button type="button" class="linkish" data-more="0">less</button>`
              : `${esc(names.slice(0, VAR_SHOWN).join(', '))} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
 }
+// A macrolanguage's member languages, each linking to its page: "Algerian Arabic [arq], Egyptian Arabic [arz] … and 19 more"
+function memberLine(codes, all) {
+  const ls = codes.map(c => BY[c]).filter(Boolean).sort((a, b) => (b.speakers || 0) - (a.speakers || 0) || a.name.localeCompare(b.name));
+  const link = m => `<a href="#lang-${encodeURIComponent(m.code)}">${esc(m.name)}</a> [${esc(m.code)}]`;
+  const n = ls.length - VAR_SHOWN;
+  if (n <= 1) return ls.map(link).join(', ');
+  return all ? `${ls.map(link).join(', ')} <button type="button" class="linkish" data-more="0">less</button>`
+             : `${ls.slice(0, VAR_SHOWN).map(link).join(', ')} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
+}
 function placePanel(l) {
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
   return `<section class="ipanel place">${miniMap(l)}
@@ -804,7 +813,9 @@ function placePanel(l) {
     ${!l.samples && !hearBlock(l) && l.script_names.length ? `<div class="pfact"><span class="plab">${wsLabel(l)}</span><span>${writingSystem(l)}</span></div>` : ''}
     ${fam ? `<div class="pfact"><span class="plab">Family</span><span${path ? ` title="${esc(path)}"` : ''}>${esc(fam)}</span></div>` : ''}
     ${!['none', 'not_endangered'].includes(end) ? `<div class="pfact"><span class="plab">Endangerment</span><span>${esc(END_LABEL[end])}</span></div>` : ''}
-    ${varNames(l).length ? `<div class="pfact pvar"><span class="plab">Varieties</span><span id="vars">${varietyLine(varNames(l), false)}</span></div>` : ''}</div></section>`;
+    ${l.mem.length ? `<div class="pfact pvar"><span class="plab">Member languages</span><span id="mems">${memberLine(l.mem, false)}</span></div>` : ''}
+    ${varNames(l).length ? `<div class="pfact pvar"><span class="plab">Varieties</span><span id="vars">${varietyLine(varNames(l), false)}</span></div>` : ''}
+    ${l.mac && BY[l.mac] ? `<div class="pfact"><span class="plab">Macrolanguage</span><span><a href="#lang-${encodeURIComponent(l.mac)}">${esc(BY[l.mac].name)}</a> [${esc(l.mac)}]</span></div>` : ''}</div></section>`;
 }
 // Opportunities as a panel of compact cards, like the services on the technology panel: what to do, the one figure
 // that matters, a link to the starter kit; coloured by kind of action, highest priority first
@@ -889,6 +900,8 @@ export async function language(code) {
   if (ctry) { const names = countryNames(l); ctry.onclick = e => { const b = e.target.closest('[data-more]'); if (b) ctry.innerHTML = countryLine(names, b.dataset.more === '1'); }; }
   const vars = $('#vars');
   if (vars) vars.onclick = e => { const b = e.target.closest('[data-more]'); if (b) vars.innerHTML = varietyLine(varNames(l), b.dataset.more === '1'); };
+  const mems = $('#mems');
+  if (mems) mems.onclick = e => { const b = e.target.closest('[data-more]'); if (b) mems.innerHTML = memberLine(l.mem, b.dataset.more === '1'); };
   bindTechPanel();
   bindDataPanel();
   $('#view').querySelectorAll('.lpanel .lp-face, .lpanel .lp-head').forEach(b => b.onclick = e => {

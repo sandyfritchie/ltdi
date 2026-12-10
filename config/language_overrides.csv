@@ -25,17 +25,17 @@ cy,Welsh,,,,,,,,,
 qu,Quechua,,,,,,,,,
 gn,Guarani,,,,,,,,,
 pnb,Punjabi (Shahmukhi),پنجابی,,,,,arab,,"ISO 639-3's Western Panjabi, scored here as Punjabi written in Shahmukhi, mainly in Pakistan, as Google Translate lists it. Gurmukhi Punjabi is Punjabi (Gurmukhi).",
-fil,Filipino,,,,,,,tl,"Filipino and Tagalog (tl) are scored as one language: Filipino is the national standard, based on Tagalog, and services and datasets use both codes for it.",
+fil,Filipino,,,,,,,tl,"Filipino and Tagalog [tl] are scored as one language: Filipino is the national standard, based on Tagalog, and services and datasets use both codes for it.",
 crh,,,,,400000,ua:231382 ro:13805 uz bg tr,latn cyrl,,,"Ukraine: 231,382 with Crimean Tatar as native language (2001 census); Romania: 13,805 (INS, 2021 census); total about 400,000 including Uzbekistan, Bulgaria and Türkiye"
 jvn,,,,,-,,,,Spoken in Suriname. Left without a speaker count until a reliable figure is found.,
-apc,Levantine Arabic,,,sy,50000000,sy lb jo ps il tr,arab,ajp,"North and South Levantine Arabic (apc, ajp) are scored as one language, as ISO 639-3 has merged them since 2023.","Whole-language estimate from UN WPP 2024 (Syria, Lebanon), DOS Jordan 2024, PCBS 2024 and Israel CBS 2025, adjusted for non-Levantine minorities and the diaspora"
+apc,Levantine Arabic,,,sy,50000000,sy lb jo ps il tr,arab,ajp,"North and South Levantine Arabic [apc, ajp] are scored as one language, as ISO 639-3 has merged them since 2023.","Whole-language estimate from UN WPP 2024 (Syria, Lebanon), DOS Jordan 2024, PCBS 2024 and Israel CBS 2025, adjusted for non-Levantine minorities and the diaspora"
 afb,,,,kw,9000000,sa:2950000 kw:1500000 ae:1150000 bh:714000 qa:348000 om,,,,"Whole-language estimate from GASTAT 2022 (Saudi Eastern Region nationals) and GLMM 2022 (Kuwaiti, Emirati, Bahraini and Qatari nationals), plus northern Oman, southern Iraq and coastal Iran"
 aeb,,,,,,tn:11900000,,,,"INS Tunisia, 2024 Population and Housing Census: 11.97 million residents, 99.45% Tunisian nationals"
 xmv,,,,,-,,,,Left without a speaker count until a reliable figure is found.,
 zyn,,,,,,,latn,,,
 cnp,,,,,1760000,cn:1760000,hans,,,"Qín Yuǎnxióng (2007), Fāngyán 2007(2): 177-189, as cited in de Sousa (2016, Brill)"
 csp,,,,,2190000,cn:2190000,hans,,,"Qín Yuǎnxióng (2007), Fāngyán 2007(2): 177-189, as cited in de Sousa (2016, Brill)"
-ms,,,,,,,latn arab,zlm,"Malay (ms) and the individual language Malay (zlm) are scored as one language: services, datasets and benchmarks list Malay under either code.",
+ms,,,,,,,latn arab,zlm,"Malay [ms] and the individual language Malay [zlm] are scored as one language: services, datasets and benchmarks list Malay under either code.",
 tcn,,,,,2700,np:2700,,,,"Wikipedia, Tichurong language: 2,700 (2019)"
 soi,,,,,20000,,,,,"Wikipedia, Sonha language: 20,000 (2020)"
 tgw,,,,,138000,,,,,"Wikipedia, Tagwana language: 138,000 (1993)"

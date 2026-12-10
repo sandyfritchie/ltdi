@@ -118,7 +118,7 @@ const fail = [];
   await p.goto(BASE + '/language/yo'); await p.waitForSelector('#vars');
   const vlab = await p.$eval('.pvar .plab', e => e.textContent);
   await p.click('#vars [data-more="1"]'); await p.waitForTimeout(200);
-  if (!/^Varieties \(\d+\)$/.test(vlab) || !(await p.$eval('#vars', e => e.textContent.includes('Egba') && e.textContent.includes('less')))) fail.push(`Yoruba's varieties: "${vlab}"`);
+  if (vlab !== 'Varieties' || !(await p.$eval('#vars', e => e.textContent.includes('Egba') && e.textContent.includes('less')))) fail.push(`Yoruba's varieties: "${vlab}"`);
   await p.fill('#go', ''); await p.type('#go', 'Egba'); await p.waitForTimeout(1500);
   const egba = await p.$$eval('#go-list li[role=option]', ls => ls.map(l => l.textContent).join(' | '));
   if (!/Yoruba[\s\S]*also Egba/.test(egba)) fail.push(`searching Egba: ${egba || 'nothing'}`);

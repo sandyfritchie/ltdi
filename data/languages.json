@@ -16265,7 +16265,7 @@
    "date": "",
    "note": "Whole-language estimate from UN WPP 2024 (Syria, Lebanon), DOS Jordan 2024, PCBS 2024 and Israel CBS 2025, adjusted for non-Levantine minorities and the diaspora"
   },
-  "note": "North and South Levantine Arabic (apc, ajp) are scored as one language, as ISO 639-3 has merged them since 2023.",
+  "note": "North and South Levantine Arabic [apc, ajp] are scored as one language, as ISO 639-3 has merged them since 2023.",
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -99379,7 +99379,7 @@
    "date": "",
    "note": "The sum of its figures by country, from CLDR; no dates given"
   },
-  "note": "Filipino and Tagalog (tl) are scored as one language: Filipino is the national standard, based on Tagalog, and services and datasets use both codes for it.",
+  "note": "Filipino and Tagalog [tl] are scored as one language: Filipino is the national standard, based on Tagalog, and services and datasets use both codes for it.",
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -217671,7 +217671,7 @@
    "date": "",
    "note": "The sum of its figures by country, from CLDR; no dates given"
   },
-  "note": "Malay (ms) and the individual language Malay (zlm) are scored as one language: services, datasets and benchmarks list Malay under either code.",
+  "note": "Malay [ms] and the individual language Malay [zlm] are scored as one language: services, datasets and benchmarks list Malay under either code.",
   "autonyms": [
    [
     "latn",
@@ -272454,7 +272454,7 @@
    "date": "2017–2023",
    "note": "Pashto article: first- and second-language speakers, larger than the 53,000,000 otherwise used"
   },
-  "note": "Northern Pashto has no separate speaker count. Southern Pashto (pbt) is separate.",
+  "note": "Northern Pashto has no separate speaker count. Southern Pashto [pbt] is separate.",
   "speakers_note": "Speaker count, first and second language, from Wikipedia's Pashto article (56,266,260).",
   "extinct": false,
   "endangerment": "not_endangered",
@@ -310815,7 +310815,7 @@
    "date": "",
    "note": "The sum of its figures by country, from CLDR; no dates given"
   },
-  "note": "The speaker count sits on the macrolanguage. Congo Swahili (swc) is separate.",
+  "note": "The speaker count sits on the macrolanguage. Congo Swahili [swc] is separate.",
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "review",

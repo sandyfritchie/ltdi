@@ -1,6 +1,6 @@
 macro,unit,absorbs,label_to,note
 ar,macro,arb,,Vendors label Modern Standard Arabic [arb] as Arabic [ar].
-sw,macro,swh,,The speaker count sits on the macrolanguage. Congo Swahili (swc) is separate.
+sw,macro,swh,,The speaker count sits on the macrolanguage. Congo Swahili [swc] is separate.
 om,macro,gaz,,Vendors label West Central Oromo [gaz] as Oromo [om].
 qu,macro,quy quz,,Vendors label Ayacucho [quy] and Cusco Quechua [quz] as Quechua [qu]. Other Quechuas are separate.
 gn,macro,gug,,Vendors label Paraguayan Guarani [gug] as Guarani [gn].
@@ -9,7 +9,7 @@ lv,macro,lvs,,Standard Latvian has no separate speaker count.
 fa,macro,pes,,Vendors label Iranian Persian [pes] as Persian [fa]. Dari [prs] is separate.
 ms,macro,zsm,,Vendors label Standard Malay [zsm] as Malay [ms]. Indonesian [id] is separate.
 mg,macro,plt,,Vendors label Plateau Malagasy [plt] as Malagasy [mg].
-ps,macro,pbu,,Northern Pashto has no separate speaker count. Southern Pashto (pbt) is separate.
+ps,macro,pbu,,Northern Pashto has no separate speaker count. Southern Pashto [pbt] is separate.
 uz,macro,uzn,,Vendors label Northern Uzbek [uzn] as Uzbek [uz].
 az,macro,azj,,Vendors label North Azerbaijani [azj] as Azerbaijani [az]. South Azerbaijani [azb] is separate.
 ne,macro,npi,,
