@@ -148,17 +148,17 @@ def build() -> dict[str, dict]:
             lb_ds_iso[iso].add(ds)
             lb_iso[iso] = (max(concepts, lb_iso.get(iso, (0, 0))[0]), len(lb_ds_iso[iso]))
 
-    # WALS: wals_code per glottocode / ISO
-    wals_gc: dict[str, str] = {}
-    wals_iso: dict[str, str] = {}
+    # WALS: wals_codes per glottocode / ISO; the one with most features is used (German, not German (Berlin))
+    wals_gc: dict[str, list[str]] = defaultdict(list)
+    wals_iso: dict[str, list[str]] = defaultdict(list)
     for r in _rows(WALS_URL):
         wid = (r.get("ID") or "").strip()
         gc = (r.get("Glottocode") or "").strip()
         iso = (r.get("ISO639P3code") or "").strip().lower()
         if wid and gc:
-            wals_gc.setdefault(gc, wid)
+            wals_gc[gc].append(wid)
         if wid and iso:
-            wals_iso.setdefault(iso, wid)
+            wals_iso[iso].append(wid)
 
     # Grambank: ID per glottocode / ISO
     gb_gc: dict[str, str] = {}
@@ -202,7 +202,7 @@ def build() -> dict[str, dict]:
                 entry["med_ref"] = m["comment"]
         if lb := (lb_gc.get(gc) or lb_iso.get(iso)):
             entry["lexibank"] = [lb[0], lb[1]]  # [max concepts, datasets]
-        if wid := (wals_gc.get(gc) or wals_iso.get(iso)):
+        if wid := max(wals_gc.get(gc) or wals_iso.get(iso) or [""], key=lambda w: wals_n.get(w, 0)):
             entry["wals"] = [wid, wals_n.get(wid, 0)]  # [code, features]
         if gid := (gb_gc.get(gc) or gb_iso.get(iso)):
             entry["grambank"] = [gid, gb_n.get(gid, 0)]  # [id, features answered]
