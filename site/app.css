@@ -347,7 +347,8 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .about .lede { font-size: 17px; }
 .about .tablebox { margin-top: 6px; }
 .gloss dl { margin: 0; max-width: 72ch; }
-.gloss dt { font-weight: 700; margin-top: 14px; scroll-margin-top: 80px; }
+.gloss h3 { padding-bottom: 6px; border-bottom: 1px solid var(--rule); max-width: 72ch; }
+.gloss dt { font-weight: 700; color: var(--muted); margin-top: 14px; scroll-margin-top: 80px; }
 .gloss dd { margin: 2px 0 0; line-height: 1.55; }
 .dbfiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 18px 0 10px; max-width: 760px; }
 .dbfile { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); text-decoration: none; min-width: 0; }
