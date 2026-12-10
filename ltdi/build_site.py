@@ -37,10 +37,10 @@ SUMMARY = ("code", "name", "autonym", "iso_639_3", "speakers", "region", "ltdi",
 PROFILE = ("glottocode", "script_names", "note", "source", "speakers_note", "fact_sources", "endangerment_source")  # shown only on the language's own page
 
 
-# Macrolanguages whose pages list their member languages (each with a page of its own), and whose members'
+# Macrolanguages whose pages list their member languages (Malagasy's are its regional forms: Bara, Tsimihety…) (each with a page of its own), and whose members'
 # pages name them. Not Kurmanji Kurdish or Twi, scored as one member: their ISO macrolanguage's other
 # members (Central Kurdish, Fante) aren't varieties of them.
-MEMBER_ROWS = {"ar", "qu", "za", "ff", "cr", "oj", "sc"}
+MEMBER_ROWS = {"ar", "qu", "za", "ff", "cr", "oj", "sc", "mg"}
 # Languages whose name-only varieties aren't listed: Arabic's (Classical and Siculo-Arabic, both historical)
 # would sit oddly beside its member languages
 NO_VARIETIES = {"ar"}
