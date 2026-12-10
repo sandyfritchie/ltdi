@@ -804,7 +804,7 @@ function placePanel(l) {
     ${!l.samples && !hearBlock(l) && l.script_names.length ? `<div class="pfact"><span class="plab">${wsLabel(l)}</span><span>${writingSystem(l)}</span></div>` : ''}
     ${fam ? `<div class="pfact"><span class="plab">Family</span><span${path ? ` title="${esc(path)}"` : ''}>${esc(fam)}</span></div>` : ''}
     ${!['none', 'not_endangered'].includes(end) ? `<div class="pfact"><span class="plab">Endangerment</span><span>${esc(END_LABEL[end])}</span></div>` : ''}
-    ${varNames(l).length ? `<div class="pfact pvar"><span class="plab">Varieties (${varNames(l).length.toLocaleString()})</span><span id="vars">${varietyLine(varNames(l), false)}</span></div>` : ''}</div></section>`;
+    ${varNames(l).length ? `<div class="pfact pvar"><span class="plab">Varieties</span><span id="vars">${varietyLine(varNames(l), false)}</span></div>` : ''}</div></section>`;
 }
 // Opportunities as a panel of compact cards, like the services on the technology panel: what to do, the one figure
 // that matters, a link to the starter kit; coloured by kind of action, highest priority first
