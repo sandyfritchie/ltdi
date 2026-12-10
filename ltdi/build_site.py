@@ -404,6 +404,10 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
                 hf[r["language"]].append([r["indicator"], repo, cfg])
     from .varieties import read as read_varieties
     variety_rows = read_varieties()
+    # what each measure is made of (data/records/parts/), for the data tiles: [part, value, page, note], largest first
+    from .records import read_parts
+    measure_parts = {c: {i: [[r["part"], float(r["value"]) if r["value"] else None, r["url"], r["note"]] for r in rs]
+                         for i, rs in by.items()} for c, by in read_parts().items()}
     for l in scores["languages"]:
         facts = encode(l["code"], scores["facts"].get(l["code"], {}))
         opps = []
@@ -416,6 +420,7 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
                               **({"licensed": licensed[l["code"]]} if l["code"] in licensed else {}),
                               **({"hf": hf[l["code"]]} if l["code"] in hf else {}),
                               **({"kin": kin[l["code"]]} if l["code"] in kin else {}),
+                              **({"pt": measure_parts[l["code"]]} if l["code"] in measure_parts else {}),
                               # once each: a name can come from two of the languages scored as one (Asante, in Twi and Akan)
                               **({"vn": ";".join(dict.fromkeys(r["name"] for r in variety_rows[l["code"]]))} if l["code"] in variety_rows else {}),
                               "reach_by_country": l["reach_by_country"],

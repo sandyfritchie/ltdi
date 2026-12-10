@@ -3996,7 +3996,7 @@ fineweb2,code,czt,czt,code
 fineweb2,code,da,da,code
 fineweb2,code,daa,daa,code
 fineweb2,code,dad,dad,code
-fineweb2,code,daf,,not matched
+fineweb2,code,daf,dnj,crosswalk.csv
 fineweb2,code,dag,dag,code
 fineweb2,code,dah,dah,code
 fineweb2,code,dak,dak,code
@@ -4063,7 +4063,7 @@ fineweb2,code,eko,eko,code
 fineweb2,code,el,el,code
 fineweb2,code,ell,el,ISO 639-3 code
 fineweb2,code,emi,emi,code
-fineweb2,code,eml,,not matched
+fineweb2,code,eml,egl,crosswalk.csv
 fineweb2,code,emp,emp,code
 fineweb2,code,en,en,code
 fineweb2,code,enb,enb,code
@@ -4499,7 +4499,7 @@ fineweb2,code,kyu,kyu,code
 fineweb2,code,kyz,kyz,code
 fineweb2,code,kze,kze,code
 fineweb2,code,kzf,kzf,code
-fineweb2,code,kzj,,not matched
+fineweb2,code,kzj,dtp,crosswalk.csv
 fineweb2,code,lac,lac,code
 fineweb2,code,lad,lad,code
 fineweb2,code,lai,lai,code
@@ -31360,7 +31360,7 @@ opus,code,ban-bali,ban,"code, shortened to ban"
 opus,code,bao,bao,code
 opus,code,bar,bar,code
 opus,code,bas,bas,code
-opus,code,bat-smg,,not matched
+opus,code,bat-smg,sgs,crosswalk.csv
 opus,code,bax,bax,code
 opus,code,bax-bamu,bax,"code, shortened to bax"
 opus,code,bba,bba,code
@@ -31377,7 +31377,7 @@ opus,code,bcl,bcl,code
 opus,code,bdq,bdq,code
 opus,code,bdr,bdr,code
 opus,code,be,be,code
-opus,code,be-tarask,be,"code, shortened to be"
+opus,code,be-tarask,be,crosswalk.csv
 opus,code,bea,bea,code
 opus,code,bef,bef,code
 opus,code,bel,be,ISO 639-3 code
@@ -31399,7 +31399,7 @@ opus,code,bgn,bgn,code
 opus,code,bgr,bgr,code
 opus,code,bgs,bgs,code
 opus,code,bgz,bgz,code
-opus,code,bh,,not matched
+opus,code,bh,bho,crosswalk.csv
 opus,code,bhl,bhl,code
 opus,code,bho,bho,code
 opus,code,bhp,bhp,code
@@ -31517,7 +31517,7 @@ opus,code,cb,,not matched
 opus,code,cbc,cbc,code
 opus,code,cbi,cbi,code
 opus,code,cbk,cbk,code
-opus,code,cbk-zam,cbk,"code, shortened to cbk"
+opus,code,cbk-zam,cbk,crosswalk.csv
 opus,code,cbr,cbr,code
 opus,code,cbs,cbs,code
 opus,code,cbt,cbt,code
@@ -31632,7 +31632,7 @@ opus,code,da,da,code
 opus,code,da-DK,da,"code, shortened to da"
 opus,code,daa,daa,code
 opus,code,dad,dad,code
-opus,code,daf,,not matched
+opus,code,daf,dnj,crosswalk.csv
 opus,code,dag,dag,code
 opus,code,dah,dah,code
 opus,code,dak,dak,code
@@ -31713,7 +31713,7 @@ opus,code,ell,el,ISO 639-3 code
 opus,code,elm,elm,code
 opus,code,eme,eme,code
 opus,code,emi,emi,code
-opus,code,eml,,not matched
+opus,code,eml,egl,crosswalk.csv
 opus,code,en,en,code
 opus,code,en-AU,en,"code, shortened to en"
 opus,code,en-CA,en,"code, shortened to en"
@@ -32056,7 +32056,7 @@ opus,code,jdt,jdt,code
 opus,code,jiv,jiv,code
 opus,code,jje,jje,code
 opus,code,jmc,jmc,code
-opus,code,jp,,not matched
+opus,code,jp,ja,crosswalk.csv
 opus,code,jpa,,not matched
 opus,code,jpn,ja,ISO 639-3 code
 opus,code,jra,jra,code
@@ -32243,7 +32243,7 @@ opus,code,kyg,kyg,code
 opus,code,kyq,kyq,code
 opus,code,kyz,kyz,code
 opus,code,kzf,kzf,code
-opus,code,kzj,,not matched
+opus,code,kzj,dtp,crosswalk.csv
 opus,code,kzn,kzn,code
 opus,code,la,la,code
 opus,code,laa,laa,code
@@ -32339,7 +32339,7 @@ opus,code,mai,mai,code
 opus,code,mak,mak,code
 opus,code,mal,ml,ISO 639-3 code
 opus,code,mam,mam,code
-opus,code,map-bms,,not matched
+opus,code,map-bms,jv,crosswalk.csv
 opus,code,maq,maq,code
 opus,code,mar,mr,ISO 639-3 code
 opus,code,mas,mas,code
@@ -32370,9 +32370,9 @@ opus,code,mda,mda,code
 opus,code,mdf,mdf,code
 opus,code,mdh,mdh,code
 opus,code,mdy,mdy,code
-opus,code,me,,not matched
-opus,code,me-Cyrl,,not matched
-opus,code,me-Latn,,not matched
+opus,code,me,cnr,crosswalk.csv
+opus,code,me-Cyrl,cnr,"crosswalk.csv, shortened to me"
+opus,code,me-Latn,cnr,"crosswalk.csv, shortened to me"
 opus,code,med,med,code
 opus,code,mee,mee,code
 opus,code,meh,meh,code
@@ -32843,8 +32843,8 @@ opus,code,rnd,rnd,code
 opus,code,rng,rng,code
 opus,code,rnl,rnl,code
 opus,code,ro,ro,code
-opus,code,roa-rup,,not matched
-opus,code,roa-tara,,not matched
+opus,code,roa-rup,rup,crosswalk.csv
+opus,code,roa-tara,nap,crosswalk.csv
 opus,code,roh,rm,ISO 639-3 code
 opus,code,rom,rmy,crosswalk.csv
 opus,code,ron,ro,ISO 639-3 code
@@ -32881,11 +32881,11 @@ opus,code,sbe,sbe,code
 opus,code,sbl,sbl,code
 opus,code,sby,sby,code
 opus,code,sc,sc,code
-opus,code,scc,,not matched
+opus,code,scc,sr,crosswalk.csv
 opus,code,sck,sck,code
 opus,code,scn,scn,code
 opus,code,sco,sco,code
-opus,code,scr,,not matched
+opus,code,scr,hr,crosswalk.csv
 opus,code,sd,sd,code
 opus,code,sda,sda,code
 opus,code,sdc,sdc,code
@@ -33345,8 +33345,8 @@ opus,code,zh-tw,cmn,crosswalk.csv
 opus,code,zh-yue,yue,crosswalk.csv
 opus,code,zh-ze,cmn,"crosswalk.csv, shortened to zh"
 opus,code,zh-zh,cmn,"crosswalk.csv, shortened to zh"
-opus,code,zhs,,not matched
-opus,code,zht,,not matched
+opus,code,zhs,cmn,crosswalk.csv
+opus,code,zht,cmn,crosswalk.csv
 opus,code,zia,zia,code
 opus,code,ziw,ziw,code
 opus,code,zlm,ms,member scored with its macrolanguage
@@ -40913,3 +40913,174 @@ wikipedia_views,code,zea,zea,code
 wikipedia_views,code,zgh,zgh,code
 wikipedia_views,code,zh,cmn,crosswalk.csv
 wikipedia_views,code,zu,zu,code
+wiktionary,code,af,af,code
+wiktionary,code,am,am,code
+wiktionary,code,an,an,code
+wiktionary,code,ang,,not matched
+wiktionary,code,ar,ar,code
+wiktionary,code,ast,ast,code
+wiktionary,code,ay,ay,code
+wiktionary,code,az,az,code
+wiktionary,code,bcl,bcl,code
+wiktionary,code,be,be,code
+wiktionary,code,bew,bew,code
+wiktionary,code,bg,bg,code
+wiktionary,code,bjn,bjn,code
+wiktionary,code,blk,blk,code
+wiktionary,code,bn,bn,code
+wiktionary,code,br,br,code
+wiktionary,code,btm,btm,code
+wiktionary,code,ca,ca,code
+wiktionary,code,chr,chr,code
+wiktionary,code,ckb,ckb,code
+wiktionary,code,co,co,code
+wiktionary,code,cs,cs,code
+wiktionary,code,csb,csb,code
+wiktionary,code,cy,cy,code
+wiktionary,code,da,da,code
+wiktionary,code,de,de,code
+wiktionary,code,diq,diq,code
+wiktionary,code,dv,dv,code
+wiktionary,code,el,el,code
+wiktionary,code,en,en,code
+wiktionary,code,eo,eo,code
+wiktionary,code,es,es,code
+wiktionary,code,et,et,code
+wiktionary,code,eu,eu,code
+wiktionary,code,fa,fa,code
+wiktionary,code,fi,fi,code
+wiktionary,code,fj,fj,code
+wiktionary,code,fo,fo,code
+wiktionary,code,fr,fr,code
+wiktionary,code,fy,fy,code
+wiktionary,code,ga,ga,code
+wiktionary,code,gd,gd,code
+wiktionary,code,gl,gl,code
+wiktionary,code,gn,gn,code
+wiktionary,code,gom,gom,code
+wiktionary,code,gor,gor,code
+wiktionary,code,gu,gu,code
+wiktionary,code,guw,guw,code
+wiktionary,code,gv,gv,code
+wiktionary,code,ha,ha,code
+wiktionary,code,he,he,code
+wiktionary,code,hi,hi,code
+wiktionary,code,hif,hif,code
+wiktionary,code,hr,hr,code
+wiktionary,code,hsb,hsb,code
+wiktionary,code,hu,hu,code
+wiktionary,code,hy,hy,code
+wiktionary,code,ia,,not matched
+wiktionary,code,id,id,code
+wiktionary,code,ie,,not matched
+wiktionary,code,ig,ig,code
+wiktionary,code,io,,not matched
+wiktionary,code,is,is,code
+wiktionary,code,it,it,code
+wiktionary,code,iu,iu,code
+wiktionary,code,ja,ja,code
+wiktionary,code,jbo,,not matched
+wiktionary,code,jv,jv,code
+wiktionary,code,ka,ka,code
+wiktionary,code,kaa,kaa,code
+wiktionary,code,kbd,kbd,code
+wiktionary,code,kcg,kcg,code
+wiktionary,code,kk,kk,code
+wiktionary,code,kl,kl,code
+wiktionary,code,km,km,code
+wiktionary,code,kn,kn,code
+wiktionary,code,ko,ko,code
+wiktionary,code,ks,ks,code
+wiktionary,code,ku,ku,code
+wiktionary,code,kw,kw,code
+wiktionary,code,ky,ky,code
+wiktionary,code,la,la,code
+wiktionary,code,lb,lb,code
+wiktionary,code,li,li,code
+wiktionary,code,lmo,lmo,code
+wiktionary,code,ln,ln,code
+wiktionary,code,lo,lo,code
+wiktionary,code,lt,lt,code
+wiktionary,code,lv,lv,code
+wiktionary,code,mad,mad,code
+wiktionary,code,mg,mg,code
+wiktionary,code,mi,mi,code
+wiktionary,code,min,min,code
+wiktionary,code,mk,mk,code
+wiktionary,code,ml,ml,code
+wiktionary,code,mn,mn,code
+wiktionary,code,mni,mni,code
+wiktionary,code,mnw,mnw,code
+wiktionary,code,mr,mr,code
+wiktionary,code,ms,ms,code
+wiktionary,code,mt,mt,code
+wiktionary,code,my,my,code
+wiktionary,code,na,na,code
+wiktionary,code,nan,nan,code
+wiktionary,code,nds,nds,code
+wiktionary,code,ne,ne,code
+wiktionary,code,nia,nia,code
+wiktionary,code,nl,nl,code
+wiktionary,code,nn,nn,code
+wiktionary,code,no,nb,"macrolanguage, to its chosen member"
+wiktionary,code,oc,oc,code
+wiktionary,code,om,om,code
+wiktionary,code,or,or,code
+wiktionary,code,pa,pa,code
+wiktionary,code,pl,pl,code
+wiktionary,code,pnb,pnb,code
+wiktionary,code,ps,ps,code
+wiktionary,code,pt,pt,code
+wiktionary,code,qu,qu,code
+wiktionary,code,ro,ro,code
+wiktionary,code,ru,ru,code
+wiktionary,code,rup,rup,code
+wiktionary,code,rw,rw,code
+wiktionary,code,sa,sa,code
+wiktionary,code,sat,sat,code
+wiktionary,code,scn,scn,code
+wiktionary,code,sd,sd,code
+wiktionary,code,sg,sg,code
+wiktionary,code,sh,,not matched
+wiktionary,code,shn,shn,code
+wiktionary,code,shy,shy,code
+wiktionary,code,si,si,code
+wiktionary,code,sk,sk,code
+wiktionary,code,skr,skr,code
+wiktionary,code,sl,sl,code
+wiktionary,code,sm,sm,code
+wiktionary,code,so,so,code
+wiktionary,code,sq,sq,code
+wiktionary,code,sr,sr,code
+wiktionary,code,ss,ss,code
+wiktionary,code,st,st,code
+wiktionary,code,su,su,code
+wiktionary,code,sv,sv,code
+wiktionary,code,sw,sw,code
+wiktionary,code,ta,ta,code
+wiktionary,code,tcy,tcy,code
+wiktionary,code,te,te,code
+wiktionary,code,tg,tg,code
+wiktionary,code,th,th,code
+wiktionary,code,ti,ti,code
+wiktionary,code,tk,tk,code
+wiktionary,code,tl,fil,member scored with its macrolanguage
+wiktionary,code,tn,tn,code
+wiktionary,code,tpi,tpi,code
+wiktionary,code,tr,tr,code
+wiktionary,code,ts,ts,code
+wiktionary,code,tt,tt,code
+wiktionary,code,ug,ug,code
+wiktionary,code,uk,uk,code
+wiktionary,code,ur,ur,code
+wiktionary,code,uz,uz,code
+wiktionary,code,vec,vec,code
+wiktionary,code,vi,vi,code
+wiktionary,code,vo,,not matched
+wiktionary,code,wa,wa,code
+wiktionary,code,wo,wo,code
+wiktionary,code,yi,yi,code
+wiktionary,code,yue,yue,code
+wiktionary,code,zgh,zgh,code
+wiktionary,code,zh,cmn,crosswalk.csv
+wiktionary,code,zu,zu,code

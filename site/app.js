@@ -130,7 +130,7 @@ async function need(...codes) {
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
                        glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, speakers_source: d.speakers_source, speakers_note: d.speakers_note,
                        fact_sources: d.fact_sources || {}, endangerment_source: d.endangerment_source,
-                       samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [], doc: d.doc,
+                       samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [], doc: d.doc, pt: d.pt || {},
                        ...(d.vn ? { vn: d.vn } : {}) });
     // each opportunity's fields as most languages have them (DATA.opp_usual), then its own
     l.opportunities = d.opportunities.map(own => { const o = { ...(DATA.opp_usual || {})[own.key], ...own };
@@ -1137,6 +1137,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>${Object.keys(PROV).map(k 
 // what's open on a language page: kept while the page redraws, reset on another language
 let provFocus = null, openFor = null;
 const techOpen = new Set();  // the technologies whose services are shown
+const dataOpen = new Set();  // the data measures whose parts are shown
 const panelOpen = new Set();  // the Technology, Data and Opportunities panels opened out from their tiles (kept between languages)
 const moreOpen = new Set();  // the panels (tech, data, opps) whose tiles past the first row are shown
 const ROLE_OF = Object.fromEntries(DATA.services.map(s => [s.id, s.role]));
@@ -1563,6 +1564,33 @@ function tileRows(key, tiles, what, cls = 'dgrid', extra = '') {
   return `<div class="${cls}">${tiles.slice(0, ROW).join('')}</div>${more.length || extra ? `<details class="more" data-more-of="${key}"${moreOpen.has(key) ? ' open' : ''}><summary>${TW}<span class="dd-title">${esc(what)}</span></summary>
     ${more.length ? `<div class="${cls}">${more.join('')}</div>` : ''}${extra}</details>` : ''}`;
 }
+// What a data measure is made of, as tiles linking to each part's source: the corpora, treebanks and web crawls its
+// collector records (l.pt), the speech datasets, the benchmarks, and for the dictionary, PanLex's word list and the
+// Wiktionary written in the language (not scored). Nothing where there's only the one source the tile names.
+const partTile = (name, value, url, note) => `<${url ? `a href="${safeUrl(url)}" target="_blank" rel="noopener"` : 'div'} class="tile on part">
+    <div><b>${esc(name)}</b><small>${esc([value, note].filter(Boolean).join(' · '))}</small></div></${url ? 'a' : 'div'}>`;
+const UNIT_WORD = { words: 'words', 'sentence pairs': 'pairs' };
+const USE = { yes: 'Commercial use', no: 'Non-commercial', varies: 'Licences vary' };
+function measureParts(l, ik, facts) {
+  const f = facts[ik];
+  if (!f || !f.value) return [];
+  const pt = (l.pt || {})[ik] || [];
+  if (ik === 'web_text_words' && pt.length > 1) {  // the largest is the one counted
+    const top = Math.max(...pt.map(p => p[1] || 0));
+    return pt.map(([name, v, url, note]) => partTile(name.replace(' (clean)', ''), `${big(v)} words`, url, v === top ? 'Counted' : 'Not counted: smaller'));
+  }
+  if (pt.length && ik !== 'web_text_words') return pt.map(([name, v, url, note]) => partTile(name, v == null ? '' : `${big(v)} ${UNIT_WORD[f.unit] || f.unit}`, url, note));
+  if (ik === 'open_speech_hours') return Object.entries(l.sd || {}).filter(([i, h]) => facts[i] && h).sort((a, b) => b[1] - a[1])
+    .map(([i, h]) => partTile((RES[i] || {}).name || facts[i].source, fmtHours(h), (facts[i].url || '').split(' ')[0], USE[(RES[i] || {}).commercial] || ''));
+  if (ik === 'eval_benchmarks') return Object.entries(facts).filter(([i, x]) => i.startsWith('bench_') && x.value)
+    .sort((a, b) => a[1].source.localeCompare(b[1].source)).map(([, x]) => partTile(x.source, '', (x.url || '').split(' ')[0], ''));
+  if (ik === 'lexicon_panlex') {
+    const w = facts.wiktionary_entries;
+    return w && w.value ? [partTile('PanLex', `${big(f.value)} ${f.unit}`, f.url.split(' ')[0], 'Words with translations (CSV)'),
+      partTile(`Wiktionary in ${l.name}`, `${big(w.value)} entries`, w.url, 'Words of all languages; not scored')] : [];
+  }
+  return [];
+}
 // the data tiles' order: the five headline measures first
 const DATA_FIRST = ['web_text_words', 'parallel_sentences', 'wikipedia_articles', 'open_speech_hours', 'lexicon_panlex'];
 // A technology tile's one line: how many of the worldwide services tracked offer the language, as the opportunity
@@ -1637,7 +1665,15 @@ function dimPanel(l, key, color) {
       const nb = spec.narrowed_by && facts[spec.narrowed_by];  // e.g. how much of the web text is from Bible sites
       const narrow = nb && nb.value >= 0.1 && f && f.value
         ? `<div class="missing">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
-      dtiles.push(`<div class="dtile"><span class="dt-h">${DICON[ik] || ''}<b>${esc(tileValue(f))}</b></span><small>${lab}</small>${narrow}
+      // a measure made of several parts opens, like a technology, into them, each linking to its source
+      const parts = measureParts(l, ik, facts);
+      if (parts.length) {
+        const open = dataOpen.has(ik);
+        dtiles.push(`<div class="dtile tk dk${open ? ' open' : ''}" data-dk="${ik}">
+        <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="dd-${ik}"><span class="dt-h">${DICON[ik] || ''}<b>${esc(tileValue(f))}</b></span><small>${esc(short)}</small>${narrow}
+        ${n == null ? '' : bar(n)}</button>
+        <div class="dt-body" id="dd-${ik}"${open ? '' : ' hidden'}><div class="tiles">${parts.join('')}</div></div></div>`);
+      } else dtiles.push(`<div class="dtile"><span class="dt-h">${DICON[ik] || ''}<b>${esc(tileValue(f))}</b></span><small>${lab}</small>${narrow}
         ${n == null ? '' : bar(n)}</div>`);
     }
     const ms = facts.massive_utterances;
@@ -1921,7 +1957,7 @@ function arrangePanels(box) {
     .forEach(s => box.appendChild(s));
 }
 async function language(code) {
-  if (code !== openFor) { provFocus = null; techOpen.clear(); moreOpen.clear(); openFor = code; }
+  if (code !== openFor) { provFocus = null; techOpen.clear(); dataOpen.clear(); moreOpen.clear(); openFor = code; }
   const l = BY[code];
   if (!l) return ranking();
   const r = curRoute();
@@ -1947,6 +1983,7 @@ async function language(code) {
   const vars = $('#vars');
   if (vars) vars.onclick = e => { const b = e.target.closest('[data-more]'); if (b) vars.innerHTML = varietyLine(varNames(l), b.dataset.more === '1'); };
   bindTechPanel();
+  bindDataPanel();
   $('#view').querySelectorAll('.lpanel .lp-face, .lpanel .lp-head').forEach(b => b.onclick = e => {
     if (e.target.closest('select, .xall')) return;  // the tech panel's provider menu and Show all
     const sec = b.closest('.lpanel'), key = sec.dataset.panel, open = !panelOpen.has(key);
@@ -1968,6 +2005,14 @@ async function language(code) {
 
 // The technology panel's drop-downs: each technology's services, Providers (remembered between
 // languages) and the sources; Expand all opens every one but the sources, Hide all closes every one (each greyed out when there's nothing to do)
+// The data panel's measures that open into their parts (remembered while the page is open)
+function bindDataPanel() {
+  document.querySelectorAll('section.dim[data-panel="data"] .dtile.dk').forEach(t => t.querySelector('.dt-btn').onclick = () => {
+    const open = !dataOpen.has(t.dataset.dk);
+    open ? dataOpen.add(t.dataset.dk) : dataOpen.delete(t.dataset.dk);
+    t.classList.toggle('open', open); t.querySelector('.dt-btn').setAttribute('aria-expanded', String(open)); t.querySelector('.dt-body').hidden = !open;
+  });
+}
 function bindTechPanel() {
   const sec = $('section.dim.techdim');
   if (!sec) return;

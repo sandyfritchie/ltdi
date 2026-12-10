@@ -148,7 +148,7 @@ LABELS = {  # indicators the site labels in its own text
     "ui_office_level": "Microsoft 365 display language: level", "ui_windows_level": "Windows display language: level",
     "font_noto": "Noto font renders the language's main script", "script_encoded": "Main script encoded in Unicode",
     "cldr_coverage": "Unicode CLDR locale coverage level", "hf_datasets": "Hugging Face Hub datasets (weighted)",
-    "hf_models": "Hugging Face Hub models", "hf_model_downloads": "Hugging Face model downloads (30 days)",
+    "hf_models": "Hugging Face Hub models", "wiktionary_entries": "Entries in the Wiktionary edition written in the language", "hf_model_downloads": "Hugging Face model downloads (30 days)",
     "web_text_bible_share": "Share of FineWeb-2 documents from Bible sites", "wikipedia_pageviews": "Wikipedia page views (12 months)",
     "massive_utterances": "MASSIVE virtual assistant requests (text)",
     "wordlist_corpuscrawler": "Corpus Crawler word-frequency list (tokens)",

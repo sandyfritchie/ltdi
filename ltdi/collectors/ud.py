@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 
 from ..http import fetch_json, fetch_text
-from ..records import Record
+from ..records import Record, write_parts
 from . import present
 from ._common import ltdi_codes
 
@@ -46,6 +46,7 @@ def collect() -> list[Record]:
     lcodes = language_codes()
     words: dict[str, int] = {}
     count: dict[str, int] = {}
+    parts: list[tuple] = []
     for repo in treebanks:
         lang = repo.removeprefix("UD_").rsplit("-", 1)[0]
         lc = lcodes.get(lang, "")
@@ -62,6 +63,9 @@ def collect() -> list[Record]:
         if m:
             words[code] = words.get(code, 0) + int(m.group(1))
             count[code] = count.get(code, 0) + 1
+            parts.append((code, "ud_treebank_words", repo.removeprefix("UD_").replace("_", " "), int(m.group(1)), "words",
+                          f"https://github.com/UniversalDependencies/{repo}", ""))
+    write_parts("ud", parts)
     src = f"Universal Dependencies {version}"
     out = []
     for code in ltdi_codes():

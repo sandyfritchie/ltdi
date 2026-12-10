@@ -10,7 +10,7 @@ LTDI builds on van Esch, Ritchie et al. (2024), [Connecting Language Technologie
 
 ## Status
 
-Every language in LinguaMeta (7,452 after macrolanguage rules), 11 technologies, 143 services and 252 indicators, scored end to end with a static site. Commercial coverage comes from providers' published language lists; data comes from FineWeb-2, MADLAD-400, HPLT 3.0, OPUS, Universal Dependencies, Wikipedia, open speech datasets, the Hugging Face Hub and public benchmarks.
+Every language in LinguaMeta (7,452 after macrolanguage rules), 11 technologies, 143 services and 253 indicators, scored end to end with a static site. Commercial coverage comes from providers' published language lists; data comes from FineWeb-2, MADLAD-400, HPLT 3.0, OPUS, Universal Dependencies, Wikipedia, open speech datasets, the Hugging Face Hub and public benchmarks.
 
 ## Pipeline
 
@@ -68,6 +68,7 @@ The site bundles a compact index of all languages (scores, coverage, gaps and to
 | `data/editions/` | Archived edition tables (`<edition>.csv`) and metadata (`<edition>.json`: method version, config/record hashes, column schema) |
 | `tools/og_image.py` | Generates social preview cards (`site/og.png` and per-language cards in `site/og/`) |
 | `tools/validate.py` | Compares LTDI with Joshi et al. and SIL DLS (`data/validation.json`, shown on About) |
+| `data/records/parts/` | What a measure is made of (web crawls, OPUS corpora, treebanks), written by its collector (`records.write_parts`); the language page's data tiles open into these |
 | `tools/panlex_words.py` | One CSV per language of its PanLex words with English and third-language translations, uploaded to the `panlex-words-*` releases (Actions → PanLex word lists); lists them in `data/panlex_words.csv` and points the PanLex links at them |
 | `tools/edition_diff.py` | Splits score changes between commits into methodology changes vs data changes |
 | `site/src/` | Site source: HTML, CSS and ES modules (see `site/src/README.md`) |
@@ -108,6 +109,7 @@ Vendor pages are parsed by `ltdi/collectors/vendors.py` using language codes whe
 | Data | Open speech data (hours) | Sum of human-transcribed open datasets: Common Voice 27.0 (Scripted) and Spontaneous Speech 5.0, YODAS2, WAXAL, Shrutilipi, Kathbath, IndicVoices, Vaani, NaijaVoices, Multilingual LibriSpeech, VoxPopuli, ParlaSpeech 4.0, ParlamentParla, KSC2, AISHELL-1, AISHELL-3, Zeroth-Korean, BembaSpeech, JSUT, African Next Voices (Swivuriso, AfriVoices-KE, RobotsMali Bambara), SPRING-INX, WaZoBiaSpeech, AfriVoice (deduplicated against WAXAL), NCHLT Speech, OpenSLR corpora, Omnilingual ASR Corpus, WAXAL TTS, Bloom Library (`config/speech_datasets.csv`; `tools/audio_hours.py` measures datasets without per-language totals, re-checked quarterly by `measured-refresh.yml`; `tools/speech_overlap.py` flags overlaps; machine-transcribed sets like GigaSpeech 2 and WenetSpeech are excluded) and free Mozilla Data Collective datasets (`ltdi/collectors/mdc.py`). Paid or restricted corpora (`data/licensed_speech.csv`, `config/licensed_speech.csv`, `config/ldc_speech.csv`) are listed on language pages without affecting scores. | automated and curated |
 | Data | Datasets on the Hugging Face Hub | Hub API listing by language tag; datasets tagging >20 languages count fractionally (`20 / n`). | automated |
 | Data | Dictionary entries (1,000 to 1M, log scale) | PanLex 2024-03-01 dump via Hugging Face (`cointegrated/panlex-meanings`, pinned), summed across varieties (`ltdi/collectors/panlex.py`). | automated |
+| Shown, not scored | Wiktionary in the language | Entries in the Wiktionary edition written in the language (words of all languages, explained in it), from Meta-Wiki's table of Wiktionaries (`ltdi/collectors/wiktionary.py`); shown with PanLex on the language page. | automated (monthly) |
 | Data | Public benchmarks (20 tracked; 6+ = full marks) | FLORES+, Belebele, FLEURS, BOUQuET, NTREX-128, WMT24++, MILU, Global-MMLU, MMMLU, INCLUDE, XNLI, MGSM, IrokoBench, Global PIQA, MMLU-ProX, EuroEval, GigaSpeechBench, Sunbird Speech Benchmark, SEA-HELM, AmericasNLP | automated |
 | Tech | Keyboards | Gboard, Apple iOS, SwiftKey; Keyman and Linux XKB (open; braille and unencoded-script packs excluded). Depth: Apple's four keyboard features. | automated |
 | Tech | Speech-to-text | Google Cloud STT, Azure AI Speech, iOS dictation, Amazon Transcribe, YouTube automatic captions, ElevenLabs Scribe, Deepgram Nova, AssemblyAI Universal-2, Speechmatics, xAI Grok, Mistral Voxtral, Alibaba Cloud Model Studio (`speech_vendors.py`, `docs_vendors.py`, `more_vendors.py`; OpenAI API publishes no language list). Open: Whisper, MMS, Omnilingual ASR, SeamlessM4T v2, Cohere Transcribe 2. Depth: Azure features. Quality: independent 2026 GigaSpeechBench error rates (`gigaspeechbench.py`) for Google Chirp 3, Azure AI Speech, Deepgram Nova-3, Alibaba FunASR Realtime, Whisper large-v3 and Omnilingual ASR 3B. | automated |

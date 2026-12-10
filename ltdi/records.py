@@ -46,6 +46,33 @@ class Record:
     note: str = ""
 
 
+# What a measure is made of, for the language pages' data tiles: one row per part (a corpus, a treebank, a web
+# crawl), written by the collector that knows them to data/records/parts/<collector>.csv
+PART_FIELDS = ["language", "indicator", "part", "value", "unit", "url", "note"]
+
+
+def write_parts(name: str, rows: Iterable[tuple]) -> None:
+    """rows: (language, indicator, part, value, unit, url, note), for languages with any."""
+    path = Path(__file__).resolve().parent.parent / "data" / "records" / "parts" / f"{name}.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rows = sorted(rows, key=lambda r: (r[0], r[1], -float(r[3] or 0), r[2]))
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(PART_FIELDS)
+        w.writerows([*r[:3], f"{float(r[3]):g}" if r[3] != "" else "", *r[4:]] for r in rows)
+
+
+def read_parts() -> dict[str, dict[str, list[dict]]]:
+    """{language: {indicator: [part, ...]}} from data/records/parts/*.csv, largest first."""
+    out: dict[str, dict[str, list[dict]]] = {}
+    d = Path(__file__).resolve().parent.parent / "data" / "records" / "parts"
+    for p in sorted(d.glob("*.csv")) if d.exists() else []:
+        with p.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                out.setdefault(r["language"], {}).setdefault(r["indicator"], []).append(r)
+    return out
+
+
 def write_records(path: Path, records: Iterable[Record]) -> int:
     """Write records, folding the most common zero row of each indicator ("not offered", "no hours") into one
     row with language "*": every language without a row of its own has value 0, with that row's note (and its

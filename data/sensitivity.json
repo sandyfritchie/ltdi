@@ -19,14 +19,14 @@
   },
   {
    "ranks": "201–1,000",
-   "languages": 803,
-   "median_range": 286,
-   "within_10pct": 0.147
+   "languages": 804,
+   "median_range": 287,
+   "within_10pct": 0.144
   },
   {
    "ranks": "1,001 and below",
-   "languages": 3156,
-   "median_range": 367,
+   "languages": 3155,
+   "median_range": 366,
    "within_10pct": 0.486
   }
  ],
@@ -177,7 +177,7 @@
    "provider": "google",
    "services": 10,
    "spearman": 0.9952,
-   "moved_10_in_top_300": 39,
+   "moved_10_in_top_300": 38,
    "largest": {
     "name": "Moksha",
     "from": 277,
@@ -218,6 +218,17 @@
    }
   },
   {
+   "provider": "baidu",
+   "services": 1,
+   "spearman": 1.0,
+   "moved_10_in_top_300": 2,
+   "largest": {
+    "name": "Neapolitan",
+    "from": 182,
+    "to": 201
+   }
+  },
+  {
    "provider": "alibaba",
    "services": 4,
    "spearman": 0.9998,
@@ -226,17 +237,6 @@
     "name": "Venetian",
     "from": 179,
     "to": 197
-   }
-  },
-  {
-   "provider": "baidu",
-   "services": 1,
-   "spearman": 1.0,
-   "moved_10_in_top_300": 2,
-   "largest": {
-    "name": "Algerian Arabic",
-    "from": 280,
-    "to": 298
    }
   },
   {
