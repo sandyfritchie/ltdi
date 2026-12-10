@@ -1904,14 +1904,23 @@ function varietyLine(names, all) {
   return all ? `${esc(names.join(', '))} <button type="button" class="linkish" data-more="0">less</button>`
              : `${esc(names.slice(0, VAR_SHOWN).join(', '))} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
 }
-// A macrolanguage's member languages, each linking to its page: "Algerian Arabic [arq], Egyptian Arabic [arz] … and 19 more"
-function memberLine(codes, all) {
+// A macrolanguage's member languages, each linking to its page: "Egyptian Arabic [arz], Sudanese Arabic [apd] … and 19 more",
+// as many as fit on two lines (fitMembers), or all of them
+function memberLine(codes, all, shown = VAR_SHOWN) {
   const ls = codes.map(c => BY[c]).filter(Boolean).sort((a, b) => (b.speakers || 0) - (a.speakers || 0) || a.name.localeCompare(b.name));
   const link = m => `<a href="#lang-${encodeURIComponent(m.code)}">${esc(m.name)}</a> [${esc(m.code)}]`;
-  const n = ls.length - VAR_SHOWN;
-  if (n <= 1) return ls.map(link).join(', ');
-  return all ? `${ls.map(link).join(', ')} <button type="button" class="linkish" data-more="0">less</button>`
-             : `${ls.slice(0, VAR_SHOWN).map(link).join(', ')} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
+  const n = ls.length - shown;
+  if (all || n <= 0) return ls.map(link).join(', ') + (all && ls.length > shown ? ' <button type="button" class="linkish" data-more="0">less</button>' : '');
+  return `${ls.slice(0, shown).map(link).join(', ')} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
+}
+// the most member languages that fit on two lines, "and N more" included
+function fitMembers(el, codes) {
+  const line = parseFloat(getComputedStyle(el).lineHeight) || 20;
+  let shown = codes.length;
+  el.innerHTML = memberLine(codes, false, shown);
+  const tooTall = () => el.getBoundingClientRect().height > line * 2.5;
+  while (shown > 1 && (tooTall() || shown === codes.length - 1)) el.innerHTML = memberLine(codes, false, --shown);  // never "and 1 more"
+  return shown;
 }
 function placePanel(l) {
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
@@ -2008,7 +2017,11 @@ async function language(code) {
   const vars = $('#vars');
   if (vars) vars.onclick = e => { const b = e.target.closest('[data-more]'); if (b) vars.innerHTML = varietyLine(varNames(l), b.dataset.more === '1'); };
   const mems = $('#mems');
-  if (mems) mems.onclick = e => { const b = e.target.closest('[data-more]'); if (b) mems.innerHTML = memberLine(l.mem, b.dataset.more === '1'); };
+  if (mems) {
+    let shown = fitMembers(mems, l.mem);
+    mems.onclick = e => { const b = e.target.closest('[data-more]'); if (!b) return;
+      if (b.dataset.more === '1') mems.innerHTML = memberLine(l.mem, true, shown); else shown = fitMembers(mems, l.mem); };
+  }
   bindTechPanel();
   bindDataPanel();
   $('#view').querySelectorAll('.lpanel .lp-face, .lpanel .lp-head').forEach(b => b.onclick = e => {
