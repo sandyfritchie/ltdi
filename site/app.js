@@ -154,7 +154,7 @@ function pickMatches(q) {
   // A language found only by another name shows that one name ("also Cantonese"), as the ranking does
   return ALL.map(l => [rank(l), l]).filter(([r]) => r < 9)
     .sort((x, y) => x[0] - y[0] || (y[1].speakers || 0) - (x[1].speakers || 0)).slice(0, 12)
-    .map(([r, l]) => ({ l, also: r === 4 ? altNames(l).find(x => x.toLowerCase().includes(q)) : r === 5 ? varHit(l, q) : null }));
+    .map(([r, l]) => ({ l, also: r === 4 ? 'also ' + altNames(l).find(x => x.toLowerCase().includes(q)) : r === 5 ? 'including ' + varHit(l, q) : null }));
 }
 (function wirePickers() {
   const listOf = inp => document.getElementById(inp.id + '-list');
@@ -164,7 +164,7 @@ function pickMatches(q) {
     const ul = listOf(inp), found = pickMatches(inp.value);
     ul._found = found; ul._active = found.length ? 0 : -1;
     ul.innerHTML = found.map(({ l, also }, i) => `<li role="option" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${esc(l.name)}
-      <span class="auto">${also ? `also ${esc(also)}` : esc(l.autonym && l.autonym !== l.name ? l.autonym : '')} [${l.code}]</span></li>`).join('')
+      <span class="auto">${also ? esc(also) : esc(l.autonym && l.autonym !== l.name ? l.autonym : '')} [${l.code}]</span></li>`).join('')
       || '<li class="none" aria-disabled="true">No language found</li>';
     ul.hidden = !inp.value.trim();
     inp.setAttribute('aria-expanded', String(!ul.hidden));
@@ -1000,7 +1000,7 @@ const varHit = (l, q) => q.length >= 3 ? varNames(l).find(v => v.toLowerCase().s
 const matches = (l, q) => [l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
   || altNames(l).some(a => a.toLowerCase().includes(q)) || !!varHit(l, q);
 const altHit = (l, q) => q && ![l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
-  ? altNames(l).find(a => a.toLowerCase().includes(q)) || varHit(l, q) || null : null;
+  ? ((a, v) => a ? 'also ' + a : v ? 'including ' + v : null)(altNames(l).find(a => a.toLowerCase().includes(q)), varHit(l, q)) : null;
 
 // The key for the last column: opportunities, or the chosen provider's support
 const rankKey = () => provider === 'All'
@@ -1060,7 +1060,7 @@ function ranking() {
     $('#rows').innerHTML = rows.map(l => `
       <tr data-code="${l.code}">
         <td class="rank"${rankTitle(l) ? ` title="${esc(rankTitle(l))}"` : ''}>${rankLabel(l)}</td>
-        <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><a class="lname" href="${LH(l.code)}">${esc(l.name)}</a><div class="auto">${altHit(l, q) ? `also ${esc(altHit(l, q))}` : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
+        <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><a class="lname" href="${LH(l.code)}">${esc(l.name)}</a><div class="auto">${altHit(l, q) ? esc(altHit(l, q)) : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
         <td class="num hide-sm hide-nar">${people(vSpk(l))}</td>
         <td class="num hide-sm">${people(vOn(l))}${vOn(l) && vSpk(l) ? ` <span class="pct p${pctBand(vOn(l) / vSpk(l))}">(${Math.round(vOn(l) / vSpk(l) * 100)}%)</span>` : ''}</td>
         <td><div class="bars" role="img" aria-label="Technology ${l.dimensions.tech.score.toFixed(2)}, data ${l.dimensions.data.score.toFixed(2)}">

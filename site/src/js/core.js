@@ -157,7 +157,7 @@ function pickMatches(q) {
   // A language found only by another name shows that one name ("also Cantonese"), as the ranking does
   return ALL.map(l => [rank(l), l]).filter(([r]) => r < 9)
     .sort((x, y) => x[0] - y[0] || (y[1].speakers || 0) - (x[1].speakers || 0)).slice(0, 12)
-    .map(([r, l]) => ({ l, also: r === 4 ? altNames(l).find(x => x.toLowerCase().includes(q)) : r === 5 ? varHit(l, q) : null }));
+    .map(([r, l]) => ({ l, also: r === 4 ? 'also ' + altNames(l).find(x => x.toLowerCase().includes(q)) : r === 5 ? 'including ' + varHit(l, q) : null }));
 }
 (function wirePickers() {
   const listOf = inp => document.getElementById(inp.id + '-list');
@@ -167,7 +167,7 @@ function pickMatches(q) {
     const ul = listOf(inp), found = pickMatches(inp.value);
     ul._found = found; ul._active = found.length ? 0 : -1;
     ul.innerHTML = found.map(({ l, also }, i) => `<li role="option" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${esc(l.name)}
-      <span class="auto">${also ? `also ${esc(also)}` : esc(l.autonym && l.autonym !== l.name ? l.autonym : '')} [${l.code}]</span></li>`).join('')
+      <span class="auto">${also ? esc(also) : esc(l.autonym && l.autonym !== l.name ? l.autonym : '')} [${l.code}]</span></li>`).join('')
       || '<li class="none" aria-disabled="true">No language found</li>';
     ul.hidden = !inp.value.trim();
     inp.setAttribute('aria-expanded', String(!ul.hidden));

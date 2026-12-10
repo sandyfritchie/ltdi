@@ -226,7 +226,7 @@ export const varHit = (l, q) => q.length >= 3 ? varNames(l).find(v => v.toLowerC
 const matches = (l, q) => [l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
   || altNames(l).some(a => a.toLowerCase().includes(q)) || !!varHit(l, q);
 const altHit = (l, q) => q && ![l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
-  ? altNames(l).find(a => a.toLowerCase().includes(q)) || varHit(l, q) || null : null;
+  ? ((a, v) => a ? 'also ' + a : v ? 'including ' + v : null)(altNames(l).find(a => a.toLowerCase().includes(q)), varHit(l, q)) : null;
 
 // The key for the last column: opportunities, or the chosen provider's support
 const rankKey = () => provider === 'All'
@@ -286,7 +286,7 @@ export function ranking() {
     $('#rows').innerHTML = rows.map(l => `
       <tr data-code="${l.code}">
         <td class="rank"${rankTitle(l) ? ` title="${esc(rankTitle(l))}"` : ''}>${rankLabel(l)}</td>
-        <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><a class="lname" href="${LH(l.code)}">${esc(l.name)}</a><div class="auto">${altHit(l, q) ? `also ${esc(altHit(l, q))}` : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
+        <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><a class="lname" href="${LH(l.code)}">${esc(l.name)}</a><div class="auto">${altHit(l, q) ? esc(altHit(l, q)) : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
         <td class="num hide-sm hide-nar">${people(vSpk(l))}</td>
         <td class="num hide-sm">${people(vOn(l))}${vOn(l) && vSpk(l) ? ` <span class="pct p${pctBand(vOn(l) / vSpk(l))}">(${Math.round(vOn(l) / vSpk(l) * 100)}%)</span>` : ''}</td>
         <td><div class="bars" role="img" aria-label="Technology ${l.dimensions.tech.score.toFixed(2)}, data ${l.dimensions.data.score.toFixed(2)}">
