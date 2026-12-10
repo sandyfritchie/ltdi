@@ -2940,7 +2940,6 @@ cmn,cmn,Guangxi Nanning (Pinghua),Pinghua: Guangxi Nanning,cn,"China, Guangxi Zh
 cmn,cmn,Guiliu,Guiliu,cn,"China, Guangxi Zhuang",6039,zh-Hans-x-HIS06039,,Chinese: Guangxi; Chinese: Guiliu; Chinese: Guiliu Guangxi; Chinese: Hua; Chinesisch; Guanhua; Guoyu; Hanyu; Hoton; Huayu; Hui; Hui-Zu; Hytad; Kuoyu; Mandarin; Northern Chinese; Putonghua; Qotong; Standard Chinese; Xui; กุยเลียว; 中文; 官話：北方話; 桂柳话,rolv
 cmn,cmn,Guiyanghua,Mandarin: Guiyanghua,cn,"China, Guizhou",4574,zh-Hans-x-HIS04574,guiy1236,"Chinese, Mandarin: Guizhou; Chuanlan; Guiyanghua; 官話：北方話; 穿兰; 穿蘭; 穿青",rolv; glottolog
 cmn,cmn,Ha'erbin,Ha'erbin Mandarin,,,,,haer1234,,glottolog
-cmn,cmn,Hankow,Chinese: Hankow,cn,China,19404,zh-Hans-x-HIS19404,,,rolv
 cmn,cmn,Hefei,Hefei Mandarin,,,,,hefe1234,,glottolog
 cmn,cmn,Huabei,"Chinese, Mandarin: Huabei Guanhua",cn,China,8835,zh-Hans-x-HIS08835,,Huabei Guanhua; Northern Mandarin,rolv
 cmn,cmn,Huang Yuan,Chinese: Huang Yuan,cn,"China, Qinghai",6238,zh-Hans-x-HIS06238,,Huang Yuan; จีน หวงเยวียน; 官話：北方話; 汉语：湟源话; 漢語：湟源話,rolv
@@ -2961,8 +2960,7 @@ cmn,cmn,Lanzhou,Lanzhou Mandarin,,,,,lanz1234,,glottolog
 cmn,cmn,Liansan,Chinese: Liansan,cn,"China, Guangdong, Liansan xian",6143,zh-Hans-x-HIS06143,,Liansan; Liansan Chinese; Liansanhua; จีน เหลียนซาน; 汉: 连山; 漢:連山,rolv
 cmn,cmn,Ling Lang,Mandarin: Ling Lang,cn,"China, Yunnan",22432,zh-Hans-x-HIS22432,,Ling Lang Mandarin,rolv
 cmn,cmn,Min Zhou,Chinese: Min Zhou,cn,"China, Gansu",6239,zh-Hans-x-HIS06239,,Min Zhou; จีน มินโจ; 官話：北方話; 汉:岷州; 漢:岷州,rolv
-cmn,cmn,Nanjing,Nanjing Mandarin,,,,,nanj1234,,glottolog
-cmn,cmn,Nanking,Chinese: Nanking,cn,"China, Jiangsu",19407,zh-Hans-x-HIS19407,,,rolv
+cmn,cmn,Nanjing,Chinese: Nanking,cn,"China, Jiangsu",19407,zh-Hans-x-HIS19407,nanj1234,Nanking,rolv; glottolog
 cmn,cmn,Ningxia,Chinese: Ningxia,cn,"China, Ningxia Hui",4665,zh-Hans-x-HIS04665,ning1279,"Chinese, Mandarin: Ningxia; Ningxia; Ningxia Hua; Sinan: Yinchuan; จีน หนิงเซีย; 官話：北方話",rolv; glottolog
 cmn,cmn,Qingdao,Qingdao Mandarin,,,,,qing1240,,glottolog
 cmn,cmn,Qinghai (Hui),Hui: Qinghai,cn,"China, Qinghai, Xining (Hsi-ning)",22371,zh-Hans-x-HIS22371,,"Hui Zu: Chinghai; Huizu, Xining",rolv
@@ -2974,7 +2972,7 @@ cmn,cmn,Taiwan,Mandarin: Taiwan,tw,Taiwan,5127,zh-Hans-x-HIS05127,taib1240,"Chin
 cmn,cmn,Thongxin (Ningxia),Chinese: Ningxia: Thongxin,cn,"China, Ningxia Hui",4684,zh-Hans-x-HIS04684,,"Chinese, Mandarin: Thongxin; Thongxin; 回; 官話：北方話",rolv
 cmn,cmn,Tianjin,Tianjin Mandarin,,,,,tian1238,,glottolog
 cmn,cmn,Wenshan,"Chinese, Mandarin: Wenshan",cn,"China, Yunnan, Wenshan Zhuang Miao",6482,zh-Hans-x-HIS06482,,"Chinese, Wenshan; Chinese: Wenshan; Wenshan; 官話：北方話; 汉, 普通话, 国语, 文山; 漢, 普通話, 國語, 文山",rolv
-cmn,cmn,Wuhan,Wuhan Mandarin,,,,,wuha1234,,glottolog
+cmn,cmn,Wuhan,Chinese: Hankow,cn,China,19404,zh-Hans-x-HIS19404,wuha1234,Hankow,rolv; glottolog
 cmn,cmn,Wulumuqi,Wulumuqi Mandarin,,,,,wulu1243,,glottolog
 cmn,cmn,Xi'an,Xi'an Mandarin,,,,,xian1253,,glottolog
 cmn,cmn,Xibei,"Chinese, Mandarin: Xibei Guanhua",cn,"China, Xinjiang Uyghur",8838,zh-Hans-x-HIS08838,,Northwestern Mandarin; Xibei Guanhua,rolv

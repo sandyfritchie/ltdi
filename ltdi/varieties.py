@@ -67,6 +67,8 @@ def historical(name: str, lang: set[str]) -> bool:
 
 # other names for a language that its varieties' names carry: Guanhua is Mandarin ("Beijing Guanhua" is Beijing)
 OTHER_NAMES = {"cmn": ["Mandarin", "Guanhua"]}
+# a ROLV variety under an older spelling of a Glottolog one's name: listed once, as the newer, the older among its other names
+OLDER_SPELLING = {"cmn": {"Hankow": "Wuhan", "Nanking": "Nanjing"}}
 
 
 def without_language(name: str, languages: list[str]) -> str:
@@ -204,8 +206,11 @@ def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
             row = {"language": code or "", "iso_639_3": iso, "name": without_language(name, lnames[iso]) if name else "", "source_name": r["VarietyName"],
                    "country": r["CountryCode"].lower(), "location": r["LocationName"], "rolv_code": r["ROLVCode"],
                    "language_tag": r["LanguageTag"], "glottocode": "", "other_names": "; ".join(r["alt"]), "sources": "rolv"}
+            if new := OLDER_SPELLING.get(iso, {}).get(row["name"]):
+                row["other_names"] = "; ".join(filter(None, [row["name"], row["other_names"]]))
+                row["name"] = new
             rows.append(row)  # one that is only the language's name is matched, then left out
-            for n in [r["VarietyName"], _prefix(r["VarietyName"])[1], *r["alt"], *(_prefix(a)[1] for a in r["alt"])]:
+            for n in [r["VarietyName"], _prefix(r["VarietyName"])[1], row["name"], *r["alt"], *(_prefix(a)[1] for a in r["alt"])]:
                 k = key(n, drop)
                 if k:
                     seen.setdefault(k, row)
