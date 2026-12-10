@@ -65,6 +65,10 @@ def historical(name: str, lang: set[str]) -> bool:
     return 0 < i < len(w) and set(w[i:]) <= lang
 
 
+# other names for a language that its varieties' names carry: Guanhua is Mandarin ("Beijing Guanhua" is Beijing)
+OTHER_NAMES = {"cmn": ["Mandarin", "Guanhua"]}
+
+
 def without_language(name: str, languages: list[str]) -> str:
     """The variety's name without its language's, so a list doesn't repeat it: "Kenyan English" is Kenyan,
     "Ijebu Yoruba" Ijebu, "Spanish of Equatorial Guinea" Equatorial Guinea. Empty for a name that is only
@@ -186,6 +190,8 @@ def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
         lnames[iso].append(rs[0]["LanguageName"])
     for iso, gs in G.items():
         lnames[iso].append(glot_name.get(gs[0]["Language_ID"], ""))
+    for iso, names in OTHER_NAMES.items():
+        lnames[iso] += names
     out, report = [], []
     rolv_keys: dict[str, dict[str, str]] = {}  # every ROLV name and other name -> ISO, for the other-language check
     for iso in sorted(set(R) | set(G)):
