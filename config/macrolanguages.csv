@@ -1,5 +1,5 @@
 macro,unit,absorbs,label_to,note
-ar,macro,arb,,"Vendors label Modern Standard Arabic [arb] as Arabic [ar], and LinguaMeta's speaker count sits on the macrolanguage. Spoken varieties (Egyptian, Levantine and others) are languages of their own."
+ar,macro,arb,,Vendors label Modern Standard Arabic [arb] as Arabic [ar].
 sw,macro,swh,,The speaker count sits on the macrolanguage. Congo Swahili (swc) is separate.
 om,macro,gaz,,Vendors label West Central Oromo [gaz] as Oromo [om].
 qu,macro,quy quz,,Vendors label Ayacucho [quy] and Cusco Quechua [quz] as Quechua [qu]. Other Quechuas are separate.
