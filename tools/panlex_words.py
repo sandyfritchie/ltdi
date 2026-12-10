@@ -12,12 +12,18 @@ with one of its meanings), as counted on the site:
   variety           the PanLex variety (mxk-000)
   meaning           the PanLex meaning ID, which ties the row to every other language with that meaning
 
-The third column is for the language, besides English, that translates the most entries English doesn't:
-of the language's regional languages (official, or official in practice, in a country where it's spoken,
-or used by at least a quarter of that country's people, by Unicode CLDR's territory data) and a few
-widely used languages its sources often translate into (MAJOR). A regional language within
-REGIONAL_MARGIN of the best is preferred. Where English translates everything, it's the regional
-language that translates the most; where nothing does, the column is left out.
+The third column is for a regional language: one official (or official in practice) in a country where
+the language is spoken, or used by at least a quarter of that country's people, by Unicode CLDR's
+territory data; of those that translate any of its entries, the one that translates the most entries
+English doesn't, then the most entries. Where none translates any, it's a widely used language its
+sources often translate into (MAJOR), if that translates at least MAJOR_SHARE of the entries English
+doesn't cover; otherwise the column is left out. (A widely used language that fills only a few gaps
+is no use: often they're from a short word list shared with it, like the ASJP lists below.)
+
+Rows come variety by variety, the variety with the most entries first, then alphabetically (ignoring
+marks before the first letter, like the hyphen of a suffix). Some
+smaller varieties are short word lists in ASJP's ASCII transcription (the Automated Similarity
+Judgment Program: "C""ini" for Oromo ch'inni, "louse"), as PanLex holds them.
 
 Languages over MAX_ENTRIES are left out: they have dictionaries of their own, and the file would be
 too large to be useful. Their pages link to the dump's file instead.
@@ -35,6 +41,7 @@ About 4 GB of downloads and some minutes of DuckDB (pip install duckdb), so it r
 from __future__ import annotations
 
 import argparse
+import hashlib
 import csv
 import json
 import shutil
@@ -53,9 +60,9 @@ from ltdi.demand import STATUS, _territories  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "sandyfritchie/ltdi"
 MAX_ENTRIES = 1_000_000
-MIN_REGIONAL_BYTES = 1_000_000   # a regional language needs a dictionary of some size: about 20,000 entries
+MIN_REGIONAL_BYTES = 100_000    # a regional language needs a dictionary of some size: about 2,000 entries
 SHARE = 25                       # or used by this share of a country's people, %
-REGIONAL_MARGIN = 0.8
+MAJOR_SHARE = 0.1
 # widely used languages that PanLex's sources often translate into, besides English
 MAJOR = ["deu", "fra", "spa", "por", "rus", "cmn", "arb", "ind", "zsm", "hin", "swh", "jpn", "ita", "nld", "tur",
          "pes", "tha", "vie", "kor"]
@@ -76,12 +83,13 @@ def asset_url(code: str) -> str:
 def targets() -> dict[str, tuple[str, int]]:
     """{LTDI code: (PanLex file stem, entries)} for every language the site counts PanLex entries for."""
     out = {}
+    # the dump's file for each: from the last build's list once the links point at the word lists, or the link
+    stems = {r["language"]: r["file"] for r in csv.DictReader(open(INDEX, newline="", encoding="utf-8"))} if INDEX.exists() else {}
     for r in csv.DictReader(open(ROOT / "data/records/panlex.csv", newline="", encoding="utf-8")):
         if r["value"] in ("", "0") or r["language"] == "*":
             continue
         entries = int(r["note"].split(" in ")[1].split(" entries")[0].replace(",", ""))
-        uid = r["url"].rsplit("/", 1)[-1]
-        out[r["language"]] = (uid.split("-")[0], entries)
+        out[r["language"]] = (stems.get(r["language"]) or r["url"].rsplit("/", 1)[-1].split("-")[0].removesuffix(".tsv"), entries)
     return out
 
 
@@ -171,12 +179,11 @@ def build(cache: Path, out: Path, only: set[str] | None = None) -> list[dict]:
                      lambda s: s.t), 1, {SYNONYMS}), '; ') AS tr
                    FROM o GROUP BY stem, meaning""")
 
-    # The third language: the one that translates the most entries English doesn't (then the most entries),
-    # of the language's regional languages and a few widely used ones; a regional language within
-    # REGIONAL_MARGIN of the best is preferred. Where English translates everything, the regional language
-    # that translates the most; where nothing does, none.
+    # The third language (see the top): a regional language that translates any entries, or else a widely
+    # used one that fills at least MAJOR_SHARE of the entries English doesn't cover
     db.execute("""CREATE OR REPLACE TABLE te AS SELECT t.stem, t.meaning, e.meaning IS NOT NULL AS en
                   FROM t LEFT JOIN (SELECT meaning FROM g3 WHERE stem = 'eng') e ON e.meaning = t.meaning""")
+    gaps = dict(db.execute("SELECT stem, count(*) FILTER (WHERE NOT en) FROM te GROUP BY stem").fetchall())
     got: dict[str, dict[str, tuple[int, int]]] = {}
     for stem, other, added, total in db.execute("""SELECT te.stem, g3.stem, count(*) FILTER (WHERE NOT te.en), count(*)
                                                    FROM te JOIN g3 ON g3.meaning = te.meaning AND g3.stem <> 'eng'
@@ -184,16 +191,10 @@ def build(cache: Path, out: Path, only: set[str] | None = None) -> list[dict]:
         got.setdefault(stem, {})[other] = (added, total)
     choice: dict[str, str] = {}
     for code, (stem, _) in tg.items():
-        regional = set(cands[code]) - {stem}
-        scores = {o: v for o, v in got.get(stem, {}).items() if o != stem and (o in regional or o in majors)}
-        if not scores:
-            continue
-        best = max(v[0] for v in scores.values())
-        if best:
-            near = {o: v for o, v in scores.items() if o in regional and v[0] >= REGIONAL_MARGIN * best}
-            pool = near or scores
-        else:
-            pool = {o: v for o, v in scores.items() if o in regional and v[1]}
+        scores = {o: v for o, v in got.get(stem, {}).items() if o != stem}
+        pool = {o: v for o, v in scores.items() if o in cands[code] and v[1]}
+        if not pool:
+            pool = {o: v for o, v in scores.items() if o in majors and gaps.get(stem) and v[0] >= MAJOR_SHARE * gaps[stem]}
         if pool:
             choice[code] = max(pool, key=lambda o: (pool[o], o))
 
@@ -201,10 +202,11 @@ def build(cache: Path, out: Path, only: set[str] | None = None) -> list[dict]:
     db.execute("CREATE OR REPLACE TABLE ch (stem VARCHAR, other VARCHAR)")
     if choice:
         db.executemany("INSERT INTO ch VALUES (?, ?)", [(tg[c][0], o) for c, o in choice.items()])
-    db.execute("""CREATE OR REPLACE TABLE f AS SELECT t.stem, t.txt, e.tr AS en, x.tr AS third, t.variety, t.meaning
+    db.execute("""CREATE OR REPLACE TABLE f AS SELECT t.stem, t.txt, e.tr AS en, x.tr AS third, t.variety, t.meaning,
+                  count(*) OVER (PARTITION BY t.stem, t.variety) AS vn
                   FROM t LEFT JOIN g3 e ON e.stem = 'eng' AND e.meaning = t.meaning
                   LEFT JOIN ch ON ch.stem = t.stem LEFT JOIN g3 x ON x.stem = ch.other AND x.meaning = t.meaning
-                  ORDER BY t.stem, t.txt, t.meaning""")
+                  ORDER BY t.stem""")
     stats = {r[0]: r[1:] for r in db.execute("""SELECT stem, count(*), count(en), count(third),
                                                 count(*) FILTER (WHERE en IS NOT NULL OR third IS NOT NULL)
                                                 FROM f GROUP BY stem""").fetchall()}
@@ -217,7 +219,8 @@ def build(cache: Path, out: Path, only: set[str] | None = None) -> list[dict]:
         r = choice.get(code)
         rname = langs.get(stem_name.get(r, ""), {}).get("name", r) if r else ""
         cols = [f"txt AS {q(name)}", "en AS English"] + ([f"third AS {q(rname)}"] if r else []) + ["variety", "meaning"]
-        db.execute(f"COPY (SELECT {', '.join(cols)} FROM f WHERE stem = '{stem}' ORDER BY txt, meaning) "
+        db.execute(f"COPY (SELECT {', '.join(cols)} FROM f WHERE stem = '{stem}' "
+                   f"ORDER BY vn DESC, variety, regexp_replace(lower(txt), '^[^\\pL]+', ''), txt, meaning) "
                    f"TO '{out / ASSET.format(code=code)}' (HEADER, DELIMITER ',')")
         n, en, rg, either = stats[stem]
         index.append({"language": code, "file": stem, "entries": n, "english": en, "third": rname,
@@ -263,7 +266,8 @@ Built by tools/panlex_words.py."""
 
 
 # GitHub allows about 500 uploads an hour (its secondary rate limit), so files go up one at a time, spaced
-# out, and those already there at the same size are skipped: a run that stops partway can be run again
+# out, and those already there with the same content (GitHub's SHA-256) are skipped: a run that stops
+# partway can be run again
 SPACING = 7.5
 
 
@@ -279,13 +283,13 @@ def upload(out: Path, index: list[dict]) -> None:
         rid = subprocess.run(["gh", "api", f"repos/{REPO}/releases/tags/{tag}", "--jq", ".id"],
                              check=True, capture_output=True, text=True).stdout.strip()
         have = dict(line.split("\t") for line in subprocess.run(
-            ["gh", "api", "--paginate", f"repos/{REPO}/releases/{rid}/assets?per_page=100", "--jq", '.[] | "\\(.name)\t\\(.size)"'],
+            ["gh", "api", "--paginate", f"repos/{REPO}/releases/{rid}/assets?per_page=100", "--jq", '.[] | "\\(.name)\t\\(.digest)"'],
             check=True, capture_output=True, text=True).stdout.split("\n") if line)
         for r in index:
             if release_for(r["language"]) != tag:
                 continue
             path = out / ASSET.format(code=r["language"])
-            if have.get(path.name) == str(path.stat().st_size):
+            if have.get(path.name) == "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest():
                 continue
             for attempt in range(10):
                 if not subprocess.run(["gh", "release", "upload", tag, "-R", REPO, "--clobber", str(path)]).returncode:
