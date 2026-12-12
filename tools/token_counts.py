@@ -1,7 +1,8 @@
 """Counts how many tokens open tokenizers need for the same text in each language as in English.
 
 Text: FLORES+ dev (997 sentences, the same in every language) where a language has it; otherwise the
-Universal Declaration of Human Rights from Unicode's UDHR project, compared article by article with the
+Universal Declaration of Human Rights from the UDHR in XML project (github.com/eric-muller/udhr, formerly
+hosted by Unicode), compared article by article with the
 English text, so a translation missing articles is compared on the ones it has. Text is normalised to NFC
 and counted without special tokens.
 
@@ -12,18 +13,15 @@ TOK <tab> source <tab> label <tab> tokenizer <tab> tokens <tab> English tokens <
 
 from __future__ import annotations
 
-import io
 import json
 import os
 import sys
 import unicodedata
-import urllib.request
 import xml.etree.ElementTree as ET
-import zipfile
 
 FLORES = "openlanguagedata/flores_plus"
 FLORES_COMMIT = "286d1e920e5ad8cf3a5bbbb5baac111d13d082de"  # as ltdi/collectors/flores_plus.py
-UDHR_ZIP = "https://www.unicode.org/udhr/assemblies/udhr_xml.zip"
+UDHR_DIR = "udhr/data/udhr"  # a clone of https://github.com/eric-muller/udhr, made by the workflow
 # open tokenizers only: no terms to accept (tiktoken's o200k is GPT-4o's, GPT-5's and gpt-oss's)
 HF_TOKENIZERS = {
     "qwen3": "Qwen/Qwen3-8B",
@@ -71,31 +69,32 @@ def flores() -> dict[str, list[str]]:
 
 
 def udhr() -> dict[str, dict[int, str]]:
-    """{label: {article: text}}, label = '<iso639-3>|<bcp47>|<key>'"""
-    data = urllib.request.urlopen(urllib.request.Request(UDHR_ZIP, headers={"User-Agent": "ltdi-collector/0.1"}), timeout=120).read()
+    """{label: {article: text}}, label = '<iso639-3>|<bcp47>|<script>|<key>|<stage>'"""
+    import glob
+    stage = {}
+    for e in ET.parse(os.path.join(UDHR_DIR, "index.xml")).getroot().iter():
+        if e.tag.split("}")[-1] == "udhr" and e.get("f"):
+            stage[e.get("f")] = e.get("stage", "")
     out = {}
-    with zipfile.ZipFile(io.BytesIO(data)) as z:
-        for name in z.namelist():
-            if not name.endswith(".xml") or "index" in name:
+    for path in sorted(glob.glob(os.path.join(UDHR_DIR, "udhr_*.xml"))):
+        try:
+            root = ET.parse(path).getroot()
+        except ET.ParseError:
+            continue
+        a = {k.split("}")[-1]: v for k, v in root.attrib.items()}
+        arts = {}
+        for art in root.iter():
+            if art.tag.split("}")[-1] != "article":
                 continue
             try:
-                root = ET.fromstring(z.read(name))
-            except ET.ParseError:
+                n = int(art.get("number"))
+            except (TypeError, ValueError):
                 continue
-            a = {k.split("}")[-1]: v for k, v in root.attrib.items()}
-            arts = {}
-            for art in root.iter():
-                if art.tag.split("}")[-1] != "article":
-                    continue
-                try:
-                    n = int(art.get("number"))
-                except (TypeError, ValueError):
-                    continue
-                text = nfc(" ".join(t.strip() for t in art.itertext() if t.strip()))
-                if text:
-                    arts[n] = text
-            label = "|".join([a.get("iso639-3", ""), a.get("lang", ""), a.get("key", name.rsplit("/", 1)[-1][5:-4])])
-            out[label] = arts
+            text = nfc(" ".join(t.strip() for t in art.itertext() if t.strip()))
+            if text:
+                arts[n] = text
+        key = a.get("key", os.path.basename(path)[5:-4])
+        out["|".join([a.get("iso639-3", ""), a.get("lang", ""), a.get("iso15924", ""), key, stage.get(key, "")])] = arts
     return out
 
 
@@ -112,7 +111,7 @@ def main() -> None:
         for name, count in toks.items():
             print(f"TOK\tflores\t{label}\t{name}\t{count(t)}\t{count(e)}\t{len(sents)}", flush=True)
     ud = udhr()
-    eng_key = next(k for k in ud if k.split("|")[2] == "eng")
+    eng_key = next(k for k in ud if k.split("|")[3] == "eng")
     english = ud.pop(eng_key)
     print(f"UDHR\t{len(ud)} texts", flush=True)
     for label, arts in sorted(ud.items()):

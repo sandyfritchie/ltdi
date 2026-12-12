@@ -19,7 +19,9 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install
-        run: pip install --quiet tiktoken tokenizers huggingface_hub
+        run: |
+          pip install --quiet tiktoken tokenizers huggingface_hub
+          git clone --depth 1 --quiet https://github.com/eric-muller/udhr udhr
       - name: Count
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}  # FLORES+ is gated
