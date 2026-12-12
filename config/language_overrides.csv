@@ -1,12 +1,12 @@
 code,name,autonym,region,origin,speakers,countries,scripts,absorbs,note,why
 en,English,,Europe,gb,,us:319000000 in:252000000 pk:117000000 ng:113000000 ph:70000000 gb:64000000 tz:7660000 ca:32000000 bd:29000000 sd au:24000000 id:23000000 th:19000000 za:18000000 mw:13000000 cm:11000000 ke:10000000 my:6900000 gh:6200000 zw:6100000 sg:5800000 ie:5100000 mg:4900000 nz:4800000 lr:4200000 hk:3700000 er pg:3600000 ss:2900000 jm:2800000 zm:2800000 lk:2300000 sl:2300000 bw:1900000 rw:1900000 ug:1700000 pr:1600000 tt:1100000 mu:990000 fj:880000 sz:880000 gm:870000 gy:750000 sb:690000 ls:530000 bz:400000 mt:400000 bs:340000 bb:290000 vu:250000 na:180000 gu:150000 lc:150000 gd:110000 ki:110000 vc:97000 je:96000 im:90000 ag:84000 vi:80000 mh:36000 dm:70000 gg:67000 bm:66000 ky:61000 fm:58000 tc:55000 kn:53000 mp:50000 as:48000 vg:37000 sc:36000 sx:30000 to:30000 gi:24000 ai:17000 nr:9400 ck:8600 bn:7900 sh:5400 ws:4300 io:2000 ms:3500 fk:2800 pw:1900 nf:1700 cx:1400 tk:1300 nu:1100 tv:1100 cc:100 pn:46 bi bq cw gs hm,,,,"Tanzania: 7.66 million (NBS Tanzania and OCGS Zanzibar, 2022 Population and Housing Census); Sudan and Eritrea have no source figure; Marshall Islands capped at its population; British Indian Ocean Territory capped at its non-permanent population"
 cmn,Mandarin Chinese,,,,,,,,,
-es,Spanish,,Europe,es,,mx:107000000 es:50000000 co:46000000 ar:45000000 ph:567000 us:32000000 pe:23000000 ve:23000000 cl:18000000 ec:16000000 gt:16000000 cu:11000000 do:8200000 hn:7200000 bo:7100000 sv:5800000 cr:4800000 ni:4800000 uy:3000000 pr:2800000 pa:2700000 gq:730000 py:230000,,,,"Philippines: 567,000 speakers (Instituto Cervantes, El español en el mundo 2024: 4,584 native and 562,337 of limited competence), not LinguaMeta's 34 million"
+es,Spanish,,Europe,es,,mx:107000000 es:50000000 co:46000000 ar:45000000 ph:567000 us:32000000 pe:23000000 ve:23000000 cl:18000000 ec:16000000 gt:16000000 cu:11000000 do:8200000 hn:7200000 bo:7100000 sv:5800000 cr:4800000 ni:4800000 uy:3000000 pr:2800000 pa:2700000 gq:730000 py:230000 ad aw sx,,,,"Philippines: 567,000 speakers (Instituto Cervantes, El español en el mundo 2024: 4,584 native and 562,337 of limited competence), not LinguaMeta's 34 million; Andorra, Aruba and Sint Maarten from the CIA World Factbook (40%, 14% and 13%), no figure"
 hi,Hindi,,,,,,,,,
 ar,Arabic,,Rest of Asia,sa,,,,,,
 fr,French,,Europe,fr,,+dz:14904000 +ma:13457000 +tn:6321000 +mf:25000 +mq:350000,,,,Saint Martin and Martinique capped at their populations
 bn,Bengali,,,,,,,,,
-pt,Portuguese,,Europe,pt,,+cv +mz +gw +st,,,,"Official in Mozambique, Guinea-Bissau and São Tomé and Príncipe (CLDR); missing from LinguaMeta"
+pt,Portuguese,,Europe,pt,,+cv +mz +gw +st +lu,,,,"Official in Mozambique, Guinea-Bissau and São Tomé and Príncipe (CLDR); missing from LinguaMeta; Luxembourg: 15% (CIA World Factbook)"
 ru,Russian,,,ru,,,,,,
 ja,Japanese,,,,,,,,,
 id,Indonesian,,,,,,,,,
@@ -287,3 +287,5 @@ sr,,,,,,+xk,,,,Official in Kosovo (CLDR)
 ff,,,,,,+gn +ng +ne +bf +mr +gm +gw,,,,"Fula is spoken across West Africa, largest in Guinea; LinguaMeta lists only Cameroon, Mali and Senegal"
 cnr,,,,,,,latn cyrl,,,"Constitution of Montenegro 2007, article 13: Cyrillic and Latin are equal"
 tvx,,,,,,tw,,,,"Taivoan is a Formosan language of Taiwan (ISO 639-3, Glottolog family); LinguaMeta issue #31"
+sm,,,,,,+tk,,,,Tokelau: 27% (CIA World Factbook)
+tvl,,,,,,+tk,,,,Tokelau: 11% (CIA World Factbook)

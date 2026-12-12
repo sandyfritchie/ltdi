@@ -95939,6 +95939,21 @@
     "code": "py",
     "name": "Paraguay",
     "speakers": 230000
+   },
+   {
+    "code": "ad",
+    "name": "Andorra",
+    "speakers": null
+   },
+   {
+    "code": "aw",
+    "name": "Aruba",
+    "speakers": null
+   },
+   {
+    "code": "sx",
+    "name": "Sint Maarten",
+    "speakers": null
    }
   ],
   "region": "Europe",
@@ -273164,6 +273179,11 @@
     "speakers": null
    },
    {
+    "code": "lu",
+    "name": "Luxembourg",
+    "speakers": null
+   },
+   {
     "code": "ad",
     "name": "Andorra",
     "speakers": null,
@@ -300634,6 +300654,11 @@
     ]
    },
    {
+    "code": "tk",
+    "name": "Tokelau",
+    "speakers": null
+   },
+   {
     "code": "as",
     "name": "American Samoa",
     "speakers": null,
@@ -300657,6 +300682,7 @@
   "fact_sources": {
    "countries": [
     "linguameta",
+    "correction",
     "glottolog"
    ],
    "scripts": [
@@ -336973,6 +336999,11 @@
     ]
    },
    {
+    "code": "tk",
+    "name": "Tokelau",
+    "speakers": null
+   },
+   {
     "code": "fj",
     "name": "Fiji",
     "speakers": null,
@@ -337014,6 +337045,7 @@
   "fact_sources": {
    "countries": [
     "linguameta",
+    "correction",
     "glottolog"
    ],
    "scripts": [
