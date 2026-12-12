@@ -10,9 +10,9 @@ reached from here), whose output is saved as data/token_counts.tsv:
   - FLORES+ dev (997 sentences, the same in every language), at the commit flores_plus.py pins; or, for a
     language without it, the Universal Declaration of Human Rights from the UDHR in XML project, stage 4
     texts, counted on the articles the translation shares with English (at least 10 of the 30).
-  - The tokenizers of open models: Qwen3, DeepSeek-V3, Mistral NeMo (Tekken) and Phi-4/OLMo 2, which use the
-    same tokenizer (cl100k) and count once. OpenAI's o200k is counted too, to check the numbers against
-    Ndimi's "Every Language Counts" (Lao 8.26×, Amharic 5.88×), but isn't part of the median.
+  - The tokenizers of open models: GPT-OSS (o200k), Qwen3, DeepSeek-V3, Mistral NeMo (Tekken) and Phi-4/OLMo 2,
+    which use the same tokenizer (cl100k) and count once. o200k matches Ndimi's "Every Language Counts"
+    (Lao 8.26×, Amharic 5.91× against their 5.88×).
 
 Where several texts map to one language, the UDHR text is the one the language page shows (udhr.py), and
 otherwise the one kept is in the language's main script, then the language itself rather than a variety of
@@ -35,9 +35,9 @@ from .flores_plus import URL as FLORES_URL
 COUNTS = DATA / "token_counts.tsv"
 UDHR_URL = "https://github.com/eric-muller/udhr"
 # tokenizer in the counts -> its name on the site; None: not in the median
-TOKENIZERS = {"qwen3": "Qwen3", "deepseek-v3": "DeepSeek-V3", "mistral-tekken": "Mistral NeMo (Tekken)",
-              "phi-4": "Phi-4 and OLMo 2 (cl100k)", "olmo-2": None, "o200k": None}
-URLS = {"qwen3": "https://huggingface.co/Qwen/Qwen3-8B", "deepseek-v3": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+TOKENIZERS = {"o200k": "GPT-OSS (o200k)", "qwen3": "Qwen3", "deepseek-v3": "DeepSeek-V3", "mistral-tekken": "Mistral NeMo (Tekken)",
+              "phi-4": "Phi-4 and OLMo 2 (cl100k)", "olmo-2": None}
+URLS = {"o200k": "https://huggingface.co/openai/gpt-oss-20b", "qwen3": "https://huggingface.co/Qwen/Qwen3-8B", "deepseek-v3": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
         "mistral-tekken": "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407",
         "phi-4": "https://huggingface.co/microsoft/phi-4"}
 

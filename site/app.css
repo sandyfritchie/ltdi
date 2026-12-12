@@ -667,7 +667,11 @@ a.tile:hover { border-color: var(--muted); }
 .dtile.tk.open > .dt-btn { flex: none; background: color-mix(in srgb, var(--c) 7%, var(--surface)); border-radius: 6px 6px 0 0; }
 .dt-body { padding: 0 12px 12px; }
 .dt-body .tiles { margin-top: 12px; grid-template-columns: repeat(auto-fill, minmax(min(200px, 46%), 1fr)); }  /* parts' names and figures need a little more room than services' */
-@media (max-width: 560px) { .tiles, .dt-body .tiles { grid-template-columns: minmax(0, 1fr); } }  /* a service's name and kind need the width */
+/* a technology's services, five across as the data figures are */
+.tk .dt-body .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 960px) { .tk .dt-body .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .tk .dt-body .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .tiles, .dt-body .tiles, .tk .dt-body .tiles { grid-template-columns: minmax(0, 1fr); } }  /* a service's name and kind need the width */
 .dt-h { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .dt-h b { font-weight: 600; font-size: 14px; min-width: 0; }
 .dt-v { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--c); font-variant-numeric: tabular-nums; }
