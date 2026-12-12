@@ -1273,6 +1273,8 @@ const TILE_KIND = { mt_alibaba: 'Qwen-MT', mt_open_mint: 'Open, hosted', mt_open
 // and shorter descriptions: no bracketed detail, benchmark year or long product name (all in the sources below)
 const tileKind = k => k.replace(/ \(.*\)$/, '').replace(/, \d{4}$/, '').replace('Open model language list', 'Model language list')
   .replace('Live Translate and Interpreter', 'Live Translate').replace('AfroBench translation', 'AfroBench').replace('BOUQuET translation', 'BOUQuET');
+// what a benchmark tested, above the model with its best result ("Best at translation")
+const BEST_WHAT = { llm_global_piqa: 'reasoning', llm_bouquet: 'translation' };
 function svcTile(id, facts) {  // a language's own support only: a written standard's is on the standard's page
   const f = facts[id];
   let [name, kind, prov] = SVC[id] || [id, '', ''];
@@ -1282,7 +1284,7 @@ function svcTile(id, facts) {  // a language's own support only: a written stand
   const best = !prov && f && MEASURED_IDS.has(id) && (f.source || '').match(/^[^:]+: (.+) \(\d{4}\)$/);
   if (best) name = best[1];
   const pv = prov ? ` data-prov="${prov}" style="--p:var(--prov-${prov})"` : '';
-  const by = prov ? `<span class="by">${esc(PROV_ALL[prov] || prov)}</span>` : best ? '<span class="by">Best result</span>' : '';
+  const by = prov ? `<span class="by">${esc(PROV_ALL[prov] || prov)}</span>` : best ? `<span class="by">${BEST_WHAT[id] ? `Best at ${BEST_WHAT[id]}` : 'Best result'}</span>` : '';
   if (!f) return `<div class="tile off"${pv}><span class="mark" aria-hidden="true">–</span><div>${by}<b>${esc(name)}</b><small>Not in ${esc(kind)}</small></div></div>`;
   const on = f.unit === 'bool' ? !!f.value : true;
   const lo = !on && LISTED_ONLY.has(id);  // an app's language setting: absence isn't a gap
