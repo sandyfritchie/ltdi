@@ -37278,6 +37278,501 @@ speech_vendors,speech locale,zh-TW,cmn,crosswalk.csv
 speech_vendors,speech locale,zho,cmn,crosswalk.csv
 speech_vendors,speech locale,zu,zu,code
 speech_vendors,speech locale,zul,zu,ISO 639-3 code
+tokens,code,aar,aa,ISO 639-3 code
+tokens,code,abk,ab,ISO 639-3 code
+tokens,code,abs,abs,code
+tokens,code,ace,ace,code
+tokens,code,acf,acf,code
+tokens,code,acm,acm,code
+tokens,code,acq,acq,code
+tokens,code,acu,acu,code
+tokens,code,ada,ada,code
+tokens,code,ady,ady,code
+tokens,code,aeb,aeb,code
+tokens,code,afr,af,ISO 639-3 code
+tokens,code,agr,agr,code
+tokens,code,aii,aii,code
+tokens,code,ajg,ajg,code
+tokens,code,als,sq,member scored with its macrolanguage
+tokens,code,alt,alt,code
+tokens,code,amc,amc,code
+tokens,code,ame,ame,code
+tokens,code,amh,am,ISO 639-3 code
+tokens,code,ami,ami,code
+tokens,code,amr,amr,code
+tokens,code,apc,apc,code
+tokens,code,apd,apd,code
+tokens,code,arb,ar,member scored with its macrolanguage
+tokens,code,arg,an,ISO 639-3 code
+tokens,code,arl,arl,code
+tokens,code,arn,arn,code
+tokens,code,ars,ars,code
+tokens,code,ary,ary,code
+tokens,code,arz,arz,code
+tokens,code,asm,as,ISO 639-3 code
+tokens,code,ast,ast,code
+tokens,code,auc,auc,code
+tokens,code,awa,awa,code
+tokens,code,ayo,ayo,code
+tokens,code,ayr,ay,member scored with its macrolanguage
+tokens,code,azb,azb,code
+tokens,code,azj,az,member scored with its macrolanguage
+tokens,code,bak,ba,ISO 639-3 code
+tokens,code,bam,bm,ISO 639-3 code
+tokens,code,ban,ban,code
+tokens,code,bax,bax,code
+tokens,code,bba,bba,code
+tokens,code,bci,bci,code
+tokens,code,bcl,bcl,code
+tokens,code,bel,be,ISO 639-3 code
+tokens,code,bem,bem,code
+tokens,code,ben,bn,ISO 639-3 code
+tokens,code,bfa,bfa,code
+tokens,code,bho,bho,code
+tokens,code,bin,bin,code
+tokens,code,bis,bi,ISO 639-3 code
+tokens,code,bjn,bjn,code
+tokens,code,blt,blt,code
+tokens,code,boa,boa,code
+tokens,code,bod,bo,ISO 639-3 code
+tokens,code,bos,bs,ISO 639-3 code
+tokens,code,bre,br,ISO 639-3 code
+tokens,code,brx,brx,code
+tokens,code,buc,buc,code
+tokens,code,bug,bug,code
+tokens,code,bul,bg,ISO 639-3 code
+tokens,code,bum,bum,code
+tokens,code,bvi,bvi,code
+tokens,code,cab,cab,code
+tokens,code,cak,cak,code
+tokens,code,cas,cas,code
+tokens,code,cat,ca,ISO 639-3 code
+tokens,code,cbi,cbi,code
+tokens,code,cbr,cbr,code
+tokens,code,cbs,cbs,code
+tokens,code,cbt,cbt,code
+tokens,code,cbu,cbu,code
+tokens,code,ccp,ccp,code
+tokens,code,ceb,ceb,code
+tokens,code,ces,cs,ISO 639-3 code
+tokens,code,cfm,cfm,code
+tokens,code,cha,ch,ISO 639-3 code
+tokens,code,chj,chj,code
+tokens,code,chk,chk,code
+tokens,code,chr,chr,code
+tokens,code,chv,cv,ISO 639-3 code
+tokens,code,cic,cic,code
+tokens,code,cjk,cjk,code
+tokens,code,cjs,cjs,code
+tokens,code,cjy,cjy,code
+tokens,code,ckb,ckb,code
+tokens,code,cmn,cmn,code
+tokens,code,cnh,cnh,code
+tokens,code,cni,cni,code
+tokens,code,cnr,cnr,code
+tokens,code,cof,cof,code
+tokens,code,cos,co,ISO 639-3 code
+tokens,code,cot,cot,code
+tokens,code,cpu,cpu,code
+tokens,code,crh,crh,code
+tokens,code,cri,cri,code
+tokens,code,crs,crs,code
+tokens,code,csa,csa,code
+tokens,code,csw,csw,code
+tokens,code,ctd,ctd,code
+tokens,code,cym,cy,ISO 639-3 code
+tokens,code,dag,dag,code
+tokens,code,dan,da,ISO 639-3 code
+tokens,code,dar,dar,code
+tokens,code,dbr,dbr,code
+tokens,code,ddn,ddn,code
+tokens,code,deu,de,ISO 639-3 code
+tokens,code,dga,dga,code
+tokens,code,dgo,dgo,code
+tokens,code,dik,dik,code
+tokens,code,dip,dip,code
+tokens,code,div,dv,ISO 639-3 code
+tokens,code,dje,dje,code
+tokens,code,duu,duu,code
+tokens,code,dyo,dyo,code
+tokens,code,dyu,dyu,code
+tokens,code,dzo,dz,ISO 639-3 code
+tokens,code,ekk,et,member scored with its macrolanguage
+tokens,code,ell,el,ISO 639-3 code
+tokens,code,emk,emk,code
+tokens,code,epo,eo,ISO 639-3 code
+tokens,code,ese,ese,code
+tokens,code,eus,eu,ISO 639-3 code
+tokens,code,eve,eve,code
+tokens,code,evn,evn,code
+tokens,code,ewe,ee,ISO 639-3 code
+tokens,code,fao,fo,ISO 639-3 code
+tokens,code,fat,fat,code
+tokens,code,fij,fj,ISO 639-3 code
+tokens,code,fil,fil,code
+tokens,code,fin,fi,ISO 639-3 code
+tokens,code,fkv,fkv,code
+tokens,code,fon,fon,code
+tokens,code,fra,fr,ISO 639-3 code
+tokens,code,frp,frp,code
+tokens,code,fry,fy,ISO 639-3 code
+tokens,code,fuf,fuf,code
+tokens,code,fur,fur,code
+tokens,code,fuv,fuv,code
+tokens,code,fvr,fvr,code
+tokens,code,gaa,gaa,code
+tokens,code,gag,gag,code
+tokens,code,gan,gan,code
+tokens,code,gaz,om,member scored with its macrolanguage
+tokens,code,gej,gej,code
+tokens,code,gex,gex,code
+tokens,code,gjn,gjn,code
+tokens,code,gkp,gkp,code
+tokens,code,gla,gd,ISO 639-3 code
+tokens,code,gld,gld,code
+tokens,code,gle,ga,ISO 639-3 code
+tokens,code,glg,gl,ISO 639-3 code
+tokens,code,glv,gv,ISO 639-3 code
+tokens,code,gnw,gnw,code
+tokens,code,gom,gom,code
+tokens,code,gsw,gsw,code
+tokens,code,guc,guc,code
+tokens,code,gug,gn,member scored with its macrolanguage
+tokens,code,guj,gu,ISO 639-3 code
+tokens,code,guk,guk,code
+tokens,code,guu,guu,code
+tokens,code,gyr,gyr,code
+tokens,code,hak,hak,code
+tokens,code,hat,ht,ISO 639-3 code
+tokens,code,hau,ha,ISO 639-3 code
+tokens,code,haw,haw,code
+tokens,code,hea,hea,code
+tokens,code,heb,he,ISO 639-3 code
+tokens,code,hil,hil,code
+tokens,code,hin,hi,ISO 639-3 code
+tokens,code,hlt,hlt,code
+tokens,code,hms,hms,code
+tokens,code,hne,hne,code
+tokens,code,hni,hni,code
+tokens,code,hnj,hnj,code
+tokens,code,hns,hns,code
+tokens,code,hrv,hr,ISO 639-3 code
+tokens,code,hsb,hsb,code
+tokens,code,hsn,hsn,code
+tokens,code,hun,hu,ISO 639-3 code
+tokens,code,hus,hus,code
+tokens,code,huu,huu,code
+tokens,code,hye,hy,ISO 639-3 code
+tokens,code,ia,,not matched
+tokens,code,ibb,ibb,code
+tokens,code,ibo,ig,ISO 639-3 code
+tokens,code,ido,,not matched
+tokens,code,idu,idu,code
+tokens,code,iii,ii,ISO 639-3 code
+tokens,code,ijs,ijs,code
+tokens,code,ike,iu,member scored with its macrolanguage
+tokens,code,ilo,ilo,code
+tokens,code,ina,,not matched
+tokens,code,ind,id,ISO 639-3 code
+tokens,code,io,,not matched
+tokens,code,isl,is,ISO 639-3 code
+tokens,code,ita,it,ISO 639-3 code
+tokens,code,jam,jam,code
+tokens,code,jav,jv,ISO 639-3 code
+tokens,code,jii,jii,code
+tokens,code,jiv,jiv,code
+tokens,code,jpn,ja,ISO 639-3 code
+tokens,code,kaa,kaa,code
+tokens,code,kab,kab,code
+tokens,code,kac,kac,code
+tokens,code,kal,kl,ISO 639-3 code
+tokens,code,kam,kam,code
+tokens,code,kan,kn,ISO 639-3 code
+tokens,code,kas,ks,ISO 639-3 code
+tokens,code,kat,ka,ISO 639-3 code
+tokens,code,kaz,kk,ISO 639-3 code
+tokens,code,kbd,kbd,code
+tokens,code,kbp,kbp,code
+tokens,code,kbr,kbr,code
+tokens,code,kde,kde,code
+tokens,code,kdh,kdh,code
+tokens,code,kea,kea,code
+tokens,code,kek,kek,code
+tokens,code,kha,kha,code
+tokens,code,khk,mn,member scored with its macrolanguage
+tokens,code,khm,km,ISO 639-3 code
+tokens,code,kik,ki,ISO 639-3 code
+tokens,code,kin,rw,ISO 639-3 code
+tokens,code,kir,ky,ISO 639-3 code
+tokens,code,kjh,kjh,code
+tokens,code,kkh,kkh,code
+tokens,code,kmb,kmb,code
+tokens,code,kmr,ku,member scored with its macrolanguage
+tokens,code,knc,kr,member scored with its macrolanguage
+tokens,code,kng,kg,member scored with its macrolanguage
+tokens,code,koi,koi,code
+tokens,code,koo,koo,code
+tokens,code,kor,ko,ISO 639-3 code
+tokens,code,kqn,kqn,code
+tokens,code,kqs,kqs,code
+tokens,code,kri,kri,code
+tokens,code,krl,krl,code
+tokens,code,ktu,ktu,code
+tokens,code,kwi,kwi,code
+tokens,code,lad,lad,code
+tokens,code,lao,lo,ISO 639-3 code
+tokens,code,lat,la,ISO 639-3 code
+tokens,code,lia,lia,code
+tokens,code,lij,lij,code
+tokens,code,lim,li,ISO 639-3 code
+tokens,code,lin,ln,ISO 639-3 code
+tokens,code,lit,lt,ISO 639-3 code
+tokens,code,lld,lld,code
+tokens,code,lmo,lmo,code
+tokens,code,lns,lns,code
+tokens,code,lob,lob,code
+tokens,code,lot,lot,code
+tokens,code,loz,loz,code
+tokens,code,ltg,ltg,code
+tokens,code,ltz,lb,ISO 639-3 code
+tokens,code,lua,lua,code
+tokens,code,lue,lue,code
+tokens,code,lug,lg,ISO 639-3 code
+tokens,code,lun,lun,code
+tokens,code,luo,luo,code
+tokens,code,lus,lus,code
+tokens,code,lvs,lv,member scored with its macrolanguage
+tokens,code,mad,mad,code
+tokens,code,mag,mag,code
+tokens,code,mah,mh,ISO 639-3 code
+tokens,code,mai,mai,code
+tokens,code,mal,ml,ISO 639-3 code
+tokens,code,mam,mam,code
+tokens,code,mar,mr,ISO 639-3 code
+tokens,code,mas,mas,code
+tokens,code,maz,maz,code
+tokens,code,mcd,mcd,code
+tokens,code,mcf,mcf,code
+tokens,code,men,men,code
+tokens,code,mfe,mfe,code
+tokens,code,mfq,mfq,code
+tokens,code,mhr,mhr,code
+tokens,code,mic,mic,code
+tokens,code,min,min,code
+tokens,code,miq,miq,code
+tokens,code,mkd,mk,ISO 639-3 code
+tokens,code,mlt,mt,ISO 639-3 code
+tokens,code,mni,mni,code
+tokens,code,mnw,mnw,code
+tokens,code,mor,mor,code
+tokens,code,mos,mos,code
+tokens,code,mri,mi,ISO 639-3 code
+tokens,code,mto,mto,code
+tokens,code,mtp,mtp,code
+tokens,code,mwl,mwl,code
+tokens,code,mxi,,not matched
+tokens,code,mxv,mxv,code
+tokens,code,mya,my,ISO 639-3 code
+tokens,code,myv,myv,code
+tokens,code,mzi,mzi,code
+tokens,code,nan,nan,code
+tokens,code,nav,nv,ISO 639-3 code
+tokens,code,nba,nba,code
+tokens,code,nbl,nr,ISO 639-3 code
+tokens,code,ndo,ng,ISO 639-3 code
+tokens,code,nds,nds,code
+tokens,code,nhn,nhn,code
+tokens,code,nio,nio,code
+tokens,code,niu,niu,code
+tokens,code,niv,niv,code
+tokens,code,njo,njo,code
+tokens,code,nku,nku,code
+tokens,code,nld,nl,ISO 639-3 code
+tokens,code,nno,nn,ISO 639-3 code
+tokens,code,nob,nb,ISO 639-3 code
+tokens,code,not,not,code
+tokens,code,npi,ne,member scored with its macrolanguage
+tokens,code,nqo,nqo,code
+tokens,code,nso,nso,code
+tokens,code,nus,nus,code
+tokens,code,nya,ny,ISO 639-3 code
+tokens,code,nym,nym,code
+tokens,code,nyn,nyn,code
+tokens,code,nzi,nzi,code
+tokens,code,oaa,oaa,code
+tokens,code,oci,oc,ISO 639-3 code
+tokens,code,ojb,ojb,code
+tokens,code,oki,oki,code
+tokens,code,orh,orh,code
+tokens,code,ory,or,member scored with its macrolanguage
+tokens,code,oss,os,ISO 639-3 code
+tokens,code,ote,ote,code
+tokens,code,pag,pag,code
+tokens,code,pam,pam,code
+tokens,code,pan,pa,ISO 639-3 code
+tokens,code,pap,pap,code
+tokens,code,pau,pau,code
+tokens,code,pbb,pbb,code
+tokens,code,pbt,pbt,code
+tokens,code,pbu,ps,member scored with its macrolanguage
+tokens,code,pcd,pcd,code
+tokens,code,pcm,pcm,code
+tokens,code,pes,fa,member scored with its macrolanguage
+tokens,code,pis,pis,code
+tokens,code,piu,piu,code
+tokens,code,plt,mg,member scored with its macrolanguage
+tokens,code,pmy,pmy,code
+tokens,code,pnb,pnb,code
+tokens,code,pol,pl,ISO 639-3 code
+tokens,code,pon,pon,code
+tokens,code,por,pt,ISO 639-3 code
+tokens,code,pov,pov,code
+tokens,code,ppl,ppl,code
+tokens,code,prs,prs,code
+tokens,code,quc,quc,code
+tokens,code,que,qu,ISO 639-3 code
+tokens,code,qug,qug,code
+tokens,code,quh,quh,code
+tokens,code,qul,qul,code
+tokens,code,quy,qu,member scored with its macrolanguage
+tokens,code,quz,qu,member scored with its macrolanguage
+tokens,code,qva,qva,code
+tokens,code,qvc,qvc,code
+tokens,code,qvh,qvh,code
+tokens,code,qvm,qvm,code
+tokens,code,qvn,qvn,code
+tokens,code,qwh,qwh,code
+tokens,code,qxn,qxn,code
+tokens,code,qxu,qxu,code
+tokens,code,rar,rar,code
+tokens,code,rgn,rgn,code
+tokens,code,rmn,rmn,code
+tokens,code,roh,rm,ISO 639-3 code
+tokens,code,ron,ro,ISO 639-3 code
+tokens,code,run,rn,ISO 639-3 code
+tokens,code,rup,rup,code
+tokens,code,rus,ru,ISO 639-3 code
+tokens,code,sag,sg,ISO 639-3 code
+tokens,code,sah,sah,code
+tokens,code,san,sa,ISO 639-3 code
+tokens,code,sat,sat,code
+tokens,code,scn,scn,code
+tokens,code,sco,sco,code
+tokens,code,seh,seh,code
+tokens,code,sey,sey,code
+tokens,code,shk,shk,code
+tokens,code,shn,shn,code
+tokens,code,shp,shp,code
+tokens,code,sid,sid,code
+tokens,code,sin,si,ISO 639-3 code
+tokens,code,skr,skr,code
+tokens,code,slk,sk,ISO 639-3 code
+tokens,code,slr,slr,code
+tokens,code,slv,sl,ISO 639-3 code
+tokens,code,sme,se,ISO 639-3 code
+tokens,code,smn,smn,code
+tokens,code,smo,sm,ISO 639-3 code
+tokens,code,sms,sms,code
+tokens,code,sna,sn,ISO 639-3 code
+tokens,code,snd,sd,ISO 639-3 code
+tokens,code,snk,snk,code
+tokens,code,snn,snn,code
+tokens,code,som,so,ISO 639-3 code
+tokens,code,sot,st,ISO 639-3 code
+tokens,code,spa,es,ISO 639-3 code
+tokens,code,src,src,code
+tokens,code,srd,sc,ISO 639-3 code
+tokens,code,srp,sr,ISO 639-3 code
+tokens,code,srq,srq,code
+tokens,code,srr,srr,code
+tokens,code,ssw,ss,ISO 639-3 code
+tokens,code,suk,suk,code
+tokens,code,sun,su,ISO 639-3 code
+tokens,code,sus,sus,code
+tokens,code,swb,swb,code
+tokens,code,swe,sv,ISO 639-3 code
+tokens,code,swh,sw,member scored with its macrolanguage
+tokens,code,szl,szl,code
+tokens,code,tah,ty,ISO 639-3 code
+tokens,code,tam,ta,ISO 639-3 code
+tokens,code,taq,taq,code
+tokens,code,tat,tt,ISO 639-3 code
+tokens,code,tbz,tbz,code
+tokens,code,tca,tca,code
+tokens,code,tdt,tdt,code
+tokens,code,tel,te,ISO 639-3 code
+tokens,code,tem,tem,code
+tokens,code,tet,tet,code
+tokens,code,tgk,tg,ISO 639-3 code
+tokens,code,tgl,fil,member scored with its macrolanguage
+tokens,code,tha,th,ISO 639-3 code
+tokens,code,tig,tig,code
+tokens,code,tir,ti,ISO 639-3 code
+tokens,code,tiv,tiv,code
+tokens,code,tji,tji,code
+tokens,code,tly,tly,code
+tokens,code,tna,tna,code
+tokens,code,tob,tob,code
+tokens,code,toi,toi,code
+tokens,code,toj,toj,code
+tokens,code,ton,to,ISO 639-3 code
+tokens,code,top,top,code
+tokens,code,tpi,tpi,code
+tokens,code,trn,trn,code
+tokens,code,tsn,tn,ISO 639-3 code
+tokens,code,tso,ts,ISO 639-3 code
+tokens,code,tsz,tsz,code
+tokens,code,tuk,tk,ISO 639-3 code
+tokens,code,tum,tum,code
+tokens,code,tur,tr,ISO 639-3 code
+tokens,code,twi,ak,member scored with its macrolanguage
+tokens,code,tyv,tyv,code
+tokens,code,tzh,tzh,code
+tokens,code,tzm,tzm,code
+tokens,code,tzo,tzo,code
+tokens,code,udm,udm,code
+tokens,code,udu,udu,code
+tokens,code,uig,ug,ISO 639-3 code
+tokens,code,ukr,uk,ISO 639-3 code
+tokens,code,umb,umb,code
+tokens,code,und,,not matched
+tokens,code,ura,ura,code
+tokens,code,urd,ur,ISO 639-3 code
+tokens,code,uzn,uz,member scored with its macrolanguage
+tokens,code,uzs,uzs,code
+tokens,code,vai,vai,code
+tokens,code,vec,vec,code
+tokens,code,ven,ve,ISO 639-3 code
+tokens,code,vep,vep,code
+tokens,code,vie,vi,ISO 639-3 code
+tokens,code,vmw,vmw,code
+tokens,code,war,war,code
+tokens,code,wln,wa,ISO 639-3 code
+tokens,code,wol,wo,ISO 639-3 code
+tokens,code,wuu,wuu,code
+tokens,code,wwa,wwa,code
+tokens,code,xho,xh,ISO 639-3 code
+tokens,code,xsm,xsm,code
+tokens,code,yad,yad,code
+tokens,code,yao,yao,code
+tokens,code,yap,yap,code
+tokens,code,ydd,yi,member scored with its macrolanguage
+tokens,code,ykg,ykg,code
+tokens,code,ymm,ymm,code
+tokens,code,yor,yo,ISO 639-3 code
+tokens,code,yrk,yrk,code
+tokens,code,yua,yua,code
+tokens,code,yue,yue,code
+tokens,code,yuz,yuz,code
+tokens,code,zam,zam,code
+tokens,code,zdj,zdj,code
+tokens,code,zgh,zgh,code
+tokens,code,zlm,ms,member scored with its macrolanguage
+tokens,code,zro,zro,code
+tokens,code,zsm,ms,member scored with its macrolanguage
+tokens,code,ztu,ztu,code
+tokens,code,zul,zu,ISO 639-3 code
+tokens,code,zyb,za,member scored with its macrolanguage
 translate_app,name,Abkhaz,ab,name
 translate_app,name,Acehnese,ace,name
 translate_app,name,Acholi,ach,name

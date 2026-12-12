@@ -10,7 +10,7 @@ LTDI builds on van Esch, Ritchie et al. (2024), [Connecting Language Technologie
 
 ## Status
 
-Every language in LinguaMeta (7,452 after macrolanguage rules), 11 technologies, 143 services and 253 indicators, scored end to end with a static site. Commercial coverage comes from providers' published language lists; data comes from FineWeb-2, MADLAD-400, HPLT 3.0, OPUS, Universal Dependencies, Wikipedia, open speech datasets, the Hugging Face Hub and public benchmarks.
+Every language in LinguaMeta (7,452 after macrolanguage rules), 11 technologies, 143 services and 254 indicators, scored end to end with a static site. Commercial coverage comes from providers' published language lists; data comes from FineWeb-2, MADLAD-400, HPLT 3.0, OPUS, Universal Dependencies, Wikipedia, open speech datasets, the Hugging Face Hub and public benchmarks.
 
 ## Pipeline
 

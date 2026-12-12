@@ -1659,13 +1659,17 @@ function dimPanel(l, key, color) {
       const svcs = t.indicator ? localeTile(facts[t.indicator]) + (t.also ? sldrTile(facts[t.also.indicator]) : '')
         : ids.filter(id => !bench.includes(id)).map(tile).join('');
       const open = techOpen.has(tk);
+      // LLMs: what open models' tokenizers spend on the language, as a multiple of English (not scored), the median and each tokenizer
+      const tr = tk === 'llm' && facts.token_ratio, times = v => `${v.toFixed(v < 10 ? 1 : 0)}× English`;
+      const tokens = tr && tr.value ? `<p class="prov-sub">Token cost: ${times(tr.value)}</p><div class="tiles">${((l.pt || {}).token_ratio || [])
+        .map(([name, v, url]) => partTile(name, times(v), url, tr.source)).join('')}</div>` : '';
       // the tile: the score top right, what's offered and the bar; a click opens it across its grid's first row, with the
       // services it rests on, and the other tiles move down beneath it
       tiles.push(`<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
         <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-${tk}">
         <span class="dt-h">${stateIcon(l, tk)}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${sv}</span></span>
         <small>${esc(techStatus(l, tk, t, facts))}</small>${s == null ? '' : bar(s)}</button>
-        <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}</div></div>`);
+        <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}${tokens}</div></div>`);
     }
     body += tileRows(tiles);
   } else {
@@ -3170,6 +3174,7 @@ function glossaryTerms() {
       ['Spelling and grammar', 'Spell-checkers and grammar checkers, such as those in Microsoft 365, Chrome, macOS, Grammarly and LanguageTool.'],
       ['Text recognition', 'See OCR.'],
       ['Text-to-speech (TTS)', 'Software that reads text aloud in a synthetic voice.'],
+      ['Token cost', 'How many tokens (the pieces of words LLMs read and write) the tokenizers of open models (Qwen3, DeepSeek-V3, Mistral NeMo, and Phi-4 and OLMo 2, which share one) spend on a text in the language, as a multiple of the same text in English: the median across them, counted on FLORES+, or on the UDHR where a language isn\'t in FLORES+. A higher number means requests cost more, fit less in a model\'s context and take longer to generate. Shown on the LLMs tile, not scored.'],
       ['Translation', 'Automatic translation between the language and others, by commercial services such as Google Translate and DeepL or open models such as NLLB-200.'],
       ['Unicode', 'The standard that gives every character of the world\'s writing systems a number, so text can be stored and shown on any device. Reported but not scored, since nearly every documented script is encoded.'],
       ['Voice assistant', 'A spoken assistant, such as Siri, Alexa, Google Assistant, Bixby, or the voice modes of ChatGPT, Claude and Copilot. Scored at half weight, since it mostly combines speech-to-text, text-to-speech and LLMs.'],
