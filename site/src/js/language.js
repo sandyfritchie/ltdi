@@ -552,7 +552,7 @@ function dimPanel(l, key, color) {
       const svcs = t.indicator ? localeTile(facts[t.indicator]) + (t.also ? sldrTile(facts[t.also.indicator]) : '')
         : ids.filter(id => !bench.includes(id)).map(tile).join('');
       const open = techOpen.has(tk);
-      // LLMs: what open models' tokenizers spend on the language, as a multiple of English (not scored), the median and each tokenizer
+      // LLMs: on the tile's one line after what's offered, where it fits; and opened, what open models' tokenizers spend on the language, as a multiple of English (not scored), the median and each tokenizer
       const tr = tk === 'llm' && facts.token_ratio, times = v => `${v.toFixed(v < 10 ? 1 : 0)}× English`;
       const tokens = tr && tr.value ? `<p class="prov-sub">Token cost: ${times(tr.value)}</p><div class="tiles">${((l.pt || {}).token_ratio || [])
         .map(([name, v, url]) => partTile(name, times(v), url, tr.source)).join('')}</div>` : '';
@@ -561,7 +561,8 @@ function dimPanel(l, key, color) {
       tiles.push(`<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
         <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-${tk}">
         <span class="dt-h">${stateIcon(l, tk)}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${sv}</span></span>
-        <small>${esc(techStatus(l, tk, t, facts))}</small>${s == null ? '' : bar(s)}</button>
+        ${tr && tr.value ? `<small class="fit"><span>${esc(techStatus(l, tk, t, facts))}</span><span> · ${times(tr.value)} tokens</span></small>`
+          : `<small>${esc(techStatus(l, tk, t, facts))}</small>`}${s == null ? '' : bar(s)}</button>
         <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}${tokens}</div></div>`);
     }
     body += tileRows(tiles);
