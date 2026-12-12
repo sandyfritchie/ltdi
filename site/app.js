@@ -1661,7 +1661,7 @@ function dimPanel(l, key, color) {
       const open = techOpen.has(tk);
       // LLMs: on the tile's one line after what's offered, where it fits; and opened, what open models' tokenizers spend on the language, as a multiple of English (not scored), the median and each tokenizer
       const tr = tk === 'llm' && facts.token_ratio, times = v => `${v.toFixed(v < 10 ? 1 : 0)}× English`;
-      const tokens = tr && tr.value ? `<p class="prov-sub">Token cost: ${times(tr.value)}</p><div class="tiles">${((l.pt || {}).token_ratio || [])
+      const tokens = tr && tr.value ? `<p class="prov-sub">Median token cost: ${times(tr.value)}</p><div class="tiles">${((l.pt || {}).token_ratio || [])
         .map(([name, v, url]) => partTile(name, times(v), url, tr.source)).join('')}</div>` : '';
       // the tile: the score top right, what's offered and the bar; a click opens it across its grid's first row, with the
       // services it rests on, and the other tiles move down beneath it
