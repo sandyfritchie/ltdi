@@ -166,8 +166,10 @@ const TILE_KIND = { mt_alibaba: 'Qwen-MT', mt_open_mint: 'Open, hosted', mt_open
 // and shorter descriptions: no bracketed detail, benchmark year or long product name (all in the sources below)
 const tileKind = k => k.replace(/ \(.*\)$/, '').replace(/, \d{4}$/, '').replace('Open model language list', 'Model language list')
   .replace('Live Translate and Interpreter', 'Live Translate').replace('AfroBench translation', 'AfroBench').replace('BOUQuET translation', 'BOUQuET');
-// what a benchmark tested, above the model with its best result ("Best at translation")
-const BEST_WHAT = { llm_global_piqa: 'reasoning', llm_bouquet: 'translation' };
+// what an LLM benchmark tests, after the provider ("Google · Translation") or above the model with its best result
+// ("Best at translation"); AfroBench's tasks: topics, reading, knowledge, maths, intent and news
+const BENCH_TASK = { llm_global_piqa: 'Reasoning', llm_bouquet: 'Translation', llm_afrobench_gpt4o: 'Translation', llm_afrobench_gemini: 'Translation',
+  llm_afrobench_tasks_gpt4o: 'Mixed tasks', llm_afrobench_tasks_gemini: 'Mixed tasks', llm_global_mmlu_rel: 'Knowledge', llm_mmmlu_openai: 'Knowledge', llm_mmlu_prox: 'Knowledge' };
 function svcTile(id, facts) {  // a language's own support only: a written standard's is on the standard's page
   const f = facts[id];
   let [name, kind, prov] = SVC[id] || [id, '', ''];
@@ -177,7 +179,8 @@ function svcTile(id, facts) {  // a language's own support only: a written stand
   const best = !prov && f && MEASURED_IDS.has(id) && (f.source || '').match(/^[^:]+: (.+) \(\d{4}\)$/);
   if (best) name = best[1];
   const pv = prov ? ` data-prov="${prov}" style="--p:var(--prov-${prov})"` : '';
-  const by = prov ? `<span class="by">${esc(PROV_ALL[prov] || prov)}</span>` : best ? `<span class="by">${BEST_WHAT[id] ? `Best at ${BEST_WHAT[id]}` : 'Best result'}</span>` : '';
+  const task = BENCH_TASK[id];
+  const by = prov ? `<span class="by">${esc(PROV_ALL[prov] || prov)}${task ? ` · ${task}` : ''}</span>` : best ? `<span class="by">${task ? `Best at ${task.toLowerCase()}` : 'Best result'}</span>` : '';
   if (!f) return `<div class="tile off"${pv}><span class="mark" aria-hidden="true">–</span><div>${by}<b>${esc(name)}</b><small>Not in ${esc(kind)}</small></div></div>`;
   const on = f.unit === 'bool' ? !!f.value : true;
   const lo = !on && LISTED_ONLY.has(id);  // an app's language setting: absence isn't a gap
