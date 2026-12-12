@@ -39,9 +39,10 @@ OVERRIDES = {
     ("crs", "sc"): ("o", "Constitution of the Republic of Seychelles 1993, article 4"),
     # Cook Islands Maori is an official language of the Cook Islands alongside English.
     ("rar", "ck"): ("o", "Te Reo Maori Act 2003 (Cook Islands)"),
-    # Mali (2023 Constitution, art. 31) and Burkina Faso (2023 Constitutional amendment) made national languages official.
-    ("bm", "ml"): ("o", "Constitution of the Republic of Mali 2023, article 31"),
-    ("mos", "bf"): ("o", "Constitution of Burkina Faso (amended December 2023), article 35"),
+    # Mali (2023) and Burkina Faso (2023 amendment) made French a working language, not an official one. Burkina
+    # Faso's national languages become official only once a law names them, which none has yet.
+    ("fr", "ml"): (None, "Constitution of the Republic of Mali 2023, article 31"),
+    ("fr", "bf"): (None, "Constitution of Burkina Faso (amended 30 December 2023), article 35"),
     # Somali and Tigrinya became federal working languages with Oromo and Afar (2020).
     ("so", "et"): ("o", "Ethiopia Council of Ministers federal working language resolution (2020); Somali Region Constitution"),
     ("ti", "et"): ("o", "Ethiopia Council of Ministers federal working language resolution (2020); Tigray Constitution"),
@@ -49,6 +50,18 @@ OVERRIDES = {
     ("cnr", "me"): ("o", "Constitution of Montenegro 2007, article 13"),
     ("sw", "rw"): ("o", "Organic Law N° 02/2017/OL of 20/04/2017 establishing Kiswahili as an official language (Rwanda)"),
 }
+# Languages a constitution makes official, which CLDR doesn't list (Mali's from its 1996 law on national languages)
+CONSTITUTIONS = {
+    "bo": ("Constitution of the Plurinational State of Bolivia 2009, article 5",
+           "aro ay brg caz cav cyb cao cas cax ese gn psm gyr ito lec caw mpd rey ign trn ite mzp pcp puq qu srq tna tpj "
+           "tno cap mtp yaa yuq yuz ayo"),
+    "zw": ("Constitution of Zimbabwe 2013, section 6", "bwg ny kck hio nmq ndc nd sn st toi ts tn ve xh"),
+    "ml": ("Constitution of the Republic of Mali 2023, article 31; Loi n° 96-049 (1996)",
+           "bm bmq bze boo boz bzx dts ff mey kao emk mlq mwk myk ses khq snk shz taq"),
+}
+for _cc, (_why, _codes) in CONSTITUTIONS.items():
+    for _code in _codes.split():
+        OVERRIDES.setdefault((_code, _cc), ("o", _why))
 OVERRIDE_URL = "https://nigeriareposit.nln.gov.ng/handle/20.500.14186/466"  # National Library of Nigeria's copy
 
 
@@ -78,8 +91,11 @@ def official() -> dict[str, dict[str, str]]:
                 if not cur or rank[s] > rank[cur]:
                     out[code][cc.lower()] = s
     for (code, cc), (s, _) in OVERRIDES.items():
-        out.setdefault(code, {})[cc] = s
-    return out
+        if s:
+            out.setdefault(code, {})[cc] = s
+        else:  # no longer official
+            out.get(code, {}).pop(cc, None)
+    return {code: cs for code, cs in out.items() if cs}
 
 
 def language_literacy() -> dict[str, dict[str, float]]:

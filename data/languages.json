@@ -105753,7 +105753,7 @@
  {
   "code": "gcf",
   "name": "Guadeloupean Creole French",
-  "autonym": "Kwéyòl",
+  "autonym": "Kréyòl",
   "iso_639_3": "gcf",
   "glottocode": "guad1242",
   "scope": "LANGUAGE",
@@ -105796,6 +105796,10 @@
    "note": "The sum of its figures by country, from Google Research; no dates given"
   },
   "note": "",
+  "autonym_source": [
+   "LinguaMeta issue #22 (Kwéyòl is the St Lucian and Dominican spelling)",
+   "https://github.com/google-research/url-nlp/issues/22"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -253246,6 +253250,11 @@
     "scripts": [
      "latn"
     ]
+   },
+   {
+    "code": "us",
+    "name": "United States",
+    "speakers": null
    }
   ],
   "region": "Americas",
@@ -253280,7 +253289,8 @@
   "ud": false,
   "fact_sources": {
    "countries": [
-    "linguameta"
+    "linguameta",
+    "correction"
    ],
    "scripts": [
     "correction"
@@ -337382,12 +337392,9 @@
   ],
   "countries": [
    {
-    "code": "cn",
-    "name": "China",
-    "speakers": null,
-    "scripts": [
-     "latn"
-    ]
+    "code": "tw",
+    "name": "Taiwan",
+    "speakers": null
    }
   ],
   "region": "Rest of Asia",
@@ -337401,7 +337408,7 @@
   "ud": false,
   "fact_sources": {
    "countries": [
-    "linguameta"
+    "correction"
    ],
    "scripts": [
     "linguameta"

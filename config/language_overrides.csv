@@ -98,7 +98,7 @@ lzz,,,,,,,latn geor,,,
 ess,,,,,,,latn cyrl,,,
 iu,,,,,,,cans latn,,,
 cr,,,,,,,cans latn,,,
-oj,,,,,,,latn cans,,,
+oj,,,,,,+us,latn cans,,,"Ojibwe is also spoken in Minnesota, Wisconsin and Michigan; LinguaMeta issue #20"
 tzm,,,,,,,tfng latn,,,
 zgh,,,,,,,tfng,,,
 awn,,,,,,,ethi,,,
@@ -286,3 +286,4 @@ kkg,,,,,-,,,,,"LinguaMeta gave three Kalinga varieties all Kalinga's 110,000; Wi
 sr,,,,,,+xk,,,,Official in Kosovo (CLDR)
 ff,,,,,,+gn +ng +ne +bf +mr +gm +gw,,,,"Fula is spoken across West Africa, largest in Guinea; LinguaMeta lists only Cameroon, Mali and Senegal"
 cnr,,,,,,,latn cyrl,,,"Constitution of Montenegro 2007, article 13: Cyrillic and Latin are equal"
+tvx,,,,,,tw,,,,"Taivoan is a Formosan language of Taiwan (ISO 639-3, Glottolog family); LinguaMeta issue #31"
