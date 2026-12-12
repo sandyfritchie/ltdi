@@ -425,7 +425,7 @@ details.ws-more > .ws-chips { margin-top: 6px; }
 .lhead.lang { align-items: flex-start; margin-top: 20px; }
 /* a language's page: Article 1 of the UDHR in the language, small, under its facts */
 .sample { margin: 14px 0 0; max-width: 72ch; }
-.sample blockquote { position: relative; margin: 0; padding: 0; padding-inline-start: 38px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.sample blockquote { position: relative; margin: 0; padding: 0; padding-inline-start: 38px; font-size: 17px; line-height: 1.45; overflow-wrap: anywhere; }
 /* an oversized opening quotation mark, in the writing colour */
 .sample blockquote::before { content: "\201C"; position: absolute; inset-inline-start: -2px; top: -10px; font: 700 66px/1 Georgia, "Times New Roman", serif; color: var(--writing); }
 .sample blockquote[dir="rtl"]::before { transform: scaleX(-1); }
