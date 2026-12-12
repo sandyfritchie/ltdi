@@ -42,6 +42,12 @@ OVERRIDES = {
     # Mali (2023 Constitution, art. 31) and Burkina Faso (2023 Constitutional amendment) made national languages official.
     ("bm", "ml"): ("o", "Constitution of the Republic of Mali 2023, article 31"),
     ("mos", "bf"): ("o", "Constitution of Burkina Faso (amended December 2023), article 35"),
+    # Somali and Tigrinya became federal working languages with Oromo and Afar (2020).
+    ("so", "et"): ("o", "Ethiopia Council of Ministers federal working language resolution (2020); Somali Region Constitution"),
+    ("ti", "et"): ("o", "Ethiopia Council of Ministers federal working language resolution (2020); Tigray Constitution"),
+    # CLDR gives Montenegro's official status to Serbian; the constitution names Montenegrin.
+    ("cnr", "me"): ("o", "Constitution of Montenegro 2007, article 13"),
+    ("sw", "rw"): ("o", "Organic Law N° 02/2017/OL of 20/04/2017 establishing Kiswahili as an official language (Rwanda)"),
 }
 OVERRIDE_URL = "https://nigeriareposit.nln.gov.ng/handle/20.500.14186/466"  # National Library of Nigeria's copy
 

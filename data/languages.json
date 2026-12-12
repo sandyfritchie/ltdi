@@ -69005,10 +69005,12 @@
   "speakers": 200000,
   "members": [],
   "scripts": [
-   "latn"
+   "latn",
+   "cyrl"
   ],
   "script_names": [
-   "Latin"
+   "Latin",
+   "Cyrillic"
   ],
   "countries": [
    {
@@ -69039,7 +69041,7 @@
     "linguameta"
    ],
    "scripts": [
-    "linguameta"
+    "correction"
    ]
   },
   "alt_names": [
@@ -98842,6 +98844,41 @@
     ]
    },
    {
+    "code": "gn",
+    "name": "Guinea",
+    "speakers": null
+   },
+   {
+    "code": "ng",
+    "name": "Nigeria",
+    "speakers": null
+   },
+   {
+    "code": "ne",
+    "name": "Niger",
+    "speakers": null
+   },
+   {
+    "code": "bf",
+    "name": "Burkina Faso",
+    "speakers": null
+   },
+   {
+    "code": "mr",
+    "name": "Mauritania",
+    "speakers": null
+   },
+   {
+    "code": "gm",
+    "name": "Gambia",
+    "speakers": null
+   },
+   {
+    "code": "gw",
+    "name": "Guinea-Bissau",
+    "speakers": null
+   },
+   {
     "code": "sn",
     "name": "Senegal",
     "speakers": null,
@@ -98882,6 +98919,7 @@
   "fact_sources": {
    "countries": [
     "linguameta",
+    "correction",
     "glottolog"
    ],
    "scripts": [
@@ -273101,6 +273139,21 @@
     "speakers": null
    },
    {
+    "code": "mz",
+    "name": "Mozambique",
+    "speakers": null
+   },
+   {
+    "code": "gw",
+    "name": "Guinea-Bissau",
+    "speakers": null
+   },
+   {
+    "code": "st",
+    "name": "São Tomé & Príncipe",
+    "speakers": null
+   },
+   {
     "code": "ad",
     "name": "Andorra",
     "speakers": null,
@@ -275795,6 +275848,11 @@
     "scripts": [
      "latn"
     ]
+   },
+   {
+    "code": "ec",
+    "name": "Ecuador",
+    "speakers": null
    }
   ],
   "region": "Americas",
@@ -275813,7 +275871,8 @@
   "ud": false,
   "fact_sources": {
    "countries": [
-    "linguameta"
+    "linguameta",
+    "correction"
    ],
    "scripts": [
     "linguameta"
@@ -305583,6 +305642,11 @@
     ]
    },
    {
+    "code": "xk",
+    "name": "Kosovo",
+    "speakers": null
+   },
+   {
     "code": "al",
     "name": "Albania",
     "speakers": null,
@@ -305652,6 +305716,7 @@
   "fact_sources": {
    "countries": [
     "linguameta",
+    "correction",
     "glottolog"
    ],
    "scripts": [

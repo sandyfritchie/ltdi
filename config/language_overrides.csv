@@ -6,7 +6,7 @@ hi,Hindi,,,,,,,,,
 ar,Arabic,,Rest of Asia,sa,,,,,,
 fr,French,,Europe,fr,,+dz:14904000 +ma:13457000 +tn:6321000 +mf:25000 +mq:350000,,,,Saint Martin and Martinique capped at their populations
 bn,Bengali,,,,,,,,,
-pt,Portuguese,,Europe,pt,,+cv,,,,
+pt,Portuguese,,Europe,pt,,+cv +mz +gw +st,,,,"Official in Mozambique, Guinea-Bissau and São Tomé and Príncipe (CLDR); missing from LinguaMeta"
 ru,Russian,,,ru,,,,,,
 ja,Japanese,,,,,,,,,
 id,Indonesian,,,,,,,,,
@@ -22,7 +22,7 @@ om,Oromo,,,,,,,,,
 rw,Kinyarwanda,,,,,,,,,
 is,Icelandic,,,,,,,,,
 cy,Welsh,,,,,,,,,
-qu,Quechua,,,,,,,,,
+qu,Quechua,,,,,+ec,,,,Official in Ecuador (CLDR; Kichwa)
 gn,Guarani,,,,,,,,,
 pnb,Punjabi (Shahmukhi),پنجابی,,,,,arab,,"ISO 639-3's Western Panjabi, scored here as Punjabi written in Shahmukhi, mainly in Pakistan, as Google Translate lists it. Gurmukhi Punjabi is Punjabi (Gurmukhi).",
 fil,Filipino,,,,,,,tl,"Filipino and Tagalog [tl] are scored as one language: Filipino is the national standard, based on Tagalog, and services and datasets use both codes for it.",
@@ -283,3 +283,6 @@ ifu,,,,,30000,,,,,"Wikipedia, Ifugao language: 30,000 (2007); LinguaMeta gave th
 kyb,,,,,15000,,,,,"Wikipedia, Kalinga language: 15,000; LinguaMeta gave three varieties all Kalinga's 110,000"
 kmd,,,,,1500,,,,,"Wikipedia, Kalinga language: 1,500 (1990); LinguaMeta gave three varieties all Kalinga's 110,000"
 kkg,,,,,-,,,,,"LinguaMeta gave three Kalinga varieties all Kalinga's 110,000; Wikipedia has no estimate for Mabaka Valley"
+sr,,,,,,+xk,,,,Official in Kosovo (CLDR)
+ff,,,,,,+gn +ng +ne +bf +mr +gm +gw,,,,"Fula is spoken across West Africa, largest in Guinea; LinguaMeta lists only Cameroon, Mali and Senegal"
+cnr,,,,,,,latn cyrl,,,"Constitution of Montenegro 2007, article 13: Cyrillic and Latin are equal"
