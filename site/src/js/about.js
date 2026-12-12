@@ -4,6 +4,19 @@ import { $, DATA, LANGS, LH, PATHS, curRoute, esc, numWord } from './core.js';
 import { TIER_KEYS, TIER_LABEL } from './ranking.js';
 import { PROV_ALL, PROV_ORDER, scriptName } from './language.js';
 import { TIERC, loadGeo, officialNames } from './charts-map.js';
+// Widely used products that publish no list of the languages they support, so the Index can't count them:
+// [technology, product, provider, what the provider says, its page]. Shown on For providers, in About's caveats and
+// under each technology in About's coverage table
+const UNLISTED = [
+  ['llm', 'DeepSeek-V4', 'DeepSeek', 'No statement of supported languages', 'https://api-docs.deepseek.com/news/news260424'],
+  ['llm', 'Gemma 4', 'Google', 'Out-of-the-box support for 35+ languages, pre-trained on 140+', 'https://ai.google.dev/gemma/docs/core/model_card_4'],
+  ['llm', 'Muse Glimmer', 'Meta', 'Trained on more than 100 languages', 'https://huggingface.co/meta-models/Muse-Glimmer-30B'],
+  ['llm', 'Qwen3.5', 'Alibaba', '201 languages and dialects (the Index uses Qwen3\u2019s list of 119)', 'https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894'],
+  ['assistant', 'Gemini Live', 'Google', 'More than 40 languages', 'https://support.google.com/gemini/answer/15274899'],
+  ['keyboard', 'Samsung Keyboard', 'Samsung', 'No list of keyboard languages', ''],
+  ['interface', 'Facebook and WhatsApp', 'Meta', 'No list of interface languages', ''],
+  ['interface', 'Google Search', 'Google', 'No list of interface languages', ''],
+];
 function inclusionSection() {
   const S = DATA.services;
   const by = role => S.filter(s => s.role === role);
@@ -12,7 +25,7 @@ function inclusionSection() {
   return `<h3>What's included and why</h3>
     <p>The Index tracks ${by('consumer').length + by('regional').length} commercial services from ${companies.length} providers (${companies.map(p => esc(PROV_ALL[p] || p)).join(', ')}), ${by('open').length} open models and tools, and ${by('measured').length} published LLM benchmarks. Full details are in <a href="${REPO_URL}/blob/main/config/services.csv" target="_blank" rel="noopener">config/services.csv</a>.</p>
     <p>We include widely used products and open tools whose makers publish an official, verifiable language list (or per-language benchmark results). Because we read official lists rather than testing products, unlisted languages aren't counted even if a tool handles them. Regional providers (${regional.map(p => esc(PROV_ALL[p] || p)).join(', ')}) count together as one extra service for the languages they list, so languages outside their regions aren't penalised.</p>
-    <p>Some major products are omitted because they publish no language list: Samsung Keyboard, the Facebook, WhatsApp and Google Search interfaces, and models that state a language count without naming them (Gemma, Muse Glimmer, DeepSeek). If an official list exists, send us a link below.</p>`;
+    <p>Some major products are omitted because they publish no language list, such as Gemini Live, Samsung Keyboard and DeepSeek; <a href="#providers">For providers</a> lists them all. If an official list exists, send us a link below.</p>`;
 }
 // How much ranks depend on the method's working choices (ltdi.sensitivity)
 function stabilitySection() {
@@ -196,6 +209,10 @@ export function providersPage() {
     <p>A widely available language counts as well served if its LTDI score is at least ${DATA.config.dimensions.tech.served_min}. Below that threshold, it also needs sufficient open data (1,000 hours of transcribed speech, a million sentence pairs or a billion words of web text) and no independent evaluation from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years showing poor accuracy. All other languages are treated as underrepresented for that technology.</p>
     <div class="tablebox"><table class="covtab provtab"><thead><tr><th>Technology</th><th>Service</th><th>Counted as</th><th class="num">Languages</th><th class="num">List entries</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="note">Counts are among the ${(DATA.coverage || {}).n?.toLocaleString() || ''} ranked languages. List entries appear where known.</p>
+    <h3>Products not tracked</h3>
+    <p>These widely used products publish no list of the languages they support, so the Index can't count them. We'll add each one when its provider publishes a list.</p>
+    <div class="tablebox"><table class="covtab provtab"><thead><tr><th>Technology</th><th>Product</th><th>What the provider says</th></tr></thead><tbody>${
+      UNLISTED.map(([tk, name, prov, says, url]) => `<tr><td>${esc(T[tk].label)}</td><td>${esc(name)}${name.includes(prov) ? '' : ` <span class="muted">${esc(prov)}</span>`}</td><td>${url ? `<a href="${url}" target="_blank" rel="noopener">${esc(says)}</a>` : esc(says)}</td></tr>`).join('')}</tbody></table></div>
     <h3>Sending corrections or updates</h3>
     <p>To fix an error or report new languages, email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">open a correction on GitHub</a> with a link to the official public page (documentation, help article or announcement). Spreadsheets or data files are welcome if they match a published source. Verified updates go live promptly and enter the next archived edition.</p>
     <h3>What providers can do</h3>
@@ -537,8 +554,10 @@ export function about() {
   const table = (rows, head = 'Source') => `<div class="tablebox"><table class="covtab"><thead><tr><th>${head}</th><th class="num">Languages</th><th class="covbar"><span class="sronly">Share of languages</span></th><th class="num">Share</th></tr></thead>
     <tbody>${rows}</tbody></table></div>`;
   const ROLE = { consumer: '', open: 'open', regional: 'some regions', quality: 'quality measured' };
+  const TECH = DATA.config.dimensions.tech.technologies;
   const techRows = C.tech.map(([label, any, svcs]) => `<tr class="grp"><td><details class="covsvc"><summary>${esc(label)} <span class="muted">· any service</span></summary>
-      <ul>${svcs.slice().sort(svcSort).map(([name, prov, role, n, ent]) => `<li><span>${esc(name)}${prov && PROV_ALL[prov] && !name.includes(PROV_ALL[prov]) && prov !== 'open' ? ` <span class="muted">${esc(PROV_ALL[prov])}</span>` : ''}${ROLE[role] ? ` <span class="tag">${ROLE[role]}</span>` : ''}</span><b>${n.toLocaleString()}${ent > n ? ` <span class="muted" title="Entries in the company's own list, where several can be one language">of ${ent.toLocaleString()} entries</span>` : ''}</b></li>`).join('')}</ul></details></td>
+      <ul>${svcs.slice().sort(svcSort).map(([name, prov, role, n, ent]) => `<li><span>${esc(name)}${prov && PROV_ALL[prov] && !name.includes(PROV_ALL[prov]) && prov !== 'open' ? ` <span class="muted">${esc(PROV_ALL[prov])}</span>` : ''}${ROLE[role] ? ` <span class="tag">${ROLE[role]}</span>` : ''}</span><b>${n.toLocaleString()}${ent > n ? ` <span class="muted" title="Entries in the company's own list, where several can be one language">of ${ent.toLocaleString()} entries</span>` : ''}</b></li>`).join('')}${
+        UNLISTED.filter(([tk]) => (TECH[tk] || {}).label === label).map(([, name, prov]) => `<li><span>${esc(name)}${name.includes(prov) ? '' : ` <span class="muted">${esc(prov)}</span>`} <span class="tag">no list found</span></span><b>–</b></li>`).join('')}</ul></details></td>
     <td class="num">${any.toLocaleString()}</td><td class="covbar"><span style="width:${(any / N * 100).toFixed(2)}%"></span></td><td class="num pct">${pct(any)}</td></tr>`).join('');
   const nArea = (C.meta.find(m => /Area on the map/.test(m[0])) || [0, 0])[1];
   $('#view').innerHTML = `<article class="about">
@@ -601,6 +620,7 @@ export function about() {
       <li>Support is read from providers' published language lists, which can lag behind or overstate actual capabilities, and "supported" means different things to different companies. A few lists without machine-readable pages are read by hand.</li>
       <li>Quality data is scarce. Only independent evaluations from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years adjust scores—reducing credit down to half for poor results; unmeasured services count in full. Recent self-reported figures appear on language pages without affecting scores, and older results are excluded. For most services, the Index measures availability, not quality.</li>
       <li>LLM support tracks official lists for chat apps (ChatGPT, Claude, Copilot, Gemini, Grok), writing tools (Apple Intelligence, Galaxy AI) and models (Llama 4, Mistral, Qwen3, Command A+, Amazon Nova). ChatGPT, Claude and Grok list interface languages only, so unlisted languages are omitted rather than penalised. Models may work unevenly beyond their lists; counting documented support keeps the rule consistent.</li>
+      <li>Some widely used products publish no list of supported languages, so they aren't tracked, including DeepSeek, Gemma 4, Muse Glimmer, Qwen3.5, Gemini Live, Samsung Keyboard, and the Facebook, WhatsApp and Google Search interfaces. <a href="#providers">For providers</a> gives what each says about its languages.</li>
       <li>Regional providers count together as one extra service, only for the languages they offer.</li>
       <li>Voice assistants combine current and next-generation assistants (Google Assistant / Gemini for Home, Siri, Alexa / Alexa+, Bixby) with AI voice modes (ChatGPT Voice, Claude voice mode, Copilot Voice). Gemini for Home and Alexa+ are in early access (Alexa+ languages come from launch announcements). This row carries half weight.</li>
       <li>Scored independent benchmarks currently come from AfroBench (2025, GPT-4o and Gemini 1.5 Pro on translation and six other tasks), Global PIQA (2026, best of Gemini 3.1 Pro, GPT-5.4 and Claude Sonnet 4.6), BOUQuET (2026, MADLAD-400 and six LLMs) and GigaSpeechBench (2026, ASR error rates across six services). Each reflects specific model snapshots and may lag newer releases. Self-reported figures (Claude Fable 5.2 on Global-MMLU, OpenAI o3 on MMMLU) and MMLU-ProX (2025) are shown for reference only.</li>
