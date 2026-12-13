@@ -543,6 +543,17 @@ print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code
   else fetch(`data/database.json?v=${DATA.v}`).then(r => r.ok ? r.json() : null).then(j => { if (j) { DB_INFO = j; fill(); } }).catch(() => {});
 }
 const citeText = () => `Ritchie, Sandy (${DATA.edition.slice(0, 4)}). Language Technology Development Index (LTDI), edition ${DATA.edition} (methodology ${DATA.config.meta.methodology_version}). https://langtechindex.org`;
+// how far quality evidence lags listed support (ltdi.build_site.coverage: languages with a technology listed, and with an
+// independent measure of its quality)
+function qualityGap() {
+  const Q = (DATA.coverage || {}).quality;
+  if (!Q || !Q.tts || !Q.speech_input) return '';
+  const n = x => x.toLocaleString();
+  const NAME = { ocr: 'text recognition', proofing: 'spelling and grammar checkers', assistant: 'voice assistants' };
+  const none = Object.keys(NAME).filter(k => Q[k] && Q[k][0] && !Q[k][1]).map(k => NAME[k]);
+  const list = none.length > 1 ? `${none.slice(0, -1).join(', ')} and ${none.slice(-1)}` : none[0];
+  return ` Of the ${n(Q.tts[0])} languages with text-to-speech listed, ${Q.tts[1] ? `${n(Q.tts[1])} ${Q.tts[1] === 1 ? 'has' : 'have'}` : 'none has'} an independent quality measurement; speech-to-text has one for ${n(Q.speech_input[1])} of ${n(Q.speech_input[0])}, and translation for ${n(Q.mt[1])} of ${n(Q.mt[0])}.${list ? ` There are none for ${list}.` : ''}`;
+}
 export function about() {
   // the official-language areas' names come with the map's data: fill them in once it's loaded
   loadGeo().then(() => { const on = document.getElementById('offnames'); if (on && officialNames()) on.textContent = officialNames(); });
@@ -617,7 +628,7 @@ export function about() {
     <h4>Technology</h4>
     <ul>
       <li>Support is read from providers' published language lists, which can lag behind or overstate actual capabilities, and "supported" means different things to different companies. A few lists without machine-readable pages are read by hand.</li>
-      <li>Quality data is scarce. Only independent evaluations from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years adjust scores—reducing credit down to half for poor results; unmeasured services count in full. Recent self-reported figures appear on language pages without affecting scores, and older results are excluded. For most services, the Index measures availability, not quality.</li>
+      <li>Quality data is scarce. Only independent evaluations from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years adjust scores—reducing credit down to half for poor results; unmeasured services count in full. Recent self-reported figures appear on language pages without affecting scores, and older results are excluded. For most services, the Index measures availability, not quality.${qualityGap()}</li>
       <li>LLM support tracks official lists for chat apps (ChatGPT, Claude, Copilot, Gemini, Grok), writing tools (Apple Intelligence, Galaxy AI) and models (Llama 4, Mistral, Qwen3, Command A+, Amazon Nova). ChatGPT, Claude and Grok list interface languages only, so unlisted languages are omitted rather than penalised. Models may work unevenly beyond their lists; counting documented support keeps the rule consistent.</li>
       <li>Some widely used products publish no list of supported languages, so they aren't tracked, including DeepSeek, Gemma 4, Muse Glimmer, Qwen3.5, Samsung Keyboard, and the Facebook, WhatsApp and Google Search interfaces. <a href="#providers">For providers</a> gives what each says about its languages.</li>
       <li>Regional providers count together as one extra service, only for the languages they offer.</li>

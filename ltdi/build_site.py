@@ -214,9 +214,21 @@ def coverage(scores: dict) -> dict:
         ["Writing sample (UDHR in XML, Wikisource, Tatoeba, Wikipedia)", len(codes & set(udhr_samples()))],
         ["UDHR Article 1 recording (Wikimedia Commons)", len(codes & set(udhr_audio()))],
     ]
+    # how many languages have a technology listed, against how many have an independent measure of its quality (any
+    # age; a published result from someone other than the provider), for the About page's caveats
+    quality = {}
+    for key, t in dims["tech"]["technologies"].items():
+        if "indicator" in t:
+            continue
+        ids = [*t.get("consumer", []), *t.get("open", []), *(t.get("regional") or [])]
+        measures = [svc[i]["quality"] for i in ids if i in svc and svc[i].get("quality") and svc[i].get("quality_by") == "independent"]
+        measures += [i for i in (t.get("measured") or {}) if svc.get(i, {}).get("quality_by") == "independent"]
+        listed = sum(1 for c in codes if any(has(facts.get(c, {}).get(i) or {}) for i in ids))
+        measured = sum(1 for c in codes if any((facts.get(c, {}).get(i) or {}).get("value") is not None for i in measures))
+        quality[key] = [listed, measured]
     return {"n": len(codes), "meta": meta,
             "data": [[i["label"], count[k]] for k, i in dims["data"]["indicators"].items()],
-            "tech": tech}
+            "tech": tech, "quality": quality}
 
 
 def _country_name(code: str) -> str:
