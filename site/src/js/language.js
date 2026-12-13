@@ -106,6 +106,7 @@ export const TICON = {
   assistant: ICON('<path d="M12 3.5l1.6 3.9 3.9 1.6-3.9 1.6L12 14.5l-1.6-3.9L6.5 9l3.9-1.6z"/><path d="M5 17.5c1.5 1.8 4 3 7 3s5.5-1.2 7-3"/>'),
   langid: ICON('<circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8L20 20M8 11h6M11 8v6"/>'),
   data: ICON('<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/>'),
+  unicode: ICON('<path d="M3.5 18L8 6l4.5 12M5.2 14h5.6"/><circle cx="17" cy="15" r="3"/><path d="M20 12v6"/>'),
   locale: ICON('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8.5 3v4M15.5 3v4M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 16.5h2M11 16.5h2"/>'),
 };
 // A data tile's figure, its unit in full (21.3 hours, not 21.3 h)
@@ -546,7 +547,24 @@ const DATA_FIRST = ['web_text_words', 'parallel_sentences', 'wikipedia_articles'
 const STATE = { full: ['on', 'Offered'], part: ['on', 'Offered'], open: ['pale', 'Open source only'] };
 const stateIcon = (l, tk) => { const [c, w] = STATE[l.levels[tk]] || ['off', 'None found'];
   return `<span class="pv-i ${c}">${TICON[tk] || ''}<span class="sr">${w}</span></span>`; };
-const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface' };
+const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface', llm: 'Language models', assistant: 'Voice assistants' };
+// The technology panel in two groups: the foundations other technology is built on (Unicode and fonts isn't scored),
+// then the capabilities people use, whatever model is behind them. Anything not named goes at the end of Capabilities
+const FOUNDATIONS = ['keyboard', 'unicode', 'locale', 'interface', 'langid'];
+const CAPABILITIES = ['speech_input', 'tts', 'mt', 'ocr', 'proofing', 'llm', 'assistant'];
+// Unicode and fonts: whether the language's main script is encoded, and a Noto font displays it
+function unicodeTile(f) {
+  const on = !!(f && f.value);
+  return `<${on ? `a href="${safeUrl(viewUrl(f.url.split(' ')[0]))}" target="_blank" rel="noopener"` : 'div'} class="tile ${on ? 'on' : 'off'}"${f ? ` title="${esc([f.source, f.note].filter(Boolean).join('\n'))}"` : ''}>
+    <span class="mark" aria-hidden="true">${on ? '✓' : '–'}</span>
+    <div><span class="by">Unicode</span><b>Script encoding</b><small>${on ? 'Encoded' : '<span class="vis">Not encoded</span>'}</small></div></${on ? 'a' : 'div'}>`;
+}
+function notoTile(f) {
+  const on = !!(f && f.value);
+  return `<${on ? `a href="${safeUrl(viewUrl(f.url.split(' ')[0]))}" target="_blank" rel="noopener"` : 'div'} class="tile ${on ? 'on' : 'off'}"${f ? ` title="${esc([f.source, f.note].filter(Boolean).join('\n'))}"` : ''}>
+    <span class="mark" aria-hidden="true">${on ? '✓' : '–'}</span>
+    <div><span class="by">Google Noto</span><b>Font</b><small>${on ? esc((f.note || '').replace(/^Displayed with /, '') || 'Noto font') : '<span class="vis">No Noto font</span>'}</small></div></${on ? 'a' : 'div'}>`;
+}
 // the identifiers show
 const SVC_NOUN = { keyboard: 'keyboards', llm: 'LLMs', assistant: 'assistants', interface: 'platforms', ocr: 'tools', proofing: 'tools', langid: 'tools' };
 function techStatus(l, tk, t, facts) {
@@ -574,13 +592,19 @@ const EFFORT_NAME = { S: 'Small', M: 'Medium', L: 'Large', XL: 'Very large' };
 const oppIcons = os => os.length ? `<span class="lp-icons">${os.map(o => `<span class="lp-ic e${esc(o.size)}" title="${esc(o.short || o.title)}: ${(EFFORT_NAME[o.size] || '').toLowerCase()} effort">${TICON[o.technology] || ''}</span>`).join('')}</span>` : '';
 function dimPanel(l, key, color) {
   const d = l.dimensions[key], facts = DATA.facts[l.code] || {}, cfg = CFG[key];
-  let body = '', provMenu = '';
+  let body = '', provMenu = '', nTiles = 0;
   if (key === 'tech') {
     // a menu of the providers with a tile on the page, as on the other views: choosing one highlights its tiles
     const onPage = new Set(Object.entries(cfg.technologies).flatMap(([tk, t]) => t.indicator ? [] : techIds(t, tk, facts)).map(id => (SVC[id] || [])[2]));
     provMenu = `<select id="lpsel" aria-label="Highlight a provider"${techOpen.size ? '' : ' class="off"'}><option value="">All providers</option>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
       `<option value="${k}"${provFocus === k ? ' selected' : ''}>${esc(PROV[k])}</option>`).join('')}</select>`;
-    const tiles = [];
+    const tiles = {};
+    const enc = facts.script_encoded, noto = facts.font_noto, uni = !!(enc && enc.value), uopen = techOpen.has('unicode');
+    tiles.unicode = `<div class="dtile tk${uopen ? ' open' : ''}" data-tk="unicode">
+        <button type="button" class="dt-btn" aria-expanded="${uopen}" aria-controls="td-unicode">
+        <span class="dt-h"><span class="pv-i ${uni ? 'on' : 'off'}">${TICON.unicode}<span class="sr">${uni ? 'Encoded' : 'Not encoded'}</span></span><b>Unicode and fonts</b></span>
+        <small>${!uni ? 'Script not encoded' : noto && noto.value ? 'Encoded, Noto font' : 'Encoded, no Noto font'}</small></button>
+        <div class="dt-body" id="td-unicode"${uopen ? '' : ' hidden'}><div class="tiles">${unicodeTile(enc)}${notoTile(noto)}</div></div></div>`;
     for (const [tk, t] of Object.entries(cfg.technologies)) {
       const s = d.indicators[tk], sv = s == null ? '–' : s.toFixed(2);
       const ids = t.indicator ? [] : techIds(t, tk, facts), tile = id => svcTile(id, facts);
@@ -594,14 +618,17 @@ function dimPanel(l, key, color) {
         .map(([name, v, url]) => partTile(name, times(v), url, tr.source)).join('')}</div>` : '';
       // the tile: the score top right, what's offered and the bar; a click opens it across its grid's first row, with the
       // services it rests on, and the other tiles move down beneath it
-      tiles.push(`<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
+      tiles[tk] = (`<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
         <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-${tk}">
         <span class="dt-h">${stateIcon(l, tk)}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${sv}</span></span>
         ${tr && tr.value ? `<small class="fit"><span>${esc(techStatus(l, tk, t, facts))}</span><span> · ${times(tr.value)} tokens</span></small>`
           : `<small>${esc(techStatus(l, tk, t, facts))}</small>`}${s == null ? '' : bar(s)}</button>
         <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}${tokens}</div></div>`);
     }
-    body += tileRows(tiles);
+    const rest = Object.keys(tiles).filter(tk => !FOUNDATIONS.includes(tk)).sort((a, b) => (CAPABILITIES.indexOf(a) + 1 || 99) - (CAPABILITIES.indexOf(b) + 1 || 99));
+    const group = (head, keys) => `<p class="prov-sub">${head}</p>${tileRows(keys.filter(tk => tk in tiles).map(tk => tiles[tk]))}`;
+    nTiles = Object.keys(tiles).length;
+    body += group('Foundations', FOUNDATIONS) + group('Capabilities', rest);
   } else {
     const dtiles = [];
     const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };
@@ -651,7 +678,7 @@ function dimPanel(l, key, color) {
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
   const open = panelOpen.has(key);
   return `<section class="dim lpanel${open ? ' open' : ''}${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" data-panel="${key}" style="--c:var(${color})">
-    ${panelFace(CFG[key].label, d.score.toFixed(2), bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(CFG[key].label)}</h3>${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(cfg.technologies).length ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></div></div>
+    ${panelFace(CFG[key].label, d.score.toFixed(2), bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(CFG[key].label)}</h3>${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === nTiles ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></div></div>
     <div class="dim-body">${body}</div></div></section>`;
 }
 
