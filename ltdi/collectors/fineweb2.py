@@ -19,7 +19,8 @@ from __future__ import annotations
 import csv
 import io
 
-from .. import CONFIG
+from .. import CONFIG, links
+from ..crosswalk import to_ltdi
 from ..http import fetch_text
 from ..records import Record, write_parts
 from . import sum_by_language
@@ -70,12 +71,18 @@ def collect() -> list[Record]:
     # averaged over a language's subsets by their words
     bible = sum_by_language((r["code"], float(r["words"]) * _share(r, "bible_ratio")) for r in rows)
     wiki = sum_by_language((r["code"], float(r["words"]) * _share(r, "wiki_ratio")) for r in rows)
+    # each language's largest subset, for the link to its data
+    subset: dict[str, tuple[float, str]] = {}
+    for r in rows:
+        c = to_ltdi(r["code"])
+        if c and float(r["words"]) > subset.get(c, (0.0, ""))[0]:
+            subset[c] = (float(r["words"]), r["subset"])
     mad = madlad()
     hp = hplt()
     # each source's own count, for the language page: the largest is the one counted
     write_parts("fineweb2", [r for code in ltdi_codes() if code != "en" for r in (
-        *([(code, "web_text_words", "FineWeb-2", round(words[code]), "words", URL, "Train split, all scripts")] if words.get(code) else []),
-        *([(code, "web_text_words", "MADLAD-400 (clean)", round(mad[code][0]), "words", MADLAD, "Clean subset")] if mad.get(code, (0,))[0] else []),
+        *([(code, "web_text_words", "FineWeb-2", round(words[code]), "words", links.fineweb2(subset[code][1]) if code in subset else URL, "Train split, all scripts")] if words.get(code) else []),
+        *([(code, "web_text_words", "MADLAD-400 (clean)", round(mad[code][0]), "words", links.madlad(links.madlad_label(code)) if links.madlad_label(code) else MADLAD, "Clean subset")] if mad.get(code, (0,))[0] else []),
         *([(code, "web_text_words", "HPLT 3.0", round(hp[code]), "words", HPLT, "Estimated from its characters")] if hp.get(code) else []))])
     out = []
     for code in ltdi_codes():

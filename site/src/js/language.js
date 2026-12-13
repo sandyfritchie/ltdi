@@ -188,7 +188,7 @@ function svcTile(id, facts) {  // a language's own support only: a written stand
   // figures, features and levels are in "Sources", not on the tile; hover still has the source
   const hover = [f.source, lo ? 'Not in the app\u2019s language setting. Because the assistant may still work in unlisted languages, this is omitted rather than counted as missing.' : ''].filter(Boolean).join('\n');
   const res = measured && on ? result(f) : '';
-  return `<a class="tile ${res ? 'res' : on ? 'on' : 'off'}"${pv} href="${safeUrl(f.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc(hover)}">
+  return `<a class="tile ${res ? 'res' : on ? 'on' : 'off'}"${pv} href="${safeUrl(viewUrl(f.url.split(' ')[0]))}" target="_blank" rel="noopener" title="${esc(hover)}">
     ${res ? '' : `<span class="mark" aria-hidden="true">${on ? '✓' : '–'}</span>`}
     <div>${by}<b>${esc(name)}</b>${res ? `<span class="res-l"><span class="res-v">${esc(res)}</span><small>${esc(kind)}</small></span>` : `<small>${lo ? 'Not in app settings' : esc(kind)}</small>`}</div></a>`;
 }
@@ -209,7 +209,7 @@ function localeTile(g) {
   if (!g) return `<div class="tile off"><span class="mark" aria-hidden="true">–</span><div><span class="by">Unicode CLDR</span><b>Locale data</b><small><span class="vis">Not in CLDR</span></small></div></div>`;
   const lv = Math.round(g.value);
   const below = !lv && /below basic/.test(g.note);
-  return `<a class="tile ${lv ? 'on' : 'off'}" href="${safeUrl(g.url.split(' ')[0])}" target="_blank" rel="noopener" title="${esc([g.source, g.note].filter(Boolean).join('\n'))}">
+  return `<a class="tile ${lv ? 'on' : 'off'}" href="${safeUrl(viewUrl(g.url.split(' ')[0]))}" target="_blank" rel="noopener" title="${esc([g.source, g.note].filter(Boolean).join('\n'))}">
     <span class="mark" aria-hidden="true">${lv ? '✓' : '–'}</span>
     <div><span class="by">Unicode CLDR</span><b>Locale data</b><small>${lv ? 'Dates and numbers' : `<span class="vis">${below ? 'Below basic' : 'Not in CLDR'}</span>`}</small></div></a>`;
 }
@@ -237,7 +237,7 @@ function speechSets(l, facts) {
   if (!sets.length) return '';
   const used = new Set();
   const rows = sets.map(([i, h]) => {
-    const f = facts[i], R = RES[i] || {}, u = (f.url || '').split(' ')[0], mk = SPEECH_MARK[f.method] || '';
+    const f = facts[i], R = RES[i] || {}, u = viewUrl((f.url || '').split(' ')[0]), mk = SPEECH_MARK[f.method] || '';
     if (mk) used.add(mk);
     const name = u ? `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(R.name || f.source)}</a>` : esc(R.name || f.source);
     return `<tr><td>${name}</td><td class="num">${esc(fmtH(h))}${mk ? `<sup class="mk">${mk}</sup>` : ''}</td><td class="nw">${esc(COMMERCIAL[R.commercial] || '')}</td><td>${esc(brevity(f.note))}</td></tr>`;
@@ -476,11 +476,41 @@ function tileRows(tiles, cls = 'dgrid', extra = '') {
 // What a data measure is made of, as tiles linking to each part's source: the corpora, treebanks and web crawls its
 // collector records (l.pt), the speech datasets, the benchmarks, and for the dictionary, PanLex's word list, Kaikki
 // (English Wiktionary's entries for the language) and the Wiktionary written in it (neither scored). Nothing where there's only the one source the tile names.
+// Where a tile links: a page where the data, list or results can be seen or downloaded, in place of the file or API
+// answer a figure was read from (Sources, further down the page, keeps that). Documentation read as Markdown links
+// to its web page; a file in a repository to GitHub's view of it; OPUS's API to its search for the language pair
+const VIEW = [
+  [/^https:\/\/opus\.nlpl\.eu\/opusapi\/?\?source=([^&]+)&target=([^&]+).*$/, 'https://opus.nlpl.eu/corpora-search/$1&$2'],
+  [/^https:\/\/raw\.githubusercontent\.com\/huggingface\/fineweb-2\/.*$/, 'https://huggingface.co/datasets/HuggingFaceFW/fineweb-2'],
+  [/^https:\/\/raw\.githubusercontent\.com\/common-voice\/cv-dataset\/.*$/, 'https://commonvoice.mozilla.org/en/datasets'],
+  [/^https:\/\/raw\.githubusercontent\.com\/facebookresearch\/belebele\/.*$/, 'https://huggingface.co/datasets/facebook/belebele'],
+  [/^https:\/\/raw\.githubusercontent\.com\/DeepLcom\/api-docs\/.*$/, 'https://developers.deepl.com/docs/getting-started/supported-languages'],
+  [/^https:\/\/raw\.githubusercontent\.com\/unicode-org\/cldr-json\/.*coverageLevels\.json$/, 'https://www.unicode.org/cldr/charts/latest/supplemental/locale_coverage.html'],
+  [/^https:\/\/raw\.githubusercontent\.com\/JaidedAI\/EasyOCR\/.*$/, 'https://www.jaided.ai/easyocr/'],
+  [/^https:\/\/github\.com\/McGill-NLP\/AfroBench\/.*$/, 'https://mcgill-nlp.github.io/AfroBench/'],
+  [/^https:\/\/api\.tartunlp\.ai\/.*$/, 'https://translate.ut.ee/'],
+  [/^https:\/\/api\.wordpress\.org\/translations\/.*$/, 'https://translate.wordpress.org/'],
+  [/^https:\/\/cxserver\.wikimedia\.org\/v2\/list\/mt$/, 'https://www.mediawiki.org/wiki/MinT'],
+  [/^https:\/\/apertium\.org\/apy\/.*$/, 'https://www.apertium.org/'],
+  [/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/, 'https://github.com/$1/$2/blob/$3/$4'],
+  [/^(https:\/\/gitlab\.[^/]+\/.+?)\/-\/raw\/(.+)$/, '$1/-/blob/$2'],
+  [/^(https:\/\/huggingface\.co\/(?:datasets\/|spaces\/)?[^/]+\/[^/]+)\/(?:(?:raw|resolve)\/.*|(?:tree|blob)\/[0-9a-f]{40}(?:\/.*)?)$/, '$1'],
+  [/^(https:\/\/docs\.aws\.amazon\.com\/.+)\.md$/, '$1.html'],
+  [/^(https:\/\/(?!github\.com|gitlab\.)[^/]+\/.+)\.md$/, '$1'],
+];
+const viewUrl = u => { for (const [re, to] of VIEW) if (re.test(u || '')) return u.replace(re, to); return u || ''; };
+// benchmarks recorded without a page of their own, and the open speech total (counted from the Index's list), link to
+// where the data is
+const VIEW_BY = { bench_flores_plus: 'https://huggingface.co/datasets/openlanguagedata/flores_plus', bench_belebele: 'https://huggingface.co/datasets/facebook/belebele',
+  bench_fleurs: 'https://huggingface.co/datasets/google/fleurs' };
+const tileUrl = (ik, f, code) => ik === 'open_speech_hours'
+  ? `https://huggingface.co/datasets?language=language:${encodeURIComponent(code)}&task_categories=task_categories:automatic-speech-recognition`
+  : viewUrl((f.url || '').split(' ')[0]) || VIEW_BY[ik] || '';
 // a part's name without what its note already says ("Bloom Library (SIL; non-commercial)" -> "Bloom Library")
 const PART_NAME = { 'Common Voice Spontaneous Speech': 'CV Spontaneous', 'Sunbird Speech Benchmark': 'Sunbird benchmark', 'MADLAD-400 (clean)': 'MADLAD-400' };
 const partName = n => PART_NAME[n] || n.replace(/ \(.*\)$/, '');
-const partTile = (name, value, url, note) => `<${url ? `a href="${safeUrl(url)}" target="_blank" rel="noopener"` : 'div'} class="tile on part">
-    <div><b>${esc(partName(name))}</b><small>${esc([value, note].filter(Boolean).join(' · '))}</small></div></${url ? 'a' : 'div'}>`;
+const partTile = (name, value, url, note) => (url = viewUrl(url), `<${url ? `a href="${safeUrl(url)}" target="_blank" rel="noopener"` : 'div'} class="tile on part">
+    <div><b>${esc(partName(name))}</b><small>${esc([value, note].filter(Boolean).join(' · '))}</small></div></${url ? 'a' : 'div'}>`);
 const UNIT_WORD = { words: 'words', 'sentence pairs': 'pairs' };
 // a collector's note on a part, in a word or two ("Web-mined; 94% in the language" -> "Web-mined")
 const PART_NOTE = n => (n || '').replace(/;.*$/, '').replace('Professionally translated', 'Professional');
@@ -503,7 +533,7 @@ function measureParts(l, ik, facts) {
   if (ik === 'open_speech_hours') return Object.entries(l.sd || {}).filter(([i, h]) => facts[i] && h).sort((a, b) => b[1] - a[1])
     .map(([i, h]) => partTile((RES[i] || {}).name || facts[i].source, h >= 1000 ? `${big(h)} hours` : fmtHours(h), (facts[i].url || '').split(' ')[0], USE[(RES[i] || {}).commercial] || ''));
   if (ik === 'eval_benchmarks') return Object.entries(facts).filter(([i, x]) => i.startsWith('bench_') && x.value)
-    .sort((a, b) => a[1].source.localeCompare(b[1].source)).map(([, x]) => partTile(x.source, '', (x.url || '').split(' ')[0], ''));
+    .sort((a, b) => a[1].source.localeCompare(b[1].source)).map(([i, x]) => partTile(x.source, '', (x.url || '').split(' ')[0] || VIEW_BY[i] || '', ''));
   return [];
 }
 // the data tiles' order: the five headline measures first
@@ -583,7 +613,7 @@ function dimPanel(l, key, color) {
       const short = name.replace(/ \(.*\)$/, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'Hugging Face datasets');
       // the whole tile links to the source: the label's link reaches across it (.dt-link)
       // its name read with the figure ("Web text, 1.2B words"), as the tile shows them
-      const lab = f ? `<a class="dt-link" href="${safeUrl(f.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="${esc(`${short}, ${tileValue(f)}`)}">${esc(short)}</a>` : esc(short);
+      const lab = f && tileUrl(ik, f, l.code) ? `<a class="dt-link" href="${safeUrl(tileUrl(ik, f, l.code))}" target="_blank" rel="noopener" aria-label="${esc(`${short}, ${tileValue(f)}`)}">${esc(short)}</a>` : esc(short);
       const nb = spec.narrowed_by && facts[spec.narrowed_by];  // e.g. how much of the web text is from Bible sites
       const narrow = nb && nb.value >= 0.1 && f && f.value
         ? `<div class="missing">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
@@ -600,7 +630,7 @@ function dimPanel(l, key, color) {
     }
     const ms = facts.massive_utterances;
     if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.massive_utterances}<b>${big(ms.value)} requests</b></span>
-        <small><a class="dt-link" href="${safeUrl(ms.url.split(' ')[0])}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored</div></div>`);
+        <small><a class="dt-link" href="${safeUrl(viewUrl(ms.url.split(' ')[0]))}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored</div></div>`);
     const doc = l.doc || {};
     const dlinks = [];
     // each resource as a data tile: its icon, a figure, and what it is, linking to it

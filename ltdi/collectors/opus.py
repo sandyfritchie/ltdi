@@ -29,6 +29,7 @@ from concurrent.futures import ThreadPoolExecutor
 from .. import CONFIG, DATA
 from ..crosswalk import to_ltdi
 from ..http import fetch_json
+from .. import links
 from ..records import Record, write_parts
 from ._common import ltdi_codes
 
@@ -153,11 +154,11 @@ def collect() -> list[Record]:
             note.append(f"{listed:,} pairs listed; checked web-mined corpora count at the share of lines "
                         f"in the language ({', '.join(shares)})")
         parts += [(code, "parallel_sentences", name, round(n if check.get((label, name)) is None or name not in MINED
-                                                           else n * check[(label, name)]), "sentence pairs", page_url(label),
+                                                           else n * check[(label, name)]), "sentence pairs", links.opus_corpus(name, label),
                    "Web-mined" + (f"; {check[(label, name)]:.0%} in the language" if name in MINED and check.get((label, name)) is not None else "")
                    if name in MINED else "") for name, (n, label) in merged.items() if n]
         if prof.get(code):  # professionally translated, so counted in full
-            parts += [(code, "parallel_sentences", SMOL_NAMES[k], v, "sentence pairs", "https://huggingface.co/datasets/google/smol",
+            parts += [(code, "parallel_sentences", SMOL_NAMES[k], v, "sentence pairs", links.smol(code, k),
                        "Professionally translated") for k, v in prof[code].items() if v]
             n = sum(prof[code].values())
             total += n
