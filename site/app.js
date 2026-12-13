@@ -1690,7 +1690,7 @@ function techStatus(l, tk, t, facts) {
   // tracked only where it's offered, are added on
   const all = [...(t.consumer || []), ...(t.open || [])];
   const n = all.filter(on).length, reg = (t.regional || []).some(on);
-  if (n) return `${n} of ${all.length} services${reg ? ' + regional' : ''}`;
+  if (n) return `${n}/${all.length} services${reg ? ' + regional' : ''}`;
   return reg ? 'Regional services only' : 'None found';
 }
 // Technology, Data and Opportunities: three tiles side by side, each its figure top right and beneath, the score's
