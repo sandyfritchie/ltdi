@@ -210,7 +210,7 @@ def coverage(facts: dict[str, Record], cfg: dict, ltdi: float | None = None) -> 
         if t.get("any_tool"):  # presence alone (language identification): any tracked tool covers it in full
             on = any(_on(facts.get(i)) for i in cons + opn + reg)
             levels[name], under[name] = ("full", "w") if on else ("none", "a")
-            if not on and (t.get("group") != "more" or t.get("gap")):
+            if not on and (not t.get("secondary") or t.get("gap")):
                 gaps[name] = "none"
             continue
         src = stated(facts, t, cons or opn)
@@ -219,7 +219,7 @@ def coverage(facts: dict[str, Record], cfg: dict, ltdi: float | None = None) -> 
         full_min = cfg["dimensions"]["tech"].get("full_min") or math.inf
         levels[name] = "full" if n and (n / (len(src) + r) >= 0.5 or n >= full_min) else "part" if n else \
             "open" if cons and any(facts.get(i) and facts[i].value for i in opn) else "none"
-        if (t.get("group") != "more" or t.get("gap")) and not any(_on(facts.get(i)) for i in cons + reg):
+        if (not t.get("secondary") or t.get("gap")) and not any(_on(facts.get(i)) for i in cons + reg):
             gaps[name] = "open" if any(_on(facts.get(i)) for i in opn + meas) else "none"
         need = (tech_cfg.get("well_served") or {}).get(name)
         published = [quality_factor(facts, t, i) for i in cons
@@ -356,7 +356,7 @@ def tier_of(ltdi: float, facts: dict[str, Record], dims: dict, cfg: dict) -> str
     # translation, LLMs...), or two services anywhere, so one OCR engine or interface list alone doesn't
     # make a language commercial. Keyboard only: keyboard layouts (Gboard, SwiftKey) and nothing else.
     tech = cfg["dimensions"]["tech"]["technologies"]
-    listed = [(k, x.get("group") != "more") for k, x in tech.items() for i in x.get("consumer", []) + x.get("regional", [])
+    listed = [(k, not x.get("secondary")) for k, x in tech.items() for i in x.get("consumer", []) + x.get("regional", [])
               if _on(facts.get(i)) and facts[i].unit == "bool"]
     if any(main and k != "keyboard" for k, main in listed) or (len(listed) >= 2 and any(k != "keyboard" for k, _ in listed)):
         return "lc"

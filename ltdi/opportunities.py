@@ -42,7 +42,7 @@ TEAMS = {
     "speech": "Speech-to-text",
     "tts": "Text-to-speech",
     "translation": "Translation",
-    "llm": "LLMs",
+    "llm": "Language models",
     "data": "Data collection",
     "evaluation": "Evaluation and benchmarks",
     "standards": "Standards and localisation",
@@ -223,19 +223,19 @@ SHORT = {
     "kb-features": "Add predictive text", "asr-vendors": "More speech-to-text", "asr-none": "Build speech-to-text",
     "asr-measure": "Measure speech-to-text", "asr-improve": "Improve speech-to-text",
     "asr-collect": "Collect speech data", "tts-vendors": "More text-to-speech", "tts-share": "Build a voice",
-    "mt-vendors": "More translation", "llm-measure": "Benchmark LLMs",
-    "llm-apps": "Get listed by LLMs", "llm-improve": "Improve LLMs", "llm-reading": "Add it to Belebele",
+    "mt-vendors": "More translation", "llm-measure": "Benchmark language models",
+    "llm-apps": "Get listed by language models", "llm-improve": "Improve language models", "llm-reading": "Add it to Belebele",
     "cldr": "Complete CLDR", "text-collect": "Collect text", "ui-platforms": "Translate interfaces",
     "ui-community": "More interfaces", "ui-none": "Translate an interface",
     "ocr-vendors": "More text recognition", "ocr-open": "More text recognition", "ocr-collect": "Build text recognition",
     "proof-vendors": "More spell-checkers", "proof-share": "More spell-checkers", "proof-build": "Build a spell-checker",
-    "va-vendors": "More assistants", "va-ready": "Build an assistant", "va-none": "Build an assistant", "llm-none": "Build an LLM",
+    "va-vendors": "More assistants", "va-ready": "Build an assistant", "va-none": "Build an assistant", "llm-none": "Build a language model",
     "lid-none": "Add to language ID",
     "wiki-community": "Grow Wikipedia", "document": "Document it",
     "kb-first": "Design a keyboard", "asr-first": "Build speech-to-text",
     "tts-first": "Build a voice", "mt-first": "Build translation",
-    "llm-first": "Build an LLM", "va-first": "Build an assistant",
-    "mt-variety": "Adapt translation", "llm-variety": "Adapt LLMs", "kb-variety": "Adapt a keyboard",
+    "llm-first": "Build a language model", "va-first": "Build an assistant",
+    "mt-variety": "Adapt translation", "llm-variety": "Adapt language models", "kb-variety": "Adapt a keyboard",
 }
 # Data cards whose title states the gap ("Only 13 hours of open speech data found")
 TITLE_GAP = {"asr-collect", "text-collect", "wiki-community", "ocr-collect"}
@@ -243,7 +243,7 @@ TITLE_GAP = {"asr-collect", "text-collect", "wiki-community", "ocr-collect"}
 # Where an open model already exists, the step is bringing it to every platform, not building the first
 SHORT_OPEN = {"asr-none": ("speech_input", "More speech-to-text"),
               "tts-share": ("tts", "More text-to-speech"),
-              "llm-none": ("llm", "More LLMs")}
+              "llm-none": ("llm", "More language models")}
 
 
 # Effort, as a T-shirt size, from what the open world already offers for the language: open models,
@@ -458,7 +458,7 @@ def _va_needs(f: dict[str, Record], x: dict, offered: dict) -> list[list[str]]:
     if offered.get("llm"):
         pass
     elif not llms:
-        rows.append(["Build an LLM", "No tracked open LLM lists this language."])
+        rows.append(["Build a language model", "No tracked open LLM lists this language."])
     elif not any(_v(f, i) for i in LLM):
         rows.append(["Benchmark available open LLMs",
                      f"{_and(llms)} list{'s' if len(llms) == 1 else ''} it. " + _bench_note(f)])

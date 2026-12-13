@@ -21,7 +21,7 @@ def test_gaps_and_levels_agree_and_varieties_count_their_own():
     for code in codes[::7] + ["ksh", "arz", "wuu"]:
         cov = coverage(own[code], cfg)
         for k, t in techs.items():
-            if "indicator" in t or not t.get("consumer") or (t.get("group") == "more" and not t.get("gap")):
+            if "indicator" in t or not t.get("consumer") or (t.get("secondary") and not t.get("gap")):
                 continue
             self_consistent = (k in cov["gaps"]) == (cov["levels"][k] in ("open", "none"))
             assert self_consistent, (code, k, cov["levels"][k], cov["gaps"].get(k))

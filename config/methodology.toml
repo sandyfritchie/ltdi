@@ -173,6 +173,9 @@ quality_max_age = 2
 # 0.6 so languages just over the line stay underrepresented. Below it a language also needs the open
 # data below.
 served_min = 0.63
+# Names for the foundations' and capabilities' scores on the language pages: the first whose floor the score
+# reaches; a score of 0 is None
+group_bands = [["Strong", 0.75], ["Fair", 0.5], ["Limited", 0.25], ["Weak", 0]]
 
 # For LLMs this is 1 billion words of web text: the open data a well-served language has. Plan's "ready to
 # build" checklist asks for 100 million, the least to start training on, so the two answer different questions.
@@ -185,24 +188,53 @@ llm = { indicator = "web_text_words", min = 1000000000 }
 # Which services count for each technology, and their depth indicators, are in
 # config/services.csv: one row per service.
 
+# Each technology is in one of two groups, shown in this order: foundations, which other technology is built on,
+# and capabilities, what people use, whatever model is behind it. Each group gets a score on the language pages:
+# the weighted mean of its technologies, as the panel's score is of them all, named by group_bands.
 [dimensions.tech.technologies.keyboard]
+group = "foundations"
 label = "Keyboards"
 weight = 1
 
-[dimensions.tech.technologies.speech_input]
-label = "Speech-to-text"
+[dimensions.tech.technologies.interface]
+group = "foundations"
+label = "Interface language"
+secondary = true  # not counted for gaps or the Commercial stage (score.py)
 weight = 1
 
-[dimensions.tech.technologies.tts]
-label = "Text-to-speech"
-weight = 1
+[dimensions.tech.technologies.locale]
+group = "foundations"
+label = "Locale data"
+short = "Locale data"
+secondary = true  # not counted for gaps or the Commercial stage (score.py)
+# Unicode CLDR's coverage level for the language's best locale (0 none or below
+# basic, 1 basic, 2 moderate, 3 modern), scaled linearly. Names, dates, numbers
+# and character sets that interfaces, keyboards and text-to-speech build on.
+indicator = "cldr_coverage"
+min = 0
+max = 3
+weight = 0.5
+# Without CLDR coverage, a locale with the language's character set in SIL's SLDR, which Keyman and other
+# SIL tools build on, counts as half of CLDR's basic level: few apps read SLDR directly.
+also = { indicator = "sldr_locale", level = 0.5 }
 
-[dimensions.tech.technologies.mt]
-label = "Translation"
-weight = 1
+[dimensions.tech.technologies.langid]
+group = "foundations"
+label = "Language identification"
+short = "Language ID"  # where space is tight (chart labels)
+secondary = true  # not counted for gaps or the Commercial stage (score.py)
+# Mostly invisible to users, but every web-scale data pipeline starts with it.
+weight = 0.5
+# Scored as presence, not share: full credit when any tracked identifier, open
+# or commercial, recognises the language. It's a building block inside other
+# technologies, and what matters for a language is whether its text can be found
+# and sorted at all, not how many companies sell detection for it (the commercial
+# services cover far fewer languages than GlotLID).
+any_tool = true
 
 [dimensions.tech.technologies.llm]
-label = "LLMs"
+group = "capabilities"
+label = "Language models"
 # Availability in the official language lists (the Gemini, Copilot, ChatGPT, Claude
 # and Grok apps; Apple Intelligence's and Galaxy AI's writing tools; Meta AI's Llama 4,
 # Mistral's, Qwen3's, Command A+'s and Amazon Nova's model lists; Cohere Labs' open
@@ -225,55 +257,40 @@ offered_from_min = ["llm_bouquet"]
 # Grok's list is its App Store listing's languages, likewise its interface's.
 listed_only = ["llm_app_chatgpt", "llm_app_claude", "llm_app_grok"]
 
+[dimensions.tech.technologies.mt]
+group = "capabilities"
+label = "Translation"
+weight = 1
+
+[dimensions.tech.technologies.speech_input]
+group = "capabilities"
+label = "Speech-to-text"
+weight = 1
+
+[dimensions.tech.technologies.tts]
+group = "capabilities"
+label = "Text-to-speech"
+weight = 1
+
 [dimensions.tech.technologies.assistant]
-label = "Voice assistant"
+group = "capabilities"
+label = "Voice assistants"
 # Half weight: an assistant is built mostly from parts scored in full already (speech-to-text,
 # text-to-speech and, for the AI apps' voice modes, an LLM), so the row credits the finished product
 # without counting those twice.
 weight = 0.5
 
-[dimensions.tech.technologies.interface]
-label = "Interface language"
-group = "more"  # shown under "More technologies" on the site
+[dimensions.tech.technologies.proofing]
+group = "capabilities"
+label = "Spelling and grammar"
+secondary = true  # not counted for gaps or the Commercial stage (score.py)
 weight = 1
 
 [dimensions.tech.technologies.ocr]
+group = "capabilities"
 label = "Text recognition (OCR)"
-group = "more"  # shown under "More technologies" on the site
+secondary = true  # not counted for gaps or the Commercial stage (score.py)
 weight = 1
-
-[dimensions.tech.technologies.proofing]
-label = "Spelling and grammar"
-group = "more"  # shown under "More technologies" on the site
-weight = 1
-
-[dimensions.tech.technologies.langid]
-label = "Language identification"
-short = "Language ID"  # where space is tight (chart labels)
-group = "more"  # shown under "More technologies" on the site
-# Mostly invisible to users, but every web-scale data pipeline starts with it.
-weight = 0.5
-# Scored as presence, not share: full credit when any tracked identifier, open
-# or commercial, recognises the language. It's a building block inside other
-# technologies, and what matters for a language is whether its text can be found
-# and sorted at all, not how many companies sell detection for it (the commercial
-# services cover far fewer languages than GlotLID).
-any_tool = true
-
-[dimensions.tech.technologies.locale]
-label = "Locale data"
-short = "Locale data"
-group = "more"  # shown under "More technologies" on the site
-# Unicode CLDR's coverage level for the language's best locale (0 none or below
-# basic, 1 basic, 2 moderate, 3 modern), scaled linearly. Names, dates, numbers
-# and character sets that interfaces, keyboards and text-to-speech build on.
-indicator = "cldr_coverage"
-min = 0
-max = 3
-weight = 0.5
-# Without CLDR coverage, a locale with the language's character set in SIL's SLDR, which Keyman and other
-# SIL tools build on, counts as half of CLDR's basic level: few apps read SLDR directly.
-also = { indicator = "sldr_locale", level = 0.5 }
 
 # ------------------------------------------------------------------ tiers ---
 # Score cut-offs for the top three tiers; below them, stages by what's recorded
@@ -284,7 +301,7 @@ also = { indicator = "sldr_locale", level = 0.5 }
 [tiers]
 cutoffs = [["vh", "Very high", 0.9], ["h", "High", 0.75], ["m", "Medium", 0.6]]
 # Each stage: key, label, what it means (shown on hover and on the About page)
-stages = [["lc", "Commercial", "A commercial service in a main technology other than keyboards, or two services in any"],
+stages = [["lc", "Commercial", "A commercial service for speech, translation, language models or voice assistants, or two services in any technology"],
           ["lk", "Keyboard only", "Keyboard layouts on commercial platforms, but no other commercial service"],
           ["lo", "Open only", "Open tools only, no commercial service"],
           ["ld", "Data only", "Data or locale data, but no technology recorded"],

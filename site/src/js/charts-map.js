@@ -507,14 +507,12 @@ export function pinBar(bar) {
   update();
 }
 
-// The coverage charts: the main technologies, then the rest under More technologies (kept open or shut
-// across filter changes)
-const covMore = { n: false, s: false };
-const covRows = (html, key) => {
-  const main = [], more = [];
-  Object.values(CFG.tech.technologies).forEach((t, i) => (t.group === 'more' ? more : main).push(html[i]));
-  return `<div class="covrows">${main.join('')}</div>${more.length ? `<details class="tbl covmore" data-cm="${key}"${covMore[key] ? ' open' : ''}><summary>More technologies</summary><div class="covrows">${more.join('')}</div></details>` : ''}`;
-};
+// The coverage charts: the foundations, then the capabilities, each under its name
+export const TECH_GROUPS = [['foundations', 'Foundations'], ['capabilities', 'Capabilities']];
+const covRows = html => TECH_GROUPS.map(([g, name]) => {
+  const rows = Object.values(CFG.tech.technologies).map((t, i) => (t.group || 'capabilities') === g ? html[i] : '').filter(Boolean);
+  return rows.length ? `<p class="prov-sub">${name}</p><div class="covrows">${rows.join('')}</div>` : '';
+}).join('');
 
 export function charts() {
   const langs = LANGS.filter(inView), N = langs.length;
@@ -735,7 +733,6 @@ export function charts() {
   $('#cpsel').onchange = keep(v => { provider = v; });
   $('#view').querySelectorAll('[data-sm]').forEach(b => b.onclick = () => { const y = scrollY; stripMode = b.dataset.sm; charts(); scrollTo(0, y); });
   $('#view').querySelectorAll('[data-hm]').forEach(b => b.onclick = () => { const y = scrollY; histMode = b.dataset.hm; charts(); scrollTo(0, y); });
-  $('#view').querySelectorAll('details[data-cm]').forEach(d => d.ontoggle = () => { covMore[d.dataset.cm] = d.open; });
   $('#cresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); provider = 'All'; charts(); scrollTo(0, y); };
 }
 

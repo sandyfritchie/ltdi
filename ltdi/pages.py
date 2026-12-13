@@ -90,7 +90,7 @@ def dataset_jsonld(edition: str, n_ranked: int) -> str:
         "@context": "https://schema.org", "@type": "Dataset",
         "name": "Language Technology Development Index (LTDI)", "alternateName": "LTDI",
         "description": (f"Scores for {n_ranked:,} living languages on technology support (keyboards, "
-                        "speech-to-text, text-to-speech, translation, LLMs, OCR, spelling and grammar, "
+                        "speech-to-text, text-to-speech, translation, language models, OCR, spelling and grammar, "
                         "interfaces, voice assistants, language identification and locale data) and open data "
                         "(web text, parallel text, speech, Wikipedia and treebanks), plus gaps and opportunities. "
                         "Every value links to its source."),
@@ -193,7 +193,7 @@ def view_pages(scores: dict, n_ranked: int) -> list[tuple[str, str, str, str]]:
     about = (f'<noscript><div class="static"><h2>About the Index</h2><p>{escape(about_desc)}</p>'
              "<p>Each language is scored from 0 to 1 on open data (web text, parallel text, speech, Wikipedia "
              "and treebanks) and technology support (keyboards, speech-to-text, text-to-speech, translation, "
-             "LLMs, OCR, spelling and grammar, interfaces, voice assistants, language identification and CLDR "
+             "language models, OCR, spelling and grammar, interfaces, voice assistants, language identification and CLDR "
              "locale data). The two dimensions are combined with a geometric mean so a gap in either pulls the "
              "score down.</p>"
              f"<p>Enable JavaScript for the full methodology. Edition {escape(ed)} scores are available as a "

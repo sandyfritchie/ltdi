@@ -75,7 +75,7 @@ TABLES: dict[str, list[tuple[str, str, str]]] = {
     ],
     "technologies": [
         ("id", "string", "Technology ID"), ("name", "string", "Display name"),
-        ("group", "string", "main or more"),
+        ("group", "string", "foundations or capabilities"),
     ],
     "services": [
         ("id", "string", "Service ID"), ("name", "string", "Product, model or benchmark name"),
@@ -259,7 +259,7 @@ def build(scores: dict) -> dict[str, list[dict]]:
 
     listed_only = set()
     for t, spec in techs.items():
-        out["technologies"].append({"id": t, "name": spec["label"], "group": spec.get("group", "main")})
+        out["technologies"].append({"id": t, "name": spec["label"], "group": spec.get("group", "capabilities")})
         listed_only |= set(spec.get("listed_only", []))
     svc_ids = set()
     quality = {}  # quality indicator -> service

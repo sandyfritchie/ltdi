@@ -5,7 +5,7 @@ import {
 } from './core.js';
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
 import { END_LABEL, endKey, ranking, varNames } from './ranking.js';
-import { bindMiniMap, miniMap } from './charts-map.js';
+import { TECH_GROUPS, bindMiniMap, miniMap } from './charts-map.js';
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
 import { slButton } from './plan-shortlist.js';
 
@@ -548,10 +548,15 @@ const STATE = { full: ['on', 'Offered'], part: ['on', 'Offered'], open: ['pale',
 const stateIcon = (l, tk) => { const [c, w] = STATE[l.levels[tk]] || ['off', 'None found'];
   return `<span class="pv-i ${c}">${TICON[tk] || ''}<span class="sr">${w}</span></span>`; };
 const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface', llm: 'Language models', assistant: 'Voice assistants' };
-// The technology panel in two groups: the foundations other technology is built on (Unicode and fonts isn't scored),
-// then the capabilities people use, whatever model is behind them. Anything not named goes at the end of Capabilities
-const FOUNDATIONS = ['keyboard', 'interface', 'locale', 'langid', 'unicode'];
-const CAPABILITIES = ['llm', 'mt', 'speech_input', 'tts', 'assistant', 'proofing', 'ocr'];
+// The technology panel in its two groups (methodology.toml), each with its score: the weighted mean of its
+// technologies, as the panel's is of them all, and its band's name. Unicode and fonts closes Foundations, with a
+// figure (half for the script's encoding, half for a Noto font) and bar like the others, but no part in any score
+const groupScore = (d, g) => {
+  const ts = Object.entries(CFG.tech.technologies).filter(([tk, t]) => (t.group || 'capabilities') === g && d.indicators[tk] != null);
+  const w = ts.reduce((n, [, t]) => n + t.weight, 0);
+  return w ? ts.reduce((n, [tk, t]) => n + d.indicators[tk] * t.weight, 0) / w : null;
+};
+const groupBand = v => v > 0 ? (CFG.tech.group_bands.find(([, min]) => v >= min) || ['Weak'])[0] : 'None';
 // Unicode and fonts: whether the language's main script is encoded, and a Noto font displays it
 function unicodeTile(f) {
   const on = !!(f && f.value);
@@ -598,10 +603,11 @@ function dimPanel(l, key, color) {
       `<option value="${k}"${provFocus === k ? ' selected' : ''}>${esc(PROV[k])}</option>`).join('')}</select>`;
     const tiles = {};
     const enc = facts.script_encoded, noto = facts.font_noto, uni = !!(enc && enc.value), uopen = techOpen.has('unicode');
+    const uv = (uni ? 0.5 : 0) + (noto && noto.value ? 0.5 : 0);
     tiles.unicode = `<div class="dtile tk${uopen ? ' open' : ''}" data-tk="unicode">
         <button type="button" class="dt-btn" aria-expanded="${uopen}" aria-controls="td-unicode">
-        <span class="dt-h"><span class="pv-i ${uni ? 'on' : 'off'}">${TICON.unicode}<span class="sr">${uni ? 'Encoded' : 'Not encoded'}</span></span><b>Unicode and fonts</b></span>
-        <small>${!uni ? 'Script not encoded' : noto && noto.value ? 'Encoded, Noto font' : 'Encoded, no Noto font'}</small></button>
+        <span class="dt-h"><span class="pv-i ${uni ? 'on' : 'off'}">${TICON.unicode}<span class="sr">${uni ? 'Encoded' : 'Not encoded'}</span></span><b>Unicode and fonts</b><span class="dt-v">${uv.toFixed(2)}</span></span>
+        <small>${!uni ? 'Script not encoded' : noto && noto.value ? 'Encoded, Noto font' : 'Encoded, no Noto font'}</small>${bar(uv)}</button>
         <div class="dt-body" id="td-unicode"${uopen ? '' : ' hidden'}><div class="tiles">${unicodeTile(enc)}${notoTile(noto)}</div></div></div>`;
     for (const [tk, t] of Object.entries(cfg.technologies)) {
       const s = d.indicators[tk], sv = s == null ? '–' : s.toFixed(2);
@@ -623,10 +629,12 @@ function dimPanel(l, key, color) {
           : `<small>${esc(techStatus(l, tk, t, facts))}</small>`}${s == null ? '' : bar(s)}</button>
         <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}${tokens}</div></div>`);
     }
-    const rest = Object.keys(tiles).filter(tk => !FOUNDATIONS.includes(tk)).sort((a, b) => (CAPABILITIES.indexOf(a) + 1 || 99) - (CAPABILITIES.indexOf(b) + 1 || 99));
-    const group = (head, keys) => `<p class="prov-sub">${head}</p>${tileRows(keys.filter(tk => tk in tiles).map(tk => tiles[tk]))}`;
     nTiles = Object.keys(tiles).length;
-    body += group('Foundations', FOUNDATIONS) + group('Capabilities', rest);
+    body += TECH_GROUPS.map(([g, name]) => {
+      const keys = [...Object.keys(cfg.technologies).filter(tk => (cfg.technologies[tk].group || 'capabilities') === g), ...(g === 'foundations' ? ['unicode'] : [])];
+      const v = groupScore(d, g);
+      return `<p class="prov-sub tgh"><span>${name}</span>${v == null ? '' : `<span class="tgv">${groupBand(v)} <b>${v.toFixed(2)}</b></span>`}</p>${tileRows(keys.map(tk => tiles[tk]))}`;
+    }).join('');
   } else {
     const dtiles = [];
     const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };

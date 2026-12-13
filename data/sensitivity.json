@@ -9,25 +9,25 @@
    "ranks": "1–60",
    "languages": 60,
    "median_range": 4,
-   "within_10pct": 0.8
+   "within_10pct": 0.817
   },
   {
    "ranks": "61–200",
    "languages": 140,
    "median_range": 16,
-   "within_10pct": 0.95
+   "within_10pct": 0.943
   },
   {
    "ranks": "201–1,000",
    "languages": 804,
-   "median_range": 287,
-   "within_10pct": 0.147
+   "median_range": 289,
+   "within_10pct": 0.139
   },
   {
    "ranks": "1,001 and below",
    "languages": 3155,
-   "median_range": 367,
-   "within_10pct": 0.486
+   "median_range": 352,
+   "within_10pct": 0.487
   }
  ],
  "scenarios": [

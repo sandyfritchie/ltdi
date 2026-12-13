@@ -5,7 +5,7 @@
  "ranked": 6814,
  "licence": "CC BY-SA 4.0",
  "cite": "Ritchie, Sandy (2026). Language Technology Development Index (LTDI), edition 2026-11 (methodology 1.0). https://langtechindex.org",
- "config_sha256": "d29a352301021611976a657eaadc3571df198a92a9eb7126501aa2b4269ff72d",
+ "config_sha256": "67f189b588a5081375b6acf86171b9f0e9786f94bf44e15a3e2060e8efbee7eb",
  "records_sha256": "4fcb8bfbd0a6f9b06333561594a9aba2de840e957eeca7e59abedba2eebc39dc",
  "columns": {
   "rank": "Rank among living languages; languages with the same score share a rank. Empty for extinct languages",
@@ -21,16 +21,16 @@
   "technology_unfloored": "Technology dimension before the floor (used to break ties in the rank)",
   "data_unfloored": "Data dimension before the floor",
   "tech_keyboard": "Keyboards, 0 to 1",
+  "tech_interface": "Interface language, 0 to 1",
+  "tech_locale": "Locale data, 0 to 1",
+  "tech_langid": "Language identification, 0 to 1",
+  "tech_llm": "Language models, 0 to 1",
+  "tech_mt": "Translation, 0 to 1",
   "tech_speech_input": "Speech-to-text, 0 to 1",
   "tech_tts": "Text-to-speech, 0 to 1",
-  "tech_mt": "Translation, 0 to 1",
-  "tech_llm": "LLMs, 0 to 1",
-  "tech_assistant": "Voice assistant, 0 to 1",
-  "tech_interface": "Interface language, 0 to 1",
-  "tech_ocr": "Text recognition (OCR), 0 to 1",
+  "tech_assistant": "Voice assistants, 0 to 1",
   "tech_proofing": "Spelling and grammar, 0 to 1",
-  "tech_langid": "Language identification, 0 to 1",
-  "tech_locale": "Locale data, 0 to 1",
+  "tech_ocr": "Text recognition (OCR), 0 to 1",
   "written_in": "For a spoken variety: the standard language its speakers write"
  }
 }

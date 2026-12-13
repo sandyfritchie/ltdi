@@ -675,6 +675,9 @@ a.tile:hover { border-color: var(--muted); }
 .dt-h { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .dt-h b { font-weight: 600; font-size: 14px; min-width: 0; }
 .dt-v { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--c); font-variant-numeric: tabular-nums; }
+.tgh { display: flex; align-items: baseline; gap: 8px; }  /* a group of technologies: its name, then its band and score on the right */
+.tgh .tgv { margin-left: auto; color: var(--muted); }
+.tgh .tgv b { margin-left: 4px; color: var(--c); font-variant-numeric: tabular-nums; }
 .dtile small { font-size: 12px; color: var(--muted); }
 /* a second part on the tile's one line (LLMs' token cost) that drops out of sight, wrapped below, where it doesn't fit */
 .dt-btn > small.fit { display: flex; flex-wrap: wrap; height: 18px; line-height: 18px; }
@@ -771,7 +774,6 @@ a.otile:hover b { text-decoration: underline; }
 .covrows .lab { font-size: 14px; font-weight: 600; }
 .covrows .lab.off { color: var(--muted); }
 .stack.off { background: var(--ord-none); border-radius: 4px; opacity: 0.5; }
-.covmore .covrows { margin-top: 10px; }
 .stack { display: flex; gap: 2px; height: 26px; min-width: 0; }
 .seg { display: flex; align-items: center; justify-content: center; font: 600 12px var(--font-body); font-variant-numeric: tabular-nums; min-width: 0; overflow: hidden; cursor: default; }
 .seg:first-child { border-radius: 4px 0 0 4px; } .seg:last-child { border-radius: 0 4px 4px 0; } .seg:only-child { border-radius: 4px; }

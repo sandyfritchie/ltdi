@@ -638,7 +638,7 @@ async function opportunities(lang) {
 
 // The kind of resource, for the starter kit's subheadings (shown when a kit holds more than one kind)
 const KIT_GROUP = [[/^asr_open_/, 'Speech-to-text models'], [/^tts_open_/, 'Text-to-speech voices'],
-  [/^llm_/, 'LLMs'], [/^mt_open_/, 'Translation models'], [/^ocr_open_/, 'Text recognition models'],
+  [/^llm_/, 'Language models'], [/^mt_open_/, 'Translation models'], [/^ocr_open_/, 'Text recognition models'],
   [/^kb_open_/, 'Keyboard layouts'], [/^proof_/, 'Spell-checkers'], [/^ui_/, 'Volunteer translations'],
   [/^massive_/, 'Voice assistant data'], [/^(speech_fleurs|flores|belebele)/, 'Test sets'], [/^(cv_|speech_|open_speech)/, 'Speech data'],
   [/^(parallel_|oldi_seed)/, 'Parallel text'], [/^(web_text|wikipedia|ud_)/, 'Text'], [/^cldr/, 'Locale data'], [/^font_/, 'Fonts'],
@@ -832,8 +832,8 @@ const techSel = new Set();
 let techWant = 'off';
 const setTechWant = v => { techWant = TECH_STATES.some(([k]) => k === v) ? v : 'off'; };
 const TECH_STATES = [['off', 'None found'], ['pale', 'Open source only'], ['on', 'Offered']];
-const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'LLMs',
-  assistant: 'Voice assistant', interface: 'Interface', ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', locale: 'Locale data' };
+const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models',
+  assistant: 'Voice assistants', interface: 'Interface', ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', locale: 'Locale data' };
 const techName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
 const inTech = l => !techSel.size || [...techSel].every(k => techState(l, k) === techWant);
 function techPicker() {
@@ -951,7 +951,7 @@ function gapsCell(l) {
 // speakers in each tier, and the speakers of languages with no commercial service for each main technology
 // (summed per language, so people who speak several are counted in each)
 const pctBand = r => r >= 0.75 ? 4 : r >= 0.5 ? 3 : r >= 0.25 ? 2 : 1;  // share online, for colour
-const GAP_SHORT = { speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'LLMs', keyboard: 'Keyboards', assistant: 'Voice assistant' };
+const GAP_SHORT = { speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models', keyboard: 'Keyboards', assistant: 'Voice assistants' };
 const GAP_GROUPS = [['Text', ['keyboard', 'mt']], ['Speech', ['speech_input', 'tts']], ['AI', ['llm', 'assistant']]];
 function rankSummary(ls) {
   const sum = f => ls.reduce((n, l) => n + (f(l) || 0), 0);
@@ -1655,10 +1655,15 @@ const STATE = { full: ['on', 'Offered'], part: ['on', 'Offered'], open: ['pale',
 const stateIcon = (l, tk) => { const [c, w] = STATE[l.levels[tk]] || ['off', 'None found'];
   return `<span class="pv-i ${c}">${TICON[tk] || ''}<span class="sr">${w}</span></span>`; };
 const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface', llm: 'Language models', assistant: 'Voice assistants' };
-// The technology panel in two groups: the foundations other technology is built on (Unicode and fonts isn't scored),
-// then the capabilities people use, whatever model is behind them. Anything not named goes at the end of Capabilities
-const FOUNDATIONS = ['keyboard', 'interface', 'locale', 'langid', 'unicode'];
-const CAPABILITIES = ['llm', 'mt', 'speech_input', 'tts', 'assistant', 'proofing', 'ocr'];
+// The technology panel in its two groups (methodology.toml), each with its score: the weighted mean of its
+// technologies, as the panel's is of them all, and its band's name. Unicode and fonts closes Foundations, with a
+// figure (half for the script's encoding, half for a Noto font) and bar like the others, but no part in any score
+const groupScore = (d, g) => {
+  const ts = Object.entries(CFG.tech.technologies).filter(([tk, t]) => (t.group || 'capabilities') === g && d.indicators[tk] != null);
+  const w = ts.reduce((n, [, t]) => n + t.weight, 0);
+  return w ? ts.reduce((n, [tk, t]) => n + d.indicators[tk] * t.weight, 0) / w : null;
+};
+const groupBand = v => v > 0 ? (CFG.tech.group_bands.find(([, min]) => v >= min) || ['Weak'])[0] : 'None';
 // Unicode and fonts: whether the language's main script is encoded, and a Noto font displays it
 function unicodeTile(f) {
   const on = !!(f && f.value);
@@ -1705,10 +1710,11 @@ function dimPanel(l, key, color) {
       `<option value="${k}"${provFocus === k ? ' selected' : ''}>${esc(PROV[k])}</option>`).join('')}</select>`;
     const tiles = {};
     const enc = facts.script_encoded, noto = facts.font_noto, uni = !!(enc && enc.value), uopen = techOpen.has('unicode');
+    const uv = (uni ? 0.5 : 0) + (noto && noto.value ? 0.5 : 0);
     tiles.unicode = `<div class="dtile tk${uopen ? ' open' : ''}" data-tk="unicode">
         <button type="button" class="dt-btn" aria-expanded="${uopen}" aria-controls="td-unicode">
-        <span class="dt-h"><span class="pv-i ${uni ? 'on' : 'off'}">${TICON.unicode}<span class="sr">${uni ? 'Encoded' : 'Not encoded'}</span></span><b>Unicode and fonts</b></span>
-        <small>${!uni ? 'Script not encoded' : noto && noto.value ? 'Encoded, Noto font' : 'Encoded, no Noto font'}</small></button>
+        <span class="dt-h"><span class="pv-i ${uni ? 'on' : 'off'}">${TICON.unicode}<span class="sr">${uni ? 'Encoded' : 'Not encoded'}</span></span><b>Unicode and fonts</b><span class="dt-v">${uv.toFixed(2)}</span></span>
+        <small>${!uni ? 'Script not encoded' : noto && noto.value ? 'Encoded, Noto font' : 'Encoded, no Noto font'}</small>${bar(uv)}</button>
         <div class="dt-body" id="td-unicode"${uopen ? '' : ' hidden'}><div class="tiles">${unicodeTile(enc)}${notoTile(noto)}</div></div></div>`;
     for (const [tk, t] of Object.entries(cfg.technologies)) {
       const s = d.indicators[tk], sv = s == null ? '–' : s.toFixed(2);
@@ -1730,10 +1736,12 @@ function dimPanel(l, key, color) {
           : `<small>${esc(techStatus(l, tk, t, facts))}</small>`}${s == null ? '' : bar(s)}</button>
         <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}${tokens}</div></div>`);
     }
-    const rest = Object.keys(tiles).filter(tk => !FOUNDATIONS.includes(tk)).sort((a, b) => (CAPABILITIES.indexOf(a) + 1 || 99) - (CAPABILITIES.indexOf(b) + 1 || 99));
-    const group = (head, keys) => `<p class="prov-sub">${head}</p>${tileRows(keys.filter(tk => tk in tiles).map(tk => tiles[tk]))}`;
     nTiles = Object.keys(tiles).length;
-    body += group('Foundations', FOUNDATIONS) + group('Capabilities', rest);
+    body += TECH_GROUPS.map(([g, name]) => {
+      const keys = [...Object.keys(cfg.technologies).filter(tk => (cfg.technologies[tk].group || 'capabilities') === g), ...(g === 'foundations' ? ['unicode'] : [])];
+      const v = groupScore(d, g);
+      return `<p class="prov-sub tgh"><span>${name}</span>${v == null ? '' : `<span class="tgv">${groupBand(v)} <b>${v.toFixed(2)}</b></span>`}</p>${tileRows(keys.map(tk => tiles[tk]))}`;
+    }).join('');
   } else {
     const dtiles = [];
     const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };
@@ -2651,14 +2659,12 @@ function pinBar(bar) {
   update();
 }
 
-// The coverage charts: the main technologies, then the rest under More technologies (kept open or shut
-// across filter changes)
-const covMore = { n: false, s: false };
-const covRows = (html, key) => {
-  const main = [], more = [];
-  Object.values(CFG.tech.technologies).forEach((t, i) => (t.group === 'more' ? more : main).push(html[i]));
-  return `<div class="covrows">${main.join('')}</div>${more.length ? `<details class="tbl covmore" data-cm="${key}"${covMore[key] ? ' open' : ''}><summary>More technologies</summary><div class="covrows">${more.join('')}</div></details>` : ''}`;
-};
+// The coverage charts: the foundations, then the capabilities, each under its name
+const TECH_GROUPS = [['foundations', 'Foundations'], ['capabilities', 'Capabilities']];
+const covRows = html => TECH_GROUPS.map(([g, name]) => {
+  const rows = Object.values(CFG.tech.technologies).map((t, i) => (t.group || 'capabilities') === g ? html[i] : '').filter(Boolean);
+  return rows.length ? `<p class="prov-sub">${name}</p><div class="covrows">${rows.join('')}</div>` : '';
+}).join('');
 
 function charts() {
   const langs = LANGS.filter(inView), N = langs.length;
@@ -2879,7 +2885,6 @@ function charts() {
   $('#cpsel').onchange = keep(v => { provider = v; });
   $('#view').querySelectorAll('[data-sm]').forEach(b => b.onclick = () => { const y = scrollY; stripMode = b.dataset.sm; charts(); scrollTo(0, y); });
   $('#view').querySelectorAll('[data-hm]').forEach(b => b.onclick = () => { const y = scrollY; histMode = b.dataset.hm; charts(); scrollTo(0, y); });
-  $('#view').querySelectorAll('details[data-cm]').forEach(d => d.ontoggle = () => { covMore[d.dataset.cm] = d.open; });
   $('#cresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); provider = 'All'; charts(); scrollTo(0, y); };
 }
 
@@ -3115,7 +3120,7 @@ function providersPage() {
     <p>We count only documented support. Where a provider publishes no product list, we use the nearest official source: Android framework translations from AOSP, Meta AI's languages from the Llama 4 model card, and Gemini Live's from the Gemini Live API.</p>
     <h3>Published quality</h3>
     <p>Where an independent evaluation from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years measures a service's accuracy, it scales credit from half (poor) to full (good). Self-reported accuracy appears on language profiles for reference without affecting scores; results older than ${numWord(DATA.config.dimensions.tech.quality_max_age)} years are excluded.</p>
-    <p>For LLMs, we track each provider's official language list—whether app interface languages or model languages (noted below). Because app-setting lists (ChatGPT, Claude, Grok) don't cover every language an assistant handles, absent languages are omitted rather than penalised. Counting documented support keeps the rules consistent across providers.</p>
+    <p>For language models, we track each provider's official language list—whether app interface languages or model languages (noted below). Because app-setting lists (ChatGPT, Claude, Grok) don't cover every language an assistant handles, absent languages are omitted rather than penalised. Counting documented support keeps the rules consistent across providers.</p>
     <h3>Which providers count, and how</h3>
     <p>A service counts as worldwide if it is offered globally and publishes a language list. Let us know below if we have missed one.</p>
     <p>A language is widely available for a technology when at least half of tracked worldwide services—or at least ${numWord(DATA.config.dimensions.tech.full_min)} of them—support it; that floor keeps the bar steady as new services are added. Regional providers count together as one extra service for the languages they offer, while open models carry less weight and never count as worldwide services.</p>
@@ -3246,7 +3251,7 @@ function glossaryTerms() {
       ['Interface language', 'Whether operating systems and apps (iOS, Android, Windows, Microsoft 365, and open projects such as Firefox, LibreOffice, MediaWiki and WordPress) can show their menus and messages in the language.'],
       ['Keyboards', 'Layouts for typing the language on phones and computers: Gboard, Apple\'s iOS keyboard and SwiftKey, and open layouts from Keyman and Linux XKB.'],
       ['Language identification (Language ID, LID)', 'Software that recognises which language a text is written in, needed to find and filter text in the language on the web. Scored in full when any tracked tool recognises the language, at half weight.'],
-      ['LLMs (large language models)', 'AI models that read and write text, used in chat apps and writing tools such as ChatGPT, Claude, Gemini and Copilot. The Index tracks the languages each app or model officially supports.'],
+      ['Language models (LLMs)', 'AI models that read and write text, used in chat apps and writing tools such as ChatGPT, Claude, Gemini and Copilot. The Index tracks the languages each app or model officially supports.'],
       ['Locale data', 'The formats a computer needs to work in a language: dates, numbers, currencies, and the names of languages and countries. Comes from CLDR, or from SIL\'s SLDR where CLDR has none. Scored at half weight.'],
       ['MT (machine translation)', 'Another name for translation by software.'],
       ['OCR (optical character recognition)', 'Text recognition: turning images of printed or handwritten text into editable text.'],
@@ -3257,7 +3262,7 @@ function glossaryTerms() {
       ['Token cost', 'How many tokens (the pieces of words LLMs read and write) the tokenizers of open models (GPT-OSS, Qwen3, DeepSeek-V3, Mistral NeMo, and Phi-4 and OLMo 2, which share one) spend on a text in the language, as a multiple of the same text in English: the median across them, counted on FLORES+, or on the UDHR where a language isn\'t in FLORES+. A higher number means requests cost more, fit less in a model\'s context and take longer to generate. Shown on the LLMs tile, not scored.'],
       ['Translation', 'Automatic translation between the language and others, by commercial services such as Google Translate and DeepL or open models such as NLLB-200.'],
       ['Unicode', 'The standard that gives every character of the world\'s writing systems a number, so text can be stored and shown on any device. Reported but not scored, since nearly every documented script is encoded.'],
-      ['Voice assistant', 'A spoken assistant, such as Siri, Alexa, Bixby, or the voice modes of ChatGPT, Claude, Copilot and Gemini. Scored at half weight, since it mostly combines speech-to-text, text-to-speech and LLMs.'],
+      ['Voice assistants', 'A spoken assistant, such as Siri, Alexa, Bixby, or the voice modes of ChatGPT, Claude, Copilot and Gemini. Scored at half weight, since it mostly combines speech-to-text, text-to-speech and LLMs.'],
     ]],
     ['Services and providers', [
       ['Benchmark', 'A public test set for measuring how well technology works in a language, such as FLORES+ for translation or FLEURS for speech-to-text. A language\'s data score counts how many benchmarks include it.'],
@@ -3503,7 +3508,8 @@ function about() {
     <h3>How a language is scored</h3>
     <p>Each dimension averages indicators scaled from 0 to 1 (mostly logarithmically, so the first thousand sentences count more than the millionth). The overall score is their geometric mean, LTDI = √(data × technology), following the UN Human Development Index. Because of the geometric mean, a gap in either dimension pulls the score down: a language with abundant data but no keyboard cannot score highly.</p>
     <p>Each technology scores by the share of checked services that list the language, weighted by depth (such as features or voice types) and adjusted where independent quality measurements exist. Open models carry less weight than commercial services. Because scoring uses a share, adding a new service that omits a language lowers its score.</p>
-    <p>Three foundational technologies carry half weight: locale data (CLDR dates, numbers and names; or SIL's SLDR at half of CLDR's basic level when CLDR has none), voice assistants (since they largely combine speech-to-text, text-to-speech and LLMs already scored), and language identification. Language identification scores in full when any tracked tool—open or commercial—recognises the language, as what matters is whether its text can be detected at all. Unicode script encoding is reported but not scored, as nearly every documented script is already encoded.</p>
+    <p>The technologies fall into two groups: foundations (keyboards, interface language, locale data, language identification, and Unicode and fonts), which other technology is built on, and capabilities (language models, translation, speech-to-text, text-to-speech, voice assistants, spelling and grammar, and OCR), which people use, whatever model is behind them. Each group's score on a language page is the weighted mean of its technologies, named Strong from 0.75, Fair from 0.5, Limited from 0.25, and Weak below that.</p>
+    <p>Three technologies carry half weight: locale data (CLDR dates, numbers and names; or SIL's SLDR at half of CLDR's basic level when CLDR has none), voice assistants (since they largely combine speech-to-text, text-to-speech and language models already scored), and language identification. Language identification scores in full when any tracked tool—open or commercial—recognises the language, as what matters is whether its text can be detected at all. Unicode and fonts (whether the script is encoded and a Noto font displays it) is shown with the foundations but not scored, as nearly every documented script is already encoded.</p>
     <p>Each dimension has a floor of ${DATA.config.meta.floor} so an empty dimension doesn't zero out the LTDI score. Ranks, however, use unfloored values: any language with recorded data or technology outranks those with none, and language pages show the unfloored score wherever the floor applies.</p>
     <p>The top three tiers use score thresholds: ${DATA.config.tiers.cutoffs.map(([, t, c]) => `${t} from ${c}`).join(', ')}. Below Medium, where small score differences mean little, tiers reflect what is recorded: ${DATA.config.tiers.stages.map(([, t, d]) => `<b>${esc(t)}</b>, ${esc(d.charAt(0).toLowerCase() + d.slice(1))}`).join('; ')}. Because these stages describe type rather than volume, a language with open tools only can outscore one with a single commercial service.</p>
     <p>Spoken varieties whose speakers normally write a standard language (such as Swiss German, Kölsch or Egyptian Arabic) are scored and ranked on their own resources alone; the standard's written data and text tools count for the standard. Dari and Southern Pashto are exceptions, as their written forms are standard Persian and Pashto and sources label them accordingly.</p>
@@ -4052,7 +4058,7 @@ function planPage() {
 // Compare: which languages providers support now. Either one technology across several providers
 // (Google and Apple speech-to-text), or one provider across several technologies; never both at once.
 // Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts.
-const CMP_MAIN = Object.entries(CFG.tech.technologies).filter(([, t]) => t.group !== 'more').map(([k]) => k);
+const CMP_MAIN = Object.entries(CFG.tech.technologies).filter(([, t]) => !t.secondary).map(([k]) => k);
 const cmp = { m: 'p', t: 'speech_input', provs: null, p: 'google', techs: null, diff: false, none: false, n: 100, langs: null };  // langs: the shortlist's, from its Compare link
 const cmpProvName = p => PROV_ALL[p] || p;
 const cmpIds = (t, p) => mainIds(CFG.tech.technologies[t], p);
