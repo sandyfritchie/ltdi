@@ -173,9 +173,12 @@ quality_max_age = 2
 # 0.6 so languages just over the line stay underrepresented. Below it a language also needs the open
 # data below.
 served_min = 0.63
-# Names for the foundations' and capabilities' scores on the language pages: the first whose floor the score
-# reaches; a score of 0 is None
-group_bands = [["Strong", 0.75], ["Fair", 0.5], ["Limited", 0.25], ["Weak", 0]]
+# The name beside Foundations and Capabilities on the language pages: the first band whose floor the group's
+# score reaches (a score of 0 is None). The score, not shown, is the weighted mean of the group's technologies;
+# Foundations also counts Unicode and fonts (half for the script's encoding, half for a Noto font) at
+# unicode_weight, though it isn't part of the technology score
+group_bands = [["Strong", 0.75], ["Fair", 0.5], ["Limited", 0.25], ["Very limited", 0]]
+unicode_weight = 0.5
 
 # For LLMs this is 1 billion words of web text: the open data a well-served language has. Plan's "ready to
 # build" checklist asks for 100 million, the least to start training on, so the two answer different questions.
@@ -190,7 +193,7 @@ llm = { indicator = "web_text_words", min = 1000000000 }
 
 # Each technology is in one of two groups, shown in this order: foundations, which other technology is built on,
 # and capabilities, what people use, whatever model is behind it. Each group gets a score on the language pages:
-# the weighted mean of its technologies, as the panel's score is of them all, named by group_bands.
+# a band's name (group_bands).
 [dimensions.tech.technologies.keyboard]
 group = "foundations"
 label = "Keyboards"

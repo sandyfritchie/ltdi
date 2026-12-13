@@ -548,15 +548,17 @@ const STATE = { full: ['on', 'Offered'], part: ['on', 'Offered'], open: ['pale',
 const stateIcon = (l, tk) => { const [c, w] = STATE[l.levels[tk]] || ['off', 'None found'];
   return `<span class="pv-i ${c}">${TICON[tk] || ''}<span class="sr">${w}</span></span>`; };
 const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface', llm: 'Language models', assistant: 'Voice assistants' };
-// The technology panel in its two groups (methodology.toml), each with its score: the weighted mean of its
-// technologies, as the panel's is of them all, and its band's name. Unicode and fonts closes Foundations, with a
-// figure (half for the script's encoding, half for a Noto font) and bar like the others, but no part in any score
-const groupScore = (d, g) => {
-  const ts = Object.entries(CFG.tech.technologies).filter(([tk, t]) => (t.group || 'capabilities') === g && d.indicators[tk] != null);
-  const w = ts.reduce((n, [, t]) => n + t.weight, 0);
-  return w ? ts.reduce((n, [tk, t]) => n + d.indicators[tk] * t.weight, 0) / w : null;
+// The technology panel in its two groups (methodology.toml), each named by its band beside it: from the weighted
+// mean of its technologies, and for Foundations, Unicode and fonts too (half for the script's encoding, half for a
+// Noto font, at unicode_weight), which has a figure and bar like the others but isn't in the technology score
+const groupScore = (d, g, uv) => {
+  const ts = Object.entries(CFG.tech.technologies).filter(([tk, t]) => (t.group || 'capabilities') === g && d.indicators[tk] != null)
+    .map(([tk, t]) => [d.indicators[tk], t.weight]);
+  if (g === 'foundations') ts.push([uv, CFG.tech.unicode_weight]);
+  const w = ts.reduce((n, [, x]) => n + x, 0);
+  return w ? ts.reduce((n, [v, x]) => n + v * x, 0) / w : null;
 };
-const groupBand = v => v > 0 ? (CFG.tech.group_bands.find(([, min]) => v >= min) || ['Weak'])[0] : 'None';
+const groupBand = v => v > 0 ? CFG.tech.group_bands.find(([, min]) => v >= min)[0] : 'None';
 // Unicode and fonts: whether the language's main script is encoded, and a Noto font displays it
 function unicodeTile(f) {
   const on = !!(f && f.value);
@@ -632,8 +634,8 @@ function dimPanel(l, key, color) {
     nTiles = Object.keys(tiles).length;
     body += TECH_GROUPS.map(([g, name]) => {
       const keys = [...Object.keys(cfg.technologies).filter(tk => (cfg.technologies[tk].group || 'capabilities') === g), ...(g === 'foundations' ? ['unicode'] : [])];
-      const v = groupScore(d, g);
-      return `<p class="prov-sub tgh"><span>${name}</span>${v == null ? '' : `<span class="tgv">${groupBand(v)} <b>${v.toFixed(2)}</b></span>`}</p>${tileRows(keys.map(tk => tiles[tk]))}`;
+      const v = groupScore(d, g, uv);
+      return `<p class="prov-sub tgh"><span>${name}</span>${v == null ? '' : `<span class="tgv">${groupBand(v)}</span>`}</p>${tileRows(keys.map(tk => tiles[tk]))}`;
     }).join('');
   } else {
     const dtiles = [];

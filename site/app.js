@@ -1655,15 +1655,17 @@ const STATE = { full: ['on', 'Offered'], part: ['on', 'Offered'], open: ['pale',
 const stateIcon = (l, tk) => { const [c, w] = STATE[l.levels[tk]] || ['off', 'None found'];
   return `<span class="pv-i ${c}">${TICON[tk] || ''}<span class="sr">${w}</span></span>`; };
 const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface', llm: 'Language models', assistant: 'Voice assistants' };
-// The technology panel in its two groups (methodology.toml), each with its score: the weighted mean of its
-// technologies, as the panel's is of them all, and its band's name. Unicode and fonts closes Foundations, with a
-// figure (half for the script's encoding, half for a Noto font) and bar like the others, but no part in any score
-const groupScore = (d, g) => {
-  const ts = Object.entries(CFG.tech.technologies).filter(([tk, t]) => (t.group || 'capabilities') === g && d.indicators[tk] != null);
-  const w = ts.reduce((n, [, t]) => n + t.weight, 0);
-  return w ? ts.reduce((n, [tk, t]) => n + d.indicators[tk] * t.weight, 0) / w : null;
+// The technology panel in its two groups (methodology.toml), each named by its band beside it: from the weighted
+// mean of its technologies, and for Foundations, Unicode and fonts too (half for the script's encoding, half for a
+// Noto font, at unicode_weight), which has a figure and bar like the others but isn't in the technology score
+const groupScore = (d, g, uv) => {
+  const ts = Object.entries(CFG.tech.technologies).filter(([tk, t]) => (t.group || 'capabilities') === g && d.indicators[tk] != null)
+    .map(([tk, t]) => [d.indicators[tk], t.weight]);
+  if (g === 'foundations') ts.push([uv, CFG.tech.unicode_weight]);
+  const w = ts.reduce((n, [, x]) => n + x, 0);
+  return w ? ts.reduce((n, [v, x]) => n + v * x, 0) / w : null;
 };
-const groupBand = v => v > 0 ? (CFG.tech.group_bands.find(([, min]) => v >= min) || ['Weak'])[0] : 'None';
+const groupBand = v => v > 0 ? CFG.tech.group_bands.find(([, min]) => v >= min)[0] : 'None';
 // Unicode and fonts: whether the language's main script is encoded, and a Noto font displays it
 function unicodeTile(f) {
   const on = !!(f && f.value);
@@ -1739,8 +1741,8 @@ function dimPanel(l, key, color) {
     nTiles = Object.keys(tiles).length;
     body += TECH_GROUPS.map(([g, name]) => {
       const keys = [...Object.keys(cfg.technologies).filter(tk => (cfg.technologies[tk].group || 'capabilities') === g), ...(g === 'foundations' ? ['unicode'] : [])];
-      const v = groupScore(d, g);
-      return `<p class="prov-sub tgh"><span>${name}</span>${v == null ? '' : `<span class="tgv">${groupBand(v)} <b>${v.toFixed(2)}</b></span>`}</p>${tileRows(keys.map(tk => tiles[tk]))}`;
+      const v = groupScore(d, g, uv);
+      return `<p class="prov-sub tgh"><span>${name}</span>${v == null ? '' : `<span class="tgv">${groupBand(v)}</span>`}</p>${tileRows(keys.map(tk => tiles[tk]))}`;
     }).join('');
   } else {
     const dtiles = [];
@@ -3508,8 +3510,8 @@ function about() {
     <h3>How a language is scored</h3>
     <p>Each dimension averages indicators scaled from 0 to 1 (mostly logarithmically, so the first thousand sentences count more than the millionth). The overall score is their geometric mean, LTDI = √(data × technology), following the UN Human Development Index. Because of the geometric mean, a gap in either dimension pulls the score down: a language with abundant data but no keyboard cannot score highly.</p>
     <p>Each technology scores by the share of checked services that list the language, weighted by depth (such as features or voice types) and adjusted where independent quality measurements exist. Open models carry less weight than commercial services. Because scoring uses a share, adding a new service that omits a language lowers its score.</p>
-    <p>The technologies fall into two groups: foundations (keyboards, interface language, locale data, language identification, and Unicode and fonts), which other technology is built on, and capabilities (language models, translation, speech-to-text, text-to-speech, voice assistants, spelling and grammar, and OCR), which people use, whatever model is behind them. Each group's score on a language page is the weighted mean of its technologies, named Strong from 0.75, Fair from 0.5, Limited from 0.25, and Weak below that.</p>
-    <p>Three technologies carry half weight: locale data (CLDR dates, numbers and names; or SIL's SLDR at half of CLDR's basic level when CLDR has none), voice assistants (since they largely combine speech-to-text, text-to-speech and language models already scored), and language identification. Language identification scores in full when any tracked tool—open or commercial—recognises the language, as what matters is whether its text can be detected at all. Unicode and fonts (whether the script is encoded and a Noto font displays it) is shown with the foundations but not scored, as nearly every documented script is already encoded.</p>
+    <p>The technologies fall into two groups: foundations (keyboards, interface language, locale data, language identification, and Unicode and fonts), which other technology is built on, and capabilities (language models, translation, speech-to-text, text-to-speech, voice assistants, spelling and grammar, and OCR), which people use, whatever model is behind them. A language page names each group's support from the weighted mean of its technologies: Strong from 0.75, Fair from 0.5, Limited from 0.25, and Very limited below that.</p>
+    <p>Three technologies carry half weight: locale data (CLDR dates, numbers and names; or SIL's SLDR at half of CLDR's basic level when CLDR has none), voice assistants (since they largely combine speech-to-text, text-to-speech and language models already scored), and language identification. Language identification scores in full when any tracked tool—open or commercial—recognises the language, as what matters is whether its text can be detected at all. Unicode and fonts (whether the script is encoded and a Noto font displays it) counts at half weight towards the foundations' name but not towards the technology score, as nearly every documented script is already encoded.</p>
     <p>Each dimension has a floor of ${DATA.config.meta.floor} so an empty dimension doesn't zero out the LTDI score. Ranks, however, use unfloored values: any language with recorded data or technology outranks those with none, and language pages show the unfloored score wherever the floor applies.</p>
     <p>The top three tiers use score thresholds: ${DATA.config.tiers.cutoffs.map(([, t, c]) => `${t} from ${c}`).join(', ')}. Below Medium, where small score differences mean little, tiers reflect what is recorded: ${DATA.config.tiers.stages.map(([, t, d]) => `<b>${esc(t)}</b>, ${esc(d.charAt(0).toLowerCase() + d.slice(1))}`).join('; ')}. Because these stages describe type rather than volume, a language with open tools only can outscore one with a single commercial service.</p>
     <p>Spoken varieties whose speakers normally write a standard language (such as Swiss German, Kölsch or Egyptian Arabic) are scored and ranked on their own resources alone; the standard's written data and text tools count for the standard. Dari and Southern Pashto are exceptions, as their written forms are standard Persian and Pashto and sources label them accordingly.</p>
