@@ -76,7 +76,7 @@ The site bundles a compact index of all languages (scores, coverage, gaps and to
 
 ## Technology scores
 
-Each technology starts with a presence score: 0.25 for being offered at all, plus 0.75 times the share of tracked worldwide commercial services that list the language (1 of 4 scores 0.44; 4 of 4 scores 1.0). An open model alone scores 0.25. Because scoring uses a share, adding a new service that omits a language lowers its score; `tools/edition_diff.py` separates this from real coverage changes, and `ltdi.sensitivity` tests leaving each provider out (`providers_left_out` in `data/sensitivity.json`).
+Each technology starts with a presence score: 0.25 for being offered at all, plus 0.75 times the share of tracked worldwide commercial services that list the language, counted up to five commercial services (`score_cap`): 1 of 4 scores 0.44, 4 of 4 scores 1.0, and 5 or more of any number scores 1.0. An open model alone scores 0.25. Below five, scoring uses a share, so adding a new service that omits a language lowers its score; `tools/edition_diff.py` separates this from real coverage changes, and `ltdi.sensitivity` tests leaving each provider out (`providers_left_out` in `data/sensitivity.json`).
 
 A service with depth indicators (typing features, voice types, partial vs full translation) earns half its credit for listing the language and half for depth, so any listed support adds value. Independent quality scores from the last two years (`quality_max_age`) scale a service's credit from half (poor) to full (good); unmeasured services count in full. Self-reported figures, older results and MMLU-ProX appear on language pages for reference without affecting scores.
 

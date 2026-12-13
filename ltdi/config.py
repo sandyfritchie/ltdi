@@ -49,6 +49,8 @@ def load_config() -> dict:
         if sv.get("quality") and counted(sv):
             t["quality"][sv["id"]] = {"indicator": sv["quality"], "poor": num(sv["quality_poor"]), "good": num(sv["quality_good"])}
     for t in techs.values():
+        if cfg["dimensions"]["tech"].get("score_cap"):
+            t.setdefault("score_cap", cfg["dimensions"]["tech"]["score_cap"])
         if not t["regional"]:
             del t["regional"]
         if not t["depth"]:

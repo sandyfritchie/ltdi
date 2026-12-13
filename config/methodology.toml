@@ -158,6 +158,10 @@ label = "Technology support"
 # of a technology's major services offer it, or at least this many do, so that tracking more services
 # doesn't keep raising the bar
 full_min = 3
+# A technology's score counts its commercial services' share (open models never count in it) up to this many:
+# a language five commercial services offer in full scores 1 however many are tracked, as people there have a
+# choice, and adding a service doesn't lower every language it doesn't list
+score_cap = 5
 # Well served, for the Plan tab's "underrepresented languages": widely available (above), and the open
 # data the technology is built from isn't scarce (at least min of indicator), and where a commercial
 # service publishes its accuracy for the language, the best figure isn't poor (credit at least

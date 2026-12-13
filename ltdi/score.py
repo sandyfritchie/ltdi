@@ -95,12 +95,16 @@ def presence(facts: dict[str, Record], tech: dict, ids: list[str], regional: lis
 
     Regional providers (Yandex, Baidu, Sarvam, Bhashini, Sunbird, Intron...) count together as one more service, and only
     for a language one of them offers, with the best of their credits: so they can raise a score but
-    never dilute the share for languages they don't serve."""
+    never dilute the share for languages they don't serve.
+
+    The share counts up to score_cap services ([dimensions.tech]): offered by that many, in full, a language
+    scores 1, so tracking another service doesn't lower the score of every language it doesn't list."""
     credits = [credit(facts, tech, i) for i in stated(facts, tech, ids)]
     best = max((credit(facts, tech, i) for i in regional or []), default=0.0)
     if best:
         credits.append(best)
-    return round(ANY + (1 - ANY) * math.fsum(credits) / len(credits), 3) if any(credits) else 0.0
+    cap = tech.get("score_cap") or math.inf
+    return round(ANY + (1 - ANY) * min(math.fsum(credits), cap) / min(len(credits), cap), 3) if any(credits) else 0.0
 
 
 def tier(facts: dict[str, Record], tech: dict) -> float | None:
