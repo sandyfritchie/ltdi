@@ -42,6 +42,8 @@ def load_config() -> dict:
                 t.setdefault("measured", {})[sv["id"]] = {"min": num(sv["depth_min"]), "max": num(sv["depth_max"])}
         else:
             t[sv["role"]].append(sv["id"])
+            if sv.get("api") == "yes":  # sold to developers, not used by people directly: counts in the share, not the cap
+                t.setdefault("api", []).append(sv["id"])
         if sv["depth"]:
             spec = num(sv["depth_max"]) if not sv["depth_min"] else {"min": num(sv["depth_min"]), "max": num(sv["depth_max"])}
             t["depth"][sv["depth"]] = spec

@@ -97,14 +97,23 @@ def presence(facts: dict[str, Record], tech: dict, ids: list[str], regional: lis
     for a language one of them offers, with the best of their credits: so they can raise a score but
     never dilute the share for languages they don't serve.
 
-    The share counts up to score_cap services ([dimensions.tech]): offered by that many, in full, a language
-    scores 1, so tracking another service doesn't lower the score of every language it doesn't list."""
-    credits = [credit(facts, tech, i) for i in stated(facts, tech, ids)]
+    Offered in full by score_cap services people use directly (apps and devices, not the developer APIs marked
+    api in services.csv), a language scores 1 however many are tracked: its speakers have a choice, and tracking
+    another service doesn't lower every language it doesn't list. APIs count in the share, never towards the cap."""
+    ids = stated(facts, tech, ids)
+    credits = [credit(facts, tech, i) for i in ids]
     best = max((credit(facts, tech, i) for i in regional or []), default=0.0)
     if best:
         credits.append(best)
-    cap = tech.get("score_cap") or math.inf
-    return round(ANY + (1 - ANY) * min(math.fsum(credits), cap) / min(len(credits), cap), 3) if any(credits) else 0.0
+    if not any(credits):
+        return 0.0
+    share = math.fsum(credits) / len(credits)
+    if tech.get("score_cap"):
+        api = set(tech.get("api", ()))
+        apps = [credit(facts, tech, i) for i in ids if i not in api]
+        app_best = max((credit(facts, tech, i) for i in regional or [] if i not in api), default=0.0)
+        share = max(share, min(math.fsum(apps) + app_best, tech["score_cap"]) / tech["score_cap"])
+    return round(ANY + (1 - ANY) * share, 3)
 
 
 def tier(facts: dict[str, Record], tech: dict) -> float | None:
