@@ -175,9 +175,12 @@ def siri() -> set[str]:
 # --- Collect ------------------------------------------------------------------------------------
 
 GOOGLE_STT = "https://docs.cloud.google.com/speech-to-text/docs/languages"
+# Google's text-to-speech is every product it sells for it: Cloud Text-to-Speech's voices (Chirp 3 HD and Gemini-TTS
+# among them) and the Gemini API's TTS models, whose list is longer
 GOOGLE_TTS = ["https://docs.cloud.google.com/text-to-speech/docs/voices",
               "https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd",
-              "https://docs.cloud.google.com/text-to-speech/docs/gemini-tts"]
+              "https://docs.cloud.google.com/text-to-speech/docs/gemini-tts",
+              "https://ai.google.dev/gemini-api/docs/speech-generation.md.txt"]
 GOOGLE_OCR = "https://cloud.google.com/vision/docs/languages"
 GBOARD = "https://support.google.com/gboard/answer/6380730"
 GEMINI = "https://support.google.com/gemini/answer/13575153?hl=en"
@@ -313,6 +316,12 @@ def collect() -> list[Record]:
     for r in table(GOOGLE_TTS[2], heading="Available languages"):
         if (c := code(r.get("BCP-47 code", ""), speech=True, name=row_text(r))):
             types[c].add("Gemini-TTS" + ("" if r.get("Launch readiness") == "GA" else " (preview)"))
+    # the Gemini API's TTS models: a Markdown table of language names, ticked for each model
+    body = fetch(GOOGLE_TTS[3]).decode("utf-8")
+    body = body[body.index("## Supported languages"):]
+    body = body[:body.index("\n## ", 5)]
+    for c in named(re.findall(r"^\|\s*([^|\n]+?)\s*\|\s*\u2714", body, flags=re.M), "tts_google", speech=True):
+        types[c].add("Gemini-TTS")
     mark("tts_google", types)
     _features(found, notes, "tts_google_voice_types",
               {c: {t.replace(" (preview)", "") for t in ts} for c, ts in types.items()})

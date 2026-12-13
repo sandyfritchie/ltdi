@@ -21,6 +21,7 @@ for it, not only the first one tracked. Each is read from its provider's own pag
   Google      also the Gemini Live API's languages (its developer guide's table), standing in for Gemini Live
               in the Gemini app, which publishes none (as Cloud Speech-to-Text stands in for Google's speech
               recognition)
+  Meta        Muse Voice Transcribe, its speech-to-text API (the 25 languages its docs name)
   Microsoft   Copilot Voice's spoken languages (as a voice assistant; the Copilot row under LLMs already
               counts them), and Azure AI Language's language detection
   xAI         the Grok app's languages (its App Store listing: the app's interface languages, like the
@@ -51,6 +52,11 @@ ALIBABA_ASR = "https://www.alibabacloud.com/help/en/model-studio/asr-model"
 ALIBABA_TTS = "https://www.alibabacloud.com/help/en/model-studio/tts-model"
 TEXTRACT = "https://docs.aws.amazon.com/textract/latest/dg/supported-languages.md"
 GEMINI_LIVE = "https://ai.google.dev/gemini-api/docs/live-guide.md.txt"
+MUSE_STT = "https://dev.meta.ai/docs/speech-to-text"
+# Muse Voice Transcribe's 25 supported languages, read by hand: the docs page is drawn by script (December 2026)
+MUSE_STT_LANGUAGES = ["Arabic", "Bengali", "Dutch", "English", "French", "German", "Hebrew", "Hindi", "Indonesian", "Italian",
+                      "Japanese", "Kannada", "Korean", "Malay", "Mandarin Chinese", "Marathi", "Polish", "Portuguese", "Spanish",
+                      "Tagalog", "Tamil", "Telugu", "Thai", "Turkish", "Vietnamese"]
 NOVA = "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.md"
 COMPREHEND = "https://docs.aws.amazon.com/comprehend/latest/dg/how-languages.md"
 GALAXY_AI = "https://www.samsung.com/sa_en/galaxy-ai/"
@@ -76,6 +82,7 @@ META = {  # indicator: (source, url, fewest languages a healthy read gives)
     "ocr_amazon": ("Amazon Textract text detection", TEXTRACT, 30),
     "va_copilot_voice": ("Microsoft Copilot Voice languages", COPILOT, 40),
     "va_gemini_live": ("Gemini Live API languages", GEMINI_LIVE, 80),
+    "asr_meta": ("Meta Muse Voice Transcribe", MUSE_STT, 20),
     "lid_amazon": ("Amazon Comprehend language detection", COMPREHEND, 80),
     "lid_azure": ("Azure AI Language language detection", AZURE_LID, 80),
 }
@@ -285,6 +292,7 @@ def collect() -> list[Record]:
         COPILOT, "The following spoken languages are supported for voice conversations with Copilot in a personal Microsoft account.",
         "What causes an unsupported-language error?"), speech=True)
     found["va_gemini_live"], entries["va_gemini_live"] = gemini_live()
+    by_names("asr_meta", MUSE_STT_LANGUAGES, speech=True)
     found["lid_amazon"], entries["lid_amazon"] = comprehend()
     found["lid_azure"], entries["lid_azure"] = azure_lid()
     save_entries(entries)

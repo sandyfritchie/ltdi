@@ -12,6 +12,8 @@ const UNLISTED = [
   ['llm', 'Gemma 4', 'Google', 'Out-of-the-box support for 35+ languages, pre-trained on 140+', 'https://ai.google.dev/gemma/docs/core/model_card_4'],
   ['llm', 'Muse Glimmer', 'Meta', 'Trained on more than 100 languages', 'https://huggingface.co/meta-models/Muse-Glimmer-30B'],
   ['llm', 'Qwen3.5', 'Alibaba', '201 languages and dialects (the Index uses Qwen3\u2019s list of 119)', 'https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894'],
+  ['speech_input', 'GPT Transcribe', 'OpenAI', 'Accepts language codes but names none; the older whisper-1 has Whisper\u2019s 98', 'https://developers.openai.com/api/docs/guides/speech-to-text'],
+  ['speech_input', 'Gemini API transcription', 'Google', 'No language list; Google points to Cloud Speech-to-Text for dedicated use', 'https://ai.google.dev/gemini-api/docs/audio'],
   ['keyboard', 'Samsung Keyboard', 'Samsung', 'No list of keyboard languages', ''],
   ['interface', 'Facebook and WhatsApp', 'Meta', 'No list of interface languages', ''],
   ['interface', 'Google Search', 'Google', 'No list of interface languages', ''],

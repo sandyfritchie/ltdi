@@ -6,6 +6,7 @@
  "asr_deepgram": 106,
  "asr_elevenlabs": 101,
  "asr_google": 170,
+ "asr_meta": 25,
  "asr_mistral": 53,
  "asr_speechmatics": 56,
  "asr_xai": 38,

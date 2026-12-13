@@ -25,7 +25,7 @@ FULL = dict(kb_gboard=1, kb_apple=1, kb_apple_features=4, asr_google=1, asr_azur
             llm_app_cohere=1, ocr_abbyy=1, ocr_mistral=1, va_bixby=1, ui_android=1,
             asr_youtube=1, tts_apple=1, mt_apple=1, asr_mistral=1, asr_alibaba=1, tts_mistral=1, tts_alibaba=1,
             mt_samsung=1, llm_app_apple=1, llm_app_grok=1, llm_app_amazon=1, llm_app_samsung=1, ocr_amazon=1,
-            proof_google=1, proof_apple=1, proof_deepl=1, proof_grammarly=1, va_copilot_voice=1, va_gemini_live=1,
+            proof_google=1, proof_apple=1, proof_deepl=1, proof_grammarly=1, va_copilot_voice=1, va_gemini_live=1, asr_meta=1,
             lid_amazon=1, lid_azure=1)
 
 
