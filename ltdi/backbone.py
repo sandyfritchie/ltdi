@@ -452,9 +452,14 @@ def main() -> None:
             lang["autonym"] = e["autonym"] or None
             if lang["autonym"]:
                 lang["autonym_source"] = [e["source"], e["url"]]
-        if lang["autonym"] and e.get("others"):  # and in its other scripts, in their order: српски · srpski
-            lang["autonyms"] = [[lang["scripts"][0], lang["autonym"]]] + [
-                [sc, e["others"][sc]["autonym"]] for sc in lang["scripts"][1:] if sc in e["others"]]
+        if e.get("others"):  # and in its other scripts, in their order: српски · srpski
+            more = [[sc, e["others"][sc]["autonym"]] for sc in lang["scripts"][1:] if sc in e["others"]]
+            if lang["autonym"]:
+                lang["autonyms"] = [[lang["scripts"][0], lang["autonym"]]] + more
+            elif more:  # none in its main script: its name in the others alone (Lhomi ल्होमी)
+                lang["autonyms"] = more
+                lang["autonym"], lang["autonym_source"] = more[0][1], [e["others"][more[0][0]]["source"], e["others"][more[0][0]]["url"]]
+        if lang.get("autonyms"):
             lang["autonyms_source"] = {sc: [e["others"][sc]["source"], e["others"][sc]["url"]] for sc, _ in lang["autonyms"][1:]}
         macro_members = members.get(code) or lang.get("members") or []
         if not lang["glottocode"] and lang.get("iso_639_3") in iso_gc:

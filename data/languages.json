@@ -38394,7 +38394,7 @@
  {
   "code": "bji",
   "name": "Burji",
-  "autonym": null,
+  "autonym": "ቡረጊ",
   "iso_639_3": "bji",
   "glottocode": "burj1242",
   "scope": "LANGUAGE",
@@ -38435,6 +38435,17 @@
    "note": "Burji language article; LinguaMeta gives no figure"
   },
   "note": "",
+  "autonyms": [
+   [
+    "ethi",
+    "ቡረጊ"
+   ]
+  ],
+  "autonym_source": [
+   "SIL Locale Data Repository (SLDR)",
+   "https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/b/bji_Ethi.xml"
+  ],
+  "autonyms_source": {},
   "speakers_note": "Speaker count from Wikipedia's Burji language article (83,300, 2007 & 2019 censuses).",
   "extinct": false,
   "endangerment": "vulnerable",
@@ -183428,7 +183439,7 @@
  {
   "code": "lhm",
   "name": "Lhomi",
-  "autonym": null,
+  "autonym": "ल्होमी",
   "iso_639_3": "lhm",
   "glottocode": "lhom1239",
   "scope": "LANGUAGE",
@@ -183472,6 +183483,17 @@
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/lhm.json",
   "speakers_source": null,
   "note": "",
+  "autonyms": [
+   [
+    "deva",
+    "ल्होमी"
+   ]
+  ],
+  "autonym_source": [
+   "SIL Locale Data Repository (SLDR)",
+   "https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/lhm.xml"
+  ],
+  "autonyms_source": {},
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
