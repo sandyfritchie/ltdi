@@ -550,8 +550,8 @@ const stateIcon = (l, tk) => { const [c, w] = STATE[l.levels[tk]] || ['off', 'No
 const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface', llm: 'Language models', assistant: 'Voice assistants' };
 // The technology panel in two groups: the foundations other technology is built on (Unicode and fonts isn't scored),
 // then the capabilities people use, whatever model is behind them. Anything not named goes at the end of Capabilities
-const FOUNDATIONS = ['keyboard', 'unicode', 'locale', 'interface', 'langid'];
-const CAPABILITIES = ['speech_input', 'tts', 'mt', 'ocr', 'proofing', 'llm', 'assistant'];
+const FOUNDATIONS = ['keyboard', 'interface', 'locale', 'langid', 'unicode'];
+const CAPABILITIES = ['llm', 'mt', 'speech_input', 'tts', 'assistant', 'proofing', 'ocr'];
 // Unicode and fonts: whether the language's main script is encoded, and a Noto font displays it
 function unicodeTile(f) {
   const on = !!(f && f.value);
@@ -565,8 +565,6 @@ function notoTile(f) {
     <span class="mark" aria-hidden="true">${on ? '✓' : '–'}</span>
     <div><span class="by">Google Noto</span><b>Font</b><small>${on ? esc((f.note || '').replace(/^Displayed with /, '') || 'Noto font') : '<span class="vis">No Noto font</span>'}</small></div></${on ? 'a' : 'div'}>`;
 }
-// the identifiers show
-const SVC_NOUN = { keyboard: 'keyboards', llm: 'LLMs', assistant: 'assistants', interface: 'platforms', ocr: 'tools', proofing: 'tools', langid: 'tools' };
 function techStatus(l, tk, t, facts) {
   const on = id => { const f = facts[id]; return !!f && (f.unit === 'bool' ? !!f.value : true); };
   if (t.indicator) {  // locale data: CLDR's coverage level, or SIL's locale data where CLDR has none
@@ -578,7 +576,7 @@ function techStatus(l, tk, t, facts) {
   // tracked only where it's offered, are added on
   const all = [...(t.consumer || []), ...(t.open || [])];
   const n = all.filter(on).length, reg = (t.regional || []).some(on);
-  if (n) return `${n} of ${all.length} ${SVC_NOUN[tk] || 'services'}${reg ? ' + regional' : ''}`;
+  if (n) return `${n} of ${all.length} services${reg ? ' + regional' : ''}`;
   return reg ? 'Regional services only' : 'None found';
 }
 // Technology, Data and Opportunities: three tiles side by side, each its figure top right and beneath, the score's
