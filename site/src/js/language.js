@@ -554,7 +554,8 @@ const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', int
 const groupScore = (d, g, uv) => {
   const ts = Object.entries(CFG.tech.technologies).filter(([tk, t]) => (t.group || 'capabilities') === g && d.indicators[tk] != null)
     .map(([tk, t]) => [d.indicators[tk], t.weight]);
-  if (g === 'foundations') ts.push([uv, CFG.tech.unicode_weight]);
+  // a script's encoding and font come with the script, not from work on the language: they count once a scored foundation has something
+  if (g === 'foundations') { if (!ts.some(([v]) => v > 0)) return 0; ts.push([uv, CFG.tech.unicode_weight]); }
   const w = ts.reduce((n, [, x]) => n + x, 0);
   return w ? ts.reduce((n, [v, x]) => n + v * x, 0) / w : null;
 };

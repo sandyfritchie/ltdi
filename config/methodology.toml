@@ -184,7 +184,8 @@ served_min = 0.63
 # The name beside Foundations and Capabilities on the language pages: the first band whose floor the group's
 # score reaches (a score of 0 is None). The score, not shown, is the weighted mean of the group's technologies;
 # Foundations also counts Unicode and fonts (half for the script's encoding, half for a Noto font) at
-# unicode_weight, though it isn't part of the technology score
+# unicode_weight once one of its scored technologies has something (an encoded script alone is still None),
+# though it isn't part of the technology score
 group_bands = [["Strong", 0.75], ["Fair", 0.5], ["Limited", 0.25], ["Very limited", 0]]
 unicode_weight = 0.5
 

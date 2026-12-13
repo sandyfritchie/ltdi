@@ -36,12 +36,14 @@ GROUPS = {
 
 def group_band(indicators: dict, facts: dict, cfg: dict, group: str) -> str:
     """The band a group of technologies is named by: the weighted mean of its technologies' scores and, for
-    foundations, Unicode and fonts (half for the main script's encoding, half for a Noto font, at unicode_weight),
-    named by [dimensions.tech] group_bands; None at 0. As language.js groupScore on the language pages."""
+    foundations, Unicode and fonts (half for the main script's encoding, half for a Noto font, at unicode_weight)
+    once a scored foundation has something, named by [dimensions.tech] group_bands; None at 0. As language.js groupScore on the language pages."""
     tech = cfg["dimensions"]["tech"]
     parts = [(indicators[k], t.get("weight", 1)) for k, t in tech["technologies"].items()
              if t.get("group", "capabilities") == group and indicators.get(k) is not None]
-    if group == "foundations":
+    if group == "foundations":  # a script's encoding and font come with the script: they count once a scored foundation has something
+        if not any(s > 0 for s, _ in parts):
+            return "None"
         on = lambda i: bool(facts.get(i) and facts[i].value)
         parts.append((0.5 * on("script_encoded") + 0.5 * on("font_noto"), tech.get("unicode_weight", 0.5)))
     w = sum(x for _, x in parts)
