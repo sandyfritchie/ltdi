@@ -12,7 +12,6 @@ const UNLISTED = [
   ['llm', 'Gemma 4', 'Google', 'Out-of-the-box support for 35+ languages, pre-trained on 140+', 'https://ai.google.dev/gemma/docs/core/model_card_4'],
   ['llm', 'Muse Glimmer', 'Meta', 'Trained on more than 100 languages', 'https://huggingface.co/meta-models/Muse-Glimmer-30B'],
   ['llm', 'Qwen3.5', 'Alibaba', '201 languages and dialects (the Index uses Qwen3\u2019s list of 119)', 'https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894'],
-  ['assistant', 'Gemini Live', 'Google', 'More than 40 languages', 'https://support.google.com/gemini/answer/15274899'],
   ['keyboard', 'Samsung Keyboard', 'Samsung', 'No list of keyboard languages', ''],
   ['interface', 'Facebook and WhatsApp', 'Meta', 'No list of interface languages', ''],
   ['interface', 'Google Search', 'Google', 'No list of interface languages', ''],
@@ -25,7 +24,7 @@ function inclusionSection() {
   return `<h3>What's included and why</h3>
     <p>The Index tracks ${by('consumer').length + by('regional').length} commercial services from ${companies.length} providers (${companies.map(p => esc(PROV_ALL[p] || p)).join(', ')}), ${by('open').length} open models and tools, and ${by('measured').length} published LLM benchmarks. Full details are in <a href="${REPO_URL}/blob/main/config/services.csv" target="_blank" rel="noopener">config/services.csv</a>.</p>
     <p>We include widely used products and open tools whose makers publish an official, verifiable language list (or per-language benchmark results). Because we read official lists rather than testing products, unlisted languages aren't counted even if a tool handles them. Regional providers (${regional.map(p => esc(PROV_ALL[p] || p)).join(', ')}) count together as one extra service for the languages they list, so languages outside their regions aren't penalised.</p>
-    <p>Some major products are omitted because they publish no language list, such as Gemini Live, Samsung Keyboard and DeepSeek; <a href="#providers">For providers</a> lists them all. If an official list exists, send us a link below.</p>`;
+    <p>Some major products are omitted because they publish no language list, such as Samsung Keyboard, Gemma 4 and DeepSeek; <a href="#providers">For providers</a> lists them all. If an official list exists, send us a link below.</p>`;
 }
 // How much ranks depend on the method's working choices (ltdi.sensitivity)
 function stabilitySection() {
@@ -199,7 +198,7 @@ export function providersPage() {
     <h3>How a product's languages are counted</h3>
     <p>${COUNTING_NOTE}</p>
     <p>We read providers' public pages—automatically where possible, and by hand where not—and record the source URL and date on every language profile. Country-only lists (such as Siri's) map to each country's main language. Speech locales map to the local variety (so ar-EG counts for Egyptian Arabic), while country text-to-speech voices count for both the variety and the standard language.</p>
-    <p>We count only documented support. Where a provider publishes no product list, we use the nearest official source: Android framework translations from AOSP, and Meta AI's languages from the Llama 4 model card.</p>
+    <p>We count only documented support. Where a provider publishes no product list, we use the nearest official source: Android framework translations from AOSP, Meta AI's languages from the Llama 4 model card, and Gemini Live's from the Gemini Live API.</p>
     <h3>Published quality</h3>
     <p>Where an independent evaluation from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years measures a service's accuracy, it scales credit from half (poor) to full (good). Self-reported accuracy appears on language profiles for reference without affecting scores; results older than ${numWord(DATA.config.dimensions.tech.quality_max_age)} years are excluded.</p>
     <p>For LLMs, we track each provider's official language list—whether app interface languages or model languages (noted below). Because app-setting lists (ChatGPT, Claude, Grok) don't cover every language an assistant handles, absent languages are omitted rather than penalised. Counting documented support keeps the rules consistent across providers.</p>
@@ -344,7 +343,7 @@ function glossaryTerms() {
       ['Token cost', 'How many tokens (the pieces of words LLMs read and write) the tokenizers of open models (GPT-OSS, Qwen3, DeepSeek-V3, Mistral NeMo, and Phi-4 and OLMo 2, which share one) spend on a text in the language, as a multiple of the same text in English: the median across them, counted on FLORES+, or on the UDHR where a language isn\'t in FLORES+. A higher number means requests cost more, fit less in a model\'s context and take longer to generate. Shown on the LLMs tile, not scored.'],
       ['Translation', 'Automatic translation between the language and others, by commercial services such as Google Translate and DeepL or open models such as NLLB-200.'],
       ['Unicode', 'The standard that gives every character of the world\'s writing systems a number, so text can be stored and shown on any device. Reported but not scored, since nearly every documented script is encoded.'],
-      ['Voice assistant', 'A spoken assistant, such as Siri, Alexa, Google Assistant, Bixby, or the voice modes of ChatGPT, Claude and Copilot. Scored at half weight, since it mostly combines speech-to-text, text-to-speech and LLMs.'],
+      ['Voice assistant', 'A spoken assistant, such as Siri, Alexa, Google Assistant, Bixby, or the voice modes of ChatGPT, Claude, Copilot and Gemini. Scored at half weight, since it mostly combines speech-to-text, text-to-speech and LLMs.'],
     ]],
     ['Services and providers', [
       ['Benchmark', 'A public test set for measuring how well technology works in a language, such as FLORES+ for translation or FLEURS for speech-to-text. A language\'s data score counts how many benchmarks include it.'],
@@ -620,9 +619,9 @@ export function about() {
       <li>Support is read from providers' published language lists, which can lag behind or overstate actual capabilities, and "supported" means different things to different companies. A few lists without machine-readable pages are read by hand.</li>
       <li>Quality data is scarce. Only independent evaluations from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years adjust scores—reducing credit down to half for poor results; unmeasured services count in full. Recent self-reported figures appear on language pages without affecting scores, and older results are excluded. For most services, the Index measures availability, not quality.</li>
       <li>LLM support tracks official lists for chat apps (ChatGPT, Claude, Copilot, Gemini, Grok), writing tools (Apple Intelligence, Galaxy AI) and models (Llama 4, Mistral, Qwen3, Command A+, Amazon Nova). ChatGPT, Claude and Grok list interface languages only, so unlisted languages are omitted rather than penalised. Models may work unevenly beyond their lists; counting documented support keeps the rule consistent.</li>
-      <li>Some widely used products publish no list of supported languages, so they aren't tracked, including DeepSeek, Gemma 4, Muse Glimmer, Qwen3.5, Gemini Live, Samsung Keyboard, and the Facebook, WhatsApp and Google Search interfaces. <a href="#providers">For providers</a> gives what each says about its languages.</li>
+      <li>Some widely used products publish no list of supported languages, so they aren't tracked, including DeepSeek, Gemma 4, Muse Glimmer, Qwen3.5, Samsung Keyboard, and the Facebook, WhatsApp and Google Search interfaces. <a href="#providers">For providers</a> gives what each says about its languages.</li>
       <li>Regional providers count together as one extra service, only for the languages they offer.</li>
-      <li>Voice assistants combine current and next-generation assistants (Google Assistant / Gemini for Home, Siri, Alexa / Alexa+, Bixby) with AI voice modes (ChatGPT Voice, Claude voice mode, Copilot Voice). Gemini for Home and Alexa+ are in early access (Alexa+ languages come from launch announcements). This row carries half weight.</li>
+      <li>Voice assistants combine current and next-generation assistants (Google Assistant / Gemini for Home, Siri, Alexa / Alexa+, Bixby) with AI voice modes (ChatGPT Voice, Claude voice mode, Copilot Voice, Gemini Live). Gemini Live counts the Gemini Live API's languages, since the Gemini app publishes none. Gemini for Home and Alexa+ are in early access (Alexa+ languages come from launch announcements). This row carries half weight.</li>
       <li>Scored independent benchmarks currently come from AfroBench (2025, GPT-4o and Gemini 1.5 Pro on translation and six other tasks), Global PIQA (2026, best of Gemini 3.1 Pro, GPT-5.4 and Claude Sonnet 4.6), BOUQuET (2026, MADLAD-400 and six LLMs) and GigaSpeechBench (2026, ASR error rates across six services). Each reflects specific model snapshots and may lag newer releases. Self-reported figures (Claude Fable 5.2 on Global-MMLU, OpenAI o3 on MMMLU) and MMLU-ProX (2025) are shown for reference only.</li>
       <li>Country-coded speech locales (such as ar-EG) map to the local variety (Egyptian Arabic); country TTS voices count for both the variety and the standard language.</li>
     </ul>

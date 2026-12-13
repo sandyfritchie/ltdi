@@ -495,6 +495,7 @@ const VIEW = [
   [/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/, 'https://github.com/$1/$2/blob/$3/$4'],
   [/^(https:\/\/gitlab\.[^/]+\/.+?)\/-\/raw\/(.+)$/, '$1/-/blob/$2'],
   [/^(https:\/\/huggingface\.co\/(?:datasets\/|spaces\/)?[^/]+\/[^/]+)\/(?:(?:raw|resolve)\/.*|(?:tree|blob)\/[0-9a-f]{40}(?:\/.*)?)$/, '$1'],
+  [/^(https:\/\/[^/]+\/.+)\.md\.txt$/, '$1'],
   [/^(https:\/\/docs\.aws\.amazon\.com\/.+)\.md$/, '$1.html'],
   [/^(https:\/\/(?!github\.com|gitlab\.)[^/]+\/.+)\.md$/, '$1'],
 ];

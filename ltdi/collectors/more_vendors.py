@@ -18,6 +18,9 @@ for it, not only the first one tracked. Each is read from its provider's own pag
   Samsung     Galaxy AI: Writing Assist (an LLM writing tool, like Apple Intelligence's Writing Tools),
               from its Galaxy AI page, and the translating features (Live Translate, Interpreter), from
               its October 2026 announcement
+  Google      also the Gemini Live API's languages (its developer guide's table), standing in for Gemini Live
+              in the Gemini app, which publishes none (as Cloud Speech-to-Text stands in for Google's speech
+              recognition)
   Microsoft   Copilot Voice's spoken languages (as a voice assistant; the Copilot row under LLMs already
               counts them), and Azure AI Language's language detection
   xAI         the Grok app's languages (its App Store listing: the app's interface languages, like the
@@ -47,6 +50,7 @@ VOXTRAL = "https://docs.mistral.ai/studio/audio/specs-and-limits/languages.md"
 ALIBABA_ASR = "https://www.alibabacloud.com/help/en/model-studio/asr-model"
 ALIBABA_TTS = "https://www.alibabacloud.com/help/en/model-studio/tts-model"
 TEXTRACT = "https://docs.aws.amazon.com/textract/latest/dg/supported-languages.md"
+GEMINI_LIVE = "https://ai.google.dev/gemini-api/docs/live-guide.md.txt"
 NOVA = "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.md"
 COMPREHEND = "https://docs.aws.amazon.com/comprehend/latest/dg/how-languages.md"
 GALAXY_AI = "https://www.samsung.com/sa_en/galaxy-ai/"
@@ -71,6 +75,7 @@ META = {  # indicator: (source, url, fewest languages a healthy read gives)
     "mt_samsung": ("Samsung Galaxy AI Live Translate and Interpreter", GALAXY_NEWS, 15),
     "ocr_amazon": ("Amazon Textract text detection", TEXTRACT, 30),
     "va_copilot_voice": ("Microsoft Copilot Voice languages", COPILOT, 40),
+    "va_gemini_live": ("Gemini Live API languages", GEMINI_LIVE, 80),
     "lid_amazon": ("Amazon Comprehend language detection", COMPREHEND, 80),
     "lid_azure": ("Azure AI Language language detection", AZURE_LID, 80),
 }
@@ -99,6 +104,17 @@ def split(names: str) -> list[str]:
     # "..., Filipino and Gujarati": the last two are often joined by "and" alone
     out = [p for n in out for p in (re.split(r"\s+and\s+", n) if "(" not in n else [n])]
     return [re.sub(r"^\s*and\s+", "", n).strip(" .") for n in out if n.strip(" .")]
+
+
+def gemini_live() -> tuple[set[str], int]:
+    """The Live API guide's table of supported languages: 'Name | `code`' twice to a row, a row's cell sometimes
+    giving several codes ('`en`, `en-US`, ...')."""
+    body = text(GEMINI_LIVE)
+    body = body[body.index("## Supported languages"):]
+    body = body[:body.index("\n## ", 5)]
+    pairs = re.findall(r"\|\s*([^|`]+?)\s*\|\s*((?:`[^`]+`(?:,\s*)?)+)", body)
+    found = {c for n, cc in pairs if (c := code(cc.replace("`", ""), True, n) or next(iter(named([n], "va_gemini_live", speech=True)), None))}
+    return found, len(pairs)
 
 
 def chrome() -> tuple[set[str], int]:
@@ -268,6 +284,7 @@ def collect() -> list[Record]:
     by_names("va_copilot_voice", between(
         COPILOT, "The following spoken languages are supported for voice conversations with Copilot in a personal Microsoft account.",
         "What causes an unsupported-language error?"), speech=True)
+    found["va_gemini_live"], entries["va_gemini_live"] = gemini_live()
     found["lid_amazon"], entries["lid_amazon"] = comprehend()
     found["lid_azure"], entries["lid_azure"] = azure_lid()
     save_entries(entries)
