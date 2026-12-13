@@ -283,7 +283,12 @@ export function showValue(f) {
   if (f.unit === 'sentence pairs') return big(v) + ' sentence pairs';
   if (f.unit === 'expressions') return big(v) + ' expressions';
   if (f.unit === 'datasets') return big(v) + ' datasets';
-  if (f.unit === 'datasets, weighted') return `${v >= 1000 ? big(v) : v >= 1 ? Math.round(v) : 'Under 1'} ${v >= 1.5 ? 'datasets' : 'dataset'}`;
+  // the datasets tagged, as Hugging Face's list shows them; the score weights mass-tagged ones in part
+  if (f.unit === 'datasets, weighted') {
+    const n = +((/^([\d,]+) datasets?\b/.exec(f.note || '') || [])[1] || '').replace(/,/g, '');
+    if (n) return `${big(n)} ${n === 1 ? 'dataset' : 'datasets'}`;
+    return `${v >= 1000 ? big(v) : v >= 1 ? Math.round(v) : 'Under 1'} ${v >= 1.5 ? 'datasets' : 'dataset'}`;
+  }
   if (/^benchmarks of \d+$/.test(f.unit)) return `${v} of ${f.unit.split(' ').pop()}`;
   return v;
 }
