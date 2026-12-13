@@ -158,11 +158,14 @@ label = "Technology support"
 # of a technology's major services offer it, or at least this many do, so that tracking more services
 # doesn't keep raising the bar
 full_min = 3
-# A technology's score is its commercial services' share (open models never count in it), but a language that
-# this many services people use directly offer in full (apps and devices, not the developer APIs marked api in
-# services.csv) scores 1 however many are tracked: its speakers have a choice, and adding a service doesn't
-# lower every language it doesn't list. Speech-to-text and text-to-speech set 3, as few apps offer either
+# A technology's score counts the commercial services that offer the language, up to this many (open models
+# never count in it): offered by five, a language scores 1, as its speakers have a choice. A count, not a share,
+# so tracking another service can only raise scores. Apps and devices count in full; developer APIs (api in
+# services.csv), which people can't use directly, count at api_weight. A company's list counts as an app where
+# its own products use it. Where a technology has fewer apps than this (keyboards, interface languages, OCR),
+# its apps are the cap, so there a new app raises the bar
 score_cap = 5
+api_weight = 0.5
 # Well served, for the Plan tab's "underrepresented languages": widely available (above), and the open
 # data the technology is built from isn't scarce (at least min of indicator), and where a commercial
 # service publishes its accuracy for the language, the best figure isn't poor (credit at least
@@ -272,13 +275,11 @@ weight = 1
 
 [dimensions.tech.technologies.speech_input]
 group = "capabilities"
-score_cap = 3
 label = "Speech-to-text"
 weight = 1
 
 [dimensions.tech.technologies.tts]
 group = "capabilities"
-score_cap = 3
 label = "Text-to-speech"
 weight = 1
 

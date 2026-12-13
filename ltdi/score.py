@@ -91,29 +91,28 @@ def stated(facts: dict[str, Record], tech: dict, ids: list[str]) -> list[str]:
 
 
 def presence(facts: dict[str, Record], tech: dict, ids: list[str], regional: list[str] | None = None) -> float:
-    """0.25 for being offered at all, plus 0.75 x the services' mean credit.
+    """0.25 for being offered at all, plus 0.75 x how many services offer it, up to score_cap.
 
-    Regional providers (Yandex, Baidu, Sarvam, Bhashini, Sunbird, Intron...) count together as one more service, and only
-    for a language one of them offers, with the best of their credits: so they can raise a score but
-    never dilute the share for languages they don't serve.
+    A count, not a share of the services tracked, so tracking another service can only raise a score (where a
+    technology has fewer apps than score_cap, its apps are the cap, so there a new app raises the bar). Each
+    service counts its credit: an app or device in full, a developer API (api in services.csv) at api_weight,
+    since people can't use one directly. A company's list counts as an app where its own products use it
+    (Google's and Microsoft's speech lists). Offered by score_cap services' worth, a language scores 1: its
+    speakers have a choice. The cap is never more than the technology's apps, so apps alone can reach it.
 
-    Offered in full by score_cap services people use directly (apps and devices, not the developer APIs marked
-    api in services.csv), a language scores 1 however many are tracked: its speakers have a choice, and tracking
-    another service doesn't lower every language it doesn't list. APIs count in the share, never towards the cap."""
-    ids = stated(facts, tech, ids)
-    credits = [credit(facts, tech, i) for i in ids]
-    best = max((credit(facts, tech, i) for i in regional or []), default=0.0)
+    Regional providers (Yandex, Baidu, Sarvam, Bhashini, Sunbird, Intron...) count together as one more service,
+    with the best of their credits."""
+    api, weight = set(tech.get("api", ())), tech.get("api_weight", 1.0)
+    w = lambda i: weight if i in api else 1.0
+    got = [c * w(i) for i in ids if (c := credit(facts, tech, i))]
+    best = max((credit(facts, tech, i) * w(i) for i in regional or []), default=0.0)
     if best:
-        credits.append(best)
-    if not any(credits):
+        got.append(best)
+    if not got:
         return 0.0
-    share = math.fsum(credits) / len(credits)
-    if tech.get("score_cap"):
-        api = set(tech.get("api", ()))
-        apps = [credit(facts, tech, i) for i in ids if i not in api]
-        app_best = max((credit(facts, tech, i) for i in regional or [] if i not in api), default=0.0)
-        share = max(share, min(math.fsum(apps) + app_best, tech["score_cap"]) / tech["score_cap"])
-    return round(ANY + (1 - ANY) * share, 3)
+    apps = sum(1 for i in ids if i not in api) + any(i not in api for i in regional or [])
+    cap = min(tech.get("score_cap", 5), apps or 1)
+    return round(ANY + (1 - ANY) * min(math.fsum(got), cap) / cap, 3)
 
 
 def tier(facts: dict[str, Record], tech: dict) -> float | None:

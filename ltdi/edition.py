@@ -28,6 +28,25 @@ COLUMNS = {
     "data_unfloored": "Data dimension before the floor",
     "written_in": "For a spoken variety: the standard language its speakers write",
 }
+GROUPS = {
+    "foundations": "Foundations' band (keyboards, interface language, locale data, language ID, Unicode and fonts), as on the language pages",
+    "capabilities": "Capabilities' band (language models, translation, speech-to-text, text-to-speech, voice assistants, spelling and grammar, OCR), as on the language pages",
+}
+
+
+def group_band(indicators: dict, facts: dict, cfg: dict, group: str) -> str:
+    """The band a group of technologies is named by: the weighted mean of its technologies' scores and, for
+    foundations, Unicode and fonts (half for the main script's encoding, half for a Noto font, at unicode_weight),
+    named by [dimensions.tech] group_bands; None at 0. As language.js groupScore on the language pages."""
+    tech = cfg["dimensions"]["tech"]
+    parts = [(indicators[k], t.get("weight", 1)) for k, t in tech["technologies"].items()
+             if t.get("group", "capabilities") == group and indicators.get(k) is not None]
+    if group == "foundations":
+        on = lambda i: bool(facts.get(i) and facts[i].value)
+        parts.append((0.5 * on("script_encoded") + 0.5 * on("font_noto"), tech.get("unicode_weight", 0.5)))
+    w = sum(x for _, x in parts)
+    v = sum(s * x for s, x in parts) / w if w else 0
+    return next((name for name, floor in tech.get("group_bands", []) if v >= floor), "None") if v > 0 else "None"
 
 
 def cite(cfg: dict) -> str:
@@ -69,7 +88,7 @@ def write_edition(results: list[dict], cfg: dict, facts: dict | None = None) -> 
     techs = list(cfg["dimensions"]["tech"]["technologies"])
     labels = {t: cfg["dimensions"]["tech"]["technologies"][t]["label"] for t in techs}
     tier_label = {k: t for k, t, *_ in cfg["tiers"]["cutoffs"]} | {k: t for k, t, *_ in cfg["tiers"]["stages"]}
-    cols = [*COLUMNS][:12] + [f"tech_{t}" for t in techs] + [*COLUMNS][12:]
+    cols = [*COLUMNS][:12] + [f"tech_{t}" for t in techs] + [*GROUPS] + [*COLUMNS][12:]
     r4 = lambda v: "" if v is None else f"{v:.4f}"
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
@@ -81,6 +100,7 @@ def write_edition(results: list[dict], cfg: dict, facts: dict | None = None) -> 
                     r4(d["tech"]["score"]), r4(d["data"]["score"]),
                     r4(d["tech"].get("raw", d["tech"]["score"])), r4(d["data"].get("raw", d["data"]["score"])),
                     *(r4(d["tech"]["indicators"].get(t)) for t in techs),
+                    *(group_band(d["tech"]["indicators"], (facts or {}).get(r["code"], {}), cfg, g) for g in GROUPS),
                     r.get("written_in") or ""])
     out = DATA / "editions"
     out.mkdir(exist_ok=True)
@@ -98,6 +118,7 @@ def write_edition(results: list[dict], cfg: dict, facts: dict | None = None) -> 
         "records_sha256": _sha([*(DATA / "records").glob("*.csv"), *(DATA / "manual").glob("*.csv"), DATA / "languages.json"]),
         "columns": {**{c: COLUMNS[c] for c in [*COLUMNS][:12]},
                     **{f"tech_{t}": f"{labels[t]}, 0 to 1" for t in techs},
+                    **GROUPS,
                     **{c: COLUMNS[c] for c in [*COLUMNS][12:]}},
     }
     (out / f"{edition}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

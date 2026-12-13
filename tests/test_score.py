@@ -140,11 +140,36 @@ class TestRegional:
     def test_regional_raises_a_score(self):
         assert tier(self.facts(a=1, b=0, r1=1, r2=0), self.TECH) == round(0.25 + 0.75 * 2 / 3, 3)
 
-    def test_regional_never_dilutes_where_absent(self):
-        assert tier(self.facts(a=1, b=0, r1=0, r2=0), self.TECH) == round(0.25 + 0.75 * 1 / 2, 3)
-
     def test_several_regional_count_once(self):
         assert tier(self.facts(a=0, b=0, r1=1, r2=1), self.TECH) == round(0.25 + 0.75 * 1 / 3, 3)
+
+    def test_tracking_another_service_never_lowers_a_score(self):
+        # once a technology tracks score_cap apps; below that, its apps are the cap
+        tech = {**self.TECH, "score_cap": 2}
+        more = {**tech, "consumer": ["a", "b", "c"]}
+        f = self.facts(a=1, b=0, r1=0, r2=0)
+        assert tier(f, more) >= tier(f, tech)
+
+
+class TestCount:
+    """A count of services up to score_cap; developer APIs count at api_weight; never more than the apps"""
+    TECH = {"consumer": ["a", "b", "c", "d"], "open": [], "api": ["c", "d"], "score_cap": 2, "api_weight": 0.5}
+
+    def facts(self, **kw):
+        return {k: Record("x", k, v, "bool", "", "") for k, v in kw.items()}
+
+    def test_apps_up_to_the_cap_score_in_full(self):
+        assert tier(self.facts(a=1, b=1, c=0, d=0), self.TECH) == 1.0
+
+    def test_apis_count_at_their_weight(self):
+        assert tier(self.facts(a=0, b=0, c=1, d=0), self.TECH) == round(0.25 + 0.75 * 0.5 / 2, 3)
+
+    def test_two_apis_equal_one_app(self):
+        assert tier(self.facts(a=0, b=0, c=1, d=1), self.TECH) == tier(self.facts(a=1, b=0, c=0, d=0), self.TECH)
+
+    def test_cap_is_never_more_than_the_apps(self):
+        assert tier(self.facts(a=1, b=1, c=0, d=0), {**self.TECH, "score_cap": 5}) == 1.0
+
 
 
 class RankTests(unittest.TestCase):
