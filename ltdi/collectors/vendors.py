@@ -181,10 +181,9 @@ GOOGLE_TTS = ["https://docs.cloud.google.com/text-to-speech/docs/voices",
 GOOGLE_OCR = "https://cloud.google.com/vision/docs/languages"
 GBOARD = "https://support.google.com/gboard/answer/6380730"
 GEMINI = "https://support.google.com/gemini/answer/13575153?hl=en"
-ASSISTANT = "https://support.google.com/googlenest/answer/7550584"
-# Gemini for Home is replacing Google Assistant on speakers and displays, in early access; a language counts
-# if either product has it.
-GEMINI_HOME = "https://support.google.com/googlenest/answer/16618650?hl=en"
+# Google's voice assistant is counted from the Gemini Live API's list (more_vendors.py): Gemini is replacing
+# Google Assistant, whose list on support.google.com/googlenest/answer/7550584 no longer changes, and every
+# language there and in Gemini for Home's list is in the Live API's.
 AZURE_SPEECH = "https://learn.microsoft.com/azure/ai-services/speech-service/language-support"
 AZURE_MT = "https://learn.microsoft.com/azure/ai-services/Translator/language-support"
 AZURE_OCR = "https://learn.microsoft.com/azure/ai-services/computer-vision/language-support"
@@ -243,8 +242,6 @@ META = {
     "ocr_azure": ("bool", "Azure AI Vision OCR (printed text)", AZURE_OCR),
     "ocr_azure_handwriting": ("bool", "Azure AI Vision OCR (handwriting)", AZURE_OCR),
     "ocr_apple": ("bool", "Apple iOS Live Text", APPLE + "#live-text-live-text"),
-    "va_google_assistant": ("bool", "Google Assistant or Gemini for Home (speakers and displays)",
-                            f"{ASSISTANT} {GEMINI_HOME}"),
     "va_siri": ("bool", "Apple Siri", APPLE + "#siri"),
     "va_alexa": ("bool", "Amazon Alexa or Alexa+", " ".join([ALEXA, *ALEXA_PLUS_SOURCES])),
 }
@@ -333,21 +330,6 @@ def collect() -> list[Record]:
     gemini = [n for t in tables(page(GEMINI)) if t["heading"].startswith("Supported languages")
               for row in t["rows"] for cell in row for n in cell.split("\n")]
     mark("llm_app_gemini", named(gemini, "llm_app_gemini"))
-    va = set()
-    for r in table(ASSISTANT, heading="Google Assistant"):
-        va |= named(re.split(r",|\n", r.get("Supported Languages", "")), "va_google_assistant", speech=True)
-    mark("va_google_assistant", va)
-    # the table's heading has changed before ("Countries and languages with early access", now "Supported
-    # locations & languages"); a language marked "coming in <month>" isn't offered yet
-    home = set()
-    for heading in ("Supported locations", "Countries and languages"):
-        for r in table(GEMINI_HOME, heading=heading):
-            names = [n for n in re.split(r",|\n", r.get("Language", "")) if not re.search(r"\bcoming\b", n, re.I)]
-            home |= named(names, "va_google_assistant", speech=True)
-    if home:
-        mark("va_google_assistant", home, "Also Gemini for Home (early access)")
-    else:  # Google Assistant's own list still counts; the drop guard catches a language lost through this
-        print(f"  warning: no Gemini for Home languages read from {GEMINI_HOME}; its page may have changed", flush=True)
 
     # Microsoft
     stt = defaultdict(set)

@@ -158,7 +158,7 @@ const ONLY_IF_MEASURED = new Set(['llm_afrobench_gpt4o', 'llm_afrobench_gemini',
 const LISTED_ONLY = new Set(Object.values(DATA.config.dimensions.tech.technologies).flatMap(t => t.listed_only || []));
 const regionalOn = (t, facts) => (t.regional || []).filter(id => facts[id] && facts[id].value);
 // Shorter names on the provider tiles, so each fits on one line (the provider is named above it)
-const TILE_NAME = { va_google_assistant: 'Assistant', va_claude_voice: 'Voice mode', lid_azure: 'Azure Language', ocr_abbyy: 'FineReader',
+const TILE_NAME = { va_gemini_live: 'Gemini Live', va_claude_voice: 'Voice mode', lid_azure: 'Azure Language', ocr_abbyy: 'FineReader',
   asr_open_cohere: 'Transcribe 2', bench_sunbird_speech: 'Sunbird benchmark' };
 // and shorter kinds beneath them, for the same reason
 const TILE_KIND = { mt_alibaba: 'Qwen-MT', mt_open_mint: 'Open, hosted', mt_open_tartunlp: 'Open Uralic MT',

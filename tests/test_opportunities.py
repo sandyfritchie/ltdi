@@ -17,7 +17,7 @@ FULL = dict(kb_gboard=1, kb_apple=1, kb_apple_features=4, asr_google=1, asr_azur
             mt_deepl=1, mt_open_nllb=1, llm_global_mmlu_rel=100, belebele=1, cldr_coverage=3,
             web_text_words=1e12, wikipedia_active_editors=100000,
             ui_ios=1, ui_windows=1, ui_office=1, ocr_google=1, ocr_azure=1, ocr_apple=1, proof_office=1,
-            va_google_assistant=1, va_siri=1, va_chatgpt_voice=1, va_claude_voice=1, lid_glotlid=1, lid_cld3=1, kb_swiftkey=1, asr_amazon=1,
+            va_siri=1, va_chatgpt_voice=1, va_claude_voice=1, lid_glotlid=1, lid_cld3=1, kb_swiftkey=1, asr_amazon=1,
             tts_azure=1, tts_amazon=1, va_alexa=1, llm_app_gemini=1, llm_app_copilot=1,
             tts_openai=1, llm_app_chatgpt=1, mt_amazon=1, mt_alibaba=1, llm_app_claude=1, llm_app_meta=1,
             llm_app_mistral=1, llm_app_qwen=1, asr_elevenlabs=1, asr_deepgram=1, asr_assemblyai=1,
@@ -66,7 +66,7 @@ class FindTests(unittest.TestCase):
         self.assertIn("A spell-checker could be built from web text", titles(fs))
 
     def test_assistant_follows_speech_and_voice(self):
-        no_va = {"va_google_assistant": 0, "va_siri": 0, "va_alexa": 0, "va_bixby": 0, "va_chatgpt_voice": 0, "va_claude_voice": 0,
+        no_va = {"va_siri": 0, "va_alexa": 0, "va_bixby": 0, "va_chatgpt_voice": 0, "va_claude_voice": 0,
                  "va_copilot_voice": 0, "va_gemini_live": 0}
         fs = facts(**{**FULL, **no_va})
         self.assertIn("The building blocks for a voice assistant exist", titles(fs, "share"))
@@ -95,7 +95,7 @@ class FindTests(unittest.TestCase):
         self.assertTrue(any(a[0].startswith("Not in the LLM benchmark results tracked here") for a in llm["also"]))
 
     def test_no_assistant_and_no_building_blocks_still_gets_a_card(self):
-        fs = facts(va_google_assistant=0, va_siri=0, asr_google=0, tts_google=0, asr_open_omnilingual=1,
+        fs = facts(va_gemini_live=0, va_siri=0, asr_google=0, tts_google=0, asr_open_omnilingual=1,
                    web_text_words=1e7)
         va = next(o for o in find(fs) if o["technology"] == "assistant")
         self.assertEqual((va["key"], va["size"]), ("va-none", "XL"))
@@ -105,7 +105,7 @@ class FindTests(unittest.TestCase):
                        web_text_words=1e7, cldr_coverage=1, asr_whisper_fleurs_wer=100, mt_google=1,
                        mt_open_nllb=1, wikipedia_active_editors=5, ui_ios=0, ui_windows=1, ui_office=0,
                        ocr_google=1, ocr_azure=0, ocr_apple=0, proof_office=0, proof_hunspell=1,
-                       va_google_assistant=1, va_siri=0, lid_glotlid=0, lid_cld3=0, kb_swiftkey=0,
+                       va_gemini_live=1, va_siri=0, lid_glotlid=0, lid_cld3=0, kb_swiftkey=0,
                        kb_open_keyman=1, tts_azure=1, tts_amazon=0, tts_open_mms=1, llm_app_gemini=1,
                        llm_app_copilot=0, llm_global_mmlu_rel=80)
         text = " ".join(o["title"] + " " + o["detail"] for o in find(sparse))

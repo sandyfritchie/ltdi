@@ -58,6 +58,5 @@
  "va_claude_voice": 22,
  "va_copilot_voice": 64,
  "va_gemini_live": 99,
- "va_google_assistant": 26,
  "va_siri": 23
 }
