@@ -1266,7 +1266,7 @@ const ONLY_IF_MEASURED = new Set(['llm_afrobench_gpt4o', 'llm_afrobench_gemini',
 const LISTED_ONLY = new Set(Object.values(DATA.config.dimensions.tech.technologies).flatMap(t => t.listed_only || []));
 const regionalOn = (t, facts) => (t.regional || []).filter(id => facts[id] && facts[id].value);
 // Shorter names on the provider tiles, so each fits on one line (the provider is named above it)
-const TILE_NAME = { va_gemini_live: 'Gemini Live', va_claude_voice: 'Voice mode', lid_azure: 'Azure Language', ocr_abbyy: 'FineReader',
+const TILE_NAME = { tts_google: 'Cloud / Gemini API', va_gemini_live: 'Gemini Live', va_claude_voice: 'Voice mode', lid_azure: 'Azure Language', ocr_abbyy: 'FineReader',
   asr_open_cohere: 'Transcribe 2', bench_sunbird_speech: 'Sunbird benchmark' };
 // and shorter kinds beneath them, for the same reason
 const TILE_KIND = { mt_alibaba: 'Qwen-MT', mt_open_mint: 'Open, hosted', mt_open_tartunlp: 'Open Uralic MT',
@@ -2232,7 +2232,7 @@ function provMissing(o, l, prov) {  // the provider's main product for this oppo
   const t = CFG.tech.technologies[o.technology];
   const label = id => { const [name, kind] = SVC[id];
     if (t.measured && id in t.measured) return `${kind} results`;
-    return /^(iOS|Google Cloud|Azure|Microsoft 365|YouTube)$/.test(name) ? `${name} ${/[A-Z]/.test(kind.slice(1)) ? kind : kind.toLowerCase()}` : name; };
+    return /^(iOS|Google Cloud(?: \/ Gemini API)?|Azure|Microsoft 365|YouTube)$/.test(name) ? `${name} ${/[A-Z]/.test(kind.slice(1)) ? kind : kind.toLowerCase()}` : name; };
   // a list of an app's language setting doesn't say a language is missing, only that the setting lacks it
   // products only: a missing benchmark result isn't a missing service
   // a card for adapting a standard's service to a spoken variety: the provider's own list is what lacks it

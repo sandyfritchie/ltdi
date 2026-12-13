@@ -88,7 +88,7 @@ export function provMissing(o, l, prov) {  // the provider's main product for th
   const t = CFG.tech.technologies[o.technology];
   const label = id => { const [name, kind] = SVC[id];
     if (t.measured && id in t.measured) return `${kind} results`;
-    return /^(iOS|Google Cloud|Azure|Microsoft 365|YouTube)$/.test(name) ? `${name} ${/[A-Z]/.test(kind.slice(1)) ? kind : kind.toLowerCase()}` : name; };
+    return /^(iOS|Google Cloud(?: \/ Gemini API)?|Azure|Microsoft 365|YouTube)$/.test(name) ? `${name} ${/[A-Z]/.test(kind.slice(1)) ? kind : kind.toLowerCase()}` : name; };
   // a list of an app's language setting doesn't say a language is missing, only that the setting lacks it
   // products only: a missing benchmark result isn't a missing service
   // a card for adapting a standard's service to a spoken variety: the provider's own list is what lacks it
