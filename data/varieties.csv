@@ -1122,7 +1122,6 @@ bas,bas,Ndokama,Basaa: Ndokama,cm,"Cameroon, Centre",7808,bas-x-HIS07808,ndok125
 bas,bas,Ndokbele,Basaa: Ndokbele,cm,"Cameroon, Littoral",7809,bas-x-HIS07809,ndok1256,Ndokbele,rolv; glottolog
 bas,bas,Ndokpenda,Basaa: Ndokpenda,cm,"Cameroon, Littoral",7810,bas-x-HIS07810,ndok1255,Ndokpenda,rolv; glottolog
 bas,bas,Nyamtam,Basaa: Nyamtam,cm,"Cameroon, Littoral",7811,bas-x-HIS07811,nyam1278,Nyamtam,rolv; glottolog
-bau,bau,(Nigeria),Mbat (Nigeria),,,,,mbat1251,,glottolog
 bau,bau,Galamkya,Mbat: Galamkya,ng,"Nigeria, Plateau",24057,bau-x-HIS24057,gala1266,Galamkya; Gidgid; Gyanggyang,rolv; glottolog
 bau,bau,Gar,Jarawa: Gar,ng,"Nigeria, Plateau",2510,bau-x-HIS02510,,Bada: Gar; Gar,rolv
 bau,bau,Kantana,Jarawa: Kantana,ng,"Nigeria, Plateau",2511,bau-x-HIS02511,,Bada: Kantana; Kantana,rolv
@@ -1300,7 +1299,6 @@ bdr,bdr,Papar,"Bajau, West Coast: Papar",my,Malaysia,7567,bdr-x-HIS07567,papa126
 bdr,bdr,Pitas,"Bajau, West Coast: Pitas",my,Malaysia,7568,bdr-x-HIS07568,pita1245,Pitas,rolv; glottolog
 bdr,bdr,Putatan,Putatan,,,,,puta1239,,glottolog
 bdr,bdr,Sandakan,"Bajau, West Coast: Sandakan",my,Malaysia,7570,bdr-x-HIS07570,sand1274,Sandakan,rolv; glottolog
-bdt,bdt,(Bhokoto),Bhokoto: Bokoto,cf,Central African Republic,24992,bdt-x-HIS24992,,Bokoto; Bokoto: Bokoto; Ngata,rolv
 bdt,bdt,Bokpan,Bhogoto: Bokpan,cf,Central African Republic,8245,bdt-x-HIS08245,bokp1240,Bokoto: Bokpan; Bokpan,rolv; glottolog
 bdt,bdt,Gbagiri,Bhogoto: Gbagiri,cf,Central African Republic,29078,bdt-x-HIS29078,,Bagili; Baguili; Gbagili; Gbagiri,rolv
 bdt,bdt,Gbaya of Boda,Bhogoto: Gbaya of Boda,cf,Central African Republic,8246,bdt-x-HIS08246,gbay1285,Bokoto: Gbaya of Boda; Gbaya de Boda; Gbaya of Boda,rolv; glottolog
@@ -3210,7 +3208,6 @@ cui,cui,Tampiwi,Cuiba: Tampiwi,co,Colombia,9046,cui-x-HIS09046,,Mariposas; Tampi
 cui,cui,Yarahuuraxi-Capanapara,Cuiba: Yarahuuraxi-Capanapara,co,Colombia,9047,cui-x-HIS09047,yara1251,Yarahuuraxi-Capanapara,rolv; glottolog
 cuk,cuk,Bayano,"Kuna, San Blas: Bayano",pa,Panama,2980,cuk-x-HIS02980,baya1263,"Alto Bayano; Bayano; Cuna, San Blas: Bayano; Cuna: Alta Bayano & San Blas; Cuna: Alto Bayano; Cuna: Alto Bayano & San Blas; Kuna, San Blas; Kuna: Alto Bayano; Maje",rolv; glottolog
 cuk,cuk,Chuana,"Kuna, San Blas: Chuana",pa,Panama,12486,cuk-x-HIS12486,chua1255,Chuana,rolv; glottolog
-cul,cul,(Peru),Culina (Peru),pe,"Peru, Ucayali",24981,cul-x-HIS24981,,Kulina Madiha; Madija atti,rolv
 cul,cul,Juruá-Jutaí,Juruá-Jutaí,,,,,juru1257,,glottolog
 cul,cul,Purus-Envira,Purus-Envira,,,,,tuku1255,,glottolog
 cuq,cuq,Fawn,Fawn,,,,,fawn1234,,glottolog
@@ -5001,7 +4998,6 @@ giw,giw,Ya Que,Miao: Ya Que,cn,"China, Guizhou",6248,giw-x-HIS06248,,苗: Ya Que
 giz,giz,Mi Mijivin,Giziga: Mi Mijivin,cm,"Cameroon, Extrème-Nord",1645,giz-x-HIS01645,mimi1245,"Gisiga,South: Midjeving; Gisiga: Midjeving; Gisika; Giziga; Giziga de Midjivin; Giziga, South: Mi Jivin; Giziga, South: Mi Mijivin; Guiziga; Mi Mijivin; Migisiga: Midjeving",rolv; glottolog
 giz,giz,Muturami,Giziga: Muturami,cm,"Cameroon, Extrème-Nord",10257,giz-x-HIS10257,mutu1251,"Giziga de Moutouroua; Giziga, South: Muturami; Loulou; Muturami; Muturua; Muturwa",rolv; glottolog
 giz,giz,Rum,Giziga: Rum,cm,"Cameroon, Extrème-Nord",10258,giz-x-HIS10258,rumm1238,"Giziga, South: Rum; Rum",rolv; glottolog
-gjk,gjk,(Gujarati),Gujarati: Koli,pk,"Pakistan, Sindh",841,gjk-x-HIS00841,,"Gujarati: Kohli; Kachi Koli; Koli; Koli, Kachi; गुजराती: कोहली",rolv
 gjk,gjk,Kachi,"Koli, Kachi: Kachi",in,"India, Gujarat",18792,gjk-x-HIS18792,kach1274,"Kachi; कोली, कची: कची",rolv; glottolog
 gjk,gjk,Kachi Bhil,"Koli, Kachi: Kachi Bhil",in,"India, Gujarat",12150,gjk-x-HIS12150,kach1273,"Kachi Bhil; कोली, कची: कची भील",rolv; glottolog
 gjk,gjk,Katai Meghwar,"Koli, Kachi: Katai Meghwar",in,"India, Gujarat",12151,gjk-x-HIS12151,kata1263,"Katai Meghwar; कोली, कच्ची: कटाई मेघवार",rolv; glottolog
@@ -8188,7 +8184,6 @@ kvi,kvi,Ngam,Kwang: Ngam,td,"Chad, Tandjilé",2975,kvi-x-HIS02975,ngam1281,Ngam 
 kvi,kvi,Tchagin,Kwang: Tchagin,td,"Chad, Tandjilé",12611,kvi-x-HIS12611,tcha1244,Tchagin; Tchakin,rolv; glottolog
 kvj,kvj,Wula,Wula,cm,"Cameroon, Nord-Ouest",4431,kvj-x-HIS04431,wula1250,Kamwe: Wula; Lying; Oula; Psikye: Wula; Ula-Xangku,rolv; glottolog
 kvj,kvj,Zlenge,Psikye: Zlenge,cm,"Cameroon, Extrème-Nord",15776,kvj-x-HIS15776,zlen1238,Kapsikye; Psikye: Gya; Zlenge,rolv; glottolog
-kvl,kvl,(Kayah),Kayah: Kayaw,mm,Myanmar,5173,kvl-x-HIS05173,,"Brek; Kayah, Kayaw; Kayah, Western: Kayaw; Kayaw",rolv
 kvl,kvl,Bwe-Kayawr,Kayaw: Bwe-Kayawr,mm,Myanmar,27168,kvl-x-HIS27168,,Bwe-Kayaw,rolv
 kvl,kvl,Lower,Kayaw: Lower,mm,Myanmar,26964,kvl-x-HIS26964,,Lower Kayaw,rolv
 kvl,kvl,Upper,Kayaw: Upper,mm,Myanmar,26965,kvl-x-HIS26965,,Upper Kayaw,rolv
@@ -9482,7 +9477,6 @@ men,men,Sewawa,Mende: Sewawa,sl,Sierra Leone,13989,men-x-HIS13989,sewa1250,Sewaw
 men,men,Waanjama,Mende: Waanjama,sl,Sierra Leone,13990,men-x-HIS13990,waan1239,Waanjama; Wanjama,rolv; glottolog
 meo,meo,Perak,"Malay, Kedah: Perak",my,Malaysia,29781,meo-x-HIS29781,pera1260,"Malay, Kedah: Perak Malay; Perak Malay",rolv; glottolog
 meq,meq,Dugur,Dugur,,,,,dugu1258,,glottolog
-mer,mer,(Kimiiru),Kimiiru: Meru,ke,"Kenya, Isiolo",20887,mer-x-HIS20887,,Beik; Kimîîru: Meru; Meru,rolv
 mer,mer,Igembe,Meru: Igembe,ke,"Kenya, Isiolo",14026,mer-x-HIS14026,igem1238,Igembe,rolv; glottolog
 mer,mer,Igoji,Meru: Igoji,ke,"Kenya, Isiolo",14027,mer-x-HIS14027,igoj1238,Igoji,rolv; glottolog
 mer,mer,Imenti,Meru: Imenti,ke,"Kenya, Isiolo",14028,mer-x-HIS14028,imen1238,Imenti,rolv; glottolog
@@ -9766,7 +9760,6 @@ mjr,mjr,Vettuvan,Malavedan: Vettuvan,in,"India, Kerala",13415,mjr-x-HIS13415,vet
 mjs,mjs,Doka,Miship: Doka,ng,"Nigeria, Plateau",14103,mjs-x-HIS14103,doka1247,Doka,rolv; glottolog
 mjs,mjs,Jibaam,Miship: Jibaam,ng,"Nigeria, Plateau",27464,mjs-x-HIS27464,,Jibaam,rolv
 mjs,mjs,Longmaar,Miship: Longmaar,ng,"Nigeria, Plateau",27465,mjs-x-HIS27465,,Longmaar,rolv
-mjt,mjt,(Malto),Malto: Paharia,in,"India, Jharkhand",4536,mjt-x-HIS04536,,Paharia; Sauria Paharia; माल्टो: पहाड़िया; 帕哈裡亚语; 帕哈裡亞語,rolv
 mjt,mjt,Bangladesh (Malo),Malo: Bangladesh,bd,"Bangladesh, Jaypurhat",5017,mjt-x-HIS05017,,মালো,rolv
 mjt,mjt,Godda,Sauria Paharia: Godda,in,"India, West Bengal",16377,mjt-x-HIS16377,godd1237,Godda,rolv; glottolog
 mjt,mjt,Hiranpur,Sauria Paharia: Hiranpur,in,"India, West Bengal",16378,mjt-x-HIS16378,hira1245,Hiranpur,rolv; glottolog
@@ -10374,7 +10367,6 @@ mvi,mvi,Irabu-Jima,Miyako: Irabu-Jima,jp,Japan,14137,mvi-x-HIS14137,irab1238,Ira
 mvi,mvi,Jima,Miyako: Miyako-Jima,jp,Japan,14138,mvi-x-HIS14138,miya1260,Hirara; Miyako-Jima; Ogami; 宮古：宮古島,rolv; glottolog
 mvi,mvi,Kurima,Miyako: Kurima,jp,Japan,32059,mvi-x-HIS32059,kuri1272,Kurima,rolv; glottolog
 mvi,mvi,Tarama-Minna,Miyako: Tarama-Minna,jp,Japan,14139,mvi-x-HIS14139,tara1319,Tarama-Minna; 宮古：多良間水納,rolv; glottolog
-mvl,mvl,(Australia),Mbara (Australia),,,,,mbar1261,,glottolog
 mvl,mvl,Yanga,Mbara [Australia]: Yanga,au,Australia,32422,mvl-x-HIS32422,yang1308,Yanga,rolv; glottolog
 mvp,mvp,Cakke,Cakke,,,,,cakk1237,,glottolog
 mvp,mvp,Kalosi,Kalosi,,,,,kalo1260,,glottolog
@@ -11562,7 +11554,6 @@ nua,nua,Juanga,Yuaga: Juanga,nc,New Caledonia,18628,nua-x-HIS18628,,Juanga; Paim
 nua,nua,Thuanga,Yuaga: Thuanga,nc,New Caledonia,18629,nua-x-HIS18629,,Thuanga,rolv
 nua,nua,Zuanga,Zuanga,,,,,thua1237,,glottolog
 nuc,nuc,Cuyanawa,Nukuini: Cuyanawa,br,Brazil,25298,nuc-x-HIS25298,cuya1239,Cuyanawa,rolv; glottolog
-nuf,nuf,(Nong),Nong: Nusu,cn,"China, Yunnan",6249,nuf-x-HIS06249,,Nang Tsu; Naw; No; No Pha; No Shi; No Tso; No Tsu; Nu; Nusu; 怒：怒苏,rolv
 nuf,nuf,Central,Nusu: Central,cn,"China, Yunnan",15139,nuf-x-HIS15139,cent2003,Central Nusu; Miangu/Laomudeng; Zhizhiluo-Laomudeng,rolv; glottolog
 nuf,nuf,Fugong,Nusu: Fugong,cn,"China, Yunnan",22369,nuf-x-HIS22369,,NuHwa - Pihe: Fugong,rolv
 nuf,nuf,Nopa (Nong),Nong: Nopa,cn,"China, Yunnan",6250,nuf-x-HIS06250,,Nopa; Nusu: Nopa; 怒: Nopa; 怒：Nopa,rolv
@@ -11650,7 +11641,6 @@ nwm,nwm,Molo,Jur: Molo,sd,Sudan,3848,nwm-x-HIS03848,molo1259,Jur Modo: Molo; Mol
 nwm,nwm,Nyamusa,Nyamusa,,,,,nyam1280,,glottolog
 nxa,nxa,Naumik,Nauete: Naumik,tl,Timor-Leste,14749,nxa-x-HIS14749,naum1237,Naumik,rolv; glottolog
 nxa,nxa,Oso Moko,Nauete: Oso Moko,tl,Timor-Leste,14750,nxa-x-HIS14750,osom1237,Moko; Oso Moko,rolv; glottolog
-nxd,nxd,(Democratic Republic of Congo),Ngando (Democratic Republic of Congo),,,,,ngan1308,,glottolog
 nxd,nxd,Kiamonongeli,Longando: Kiamonongeli,cd,"Congo, Democratic Republic of, Equateur",31702,nxd-x-HIS31702,,Kiamonongeli; Monongeli,rolv
 nxd,nxd,Lalia,Lalia,,,,,lali1242,,glottolog
 nxd,nxd,Lendesia,Longando: Lendesia,cd,"Congo, Democratic Republic of, Equateur",31701,nxd-x-HIS31701,,Lendesia,rolv
@@ -11812,7 +11802,6 @@ ogb,ogb,Kolo,Ogbia: Kolo,ng,"Nigeria, Bayelsa",2366,ogb-x-HIS02366,agho1238,Agho
 ogb,ogb,Oloibiri,Ogbia: Oloibiri,ng,"Nigeria, Bayelsa",2387,ogb-x-HIS02387,oloi1238,Oloibiri,rolv; glottolog
 ogc,ogc,Egnih,Ogbah: Egnih,ng,"Nigeria, Rivers",15234,ogc-x-HIS15234,egni1238,East Ogbah; Egnih,rolv; glottolog
 ogc,ogc,Igburu-Usomini,Ogbah: Igburu-Usomini,ng,"Nigeria, Rivers",15235,ogc-x-HIS15235,igbu1242,Igburu-Usomini,rolv; glottolog
-ogo,ogo,(Ogoni),Ogoni: Khana,ng,"Nigeria, Rivers",4768,ogo-x-HIS04768,kenk1238,Kana; Khana; Khana: Ken-Khana; Koana,rolv; glottolog
 ogo,ogo,Babbe,Khana: Babbe,ng,"Nigeria, Rivers",23907,ogo-x-HIS23907,babb1238,Babbe,rolv; glottolog
 ogo,ogo,Boue,Khana: Boue,ng,"Nigeria, Rivers",11933,ogo-x-HIS11933,boue1238,Boúe; Khana: Boúe,rolv; glottolog
 ogo,ogo,Norkhana,Khana: Norkhana,ng,"Nigeria, Rivers",11935,ogo-x-HIS11935,nork1238,Norkhana,rolv; glottolog
@@ -11977,7 +11966,6 @@ or,ory,Southern,Odia: Southern,in,"India, Odisha",15324,ory-x-HIS15324,sout2666,
 or,ory,Sundargadi,Odia: Sundargadi,in,"India, Odisha",28981,ory-x-HIS28981,,Sundargadi,rolv
 or,ory,Tikur Kandh,Odia: Tikur Kandh,in,"India, Odisha",31506,ory-x-HIS31506,,Tikur Kandh,rolv
 or,ory,Western,Oriya: Western,in,"India, Odisha",18856,ory-x-HIS18856,,Oriya: Western Oriya; Sambalpuri; Western Oriya; उड़िया: पश्चिमी उड़िया; ଓଡ଼ିଆ,rolv
-orc,orc,(Kenya),Orma (Kenya),,,,,waat1239,,glottolog
 orc,orc,Munyoyaya,Afan: Munyoyaya,ke,"Kenya, Kilifi",15325,orc-x-HIS15325,muny1242,Afan Munyoyaya; Korokoro; Mnyoyaya; Munyo; Munyo Yaya; Orma: Munyo,rolv; glottolog
 ore,ore,Nebaji,Orejon: Nebaji,pe,"Peru, Loreto",15314,ore-x-HIS15314,,Nebaji,rolv
 ore,ore,Northern,Northern Maihiki,,,,,nort3353,,glottolog
@@ -12982,7 +12970,6 @@ rkm,rkm,Gassan,Marka: Gassan,bf,Burkina Faso,13768,rkm-x-HIS13768,gass1238,Gassa
 rkm,rkm,Maraka,Maraka,bf,Burkina Faso,3068,rkm-x-HIS03068,,Dafing; Marka,rolv
 rkm,rkm,Nouna,Marka: Nouna,bf,Burkina Faso,13769,rkm-x-HIS13769,noun1238,Nouna,rolv; glottolog
 rkm,rkm,Safane,Marka: Safane,bf,Burkina Faso,13770,rkm-x-HIS13770,safa1244,Marka: Safané; Safané,rolv; glottolog
-rkt,rkt,(India),Kamta (India),,,,,kamt1243,,glottolog
 rkt,rkt,Bahe,Bahe,,,,,bahe1242,,glottolog
 rkt,rkt,Rangpuri (Bangladesh),Rangpuri (Bangladesh),,,,,rang1272,,glottolog
 rm,roh,Ladin Sura,Romansch: Ladin Sura,ch,Switzerland,19428,rm-x-HIS19428,,,rolv
@@ -15375,7 +15362,6 @@ tum,tum,Senga,Tumbuka: Senga,mw,Malawi,17772,tum-x-HIS17772,seng1277,Chisenga; S
 tum,tum,Wenya,Tumbuka: Wenya,mw,Malawi,17773,tum-x-HIS17773,weny1238,Wenya,rolv; glottolog
 tum,tum,Yombe,Tumbuka: Yombe,mw,Malawi,1025,tum-x-HIS01025,yomb1245,Yombe,rolv; glottolog
 tum,tum,Zambia,Tumbuka: Zambia,zm,Zambia,20685,tum-x-HIS20685,,Chitumbuka; Tambuka; Tew; Timbuka; Tombucas; Tumboka; Tumbuka: Chitumbuka; Zambiam Tumbuka,rolv
-tuo,tuo,(Colombia),Tucano (Colombia),co,"Colombia, Vaupés, Vaupes",27338,tuo-x-HIS27338,,Betaya; Betoya; Betoye; Dachsea; Dasea; Dasea ye; Daxsea; Tukana; Tukano,rolv
 tuo,tuo,Wasona,Tucano: Wasona,br,"Brazil, Amazonas",17720,tuo-x-HIS17720,waso1238,Uasona; Wasona,rolv; glottolog
 tuo,tuo,Yohoraa,Tucano: Yohoraa,br,"Brazil, Amazonas",17721,tuo-x-HIS17721,yoho1239,Curaua; Yohoraa,rolv; glottolog
 tuq,tuq,Kecherda,Tedaga: Kecherda,ng,"Nigeria, Kaduna",17285,tuq-x-HIS17285,kech1245,Kecherda,rolv; glottolog
@@ -16233,7 +16219,6 @@ xam,xam,Strandberg-Katkop,Strandberg-Katkop,,,,,stra1247,,glottolog
 xan,xan,Kailina,Kailina,,,,,kayl1240,,glottolog
 xan,xan,Khamir,Khamir,,,,,kham1301,,glottolog
 xan,xan,Semen Agaw,Semen Agaw,,,,,semy1238,,glottolog
-xas,xas,(Uralic),Kamas (Uralic),,,,,kama1378,,glottolog
 xas,xas,Kamassian,Kamas: Kamassian,ru,Russia,11452,xas-x-HIS11452,,Kamassian,rolv
 xas,xas,Koibal,Kamas: Koibal,ru,Russia,11453,xas-x-HIS11453,,Koibal,rolv
 xas,xas,Samoyed Koibal,Samoyed Koibal,,,,,samo1299,,glottolog
@@ -16851,7 +16836,6 @@ yrl,yrl,Yeral (Venezuela),Nhengatu: Yeral (Venezuela),ve,"Venezuela, Amazonas",2
 yro,yro,Baixadas,Yaroame das Baixadas,,,,,nano1240,,glottolog
 yro,yro,Mohihatetea,Mohihatetea,,,,,mohi1234,,glottolog
 yro,yro,Serras,Yaroame das Serras,,,,,jaua1242,,glottolog
-ysn,ysn,(Yi),Yi: Sani,cn,"China, Yunnan",4939,ysn-x-HIS04939,,"Yi, Southeastern: Sani; 撒尼",rolv
 ysn,ysn,Gan (Yi),Yi: Gan,cn,"China, Yunnan",4775,ysn-x-HIS04775,,Gan; Yi-Gan; 干彝寨方言; 幹彜寨方言,rolv
 ysn,ysn,Heyi,Heyi,cn,"China, Yunnan",22367,ysn-x-HIS22367,,A Sa Hei; Asahei; Asahei: HeYi; HeYi; Taching: Heyi,rolv
 ysn,ysn,Northern,Sani: Northern,cn,"China, Yunnan",27072,ysn-x-HIS27072,nort2714,Northern Sani,rolv; glottolog
@@ -16918,7 +16902,6 @@ yut,yut,Isan,Yopno: Isan,pg,"Papua New Guinea, Madang",18604,yut-x-HIS18604,isan
 yut,yut,Kewieng,Yopno: Kewieng,pg,"Papua New Guinea, Madang",18605,yut-x-HIS18605,kewi1240,Kewieng,rolv; glottolog
 yut,yut,Nokopo,Yopno: Nokopo,pg,"Papua New Guinea, Madang",18606,yut-x-HIS18606,noko1240,Nokopo,rolv; glottolog
 yut,yut,Wandabong,Yopno: Wandabong,pg,"Papua New Guinea, Madang",18607,yut-x-HIS18607,wand1268,Wandabong,rolv; glottolog
-yuw,yuw,(Morobe Province),Yau (Morobe Province),,,,,nort2910,,glottolog
 yuw,yuw,Nungon,Yau: Nungon,pg,"Papua New Guinea, Morobe",26372,yuw-x-HIS26372,head1238,Nungon,rolv; glottolog
 yuw,yuw,Nuon,Yau: Nuon,pg,"Papua New Guinea, Morobe",26373,yuw-x-HIS26373,,Nuon,rolv
 yuw,yuw,Yano,Yau: Yano,pg,"Papua New Guinea, Morobe",26375,yuw-x-HIS26375,,Yano; Yanu,rolv

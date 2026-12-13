@@ -28,6 +28,9 @@ def test_a_varietys_name_leaves_out_its_languages():
     assert without_language("Koya.", ["Koya"]) == ""
     assert without_language("del Norte", ["Amuzgo, Guerrero"]) == "Norte"
     assert without_language("Hoava & Kusaghe", ["Kusaghe"]) == "Hoava"
+    # the language's own name, told apart from another's by a place or family, isn't a variety
+    assert without_language("Yau (Morobe Province)", ["Yau (Morobe Province)"]) == ""
+    assert without_language("Kamas (Uralic)", ["Kamas"]) == ""
     assert without_language("Gula'alaa/Uru", ["Gula'alaa"]) == "Uru"
     assert without_language("|khessakhoe", ["Gana"]) == "|khessakhoe"
     assert without_language("lompɔmbi", ["Lokutu"]) == "lompɔmbi"

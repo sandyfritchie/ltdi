@@ -135,6 +135,10 @@ def without_language(name: str, languages: list[str]) -> str:
     out = re.sub(r"^(of|from|de|del|da|das|do|dos)\s+(?=[^\W\d_a-z])", "", out)
     if re.fullmatch(r"(?i)(nuclear|of|from|in)?", out):
         return ""
+    # only a bracket left: the name was the language's own, told apart from another's by a place or family
+    # ("Yau (Morobe Province)", "Kamas (Uralic)"), or ROLV's variety named for the language ("Kimiiru: Meru")
+    if re.fullmatch(r"\([^()]*\)", out):
+        return ""
     # a word that names nothing on its own: the whole name stays ("Karata village", "Luang island")
     if out.lower() in {"village", "island", "dialect", "speech", "variety"}:
         return name
