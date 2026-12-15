@@ -142,7 +142,8 @@ kik, kin, rwm, led, lin, lgg, lug, luy, myx, luo, xog, mlg, nbl, pcm, orm, cgg, 
 swa, lth, wol, xho, yor, zul"""
 SUNBIRD_MT = """ach, afr, aka, alz, amh, luc, teo, bam, bfa, bem, nya, dga, dag, din, eng, ewe, ful, hau, ibo, ikx, adh,
 kab, keo, kln, kau, kdj, kik, kin, run, kdi, kpz, rwm, laj, led, lin, tlj, lgg, rub, gwr, lug, luy, myx, nuj, luo, xog,
-mhi, mlg, nbl, pcm, orm, pok, cgg, koo, nyn, nyo, ruc, ttj, lsm, sot, tsn, sna, som, swa, wol, xho, yor, zul"""
+mhi, mlg, nbl, pcm, orm, pko, cgg, koo, nyn, nyo, ruc, ttj, lsm, sot, tsn, sna, som, swa, wol, xho, yor, zul"""
+# Sunbird's docs write Pokot as "pok" (ISO 639-3 pok is Pokangá, Brazil); Pokot is pko
 
 BHASHINI = "https://bhashini.gov.in/ulca/model/explore-models"
 BHASHINI_ASR = """as, bho, bn, brx, doi, en, gom, gu, hi, hne, kn, kok, ks, mai, ml, mni, mr, ne, or, pa, sa, sat, sd, ta,
