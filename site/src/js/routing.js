@@ -97,7 +97,7 @@ export function route() {
   let m;
   if (h !== 'map') { setMapFocus(null); setMapView(null); }
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
-  navBox('go', 'Find a language or code');  // each view may give the box another job
+  navBox('go', 'Find anything');  // each view may give the box another job
   if (missing !== undefined) notFound(missing);
   else if ((m = h.match(/^lang-([a-z0-9]+)$/)) && BY[m[1]]) language(m[1]);
   else if (m) notFound(m[1]);  // #lang-xx for a code the Index doesn't have

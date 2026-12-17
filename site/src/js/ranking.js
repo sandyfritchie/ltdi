@@ -337,7 +337,7 @@ export function ranking() {
   draw();
   // a region choice changes the countries offered, so the country drop-down is drawn again too
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
-  navBox('filter', 'Find a language or code', query);
+  navBox('filter', 'Find anything', query);
   // typed: drawn once the typing pauses, not on every keystroke
   let typing; setNavFilter(v => { query = v; clearTimeout(typing); typing = setTimeout(draw, 120); });
   $('#spkchip').onclick = () => { spkMin = 0; spkMax = 0; draw(); };

@@ -1019,7 +1019,7 @@ export async function language(code) {
     const sec = $('section.dim.techdim');
     sec.className = sec.className.replace(/ focus-\w+/g, '') + (provFocus ? ' focus-' + provFocus : '');
   };
-  navBox('go', 'Find another language');
+  navBox('go', 'Find anything');
 }
 
 // The technology panel's drop-downs: each technology's services, Providers (remembered between

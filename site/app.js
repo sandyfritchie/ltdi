@@ -649,7 +649,7 @@ async function opportunities(lang) {
   const more = $('#showmore'); if (more) more.onclick = () => { shownGroups += GROUPS_MORE; opportunities(lang); };
   const every = $('#showall'); if (every) every.onclick = () => { shownGroups = groups.length; opportunities(lang); };
   const da = $('#docall'); if (da) da.onclick = () => { docAll = true; opportunities(lang); };
-  navBox('opps', 'Find a language or code', focus ? `${focus.name} (${focus.code})` : '');
+  navBox('opps', 'Find anything', focus ? `${focus.name} (${focus.code})` : '');
 }
 
 // The kind of resource, for the starter kit's subheadings (shown when a kit holds more than one kind)
@@ -1128,7 +1128,7 @@ function ranking() {
   draw();
   // a region choice changes the countries offered, so the country drop-down is drawn again too
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
-  navBox('filter', 'Find a language or code', query);
+  navBox('filter', 'Find anything', query);
   // typed: drawn once the typing pauses, not on every keystroke
   let typing; setNavFilter(v => { query = v; clearTimeout(typing); typing = setTimeout(draw, 120); });
   $('#spkchip').onclick = () => { spkMin = 0; spkMax = 0; draw(); };
@@ -2183,7 +2183,7 @@ async function language(code) {
     const sec = $('section.dim.techdim');
     sec.className = sec.className.replace(/ focus-\w+/g, '') + (provFocus ? ' focus-' + provFocus : '');
   };
-  navBox('go', 'Find another language');
+  navBox('go', 'Find anything');
 }
 
 // The technology panel's drop-downs: each technology's services, Providers (remembered between
@@ -2974,7 +2974,7 @@ function mapPage() {
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   // a language found on the map (with the search box, or from a language page's small map) stays in the box
   const F = mapFocus && BY[mapFocus];
-  navBox('map', 'Find a language or code', F ? `${F.name} (${F.code})` : '');
+  navBox('map', 'Find anything', F ? `${F.name} (${F.code})` : '');
 }
 // for other modules, which can read these bindings but not assign them
 function setMapFocus(v) { mapFocus = v; }
@@ -4766,7 +4766,7 @@ function route() {
   let m;
   if (h !== 'map') { setMapFocus(null); setMapView(null); }
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
-  navBox('go', 'Find a language or code');  // each view may give the box another job
+  navBox('go', 'Find anything');  // each view may give the box another job
   if (missing !== undefined) notFound(missing);
   else if ((m = h.match(/^lang-([a-z0-9]+)$/)) && BY[m[1]]) language(m[1]);
   else if (m) notFound(m[1]);  // #lang-xx for a code the Index doesn't have
