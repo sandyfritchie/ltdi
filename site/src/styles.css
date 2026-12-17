@@ -873,18 +873,7 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 #worldmap .fadeout { fill: var(--surface); fill-opacity: .7; stroke: none; pointer-events: none; }  /* outside the region chosen */
 .about .refs { padding-left: 0; list-style: none; font-size: 14px; line-height: 1.5; }
 .about .refs li { padding-left: 1.5em; text-indent: -1.5em; margin-bottom: 6px; overflow-wrap: anywhere; }  /* hanging indent */
-/* Inline phrase filter bar on Ranking (floating preview popover so content below never shifts) */
-.qbar-wrap { position: relative; margin: 0 0 12px; }
-.qbar { display: flex; gap: 8px; align-items: center; max-width: 760px; }
-.qbar input[type=search] { flex: 1 1 18em; min-width: 0; font-size: 14px; padding: 7px 11px; }
-.qbar .chip { padding: 7px 12px; font-size: 13px; white-space: nowrap; }
-.qbar .chip:disabled { opacity: .45; cursor: default; }
-.qbar-tips { font-size: 13px; color: var(--muted); white-space: nowrap; text-decoration: none; }
-.qbar-tips:hover { text-decoration: underline; color: var(--ink); }
-.qbar-pop { position: absolute; left: 0; right: 0; top: calc(100% + 4px); max-width: 760px; z-index: 30;
-  background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px;
-  font-size: 14px; line-height: 1.5; box-shadow: 0 8px 24px rgba(0, 0, 0, .14); }
-.qbar-pop .muted { color: var(--muted); font-size: 13px; margin-top: 3px; }
+/* Phrase search in the search box: the Filter Ranking choice */
 .picklist li.pick-filter { border-bottom: 1px solid var(--rule); }
 .picklist .pf-tag { display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
   color: var(--accent); margin-right: 6px; }
@@ -895,8 +884,8 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 .asearch .as-form .chip { padding: 9px 14px; }
 .asearch .as-form .chip:disabled { opacity: .5; cursor: default; }
 .asearch .as-out { min-height: 4.65em; margin: 10px 0 0; font-size: 15px; line-height: 1.55; max-width: 720px; }
-.asearch .as-k, .qbar-pop .as-k, .pick-filter .as-k { font-weight: 600; }
-.asearch .as-sep, .qbar-pop .as-sep, .pick-filter .as-sep { color: var(--muted); }
+.asearch .as-k, .pick-filter .as-k { font-weight: 600; }
+.asearch .as-sep, .pick-filter .as-sep { color: var(--muted); }
 .asearch .as-ex { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 0; font-size: 14px; color: var(--muted); max-width: 720px; }
 .asearch .as-ex .chip { font-weight: 500; }
 .asearch .as-guide { max-width: 720px; margin-top: 6px; }
@@ -904,4 +893,3 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 .asearch .as-guide td { vertical-align: top; padding-left: 0; line-height: 1.5; }
 .asearch .muted { color: var(--muted); }
 .asearch .as-guide tr:last-child th { border-bottom: 0; }
-@media print { .qbar-wrap { display: none; } }

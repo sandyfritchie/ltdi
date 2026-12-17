@@ -7,7 +7,7 @@ import {
 } from './core.js';
 import { COUNTRY_NAMES, COUNTRY_REGION, FAMILIES, REGIONS, SCRIPTS } from './opportunities.js';
 import { PROV_ALL } from './language.js';
-import { TECH_SHORT, TIER_KEYS, matchTechRule, setRankPhrase } from './ranking.js';
+import { TECH_SHORT, TIER_KEYS, matchTechRule } from './ranking.js';
 
 // Lower-case, no accents, "&" as "and", punctuation as spaces: "Côte d’Ivoire" -> "cote d'ivoire"
 const asFold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[’‘`]/g, "'").replace(/&/g, ' and ')
@@ -79,7 +79,7 @@ function asParseCount(numStr, unit) {
 // "under 100k", and "500k-5m" parse cleanly without colliding with language/place names.
 function asExtractSpeakers(raw) {
   let text = raw, min = 0, max = 0;
-  const NUM = '(\\d+(?:,\\d{3})*(?:\\.\\d+)?)\\s*(k|m|b|mn|bn|thousand|million|billion)?';
+  const NUM = '(\\d+(?:,\\d{3})*(?:\\.\\d+)?)\\s*(thousand|million|billion|mn|bn|k|m|b)?\\b';
   const TAIL = '(?:\\s+(?:speakers?|people))?';
   // Range: "500k-5m", "1 million to 10 million speakers", "between 100k and 1m"
   const reRange = new RegExp(`(?:\\bbetween\\s+)?${NUM}\\s*(?:[-–—]|\\bto\\b|\\band\\b)\\s*${NUM}${TAIL}`, 'gi');
@@ -247,9 +247,12 @@ const asTechName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
 const asFamLabel = Object.fromEntries(FAMILIES), asScLabel = Object.fromEntries(SCRIPTS), asTierLabel = Object.fromEntries(TIER_KEYS);
 const AS_STATE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial service' };
 
-function asSpkInView(l, f) {
-  if (!f.country.size) return l.speakers || 0;
-  return [...f.country].reduce((n, c) => n + (l._cs?.[c] || 0), 0);
+function asSpkInView(l, f) {  // as the Ranking's vSpk: with places given, only the speakers there
+  if (!f.region.size && !f.country.size) return l.speakers || 0;
+  const inF = c => (!f.country.size || f.country.has(c)) && (!f.region.size || f.region.has(REGION_OF[COUNTRY_REGION[c]]));
+  const cs = Object.entries(l._cs), here = cs.filter(([c]) => inF(c)), known = here.filter(([, n]) => n);
+  if (known.length) return known.reduce((n, [, x]) => n + x, 0);
+  return (!cs.length || here.length === cs.length) && l.speakers ? l.speakers : 0;
 }
 export function matchesSearch(f) {
   return l => (!f.region.size || [...f.region].some(r => l._rg.has(r)))
@@ -327,7 +330,7 @@ function asNotes(f, rawText) {
   return notes;
 }
 
-// Wire phrase search into BOTH the existing nav search box (#go) and Ranking's inline phrase bar (.qbar)
+// Phrase search in the site's search box (#go), on every view
 export function wireSearch() {
   setNavPhrase((raw, langHits) => {
     const q = (raw || '').trim();
@@ -341,50 +344,26 @@ export function wireSearch() {
     const count = LANGS.filter(matchesSearch(f)).length;
     return { hash: rankingHash(f), html: asUnderstood(f), count, first };
   });
-
-  setRankPhrase({
-    suggest(raw) {
-      const f = parseSearch(raw);
-      if (!f.any) return null;
-      return { hash: rankingHash(f), plain: esc(asUnderstood(f, true)), count: LANGS.filter(matchesSearch(f)).length };
-    },
-    wireBar(form, inp, btn, pop) {
-      if (!form || !inp || !btn || !pop) return;
-      const drawPop = () => {
-        const q = inp.value.trim();
-        if (!q) { pop.hidden = true; btn.disabled = true; return; }
-        const f = parseSearch(q), notes = asNotes(f, q);
-        btn.disabled = !f.any;
-        if (f.any) {
-          const n = LANGS.filter(matchesSearch(f)).length;
-          pop.innerHTML = `${asUnderstood(f)}<span class="as-sep" aria-hidden="true"> · </span><b>${n.toLocaleString()} language${n === 1 ? '' : 's'}</b>${notes.length ? `<div class="muted">${notes.join('; ')}</div>` : ''}`;
-        } else {
-          const langs = pickMatches(q);
-          pop.innerHTML = langs.length
-            ? `<span class="as-k">Languages</span> ${langs.slice(0, 5).map(({ l }) => `<a href="${LH(l.code)}">${esc(l.name)}</a>`).join(', ')}`
-            : `<span class="muted">${notes.length ? notes.join('; ') : `Nothing recognised in “${esc(q)}”.`}</span>`;
-          btn.disabled = !langs.length;
-        }
-        pop.hidden = false;
-      };
-      inp.oninput = drawPop;
-      inp.onfocus = () => { if (inp.value.trim()) drawPop(); };
-      inp.onkeydown = e => { if (e.key === 'Escape') { pop.hidden = true; inp.blur(); } };
-      form.addEventListener('focusout', e => { if (!form.parentElement.contains(e.relatedTarget)) pop.hidden = true; });
-      form.onsubmit = e => {
-        e.preventDefault();
-        const q = inp.value.trim();
-        if (!q) return;
-        const f = parseSearch(q);
-        pop.hidden = true;
-        if (f.any) go(rankingHash(f));
-        else { const m = pickMatches(q); if (m.length) go('lang-' + m[0].l.code); }
-      };
-    },
-  });
+  hintSearches();
+}
+// When a visit starts, the search box's placeholder shows a few searches it understands, one at a time,
+// then goes back to its own text; typing in the box or focusing it stops them at once
+const AS_HINTS = ['Nigeria no speech-to-text', 'Africa >1M no translation', 'Kenya with MT but no ASR', 'Ethiopic script no OCR'];
+function hintSearches() {
+  const inp = $('#go');
+  if (!inp) return;
+  let i = 0, timer = null;
+  const stop = () => { clearTimeout(timer); const own = inp.getAttribute('aria-label'); if (own && inp.placeholder !== own) inp.placeholder = own; };
+  const step = () => {
+    if (document.activeElement === inp || inp.value || i >= AS_HINTS.length) return stop();
+    inp.placeholder = `Try: ${AS_HINTS[i++]}`;
+    timer = setTimeout(step, 2600);
+  };
+  inp.addEventListener('focus', stop, { once: true });
+  timer = setTimeout(step, 1800);
 }
 
-// Dedicated guide & playground page at #search (reached via the "Tips" link beside Ranking's phrase bar)
+// The guide and a box to try phrases in, at #search (linked from About, under Site features)
 let asText = '';
 export const searchFromHash = h => { asText = new URLSearchParams(h.split('?')[1] || '').get('q') || ''; };
 const AS_EXAMPLES = [
@@ -399,13 +378,13 @@ const AS_EXAMPLES = [
 export function searchPage() {
   const T = CFG.tech.technologies, tl = k => esc(T[k].label);
   $('#view').innerHTML = `<article class="about asearch">
-    <h2>Phrase search guide</h2>
-    <p class="lede">Describe the languages you're looking for in a few words—here, in the bar above the Ranking, or straight from the site search box.</p>
-    <form id="as-form" role="search" class="as-form"><input type="search" id="as-q" autocomplete="off" spellcheck="false" aria-label="Phrase search" aria-describedby="as-out" placeholder="e.g. Africa &gt;1M with translation no speech-to-text">
+    <h2>Advanced search</h2>
+    <p class="lede">Describe the languages you're looking for in a few words.</p>
+    <form id="as-form" role="search" class="as-form"><input type="search" id="as-q" autocomplete="off" spellcheck="false" aria-label="Advanced search" aria-describedby="as-out" placeholder="e.g. Africa &gt;1M with translation no speech-to-text">
       <button type="submit" class="chip" id="as-go">Show in Ranking</button></form>
     <p id="as-out" class="as-out" aria-live="polite"></p>
     <p class="as-ex">Try: ${AS_EXAMPLES.map(x => `<button type="button" class="chip" data-ex="${esc(x)}">${esc(x)}</button>`).join(' ')}</p>
-    <h3>What you can type</h3>
+    <h3>Filter types</h3>
     <table class="as-guide"><tbody>
       <tr><th scope="row">Places</th><td>Any country (<i>Nigeria</i>, <i>Papua New Guinea</i>), common demonym (<i>African</i>, <i>Nigerian</i>), or region (${REGIONS.map(r => `<i>${esc(r)}</i>`).join(', ')}).</td></tr>
       <tr><th scope="row">Speakers</th><td>Thresholds like <i>&gt;1M</i>, <i>over 1 million speakers</i>, <i>under 100k</i>, or ranges like <i>500k–5m</i>.</td></tr>
@@ -413,10 +392,10 @@ export function searchPage() {
       <tr><th scope="row">Scripts</th><td>A script's name followed by "script" (<i>Arabic script</i>, <i>Ethiopic script</i>), or alone where no language shares the name (<i>Devanagari</i>).</td></tr>
       <tr><th scope="row">Tiers</th><td>A tier followed by "tier": ${TIER_KEYS.map(([, t]) => `<i>${esc(t)} tier</i>`).join(', ')}.</td></tr>
       <tr><th scope="row">Technologies</th><td>${tl('keyboard')}, ${tl('interface')}, ${tl('locale')}, ${tl('langid')}, ${tl('llm')} (<i>LLM</i>), ${tl('mt')} (<i>MT</i>), ${tl('speech_input')} (<i>ASR</i>), ${tl('tts')} (<i>TTS</i>), ${tl('assistant')}, ${tl('proofing')}, <i>OCR</i>.</td></tr>
-      <tr><th scope="row">Statuses</th><td><i>no</i> / <i>without</i> (none found), <i>no commercial</i> (none or open source only), <i>open source</i> (open source only), <i>with</i> (offered). Mix freely: <i>with translation no speech-to-text</i>.</td></tr>
+      <tr><th scope="row">Status</th><td><i>no</i> or <i>without</i>: none found. <i>no commercial</i>: none found or open source only. <i>open source</i>: open source only. <i>with</i>: offered.</td></tr>
       <tr><th scope="row">Providers</th><td>Any tracked provider (<i>Google</i>, <i>Azure</i>, <i>Amazon</i>, <i>Meta</i>, <i>Mistral</i>, …), e.g. <i>India no Google translation</i>.</td></tr>
     </tbody></table>
-    <p>Several places, families, scripts or tiers widen the search (<i>Ghana Togo</i> finds either). Several technologies narrow it (<i>with translation no speech-to-text</i> requires both).</p>
+    <p>Several places, families, scripts or tiers widen the search: e.g. <i>Ghana Togo</i> finds languages spoken in either country. Several technologies narrow it: <i>no translation no speech-to-text</i> finds languages missing both.</p>
   </article>`;
   const inp = $('#as-q'), out = $('#as-out');
   inp.value = asText;
@@ -424,7 +403,7 @@ export function searchPage() {
     asText = inp.value;
     const want = asText.trim() ? `#search?q=${encodeURIComponent(asText.trim()).replace(/%20/g, '+')}` : '#search';
     if (location.hash !== want) history.replaceState(history.state, '', want);
-    if (!asText.trim()) { out.innerHTML = '<span class="muted">Type a search above.</span>'; $('#as-go').disabled = true; return; }
+    if (!asText.trim()) { out.innerHTML = ''; $('#as-go').disabled = true; return; }
     const f = parseSearch(asText), langs = f.rest.length ? pickMatches(f.rest.join(' ')) : [];
     $('#as-go').disabled = !f.any && !langs.length;
     const notes = asNotes(f, asText);

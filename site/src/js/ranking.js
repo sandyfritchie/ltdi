@@ -62,8 +62,6 @@ export const techRules = new Map();  // tech -> 'off' | 'pale' | 'on' | 'gap' (u
 export const setTechRules = entries => { techRules.clear(); for (const [k, st] of entries) techRules.set(k, st); };
 export let spkMin = 0, spkMax = 0;
 export const setSpkRange = (lo, hi) => { spkMin = lo || 0; spkMax = hi || 0; };
-let rankPhraseHook = null;
-export const setRankPhrase = fn => { rankPhraseHook = fn; };
 export const TECH_STATES = [['off', 'None found'], ['pale', 'Open source only'], ['on', 'Offered']];
 const RULE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial' };
 export const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models',
@@ -278,14 +276,6 @@ export function ranking() {
       <button type="button" class="chip spk-chip" id="spkchip"${spkLabel ? '' : ' hidden'} title="Clear speaker filter">${esc(spkLabel)} <span aria-hidden="true">×</span></button>
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
     </div>
-    <div class="qbar-wrap">
-      <form id="qbar-form" class="qbar" role="search">
-        <input type="search" id="qbar-in" autocomplete="off" spellcheck="false" aria-label="Filter languages by phrase" placeholder="Filter by phrase, e.g. Africa &gt;1M with translation no ASR">
-        <button type="submit" class="chip" id="qbar-go" disabled>Apply</button>
-        <a class="qbar-tips" href="#search">Tips</a>
-      </form>
-      <div id="qbar-pop" class="qbar-pop" aria-live="polite" hidden></div>
-    </div>
     <div class="rsum-wrap"><div id="rsum" class="rsum" aria-live="polite"></div></div>
     <div class="legend">
       ${DIMS.map(([k, , c]) => `<span><i class="sw" style="background:var(${c})"></i>${k === 'tech' ? 'Technology' : 'Data'}</span>`).join('\n      ')}
@@ -322,7 +312,6 @@ export function ranking() {
       + `<button type="button" class="chip more" id="rankall">Show all ${all.length.toLocaleString()}</button>` : '';
     const btn = $('#rankall'); if (btn) btn.onclick = () => { rankAll = true; draw(); };
     const more = $('#rank100'); if (more) more.onclick = () => { rankShown += RANK_PAGE; draw(); };
-    const phraseSuggest = !rows.length && q && rankPhraseHook ? rankPhraseHook.suggest(query) : null;
     $('#rows').innerHTML = rows.map(l => `
       <tr data-code="${l.code}">
         <td class="rank"${rankTitle(l) ? ` title="${esc(rankTitle(l))}"` : ''}>${rankLabel(l)}</td>
@@ -334,14 +323,9 @@ export function ranking() {
         <td class="num score"${l.raw ? ` title="${esc(rawText(l))}"` : ''}>${l.ltdi.toFixed(3)}</td>
         <td class="hide-sm hide-tab">${tierChip(l)}</td>
         <td class="hide-sm">${gapsCell(l)}</td>
-      </tr>`).join('') || `<tr><td colspan="8">${phraseSuggest
-      ? `No language named “${esc(query)}”. <button type="button" class="chip" id="rk-apply-phrase">Filter: ${phraseSuggest.plain} (${phraseSuggest.count.toLocaleString()})</button>`
-      : query ? `No language matches “${esc(query)}”.` : 'No languages match these filters.'}</td></tr>`;
-    const ap = $('#rk-apply-phrase');
-    if (ap && phraseSuggest) ap.onclick = () => { query = ''; $('#go').value = ''; go(phraseSuggest.hash); };
+      </tr>`).join('') || `<tr><td colspan="8">${query ? `No language matches “${esc(query)}”.` : 'No languages match these filters.'}</td></tr>`;
   };
   draw();
-  if (rankPhraseHook) rankPhraseHook.wireBar($('#qbar-form'), $('#qbar-in'), $('#qbar-go'), $('#qbar-pop'));
   // a region choice changes the countries offered, so the country drop-down is drawn again too
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
   navBox('filter', 'Find a language or code', query);
