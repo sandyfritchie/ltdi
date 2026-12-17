@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   links:
+    if: github.repository == 'sandyfritchie/ltdi'  # not in the private working copy
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

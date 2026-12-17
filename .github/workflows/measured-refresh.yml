@@ -29,7 +29,7 @@ concurrency:
 
 jobs:
   plan:
-    if: ${{ !inputs.from_run }}
+    if: ${{ github.repository == 'sandyfritchie/ltdi' && !inputs.from_run }}
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.jobs.outputs.matrix }}
@@ -40,7 +40,7 @@ jobs:
 
   measure:
     needs: plan
-    if: ${{ !inputs.from_run }}
+    if: ${{ github.repository == 'sandyfritchie/ltdi' && !inputs.from_run }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     strategy:
@@ -67,7 +67,7 @@ jobs:
 
   ingest:
     needs: measure
-    if: always()
+    if: ${{ github.repository == 'sandyfritchie/ltdi' && always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
