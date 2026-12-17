@@ -4603,7 +4603,7 @@ function wireSearch() {
 }
 // When a visit starts, the search box's placeholder shows a few searches it understands, one at a time,
 // then goes back to its own text; typing in the box or focusing it stops them at once
-const AS_HINTS = ['Nigeria no speech-to-text', 'Africa >1M no translation', 'Kenya with MT but no ASR', 'Ethiopic script no OCR'];
+const AS_HINTS = ['India no speech-to-text', 'Mexico no translation', 'Arabic script no OCR', 'Oceania no keyboards', 'Kenya with MT no ASR'];
 function hintSearches() {
   const inp = $('#go');
   if (!inp) return;
