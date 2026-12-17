@@ -51,6 +51,19 @@ const QUALITY_CODE = { g: 'good', f: 'fair', l: 'low', n: 'none' };
 // A quality label, the same on every page: a small square in its colour and its name (ltdi/quality.py: the bands)
 const QUALITY_NAME = { good: 'Good', fair: 'Fair', low: 'Low', none: 'Not measured' };
 export const qualityMark = q => `<span class="ql q-${q}"><i aria-hidden="true"></i>${QUALITY_NAME[q]}</span>`;
+export const qualityKey = `<span class="ql-key"><span>Quality:</span>${['good', 'fair', 'low'].map(qualityMark).join('')}</span>`;
+// A service's counted figure for a language: { band, text: "39.5% WER" }, or undefined where it isn't measured
+const FIGURES = {};
+export function measuredFor(l, id) {
+  const f = (FIGURES[id] ??= Object.fromEntries((DATA.figures[id] || '').split(' ').filter(Boolean).map(x => x.split(':'))))[l.code];
+  if (!f) return;
+  const value = +f.slice(1).replace('c', ''), v = value.toFixed(1);
+  return { band: QUALITY_CODE[f[0]], value, text: id.startsWith('mt_') ? `${v} chrF++` : `${v}% ${f.endsWith('c') ? 'CER' : 'WER'}` };
+}
+// The best band among some services' figures, as a technology's label takes it, with the figure behind it
+export const bestMeasured = (l, ids) => ids.filter(id => l._offers.has(id)).map(id => measuredFor(l, id)).filter(Boolean)
+  .sort((a, b) => ['good', 'fair', 'low'].indexOf(a.band) - ['good', 'fair', 'low'].indexOf(b.band) || (a.text.endsWith('chrF++') ? b.value - a.value : a.value - b.value))[0];
+export const qualityName = q => QUALITY_NAME[q];
 // each language's detail file (build_site: SHARD_SIZE languages a file, in code order)
 if (DATA.shard_size) [...ALL].sort((a, b) => a.code < b.code ? -1 : 1).forEach((l, i) => { l.shard = Math.floor(i / DATA.shard_size); });
 for (const l of ALL) {

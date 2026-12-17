@@ -255,6 +255,9 @@ table.ranktab { table-layout: fixed; }
 .ranktab .gaps .pv-i .ticon, .legend .pv-i .ticon, .rgap .pv-i .ticon { width: 14px; height: 14px; }
 .legend .pv-i { display: inline-flex; }  /* centred, not the key's row of icon and label */
 .legend .switch.keysw { margin-left: auto; color: var(--ink); }  /* at the row's right-hand end */
+/* on lines of their own, whatever the key beside them says */
+@media (max-width: 1000px) { .legend .switch.keysw { flex-basis: 100%; justify-content: flex-end; } }
+@media (max-width: 840px) { .legend .qkey { flex-basis: 100%; } }
 .pv-i.on { background: var(--pv-on); color: var(--pv-on-ink); } .pv-i.on .ticon { stroke-width: 2.3; }
 .pv-i.pale { background: var(--pv-pale); color: var(--pv-pale-ink); } .pv-i.pale .ticon { stroke-width: 2.1; }
 .pv-i.off { background: #c62828; color: #fff; } .pv-i.off .ticon { stroke-width: 2.3; }
@@ -620,6 +623,10 @@ a.tile:hover { border-color: var(--muted); }
 .ql i { flex: none; width: 9px; height: 9px; border-radius: 2px; background: var(--q); }
 .q-good { --q: var(--q-good); } .q-fair { --q: var(--q-fair); } .q-low { --q: var(--q-low); }
 .q-none { color: var(--muted); } .q-none i { background: none; border: 1.5px solid var(--muted); opacity: .6; }
+.legend .ql-key { gap: 10px; } .legend .ql { gap: 5px; color: inherit; }
+/* on a technology's icon: its square in the corner, set off from the icon */
+.pv-i { position: relative; }
+.qd { position: absolute; right: -2px; bottom: -2px; width: 9px; height: 9px; border-radius: 3px; background: var(--q); border: 1.5px solid var(--surface); }
 /* on a technology's tile: at the end of its second line, where the line always has room for it */
 .dt-q { display: flex; align-items: center; gap: 8px; min-width: 0; height: 18px; }
 .dt-q > small { flex: 1; min-width: 0; } .dt-q > .ql { flex: none; font-size: 12px; line-height: 18px; }
@@ -831,7 +838,7 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 .cmptab { min-width: 0; width: auto; table-layout: auto; }
 .tablebox:has(> .cmptab) { width: fit-content; max-width: 100%; }  /* a narrow comparison doesn't leave its box half empty */ .plantab.cmptab th, .plantab.cmptab td { white-space: nowrap; }
 .cmptab .pc-n { min-width: 2.75rem; } .cmptab .pc-lang { min-width: 10rem; } .cmptab .pc-code { min-width: 3rem; }  /* as on Plan */
-.cmptab .cm-spk { width: 5rem; min-width: 5rem; } .cmptab .cm-col { width: 6rem; min-width: 6rem; max-width: 6rem; }
+.cmptab .cm-spk { width: 5rem; min-width: 5rem; } .cmptab .cm-col { width: 7rem; min-width: 7rem; max-width: 7rem; }  /* room for a label's square and "99.9 chrF++" */
 .cmptab td.pc-ln a { display: block; max-width: 10rem; overflow: hidden; text-overflow: ellipsis; }  /* long names end in …, in full on hover */
 .cmptab .cm-n { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
 .cmptab .cm-n .ticon { vertical-align: -3px; margin-inline-end: 4px; }
@@ -842,7 +849,8 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 .cmptab th.cm-col small { display: block; font: 400 12px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--muted); white-space: nowrap; }
 .cmptab .cm-x { margin-inline-start: auto; border: 0; background: none; color: var(--muted); font: inherit; font-size: 16px; line-height: 1; padding: 0 2px; cursor: pointer; }
 .cmptab .cm-x:hover, .cmptab .cm-x:focus-visible { color: var(--ink); }
-.cmptab td.cm-c { font-size: 14px; } .cmptab .cm-on { color: var(--accent); font-weight: 700; }
+.cmptab td.cm-c { font-size: 14px; } .cm-on { color: var(--accent); font-weight: 700; }
+.cmptab .cm-c .ql { position: relative; font-size: 12.5px; }  /* holds its screen-reader text inside the scrolling table */
 .cmptab .cm-part { font-size: 12.5px; color: var(--ink); cursor: help; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }
 
 .plantab td.pc-src { cursor: help; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }  /* hover for the datasets */

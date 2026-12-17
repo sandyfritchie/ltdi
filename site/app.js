@@ -48,6 +48,19 @@ const QUALITY_CODE = { g: 'good', f: 'fair', l: 'low', n: 'none' };
 // A quality label, the same on every page: a small square in its colour and its name (ltdi/quality.py: the bands)
 const QUALITY_NAME = { good: 'Good', fair: 'Fair', low: 'Low', none: 'Not measured' };
 const qualityMark = q => `<span class="ql q-${q}"><i aria-hidden="true"></i>${QUALITY_NAME[q]}</span>`;
+const qualityKey = `<span class="ql-key"><span>Quality:</span>${['good', 'fair', 'low'].map(qualityMark).join('')}</span>`;
+// A service's counted figure for a language: { band, text: "39.5% WER" }, or undefined where it isn't measured
+const FIGURES = {};
+function measuredFor(l, id) {
+  const f = (FIGURES[id] ??= Object.fromEntries((DATA.figures[id] || '').split(' ').filter(Boolean).map(x => x.split(':'))))[l.code];
+  if (!f) return;
+  const value = +f.slice(1).replace('c', ''), v = value.toFixed(1);
+  return { band: QUALITY_CODE[f[0]], value, text: id.startsWith('mt_') ? `${v} chrF++` : `${v}% ${f.endsWith('c') ? 'CER' : 'WER'}` };
+}
+// The best band among some services' figures, as a technology's label takes it, with the figure behind it
+const bestMeasured = (l, ids) => ids.filter(id => l._offers.has(id)).map(id => measuredFor(l, id)).filter(Boolean)
+  .sort((a, b) => ['good', 'fair', 'low'].indexOf(a.band) - ['good', 'fair', 'low'].indexOf(b.band) || (a.text.endsWith('chrF++') ? b.value - a.value : a.value - b.value))[0];
+const qualityName = q => QUALITY_NAME[q];
 // each language's detail file (build_site: SHARD_SIZE languages a file, in code order)
 if (DATA.shard_size) [...ALL].sort((a, b) => a.code < b.code ? -1 : 1).forEach((l, i) => { l.shard = Math.floor(i / DATA.shard_size); });
 for (const l of ALL) {
@@ -947,6 +960,16 @@ const provTechIds = k => mainIds(CFG.tech.technologies[k], provider);
 const provGap = (l, k) => provMissing({ technology: k }, l, provider).length > 0 || rankOpp.card.has(l.code + ' ' + k);
 const provGapCount = l => ALL_TECH.filter(k => provGap(l, k)).length;
 const gapCount = l => provider === 'All' ? ALL_TECH.reduce((n, k) => n + (GAP_WEIGHT[l.levels[k]] || 0), 0) : provGapCount(l);
+// The quality mark on an icon: Good, Fair or Low in its corner, for the technologies whose services are measured
+// (the language models' label is from open models, not from the services their icon stands for)
+const MARKED = ['mt', 'speech_input', 'ocr'];
+const qualityOn = (l, k) => {
+  if (!MARKED.includes(k)) return null;
+  const q = provider === 'All' ? l.quality[k] : bestMeasured(l, provTechIds(k))?.band;
+  return q && q !== 'none' ? q : null;
+};
+const iconMark = q => q ? `<i class="qd q-${q}" aria-hidden="true"></i>` : '';
+const iconText = q => q ? `, ${qualityName(q)} quality` : '';
 function provCell(l) {
   return `<div class="gaps">${ALL_TECH.map(k => {
     const t = CFG.tech.technologies[k], ids = provTechIds(k);
@@ -956,10 +979,11 @@ function provCell(l) {
     // linked where there's an opportunity
     const on = ids.some(id => ownOffers(l, id)), names = ids.map(id => SVC[id][0]).join(', ');
     const gap = !on && ids.some(id => !ownOffers(l, id) && !(t.listed_only || []).includes(id));
-    const what = `${t.label} (${names}): ${on ? 'offered' : gap ? 'not for this language' : 'not in app language settings (may still work)'}`;
+    const q = on ? qualityOn(l, k) : null;
+    const what = `${t.label} (${names}): ${on ? `offered${iconText(q)}` : gap ? 'not for this language' : 'not in app language settings (may still work)'}`;
     // a red icon opens the opportunity behind it: for a language with nothing recorded yet, documenting it
     const card = gap && provGap(l, k) && (rankOpp.card.get(l.code + ' ' + k) || rankOpp.doc.get(l.code));
-    const inner = `${TICON[k]}<span class="sr">${esc(what)}</span>`;
+    const inner = `${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span>`;
     return card ? `<a class="pv-i off" href="#opp-${card.id}" title="${esc(what)}">${inner}</a>`
       : `<span class="pv-i ${on ? 'on' : gap ? 'off' : 'na'}" title="${esc(what)}">${inner}</span>`;
   }).join('')}</div>`;
@@ -996,10 +1020,11 @@ function gapsCell(l) {
   if (provider !== 'All') return provCell(l);
   return `<div class="gaps">${ALL_TECH.map(k => {
     const t = CFG.tech.technologies[k], st = techState(l, k);
-    const what = `${t.label}: ${st === 'on' ? 'offered' : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
+    const q = st === 'on' ? qualityOn(l, k) : null;
+    const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
     // opens the opportunity behind it, found when clicked (the opportunities load only then); its address,
     // for a new tab or a copied link, is the language's page
-    return `<a class="pv-i ${st}" href="${LH(l.code)}" data-opp="${k}" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></a>`;
+    return `<a class="pv-i ${st}" href="${LH(l.code)}" data-opp="${k}" title="${esc(what)}">${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span></a>`;
   }).join('')}</div>`;
 }
 
@@ -1085,6 +1110,7 @@ function ranking() {
     <div class="legend">
       ${DIMS.map(([k, , c]) => `<span><i class="sw" style="background:var(${c})"></i>${k === 'tech' ? 'Technology' : 'Data'}</span>`).join('\n      ')}
       <span id="rkey" class="rkey">${rankKey()}</span>
+      <span class="qkey hide-sm">${qualityKey}</span>
       <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
     </div>
     <div class="legend tkey hide-sm">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}
@@ -1149,9 +1175,9 @@ function ranking() {
   // every language the filters leave in, in the table's order
   $('#rk-csv').onclick = () => {
     const techs = Object.keys(CFG.tech.technologies);
-    download(csvText([['rank', 'name', 'autonym', 'code', 'speakers', 'speakers_online', 'ltdi', 'technology', 'data', 'tier', 'family', 'scripts', ...techs],
+    download(csvText([['rank', 'name', 'autonym', 'code', 'speakers', 'speakers_online', 'ltdi', 'technology', 'data', 'tier', 'family', 'scripts', ...techs, ...DATA.quality_order.map(t => `${t}_quality`)],
       ...inTable.map(l => [l.rank ?? '', l.name, l.autonym || '', l.code, Math.round(vSpk(l) || 0) || '', Math.round(vOn(l) || 0) || '', l.ltdi.toFixed(3),
-        l.dimensions.tech.score.toFixed(3), l.dimensions.data.score.toFixed(3), tierOf(l)[1], famName(l), l._sc.join(' '), ...techs.map(t => l.levels[t] || '')])]), 'ltdi-ranking.csv');
+        l.dimensions.tech.score.toFixed(3), l.dimensions.data.score.toFixed(3), tierOf(l)[1], famName(l), l._sc.join(' '), ...techs.map(t => l.levels[t] || ''), ...DATA.quality_order.map(t => l.quality[t] ? qualityName(l.quality[t]) : '')])]), 'ltdi-ranking.csv');
   };
   if (!ranking.closer) {  // once: a click elsewhere closes the drop-downs
     ranking.closer = e => document.querySelectorAll('details.msel[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
@@ -4218,6 +4244,12 @@ function cmpRows(cols) {
 }
 const CMP_MARK = { full: '<span class="cm-on" aria-label="Offered">✓</span>', part: '<span class="cm-part" aria-label="In some products">Some</span>', none: '<span class="muted" aria-label="Not found">–</span>' };
 
+// Where one of the provider's main products for it is measured: the best one's figure, with its label's square, in
+// place of the tick
+const cmpRated = ([t]) => t !== 'llm' && DATA.quality_order.includes(t);
+const cmpMeasured = (l, [t, p]) => bestMeasured(l, cmpIds(t, p));
+const cmpMark = (l, col, v) => { const m = cmpMeasured(l, col); return m ? `<span class="ql q-${m.band}"><i aria-hidden="true"></i>${m.text}<span class="sr">, ${qualityName(m.band)}</span></span>` : CMP_MARK[v]; };
+
 // The filters in the headline, so none is forgotten: "Data-only languages of Africa"
 const CMP_TIER = { vh: 'Very-high-tier', h: 'High-tier', m: 'Medium-tier', lc: 'Commercial-tier', lk: 'Keyboard-only', lo: 'Open-only', ld: 'Data-only', ln: 'Unrecorded' };
 function cmpScope() {
@@ -4248,8 +4280,9 @@ function comparePage() {
         ${what}${add}<label class="switch" title="Show only languages where columns differ"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label><label class="switch"><input type="checkbox" role="switch" id="cm-none"${cmp.none ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include unsupported languages</label></div>
     <section class="chart">
       <div class="plan-tablehead"><h3>${esc(cmp.m === 'p' ? CFG.tech.technologies[cmp.t].label : cmpProvName(cmp.p))}: ${esc(cmpScope())} by ${cmp.m === 'p' ? 'provider' : 'technology'}</h3><span>${slChip()} <button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
+      <div class="legend">${qualityKey}<span><span class="cm-on" aria-hidden="true">✓</span>Offered</span></div>
       <div class="tablebox"><table class="plantab cmptab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang">Language</th><th class="pc-code">Code</th><th class="num cm-spk">Speakers</th>${cols.map(head).join('')}</tr></thead>
-      <tbody>${shown.map((r, i) => `<tr><td class="num">${i + 1}</td><td class="pc-ln"><a href="${LH(r.l.code)}" title="${esc(r.l.name)}">${esc(r.l.name)}</a></td><td class="pc-m">${r.l.code}</td><td class="num">${vSpk(r.l) ? people(vSpk(r.l)) : '—'}</td>${r.lv.map((v, j) => `<td class="cm-c"${v === 'part' ? ` title="${esc(cmpPartTitle(r.l, cols[j]))}"` : ''}>${CMP_MARK[v]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <tbody>${shown.map((r, i) => `<tr><td class="num">${i + 1}</td><td class="pc-ln"><a href="${LH(r.l.code)}" title="${esc(r.l.name)}">${esc(r.l.name)}</a></td><td class="pc-m">${r.l.code}</td><td class="num">${vSpk(r.l) ? people(vSpk(r.l)) : '—'}</td>${r.lv.map((v, j) => `<td class="cm-c"${v === 'part' ? ` title="${esc(cmpPartTitle(r.l, cols[j]))}"` : ''}>${cmpMark(r.l, cols[j], v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       ${!cols.length ? `<p class="note">Add a ${cmp.m === 'p' ? 'provider' : 'technology'} to compare.</p>` : rows.length > shown.length ? `${rows.length - shown.length > 100 ? '<button type="button" class="chip more" id="cm-more">Show 100 more</button> ' : ''}<button type="button" class="chip more" id="cm-all">Show all ${rows.length.toLocaleString()}</button>` : ''}
     </section>`;
   const redraw = () => { history.replaceState(history.state, '', cmpHash()); const y = scrollY; comparePage(); scrollTo(0, y); };
@@ -4275,8 +4308,11 @@ function comparePage() {
   $('#cm-csv').onclick = () => {
     const q = s => /[",\n]/.test(s) ? `"${String(s).replace(/"/g, '""')}"` : s;
     const name = ([t, p]) => cmp.m === 'p' ? cmpProvName(p) : CFG.tech.technologies[t].label;
-    const lines = [['Language', 'Code', 'Speakers', ...cols.map(name)].map(q).join(',')]
-      .concat(rows.map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), ...r.lv.map(v => ({ full: 'yes', part: 'some', none: '' })[v])].map(q).join(',')));
+    const lines = [['Language', 'Code', 'Speakers', ...cols.flatMap(c => cmpRated(c) ? [name(c), `${name(c)} score`, `${name(c)} quality`] : [name(c)])].map(q).join(',')]
+      .concat(rows.map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), ...r.lv.flatMap((v, j) => {
+        const on = { full: 'yes', part: 'some', none: '' }[v], m = cmpMeasured(r.l, cols[j]);
+        return !cmpRated(cols[j]) ? [on] : [on, m ? m.text : '', m ? qualityName(m.band) : on ? qualityName('none') : ''];
+      })].map(q).join(',')));
     const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv' }), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = `ltdi-compare-${cmp.m === 'p' ? cmp.t : cmp.p}.csv`; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 0);

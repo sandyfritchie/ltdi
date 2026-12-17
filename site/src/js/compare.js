@@ -1,7 +1,7 @@
 // Compare: which languages providers support now. Either one technology across several providers
 // (Google and Apple speech-to-text), or one provider across several technologies; never both at once.
 // Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts.
-import { $, flash, BY, CFG, LANGS, LH, esc, people } from './core.js';
+import { $, flash, BY, CFG, DATA, LANGS, LH, bestMeasured, esc, people, qualityKey, qualityName } from './core.js';
 import {
   COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, regionPicker, regionSel, reopen, reopenCountries,
   setCountryQuery, vSpk, wireCountries
@@ -71,6 +71,12 @@ function cmpRows(cols) {
 }
 const CMP_MARK = { full: '<span class="cm-on" aria-label="Offered">✓</span>', part: '<span class="cm-part" aria-label="In some products">Some</span>', none: '<span class="muted" aria-label="Not found">–</span>' };
 
+// Where one of the provider's main products for it is measured: the best one's figure, with its label's square, in
+// place of the tick
+const cmpRated = ([t]) => t !== 'llm' && DATA.quality_order.includes(t);
+const cmpMeasured = (l, [t, p]) => bestMeasured(l, cmpIds(t, p));
+const cmpMark = (l, col, v) => { const m = cmpMeasured(l, col); return m ? `<span class="ql q-${m.band}"><i aria-hidden="true"></i>${m.text}<span class="sr">, ${qualityName(m.band)}</span></span>` : CMP_MARK[v]; };
+
 // The filters in the headline, so none is forgotten: "Data-only languages of Africa"
 const CMP_TIER = { vh: 'Very-high-tier', h: 'High-tier', m: 'Medium-tier', lc: 'Commercial-tier', lk: 'Keyboard-only', lo: 'Open-only', ld: 'Data-only', ln: 'Unrecorded' };
 function cmpScope() {
@@ -101,8 +107,9 @@ export function comparePage() {
         ${what}${add}<label class="switch" title="Show only languages where columns differ"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label><label class="switch"><input type="checkbox" role="switch" id="cm-none"${cmp.none ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include unsupported languages</label></div>
     <section class="chart">
       <div class="plan-tablehead"><h3>${esc(cmp.m === 'p' ? CFG.tech.technologies[cmp.t].label : cmpProvName(cmp.p))}: ${esc(cmpScope())} by ${cmp.m === 'p' ? 'provider' : 'technology'}</h3><span>${slChip()} <button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
+      <div class="legend">${qualityKey}<span><span class="cm-on" aria-hidden="true">✓</span>Offered</span></div>
       <div class="tablebox"><table class="plantab cmptab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang">Language</th><th class="pc-code">Code</th><th class="num cm-spk">Speakers</th>${cols.map(head).join('')}</tr></thead>
-      <tbody>${shown.map((r, i) => `<tr><td class="num">${i + 1}</td><td class="pc-ln"><a href="${LH(r.l.code)}" title="${esc(r.l.name)}">${esc(r.l.name)}</a></td><td class="pc-m">${r.l.code}</td><td class="num">${vSpk(r.l) ? people(vSpk(r.l)) : '—'}</td>${r.lv.map((v, j) => `<td class="cm-c"${v === 'part' ? ` title="${esc(cmpPartTitle(r.l, cols[j]))}"` : ''}>${CMP_MARK[v]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <tbody>${shown.map((r, i) => `<tr><td class="num">${i + 1}</td><td class="pc-ln"><a href="${LH(r.l.code)}" title="${esc(r.l.name)}">${esc(r.l.name)}</a></td><td class="pc-m">${r.l.code}</td><td class="num">${vSpk(r.l) ? people(vSpk(r.l)) : '—'}</td>${r.lv.map((v, j) => `<td class="cm-c"${v === 'part' ? ` title="${esc(cmpPartTitle(r.l, cols[j]))}"` : ''}>${cmpMark(r.l, cols[j], v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       ${!cols.length ? `<p class="note">Add a ${cmp.m === 'p' ? 'provider' : 'technology'} to compare.</p>` : rows.length > shown.length ? `${rows.length - shown.length > 100 ? '<button type="button" class="chip more" id="cm-more">Show 100 more</button> ' : ''}<button type="button" class="chip more" id="cm-all">Show all ${rows.length.toLocaleString()}</button>` : ''}
     </section>`;
   const redraw = () => { history.replaceState(history.state, '', cmpHash()); const y = scrollY; comparePage(); scrollTo(0, y); };
@@ -128,8 +135,11 @@ export function comparePage() {
   $('#cm-csv').onclick = () => {
     const q = s => /[",\n]/.test(s) ? `"${String(s).replace(/"/g, '""')}"` : s;
     const name = ([t, p]) => cmp.m === 'p' ? cmpProvName(p) : CFG.tech.technologies[t].label;
-    const lines = [['Language', 'Code', 'Speakers', ...cols.map(name)].map(q).join(',')]
-      .concat(rows.map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), ...r.lv.map(v => ({ full: 'yes', part: 'some', none: '' })[v])].map(q).join(',')));
+    const lines = [['Language', 'Code', 'Speakers', ...cols.flatMap(c => cmpRated(c) ? [name(c), `${name(c)} score`, `${name(c)} quality`] : [name(c)])].map(q).join(',')]
+      .concat(rows.map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), ...r.lv.flatMap((v, j) => {
+        const on = { full: 'yes', part: 'some', none: '' }[v], m = cmpMeasured(r.l, cols[j]);
+        return !cmpRated(cols[j]) ? [on] : [on, m ? m.text : '', m ? qualityName(m.band) : on ? qualityName('none') : ''];
+      })].map(q).join(',')));
     const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv' }), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = `ltdi-compare-${cmp.m === 'p' ? cmp.t : cmp.p}.csv`; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 0);

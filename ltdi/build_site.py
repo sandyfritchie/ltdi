@@ -574,7 +574,13 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
     # codes of languages scored under another (North Azerbaijani azj under Azerbaijani az), so their addresses open it
     from .backbone import absorbed_by
     index["absorbed"] = {m: u for m, u in sorted(absorbed_by().items()) if m not in {l["code"] for l in langs}}
-    index |= {"opp_usual": opp_usual, "history": hist, "languages": langs, "top_opportunities": top, "country_names": country_names,
+    # each service's counted figures ("yo:l39.5 ja:g2.1c"): language, band (g, f or l), and the figure, c for one in
+    # characters; for the pages that show many languages at once (a language's own page has more: "qm")
+    figures: dict[str, list] = defaultdict(list)
+    for l in scores["languages"]:
+        for i, (band, value, unit, *_) in l["measured"].items():
+            figures[i].append(f"{l['code']}:{band[0]}{value:g}{'c' if 'CER' in unit else ''}")
+    index |= {"figures": {i: " ".join(v) for i, v in sorted(figures.items())}, "opp_usual": opp_usual, "history": hist, "languages": langs, "top_opportunities": top, "country_names": country_names,
               "units": units,
               "fact_defaults": {ind: json.loads(f) for ind, f in defaults.items()},
               "sources": [list(k) for k in sorted(sources, key=sources.get)]}

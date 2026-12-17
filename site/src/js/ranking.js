@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------- ranking
 import {
-  $, BY, CFG, DATA, DIMS, LANGS, LH, TOP, bar, countryPool, csvText, dict, download, esc, go, navBox, need, people, rawText,
+  $, BY, CFG, DATA, DIMS, LANGS, LH, TOP, bar, bestMeasured, countryPool, csvText, dict, download, esc, go, navBox, need, people, qualityKey, qualityName, rawText,
   setNavFilter, tierChip, tierOf, topOpps
 } from './core.js';
 import {
@@ -151,6 +151,16 @@ const provTechIds = k => mainIds(CFG.tech.technologies[k], provider);
 const provGap = (l, k) => provMissing({ technology: k }, l, provider).length > 0 || rankOpp.card.has(l.code + ' ' + k);
 const provGapCount = l => ALL_TECH.filter(k => provGap(l, k)).length;
 const gapCount = l => provider === 'All' ? ALL_TECH.reduce((n, k) => n + (GAP_WEIGHT[l.levels[k]] || 0), 0) : provGapCount(l);
+// The quality mark on an icon: Good, Fair or Low in its corner, for the technologies whose services are measured
+// (the language models' label is from open models, not from the services their icon stands for)
+const MARKED = ['mt', 'speech_input', 'ocr'];
+const qualityOn = (l, k) => {
+  if (!MARKED.includes(k)) return null;
+  const q = provider === 'All' ? l.quality[k] : bestMeasured(l, provTechIds(k))?.band;
+  return q && q !== 'none' ? q : null;
+};
+const iconMark = q => q ? `<i class="qd q-${q}" aria-hidden="true"></i>` : '';
+const iconText = q => q ? `, ${qualityName(q)} quality` : '';
 function provCell(l) {
   return `<div class="gaps">${ALL_TECH.map(k => {
     const t = CFG.tech.technologies[k], ids = provTechIds(k);
@@ -160,10 +170,11 @@ function provCell(l) {
     // linked where there's an opportunity
     const on = ids.some(id => ownOffers(l, id)), names = ids.map(id => SVC[id][0]).join(', ');
     const gap = !on && ids.some(id => !ownOffers(l, id) && !(t.listed_only || []).includes(id));
-    const what = `${t.label} (${names}): ${on ? 'offered' : gap ? 'not for this language' : 'not in app language settings (may still work)'}`;
+    const q = on ? qualityOn(l, k) : null;
+    const what = `${t.label} (${names}): ${on ? `offered${iconText(q)}` : gap ? 'not for this language' : 'not in app language settings (may still work)'}`;
     // a red icon opens the opportunity behind it: for a language with nothing recorded yet, documenting it
     const card = gap && provGap(l, k) && (rankOpp.card.get(l.code + ' ' + k) || rankOpp.doc.get(l.code));
-    const inner = `${TICON[k]}<span class="sr">${esc(what)}</span>`;
+    const inner = `${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span>`;
     return card ? `<a class="pv-i off" href="#opp-${card.id}" title="${esc(what)}">${inner}</a>`
       : `<span class="pv-i ${on ? 'on' : gap ? 'off' : 'na'}" title="${esc(what)}">${inner}</span>`;
   }).join('')}</div>`;
@@ -200,10 +211,11 @@ function gapsCell(l) {
   if (provider !== 'All') return provCell(l);
   return `<div class="gaps">${ALL_TECH.map(k => {
     const t = CFG.tech.technologies[k], st = techState(l, k);
-    const what = `${t.label}: ${st === 'on' ? 'offered' : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
+    const q = st === 'on' ? qualityOn(l, k) : null;
+    const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
     // opens the opportunity behind it, found when clicked (the opportunities load only then); its address,
     // for a new tab or a copied link, is the language's page
-    return `<a class="pv-i ${st}" href="${LH(l.code)}" data-opp="${k}" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></a>`;
+    return `<a class="pv-i ${st}" href="${LH(l.code)}" data-opp="${k}" title="${esc(what)}">${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span></a>`;
   }).join('')}</div>`;
 }
 
@@ -289,6 +301,7 @@ export function ranking() {
     <div class="legend">
       ${DIMS.map(([k, , c]) => `<span><i class="sw" style="background:var(${c})"></i>${k === 'tech' ? 'Technology' : 'Data'}</span>`).join('\n      ')}
       <span id="rkey" class="rkey">${rankKey()}</span>
+      <span class="qkey hide-sm">${qualityKey}</span>
       <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
     </div>
     <div class="legend tkey hide-sm">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}
@@ -353,9 +366,9 @@ export function ranking() {
   // every language the filters leave in, in the table's order
   $('#rk-csv').onclick = () => {
     const techs = Object.keys(CFG.tech.technologies);
-    download(csvText([['rank', 'name', 'autonym', 'code', 'speakers', 'speakers_online', 'ltdi', 'technology', 'data', 'tier', 'family', 'scripts', ...techs],
+    download(csvText([['rank', 'name', 'autonym', 'code', 'speakers', 'speakers_online', 'ltdi', 'technology', 'data', 'tier', 'family', 'scripts', ...techs, ...DATA.quality_order.map(t => `${t}_quality`)],
       ...inTable.map(l => [l.rank ?? '', l.name, l.autonym || '', l.code, Math.round(vSpk(l) || 0) || '', Math.round(vOn(l) || 0) || '', l.ltdi.toFixed(3),
-        l.dimensions.tech.score.toFixed(3), l.dimensions.data.score.toFixed(3), tierOf(l)[1], famName(l), l._sc.join(' '), ...techs.map(t => l.levels[t] || '')])]), 'ltdi-ranking.csv');
+        l.dimensions.tech.score.toFixed(3), l.dimensions.data.score.toFixed(3), tierOf(l)[1], famName(l), l._sc.join(' '), ...techs.map(t => l.levels[t] || ''), ...DATA.quality_order.map(t => l.quality[t] ? qualityName(l.quality[t]) : '')])]), 'ltdi-ranking.csv');
   };
   if (!ranking.closer) {  // once: a click elsewhere closes the drop-downs
     ranking.closer = e => document.querySelectorAll('details.msel[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
