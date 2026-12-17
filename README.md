@@ -60,7 +60,9 @@ The site bundles a compact index of all languages (scores, coverage, gaps and to
 | `config/countries_extra.csv` | Population and internet-use figures missing from the World Bank (Taiwan, territories) |
 | `config/census_names.csv` | Census language name → LTDI code mappings (multiple codes for grouped names, `-` to exclude) |
 | `config/methodology.toml` | Indicators, goalposts, weights, tiers and dimension floor |
-| `config/services.csv` | Tracked services: technology, role (consumer, regional, open, measured), name, provider, depth and quality fields |
+| `config/services.csv` | Tracked services: technology, role (consumer, regional, open, measured), name, provider and depth fields |
+| `config/quality.csv` | Published quality figures: one row per service and test set (who measured it, when, its poor and good marks); `main` marks the one scored and shown |
+| `config/quality_bands.csv` | Good, Fair and Low marks for each quality measure |
 | `ltdi/records.py` | Common record format emitted by collectors, with provenance |
 | `ltdi/collectors/` | One collector module per source |
 | `data/records/` | Automated collector outputs |

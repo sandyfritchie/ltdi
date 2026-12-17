@@ -71,7 +71,7 @@ QUALITY_FLOOR = 0.5  # a service measured as poor still counts this much: it is 
 
 def quality_factor(facts: dict[str, Record], tech: dict, service: str) -> float:
     """How much a service counts given its published quality for the language: 1 if unmeasured or good,
-    down to QUALITY_FLOOR at or below the poor mark (services.csv: quality, quality_poor, quality_good).
+    down to QUALITY_FLOOR at or below the poor mark (quality.csv: indicator, poor, good).
     An unmeasured service keeps full credit, so being measured never helps a language's rivals."""
     spec = tech.get("quality", {}).get(service)
     f = facts.get(spec["indicator"]) if spec else None
@@ -174,8 +174,8 @@ def tech_score(facts: dict[str, Record], tech: dict) -> float | None:
     t = tier(facts, tech) if tech.get("consumer") or tech.get("open") else None
     if "measured" in tech:
         # LLMs: availability in the official app language lists, discounted by measured benchmark quality
-        # like any other service (down to QUALITY_FLOOR); unmeasured counts in full, so being measured
-        # never lowers a language below its unmeasured peers. A language the apps don't list but a
+        # like any other service (down to QUALITY_FLOOR); unmeasured counts in full, so a result
+        # can lower a listed language's score but never raise it. A language the apps don't list but a
         # benchmark has measured counts as offered at the base level: the models do handle it.
         m = measured(facts, tech, listed=bool(t))
         if m is None:
@@ -412,8 +412,8 @@ def assign_ranks(results: list[dict]) -> None:
 
 
 def stale_quality(cfg: dict) -> set[str]:
-    """Published quality figures older than [dimensions.tech] quality_max_age years (services.csv
-    quality_year): left out of the scores and the site."""
+    """Published quality figures older than [dimensions.tech] quality_max_age years (quality.csv
+    year): left out of the scores and the site."""
     max_age = cfg["dimensions"]["tech"].get("quality_max_age")
     year = int(cfg["meta"]["edition"][:4])
     return {sv["quality"] or sv["id"] for sv in services()

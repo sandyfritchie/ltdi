@@ -135,8 +135,8 @@ weight = 0.1
 # whole with the presence score, but none is configured: every depth indicator
 # belongs to a service.)
 # Quality: where a service's quality for the language has been measured
-# independently of its maker, in the last quality_max_age years (services.csv:
-# quality, with a poor and a good mark), it counts in full at or above the good
+# independently of its maker, in the last quality_max_age years (quality.csv:
+# one row per service and test set, with a poor and a good mark), it counts in full at or above the good
 # mark, down to half at or below the poor mark. Unmeasured services count in
 # full, so being measured never helps a language's rivals. At present AfroBench's
 # LLM results (2025: translation, and other tasks as a share of English) and Global PIQA (2026) qualify (services.csv rows
@@ -173,8 +173,8 @@ api_weight = 0.5
 # underrepresented, so a language several companies list but with little open data still counts.
 quality_min = 0.75
 # Published quality (error rates, translation scores, benchmarks) changes scores only where it was measured
-# independently of the service's maker, and within this many years of the edition; services.csv
-# quality_by and quality_year. Older figures aren't shown either.
+# independently of the service's maker, and within this many years of the edition; quality.csv
+# by and year. Older figures aren't shown either.
 quality_max_age = 2
 # A language most major services offer counts as well served from this LTDI up, even where it's short
 # of open data: languages at Medium (0.6) and above get attention already. The bar sits a little above
@@ -255,8 +255,8 @@ label = "Language models"
 # score over them), times a quality factor from the measured
 # benchmarks: their mean, each scaled linearly between its min and max, counts
 # from half (poor) to full (good), as published quality does for translation
-# and speech. Unmeasured languages count in full, so being benchmarked never
-# lowers a language below its unmeasured peers. A language no app lists but a
+# and speech. Unmeasured languages count in full, so a result can lower a
+# language's score but never raise it. A language no app lists but a
 # benchmark has measured counts as offered at the base level (0.25).
 weight = 1
 # Measured results that show the models handle a language only at or above their poor mark (their

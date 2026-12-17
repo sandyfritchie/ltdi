@@ -11,6 +11,9 @@ site/data/ltdi-database-*
 site/data/database.json
 site/og/
 
+# LTDI's own evaluations (python -m ltdi.quality): kept out until they are published
+data/quality_scores.csv
+
 # Hyperglot writes its own cache where the fonts collector runs
 .hyperglot-cache
 site/about.html

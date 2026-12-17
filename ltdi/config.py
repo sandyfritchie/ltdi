@@ -1,5 +1,6 @@
 """Configuration: config/methodology.toml (weights, goalposts) plus config/services.csv
-(which services count for each technology, with their names, providers and depth)."""
+(which services count for each technology, with their names, providers and depth) and
+config/quality.csv (published quality figures: one row per service and test set)."""
 
 from __future__ import annotations
 
@@ -10,10 +11,26 @@ from functools import lru_cache
 from . import CONFIG
 
 
+# a service's main quality figure, under the names the score and the site know its fields by
+QUALITY_FIELDS = {"quality": "indicator", "quality_poor": "poor", "quality_good": "good", "quality_year": "year",
+                  "quality_by": "by", "test_set": "test_set", "test_size": "test_size", "test_public": "test_public",
+                  "scored": "scored"}
+
+
+@lru_cache
+def quality_measures() -> tuple[dict, ...]:
+    """config/quality.csv: every published quality figure, one row per service and test set."""
+    with (CONFIG / "quality.csv").open(encoding="utf-8") as f:
+        return tuple(csv.DictReader(f))
+
+
 @lru_cache
 def services() -> tuple[dict, ...]:
+    """config/services.csv, each service with its main quality figure (blank where it has none)."""
+    main = {m["service"]: m for m in quality_measures() if m["main"] == "yes"}
     with (CONFIG / "services.csv").open(encoding="utf-8") as f:
-        return tuple(csv.DictReader(f))
+        return tuple({**r, **{k: main.get(r["id"], {}).get(v, "") for k, v in QUALITY_FIELDS.items()}}
+                     for r in csv.DictReader(f))
 
 
 @lru_cache
