@@ -1,6 +1,6 @@
 // --------------------------------------------------------------- language
 import {
-  $, BY, CFG, DATA, DIMS, LANGS, RES, abbrev, bar, big, curRoute, dataLinks, dict, esc, safeUrl, navBox, need, people, rawText, showValue,
+  $, BY, CFG, DATA, DIMS, LANGS, RES, abbrev, bar, big, curRoute, dataLinks, dict, esc, safeUrl, navBox, need, people, qualityMark, rawText, showValue,
   tierChip
 } from './core.js';
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
@@ -18,7 +18,7 @@ export const SVC = dict(DATA.services.map(s => [s.id, [s.name, kindParts(s.kind)
 // benchmark results, shown in their own row under a technology's services, with the result in place of a tick
 const MEASURED_IDS = new Set(DATA.services.filter(s => s.role === 'measured').map(s => s.id));
 // a benchmark tile's figure, on its own line under the model's name
-const result = f => (f.unit === 'chrF' || f.unit === 'chrF++') ? `${Math.round(f.value)} ${f.unit}` : f.unit === 'accuracy' ? `${Math.round(f.value * 100)}%` : f.unit === '% of English' ? `${Math.round(f.value)}% of EN` : '';  // short, to share a line with the benchmark's name
+const result = f => /^chrF/.test(f.unit) ? `${Math.round(f.value)} ${f.unit.split(' ')[0]}` : f.unit === 'accuracy' ? `${Math.round(f.value * 100)}%` : f.unit === '% of English' ? `${Math.round(f.value)}% of EN` : '';  // short, to share a line with the benchmark's name
 // Providers in alphabetical order, open source last; tiles, menus and keys all follow it
 export const PROV = dict([...Object.entries({ google: 'Google', microsoft: 'Microsoft', amazon: 'Amazon', openai: 'OpenAI', anthropic: 'Anthropic', apple: 'Apple', meta: 'Meta', deepl: 'DeepL', mistral: 'Mistral AI', alibaba: 'Alibaba', elevenlabs: 'ElevenLabs', deepgram: 'Deepgram', assemblyai: 'AssemblyAI', speechmatics: 'Speechmatics', abbyy: 'ABBYY', cohere: 'Cohere', grammarly: 'Grammarly', xai: 'xAI', samsung: 'Samsung' ,  yandex: 'Yandex', baidu: 'Baidu', naver: 'Naver', sarvam: 'Sarvam AI', lelapa: 'Lelapa AI', ghananlp: 'GhanaNLP', sunbird: 'Sunbird AI', bhashini: 'Bhashini', intron: 'Intron', tilde: 'Tilde', reverie: 'Reverie', lesan: 'Lesan AI', mcgill: 'McGill NLP', aisingapore: 'AI Singapore', sea: 'Sea AI Lab'  })]
   .sort((a, b) => a[1].localeCompare(b[1], 'en', { sensitivity: 'base' })).concat([['open', 'Open source']]));
@@ -83,15 +83,6 @@ export function readiness(l, t, o = { com: false, q: 'all' }) {
       ['LLM benchmark result or AI app listing', llmResult || ['llm_app_gemini', 'llm_app_copilot', 'llm_app_chatgpt'].some(id => l._offers.has(id))]],
   }[t] || [];
   return { items: list.map(([label, ok]) => ({ label, ok: !!ok })), n: list.filter(x => x[1]).length, of: list.length };
-}
-function qualityText(f, q) {
-  if (!f) return '';
-  if (f.unit === '% WER' || f.unit === '% CER') return depthText(f, q.quality);
-  if (f.unit === 'WER band') return f.note.replace(/, as .*/, '');  // 'Word error rate 25-50%'
-  const v = f.value, poor = +q.quality_poor, good = +q.quality_good;
-  const band = (v - poor) / (good - poor) >= 1 ? 'good' : (v - poor) / (good - poor) > 0.4 ? 'fair' : 'low';
-  const year = ((f.source || '').match(/(\d{4})\)?$/) || [])[1];  // when it was measured, from the source
-  return `${band[0].toUpperCase() + band.slice(1)} quality${year ? ` (${year})` : ''}`;
 }
 const ICON = p => `<svg class="ticon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 export const TICON = {
@@ -171,34 +162,51 @@ const tileKind = k => k.replace(/ \(.*\)$/, '').replace(/, \d{4}$/, '').replace(
 // ("Best at translation"); AfroBench's tasks: topics, reading, knowledge, maths, intent and news
 const BENCH_TASK = { llm_global_piqa: 'Reasoning', llm_bouquet: 'Translation', llm_afrobench_gpt4o: 'Translation', llm_afrobench_gemini: 'Translation',
   llm_afrobench_tasks_gpt4o: 'Mixed tasks', llm_afrobench_tasks_gemini: 'Mixed tasks', llm_global_mmlu_rel: 'Knowledge', llm_mmmlu_openai: 'Knowledge', llm_mmlu_prox: 'Knowledge' };
-function svcTile(id, facts) {  // a language's own support only: a written standard's is on the standard's page
-  const f = facts[id];
+// a benchmark whose tile shows another measure of it: translation into English, which the quality label is set by
+const INTO_ENGLISH = { llm_bouquet: 'llm_bouquet_into_english' };
+const modelOf = f => ((f.source || '').match(/^[^:]+: (.+) \(\d{4}\)$/) || [])[1];
+const MODEL_PROV = [[/^Claude/, 'anthropic'], [/^Gemini/, 'google'], [/^GPT/, 'openai']];
+// Global PIQA: a tile for each model's own result, with its provider
+const piqaTiles = l => (l.pt.llm_global_piqa || []).map(([name, v, url, note]) => {
+  const prov = MODEL_PROV.find(([re]) => re.test(name))[1];
+  return [prov, `<a class="tile res" data-prov="${prov}" style="--p:var(--prov-${prov})" href="${safeUrl(viewUrl(url))}" target="_blank" rel="noopener">
+    <div><span class="by">${esc(PROV_ALL[prov])} · ${BENCH_TASK.llm_global_piqa}</span><b>${esc(name)}</b><span class="res-l"><span class="res-v">${Math.round(v * 100)}%</span><small>${esc(note)}</small></span></div></a>`];
+});
+// the benchmarks' tiles, providers alphabetically, a best result across providers last
+const benchTiles = (ids, l, tile) => ids.flatMap(id => id === 'llm_global_piqa' && l.pt.llm_global_piqa ? piqaTiles(l) : [[(SVC[id] || [])[2], tile(id)]])
+  .map(([prov, html]) => [PROV_ORDER.indexOf(prov), html]).sort((a, b) => (a[0] < 0) - (b[0] < 0) || a[0] - b[0]).map(x => x[1]).join('');
+function svcTile(id, facts, l, rated) {  // a language's own support only: a written standard's is on the standard's page
+  const f = facts[INTO_ENGLISH[id]] || facts[id];
   let [name, kind, prov] = SVC[id] || [id, '', ''];
+  const year = MEASURED_IDS.has(id) && kind.match(/, \d{4}$/);  // a benchmark's: its models are soon replaced
   if (TILE_NAME[id]) name = TILE_NAME[id];
-  kind = TILE_KIND[id] || tileKind(kind);
+  kind = (TILE_KIND[id] || tileKind(kind)) + (year ? year[0] : '');
   // a benchmark's best result across several providers' models: the tile names the model ("Global PIQA: GPT-5.4 (2026)")
-  const best = !prov && f && MEASURED_IDS.has(id) && (f.source || '').match(/^[^:]+: (.+) \(\d{4}\)$/);
-  if (best) name = best[1];
+  const best = !prov && f && MEASURED_IDS.has(id) && modelOf(f);
+  if (best) name = best;
   const pv = prov ? ` data-prov="${prov}" style="--p:var(--prov-${prov})"` : '';
   const task = BENCH_TASK[id];
   const by = prov ? `<span class="by">${esc(PROV_ALL[prov] || prov)}${task ? ` · ${task}` : ''}</span>` : best ? `<span class="by">${task ? `Best at ${task.toLowerCase()}` : 'Best result'}</span>` : '';
   if (!f) return `<div class="tile off"${pv}><span class="mark" aria-hidden="true">–</span><div>${by}<b>${esc(name)}</b><small>Not in ${esc(kind)}</small></div></div>`;
   const on = f.unit === 'bool' ? !!f.value : true;
   const lo = !on && LISTED_ONLY.has(id);  // an app's language setting: absence isn't a gap
-  const measured = ['% of English', 'accuracy', 'chrF', 'chrF++'].includes(f.unit);
+  const measured = ['% of English', 'accuracy', 'chrF', 'chrF++', UNIT_MT].includes(f.unit);
   // figures, features and levels are in "Sources", not on the tile; hover still has the source
   const hover = [f.source, lo ? 'Not in the app\u2019s language setting. Because the assistant may still work in unlisted languages, this is omitted rather than counted as missing.' : ''].filter(Boolean).join('\n');
   const res = measured && on ? result(f) : '';
+  // how good it is for the language, where the technology has labels: the label and the figure it's set by
+  const m = l.qm[id];
+  const q = !on ? '' : INTO_ENGLISH[id] && f.unit === UNIT_MT ? qualityMark(l.quality.llm) : rated ? m ? `${qualityMark(m[0])}<span>${esc(qualityFigure(m))}</span>` : qualityMark('none') : '';
   return `<a class="tile ${res ? 'res' : on ? 'on' : 'off'}"${pv} href="${safeUrl(viewUrl(f.url.split(' ')[0]))}" target="_blank" rel="noopener" title="${esc(hover)}">
     ${res ? '' : `<span class="mark" aria-hidden="true">${on ? '✓' : '–'}</span>`}
-    <div>${by}<b>${esc(name)}</b>${res ? `<span class="res-l"><span class="res-v">${esc(res)}</span><small>${esc(kind)}</small></span>` : `<small>${lo ? 'Not in app settings' : esc(kind)}</small>`}</div></a>`;
+    <div>${by}<b>${esc(name)}</b>${res ? `<span class="res-l"><span class="res-v">${esc(res)}</span><small>${esc(kind)}</small></span>` : `<small>${lo ? 'Not in app settings' : esc(kind)}</small>`}${q ? `<span class="tq">${q}</span>` : ''}</div></a>`;
 }
 
 // A technology's services, in tile order: providers alphabetically (those covering some regions where they offer it), open source,
 // and benchmarks (some only where they cover the language)
 function techIds(t, tk, facts) {
   const ids = [...(t.consumer || []), ...regionalOn(t, facts), ...(t.open || []),
-    ...Object.keys(t.measured || {}).filter(id => facts[id] || !ONLY_IF_MEASURED.has(id)),
+    ...Object.keys(t.measured || {}).filter(id => facts[id] || facts[INTO_ENGLISH[id]] || !ONLY_IF_MEASURED.has(id)),
     // benchmarks that are shown but not scored (measured by the makers): only where they cover the language
     ...DATA.services.filter(s => s.technology === tk && s.role === 'measured' && !(s.id in (t.measured || {})) && facts[s.id]).map(s => s.id)];
   const rank = id => { const i = PROV_ORDER.indexOf((SVC[id] || [])[2]); return i < 0 ? PROV_ORDER.length : i; };
@@ -340,7 +348,7 @@ const SRC_LINK = { 'Apple iOS QuickType keyboard features': 'Features', 'Azure T
   'Firefox interface translations': 'Translations', 'MediaWiki interface translations (translatewiki.net)': 'translatewiki.net',
   'Android system translations (AOSP framework resources)': 'Translations',
   'Anthropic multilingual support (Claude Fable 5.2, Global-MMLU)': 'Global-MMLU', 'OpenAI MMMLU (o3-high)': 'MMMLU', 'OpenAI MMLU (o3-high)': 'MMLU',
-  'Unicode CLDR': 'Coverage', 'SIL Locale Data Repository (SLDR)': 'Locale', 'MADLAD-400 (clean)': 'MADLAD-400', 'Universal Dependencies 2.19': 'Universal Dependencies',
+  'LTDI evaluation': 'LTDI evaluation', 'Unicode CLDR': 'Coverage', 'SIL Locale Data Repository (SLDR)': 'Locale', 'MADLAD-400 (clean)': 'MADLAD-400', 'Universal Dependencies 2.19': 'Universal Dependencies',
   'Open speech datasets': 'Datasets', 'PanLex (2024-03-01 dump)': 'PanLex', 'Public benchmarks': 'Benchmarks',
   'Corpus Crawler word-frequency lists': 'Corpus Crawler', 'StatCounter Global Stats': 'StatCounter', 'Wikimedia pageviews': 'Pageviews' };
 const srcText = (src, prov) => SRC_LINK[src] || (/^(?:Global PIQA|MMLU-ProX|AfroBench|BOUQuET|GigaSpeechBench): /.test(src) ? src.split(':')[0] : prov ? 'Languages' : src);
@@ -357,12 +365,15 @@ function provRow(label, f, o = {}) {
     <td>${srcLinks([f, ...more], o.prov)}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td>${o.detailCol ? `<td class="det">${o.detail || ''}</td>` : ''}<td>${esc(brevity([...new Set((o.notes || [f.note]).filter(Boolean))].join(' ')))}</td></tr>`;
 }
 // Who measured a quality figure, as marks on it: * by its makers, † on test data that isn't public (a key under the table)
+// a measured figure as the pages write it: "39.5% WER", "50.3 chrF++"
+const UNIT_MT = 'chrF++ into English';
+const qualityFigure = ([, v, unit]) => unit[0] === '%' ? `${v.toFixed(1)}${unit}` : `${v.toFixed(1)} chrF++`;
 const MARKS = { own: '*', hidden: '\u2020' };
 const marksOf = id => { const t = TEST_OF[id]; return t ? (t.quality_by === 'own' ? MARKS.own : '') + (t.test_public === 'no' ? MARKS.hidden : '') : ''; };
 // A service's figures and details for its row: a measured result, its features or level, a quality figure
-function svcFacts(id, facts) {
-  const more = (SVC[id] || [])[3] && !(facts[id].source || '').toLowerCase().includes(SVC[id][3]) ? SVC[id][3] : '';  // unless the source's title says it
-  const f = facts[id], out = { detail: '', notes: [more ? more[0].toUpperCase() + more.slice(1) + '.' : '', f.note], extra: [] };
+function svcFacts(id, facts, l) {
+  const more = (SVC[id] || [])[3] && !((facts[id] || facts[INTO_ENGLISH[id]]).source || '').toLowerCase().includes(SVC[id][3]) ? SVC[id][3] : '';  // unless the source's title says it
+  const f = facts[id] || facts[INTO_ENGLISH[id]], out = { detail: '', notes: [more ? more[0].toUpperCase() + more.slice(1) + '.' : '', f.note], extra: [] };
   const on = f.unit === 'bool' ? !!f.value : true;
   const parts = [];
   if (f.unit === '% of English') parts.push(`${Math.round(f.value)}% of English`);
@@ -370,14 +381,24 @@ function svcFacts(id, facts) {
   else if (f.unit === 'chrF' || f.unit === 'chrF++') parts.push(`${Math.round(f.value)} ${f.unit} from English`);
   const dp = on && DEPTH_OF[id] ? facts[DEPTH_OF[id]] : null;
   if (dp) { const t = depthText(dp, DEPTH_OF[id]); if (t) parts.push(t); out.notes.push(dp.note); out.extra.push(dp); }
+  const into = facts[INTO_ENGLISH[id]];
+  if (into) parts.push(`${Math.round(into.value)} chrF++ into English${modelOf(into) ? ` (${modelOf(into)})` : ''}`);
   const q = QUALITY_OF[id], qf = on && q ? facts[q.quality] : null;
+  // LTDI's own evaluation (a published figure that counts in its place is the one below)
+  const m = on && (l.qm[id] || [])[6] && !(qf && l.qm[id][6] === qf.url) ? l.qm[id] : null;
+  if (m) {
+    const [, v, unit, second, set, day, url] = m;
+    const also = second == null ? '' : unit === UNIT_MT ? `, ${second.toFixed(1)} into ${l.name}` : Math.abs(v - second) >= 5 ? `, ${second.toFixed(1)}% ignoring tone and vowel marks` : '';
+    parts.push(`${qualityFigure(m)}${unit === UNIT_MT ? ' into English' : ''}${also} (${set})`);
+    out.extra.push({ source: 'LTDI evaluation', url, retrieved: day });
+  }
   if (qf) {
     // word/character error rates as WER/CER (a key under the table)
     const fig = qf.unit === '% WER' ? depthText(qf, q.quality).replace('% word error rate', '% WER')
       : qf.unit === '% CER' ? depthText(qf, q.quality).replace('% character error rate', '% CER')
       : qf.unit === 'WER band' ? qf.note.replace(/, as .*/, '').replace(/^Word error rate /, 'WER ')
-      : `${Math.round(qf.value)} ${qf.unit}, ${qualityText(qf, q).toLowerCase()}`;
-    parts.push(fig);
+      : `${Math.round(qf.value)} ${qf.unit} from English`;
+    parts.push(m && q.test_set ? `${fig} (${q.test_set.replace(/^the /, '')})` : fig);
     if (qf.unit !== 'WER band') { out.notes.push(qf.note); out.extra.push(qf); }  // a band: the service's own page, one link
   }
   const figure = ['% of English', 'accuracy', 'chrF', 'chrF++'].includes(f.unit) || (qf && !((qf.unit === '% WER' || qf.unit === '% CER') && qf.value >= 100));
@@ -413,9 +434,9 @@ function sourcesPanel(l) {
         const g = t.also && facts[t.also.indicator];
         if (g && g.value) rows.push(provRow('SIL SLDR', g, { detailCol: true, detail: 'Character set' }));
       } else for (const id of techIds(t, tk, facts)) {
-        const f = facts[id];
+        const f = facts[id] || facts[INTO_ENGLISH[id]];
         if (!f) continue;
-        const x = svcFacts(id, facts);
+        const x = svcFacts(id, facts, l);
         marks += x.marks + (/WER/.test(x.detail) ? 'W' : '') + (/CER/.test(x.detail) ? 'C' : '');
         rows.push(provRow((SVC[id] || [])[0] || DATA.labels[id] || id, f, { detailCol: true, detail: x.detail, notes: x.notes, extra: x.extra, prov: (SVC[id] || [])[2] }));
       }
@@ -587,6 +608,14 @@ function techStatus(l, tk, t, facts) {
   if (n) return `${n}/${all.length} services${reg ? ' + regional' : ''}`;
   return reg ? 'Regional services only' : 'None found';
 }
+// A technology tile's second line: what's offered, with its quality label at the end where it has one. The line is
+// always one high: what doesn't fit beside the label ("+ regional", then "services") is left off
+const statusLine = (status, more, q) => {
+  if (!q && !more) return `<small>${esc(status)}</small>`;
+  const [, n, unit, rest] = status.match(/^(\d+\/\d+)( services)(.*)$/) || [, status, '', ''];
+  const small = `<small class="fit">${[n, unit, rest, more].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</small>`;
+  return q ? `<span class="dt-q">${small}${qualityMark(q)}</span>` : small;
+};
 // Technology, Data and Opportunities: three tiles side by side, each its figure top right and beneath, the score's
 // bar or the opportunities' technologies; a click opens one out across the row into the full panel, and a click on
 // its heading (but its menu and button) closes it again
@@ -614,11 +643,14 @@ function dimPanel(l, key, color) {
         <div class="dt-body" id="td-unicode"${uopen ? '' : ' hidden'}><div class="tiles">${unicodeTile(enc)}${notoTile(noto)}</div></div></div>`;
     for (const [tk, t] of Object.entries(cfg.technologies)) {
       const s = d.indicators[tk], sv = s == null ? '–' : s.toFixed(2);
-      const ids = t.indicator ? [] : techIds(t, tk, facts), tile = id => svcTile(id, facts);
-      const bench = ids.filter(id => MEASURED_IDS.has(id) && facts[id]);
+      const ids = t.indicator ? [] : techIds(t, tk, facts), rated = tk !== 'llm' && DATA.quality_order.includes(tk);
+      const tile = id => svcTile(id, facts, l, rated);
+      const bench = ids.filter(id => MEASURED_IDS.has(id) && (facts[id] || facts[INTO_ENGLISH[id]]));
       const svcs = t.indicator ? localeTile(facts[t.indicator]) + (t.also ? sldrTile(facts[t.also.indicator]) : '')
         : ids.filter(id => !bench.includes(id)).map(tile).join('');
       const open = techOpen.has(tk);
+      // the test sets its services' figures come from, over them
+      const sets = [...new Set(ids.filter(id => l.qm[id]).map(id => l.qm[id][4]))].sort();
       // LLMs: on the tile's one line after what's offered, where it fits; and opened, what open models' tokenizers spend on the language, as a multiple of English (not scored), the median and each tokenizer
       const tr = tk === 'llm' && facts.token_ratio, times = v => `${v.toFixed(v < 10 ? 1 : 0)}× English`;
       const tokens = tr && tr.value ? `<p class="prov-sub">Median token cost: ${times(tr.value)}</p><div class="tiles">${((l.pt || {}).token_ratio || [])
@@ -628,9 +660,8 @@ function dimPanel(l, key, color) {
       tiles[tk] = (`<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
         <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-${tk}">
         <span class="dt-h">${stateIcon(l, tk)}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${sv}</span></span>
-        ${tr && tr.value ? `<small class="fit"><span>${esc(techStatus(l, tk, t, facts))}</span><span> · ${times(tr.value)} tokens</span></small>`
-          : `<small>${esc(techStatus(l, tk, t, facts))}</small>`}${s == null ? '' : bar(s)}</button>
-        <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${bench.map(tile).join('')}</div>` : ''}${tokens}</div></div>`);
+        ${statusLine(techStatus(l, tk, t, facts), tr && tr.value ? ` · ${times(tr.value)} tokens` : '', l.quality[tk])}${s == null ? '' : bar(s)}</button>
+        <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}${sets.length ? `<p class="prov-sub">Tested on ${esc(sets.join(' and '))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${benchTiles(bench, l, tile)}</div>` : ''}${tokens}</div></div>`);
     }
     nTiles = Object.keys(tiles).length;
     body += TECH_GROUPS.map(([g, name]) => {

@@ -47,6 +47,10 @@ export const RULES = DATA.rules, RES = DATA.resources;
 DATA.facts = {};
 const LEVEL_CODE = { f: 'full', p: 'part', o: 'open', n: 'none' };
 const GAP_CODE = { n: 'none', o: 'open' };
+const QUALITY_CODE = { g: 'good', f: 'fair', l: 'low', n: 'none' };
+// A quality label, the same on every page: a small square in its colour and its name (ltdi/quality.py: the bands)
+const QUALITY_NAME = { good: 'Good', fair: 'Fair', low: 'Low', none: 'Not measured' };
+export const qualityMark = q => `<span class="ql q-${q}"><i aria-hidden="true"></i>${QUALITY_NAME[q]}</span>`;
 // each language's detail file (build_site: SHARD_SIZE languages a file, in code order)
 if (DATA.shard_size) [...ALL].sort((a, b) => a.code < b.code ? -1 : 1).forEach((l, i) => { l.shard = Math.floor(i / DATA.shard_size); });
 for (const l of ALL) {
@@ -71,6 +75,7 @@ for (const l of ALL) {
   l._rg = new Set([...(l.rg || '')].map(c => REGION_OF[c]).concat(l.region ? [l.region] : []));
   l._offers = new Set(l.offers.map(i => DATA.services[i].id));
   l.levels = Object.fromEntries(Object.keys(CFG.tech.technologies).map((t, i) => [t, LEVEL_CODE[l.levels[i]]]));
+  l.quality = l.ql ? Object.fromEntries(DATA.quality_order.map((t, i) => [t, QUALITY_CODE[l.ql[i]]]).filter(([, v]) => v)) : {};  // its label for each technology with any
   if (typeof l.under === 'string') l.under = Object.fromEntries(Object.keys(CFG.tech.technologies).map((t, i) => [t, l.under[i] || 'a']));
   l.dimensions = Object.fromEntries(Object.entries(l.scores).map(([k, v]) => [k, { score: v, indicators: {} }]));
 }
@@ -133,7 +138,7 @@ export async function need(...codes) {
     Object.assign(l, { dimensions: d.dimensions, reach_by_country: d.reach_by_country, countries: d.countries,
                        glottocode: d.glottocode, script_names: d.script_names, note: d.note, source: d.source, speakers_source: d.speakers_source, speakers_note: d.speakers_note,
                        fact_sources: d.fact_sources || {}, endangerment_source: d.endangerment_source,
-                       samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [], doc: d.doc, pt: d.pt || {}, mem: d.mem || [], mac: d.mac,
+                       samples: d.samples, hear: d.hear, licensed: d.licensed, hf: d.hf || [], kin: d.kin || [], doc: d.doc, pt: d.pt || {}, qm: d.qm || {}, mem: d.mem || [], mac: d.mac,
                        ...(d.vn ? { vn: d.vn } : {}) });
     // each opportunity's fields as most languages have them (DATA.opp_usual), then its own
     l.opportunities = d.opportunities.map(own => { const o = { ...(DATA.opp_usual || {})[own.key], ...own };

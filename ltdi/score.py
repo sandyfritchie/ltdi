@@ -17,7 +17,7 @@ from . import CONFIG, DATA
 from .config import load_config, services
 from .edition import write_edition
 from .opportunities import RULES, TEAMS, TYPES, explain, find, rank, reach_by_country, resources, starter_kit
-from .quality import counted, labels as labels_of
+from .quality import counted, labels as labels_of, shown
 from .records import Record, read_dir
 
 
@@ -518,7 +518,7 @@ def main() -> None:
             o["why"] = explain(lang, o, opp_facts)
         results.append({**lang, **s, "tier": tier_of(s["ltdi"], facts_l, s["dimensions"], cfg),
                         **coverage(facts_l, cfg, s["ltdi"]), "opportunities": opps,
-                        "evidence": evidence(facts_l, cfg), "quality": labels_of(facts_l, cfg),
+                        "evidence": evidence(facts_l, cfg), "quality": labels_of(facts_l, cfg), "measured": shown(facts_l),
                         "written_in": written.get(code), "shares_written": code in shared,
                         "reach_by_country": reach_by_country(lang, countries)})
     assign_ranks(results)

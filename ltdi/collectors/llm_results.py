@@ -2,7 +2,8 @@
 
   llm_global_piqa   Global PIQA (2025-26): physical commonsense questions written by native speakers,
                     in 133 language varieties with frontier results; the best of the three frontier models evaluated
-                    (Gemini 3.1 Pro, GPT-5.4, Claude Sonnet 4.6) on the main (non-parallel) split, accuracy
+                    (Gemini 3.1 Pro, GPT-5.4, Claude Sonnet 4.6) on the main (non-parallel) split, accuracy. Each
+                    model's own result goes to data/records/parts/llm_results.csv, for the language pages
   llm_mmlu_prox     MMLU-ProX (EMNLP 2025): MMLU-Pro reasoning questions in 29 languages; the best model in
                     the published table, accuracy. Kept only for languages Global PIQA doesn't cover
 
@@ -24,7 +25,7 @@ import re
 from .. import DATA
 from ..crosswalk import to_ltdi
 from ..http import fetch_text
-from ..records import Record
+from ..records import Record, write_parts
 
 PIQA_REPO = "https://github.com/mrlbenchmarks/global-piqa"
 PIQA_COMMIT = "bc0400baa847beb058862e161a6bdf040a7d9967"
@@ -68,9 +69,9 @@ def _best(rows, scripts: dict) -> dict[str, tuple[float, str]]:
     return out
 
 
-def piqa(text: str, scripts: dict) -> dict[str, tuple[float, str]]:
+def piqa(text: str, scripts: dict, models=tuple(PIQA_MODELS)) -> dict[str, tuple[float, str]]:
     return _best(((r["language"], PIQA_MODELS[r["model_id"]], float(r["acc"])) for r in csv.DictReader(io.StringIO(text))
-                  if r["model_id"] in PIQA_MODELS and r["split"] == "nonparallel"), scripts)
+                  if r["model_id"] in models and r["split"] == "nonparallel"), scripts)
 
 
 def prox(text: str, scripts: dict) -> dict[str, tuple[float, str]]:
@@ -86,7 +87,10 @@ def prox(text: str, scripts: dict) -> dict[str, tuple[float, str]]:
 
 def collect() -> list[Record]:
     scripts = {l["code"]: l["scripts"] for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
-    p = piqa(fetch_text(PIQA_URL), scripts)
+    text = fetch_text(PIQA_URL)
+    p = piqa(text, scripts)
+    write_parts("llm_results", [(c, "llm_global_piqa", m, round(v, 3), "accuracy", PIQA_PAGE, "Global PIQA, 2026")
+                                for model in PIQA_MODELS for c, (v, m) in piqa(text, scripts, (model,)).items()])
     x = prox(fetch_text(PROX_URL), scripts)
     out = [Record(c, "llm_global_piqa", round(v, 3), "accuracy", f"Global PIQA: {m} (2026)", PIQA_PAGE, note=PIQA_NOTE)
            for c, (v, m) in sorted(p.items())]

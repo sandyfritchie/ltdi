@@ -24,6 +24,7 @@ Run:  python -m ltdi.quality ../ltdi-eval/results/site/quality_scores.csv   copy
 from __future__ import annotations
 
 import csv
+import dataclasses
 import sys
 from collections import defaultdict
 from functools import lru_cache
@@ -58,6 +59,15 @@ def band(technology: str, measure: str, value: float) -> str | None:
     return "good" if v >= good else "fair" if v >= low else "low"
 
 
+@dataclasses.dataclass
+class Counted(Record):
+    """The figure that counts for a service: value is its level; these are what the pages show."""
+    test_set: str = ""
+    figure: float | None = None
+    figure_unit: str = ""
+    second: float | None = None  # into the language (translation), or without tone and vowel marks (speech, text recognition)
+
+
 def level(technology: str, measure: str, value: float) -> float:
     """A figure on the scale the score uses: 1 at the Good mark or better, 0.5 at the Low mark, 0 as far again below it."""
     b = bands()[technology, measure]
@@ -77,10 +87,10 @@ def counted(records: list[Record], rows: list[dict] | None = None) -> list[Recor
     place = {(t, b): i for t, bs in TEST_SETS.items() for i, b in enumerate(bs)}
     for e in sorted((e for e in rows if (e["technology"], e["benchmark"]) in place),
                     key=lambda e: place[e["technology"], e["benchmark"]]):
-        out.setdefault((e["language"], e["service"]), Record(
+        out.setdefault((e["language"], e["service"]), Counted(
             e["language"], f"{e['service']}_quality", level(e["technology"], e["measure"], e["value"]), "level",
-            f"LTDI evaluation on {TEST_NAMES[e['benchmark']]} ({e['run_date'][:4]})", e["url"], e["run_date"],
-            note=f"{e['value']:g} {UNITS[e['measure']]}"))
+            f"LTDI evaluation ({e['run_date'][:4]})", e["url"], e["run_date"], test_set=TEST_NAMES[e["benchmark"]],
+            figure=e["value"], figure_unit=UNITS[e["measure"]], second=float(e["value_2"]) if e.get("value_2") else None))
     on_fleurs = {e["language"] for e in rows if e["benchmark"] == "fleurs"}
     tech = {s["id"]: s["technology"] for s in services()}
     edition = load_config()
@@ -93,8 +103,9 @@ def counted(records: list[Record], rows: list[dict] | None = None) -> list[Recor
         measure = {"% WER": "wer", "% CER": "cer"}.get(r.unit)
         poor, good = float(m["poor"]), float(m["good"])
         q = level(tech[m["service"]], measure, r.value) if measure else min(1.0, max(0.0, (r.value - poor) / (good - poor)))
-        out.setdefault((r.language, m["service"]), Record(
-            r.language, f"{m['service']}_quality", q, "level", r.source, r.url, r.retrieved, note=f"{r.value:g} {r.unit}"))
+        out.setdefault((r.language, m["service"]), Counted(
+            r.language, f"{m['service']}_quality", q, "level", r.source, r.url, r.retrieved, test_set=m["test_set"],
+            figure=r.value, figure_unit=r.unit if measure else f"{r.unit} from English"))
     return list(out.values())
 
 
@@ -114,6 +125,13 @@ def labels(facts: dict[str, Record], cfg: dict) -> dict[str, str]:
             if f or offered:
                 out[name] = band("llm", "chrf_into_english", f.value) if f else "none"
     return out
+
+
+def shown(facts: dict[str, Record]) -> dict[str, list]:
+    """{service: [band, figure, unit, second figure, test set, date, page]}: each offered service's counted figure,
+    for the language page."""
+    return {i: [band_of_level(q.value), q.figure, q.figure_unit, q.second, q.test_set, q.retrieved, q.url]
+            for i, f in facts.items() if f.value and isinstance(q := facts.get(f"{i}_quality"), Counted)}
 
 
 def evaluations(path: Path = SCORES) -> list[dict]:

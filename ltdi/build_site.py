@@ -61,6 +61,7 @@ REGION_CODE = {"Africa": "A", "South Asia": "S", "Rest of Asia": "R", "Europe": 
 from .backbone import NOT_PLACES  # noqa: E402  (kept here for the modules that import it from build_site)
 # Hugging Face repositories that need their own loading script, which the datasets library no longer runs
 NO_LOAD = {"sil-ai/bloom-speech"}
+QUALITY_LABELLED = ("mt", "speech_input", "ocr", "llm")  # the technologies with quality labels (quality.labels), in "ql"'s order
 PARTS = {"ic", "ea", "dg", "cq"}  # CLDR codes for parts of other countries: in CLDR's official lists only
 
 
@@ -447,6 +448,8 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
                               **({"hf": hf[l["code"]]} if l["code"] in hf else {}),
                               **({"kin": kin[l["code"]]} if l["code"] in kin else {}),
                               **({"pt": measure_parts[l["code"]]} if l["code"] in measure_parts else {}),
+                              # how good each service is, where measured (quality.shown)
+                              **({"qm": l["measured"]} if l["measured"] else {}),
                               **({"mem": members[l["code"]]} if members.get(l["code"]) else {}),
                               **({"mac": macro_of[l["code"]]} if l["code"] in macro_of else {}),
                               # once each: a name can come from two of the languages scored as one (Asante, in Twi and Akan)
@@ -466,6 +469,8 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
             "levels": "".join(l["levels"][t][0] for t in techs),  # f(ull) p(art) o(pen) n(one), in config order
             # why each technology is underrepresented: a(vailability), d(ata), q(uality), or w(ell served)
             "under": "".join((l.get("under") or {}).get(t, "a" if l["levels"][t] != "full" else "w") for t in techs),
+            # its quality label for each technology that has them: g(ood), f(air), l(ow), n(ot measured), - (not offered)
+            **({"ql": "".join(l["quality"].get(t, "-")[0] for t in QUALITY_LABELLED)} if l["quality"] else {}),
             "offers": [svc_index[i] for i in l["offers"]],
             "opportunity_count": len(opps),
             "alt": "|".join(l.get("alt_names") or []),  # other names, for search
@@ -591,7 +596,7 @@ def compact(index: dict) -> None:
     techs = list(index["config"]["dimensions"]["tech"]["technologies"])
     dims = list(index["config"]["dimensions"])
     levels = sorted({l.get("endangerment") for l in index["languages"] if l.get("endangerment")})
-    index |= {"gap_order": techs, "dim_order": dims, "endangerment_levels": levels}
+    index |= {"quality_order": list(QUALITY_LABELLED), "gap_order": techs, "dim_order": dims, "endangerment_levels": levels}
     code = {"none": "n", "open": "o"}
     for l in index["languages"]:
         gaps = l.pop("gaps", None) or {}

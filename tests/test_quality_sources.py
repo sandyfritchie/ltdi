@@ -121,6 +121,12 @@ class CountedTests(unittest.TestCase):
         facts["mt_google_quality"] = Record("aa", "mt_google_quality", 0.4, "level", "", "")
         self.assertEqual(coverage(facts, cfg, 0.9)["under"]["mt"], "q")
 
+    def test_pages_get_each_offered_services_figure(self):
+        on = {"asr_google": Record("aa", "asr_google", 1, "bool", "", ""), "asr_amazon": Record("aa", "asr_amazon", 0, "bool", "", "")}
+        rows = [ev("aa", "speech_input", s, "fleurs", "wer", 39.45) | {"value_2": "17.72"} for s in ("asr_google", "asr_amazon")]
+        facts = on | {r.indicator: r for r in quality.counted([], rows)}
+        self.assertEqual(quality.shown(facts), {"asr_google": ["low", 39.45, "% WER", 17.72, "FLEURS", "2026-12-16", ""]})
+
 
 if __name__ == "__main__":
     unittest.main()
