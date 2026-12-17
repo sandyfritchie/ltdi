@@ -354,7 +354,7 @@ function docKit(l) {
   const doc = l.doc || {}, out = [];
   if (doc.med_label && l.glottocode) out.push({
     id: 'doc_glottolog', name: 'Glottolog', what: 'Bibliography and most extensive description',
-    size: doc.med_label, licence: 'CC BY 4.0', commercial: 'yes',
+    size: doc.med_label, licence: 'Varies', commercial: 'varies',  // the works it lists keep their own terms
     link: `https://glottolog.org/resource/languoid/id/${encodeURIComponent(l.glottocode)}`,
   });
   if (doc.lexibank) out.push({
@@ -417,11 +417,12 @@ export async function oppDetail(id) {
   // in five years: of the speakers then, as on the language page (its speaker growth)
   const grow = ((DATA.facts[l.code] || {}).speaker_growth_5y || {}).value || 1;
   const share = (n, v) => v == null ? '—' : `${people(n * v)} <span class="pct p${pctBand(v)}">(${Math.round(v * 100)}%)</span>`;
-  const allKit = o.key === 'document' ? [...o.kit, ...docKit(l)] : o.kit;
+  // Document it: what's described and where, without a commercial-use column (documentation comes first)
+  const isDoc = o.key === 'document', allKit = isDoc ? [...o.kit, ...docKit(l)] : o.kit;
   const kit = allKit.length ? `<div class="tablebox"><table class="otab">
-      <thead><tr><th>Resource</th><th>What it is</th><th>Amount</th><th>Licence</th><th>Commercial use</th></tr></thead>
-      <tbody>${kitGroups(allKit).map(([g, ks], _, all) => (all.length > 1 ? `<tr class="kgroup"><th colspan="5" scope="colgroup">${esc(g)}</th></tr>` : '')
-        + ks.map(k => `<tr><td><a href="${safeUrl(k.link)}" target="_blank" rel="noopener">${esc(k.name)}</a></td><td>${esc(k.what)}</td><td class="nw">${esc(k.size)}</td><td class="nw">${esc(k.licence || '—')}</td><td class="nw${k.commercial === 'yes' ? ' yn-yes' : k.commercial === 'no' ? ' yn-no' : ''}">${esc(COMMERCIAL[k.commercial] || '—')}</td></tr>`).join('')).join('')}</tbody></table></div>`
+      <thead><tr><th>Resource</th><th>What it is</th><th>${isDoc ? 'Coverage' : 'Amount'}</th><th>Licence</th>${isDoc ? '' : '<th>Commercial use</th>'}</tr></thead>
+      <tbody>${kitGroups(allKit).map(([g, ks], _, all) => (all.length > 1 ? `<tr class="kgroup"><th colspan="${isDoc ? 4 : 5}" scope="colgroup">${esc(g)}</th></tr>` : '')
+        + ks.map(k => `<tr><td><a href="${safeUrl(k.link)}" target="_blank" rel="noopener">${esc(k.name)}</a></td><td>${esc(k.what)}</td><td class="nw">${esc(k.size)}</td><td class="nw">${esc(k.licence || '—')}</td>${isDoc ? '' : `<td class="nw${k.commercial === 'yes' ? ' yn-yes' : k.commercial === 'no' ? ' yn-no' : ''}">${esc(COMMERCIAL[k.commercial] || '—')}</td>`}</tr>`).join('')).join('')}</tbody></table></div>`
     : '<p class="note">No open resources found in tracked sources.</p>';
   // for builders: the writing system's engineering flags, close better-supported relatives in the same
   // script, and load_dataset() lines for the kit's datasets on Hugging Face
