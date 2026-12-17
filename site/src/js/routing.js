@@ -6,7 +6,9 @@ import {
 import {
   COUNTRY_NAMES, REGIONS, countrySel, famScriptFromParams, famScriptParams, famSel, oppDetail, oppFromHash, oppParams, scriptSel, opportunities, pruneCountries, regionSel
 } from './opportunities.js';
-import { TIER_LABEL, altNames, ranking, setTechWant, techSel, techWant, tierSel } from './ranking.js';
+import {
+  TIER_LABEL, altNames, ranking, setSpkRange, setTechRules, setTechWant, spkMax, spkMin, techRules, techSel, techWant, tierSel
+} from './ranking.js';
 import { PROV, hearAudio, language } from './language.js';
 import {
   charts, loadGeo, mapPage, pinBar, provider, setMapFocus, setMapView, setProvider, tipHide
@@ -14,6 +16,7 @@ import {
 import { about, downloadPage, glossaryPage, providersPage } from './about.js';
 import { planFromHash, planPage, shortlistPage, slFromHash } from './plan-shortlist.js';
 import { cmpFromHash, comparePage } from './compare.js';
+import { searchFromHash, searchPage, wireSearch } from './search.js';
 function resolveLang(raw) {
   let q;
   try { q = decodeURIComponent(raw); } catch (e) { q = raw; }
@@ -111,16 +114,18 @@ export function route() {
   else if (h === 'plan' || h.startsWith('plan?')) { planFromHash(h); planPage(); }
   else if (h === 'shortlist' || h.startsWith('shortlist?')) { slFromHash(h); shortlistPage(); }
   else if (h === 'compare' || h.startsWith('compare?')) { cmpFromHash(h); comparePage(); }
+  else if (h === 'search' || h.startsWith('search?')) { searchFromHash(h); searchPage(); }
   else ranking();
   // The Opportunities tab always opens the full list, with the filters left as they were
   const otab = document.getElementById('tab-opportunities');
   if (otab) otab.setAttribute('href', PATHS ? '/opportunities' : '#opportunities');
   const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : ['charts', 'map', 'about'].includes(h) ? h : h === 'providers' || h === 'download' || h === 'glossary' ? 'about' : (h === '' || h === 'ranking') ? 'ranking' : '';
   tipHide();
-  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', about: 'About', providers: 'For providers', download: 'Download the database', glossary: 'Glossary' };
+  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', search: 'Phrase search guide', about: 'About', providers: 'For providers', download: 'Download the database', glossary: 'Glossary' };
+  const titleKey = ['providers', 'download', 'glossary'].includes(h) ? h : (h === 'search' || h.startsWith('search?')) ? 'search' : tab;
   document.title = missing !== undefined || (lm && !BY[lm[1]]) ? 'Not found · Language Technology Development Index'
     : lm && BY[lm[1]] ? `${BY[lm[1]].name}: language technology support · LTDI`
-    : TT[['providers', 'download', 'glossary'].includes(h) ? h : tab] ? `${TT[['providers', 'download', 'glossary'].includes(h) ? h : tab]} · Language Technology Development Index` : 'Language Technology Development Index';
+    : TT[titleKey] ? `${TT[titleKey]} · Language Technology Development Index` : 'Language Technology Development Index';
   countView();
   for (const t of ['ranking', 'map', 'charts', 'opportunities', 'plan', 'compare', 'about']) {
     const a = document.getElementById('tab-' + t);
@@ -180,9 +185,13 @@ export function filterParams(withProvider, country = 'c') {
 // with its own settings, which show exactly what their address says
 export function filtersFromHash(h, country = 'c', withProvider = true, full = false) {
   const q = new URLSearchParams(h.split('?')[1] || '');
-  if (!full && !['r', country, 'tier', 'p', 'fam', 'sc', 'tech'].some(k => q.has(k))) return;
+  if (!full && !['r', country, 'tier', 'p', 'fam', 'sc', 'tech', 'tr', 'smin', 'smax'].some(k => q.has(k))) return;
   techSel.clear(); (q.get('tech') || '').split(',').filter(k => CFG.tech.technologies[k]).forEach(k => techSel.add(k));
   setTechWant({ none: 'off', open: 'pale', offered: 'on' }[q.get('ts')] || 'off');
+  const VALID_RULE = new Set(['off', 'pale', 'on', 'gap']);
+  setTechRules((q.get('tr') || '').split(',').map(p => p.split(':')).filter(([k, st]) => CFG.tech.technologies[k] && VALID_RULE.has(st)));
+  const lo = parseInt(q.get('smin') || '0', 10), hi = parseInt(q.get('smax') || '0', 10);
+  setSpkRange(lo > 0 ? lo : 0, hi > 0 ? hi : 0);
   regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
   countrySel.clear(); (q.get(country) || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
   pruneCountries();
@@ -195,12 +204,18 @@ function filtersToAddress() {
   const h = curRoute(), base = h.split('?')[0];
   if (!(base in FILTER_VIEWS) || (!PATHS ? false : location.pathname !== '/' && !VIEW_PATH.test(location.pathname))) return;
   const params = filterParams(FILTER_VIEWS[base]);
-  if ((base === 'ranking' || base === '') && techSel.size) {  // the Ranking's technology filter: #ranking?tech=keyboard&ts=open
-    params.set('tech', [...techSel].join(','));
-    if (techWant !== 'off') params.set('ts', { pale: 'open', on: 'offered' }[techWant]);
+  if (base === 'ranking' || base === '') {
+    if (techRules.size) {
+      params.set('tr', [...techRules].map(([k, st]) => `${k}:${st}`).join(','));
+    } else if (techSel.size) {  // the Ranking's technology filter: #ranking?tech=keyboard&ts=open
+      params.set('tech', [...techSel].join(','));
+      if (techWant !== 'off') params.set('ts', { pale: 'open', on: 'offered' }[techWant]);
+    }
+    if (spkMin) params.set('smin', String(spkMin));
+    if (spkMax) params.set('smax', String(spkMax));
   }
   if (base === 'opportunities') oppParams(params);
-  const q = params.toString().replace(/%2C/g, ',').replace(/%7C/g, '|'), want = q ? `#${base || 'ranking'}?${q}` : base ? `#${base}` : '';
+  const q = params.toString().replace(/%2C/g, ',').replace(/%7C/g, '|').replace(/%3A/g, ':'), want = q ? `#${base || 'ranking'}?${q}` : base ? `#${base}` : '';
   // a view with its own page keeps it while no filter is on (/opportunities), and moves to /#opportunities?r=... with one
   if (PATHS && !q && VIEW_PATH.test('/' + base)) { if (location.pathname !== '/' + base || location.hash) history.replaceState(history.state, '', '/' + base); return; }
   if (want !== location.hash || location.pathname !== '/') history.replaceState(history.state, '', (PATHS ? '/' : location.pathname) + (want || (PATHS ? '' : '#')));
@@ -211,7 +226,10 @@ function countFilters() {
   const side = document.getElementById('side'), out = document.getElementById('nfilters');
   if (!out) return;
   const pickers = side && side.querySelector('.msel'), ps = side && side.querySelector('select[id$="psel"]');
-  out.textContent = (pickers ? [regionSel, countrySel, tierSel, famSel, scriptSel, ...(side.querySelector('#techsel') ? [techSel] : [])].filter(s => s.size).length : 0) + (ps && provider !== 'All' ? 1 : 0);
+  const hasTech = side && side.querySelector('#techsel');
+  const techOn = hasTech && (techSel.size || techRules.size) ? 1 : 0;
+  const spkOn = hasTech && (spkMin || spkMax) ? 1 : 0;
+  out.textContent = (pickers ? [regionSel, countrySel, tierSel, famSel, scriptSel].filter(s => s.size).length : 0) + techOn + spkOn + (ps && provider !== 'All' ? 1 : 0);
   filtersToAddress();
 }
 // after a filter's own handler has redrawn the view (Opportunities' team, effort and varieties menus too)
@@ -282,4 +300,5 @@ if (PATHS) document.addEventListener('click', e => {
   if (u.href !== location.href) history.pushState(null, '', u.pathname + u.search + u.hash);
   route();
 });
+wireSearch();
 route();

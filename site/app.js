@@ -156,15 +156,25 @@ function pickMatches(q) {
     .sort((x, y) => x[0] - y[0] || (y[1].speakers || 0) - (x[1].speakers || 0)).slice(0, 12)
     .map(([r, l]) => ({ l, also: r === 4 ? 'also ' + altNames(l).find(x => x.toLowerCase().includes(q)) : r === 5 ? 'including ' + varHit(l, q) : null }));
 }
+let navPhrase = null;
+function setNavPhrase(fn) { navPhrase = fn; }
 (function wirePickers() {
   const listOf = inp => document.getElementById(inp.id + '-list');
   const close = inp => { const ul = listOf(inp); if (ul) { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); } inp.removeAttribute('aria-activedescendant'); };
-  const choose = (inp, { l }) => { inp.value = `${l.name} (${l.code})`; close(inp); inp.dispatchEvent(new Event('change', { bubbles: true })); };
+  const choose = (inp, item) => {
+    if (item.hash) { inp.value = ''; close(inp); inp.blur(); go(item.hash); return; }
+    const { l } = item;
+    inp.value = `${l.name} (${l.code})`; close(inp); inp.dispatchEvent(new Event('change', { bubbles: true }));
+  };
   const show = inp => {
-    const ul = listOf(inp), found = pickMatches(inp.value);
+    const ul = listOf(inp), langHits = pickMatches(inp.value);
+    const phrase = inp.id === 'go' && navMode !== 'filter' && navPhrase ? navPhrase(inp.value, langHits) : null;
+    const found = phrase ? (phrase.first ? [phrase, ...langHits] : [...langHits, phrase]) : langHits;
     ul._found = found; ul._active = found.length ? 0 : -1;
-    ul.innerHTML = found.map(({ l, also }, i) => `<li role="option" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${esc(l.name)}
-      <span class="auto">${also ? esc(also) : esc(l.autonym && l.autonym !== l.name ? l.autonym : '')} [${l.code}]</span></li>`).join('')
+    ul.innerHTML = found.map((item, i) => item.hash
+      ? `<li role="option" class="pick-filter" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}"><span class="pf-tag">Filter Ranking</span> ${item.html} <span class="auto">${item.count.toLocaleString()} ${item.count === 1 ? 'language' : 'languages'}</span></li>`
+      : `<li role="option" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${esc(item.l.name)}
+      <span class="auto">${item.also ? esc(item.also) : esc(item.l.autonym && item.l.autonym !== item.l.name ? item.l.autonym : '')} [${item.l.code}]</span></li>`).join('')
       || '<li class="none" aria-disabled="true">No language found</li>';
     ul.hidden = !inp.value.trim();
     inp.setAttribute('aria-expanded', String(!ul.hidden));
@@ -184,7 +194,7 @@ function pickMatches(q) {
     if (inp.id === 'go' && navMode === 'filter') return;
     if (e.key === 'ArrowDown') { e.preventDefault(); ul.hidden ? show(inp) : move(inp, 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(inp, -1); }
-    else if (e.key === 'Enter') { const l = ul?._found?.[ul._active]; if (!ul.hidden && l) { e.preventDefault(); choose(inp, l); } }
+    else if (e.key === 'Enter') { const item = ul?._found?.[ul._active]; if (!ul.hidden && item) { e.preventDefault(); choose(inp, item); } }
     else if (e.key === 'Escape') close(inp);
   });
   document.addEventListener('mousedown', e => {
@@ -201,7 +211,7 @@ const pickedCode = v => { const m = /\(([^()]+)\)\s*$/.exec(v || ''); return m &
 //   filter   the ranking: filters the list as you type, no drop-down (navFilter redraws it)
 //   opps     opportunities: the drop-down's choice filters them to that language
 //   map      charts: the choice is found on the map
-//   go       anywhere else: the choice's page opens
+//   go       anywhere else: the choice's page opens (or a filter phrase opens Ranking)
 let navMode = 'go', navFilter = null;
 function navBox(mode, placeholder, value = '') {
   const inp = document.getElementById('go');
@@ -833,22 +843,49 @@ function wireMsel(wrap, make, sel, size, draw) {
   d.onclick = e => { if (e.target.closest('.msel-clear')) { sel.clear(); $(`#${wrap}`).innerHTML = make(); wireMsel(wrap, make, sel, size, draw);
     Promise.resolve(draw()).then(() => refocus('summary')); } };
 }
-// The technology filter: languages where every chosen technology is in the chosen state (none found, say)
+// The technology filter: languages where every chosen technology is in the chosen state (none found, say),
+// or per-technology rules from a phrase filter (e.g. "with translation no speech-to-text", "no commercial ASR")
 const techSel = new Set();
 let techWant = 'off';
 const setTechWant = v => { techWant = TECH_STATES.some(([k]) => k === v) ? v : 'off'; };
+const techRules = new Map();  // tech -> 'off' | 'pale' | 'on' | 'gap' (used for mixed statuses or "no commercial")
+const setTechRules = entries => { techRules.clear(); for (const [k, st] of entries) techRules.set(k, st); };
+let spkMin = 0, spkMax = 0;
+const setSpkRange = (lo, hi) => { spkMin = lo || 0; spkMax = hi || 0; };
+let rankPhraseHook = null;
+const setRankPhrase = fn => { rankPhraseHook = fn; };
 const TECH_STATES = [['off', 'None found'], ['pale', 'Open source only'], ['on', 'Offered']];
+const RULE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial' };
 const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models',
   assistant: 'Voice assistants', interface: 'Interface', ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', locale: 'Locale data' };
 const techName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
-const inTech = l => !techSel.size || [...techSel].every(k => techState(l, k) === techWant);
+const techState = (l, k) => ({ full: 'on', part: 'on', open: 'pale' })[l.levels[k]] || 'off';
+function provTechState(l, k, p) {
+  if (!p || p === 'All') return techState(l, k);
+  const ids = mainIds(CFG.tech.technologies[k], p);
+  if (!ids.length) return 'na';
+  return ids.some(id => ownOffers(l, id)) ? 'on' : 'off';
+}
+const matchTechRule = (l, k, want, p = 'All') => {
+  const st = provTechState(l, k, p);
+  if (want === 'gap') return p && p !== 'All' ? st === 'off' : st !== 'on';
+  return st === want;
+};
+const inTech = l => techRules.size
+  ? [...techRules].every(([k, st]) => matchTechRule(l, k, st, provider))
+  : (!techSel.size || [...techSel].every(k => matchTechRule(l, k, techWant, provider)));
+const inSpk = l => (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (vSpk(l) || 0) <= spkMax);
+const spkRangeText = () => spkMin && spkMax ? `${people(spkMin)}–${people(spkMax)} speakers`
+  : spkMin ? `≥ ${people(spkMin)} speakers` : spkMax ? `≤ ${people(spkMax)} speakers` : '';
 function techPicker() {
-  const ks = Object.keys(CFG.tech.technologies), label = !techSel.size ? 'All technologies'
+  const ks = Object.keys(CFG.tech.technologies), label = techRules.size
+    ? [...techRules].map(([k, st]) => `${techName(k)} ${RULE_TEXT[st] || st}`).join(', ')
+    : !techSel.size ? 'All technologies'
     : `${TECH_STATES.find(([k]) => k === techWant)[1]}: ${ks.filter(k => techSel.has(k)).map(techName).join(', ')}`;
   return `<details class="msel" id="techsel"><summary aria-label="All technologies">${esc(label)}</summary><div class="msel-pop">
     <div class="msel-st" role="radiogroup" aria-label="Status">${TECH_STATES.map(([k, t]) => `<label><input type="radio" name="techst" value="${k}"${techWant === k ? ' checked' : ''}><i class="st-${k}"></i>${esc(t)}</label>`).join('')}</div>
-    ${ks.map(k => `<label><input type="checkbox" value="${k}"${techSel.has(k) ? ' checked' : ''}>${TICON[k]}${esc(techName(k))}</label>`).join('')}
-    ${techSel.size ? '<button type="button" class="msel-clear">Show all technologies</button>' : ''}</div></details>`;
+    ${ks.map(k => `<label><input type="checkbox" value="${k}"${techSel.has(k) || techRules.has(k) ? ' checked' : ''}>${TICON[k]}${esc(techName(k))}</label>`).join('')}
+    ${techSel.size || techRules.size ? '<button type="button" class="msel-clear">Show all technologies</button>' : ''}</div></details>`;
 }
 function wireTech(draw) {
   const d = $('#techwrap details');
@@ -856,10 +893,11 @@ function wireTech(draw) {
     draw(); const el = document.querySelector(`#techwrap ${focus}`); if (el) el.focus({ preventScroll: true }); };
   d.onchange = e => {
     const v = e.target.value;
+    if (techRules.size) { techSel.clear(); for (const k of techRules.keys()) techSel.add(k); techRules.clear(); }
     if (e.target.type === 'radio') techWant = v; else if (e.target.checked) techSel.add(v); else techSel.delete(v);
     redraw(`input[value="${CSS.escape(v)}"]${e.target.type === 'radio' ? '[type=radio]' : '[type=checkbox]'}`);
   };
-  d.onclick = e => { if (e.target.closest('.msel-clear')) { techSel.clear(); $('#techwrap').innerHTML = techPicker(); wireTech(draw); draw(); $('#techwrap summary').focus(); } };
+  d.onclick = e => { if (e.target.closest('.msel-clear')) { techSel.clear(); techRules.clear(); $('#techwrap').innerHTML = techPicker(); wireTech(draw); draw(); $('#techwrap summary').focus(); } };
 }
 // Sortable columns: [key, label, value for sorting, natural direction (1 = ascending first)]
 const GAP_WEIGHT = { none: 2, open: 1 };  // a technology with nothing found counts twice one with an open model only
@@ -890,7 +928,6 @@ const RANK_PAGE = 100;  // rows shown at first and added by "Show 100 more"; sea
 // product offers it, red where it has the technology but not for this language, grey where it has no such
 // product. An icon with an opportunity behind it opens it.
 const ALL_TECH = Object.keys(CFG.tech.technologies);
-const techState = (l, k) => ({ full: 'on', part: 'on', open: 'pale' })[l.levels[k]] || 'off';
 const provTechIds = k => mainIds(CFG.tech.technologies[k], provider);
 // a gap, as the Opportunities filter counts one (provMissing): the main product lacks the language, and its list
 // says so (an app's language setting that leaves a language out doesn't: ChatGPT and Claude are used beyond it)
@@ -1019,6 +1056,7 @@ const rankKey = () => provider === 'All'
       <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
       <span class="hide-sm"><span class="pv-i na">${TICON.tts}</span>No service</span>`;
 function ranking() {
+  const spkLabel = spkRangeText();
   $('#view').innerHTML = `<h2 class="sronly">Ranking</h2>
     <div class="controls">
       <span id="regwrap">${regionPicker()}</span>
@@ -1027,7 +1065,16 @@ function ranking() {
       <span id="famwrap">${familyPicker()}</span><span id="scwrap">${scriptPicker()}</span>
       <span id="techwrap">${techPicker()}</span>
       ${providerSelect('rpsel')}
+      <button type="button" class="chip spk-chip" id="spkchip"${spkLabel ? '' : ' hidden'} title="Clear speaker filter">${esc(spkLabel)} <span aria-hidden="true">×</span></button>
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
+    </div>
+    <div class="qbar-wrap">
+      <form id="qbar-form" class="qbar" role="search">
+        <input type="search" id="qbar-in" autocomplete="off" spellcheck="false" aria-label="Filter languages by phrase" placeholder="Filter by phrase, e.g. Africa &gt;1M with translation no ASR">
+        <button type="submit" class="chip" id="qbar-go" disabled>Apply</button>
+        <a class="qbar-tips" href="#search">Tips</a>
+      </form>
+      <div id="qbar-pop" class="qbar-pop" aria-live="polite" hidden></div>
     </div>
     <div class="rsum-wrap"><div id="rsum" class="rsum" aria-live="polite"></div></div>
     <div class="legend">
@@ -1049,20 +1096,23 @@ function ranking() {
     if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
     if (seq !== drawn || !document.getElementById('rows')) return;  // a later change has drawn already, or another view
     const q = query.trim().toLowerCase();
-    const all = LANGS.filter(l => inView(l) && inTech(l)
+    const all = LANGS.filter(l => inView(l) && inTech(l) && inSpk(l)
       && (!showGaps || gapCount(l) > 0) && (!q || matches(l, q)));  // a red or pale icon; ordered as on the Opportunities tab
-    if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
+    if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size || spkMin || spkMax ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
     inTable = all;
     $('#rsum').innerHTML = rankSummary(all);
-    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !techSel.size && provider === 'All' && !showGaps && !q;
+    const spkT = spkRangeText(), spkEl = $('#spkchip');
+    if (spkEl) { spkEl.hidden = !spkT; if (spkT) spkEl.innerHTML = `${esc(spkT)} <span aria-hidden="true">×</span>`; }
+    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !techSel.size && !techRules.size && !spkMin && !spkMax && provider === 'All' && !showGaps && !q;
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
     $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button type="button" class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
       + `<button type="button" class="chip more" id="rankall">Show all ${all.length.toLocaleString()}</button>` : '';
     const btn = $('#rankall'); if (btn) btn.onclick = () => { rankAll = true; draw(); };
     const more = $('#rank100'); if (more) more.onclick = () => { rankShown += RANK_PAGE; draw(); };
+    const phraseSuggest = !rows.length && q && rankPhraseHook ? rankPhraseHook.suggest(query) : null;
     $('#rows').innerHTML = rows.map(l => `
       <tr data-code="${l.code}">
         <td class="rank"${rankTitle(l) ? ` title="${esc(rankTitle(l))}"` : ''}>${rankLabel(l)}</td>
@@ -1074,15 +1124,21 @@ function ranking() {
         <td class="num score"${l.raw ? ` title="${esc(rawText(l))}"` : ''}>${l.ltdi.toFixed(3)}</td>
         <td class="hide-sm hide-tab">${tierChip(l)}</td>
         <td class="hide-sm">${gapsCell(l)}</td>
-      </tr>`).join('') || `<tr><td colspan="8">${query ? `No language matches “${esc(query)}”.` : 'No languages match these filters.'}</td></tr>`;
+      </tr>`).join('') || `<tr><td colspan="8">${phraseSuggest
+      ? `No language named “${esc(query)}”. <button type="button" class="chip" id="rk-apply-phrase">Filter: ${phraseSuggest.plain} (${phraseSuggest.count.toLocaleString()})</button>`
+      : query ? `No language matches “${esc(query)}”.` : 'No languages match these filters.'}</td></tr>`;
+    const ap = $('#rk-apply-phrase');
+    if (ap && phraseSuggest) ap.onclick = () => { query = ''; $('#go').value = ''; go(phraseSuggest.hash); };
   };
   draw();
+  if (rankPhraseHook) rankPhraseHook.wireBar($('#qbar-form'), $('#qbar-in'), $('#qbar-go'), $('#qbar-pop'));
   // a region choice changes the countries offered, so the country drop-down is drawn again too
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
   navBox('filter', 'Find a language or code', query);
   // typed: drawn once the typing pauses, not on every keystroke
   let typing; setNavFilter(v => { query = v; clearTimeout(typing); typing = setTimeout(draw, 120); });
-  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); techSel.clear(); techWant = 'off'; setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
+  $('#spkchip').onclick = () => { spkMin = 0; spkMax = 0; draw(); };
+  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); techSel.clear(); techRules.clear(); techWant = 'off'; spkMin = 0; spkMax = 0; setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireMsel('famwrap', familyPicker, famSel, FAMILIES.length, draw);
   wireMsel('scwrap', scriptPicker, scriptSel, SCRIPTS.length, draw);
@@ -4204,6 +4260,453 @@ function cmpPartTitle(l, [t, p]) {
   const ids = cmpIds(t, p);
   return ids.map(id => `${[SVC[id][0], SVC[id][1]].filter(Boolean).join(' ')}: ${l._offers.has(id) ? 'offered' : 'not found'}`).join('\n');
 }
+// ---------------------------------------------------------------- phrase search
+// Parses a short phrase ("Africa >1M with translation no speech-to-text", "India no Google translation")
+// into Ranking filters (places, families, scripts, tiers, providers, speaker bounds, and per-technology
+// statuses) using only the names the site already has: no external service or model.
+
+// Lower-case, no accents, "&" as "and", punctuation as spaces: "Côte d’Ivoire" -> "cote d'ivoire"
+const asFold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[’‘`]/g, "'").replace(/&/g, ' and ')
+  .replace(/[^\p{L}\p{N}']+/gu, ' ').replace(/\s+/g, ' ').trim();
+const AS_LANG_NAMES = new Set(ALL.map(l => asFold(l.name)));
+
+const AS_TECH_WORDS = {
+  keyboard: ['keyboard', 'keyboards'],
+  interface: ['interface', 'interface language', 'ui', 'user interface'],
+  locale: ['locale', 'locale data', 'cldr'],
+  langid: ['language id', 'language identification', 'langid', 'lid'],
+  llm: ['llm', 'llms', 'language model', 'language models', 'chatbot', 'chatbots'],
+  mt: ['mt', 'translation', 'machine translation', 'translate'],
+  speech_input: ['asr', 'stt', 'speech to text', 'speech recognition', 'transcription'],
+  tts: ['tts', 'text to speech', 'speech synthesis'],
+  assistant: ['assistant', 'assistants', 'voice assistant', 'voice assistants'],
+  proofing: ['spelling', 'spellcheck', 'spell check', 'spelling and grammar', 'grammar', 'proofing'],
+  ocr: ['ocr', 'text recognition'],
+};
+// Compound negated phrases come first in longest-match order, so "no commercial ASR" means "no commercial
+// service" (gap) and "no open source ASR" means "none found" (off) instead of inverting to offered/open.
+const AS_STATE_WORDS = {
+  gap: [
+    'no commercial', 'without commercial', 'missing commercial', 'lacking commercial', 'not commercial',
+    'no commercial service', 'no commercial services', 'no commercial support', 'unserved', 'no paid',
+  ],
+  off: [
+    'no', 'without', 'not', 'missing', 'lacking', 'lacks', 'none',
+    'no open source', 'without open source', 'no open', 'without open', 'no open model', 'no open models',
+  ],
+  pale: ['open', 'open source', 'open source only', 'only open source', 'open only', 'only open', 'open model', 'open models'],
+  on: ['with', 'has', 'have', 'having', 'offered', 'offering', 'commercial', 'supported by', 'from'],
+};
+const AS_NEG_WORDS = new Set(['non', 'not', 'no', 'without', 'outside', 'except', 'excluding', 'exclude']);
+const AS_FILLER = [
+  'languages', 'language', 'in', 'of', 'the', 'and', 'or', 'but', 'for', 'spoken', 'any', 'only',
+  'support', 'supported', 'available', 'tier', 'tiers', 'script', 'scripts', 'a', 'an', 'all', 'by', 'that',
+  'speakers', 'speaker', 'people', 'service', 'services',
+];
+const AS_REGION_EXTRA = [
+  ['asia', ['South Asia', 'Rest of Asia']],
+  ['asian', ['South Asia', 'Rest of Asia']],
+  ['african', ['Africa']],
+  ['european', ['Europe']],
+  ['america', ['Americas']],
+  ['american', ['Americas']],
+  ['pacific', ['Oceania']],
+];
+const AS_COUNTRY_EXTRA = [
+  ['usa', 'us'], ['united states of america', 'us'], ['uk', 'gb'], ['britain', 'gb'], ['great britain', 'gb'],
+  ['drc', 'cd'], ['democratic republic of the congo', 'cd'], ['congo', 'cd'], ['congo', 'cg'],
+  ['ivory coast', 'ci'], ['burma', 'mm'], ['turkey', 'tr'], ['czech republic', 'cz'], ['swaziland', 'sz'], ['east timor', 'tl'],
+  ['nigerian', 'ng'], ['indian', 'in'], ['kenyan', 'ke'], ['ethiopian', 'et'], ['ugandan', 'ug'],
+  ['ghanaian', 'gh'], ['tanzanian', 'tz'], ['brazilian', 'br'], ['mexican', 'mx'], ['pakistani', 'pk'],
+];
+const AS_PROVIDER_EXTRA = [
+  ['azure', 'microsoft'], ['aws', 'amazon'], ['chatgpt', 'openai'], ['gpt', 'openai'],
+  ['claude', 'anthropic'], ['gemini', 'google'], ['qwen', 'alibaba'], ['sarvam', 'sarvam'],
+  ['sunbird', 'sunbird'], ['lelapa', 'lelapa'], ['mistral', 'mistral'], ['lesan', 'lesan'],
+];
+
+const AS_MULT = { k: 1e3, thousand: 1e3, m: 1e6, million: 1e6, mn: 1e6, b: 1e9, billion: 1e9, bn: 1e9 };
+function asParseCount(numStr, unit) {
+  const n = parseFloat(numStr.replace(/,/g, ''));
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return Math.round(n * (AS_MULT[(unit || '').toLowerCase()] || 1));
+}
+// Extract speaker-count thresholds before general word tokenisation so ">1M", "over 1 million speakers",
+// "under 100k", and "500k-5m" parse cleanly without colliding with language/place names.
+function asExtractSpeakers(raw) {
+  let text = raw, min = 0, max = 0;
+  const NUM = '(\\d+(?:,\\d{3})*(?:\\.\\d+)?)\\s*(k|m|b|mn|bn|thousand|million|billion)?';
+  const TAIL = '(?:\\s+(?:speakers?|people))?';
+  // Range: "500k-5m", "1 million to 10 million speakers", "between 100k and 1m"
+  const reRange = new RegExp(`(?:\\bbetween\\s+)?${NUM}\\s*(?:[-–—]|\\bto\\b|\\band\\b)\\s*${NUM}${TAIL}`, 'gi');
+  text = text.replace(reRange, (m, a, au, b, bu) => {
+    if (!au && !bu && !/\b(?:speakers?|people)\b/i.test(m)) return m;
+    const lo = asParseCount(a, au || bu), hi = asParseCount(b, bu);
+    if (lo && hi) { min = Math.min(lo, hi); max = Math.max(lo, hi); return ' '; }
+    return m;
+  });
+  // Lower bound: ">1M", ">= 500k", "over 1 million speakers", "at least 2m", "1m+"
+  const reMin1 = new RegExp(`(?:>=?|≥|\\b(?:over|above|at\\s+least|more\\s+than|min(?:imum)?)\\b)\\s*${NUM}${TAIL}`, 'gi');
+  text = text.replace(reMin1, (m, a, au) => {
+    const v = asParseCount(a, au);
+    if (v) { min = Math.max(min, v); return ' '; }
+    return m;
+  });
+  const reMin2 = new RegExp(`\\b${NUM}\\s*\\+${TAIL}`, 'gi');
+  text = text.replace(reMin2, (m, a, au) => {
+    const v = asParseCount(a, au);
+    if (v) { min = Math.max(min, v); return ' '; }
+    return m;
+  });
+  // Upper bound: "<100k", "<= 50k", "under 1 million speakers", "fewer than 10k"
+  const reMax = new RegExp(`(?:<=?|≤|\\b(?:under|below|at\\s+most|less\\s+than|fewer\\s+than|max(?:imum)?)\\b)\\s*${NUM}${TAIL}`, 'gi');
+  text = text.replace(reMax, (m, a, au) => {
+    const v = asParseCount(a, au);
+    if (v) { max = max ? Math.min(max, v) : v; return ' '; }
+    return m;
+  });
+  return { text, min, max };
+}
+
+let AS_LEX = null;  // phrase -> [[kind, value], ...], built lazily
+function asLexicon() {
+  if (AS_LEX) return AS_LEX;
+  AS_LEX = new Map();
+  const add = (p, kind, value) => {
+    p = asFold(p);
+    if (!p) return;
+    if (!AS_LEX.has(p)) AS_LEX.set(p, []);
+    const list = AS_LEX.get(p);
+    if (!list.some(([k, v]) => k === kind && v === value)) list.push([kind, value]);
+  };
+  for (const r of REGIONS) add(r, 'region', r);
+  for (const [p, rs] of AS_REGION_EXTRA) for (const r of rs) if (REGIONS.includes(r)) add(p, 'region', r);
+  for (const [c, n] of Object.entries(COUNTRY_NAMES)) {
+    add(n, 'country', c);
+    if (/^St\. /.test(n)) add(n.replace(/^St\. /, 'Saint '), 'country', c);
+  }
+  for (const [p, c] of AS_COUNTRY_EXTRA) if (COUNTRY_NAMES[c] && !AS_LANG_NAMES.has(p)) add(p, 'country', c);
+  for (const [f, n] of FAMILIES) add(n, 'family', f);
+  // Script by "X script"; by name alone only where no language has that name (Devanagari works; Arabic needs "Arabic script")
+  for (const [s, n] of SCRIPTS) {
+    add(n + ' script', 'script', s);
+    add('script ' + n, 'script', s);
+    if (!AS_LANG_NAMES.has(asFold(n))) add(n, 'script', s);
+  }
+  for (const [k, t] of TIER_KEYS) { add(t + ' tier', 'tier', k); add('tier ' + t, 'tier', k); }
+  for (const [k, n] of Object.entries(PROV_ALL)) {
+    if (k === 'open') continue;
+    add(n, 'provider', k);
+    if (k.length >= 3 && !AS_LANG_NAMES.has(k)) add(k, 'provider', k);
+  }
+  for (const [p, k] of AS_PROVIDER_EXTRA) if (PROV_ALL[k]) add(p, 'provider', k);
+  for (const [k, ps] of Object.entries(AS_TECH_WORDS)) if (CFG.tech.technologies[k]) for (const p of ps) add(p, 'tech', k);
+  for (const [k, ps] of Object.entries(AS_STATE_WORDS)) for (const p of ps) add(p, 'state', k);
+  for (const p of AS_FILLER) add(p, 'filler', p);
+  return AS_LEX;
+}
+const AS_MAXW = 8;
+
+// Parse a phrase into Ranking filters (supporting mixed tech statuses, speaker ranges, and providers,
+// while catching negations before non-tech filters so "non-Latin script" never silently returns Latin).
+function parseSearch(rawText) {
+  const { text, min: spkMin, max: spkMax } = asExtractSpeakers(rawText || '');
+  const lex = asLexicon(), w = asFold(text).split(' ').filter(Boolean);
+  const f = {
+    region: new Set(), country: new Set(), family: new Set(), script: new Set(), tier: new Set(),
+    provider: null, techRules: new Map(), spkMin, spkMax,
+    negated: [], outside: null, rest: [], any: false,
+  };
+  const tokens = [];  // [{ raw, entries }]
+  for (let i = 0; i < w.length;) {
+    // Handle "non-Latin script" / "non African" where "non" precedes a known non-tech filter
+    if (w[i] === 'non' && i + 1 < w.length) {
+      let m = Math.min(AS_MAXW, w.length - (i + 1));
+      while (m > 0 && !lex.has(w.slice(i + 1, i + 1 + m).join(' '))) m--;
+      const next = m > 0 ? lex.get(w.slice(i + 1, i + 1 + m).join(' ')) : null;
+      if (next && next.some(([k]) => ['region', 'country', 'family', 'script', 'tier'].includes(k))) {
+        f.negated.push('non-' + w.slice(i + 1, i + 1 + m).join(' '));
+        i += 1 + m;
+        continue;
+      }
+    }
+    let n = Math.min(AS_MAXW, w.length - i);
+    while (n > 0 && !lex.has(w.slice(i, i + n).join(' '))) n--;
+    if (!n) {
+      if (AS_NEG_WORDS.has(w[i])) tokens.push({ raw: w[i], entries: [['neg', w[i]]] });
+      else f.rest.push(w[i]);
+      i++;
+      continue;
+    }
+    const phrase = w.slice(i, i + n).join(' ');
+    tokens.push({ raw: phrase, entries: lex.get(phrase) });
+    i += n;
+  }
+
+  // Flag negations immediately preceding non-tech filters ("not Latin script", "outside Africa", "not Nigeria")
+  // rather than silently returning the positive set.
+  const hits = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const { raw, entries } = tokens[i];
+    const isPureNeg = entries.every(([k]) => k === 'neg') || (entries.length === 1 && entries[0][0] === 'state' && entries[0][1] === 'off' && AS_NEG_WORDS.has(raw));
+    if (isPureNeg && i + 1 < tokens.length) {
+      const next = tokens[i + 1];
+      const nextNonTech = next.entries.every(([k]) => ['region', 'country', 'family', 'script', 'tier'].includes(k));
+      if (nextNonTech) {
+        f.negated.push(`${raw} ${next.raw}`);
+        i++;
+        continue;
+      }
+    }
+    for (const [k, v] of entries) {
+      if (k !== 'neg') hits.push([k, v, raw]);
+      else f.rest.push(raw);
+    }
+  }
+
+  // Status applies to technologies after it (even across a provider name, e.g. "no Google translation"),
+  // or to technologies before it if it appears trailing ("translation missing").
+  let st = null, since = [];
+  const techList = [];
+  hits.forEach(([kind, v], i) => {
+    if (kind === 'state') {
+      if (since.length && !hits.slice(i + 1).some(h => h[0] === 'tech')) since.forEach(t => { t.st = v; });
+      st = v; since = [];
+    } else if (kind === 'tech') {
+      const t = { k: v, st };
+      techList.push(t);
+      if (!st) since.push(t);
+    } else if (kind === 'provider') {
+      if (!f.provider) f.provider = v;
+    } else if (kind !== 'filler') {
+      f[kind].add(v);
+    }
+  });
+  for (const t of techList) {
+    t.st ||= 'on';
+    f.techRules.set(t.k, t.st);
+  }
+  // Countries outside the regions given are left out, matching Ranking's own filters
+  if (f.region.size) {
+    for (const c of [...f.country]) {
+      if (!f.region.has(REGION_OF[COUNTRY_REGION[c]])) {
+        f.country.delete(c);
+        f.outside = (f.outside || []).concat(c);
+      }
+    }
+  }
+  f.any = f.region.size + f.country.size + f.family.size + f.script.size + f.tier.size + f.techRules.size + (f.provider ? 1 : 0) + (f.spkMin || f.spkMax ? 1 : 0) > 0;
+  return f;
+}
+
+const asTechName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
+const asFamLabel = Object.fromEntries(FAMILIES), asScLabel = Object.fromEntries(SCRIPTS), asTierLabel = Object.fromEntries(TIER_KEYS);
+const AS_STATE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial service' };
+
+function asSpkInView(l, f) {
+  if (!f.country.size) return l.speakers || 0;
+  return [...f.country].reduce((n, c) => n + (l._cs?.[c] || 0), 0);
+}
+function matchesSearch(f) {
+  return l => (!f.region.size || [...f.region].some(r => l._rg.has(r)))
+    && (!f.country.size || [...f.country].some(c => l._cc.has(c)))
+    && (!f.tier.size || f.tier.has(tierOf(l)[0]))
+    && (!f.family.size || f.family.has(String(l._gp[0])))
+    && (!f.script.size || l._sc.some(s => f.script.has(s)))
+    && (!f.spkMin || asSpkInView(l, f) >= f.spkMin)
+    && (!f.spkMax || asSpkInView(l, f) <= f.spkMax)
+    && [...f.techRules].every(([k, st]) => matchTechRule(l, k, st, f.provider || 'All'));
+}
+
+function rankingHash(f) {
+  const q = new URLSearchParams();
+  if (f.region.size) q.set('r', [...f.region].join('|'));
+  if (f.country.size) q.set('c', [...f.country].join(','));
+  if (f.tier.size) q.set('tier', [...f.tier].join(','));
+  if (f.family.size) q.set('fam', [...f.family].map(x => DATA.gnodes[x][0]).join(','));
+  if (f.script.size) q.set('sc', [...f.script].join(','));
+  if (f.provider) q.set('p', f.provider);
+  if (f.spkMin) q.set('smin', String(f.spkMin));
+  if (f.spkMax) q.set('smax', String(f.spkMax));
+  if (f.techRules.size) {
+    const states = [...new Set(f.techRules.values())];
+    const single = states.length === 1 && states[0] !== 'gap' ? states[0] : null;
+    if (single) {
+      q.set('tech', [...f.techRules.keys()].join(','));
+      if (single !== 'off') q.set('ts', { pale: 'open', on: 'offered' }[single]);
+    } else {
+      q.set('tr', [...f.techRules].map(([k, st]) => `${k}:${st}`).join(','));
+    }
+  }
+  return 'ranking?' + q.toString().replace(/%2C/g, ',').replace(/%7C/g, '|').replace(/%3A/g, ':');
+}
+
+function asTechParts(f) {
+  // Group technologies that share a status ("Translation and Speech-to-text none found"), preserving order
+  const groups = [];
+  for (const [k, st] of f.techRules) {
+    const g = groups.find(x => x.st === st);
+    if (g) g.ks.push(k); else groups.push({ st, ks: [k] });
+  }
+  const joinAnd = xs => xs.length <= 1 ? xs[0] : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+  return groups.map(({ st, ks }) => {
+    const names = joinAnd(ks.map(asTechName));
+    const stText = f.provider && st === 'off' ? `not in ${PROV_ALL[f.provider]}` : f.provider && st === 'on' ? `in ${PROV_ALL[f.provider]}` : AS_STATE_TEXT[st];
+    return [names, stText];
+  });
+}
+
+function asUnderstood(f, plain = false) {
+  const spk = f.spkMin && f.spkMax ? `${people(f.spkMin)}–${people(f.spkMax)}`
+    : f.spkMin ? `≥ ${people(f.spkMin)}` : f.spkMax ? `≤ ${people(f.spkMax)}` : '';
+  const items = [];
+  const push = (k, v) => { if (v) items.push([k, v]); };
+  if (f.region.size) push(f.region.size > 1 ? 'Regions' : 'Region', [...f.region].join(', '));
+  if (f.country.size) push(f.country.size > 1 ? 'Countries' : 'Country', [...f.country].map(c => COUNTRY_NAMES[c]).join(', '));
+  if (f.family.size) push(f.family.size > 1 ? 'Families' : 'Family', [...f.family].map(x => asFamLabel[x]).join(', '));
+  if (f.script.size) push(f.script.size > 1 ? 'Scripts' : 'Script', [...f.script].map(s => asScLabel[s]).join(', '));
+  if (f.tier.size) push(f.tier.size > 1 ? 'Tiers' : 'Tier', [...f.tier].map(k => asTierLabel[k]).join(', '));
+  if (spk) push('Speakers', spk);
+  if (f.provider && !f.techRules.size) push('Provider', PROV_ALL[f.provider]);
+  for (const [k, v] of asTechParts(f)) push(k, v);
+  if (plain) return items.map(([k, v]) => `${k} ${v}`).join(' · ');
+  return items.map(([k, v]) => `<span class="as-k">${esc(k)}</span> ${esc(v)}`).join('<span class="as-sep" aria-hidden="true"> · </span>');
+}
+
+function asNotes(f, rawText) {
+  const notes = [];
+  if (f.negated.length) notes.push(`exclusion not supported: “${esc(f.negated.join(', '))}”`);
+  if (f.outside) notes.push(`left out: ${esc(f.outside.map(c => COUNTRY_NAMES[c]).join(', '))} (outside the region given)`);
+  if (f.any && f.rest.length) notes.push(`not understood: “${esc(f.rest.join(' '))}”`);
+  const same = f.any && pickMatches(rawText).find(({ l }) => asFold(l.name) === asFold(rawText));
+  if (same) notes.push(`also a language: <a href="${LH(same.l.code)}">${esc(same.l.name)}</a>`);
+  return notes;
+}
+
+// Wire phrase search into BOTH the existing nav search box (#go) and Ranking's inline phrase bar (.qbar)
+function wireSearch() {
+  setNavPhrase((raw, langHits) => {
+    const q = (raw || '').trim();
+    if (q.length < 3) return null;
+    const f = parseSearch(q);
+    if (!f.any) return null;
+    const exactLang = langHits.some(({ l }) => asFold(l.name) === asFold(q) || l.code.toLowerCase() === q.toLowerCase());
+    // Put the filter suggestion first when there is no exact single-language hit (e.g. "Nigeria no ASR");
+    // keep language hits first for single-word collisions like "Tonga".
+    const first = !exactLang && (!langHits.length || q.includes(' ') || f.techRules.size > 0 || f.spkMin > 0 || f.spkMax > 0 || !!f.provider);
+    const count = LANGS.filter(matchesSearch(f)).length;
+    return { hash: rankingHash(f), html: asUnderstood(f), count, first };
+  });
+
+  setRankPhrase({
+    suggest(raw) {
+      const f = parseSearch(raw);
+      if (!f.any) return null;
+      return { hash: rankingHash(f), plain: esc(asUnderstood(f, true)), count: LANGS.filter(matchesSearch(f)).length };
+    },
+    wireBar(form, inp, btn, pop) {
+      if (!form || !inp || !btn || !pop) return;
+      const drawPop = () => {
+        const q = inp.value.trim();
+        if (!q) { pop.hidden = true; btn.disabled = true; return; }
+        const f = parseSearch(q), notes = asNotes(f, q);
+        btn.disabled = !f.any;
+        if (f.any) {
+          const n = LANGS.filter(matchesSearch(f)).length;
+          pop.innerHTML = `${asUnderstood(f)}<span class="as-sep" aria-hidden="true"> · </span><b>${n.toLocaleString()} language${n === 1 ? '' : 's'}</b>${notes.length ? `<div class="muted">${notes.join('; ')}</div>` : ''}`;
+        } else {
+          const langs = pickMatches(q);
+          pop.innerHTML = langs.length
+            ? `<span class="as-k">Languages</span> ${langs.slice(0, 5).map(({ l }) => `<a href="${LH(l.code)}">${esc(l.name)}</a>`).join(', ')}`
+            : `<span class="muted">${notes.length ? notes.join('; ') : `Nothing recognised in “${esc(q)}”.`}</span>`;
+          btn.disabled = !langs.length;
+        }
+        pop.hidden = false;
+      };
+      inp.oninput = drawPop;
+      inp.onfocus = () => { if (inp.value.trim()) drawPop(); };
+      inp.onkeydown = e => { if (e.key === 'Escape') { pop.hidden = true; inp.blur(); } };
+      form.addEventListener('focusout', e => { if (!form.parentElement.contains(e.relatedTarget)) pop.hidden = true; });
+      form.onsubmit = e => {
+        e.preventDefault();
+        const q = inp.value.trim();
+        if (!q) return;
+        const f = parseSearch(q);
+        pop.hidden = true;
+        if (f.any) go(rankingHash(f));
+        else { const m = pickMatches(q); if (m.length) go('lang-' + m[0].l.code); }
+      };
+    },
+  });
+}
+
+// Dedicated guide & playground page at #search (reached via the "Tips" link beside Ranking's phrase bar)
+let asText = '';
+const searchFromHash = h => { asText = new URLSearchParams(h.split('?')[1] || '').get('q') || ''; };
+const AS_EXAMPLES = [
+  'Africa >1M with translation no speech-to-text',
+  'Nigeria no commercial speech-to-text',
+  'India no Google translation',
+  'Ethiopic script no OCR',
+  'Austronesian over 500k no keyboards',
+  'Data only tier Papua New Guinea',
+];
+
+function searchPage() {
+  const T = CFG.tech.technologies, tl = k => esc(T[k].label);
+  $('#view').innerHTML = `<article class="about asearch">
+    <h2>Phrase search guide</h2>
+    <p class="lede">Describe the languages you're looking for in a few words—here, in the bar above the Ranking, or straight from the site search box.</p>
+    <form id="as-form" role="search" class="as-form"><input type="search" id="as-q" autocomplete="off" spellcheck="false" aria-label="Phrase search" aria-describedby="as-out" placeholder="e.g. Africa &gt;1M with translation no speech-to-text">
+      <button type="submit" class="chip" id="as-go">Show in Ranking</button></form>
+    <p id="as-out" class="as-out" aria-live="polite"></p>
+    <p class="as-ex">Try: ${AS_EXAMPLES.map(x => `<button type="button" class="chip" data-ex="${esc(x)}">${esc(x)}</button>`).join(' ')}</p>
+    <h3>What you can type</h3>
+    <table class="as-guide"><tbody>
+      <tr><th scope="row">Places</th><td>Any country (<i>Nigeria</i>, <i>Papua New Guinea</i>), common demonym (<i>African</i>, <i>Nigerian</i>), or region (${REGIONS.map(r => `<i>${esc(r)}</i>`).join(', ')}).</td></tr>
+      <tr><th scope="row">Speakers</th><td>Thresholds like <i>&gt;1M</i>, <i>over 1 million speakers</i>, <i>under 100k</i>, or ranges like <i>500k–5m</i>.</td></tr>
+      <tr><th scope="row">Families</th><td>Language families, such as <i>Austronesian</i>, <i>Atlantic-Congo</i> or <i>Sino-Tibetan</i>.</td></tr>
+      <tr><th scope="row">Scripts</th><td>A script's name followed by "script" (<i>Arabic script</i>, <i>Ethiopic script</i>), or alone where no language shares the name (<i>Devanagari</i>).</td></tr>
+      <tr><th scope="row">Tiers</th><td>A tier followed by "tier": ${TIER_KEYS.map(([, t]) => `<i>${esc(t)} tier</i>`).join(', ')}.</td></tr>
+      <tr><th scope="row">Technologies</th><td>${tl('keyboard')}, ${tl('interface')}, ${tl('locale')}, ${tl('langid')}, ${tl('llm')} (<i>LLM</i>), ${tl('mt')} (<i>MT</i>), ${tl('speech_input')} (<i>ASR</i>), ${tl('tts')} (<i>TTS</i>), ${tl('assistant')}, ${tl('proofing')}, <i>OCR</i>.</td></tr>
+      <tr><th scope="row">Statuses</th><td><i>no</i> / <i>without</i> (none found), <i>no commercial</i> (none or open source only), <i>open source</i> (open source only), <i>with</i> (offered). Mix freely: <i>with translation no speech-to-text</i>.</td></tr>
+      <tr><th scope="row">Providers</th><td>Any tracked provider (<i>Google</i>, <i>Azure</i>, <i>Amazon</i>, <i>Meta</i>, <i>Mistral</i>, …), e.g. <i>India no Google translation</i>.</td></tr>
+    </tbody></table>
+    <p>Several places, families, scripts or tiers widen the search (<i>Ghana Togo</i> finds either). Several technologies narrow it (<i>with translation no speech-to-text</i> requires both).</p>
+  </article>`;
+  const inp = $('#as-q'), out = $('#as-out');
+  inp.value = asText;
+  const draw = () => {
+    asText = inp.value;
+    const want = asText.trim() ? `#search?q=${encodeURIComponent(asText.trim()).replace(/%20/g, '+')}` : '#search';
+    if (location.hash !== want) history.replaceState(history.state, '', want);
+    if (!asText.trim()) { out.innerHTML = '<span class="muted">Type a search above.</span>'; $('#as-go').disabled = true; return; }
+    const f = parseSearch(asText), langs = f.rest.length ? pickMatches(f.rest.join(' ')) : [];
+    $('#as-go').disabled = !f.any && !langs.length;
+    const notes = asNotes(f, asText);
+    if (f.any) {
+      const n = LANGS.filter(matchesSearch(f)).length;
+      out.innerHTML = `${asUnderstood(f)}<span class="as-sep" aria-hidden="true"> · </span><b>${n.toLocaleString()} language${n === 1 ? '' : 's'}</b>${notes.length ? `<br><span class="muted">${notes.join('; ')}</span>` : ''}`;
+    } else if (notes.length) {
+      out.innerHTML = `<span class="muted">${notes.join('; ')}</span>`;
+    } else if (langs.length) {
+      out.innerHTML = `<span class="as-k">Languages named “${esc(f.rest.join(' '))}”</span> ${langs.slice(0, 6).map(({ l }) => `<a href="${LH(l.code)}">${esc(l.name)}</a>`).join(', ')}${langs.length > 6 ? ', …' : ''}`;
+    } else {
+      out.innerHTML = `<span class="muted">Nothing recognised in “${esc(asText.trim())}”.</span>`;
+    }
+  };
+  inp.oninput = draw;
+  $('#as-form').onsubmit = e => {
+    e.preventDefault();
+    if (!asText.trim()) return;
+    const f = parseSearch(asText);
+    if (f.any) go(rankingHash(f));
+    else { const m = pickMatches(f.rest.join(' ')); if (m.length) go('lang-' + m[0].l.code); }
+  };
+  document.querySelector('.as-ex').onclick = e => { const b = e.target.closest('[data-ex]'); if (b) { inp.value = b.dataset.ex; draw(); inp.focus(); } };
+  draw();
+  if (curRoute().startsWith('search')) inp.focus({ preventScroll: true });
+}
 // A language address that isn't a code the Index uses: its ISO 639-3 code, a code scored under it, name, own name or another name
 function resolveLang(raw) {
   let q;
@@ -4302,16 +4805,18 @@ function route() {
   else if (h === 'plan' || h.startsWith('plan?')) { planFromHash(h); planPage(); }
   else if (h === 'shortlist' || h.startsWith('shortlist?')) { slFromHash(h); shortlistPage(); }
   else if (h === 'compare' || h.startsWith('compare?')) { cmpFromHash(h); comparePage(); }
+  else if (h === 'search' || h.startsWith('search?')) { searchFromHash(h); searchPage(); }
   else ranking();
   // The Opportunities tab always opens the full list, with the filters left as they were
   const otab = document.getElementById('tab-opportunities');
   if (otab) otab.setAttribute('href', PATHS ? '/opportunities' : '#opportunities');
   const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : ['charts', 'map', 'about'].includes(h) ? h : h === 'providers' || h === 'download' || h === 'glossary' ? 'about' : (h === '' || h === 'ranking') ? 'ranking' : '';
   tipHide();
-  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', about: 'About', providers: 'For providers', download: 'Download the database', glossary: 'Glossary' };
+  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', search: 'Phrase search guide', about: 'About', providers: 'For providers', download: 'Download the database', glossary: 'Glossary' };
+  const titleKey = ['providers', 'download', 'glossary'].includes(h) ? h : (h === 'search' || h.startsWith('search?')) ? 'search' : tab;
   document.title = missing !== undefined || (lm && !BY[lm[1]]) ? 'Not found · Language Technology Development Index'
     : lm && BY[lm[1]] ? `${BY[lm[1]].name}: language technology support · LTDI`
-    : TT[['providers', 'download', 'glossary'].includes(h) ? h : tab] ? `${TT[['providers', 'download', 'glossary'].includes(h) ? h : tab]} · Language Technology Development Index` : 'Language Technology Development Index';
+    : TT[titleKey] ? `${TT[titleKey]} · Language Technology Development Index` : 'Language Technology Development Index';
   countView();
   for (const t of ['ranking', 'map', 'charts', 'opportunities', 'plan', 'compare', 'about']) {
     const a = document.getElementById('tab-' + t);
@@ -4371,9 +4876,13 @@ function filterParams(withProvider, country = 'c') {
 // with its own settings, which show exactly what their address says
 function filtersFromHash(h, country = 'c', withProvider = true, full = false) {
   const q = new URLSearchParams(h.split('?')[1] || '');
-  if (!full && !['r', country, 'tier', 'p', 'fam', 'sc', 'tech'].some(k => q.has(k))) return;
+  if (!full && !['r', country, 'tier', 'p', 'fam', 'sc', 'tech', 'tr', 'smin', 'smax'].some(k => q.has(k))) return;
   techSel.clear(); (q.get('tech') || '').split(',').filter(k => CFG.tech.technologies[k]).forEach(k => techSel.add(k));
   setTechWant({ none: 'off', open: 'pale', offered: 'on' }[q.get('ts')] || 'off');
+  const VALID_RULE = new Set(['off', 'pale', 'on', 'gap']);
+  setTechRules((q.get('tr') || '').split(',').map(p => p.split(':')).filter(([k, st]) => CFG.tech.technologies[k] && VALID_RULE.has(st)));
+  const lo = parseInt(q.get('smin') || '0', 10), hi = parseInt(q.get('smax') || '0', 10);
+  setSpkRange(lo > 0 ? lo : 0, hi > 0 ? hi : 0);
   regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
   countrySel.clear(); (q.get(country) || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
   pruneCountries();
@@ -4386,12 +4895,18 @@ function filtersToAddress() {
   const h = curRoute(), base = h.split('?')[0];
   if (!(base in FILTER_VIEWS) || (!PATHS ? false : location.pathname !== '/' && !VIEW_PATH.test(location.pathname))) return;
   const params = filterParams(FILTER_VIEWS[base]);
-  if ((base === 'ranking' || base === '') && techSel.size) {  // the Ranking's technology filter: #ranking?tech=keyboard&ts=open
-    params.set('tech', [...techSel].join(','));
-    if (techWant !== 'off') params.set('ts', { pale: 'open', on: 'offered' }[techWant]);
+  if (base === 'ranking' || base === '') {
+    if (techRules.size) {
+      params.set('tr', [...techRules].map(([k, st]) => `${k}:${st}`).join(','));
+    } else if (techSel.size) {  // the Ranking's technology filter: #ranking?tech=keyboard&ts=open
+      params.set('tech', [...techSel].join(','));
+      if (techWant !== 'off') params.set('ts', { pale: 'open', on: 'offered' }[techWant]);
+    }
+    if (spkMin) params.set('smin', String(spkMin));
+    if (spkMax) params.set('smax', String(spkMax));
   }
   if (base === 'opportunities') oppParams(params);
-  const q = params.toString().replace(/%2C/g, ',').replace(/%7C/g, '|'), want = q ? `#${base || 'ranking'}?${q}` : base ? `#${base}` : '';
+  const q = params.toString().replace(/%2C/g, ',').replace(/%7C/g, '|').replace(/%3A/g, ':'), want = q ? `#${base || 'ranking'}?${q}` : base ? `#${base}` : '';
   // a view with its own page keeps it while no filter is on (/opportunities), and moves to /#opportunities?r=... with one
   if (PATHS && !q && VIEW_PATH.test('/' + base)) { if (location.pathname !== '/' + base || location.hash) history.replaceState(history.state, '', '/' + base); return; }
   if (want !== location.hash || location.pathname !== '/') history.replaceState(history.state, '', (PATHS ? '/' : location.pathname) + (want || (PATHS ? '' : '#')));
@@ -4402,7 +4917,10 @@ function countFilters() {
   const side = document.getElementById('side'), out = document.getElementById('nfilters');
   if (!out) return;
   const pickers = side && side.querySelector('.msel'), ps = side && side.querySelector('select[id$="psel"]');
-  out.textContent = (pickers ? [regionSel, countrySel, tierSel, famSel, scriptSel, ...(side.querySelector('#techsel') ? [techSel] : [])].filter(s => s.size).length : 0) + (ps && provider !== 'All' ? 1 : 0);
+  const hasTech = side && side.querySelector('#techsel');
+  const techOn = hasTech && (techSel.size || techRules.size) ? 1 : 0;
+  const spkOn = hasTech && (spkMin || spkMax) ? 1 : 0;
+  out.textContent = (pickers ? [regionSel, countrySel, tierSel, famSel, scriptSel].filter(s => s.size).length : 0) + techOn + spkOn + (ps && provider !== 'All' ? 1 : 0);
   filtersToAddress();
 }
 // after a filter's own handler has redrawn the view (Opportunities' team, effort and varieties menus too)
@@ -4473,4 +4991,5 @@ if (PATHS) document.addEventListener('click', e => {
   if (u.href !== location.href) history.pushState(null, '', u.pathname + u.search + u.hash);
   route();
 });
+wireSearch();
 route();

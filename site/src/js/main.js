@@ -7,4 +7,5 @@ import './charts-map.js';
 import './about.js';
 import './plan-shortlist.js';
 import './compare.js';
+import './search.js';
 import './routing.js';

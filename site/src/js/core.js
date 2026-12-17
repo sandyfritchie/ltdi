@@ -141,7 +141,7 @@ export async function need(...codes) {
       return { ...withRule(o, c), kit: o.kit.map(([i, size]) => ({ ...RES[i], id: i, size, ...kitLink(c, i) })) }; });
   }));
 }
-function pickMatches(q) {
+export function pickMatches(q) {
   q = q.trim().toLowerCase();
   if (!q) return [];
   const rank = l => {
@@ -159,15 +159,25 @@ function pickMatches(q) {
     .sort((x, y) => x[0] - y[0] || (y[1].speakers || 0) - (x[1].speakers || 0)).slice(0, 12)
     .map(([r, l]) => ({ l, also: r === 4 ? 'also ' + altNames(l).find(x => x.toLowerCase().includes(q)) : r === 5 ? 'including ' + varHit(l, q) : null }));
 }
+let navPhrase = null;
+export function setNavPhrase(fn) { navPhrase = fn; }
 (function wirePickers() {
   const listOf = inp => document.getElementById(inp.id + '-list');
   const close = inp => { const ul = listOf(inp); if (ul) { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); } inp.removeAttribute('aria-activedescendant'); };
-  const choose = (inp, { l }) => { inp.value = `${l.name} (${l.code})`; close(inp); inp.dispatchEvent(new Event('change', { bubbles: true })); };
+  const choose = (inp, item) => {
+    if (item.hash) { inp.value = ''; close(inp); inp.blur(); go(item.hash); return; }
+    const { l } = item;
+    inp.value = `${l.name} (${l.code})`; close(inp); inp.dispatchEvent(new Event('change', { bubbles: true }));
+  };
   const show = inp => {
-    const ul = listOf(inp), found = pickMatches(inp.value);
+    const ul = listOf(inp), langHits = pickMatches(inp.value);
+    const phrase = inp.id === 'go' && navMode !== 'filter' && navPhrase ? navPhrase(inp.value, langHits) : null;
+    const found = phrase ? (phrase.first ? [phrase, ...langHits] : [...langHits, phrase]) : langHits;
     ul._found = found; ul._active = found.length ? 0 : -1;
-    ul.innerHTML = found.map(({ l, also }, i) => `<li role="option" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${esc(l.name)}
-      <span class="auto">${also ? esc(also) : esc(l.autonym && l.autonym !== l.name ? l.autonym : '')} [${l.code}]</span></li>`).join('')
+    ul.innerHTML = found.map((item, i) => item.hash
+      ? `<li role="option" class="pick-filter" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}"><span class="pf-tag">Filter Ranking</span> ${item.html} <span class="auto">${item.count.toLocaleString()} ${item.count === 1 ? 'language' : 'languages'}</span></li>`
+      : `<li role="option" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${esc(item.l.name)}
+      <span class="auto">${item.also ? esc(item.also) : esc(item.l.autonym && item.l.autonym !== item.l.name ? item.l.autonym : '')} [${item.l.code}]</span></li>`).join('')
       || '<li class="none" aria-disabled="true">No language found</li>';
     ul.hidden = !inp.value.trim();
     inp.setAttribute('aria-expanded', String(!ul.hidden));
@@ -187,7 +197,7 @@ function pickMatches(q) {
     if (inp.id === 'go' && navMode === 'filter') return;
     if (e.key === 'ArrowDown') { e.preventDefault(); ul.hidden ? show(inp) : move(inp, 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(inp, -1); }
-    else if (e.key === 'Enter') { const l = ul?._found?.[ul._active]; if (!ul.hidden && l) { e.preventDefault(); choose(inp, l); } }
+    else if (e.key === 'Enter') { const item = ul?._found?.[ul._active]; if (!ul.hidden && item) { e.preventDefault(); choose(inp, item); } }
     else if (e.key === 'Escape') close(inp);
   });
   document.addEventListener('mousedown', e => {
@@ -204,7 +214,7 @@ const pickedCode = v => { const m = /\(([^()]+)\)\s*$/.exec(v || ''); return m &
 //   filter   the ranking: filters the list as you type, no drop-down (navFilter redraws it)
 //   opps     opportunities: the drop-down's choice filters them to that language
 //   map      charts: the choice is found on the map
-//   go       anywhere else: the choice's page opens
+//   go       anywhere else: the choice's page opens (or a filter phrase opens Ranking)
 let navMode = 'go', navFilter = null;
 export function navBox(mode, placeholder, value = '') {
   const inp = document.getElementById('go');

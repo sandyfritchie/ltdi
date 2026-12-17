@@ -53,22 +53,49 @@ export function wireMsel(wrap, make, sel, size, draw) {
   d.onclick = e => { if (e.target.closest('.msel-clear')) { sel.clear(); $(`#${wrap}`).innerHTML = make(); wireMsel(wrap, make, sel, size, draw);
     Promise.resolve(draw()).then(() => refocus('summary')); } };
 }
-// The technology filter: languages where every chosen technology is in the chosen state (none found, say)
+// The technology filter: languages where every chosen technology is in the chosen state (none found, say),
+// or per-technology rules from a phrase filter (e.g. "with translation no speech-to-text", "no commercial ASR")
 export const techSel = new Set();
 export let techWant = 'off';
 export const setTechWant = v => { techWant = TECH_STATES.some(([k]) => k === v) ? v : 'off'; };
+export const techRules = new Map();  // tech -> 'off' | 'pale' | 'on' | 'gap' (used for mixed statuses or "no commercial")
+export const setTechRules = entries => { techRules.clear(); for (const [k, st] of entries) techRules.set(k, st); };
+export let spkMin = 0, spkMax = 0;
+export const setSpkRange = (lo, hi) => { spkMin = lo || 0; spkMax = hi || 0; };
+let rankPhraseHook = null;
+export const setRankPhrase = fn => { rankPhraseHook = fn; };
 export const TECH_STATES = [['off', 'None found'], ['pale', 'Open source only'], ['on', 'Offered']];
+const RULE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial' };
 export const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models',
   assistant: 'Voice assistants', interface: 'Interface', ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', locale: 'Locale data' };
 const techName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
-const inTech = l => !techSel.size || [...techSel].every(k => techState(l, k) === techWant);
+export const techState = (l, k) => ({ full: 'on', part: 'on', open: 'pale' })[l.levels[k]] || 'off';
+export function provTechState(l, k, p) {
+  if (!p || p === 'All') return techState(l, k);
+  const ids = mainIds(CFG.tech.technologies[k], p);
+  if (!ids.length) return 'na';
+  return ids.some(id => ownOffers(l, id)) ? 'on' : 'off';
+}
+export const matchTechRule = (l, k, want, p = 'All') => {
+  const st = provTechState(l, k, p);
+  if (want === 'gap') return p && p !== 'All' ? st === 'off' : st !== 'on';
+  return st === want;
+};
+const inTech = l => techRules.size
+  ? [...techRules].every(([k, st]) => matchTechRule(l, k, st, provider))
+  : (!techSel.size || [...techSel].every(k => matchTechRule(l, k, techWant, provider)));
+const inSpk = l => (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (vSpk(l) || 0) <= spkMax);
+const spkRangeText = () => spkMin && spkMax ? `${people(spkMin)}–${people(spkMax)} speakers`
+  : spkMin ? `≥ ${people(spkMin)} speakers` : spkMax ? `≤ ${people(spkMax)} speakers` : '';
 function techPicker() {
-  const ks = Object.keys(CFG.tech.technologies), label = !techSel.size ? 'All technologies'
+  const ks = Object.keys(CFG.tech.technologies), label = techRules.size
+    ? [...techRules].map(([k, st]) => `${techName(k)} ${RULE_TEXT[st] || st}`).join(', ')
+    : !techSel.size ? 'All technologies'
     : `${TECH_STATES.find(([k]) => k === techWant)[1]}: ${ks.filter(k => techSel.has(k)).map(techName).join(', ')}`;
   return `<details class="msel" id="techsel"><summary aria-label="All technologies">${esc(label)}</summary><div class="msel-pop">
     <div class="msel-st" role="radiogroup" aria-label="Status">${TECH_STATES.map(([k, t]) => `<label><input type="radio" name="techst" value="${k}"${techWant === k ? ' checked' : ''}><i class="st-${k}"></i>${esc(t)}</label>`).join('')}</div>
-    ${ks.map(k => `<label><input type="checkbox" value="${k}"${techSel.has(k) ? ' checked' : ''}>${TICON[k]}${esc(techName(k))}</label>`).join('')}
-    ${techSel.size ? '<button type="button" class="msel-clear">Show all technologies</button>' : ''}</div></details>`;
+    ${ks.map(k => `<label><input type="checkbox" value="${k}"${techSel.has(k) || techRules.has(k) ? ' checked' : ''}>${TICON[k]}${esc(techName(k))}</label>`).join('')}
+    ${techSel.size || techRules.size ? '<button type="button" class="msel-clear">Show all technologies</button>' : ''}</div></details>`;
 }
 function wireTech(draw) {
   const d = $('#techwrap details');
@@ -76,10 +103,11 @@ function wireTech(draw) {
     draw(); const el = document.querySelector(`#techwrap ${focus}`); if (el) el.focus({ preventScroll: true }); };
   d.onchange = e => {
     const v = e.target.value;
+    if (techRules.size) { techSel.clear(); for (const k of techRules.keys()) techSel.add(k); techRules.clear(); }
     if (e.target.type === 'radio') techWant = v; else if (e.target.checked) techSel.add(v); else techSel.delete(v);
     redraw(`input[value="${CSS.escape(v)}"]${e.target.type === 'radio' ? '[type=radio]' : '[type=checkbox]'}`);
   };
-  d.onclick = e => { if (e.target.closest('.msel-clear')) { techSel.clear(); $('#techwrap').innerHTML = techPicker(); wireTech(draw); draw(); $('#techwrap summary').focus(); } };
+  d.onclick = e => { if (e.target.closest('.msel-clear')) { techSel.clear(); techRules.clear(); $('#techwrap').innerHTML = techPicker(); wireTech(draw); draw(); $('#techwrap summary').focus(); } };
 }
 // Sortable columns: [key, label, value for sorting, natural direction (1 = ascending first)]
 const GAP_WEIGHT = { none: 2, open: 1 };  // a technology with nothing found counts twice one with an open model only
@@ -110,7 +138,6 @@ const RANK_PAGE = 100;  // rows shown at first and added by "Show 100 more"; sea
 // product offers it, red where it has the technology but not for this language, grey where it has no such
 // product. An icon with an opportunity behind it opens it.
 const ALL_TECH = Object.keys(CFG.tech.technologies);
-const techState = (l, k) => ({ full: 'on', part: 'on', open: 'pale' })[l.levels[k]] || 'off';
 const provTechIds = k => mainIds(CFG.tech.technologies[k], provider);
 // a gap, as the Opportunities filter counts one (provMissing): the main product lacks the language, and its list
 // says so (an app's language setting that leaves a language out doesn't: ChatGPT and Claude are used beyond it)
@@ -239,6 +266,7 @@ const rankKey = () => provider === 'All'
       <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
       <span class="hide-sm"><span class="pv-i na">${TICON.tts}</span>No service</span>`;
 export function ranking() {
+  const spkLabel = spkRangeText();
   $('#view').innerHTML = `<h2 class="sronly">Ranking</h2>
     <div class="controls">
       <span id="regwrap">${regionPicker()}</span>
@@ -247,7 +275,16 @@ export function ranking() {
       <span id="famwrap">${familyPicker()}</span><span id="scwrap">${scriptPicker()}</span>
       <span id="techwrap">${techPicker()}</span>
       ${providerSelect('rpsel')}
+      <button type="button" class="chip spk-chip" id="spkchip"${spkLabel ? '' : ' hidden'} title="Clear speaker filter">${esc(spkLabel)} <span aria-hidden="true">×</span></button>
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
+    </div>
+    <div class="qbar-wrap">
+      <form id="qbar-form" class="qbar" role="search">
+        <input type="search" id="qbar-in" autocomplete="off" spellcheck="false" aria-label="Filter languages by phrase" placeholder="Filter by phrase, e.g. Africa &gt;1M with translation no ASR">
+        <button type="submit" class="chip" id="qbar-go" disabled>Apply</button>
+        <a class="qbar-tips" href="#search">Tips</a>
+      </form>
+      <div id="qbar-pop" class="qbar-pop" aria-live="polite" hidden></div>
     </div>
     <div class="rsum-wrap"><div id="rsum" class="rsum" aria-live="polite"></div></div>
     <div class="legend">
@@ -269,20 +306,23 @@ export function ranking() {
     if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
     if (seq !== drawn || !document.getElementById('rows')) return;  // a later change has drawn already, or another view
     const q = query.trim().toLowerCase();
-    const all = LANGS.filter(l => inView(l) && inTech(l)
+    const all = LANGS.filter(l => inView(l) && inTech(l) && inSpk(l)
       && (!showGaps || gapCount(l) > 0) && (!q || matches(l, q)));  // a red or pale icon; ordered as on the Opportunities tab
-    if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
+    if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size || spkMin || spkMax ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
     inTable = all;
     $('#rsum').innerHTML = rankSummary(all);
-    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !techSel.size && provider === 'All' && !showGaps && !q;
+    const spkT = spkRangeText(), spkEl = $('#spkchip');
+    if (spkEl) { spkEl.hidden = !spkT; if (spkT) spkEl.innerHTML = `${esc(spkT)} <span aria-hidden="true">×</span>`; }
+    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !techSel.size && !techRules.size && !spkMin && !spkMax && provider === 'All' && !showGaps && !q;
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
     $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button type="button" class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
       + `<button type="button" class="chip more" id="rankall">Show all ${all.length.toLocaleString()}</button>` : '';
     const btn = $('#rankall'); if (btn) btn.onclick = () => { rankAll = true; draw(); };
     const more = $('#rank100'); if (more) more.onclick = () => { rankShown += RANK_PAGE; draw(); };
+    const phraseSuggest = !rows.length && q && rankPhraseHook ? rankPhraseHook.suggest(query) : null;
     $('#rows').innerHTML = rows.map(l => `
       <tr data-code="${l.code}">
         <td class="rank"${rankTitle(l) ? ` title="${esc(rankTitle(l))}"` : ''}>${rankLabel(l)}</td>
@@ -294,15 +334,21 @@ export function ranking() {
         <td class="num score"${l.raw ? ` title="${esc(rawText(l))}"` : ''}>${l.ltdi.toFixed(3)}</td>
         <td class="hide-sm hide-tab">${tierChip(l)}</td>
         <td class="hide-sm">${gapsCell(l)}</td>
-      </tr>`).join('') || `<tr><td colspan="8">${query ? `No language matches “${esc(query)}”.` : 'No languages match these filters.'}</td></tr>`;
+      </tr>`).join('') || `<tr><td colspan="8">${phraseSuggest
+      ? `No language named “${esc(query)}”. <button type="button" class="chip" id="rk-apply-phrase">Filter: ${phraseSuggest.plain} (${phraseSuggest.count.toLocaleString()})</button>`
+      : query ? `No language matches “${esc(query)}”.` : 'No languages match these filters.'}</td></tr>`;
+    const ap = $('#rk-apply-phrase');
+    if (ap && phraseSuggest) ap.onclick = () => { query = ''; $('#go').value = ''; go(phraseSuggest.hash); };
   };
   draw();
+  if (rankPhraseHook) rankPhraseHook.wireBar($('#qbar-form'), $('#qbar-in'), $('#qbar-go'), $('#qbar-pop'));
   // a region choice changes the countries offered, so the country drop-down is drawn again too
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
   navBox('filter', 'Find a language or code', query);
   // typed: drawn once the typing pauses, not on every keystroke
   let typing; setNavFilter(v => { query = v; clearTimeout(typing); typing = setTimeout(draw, 120); });
-  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); techSel.clear(); techWant = 'off'; setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
+  $('#spkchip').onclick = () => { spkMin = 0; spkMax = 0; draw(); };
+  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); techSel.clear(); techRules.clear(); techWant = 'off'; spkMin = 0; spkMax = 0; setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireMsel('famwrap', familyPicker, famSel, FAMILIES.length, draw);
   wireMsel('scwrap', scriptPicker, scriptSel, SCRIPTS.length, draw);
