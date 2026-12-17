@@ -183,7 +183,7 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 @media (max-width: 640px) { .rsum { padding: 12px 14px; } .rsum-totals b { font-size: 22px; } }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend.tkey { gap: 6px 14px; } .legend.tkey .ticon { width: 14px; height: 14px; color: var(--muted); }
+.legend.tkey { gap: 6px 12px; } .legend.tkey .ticon { width: 14px; height: 14px; color: var(--muted); }
 .legend.ord { display: grid; }  /* two keys in one place (Charts: all providers, or one): the one not in use hidden */
 .legend.ord > .lgset { grid-area: 1 / 1; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .legend.ord > .lgset[aria-hidden="true"] { visibility: hidden; }
