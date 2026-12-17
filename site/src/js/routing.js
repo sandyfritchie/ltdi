@@ -7,7 +7,7 @@ import {
   COUNTRY_NAMES, REGIONS, countrySel, famScriptFromParams, famScriptParams, famSel, oppDetail, oppFromHash, oppParams, scriptSel, opportunities, pruneCountries, regionSel
 } from './opportunities.js';
 import {
-  TIER_LABEL, altNames, ranking, setSpkRange, setTechRules, setTechWant, spkMax, spkMin, techRules, techSel, techWant, tierSel
+  TIER_LABEL, altNames, ranking, setSpkRange, setTechRules, spkMax, spkMin, techRules, tierSel
 } from './ranking.js';
 import { PROV, hearAudio, language } from './language.js';
 import {
@@ -186,10 +186,10 @@ export function filterParams(withProvider, country = 'c') {
 export function filtersFromHash(h, country = 'c', withProvider = true, full = false) {
   const q = new URLSearchParams(h.split('?')[1] || '');
   if (!full && !['r', country, 'tier', 'p', 'fam', 'sc', 'tech', 'tr', 'smin', 'smax'].some(k => q.has(k))) return;
-  techSel.clear(); (q.get('tech') || '').split(',').filter(k => CFG.tech.technologies[k]).forEach(k => techSel.add(k));
-  setTechWant({ none: 'off', open: 'pale', offered: 'on' }[q.get('ts')] || 'off');
-  const VALID_RULE = new Set(['off', 'pale', 'on', 'gap']);
-  setTechRules((q.get('tr') || '').split(',').map(p => p.split(':')).filter(([k, st]) => CFG.tech.technologies[k] && VALID_RULE.has(st)));
+  // a technology filter: tr=mt:on,speech_input:off, or the older tech=mt,speech_input&ts=open (one status for all)
+  const VALID_RULE = new Set(['off', 'pale', 'on', 'gap']), ts = { none: 'off', open: 'pale', offered: 'on' }[q.get('ts')] || 'off';
+  setTechRules([...(q.get('tech') || '').split(',').filter(k => CFG.tech.technologies[k]).map(k => [k, ts]),
+    ...(q.get('tr') || '').split(',').map(p => p.split(':')).filter(([k, st]) => CFG.tech.technologies[k] && VALID_RULE.has(st))]);
   const lo = parseInt(q.get('smin') || '0', 10), hi = parseInt(q.get('smax') || '0', 10);
   setSpkRange(lo > 0 ? lo : 0, hi > 0 ? hi : 0);
   regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
@@ -205,12 +205,12 @@ function filtersToAddress() {
   if (!(base in FILTER_VIEWS) || (!PATHS ? false : location.pathname !== '/' && !VIEW_PATH.test(location.pathname))) return;
   const params = filterParams(FILTER_VIEWS[base]);
   if (base === 'ranking' || base === '') {
-    if (techRules.size) {
-      params.set('tr', [...techRules].map(([k, st]) => `${k}:${st}`).join(','));
-    } else if (techSel.size) {  // the Ranking's technology filter: #ranking?tech=keyboard&ts=open
-      params.set('tech', [...techSel].join(','));
-      if (techWant !== 'off') params.set('ts', { pale: 'open', on: 'offered' }[techWant]);
-    }
+    // the technology filter: one status for all as tech=...&ts=..., mixed as tr=tech:status,...
+    const sts = [...new Set(techRules.values())];
+    if (sts.length === 1 && sts[0] !== 'gap') {
+      params.set('tech', [...techRules.keys()].join(','));
+      if (sts[0] !== 'off') params.set('ts', { pale: 'open', on: 'offered' }[sts[0]]);
+    } else if (techRules.size) params.set('tr', [...techRules].map(([k, st]) => `${k}:${st}`).join(','));
     if (spkMin) params.set('smin', String(spkMin));
     if (spkMax) params.set('smax', String(spkMax));
   }
@@ -227,7 +227,7 @@ function countFilters() {
   if (!out) return;
   const pickers = side && side.querySelector('.msel'), ps = side && side.querySelector('select[id$="psel"]');
   const hasTech = side && side.querySelector('#techsel');
-  const techOn = hasTech && (techSel.size || techRules.size) ? 1 : 0;
+  const techOn = hasTech && techRules.size ? 1 : 0;
   const spkOn = hasTech && (spkMin || spkMax) ? 1 : 0;
   out.textContent = (pickers ? [regionSel, countrySel, tierSel, famSel, scriptSel].filter(s => s.size).length : 0) + techOn + spkOn + (ps && provider !== 'All' ? 1 : 0);
   filtersToAddress();

@@ -53,16 +53,14 @@ export function wireMsel(wrap, make, sel, size, draw) {
   d.onclick = e => { if (e.target.closest('.msel-clear')) { sel.clear(); $(`#${wrap}`).innerHTML = make(); wireMsel(wrap, make, sel, size, draw);
     Promise.resolve(draw()).then(() => refocus('summary')); } };
 }
-// The technology filter: languages where every chosen technology is in the chosen state (none found, say),
-// or per-technology rules from a phrase filter (e.g. "with translation no speech-to-text", "no commercial ASR")
-export const techSel = new Set();
-export let techWant = 'off';
-export const setTechWant = v => { techWant = TECH_STATES.some(([k]) => k === v) ? v : 'off'; };
-export const techRules = new Map();  // tech -> 'off' | 'pale' | 'on' | 'gap' (used for mixed statuses or "no commercial")
+// The technology filter: each technology its own status (offered, open source only, none found; from a
+// phrase, also "no commercial"), shown on its icon as in the Technology support column. Every technology
+// given a status must have it. Addresses carry it as tr=mt:on,speech_input:off, or tech=mt&ts=open for one status.
+export const techRules = new Map();  // tech -> 'off' | 'pale' | 'on' | 'gap'
 export const setTechRules = entries => { techRules.clear(); for (const [k, st] of entries) techRules.set(k, st); };
 export let spkMin = 0, spkMax = 0;
 export const setSpkRange = (lo, hi) => { spkMin = lo || 0; spkMax = hi || 0; };
-export const TECH_STATES = [['off', 'None found'], ['pale', 'Open source only'], ['on', 'Offered']];
+export const TECH_STATES = [['on', 'Offered'], ['pale', 'Open source only'], ['off', 'None found']];
 const RULE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial' };
 export const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models',
   assistant: 'Voice assistants', interface: 'Interface', ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', locale: 'Locale data' };
@@ -79,33 +77,44 @@ export const matchTechRule = (l, k, want, p = 'All') => {
   if (want === 'gap') return p && p !== 'All' ? st === 'off' : st !== 'on';
   return st === want;
 };
-const inTech = l => techRules.size
-  ? [...techRules].every(([k, st]) => matchTechRule(l, k, st, provider))
-  : (!techSel.size || [...techSel].every(k => matchTechRule(l, k, techWant, provider)));
+const inTech = l => [...techRules].every(([k, st]) => matchTechRule(l, k, st, provider));
 const inSpk = l => (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (vSpk(l) || 0) <= spkMax);
 const spkRangeText = () => spkMin && spkMax ? `${people(spkMin)}–${people(spkMax)} speakers`
   : spkMin ? `≥ ${people(spkMin)} speakers` : spkMax ? `≤ ${people(spkMax)} speakers` : '';
+// a click moves a technology on: any, offered, open source only, none found, any again (with a provider
+// chosen, which has no open-source-only state: any, offered, none found)
+const nextRule = st => (provider === 'All' ? { '': 'on', on: 'pale', pale: 'off' } : { '': 'on', on: 'off' })[st || ''] || '';
+const techLabel = () => techRules.size ? Object.keys(CFG.tech.technologies).filter(k => techRules.has(k)).map(k => [k, techRules.get(k)]).map(([k, st]) => `${techName(k)} ${RULE_TEXT[st] || st}`).join(', ') : 'All technologies';
 function techPicker() {
-  const ks = Object.keys(CFG.tech.technologies), label = techRules.size
-    ? [...techRules].map(([k, st]) => `${techName(k)} ${RULE_TEXT[st] || st}`).join(', ')
-    : !techSel.size ? 'All technologies'
-    : `${TECH_STATES.find(([k]) => k === techWant)[1]}: ${ks.filter(k => techSel.has(k)).map(techName).join(', ')}`;
-  return `<details class="msel" id="techsel"><summary aria-label="All technologies">${esc(label)}</summary><div class="msel-pop">
-    <div class="msel-st" role="radiogroup" aria-label="Status">${TECH_STATES.map(([k, t]) => `<label><input type="radio" name="techst" value="${k}"${techWant === k ? ' checked' : ''}><i class="st-${k}"></i>${esc(t)}</label>`).join('')}</div>
-    ${ks.map(k => `<label><input type="checkbox" value="${k}"${techSel.has(k) || techRules.has(k) ? ' checked' : ''}>${TICON[k]}${esc(techName(k))}</label>`).join('')}
-    ${techSel.size || techRules.size ? '<button type="button" class="msel-clear">Show all technologies</button>' : ''}</div></details>`;
+  const ks = Object.keys(CFG.tech.technologies);
+  const states = [...(provider === 'All' ? TECH_STATES : TECH_STATES.filter(([k]) => k !== 'pale')), ['gap', 'No commercial']];
+  return `<details class="msel" id="techsel"><summary aria-label="All technologies">${esc(techLabel())}</summary><div class="msel-pop techpop">
+    <div class="msel-st tkey" aria-hidden="true">${states.map(([k, t]) => `<span data-st="${k}"${k === 'gap' && ![...techRules.values()].includes('gap') ? ' hidden' : ''}><i class="st-${k}"></i>${esc(t)}</span>`).join('')}</div>
+    ${ks.map(k => `<button type="button" class="trow" data-k="${k}"><span class="pv-i">${TICON[k]}</span>${esc(techName(k))}</button>`).join('')}
+    <button type="button" class="msel-clear" hidden>Show all technologies</button></div></details>`;
+}
+// each row's icon and name for screen readers, the label, the key's "no commercial" and Clear, as the rules are
+// (changed in place: the row just clicked stays where it is, and the menu stays open)
+function syncTech() {
+  const w = $('#techwrap'); if (!w) return;
+  w.querySelector('summary').textContent = techLabel();
+  w.querySelectorAll('.trow').forEach(b => { const st = techRules.get(b.dataset.k) || '';
+    b.querySelector('.pv-i').className = `pv-i ${st || 'any'}`;
+    b.setAttribute('aria-label', `${techName(b.dataset.k)}: ${st ? RULE_TEXT[st] : 'any'}`); });
+  w.querySelector('.tkey [data-st="gap"]').hidden = ![...techRules.values()].includes('gap');
+  w.querySelector('.msel-clear').hidden = !techRules.size;
 }
 function wireTech(draw) {
   const d = $('#techwrap details');
-  const redraw = focus => { $('#techwrap').innerHTML = techPicker(); $('#techwrap details').open = true; wireTech(draw);
-    draw(); const el = document.querySelector(`#techwrap ${focus}`); if (el) el.focus({ preventScroll: true }); };
-  d.onchange = e => {
-    const v = e.target.value;
-    if (techRules.size) { techSel.clear(); for (const k of techRules.keys()) techSel.add(k); techRules.clear(); }
-    if (e.target.type === 'radio') techWant = v; else if (e.target.checked) techSel.add(v); else techSel.delete(v);
-    redraw(`input[value="${CSS.escape(v)}"]${e.target.type === 'radio' ? '[type=radio]' : '[type=checkbox]'}`);
+  syncTech();
+  d.onclick = e => {
+    const row = e.target.closest('.trow'), clear = e.target.closest('.msel-clear');
+    if (!row && !clear) return;
+    if (clear) { techRules.clear(); d.open = false; }
+    else { const k = row.dataset.k, st = nextRule(techRules.get(k)); if (st) techRules.set(k, st); else techRules.delete(k); }
+    syncTech(); draw();
+    if (clear) d.querySelector('summary').focus();
   };
-  d.onclick = e => { if (e.target.closest('.msel-clear')) { techSel.clear(); techRules.clear(); $('#techwrap').innerHTML = techPicker(); wireTech(draw); draw(); $('#techwrap summary').focus(); } };
 }
 // Sortable columns: [key, label, value for sorting, natural direction (1 = ascending first)]
 const GAP_WEIGHT = { none: 2, open: 1 };  // a technology with nothing found counts twice one with an open model only
@@ -305,7 +314,7 @@ export function ranking() {
     $('#rsum').innerHTML = rankSummary(all);
     const spkT = spkRangeText(), spkEl = $('#spkchip');
     if (spkEl) { spkEl.hidden = !spkT; if (spkT) spkEl.innerHTML = `${esc(spkT)} <span aria-hidden="true">×</span>`; }
-    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !techSel.size && !techRules.size && !spkMin && !spkMax && provider === 'All' && !showGaps && !q;
+    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !techRules.size && !spkMin && !spkMax && provider === 'All' && !showGaps && !q;
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
     $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button type="button" class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
@@ -332,13 +341,14 @@ export function ranking() {
   // typed: drawn once the typing pauses, not on every keystroke
   let typing; setNavFilter(v => { query = v; clearTimeout(typing); typing = setTimeout(draw, 120); });
   $('#spkchip').onclick = () => { spkMin = 0; spkMax = 0; draw(); };
-  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); techSel.clear(); techRules.clear(); techWant = 'off'; spkMin = 0; spkMax = 0; setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
+  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); techRules.clear(); spkMin = 0; spkMax = 0; setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireMsel('famwrap', familyPicker, famSel, FAMILIES.length, draw);
   wireMsel('scwrap', scriptPicker, scriptSel, SCRIPTS.length, draw);
   wireTech(draw);
   wireCountries('ctrywrap', draw);
-  $('#rpsel').onchange = e => { setProvider(e.target.value); draw(); };
+  // a provider has no open-source-only state: the technology menu's key and steps follow it
+  $('#rpsel').onchange = e => { setProvider(e.target.value); $('#techwrap').innerHTML = techPicker(); wireTech(draw); draw(); };
   $('#gapsw').onchange = e => { showGaps = e.target.checked; draw(); };
   // every language the filters leave in, in the table's order
   $('#rk-csv').onclick = () => {
