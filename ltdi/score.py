@@ -17,6 +17,7 @@ from . import CONFIG, DATA
 from .config import load_config, services
 from .edition import write_edition
 from .opportunities import RULES, TEAMS, TYPES, explain, find, rank, reach_by_country, resources, starter_kit
+from .quality import counted, labels as labels_of
 from .records import Record, read_dir
 
 
@@ -71,7 +72,7 @@ QUALITY_FLOOR = 0.5  # a service measured as poor still counts this much: it is 
 
 def quality_factor(facts: dict[str, Record], tech: dict, service: str) -> float:
     """How much a service counts given its published quality for the language: 1 if unmeasured or good,
-    down to QUALITY_FLOOR at or below the poor mark (quality.csv: indicator, poor, good).
+    down to QUALITY_FLOOR at or below the poor mark (its level from 0 to 1, worked out by quality.counted()).
     An unmeasured service keeps full credit, so being measured never helps a language's rivals."""
     spec = tech.get("quality", {}).get(service)
     f = facts.get(spec["indicator"]) if spec else None
@@ -206,10 +207,9 @@ def coverage(facts: dict[str, Record], cfg: dict, ltdi: float | None = None) -> 
             or benchmark only) or none
     offers  ids of the services and benchmarks that cover the language
     under   per technology, why it's underrepresented: a (not widely available), d (its open data is scarce),
-            q (the best accuracy measured for a commercial service is poor), or w (well served): widely
-            available and either with an LTDI of at least [dimensions.tech] served_min (a little above where
-            Medium starts), whatever its open data, or with enough open data and no poor accuracy
-            (well_served, quality_min)"""
+            q (the best quality measured for a commercial service is Low), or w (well served): widely
+            available, no Low quality (quality_min), and either an LTDI of at least [dimensions.tech] served_min
+            (a little above where Medium starts), whatever its open data, or enough open data (well_served)"""
     levels, gaps, under = {}, {}, {}
     tech_cfg = cfg["dimensions"]["tech"]
     for name, t in cfg["dimensions"]["tech"]["technologies"].items():
@@ -234,12 +234,14 @@ def coverage(facts: dict[str, Record], cfg: dict, ltdi: float | None = None) -> 
         if (not t.get("secondary") or t.get("gap")) and not any(_on(facts.get(i)) for i in cons + reg):
             gaps[name] = "open" if any(_on(facts.get(i)) for i in opn + meas) else "none"
         need = (tech_cfg.get("well_served") or {}).get(name)
-        published = [quality_factor(facts, t, i) for i in cons
+        published = [quality_factor(facts, t, i) for i in cons + reg
                      if _on(facts.get(i)) and i in t.get("quality", {}) and t["quality"][i]["indicator"] in facts]
+        scarce = need and (facts[need["indicator"]].value if need["indicator"] in facts else 0) < need["min"]
+        poor = published and max(published) < tech_cfg.get("quality_min", 0)
+        attention = ltdi is not None and ltdi >= tech_cfg.get("served_min", math.inf)
         under[name] = ("a" if levels[name] != "full"
-                       else "w" if ltdi is not None and ltdi >= tech_cfg.get("served_min", math.inf)
-                       else "d" if need and (facts[need["indicator"]].value if need["indicator"] in facts else 0) < need["min"]
-                       else "q" if published and max(published) < tech_cfg.get("quality_min", 0)
+                       else "d" if scarce and not attention
+                       else "q" if poor
                        else "w")
     for name in cfg["dimensions"]["tech"]["technologies"]:
         under.setdefault(name, "w" if levels.get(name) == "full" else "a")
@@ -459,6 +461,8 @@ def main() -> None:
     for r in records:
         if r.indicator not in stale:
             by_lang[r.language][r.indicator] = r
+    for r in counted([r for r in records if r.indicator not in stale]):  # how good each service is, where measured
+        by_lang[r.language][r.indicator] = r
     fill_from_members(by_lang, langs, cfg.get("macrolanguage", {}).get("fill_from_members", []))
     # A spoken variety is scored, ranked and shown on its own records; what its speakers can use through the
     # standard they write (Kölsch through German) only shapes its opportunities
@@ -514,7 +518,7 @@ def main() -> None:
             o["why"] = explain(lang, o, opp_facts)
         results.append({**lang, **s, "tier": tier_of(s["ltdi"], facts_l, s["dimensions"], cfg),
                         **coverage(facts_l, cfg, s["ltdi"]), "opportunities": opps,
-                        "evidence": evidence(facts_l, cfg),
+                        "evidence": evidence(facts_l, cfg), "quality": labels_of(facts_l, cfg),
                         "written_in": written.get(code), "shares_written": code in shared,
                         "reach_by_country": reach_by_country(lang, countries)})
     assign_ranks(results)
@@ -527,7 +531,7 @@ def main() -> None:
 
     def dump(inds: dict[str, Record]) -> dict:
         return {i: {k: getattr(r, k) for k in ("value", "unit", "source", "url", "retrieved", "method", "note")}
-                for i, r in inds.items()}
+                for i, r in inds.items() if not i.endswith("_quality")}  # the levels are the score's own working
     facts = {code: dump(inds) for code, inds in by_lang.items()}
     labels = {
         **{i: s["label"] for d in cfg["dimensions"].values() for i, s in d.get("indicators", {}).items()},

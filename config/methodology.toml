@@ -134,17 +134,13 @@ weight = 0.1
 # a score. (score.py can also average a depth indicator describing a technology as a
 # whole with the presence score, but none is configured: every depth indicator
 # belongs to a service.)
-# Quality: where a service's quality for the language has been measured
-# independently of its maker, in the last quality_max_age years (quality.csv:
-# one row per service and test set, with a poor and a good mark), it counts in full at or above the good
-# mark, down to half at or below the poor mark. Unmeasured services count in
-# full, so being measured never helps a language's rivals. At present AfroBench's
-# LLM results (2025: translation, and other tasks as a share of English) and Global PIQA (2026) qualify (services.csv rows
-# with role "measured"). Makers' own
-# figures (Whisper's FLEURS word error rates, Omnilingual ASR's character error
-# rates, ElevenLabs' and AssemblyAI's bands, Anthropic's and OpenAI's benchmark
-# results) and older ones (Google Translate's FLORES-200 chrF++ from Robinson et
-# al. 2023, NLLB-200's) are shown on language pages but not scored.
+# Quality: translation, speech-to-text and text recognition services are discounted where their quality for the
+# language has been measured: by LTDI (data/quality_scores.csv), or by another independent evaluation in the last
+# quality_max_age years (quality.csv). Each service counts one figure per language, on a level from 0 to 1 set by
+# the marks in quality_bands.csv (1 at Good, 0.5 at Low), and that takes its credit from full down to half
+# (ltdi/quality.py). Unmeasured services count in full, so being measured never helps a language's rivals.
+# Language models use published benchmarks instead (services.csv rows with role "measured"): AfroBench (2025),
+# Global PIQA and BOUQuET (2026). Makers' own figures and older ones are shown on language pages but not scored.
 # Worldwide services (services.csv role "consumer") are those sold worldwide with a
 # published language list. Services covering only some regions (role "regional": Yandex,
 # Baidu, Naver, Sarvam AI, Bhashini, Lelapa AI, GhanaNLP, Sunbird AI, Intron) count together as
@@ -168,17 +164,17 @@ score_cap = 5
 api_weight = 0.5
 # Well served, for the Plan tab's "underrepresented languages": widely available (above), and the open
 # data the technology is built from isn't scarce (at least min of indicator), and where a commercial
-# service publishes its accuracy for the language, the best figure isn't poor (credit at least
+# service's quality for the language has been measured, the best isn't Low (credit at least
 # quality_min, as quality_factor scales it: for word error rates, 30% or better). Anything else is
 # underrepresented, so a language several companies list but with little open data still counts.
 quality_min = 0.75
-# Published quality (error rates, translation scores, benchmarks) changes scores only where it was measured
-# independently of the service's maker, and within this many years of the edition; quality.csv
+# Quality published by others (error rates, translation scores, benchmarks) changes scores only where it was
+# measured independently of the service's maker, and within this many years of the edition; quality.csv
 # by and year. Older figures aren't shown either.
 quality_max_age = 2
 # A language most major services offer counts as well served from this LTDI up, even where it's short
 # of open data: languages at Medium (0.6) and above get attention already. The bar sits a little above
-# 0.6 so languages just over the line stay underrepresented. Below it a language also needs the open
+# 0.6 so languages just over the line stay underrepresented. Low quality still rules it out. Below it a language also needs the open
 # data below.
 served_min = 0.63
 # The name beside Foundations and Capabilities on the language pages: the first band whose floor the group's

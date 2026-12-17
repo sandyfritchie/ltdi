@@ -16,6 +16,9 @@ QUALITY_FIELDS = {"quality": "indicator", "quality_poor": "poor", "quality_good"
                   "quality_by": "by", "test_set": "test_set", "test_size": "test_size", "test_public": "test_public",
                   "scored": "scored"}
 
+# technologies whose services are discounted by measured quality (ltdi/quality.py: TEST_SETS)
+QUALITY_SCORED = ("mt", "speech_input", "ocr")
+
 
 @lru_cache
 def quality_measures() -> tuple[dict, ...]:
@@ -33,6 +36,16 @@ def services() -> tuple[dict, ...]:
                      for r in csv.DictReader(f))
 
 
+def counted_source(m: dict, cfg: dict) -> bool:
+    """Whether a published figure can change scores: measured independently of the service's maker, in the last
+    quality_max_age years ([dimensions.tech]), and not marked scored=no (shown on language pages only).
+    m: a row of quality.csv, or a service (whose fields for it start quality_)."""
+    by, year = m.get("by", m.get("quality_by")), m.get("year", m.get("quality_year"))
+    max_age = cfg["dimensions"]["tech"].get("quality_max_age")
+    return by == "independent" and m.get("scored") != "no" and (
+        not max_age or not year or int(year) >= int(cfg["meta"]["edition"][:4]) - max_age)
+
+
 @lru_cache
 def load_config() -> dict:
     """methodology.toml, with each technology's services filled in from services.csv:
@@ -45,13 +58,7 @@ def load_config() -> dict:
     for t in techs.values():
         t.update(consumer=[], regional=[], open=[], depth={}, depth_owner={}, quality={})
     num = lambda x: float(x) if "." in x else int(x)
-    # Published quality changes scores only where it was measured independently, and in the last
-    # quality_max_age years ([dimensions.tech]); the site shows only those, too (score.counted_quality).
-    # Results marked scored=no are shown on language pages but never scored
-    max_age = cfg["dimensions"]["tech"].get("quality_max_age")
-    year = int(cfg["meta"]["edition"][:4])
-    counted = lambda sv: sv.get("quality_by") == "independent" and sv.get("scored") != "no" and (
-        not max_age or not sv.get("quality_year") or int(sv["quality_year"]) >= year - max_age)
+    counted = lambda sv: counted_source(sv, cfg)
     for sv in services():
         t = techs[sv["technology"]]
         if sv["role"] == "measured":
@@ -65,8 +72,8 @@ def load_config() -> dict:
             spec = num(sv["depth_max"]) if not sv["depth_min"] else {"min": num(sv["depth_min"]), "max": num(sv["depth_max"])}
             t["depth"][sv["depth"]] = spec
             t["depth_owner"][sv["depth"]] = sv["id"] if sv["depth_scope"] == "service" else None
-        if sv.get("quality") and counted(sv):
-            t["quality"][sv["id"]] = {"indicator": sv["quality"], "poor": num(sv["quality_poor"]), "good": num(sv["quality_good"])}
+        if sv["technology"] in QUALITY_SCORED and sv["role"] != "measured":  # the level quality.counted() works out
+            t["quality"][sv["id"]] = {"indicator": f"{sv['id']}_quality", "poor": 0, "good": 1}
     for t in techs.values():
         for k in ("score_cap", "api_weight"):
             if k in cfg["dimensions"]["tech"]:

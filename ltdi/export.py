@@ -462,6 +462,7 @@ def build(scores: dict) -> dict[str, list[dict]]:
                                               "note": f["note"]})
     labels = {**scores.get("labels", {}), **LABELS}
     svc = {s["id"]: s for s in scores["services"]}
+    labels.setdefault("llm_bouquet_into_english", "Best open-weight language model: BOUQuET translation into English, 2026")
     for s in scores["services"]:
         if s.get("quality"):
             labels.setdefault(s["quality"], f"{s['name']} ({PROVIDERS.get(s['provider'], s['provider'])}): published quality per language")

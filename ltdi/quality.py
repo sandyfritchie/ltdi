@@ -7,11 +7,16 @@ Two sources, one row per service and test set in each:
   data/quality_scores.csv   LTDI's own evaluations, copied from the ltdi-eval repo (results/site/), where the
                             choices between overlapping results are made and the held ones listed
 
-LTDI's own evaluations aren't scored, shown or committed yet (.gitignore): without the file, everything
-here works from the published figures alone.
-
 Bands (config/quality_bands.csv): Good, Fair or Low by measure. Error rates counted in characters (languages
 written without spaces) run at about 40% of those counted in words, so they have marks of their own.
+
+What counts (counted()): one figure per language and service, on the same scale for every service. The score
+takes it as a level from 0 to 1 (level()): 1 at the Good mark, 0.5 at the Low mark, 0 as far again below it.
+  translation, text recognition   LTDI's evaluation on the first of TEST_SETS the service has for the language
+  speech-to-text                  LTDI's evaluation on FLEURS. Everyday speech (GigaSpeechBench) is harder, so its
+                                  figures count only for languages FLEURS lacks, for every service alike
+A published figure fills in where a service has no evaluation, if it was measured independently and is recent
+(quality.csv: by, year, scored).
 
 Run:  python -m ltdi.quality ../ltdi-eval/results/site/quality_scores.csv   copy the evaluations in
 """
@@ -25,11 +30,16 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import CONFIG, DATA
-from .config import quality_measures, services
-from .records import read_dir
+from .config import counted_source, load_config, quality_measures, services
+from .records import Record, read_dir
 
 SCORES = DATA / "quality_scores.csv"
 KEY = ("language", "service", "benchmark")
+# the test sets a technology is scored on, the first one a service has a result for counting
+TEST_SETS = {"mt": ("flores", "bouquet", "ntrex", "salt31"), "speech_input": ("fleurs",), "ocr": ("flores", "bouquet")}
+TEST_NAMES = {"flores": "FLORES+", "bouquet": "BOUQuET", "ntrex": "NTREX-128", "salt31": "SALT-31", "fleurs": "FLEURS"}
+UNITS = {"chrf_into_english": "chrF++ into English", "wer": "% WER", "cer": "% CER"}
+LLM_RESULT = "llm_bouquet_into_english"  # the best open-weight model's translation into English (collectors/bouquet_results.py)
 
 
 @lru_cache
@@ -46,6 +56,64 @@ def band(technology: str, measure: str, value: float) -> str | None:
         return None
     v, good, low = (value, b["good"], b["low"]) if b["higher"] else (-value, -b["good"], -b["low"])
     return "good" if v >= good else "fair" if v >= low else "low"
+
+
+def level(technology: str, measure: str, value: float) -> float:
+    """A figure on the scale the score uses: 1 at the Good mark or better, 0.5 at the Low mark, 0 as far again below it."""
+    b = bands()[technology, measure]
+    return min(1.0, max(0.0, 0.5 + 0.5 * (value - b["low"]) / (b["good"] - b["low"])))
+
+
+def band_of_level(q: float) -> str:
+    """The band a level falls in: the same as band() gives the figure it came from."""
+    return "good" if q >= 1 else "fair" if q >= 0.5 else "low"
+
+
+def counted(records: list[Record], rows: list[dict] | None = None) -> list[Record]:
+    """The figure that counts for each language and service (see the top), as records named <service>_quality
+    whose value is its level. records: LTDI's records, for the published figures; rows: its own evaluations."""
+    rows = evaluations() if rows is None else rows
+    out: dict[tuple[str, str], Record] = {}
+    place = {(t, b): i for t, bs in TEST_SETS.items() for i, b in enumerate(bs)}
+    for e in sorted((e for e in rows if (e["technology"], e["benchmark"]) in place),
+                    key=lambda e: place[e["technology"], e["benchmark"]]):
+        out.setdefault((e["language"], e["service"]), Record(
+            e["language"], f"{e['service']}_quality", level(e["technology"], e["measure"], e["value"]), "level",
+            f"LTDI evaluation on {TEST_NAMES[e['benchmark']]} ({e['run_date'][:4]})", e["url"], e["run_date"],
+            note=f"{e['value']:g} {UNITS[e['measure']]}"))
+    on_fleurs = {e["language"] for e in rows if e["benchmark"] == "fleurs"}
+    tech = {s["id"]: s["technology"] for s in services()}
+    edition = load_config()
+    published = {m["indicator"]: m for m in quality_measures()
+                 if m["indicator"] and tech[m["service"]] in TEST_SETS and counted_source(m, edition)}
+    for r in records:
+        m = published.get(r.indicator)
+        if not m or r.value is None or (m["benchmark"] == "gigaspeechbench" and r.language in on_fleurs):
+            continue
+        measure = {"% WER": "wer", "% CER": "cer"}.get(r.unit)
+        poor, good = float(m["poor"]), float(m["good"])
+        q = level(tech[m["service"]], measure, r.value) if measure else min(1.0, max(0.0, (r.value - poor) / (good - poor)))
+        out.setdefault((r.language, m["service"]), Record(
+            r.language, f"{m['service']}_quality", q, "level", r.source, r.url, r.retrieved, note=f"{r.value:g} {r.unit}"))
+    return list(out.values())
+
+
+def labels(facts: dict[str, Record], cfg: dict) -> dict[str, str]:
+    """{technology: "good", "fair", "low" or "none" (not measured)} for a language, for each technology with bands
+    that a commercial service offers: the best measured of those services. Language models take the best open-weight
+    model's translation into English instead (commercial ones have no published per-language results), listed or not."""
+    out = {}
+    for name, t in cfg["dimensions"]["tech"]["technologies"].items():
+        offered = [i for i in (*t.get("consumer", []), *t.get("regional", [])) if i in facts and facts[i].value]
+        if name in TEST_SETS:
+            q = [facts[f"{i}_quality"].value for i in offered if f"{i}_quality" in facts]
+            if offered:
+                out[name] = band_of_level(max(q)) if q else "none"
+        elif name == "llm":
+            f = facts.get(LLM_RESULT)
+            if f or offered:
+                out[name] = band("llm", "chrf_into_english", f.value) if f else "none"
+    return out
 
 
 def evaluations(path: Path = SCORES) -> list[dict]:

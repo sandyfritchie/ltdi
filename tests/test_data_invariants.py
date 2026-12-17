@@ -27,7 +27,7 @@ def test_every_scored_indicator_is_collected():
     needed = set(cfg["dimensions"]["data"]["indicators"])
     for t in cfg["dimensions"]["tech"]["technologies"].values():
         needed |= set(t.get("consumer", [])) | set(t.get("open", [])) | set(t.get("measured", {})) \
-            | set(t.get("regional") or []) | set(t.get("depth", {})) | {q["indicator"] for q in t.get("quality", {}).values()}
+            | set(t.get("regional") or []) | set(t.get("depth", {}))  # (a service's quality level is worked out, not collected: ltdi/quality.py)
         if "indicator" in t:
             needed.add(t["indicator"])
         if "also" in t:  # locale's SIL credit

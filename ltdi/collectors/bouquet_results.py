@@ -6,6 +6,8 @@ on the BOUQuET sentence-level benchmark (854 sentences across 8 domains and regi
 
   mt_madlad_bouquet_chrf   ChrF++ from English for Google's MADLAD-400 (10B MT), measured
                            independently by Meta in 2026, for languages MADLAD-400 covers.
+  llm_bouquet_into_english Best ChrF++ into English among the same six LLMs: the language model label
+                           (Good, Fair or Low; ltdi/quality.py). Not scored.
   llm_bouquet              Best ChrF++ from English among six independently evaluated
                            non-Meta frontier and open LLMs (Qwen3.5 397B, Gemma 4 31B,
                            Command A+, DeepSeek-V4 Pro, Kimi K3.1 Pro, GPT-OSS 120B).
@@ -50,13 +52,14 @@ MADLAD_MODEL = "madlad400-10b-mt"
 NOT_COMPARABLE = {"hans", "hant", "hani", "jpan", "kore", "hang"}
 
 
-def _code(label: str, scripts: dict[str, list[str]]) -> str | None:
-    """Resolve a BOUQuET language_Script(_dialect) tag if it matches the language's main script."""
+def _code(label: str, scripts: dict[str, list[str]], into_english: bool = False) -> str | None:
+    """Resolve a BOUQuET language_Script(_dialect) tag if it matches the language's main script. The scripts
+    chrF++ can't compare are left out, except into English, where the text scored is English for every language."""
     parts = label.split("_")
     if len(parts) < 2:
         return None
     iso, sc = parts[0].lower(), parts[1].lower()
-    if sc in NOT_COMPARABLE:
+    if sc in NOT_COMPARABLE and not into_english:
         return None
     code = to_ltdi(f"{iso}-{sc}") or to_ltdi(iso)
     if not code or code not in scripts:
@@ -67,14 +70,15 @@ def _code(label: str, scripts: dict[str, list[str]]) -> str | None:
     return code
 
 
-def _scores(model: str, scripts: dict[str, list[str]]) -> dict[str, float]:
-    """{LTDI code: best eng_Latn -> X ChrF++} for one BOUQuET leaderboard model."""
+def _scores(model: str, scripts: dict[str, list[str]], into_english: bool = False) -> dict[str, float]:
+    """{LTDI code: best eng_Latn -> X ChrF++} for one BOUQuET leaderboard model, or X -> eng_Latn."""
     text = fetch_text(RAW.format(model))
     out: dict[str, float] = {}
+    english, other = ("tgt_lang", "src_lang") if into_english else ("src_lang", "tgt_lang")
     for r in csv.DictReader(io.StringIO(text)):
-        if r.get("src_lang") != "eng_Latn" or r.get("tgt_lang") == "eng_Latn":
+        if r.get(english) != "eng_Latn" or r.get(other) == "eng_Latn":
             continue
-        c = _code(r["tgt_lang"], scripts)
+        c = _code(r[other], scripts, into_english)
         if not c or not r.get("chrfpp"):
             continue
         v = float(r["chrfpp"])
@@ -101,16 +105,18 @@ def collect() -> list[Record]:
                 note="English to target ChrF++ on BOUQuET (854 sentences across 8 domains), evaluated by Meta",
             ))
 
-    # 2. Best independently evaluated non-Meta LLM per language, whatever it is (see offered_from_min)
-    best_llm: dict[str, tuple[float, str]] = {}
-    for model, label in LLM_MODELS.items():
-        for c, v in _scores(model, scripts).items():
-            if v > best_llm.get(c, (-1.0, ""))[0]:
-                best_llm[c] = (v, label)
-    for c, (v, label) in sorted(best_llm.items()):
-        out.append(Record(
-            c, "llm_bouquet", round(v, 1), "chrF++",
-            f"BOUQuET: {label} ({RETRIEVED_YEAR})", PAGE,
-            note="English to target ChrF++ on BOUQuET (854 sentences across 8 domains), best of six non-Meta models evaluated by Meta",
-        ))
+    # 2. Best independently evaluated non-Meta LLM per language, whatever it is (see offered_from_min), each way
+    for ind, into, unit, way in (("llm_bouquet", False, "chrF++", "English to target ChrF++"),
+                                 ("llm_bouquet_into_english", True, "chrF++ into English", "ChrF++ into English")):
+        best_llm: dict[str, tuple[float, str]] = {}
+        for model, label in LLM_MODELS.items():
+            for c, v in _scores(model, scripts, into).items():
+                if v > best_llm.get(c, (-1.0, ""))[0]:
+                    best_llm[c] = (v, label)
+        for c, (v, label) in sorted(best_llm.items()):
+            out.append(Record(
+                c, ind, round(v, 2 if into else 1), unit,  # two places into English, so rounding never crosses a mark
+                f"BOUQuET: {label} ({RETRIEVED_YEAR})", PAGE,
+                note=f"{way} on BOUQuET (854 sentences across 8 domains), best of six non-Meta models evaluated by Meta",
+            ))
     return out

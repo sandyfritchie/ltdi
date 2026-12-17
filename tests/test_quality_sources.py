@@ -7,7 +7,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from ltdi import DATA, quality
-from ltdi.config import quality_measures, services
+from ltdi.config import load_config, quality_measures, services
+from ltdi.records import Record
+from ltdi.score import coverage
 
 
 class QualitySourceTests(unittest.TestCase):
@@ -71,11 +73,53 @@ class EvaluationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.read("aa,mt,mt_x,flores,c,50\naa,mt,mt_x,flores,c,51\n")
 
-    @unittest.skipUnless(quality.SCORES.exists(), "LTDI's own evaluations aren't committed yet")
     def test_a_service_holds_figures_from_several_test_sets(self):
         f = quality.figures()
         for lang in ("cmn", "en", "fil", "id", "ja", "ko", "ms", "th", "vi", "yue"):
             self.assertLessEqual({"gigaspeechbench", "fleurs"}, set(f[lang, "asr_google"]), lang)
+
+
+def ev(lang, tech, service, bench, measure, value):
+    return dict(language=lang, technology=tech, service=service, benchmark=bench, measure=measure, value=value, run_date="2026-12-16", url="")
+
+
+class CountedTests(unittest.TestCase):
+    """Which figure counts for a service, and what it does to the language."""
+
+    def levels(self, records=(), rows=()):
+        return {(r.language, r.indicator): r.value for r in quality.counted(list(records), list(rows))}
+
+    def test_level_and_band_agree(self):
+        for t, m, vals in (("mt", "chrf_into_english", (20, 35, 44.99, 45, 54.99, 55, 80)), ("speech_input", "wer", (0, 10, 10.01, 30, 30.01, 60)),
+                           ("speech_input", "cer", (4, 4.01, 12, 12.01, 25)), ("ocr", "cer", (2, 2.01, 11, 11.01, 40))):
+            for v in vals:
+                self.assertEqual(quality.band_of_level(quality.level(t, m, v)), quality.band(t, m, v), (t, m, v))
+
+    def test_first_test_set_counts(self):
+        rows = [ev("aa", "mt", "mt_google", "bouquet", "chrf_into_english", 80), ev("aa", "mt", "mt_google", "flores", "chrf_into_english", 45)]
+        self.assertEqual(self.levels(rows=rows), {("aa", "mt_google_quality"): 0.5})
+
+    def test_everyday_speech_counts_only_where_fleurs_has_no_language(self):
+        gsb = [Record(l, "asr_google_gsb_err", 50, "% WER", "GigaSpeechBench (2026)", "") for l in ("aa", "bb")]
+        rows = [ev("aa", "speech_input", "asr_amazon", "fleurs", "wer", 10)]
+        self.assertEqual(self.levels(gsb, rows), {("aa", "asr_amazon_quality"): 1, ("bb", "asr_google_quality"): 0})
+
+    def test_makers_own_figures_dont_count(self):
+        own = [Record("aa", "asr_elevenlabs_wer", 50, "% WER", "ElevenLabs (2026)", "")]
+        self.assertEqual(self.levels(own), {})
+
+    def test_label_is_the_best_commercial_services(self):
+        cfg = load_config()
+        on = {i: Record("aa", i, 1, "bool", "", "") for i in ("mt_google", "mt_azure", "mt_open_nllb", "asr_google")}
+        level = {i: Record("aa", i, v, "level", "", "") for i, v in (("mt_google_quality", 0.2), ("mt_azure_quality", 0.6), ("mt_open_nllb_quality", 1))}
+        self.assertEqual(quality.labels({**on, **level}, cfg), {"mt": "fair", "speech_input": "none"})
+
+    def test_low_quality_is_never_well_served(self):
+        cfg = load_config()
+        facts = {i: Record("aa", i, 1, "bool", "", "") for i in ("mt_google", "mt_azure", "mt_amazon", "mt_deepl")}
+        self.assertEqual(coverage(facts, cfg, 0.9)["under"]["mt"], "w")
+        facts["mt_google_quality"] = Record("aa", "mt_google_quality", 0.4, "level", "", "")
+        self.assertEqual(coverage(facts, cfg, 0.9)["under"]["mt"], "q")
 
 
 if __name__ == "__main__":
