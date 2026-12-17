@@ -742,7 +742,7 @@ nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--
 .otile.ocard { gap: 3px; padding: 10px 12px 12px; border-left-width: 1px; border-left-color: var(--rule); background: var(--surface); }
 .otile.ocard .dt-h b { padding-inline-end: 0; }
 /* a title on two lines: its icon and effort letter stay on the first line, where they are on every other tile */
-.otile.ocard .dt-h { align-items: flex-start; } .otile.ocard .dt-h .ticon { margin-top: 1.5px; }
+.otile.ocard .dt-h { align-items: flex-start; } .otile .whole { white-space: nowrap; } .otile.ocard .dt-h .ticon { margin-top: 1.5px; }
 .otile.ocard .osize { position: static; margin-left: auto; font: 600 13px/1.5 var(--font-body); color: var(--c); }
 .otile.ocard .ticon { width: 18px; height: 18px; }
 a.otile.ocard:hover b { text-decoration: none; }
