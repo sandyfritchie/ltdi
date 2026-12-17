@@ -940,11 +940,13 @@ export function brief(fact) {
   return rest ? `${head}, ${avail(rest)}` : head;
 }
 
+// hyphenated words (speech-to-text) move to the next line whole, not broken at a hyphen
+const whole = h => h.replace(/[^\s<>]+-[^\s<>]+/g, w => `<span class="whole">${w}</span>`);
 function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
   // the technology's icon by the title, as on the technology tiles; the figure only
   const card = o => `<a class="otile ocard" href="#opp-${o.id}">
-      <span class="dt-h">${TICON[o.technology] || ''}<b>${esc(o.short || o.title)}</b><span class="osize" title="Estimated effort from open resources"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORT_NAME[o.size] || ''} effort</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
+      <span class="dt-h">${TICON[o.technology] || ''}<b>${whole(esc(o.short || o.title))}</b><span class="osize" title="Estimated effort from open resources"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORT_NAME[o.size] || ''} effort</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
   const open = panelOpen.has('opps');
   return `<section class="dim lpanel opps-panel${open ? ' open' : ''}" data-panel="opps" style="--c:var(--opp)">
     ${panelFace('Opportunities', os.length.toLocaleString(), oppIcons(os), open)}<div class="lp-full"${open ? '' : ' hidden'}>

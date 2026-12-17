@@ -141,7 +141,7 @@ export async function need(...codes) {
       return { ...withRule(o, c), kit: o.kit.map(([i, size]) => ({ ...RES[i], id: i, size, ...kitLink(c, i) })) }; });
   }));
 }
-function pickMatches(q) {
+export function pickMatches(q) {
   q = q.trim().toLowerCase();
   if (!q) return [];
   const rank = l => {
@@ -159,17 +159,29 @@ function pickMatches(q) {
     .sort((x, y) => x[0] - y[0] || (y[1].speakers || 0) - (x[1].speakers || 0)).slice(0, 12)
     .map(([r, l]) => ({ l, also: r === 4 ? 'also ' + altNames(l).find(x => x.toLowerCase().includes(q)) : r === 5 ? 'including ' + varHit(l, q) : null }));
 }
+let navPhrase = null;
+export function setNavPhrase(fn) { navPhrase = fn; }
 (function wirePickers() {
   const listOf = inp => document.getElementById(inp.id + '-list');
   const close = inp => { const ul = listOf(inp); if (ul) { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); } inp.removeAttribute('aria-activedescendant'); };
-  const choose = (inp, { l }) => { inp.value = `${l.name} (${l.code})`; close(inp); inp.dispatchEvent(new Event('change', { bubbles: true })); };
+  const choose = (inp, item) => {
+    if (item.hash) { inp.value = ''; if (navMode === 'filter' && navFilter) navFilter(''); close(inp); inp.blur(); go(item.hash); return; }
+    const { l } = item;
+    inp.value = `${l.name} (${l.code})`; close(inp); inp.dispatchEvent(new Event('change', { bubbles: true }));
+  };
   const show = inp => {
-    const ul = listOf(inp), found = pickMatches(inp.value);
+    const ul = listOf(inp), langHits = pickMatches(inp.value);
+    const phrase = inp.id === 'go' && navPhrase ? navPhrase(inp.value, langHits) : null;
+    // on the Ranking the box filters the list by name as you type: its list offers only a phrase's filters
+    const filtering = inp.id === 'go' && navMode === 'filter';
+    const found = filtering ? (phrase ? [phrase] : []) : phrase ? (phrase.first ? [phrase, ...langHits] : [...langHits, phrase]) : langHits;
     ul._found = found; ul._active = found.length ? 0 : -1;
-    ul.innerHTML = found.map(({ l, also }, i) => `<li role="option" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${esc(l.name)}
-      <span class="auto">${also ? esc(also) : esc(l.autonym && l.autonym !== l.name ? l.autonym : '')} [${l.code}]</span></li>`).join('')
+    ul.innerHTML = found.map((item, i) => item.hash
+      ? `<li role="option" class="pick-filter" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}"><span class="pf-tag">Filter Ranking</span> ${item.html} <span class="auto">${item.count.toLocaleString()} ${item.count === 1 ? 'language' : 'languages'}</span></li>`
+      : `<li role="option" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${esc(item.l.name)}
+      <span class="auto">${item.also ? esc(item.also) : esc(item.l.autonym && item.l.autonym !== item.l.name ? item.l.autonym : '')} [${item.l.code}]</span></li>`).join('')
       || '<li class="none" aria-disabled="true">No language found</li>';
-    ul.hidden = !inp.value.trim();
+    ul.hidden = !inp.value.trim() || (filtering && !found.length);
     inp.setAttribute('aria-expanded', String(!ul.hidden));
     // the highlighted choice (the first), for screen readers as for sight
     if (!ul.hidden && found.length) inp.setAttribute('aria-activedescendant', `${inp.id}-o0`); else inp.removeAttribute('aria-activedescendant');
@@ -180,14 +192,14 @@ function pickMatches(q) {
     ul.querySelectorAll('li[role=option]').forEach((li, i) => li.setAttribute('aria-selected', String(i === ul._active)));
     const li = ul.children[ul._active]; li.scrollIntoView({ block: 'nearest' }); inp.setAttribute('aria-activedescendant', li.id);
   };
-  document.addEventListener('input', e => { if (e.target.matches?.('input.pick') && !(e.target.id === 'go' && navMode === 'filter')) show(e.target); });
+  document.addEventListener('input', e => { if (e.target.matches?.('input.pick')) show(e.target); });
   document.addEventListener('keydown', e => {
     const inp = e.target; if (!inp.matches?.('input.pick')) return;
     const ul = listOf(inp);
-    if (inp.id === 'go' && navMode === 'filter') return;
+    if (inp.id === 'go' && navMode === 'filter' && ul.hidden) return;
     if (e.key === 'ArrowDown') { e.preventDefault(); ul.hidden ? show(inp) : move(inp, 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(inp, -1); }
-    else if (e.key === 'Enter') { const l = ul?._found?.[ul._active]; if (!ul.hidden && l) { e.preventDefault(); choose(inp, l); } }
+    else if (e.key === 'Enter') { const item = ul?._found?.[ul._active]; if (!ul.hidden && item) { e.preventDefault(); choose(inp, item); } }
     else if (e.key === 'Escape') close(inp);
   });
   document.addEventListener('mousedown', e => {
@@ -204,22 +216,21 @@ const pickedCode = v => { const m = /\(([^()]+)\)\s*$/.exec(v || ''); return m &
 //   filter   the ranking: filters the list as you type, no drop-down (navFilter redraws it)
 //   opps     opportunities: the drop-down's choice filters them to that language
 //   map      charts: the choice is found on the map
-//   go       anywhere else: the choice's page opens
+//   go       anywhere else: the choice's page opens (or a filter phrase opens Ranking)
 let navMode = 'go', navFilter = null;
 export function navBox(mode, placeholder, value = '') {
   const inp = document.getElementById('go');
   navMode = mode; navFilter = null;
   inp.placeholder = placeholder; inp.setAttribute('aria-label', placeholder);
-  inp.setAttribute('role', mode === 'filter' ? 'searchbox' : 'combobox');
   inp.value = value;
   const ul = document.getElementById('go-list'); ul.hidden = true;
-  // a combobox says whether its list is open; a plain search box has no list
+  // a combobox in every view: on the Ranking its list opens only for a phrase's filters
   inp.removeAttribute('aria-activedescendant');
-  if (mode === 'filter') { inp.removeAttribute('aria-expanded'); inp.removeAttribute('aria-controls'); inp.removeAttribute('aria-autocomplete'); }
-  else { inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-controls', 'go-list'); inp.setAttribute('aria-autocomplete', 'list'); }
+  inp.setAttribute('aria-expanded', 'false');
 }
 document.getElementById('go').addEventListener('input', e => {
-  if (navMode === 'filter' && navFilter) navFilter(e.target.value);
+  // a phrase that reads as filters ("Kenya no ASR") doesn't also filter the list by name: its choice opens below
+  if (navMode === 'filter' && navFilter) { const v = e.target.value, ph = navPhrase && navPhrase(v, pickMatches(v)); navFilter(ph && ph.first ? '' : v); }
   if (navMode === 'opps' && !e.target.value && /^opportunities-/.test(curRoute())) go('opportunities');  // cleared: all again
   if (navMode === 'map' && !e.target.value && document.getElementById('worldmap')) { setMapFocus(null); const y = scrollY; mapPage(); scrollTo(0, y); }  // cleared: the whole map
 });

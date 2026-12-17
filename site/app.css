@@ -166,7 +166,7 @@ button.reset[hidden] { display: none; }
 .msel-pop label i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 .msel-pop label .ticon { width: 16px; height: 16px; color: var(--muted); }
 .msel-st { padding-bottom: 4px; margin-bottom: 4px; border-bottom: 1px solid var(--rule); }
-.msel-pop i.st-on { background: var(--pv-on); } .msel-pop i.st-pale { background: var(--pv-pale); } .msel-pop i.st-off { background: #c62828; }
+.msel-pop i.st-on { background: var(--pv-on); } .msel-pop i.st-pale { background: var(--pv-pale); } .msel-pop i.st-off { background: #c62828; } .msel-pop i.st-gap { box-shadow: inset 0 0 0 2px #c62828; }
 .msel-clear { display: block; width: 100%; margin-top: 4px; padding: 6px 8px; font: 13px var(--font-body); color: var(--accent, var(--muted));
   background: none; border: 0; border-top: 1px solid var(--rule); text-align: left; cursor: pointer; }
 /* The filters, in a panel over the content on the left, shown and hidden by the button beside the tabs; it
@@ -253,7 +253,7 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 @media (max-width: 640px) { .rsum { padding: 12px 14px; } .rsum-totals b { font-size: 22px; } }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend.tkey { gap: 6px 14px; } .legend.tkey .ticon { width: 14px; height: 14px; color: var(--muted); }
+.legend.tkey { gap: 6px 12px; } .legend.tkey .ticon { width: 14px; height: 14px; color: var(--muted); }
 .legend.ord { display: grid; }  /* two keys in one place (Charts: all providers, or one): the one not in use hidden */
 .legend.ord > .lgset { grid-area: 1 / 1; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .legend.ord > .lgset[aria-hidden="true"] { visibility: hidden; }
@@ -741,6 +741,8 @@ nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--
    the same padding and spacing, the title row with its icon, and the effort letter where they have their score */
 .otile.ocard { gap: 3px; padding: 10px 12px 12px; border-left-width: 1px; border-left-color: var(--rule); background: var(--surface); }
 .otile.ocard .dt-h b { padding-inline-end: 0; }
+/* a title on two lines: its icon and effort letter stay on the first line, where they are on every other tile */
+.otile.ocard .dt-h { align-items: flex-start; } .otile .whole { white-space: nowrap; } .otile.ocard .dt-h .ticon { margin-top: 1.5px; }
 .otile.ocard .osize { position: static; margin-left: auto; font: 600 13px/1.5 var(--font-body); color: var(--c); }
 .otile.ocard .ticon { width: 18px; height: 18px; }
 a.otile.ocard:hover b { text-decoration: none; }
@@ -943,3 +945,36 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 #worldmap .fadeout { fill: var(--surface); fill-opacity: .7; stroke: none; pointer-events: none; }  /* outside the region chosen */
 .about .refs { padding-left: 0; list-style: none; font-size: 14px; line-height: 1.5; }
 .about .refs li { padding-left: 1.5em; text-indent: -1.5em; margin-bottom: 6px; overflow-wrap: anywhere; }  /* hanging indent */
+/* Phrase search in the search box: the Filter Ranking choice */
+.picklist li.pick-filter { border-bottom: 1px solid var(--rule); }
+.picklist .pf-tag { display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--accent); margin-right: 6px; }
+.spk-chip { font-size: 13px; padding: 5px 10px; }
+/* Phrase search guide & playground (#search) */
+.asearch .as-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; max-width: 720px; }
+.asearch .as-form input[type=search] { flex: 1 1 20em; width: auto; font-size: 16px; padding: 9px 12px; }
+.asearch .as-form .chip { padding: 9px 14px; }
+.asearch .as-form .chip:disabled { opacity: .5; cursor: default; }
+.asearch .as-out { min-height: 4.65em; margin: 10px 0 0; font-size: 15px; line-height: 1.55; max-width: 720px; }
+.asearch .as-k, .pick-filter .as-k { font-weight: 600; }
+.asearch .as-sep, .pick-filter .as-sep { color: var(--muted); }
+.asearch .as-ex { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 0; font-size: 14px; color: var(--muted); max-width: 720px; }
+.asearch .as-ex .chip { font-weight: 500; }
+.asearch .as-guide { max-width: 720px; margin-top: 6px; }
+.asearch .as-guide th { width: 8.5em; vertical-align: top; padding: 10px 12px 10px 0; text-align: left; }
+.asearch .as-guide td { vertical-align: top; padding-left: 0; line-height: 1.5; }
+.asearch .muted { color: var(--muted); }
+.asearch .as-guide tr:last-child th { border-bottom: 0; }
+/* The technology filter: a row per technology, its icon showing the status chosen (as in the Technology
+   support column); a key of the statuses above */
+.techpop .tkey { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 4px 8px 8px; font-size: 12.5px; color: var(--muted); }
+.techpop .tkey span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.techpop .tkey span[hidden] { display: none; }
+.techpop .tkey i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.techpop .trow { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px; border: 0; border-radius: 5px; background: none;
+  color: var(--ink); font: 14px var(--font-body); text-align: left; cursor: pointer; white-space: nowrap; }
+.techpop .trow:hover { background: var(--bg); }
+.techpop .trow:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.techpop .trow .pv-i .ticon { width: 14px; height: 14px; }
+.pv-i.any { background: none; box-shadow: inset 0 0 0 1px var(--rule); color: var(--muted); }
+.pv-i.gap { background: none; box-shadow: inset 0 0 0 2px #c62828; color: #c62828; }
