@@ -37,7 +37,7 @@
     --on-full: #0d2a4d; --on-part: #0d2a4d; --on-open: #ffffff;
     --pct-4: #7fb0ee; --pct-3: #a6c8f2; --pct-2: #e9a061; --pct-1: #f27f52;
   --t-vh: #2a6cc0; --t-h: #4b94e8; --t-m: #8db8ea; --t-lc: #e9a061; --t-lk: #dc8d4b; --t-lo: #cf7b36; --t-ld: #a9410f; --t-ln: #4f5a57;
-  --t-l: #a9410f; --t-none: #f4f6f5; --t-none-edge: #f4f6f5; --t-none-op: 0.45; --land: #26302d;
+  --t-l: #a9410f; --t-none: #f4f6f5; --t-none-edge: #f4f6f5; --t-none-op: 0.45; --t-nil-op: 0.2; --land: #26302d;
     --prov-anthropic: #8fd3f5; --prov-apple: #3fb59a; --prov-openai: #6e7b88; --prov-microsoft: #f5d86a; --prov-meta: #f08c45; --prov-google: #d9505e; --prov-deepl: #f1a3c8; --prov-mistral: #3d6fd1; --prov-alibaba: #a8663a; --prov-amazon: #8fcf5a; --prov-open: #c3b28f; --prov-elevenlabs: #b43b7d; --prov-speechmatics: #4169b1; --prov-abbyy: #bf3a3a; --prov-cohere: #497263; --prov-xai: #7160a7; --prov-samsung: #425ae7; --prov-intron: #8254a8; --prov-tilde: #62a9be; --prov-reverie: #e09c5a; --prov-lesan: #7fb87c; --prov-mcgill: #b5647f;
   }
 }
@@ -50,7 +50,7 @@
   --on-full: #0d2a4d; --on-part: #0d2a4d; --on-open: #ffffff;
   --pct-4: #7fb0ee; --pct-3: #a6c8f2; --pct-2: #e9a061; --pct-1: #f27f52;
   --t-vh: #2a6cc0; --t-h: #4b94e8; --t-m: #8db8ea; --t-lc: #e9a061; --t-lk: #dc8d4b; --t-lo: #cf7b36; --t-ld: #a9410f; --t-ln: #4f5a57;
-  --t-l: #a9410f; --t-none: #f4f6f5; --t-none-edge: #f4f6f5; --t-none-op: 0.45; --land: #26302d;
+  --t-l: #a9410f; --t-none: #f4f6f5; --t-none-edge: #f4f6f5; --t-none-op: 0.45; --t-nil-op: 0.2; --land: #26302d;
     --prov-anthropic: #8fd3f5; --prov-apple: #3fb59a; --prov-openai: #6e7b88; --prov-microsoft: #f5d86a; --prov-meta: #f08c45; --prov-google: #d9505e; --prov-deepl: #f1a3c8; --prov-mistral: #3d6fd1; --prov-alibaba: #a8663a; --prov-amazon: #8fcf5a; --prov-open: #c3b28f; --prov-elevenlabs: #b43b7d; --prov-speechmatics: #4169b1; --prov-abbyy: #bf3a3a; --prov-cohere: #497263; --prov-xai: #7160a7; --prov-samsung: #425ae7; --prov-intron: #8254a8; --prov-tilde: #62a9be; --prov-reverie: #e09c5a; --prov-lesan: #7fb87c; --prov-mcgill: #b5647f;
 }
 body { background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font-body); }
@@ -730,6 +730,10 @@ a.otile:hover b { text-decoration: underline; }
 .seg:first-child { border-radius: 4px 0 0 4px; } .seg:last-child { border-radius: 0 4px 4px 0; } .seg:only-child { border-radius: 4px; }
 .seg.full { background: var(--ord-full); color: var(--on-full); } .seg.part { background: var(--ord-part); color: var(--on-part); }
 .seg.open { background: var(--ord-open); color: var(--on-open); } .seg.none { background: var(--ord-none); color: var(--muted); }
+/* quality bars and their key: the labels' colours, Not measured grey */
+.seg.qgood, .sw.qgood { background: var(--q-good); color: var(--surface); } .seg.qfair, .sw.qfair { background: var(--q-fair); color: #241a05; }
+.seg.qlow, .sw.qlow { background: var(--q-low); color: var(--surface); } .seg.qnone, .sw.qnone { background: var(--ord-none); color: var(--muted); }
+.seg-pad { min-width: 0; }
 .maphead { flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
 .maphead h3 { margin: 0; }
 /* the map's description sits under the map, so its length never moves the map, and runs two thirds of its width */
@@ -740,6 +744,7 @@ a.otile:hover b { text-decoration: underline; }
 .mapmode { margin: 0; }
 .mapopts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .mapopts .switch { font-size: 14px; white-space: normal; }  /* the long label wraps on a narrow phone */
+.mapopts select { width: 15em; max-width: 100%; }  /* the same width whichever colouring is chosen */
 .areas path { stroke: none; cursor: pointer; outline: none; }
 .areas path:hover { fill-opacity: 0.85; }
 .mapwrap { position: relative; border-radius: 6px; overflow: hidden; touch-action: none; }

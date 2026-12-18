@@ -1,6 +1,6 @@
 // ----------------------------------------------------------------- charts
 import {
-  $, ALL, BY, CFG, abbrev, DATA, HIST, LANGS, LH, REGION_OF, curRoute, curView, esc, getJSON, go, navBox, people, tierOf
+  $, ALL, BY, CFG, abbrev, DATA, HIST, LANGS, LH, REGION_OF, bestMeasured, curRoute, curView, esc, getJSON, go, navBox, people, tierOf
 } from './core.js';
 import {
   COUNTRY_REGION, FAMILIES, REGIONS, SCRIPTS, areaLabels, inFamily, inScript, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, rankLabel, regionFrame, regionPicker, regionSel, reopen,
@@ -58,6 +58,7 @@ export const levelOf = (l, key) => l.levels[key];  // worked out when scoring: f
 export let provider = 'All';
 const SERIES_PROV = { deepl: 'deepl', open_mt: 'open', open_asr: 'open' };  // on Charts, open models count under Open source
 let histMode = 'langs';
+let qProvTech = 'mt';  // the technology the quality-by-provider chart shows
 let stripMode = 'all';
 let STRIP = [];  // the region chart's dots: {x, y, r, l, tip}  // the region chart: every language spoken in a region, or only those from it  // the growth charts count languages, or their speakers
 const offers = (l, id) => l._offers.has(id);
@@ -128,6 +129,14 @@ export function onMap(l) { return mapMajors || !MAP_MAJORS.has(l.code) || l.code
 let mapView = null;  // the map's zoom, kept while the map page redraws (switching areas and dots, say)
 // Map view: the areas where languages are spoken, shaded by tier (Glottography), or a dot per language
 let mapMode = 'areas';
+// The map's colours: each language's tier, or its quality label for one technology (ltdi/quality.py: labels),
+// with Not offered for a language no labelled service offers
+let mapColour = 'tier';
+const MAP_COLOURS = [['tier', 'Tier'], ['mt', 'Translation quality'], ['speech_input', 'Speech-to-text quality'], ['ocr', 'Text recognition quality'], ['llm', 'Language model quality']];
+const QKEYS = ['good', 'fair', 'low', 'nm', 'nil'];  // nm: not measured ('none' is the land with no area, in the shares)
+const QLABEL = { good: 'Good', fair: 'Fair', low: 'Low', nm: 'Not measured', nil: 'Not offered' };
+const QCOL = { good: '--q-good', fair: '--q-fair', low: '--q-low', nm: '--t-ln', nil: '--t-none' };
+const QTECH = { mt: 'Translation', speech_input: 'Speech-to-text', ocr: 'Text recognition', llm: 'Language models' };
 export let AREAS = GEO && GEO.areas;  // embedded with the basemap
 // Natural Earth 50m outlines (data/borders.json), fetched the first time the map is zoomed to chosen
 // countries; until they arrive the world map's own (110m) are drawn, then the map redraws in place
@@ -191,7 +200,7 @@ function countLandShares(ls, tierKey, frame, keys) {
 // The key's items keep their places whichever view is shown (areas or languages) and whatever is filtered:
 // one slot each, sized for its longest wording and number, on one line where there's room
 const keyCanvas = document.createElement('canvas').getContext('2d');
-const keyCols = (keys, labels) => {
+const keyCols = () => {
   keyCanvas.font = `12px ${getComputedStyle(document.body).fontFamily}`;
   const w = t => keyCanvas.measureText(String(t)).width;
   // the widest number each slot shows: its share of land, or its count of languages unfiltered (the most)
@@ -200,7 +209,10 @@ const keyCols = (keys, labels) => {
   const unscored = GEO ? Math.max(0, GEO.points.length - LANGS.length) : 99999;
   const slot = (t, n) => Math.ceil(12 + 6 + w(t) + 6 + n + 4);  // dot, label, number, a little to spare
   const last = Math.max(slot('No mapped area', w('100%')), slot('Not scored', w(unscored.toLocaleString())));
-  return `grid-template-columns: ${[...keys.map(c => slot(labels[c], num(c))), last].map(x => `minmax(0, ${x}fr)`).join(' ')}`;
+  // the tiers' slots and the quality labels' in the same places, each as wide as the wider of the two
+  const tiers = [...TIER_KEYS.map(([c]) => slot(TIER_LABEL[c], num(c))), last];
+  const quality = [...QKEYS.map(c => slot(QLABEL[c], Math.max(w('100%'), w(LANGS.length.toLocaleString())))), last];
+  return `grid-template-columns: ${tiers.map((x, i) => Math.max(x, quality[i] || 0)).map(x => `minmax(0, ${x}fr)`).join(' ')}`;
 };
 function mapSection() {
   if (!GEO) return '';
@@ -214,19 +226,23 @@ function mapSection() {
   const r0 = Math.max(1.7, 0.9 / px), rs = many ? Math.max(3, 2.2 / px) : Math.max(6.5, 4.5 / px), sw = many ? Math.max(0.6, 0.5 / px) : Math.max(1.6, 1.1 / px);
   mapR = { r0, rs, sw };
   const bgPath = bgDots(bg, r0);
-  // coloured by tier (the provider filter is for the Charts)
-  const val = l => l.ltdi, tierKey = l => tierOf(l)[0];
-  const tip = l => `LTDI ${l.ltdi.toFixed(3)} · ${tierOf(l)[1]} · rank ${rankLabel(l)}`;
+  // coloured by tier, or by one technology's quality label (the provider filter is for the Charts)
+  const Q = mapColour !== 'tier';
+  const val = l => l.ltdi, tierKey = Q ? l => ({ none: 'nm' })[l.quality[mapColour]] || l.quality[mapColour] || 'nil' : l => tierOf(l)[0];
+  const colour = c => Q ? QCOL[c] : TIERC[c];
+  const tip = l => `LTDI ${l.ltdi.toFixed(3)} · ${tierOf(l)[1]} · rank ${rankLabel(l)}${Q ? `<br>${QTECH[mapColour]}: ${QLABEL[tierKey(l)]}` : ''}`;
   const dots = LANGS.filter(l => pt[l.code] && onMap(l)).sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || val(a) - val(b)).map(l => {
     const c = tierKey(l), p = pt[l.code];
     // out of the tab order (thousands of dots): from the keyboard, the search box above finds a language here
-    return `<a href="${LH(l.code)}" tabindex="-1"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${TIERC[c]})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"
+    return `<a href="${LH(l.code)}" tabindex="-1"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${colour(c)})" stroke="var(${c === 'nil' ? '--t-none-edge' : '--surface'})" stroke-width="${sw.toFixed(1)}"
       opacity="${inView(l) ? 1 : 0.25}" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/></a>`;
   }).join('');
-  const keys = TIER_KEYS.map(([k]) => k);
+  const keys = Q ? QKEYS : TIER_KEYS.map(([k]) => k);
   const counts = Object.fromEntries(keys.map(k => [k, 0]));
   LANGS.filter(l => inView(l) && onMap(l)).forEach(l => counts[tierKey(l)]++);  // as drawn: the big languages too only when shown
-  const legendLabels = TIER_LABEL;
+  const legendLabels = Q ? QLABEL : TIER_LABEL;
+  // the slots the tiers' key has and the quality key hasn't, kept empty so the key is the same height
+  const spare = '<span aria-hidden="true">&nbsp;</span>'.repeat(TIER_KEYS.length - keys.length);
   const areasOn = mapMode === 'areas' && AREAS;
   const toggle = AREAS ? `<div class="chips mapmode" role="group" aria-label="Map view">
       <button type="button" class="chip" data-mode="areas" aria-pressed="${!!areasOn}">Areas</button>
@@ -244,13 +260,15 @@ function mapSection() {
     const drawn = withArea.sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || order[tierKey(a)] - order[tierKey(b)] || (AREAS.area[b.code] || 0) - (AREAS.area[a.code] || 0));
     const top = new Map(drawn.map(l => [AREAS.paths[l.code], l.code]));
     layer = `<g class="areas${mapFocus ? ' focusing' : ''}">${drawn.filter(l => top.get(AREAS.paths[l.code]) === l.code).map(l =>
-      `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${TIERC[tierKey(l)]})" fill-opacity="0.5" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/>`).join('')}</g>`;
+      `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${colour(tierKey(l))})" fill-opacity="0.5"${tierKey(l) === 'nil' ? ' style="fill-opacity:var(--t-nil-op, 0.5)"' : ''} data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/>`).join('')}</g>`;
     const sh = tierLandShares(withArea, tierKey, frame && frame.outline, keys), pct = v => v == null ? '' : `<span class="n">${v > 0 && v < 0.01 ? '<1' : Math.round(v * 100)}%</span>`;
-    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${TIERC[c]})"></i>${legendLabels[c]}${sh ? pct(sh[c]) : ''}</span>`).join('')}
+    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})${c === 'nil' ? ';box-shadow:inset 0 0 0 1px var(--t-none-edge)' : ''}"></i>${legendLabels[c]}${sh ? pct(sh[c]) : ''}</span>`).join('')}${spare}
       ${sh ? `<span><i class="dot" style="background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>No mapped area${pct(sh.none)}</span>` : ''}`;
   } else {
-    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${TIERC[c]})"></i>${legendLabels[c]}<span class="n">${counts[c].toLocaleString()}</span></span>`).join('')}
-      <span><i class="dot" style="background:var(--t-none);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>Not scored<span class="n">${bg.length.toLocaleString()}</span></span>`;
+    // by quality, the languages not scored are among those not offered, drawn the same
+    if (Q) counts.nil += bg.length;
+    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})${c === 'nil' ? ';box-shadow:inset 0 0 0 1px var(--t-none-edge)' : ''}"></i>${legendLabels[c]}<span class="n">${counts[c].toLocaleString()}</span></span>`).join('')}${spare}
+      ${Q ? '<span aria-hidden="true">&nbsp;</span>' : `<span><i class="dot" style="background:var(--t-none);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>Not scored<span class="n">${bg.length.toLocaleString()}</span></span>`}`;
   }
   const F = mapFocus && BY[mapFocus], fp = F && pt[F.code];
   const C = countrySel.size > 0;  // countries chosen: borders, softened areas and the main languages named
@@ -260,8 +278,8 @@ function mapSection() {
   const outside = !C && regionSel.size ? Object.entries(GEO.basemap.countries || {})
     .filter(([c]) => !regionSel.has(REGION_OF[COUNTRY_REGION[c]])).map(([, f]) => f.outline).join('') : '';
   return `<section class="chart">
-    <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><label class="switch"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish, Portuguese and Arabic</label>${toggle}</div></div>
-    <div class="legend map" style="${keyCols(keys, legendLabels)}">${legend}</div>
+    <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><select id="mcolour" aria-label="Colour the map by">${MAP_COLOURS.map(([k, n]) => `<option value="${k}"${k === mapColour ? ' selected' : ''}>${n}</option>`).join('')}</select><label class="switch"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish, Portuguese and Arabic</label>${toggle}</div></div>
+    <div class="legend map" style="${keyCols()}">${legend}</div>
     <div class="mapwrap"><div class="mapctl">
         <button type="button" id="zin" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="zreset" class="reset" aria-label="Reset zoom" title="Reset">⟲</button>
       </div><svg id="worldmap"${F ? ' class="focusing"' : ''} viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Map of ${GEO.points.length} languages; ${LANGS.length} scored">
@@ -274,7 +292,7 @@ function mapSection() {
       ${C ? [...countrySel].map(c => (GEO.basemap.countries || {})[c]).filter(f => f && Math.max(f.box[2] - f.box[0], f.box[3] - f.box[1]) < W / 150)
         .map(f => `<circle class="cring" cx="${(f.box[0] + f.box[2]) / 2}" cy="${(f.box[1] + f.box[3]) / 2}" r="0"/>`).join('') : ''}
       ${C && areasOn ? `<g class="alabels">${areaLabels().map(([code, x, y]) => `<text x="${x}" y="${y}" data-code="${code}">${esc(BY[code].name)}</text>`).join('')}</g>` : ''}
-      ${F && !F.extinct && areasOn && !AREAS.paths[F.code] && fp ? `<circle class="sdot hit" cx="${fp[2]}" cy="${fp[3]}" r="${rs.toFixed(1)}" fill="var(${TIERC[tierKey(F)]})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"/>` : ''}
+      ${F && !F.extinct && areasOn && !AREAS.paths[F.code] && fp ? `<circle class="sdot hit" cx="${fp[2]}" cy="${fp[3]}" r="${rs.toFixed(1)}" fill="var(${colour(tierKey(F))})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"/>` : ''}
       ${F && !F.extinct && (fp || (areasOn && AREAS.paths[F.code])) ? '<circle id="focusring" r="0"/>' : ''}
     </svg></div>
     <p class="maphint">Drag to pan · double-click or + to zoom · Ctrl/⌘ + scroll to zoom</p>
@@ -561,6 +579,43 @@ export function charts() {
   const table1 = `<div class="tablebox"><table><thead><tr><th>Technology</th>${LV.map(([, lab]) => `<th class="num">${esc(lab)}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(r => `<tr><td>${esc(r.t.label)}</td>${LV.map(([lv]) => r.off ? '<td class="num">–</td>' : `<td class="num" title="${names(r.by[lv])}">${r.by[lv].length}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
+  // 1c. Quality: the languages each technology's label puts in each band (ltdi/quality.py: labels); for one
+  // provider, its own main services' best measured figure, where it offers the language. Bars are drawn to
+  // one scale, the longest row's count, so rows compare by count as well as by split
+  const QL = [['good', 'Good'], ['fair', 'Fair'], ['low', 'Low'], ['none', 'Not measured']];
+  const qBy = lab => { const by = Object.fromEntries(QL.map(([q]) => [q, []])); for (const l of langs) { const q = lab(l); if (q) by[q].push(l); } return by; };
+  const qN = by => QL.reduce((a, [q]) => a + by[q].length, 0);
+  const qStack = (label, by, max) => {
+    const n = qN(by), segs = QL.filter(([q]) => by[q].length).map(([q, lab]) => {
+      const k = by[q].length;
+      return `<div class="seg q${q}" tabindex="0" style="flex:${k}" data-tip="${esc(`<b>${esc(label)}: ${esc(lab)}</b><br>${k} of ${n}: ${names(by[q])}`)}">${k / max >= 0.06 ? k : ''}</div>`;
+    }).join('');
+    return `<div class="stack" role="img" aria-label="${esc(label)}: ${QL.map(([q, lab]) => `${by[q].length} ${lab.toLowerCase()}`).join(', ')}">${segs}${max > n ? `<div class="seg-pad" style="flex:${max - n}"></div>` : ''}</div>`;
+  };
+  const provLab = (t, p) => { const ids = mainIds(CFG.tech.technologies[t], p); return l => ids.some(id => offers(l, id)) ? (bestMeasured(l, ids) || { band: 'none' }).band : null; };
+  const qRows = DATA.quality_order.map(k => {
+    const t = CFG.tech.technologies[k], off = P && (k === 'llm' || !mainIds(t, provider).length);
+    return { k, t, off, by: off ? null : qBy(P ? provLab(k, provider) : l => l.quality[k]) };
+  });
+  const qMax = Math.max(1, ...qRows.filter(r => !r.off).map(r => qN(r.by)));
+  const qualityRows = qRows.map(r => r.off ? `<div class="lab off">${esc(r.t.short || r.t.label)}</div><div class="stack off"></div>`
+    : `<div class="lab">${esc(r.t.short || r.t.label)}</div>${qStack(r.t.label, r.by, qMax)}`).join('');
+  const qTable = (rs, head) => `<div class="tablebox"><table><thead><tr><th>${head}</th>${QL.map(([, lab]) => `<th class="num">${lab}</th>`).join('')}</tr></thead>
+    <tbody>${rs.map(([name, by]) => `<tr><td>${esc(name)}</td>${QL.map(([q]) => `<td class="num">${by ? by[q].length : '–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  // the same split for each provider with a measured service for the technology, alphabetically, open source
+  // last; every technology's chart keeps as many rows as the longest, so switching moves nothing below it
+  const QP_TECHS = ['mt', 'speech_input', 'ocr'];
+  const measuredProvs = k => {
+    const t = CFG.tech.technologies[k], has = p => mainIds(t, p).some(id => DATA.figures[id]);
+    return [...Object.keys(PROV).filter(p => p !== 'open' && has(p)).sort((a, b) => PROV[a].localeCompare(PROV[b])), ...(has('open') ? ['open'] : [])];
+  };
+  const qpRowsMax = Math.max(...QP_TECHS.map(k => measuredProvs(k).length));
+  const qpRows = measuredProvs(qProvTech).map(p => [p === 'open' ? 'Open source' : PROV[p], qBy(provLab(qProvTech, p))]);
+  const qpMax = Math.max(1, ...qpRows.map(([, by]) => qN(by)));
+  const qpChart = qpRows.map(([name, by]) => `<div class="lab">${esc(name)}</div>${qStack(`${CFG.tech.technologies[qProvTech].label}, ${name}`, by, qpMax)}`).join('')
+    + '<div class="lab" aria-hidden="true"></div><div class="stack" aria-hidden="true"></div>'.repeat(qpRowsMax - qpRows.length);
+  const qKey = `<div class="legend ord"><div class="lgset">${QL.map(([q, lab]) => `<span><i class="sw q${q}"></i>${lab}</span>`).join('')}</div></div>`;
+
   // 2. Over time: small multiples
   const H = HIST;
   // one string per series and language: '1', '0' or '.' (no data) for each period; a language not listed
@@ -708,6 +763,18 @@ export function charts() {
       <details class="tbl"><summary>Show as a table</summary>${tableS}</details>
     </section>
     <section class="chart">
+      <h3>Languages by quality</h3>
+      ${qKey}
+      <div class="covrows">${qualityRows}</div>
+      <details class="tbl"><summary>Show as a table</summary>${qTable(qRows.map(r => [r.t.label, r.by]), 'Technology')}</details>
+    </section>
+    <section class="chart">
+      <div class="plan-tablehead"><h3>Languages by quality, for each provider</h3><span class="chips" role="group" aria-label="Technology">${QP_TECHS.map(k => `<button type="button" class="chip" data-qp="${k}" aria-pressed="${qProvTech === k}">${esc(CFG.tech.technologies[k].short || CFG.tech.technologies[k].label)}</button>`).join('')}</span></div>
+      ${qKey}
+      <div class="covrows">${qpChart}</div>
+      <details class="tbl"><summary>Show as a table</summary>${qTable(qpRows, 'Provider')}</details>
+    </section>
+    <section class="chart">
       <div class="plan-tablehead"><h3>${P ? 'Provider coverage by region' : 'Scores by region'}</h3><span class="chips" role="group" aria-label="Which languages">${[['all', 'Spoken in region'], ['home', 'From the region']].map(([k, lab]) => `<button type="button" class="chip" data-sm="${k}" aria-pressed="${stripMode === k}">${lab}</button>`).join('')}</span></div>
       ${strip}
       <details class="tbl"><summary>Show as a table</summary>${stripTable}</details>
@@ -732,6 +799,7 @@ export function charts() {
   wireMsel('cscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { const y = scrollY; charts(); reopen('cscwrap'); scrollTo(0, y); });
   $('#cpsel').onchange = keep(v => { provider = v; });
   $('#view').querySelectorAll('[data-sm]').forEach(b => b.onclick = () => { const y = scrollY; stripMode = b.dataset.sm; charts(); scrollTo(0, y); });
+  $('#view').querySelectorAll('[data-qp]').forEach(b => b.onclick = () => { const y = scrollY; qProvTech = b.dataset.qp; charts(); scrollTo(0, y); });
   $('#view').querySelectorAll('[data-hm]').forEach(b => b.onclick = () => { const y = scrollY; histMode = b.dataset.hm; charts(); scrollTo(0, y); });
   $('#cresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); provider = 'All'; charts(); scrollTo(0, y); };
 }
@@ -758,6 +826,7 @@ export function mapPage() {
   wireMsel('mscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { const y = scrollY; mapPage(); reopen('mscwrap'); scrollTo(0, y); });
   $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); mapFocus = null; mapView = null; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
+  $('#mcolour').onchange = e => { mapColour = e.target.value; const y = scrollY; mapPage(); scrollTo(0, y); };
   // a language found on the map (with the search box, or from a language page's small map) stays in the box
   const F = mapFocus && BY[mapFocus];
   navBox('map', 'Find anything', F ? `${F.name} (${F.code})` : '');
