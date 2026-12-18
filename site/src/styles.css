@@ -175,7 +175,9 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 .rsum.home-sum { background: none; border: 0; padding: 0; gap: 12px; margin: 0 0 22px; }
 .rsum.home-sum { grid-template-columns: 1fr; }  /* the tiers alone: the totals are in the story above */
 .home-sum > .rsum-totals, .home-sum > .rsum-gaps { display: none; }
-.home-tiers { max-width: 72ch; margin: 0 0 14px; }
+.home-tiers { margin: 0 0 14px; padding-inline-start: 1.2em; }
+.home-tiers li + li { margin-top: 2px; }
+.home-sum .rsum-tiers > .eyebrow { display: none; }  /* the bullets above say what it is */
 .home-sum > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; align-self: stretch; }
 /* Home's opening: the statement in the left half, the story in the right, a sentence a line, its figures large */
 .home-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; align-items: start; margin: 32px 0 28px; }
