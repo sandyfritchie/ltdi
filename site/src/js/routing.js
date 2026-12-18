@@ -17,6 +17,7 @@ import { about, downloadPage, glossaryPage, providersPage } from './about.js';
 import { planFromHash, planPage, shortlistPage, slFromHash } from './plan-shortlist.js';
 import { cmpFromHash, comparePage } from './compare.js';
 import { qtFromHash, qualityPage } from './quality.js';
+import { homePage } from './home.js';
 import { searchFromHash, searchPage, wireSearch } from './search.js';
 function resolveLang(raw) {
   let q;
@@ -117,11 +118,12 @@ export function route() {
   else if (h === 'compare' || h.startsWith('compare?')) { cmpFromHash(h); comparePage(); }
   else if (h === 'quality' || h.startsWith('quality?')) { qtFromHash(h); qualityPage(); }
   else if (h === 'search' || h.startsWith('search?')) { searchFromHash(h); searchPage(); }
+  else if (h === '' || h === 'home') homePage();
   else ranking();
   // The Opportunities tab always opens the full list, with the filters left as they were
   const otab = document.getElementById('tab-opportunities');
   if (otab) otab.setAttribute('href', PATHS ? '/opportunities' : '#opportunities');
-  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : h === 'quality' || h.startsWith('quality?') ? 'quality' : ['charts', 'map', 'about'].includes(h) ? h : h === 'providers' || h === 'download' || h === 'glossary' || h === 'search' || h.startsWith('search?') ? 'about' : (h === '' || h === 'ranking') ? 'ranking' : '';
+  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : h === 'quality' || h.startsWith('quality?') ? 'quality' : ['charts', 'map', 'about'].includes(h) ? h : h === 'providers' || h === 'download' || h === 'glossary' || h === 'search' || h.startsWith('search?') ? 'about' : h === 'ranking' || h.startsWith('ranking?') ? 'ranking' : h === '' || h === 'home' ? 'home' : '';
   tipHide();
   const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', quality: 'Quality', about: 'About', search: 'Advanced search', providers: 'For providers', download: 'Download the database', glossary: 'Glossary' };
   const titleKey = ['providers', 'download', 'glossary'].includes(h) ? h : (h === 'search' || h.startsWith('search?')) ? 'search' : tab;
@@ -129,7 +131,7 @@ export function route() {
     : lm && BY[lm[1]] ? `${BY[lm[1]].name}: language technology support · LTDI`
     : TT[titleKey] ? `${TT[titleKey]} · Language Technology Development Index` : 'Language Technology Development Index';
   countView();
-  for (const t of ['ranking', 'map', 'charts', 'opportunities', 'plan', 'compare', 'quality', 'about']) {
+  for (const t of ['home', 'ranking', 'map', 'charts', 'opportunities', 'plan', 'compare', 'quality', 'about']) {
     const a = document.getElementById('tab-' + t);
     if (a) t === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   }
@@ -148,7 +150,7 @@ function sidebarize() {
   const v = $('#view'), c = v.querySelector(':scope > .controls'), btn = $('#sidetoggle');
   if (btn) {  // the filters' menu where the view has filters, otherwise Back
     const filters = !!(c || v.querySelector(':scope > .withside'));
-    btn.style.visibility = 'visible'; btn.classList.toggle('is-back', !filters);
+    btn.style.visibility = ['', 'home'].includes(curView()) ? 'hidden' : 'visible'; btn.classList.toggle('is-back', !filters);  // Home: where Back would lead nowhere
     if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
     else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
   }
@@ -172,7 +174,7 @@ document.addEventListener('scroll', e => {
 }, { capture: true, passive: true });
 // The filters in the address, so a view can be bookmarked or sent as it is: #ranking?r=Africa&tier=lk,lo
 // (regions, countries, tiers, and the provider where the view has one; the same names as Plan's)
-const FILTER_VIEWS = dict([['ranking', true], ['', true], ['charts', true], ['opportunities', true], ['map', false]]);  // view: has a provider menu
+const FILTER_VIEWS = dict([['ranking', true], ['charts', true], ['opportunities', true], ['map', false]]);  // view: has a provider menu
 export function filterParams(withProvider, country = 'c') {
   const q = new URLSearchParams();
   if (regionSel.size) q.set('r', [...regionSel].join('|'));

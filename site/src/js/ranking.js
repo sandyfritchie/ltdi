@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------- ranking
 import {
-  $, BY, CFG, DATA, DIMS, LANGS, LH, TOP, bar, bestMeasured, countryPool, csvText, dict, download, esc, go, navBox, need, people, qualityKey, qualityName, rawText,
+  $, BY, CFG, DATA, LANGS, LH, TOP, bestMeasured, countryPool, csvText, dict, download, esc, go, navBox, need, people, qualityKey, qualityName, rawText,
   setNavFilter, tierChip, tierOf, topOpps
 } from './core.js';
 import {
@@ -147,7 +147,6 @@ function rankHead() {
   const aria = k => sortBy === k ? ` aria-sort="${(sortDir === SORTS[k][2]) === (SORTS[k][2] > 0) ? 'ascending' : 'descending'}"` : '';
   return `<th class="c-rank"${aria('rank')}>${sortBtn('rank')}</th><th class="c-name"${aria('name')}>${sortBtn('name')}</th>
     <th class="num hide-sm hide-nar c-spk"${aria('speakers')}>${sortBtn('speakers')}</th><th class="num hide-sm c-onl" title="Estimated online speakers today and share of total speakers"${aria('online')}>${sortBtn('online')}</th>
-    <th class="c-dim">Dimensions</th>
     <th class="num c-ltdi"${aria('ltdi')}>${sortBtn('ltdi')}</th><th class="c-tier hide-sm hide-tab"${aria('tier')}>${sortBtn('tier')}</th>
     <th class="hide-sm c-gaps" title="${provider === 'All' ? 'Technology status: offered, open model only, or none found' : `${esc(PROV_ALL[provider])}: offered, missing for this language, or no service`}"${aria('gaps')}>${sortBtn('gaps')}</th>`;
 }
@@ -238,7 +237,7 @@ function gapsCell(l) {
 export const pctBand = r => r >= 0.75 ? 4 : r >= 0.5 ? 3 : r >= 0.25 ? 2 : 1;  // share online, for colour
 const GAP_SHORT = { speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models', keyboard: 'Keyboards', assistant: 'Voice assistants' };
 const GAP_GROUPS = [['Text', ['keyboard', 'mt']], ['Speech', ['speech_input', 'tts']], ['AI', ['llm', 'assistant']]];
-function rankSummary(ls) {
+export function rankSummary(ls) {
   const sum = f => ls.reduce((n, l) => n + (f(l) || 0), 0);
   const sp = sum(vSpk), [ppl, on] = peopleIn(ls);
   const tiers = TIER_KEYS.map(([k]) => k), label = TIER_LABEL;
@@ -319,9 +318,7 @@ export function ranking() {
       <button type="button" class="chip spk-chip" id="spkchip"${spkLabel ? '' : ' hidden'} title="Clear speaker filter">${esc(spkLabel)} <span aria-hidden="true">×</span></button>
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
     </div>
-    <div class="rsum-wrap"><div id="rsum" class="rsum" aria-live="polite"></div></div>
     <div class="legend">
-      ${DIMS.map(([k, , c]) => `<span><i class="sw" style="background:var(${c})"></i>${k === 'tech' ? 'Technology' : 'Data'}</span>`).join('\n      ')}
       <span id="rkey" class="rkey">${rankKey()}</span>
       <span class="qkey hide-sm">${qualityKey}</span>
       <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
@@ -346,7 +343,6 @@ export function ranking() {
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
     inTable = all;
-    $('#rsum').innerHTML = rankSummary(all);
     const spkT = spkRangeText(), spkEl = $('#spkchip');
     if (spkEl) { spkEl.hidden = !spkT; if (spkT) spkEl.innerHTML = `${esc(spkT)} <span aria-hidden="true">×</span>`; }
     $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !techRules.size && !spkMin && !spkMax && provider === 'All' && !showGaps && !q;
@@ -362,12 +358,10 @@ export function ranking() {
         <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><a class="lname" href="${LH(l.code)}">${esc(l.name)}</a><div class="auto">${altHit(l, q) ? esc(altHit(l, q)) : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
         <td class="num hide-sm hide-nar">${people(vSpk(l))}</td>
         <td class="num hide-sm">${people(vOn(l))}${vOn(l) && vSpk(l) ? ` <span class="pct p${pctBand(vOn(l) / vSpk(l))}">(${Math.round(vOn(l) / vSpk(l) * 100)}%)</span>` : ''}</td>
-        <td><div class="bars" role="img" aria-label="Technology ${l.dimensions.tech.score.toFixed(2)}, data ${l.dimensions.data.score.toFixed(2)}">
-          ${DIMS.map(([k, , c]) => bar(l.dimensions[k].score, c)).join('')}</div></td>
         <td class="num score"${l.raw ? ` title="${esc(rawText(l))}"` : ''}>${l.ltdi.toFixed(3)}</td>
         <td class="hide-sm hide-tab">${tierChip(l)}</td>
         <td class="hide-sm">${gapsCell(l)}</td>
-      </tr>`).join('') || `<tr><td colspan="8">${query ? `No language matches “${esc(query)}”${esc(notHere())}.` : 'No languages match these filters.'}</td></tr>`;
+      </tr>`).join('') || `<tr><td colspan="7">${query ? `No language matches “${esc(query)}”${esc(notHere())}.` : 'No languages match these filters.'}</td></tr>`;
   };
   draw();
   // a region choice changes the countries offered, so the country drop-down is drawn again too

@@ -9,4 +9,5 @@ import './plan-shortlist.js';
 import './compare.js';
 import './quality.js';
 import './search.js';
+import './home.js';
 import './routing.js';

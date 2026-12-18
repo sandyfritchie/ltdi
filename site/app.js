@@ -956,7 +956,6 @@ function rankHead() {
   const aria = k => sortBy === k ? ` aria-sort="${(sortDir === SORTS[k][2]) === (SORTS[k][2] > 0) ? 'ascending' : 'descending'}"` : '';
   return `<th class="c-rank"${aria('rank')}>${sortBtn('rank')}</th><th class="c-name"${aria('name')}>${sortBtn('name')}</th>
     <th class="num hide-sm hide-nar c-spk"${aria('speakers')}>${sortBtn('speakers')}</th><th class="num hide-sm c-onl" title="Estimated online speakers today and share of total speakers"${aria('online')}>${sortBtn('online')}</th>
-    <th class="c-dim">Dimensions</th>
     <th class="num c-ltdi"${aria('ltdi')}>${sortBtn('ltdi')}</th><th class="c-tier hide-sm hide-tab"${aria('tier')}>${sortBtn('tier')}</th>
     <th class="hide-sm c-gaps" title="${provider === 'All' ? 'Technology status: offered, open model only, or none found' : `${esc(PROV_ALL[provider])}: offered, missing for this language, or no service`}"${aria('gaps')}>${sortBtn('gaps')}</th>`;
 }
@@ -1128,9 +1127,7 @@ function ranking() {
       <button type="button" class="chip spk-chip" id="spkchip"${spkLabel ? '' : ' hidden'} title="Clear speaker filter">${esc(spkLabel)} <span aria-hidden="true">×</span></button>
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
     </div>
-    <div class="rsum-wrap"><div id="rsum" class="rsum" aria-live="polite"></div></div>
     <div class="legend">
-      ${DIMS.map(([k, , c]) => `<span><i class="sw" style="background:var(${c})"></i>${k === 'tech' ? 'Technology' : 'Data'}</span>`).join('\n      ')}
       <span id="rkey" class="rkey">${rankKey()}</span>
       <span class="qkey hide-sm">${qualityKey}</span>
       <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
@@ -1155,7 +1152,6 @@ function ranking() {
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
     inTable = all;
-    $('#rsum').innerHTML = rankSummary(all);
     const spkT = spkRangeText(), spkEl = $('#spkchip');
     if (spkEl) { spkEl.hidden = !spkT; if (spkT) spkEl.innerHTML = `${esc(spkT)} <span aria-hidden="true">×</span>`; }
     $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !techRules.size && !spkMin && !spkMax && provider === 'All' && !showGaps && !q;
@@ -1171,12 +1167,10 @@ function ranking() {
         <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><a class="lname" href="${LH(l.code)}">${esc(l.name)}</a><div class="auto">${altHit(l, q) ? esc(altHit(l, q)) : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
         <td class="num hide-sm hide-nar">${people(vSpk(l))}</td>
         <td class="num hide-sm">${people(vOn(l))}${vOn(l) && vSpk(l) ? ` <span class="pct p${pctBand(vOn(l) / vSpk(l))}">(${Math.round(vOn(l) / vSpk(l) * 100)}%)</span>` : ''}</td>
-        <td><div class="bars" role="img" aria-label="Technology ${l.dimensions.tech.score.toFixed(2)}, data ${l.dimensions.data.score.toFixed(2)}">
-          ${DIMS.map(([k, , c]) => bar(l.dimensions[k].score, c)).join('')}</div></td>
         <td class="num score"${l.raw ? ` title="${esc(rawText(l))}"` : ''}>${l.ltdi.toFixed(3)}</td>
         <td class="hide-sm hide-tab">${tierChip(l)}</td>
         <td class="hide-sm">${gapsCell(l)}</td>
-      </tr>`).join('') || `<tr><td colspan="8">${query ? `No language matches “${esc(query)}”${esc(notHere())}.` : 'No languages match these filters.'}</td></tr>`;
+      </tr>`).join('') || `<tr><td colspan="7">${query ? `No language matches “${esc(query)}”${esc(notHere())}.` : 'No languages match these filters.'}</td></tr>`;
   };
   draw();
   // a region choice changes the countries offered, so the country drop-down is drawn again too
@@ -5084,6 +5078,38 @@ function searchPage() {
   draw();
   if (curRoute().startsWith('search')) inp.focus({ preventScroll: true });
 }
+// Home: the Index at a glance (the totals, the share by tier and the speakers with no commercial service, for
+// every language whatever filters are set elsewhere) and where to start: a question for each kind of visitor,
+// with the views that answer it. A few searches the box understands, each opening its results.
+
+const HOME_TRY = ['India no speech-to-text', 'Africa poor ASR', 'Arabic script no OCR'];
+const HOME_START = [
+  ['How does each language rank, and which are best served?', [['Ranking', '#ranking']]],
+  ['Where are languages spoken, and by how many people?', [['Map', '#map'], ['Language pages', 'search']]],
+  ['Planning which languages to add to a product?', [['Plan', '#plan'], ['Compare', '#compare']]],
+  ['Looking for the biggest gaps to fund or work on?', [['Opportunities', '#opportunities'], ['Charts', '#charts']]],
+  ['How good is the technology that exists?', [['Quality', '#quality']]],
+  ['Want the data itself, or to see how it’s built?', [['Downloads', '#download'], ['GitHub', REPO_URL]]],
+];
+
+function homePage() {
+  // the totals are for every language: the places chosen on another tab are set aside while they're counted
+  const saved = [[...regionSel], [...countrySel]];
+  regionSel.clear(); countrySel.clear();
+  const sum = rankSummary(LANGS);
+  saved[0].forEach(r => regionSel.add(r)); saved[1].forEach(c => countrySel.add(c));
+  const ed = /^\d{4}-\d{2}$/.test(DATA.edition || '') ? new Date(DATA.edition + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : DATA.edition;
+  const link = ([t, h]) => h === 'search' ? `<button type="button" class="dlink home-find">${esc(t)}</button>`
+    : `<a href="${esc(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`;
+  $('#view').innerHTML = `<h2 class="sronly">Home</h2>
+    <p class="home-try">Try: ${HOME_TRY.map(x => `<a href="#${esc(rankingHash(parseSearch(x)))}">${esc(x)}</a>`).join(' · ')}</p>
+    <div class="rsum-wrap"><div class="rsum home-sum">${sum}</div></div>
+    <h3 class="home-h">Where to start</h3>
+    <div class="home-start">${HOME_START.map(([q, ls]) => `<div class="home-card"><p>${esc(q)}</p><div>${ls.map(link).join(' · ')}</div></div>`).join('')}</div>
+    <p class="home-foot">${esc(ed)} edition · <a href="#about">How the index works, and its limits</a></p>`;
+  // Language pages: the search box finds any language
+  $('#view').querySelector('.home-find').onclick = () => { const g = $('#go'); g.focus(); g.scrollIntoView({ block: 'center' }); };
+}
 // A language address that isn't a code the Index uses: its ISO 639-3 code, a code scored under it, name, own name or another name
 function resolveLang(raw) {
   let q;
@@ -5184,11 +5210,12 @@ function route() {
   else if (h === 'compare' || h.startsWith('compare?')) { cmpFromHash(h); comparePage(); }
   else if (h === 'quality' || h.startsWith('quality?')) { qtFromHash(h); qualityPage(); }
   else if (h === 'search' || h.startsWith('search?')) { searchFromHash(h); searchPage(); }
+  else if (h === '' || h === 'home') homePage();
   else ranking();
   // The Opportunities tab always opens the full list, with the filters left as they were
   const otab = document.getElementById('tab-opportunities');
   if (otab) otab.setAttribute('href', PATHS ? '/opportunities' : '#opportunities');
-  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : h === 'quality' || h.startsWith('quality?') ? 'quality' : ['charts', 'map', 'about'].includes(h) ? h : h === 'providers' || h === 'download' || h === 'glossary' || h === 'search' || h.startsWith('search?') ? 'about' : (h === '' || h === 'ranking') ? 'ranking' : '';
+  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : h === 'quality' || h.startsWith('quality?') ? 'quality' : ['charts', 'map', 'about'].includes(h) ? h : h === 'providers' || h === 'download' || h === 'glossary' || h === 'search' || h.startsWith('search?') ? 'about' : h === 'ranking' || h.startsWith('ranking?') ? 'ranking' : h === '' || h === 'home' ? 'home' : '';
   tipHide();
   const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', quality: 'Quality', about: 'About', search: 'Advanced search', providers: 'For providers', download: 'Download the database', glossary: 'Glossary' };
   const titleKey = ['providers', 'download', 'glossary'].includes(h) ? h : (h === 'search' || h.startsWith('search?')) ? 'search' : tab;
@@ -5196,7 +5223,7 @@ function route() {
     : lm && BY[lm[1]] ? `${BY[lm[1]].name}: language technology support · LTDI`
     : TT[titleKey] ? `${TT[titleKey]} · Language Technology Development Index` : 'Language Technology Development Index';
   countView();
-  for (const t of ['ranking', 'map', 'charts', 'opportunities', 'plan', 'compare', 'quality', 'about']) {
+  for (const t of ['home', 'ranking', 'map', 'charts', 'opportunities', 'plan', 'compare', 'quality', 'about']) {
     const a = document.getElementById('tab-' + t);
     if (a) t === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   }
@@ -5215,7 +5242,7 @@ function sidebarize() {
   const v = $('#view'), c = v.querySelector(':scope > .controls'), btn = $('#sidetoggle');
   if (btn) {  // the filters' menu where the view has filters, otherwise Back
     const filters = !!(c || v.querySelector(':scope > .withside'));
-    btn.style.visibility = 'visible'; btn.classList.toggle('is-back', !filters);
+    btn.style.visibility = ['', 'home'].includes(curView()) ? 'hidden' : 'visible'; btn.classList.toggle('is-back', !filters);  // Home: where Back would lead nowhere
     if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
     else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
   }
@@ -5239,7 +5266,7 @@ document.addEventListener('scroll', e => {
 }, { capture: true, passive: true });
 // The filters in the address, so a view can be bookmarked or sent as it is: #ranking?r=Africa&tier=lk,lo
 // (regions, countries, tiers, and the provider where the view has one; the same names as Plan's)
-const FILTER_VIEWS = dict([['ranking', true], ['', true], ['charts', true], ['opportunities', true], ['map', false]]);  // view: has a provider menu
+const FILTER_VIEWS = dict([['ranking', true], ['charts', true], ['opportunities', true], ['map', false]]);  // view: has a provider menu
 function filterParams(withProvider, country = 'c') {
   const q = new URLSearchParams();
   if (regionSel.size) q.set('r', [...regionSel].join('|'));
