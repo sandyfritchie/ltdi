@@ -778,7 +778,7 @@ details.more > .dgrid { margin-top: 10px; }
   border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
 .navsearch .gobtn:hover { filter: brightness(1.1); }
 .navsearch input.pick:placeholder-shown ~ .gobtn { visibility: hidden; }
-.navsearch input.pick:focus-visible { outline-offset: 1px; }
+.navsearch input.pick:focus-visible { outline: none; border-color: var(--ink); }  /* in use: a darker edge, no ring */
 .navsearch .picklist { left: 0; right: 0; }
 .topnav { display: flex; align-items: center; gap: 22px; }
 .topnav > a, .tools > summary { font: 700 15px var(--font-display); font-stretch: 90%; color: var(--ink); text-decoration: none; }
