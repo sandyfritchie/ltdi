@@ -122,7 +122,7 @@ export function qualityPage(first = true) {
   const opt = (v, label, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${esc(label)}</option>`;
   const results = rows.filter(r => !r.none).length;  // English's translation row is no result
   const cell = r => `<tr><td class="pc-ln"><a href="${LH(r.l.code)}" title="${esc(r.l.name)}">${esc(r.l.name)}</a></td><td class="pc-m">${r.l.code}</td><td class="num">${vSpk(r.l) ? people(vSpk(r.l)) : '—'}</td>`
-    + `<td>${r.none ? '—' : esc(provName(r.prov))}</td><td>${r.none ? '<em>Not scored</em>' : esc(svcName(r.svc))}</td><td class="num">${fmt(r, r.v, true)}</td>${qt.t === 'all' ? `<td>${QT_TECH[r.t]}</td>` : `<td class="num">${fmt(r, r.v2, false)}</td>`}`
+    + `<td>${r.none ? '—' : esc(provName(r.prov))}</td>${r.none ? '<td colspan="2"><em>Not scored: tests are into English</em></td>' : `<td>${esc(svcName(r.svc))}</td><td class="num">${fmt(r, r.v, true)}</td>`}${qt.t === 'all' ? `<td>${QT_TECH[r.t]}</td>` : `<td class="num">${fmt(r, r.v2, false)}</td>`}`
     + `<td class="num muted">${r.ci == null ? '—' : r.ci.toFixed(1)}</td><td>${r.none ? 'N/A' : r.band ? `<span class="ql q-${r.band}"><i aria-hidden="true"></i>${qualityName(r.band)}</span>` : '<span class="muted">—</span>'}</td>`
     + `<td>${r.none ? '—' : TEST_NAME[r.test] || esc(r.test)}</td><td>${r.none ? '—' : showDate(r.date)}</td></tr>`;
   $('#view').innerHTML = `
