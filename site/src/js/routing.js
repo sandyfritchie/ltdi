@@ -129,7 +129,7 @@ export function route() {
   if (otab) otab.setAttribute('href', PATHS ? '/opportunities' : '#opportunities');
   const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : h === 'quality' || h.startsWith('quality?') ? 'quality' : ['charts', 'map', 'about'].includes(h) ? h : ['providers', 'download', 'glossary', 'method', 'caveats', 'sources'].includes(h) || h === 'search' || h.startsWith('search?') ? 'about' : h === 'ranking' || h.startsWith('ranking?') ? 'ranking' : h === '' || h === 'home' ? 'home' : '';
   tipHide();
-  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', quality: 'Quality', about: 'About', search: 'Advanced search', providers: 'For providers', download: 'Download the database', glossary: 'Glossary', method: 'How it works', caveats: 'Caveats', sources: 'Sources' };
+  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', quality: 'Quality', about: 'About', search: 'Search guide', providers: 'For providers', download: 'Download the database', glossary: 'Glossary', method: 'How it works', caveats: 'Caveats', sources: 'Sources' };
   const titleKey = ['providers', 'download', 'glossary', 'method', 'caveats', 'sources'].includes(h) ? h : (h === 'search' || h.startsWith('search?')) ? 'search' : tab;
   document.title = missing !== undefined || (lm && !BY[lm[1]]) ? 'Not found · Language Technology Development Index'
     : lm && BY[lm[1]] ? `${BY[lm[1]].name}: language technology support · LTDI`

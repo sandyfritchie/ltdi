@@ -3276,38 +3276,6 @@ function wsToken(it) {
 function wsExample([title, sub, items, note]) {
   return `<div class="ws-ex"><div class="ws-ex-h"><b>${esc(title)}</b>${sub ? `<span class="muted">${sub}</span>` : ''}</div><div class="ws-glyphs">${items.map(wsToken).join('')}</div><p class="ws-ex-p">${note}</p></div>`;
 }
-function scriptSection() {
-  const T = DATA.script_table || {}, by = {};
-  for (const l of LANGS) for (const sc of l._sc) (by[sc] = by[sc] || []).push(l);
-  const CHIP_LIMIT = 9;
-  // each script links to the ranking filtered by it, or directly to its sole language
-  const chip = sc => {
-    const ls = by[sc], name = scriptName((DATA.script_names || {})[sc] || sc);
-    if (ls.length === 1) {
-      const same = ls[0].name.toLowerCase() === name.toLowerCase();
-      return `<a class="ws-chip" href="${LH(ls[0].code)}" title="${esc(`View ${ls[0].name} (only language in the Index written in ${name})`)}">${esc(name)} <span class="ws-cnt">${same ? '1' : esc(ls[0].name)}</span></a>`;
-    }
-    return `<a class="ws-chip" href="#ranking?sc=${sc}" title="${esc(`Filter ranking by ${name} (${ls.length.toLocaleString()} languages)`)}">${esc(name)} <span class="ws-cnt">${ls.length.toLocaleString()}</span></a>`;
-  };
-  const cards = SCRIPT_TYPES.map(([k, label, how, exs]) => {
-    const scs = (T[k] || []).filter(sc => by[sc]).sort((a, b) => by[b].length - by[a].length);
-    if (!scs.length) return '';
-    const langN = new Set(scs.flatMap(sc => by[sc].map(l => l.code))).size;
-    const meta = `${scs.length} ${scs.length === 1 ? 'script' : 'scripts'} · ${langN.toLocaleString()} ${langN === 1 ? 'language' : 'languages'}`;
-    const cut = scs.length > CHIP_LIMIT + 2 ? CHIP_LIMIT : scs.length;
-    const shown = scs.slice(0, cut).map(chip).join('');
-    const rest = scs.slice(cut).map(chip).join('');
-    return `<section class="ws-card">
-      <div class="ws-head"><h4>${esc(label)}</h4><span class="ws-meta">${meta}</span></div>
-      <p class="ws-desc">${how}</p>
-      <div class="ws-exs">${exs.map(wsExample).join('')}</div>
-      <div class="ws-scripts"><span class="ws-slab">Scripts</span><div class="ws-chips">${shown}</div>${rest ? `<details class="more ws-more"><summary>Show ${scs.length - cut} more scripts</summary><div class="ws-chips">${rest}</div></details>` : ''}</div>
-    </section>`;
-  }).filter(Boolean).join('');
-  return `<h3>Writing systems</h3>
-    <p>Scripts grouped by type using SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a>. Select any script to filter the Ranking by languages written in it.</p>
-    <div class="ws-types">${cards}</div>`;
-}
 
 const CORRECTIONS_EMAIL = 'corrections@langtechindex.org';
 const SUPPORT_EMAIL = 'support@langtechindex.org';
@@ -3437,7 +3405,7 @@ function glossaryTerms() {
       ['Geometric mean', 'The square root of two numbers multiplied together. Unlike an ordinary average, it stays low when either number is low, so a language needs both data and technology to score well.'],
       ['Indicator', 'A single measure within a dimension, such as hours of open speech or Wikipedia articles, scaled from 0 to 1 before it is averaged.'],
       ['Logarithmic scale', 'How most indicators are scaled: each tenfold increase adds the same amount, so the first thousand sentences count for more than the millionth.'],
-      ['LTDI (Language Technology Development Index)', 'A score from 0 to 1 for each language: the geometric mean of its data and technology scores, √(data × technology). Also the name of the Index itself.'],
+      ['LTDI (Language Technology Development Index)', 'A score from 0 to 1 for each language: the geometric mean of its data and technology scores, √(data × technology).'],
       ['Rank', 'A language\'s position by score; = marks a tie. Extinct languages keep their pages but aren\'t ranked.'],
       ['Technology', 'The Index\'s other dimension, also called technology support: how many of the tracked services offer the language, across eleven technologies.'],
       ['Tier', 'A band of languages. The top three tiers are set by score; below them, tiers describe what is recorded (Commercial, Keyboard only, Open only, Data only, None recorded), since small differences in low scores mean little.'],
@@ -3452,7 +3420,7 @@ function glossaryTerms() {
       ['Data only', `${esc(stage['Data only'])}.`],
       ['None recorded', `${esc(stage['None recorded'])}.`],
     ], true],
-    ['How available a technology is', [
+    ['Availability', [
       ['Widely available', `At least half of the tracked worldwide services, or at least ${numWord(T.full_min)} of them, offer the technology for the language.`],
       ['In some services', 'Some tracked commercial services offer the technology for the language, but fewer than needed for widely available.'],
       ['Offered', 'At least one tracked commercial service offers the technology for the language.'],
@@ -3526,7 +3494,7 @@ function glossaryTerms() {
       ['Treebank', 'A collection of sentences annotated with their grammatical structure.'],
       ['Web text', 'Text in the language found on the web, in words, taking the largest count among FineWeb-2, MADLAD-400 and HPLT 3.0.'],
     ]],
-    ['Measuring quality', [
+    ['Quality measurement', [
       ['F1 and recall', 'Scores for language identification, from 0 to 100: recall is the share of the language\u2019s sentences recognised as it, and F1 also counts other sentences mistaken for it.'],
       ['Margin of error', 'How far a measured score could be from the true one, at 95% confidence, given how many sentences or clips were tested.'],
       ['Quality label', 'Good, Fair or Low, from a technology\u2019s best measured commercial service for the language (language models: the best open-weight model\u2019s translation into English); Not measured where none has been tested. The marks are in <a href="#method">How it works</a>.'],
@@ -3629,10 +3597,6 @@ function downloadPage() {
     const rows = Object.fromEntries(DB_INFO.tables.map(t => [t.name, t]));
     for (const el of document.querySelectorAll('[data-db-rows]')) el.textContent = (rows[el.dataset.dbRows]?.rows ?? '').toLocaleString();
     for (const el of document.querySelectorAll('[data-db-size]')) el.textContent = mb(DB_INFO[el.dataset.dbSize]?.bytes);
-    for (const el of document.querySelectorAll('[data-db-cols]')) {
-      const t = rows[el.dataset.dbCols];
-      el.innerHTML = t ? `<div class="tablebox"><table class="covtab dbcols"><thead><tr><th>Column</th><th>Type</th><th>Meaning</th></tr></thead><tbody>${t.columns.map(c => `<tr><td><span class="code">${esc(c.name)}</span></td><td class="muted">${esc(c.type)}</td><td>${esc(c.description)}</td></tr>`).join('')}</tbody></table></div>` : '';
-    }
   };
   $('#view').innerHTML = `<article class="about dbpage">
     <h2>Download the database</h2>
@@ -3646,8 +3610,7 @@ function downloadPage() {
     <div class="tablebox"><table class="covtab dbcols"><thead><tr><th>Table</th><th class="num">Rows</th><th>Each row</th></tr></thead><tbody>
       ${DB_TABLES.map(([t, d]) => `<tr><td><span class="code">${t}</span></td><td class="num" data-db-rows="${t}"></td><td>${d}</td></tr>`).join('')}
     </tbody></table></div>
-    <p>Every table joins to <span class="code">languages</span> on the language code used in page URLs. Column definitions:</p>
-    ${DB_TABLES.map(([t]) => `<details class="prov"><summary><span class="code">${t}</span></summary><div data-db-cols="${t}"></div></details>`).join('')}
+    <p>Every table joins to <span class="code">languages</span> on the language code used in page URLs. Column definitions are in the README in the CSV download.</p>
     <h3>Getting the data itself</h3>
     <p>In <span class="code">dataset_languages</span>, <span class="code">repository</span> identifies the host (such as <span class="code">huggingface:google/fleurs</span>, <span class="code">commonvoice</span>, <span class="code">openslr</span> or <span class="code">mozilladatacollective</span>), <span class="code">subset</span> gives the language config, folder or locale (e.g. <span class="code">ha_ng</span>), and <span class="code">access_url</span> links to the source page. Hugging Face datasets load directly as <span class="code">load_dataset("google/fleurs", "ha_ng")</span>.</p>
     <p>Some datasets require accepting terms on the host page; always check <span class="code">datasets.licence</span> and the source page before use. Paid or restricted corpora have <span class="code">access</span> set to <span class="code">licence</span> and are excluded from scores.</p>
@@ -3694,13 +3657,20 @@ function qualitySection() {
     const u = m === 'chrf_into_english' ? '' : '%';
     return higher ? [`${fmt(good)} or more`, `${fmt(low)} to ${fmt(good)}`, `Under ${fmt(low)}`] : [`${fmt(good)}${u} or less`, `${fmt(good)} to ${fmt(low)}${u}`, `Over ${fmt(low)}${u}`];
   };
-  const rows = Q.bands.map(b => `<tr><td>${esc(Q_TECH[b[0]] || b[0])}${b[5] !== 'all' ? ` <span class="muted">(${esc(b[5])})</span>` : ''}</td><td>${esc(Q_MEASURE[b[1]] || b[1])}</td>${mark(b).map(x => `<td>${x}</td>`).join('')}</tr>`).join('');
-  return `<h3>How quality is measured</h3>
+  const rows = Q.bands.map(b => `<tr><td>${esc(Q_TECH[b[0]] || b[0])}</td><td>${esc(Q_MEASURE[b[1]] || b[1])}</td>${mark(b).map(x => `<td>${x}</td>`).join('')}</tr>`).join('');
+  // which languages a technology's measures apply to, where it has more than one: a note under the table
+  const lc = t => t[0].toLowerCase() + t.slice(1);
+  const scoped = [...new Set(Q.bands.filter(b => b[5] !== 'all').map(b => b[0]))].map(t => {
+    const bs = Q.bands.filter(b => b[0] === t);
+    return `${esc(Q_TECH[t] || t)} uses ${bs.map(b => `${esc(lc(Q_MEASURE[b[1]] || b[1]))} for ${esc(b[5])}`).join(', and ')}.`;
+  }).join(' ');
+  return `<h3>Quality measurements</h3>
     <p>LTDI tests services itself on public test sets: ${Q.services} commercial and open services in ${Q.languages.toLocaleString()} languages, ${Q.results.toLocaleString()} results in all, run ${when}. Translation is tested on FLORES+, or on BOUQuET, NTREX-128 or SALT-31 where FLORES+ lacks the language; speech-to-text on FLEURS read speech; text recognition on FLORES+ and BOUQuET sentences; and language identification on FLORES+, BOUQuET and SALT-31 sentences. Every result, with its test set, margin of error and run date, is on the <a href="#quality">Quality</a> tab and in the <a href="#download">database</a>.</p>
     <p>For each language, a technology takes the label of its best measured commercial service: Good, Fair or Low by the marks below, or Not measured where no service offering the language has been tested. Language models take theirs from the best open-weight model's translation into English on BOUQuET, published by Meta, because commercial models have no per-language results there; Global PIQA results from their authors are shown beside it. Published results give their year, since the models tested are soon replaced. English has no label for translation or language models, which are measured by translation into English.</p>
     <div class="tablebox"><table class="covtab"><thead><tr><th>Technology</th><th>Measure</th><th>Good</th><th>Fair</th><th>Low</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p>A measured service counts in full at the Good mark or better, three-quarters at the Low mark, and half once it is as far again below the Low mark; an unmeasured service counts in full. A technology whose best measured service is Low is never counted as well served. For speech-to-text, FLEURS sets the label; everyday-speech results from GigaSpeechBench count only for the Arabic and Chinese varieties FLEURS doesn't have.</p>
-    <p>Some FLEURS sentences in languages not written in Latin letters add a name's original spelling in brackets, as in 埃尔多安（Recep Tayyip Erdoğan）. Speakers read the name, not the bracket, so a service that wrote down exactly what was said would lose a point for every letter of it. We decided to leave these glosses out of the reference before scoring, and out of the transcript where a speaker did read one and the service wrote it down. This matters most for Mandarin, Korean, Khmer and Lao. In languages written in Latin letters, bracketed text stays, since it may well be read aloud.</p>`;
+    ${scoped ? `<p class="muted small">${scoped}</p>` : ''}
+    <p>Measured services count towards a language's score according to their results: in full at the Good mark or better, three-quarters at the Low mark, and half at results as far below the Low mark as Good is above it, or lower. Results in between count proportionally. Services that haven't been measured count in full. A technology whose best measured service is Low is never counted as well served. For speech-to-text, FLEURS sets the label; everyday-speech results from GigaSpeechBench count only for the Arabic and Chinese varieties FLEURS doesn't have.</p>
+    <p>Some FLEURS sentences in languages not written in Latin letters add a name's original spelling in brackets, as in 埃尔多安(Recep Tayyip Erdoğan). Speakers read the name, not the bracket, so a service that wrote down exactly what was said would lose a point for every letter of it. We decided to leave these glosses out of the reference before scoring, and out of the transcript where a speaker did read one and the service wrote it down. This matters most for Mandarin, Korean, Khmer and Lao. In languages written in Latin letters, bracketed text stays, since it may well be read aloud.</p>`;
 }
 // how far quality evidence lags listed support (ltdi.build_site.coverage: languages with a technology listed, and with an
 // independent measure of its quality)
@@ -3746,8 +3716,6 @@ function aboutPage(which) {
     <p>The Index covers languages spoken and written today, including constructed and classical languages still in use, such as Esperanto, Latin and Sanskrit. Extinct languages keep their pages but aren't ranked. It doesn't yet cover sign languages: the technologies and data it tracks are for speech and text, and sign language technology needs measures of its own.</p>
     <p>A low score describes what the services and sources tracked here offer, not what a language or its speakers need. Some communities don't want technology built for their language, or want to build it themselves, and some restrict who may use their recordings and texts, especially of sacred or ceremonial language. The Opportunities pages show where technology is missing, not where it should be built without the people who speak the language.</p>
     <p>Work on a language should be led by its speakers or done with them, and, where they apply, should follow the <a href="https://doi.org/10.5334/dsj-2020-043" target="_blank" rel="noopener">CARE Principles for Indigenous Data Governance</a>: collective benefit, authority to control, responsibility and ethics. Only openly licensed or published data is counted here, and even open data should be used as its makers and communities intend. Language pages link to each language's PanLex words and their translations; if a community would rather its language's list weren't offered here, email <span class="email">${CORRECTIONS_EMAIL}</span> and we'll remove it.</p>
-    <h3>Site features</h3>
-    <p>The search box at the top of every page also understands short phrases, such as <i>Kenya with translation no speech-to-text</i>, and opens the Ranking with matching filters (<a href="#search">tips</a>).</p>
     <h3>Independence and accuracy</h3>
     <p>${INDEPENDENCE} The Index is a starting point for exploring language technology and data, not an authoritative record. Errors and omissions are inevitable because it relies on public documentation and open repositories, while much language work lives elsewhere. Follow the source links on each page for full detail.</p>
     <h3>Corrections and feedback</h3>
@@ -3755,7 +3723,7 @@ function aboutPage(which) {
     ${PATHS && window.goatcounter ? `<h3>Privacy</h3>
     <p>We count visits with <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, which uses no cookies and collects no personal data—only page path, referrer, browser, screen size and approximate country.</p>` : ''}`,
     method: `    <h2>How it works</h2>
-    <h3>How a language is scored</h3>
+    <h3>Scoring</h3>
     <p>Each dimension averages indicators scaled from 0 to 1 (mostly logarithmically, so the first thousand sentences count more than the millionth). The overall score is their geometric mean, LTDI = √(data × technology), following the UN Human Development Index. Because of the geometric mean, a gap in either dimension pulls the score down: a language with abundant data but no keyboard cannot score highly.</p>
     <p>Each technology scores by how many commercial services offer the language, up to five: a language with five has a choice of services and scores in full. Apps and devices count in full; developer APIs, which people can't use directly, count half. A company's list counts as an app where its own products use it. Each service is weighted by depth (such as features or voice types) and adjusted where independent quality measurements exist. Because the score counts services rather than taking a share of those tracked, adding a service doesn't lower a language's score. The exceptions are keyboards, interface languages and OCR, which have fewer than five apps to count: there the apps tracked are the cap, so a new app raises the bar. Open models count only where no commercial service offers the language.</p>
     <p>The technologies fall into two groups: foundations (keyboards, interface language, locale data, language identification, and Unicode and fonts), which other technology is built on, and capabilities (language models, translation, speech-to-text, text-to-speech, voice assistants, spelling and grammar, and OCR), which people use, whatever model is behind them. A language page names each group's support from the weighted mean of its technologies: Strong from 0.75, Fair from 0.5, Limited from 0.25, and Very limited below that.</p>
@@ -3774,7 +3742,6 @@ function aboutPage(which) {
     <h4>Technology</h4>
     ${table(techRows, 'Technology')}
 
-    ${scriptSection()}
     ${stabilitySection()}
     ${validationSection()}
     ${inclusionSection()}`,
@@ -3835,9 +3802,19 @@ function aboutPage(which) {
       <li>The Plan tab ranks unsupported languages by projected online speakers in five years. Because estimates use LinguaMeta counts and national connectivity averages, they favour large languages, overstate rural reach, and ignore demand, cost and competition. "Commercially usable" reflects published licences and is not legal advice.</li>
       <li>Opportunities appear only where a practical first step exists (for example, text tools need written text). Unserved technologies still get a first-step card, while languages with nothing recorded get a single documentation card. Before a language is selected, cards group by language in reach order.</li></ul>`,
     sources: `    <h2>Sources and credits</h2>
-    <p>Language metadata comes from LinguaMeta, with scripts from <a href="https://github.com/WPoelman/qwanqwa" target="_blank" rel="noopener">QQ</a> (CC BY-SA 4.0), fallback endangerment and extra countries from Glottolog (with UNESCO Atlas via Wikidata to settle disagreements), and fallback and second-language speaker counts from Wikipedia. Varieties combine Global Recordings Network's Registry of Language Varieties (used with permission) with Glottolog dialects. Census data comes from UNSD, the US Census Bureau and national statistics offices; connectivity from the World Bank.</p>
-    <p>Map areas come from <a href="https://glottography.github.io" target="_blank" rel="noopener">Glottography</a> (CC BY 4.0) on a Natural Earth base map. Script types come from SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a> (CC BY-SA 4.0). Writing samples come from <a href="https://github.com/eric-muller/udhr" target="_blank" rel="noopener">UDHR in XML</a>, Wikisource, Tatoeba and Wikipedia, and Article 1 recordings from <a href="https://commons.wikimedia.org/wiki/Category:Audio_recordings_of_Article_1_of_the_Universal_Declaration_of_Human_Rights" target="_blank" rel="noopener">Wikimedia Commons</a> (many via LibriVox).</p>
-    <p>All other sources are cited on each language page. The methodology builds on van Esch, Ritchie et al. (2024), <a href="https://aclanthology.org/2024.lrec-main.331/" target="_blank" rel="noopener">Connecting Language Technologies with Rich, Diverse Data Sources Covering Thousands of Languages</a>.</p>
+    <div class="tablebox"><table class="covtab srctab"><thead><tr><th>Data</th><th>Source</th></tr></thead><tbody>
+      <tr><td>Language metadata</td><td>LinguaMeta</td></tr>
+      <tr><td>Scripts</td><td><a href="https://github.com/WPoelman/qwanqwa" target="_blank" rel="noopener">QQ</a> (CC BY-SA 4.0)</td></tr>
+      <tr><td>Fallback endangerment and extra countries</td><td>Glottolog, with UNESCO Atlas via Wikidata to settle disagreements</td></tr>
+      <tr><td>Fallback and second-language speaker counts</td><td>Wikipedia</td></tr>
+      <tr><td>Varieties</td><td>Global Recordings Network's Registry of Language Varieties (used with permission), with Glottolog dialects</td></tr>
+      <tr><td>Census data</td><td>UNSD, the US Census Bureau and national statistics offices</td></tr>
+      <tr><td>Connectivity</td><td>World Bank</td></tr>
+      <tr><td>Map areas</td><td><a href="https://glottography.github.io" target="_blank" rel="noopener">Glottography</a> (CC BY 4.0), on a Natural Earth base map</td></tr>
+      <tr><td>Script types</td><td>SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a> (CC BY-SA 4.0)</td></tr>
+      <tr><td>Writing samples</td><td><a href="https://github.com/eric-muller/udhr" target="_blank" rel="noopener">UDHR in XML</a>, Wikisource, Tatoeba and Wikipedia</td></tr>
+      <tr><td>Article 1 recordings</td><td><a href="https://commons.wikimedia.org/wiki/Category:Audio_recordings_of_Article_1_of_the_Universal_Declaration_of_Human_Rights" target="_blank" rel="noopener">Wikimedia Commons</a> (many via LibriVox)</td></tr>
+    </tbody></table></div>
     <h3>References</h3>
     <ul class="refs">${REFS.map(([a, y, t, v, u]) => `<li>${esc(a)}${y ? ` (${y})` : ''}. ${esc(t)}.${v ? ` ${esc(v)}.` : ''} <a href="${u}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\//, '').replace(/\/$/, ''))}</a></li>`).join('')}</ul>`,
   };
@@ -4977,16 +4954,6 @@ function asUnderstood(f, plain = false) {
   return items.map(([k, v]) => `<span class="as-k">${esc(k)}</span> ${esc(v)}`).join('<span class="as-sep" aria-hidden="true"> · </span>');
 }
 
-function asNotes(f, rawText) {
-  const notes = [];
-  if (f.negated.length) notes.push(`exclusion not supported: “${esc(f.negated.join(', '))}”`);
-  if (f.unrated) notes.push(`no quality labels for ${esc(f.unrated.map(asTechName).join(', '))}`);
-  if (f.outside) notes.push(`left out: ${esc(f.outside.map(c => COUNTRY_NAMES[c]).join(', '))} (outside the region given)`);
-  if (f.any && f.rest.length) notes.push(`not understood: “${esc(f.rest.join(' '))}”`);
-  const same = f.any && pickMatches(rawText).find(({ l }) => asFold(l.name) === asFold(rawText));
-  if (same) notes.push(`also a language: <a href="${LH(same.l.code)}">${esc(same.l.name)}</a>`);
-  return notes;
-}
 
 // Phrase search in the site's search box (#go), on every view
 function wireSearch() {
@@ -5051,28 +5018,37 @@ function hintSearches() {
   inp.addEventListener('blur', () => { if (!inp.value) typeExamples(); });
 }
 
-// The guide and a box to try phrases in, at #search (linked from About, under Site features)
+// Sample searches, on Home and the Search guide: a click runs each; a mix of one, two and three conditions,
+// and a language by name (its page)
+const SAMPLE_SEARCHES = [
+  'languages in Africa with over 1m speakers but no speech-to-text',
+  'Austronesian languages with good translation',
+  'languages in India with text-to-speech from Google',
+  'languages in Oceania in the data only tier',
+  'Ethiopic-script languages with keyboards',
+  ['Quechua', '#lang-qu'],
+];
+const SS_ARROW = '<svg viewBox="0 0 14 10" width="14" height="10" aria-hidden="true"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const sampleSearches = () => `<div class="home-asks">${SAMPLE_SEARCHES.map(e => {
+  const [q, h] = Array.isArray(e) ? e : [e, '#' + rankingHash(parseSearch(e))];
+  return `<a class="home-cta home-ask" href="${esc(h)}">${SS_ARROW}<span>${esc(q[0].toUpperCase() + q.slice(1)).replace(/-/g, '\u2011')}</span></a>`;  // hyphens that don't break a line
+}).join('')}</div>`;
+
+// The Search guide, at #search: what the search box understands, then sample searches. An old address with a
+// search in it (#search?q=…) opens what the search finds.
 let asText = '';
 const searchFromHash = h => { asText = new URLSearchParams(h.split('?')[1] || '').get('q') || ''; };
-const AS_EXAMPLES = [
-  'Africa >1M with translation no speech-to-text',
-  'Nigeria no commercial speech-to-text',
-  'India no Google translation',
-  'Ethiopic script no OCR',
-  'Austronesian over 500k no keyboards',
-  'Data only tier Papua New Guinea',
-];
-
 function searchPage() {
+  if (asText.trim()) {
+    const f = parseSearch(asText), m = f.any ? null : pickMatches(f.rest.join(' '));
+    asText = '';
+    if (f.any) return go(rankingHash(f));
+    if (m && m.length) return go('lang-' + m[0].l.code);
+  }
   const T = CFG.tech.technologies, tl = k => esc(T[k].label);
   $('#view').innerHTML = `<article class="about asearch">
-    <h2>Advanced search</h2>
-    <p class="lede">Describe the languages you're looking for in a few words.</p>
-    <form id="as-form" role="search" class="as-form"><input type="search" id="as-q" autocomplete="off" spellcheck="false" aria-label="Advanced search" aria-describedby="as-out" placeholder="e.g. Africa &gt;1M with translation no speech-to-text">
-      <button type="submit" class="chip" id="as-go">Show in Ranking</button></form>
-    <p id="as-out" class="as-out" aria-live="polite"></p>
-    <p class="as-ex">Try: ${AS_EXAMPLES.map(x => `<button type="button" class="chip" data-ex="${esc(x)}">${esc(x)}</button>`).join(' ')}</p>
-    <h3>Filter types</h3>
+    <h2>Search guide</h2>
+    <h3>Filters</h3>
     <table class="as-guide"><tbody>
       <tr><th scope="row">Places</th><td>Any country (<i>Nigeria</i>, <i>Papua New Guinea</i>), common demonym (<i>African</i>, <i>Nigerian</i>), or region (${REGIONS.map(r => `<i>${esc(r)}</i>`).join(', ')}).</td></tr>
       <tr><th scope="row">Speakers</th><td>Thresholds like <i>&gt;1M</i>, <i>over 1 million speakers</i>, <i>under 100k</i>, or ranges like <i>500k–5m</i>.</td></tr>
@@ -5085,53 +5061,14 @@ function searchPage() {
       <tr><th scope="row">Providers</th><td>Any tracked provider (<i>Google</i>, <i>Azure</i>, <i>Amazon</i>, <i>Meta</i>, <i>Mistral</i>, …), e.g. <i>India no Google translation</i>.</td></tr>
     </tbody></table>
     <p>Several places, families, scripts or tiers widen the search: e.g. <i>Ghana Togo</i> finds languages spoken in either country. Several technologies narrow it: <i>no translation no speech-to-text</i> finds languages missing both.</p>
+    <h3>Sample searches</h3>
+    ${sampleSearches()}
   </article>`;
-  const inp = $('#as-q'), out = $('#as-out');
-  inp.value = asText;
-  const draw = () => {
-    asText = inp.value;
-    const want = asText.trim() ? `#search?q=${encodeURIComponent(asText.trim()).replace(/%20/g, '+')}` : '#search';
-    if (location.hash !== want) history.replaceState(history.state, '', want);
-    if (!asText.trim()) { out.innerHTML = ''; $('#as-go').disabled = true; return; }
-    const f = parseSearch(asText), langs = f.rest.length ? pickMatches(f.rest.join(' ')) : [];
-    $('#as-go').disabled = !f.any && !langs.length;
-    const notes = asNotes(f, asText);
-    if (f.any) {
-      const n = LANGS.filter(matchesSearch(f)).length;
-      out.innerHTML = `${asUnderstood(f)}<span class="as-sep" aria-hidden="true"> · </span><b>${n.toLocaleString()} language${n === 1 ? '' : 's'}</b>${notes.length ? `<br><span class="muted">${notes.join('; ')}</span>` : ''}`;
-    } else if (notes.length) {
-      out.innerHTML = `<span class="muted">${notes.join('; ')}</span>`;
-    } else if (langs.length) {
-      out.innerHTML = `<span class="as-k">Languages named “${esc(f.rest.join(' '))}”</span> ${langs.slice(0, 6).map(({ l }) => `<a href="${LH(l.code)}">${esc(l.name)}</a>`).join(', ')}${langs.length > 6 ? ', …' : ''}`;
-    } else {
-      out.innerHTML = `<span class="muted">Nothing recognised in “${esc(asText.trim())}”.</span>`;
-    }
-  };
-  inp.oninput = draw;
-  $('#as-form').onsubmit = e => {
-    e.preventDefault();
-    if (!asText.trim()) return;
-    const f = parseSearch(asText);
-    if (f.any) go(rankingHash(f));
-    else { const m = pickMatches(f.rest.join(' ')); if (m.length) go('lang-' + m[0].l.code); }
-  };
-  document.querySelector('.as-ex').onclick = e => { const b = e.target.closest('[data-ex]'); if (b) { inp.value = b.dataset.ex; draw(); inp.focus(); } };
-  draw();
-  if (curRoute().startsWith('search')) inp.focus({ preventScroll: true });
 }
 // Home: the Index at a glance (the totals, the share by tier and the speakers with no commercial service, for
 // every language whatever filters are set elsewhere) and where to start: a question for each kind of visitor,
 // with the views that answer it. A few searches the box understands, each opening its results.
 
-// Sample searches: a click runs each; a mix of one, two and three conditions, and a language by name (its page)
-const HOME_ASK = [
-  'languages in Africa with over 1m speakers but no speech-to-text',
-  'Austronesian languages with good translation',
-  'languages in India with text-to-speech from Google',
-  'languages in Oceania in the data only tier',
-  'Ethiopic-script languages with keyboards',
-  ['Quechua', '#lang-qu'],
-];
 // the technologies the opening counts as "some language technology": a commercial service for any of them
 const HOME_SERVED = ['mt', 'speech_input', 'llm'];
 const HOME_START = [
@@ -5181,7 +5118,7 @@ function homePage() {
     <h3 class="home-h">Explore the data</h3>
     <div class="home-start">${HOME_START.map(([q, ls]) => `<div class="home-card"><p>${esc(q)}</p><div class="home-ctas">${ls.map(link).join('')}</div></div>`).join('')}</div>
     <h3 class="home-h">Sample searches</h3>
-    <div class="home-asks">${HOME_ASK.map(e => { const [q, h] = Array.isArray(e) ? e : [e, '#' + rankingHash(parseSearch(e))]; return `<a class="home-cta home-ask" href="${esc(h)}">${ARROW}<span>${esc(q[0].toUpperCase() + q.slice(1)).replace(/-/g, '\u2011')}</span></a>`; }).join('')}</div>
+    ${sampleSearches()}
 `;
 }
 // A language address that isn't a code the Index uses: its ISO 639-3 code, a code scored under it, name, own name or another name
@@ -5294,7 +5231,7 @@ function route() {
   if (otab) otab.setAttribute('href', PATHS ? '/opportunities' : '#opportunities');
   const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : h === 'quality' || h.startsWith('quality?') ? 'quality' : ['charts', 'map', 'about'].includes(h) ? h : ['providers', 'download', 'glossary', 'method', 'caveats', 'sources'].includes(h) || h === 'search' || h.startsWith('search?') ? 'about' : h === 'ranking' || h.startsWith('ranking?') ? 'ranking' : h === '' || h === 'home' ? 'home' : '';
   tipHide();
-  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', quality: 'Quality', about: 'About', search: 'Advanced search', providers: 'For providers', download: 'Download the database', glossary: 'Glossary', method: 'How it works', caveats: 'Caveats', sources: 'Sources' };
+  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', quality: 'Quality', about: 'About', search: 'Search guide', providers: 'For providers', download: 'Download the database', glossary: 'Glossary', method: 'How it works', caveats: 'Caveats', sources: 'Sources' };
   const titleKey = ['providers', 'download', 'glossary', 'method', 'caveats', 'sources'].includes(h) ? h : (h === 'search' || h.startsWith('search?')) ? 'search' : tab;
   document.title = missing !== undefined || (lm && !BY[lm[1]]) ? 'Not found · Language Technology Development Index'
     : lm && BY[lm[1]] ? `${BY[lm[1]].name}: language technology support · LTDI`

@@ -3,7 +3,7 @@
 // into Ranking filters (places, families, scripts, tiers, providers, speaker bounds, and per-technology
 // statuses) using only the names the site already has: no external service or model.
 import {
-  $, ALL, CFG, DATA, LANGS, LH, REGION_OF, curRoute, esc, go, people, pickMatches, setNavPhrase, tierOf
+  $, ALL, CFG, DATA, LANGS, REGION_OF, curRoute, esc, go, people, pickMatches, setNavPhrase, tierOf
 } from './core.js';
 import { COUNTRY_NAMES, COUNTRY_REGION, FAMILIES, REGIONS, SCRIPTS } from './opportunities.js';
 import { PROV_ALL } from './language.js';
@@ -339,16 +339,6 @@ function asUnderstood(f, plain = false) {
   return items.map(([k, v]) => `<span class="as-k">${esc(k)}</span> ${esc(v)}`).join('<span class="as-sep" aria-hidden="true"> · </span>');
 }
 
-function asNotes(f, rawText) {
-  const notes = [];
-  if (f.negated.length) notes.push(`exclusion not supported: “${esc(f.negated.join(', '))}”`);
-  if (f.unrated) notes.push(`no quality labels for ${esc(f.unrated.map(asTechName).join(', '))}`);
-  if (f.outside) notes.push(`left out: ${esc(f.outside.map(c => COUNTRY_NAMES[c]).join(', '))} (outside the region given)`);
-  if (f.any && f.rest.length) notes.push(`not understood: “${esc(f.rest.join(' '))}”`);
-  const same = f.any && pickMatches(rawText).find(({ l }) => asFold(l.name) === asFold(rawText));
-  if (same) notes.push(`also a language: <a href="${LH(same.l.code)}">${esc(same.l.name)}</a>`);
-  return notes;
-}
 
 // Phrase search in the site's search box (#go), on every view
 export function wireSearch() {
@@ -413,28 +403,37 @@ function hintSearches() {
   inp.addEventListener('blur', () => { if (!inp.value) typeExamples(); });
 }
 
-// The guide and a box to try phrases in, at #search (linked from About, under Site features)
+// Sample searches, on Home and the Search guide: a click runs each; a mix of one, two and three conditions,
+// and a language by name (its page)
+const SAMPLE_SEARCHES = [
+  'languages in Africa with over 1m speakers but no speech-to-text',
+  'Austronesian languages with good translation',
+  'languages in India with text-to-speech from Google',
+  'languages in Oceania in the data only tier',
+  'Ethiopic-script languages with keyboards',
+  ['Quechua', '#lang-qu'],
+];
+const SS_ARROW = '<svg viewBox="0 0 14 10" width="14" height="10" aria-hidden="true"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+export const sampleSearches = () => `<div class="home-asks">${SAMPLE_SEARCHES.map(e => {
+  const [q, h] = Array.isArray(e) ? e : [e, '#' + rankingHash(parseSearch(e))];
+  return `<a class="home-cta home-ask" href="${esc(h)}">${SS_ARROW}<span>${esc(q[0].toUpperCase() + q.slice(1)).replace(/-/g, '\u2011')}</span></a>`;  // hyphens that don't break a line
+}).join('')}</div>`;
+
+// The Search guide, at #search: what the search box understands, then sample searches. An old address with a
+// search in it (#search?q=…) opens what the search finds.
 let asText = '';
 export const searchFromHash = h => { asText = new URLSearchParams(h.split('?')[1] || '').get('q') || ''; };
-const AS_EXAMPLES = [
-  'Africa >1M with translation no speech-to-text',
-  'Nigeria no commercial speech-to-text',
-  'India no Google translation',
-  'Ethiopic script no OCR',
-  'Austronesian over 500k no keyboards',
-  'Data only tier Papua New Guinea',
-];
-
 export function searchPage() {
+  if (asText.trim()) {
+    const f = parseSearch(asText), m = f.any ? null : pickMatches(f.rest.join(' '));
+    asText = '';
+    if (f.any) return go(rankingHash(f));
+    if (m && m.length) return go('lang-' + m[0].l.code);
+  }
   const T = CFG.tech.technologies, tl = k => esc(T[k].label);
   $('#view').innerHTML = `<article class="about asearch">
-    <h2>Advanced search</h2>
-    <p class="lede">Describe the languages you're looking for in a few words.</p>
-    <form id="as-form" role="search" class="as-form"><input type="search" id="as-q" autocomplete="off" spellcheck="false" aria-label="Advanced search" aria-describedby="as-out" placeholder="e.g. Africa &gt;1M with translation no speech-to-text">
-      <button type="submit" class="chip" id="as-go">Show in Ranking</button></form>
-    <p id="as-out" class="as-out" aria-live="polite"></p>
-    <p class="as-ex">Try: ${AS_EXAMPLES.map(x => `<button type="button" class="chip" data-ex="${esc(x)}">${esc(x)}</button>`).join(' ')}</p>
-    <h3>Filter types</h3>
+    <h2>Search guide</h2>
+    <h3>Filters</h3>
     <table class="as-guide"><tbody>
       <tr><th scope="row">Places</th><td>Any country (<i>Nigeria</i>, <i>Papua New Guinea</i>), common demonym (<i>African</i>, <i>Nigerian</i>), or region (${REGIONS.map(r => `<i>${esc(r)}</i>`).join(', ')}).</td></tr>
       <tr><th scope="row">Speakers</th><td>Thresholds like <i>&gt;1M</i>, <i>over 1 million speakers</i>, <i>under 100k</i>, or ranges like <i>500k–5m</i>.</td></tr>
@@ -447,37 +446,7 @@ export function searchPage() {
       <tr><th scope="row">Providers</th><td>Any tracked provider (<i>Google</i>, <i>Azure</i>, <i>Amazon</i>, <i>Meta</i>, <i>Mistral</i>, …), e.g. <i>India no Google translation</i>.</td></tr>
     </tbody></table>
     <p>Several places, families, scripts or tiers widen the search: e.g. <i>Ghana Togo</i> finds languages spoken in either country. Several technologies narrow it: <i>no translation no speech-to-text</i> finds languages missing both.</p>
+    <h3>Sample searches</h3>
+    ${sampleSearches()}
   </article>`;
-  const inp = $('#as-q'), out = $('#as-out');
-  inp.value = asText;
-  const draw = () => {
-    asText = inp.value;
-    const want = asText.trim() ? `#search?q=${encodeURIComponent(asText.trim()).replace(/%20/g, '+')}` : '#search';
-    if (location.hash !== want) history.replaceState(history.state, '', want);
-    if (!asText.trim()) { out.innerHTML = ''; $('#as-go').disabled = true; return; }
-    const f = parseSearch(asText), langs = f.rest.length ? pickMatches(f.rest.join(' ')) : [];
-    $('#as-go').disabled = !f.any && !langs.length;
-    const notes = asNotes(f, asText);
-    if (f.any) {
-      const n = LANGS.filter(matchesSearch(f)).length;
-      out.innerHTML = `${asUnderstood(f)}<span class="as-sep" aria-hidden="true"> · </span><b>${n.toLocaleString()} language${n === 1 ? '' : 's'}</b>${notes.length ? `<br><span class="muted">${notes.join('; ')}</span>` : ''}`;
-    } else if (notes.length) {
-      out.innerHTML = `<span class="muted">${notes.join('; ')}</span>`;
-    } else if (langs.length) {
-      out.innerHTML = `<span class="as-k">Languages named “${esc(f.rest.join(' '))}”</span> ${langs.slice(0, 6).map(({ l }) => `<a href="${LH(l.code)}">${esc(l.name)}</a>`).join(', ')}${langs.length > 6 ? ', …' : ''}`;
-    } else {
-      out.innerHTML = `<span class="muted">Nothing recognised in “${esc(asText.trim())}”.</span>`;
-    }
-  };
-  inp.oninput = draw;
-  $('#as-form').onsubmit = e => {
-    e.preventDefault();
-    if (!asText.trim()) return;
-    const f = parseSearch(asText);
-    if (f.any) go(rankingHash(f));
-    else { const m = pickMatches(f.rest.join(' ')); if (m.length) go('lang-' + m[0].l.code); }
-  };
-  document.querySelector('.as-ex').onclick = e => { const b = e.target.closest('[data-ex]'); if (b) { inp.value = b.dataset.ex; draw(); inp.focus(); } };
-  draw();
-  if (curRoute().startsWith('search')) inp.focus({ preventScroll: true });
 }

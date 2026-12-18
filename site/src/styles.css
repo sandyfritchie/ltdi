@@ -315,6 +315,7 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .note { margin-top: 16px; font-size: 14px; color: var(--muted); max-width: 72ch; }
 /* About */
 .about { max-width: 920px; }
+.about .home-asks { width: min(1080px, calc(100vw - 48px)); }  /* the sample searches as wide as on Home, a line each */
 .about h2 { font: 800 clamp(26px, 4vw, 36px)/1.1 var(--font-display); font-stretch: 80%; margin: 8px 0 10px; }
 .about > h2:first-child { margin-top: 20px; }  /* the same space under the tabs as every view */
 .about h3 { font: 700 21px var(--font-display); font-stretch: 85%; margin: 34px 0 8px; }
@@ -967,15 +968,8 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
   color: var(--accent); margin-right: 6px; }
 .spk-chip { font-size: 13px; padding: 5px 10px; }
 /* Phrase search guide & playground (#search) */
-.asearch .as-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; max-width: 720px; }
-.asearch .as-form input[type=search] { flex: 1 1 20em; width: auto; font-size: 16px; padding: 9px 12px; }
-.asearch .as-form .chip { padding: 9px 14px; }
-.asearch .as-form .chip:disabled { opacity: .5; cursor: default; }
-.asearch .as-out { min-height: 4.65em; margin: 10px 0 0; font-size: 15px; line-height: 1.55; max-width: 720px; }
-.asearch .as-k, .pick-filter .as-k { font-weight: 600; }
-.asearch .as-sep, .pick-filter .as-sep { color: var(--muted); }
-.asearch .as-ex { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 0; font-size: 14px; color: var(--muted); max-width: 720px; }
-.asearch .as-ex .chip { font-weight: 500; }
+.pick-filter .as-k { font-weight: 600; }
+.pick-filter .as-sep { color: var(--muted); }
 .asearch .as-guide { max-width: 720px; margin-top: 6px; }
 .asearch .as-guide th { width: 8.5em; vertical-align: top; padding: 10px 12px 10px 0; text-align: left; }
 .asearch .as-guide td { vertical-align: top; padding-left: 0; line-height: 1.5; }
