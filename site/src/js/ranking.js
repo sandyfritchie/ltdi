@@ -4,7 +4,7 @@ import {
   setNavFilter, tierChip, tierOf, topOpps
 } from './core.js';
 import {
-  FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, narrowed, prio, pruneCountries, rankLabel, rankTitle, regionPicker,
+  COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, narrowed, prio, pruneCountries, rankLabel, rankTitle, regionPicker,
   peopleIn, regionSel, setCountryQuery, vOn, vSpk, weight, wireCountries
 } from './opportunities.js';
 import { PROV_ALL, SVC, TICON, famName } from './language.js';
@@ -287,6 +287,15 @@ const matches = (l, q) => [l.name, l.autonym, l.code, l.iso_639_3].some(s => (s 
 const altHit = (l, q) => q && ![l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
   ? ((a, v) => a ? 'also ' + a : v ? 'including ' + v : null)(altNames(l).find(a => a.toLowerCase().includes(q)), varHit(l, q)) : null;
 
+// Where a name searched for isn't: "in Africa", "in the Medium tier in Kenya and Uganda", and "with these filters"
+// for the rest (families, scripts, technologies, speakers, a provider, opportunities), which the menus show
+function notHere() {
+  const list = xs => xs.length > 3 ? `${xs.slice(0, 2).join(', ')} and ${xs.length - 2} others` : xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0] || '';
+  const places = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c] || c.toUpperCase()) : [...regionSel];
+  const tiers = TIER_KEYS.filter(([k]) => tierSel.has(k)).map(([, t]) => t);
+  const rest = famSel.size || scriptSel.size || techRules.size || spkMin || spkMax || provider !== 'All' || showGaps;
+  return `${tiers.length ? ` in the ${list(tiers)} tier${tiers.length > 1 ? 's' : ''}` : ''}${places.length ? ` in ${list(places)}` : ''}${rest ? ' with these filters' : ''}`;
+}
 // The key for the last column: opportunities, or the chosen provider's support
 const rankKey = () => provider === 'All'
   ? `<span class="hide-sm">Technologies:</span>
@@ -358,7 +367,7 @@ export function ranking() {
         <td class="num score"${l.raw ? ` title="${esc(rawText(l))}"` : ''}>${l.ltdi.toFixed(3)}</td>
         <td class="hide-sm hide-tab">${tierChip(l)}</td>
         <td class="hide-sm">${gapsCell(l)}</td>
-      </tr>`).join('') || `<tr><td colspan="8">${query ? `No language matches “${esc(query)}”.` : 'No languages match these filters.'}</td></tr>`;
+      </tr>`).join('') || `<tr><td colspan="8">${query ? `No language matches “${esc(query)}”${esc(notHere())}.` : 'No languages match these filters.'}</td></tr>`;
   };
   draw();
   // a region choice changes the countries offered, so the country drop-down is drawn again too
