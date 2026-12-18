@@ -7,14 +7,14 @@ import { TIER_KEYS, rankSummary } from './ranking.js';
 import { parseSearch, rankingHash } from './search.js';
 import { REPO_URL } from './about.js';
 
-// Sample questions: searches a click runs, each a few conditions at once (not the box's own examples)
+// Sample searches: a click runs each; a mix of one, two and three conditions, and a language by name (its page)
 const HOME_ASK = [
-  'languages in Africa with over 1m speakers and MT but no speech-to-text',
-  'Austronesian languages in the Philippines with MT and speech-to-text',
-  'languages in China with over 1m speakers and no translation',
-  'languages in Oceania in the data only tier with over 10k speakers',
-  'languages in Africa with speech-to-text from Microsoft',
-  'languages in Europe with fewer than 100k speakers and translation',
+  'languages in Africa with over 1m speakers but no speech-to-text',
+  'Austronesian languages with good translation',
+  'languages in India with text-to-speech from Google',
+  'languages in Oceania in the data only tier',
+  'Ethiopic-script languages with keyboards',
+  ['Quechua', '#lang-qu'],
 ];
 // the technologies the opening counts as "some language technology": a commercial service for any of them
 const HOME_SERVED = ['mt', 'speech_input', 'llm'];
@@ -62,9 +62,9 @@ export function homePage() {
       <li>Where there are gaps, we provide pointers to data and resources which can be used to improve or develop technology.</li>
     </ul>
     <div class="rsum-wrap"><div class="rsum home-sum">${sum}</div></div>
-    <h3 class="home-h">Sample questions</h3>
-    <div class="home-asks">${HOME_ASK.map(q => `<a class="home-cta home-ask" href="#${esc(rankingHash(parseSearch(q)))}">${ARROW}<span>${esc(q[0].toUpperCase() + q.slice(1)).replace(/-/g, '\u2011')}</span></a>`).join('')}</div>
     <h3 class="home-h">Explore the data</h3>
     <div class="home-start">${HOME_START.map(([q, ls]) => `<div class="home-card"><p>${esc(q)}</p><div class="home-ctas">${ls.map(link).join('')}</div></div>`).join('')}</div>
+    <h3 class="home-h">Sample searches</h3>
+    <div class="home-asks">${HOME_ASK.map(e => { const [q, h] = Array.isArray(e) ? e : [e, '#' + rankingHash(parseSearch(e))]; return `<a class="home-cta home-ask" href="${esc(h)}">${ARROW}<span>${esc(q[0].toUpperCase() + q.slice(1)).replace(/-/g, '\u2011')}</span></a>`; }).join('')}</div>
 `;
 }
