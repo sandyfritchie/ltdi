@@ -4469,19 +4469,25 @@ function cmpPartTitle(l, [t, p]) {
 
 let QD = null, QDP;
 const qualityData = () => QDP ??= getJSON(`data/quality.json?v=${DATA.v}`).catch(() => { QDP = null; return null; }).then(d => (QD = d && prepare(d)));
-const QT = ['mt', 'speech_input', 'ocr', 'langid', 'llm'];
+const QT = ['all', 'mt', 'speech_input', 'ocr', 'langid', 'llm'];  // all: every technology, one headline figure each
+const QT_LABEL = k => k === 'all' ? 'All technologies' : CFG.tech.technologies[k].label;
+// in the all view, the second score's column names each row's technology, and rows keep the site's technology order
+const QT_TECH = { mt: 'Translation', speech_input: 'Speech-to-text', ocr: 'OCR', langid: 'Language ID', llm: 'Language models' };
+const techOrder = r => Object.keys(CFG.tech.technologies).indexOf(r.t);
 const TEST_NAME = { flores: 'FLORES+', bouquet: 'BOUQuET', ntrex: 'NTREX-128', salt31: 'SALT-31', fleurs: 'FLEURS', global_piqa: 'Global PIQA' };
 const TEST_ORDER = Object.keys(TEST_NAME);
 const BAND = { g: 'good', f: 'fair', l: 'low' };
 // who ran the evaluation: language models' results are published ones, the rest LTDI's own
 const evaluator = r => r.t !== 'llm' ? 'LTDI' : r.test === 'bouquet' ? 'Meta (BOUQuET leaderboard)' : 'Global PIQA authors';
 // the two scores' headings, and how a score reads in its cell
-const HEADS = { mt: ['Into English', 'Into the language'], speech_input: ['Error rate', 'Without marks'], ocr: ['Error rate', 'Without marks'], langid: ['F1', 'Recall'], llm: ['Score', 'Into the language'] };
+const HEADS = { mt: ['Into English', 'Into the language'], speech_input: ['Error rate', 'Without marks'], ocr: ['Error rate', 'Without marks'], langid: ['F1', 'Recall'], llm: ['Score', 'Into the language'], all: ['Score', 'Technology'] };
 const LOWER_BETTER = t => t === 'speech_input' || t === 'ocr';
 const UNIT = { wer: 'WER', cer: 'CER' };
 // a language model's score names its measure, since the column holds two: "55.9 chrF++" (BOUQuET, into English) or "96%" (Global PIQA)
+// in the all view every headline figure names its measure: "55.2 chrF++", "F1 99.1"
 const fmt = (r, v, first) => v == null ? '—' : LOWER_BETTER(r.t) ? `${v.toFixed(1)}%${first ? ` ${UNIT[r.measure] || ''}` : ''}`
-  : r.measure === 'accuracy' ? `${Math.round(v)}%` : r.t === 'llm' && first ? `${v.toFixed(1)} chrF++` : v.toFixed(1);
+  : r.measure === 'accuracy' ? `${Math.round(v)}%` : (r.t === 'llm' || r.t === 'mt' && qt.t === 'all') && first ? `${v.toFixed(1)} chrF++`
+  : r.t === 'langid' && first && qt.t === 'all' ? `F1 ${v.toFixed(1)}` : v.toFixed(1);
 const MAKERS = { deepseek: 'DeepSeek', moonshot: 'Moonshot AI' };  // language models' makers the site has no other services from
 const provName = p => p === 'open' ? 'Open source' : PROV[p] || MAKERS[p] || p;
 const svcName = id => { const [name, kind] = SVC[id] || [id, '']; return /^open/i.test(kind || '') ? `${name} (open)` : name; };  // a language model: its own name
@@ -4496,7 +4502,7 @@ function prepare(d) {
 }
 
 // name: a language's name typed in the search box, which narrows the table as on the Ranking (as typed, for the box)
-const qt = { t: 'mt', p: '', s: '', q: '', o: 'spk', d: -1, n: 100, name: '' };
+const qt = { t: 'all', p: '', s: '', q: '', o: 'spk', d: -1, n: 100, name: '' };
 function qtHash() {
   const q = new URLSearchParams({ t: qt.t });
   if (qt.p) q.set('p', qt.p);
@@ -4510,7 +4516,7 @@ function qtFromHash(h) {
   const q = new URLSearchParams(h.split('?')[1] || '');
   filtersFromHash(h, 'c', false, q.has('t'));  // a link with its settings (t=...) sets the filters too
   if (!q.has('t')) return;
-  qt.t = QT.includes(q.get('t')) ? q.get('t') : 'mt';
+  qt.t = QT.includes(q.get('t')) ? q.get('t') : 'all';
   qt.p = q.get('p') || ''; qt.s = TEST_NAME[q.get('s')] ? q.get('s') : ''; qt.q = BAND[q.get('q')] ? q.get('q') : '';
   qt.o = QT_SORTS[q.get('o')] ? q.get('o') : 'spk'; qt.d = q.get('d') === 'asc' ? 1 : -1; qt.n = 100;
 }
@@ -4520,13 +4526,15 @@ const band3 = r => ['good', 'fair', 'low'].indexOf(r.band);
 const qtBetter = (r, v) => v == null ? null : LOWER_BETTER(r.t) ? -v : v;
 const QT_SORTS = {
   lang: r => r.l.name, code: r => r.l.code, spk: r => vSpk(r.l) || 0, prov: r => provName(r.prov), svc: r => svcName(r.svc),
-  s1: r => qtBetter(r, r.v), s2: r => qtBetter(r, r.v2), ci: r => r.ci, q: r => r.band ? -band3(r) : null, test: r => TEST_ORDER.indexOf(r.test), date: r => r.date
+  s1: r => qtBetter(r, r.v), s2: r => qt.t === 'all' ? techOrder(r) : qtBetter(r, r.v2), ci: r => r.ci, q: r => r.band ? -band3(r) : null, test: r => TEST_ORDER.indexOf(r.test), date: r => r.date
 };
-const FIRST = { lang: 1, code: 1, prov: 1, svc: 1, test: 1, ci: 1 };  // ascending at first; the rest best or most first
+const FIRST = { lang: 1, code: 1, prov: 1, svc: 1, test: 1, ci: 1, s2: 1 };  // ascending at first; the rest best or most first
 function sorted(rows) {
   const key = QT_SORTS[qt.o], d = qt.d;
-  const tie = (a, b) => (vSpk(b.l) || 0) - (vSpk(a.l) || 0) || a.l.name.localeCompare(b.l.name) || provName(a.prov).localeCompare(provName(b.prov)) || svcName(a.svc).localeCompare(svcName(b.svc)) || TEST_ORDER.indexOf(a.test) - TEST_ORDER.indexOf(b.test);
+  const tie = (a, b) => (vSpk(b.l) || 0) - (vSpk(a.l) || 0) || a.l.name.localeCompare(b.l.name) || techOrder(a) - techOrder(b) || provName(a.prov).localeCompare(provName(b.prov)) || svcName(a.svc).localeCompare(svcName(b.svc)) || TEST_ORDER.indexOf(a.test) - TEST_ORDER.indexOf(b.test);
   return rows.map(r => [key(r), r]).sort(([x, a], [y, b]) => {
+    // scores compare only within a technology: in the all view, technology by technology
+    if (qt.t === 'all' && qt.o === 's1' && a.t !== b.t) return techOrder(a) - techOrder(b);
     if (x == null || y == null) return x == null && y == null ? tie(a, b) : x == null ? 1 : -1;  // no value: last either way
     return (typeof x === 'string' ? x.localeCompare(y) : x - y) * d || tie(a, b);
   }).map(([, r]) => r);
@@ -4552,7 +4560,7 @@ function qualityPage(first = true) {
     return;
   }
   if (location.hash !== qtHash()) history.replaceState(history.state, '', qtHash());
-  const all = QD.rows.filter(r => r.t === qt.t);
+  const all = qt.t === 'all' ? QD.rows : QD.rows.filter(r => r.t === qt.t);
   const provs = [...new Set(all.map(r => r.prov))].sort((a, b) => provName(a).localeCompare(provName(b)));
   const tests = TEST_ORDER.filter(s => all.some(r => r.test === s));
   if (qt.p && !provs.includes(qt.p)) qt.p = '';
@@ -4561,25 +4569,25 @@ function qualityPage(first = true) {
   if (!banded) qt.q = '';
   const name = qt.name.trim().toLowerCase();
   const rows = sorted(all.filter(r => inView(r.l) && (!qt.p || r.prov === qt.p) && (!qt.s || r.test === qt.s) && (!qt.q || r.band === BAND[qt.q]) && (!name || matches(r.l, name))));
-  const shown = rows.slice(0, qt.n), [h1, h2] = HEADS[qt.t], T = CFG.tech.technologies[qt.t];
+  const shown = rows.slice(0, qt.n), [h1, h2] = HEADS[qt.t], label = QT_LABEL(qt.t);
   const opt = (v, label, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${esc(label)}</option>`;
   const cell = r => `<tr><td class="pc-ln"><a href="${LH(r.l.code)}" title="${esc(r.l.name)}">${esc(r.l.name)}</a></td><td class="pc-m">${r.l.code}</td><td class="num">${vSpk(r.l) ? people(vSpk(r.l)) : '—'}</td>`
-    + `<td>${esc(provName(r.prov))}</td><td>${esc(svcName(r.svc))}</td><td class="num">${fmt(r, r.v, true)}</td><td class="num">${fmt(r, r.v2, false)}</td>`
+    + `<td>${esc(provName(r.prov))}</td><td>${esc(svcName(r.svc))}</td><td class="num">${fmt(r, r.v, true)}</td>${qt.t === 'all' ? `<td>${QT_TECH[r.t]}</td>` : `<td class="num">${fmt(r, r.v2, false)}</td>`}`
     + `<td class="num muted">${r.ci == null ? '—' : r.ci.toFixed(1)}</td><td>${r.band ? `<span class="ql q-${r.band}"><i aria-hidden="true"></i>${qualityName(r.band)}</span>` : '<span class="muted">—</span>'}</td>`
     + `<td>${TEST_NAME[r.test] || esc(r.test)}</td><td>${showDate(r.date)}</td></tr>`;
   $('#view').innerHTML = `
     <h2 class="sronly">Quality</h2>
     <div class="controls"><span id="qtregwrap">${regionPicker()}</span><span id="qtctrywrap">${countryPicker()}</span><span id="qttierwrap">${tierPicker()}</span><span id="qtfamwrap">${familyPicker()}</span><span id="qtscwrap">${scriptPicker()}</span>
       <button type="button" class="reset" id="qtresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !name ? ' hidden' : ''}>Reset filters</button></div>
-    <div class="viewbar"><select id="qt-t" aria-label="Technology">${QT.map(k => opt(k, CFG.tech.technologies[k].label, qt.t)).join('')}</select>
+    <div class="viewbar"><select id="qt-t" aria-label="Technology">${QT.map(k => opt(k, QT_LABEL(k), qt.t)).join('')}</select>
       <select id="qt-p" aria-label="Provider">${opt('', 'All providers', qt.p)}${provs.map(p => opt(p, provName(p), qt.p)).join('')}</select>
       <select id="qt-s" aria-label="Test set">${opt('', 'All test sets', qt.s)}${tests.map(s => opt(s, TEST_NAME[s], qt.s)).join('')}</select>
       <select id="qt-q" aria-label="Quality"${banded ? '' : ' disabled'}>${opt('', 'Any quality', qt.q)}${['g', 'f', 'l'].map(k => opt(k, qualityName(BAND[k]), qt.q)).join('')}</select></div>
     <section class="chart">
-      <div class="plan-tablehead"><h3 class="oneline">${esc(T.label)}: ${rows.length.toLocaleString()} result${rows.length === 1 ? '' : 's'} for ${esc(name ? scope().replace(/^all languages/, 'languages') : scope())}${name ? ` matching “${esc(qt.name.trim())}”` : ''}</h3><span>${slChip()} <button type="button" class="chip" id="qt-csv">Download CSV</button> <button type="button" class="chip" id="qt-link">Copy link</button></span></div>
+      <div class="plan-tablehead"><h3 class="oneline">${esc(label)}: ${rows.length.toLocaleString()} result${rows.length === 1 ? '' : 's'} for ${esc(name ? scope().replace(/^all languages/, 'languages') : scope())}${name ? ` matching “${esc(qt.name.trim())}”` : ''}</h3><span>${slChip()} <button type="button" class="chip" id="qt-csv">Download CSV</button> <button type="button" class="chip" id="qt-link">Copy link</button></span></div>
       <div class="legend">${qualityKey}</div>
       <div class="tablebox"><table class="plantab qtab"><thead><tr><th class="pc-lang">${qtSortBtn('lang', 'Language')}</th><th class="pc-code">${qtSortBtn('code', 'Code')}</th><th class="num qt-spk">${qtSortBtn('spk', 'Speakers')}</th>`
-    + `<th class="qt-prov">${qtSortBtn('prov', 'Provider')}</th><th class="qt-svc">${qtSortBtn('svc', 'Service')}</th><th class="num qt-s">${qtSortBtn('s1', h1)}</th><th class="num qt-s">${qtSortBtn('s2', h2)}</th>`
+    + `<th class="qt-prov">${qtSortBtn('prov', 'Provider')}</th><th class="qt-svc">${qtSortBtn('svc', 'Service')}</th><th class="num qt-s">${qtSortBtn('s1', h1)}</th><th class="${qt.t === 'all' ? '' : 'num '}qt-s qt-s2">${qtSortBtn('s2', h2)}</th>`
     + `<th class="num qt-ci">${qtSortBtn('ci', '±')}</th><th class="qt-q">${qtSortBtn('q', 'Quality')}</th><th class="qt-test">${qtSortBtn('test', 'Test set')}</th><th class="qt-date">${qtSortBtn('date', 'Run date')}</th></tr></thead>
       <tbody>${shown.map(cell).join('')}</tbody></table></div>
       ${!rows.length ? '<p class="note">No results match these settings.</p>' : rows.length > shown.length ? `${rows.length - shown.length > 100 ? '<button type="button" class="chip more" id="qt-more">Show 100 more</button> ' : ''}<button type="button" class="chip more" id="qt-all">Show all ${rows.length.toLocaleString()}</button>` : ''}
@@ -4612,7 +4620,7 @@ function qualityPage(first = true) {
   $('#qt-csv').onclick = () => {
     const q = s => s == null ? '' : /[",\n]/.test(String(s)) ? `"${String(s).replace(/"/g, '""')}"` : String(s);
     const head = ['Language', 'Code', 'Speakers', 'Technology', 'Provider', 'Service', 'Model', 'Evaluated by', 'Test set', 'Measure', 'Score', 'Margin of error (95%)', 'Second measure', 'Second score', 'Second margin of error (95%)', 'Quality', 'Test items', 'Item type', 'Run date', 'Results file'];
-    const lines = [head.join(',')].concat(rows.map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), T.label, provName(r.prov), svcName(r.svc), r.model, evaluator(r), TEST_NAME[r.test] || r.test,
+    const lines = [head.join(',')].concat(rows.map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), CFG.tech.technologies[r.t].label, provName(r.prov), svcName(r.svc), r.model, evaluator(r), TEST_NAME[r.test] || r.test,
       r.measure, r.v, r.ci, r.measure2, r.v2, r.ci2, r.band ? qualityName(r.band) : '', r.n, r.nUnit, r.date, r.url].map(q).join(',')));
     const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv' }), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = `ltdi-quality-${qt.t}.csv`; document.body.appendChild(a); a.click(); a.remove();
