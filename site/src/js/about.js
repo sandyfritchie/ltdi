@@ -691,6 +691,38 @@ function aboutPage(which) {
 ${PAGES[which]}
   </article>`;
 }
+// Feedback: who to write to, the GitHub issue forms, and a message form that opens in the reader's own email
+// app, addressed to support (the site has no server to send mail from)
+const FB_TOPICS = ['A correction', 'A missing source or service', 'The website', 'Something else'];
+export function feedbackPage() {
+  const mail = a => `<a class="email" href="mailto:${a}">${a}</a>`, gh = t => `${REPO_URL}/issues/new?template=${t}`;
+  $('#view').innerHTML = `<article class="about">
+    <h2>Feedback</h2>
+    <h3>Email</h3>
+    <div class="tablebox"><table class="covtab"><tbody>
+      <tr><td>Corrections to a language's data or a product's languages, including ones you'd rather not post publicly</td><td>${mail(CORRECTIONS_EMAIL)}</td></tr>
+      <tr><td>Anything else</td><td>${mail(SUPPORT_EMAIL)}</td></tr>
+    </tbody></table></div>
+    <h3>GitHub</h3>
+    <div class="home-ctas">
+      <a class="home-cta" href="${gh('correction.yml')}" target="_blank" rel="noopener">Report a correction</a>
+      <a class="home-cta" href="${gh('new_source.yml')}" target="_blank" rel="noopener">Suggest a source or service</a>
+      <a class="home-cta" href="${REPO_URL}/issues" target="_blank" rel="noopener">See open issues</a>
+    </div>
+    <h3>Send a message</h3>
+    <form class="fbform" id="fbform">
+      <label>Topic <select id="fb-topic">${FB_TOPICS.map(t => `<option>${esc(t)}</option>`).join('')}</select></label>
+      <label>Your email, if you'd like a reply <input type="email" id="fb-from" autocomplete="email"></label>
+      <label>Message <textarea id="fb-msg" rows="7" required></textarea></label>
+      <button type="submit" class="home-cta fb-send">Open in your email app</button>
+    </form>
+  </article>`;
+  $('#fbform').onsubmit = e => {
+    e.preventDefault();
+    const from = $('#fb-from').value.trim(), body = $('#fb-msg').value.trim() + (from ? `\n\nReply to: ${from}` : '');
+    location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('LTDI feedback: ' + $('#fb-topic').value)}&body=${encodeURIComponent(body)}`;
+  };
+}
 export const about = () => aboutPage('about');
 export const methodPage = () => aboutPage('method');
 export const caveatsPage = () => aboutPage('caveats');

@@ -3829,6 +3829,38 @@ function aboutPage(which) {
 ${PAGES[which]}
   </article>`;
 }
+// Feedback: who to write to, the GitHub issue forms, and a message form that opens in the reader's own email
+// app, addressed to support (the site has no server to send mail from)
+const FB_TOPICS = ['A correction', 'A missing source or service', 'The website', 'Something else'];
+function feedbackPage() {
+  const mail = a => `<a class="email" href="mailto:${a}">${a}</a>`, gh = t => `${REPO_URL}/issues/new?template=${t}`;
+  $('#view').innerHTML = `<article class="about">
+    <h2>Feedback</h2>
+    <h3>Email</h3>
+    <div class="tablebox"><table class="covtab"><tbody>
+      <tr><td>Corrections to a language's data or a product's languages, including ones you'd rather not post publicly</td><td>${mail(CORRECTIONS_EMAIL)}</td></tr>
+      <tr><td>Anything else</td><td>${mail(SUPPORT_EMAIL)}</td></tr>
+    </tbody></table></div>
+    <h3>GitHub</h3>
+    <div class="home-ctas">
+      <a class="home-cta" href="${gh('correction.yml')}" target="_blank" rel="noopener">Report a correction</a>
+      <a class="home-cta" href="${gh('new_source.yml')}" target="_blank" rel="noopener">Suggest a source or service</a>
+      <a class="home-cta" href="${REPO_URL}/issues" target="_blank" rel="noopener">See open issues</a>
+    </div>
+    <h3>Send a message</h3>
+    <form class="fbform" id="fbform">
+      <label>Topic <select id="fb-topic">${FB_TOPICS.map(t => `<option>${esc(t)}</option>`).join('')}</select></label>
+      <label>Your email, if you'd like a reply <input type="email" id="fb-from" autocomplete="email"></label>
+      <label>Message <textarea id="fb-msg" rows="7" required></textarea></label>
+      <button type="submit" class="home-cta fb-send">Open in your email app</button>
+    </form>
+  </article>`;
+  $('#fbform').onsubmit = e => {
+    e.preventDefault();
+    const from = $('#fb-from').value.trim(), body = $('#fb-msg').value.trim() + (from ? `\n\nReply to: ${from}` : '');
+    location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('LTDI feedback: ' + $('#fb-topic').value)}&body=${encodeURIComponent(body)}`;
+  };
+}
 const about = () => aboutPage('about');
 const methodPage = () => aboutPage('method');
 const caveatsPage = () => aboutPage('caveats');
@@ -5218,6 +5250,7 @@ function route() {
   else if (h === 'map') mapPage();
   else if (h === 'about') about();
   else if (h === 'method') methodPage();
+  else if (h === 'feedback') feedbackPage();
   else if (h === 'caveats') caveatsPage();
   else if (h === 'sources') sourcesPage();
   else if (h === 'providers') providersPage();
@@ -5236,15 +5269,15 @@ function route() {
   // The Opportunities tab always opens the full list, with the filters left as they were
   const otab = document.getElementById('tab-opportunities');
   if (otab) otab.setAttribute('href', PATHS ? '/opportunities' : '#opportunities');
-  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : h === 'quality' || h.startsWith('quality?') ? 'quality' : ['charts', 'map', 'about'].includes(h) ? h : ['providers', 'download', 'glossary', 'method', 'caveats', 'sources'].includes(h) || h === 'search' || h.startsWith('search?') ? 'about' : h === 'ranking' || h.startsWith('ranking?') ? 'ranking' : h === '' || h === 'home' ? 'home' : '';
+  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : h === 'quality' || h.startsWith('quality?') ? 'quality' : ['charts', 'map', 'about', 'feedback'].includes(h) ? h : ['providers', 'download', 'glossary', 'method', 'caveats', 'sources'].includes(h) || h === 'search' || h.startsWith('search?') ? 'about' : h === 'ranking' || h.startsWith('ranking?') ? 'ranking' : h === '' || h === 'home' ? 'home' : '';
   tipHide();
-  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', quality: 'Quality', about: 'About', search: 'Search guide', providers: 'For providers', download: 'Download the database', glossary: 'Glossary', method: 'How it works', caveats: 'Caveats', sources: 'Sources' };
-  const titleKey = ['providers', 'download', 'glossary', 'method', 'caveats', 'sources'].includes(h) ? h : (h === 'search' || h.startsWith('search?')) ? 'search' : tab;
+  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', quality: 'Quality', about: 'About', search: 'Search guide', providers: 'For providers', download: 'Download the database', glossary: 'Glossary', method: 'How it works', caveats: 'Caveats', sources: 'Sources', feedback: 'Feedback' };
+  const titleKey = ['providers', 'download', 'glossary', 'method', 'caveats', 'sources', 'feedback'].includes(h) ? h : (h === 'search' || h.startsWith('search?')) ? 'search' : tab;
   document.title = missing !== undefined || (lm && !BY[lm[1]]) ? 'Not found · Language Technology Development Index'
     : lm && BY[lm[1]] ? `${BY[lm[1]].name}: language technology support · LTDI`
     : TT[titleKey] ? `${TT[titleKey]} · Language Technology Development Index` : 'Language Technology Development Index';
   countView();
-  for (const t of ['home', 'ranking', 'map', 'charts', 'opportunities', 'plan', 'compare', 'quality', 'about']) {
+  for (const t of ['home', 'ranking', 'map', 'charts', 'opportunities', 'plan', 'compare', 'quality', 'about', 'feedback']) {
     const a = document.getElementById('tab-' + t);
     if (a) t === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   }
