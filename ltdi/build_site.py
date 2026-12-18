@@ -639,7 +639,18 @@ def compact(index: dict) -> None:
     techs = list(index["config"]["dimensions"]["tech"]["technologies"])
     dims = list(index["config"]["dimensions"])
     levels = sorted({l.get("endangerment") for l in index["languages"] if l.get("endangerment")})
-    index |= {"quality_order": list(QUALITY_LABELLED), "gap_order": techs, "dim_order": dims, "endangerment_levels": levels}
+    from .quality import all_results
+    nq = len({r["language"] for r in all_results()})  # languages with any quality result, for Home
+    # Home's opening: the share of the world whose first language has a commercial service for translation,
+    # speech-to-text or a language model. First-language speakers where Wikipedia separates them, otherwise the
+    # language's speakers; against the world's population (data/countries.csv, as People)
+    with open(DATA / "wikipedia_l2.csv", newline="", encoding="utf-8") as f:
+        l1 = {r["code"]: float(r["l1"]) for r in csv.DictReader(f) if r["l1"]}
+    served = [l for l in index["languages"] if l.get("rank") is not None and any(t not in (l.get("gaps") or {}) for t in ("mt", "speech_input", "llm"))]
+    world = sum(index.get("country_pop", {}).values()) or None
+    l1_share = min(1.0, sum(l1.get(l["code"], l.get("speakers") or 0) for l in served) / world) if world else None
+    index |= {"quality_order": list(QUALITY_LABELLED), "gap_order": techs, "dim_order": dims, "endangerment_levels": levels, "quality_n": nq,
+              "served_l1_share": l1_share and round(l1_share, 3)}
     code = {"none": "n", "open": "o"}
     for l in index["languages"]:
         gaps = l.pop("gaps", None) or {}
