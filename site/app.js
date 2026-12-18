@@ -5028,7 +5028,7 @@ function typeExamples() {
     inp.placeholder = 'Try: ' + s.slice(0, n);
     if (!back && n >= s.length) { back = true; asTyping = setTimeout(tick, 3500); }  // held, to be read
     else if (back && n <= 0) { back = false; if (++asHint >= AS_HINTS.length) { inp.placeholder = AS_DONE; asTyping = null; return; } asTyping = setTimeout(tick, 350); }
-    else asTyping = setTimeout(tick, back ? 17 : 43);
+    else asTyping = setTimeout(tick, back ? 12 : 28);
   };
   inp.placeholder = 'Try: ';
   asTyping = setTimeout(tick, 500);
