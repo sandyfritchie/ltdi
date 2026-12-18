@@ -5125,7 +5125,7 @@ function homeStory() {
     `Over <b>7,000</b> languages are in use by the world’s <b>${bil} billion</b> people.`,
     `Around <b>${Math.round(share * 100)}%</b> have access to some language technologies, like automatic translation, voice transcription or generative AI.`,
     `But they speak only <b>${Math.round(nServed / LANGS.length * 100)}%</b> of the world’s languages, around <b>${round(nServed, 10)}</b>.`,
-    `For the other <b>${round(rest, 100)}</b> languages, support is patchy, uneven or simply non-existent.`,
+    `For the other <b>${round(rest, 100)}</b>, support is patchy, uneven or simply non-existent.`,
     `We track technology support and data availability for <b>${LANGS.length.toLocaleString()}</b> spoken languages.`,
   ].map(x => `<p>${x}</p>`).join('');
 }
