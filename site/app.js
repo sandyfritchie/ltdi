@@ -249,6 +249,13 @@ document.getElementById('go').addEventListener('input', e => {
   if (navMode === 'opps' && !e.target.value && /^opportunities-/.test(curRoute())) go('opportunities');  // cleared: all again
   if (navMode === 'map' && !e.target.value && document.getElementById('worldmap')) { setMapFocus(null); const y = scrollY; mapPage(); scrollTo(0, y); }  // cleared: the whole map
 });
+// The arrow in the search box: as Enter would (the box keeps focus, so its list stays open)
+document.getElementById('gobtn').addEventListener('mousedown', e => e.preventDefault());
+document.getElementById('gobtn').addEventListener('click', () => {
+  const inp = document.getElementById('go');
+  if (document.activeElement !== inp) { inp.focus(); inp.dispatchEvent(new Event('input', { bubbles: true })); }  // reached by Tab: its list again
+  inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+});
 document.getElementById('go').addEventListener('change', e => {
   if (navMode === 'filter') return;
   const c = pickedCode(e.target.value);

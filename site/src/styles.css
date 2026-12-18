@@ -702,7 +702,12 @@ details.more > .dgrid { margin-top: 10px; }
 /* the search box: wide, rounded, a magnifying glass inside; its examples type themselves out on Home (search.js) */
 .navsearch { display: block; width: 100%; }
 .navsearch .mag { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-.navsearch input.pick { width: 100%; height: 46px; padding: 0 18px 0 44px; font-size: 16px; border: 1px solid var(--muted); border-radius: 999px; background: var(--surface); }
+.navsearch input.pick { width: 100%; height: 46px; padding: 0 52px 0 44px; font-size: 16px; border: 1px solid var(--muted); border-radius: 8px; background: var(--surface); }
+/* the arrow at the right, once something is typed: does what Enter does. Its room is kept, so nothing moves */
+.navsearch .gobtn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 34px; display: grid; place-items: center;
+  border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
+.navsearch .gobtn:hover { filter: brightness(1.1); }
+.navsearch input.pick:placeholder-shown ~ .gobtn { visibility: hidden; }
 .navsearch input.pick:focus-visible { outline-offset: 1px; }
 .navsearch .picklist { left: 0; right: 0; }
 .topnav { display: flex; align-items: center; gap: 22px; }
