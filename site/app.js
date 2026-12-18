@@ -4667,6 +4667,9 @@ const AS_STATE_WORDS = {
   off: [
     'no', 'without', 'not', 'missing', 'lacking', 'lacks', 'none',
     'no open source', 'without open source', 'no open', 'without open', 'no open model', 'no open models',
+    // plain English: "languages in Africa that don't have machine translation"
+    "don't", "don't have", 'dont', 'dont have', 'do not', 'do not have', "doesn't", "doesn't have", 'doesnt', 'doesnt have',
+    'does not', 'does not have', 'has no', 'have no', 'with no', 'without any', 'lack', 'lack of',
   ],
   pale: ['open', 'open source', 'open source only', 'only open source', 'open only', 'only open', 'open model', 'open models'],
   on: ['with', 'has', 'have', 'having', 'offered', 'offering', 'commercial', 'supported by', 'from'],
@@ -4997,7 +5000,14 @@ function wireSearch() {
 // takes a phrase, then rests on AS_DONE; focusing or typing stops it (it starts again on leaving the box empty,
 // until it has been through once), and elsewhere, or with reduced motion, the box keeps its own text. Called on
 // each view.
-const AS_HINTS = ['India no speech-to-text', 'Yoruba', 'Africa poor ASR', 'Arabic script no OCR', 'Kenya with MT no ASR', 'India good translation', 'Oceania no keyboards'];
+// each in plain English, then the short way
+const AS_HINTS = [
+  "languages in Africa that don't have machine translation, or Africa no MT",
+  'languages in India with good translation, or India good MT',
+  "languages in Nigeria that don't have speech-to-text, or Nigeria no ASR",
+  'Arabic-script languages without OCR, or Arabic script no OCR',
+  'languages in Africa with poor speech-to-text, or Africa poor ASR',
+];
 const AS_DONE = 'Search for languages, technologies and more';
 let asTyping = null, asHint = 0;
 function typeExamples() {
@@ -5013,12 +5023,12 @@ function typeExamples() {
     if (!home() || document.activeElement === inp || inp.value) { inp.placeholder = own; asTyping = null; return; }
     const s = AS_HINTS[asHint % AS_HINTS.length];
     n += back ? -1 : 1;
-    inp.placeholder = s.slice(0, n);
+    inp.placeholder = 'Try: ' + s.slice(0, n);
     if (!back && n >= s.length) { back = true; asTyping = setTimeout(tick, 1800); }
     else if (back && n <= 0) { back = false; if (++asHint >= AS_HINTS.length) { inp.placeholder = AS_DONE; asTyping = null; return; } asTyping = setTimeout(tick, 350); }
     else asTyping = setTimeout(tick, back ? 25 : 65);
   };
-  inp.placeholder = '';
+  inp.placeholder = 'Try: ';
   asTyping = setTimeout(tick, 500);
 }
 let asWired = false;
