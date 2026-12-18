@@ -3,7 +3,7 @@
 // with the views that answer it. A few searches the box understands, each opening its results.
 import { $, DATA, LANGS, esc } from './core.js';
 import { countrySel, peopleIn, regionSel } from './opportunities.js';
-import { rankSummary } from './ranking.js';
+import { TIER_KEYS, rankSummary } from './ranking.js';
 import { REPO_URL } from './about.js';
 
 // the technologies the opening counts as "some language technology": a commercial service for any of them
@@ -45,6 +45,8 @@ export function homePage() {
   $('#view').innerHTML = `<h2 class="sronly">Home</h2>
     <div class="home-hero"><p class="home-lede">The Language Technology Development Index tracks how well technology supports each language, and how much data exists to build more.</p>
       <div class="home-story">${homeStory()}</div></div>
+    <h3 class="home-h">Explore</h3>
+    <p class="home-tiers">We organise different levels of technology support into tiers, from ‘${TIER_KEYS[0][1]}’, where languages are supported by a broad range of high-quality technologies from competing providers, to ‘${TIER_KEYS.at(-1)[1]}’, where we weren’t able to find any evidence of technology support or available data to create technology in the sources we checked. As the charts below show, the majority of languages have only partial or no support, whereas the majority of people have access to at least some technology in their first language.</p>
     <div class="rsum-wrap"><div class="rsum home-sum">${sum}</div></div>
     <h3 class="home-h">Where to start</h3>
     <div class="home-start">${HOME_START.map(([q, ls]) => `<div class="home-card"><p>${esc(q)}</p><div>${ls.map(link).join(' · ')}</div></div>`).join('')}</div>
