@@ -5159,6 +5159,7 @@ function homePage() {
       <li>From ‘${TIER_KEYS[0][1]}’: supported by a wide range of high-quality technologies from competing providers.</li>
       <li>To ‘${TIER_KEYS.at(-1)[1]}’: we didn’t find any technology or data in the sources we checked.</li>
       <li>Most languages have partial or no support, but most people have access to some technology in their first language.</li>
+      <li>Where there are gaps, we provide pointers to data and resources which can be used to improve or develop technology.</li>
     </ul>
     <div class="rsum-wrap"><div class="rsum home-sum">${sum}</div></div>
     <h3 class="home-h">Explore the data</h3>
