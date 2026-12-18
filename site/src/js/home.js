@@ -40,7 +40,8 @@ export function homePage() {
   regionSel.clear(); countrySel.clear();
   const sum = rankSummary(LANGS);
   saved[0].forEach(r => regionSel.add(r)); saved[1].forEach(c => countrySel.add(c));
-  const link = ([t, h]) => `<a href="${esc(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`;
+  const ARROW = '<svg viewBox="0 0 14 10" width="14" height="10" aria-hidden="true"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const link = ([t, h]) => `<a class="home-cta" href="${esc(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}${ARROW}</a>`;
   $('#view').innerHTML = `<h2 class="sronly">Home</h2>
     <div class="home-hero"><p class="home-lede">The Language Technology Development Index tracks how well technology supports each language, and how much data exists to build more.</p>
       <div class="home-story">${homeStory()}</div></div>
@@ -53,6 +54,6 @@ export function homePage() {
     </ul>
     <div class="rsum-wrap"><div class="rsum home-sum">${sum}</div></div>
     <h3 class="home-h">Explore the data</h3>
-    <div class="home-start">${HOME_START.map(([q, ls]) => `<div class="home-card"><p>${esc(q)}</p><div>${ls.map(link).join(' · ')}</div></div>`).join('')}</div>
+    <div class="home-start">${HOME_START.map(([q, ls]) => `<div class="home-card"><p>${esc(q)}</p><div class="home-ctas">${ls.map(link).join('')}</div></div>`).join('')}</div>
 `;
 }
