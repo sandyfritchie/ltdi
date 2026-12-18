@@ -357,7 +357,10 @@ def country_online_5y() -> tuple[dict[str, float], dict[str, float]]:
 
 def quality_table() -> dict:
     """Every result of LTDI's own evaluations (data/quality_scores.csv), for the Quality tab: one row per
-    language, service and test set, each with its band (g, f or l; "" for a measure without bands). The
+    language, service and test set, each with its band (g, f or l; "" for a measure without bands). Language
+    models have the published results, as their pages do: each model's BOUQuET translation, both ways
+    (data/llm_bouquet_models.csv, collectors/bouquet_results.py), and its Global PIQA accuracy
+    (data/records/parts/llm_results.csv); these rows carry the model's maker last, and a year for a date. The
     results files and models the rows come from are listed once, in "urls" and "models", and named by their place there."""
     from .quality import SCORES, band
     if not SCORES.exists():
@@ -374,7 +377,29 @@ def quality_table() -> dict:
                 models.append(r["model"])
             b = band(r["technology"], r["measure"], float(r["value"])) or ""
             rows.append([r["language"], r["technology"], r["service"], models.index(r["model"]), r["benchmark"], r["measure"], num(r["value"]), num(r["ci95"]),
-                         r["measure_2"], num(r["value_2"]), num(r["ci95_2"]), int(r["n"]) if r["n"] else None, r["n_unit"], r["run_date"], urls.index(r["url"]), b[:1]])
+                         r["measure_2"], num(r["value_2"]), num(r["ci95_2"]), int(r["n"]) if r["n"] else None, r["n_unit"], r["run_date"], urls.index(r["url"]), b[:1], ""])
+
+    def add(lang, model, prov, test, measure, v, measure2, v2, n, n_unit, year, url, b):
+        for x, xs in ((url, urls), (model, models)):
+            if x not in xs:
+                xs.append(x)
+        rows.append([lang, "llm", "", models.index(model), test, measure, v, None, measure2, v2, None, n, n_unit, year, urls.index(url), b[:1], prov])
+    bq = DATA / "llm_bouquet_models.csv"
+    if bq.exists():
+        with bq.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                v = float(r["chrf_into_english"])
+                add(r["language"], r["model"], r["provider"], "bouquet", "chrf_into_english", v, "chrf_into_language", num(r["chrf_into_language"]),
+                    int(r["n"]), "sentences", r["year"], r["url"], band("llm", "chrf_into_english", v) or "")
+    piqa = DATA / "records" / "parts" / "llm_results.csv"
+    makers = (("Claude", "anthropic"), ("Gemini", "google"), ("GPT", "openai"))
+    if piqa.exists():
+        with piqa.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["indicator"] == "llm_global_piqa":
+                    prov = next((p for m, p in makers if r["part"].startswith(m)), "")
+                    year = re.search(r"\d{4}", r.get("note") or "")
+                    add(r["language"], r["part"], prov, "global_piqa", "accuracy", round(float(r["value"]) * 100, 1), "", None, None, "", year.group(0) if year else "", r["url"], "")
     return {"urls": urls, "models": models, "rows": rows}
 
 

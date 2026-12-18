@@ -1,5 +1,6 @@
 // Quality: every result of LTDI's own evaluations in one table (data/quality.json, build_site.quality_table),
-// one technology at a time: a row per language, service and test set. The columns are the same in number,
+// one technology at a time: a row per language, service and test set. Language models have the published
+// results their pages show: each model's BOUQuET translation and Global PIQA accuracy. The columns are the same in number,
 // order and width for every technology; only the two scores' headings change.
 import { $, flash, BY, CFG, DATA, LH, esc, getJSON, people, qualityKey, qualityName } from './core.js';
 import {
@@ -13,23 +14,28 @@ import { slChip } from './plan-shortlist.js';
 
 let QD = null, QDP;
 const qualityData = () => QDP ??= getJSON(`data/quality.json?v=${DATA.v}`).catch(() => { QDP = null; return null; }).then(d => (QD = d && prepare(d)));
-const QT = ['mt', 'speech_input', 'ocr', 'langid'];
-const TEST_NAME = { flores: 'FLORES+', bouquet: 'BOUQuET', ntrex: 'NTREX-128', salt31: 'SALT-31', fleurs: 'FLEURS' };
+const QT = ['mt', 'speech_input', 'ocr', 'langid', 'llm'];
+const TEST_NAME = { flores: 'FLORES+', bouquet: 'BOUQuET', ntrex: 'NTREX-128', salt31: 'SALT-31', fleurs: 'FLEURS', global_piqa: 'Global PIQA' };
 const TEST_ORDER = Object.keys(TEST_NAME);
 const BAND = { g: 'good', f: 'fair', l: 'low' };
+// who ran the evaluation: language models' results are published ones, the rest LTDI's own
+const evaluator = r => r.t !== 'llm' ? 'LTDI' : r.test === 'bouquet' ? 'Meta (BOUQuET leaderboard)' : 'Global PIQA authors';
 // the two scores' headings, and how a score reads in its cell
-const HEADS = { mt: ['Into English', 'Into the language'], speech_input: ['Error rate', 'Without marks'], ocr: ['Error rate', 'Without marks'], langid: ['F1', 'Recall'] };
+const HEADS = { mt: ['Into English', 'Into the language'], speech_input: ['Error rate', 'Without marks'], ocr: ['Error rate', 'Without marks'], langid: ['F1', 'Recall'], llm: ['Score', 'Into the language'] };
 const LOWER_BETTER = t => t === 'speech_input' || t === 'ocr';
 const UNIT = { wer: 'WER', cer: 'CER' };
-const fmt = (r, v, first) => v == null ? '—' : LOWER_BETTER(r.t) ? `${v.toFixed(1)}%${first ? ` ${UNIT[r.measure] || ''}` : ''}` : v.toFixed(1);
-const provName = p => p === 'open' ? 'Open source' : PROV[p] || p;
-const svcName = id => { const [name, kind] = SVC[id] || [id, '']; return /^open/i.test(kind || '') ? `${name} (open)` : name; };
+// a language model's score names its measure, since the column holds two: "55.9 chrF++" (BOUQuET, into English) or "96%" (Global PIQA)
+const fmt = (r, v, first) => v == null ? '—' : LOWER_BETTER(r.t) ? `${v.toFixed(1)}%${first ? ` ${UNIT[r.measure] || ''}` : ''}`
+  : r.measure === 'accuracy' ? `${Math.round(v)}%` : r.t === 'llm' && first ? `${v.toFixed(1)} chrF++` : v.toFixed(1);
+const MAKERS = { deepseek: 'DeepSeek', moonshot: 'Moonshot AI' };  // language models' makers the site has no other services from
+const provName = p => p === 'open' ? 'Open source' : PROV[p] || MAKERS[p] || p;
+const svcName = id => { const [name, kind] = SVC[id] || [id, '']; return /^open/i.test(kind || '') ? `${name} (open)` : name; };  // a language model: its own name
 const DATE = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-const showDate = d => { const t = Date.parse(d); return isNaN(t) ? d : DATE.format(t); };
+const showDate = d => { const t = Date.parse(d); return /^\d{4}$/.test(d) || isNaN(t) ? d : DATE.format(t); };  // a published result's year alone
 
 function prepare(d) {
-  const rows = d.rows.filter(x => BY[x[0]]).map(([lang, t, svc, model, test, measure, v, ci, measure2, v2, ci2, n, nUnit, date, url, b]) => ({
-    l: BY[lang], t, svc, prov: (SVC[svc] || [])[2] || '', model: d.models[model], test, measure, v, ci, measure2, v2, ci2, n, nUnit, date, url: d.urls[url], band: BAND[b] || ''
+  const rows = d.rows.filter(x => BY[x[0]]).map(([lang, t, svc, model, test, measure, v, ci, measure2, v2, ci2, n, nUnit, date, url, b, maker]) => ({
+    l: BY[lang], t, svc: svc || d.models[model], prov: maker || (SVC[svc] || [])[2] || '', model: d.models[model], test, measure, v, ci, measure2, v2, ci2, n, nUnit, date, url: d.urls[url], band: BAND[b] || ''
   }));
   return { rows };
 }
@@ -136,8 +142,8 @@ export function qualityPage() {
   if ($('#qt-all')) $('#qt-all').onclick = () => { qt.n = rows.length; redraw(true); };
   $('#qt-csv').onclick = () => {
     const q = s => s == null ? '' : /[",\n]/.test(String(s)) ? `"${String(s).replace(/"/g, '""')}"` : String(s);
-    const head = ['Language', 'Code', 'Speakers', 'Technology', 'Provider', 'Service', 'Model', 'Test set', 'Measure', 'Score', 'Margin of error (95%)', 'Second measure', 'Second score', 'Second margin of error (95%)', 'Quality', 'Test items', 'Item type', 'Run date', 'Results file'];
-    const lines = [head.join(',')].concat(rows.map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), T.label, provName(r.prov), svcName(r.svc), r.model, TEST_NAME[r.test] || r.test,
+    const head = ['Language', 'Code', 'Speakers', 'Technology', 'Provider', 'Service', 'Model', 'Evaluated by', 'Test set', 'Measure', 'Score', 'Margin of error (95%)', 'Second measure', 'Second score', 'Second margin of error (95%)', 'Quality', 'Test items', 'Item type', 'Run date', 'Results file'];
+    const lines = [head.join(',')].concat(rows.map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), T.label, provName(r.prov), svcName(r.svc), r.model, evaluator(r), TEST_NAME[r.test] || r.test,
       r.measure, r.v, r.ci, r.measure2, r.v2, r.ci2, r.band ? qualityName(r.band) : '', r.n, r.nUnit, r.date, r.url].map(q).join(',')));
     const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv' }), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = `ltdi-quality-${qt.t}.csv`; document.body.appendChild(a); a.click(); a.remove();

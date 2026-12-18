@@ -15,6 +15,8 @@ on the BOUQuET sentence-level benchmark (854 sentences across 8 domains and regi
                            discounts a language the LLM apps list but doesn't make an unlisted one
                            offered (offered_from_min in config/methodology.toml).
 
+Each model's own figures, both ways, go to data/llm_bouquet_models.csv, for the Quality tab's rows.
+
 Meta's own models (Llama, OMT-LLaMA, OMT-NLLB, NLLB-200, Muse) are left out of the independent
 indicators so every figure meets LTDI's independent-measurement requirement.
 
@@ -39,6 +41,10 @@ PAGE = f"{SPACE}/tree/{COMMIT}/data/mt_benchmark"
 RETRIEVED_YEAR = "2026"
 USABLE_MIN = 25.0  # poor mark in config/services.csv: below this, output isn't usable translation
 
+MODELS_FILE = DATA / "llm_bouquet_models.csv"
+# each model's maker, as the site names providers (site/src/js/language.js: PROV)
+LLM_PROVIDERS = {"Qwen3.5 397B": "alibaba", "Gemma 4 31B": "google", "Command A+": "cohere", "DeepSeek-V4 Pro": "deepseek",
+                 "Kimi K3.1 Pro": "moonshot", "GPT-OSS 120B": "openai"}
 LLM_MODELS = {
     "Qwen3.5-397B-A17B__reasoning_budget2048": "Qwen3.5 397B",
     "gemma-4-31B-it": "Gemma 4 31B",
@@ -106,11 +112,13 @@ def collect() -> list[Record]:
             ))
 
     # 2. Best independently evaluated non-Meta LLM per language, whatever it is (see offered_from_min), each way
+    each: dict[tuple[str, str], dict[bool, float]] = {}
     for ind, into, unit, way in (("llm_bouquet", False, "chrF++", "English to target ChrF++"),
                                  ("llm_bouquet_into_english", True, "chrF++ into English", "ChrF++ into English")):
         best_llm: dict[str, tuple[float, str]] = {}
         for model, label in LLM_MODELS.items():
             for c, v in _scores(model, scripts, into).items():
+                each.setdefault((c, label), {})[into] = v
                 if v > best_llm.get(c, (-1.0, ""))[0]:
                     best_llm[c] = (v, label)
         for c, (v, label) in sorted(best_llm.items()):
@@ -119,4 +127,11 @@ def collect() -> list[Record]:
                 f"BOUQuET: {label} ({RETRIEVED_YEAR})", PAGE,
                 note=f"{way} on BOUQuET (854 sentences across 8 domains), best of six non-Meta models evaluated by Meta",
             ))
+    with MODELS_FILE.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["language", "model", "provider", "chrf_into_english", "chrf_into_language", "n", "year", "url"])
+        for (c, label), v in sorted(each.items()):
+            if True in v:  # every row has the into-English score, which sets the label
+                w.writerow([c, label, LLM_PROVIDERS[label], f"{v[True]:.2f}", f"{v[False]:.2f}" if False in v else "", 854, RETRIEVED_YEAR,
+                            f"{SPACE}/blob/{COMMIT}/data/mt_benchmark/{next(k for k, n in LLM_MODELS.items() if n == label)}/scores.csv"])
     return out

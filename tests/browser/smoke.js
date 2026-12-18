@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const BASE = process.env.SITE || 'http://localhost:8765';
 const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const VIEWS = ['/', '/#map', '/#charts', '/#opportunities', '/#plan', '/#compare', '/#compare?m=t&p=apple', '/#quality', '/#quality?t=speech_input&q=l', '/#plan?t=mt&from=none&s=ready', '/#shortlist?codes=yo,ha',
+const VIEWS = ['/', '/#map', '/#charts', '/#opportunities', '/#plan', '/#compare', '/#compare?m=t&p=apple', '/#quality', '/#quality?t=speech_input&q=l', '/#quality?t=llm', '/#plan?t=mt&from=none&s=ready', '/#shortlist?codes=yo,ha',
   '/#about', '/#providers', '/#download', '/#glossary', '/language/yo', '/language/en', '/language/cop', '/#opportunities-yo', '/language/xx',
   '/about', '/opportunities', '/#map?r=Africa', '/#opp-yo-llm-apps', '/#plan?s=toString', '/#opportunities-constructor'];
 const fail = [];
