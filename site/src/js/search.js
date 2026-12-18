@@ -396,9 +396,9 @@ export function typeExamples() {
     const s = AS_HINTS[asHint % AS_HINTS.length];
     n += back ? -1 : 1;
     inp.placeholder = 'Try: ' + s.slice(0, n);
-    if (!back && n >= s.length) { back = true; asTyping = setTimeout(tick, 1800); }
+    if (!back && n >= s.length) { back = true; asTyping = setTimeout(tick, 3500); }  // held, to be read
     else if (back && n <= 0) { back = false; if (++asHint >= AS_HINTS.length) { inp.placeholder = AS_DONE; asTyping = null; return; } asTyping = setTimeout(tick, 350); }
-    else asTyping = setTimeout(tick, back ? 25 : 65);
+    else asTyping = setTimeout(tick, back ? 17 : 43);
   };
   inp.placeholder = 'Try: ';
   asTyping = setTimeout(tick, 500);

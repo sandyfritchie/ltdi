@@ -180,7 +180,7 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 .home-sum .rsum-tiers > .eyebrow { display: none; }  /* the bullets above say what it is */
 .home-sum > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; align-self: stretch; }
 /* Home's opening: the statement in the left half, the story in the right, a sentence a line, its figures large */
-.home-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; align-items: start; margin: 32px 0 28px; }
+.home-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; align-items: end; align-items: last baseline; margin: 32px 0 28px; }  /* the last lines level */
 .home-lede { margin: 0; font: 400 clamp(24px, 3.4vw, 36px)/1.25 var(--font-body); letter-spacing: -.005em; text-wrap: balance; }
 .home-story p { margin: 0 0 14px; font-size: 16px; line-height: 1.45; }
 .home-story p:last-child { margin-bottom: 0; }
