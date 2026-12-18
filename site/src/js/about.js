@@ -398,7 +398,7 @@ function glossaryTerms() {
     ['Measuring quality', [
       ['F1 and recall', 'Scores for language identification, from 0 to 100: recall is the share of the language\u2019s sentences recognised as it, and F1 also counts other sentences mistaken for it.'],
       ['Margin of error', 'How far a measured score could be from the true one, at 95% confidence, given how many sentences or clips were tested.'],
-      ['Quality label', 'Good, Fair or Low, from a technology\u2019s best measured commercial service for the language (language models: the best open-weight model\u2019s translation into English); Not measured where none has been tested. The marks are on the About page.'],
+      ['Quality label', 'Good, Fair or Low, from a technology\u2019s best measured commercial service for the language (language models: the best open-weight model\u2019s translation into English); Not measured where none has been tested. The marks are in <a href="#method">How it works</a>.'],
       ['CER (character error rate)', 'The share of characters a speech-to-text system gets wrong; lower is better. Often used for languages written without spaces between words.'],
       ['chrF and chrF++', 'Scores for translation quality based on matching sequences of characters (and, for chrF++, words) against a human translation, from 0 to 100; higher is better.'],
       ['WER (word error rate)', 'The share of words a speech-to-text system gets wrong; lower is better.'],
@@ -510,7 +510,7 @@ export function downloadPage() {
       <a class="dbfile" href="${csvFile}" download><span class="dbfmt">CSV</span><span><b>Tables as CSV files</b><br><span class="muted small">One file per table, with column README and Data Package metadata · zip, <span data-db-size="csv"></span></span></span></a>
       <a class="dbfile" href="${sqlFile}" download><span class="dbfmt">SQL</span><span><b>One SQLite database</b><br><span class="muted small">Indexed SQLite database with the same tables · zip, <span data-db-size="sqlite"></span></span></span></a>
     </div>
-    <p class="muted small">Edition ${esc(ed)}, rebuilt for every edition under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Index scores aren't included here—download them from the <a href="#about">About page</a>.</p>
+    <p class="muted small">Edition ${esc(ed)}, rebuilt for every edition under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Index scores aren't included here: see <a href="#scores">Index scores</a> below.</p>
     <h3>What's in it</h3>
     <div class="tablebox"><table class="covtab dbcols"><thead><tr><th>Table</th><th class="num">Rows</th><th>Each row</th></tr></thead><tbody>
       ${DB_TABLES.map(([t, d]) => `<tr><td><span class="code">${t}</span></td><td class="num" data-db-rows="${t}"></td><td>${d}</td></tr>`).join('')}
@@ -540,10 +540,11 @@ print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code
       <li><span class="code">how_counted</span> records how each amount was obtained: <span class="code">measured</span> across all files, <span class="code">sampled</span> and scaled up, <span class="code">published</span> by the makers, <span class="code">listing</span> from catalogue text, or <span class="code">counted</span> from source files.</li>
       <li>Datasets can overlap. Use <span class="code">open_speech_hours</span> in <span class="code">language_facts</span> for deduplicated totals rather than summing rows in <span class="code">dataset_languages</span>.</li>
       <li>Service lists reflect documented support, not quality. Speech locales (like ar-EG) map to local varieties (Egyptian Arabic); country TTS voices count for both the variety and the standard. Published quality figures appear in <span class="code">result</span> with evaluator and date; every score from LTDI's own evaluations, and each language model's published result, is in <span class="code">quality_results</span>.</li>
-      <li>Every row cites its source and retrieval date (<span class="code">retrieved</span>). See <a href="#about">About</a> to report corrections.</li>
+      <li>Every row cites its source and retrieval date (<span class="code">retrieved</span>). See <a href="#about">About the Index</a> to report corrections.</li>
     </ul>
     <h3>Cite</h3>
     <p class="cite">${esc(dbCite())}</p>
+    <div id="scores">${scoresSection()}</div>
   </article>`;
   if (DB_INFO) fill();
   else fetch(`data/database.json?v=${DATA.v}`).then(r => r.ok ? r.json() : null).then(j => { if (j) { DB_INFO = j; fill(); } }).catch(() => {});
@@ -581,7 +582,8 @@ function qualityGap() {
   const list = none.length > 1 ? `${none.slice(0, -1).join(', ')} and ${none.slice(-1)}` : none[0];
   return ` Of the ${n(Q.tts[0])} languages with text-to-speech listed, ${Q.tts[1] ? `${n(Q.tts[1])} ${Q.tts[1] === 1 ? 'has' : 'have'}` : 'none has'} an independent quality measurement; speech-to-text has one for ${n(Q.speech_input[1])} of ${n(Q.speech_input[0])}, and translation for ${n(Q.mt[1])} of ${n(Q.mt[0])}.${list ? ` There are none for ${list}.` : ''}`;
 }
-export function about() {
+// About, split in pages (the About menu): which = about | method | caveats | sources
+function aboutPage(which) {
   // the official-language areas' names come with the map's data: fill them in once it's loaded
   loadGeo().then(() => { const on = document.getElementById('offnames'); if (on && officialNames()) on.textContent = officialNames(); });
   const C = DATA.coverage || { n: LANGS.length, meta: [], data: [], tech: [] }, N = C.n;
@@ -597,8 +599,8 @@ export function about() {
         UNLISTED.filter(([tk]) => (TECH[tk] || {}).label === label).map(([, name, prov]) => `<li><span>${esc(name)}${name.includes(prov) ? '' : ` <span class="muted">${esc(prov)}</span>`} <span class="tag">no list found</span></span><b>–</b></li>`).join('')}</ul></details></td>
     <td class="num">${any.toLocaleString()}</td><td class="covbar"><span style="width:${(any / N * 100).toFixed(2)}%"></span></td><td class="num pct">${pct(any)}</td></tr>`).join('');
   const nArea = (C.meta.find(m => /Area on the map/.test(m[0])) || [0, 0])[1];
-  $('#view').innerHTML = `<article class="about">
-    <h2>About the Index</h2>
+  const PAGES = {
+    about: `    <h2>About the Index</h2>
     <p class="lede">The Language Technology Development Index tracks how well technology supports the world's languages, and how much open data exists to build more. Edition ${esc(DATA.edition)} (method ${esc(DATA.config.meta.methodology_version)}) scores ${LANGS.length.toLocaleString()} living languages from 0 to 1 on data and technology, placing each in a tier.</p>
     <p>Terms used across the site are defined in the <a href="#glossary">Glossary</a>.</p>
     <h3>What it's for</h3>
@@ -615,6 +617,13 @@ export function about() {
     <p>Work on a language should be led by its speakers or done with them, and, where they apply, should follow the <a href="https://doi.org/10.5334/dsj-2020-043" target="_blank" rel="noopener">CARE Principles for Indigenous Data Governance</a>: collective benefit, authority to control, responsibility and ethics. Only openly licensed or published data is counted here, and even open data should be used as its makers and communities intend. Language pages link to each language's PanLex words and their translations; if a community would rather its language's list weren't offered here, email <span class="email">${CORRECTIONS_EMAIL}</span> and we'll remove it.</p>
     <h3>Site features</h3>
     <p>The search box at the top of every page also understands short phrases, such as <i>Kenya with translation no speech-to-text</i>, and opens the Ranking with matching filters (<a href="#search">tips</a>).</p>
+    <h3>Independence and accuracy</h3>
+    <p>${INDEPENDENCE} The Index is a starting point for exploring language technology and data, not an authoritative record. Errors and omissions are inevitable because it relies on public documentation and open repositories, while much language work lives elsewhere. Follow the source links on each page for full detail.</p>
+    <h3>Corrections and feedback</h3>
+    <p>Found an error, an outdated product row, or a missing source? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">open an issue on GitHub</a>. Including a link to an official source is the fastest way to get it updated; verified changes enter the next build with citations. Providers can see how counts work on <a href="#providers">For providers</a>. For anything else, email <span class="email">${SUPPORT_EMAIL}</span>.</p>
+    ${PATHS && window.goatcounter ? `<h3>Privacy</h3>
+    <p>We count visits with <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, which uses no cookies and collects no personal data—only page path, referrer, browser, screen size and approximate country.</p>` : ''}`,
+    method: `    <h2>How it works</h2>
     <h3>How a language is scored</h3>
     <p>Each dimension averages indicators scaled from 0 to 1 (mostly logarithmically, so the first thousand sentences count more than the millionth). The overall score is their geometric mean, LTDI = √(data × technology), following the UN Human Development Index. Because of the geometric mean, a gap in either dimension pulls the score down: a language with abundant data but no keyboard cannot score highly.</p>
     <p>Each technology scores by how many commercial services offer the language, up to five: a language with five has a choice of services and scores in full. Apps and devices count in full; developer APIs, which people can't use directly, count half. A company's list counts as an app where its own products use it. Each service is weighted by depth (such as features or voice types) and adjusted where independent quality measurements exist. Because the score counts services rather than taking a share of those tracked, adding a service doesn't lower a language's score. The exceptions are keyboards, interface languages and OCR, which have fewer than five apps to count: there the apps tracked are the cap, so a new app raises the bar. Open models count only where no commercial service offers the language.</p>
@@ -635,7 +644,10 @@ export function about() {
     ${table(techRows, 'Technology')}
 
     ${scriptSection()}
-    <h3>Caveats and shortcomings</h3>
+    ${stabilitySection()}
+    ${validationSection()}
+    ${inclusionSection()}`,
+    caveats: `    <h2>Caveats and shortcomings</h2>
     <h4>Languages and speakers</h4>
     <ul>
       <li>Language codes, names, countries, speaker counts, scripts and endangerment come from <a href="https://github.com/google-research/url-nlp/tree/main/linguameta" target="_blank" rel="noopener">LinguaMeta</a>, which compiles sources from different dates. For the 250 largest languages, Wikipedia's total is used where larger than LinguaMeta's to capture second-language speakers; most others count first-language speakers only. All figures are rough—sources disagree, censuses ask different questions and rely on self-reporting, and many counts are decades old. Each language page notes its count's source and date where known.</li>
@@ -690,31 +702,27 @@ export function about() {
     <h4>Opportunities</h4>
     <ul><li>Opportunities highlight gaps in tracked sources, ranked by potential impact (reach, gap size and technology weight). Effort tags (S to XL) reflect available open models, data and test sets as rough guides, not project estimates; untracked tools may already fill a gap.</li>
       <li>The Plan tab ranks unsupported languages by projected online speakers in five years. Because estimates use LinguaMeta counts and national connectivity averages, they favour large languages, overstate rural reach, and ignore demand, cost and competition. "Commercially usable" reflects published licences and is not legal advice.</li>
-      <li>Opportunities appear only where a practical first step exists (for example, text tools need written text). Unserved technologies still get a first-step card, while languages with nothing recorded get a single documentation card. Before a language is selected, cards group by language in reach order.</li></ul>
-
-    ${stabilitySection()}
-    ${validationSection()}
-    ${inclusionSection()}
-    <h3>Independence and accuracy</h3>
-    <p>${INDEPENDENCE} The Index is a starting point for exploring language technology and data, not an authoritative record. Errors and omissions are inevitable because it relies on public documentation and open repositories, while much language work lives elsewhere. Follow the source links on each page for full detail.</p>
-    <h3>Corrections and feedback</h3>
-    <p>Found an error, an outdated product row, or a missing source? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new/choose" target="_blank" rel="noopener">open an issue on GitHub</a>. Including a link to an official source is the fastest way to get it updated; verified changes enter the next build with citations. Providers can see how counts work on <a href="#providers">For providers</a>. For anything else, email <span class="email">${SUPPORT_EMAIL}</span>.</p>
-    ${PATHS && window.goatcounter ? `<h3>Privacy</h3>
-    <p>We count visits with <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, which uses no cookies and collects no personal data—only page path, referrer, browser, screen size and approximate country.</p>` : ''}
-
-    <h3>Download and cite</h3>
-    <p><b><a href="#download">Download the full database</a></b> (CSV or SQLite): every recorded value, source and dataset location.</p>
-    <p>Edition scores are available as a <a href="data/ltdi-${DATA.edition}.csv" target="_blank" rel="noopener">CSV</a> (rank, tier, floored and unfloored dimensions, technology scores and written standards; see <a href="data/ltdi-${DATA.edition}.json" target="_blank" rel="noopener">schema and method hashes</a>) and a <a href="data/ltdi-${DATA.edition}-services.csv" target="_blank" rel="noopener">services CSV</a> listing every service and benchmark per language.</p>
-    <p>Raw records live in <a href="${REPO_URL}/tree/main/data/records" target="_blank" rel="noopener">data/records</a> and past editions in <a href="${REPO_URL}/tree/main/data/editions" target="_blank" rel="noopener">data/editions</a>. Data is <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; code is MIT.</p>
-    <p class="cite">${esc(citeText())}</p>
-    <h3>Data for your own tools</h3>
-    <p>Every language has a stable JSON endpoint, such as <span class="code">https://langtechindex.org/api/v1/languages/yo.json</span>, containing scores, service coverage, sourced facts, countries, locales, family, engineering flags and opportunities. Also available: <span class="code">api/v1/index.json</span> (all languages), <span class="code">api/v1/languages.ndjson.gz</span> (bulk archive), <span class="code">api/v1/lookup.json</span> (lookup by ISO 639-3, Glottocode or name) and <span class="code">api/v1/schema.json</span>. Within v1, fields are only ever added, never renamed or removed; breaking changes move to v2 while v1 stays live for at least one edition.</p>
-    <h3>Sources and credits</h3>
+      <li>Opportunities appear only where a practical first step exists (for example, text tools need written text). Unserved technologies still get a first-step card, while languages with nothing recorded get a single documentation card. Before a language is selected, cards group by language in reach order.</li></ul>`,
+    sources: `    <h2>Sources and credits</h2>
     <p>Language metadata comes from LinguaMeta, with scripts from <a href="https://github.com/WPoelman/qwanqwa" target="_blank" rel="noopener">QQ</a> (CC BY-SA 4.0), fallback endangerment and extra countries from Glottolog (with UNESCO Atlas via Wikidata to settle disagreements), and fallback and second-language speaker counts from Wikipedia. Varieties combine Global Recordings Network's Registry of Language Varieties (used with permission) with Glottolog dialects. Census data comes from UNSD, the US Census Bureau and national statistics offices; connectivity from the World Bank.</p>
     <p>Map areas come from <a href="https://glottography.github.io" target="_blank" rel="noopener">Glottography</a> (CC BY 4.0) on a Natural Earth base map. Script types come from SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a> (CC BY-SA 4.0). Writing samples come from <a href="https://github.com/eric-muller/udhr" target="_blank" rel="noopener">UDHR in XML</a>, Wikisource, Tatoeba and Wikipedia, and Article 1 recordings from <a href="https://commons.wikimedia.org/wiki/Category:Audio_recordings_of_Article_1_of_the_Universal_Declaration_of_Human_Rights" target="_blank" rel="noopener">Wikimedia Commons</a> (many via LibriVox).</p>
     <p>All other sources are cited on each language page. The methodology builds on van Esch, Ritchie et al. (2024), <a href="https://aclanthology.org/2024.lrec-main.331/" target="_blank" rel="noopener">Connecting Language Technologies with Rich, Diverse Data Sources Covering Thousands of Languages</a>.</p>
     <h3>References</h3>
-    <ul class="refs">${REFS.map(([a, y, t, v, u]) => `<li>${esc(a)}${y ? ` (${y})` : ''}. ${esc(t)}.${v ? ` ${esc(v)}.` : ''} <a href="${u}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\//, '').replace(/\/$/, ''))}</a></li>`).join('')}</ul>
+    <ul class="refs">${REFS.map(([a, y, t, v, u]) => `<li>${esc(a)}${y ? ` (${y})` : ''}. ${esc(t)}.${v ? ` ${esc(v)}.` : ''} <a href="${u}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\//, '').replace(/\/$/, ''))}</a></li>`).join('')}</ul>`,
+  };
+  $('#view').innerHTML = `<article class="about">
+${PAGES[which]}
   </article>`;
 }
+export const about = () => aboutPage('about');
+export const methodPage = () => aboutPage('method');
+export const caveatsPage = () => aboutPage('caveats');
+export const sourcesPage = () => aboutPage('sources');
+// the Index's own scores and API, on the Download page
+const scoresSection = () => `    <h3>Index scores</h3>
+    <p>Edition scores are available as a <a href="data/ltdi-${DATA.edition}.csv" target="_blank" rel="noopener">CSV</a> (rank, tier, floored and unfloored dimensions, technology scores and written standards; see <a href="data/ltdi-${DATA.edition}.json" target="_blank" rel="noopener">schema and method hashes</a>) and a <a href="data/ltdi-${DATA.edition}-services.csv" target="_blank" rel="noopener">services CSV</a> listing every service and benchmark per language.</p>
+    <p>Raw records live in <a href="${REPO_URL}/tree/main/data/records" target="_blank" rel="noopener">data/records</a> and past editions in <a href="${REPO_URL}/tree/main/data/editions" target="_blank" rel="noopener">data/editions</a>. Data is <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; code is MIT.</p>
+    <p class="cite">${esc(citeText())}</p>
+    <h3>Data for your own tools</h3>
+    <p>Every language has a stable JSON endpoint, such as <span class="code">https://langtechindex.org/api/v1/languages/yo.json</span>, containing scores, service coverage, sourced facts, countries, locales, family, engineering flags and opportunities. Also available: <span class="code">api/v1/index.json</span> (all languages), <span class="code">api/v1/languages.ndjson.gz</span> (bulk archive), <span class="code">api/v1/lookup.json</span> (lookup by ISO 639-3, Glottocode or name) and <span class="code">api/v1/schema.json</span>. Within v1, fields are only ever added, never renamed or removed; breaking changes move to v2 while v1 stays live for at least one edition.</p>`;
 

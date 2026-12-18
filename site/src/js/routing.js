@@ -13,7 +13,7 @@ import { PROV, hearAudio, language } from './language.js';
 import {
   charts, loadGeo, mapPage, pinBar, provider, setMapFocus, setMapView, setProvider, tipHide
 } from './charts-map.js';
-import { about, downloadPage, glossaryPage, providersPage } from './about.js';
+import { about, caveatsPage, downloadPage, glossaryPage, methodPage, providersPage, sourcesPage } from './about.js';
 import { planFromHash, planPage, shortlistPage, slFromHash } from './plan-shortlist.js';
 import { cmpFromHash, comparePage } from './compare.js';
 import { qtFromHash, qualityPage } from './quality.js';
@@ -108,6 +108,9 @@ export function route() {
   else if (h === 'charts') { if (!HIST) $('#view').innerHTML = ''; histData().then(() => curView() === 'charts' && charts()); }
   else if (h === 'map') mapPage();
   else if (h === 'about') about();
+  else if (h === 'method') methodPage();
+  else if (h === 'caveats') caveatsPage();
+  else if (h === 'sources') sourcesPage();
   else if (h === 'providers') providersPage();
   else if (h === 'glossary') glossaryPage();
   else if (h === 'download') downloadPage();
@@ -124,10 +127,10 @@ export function route() {
   // The Opportunities tab always opens the full list, with the filters left as they were
   const otab = document.getElementById('tab-opportunities');
   if (otab) otab.setAttribute('href', PATHS ? '/opportunities' : '#opportunities');
-  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : h === 'quality' || h.startsWith('quality?') ? 'quality' : ['charts', 'map', 'about'].includes(h) ? h : h === 'providers' || h === 'download' || h === 'glossary' || h === 'search' || h.startsWith('search?') ? 'about' : h === 'ranking' || h.startsWith('ranking?') ? 'ranking' : h === '' || h === 'home' ? 'home' : '';
+  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : h === 'quality' || h.startsWith('quality?') ? 'quality' : ['charts', 'map', 'about'].includes(h) ? h : ['providers', 'download', 'glossary', 'method', 'caveats', 'sources'].includes(h) || h === 'search' || h.startsWith('search?') ? 'about' : h === 'ranking' || h.startsWith('ranking?') ? 'ranking' : h === '' || h === 'home' ? 'home' : '';
   tipHide();
-  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', quality: 'Quality', about: 'About', search: 'Advanced search', providers: 'For providers', download: 'Download the database', glossary: 'Glossary' };
-  const titleKey = ['providers', 'download', 'glossary'].includes(h) ? h : (h === 'search' || h.startsWith('search?')) ? 'search' : tab;
+  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', quality: 'Quality', about: 'About', search: 'Advanced search', providers: 'For providers', download: 'Download the database', glossary: 'Glossary', method: 'How it works', caveats: 'Caveats', sources: 'Sources' };
+  const titleKey = ['providers', 'download', 'glossary', 'method', 'caveats', 'sources'].includes(h) ? h : (h === 'search' || h.startsWith('search?')) ? 'search' : tab;
   document.title = missing !== undefined || (lm && !BY[lm[1]]) ? 'Not found · Language Technology Development Index'
     : lm && BY[lm[1]] ? `${BY[lm[1]].name}: language technology support · LTDI`
     : TT[titleKey] ? `${TT[titleKey]} · Language Technology Development Index` : 'Language Technology Development Index';
@@ -136,7 +139,10 @@ export function route() {
     const a = document.getElementById('tab-' + t);
     if (a) t === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   }
-  $('#tools')?.removeAttribute('open');  // a tool chosen: its menu shuts
+  // in the About menu, the page open (the search guide's address carries its search)
+  const page = h === 'search' || h.startsWith('search?') ? 'search' : h;
+  for (const a of document.querySelectorAll('#aboutmenu a[id^="page-"]')) a.id === 'page-' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  for (const d of document.querySelectorAll('details.tools')) d.removeAttribute('open');  // a page chosen: the menus shut
   typeExamples();
   window.scrollTo(0, 0);
   // after following a link or Back, keyboard and screen reader users start on the new page, not on the
@@ -311,6 +317,7 @@ if (PATHS) document.addEventListener('click', e => {
 wireSearch();
 route();
 
-// The Tools menu shuts on a click elsewhere or Escape
-document.addEventListener('click', e => { const t = $('#tools'); if (t && t.open && !t.contains(e.target)) t.removeAttribute('open'); });
-document.addEventListener('keydown', e => { const t = $('#tools'); if (e.key === 'Escape' && t && t.open) { t.removeAttribute('open'); t.querySelector('summary').focus(); } });
+// The Tools and About menus shut on a click elsewhere or Escape, and one opening shuts the other
+const menus = () => document.querySelectorAll('details.tools');
+document.addEventListener('click', e => { for (const t of menus()) if (t.open && !t.contains(e.target)) t.removeAttribute('open'); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; for (const t of menus()) if (t.open) { t.removeAttribute('open'); t.querySelector('summary').focus(); } });
