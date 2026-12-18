@@ -367,8 +367,8 @@ export function wireSearch() {
   hintSearches();
 }
 // On Home, the search box's placeholder types out searches it understands, once through, so it's plain the box
-// takes a phrase, then rests on AS_DONE; focusing or typing stops it (it starts again on leaving the box empty,
-// until it has been through once), and elsewhere, or with reduced motion, the box keeps its own text. Called on
+// takes a phrase, then rests on AS_DONE, the box's own text everywhere; clicking into the box ends them for the
+// visit, and elsewhere, or with reduced motion, the box keeps its own text. Called on
 // each view.
 // each in plain English, then the short way
 const AS_HINTS = [
@@ -386,7 +386,7 @@ export function typeExamples() {
   clearTimeout(asTyping); asTyping = null;
   const inp = $('#go');
   if (!inp) return;
-  const own = inp.getAttribute('aria-label') || 'Find anything';
+  const own = inp.getAttribute('aria-label') || 'Search for languages, technologies and more';
   const home = () => ['', 'home'].includes(curRoute().split('?')[0]);
   if (!home() || matchMedia('(prefers-reduced-motion: reduce)').matches) { inp.placeholder = own; return; }
   if (asHint >= AS_HINTS.length) { inp.placeholder = AS_DONE; return; }
@@ -408,7 +408,8 @@ function hintSearches() {
   const inp = $('#go');
   if (!inp || asWired) return;
   asWired = true;
-  inp.addEventListener('focus', () => { clearTimeout(asTyping); asTyping = null; if (asHint < AS_HINTS.length) inp.placeholder = inp.getAttribute('aria-label') || 'Find anything'; });
+  // clicking into the box ends the examples for the visit: they don't start again on leaving it
+  inp.addEventListener('focus', () => { clearTimeout(asTyping); asTyping = null; asHint = AS_HINTS.length; inp.placeholder = inp.getAttribute('aria-label') || AS_DONE; });
   inp.addEventListener('blur', () => { if (!inp.value) typeExamples(); });
 }
 

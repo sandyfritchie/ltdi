@@ -829,7 +829,7 @@ export function mapPage() {
   $('#mcolour').onchange = e => { mapColour = e.target.value; const y = scrollY; mapPage(); scrollTo(0, y); };
   // a language found on the map (with the search box, or from a language page's small map) stays in the box
   const F = mapFocus && BY[mapFocus];
-  navBox('map', 'Find anything', F ? `${F.name} (${F.code})` : '');
+  navBox('map', 'Search for languages, technologies and more', F ? `${F.name} (${F.code})` : '');
 }
 // for other modules, which can read these bindings but not assign them
 export function setMapFocus(v) { mapFocus = v; }

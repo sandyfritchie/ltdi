@@ -667,7 +667,7 @@ async function opportunities(lang) {
   const more = $('#showmore'); if (more) more.onclick = () => { shownGroups += GROUPS_MORE; opportunities(lang); };
   const every = $('#showall'); if (every) every.onclick = () => { shownGroups = groups.length; opportunities(lang); };
   const da = $('#docall'); if (da) da.onclick = () => { docAll = true; opportunities(lang); };
-  navBox('opps', 'Find anything', focus ? `${focus.name} (${focus.code})` : '');
+  navBox('opps', 'Search for languages, technologies and more', focus ? `${focus.name} (${focus.code})` : '');
 }
 
 // The kind of resource, for the starter kit's subheadings (shown when a kit holds more than one kind)
@@ -1175,7 +1175,7 @@ function ranking() {
   draw();
   // a region choice changes the countries offered, so the country drop-down is drawn again too
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
-  navBox('filter', 'Find anything', query);
+  navBox('filter', 'Search for languages, technologies and more', query);
   // typed: drawn once the typing pauses, not on every keystroke; only while it could be a language's name, so a
   // phrase half typed ("Africa >") leaves the list as it is rather than emptying it
   let typing; setNavFilter(v => {
@@ -2266,7 +2266,7 @@ async function language(code) {
     const sec = $('section.dim.techdim');
     sec.className = sec.className.replace(/ focus-\w+/g, '') + (provFocus ? ' focus-' + provFocus : '');
   };
-  navBox('go', 'Find anything');
+  navBox('go', 'Search for languages, technologies and more');
 }
 
 // The technology panel's drop-downs: each technology's services, Providers (remembered between
@@ -3126,7 +3126,7 @@ function mapPage() {
   $('#mcolour').onchange = e => { mapColour = e.target.value; const y = scrollY; mapPage(); scrollTo(0, y); };
   // a language found on the map (with the search box, or from a language page's small map) stays in the box
   const F = mapFocus && BY[mapFocus];
-  navBox('map', 'Find anything', F ? `${F.name} (${F.code})` : '');
+  navBox('map', 'Search for languages, technologies and more', F ? `${F.name} (${F.code})` : '');
 }
 // for other modules, which can read these bindings but not assign them
 function setMapFocus(v) { mapFocus = v; }
@@ -4606,7 +4606,7 @@ function qualityPage(first = true) {
   // only while some language with results matches, so a phrase half typed leaves the table as it is); set up
   // when the tab opens, not at each redraw, so the box keeps what's being typed
   if (first) {
-    navBox('filter', 'Find anything', qt.name);
+    navBox('filter', 'Search for languages, technologies and more', qt.name);
     let typing;
     setNavFilter(v => {
       const q = (v || '').trim().toLowerCase();
@@ -4997,8 +4997,8 @@ function wireSearch() {
   hintSearches();
 }
 // On Home, the search box's placeholder types out searches it understands, once through, so it's plain the box
-// takes a phrase, then rests on AS_DONE; focusing or typing stops it (it starts again on leaving the box empty,
-// until it has been through once), and elsewhere, or with reduced motion, the box keeps its own text. Called on
+// takes a phrase, then rests on AS_DONE, the box's own text everywhere; clicking into the box ends them for the
+// visit, and elsewhere, or with reduced motion, the box keeps its own text. Called on
 // each view.
 // each in plain English, then the short way
 const AS_HINTS = [
@@ -5016,7 +5016,7 @@ function typeExamples() {
   clearTimeout(asTyping); asTyping = null;
   const inp = $('#go');
   if (!inp) return;
-  const own = inp.getAttribute('aria-label') || 'Find anything';
+  const own = inp.getAttribute('aria-label') || 'Search for languages, technologies and more';
   const home = () => ['', 'home'].includes(curRoute().split('?')[0]);
   if (!home() || matchMedia('(prefers-reduced-motion: reduce)').matches) { inp.placeholder = own; return; }
   if (asHint >= AS_HINTS.length) { inp.placeholder = AS_DONE; return; }
@@ -5038,7 +5038,8 @@ function hintSearches() {
   const inp = $('#go');
   if (!inp || asWired) return;
   asWired = true;
-  inp.addEventListener('focus', () => { clearTimeout(asTyping); asTyping = null; if (asHint < AS_HINTS.length) inp.placeholder = inp.getAttribute('aria-label') || 'Find anything'; });
+  // clicking into the box ends the examples for the visit: they don't start again on leaving it
+  inp.addEventListener('focus', () => { clearTimeout(asTyping); asTyping = null; asHint = AS_HINTS.length; inp.placeholder = inp.getAttribute('aria-label') || AS_DONE; });
   inp.addEventListener('blur', () => { if (!inp.value) typeExamples(); });
 }
 
@@ -5245,7 +5246,7 @@ function route() {
   let m;
   if (h !== 'map') { setMapFocus(null); setMapView(null); }
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
-  navBox('go', 'Find anything');  // each view may give the box another job
+  navBox('go', 'Search for languages, technologies and more');  // each view may give the box another job
   if (missing !== undefined) notFound(missing);
   else if ((m = h.match(/^lang-([a-z0-9]+)$/)) && BY[m[1]]) language(m[1]);
   else if (m) notFound(m[1]);  // #lang-xx for a code the Index doesn't have

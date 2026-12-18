@@ -332,7 +332,7 @@ export async function opportunities(lang) {
   const more = $('#showmore'); if (more) more.onclick = () => { shownGroups += GROUPS_MORE; opportunities(lang); };
   const every = $('#showall'); if (every) every.onclick = () => { shownGroups = groups.length; opportunities(lang); };
   const da = $('#docall'); if (da) da.onclick = () => { docAll = true; opportunities(lang); };
-  navBox('opps', 'Find anything', focus ? `${focus.name} (${focus.code})` : '');
+  navBox('opps', 'Search for languages, technologies and more', focus ? `${focus.name} (${focus.code})` : '');
 }
 
 // The kind of resource, for the starter kit's subheadings (shown when a kit holds more than one kind)

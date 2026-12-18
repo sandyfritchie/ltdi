@@ -776,7 +776,7 @@ details.more > .dgrid { margin-top: 10px; }
   background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
 .toolmenu a { padding: 8px 12px; border-radius: 6px; color: var(--ink); text-decoration: none; font: 600 15px var(--font-body); }
 .toolmenu a:hover { background: var(--bg); }
-.toolmenu a[aria-current="page"] { background: var(--bg); box-shadow: inset 3px 0 0 var(--ink); }
+.toolmenu a[aria-current="page"] { background: var(--bg); }
 /* a phone: the title, Tools and About on one row, the search box across the next */
 @media (max-width: 640px) {
   header.mast { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }

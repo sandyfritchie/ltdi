@@ -157,7 +157,7 @@ export function qualityPage(first = true) {
   // only while some language with results matches, so a phrase half typed leaves the table as it is); set up
   // when the tab opens, not at each redraw, so the box keeps what's being typed
   if (first) {
-    navBox('filter', 'Find anything', qt.name);
+    navBox('filter', 'Search for languages, technologies and more', qt.name);
     let typing;
     setNavFilter(v => {
       const q = (v || '').trim().toLowerCase();

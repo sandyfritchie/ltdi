@@ -366,7 +366,7 @@ export function ranking() {
   draw();
   // a region choice changes the countries offered, so the country drop-down is drawn again too
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
-  navBox('filter', 'Find anything', query);
+  navBox('filter', 'Search for languages, technologies and more', query);
   // typed: drawn once the typing pauses, not on every keystroke; only while it could be a language's name, so a
   // phrase half typed ("Africa >") leaves the list as it is rather than emptying it
   let typing; setNavFilter(v => {
