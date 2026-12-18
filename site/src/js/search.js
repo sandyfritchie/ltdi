@@ -363,21 +363,38 @@ export function wireSearch() {
   });
   hintSearches();
 }
-// When a visit starts, the search box's placeholder shows a few searches it understands, one at a time,
-// then goes back to its own text; typing in the box or focusing it stops them at once
-const AS_HINTS = ['India no speech-to-text', 'Mexico no translation', 'Arabic script no OCR', 'Oceania no keyboards', 'Kenya with MT no ASR'];
-function hintSearches() {
+// On Home, the search box's placeholder types out searches it understands, one after another, so it's plain the
+// box takes a phrase; focusing or typing stops it (it starts again on leaving the box empty), and elsewhere, or
+// with reduced motion, the box keeps its own text. Called on each view.
+const AS_HINTS = ['India no speech-to-text', 'Yoruba', 'Africa poor ASR', 'Arabic script no OCR', 'Kenya with MT no ASR', 'India good translation', 'Oceania no keyboards'];
+let asTyping = null, asHint = 0;
+export function typeExamples() {
+  clearTimeout(asTyping); asTyping = null;
   const inp = $('#go');
   if (!inp) return;
-  let i = 0, timer = null;
-  const stop = () => { clearTimeout(timer); const own = inp.getAttribute('aria-label'); if (own && inp.placeholder !== own) inp.placeholder = own; };
-  const step = () => {
-    if (document.activeElement === inp || inp.value || i >= AS_HINTS.length) return stop();
-    inp.placeholder = `Try: ${AS_HINTS[i++]}`;
-    timer = setTimeout(step, 2600);
+  const own = inp.getAttribute('aria-label') || 'Find anything';
+  const home = () => ['', 'home'].includes(curRoute().split('?')[0]);
+  if (!home() || matchMedia('(prefers-reduced-motion: reduce)').matches) { inp.placeholder = own; return; }
+  let n = 0, back = false;
+  const tick = () => {
+    if (!home() || document.activeElement === inp || inp.value) { inp.placeholder = own; asTyping = null; return; }
+    const s = AS_HINTS[asHint % AS_HINTS.length];
+    n += back ? -1 : 1;
+    inp.placeholder = s.slice(0, n);
+    if (!back && n >= s.length) { back = true; asTyping = setTimeout(tick, 1800); }
+    else if (back && n <= 0) { back = false; asHint++; asTyping = setTimeout(tick, 350); }
+    else asTyping = setTimeout(tick, back ? 25 : 65);
   };
-  inp.addEventListener('focus', stop, { once: true });
-  timer = setTimeout(step, 1800);
+  inp.placeholder = '';
+  asTyping = setTimeout(tick, 500);
+}
+let asWired = false;
+function hintSearches() {
+  const inp = $('#go');
+  if (!inp || asWired) return;
+  asWired = true;
+  inp.addEventListener('focus', () => { clearTimeout(asTyping); asTyping = null; inp.placeholder = inp.getAttribute('aria-label') || 'Find anything'; });
+  inp.addEventListener('blur', () => { if (!inp.value) typeExamples(); });
 }
 
 // The guide and a box to try phrases in, at #search (linked from About, under Site features)

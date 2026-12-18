@@ -4993,21 +4993,38 @@ function wireSearch() {
   });
   hintSearches();
 }
-// When a visit starts, the search box's placeholder shows a few searches it understands, one at a time,
-// then goes back to its own text; typing in the box or focusing it stops them at once
-const AS_HINTS = ['India no speech-to-text', 'Mexico no translation', 'Arabic script no OCR', 'Oceania no keyboards', 'Kenya with MT no ASR'];
-function hintSearches() {
+// On Home, the search box's placeholder types out searches it understands, one after another, so it's plain the
+// box takes a phrase; focusing or typing stops it (it starts again on leaving the box empty), and elsewhere, or
+// with reduced motion, the box keeps its own text. Called on each view.
+const AS_HINTS = ['India no speech-to-text', 'Yoruba', 'Africa poor ASR', 'Arabic script no OCR', 'Kenya with MT no ASR', 'India good translation', 'Oceania no keyboards'];
+let asTyping = null, asHint = 0;
+function typeExamples() {
+  clearTimeout(asTyping); asTyping = null;
   const inp = $('#go');
   if (!inp) return;
-  let i = 0, timer = null;
-  const stop = () => { clearTimeout(timer); const own = inp.getAttribute('aria-label'); if (own && inp.placeholder !== own) inp.placeholder = own; };
-  const step = () => {
-    if (document.activeElement === inp || inp.value || i >= AS_HINTS.length) return stop();
-    inp.placeholder = `Try: ${AS_HINTS[i++]}`;
-    timer = setTimeout(step, 2600);
+  const own = inp.getAttribute('aria-label') || 'Find anything';
+  const home = () => ['', 'home'].includes(curRoute().split('?')[0]);
+  if (!home() || matchMedia('(prefers-reduced-motion: reduce)').matches) { inp.placeholder = own; return; }
+  let n = 0, back = false;
+  const tick = () => {
+    if (!home() || document.activeElement === inp || inp.value) { inp.placeholder = own; asTyping = null; return; }
+    const s = AS_HINTS[asHint % AS_HINTS.length];
+    n += back ? -1 : 1;
+    inp.placeholder = s.slice(0, n);
+    if (!back && n >= s.length) { back = true; asTyping = setTimeout(tick, 1800); }
+    else if (back && n <= 0) { back = false; asHint++; asTyping = setTimeout(tick, 350); }
+    else asTyping = setTimeout(tick, back ? 25 : 65);
   };
-  inp.addEventListener('focus', stop, { once: true });
-  timer = setTimeout(step, 1800);
+  inp.placeholder = '';
+  asTyping = setTimeout(tick, 500);
+}
+let asWired = false;
+function hintSearches() {
+  const inp = $('#go');
+  if (!inp || asWired) return;
+  asWired = true;
+  inp.addEventListener('focus', () => { clearTimeout(asTyping); asTyping = null; inp.placeholder = inp.getAttribute('aria-label') || 'Find anything'; });
+  inp.addEventListener('blur', () => { if (!inp.value) typeExamples(); });
 }
 
 // The guide and a box to try phrases in, at #search (linked from About, under Site features)
@@ -5102,6 +5119,7 @@ function homePage() {
   const link = ([t, h]) => h === 'search' ? `<button type="button" class="dlink home-find">${esc(t)}</button>`
     : `<a href="${esc(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`;
   $('#view').innerHTML = `<h2 class="sronly">Home</h2>
+    <p class="home-lede">The Language Technology Development Index tracks how well technology supports each language, and how much data exists to build more.</p>
     <p class="home-try">Try: ${HOME_TRY.map(x => `<a href="#${esc(rankingHash(parseSearch(x)))}">${esc(x)}</a>`).join(' · ')}</p>
     <div class="rsum-wrap"><div class="rsum home-sum">${sum}</div></div>
     <h3 class="home-h">Where to start</h3>
@@ -5227,6 +5245,8 @@ function route() {
     const a = document.getElementById('tab-' + t);
     if (a) t === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   }
+  $('#tools')?.removeAttribute('open');  // a tool chosen: its menu shuts
+  typeExamples();
   window.scrollTo(0, 0);
   // after following a link or Back, keyboard and screen reader users start on the new page, not on the
   // link they left (not on first load, and not while typing in the search box)
@@ -5242,7 +5262,8 @@ function sidebarize() {
   const v = $('#view'), c = v.querySelector(':scope > .controls'), btn = $('#sidetoggle');
   if (btn) {  // the filters' menu where the view has filters, otherwise Back
     const filters = !!(c || v.querySelector(':scope > .withside'));
-    btn.style.visibility = ['', 'home'].includes(curView()) ? 'hidden' : 'visible'; btn.classList.toggle('is-back', !filters);  // Home: where Back would lead nowhere
+    const home = ['', 'home'].includes(curView());  // Home has no filters, and Back would lead nowhere: no row under the header
+    document.querySelector('.subbar').hidden = home; btn.style.visibility = 'visible'; btn.classList.toggle('is-back', !filters);
     if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
     else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
   }
@@ -5398,3 +5419,7 @@ if (PATHS) document.addEventListener('click', e => {
 });
 wireSearch();
 route();
+
+// The Tools menu shuts on a click elsewhere or Escape
+document.addEventListener('click', e => { const t = $('#tools'); if (t && t.open && !t.contains(e.target)) t.removeAttribute('open'); });
+document.addEventListener('keydown', e => { const t = $('#tools'); if (e.key === 'Escape' && t && t.open) { t.removeAttribute('open'); t.querySelector('summary').focus(); } });

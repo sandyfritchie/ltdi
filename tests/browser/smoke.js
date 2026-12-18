@@ -95,7 +95,7 @@ const fail = [];
   // Back and Forward show what their addresses say, filters included: a filter set, kept on the next tab,
   // then cleared there; Back brings it back, Forward clears it again
   await p.goto(BASE + '/#ranking?r=Africa'); await p.waitForTimeout(1500);
-  await p.click('#tab-charts'); await p.waitForTimeout(1500);
+  await p.click('#tools > summary'); await p.click('#tab-charts'); await p.waitForTimeout(1500);
   await p.evaluate(() => document.querySelector('#view .reset').click()); await p.waitForTimeout(1000);
   await p.goBack(); await p.waitForTimeout(1200);
   const back = await p.evaluate(() => [location.hash, document.querySelector('#nfilters').textContent].join(' '));

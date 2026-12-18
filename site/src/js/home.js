@@ -27,6 +27,7 @@ export function homePage() {
   const link = ([t, h]) => h === 'search' ? `<button type="button" class="dlink home-find">${esc(t)}</button>`
     : `<a href="${esc(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`;
   $('#view').innerHTML = `<h2 class="sronly">Home</h2>
+    <p class="home-lede">The Language Technology Development Index tracks how well technology supports each language, and how much data exists to build more.</p>
     <p class="home-try">Try: ${HOME_TRY.map(x => `<a href="#${esc(rankingHash(parseSearch(x)))}">${esc(x)}</a>`).join(' · ')}</p>
     <div class="rsum-wrap"><div class="rsum home-sum">${sum}</div></div>
     <h3 class="home-h">Where to start</h3>

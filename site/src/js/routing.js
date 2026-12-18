@@ -18,6 +18,7 @@ import { planFromHash, planPage, shortlistPage, slFromHash } from './plan-shortl
 import { cmpFromHash, comparePage } from './compare.js';
 import { qtFromHash, qualityPage } from './quality.js';
 import { homePage } from './home.js';
+import { typeExamples } from './search.js';
 import { searchFromHash, searchPage, wireSearch } from './search.js';
 function resolveLang(raw) {
   let q;
@@ -135,6 +136,8 @@ export function route() {
     const a = document.getElementById('tab-' + t);
     if (a) t === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   }
+  $('#tools')?.removeAttribute('open');  // a tool chosen: its menu shuts
+  typeExamples();
   window.scrollTo(0, 0);
   // after following a link or Back, keyboard and screen reader users start on the new page, not on the
   // link they left (not on first load, and not while typing in the search box)
@@ -150,7 +153,8 @@ function sidebarize() {
   const v = $('#view'), c = v.querySelector(':scope > .controls'), btn = $('#sidetoggle');
   if (btn) {  // the filters' menu where the view has filters, otherwise Back
     const filters = !!(c || v.querySelector(':scope > .withside'));
-    btn.style.visibility = ['', 'home'].includes(curView()) ? 'hidden' : 'visible'; btn.classList.toggle('is-back', !filters);  // Home: where Back would lead nowhere
+    const home = ['', 'home'].includes(curView());  // Home has no filters, and Back would lead nowhere: no row under the header
+    document.querySelector('.subbar').hidden = home; btn.style.visibility = 'visible'; btn.classList.toggle('is-back', !filters);
     if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
     else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
   }
@@ -306,3 +310,7 @@ if (PATHS) document.addEventListener('click', e => {
 });
 wireSearch();
 route();
+
+// The Tools menu shuts on a click elsewhere or Escape
+document.addEventListener('click', e => { const t = $('#tools'); if (t && t.open && !t.contains(e.target)) t.removeAttribute('open'); });
+document.addEventListener('keydown', e => { const t = $('#tools'); if (e.key === 'Escape' && t && t.open) { t.removeAttribute('open'); t.querySelector('summary').focus(); } });

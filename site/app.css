@@ -129,12 +129,15 @@ body { background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font-body)
 a { color: var(--accent); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, tr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-header.mast { display: grid; gap: 10px; border-bottom: 2px solid var(--ink); padding-bottom: 18px; }
+/* The header, on every page: the title small at the left, the search box wide beside it, then Tools (every view
+   but About, in a menu) and About */
+header.mast { display: grid; grid-template-columns: minmax(10em, 1fr) minmax(0, 2.4fr) auto; align-items: center; gap: 12px 28px;
+  border-bottom: 1px solid var(--rule); padding-bottom: 16px; }
 .eyebrow { font: 500 12px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 h1 { font: 800 clamp(30px, 5vw, 50px)/1.02 var(--font-display); font-stretch: 78%; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.mast h1 { font-size: 20px; line-height: 1.1; font-stretch: 85%; letter-spacing: 0; }
 h1 a.home { color: inherit; text-decoration: none; }
 .lede { max-width: 66ch; margin: 0; color: var(--muted); }
-.mast .lede { max-width: none; }  /* one line on a wide screen */
 .w { color: var(--writing); } .d { color: var(--data); } .t { color: var(--tech); }
 
 button.reset { font: 14px var(--font-body); padding: 7px 12px; border: 1px solid var(--rule); border-radius: 6px; background: none;
@@ -189,10 +192,12 @@ button.reset[hidden] { display: none; }
 .side .controls button.reset, .side .controls .note { align-self: flex-start; }
 .sidemain { min-width: 0; padding-top: 20px; }
 .sidemain > :first-child, .sidemain > .sronly + * { margin-top: 0; }
-/* The button beside the tabs: the filters' menu, or Back on a page without filters. Set like a tab (same
-   font, padding and bottom border), so the icon, sitting on the text's baseline, lines up with the tabs' text */
-.sidetoggle { align-self: flex-end; font: 700 15px var(--font-display); font-stretch: 90%; line-height: normal; padding: 12px 6px 10px; margin: 0 0 -1px -6px;
-  border: 0; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; background: none; color: var(--ink); cursor: pointer; }
+/* The row under the header: the filters' menu, or Back on a page without filters, and Reset filters while any are on */
+.subbar { display: flex; align-items: center; gap: 12px; min-height: 40px; border-bottom: 1px solid var(--rule); }
+.subbar #navreset { margin-left: auto; }
+.subbar[hidden] { display: none; }
+.sidetoggle { font: 700 15px var(--font-display); font-stretch: 90%; line-height: normal; padding: 8px 6px; margin: 0 0 0 -6px;
+  border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
 .sidetoggle svg { vertical-align: baseline; }
 /* "Filters (2)" or "Back", one over the other, so the button is as wide either way and the tabs never move */
 .sidetoggle { display: inline-grid; justify-items: start; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -239,7 +244,8 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 /* Home: the three summaries as panels of their own, the searches to try, and where to start */
 .rsum.home-sum { background: none; border: 0; padding: 0; gap: 12px; margin: 0 0 22px; }
 .home-sum > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; align-self: stretch; }
-.home-try { margin: 14px 0; font-size: 14px; color: var(--muted); }
+.home-lede { max-width: 24em; margin: 32px 0 20px; font: 400 clamp(24px, 3.4vw, 36px)/1.25 var(--font-body); letter-spacing: -.005em; text-wrap: balance; }
+.home-try { margin: 0 0 22px; font-size: 14px; color: var(--muted); }
 .home-h { margin: 0 0 8px; font: 700 18px var(--font-display); font-stretch: 88%; }
 .home-start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 22px; }
 .home-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; }
@@ -738,21 +744,31 @@ details.more > .dgrid { margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) { .switch .track, .switch .track::after, .tw, .tile { transition: none; } }
 
 /* Tabs */
-nav.tabs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 22px; border-bottom: 1px solid var(--rule); margin-top: 6px; }
-/* the language search sits at the right of the tabs on every page */
-.navsearch { margin-left: auto; align-self: center; padding: 6px 0; display: flex; align-items: center; gap: 12px; }  /* Reset filters, while any are on, to the left of the search box, which stays put */
-.navsearch input.pick { width: 15em; }
-.navsearch .picklist { left: auto; right: 0; }
-@media (max-width: 640px) { #navreset { display: none; } .navsearch { order: -1; flex: 1 0 100%; margin: 0; padding: 0 0 4px; } .navsearch input.pick { width: 100%; } .navsearch .picklist { left: 0; } }
-nav.tabs a { font: 700 15px var(--font-display); font-stretch: 90%; color: var(--muted); text-decoration: none; padding: 12px 0 10px; border-bottom: 3px solid transparent; margin-bottom: -1px; }
-nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
-/* a phone's tabs take two rows, where an underline would float between them: the current tab is filled instead
-   (every tab has the same padding, so none moves when another is chosen) */
+/* the search box: wide, rounded, a magnifying glass inside; its examples type themselves out on Home (search.js) */
+.navsearch { display: block; width: 100%; }
+.navsearch .mag { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.navsearch input.pick { width: 100%; height: 46px; padding: 0 18px 0 44px; font-size: 16px; border: 1px solid var(--muted); border-radius: 999px; background: var(--surface); }
+.navsearch input.pick:focus-visible { outline-offset: 1px; }
+.navsearch .picklist { left: 0; right: 0; }
+.topnav { display: flex; align-items: center; gap: 22px; }
+.topnav > a, .tools > summary { font: 700 15px var(--font-display); font-stretch: 90%; color: var(--ink); text-decoration: none; }
+.topnav > a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.tools { position: relative; }
+.tools > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px; }
+.tools > summary::-webkit-details-marker { display: none; }
+.tools[open] > summary svg { transform: rotate(180deg); }
+.toolmenu { position: absolute; z-index: 50; right: 0; top: calc(100% + 8px); min-width: 12em; display: grid; padding: 6px;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+.toolmenu a { padding: 8px 12px; border-radius: 6px; color: var(--ink); text-decoration: none; font: 600 15px var(--font-body); }
+.toolmenu a:hover { background: var(--bg); }
+.toolmenu a[aria-current="page"] { background: var(--bg); box-shadow: inset 3px 0 0 var(--ink); }
+/* a phone: the title, Tools and About on one row, the search box across the next */
 @media (max-width: 640px) {
-  nav.tabs { align-items: center; gap: 6px 2px; padding-bottom: 8px; }
-  nav.tabs a, nav.tabs .sidetoggle { padding: 6px 10px; margin: 0; border: 0; border-radius: 999px; }
-  nav.tabs a[aria-current="page"] { color: var(--surface); background: var(--ink); }
-  nav.tabs .sidetoggle { margin-inline-start: -10px; }
+  header.mast { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+  .mast h1 { font-size: 18px; }
+  .navsearch { grid-column: 1 / -1; grid-row: 2; }
+  .topnav { gap: 16px; }
+  #navreset { display: none; }
 }
 
 /* Opportunities */
@@ -964,7 +980,7 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: #fff; }
   .wrap { max-width: none; padding: 0; }
-  .skip, nav.tabs, .navsearch, #side, .side, .controls, .viewbar, #tip, button:not(.sort, .lp-close, .dt-btn), .chip, .slbtn, .reset, .switch, .player .play, details.more > summary { display: none !important; }
+  .skip, .topnav, .subbar, .navsearch, #side, .side, .controls, .viewbar, #tip, button:not(.sort, .lp-close, .dt-btn), .chip, .slbtn, .reset, .switch, .player .play, details.more > summary { display: none !important; }
   .more { margin: 0; }
   :is(button.sort, .lp-close, .dt-btn) { pointer-events: none; }  /* column headings and tile headings stay, as text */
   /* a language page's Technology, Data and Opportunities print opened out, each across the page */
