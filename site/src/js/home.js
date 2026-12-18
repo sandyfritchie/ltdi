@@ -9,12 +9,12 @@ import { REPO_URL } from './about.js';
 // the technologies the opening counts as "some language technology": a commercial service for any of them
 const HOME_SERVED = ['mt', 'speech_input', 'llm'];
 const HOME_START = [
-  ['How does each language rank, and which are best served?', [['Ranking', '#ranking']]],
-  ['Where are languages spoken, and by how many people?', [['Map', '#map'], ['Language pages', 'search']]],
-  ['Planning which languages to add to a product?', [['Plan', '#plan'], ['Compare', '#compare']]],
-  ['Looking for the biggest gaps to fund or work on?', [['Opportunities', '#opportunities'], ['Charts', '#charts']]],
-  ['How good is the technology that exists?', [['Quality', '#quality']]],
-  ['Want the data itself, or to see how it’s built?', [['Downloads', '#download'], ['GitHub', REPO_URL]]],
+  ['How does each language rank, and which are best served?', [['Search the ranking', '#ranking']]],
+  ['Where are languages spoken, and by how many people?', [['Explore the map', '#map']]],
+  ['Planning which languages to add to a product?', [['Build a plan', '#plan'], ['Compare languages', '#compare']]],
+  ['Looking for the biggest gaps to fund or work on?', [['Find opportunities', '#opportunities'], ['Browse the charts', '#charts']]],
+  ['How good is the technology that exists?', [['See quality results', '#quality']]],
+  ['Want the data itself, or to see how it’s built?', [['Download the data', '#download'], ['Read the code on GitHub', REPO_URL]]],
 ];
 
 // The opening, beside the statement: one sentence a line, its figures worked out from this edition
@@ -40,8 +40,7 @@ export function homePage() {
   regionSel.clear(); countrySel.clear();
   const sum = rankSummary(LANGS);
   saved[0].forEach(r => regionSel.add(r)); saved[1].forEach(c => countrySel.add(c));
-  const link = ([t, h]) => h === 'search' ? `<button type="button" class="dlink home-find">${esc(t)}</button>`
-    : `<a href="${esc(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`;
+  const link = ([t, h]) => `<a href="${esc(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`;
   $('#view').innerHTML = `<h2 class="sronly">Home</h2>
     <div class="home-hero"><p class="home-lede">The Language Technology Development Index tracks how well technology supports each language, and how much data exists to build more.</p>
       <div class="home-story">${homeStory()}</div></div>
@@ -56,6 +55,4 @@ export function homePage() {
     <h3 class="home-h">Explore the data</h3>
     <div class="home-start">${HOME_START.map(([q, ls]) => `<div class="home-card"><p>${esc(q)}</p><div>${ls.map(link).join(' · ')}</div></div>`).join('')}</div>
 `;
-  // Language pages: the search box finds any language
-  $('#view').querySelector('.home-find').onclick = () => { const g = $('#go'); g.focus(); g.scrollIntoView({ block: 'center' }); };
 }
