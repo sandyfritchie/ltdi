@@ -187,7 +187,7 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
 .home-story b { font: 700 24px/1 var(--font-display); font-stretch: 85%; color: var(--accent); font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) { .home-hero { grid-template-columns: 1fr; } }
 .home-h { margin: 0 0 8px; font: 700 18px var(--font-display); font-stretch: 88%; }
-.home-start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 22px; }
+.home-start { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));  /* two across, so each question and its chips take a line */ gap: 12px; margin: 0 0 22px; }
 .home-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; }
 .home-card p { margin: 0 0 8px; }
 .home-ctas { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -195,8 +195,7 @@ input[type=search], input.pick { width: 17em; max-width: 100%; }
   color: var(--ink); text-decoration: none; font-size: 14px; background: var(--surface); }
 .home-cta svg { color: var(--accent); flex: none; }
 .home-cta:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
-@media (max-width: 900px) { .home-start { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .home-start { grid-template-columns: 1fr; } }
+@media (max-width: 880px) { .home-start { grid-template-columns: 1fr; } }
 .rsum-totals { display: grid; grid-template-columns: 6em 6em; gap: 6px 20px; justify-content: start; }  /* fixed, so typing a search doesn't shift them */
 .rsum-totals > div { white-space: nowrap; }
 .rsum-totals b { font: 700 28px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
