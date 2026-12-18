@@ -7,7 +7,7 @@ import {
 } from './core.js';
 import { COUNTRY_NAMES, COUNTRY_REGION, FAMILIES, REGIONS, SCRIPTS } from './opportunities.js';
 import { PROV_ALL } from './language.js';
-import { TECH_SHORT, TIER_KEYS, matchTechRule } from './ranking.js';
+import { QUALITY_RULES, TECH_SHORT, TIER_KEYS, matchTechRule } from './ranking.js';
 
 // Lower-case, no accents, "&" as "and", punctuation as spaces: "Côte d’Ivoire" -> "cote d'ivoire"
 const asFold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[’‘`]/g, "'").replace(/&/g, ' and ')
@@ -40,6 +40,11 @@ const AS_STATE_WORDS = {
   ],
   pale: ['open', 'open source', 'open source only', 'only open source', 'open only', 'only open', 'open model', 'open models'],
   on: ['with', 'has', 'have', 'having', 'offered', 'offering', 'commercial', 'supported by', 'from'],
+  // quality labels, for the technologies that have them (translation, speech-to-text, OCR, language models)
+  good: ['good', 'good quality', 'high quality', 'accurate', 'strong'],
+  fair: ['fair', 'fair quality', 'ok', 'okay', 'moderate', 'mediocre', 'average', 'medium quality'],
+  low: ['low', 'low quality', 'poor', 'poor quality', 'bad', 'weak', 'inaccurate'],
+  nm: ['not measured', 'unmeasured', 'untested', 'not tested'],
 };
 const AS_NEG_WORDS = new Set(['non', 'not', 'no', 'without', 'outside', 'except', 'excluding', 'exclude']);
 const AS_FILLER = [
@@ -161,7 +166,8 @@ export function parseSearch(rawText) {
     provider: null, techRules: new Map(), spkMin, spkMax,
     negated: [], outside: null, rest: [], any: false,
   };
-  const tokens = [];  // [{ raw, entries }]
+  const tokens = [];  // [{ raw, entries, at }]: at, the word it starts at
+  const restAt = [];  // where each word not understood was, so words put back keep their order
   for (let i = 0; i < w.length;) {
     // Handle "non-Latin script" / "non African" where "non" precedes a known non-tech filter
     if (w[i] === 'non' && i + 1 < w.length) {
@@ -177,13 +183,13 @@ export function parseSearch(rawText) {
     let n = Math.min(AS_MAXW, w.length - i);
     while (n > 0 && !lex.has(w.slice(i, i + n).join(' '))) n--;
     if (!n) {
-      if (AS_NEG_WORDS.has(w[i])) tokens.push({ raw: w[i], entries: [['neg', w[i]]] });
-      else f.rest.push(w[i]);
+      if (AS_NEG_WORDS.has(w[i])) tokens.push({ raw: w[i], entries: [['neg', w[i]]], at: i });
+      else { f.rest.push(w[i]); restAt.push(i); }
       i++;
       continue;
     }
     const phrase = w.slice(i, i + n).join(' ');
-    tokens.push({ raw: phrase, entries: lex.get(phrase) });
+    tokens.push({ raw: phrase, entries: lex.get(phrase), at: i });
     i += n;
   }
 
@@ -191,7 +197,7 @@ export function parseSearch(rawText) {
   // rather than silently returning the positive set.
   const hits = [];
   for (let i = 0; i < tokens.length; i++) {
-    const { raw, entries } = tokens[i];
+    const { raw, entries, at } = tokens[i];
     const isPureNeg = entries.every(([k]) => k === 'neg') || (entries.length === 1 && entries[0][0] === 'state' && entries[0][1] === 'off' && AS_NEG_WORDS.has(raw));
     if (isPureNeg && i + 1 < tokens.length) {
       const next = tokens[i + 1];
@@ -203,8 +209,8 @@ export function parseSearch(rawText) {
       }
     }
     for (const [k, v] of entries) {
-      if (k !== 'neg') hits.push([k, v, raw]);
-      else f.rest.push(raw);
+      if (k !== 'neg') hits.push([k, v, raw, at]);
+      else { f.rest.push(raw); restAt.push(at); }
     }
   }
 
@@ -212,9 +218,11 @@ export function parseSearch(rawText) {
   // or to technologies before it if it appears trailing ("translation missing").
   let st = null, since = [];
   const techList = [];
-  hits.forEach(([kind, v], i) => {
+  const used = new Set();  // the quality words that went with a technology
+  hits.forEach(([kind, v, raw], i) => {
     if (kind === 'state') {
-      if (since.length && !hits.slice(i + 1).some(h => h[0] === 'tech')) since.forEach(t => { t.st = v; });
+      if (since.length && !hits.slice(i + 1).some(h => h[0] === 'tech')) { since.forEach(t => { t.st = v; }); used.add(i); }
+      else if (hits.slice(i + 1).some(h => h[0] === 'tech')) used.add(i);
       st = v; since = [];
     } else if (kind === 'tech') {
       const t = { k: v, st };
@@ -226,8 +234,15 @@ export function parseSearch(rawText) {
       f[kind].add(v);
     }
   });
+  // a quality word with no technology is left for the language names ("Low German")
+  hits.forEach(([kind, v, raw, at], i) => {
+    if (kind === 'state' && QUALITY_RULES.includes(v) && !used.has(i)) raw.split(' ').forEach((x, j) => { f.rest.push(x); restAt.push(at + j); });
+  });
+  f.rest = f.rest.map((x, j) => [restAt[j] ?? 1e9, x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
   for (const t of techList) {
     t.st ||= 'on';
+    // a quality label only for a technology that has them ("poor keyboards" isn't understood)
+    if (QUALITY_RULES.includes(t.st) && !DATA.quality_order.includes(t.k)) { f.unrated = (f.unrated || []).concat(t.k); continue; }
     f.techRules.set(t.k, t.st);
   }
   // Countries outside the regions given are left out, matching Ranking's own filters
@@ -245,7 +260,7 @@ export function parseSearch(rawText) {
 
 const asTechName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
 const asFamLabel = Object.fromEntries(FAMILIES), asScLabel = Object.fromEntries(SCRIPTS), asTierLabel = Object.fromEntries(TIER_KEYS);
-const AS_STATE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial service' };
+const AS_STATE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial service', good: 'good quality', fair: 'fair quality', low: 'low quality', nm: 'not measured' };
 
 function asSpkInView(l, f) {  // as the Ranking's vSpk: with places given, only the speakers there
   if (!f.region.size && !f.country.size) return l.speakers || 0;
@@ -277,7 +292,7 @@ export function rankingHash(f) {
   if (f.spkMax) q.set('smax', String(f.spkMax));
   if (f.techRules.size) {
     const states = [...new Set(f.techRules.values())];
-    const single = states.length === 1 && states[0] !== 'gap' ? states[0] : null;
+    const single = states.length === 1 && ['on', 'pale', 'off'].includes(states[0]) ? states[0] : null;
     if (single) {
       q.set('tech', [...f.techRules.keys()].join(','));
       if (single !== 'off') q.set('ts', { pale: 'open', on: 'offered' }[single]);
@@ -298,7 +313,8 @@ function asTechParts(f) {
   const joinAnd = xs => xs.length <= 1 ? xs[0] : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
   return groups.map(({ st, ks }) => {
     const names = joinAnd(ks.map(asTechName));
-    const stText = f.provider && st === 'off' ? `not in ${PROV_ALL[f.provider]}` : f.provider && st === 'on' ? `in ${PROV_ALL[f.provider]}` : AS_STATE_TEXT[st];
+    const stText = f.provider && st === 'off' ? `not in ${PROV_ALL[f.provider]}` : f.provider && st === 'on' ? `in ${PROV_ALL[f.provider]}`
+      : f.provider && QUALITY_RULES.includes(st) ? `${AS_STATE_TEXT[st]} in ${PROV_ALL[f.provider]}` : AS_STATE_TEXT[st];
     return [names, stText];
   });
 }
@@ -323,6 +339,7 @@ function asUnderstood(f, plain = false) {
 function asNotes(f, rawText) {
   const notes = [];
   if (f.negated.length) notes.push(`exclusion not supported: “${esc(f.negated.join(', '))}”`);
+  if (f.unrated) notes.push(`no quality labels for ${esc(f.unrated.map(asTechName).join(', '))}`);
   if (f.outside) notes.push(`left out: ${esc(f.outside.map(c => COUNTRY_NAMES[c]).join(', '))} (outside the region given)`);
   if (f.any && f.rest.length) notes.push(`not understood: “${esc(f.rest.join(' '))}”`);
   const same = f.any && pickMatches(rawText).find(({ l }) => asFold(l.name) === asFold(rawText));
@@ -393,6 +410,7 @@ export function searchPage() {
       <tr><th scope="row">Tiers</th><td>A tier followed by "tier": ${TIER_KEYS.map(([, t]) => `<i>${esc(t)} tier</i>`).join(', ')}.</td></tr>
       <tr><th scope="row">Technologies</th><td>${tl('keyboard')}, ${tl('interface')}, ${tl('locale')}, ${tl('langid')}, ${tl('llm')} (<i>LLM</i>), ${tl('mt')} (<i>MT</i>), ${tl('speech_input')} (<i>ASR</i>), ${tl('tts')} (<i>TTS</i>), ${tl('assistant')}, ${tl('proofing')}, <i>OCR</i>.</td></tr>
       <tr><th scope="row">Status</th><td><i>no</i> or <i>without</i>: none found. <i>no commercial</i>: none found or open source only. <i>open source</i>: open source only. <i>with</i>: offered.</td></tr>
+      <tr><th scope="row">Quality</th><td><i>good</i>, <i>fair</i> or <i>poor</i> (or <i>low</i>), and <i>not measured</i>, for ${tl('mt')}, ${tl('speech_input')}, OCR and ${tl('llm')}: e.g. <i>Africa poor ASR</i>, <i>India good translation</i>.</td></tr>
       <tr><th scope="row">Providers</th><td>Any tracked provider (<i>Google</i>, <i>Azure</i>, <i>Amazon</i>, <i>Meta</i>, <i>Mistral</i>, …), e.g. <i>India no Google translation</i>.</td></tr>
     </tbody></table>
     <p>Several places, families, scripts or tiers widen the search: e.g. <i>Ghana Togo</i> finds languages spoken in either country. Several technologies narrow it: <i>no translation no speech-to-text</i> finds languages missing both.</p>

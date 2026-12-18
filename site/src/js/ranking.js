@@ -56,12 +56,15 @@ export function wireMsel(wrap, make, sel, size, draw) {
 // The technology filter: each technology its own status (offered, open source only, none found; from a
 // phrase, also "no commercial"), shown on its icon as in the Technology support column. Every technology
 // given a status must have it. Addresses carry it as tr=mt:on,speech_input:off, or tech=mt&ts=open for one status.
-export const techRules = new Map();  // tech -> 'off' | 'pale' | 'on' | 'gap'
+// From a phrase, a technology with quality labels can also want a label: good, fair, low, or nm (offered, not
+// measured), as its icon's mark shows it (for one provider: its own best measured service's)
+export const techRules = new Map();  // tech -> 'off' | 'pale' | 'on' | 'gap' | 'good' | 'fair' | 'low' | 'nm'
+export const QUALITY_RULES = ['good', 'fair', 'low', 'nm'];
 export const setTechRules = entries => { techRules.clear(); for (const [k, st] of entries) techRules.set(k, st); };
 export let spkMin = 0, spkMax = 0;
 export const setSpkRange = (lo, hi) => { spkMin = lo || 0; spkMax = hi || 0; };
 export const TECH_STATES = [['on', 'Offered'], ['pale', 'Open source only'], ['off', 'None found']];
-const RULE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial' };
+const RULE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial', good: 'good quality', fair: 'fair quality', low: 'low quality', nm: 'not measured' };
 export const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models',
   assistant: 'Voice assistants', interface: 'Interface', ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', locale: 'Locale data' };
 const techName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
@@ -73,6 +76,12 @@ export function provTechState(l, k, p) {
   return ids.some(id => ownOffers(l, id)) ? 'on' : 'off';
 }
 export const matchTechRule = (l, k, want, p = 'All') => {
+  if (QUALITY_RULES.includes(want)) {
+    if (!DATA.quality_order.includes(k)) return false;
+    const q = !p || p === 'All' ? l.quality[k]
+      : provTechState(l, k, p) === 'on' && k !== 'llm' ? (bestMeasured(l, mainIds(CFG.tech.technologies[k], p))?.band || 'none') : null;
+    return q === (want === 'nm' ? 'none' : want);
+  }
   const st = provTechState(l, k, p);
   if (want === 'gap') return p && p !== 'All' ? st === 'off' : st !== 'on';
   return st === want;
@@ -87,9 +96,11 @@ const nextRule = st => (provider === 'All' ? { '': 'on', on: 'pale', pale: 'off'
 const techLabel = () => techRules.size ? Object.keys(CFG.tech.technologies).filter(k => techRules.has(k)).map(k => [k, techRules.get(k)]).map(([k, st]) => `${techName(k)} ${RULE_TEXT[st] || st}`).join(', ') : 'All technologies';
 function techPicker() {
   const ks = Object.keys(CFG.tech.technologies);
-  const states = [...(provider === 'All' ? TECH_STATES : TECH_STATES.filter(([k]) => k !== 'pale')), ['gap', 'No commercial']];
+  const states = [...(provider === 'All' ? TECH_STATES : TECH_STATES.filter(([k]) => k !== 'pale')), ['gap', 'No commercial'],
+    ['good', 'Good'], ['fair', 'Fair'], ['low', 'Low'], ['nm', 'Not measured']];
+  const shown = k => !['gap', ...QUALITY_RULES].includes(k) || [...techRules.values()].includes(k);  // a phrase's own statuses, while in use
   return `<details class="msel" id="techsel"><summary aria-label="All technologies">${esc(techLabel())}</summary><div class="msel-pop techpop">
-    <div class="msel-st tkey" aria-hidden="true">${states.map(([k, t]) => `<span data-st="${k}"${k === 'gap' && ![...techRules.values()].includes('gap') ? ' hidden' : ''}><i class="st-${k}"></i>${esc(t)}</span>`).join('')}</div>
+    <div class="msel-st tkey" aria-hidden="true">${states.map(([k, t]) => `<span data-st="${k}"${shown(k) ? '' : ' hidden'}><i class="st-${k}"></i>${esc(t)}</span>`).join('')}</div>
     ${ks.map(k => `<button type="button" class="trow" data-k="${k}"><span class="pv-i">${TICON[k]}</span>${esc(techName(k))}</button>`).join('')}
     <button type="button" class="msel-clear" hidden>Show all technologies</button></div></details>`;
 }
@@ -98,10 +109,12 @@ function techPicker() {
 function syncTech() {
   const w = $('#techwrap'); if (!w) return;
   w.querySelector('summary').textContent = techLabel();
-  w.querySelectorAll('.trow').forEach(b => { const st = techRules.get(b.dataset.k) || '';
-    b.querySelector('.pv-i').className = `pv-i ${st || 'any'}`;
+  w.querySelectorAll('.trow').forEach(b => { const st = techRules.get(b.dataset.k) || '', q = QUALITY_RULES.includes(st), i = b.querySelector('.pv-i');
+    i.className = `pv-i ${q ? 'on' : st || 'any'}`;
+    i.querySelector('.qd')?.remove();
+    if (q && st !== 'nm') i.insertAdjacentHTML('beforeend', `<i class="qd q-${st}" aria-hidden="true"></i>`);
     b.setAttribute('aria-label', `${techName(b.dataset.k)}: ${st ? RULE_TEXT[st] : 'any'}`); });
-  w.querySelector('.tkey [data-st="gap"]').hidden = ![...techRules.values()].includes('gap');
+  for (const k of ['gap', ...QUALITY_RULES]) w.querySelector(`.tkey [data-st="${k}"]`).hidden = ![...techRules.values()].includes(k);
   w.querySelector('.msel-clear').hidden = !techRules.size;
 }
 function wireTech(draw) {

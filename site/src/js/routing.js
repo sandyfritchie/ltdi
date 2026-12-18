@@ -189,7 +189,7 @@ export function filtersFromHash(h, country = 'c', withProvider = true, full = fa
   const q = new URLSearchParams(h.split('?')[1] || '');
   if (!full && !['r', country, 'tier', 'p', 'fam', 'sc', 'tech', 'tr', 'smin', 'smax'].some(k => q.has(k))) return;
   // a technology filter: tr=mt:on,speech_input:off, or the older tech=mt,speech_input&ts=open (one status for all)
-  const VALID_RULE = new Set(['off', 'pale', 'on', 'gap']), ts = { none: 'off', open: 'pale', offered: 'on' }[q.get('ts')] || 'off';
+  const VALID_RULE = new Set(['off', 'pale', 'on', 'gap', 'good', 'fair', 'low', 'nm']), ts = { none: 'off', open: 'pale', offered: 'on' }[q.get('ts')] || 'off';
   setTechRules([...(q.get('tech') || '').split(',').filter(k => CFG.tech.technologies[k]).map(k => [k, ts]),
     ...(q.get('tr') || '').split(',').map(p => p.split(':')).filter(([k, st]) => CFG.tech.technologies[k] && VALID_RULE.has(st))]);
   const lo = parseInt(q.get('smin') || '0', 10), hi = parseInt(q.get('smax') || '0', 10);
@@ -209,7 +209,7 @@ function filtersToAddress() {
   if (base === 'ranking' || base === '') {
     // the technology filter: one status for all as tech=...&ts=..., mixed as tr=tech:status,...
     const sts = [...new Set(techRules.values())];
-    if (sts.length === 1 && sts[0] !== 'gap') {
+    if (sts.length === 1 && ['on', 'pale', 'off'].includes(sts[0])) {
       params.set('tech', [...techRules.keys()].join(','));
       if (sts[0] !== 'off') params.set('ts', { pale: 'open', on: 'offered' }[sts[0]]);
     } else if (techRules.size) params.set('tr', [...techRules].map(([k, st]) => `${k}:${st}`).join(','));

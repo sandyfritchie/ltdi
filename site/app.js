@@ -865,12 +865,15 @@ function wireMsel(wrap, make, sel, size, draw) {
 // The technology filter: each technology its own status (offered, open source only, none found; from a
 // phrase, also "no commercial"), shown on its icon as in the Technology support column. Every technology
 // given a status must have it. Addresses carry it as tr=mt:on,speech_input:off, or tech=mt&ts=open for one status.
-const techRules = new Map();  // tech -> 'off' | 'pale' | 'on' | 'gap'
+// From a phrase, a technology with quality labels can also want a label: good, fair, low, or nm (offered, not
+// measured), as its icon's mark shows it (for one provider: its own best measured service's)
+const techRules = new Map();  // tech -> 'off' | 'pale' | 'on' | 'gap' | 'good' | 'fair' | 'low' | 'nm'
+const QUALITY_RULES = ['good', 'fair', 'low', 'nm'];
 const setTechRules = entries => { techRules.clear(); for (const [k, st] of entries) techRules.set(k, st); };
 let spkMin = 0, spkMax = 0;
 const setSpkRange = (lo, hi) => { spkMin = lo || 0; spkMax = hi || 0; };
 const TECH_STATES = [['on', 'Offered'], ['pale', 'Open source only'], ['off', 'None found']];
-const RULE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial' };
+const RULE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial', good: 'good quality', fair: 'fair quality', low: 'low quality', nm: 'not measured' };
 const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models',
   assistant: 'Voice assistants', interface: 'Interface', ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', locale: 'Locale data' };
 const techName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
@@ -882,6 +885,12 @@ function provTechState(l, k, p) {
   return ids.some(id => ownOffers(l, id)) ? 'on' : 'off';
 }
 const matchTechRule = (l, k, want, p = 'All') => {
+  if (QUALITY_RULES.includes(want)) {
+    if (!DATA.quality_order.includes(k)) return false;
+    const q = !p || p === 'All' ? l.quality[k]
+      : provTechState(l, k, p) === 'on' && k !== 'llm' ? (bestMeasured(l, mainIds(CFG.tech.technologies[k], p))?.band || 'none') : null;
+    return q === (want === 'nm' ? 'none' : want);
+  }
   const st = provTechState(l, k, p);
   if (want === 'gap') return p && p !== 'All' ? st === 'off' : st !== 'on';
   return st === want;
@@ -896,9 +905,11 @@ const nextRule = st => (provider === 'All' ? { '': 'on', on: 'pale', pale: 'off'
 const techLabel = () => techRules.size ? Object.keys(CFG.tech.technologies).filter(k => techRules.has(k)).map(k => [k, techRules.get(k)]).map(([k, st]) => `${techName(k)} ${RULE_TEXT[st] || st}`).join(', ') : 'All technologies';
 function techPicker() {
   const ks = Object.keys(CFG.tech.technologies);
-  const states = [...(provider === 'All' ? TECH_STATES : TECH_STATES.filter(([k]) => k !== 'pale')), ['gap', 'No commercial']];
+  const states = [...(provider === 'All' ? TECH_STATES : TECH_STATES.filter(([k]) => k !== 'pale')), ['gap', 'No commercial'],
+    ['good', 'Good'], ['fair', 'Fair'], ['low', 'Low'], ['nm', 'Not measured']];
+  const shown = k => !['gap', ...QUALITY_RULES].includes(k) || [...techRules.values()].includes(k);  // a phrase's own statuses, while in use
   return `<details class="msel" id="techsel"><summary aria-label="All technologies">${esc(techLabel())}</summary><div class="msel-pop techpop">
-    <div class="msel-st tkey" aria-hidden="true">${states.map(([k, t]) => `<span data-st="${k}"${k === 'gap' && ![...techRules.values()].includes('gap') ? ' hidden' : ''}><i class="st-${k}"></i>${esc(t)}</span>`).join('')}</div>
+    <div class="msel-st tkey" aria-hidden="true">${states.map(([k, t]) => `<span data-st="${k}"${shown(k) ? '' : ' hidden'}><i class="st-${k}"></i>${esc(t)}</span>`).join('')}</div>
     ${ks.map(k => `<button type="button" class="trow" data-k="${k}"><span class="pv-i">${TICON[k]}</span>${esc(techName(k))}</button>`).join('')}
     <button type="button" class="msel-clear" hidden>Show all technologies</button></div></details>`;
 }
@@ -907,10 +918,12 @@ function techPicker() {
 function syncTech() {
   const w = $('#techwrap'); if (!w) return;
   w.querySelector('summary').textContent = techLabel();
-  w.querySelectorAll('.trow').forEach(b => { const st = techRules.get(b.dataset.k) || '';
-    b.querySelector('.pv-i').className = `pv-i ${st || 'any'}`;
+  w.querySelectorAll('.trow').forEach(b => { const st = techRules.get(b.dataset.k) || '', q = QUALITY_RULES.includes(st), i = b.querySelector('.pv-i');
+    i.className = `pv-i ${q ? 'on' : st || 'any'}`;
+    i.querySelector('.qd')?.remove();
+    if (q && st !== 'nm') i.insertAdjacentHTML('beforeend', `<i class="qd q-${st}" aria-hidden="true"></i>`);
     b.setAttribute('aria-label', `${techName(b.dataset.k)}: ${st ? RULE_TEXT[st] : 'any'}`); });
-  w.querySelector('.tkey [data-st="gap"]').hidden = ![...techRules.values()].includes('gap');
+  for (const k of ['gap', ...QUALITY_RULES]) w.querySelector(`.tkey [data-st="${k}"]`).hidden = ![...techRules.values()].includes(k);
   w.querySelector('.msel-clear').hidden = !techRules.size;
 }
 function wireTech(draw) {
@@ -4622,6 +4635,11 @@ const AS_STATE_WORDS = {
   ],
   pale: ['open', 'open source', 'open source only', 'only open source', 'open only', 'only open', 'open model', 'open models'],
   on: ['with', 'has', 'have', 'having', 'offered', 'offering', 'commercial', 'supported by', 'from'],
+  // quality labels, for the technologies that have them (translation, speech-to-text, OCR, language models)
+  good: ['good', 'good quality', 'high quality', 'accurate', 'strong'],
+  fair: ['fair', 'fair quality', 'ok', 'okay', 'moderate', 'mediocre', 'average', 'medium quality'],
+  low: ['low', 'low quality', 'poor', 'poor quality', 'bad', 'weak', 'inaccurate'],
+  nm: ['not measured', 'unmeasured', 'untested', 'not tested'],
 };
 const AS_NEG_WORDS = new Set(['non', 'not', 'no', 'without', 'outside', 'except', 'excluding', 'exclude']);
 const AS_FILLER = [
@@ -4743,7 +4761,8 @@ function parseSearch(rawText) {
     provider: null, techRules: new Map(), spkMin, spkMax,
     negated: [], outside: null, rest: [], any: false,
   };
-  const tokens = [];  // [{ raw, entries }]
+  const tokens = [];  // [{ raw, entries, at }]: at, the word it starts at
+  const restAt = [];  // where each word not understood was, so words put back keep their order
   for (let i = 0; i < w.length;) {
     // Handle "non-Latin script" / "non African" where "non" precedes a known non-tech filter
     if (w[i] === 'non' && i + 1 < w.length) {
@@ -4759,13 +4778,13 @@ function parseSearch(rawText) {
     let n = Math.min(AS_MAXW, w.length - i);
     while (n > 0 && !lex.has(w.slice(i, i + n).join(' '))) n--;
     if (!n) {
-      if (AS_NEG_WORDS.has(w[i])) tokens.push({ raw: w[i], entries: [['neg', w[i]]] });
-      else f.rest.push(w[i]);
+      if (AS_NEG_WORDS.has(w[i])) tokens.push({ raw: w[i], entries: [['neg', w[i]]], at: i });
+      else { f.rest.push(w[i]); restAt.push(i); }
       i++;
       continue;
     }
     const phrase = w.slice(i, i + n).join(' ');
-    tokens.push({ raw: phrase, entries: lex.get(phrase) });
+    tokens.push({ raw: phrase, entries: lex.get(phrase), at: i });
     i += n;
   }
 
@@ -4773,7 +4792,7 @@ function parseSearch(rawText) {
   // rather than silently returning the positive set.
   const hits = [];
   for (let i = 0; i < tokens.length; i++) {
-    const { raw, entries } = tokens[i];
+    const { raw, entries, at } = tokens[i];
     const isPureNeg = entries.every(([k]) => k === 'neg') || (entries.length === 1 && entries[0][0] === 'state' && entries[0][1] === 'off' && AS_NEG_WORDS.has(raw));
     if (isPureNeg && i + 1 < tokens.length) {
       const next = tokens[i + 1];
@@ -4785,8 +4804,8 @@ function parseSearch(rawText) {
       }
     }
     for (const [k, v] of entries) {
-      if (k !== 'neg') hits.push([k, v, raw]);
-      else f.rest.push(raw);
+      if (k !== 'neg') hits.push([k, v, raw, at]);
+      else { f.rest.push(raw); restAt.push(at); }
     }
   }
 
@@ -4794,9 +4813,11 @@ function parseSearch(rawText) {
   // or to technologies before it if it appears trailing ("translation missing").
   let st = null, since = [];
   const techList = [];
-  hits.forEach(([kind, v], i) => {
+  const used = new Set();  // the quality words that went with a technology
+  hits.forEach(([kind, v, raw], i) => {
     if (kind === 'state') {
-      if (since.length && !hits.slice(i + 1).some(h => h[0] === 'tech')) since.forEach(t => { t.st = v; });
+      if (since.length && !hits.slice(i + 1).some(h => h[0] === 'tech')) { since.forEach(t => { t.st = v; }); used.add(i); }
+      else if (hits.slice(i + 1).some(h => h[0] === 'tech')) used.add(i);
       st = v; since = [];
     } else if (kind === 'tech') {
       const t = { k: v, st };
@@ -4808,8 +4829,15 @@ function parseSearch(rawText) {
       f[kind].add(v);
     }
   });
+  // a quality word with no technology is left for the language names ("Low German")
+  hits.forEach(([kind, v, raw, at], i) => {
+    if (kind === 'state' && QUALITY_RULES.includes(v) && !used.has(i)) raw.split(' ').forEach((x, j) => { f.rest.push(x); restAt.push(at + j); });
+  });
+  f.rest = f.rest.map((x, j) => [restAt[j] ?? 1e9, x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
   for (const t of techList) {
     t.st ||= 'on';
+    // a quality label only for a technology that has them ("poor keyboards" isn't understood)
+    if (QUALITY_RULES.includes(t.st) && !DATA.quality_order.includes(t.k)) { f.unrated = (f.unrated || []).concat(t.k); continue; }
     f.techRules.set(t.k, t.st);
   }
   // Countries outside the regions given are left out, matching Ranking's own filters
@@ -4827,7 +4855,7 @@ function parseSearch(rawText) {
 
 const asTechName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
 const asFamLabel = Object.fromEntries(FAMILIES), asScLabel = Object.fromEntries(SCRIPTS), asTierLabel = Object.fromEntries(TIER_KEYS);
-const AS_STATE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial service' };
+const AS_STATE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial service', good: 'good quality', fair: 'fair quality', low: 'low quality', nm: 'not measured' };
 
 function asSpkInView(l, f) {  // as the Ranking's vSpk: with places given, only the speakers there
   if (!f.region.size && !f.country.size) return l.speakers || 0;
@@ -4859,7 +4887,7 @@ function rankingHash(f) {
   if (f.spkMax) q.set('smax', String(f.spkMax));
   if (f.techRules.size) {
     const states = [...new Set(f.techRules.values())];
-    const single = states.length === 1 && states[0] !== 'gap' ? states[0] : null;
+    const single = states.length === 1 && ['on', 'pale', 'off'].includes(states[0]) ? states[0] : null;
     if (single) {
       q.set('tech', [...f.techRules.keys()].join(','));
       if (single !== 'off') q.set('ts', { pale: 'open', on: 'offered' }[single]);
@@ -4880,7 +4908,8 @@ function asTechParts(f) {
   const joinAnd = xs => xs.length <= 1 ? xs[0] : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
   return groups.map(({ st, ks }) => {
     const names = joinAnd(ks.map(asTechName));
-    const stText = f.provider && st === 'off' ? `not in ${PROV_ALL[f.provider]}` : f.provider && st === 'on' ? `in ${PROV_ALL[f.provider]}` : AS_STATE_TEXT[st];
+    const stText = f.provider && st === 'off' ? `not in ${PROV_ALL[f.provider]}` : f.provider && st === 'on' ? `in ${PROV_ALL[f.provider]}`
+      : f.provider && QUALITY_RULES.includes(st) ? `${AS_STATE_TEXT[st]} in ${PROV_ALL[f.provider]}` : AS_STATE_TEXT[st];
     return [names, stText];
   });
 }
@@ -4905,6 +4934,7 @@ function asUnderstood(f, plain = false) {
 function asNotes(f, rawText) {
   const notes = [];
   if (f.negated.length) notes.push(`exclusion not supported: “${esc(f.negated.join(', '))}”`);
+  if (f.unrated) notes.push(`no quality labels for ${esc(f.unrated.map(asTechName).join(', '))}`);
   if (f.outside) notes.push(`left out: ${esc(f.outside.map(c => COUNTRY_NAMES[c]).join(', '))} (outside the region given)`);
   if (f.any && f.rest.length) notes.push(`not understood: “${esc(f.rest.join(' '))}”`);
   const same = f.any && pickMatches(rawText).find(({ l }) => asFold(l.name) === asFold(rawText));
@@ -4975,6 +5005,7 @@ function searchPage() {
       <tr><th scope="row">Tiers</th><td>A tier followed by "tier": ${TIER_KEYS.map(([, t]) => `<i>${esc(t)} tier</i>`).join(', ')}.</td></tr>
       <tr><th scope="row">Technologies</th><td>${tl('keyboard')}, ${tl('interface')}, ${tl('locale')}, ${tl('langid')}, ${tl('llm')} (<i>LLM</i>), ${tl('mt')} (<i>MT</i>), ${tl('speech_input')} (<i>ASR</i>), ${tl('tts')} (<i>TTS</i>), ${tl('assistant')}, ${tl('proofing')}, <i>OCR</i>.</td></tr>
       <tr><th scope="row">Status</th><td><i>no</i> or <i>without</i>: none found. <i>no commercial</i>: none found or open source only. <i>open source</i>: open source only. <i>with</i>: offered.</td></tr>
+      <tr><th scope="row">Quality</th><td><i>good</i>, <i>fair</i> or <i>poor</i> (or <i>low</i>), and <i>not measured</i>, for ${tl('mt')}, ${tl('speech_input')}, OCR and ${tl('llm')}: e.g. <i>Africa poor ASR</i>, <i>India good translation</i>.</td></tr>
       <tr><th scope="row">Providers</th><td>Any tracked provider (<i>Google</i>, <i>Azure</i>, <i>Amazon</i>, <i>Meta</i>, <i>Mistral</i>, …), e.g. <i>India no Google translation</i>.</td></tr>
     </tbody></table>
     <p>Several places, families, scripts or tiers widen the search: e.g. <i>Ghana Togo</i> finds languages spoken in either country. Several technologies narrow it: <i>no translation no speech-to-text</i> finds languages missing both.</p>
@@ -5184,7 +5215,7 @@ function filtersFromHash(h, country = 'c', withProvider = true, full = false) {
   const q = new URLSearchParams(h.split('?')[1] || '');
   if (!full && !['r', country, 'tier', 'p', 'fam', 'sc', 'tech', 'tr', 'smin', 'smax'].some(k => q.has(k))) return;
   // a technology filter: tr=mt:on,speech_input:off, or the older tech=mt,speech_input&ts=open (one status for all)
-  const VALID_RULE = new Set(['off', 'pale', 'on', 'gap']), ts = { none: 'off', open: 'pale', offered: 'on' }[q.get('ts')] || 'off';
+  const VALID_RULE = new Set(['off', 'pale', 'on', 'gap', 'good', 'fair', 'low', 'nm']), ts = { none: 'off', open: 'pale', offered: 'on' }[q.get('ts')] || 'off';
   setTechRules([...(q.get('tech') || '').split(',').filter(k => CFG.tech.technologies[k]).map(k => [k, ts]),
     ...(q.get('tr') || '').split(',').map(p => p.split(':')).filter(([k, st]) => CFG.tech.technologies[k] && VALID_RULE.has(st))]);
   const lo = parseInt(q.get('smin') || '0', 10), hi = parseInt(q.get('smax') || '0', 10);
@@ -5204,7 +5235,7 @@ function filtersToAddress() {
   if (base === 'ranking' || base === '') {
     // the technology filter: one status for all as tech=...&ts=..., mixed as tr=tech:status,...
     const sts = [...new Set(techRules.values())];
-    if (sts.length === 1 && sts[0] !== 'gap') {
+    if (sts.length === 1 && ['on', 'pale', 'off'].includes(sts[0])) {
       params.set('tech', [...techRules.keys()].join(','));
       if (sts[0] !== 'off') params.set('ts', { pale: 'open', on: 'offered' }[sts[0]]);
     } else if (techRules.size) params.set('tr', [...techRules].map(([k, st]) => `${k}:${st}`).join(','));
