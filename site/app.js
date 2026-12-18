@@ -4495,7 +4495,8 @@ function prepare(d) {
   return { rows };
 }
 
-const qt = { t: 'mt', p: '', s: '', q: '', o: 'spk', d: -1, n: 100 };
+// name: a language's name typed in the search box, which narrows the table as on the Ranking (as typed, for the box)
+const qt = { t: 'mt', p: '', s: '', q: '', o: 'spk', d: -1, n: 100, name: '' };
 function qtHash() {
   const q = new URLSearchParams({ t: qt.t });
   if (qt.p) q.set('p', qt.p);
@@ -4544,7 +4545,7 @@ function scope() {
   return `${tiers.length ? `${list(tiers)} languages` : famSel.size || scriptSel.size || where.length ? 'languages' : 'all languages'}${where.length ? ` of ${list(where)}` : ''}`;
 }
 
-function qualityPage() {
+function qualityPage(first = true) {
   if (!QD) {
     $('#view').innerHTML = '';
     qualityData().then(d => { if (location.hash.startsWith('#quality')) d ? qualityPage() : ($('#view').innerHTML = '<section class="chart"><p class="note">The results couldn’t be loaded. Try again later.</p></section>'); });
@@ -4558,7 +4559,8 @@ function qualityPage() {
   if (qt.s && !tests.includes(qt.s)) qt.s = '';
   const banded = qt.t !== 'langid';
   if (!banded) qt.q = '';
-  const rows = sorted(all.filter(r => inView(r.l) && (!qt.p || r.prov === qt.p) && (!qt.s || r.test === qt.s) && (!qt.q || r.band === BAND[qt.q])));
+  const name = qt.name.trim().toLowerCase();
+  const rows = sorted(all.filter(r => inView(r.l) && (!qt.p || r.prov === qt.p) && (!qt.s || r.test === qt.s) && (!qt.q || r.band === BAND[qt.q]) && (!name || matches(r.l, name))));
   const shown = rows.slice(0, qt.n), [h1, h2] = HEADS[qt.t], T = CFG.tech.technologies[qt.t];
   const opt = (v, label, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${esc(label)}</option>`;
   const cell = r => `<tr><td class="pc-ln"><a href="${LH(r.l.code)}" title="${esc(r.l.name)}">${esc(r.l.name)}</a></td><td class="pc-m">${r.l.code}</td><td class="num">${vSpk(r.l) ? people(vSpk(r.l)) : '—'}</td>`
@@ -4568,13 +4570,13 @@ function qualityPage() {
   $('#view').innerHTML = `
     <h2 class="sronly">Quality</h2>
     <div class="controls"><span id="qtregwrap">${regionPicker()}</span><span id="qtctrywrap">${countryPicker()}</span><span id="qttierwrap">${tierPicker()}</span><span id="qtfamwrap">${familyPicker()}</span><span id="qtscwrap">${scriptPicker()}</span>
-      <button type="button" class="reset" id="qtresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size ? ' hidden' : ''}>Reset filters</button></div>
+      <button type="button" class="reset" id="qtresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !name ? ' hidden' : ''}>Reset filters</button></div>
     <div class="viewbar"><select id="qt-t" aria-label="Technology">${QT.map(k => opt(k, CFG.tech.technologies[k].label, qt.t)).join('')}</select>
       <select id="qt-p" aria-label="Provider">${opt('', 'All providers', qt.p)}${provs.map(p => opt(p, provName(p), qt.p)).join('')}</select>
       <select id="qt-s" aria-label="Test set">${opt('', 'All test sets', qt.s)}${tests.map(s => opt(s, TEST_NAME[s], qt.s)).join('')}</select>
       <select id="qt-q" aria-label="Quality"${banded ? '' : ' disabled'}>${opt('', 'Any quality', qt.q)}${['g', 'f', 'l'].map(k => opt(k, qualityName(BAND[k]), qt.q)).join('')}</select></div>
     <section class="chart">
-      <div class="plan-tablehead"><h3 class="oneline">${esc(T.label)}: ${rows.length.toLocaleString()} result${rows.length === 1 ? '' : 's'} for ${esc(scope())}</h3><span>${slChip()} <button type="button" class="chip" id="qt-csv">Download CSV</button> <button type="button" class="chip" id="qt-link">Copy link</button></span></div>
+      <div class="plan-tablehead"><h3 class="oneline">${esc(T.label)}: ${rows.length.toLocaleString()} result${rows.length === 1 ? '' : 's'} for ${esc(name ? scope().replace(/^all languages/, 'languages') : scope())}${name ? ` matching “${esc(qt.name.trim())}”` : ''}</h3><span>${slChip()} <button type="button" class="chip" id="qt-csv">Download CSV</button> <button type="button" class="chip" id="qt-link">Copy link</button></span></div>
       <div class="legend">${qualityKey}</div>
       <div class="tablebox"><table class="plantab qtab"><thead><tr><th class="pc-lang">${qtSortBtn('lang', 'Language')}</th><th class="pc-code">${qtSortBtn('code', 'Code')}</th><th class="num qt-spk">${qtSortBtn('spk', 'Speakers')}</th>`
     + `<th class="qt-prov">${qtSortBtn('prov', 'Provider')}</th><th class="qt-svc">${qtSortBtn('svc', 'Service')}</th><th class="num qt-s">${qtSortBtn('s1', h1)}</th><th class="num qt-s">${qtSortBtn('s2', h2)}</th>`
@@ -4582,7 +4584,7 @@ function qualityPage() {
       <tbody>${shown.map(cell).join('')}</tbody></table></div>
       ${!rows.length ? '<p class="note">No results match these settings.</p>' : rows.length > shown.length ? `${rows.length - shown.length > 100 ? '<button type="button" class="chip more" id="qt-more">Show 100 more</button> ' : ''}<button type="button" class="chip more" id="qt-all">Show all ${rows.length.toLocaleString()}</button>` : ''}
     </section>`;
-  const redraw = (keep = false) => { if (!keep) qt.n = 100; history.replaceState(history.state, '', qtHash()); const y = scrollY; qualityPage(); scrollTo(0, y); };
+  const redraw = (keep = false) => { if (!keep) qt.n = 100; history.replaceState(history.state, '', qtHash()); const y = scrollY; qualityPage(false); scrollTo(0, y); };
   $('#qt-t').onchange = e => { qt.t = e.target.value; redraw(); };
   $('#qt-p').onchange = e => { qt.p = e.target.value; redraw(); };
   $('#qt-s').onchange = e => { qt.s = e.target.value; redraw(); };
@@ -4592,7 +4594,19 @@ function qualityPage() {
     if (qt.o === k) qt.d = -qt.d; else { qt.o = k; qt.d = FIRST[k] ? 1 : -1; }
     redraw(true);
   });
-  $('#qtresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); redraw(); };
+  $('#qtresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); qt.name = ''; $('#go').value = ''; redraw(); };
+  // the search box narrows the table to the languages it names, as on the Ranking (drawn once typing pauses, and
+  // only while some language with results matches, so a phrase half typed leaves the table as it is); set up
+  // when the tab opens, not at each redraw, so the box keeps what's being typed
+  if (first) {
+    navBox('filter', 'Find anything', qt.name);
+    let typing;
+    setNavFilter(v => {
+      const q = (v || '').trim().toLowerCase();
+      qt.name = q && QD.rows.some(r => matches(r.l, q)) ? v : '';
+      clearTimeout(typing); typing = setTimeout(() => redraw(), 120);
+    });
+  }
   if ($('#qt-more')) $('#qt-more').onclick = () => { qt.n += 100; redraw(true); };
   if ($('#qt-all')) $('#qt-all').onclick = () => { qt.n = rows.length; redraw(true); };
   $('#qt-csv').onclick = () => {
