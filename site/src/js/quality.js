@@ -16,9 +16,10 @@ let QD = null, QDP;
 const qualityData = () => QDP ??= getJSON(`data/quality.json?v=${DATA.v}`).catch(() => { QDP = null; return null; }).then(d => (QD = d && prepare(d)));
 const QT = ['all', 'mt', 'speech_input', 'ocr', 'langid', 'llm'];  // all: every technology, one headline figure each
 const QT_LABEL = k => k === 'all' ? 'All technologies' : CFG.tech.technologies[k].label;
-// in the all view, the second score's column names each row's technology, and rows keep the site's technology order
+// in the all view, the second score's column names each row's technology, and a language's rows follow the
+// Technology menu's order (translation, speech-to-text, OCR, language ID, language models)
 const QT_TECH = { mt: 'Translation', speech_input: 'Speech-to-text', ocr: 'OCR', langid: 'Language ID', llm: 'Language models' };
-const techOrder = r => Object.keys(CFG.tech.technologies).indexOf(r.t);
+const techOrder = r => QT.indexOf(r.t);
 const TEST_NAME = { flores: 'FLORES+', bouquet: 'BOUQuET', ntrex: 'NTREX-128', salt31: 'SALT-31', fleurs: 'FLEURS', global_piqa: 'Global PIQA' };
 const TEST_ORDER = Object.keys(TEST_NAME);
 const BAND = { g: 'good', f: 'fair', l: 'low' };
@@ -76,7 +77,10 @@ const QT_SORTS = {
 const FIRST = { lang: 1, code: 1, prov: 1, svc: 1, test: 1, ci: 1, s2: 1 };  // ascending at first; the rest best or most first
 function sorted(rows) {
   const key = QT_SORTS[qt.o], d = qt.d;
-  const tie = (a, b) => (vSpk(b.l) || 0) - (vSpk(a.l) || 0) || a.l.name.localeCompare(b.l.name) || techOrder(a) - techOrder(b) || provName(a.prov).localeCompare(provName(b.prov)) || svcName(a.svc).localeCompare(svcName(b.svc)) || TEST_ORDER.indexOf(a.test) - TEST_ORDER.indexOf(b.test);
+  // ties: a language's rows together, technology by technology, the best first (by label, then score)
+  const rank = r => r.band ? band3(r) : 3, score = r => qtBetter(r, r.v) ?? -1e9;
+  const tie = (a, b) => (vSpk(b.l) || 0) - (vSpk(a.l) || 0) || a.l.name.localeCompare(b.l.name) || techOrder(a) - techOrder(b)
+    || rank(a) - rank(b) || score(b) - score(a) || provName(a.prov).localeCompare(provName(b.prov)) || svcName(a.svc).localeCompare(svcName(b.svc)) || TEST_ORDER.indexOf(a.test) - TEST_ORDER.indexOf(b.test);
   return rows.map(r => [key(r), r]).sort(([x, a], [y, b]) => {
     // scores compare only within a technology: in the all view, technology by technology
     if (qt.t === 'all' && qt.o === 's1' && a.t !== b.t) return techOrder(a) - techOrder(b);
