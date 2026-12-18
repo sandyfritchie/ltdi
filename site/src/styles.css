@@ -316,11 +316,6 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 /* About */
 .about { max-width: 920px; }
 .about a.email { color: var(--accent); }
-.fbform { display: grid; gap: 14px; max-width: 560px; }
-.fbform label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
-.fbform select, .fbform input, .fbform textarea { font: 400 16px var(--font-body); padding: 8px 10px; border: 1px solid var(--muted); border-radius: 8px; background: var(--surface); color: var(--ink); }
-.fbform textarea { resize: vertical; }
-.fbform .fb-send { justify-self: start; cursor: pointer; }
 .about .home-asks { width: min(1080px, calc(100vw - 48px)); }  /* the sample searches as wide as on Home, a line each */
 .about h2 { font: 800 clamp(26px, 4vw, 36px)/1.1 var(--font-display); font-stretch: 80%; margin: 8px 0 10px; }
 .about > h2:first-child { margin-top: 20px; }  /* the same space under the tabs as every view */
