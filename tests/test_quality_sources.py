@@ -52,7 +52,9 @@ class BandTests(unittest.TestCase):
         self.assertEqual([b("speech_input", "wer", v) for v in (10, 10.1, 30, 30.1)], ["good", "fair", "fair", "low"])
         self.assertEqual([b("mt", "chrf_into_english", v) for v in (55, 54.9, 45, 44.9)], ["good", "fair", "fair", "low"])
         self.assertEqual([b("ocr", "cer", v) for v in (2, 11, 12)], ["good", "fair", "low"])
-        self.assertIsNone(b("langid", "f1", 99))
+        # language identification: marks for the Quality tab only (labels() gives languages none)
+        self.assertEqual([b("langid", "f1", v) for v in (95, 94.9, 80, 79.9)], ["good", "fair", "fair", "low"])
+        self.assertIsNone(b("langid", "recall", 99))
 
     def test_character_errors_have_their_own_marks(self):
         self.assertEqual(quality.band("speech_input", "cer", 8.5), "fair")  # would be good as a word error rate

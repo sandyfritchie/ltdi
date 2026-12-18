@@ -4,3 +4,4 @@ speech_input,wer,no,10,30,languages written with spaces between words
 speech_input,cer,no,4,12,"Burmese, Cantonese, Japanese, Khmer, Lao, Mandarin and Thai, written without them"
 ocr,cer,no,2,11,all
 llm,chrf_into_english,yes,55,45,all
+langid,f1,yes,95,80,all

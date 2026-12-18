@@ -3687,8 +3687,8 @@ print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code
 }
 const citeText = () => `Ritchie, Sandy (${DATA.edition.slice(0, 4)}). Language Technology Development Index (LTDI), edition ${DATA.edition} (methodology ${DATA.config.meta.methodology_version}). https://langtechindex.org`;
 // How quality is measured: LTDI's own evaluations, the labels' marks (config/quality_bands.csv) and what they change
-const Q_TECH = { mt: 'Translation', speech_input: 'Speech-to-text', ocr: 'Text recognition', llm: 'Language models' };
-const Q_MEASURE = { chrf_into_english: 'chrF++ into English', wer: 'Word error rate', cer: 'Character error rate' };
+const Q_TECH = { mt: 'Translation', speech_input: 'Speech-to-text', ocr: 'Text recognition', llm: 'Language models', langid: 'Language identification' };
+const Q_MEASURE = { chrf_into_english: 'chrF++ into English', wer: 'Word error rate', cer: 'Character error rate', f1: 'F1' };
 function qualitySection() {
   const Q = DATA.quality_info;
   if (!Q || !Q.bands) return '';
@@ -3786,7 +3786,7 @@ function about() {
       <li>Scores for translation into the language, on the Quality tab, depend on its script and word structure: they compare services within a language, not languages with each other. Chinese, Japanese and Korean have the into-English score only.</li>
       <li>Eleven Arabic and Chinese varieties are tested only on everyday speech, which is harder than read speech. They are held to the same marks, so all come out Low.</li>
       <li>The language models' label comes from BOUQuET, which is harder than FLORES+ for some languages: for Japanese, Tamil, Telugu, Marathi and Gujarati, 9 to 14 chrF++ lower.</li>
-      <li>Language identification has no labels; its F1 and recall are on the Quality tab only.</li>
+      <li>Language identification's labels are on the Quality tab only: they don't change a language's score or appear on its page.</li>
       <li>Results affected by a known fault in a service are left out until it is fixed.</li>
     </ul>
     <h4>Countries</h4>
@@ -4565,8 +4565,6 @@ function qualityPage(first = true) {
   const tests = TEST_ORDER.filter(s => all.some(r => r.test === s));
   if (qt.p && !provs.includes(qt.p)) qt.p = '';
   if (qt.s && !tests.includes(qt.s)) qt.s = '';
-  const banded = qt.t !== 'langid';
-  if (!banded) qt.q = '';
   const name = qt.name.trim().toLowerCase();
   const rows = sorted(all.filter(r => inView(r.l) && (!qt.p || r.prov === qt.p) && (!qt.s || r.test === qt.s) && (!qt.q || r.band === BAND[qt.q]) && (!name || matches(r.l, name))));
   const shown = rows.slice(0, qt.n), [h1, h2] = HEADS[qt.t], label = QT_LABEL(qt.t);
@@ -4582,7 +4580,7 @@ function qualityPage(first = true) {
     <div class="viewbar"><select id="qt-t" aria-label="Technology">${QT.map(k => opt(k, QT_LABEL(k), qt.t)).join('')}</select>
       <select id="qt-p" aria-label="Provider">${opt('', 'All providers', qt.p)}${provs.map(p => opt(p, provName(p), qt.p)).join('')}</select>
       <select id="qt-s" aria-label="Test set">${opt('', 'All test sets', qt.s)}${tests.map(s => opt(s, TEST_NAME[s], qt.s)).join('')}</select>
-      <select id="qt-q" aria-label="Quality"${banded ? '' : ' disabled'}>${opt('', 'Any quality', qt.q)}${['g', 'f', 'l'].map(k => opt(k, qualityName(BAND[k]), qt.q)).join('')}</select></div>
+      <select id="qt-q" aria-label="Quality">${opt('', 'Any quality', qt.q)}${['g', 'f', 'l'].map(k => opt(k, qualityName(BAND[k]), qt.q)).join('')}</select></div>
     <section class="chart">
       <div class="plan-tablehead"><h3 class="oneline">${esc(label)}: ${rows.length.toLocaleString()} result${rows.length === 1 ? '' : 's'} for ${esc(name ? scope().replace(/^all languages/, 'languages') : scope())}${name ? ` matching “${esc(qt.name.trim())}”` : ''}</h3><span>${slChip()} <button type="button" class="chip" id="qt-csv">Download CSV</button> <button type="button" class="chip" id="qt-link">Copy link</button></span></div>
       <div class="legend">${qualityKey}</div>

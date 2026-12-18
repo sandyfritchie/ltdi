@@ -550,8 +550,8 @@ print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code
 }
 const citeText = () => `Ritchie, Sandy (${DATA.edition.slice(0, 4)}). Language Technology Development Index (LTDI), edition ${DATA.edition} (methodology ${DATA.config.meta.methodology_version}). https://langtechindex.org`;
 // How quality is measured: LTDI's own evaluations, the labels' marks (config/quality_bands.csv) and what they change
-const Q_TECH = { mt: 'Translation', speech_input: 'Speech-to-text', ocr: 'Text recognition', llm: 'Language models' };
-const Q_MEASURE = { chrf_into_english: 'chrF++ into English', wer: 'Word error rate', cer: 'Character error rate' };
+const Q_TECH = { mt: 'Translation', speech_input: 'Speech-to-text', ocr: 'Text recognition', llm: 'Language models', langid: 'Language identification' };
+const Q_MEASURE = { chrf_into_english: 'chrF++ into English', wer: 'Word error rate', cer: 'Character error rate', f1: 'F1' };
 function qualitySection() {
   const Q = DATA.quality_info;
   if (!Q || !Q.bands) return '';
@@ -649,7 +649,7 @@ export function about() {
       <li>Scores for translation into the language, on the Quality tab, depend on its script and word structure: they compare services within a language, not languages with each other. Chinese, Japanese and Korean have the into-English score only.</li>
       <li>Eleven Arabic and Chinese varieties are tested only on everyday speech, which is harder than read speech. They are held to the same marks, so all come out Low.</li>
       <li>The language models' label comes from BOUQuET, which is harder than FLORES+ for some languages: for Japanese, Tamil, Telugu, Marathi and Gujarati, 9 to 14 chrF++ lower.</li>
-      <li>Language identification has no labels; its F1 and recall are on the Quality tab only.</li>
+      <li>Language identification's labels are on the Quality tab only: they don't change a language's score or appear on its page.</li>
       <li>Results affected by a known fault in a service are left out until it is fixed.</li>
     </ul>
     <h4>Countries</h4>
