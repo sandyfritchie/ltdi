@@ -96,6 +96,21 @@ TABLES: dict[str, list[tuple[str, str, str]]] = {
         ("quality_by", "string", "independent or own (provider-reported)"),
         ("source_url", "string", "Source URL(s), space-separated"), ("retrieved", "date", "Download date"), ("note", "string", "Notes"),
     ],
+    "quality_results": [
+        ("language", "string", "languages.code"), ("technology", "string", "technologies.id"),
+        ("service", "string", "services.id, or the language model's name for a published result"),
+        ("provider", "string", "Company, or open for an open model or tool"), ("model", "string", "Model or version tested"),
+        ("evaluated_by", "string", "LTDI, or who published the result"),
+        ("test_set", "string", "flores (FLORES+), bouquet (BOUQuET), ntrex (NTREX-128), salt31 (SALT-31), fleurs (FLEURS) or global_piqa (Global PIQA)"),
+        ("measure", "string", "chrf_into_english, wer, cer, f1 or accuracy"), ("value", "number", "Score (chrF++, %, F1 or % correct)"),
+        ("margin_95", "number", "Margin of error at 95% confidence, where measured"),
+        ("measure_2", "string", "Second measure: chrf_into_language, wer_no_marks or cer_no_marks (tone and vowel marks ignored) or recall"),
+        ("value_2", "number", "Second score"), ("margin_95_2", "number", "Its margin of error at 95% confidence"),
+        ("items", "integer", "Test items scored"), ("item_unit", "string", "What an item is: sentences or clips"),
+        ("quality", "string", "Good, Fair or Low (bands in About), or empty for a measure without bands"),
+        ("run_date", "date", "When the evaluation was run, or the year a published result appeared"),
+        ("source_url", "string", "Results file"),
+    ],
     "datasets": [
         ("id", "string", "Dataset ID"), ("name", "string", "Name"), ("organisation", "string", "Creator or steward"),
         ("category", "string", "speech, web text, parallel text, treebank, lexicon, encyclopedia or benchmark"),
@@ -460,6 +475,8 @@ def build(scores: dict) -> dict[str, list[dict]]:
                 out["language_facts"].append({"language": code, "indicator": i, "value": f["value"], "unit": f["unit"],
                                               "source": f["source"], "source_url": _url(f["url"], code), "retrieved": f["retrieved"],
                                               "note": f["note"]})
+    from .quality import all_results
+    out["quality_results"] = [{k: "" if v is None else v for k, v in r.items()} for r in all_results() if r["language"] in scored]
     labels = {**scores.get("labels", {}), **LABELS}
     svc = {s["id"]: s for s in scores["services"]}
     labels.setdefault("llm_bouquet_into_english", "Best open-weight language model: BOUQuET translation into English, 2026")
@@ -547,7 +564,8 @@ def write(site: Path, scores: dict) -> tuple[Path, Path]:
         db.executemany(f"INSERT INTO {t} VALUES ({', '.join('?' * len(cols))})",
                        [[None if r[n] == "" else (1 if r[n] is True else 0 if r[n] is False else r[n]) for n, _, _ in cols] for r in tables[t]])
     for t, col in [("service_languages", "language"), ("dataset_languages", "language"), ("language_facts", "language"),
-                   ("service_languages", "service"), ("dataset_languages", "dataset"), ("language_facts", "indicator")]:
+                   ("service_languages", "service"), ("dataset_languages", "dataset"), ("language_facts", "indicator"),
+                   ("quality_results", "language")]:
         db.execute(f"CREATE INDEX {t}_{col} ON {t} ({col})")
     db.execute("CREATE TABLE about (key TEXT, value TEXT)")
     db.executemany("INSERT INTO about VALUES (?, ?)", [("edition", edition), ("licence", LICENCE), ("homepage", SITE),

@@ -196,7 +196,7 @@ function svcTile(id, facts, l, rated) {  // a language's own support only: a wri
   const res = measured && on ? result(f) : '';
   // how good it is for the language, where the technology has labels: the label and the figure it's set by
   const m = l.qm[id];
-  const q = !on ? '' : INTO_ENGLISH[id] && f.unit === UNIT_MT ? qualityMark(l.quality.llm) : rated ? m ? `${qualityMark(m[0])}<span>${esc(qualityFigure(m))}</span>` : qualityMark('none') : '';
+  const q = !on ? '' : INTO_ENGLISH[id] && f.unit === UNIT_MT ? qualityMark(l.quality.llm) : rated ? m ? `${qualityMark(m[0])}<span>${esc(qualityFigure(m))}</span>` : qualityMark(rated === 'na' ? 'na' : 'none') : '';
   return `<a class="tile ${res ? 'res' : on ? 'on' : 'off'}"${pv} href="${safeUrl(viewUrl(f.url.split(' ')[0]))}" target="_blank" rel="noopener" title="${esc(hover)}">
     ${res ? '' : `<span class="mark" aria-hidden="true">${on ? '✓' : '–'}</span>`}
     <div>${by}<b>${esc(name)}</b>${res ? `<span class="res-l"><span class="res-v">${esc(res)}</span><small>${esc(kind)}</small></span>` : `<small>${lo ? 'Not in app settings' : esc(kind)}</small>`}${q ? `<span class="tq">${q}</span>` : ''}</div></a>`;
@@ -643,7 +643,7 @@ function dimPanel(l, key, color) {
         <div class="dt-body" id="td-unicode"${uopen ? '' : ' hidden'}><div class="tiles">${unicodeTile(enc)}${notoTile(noto)}</div></div></div>`;
     for (const [tk, t] of Object.entries(cfg.technologies)) {
       const s = d.indicators[tk], sv = s == null ? '–' : s.toFixed(2);
-      const ids = t.indicator ? [] : techIds(t, tk, facts), rated = tk !== 'llm' && DATA.quality_order.includes(tk);
+      const ids = t.indicator ? [] : techIds(t, tk, facts), rated = tk !== 'llm' && DATA.quality_order.includes(tk) && (l.quality[tk] === 'na' ? 'na' : true);
       const tile = id => svcTile(id, facts, l, rated);
       const bench = ids.filter(id => MEASURED_IDS.has(id) && (facts[id] || facts[INTO_ENGLISH[id]]));
       const svcs = t.indicator ? localeTile(facts[t.indicator]) + (t.also ? sldrTile(facts[t.also.indicator]) : '')

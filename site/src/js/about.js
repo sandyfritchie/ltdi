@@ -207,7 +207,7 @@ export function providersPage() {
     <h3>Which providers count, and how</h3>
     <p>A service counts as worldwide if it is offered globally and publishes a language list. Let us know below if we have missed one.</p>
     <p>A language is widely available for a technology when at least half of tracked worldwide services—or at least ${numWord(DATA.config.dimensions.tech.full_min)} of them—support it; that floor keeps the bar steady as new services are added. Regional providers count together as one extra service for the languages they offer, while open models carry less weight and never count as worldwide services.</p>
-    <p>A widely available language counts as well served if its LTDI score is at least ${DATA.config.dimensions.tech.served_min}. Below that threshold, it also needs sufficient open data (1,000 hours of transcribed speech, a million sentence pairs or a billion words of web text) and no independent evaluation from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years showing poor accuracy. All other languages are treated as underrepresented for that technology.</p>
+    <p>A widely available language counts as well served unless its best measured service is of Low quality, if its LTDI score is at least ${DATA.config.dimensions.tech.served_min}. Below that threshold, it also needs sufficient open data (1,000 hours of transcribed speech, a million sentence pairs or a billion words of web text). All other languages are treated as underrepresented for that technology.</p>
     <div class="tablebox"><table class="covtab provtab"><thead><tr><th>Technology</th><th>Service</th><th>Counted as</th><th class="num">Languages</th><th class="num">List entries</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="note">Counts are among the ${(DATA.coverage || {}).n?.toLocaleString() || ''} ranked languages. List entries appear where known.</p>
     <h3>Products not tracked</h3>
@@ -237,6 +237,7 @@ const DB_TABLES = [
   ['technologies', 'The technologies tracked'],
   ['services', 'Every product, open model and benchmark checked, with its provider and source URL'],
   ['service_languages', 'Which services cover which languages, with source URL, date and any published quality figure'],
+  ['quality_results', 'Every quality score: LTDI\u2019s own evaluations and the published language-model results, with test set, items scored, margin of error and run date'],
   ['datasets', 'Each dataset: contents, steward, licence and commercial-use status'],
   ['dataset_languages', 'Amount of data per language, how it was counted, and where to access it'],
   ['language_facts', 'All other recorded values: Wikipedia, Hugging Face, fonts, Unicode, service features and connectivity'],
@@ -326,7 +327,7 @@ function glossaryTerms() {
       ['Offered', 'At least one tracked commercial service offers the technology for the language.'],
       ['Open source only', 'The technology exists for the language only as an open model or tool, with no commercial service.'],
       ['None found', 'No tracked service or open tool offers the technology for the language.'],
-      ['Well served', `A language is well served for a technology when the technology is widely available for it and either its LTDI score is at least ${T.served_min}, or it has enough open data to build on (1,000 hours of transcribed speech, a million sentence pairs or a billion words of web text) and no independent evaluation from the last ${yrs} years shows poor accuracy.`],
+      ['Well served', `A language is well served for a technology when the technology is widely available for it, its best measured service isn't of Low quality, and either its LTDI score is at least ${T.served_min} or it has enough open data to build on (1,000 hours of transcribed speech, a million sentence pairs or a billion words of web text).`],
       ['Underrepresented', 'A language that isn\'t well served for a technology.'],
     ], true],
     ['Technologies', [
@@ -395,6 +396,9 @@ function glossaryTerms() {
       ['Web text', 'Text in the language found on the web, in words, taking the largest count among FineWeb-2, MADLAD-400 and HPLT 3.0.'],
     ]],
     ['Measuring quality', [
+      ['F1 and recall', 'Scores for language identification, from 0 to 100: recall is the share of the language\u2019s sentences recognised as it, and F1 also counts other sentences mistaken for it.'],
+      ['Margin of error', 'How far a measured score could be from the true one, at 95% confidence, given how many sentences or clips were tested.'],
+      ['Quality label', 'Good, Fair or Low, from a technology\u2019s best measured commercial service for the language (language models: the best open-weight model\u2019s translation into English); Not measured where none has been tested. The marks are on the About page.'],
       ['CER (character error rate)', 'The share of characters a speech-to-text system gets wrong; lower is better. Often used for languages written without spaces between words.'],
       ['chrF and chrF++', 'Scores for translation quality based on matching sequences of characters (and, for chrF++, words) against a human translation, from 0 to 100; higher is better.'],
       ['WER (word error rate)', 'The share of words a speech-to-text system gets wrong; lower is better.'],
@@ -535,7 +539,7 @@ print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code
       <li>No row in <span class="code">service_languages</span> means the service doesn't list the language; no row in <span class="code">dataset_languages</span> means no data was found. Uncollected values are listed in <span class="code">not_collected</span>.</li>
       <li><span class="code">how_counted</span> records how each amount was obtained: <span class="code">measured</span> across all files, <span class="code">sampled</span> and scaled up, <span class="code">published</span> by the makers, <span class="code">listing</span> from catalogue text, or <span class="code">counted</span> from source files.</li>
       <li>Datasets can overlap. Use <span class="code">open_speech_hours</span> in <span class="code">language_facts</span> for deduplicated totals rather than summing rows in <span class="code">dataset_languages</span>.</li>
-      <li>Service lists reflect documented support, not quality. Speech locales (like ar-EG) map to local varieties (Egyptian Arabic); country TTS voices count for both the variety and the standard. Quality figures appear in <span class="code">result</span> with evaluator and date.</li>
+      <li>Service lists reflect documented support, not quality. Speech locales (like ar-EG) map to local varieties (Egyptian Arabic); country TTS voices count for both the variety and the standard. Published quality figures appear in <span class="code">result</span> with evaluator and date; every score from LTDI's own evaluations, and each language model's published result, is in <span class="code">quality_results</span>.</li>
       <li>Every row cites its source and retrieval date (<span class="code">retrieved</span>). See <a href="#about">About</a> to report corrections.</li>
     </ul>
     <h3>Cite</h3>
@@ -545,6 +549,26 @@ print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code
   else fetch(`data/database.json?v=${DATA.v}`).then(r => r.ok ? r.json() : null).then(j => { if (j) { DB_INFO = j; fill(); } }).catch(() => {});
 }
 const citeText = () => `Ritchie, Sandy (${DATA.edition.slice(0, 4)}). Language Technology Development Index (LTDI), edition ${DATA.edition} (methodology ${DATA.config.meta.methodology_version}). https://langtechindex.org`;
+// How quality is measured: LTDI's own evaluations, the labels' marks (config/quality_bands.csv) and what they change
+const Q_TECH = { mt: 'Translation', speech_input: 'Speech-to-text', ocr: 'Text recognition', llm: 'Language models' };
+const Q_MEASURE = { chrf_into_english: 'chrF++ into English', wer: 'Word error rate', cer: 'Character error rate' };
+function qualitySection() {
+  const Q = DATA.quality_info;
+  if (!Q || !Q.bands) return '';
+  const day = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const when = Q.runs.length ? (Q.runs[0] === Q.runs[1] ? `on ${day(Q.runs[0])}` : `from ${day(Q.runs[0])} to ${day(Q.runs[1])}`) : '';
+  const fmt = v => `${v % 1 ? v.toFixed(1) : v}`;
+  const mark = ([, m, higher, good, low]) => {
+    const u = m === 'chrf_into_english' ? '' : '%';
+    return higher ? [`${fmt(good)} or more`, `${fmt(low)} to ${fmt(good)}`, `Under ${fmt(low)}`] : [`${fmt(good)}${u} or less`, `${fmt(good)} to ${fmt(low)}${u}`, `Over ${fmt(low)}${u}`];
+  };
+  const rows = Q.bands.map(b => `<tr><td>${esc(Q_TECH[b[0]] || b[0])}${b[5] !== 'all' ? ` <span class="muted">(${esc(b[5])})</span>` : ''}</td><td>${esc(Q_MEASURE[b[1]] || b[1])}</td>${mark(b).map(x => `<td>${x}</td>`).join('')}</tr>`).join('');
+  return `<h3>How quality is measured</h3>
+    <p>LTDI tests services itself on public test sets: ${Q.services} commercial and open services in ${Q.languages.toLocaleString()} languages, ${Q.results.toLocaleString()} results in all, run ${when}. Translation is tested on FLORES+, or on BOUQuET, NTREX-128 or SALT-31 where FLORES+ lacks the language; speech-to-text on FLEURS read speech; text recognition on FLORES+ and BOUQuET sentences; and language identification on FLORES+, BOUQuET and SALT-31 sentences. Every result, with its test set, margin of error and run date, is on the <a href="#quality">Quality</a> tab and in the <a href="#download">database</a>.</p>
+    <p>For each language, a technology takes the label of its best measured commercial service: Good, Fair or Low by the marks below, or Not measured where no service offering the language has been tested. Language models take theirs from the best open-weight model's translation into English on BOUQuET, published by Meta, because commercial models have no per-language results there; Global PIQA results from their authors are shown beside it. Published results give their year, since the models tested are soon replaced. English has no label for translation or language models, which are measured by translation into English.</p>
+    <div class="tablebox"><table class="covtab"><thead><tr><th>Technology</th><th>Measure</th><th>Good</th><th>Fair</th><th>Low</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>A measured service counts in full at the Good mark or better, three-quarters at the Low mark, and half once it is as far again below the Low mark; an unmeasured service counts in full. A technology whose best measured service is Low is never counted as well served. For speech-to-text, FLEURS sets the label; everyday-speech results from GigaSpeechBench count only for the Arabic and Chinese varieties FLEURS doesn't have.</p>`;
+}
 // how far quality evidence lags listed support (ltdi.build_site.coverage: languages with a technology listed, and with an
 // independent measure of its quality)
 function qualityGap() {
@@ -599,6 +623,7 @@ export function about() {
     <p>The top three tiers use score thresholds: ${DATA.config.tiers.cutoffs.map(([, t, c]) => `${t} from ${c}`).join(', ')}. Below Medium, where small score differences mean little, tiers reflect what is recorded: ${DATA.config.tiers.stages.map(([, t, d]) => `<b>${esc(t)}</b>, ${esc(d.charAt(0).toLowerCase() + d.slice(1))}`).join('; ')}. Because these stages describe type rather than volume, a language with open tools only can outscore one with a single commercial service.</p>
     <p>Spoken varieties whose speakers normally write a standard language (such as Swiss German, Kölsch or Egyptian Arabic) are scored and ranked on their own resources alone; the standard's written data and text tools count for the standard. Dari and Southern Pashto are exceptions, as their written forms are standard Persian and Pashto and sources label them accordingly.</p>
     <p>A variety is treated this way when schooling, media and official writing use the standard and writing in the variety itself is mostly informal (such as Cantonese or Swiss German in messaging). Varieties with their own written standard, literature or official status—including Saraiki, Western Punjabi, Low German, Scots, Sicilian, Neapolitan, Venetian and Montenegrin—are scored as languages in their own right.</p>
+    ${qualitySection()}
     <h3>Why something is missing for a language</h3>
     <p>Most sources cover only a fraction of the world's languages, so most values are missing. Absence usually means a source doesn't track the language, not that nothing exists—it may have archived speech data or an unlisted keyboard. Below is the coverage of each source across the ${N.toLocaleString()} ranked languages.</p>
     <h4>Language information</h4>
@@ -617,6 +642,15 @@ export function about() {
       <li>Languages without a speaker count cannot be ranked by reach in Opportunities.</li>
       <li>Endangerment uses UNESCO levels from LinguaMeta, falling back to Glottolog's Agglomerated Endangerment Status (mapped from safe through to extinct). Clear cases where a minority variety's status was applied to a whole language are corrected. Extinct languages with no recorded speakers keep their pages but are excluded from rankings, totals and charts.</li>
     </ul>
+    <h4>Quality</h4>
+    <ul>
+      <li>The translation labels are broad and provisional. Scores into English use the same reference sentences for every language, but still vary with how close a language is to English and with the translators' style. They haven't been checked with fluent speakers.</li>
+      <li>Scores for translation into the language, on the Quality tab, depend on its script and word structure: they compare services within a language, not languages with each other. Chinese, Japanese and Korean have the into-English score only.</li>
+      <li>Eleven Arabic and Chinese varieties are tested only on everyday speech, which is harder than read speech. They are held to the same marks, so all come out Low.</li>
+      <li>The language models' label comes from BOUQuET, which is harder than FLORES+ for some languages: for Japanese, Tamil, Telugu, Marathi and Gujarati, 9 to 14 chrF++ lower.</li>
+      <li>Language identification has no labels; its F1 and recall are on the Quality tab only.</li>
+      <li>Results affected by a known fault in a service are left out until it is fixed.</li>
+    </ul>
     <h4>Countries</h4>
     <ul>
       <li>LinguaMeta lists languages traditionally spoken in each country. Immigrant, diaspora and additional Indigenous populations come from national censuses (UNSD, US ACS, UK ONS 2021, Australia ABS 2021, Statistics Canada 2021 and Brazil IBGE 2022). Many countries with large diaspora communities lack usable census language data (including France, Germany, Spain, Italy, the Netherlands, the Gulf states, Japan and Nigeria), so their views show LinguaMeta's lists only.</li>
@@ -633,7 +667,7 @@ export function about() {
     <h4>Technology</h4>
     <ul>
       <li>Support is read from providers' published language lists, which can lag behind or overstate actual capabilities, and "supported" means different things to different companies. A few lists without machine-readable pages are read by hand.</li>
-      <li>Quality data is scarce. Only independent evaluations from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years adjust scores—reducing credit down to half for poor results; unmeasured services count in full. Recent self-reported figures appear on language pages without affecting scores, and older results are excluded. For most services, the Index measures availability, not quality.${qualityGap()}</li>
+      <li>Quality data is scarce. Only LTDI's own evaluations and independent ones from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years adjust scores—reducing credit down to half for poor results; unmeasured services count in full. Recent self-reported figures appear on language pages without affecting scores, and older results are excluded. For most services, the Index measures availability, not quality.${qualityGap()}</li>
       <li>LLM support tracks official lists for chat apps (ChatGPT, Claude, Copilot, Gemini, Grok), writing tools (Apple Intelligence, Galaxy AI) and models (Llama 4, Mistral, Qwen3, Command A+, Amazon Nova). ChatGPT, Claude and Grok list interface languages only, so unlisted languages are omitted rather than penalised. Models may work unevenly beyond their lists; counting documented support keeps the rule consistent.</li>
       <li>Some widely used products publish no list of supported languages, so they aren't tracked, including DeepSeek, Gemma 4, Muse Glimmer, Qwen3.5, Samsung Keyboard, and the Facebook, WhatsApp and Google Search interfaces. <a href="#providers">For providers</a> gives what each says about its languages.</li>
       <li>Regional providers count together as one extra service, only for the languages they offer.</li>

@@ -133,9 +133,9 @@ let mapMode = 'areas';
 // with Not offered for a language no labelled service offers
 let mapColour = 'tier';
 const MAP_COLOURS = [['tier', 'Tier'], ['mt', 'Translation quality'], ['speech_input', 'Speech-to-text quality'], ['ocr', 'Text recognition quality'], ['llm', 'Language model quality']];
-const QKEYS = ['good', 'fair', 'low', 'nm', 'nil'];  // nm: not measured ('none' is the land with no area, in the shares)
-const QLABEL = { good: 'Good', fair: 'Fair', low: 'Low', nm: 'Not measured', nil: 'Not offered' };
-const QCOL = { good: '--q-good', fair: '--q-fair', low: '--q-low', nm: '--t-ln', nil: '--t-none' };
+const QKEYS = ['good', 'fair', 'low', 'nm', 'na', 'nil'];  // nm: not measured ('none' is the land with no area, in the shares)
+const QLABEL = { good: 'Good', fair: 'Fair', low: 'Low', nm: 'Not measured', na: 'Not applicable', nil: 'Not offered' };
+const QCOL = { good: '--q-good', fair: '--q-fair', low: '--q-low', nm: '--t-ln', na: '--land', nil: '--t-none' };  // na: English, uncoloured, for what's measured into English
 const QTECH = { mt: 'Translation', speech_input: 'Speech-to-text', ocr: 'Text recognition', llm: 'Language models' };
 export let AREAS = GEO && GEO.areas;  // embedded with the basemap
 // Natural Earth 50m outlines (data/borders.json), fetched the first time the map is zoomed to chosen
@@ -237,7 +237,7 @@ function mapSection() {
     return `<a href="${LH(l.code)}" tabindex="-1"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${colour(c)})" stroke="var(${c === 'nil' ? '--t-none-edge' : '--surface'})" stroke-width="${sw.toFixed(1)}"
       opacity="${inView(l) ? 1 : 0.25}" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/></a>`;
   }).join('');
-  const keys = Q ? QKEYS : TIER_KEYS.map(([k]) => k);
+  const keys = Q ? QKEYS.filter(k => k !== 'na' || mapColour === 'mt' || mapColour === 'llm') : TIER_KEYS.map(([k]) => k);
   const counts = Object.fromEntries(keys.map(k => [k, 0]));
   LANGS.filter(l => inView(l) && onMap(l)).forEach(l => counts[tierKey(l)]++);  // as drawn: the big languages too only when shown
   const legendLabels = Q ? QLABEL : TIER_LABEL;
@@ -262,12 +262,12 @@ function mapSection() {
     layer = `<g class="areas${mapFocus ? ' focusing' : ''}">${drawn.filter(l => top.get(AREAS.paths[l.code]) === l.code).map(l =>
       `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${colour(tierKey(l))})" fill-opacity="0.5"${tierKey(l) === 'nil' ? ' style="fill-opacity:var(--t-nil-op, 0.5)"' : ''} data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/>`).join('')}</g>`;
     const sh = tierLandShares(withArea, tierKey, frame && frame.outline, keys), pct = v => v == null ? '' : `<span class="n">${v > 0 && v < 0.01 ? '<1' : Math.round(v * 100)}%</span>`;
-    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})${c === 'nil' ? ';box-shadow:inset 0 0 0 1px var(--t-none-edge)' : ''}"></i>${legendLabels[c]}${sh ? pct(sh[c]) : ''}</span>`).join('')}${spare}
+    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})${c === 'nil' || c === 'na' ? ';box-shadow:inset 0 0 0 1px var(--t-none-edge)' : ''}"></i>${legendLabels[c]}${sh ? pct(sh[c]) : ''}</span>`).join('')}${spare}
       ${sh ? `<span><i class="dot" style="background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>No mapped area${pct(sh.none)}</span>` : ''}`;
   } else {
     // by quality, the languages not scored are among those not offered, drawn the same
     if (Q) counts.nil += bg.length;
-    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})${c === 'nil' ? ';box-shadow:inset 0 0 0 1px var(--t-none-edge)' : ''}"></i>${legendLabels[c]}<span class="n">${counts[c].toLocaleString()}</span></span>`).join('')}${spare}
+    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})${c === 'nil' || c === 'na' ? ';box-shadow:inset 0 0 0 1px var(--t-none-edge)' : ''}"></i>${legendLabels[c]}<span class="n">${counts[c].toLocaleString()}</span></span>`).join('')}${spare}
       ${Q ? '<span aria-hidden="true">&nbsp;</span>' : `<span><i class="dot" style="background:var(--t-none);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>Not scored<span class="n">${bg.length.toLocaleString()}</span></span>`}`;
   }
   const F = mapFocus && BY[mapFocus], fp = F && pt[F.code];
@@ -583,7 +583,7 @@ export function charts() {
   // provider, its own main services' best measured figure, where it offers the language. Bars are drawn to
   // one scale, the longest row's count, so rows compare by count as well as by split
   const QL = [['good', 'Good'], ['fair', 'Fair'], ['low', 'Low'], ['none', 'Not measured']];
-  const qBy = lab => { const by = Object.fromEntries(QL.map(([q]) => [q, []])); for (const l of langs) { const q = lab(l); if (q) by[q].push(l); } return by; };
+  const qBy = lab => { const by = Object.fromEntries(QL.map(([q]) => [q, []])); for (const l of langs) { const q = lab(l); if (by[q]) by[q].push(l); } return by; };  // not English's na
   const qN = by => QL.reduce((a, [q]) => a + by[q].length, 0);
   const qStack = (label, by, max) => {
     const n = qN(by), segs = QL.filter(([q]) => by[q].length).map(([q, lab]) => {

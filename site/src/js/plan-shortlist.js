@@ -126,7 +126,7 @@ function planRows() {
     baseName = 'your list';
   } else if (plan.from === 'under') {
     // well served: widely available (at least half the worldwide services tracked, or at least full_min of them),
-    // and an LTDI of at least served_min, or else with enough open data and no poor accuracy (ltdi.score.coverage: under);
+    // no Low quality, and an LTDI of at least served_min or else enough open data (ltdi.score.coverage: under);
     // what's left is underrepresented
     for (const l of LANGS) if ((l.under ? l.under[plan.t] : levelOf(l, plan.t) === 'full' && 'w') === 'w') supported.add(l.code);
     baseName = 'the languages already well served';
@@ -142,7 +142,7 @@ function planRows() {
     .sort((a, b) => b.r5 - a.r5);
   let cum = base;
   const rows = cands.map(r => { cum += r.r5; return { ...r, share: total ? cum / total : 0 }; });
-  // underrepresented though widely available: short of open data or with poor published accuracy
+  // underrepresented though widely available: short of open data or of Low quality
   const nAttention = plan.from === 'under' ? rows.filter(r => r.l.under && 'dq'.includes(r.l.under[plan.t])).length : 0;
   return { T, voice, rows, total, base, supported, unknown, baseName, nAttention, nSupported: considered.filter(l => supported.has(l.code)).length };
 }
@@ -427,7 +427,7 @@ export function planPage() {
       <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size ? ' hidden' : ''}>Reset filters</button>
     </div>
     <div class="viewbar">
-      <select id="pl-from" aria-label="Starting from" title="Languages you already support. The table ranks remaining languages by projected online speakers in five years.">${plan.picked ? '' : '<option value="" selected disabled hidden>Starting from well-served languages</option>'}<option value="none"${plan.from === 'none' ? ' selected' : ''}>Starting from nothing</option><option value="under"${plan.picked && plan.from === 'under' ? ' selected' : ''} title="Languages offered by most worldwide services and either Medium+ overall or backed by sufficient open data">Starting from well-served languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>Starting from a list I paste</option><optgroup label="Starting from this list">${svcOpts}</optgroup></select>
+      <select id="pl-from" aria-label="Starting from" title="Languages you already support. The table ranks remaining languages by projected online speakers in five years.">${plan.picked ? '' : '<option value="" selected disabled hidden>Starting from well-served languages</option>'}<option value="none"${plan.from === 'none' ? ' selected' : ''}>Starting from nothing</option><option value="under"${plan.picked && plan.from === 'under' ? ' selected' : ''} title="Languages offered by most worldwide services, better than Low quality, and either Medium+ overall or backed by sufficient open data">Starting from well-served languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>Starting from a list I paste</option><optgroup label="Starting from this list">${svcOpts}</optgroup></select>
       <select id="pl-t" aria-label="Technology">${PLAN_TECHS.map(k => `<option value="${k}"${plan.t === k ? ' selected' : ''}>${esc(CFG.tech.technologies[k].label)}</option>`).join('')}</select>
       <label class="switch" title="Include spoken varieties whose speakers mostly read and write a major standard (e.g. Wu, Egyptian Arabic, Bhojpuri)"><input type="checkbox" role="switch" id="pl-ex"${plan.ex ? '' : ' checked'}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
       <label class="switch" title="Count only commercially licensed open data and models"><input type="checkbox" role="switch" id="pl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>

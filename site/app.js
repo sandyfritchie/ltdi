@@ -44,9 +44,9 @@ const RULES = DATA.rules, RES = DATA.resources;
 DATA.facts = {};
 const LEVEL_CODE = { f: 'full', p: 'part', o: 'open', n: 'none' };
 const GAP_CODE = { n: 'none', o: 'open' };
-const QUALITY_CODE = { g: 'good', f: 'fair', l: 'low', n: 'none' };
+const QUALITY_CODE = { g: 'good', f: 'fair', l: 'low', n: 'none', x: 'na' };
 // A quality label, the same on every page: a small square in its colour and its name (ltdi/quality.py: the bands)
-const QUALITY_NAME = { good: 'Good', fair: 'Fair', low: 'Low', none: 'Not measured' };
+const QUALITY_NAME = { good: 'Good', fair: 'Fair', low: 'Low', none: 'Not measured', na: 'Not applicable' };  // na: English, for what's measured into English
 const qualityMark = q => `<span class="ql q-${q}"><i aria-hidden="true"></i>${QUALITY_NAME[q]}</span>`;
 const qualityKey = `<span class="ql-key"><span>Quality:</span>${['good', 'fair', 'low'].map(qualityMark).join('')}</span>`;
 // A service's counted figure for a language: { band, text: "39.5% WER" }, or undefined where it isn't measured
@@ -966,7 +966,7 @@ const MARKED = ['mt', 'speech_input', 'ocr'];
 const qualityOn = (l, k) => {
   if (!MARKED.includes(k)) return null;
   const q = provider === 'All' ? l.quality[k] : bestMeasured(l, provTechIds(k))?.band;
-  return q && q !== 'none' ? q : null;
+  return q && q !== 'none' && q !== 'na' ? q : null;
 };
 const iconMark = q => q ? `<i class="qd q-${q}" aria-hidden="true"></i>` : '';
 const iconText = q => q ? `, ${qualityName(q)} quality` : '';
@@ -1391,7 +1391,7 @@ function svcTile(id, facts, l, rated) {  // a language's own support only: a wri
   const res = measured && on ? result(f) : '';
   // how good it is for the language, where the technology has labels: the label and the figure it's set by
   const m = l.qm[id];
-  const q = !on ? '' : INTO_ENGLISH[id] && f.unit === UNIT_MT ? qualityMark(l.quality.llm) : rated ? m ? `${qualityMark(m[0])}<span>${esc(qualityFigure(m))}</span>` : qualityMark('none') : '';
+  const q = !on ? '' : INTO_ENGLISH[id] && f.unit === UNIT_MT ? qualityMark(l.quality.llm) : rated ? m ? `${qualityMark(m[0])}<span>${esc(qualityFigure(m))}</span>` : qualityMark(rated === 'na' ? 'na' : 'none') : '';
   return `<a class="tile ${res ? 'res' : on ? 'on' : 'off'}"${pv} href="${safeUrl(viewUrl(f.url.split(' ')[0]))}" target="_blank" rel="noopener" title="${esc(hover)}">
     ${res ? '' : `<span class="mark" aria-hidden="true">${on ? '✓' : '–'}</span>`}
     <div>${by}<b>${esc(name)}</b>${res ? `<span class="res-l"><span class="res-v">${esc(res)}</span><small>${esc(kind)}</small></span>` : `<small>${lo ? 'Not in app settings' : esc(kind)}</small>`}${q ? `<span class="tq">${q}</span>` : ''}</div></a>`;
@@ -1838,7 +1838,7 @@ function dimPanel(l, key, color) {
         <div class="dt-body" id="td-unicode"${uopen ? '' : ' hidden'}><div class="tiles">${unicodeTile(enc)}${notoTile(noto)}</div></div></div>`;
     for (const [tk, t] of Object.entries(cfg.technologies)) {
       const s = d.indicators[tk], sv = s == null ? '–' : s.toFixed(2);
-      const ids = t.indicator ? [] : techIds(t, tk, facts), rated = tk !== 'llm' && DATA.quality_order.includes(tk);
+      const ids = t.indicator ? [] : techIds(t, tk, facts), rated = tk !== 'llm' && DATA.quality_order.includes(tk) && (l.quality[tk] === 'na' ? 'na' : true);
       const tile = id => svcTile(id, facts, l, rated);
       const bench = ids.filter(id => MEASURED_IDS.has(id) && (facts[id] || facts[INTO_ENGLISH[id]]));
       const svcs = t.indicator ? localeTile(facts[t.indicator]) + (t.also ? sldrTile(facts[t.also.indicator]) : '')
@@ -2409,9 +2409,9 @@ let mapMode = 'areas';
 // with Not offered for a language no labelled service offers
 let mapColour = 'tier';
 const MAP_COLOURS = [['tier', 'Tier'], ['mt', 'Translation quality'], ['speech_input', 'Speech-to-text quality'], ['ocr', 'Text recognition quality'], ['llm', 'Language model quality']];
-const QKEYS = ['good', 'fair', 'low', 'nm', 'nil'];  // nm: not measured ('none' is the land with no area, in the shares)
-const QLABEL = { good: 'Good', fair: 'Fair', low: 'Low', nm: 'Not measured', nil: 'Not offered' };
-const QCOL = { good: '--q-good', fair: '--q-fair', low: '--q-low', nm: '--t-ln', nil: '--t-none' };
+const QKEYS = ['good', 'fair', 'low', 'nm', 'na', 'nil'];  // nm: not measured ('none' is the land with no area, in the shares)
+const QLABEL = { good: 'Good', fair: 'Fair', low: 'Low', nm: 'Not measured', na: 'Not applicable', nil: 'Not offered' };
+const QCOL = { good: '--q-good', fair: '--q-fair', low: '--q-low', nm: '--t-ln', na: '--land', nil: '--t-none' };  // na: English, uncoloured, for what's measured into English
 const QTECH = { mt: 'Translation', speech_input: 'Speech-to-text', ocr: 'Text recognition', llm: 'Language models' };
 let AREAS = GEO && GEO.areas;  // embedded with the basemap
 // Natural Earth 50m outlines (data/borders.json), fetched the first time the map is zoomed to chosen
@@ -2513,7 +2513,7 @@ function mapSection() {
     return `<a href="${LH(l.code)}" tabindex="-1"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${colour(c)})" stroke="var(${c === 'nil' ? '--t-none-edge' : '--surface'})" stroke-width="${sw.toFixed(1)}"
       opacity="${inView(l) ? 1 : 0.25}" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/></a>`;
   }).join('');
-  const keys = Q ? QKEYS : TIER_KEYS.map(([k]) => k);
+  const keys = Q ? QKEYS.filter(k => k !== 'na' || mapColour === 'mt' || mapColour === 'llm') : TIER_KEYS.map(([k]) => k);
   const counts = Object.fromEntries(keys.map(k => [k, 0]));
   LANGS.filter(l => inView(l) && onMap(l)).forEach(l => counts[tierKey(l)]++);  // as drawn: the big languages too only when shown
   const legendLabels = Q ? QLABEL : TIER_LABEL;
@@ -2538,12 +2538,12 @@ function mapSection() {
     layer = `<g class="areas${mapFocus ? ' focusing' : ''}">${drawn.filter(l => top.get(AREAS.paths[l.code]) === l.code).map(l =>
       `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${colour(tierKey(l))})" fill-opacity="0.5"${tierKey(l) === 'nil' ? ' style="fill-opacity:var(--t-nil-op, 0.5)"' : ''} data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/>`).join('')}</g>`;
     const sh = tierLandShares(withArea, tierKey, frame && frame.outline, keys), pct = v => v == null ? '' : `<span class="n">${v > 0 && v < 0.01 ? '<1' : Math.round(v * 100)}%</span>`;
-    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})${c === 'nil' ? ';box-shadow:inset 0 0 0 1px var(--t-none-edge)' : ''}"></i>${legendLabels[c]}${sh ? pct(sh[c]) : ''}</span>`).join('')}${spare}
+    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})${c === 'nil' || c === 'na' ? ';box-shadow:inset 0 0 0 1px var(--t-none-edge)' : ''}"></i>${legendLabels[c]}${sh ? pct(sh[c]) : ''}</span>`).join('')}${spare}
       ${sh ? `<span><i class="dot" style="background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>No mapped area${pct(sh.none)}</span>` : ''}`;
   } else {
     // by quality, the languages not scored are among those not offered, drawn the same
     if (Q) counts.nil += bg.length;
-    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})${c === 'nil' ? ';box-shadow:inset 0 0 0 1px var(--t-none-edge)' : ''}"></i>${legendLabels[c]}<span class="n">${counts[c].toLocaleString()}</span></span>`).join('')}${spare}
+    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})${c === 'nil' || c === 'na' ? ';box-shadow:inset 0 0 0 1px var(--t-none-edge)' : ''}"></i>${legendLabels[c]}<span class="n">${counts[c].toLocaleString()}</span></span>`).join('')}${spare}
       ${Q ? '<span aria-hidden="true">&nbsp;</span>' : `<span><i class="dot" style="background:var(--t-none);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>Not scored<span class="n">${bg.length.toLocaleString()}</span></span>`}`;
   }
   const F = mapFocus && BY[mapFocus], fp = F && pt[F.code];
@@ -2859,7 +2859,7 @@ function charts() {
   // provider, its own main services' best measured figure, where it offers the language. Bars are drawn to
   // one scale, the longest row's count, so rows compare by count as well as by split
   const QL = [['good', 'Good'], ['fair', 'Fair'], ['low', 'Low'], ['none', 'Not measured']];
-  const qBy = lab => { const by = Object.fromEntries(QL.map(([q]) => [q, []])); for (const l of langs) { const q = lab(l); if (q) by[q].push(l); } return by; };
+  const qBy = lab => { const by = Object.fromEntries(QL.map(([q]) => [q, []])); for (const l of langs) { const q = lab(l); if (by[q]) by[q].push(l); } return by; };  // not English's na
   const qN = by => QL.reduce((a, [q]) => a + by[q].length, 0);
   const qStack = (label, by, max) => {
     const n = qN(by), segs = QL.filter(([q]) => by[q].length).map(([q, lab]) => {
@@ -3317,7 +3317,7 @@ function providersPage() {
     <h3>Which providers count, and how</h3>
     <p>A service counts as worldwide if it is offered globally and publishes a language list. Let us know below if we have missed one.</p>
     <p>A language is widely available for a technology when at least half of tracked worldwide services—or at least ${numWord(DATA.config.dimensions.tech.full_min)} of them—support it; that floor keeps the bar steady as new services are added. Regional providers count together as one extra service for the languages they offer, while open models carry less weight and never count as worldwide services.</p>
-    <p>A widely available language counts as well served if its LTDI score is at least ${DATA.config.dimensions.tech.served_min}. Below that threshold, it also needs sufficient open data (1,000 hours of transcribed speech, a million sentence pairs or a billion words of web text) and no independent evaluation from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years showing poor accuracy. All other languages are treated as underrepresented for that technology.</p>
+    <p>A widely available language counts as well served unless its best measured service is of Low quality, if its LTDI score is at least ${DATA.config.dimensions.tech.served_min}. Below that threshold, it also needs sufficient open data (1,000 hours of transcribed speech, a million sentence pairs or a billion words of web text). All other languages are treated as underrepresented for that technology.</p>
     <div class="tablebox"><table class="covtab provtab"><thead><tr><th>Technology</th><th>Service</th><th>Counted as</th><th class="num">Languages</th><th class="num">List entries</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="note">Counts are among the ${(DATA.coverage || {}).n?.toLocaleString() || ''} ranked languages. List entries appear where known.</p>
     <h3>Products not tracked</h3>
@@ -3347,6 +3347,7 @@ const DB_TABLES = [
   ['technologies', 'The technologies tracked'],
   ['services', 'Every product, open model and benchmark checked, with its provider and source URL'],
   ['service_languages', 'Which services cover which languages, with source URL, date and any published quality figure'],
+  ['quality_results', 'Every quality score: LTDI\u2019s own evaluations and the published language-model results, with test set, items scored, margin of error and run date'],
   ['datasets', 'Each dataset: contents, steward, licence and commercial-use status'],
   ['dataset_languages', 'Amount of data per language, how it was counted, and where to access it'],
   ['language_facts', 'All other recorded values: Wikipedia, Hugging Face, fonts, Unicode, service features and connectivity'],
@@ -3436,7 +3437,7 @@ function glossaryTerms() {
       ['Offered', 'At least one tracked commercial service offers the technology for the language.'],
       ['Open source only', 'The technology exists for the language only as an open model or tool, with no commercial service.'],
       ['None found', 'No tracked service or open tool offers the technology for the language.'],
-      ['Well served', `A language is well served for a technology when the technology is widely available for it and either its LTDI score is at least ${T.served_min}, or it has enough open data to build on (1,000 hours of transcribed speech, a million sentence pairs or a billion words of web text) and no independent evaluation from the last ${yrs} years shows poor accuracy.`],
+      ['Well served', `A language is well served for a technology when the technology is widely available for it, its best measured service isn't of Low quality, and either its LTDI score is at least ${T.served_min} or it has enough open data to build on (1,000 hours of transcribed speech, a million sentence pairs or a billion words of web text).`],
       ['Underrepresented', 'A language that isn\'t well served for a technology.'],
     ], true],
     ['Technologies', [
@@ -3505,6 +3506,9 @@ function glossaryTerms() {
       ['Web text', 'Text in the language found on the web, in words, taking the largest count among FineWeb-2, MADLAD-400 and HPLT 3.0.'],
     ]],
     ['Measuring quality', [
+      ['F1 and recall', 'Scores for language identification, from 0 to 100: recall is the share of the language\u2019s sentences recognised as it, and F1 also counts other sentences mistaken for it.'],
+      ['Margin of error', 'How far a measured score could be from the true one, at 95% confidence, given how many sentences or clips were tested.'],
+      ['Quality label', 'Good, Fair or Low, from a technology\u2019s best measured commercial service for the language (language models: the best open-weight model\u2019s translation into English); Not measured where none has been tested. The marks are on the About page.'],
       ['CER (character error rate)', 'The share of characters a speech-to-text system gets wrong; lower is better. Often used for languages written without spaces between words.'],
       ['chrF and chrF++', 'Scores for translation quality based on matching sequences of characters (and, for chrF++, words) against a human translation, from 0 to 100; higher is better.'],
       ['WER (word error rate)', 'The share of words a speech-to-text system gets wrong; lower is better.'],
@@ -3645,7 +3649,7 @@ print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code
       <li>No row in <span class="code">service_languages</span> means the service doesn't list the language; no row in <span class="code">dataset_languages</span> means no data was found. Uncollected values are listed in <span class="code">not_collected</span>.</li>
       <li><span class="code">how_counted</span> records how each amount was obtained: <span class="code">measured</span> across all files, <span class="code">sampled</span> and scaled up, <span class="code">published</span> by the makers, <span class="code">listing</span> from catalogue text, or <span class="code">counted</span> from source files.</li>
       <li>Datasets can overlap. Use <span class="code">open_speech_hours</span> in <span class="code">language_facts</span> for deduplicated totals rather than summing rows in <span class="code">dataset_languages</span>.</li>
-      <li>Service lists reflect documented support, not quality. Speech locales (like ar-EG) map to local varieties (Egyptian Arabic); country TTS voices count for both the variety and the standard. Quality figures appear in <span class="code">result</span> with evaluator and date.</li>
+      <li>Service lists reflect documented support, not quality. Speech locales (like ar-EG) map to local varieties (Egyptian Arabic); country TTS voices count for both the variety and the standard. Published quality figures appear in <span class="code">result</span> with evaluator and date; every score from LTDI's own evaluations, and each language model's published result, is in <span class="code">quality_results</span>.</li>
       <li>Every row cites its source and retrieval date (<span class="code">retrieved</span>). See <a href="#about">About</a> to report corrections.</li>
     </ul>
     <h3>Cite</h3>
@@ -3655,6 +3659,26 @@ print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code
   else fetch(`data/database.json?v=${DATA.v}`).then(r => r.ok ? r.json() : null).then(j => { if (j) { DB_INFO = j; fill(); } }).catch(() => {});
 }
 const citeText = () => `Ritchie, Sandy (${DATA.edition.slice(0, 4)}). Language Technology Development Index (LTDI), edition ${DATA.edition} (methodology ${DATA.config.meta.methodology_version}). https://langtechindex.org`;
+// How quality is measured: LTDI's own evaluations, the labels' marks (config/quality_bands.csv) and what they change
+const Q_TECH = { mt: 'Translation', speech_input: 'Speech-to-text', ocr: 'Text recognition', llm: 'Language models' };
+const Q_MEASURE = { chrf_into_english: 'chrF++ into English', wer: 'Word error rate', cer: 'Character error rate' };
+function qualitySection() {
+  const Q = DATA.quality_info;
+  if (!Q || !Q.bands) return '';
+  const day = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const when = Q.runs.length ? (Q.runs[0] === Q.runs[1] ? `on ${day(Q.runs[0])}` : `from ${day(Q.runs[0])} to ${day(Q.runs[1])}`) : '';
+  const fmt = v => `${v % 1 ? v.toFixed(1) : v}`;
+  const mark = ([, m, higher, good, low]) => {
+    const u = m === 'chrf_into_english' ? '' : '%';
+    return higher ? [`${fmt(good)} or more`, `${fmt(low)} to ${fmt(good)}`, `Under ${fmt(low)}`] : [`${fmt(good)}${u} or less`, `${fmt(good)} to ${fmt(low)}${u}`, `Over ${fmt(low)}${u}`];
+  };
+  const rows = Q.bands.map(b => `<tr><td>${esc(Q_TECH[b[0]] || b[0])}${b[5] !== 'all' ? ` <span class="muted">(${esc(b[5])})</span>` : ''}</td><td>${esc(Q_MEASURE[b[1]] || b[1])}</td>${mark(b).map(x => `<td>${x}</td>`).join('')}</tr>`).join('');
+  return `<h3>How quality is measured</h3>
+    <p>LTDI tests services itself on public test sets: ${Q.services} commercial and open services in ${Q.languages.toLocaleString()} languages, ${Q.results.toLocaleString()} results in all, run ${when}. Translation is tested on FLORES+, or on BOUQuET, NTREX-128 or SALT-31 where FLORES+ lacks the language; speech-to-text on FLEURS read speech; text recognition on FLORES+ and BOUQuET sentences; and language identification on FLORES+, BOUQuET and SALT-31 sentences. Every result, with its test set, margin of error and run date, is on the <a href="#quality">Quality</a> tab and in the <a href="#download">database</a>.</p>
+    <p>For each language, a technology takes the label of its best measured commercial service: Good, Fair or Low by the marks below, or Not measured where no service offering the language has been tested. Language models take theirs from the best open-weight model's translation into English on BOUQuET, published by Meta, because commercial models have no per-language results there; Global PIQA results from their authors are shown beside it. Published results give their year, since the models tested are soon replaced. English has no label for translation or language models, which are measured by translation into English.</p>
+    <div class="tablebox"><table class="covtab"><thead><tr><th>Technology</th><th>Measure</th><th>Good</th><th>Fair</th><th>Low</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>A measured service counts in full at the Good mark or better, three-quarters at the Low mark, and half once it is as far again below the Low mark; an unmeasured service counts in full. A technology whose best measured service is Low is never counted as well served. For speech-to-text, FLEURS sets the label; everyday-speech results from GigaSpeechBench count only for the Arabic and Chinese varieties FLEURS doesn't have.</p>`;
+}
 // how far quality evidence lags listed support (ltdi.build_site.coverage: languages with a technology listed, and with an
 // independent measure of its quality)
 function qualityGap() {
@@ -3709,6 +3733,7 @@ function about() {
     <p>The top three tiers use score thresholds: ${DATA.config.tiers.cutoffs.map(([, t, c]) => `${t} from ${c}`).join(', ')}. Below Medium, where small score differences mean little, tiers reflect what is recorded: ${DATA.config.tiers.stages.map(([, t, d]) => `<b>${esc(t)}</b>, ${esc(d.charAt(0).toLowerCase() + d.slice(1))}`).join('; ')}. Because these stages describe type rather than volume, a language with open tools only can outscore one with a single commercial service.</p>
     <p>Spoken varieties whose speakers normally write a standard language (such as Swiss German, Kölsch or Egyptian Arabic) are scored and ranked on their own resources alone; the standard's written data and text tools count for the standard. Dari and Southern Pashto are exceptions, as their written forms are standard Persian and Pashto and sources label them accordingly.</p>
     <p>A variety is treated this way when schooling, media and official writing use the standard and writing in the variety itself is mostly informal (such as Cantonese or Swiss German in messaging). Varieties with their own written standard, literature or official status—including Saraiki, Western Punjabi, Low German, Scots, Sicilian, Neapolitan, Venetian and Montenegrin—are scored as languages in their own right.</p>
+    ${qualitySection()}
     <h3>Why something is missing for a language</h3>
     <p>Most sources cover only a fraction of the world's languages, so most values are missing. Absence usually means a source doesn't track the language, not that nothing exists—it may have archived speech data or an unlisted keyboard. Below is the coverage of each source across the ${N.toLocaleString()} ranked languages.</p>
     <h4>Language information</h4>
@@ -3727,6 +3752,15 @@ function about() {
       <li>Languages without a speaker count cannot be ranked by reach in Opportunities.</li>
       <li>Endangerment uses UNESCO levels from LinguaMeta, falling back to Glottolog's Agglomerated Endangerment Status (mapped from safe through to extinct). Clear cases where a minority variety's status was applied to a whole language are corrected. Extinct languages with no recorded speakers keep their pages but are excluded from rankings, totals and charts.</li>
     </ul>
+    <h4>Quality</h4>
+    <ul>
+      <li>The translation labels are broad and provisional. Scores into English use the same reference sentences for every language, but still vary with how close a language is to English and with the translators' style. They haven't been checked with fluent speakers.</li>
+      <li>Scores for translation into the language, on the Quality tab, depend on its script and word structure: they compare services within a language, not languages with each other. Chinese, Japanese and Korean have the into-English score only.</li>
+      <li>Eleven Arabic and Chinese varieties are tested only on everyday speech, which is harder than read speech. They are held to the same marks, so all come out Low.</li>
+      <li>The language models' label comes from BOUQuET, which is harder than FLORES+ for some languages: for Japanese, Tamil, Telugu, Marathi and Gujarati, 9 to 14 chrF++ lower.</li>
+      <li>Language identification has no labels; its F1 and recall are on the Quality tab only.</li>
+      <li>Results affected by a known fault in a service are left out until it is fixed.</li>
+    </ul>
     <h4>Countries</h4>
     <ul>
       <li>LinguaMeta lists languages traditionally spoken in each country. Immigrant, diaspora and additional Indigenous populations come from national censuses (UNSD, US ACS, UK ONS 2021, Australia ABS 2021, Statistics Canada 2021 and Brazil IBGE 2022). Many countries with large diaspora communities lack usable census language data (including France, Germany, Spain, Italy, the Netherlands, the Gulf states, Japan and Nigeria), so their views show LinguaMeta's lists only.</li>
@@ -3743,7 +3777,7 @@ function about() {
     <h4>Technology</h4>
     <ul>
       <li>Support is read from providers' published language lists, which can lag behind or overstate actual capabilities, and "supported" means different things to different companies. A few lists without machine-readable pages are read by hand.</li>
-      <li>Quality data is scarce. Only independent evaluations from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years adjust scores—reducing credit down to half for poor results; unmeasured services count in full. Recent self-reported figures appear on language pages without affecting scores, and older results are excluded. For most services, the Index measures availability, not quality.${qualityGap()}</li>
+      <li>Quality data is scarce. Only LTDI's own evaluations and independent ones from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years adjust scores—reducing credit down to half for poor results; unmeasured services count in full. Recent self-reported figures appear on language pages without affecting scores, and older results are excluded. For most services, the Index measures availability, not quality.${qualityGap()}</li>
       <li>LLM support tracks official lists for chat apps (ChatGPT, Claude, Copilot, Gemini, Grok), writing tools (Apple Intelligence, Galaxy AI) and models (Llama 4, Mistral, Qwen3, Command A+, Amazon Nova). ChatGPT, Claude and Grok list interface languages only, so unlisted languages are omitted rather than penalised. Models may work unevenly beyond their lists; counting documented support keeps the rule consistent.</li>
       <li>Some widely used products publish no list of supported languages, so they aren't tracked, including DeepSeek, Gemma 4, Muse Glimmer, Qwen3.5, Samsung Keyboard, and the Facebook, WhatsApp and Google Search interfaces. <a href="#providers">For providers</a> gives what each says about its languages.</li>
       <li>Regional providers count together as one extra service, only for the languages they offer.</li>
@@ -3913,7 +3947,7 @@ function planRows() {
     baseName = 'your list';
   } else if (plan.from === 'under') {
     // well served: widely available (at least half the worldwide services tracked, or at least full_min of them),
-    // and an LTDI of at least served_min, or else with enough open data and no poor accuracy (ltdi.score.coverage: under);
+    // no Low quality, and an LTDI of at least served_min or else enough open data (ltdi.score.coverage: under);
     // what's left is underrepresented
     for (const l of LANGS) if ((l.under ? l.under[plan.t] : levelOf(l, plan.t) === 'full' && 'w') === 'w') supported.add(l.code);
     baseName = 'the languages already well served';
@@ -3929,7 +3963,7 @@ function planRows() {
     .sort((a, b) => b.r5 - a.r5);
   let cum = base;
   const rows = cands.map(r => { cum += r.r5; return { ...r, share: total ? cum / total : 0 }; });
-  // underrepresented though widely available: short of open data or with poor published accuracy
+  // underrepresented though widely available: short of open data or of Low quality
   const nAttention = plan.from === 'under' ? rows.filter(r => r.l.under && 'dq'.includes(r.l.under[plan.t])).length : 0;
   return { T, voice, rows, total, base, supported, unknown, baseName, nAttention, nSupported: considered.filter(l => supported.has(l.code)).length };
 }
@@ -4214,7 +4248,7 @@ function planPage() {
       <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size ? ' hidden' : ''}>Reset filters</button>
     </div>
     <div class="viewbar">
-      <select id="pl-from" aria-label="Starting from" title="Languages you already support. The table ranks remaining languages by projected online speakers in five years.">${plan.picked ? '' : '<option value="" selected disabled hidden>Starting from well-served languages</option>'}<option value="none"${plan.from === 'none' ? ' selected' : ''}>Starting from nothing</option><option value="under"${plan.picked && plan.from === 'under' ? ' selected' : ''} title="Languages offered by most worldwide services and either Medium+ overall or backed by sufficient open data">Starting from well-served languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>Starting from a list I paste</option><optgroup label="Starting from this list">${svcOpts}</optgroup></select>
+      <select id="pl-from" aria-label="Starting from" title="Languages you already support. The table ranks remaining languages by projected online speakers in five years.">${plan.picked ? '' : '<option value="" selected disabled hidden>Starting from well-served languages</option>'}<option value="none"${plan.from === 'none' ? ' selected' : ''}>Starting from nothing</option><option value="under"${plan.picked && plan.from === 'under' ? ' selected' : ''} title="Languages offered by most worldwide services, better than Low quality, and either Medium+ overall or backed by sufficient open data">Starting from well-served languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>Starting from a list I paste</option><optgroup label="Starting from this list">${svcOpts}</optgroup></select>
       <select id="pl-t" aria-label="Technology">${PLAN_TECHS.map(k => `<option value="${k}"${plan.t === k ? ' selected' : ''}>${esc(CFG.tech.technologies[k].label)}</option>`).join('')}</select>
       <label class="switch" title="Include spoken varieties whose speakers mostly read and write a major standard (e.g. Wu, Egyptian Arabic, Bhojpuri)"><input type="checkbox" role="switch" id="pl-ex"${plan.ex ? '' : ' checked'}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
       <label class="switch" title="Count only commercially licensed open data and models"><input type="checkbox" role="switch" id="pl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>

@@ -28,6 +28,7 @@ from functools import lru_cache
 from . import CONFIG
 from .config import load_config, services
 from .records import Record
+from .quality import TEST_NAMES, Counted, bands
 
 TYPES = {
     "share": {"label": "Share or ship", "workstream": "Tools for builders"},
@@ -79,6 +80,8 @@ RULES = {
         "missing": "A public read-speech test set (FLORES sentences work well as prompts) and published error rates for open and commercial models."},
     "asr-improve": {"teams": ["speech", "data"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless"],
         "missing": "More everyday speech data and fine-tuning of open models."},
+    "mt-improve": {"teams": ["translation", "data"], "starter": ["mt_open_madlad", "mt_open_indictrans2", "mt_open_nllb", "oldi_seed", "flores_plus", "parallel_sentences"],
+        "missing": "More parallel text and fine-tuning of open models, tested on the same sentences."},
     "asr-collect": {"teams": ["data", "funding", "speech"], "starter": ["cv_validated_hours", "web_text_words"],
         "missing": "Tens of hours of speech from diverse speakers, collected with informed consent under an open licence."},
     "tts-vendors": {"teams": ["tts"], "starter": ["tts_open_piper", "tts_open_cosyvoice", "tts_open_mms", "tts_open_seamless", "cv_validated_hours"],
@@ -221,7 +224,7 @@ OPEN_HOURS = {"speech_input": 20, "tts": 10}  # this much open speech also count
 SHORT = {
     "kb-platform": "More keyboards", "kb-open": "More keyboards", "kb-none": "Design a keyboard",
     "kb-features": "Add predictive text", "asr-vendors": "More speech-to-text", "asr-none": "Build speech-to-text",
-    "asr-measure": "Measure speech-to-text", "asr-improve": "Improve speech-to-text",
+    "asr-measure": "Measure speech-to-text", "asr-improve": "Improve speech-to-text", "mt-improve": "Improve translation",
     "asr-collect": "Collect speech data", "tts-vendors": "More text-to-speech", "tts-share": "Build a voice",
     "mt-vendors": "More translation", "llm-measure": "Benchmark language models",
     "llm-apps": "Get listed by language models", "llm-improve": "Improve language models", "llm-reading": "Add it to Belebele",
@@ -331,6 +334,7 @@ EFFORT = {
     "tts-vendors": lambda x: "S" if x["tts"] else "M" if x["tts_hours"] >= 10 else "L",
     "tts-share": lambda x: "S" if x["tts"] else "M",
     "mt-vendors": lambda x: "S" if x["mt"] else "M",
+    "mt-improve": lambda x: "M" if x["parallel"] >= 1e5 else "L",
     "llm-measure": lambda x: "S" if x["flores"] or x["belebele"] else "M",
     "llm-apps": lambda x: "S",
     "llm-improve": lambda x: "M" if x["words"] >= 1e8 else "L",
@@ -444,8 +448,17 @@ def _va_needs(f: dict[str, Record], x: dict, offered: dict) -> list[list[str]]:
     rows = []
     wers = sorted((r.value, r.note if r.unit == "WER band" else f"{r.value:.0f}% word error rate ({r.source})")
                   for i, r in f.items() if i.startswith("asr_") and i.endswith("_wer") and r.value is not None)
+    # the best measured service, where any is (as the improve card), else the published figures
+    asr = load_config()["dimensions"]["tech"]["technologies"]["speech_input"]
+    got = [q for i in dict.fromkeys([*asr.get("consumer", []), *asr.get("regional", []), *asr.get("open", [])])
+           if _v(f, i) and isinstance(q := f.get(f"{i}_quality"), Counted) and q.figure is not None]
+    best = max(got, key=lambda q: q.value, default=None)
     if not (offered.get("speech_input") or x["speech_input"]):
         rows.append(["Build speech-to-text", "No open or commercial speech-to-text model found."])
+    elif best:
+        if best.value < 1:
+            rows.append(["Improve speech-to-text", f"The best service tested makes about {best.figure:.0f} errors per 100 "
+                         f"{'words' if best.figure_unit == '% WER' else 'characters'} on {TEST_NAMES.get(best.test_set, best.test_set)}."])
     elif wers and wers[0][0] > 25:
         rows.append(["Improve speech-to-text",
                      f"Published benchmarks show low accuracy: {wers[0][1][0].lower() + wers[0][1][1:]}."])
@@ -678,10 +691,37 @@ def _rules_keyboard(c: _Lang) -> None:
               f"{feats:.0f} of 4 keyboard features, {_words(words)} words of web text available")
 
 
+def _best_measured(c: _Lang, tech: str) -> tuple[str, Counted, list[str]] | None:
+    """The best measured of the services that offer the language, commercial or open (quality.counted: LTDI's own
+    evaluation, or a counted published figure), with every measured one: (service, its figure, all measured)."""
+    t = c.tech_cfg[tech]
+    got = [(i, q) for i in dict.fromkeys([*t.get("consumer", []), *t.get("regional", []), *t.get("open", [])])
+           if c.v(i) and isinstance(q := c.f.get(f"{i}_quality"), Counted) and q.figure is not None]
+    if not got:
+        return None
+    i, q = max(got, key=lambda x: x[1].value)
+    return i, q, [j for j, _ in got]
+
+
+def _good_mark(tech: str, unit: str) -> float:
+    return bands()[tech, {"% WER": "wer", "% CER": "cer"}.get(unit, "chrf_into_english")]["good"]
+
+
 def _rules_speech_input(c: _Lang) -> None:
-    """Speech-to-text: error rates and data"""
+    """Speech-to-text: error rates and data. The best measured service sets the improve card; where none is
+    measured, the published Whisper figure does (and its absence, the measure card)"""
     wer, cv = c.v("asr_whisper_fleurs_wer"), c.cv
-    if wer is not None and wer >= 100:
+    best = _best_measured(c, "speech_input")
+    if best:
+        _, q, ids = best
+        what = "words" if q.figure_unit == "% WER" else "characters"
+        if q.value < 1:  # below the Good mark
+            n = len(ids)
+            c.add("asr-improve", "improve", "speech_input", f"Speech-to-text makes about {q.figure:.0f} errors per 100 {what}",
+                  f"The best of {n} service{'s' if n != 1 else ''} tested on {TEST_NAMES.get(q.test_set, q.test_set)}. "
+                  f"Under {_good_mark('speech_input', q.figure_unit):g}% {q.figure_unit[2:]} counts as good.",
+                  1 - q.value, ids, f"{q.figure:.0f}% {q.figure_unit[2:]} at best, {c.available('speech_input')}")
+    elif wer is not None and wer >= 100:
         if cv or any(c.v(i) for i in ASR_OPEN):  # something to measure
             c.add("asr-measure", "measure", "speech_input", "Not in the speech-to-text error rates tracked here",
                   "Absent from tracked FLEURS error-rate tables, leaving builders without a baseline for open speech-to-text quality.",
@@ -697,7 +737,17 @@ def _rules_speech_input(c: _Lang) -> None:
 
 
 def _rules_translation(c: _Lang) -> None:
-    """Translation: the open model and FLORES+ make every gap a launch"""
+    """Translation: the open model and FLORES+ make every gap a launch; the best measured service below the Good
+    mark, an improve card where a service sells it (otherwise the first-steps card is the one to show)"""
+    best = _best_measured(c, "mt")
+    sold = c.offered["mt"] or any(c.v(i) for i in c.tech_cfg["mt"].get("regional", []))
+    if best and best[1].value < 1 and sold:
+        _, q, ids = best
+        n = len(ids)
+        c.add("mt-improve", "improve", "mt", f"Translation into English scores about {q.figure:.0f} chrF++",
+              f"The best of {n} service{'s' if n != 1 else ''} tested on {TEST_NAMES.get(q.test_set, q.test_set)}. "
+              f"{_good_mark('mt', q.figure_unit):g} chrF++ or more counts as good.",
+              1 - q.value, ids, f"{q.figure:.0f} chrF++ into English at best, {c.available('mt')}")
     mt_n, mt_reg = c.offered["mt"], int(any(c.v(i) for i in c.tech_cfg["mt"].get("regional", [])))
     if mt_n < len(MT) and (c.v("mt_open_nllb") or mt_n or mt_reg):
         c.add("mt-vendors", "share", "mt", f"Translation is offered by {mt_n} of {len(MT)} services sold worldwide" if mt_n or not mt_reg
@@ -906,6 +956,10 @@ def _steps_variety(c: _Lang, key: str) -> list[list[str]]:
 
 def _steps_mt(c: _Lang, key: str) -> list[list[str]]:
     parallel = c.parallel
+    if key == "mt-improve":
+        return [["Collect sentence pairs", "Parallel sentences with English or another major language, across everyday topics. "
+                 + (f"{_words(parallel)} found so far." if parallel else "None found so far.")],
+                ["Retrain and compare", "Fine-tune an open model and compare against the best service on the same test set."]]
     return [["Collect sentence pairs", "Parallel sentences with English or another major language. "
              + (f"{_words(parallel)} found so far" if parallel else "None found so far")
              + ("; OLDI-Seed's 6,000 professional sentences are a clean start" if c.x["seed"] else "")

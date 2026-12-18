@@ -47,9 +47,9 @@ export const RULES = DATA.rules, RES = DATA.resources;
 DATA.facts = {};
 const LEVEL_CODE = { f: 'full', p: 'part', o: 'open', n: 'none' };
 const GAP_CODE = { n: 'none', o: 'open' };
-const QUALITY_CODE = { g: 'good', f: 'fair', l: 'low', n: 'none' };
+const QUALITY_CODE = { g: 'good', f: 'fair', l: 'low', n: 'none', x: 'na' };
 // A quality label, the same on every page: a small square in its colour and its name (ltdi/quality.py: the bands)
-const QUALITY_NAME = { good: 'Good', fair: 'Fair', low: 'Low', none: 'Not measured' };
+const QUALITY_NAME = { good: 'Good', fair: 'Fair', low: 'Low', none: 'Not measured', na: 'Not applicable' };  // na: English, for what's measured into English
 export const qualityMark = q => `<span class="ql q-${q}"><i aria-hidden="true"></i>${QUALITY_NAME[q]}</span>`;
 export const qualityKey = `<span class="ql-key"><span>Quality:</span>${['good', 'fair', 'low'].map(qualityMark).join('')}</span>`;
 // A service's counted figure for a language: { band, text: "39.5% WER" }, or undefined where it isn't measured

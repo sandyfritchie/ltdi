@@ -114,6 +114,11 @@ class CountedTests(unittest.TestCase):
         level = {i: Record("aa", i, v, "level", "", "") for i, v in (("mt_google_quality", 0.2), ("mt_azure_quality", 0.6), ("mt_open_nllb_quality", 1))}
         self.assertEqual(quality.labels({**on, **level}, cfg), {"mt": "fair", "speech_input": "none"})
 
+    def test_english_has_no_label_for_what_is_measured_into_english(self):
+        cfg = load_config()
+        on = {i: Record("en", i, 1, "bool", "", "") for i in ("mt_google", "asr_google")}
+        self.assertEqual(quality.labels(on, cfg, "en"), {"mt": "na", "speech_input": "none"})
+
     def test_low_quality_is_never_well_served(self):
         cfg = load_config()
         facts = {i: Record("aa", i, 1, "bool", "", "") for i in ("mt_google", "mt_azure", "mt_amazon", "mt_deepl")}

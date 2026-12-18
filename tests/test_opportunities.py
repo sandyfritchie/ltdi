@@ -183,6 +183,25 @@ class GateTests(unittest.TestCase):
         self.assertIn("asr-measure", self.keys(web_text_words=1e5, asr_whisper_fleurs_wer=100, asr_open_omnilingual=1))
         self.assertNotIn("asr-improve", self.keys(web_text_words=1e5, asr_whisper_fleurs_wer=100))
 
+    def test_improve_cards_follow_the_best_measured_service(self):
+        from ltdi.quality import Counted
+        def measured(i, level, figure, unit, test):
+            return {f"{i}_quality": Counted("xx", f"{i}_quality", level, "level", "", "", test_set=test, figure=figure, figure_unit=unit)}
+        def cards(fs):
+            return {o["key"]: o for o in find(fs, fold=False)}
+        # the best of the measured services sets the card, not the older Whisper figure
+        fs = {**facts(**FULL), **measured("asr_google", 0.6, 26.0, "% WER", "fleurs"), **measured("asr_amazon", 0.4, 40.0, "% WER", "fleurs")}
+        o = cards(fs)["asr-improve"]
+        self.assertEqual(o["title"], "Speech-to-text makes about 26 errors per 100 words")
+        self.assertIn("The best of 2 services tested on FLEURS", o["detail"])
+        # a Good service: no card, whatever the others score
+        fs |= measured("asr_azure", 1.0, 6.0, "% WER", "fleurs")
+        self.assertNotIn("asr-improve", cards(fs))
+        # translation gets the same card
+        fs = {**facts(**FULL), **measured("mt_google", 0.7, 50.0, "chrF++ into English", "flores")}
+        self.assertEqual(cards(fs)["mt-improve"]["title"], "Translation into English scores about 50 chrF++")
+        self.assertNotIn("mt-improve", cards({**fs, **measured("mt_azure", 1.0, 60.0, "chrF++ into English", "flores")}))
+
     def test_benchmark_count_follows_the_config(self):
         from ltdi.opportunities import LLM
         o = next(o for o in find(facts(web_text_words=1e5), fold=False) if o["key"] == "llm-measure")

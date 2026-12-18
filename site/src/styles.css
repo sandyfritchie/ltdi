@@ -623,6 +623,7 @@ a.tile:hover { border-color: var(--muted); }
 .ql i { flex: none; width: 9px; height: 9px; border-radius: 2px; background: var(--q); }
 .q-good { --q: var(--q-good); } .q-fair { --q: var(--q-fair); } .q-low { --q: var(--q-low); }
 .q-none { color: var(--muted); } .q-none i { background: none; border: 1.5px solid var(--muted); opacity: .6; }
+.q-na { color: var(--muted); } .q-na i { background: none; }  /* not applicable: the square's place kept, empty */
 .legend .ql-key { gap: 10px; } .legend .ql { gap: 5px; color: inherit; }
 /* on a technology's icon: its square in the corner, set off from the icon */
 .pv-i { position: relative; }

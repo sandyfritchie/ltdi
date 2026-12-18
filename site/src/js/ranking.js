@@ -157,7 +157,7 @@ const MARKED = ['mt', 'speech_input', 'ocr'];
 const qualityOn = (l, k) => {
   if (!MARKED.includes(k)) return null;
   const q = provider === 'All' ? l.quality[k] : bestMeasured(l, provTechIds(k))?.band;
-  return q && q !== 'none' ? q : null;
+  return q && q !== 'none' && q !== 'na' ? q : null;
 };
 const iconMark = q => q ? `<i class="qd q-${q}" aria-hidden="true"></i>` : '';
 const iconText = q => q ? `, ${qualityName(q)} quality` : '';

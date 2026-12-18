@@ -217,6 +217,11 @@ def coverage(scores: dict) -> dict:
     ]
     # how many languages have a technology listed, against how many have an independent measure of its quality (any
     # age; a published result from someone other than the provider), for the About page's caveats
+    # (LTDI's own evaluations count too)
+    from .quality import evaluations
+    evaluated: dict[str, set] = defaultdict(set)
+    for r in evaluations():
+        evaluated[r["technology"]].add(r["language"])
     quality = {}
     for key, t in dims["tech"]["technologies"].items():
         if "indicator" in t:
@@ -225,7 +230,7 @@ def coverage(scores: dict) -> dict:
         measures = [svc[i]["quality"] for i in ids if i in svc and svc[i].get("quality") and svc[i].get("quality_by") == "independent"]
         measures += [i for i in (t.get("measured") or {}) if svc.get(i, {}).get("quality_by") == "independent"]
         listed = sum(1 for c in codes if any(has(facts.get(c, {}).get(i) or {}) for i in ids))
-        measured = sum(1 for c in codes if any((facts.get(c, {}).get(i) or {}).get("value") is not None for i in measures))
+        measured = sum(1 for c in codes if c in evaluated.get(key, ()) or any((facts.get(c, {}).get(i) or {}).get("value") is not None for i in measures))
         quality[key] = [listed, measured]
     return {"n": len(codes), "meta": meta,
             "data": [[i["label"], count[k]] for k, i in dims["data"]["indicators"].items()],
@@ -355,51 +360,35 @@ def country_online_5y() -> tuple[dict[str, float], dict[str, float]]:
     return online, growth
 
 
+def quality_info() -> dict:
+    """For the About page: the bands (config/quality_bands.csv, as [technology, measure, higher is better, good, low,
+    languages]) and LTDI's evaluations: when they ran (first and last day), how many services and results."""
+    from .quality import evaluations
+    with (CONFIG / "quality_bands.csv").open(encoding="utf-8") as f:
+        bands = [[r["technology"], r["measure"], r["higher_is_better"] == "yes", float(r["good"]), float(r["low"]), r["languages"]] for r in csv.DictReader(f)]
+    ev = evaluations()
+    dates = sorted(r["run_date"] for r in ev if r["run_date"])
+    return {"bands": bands, "runs": [dates[0], dates[-1]] if dates else [], "services": len({r["service"] for r in ev}),
+            "results": len(ev), "languages": len({r["language"] for r in ev})}
+
+
 def quality_table() -> dict:
-    """Every result of LTDI's own evaluations (data/quality_scores.csv), for the Quality tab: one row per
-    language, service and test set, each with its band (g, f or l; "" for a measure without bands). Language
-    models have the published results, as their pages do: each model's BOUQuET translation, both ways
-    (data/llm_bouquet_models.csv, collectors/bouquet_results.py), and its Global PIQA accuracy
-    (data/records/parts/llm_results.csv); these rows carry the model's maker last, and a year for a date. The
-    results files and models the rows come from are listed once, in "urls" and "models", and named by their place there."""
-    from .quality import SCORES, band
-    if not SCORES.exists():
-        return {"urls": [], "models": [], "rows": []}
-    num = lambda x: float(x) if x not in ("", None) else None
+    """Every quality result (quality.all_results), compactly, for the Quality tab: one row per language, service and
+    test set, with its band (g, f or l; "" for a measure without bands). Language models' rows carry the model's
+    maker last, and a year for a date. The results files and models are listed once, in "urls" and "models", and
+    named by their place there."""
+    from .quality import all_results
     urls: list[str] = []
     models: list[str] = []
     rows = []
-    with SCORES.open(encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if r["url"] not in urls:
-                urls.append(r["url"])
-            if r["model"] not in models:
-                models.append(r["model"])
-            b = band(r["technology"], r["measure"], float(r["value"])) or ""
-            rows.append([r["language"], r["technology"], r["service"], models.index(r["model"]), r["benchmark"], r["measure"], num(r["value"]), num(r["ci95"]),
-                         r["measure_2"], num(r["value_2"]), num(r["ci95_2"]), int(r["n"]) if r["n"] else None, r["n_unit"], r["run_date"], urls.index(r["url"]), b[:1], ""])
-
-    def add(lang, model, prov, test, measure, v, measure2, v2, n, n_unit, year, url, b):
-        for x, xs in ((url, urls), (model, models)):
+    for r in all_results():
+        for x, xs in ((r["source_url"], urls), (r["model"], models)):
             if x not in xs:
                 xs.append(x)
-        rows.append([lang, "llm", "", models.index(model), test, measure, v, None, measure2, v2, None, n, n_unit, year, urls.index(url), b[:1], prov])
-    bq = DATA / "llm_bouquet_models.csv"
-    if bq.exists():
-        with bq.open(encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                v = float(r["chrf_into_english"])
-                add(r["language"], r["model"], r["provider"], "bouquet", "chrf_into_english", v, "chrf_into_language", num(r["chrf_into_language"]),
-                    int(r["n"]), "sentences", r["year"], r["url"], band("llm", "chrf_into_english", v) or "")
-    piqa = DATA / "records" / "parts" / "llm_results.csv"
-    makers = (("Claude", "anthropic"), ("Gemini", "google"), ("GPT", "openai"))
-    if piqa.exists():
-        with piqa.open(encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                if r["indicator"] == "llm_global_piqa":
-                    prov = next((p for m, p in makers if r["part"].startswith(m)), "")
-                    year = re.search(r"\d{4}", r.get("note") or "")
-                    add(r["language"], r["part"], prov, "global_piqa", "accuracy", round(float(r["value"]) * 100, 1), "", None, None, "", year.group(0) if year else "", r["url"], "")
+        llm = r["technology"] == "llm"
+        rows.append([r["language"], r["technology"], "" if llm else r["service"], models.index(r["model"]), r["test_set"], r["measure"],
+                     r["value"], r["margin_95"], r["measure_2"], r["value_2"], r["margin_95_2"], r["items"], r["item_unit"], r["run_date"],
+                     urls.index(r["source_url"]), r["quality"][:1].lower(), r["provider"] if llm else ""])
     return {"urls": urls, "models": models, "rows": rows}
 
 
@@ -518,7 +507,7 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
             # why each technology is underrepresented: a(vailability), d(ata), q(uality), or w(ell served)
             "under": "".join((l.get("under") or {}).get(t, "a" if l["levels"][t] != "full" else "w") for t in techs),
             # its quality label for each technology that has them: g(ood), f(air), l(ow), n(ot measured), - (not offered)
-            **({"ql": "".join(l["quality"].get(t, "-")[0] for t in QUALITY_LABELLED)} if l["quality"] else {}),
+            **({"ql": "".join({"na": "x"}.get(q, q[0]) for q in (l["quality"].get(t, "-") for t in QUALITY_LABELLED))} if l["quality"] else {}),
             "offers": [svc_index[i] for i in l["offers"]],
             "opportunity_count": len(opps),
             "alt": "|".join(l.get("alt_names") or []),  # other names, for search
@@ -590,7 +579,7 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
         hist = {**hist, "base": base, "values": {s: {c: v for c, v in by.items() if v != base.get(s)}
                                                  for s, by in values.items()}}
     index = {k: scores[k] for k in ("edition", "labels", "config", "services", "resources",
-                                    "opportunity_types", "teams")} | {"rules": rules}
+                                    "opportunity_types", "teams")} | {"rules": rules, "quality_info": quality_info()}
     country_names = {c["code"]: c["name"] for l in scores["languages"] for c in l["countries"] if c["code"] not in NOT_PLACES}
     index |= {"country_regions": {c: REGION_CODE[r] for c, r in country_region.items() if r in REGION_CODE},
               "country_online": country_online(), "country_pop": country_pop()}

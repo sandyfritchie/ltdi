@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import csv
 import dataclasses
+import re
 import sys
 from collections import defaultdict
 from functools import lru_cache
@@ -40,6 +41,8 @@ KEY = ("language", "service", "benchmark")
 TEST_SETS = {"mt": ("flores", "bouquet", "ntrex", "salt31"), "speech_input": ("fleurs",), "ocr": ("flores", "bouquet")}
 TEST_NAMES = {"flores": "FLORES+", "bouquet": "BOUQuET", "ntrex": "NTREX-128", "salt31": "SALT-31", "fleurs": "FLEURS"}
 UNITS = {"chrf_into_english": "chrF++ into English", "wer": "% WER", "cer": "% CER"}
+# the technologies measured by translation into English: English itself has no label for them ("na", not applicable)
+INTO_ENGLISH = ("mt", "llm")
 LLM_RESULT = "llm_bouquet_into_english"  # the best open-weight model's translation into English (collectors/bouquet_results.py)
 
 
@@ -109,21 +112,22 @@ def counted(records: list[Record], rows: list[dict] | None = None) -> list[Recor
     return list(out.values())
 
 
-def labels(facts: dict[str, Record], cfg: dict) -> dict[str, str]:
+def labels(facts: dict[str, Record], cfg: dict, code: str | None = None) -> dict[str, str]:
     """{technology: "good", "fair", "low" or "none" (not measured)} for a language, for each technology with bands
     that a commercial service offers: the best measured of those services. Language models take the best open-weight
-    model's translation into English instead (commercial ones have no published per-language results), listed or not."""
+    model's translation into English instead (commercial ones have no published per-language results), listed or not.
+    English (code "en") gets "na", not applicable, for the technologies measured into English (INTO_ENGLISH)."""
     out = {}
     for name, t in cfg["dimensions"]["tech"]["technologies"].items():
         offered = [i for i in (*t.get("consumer", []), *t.get("regional", [])) if i in facts and facts[i].value]
         if name in TEST_SETS:
             q = [facts[f"{i}_quality"].value for i in offered if f"{i}_quality" in facts]
             if offered:
-                out[name] = band_of_level(max(q)) if q else "none"
+                out[name] = "na" if code == "en" and name in INTO_ENGLISH else band_of_level(max(q)) if q else "none"
         elif name == "llm":
             f = facts.get(LLM_RESULT)
             if f or offered:
-                out[name] = band("llm", "chrf_into_english", f.value) if f else "none"
+                out[name] = "na" if code == "en" else band("llm", "chrf_into_english", f.value) if f else "none"
     return out
 
 
@@ -132,6 +136,49 @@ def shown(facts: dict[str, Record]) -> dict[str, list]:
     for the language page."""
     return {i: [band_of_level(q.value), q.figure, q.figure_unit, q.second, q.test_set, q.retrieved, q.url]
             for i, f in facts.items() if f.value and isinstance(q := facts.get(f"{i}_quality"), Counted)}
+
+
+LLM_MODELS = DATA / "llm_bouquet_models.csv"  # each model's BOUQuET translation, both ways (collectors/bouquet_results.py)
+LLM_PARTS = DATA / "records" / "parts" / "llm_results.csv"  # each model's Global PIQA accuracy (collectors/llm_results.py)
+PIQA_MAKERS = (("Claude", "anthropic"), ("Gemini", "google"), ("GPT", "openai"))
+
+
+def all_results() -> list[dict]:
+    """Every quality result the site shows, for the Quality tab and the database: LTDI's own evaluations
+    (data/quality_scores.csv), then the language models' published results, as their pages show them: each model's
+    BOUQuET translation, both ways, and its Global PIQA accuracy (as a percentage). A published result's run date
+    is its year. quality: Good, Fair or Low, or "" for a measure without bands."""
+    num = lambda x: float(x) if x not in ("", None) else None
+    out = []
+    provider = {sv["id"]: sv["provider"] for sv in services()}
+    for r in evaluations():
+        b = band(r["technology"], r["measure"], r["value"]) or ""
+        out.append({"language": r["language"], "technology": r["technology"], "service": r["service"], "provider": provider.get(r["service"], ""),
+                    "model": r["model"], "evaluated_by": "LTDI", "test_set": r["benchmark"], "measure": r["measure"], "value": r["value"],
+                    "margin_95": num(r["ci95"]), "measure_2": r["measure_2"], "value_2": num(r["value_2"]), "margin_95_2": num(r["ci95_2"]),
+                    "items": int(r["n"]) if r["n"] else None, "item_unit": r["n_unit"], "quality": b.title(), "run_date": r["run_date"],
+                    "source_url": r["url"]})
+    llm = dict(technology="llm", margin_95=None, margin_95_2=None)
+    if LLM_MODELS.exists():
+        with LLM_MODELS.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                v = float(r["chrf_into_english"])
+                out.append({**llm, "language": r["language"], "service": r["model"], "provider": r["provider"], "model": r["model"],
+                            "evaluated_by": "Meta (BOUQuET leaderboard)", "test_set": "bouquet", "measure": "chrf_into_english", "value": v,
+                            "measure_2": "chrf_into_language", "value_2": num(r["chrf_into_language"]), "items": int(r["n"]),
+                            "item_unit": "sentences", "quality": (band("llm", "chrf_into_english", v) or "").title(), "run_date": r["year"],
+                            "source_url": r["url"]})
+    if LLM_PARTS.exists():
+        with LLM_PARTS.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["indicator"] == "llm_global_piqa":
+                    year = re.search(r"\d{4}", r.get("note") or "")
+                    out.append({**llm, "language": r["language"], "service": r["part"], "model": r["part"],
+                                "provider": next((p for m, p in PIQA_MAKERS if r["part"].startswith(m)), ""),
+                                "evaluated_by": "Global PIQA authors", "test_set": "global_piqa", "measure": "accuracy",
+                                "value": round(float(r["value"]) * 100, 1), "measure_2": "", "value_2": None, "items": None, "item_unit": "",
+                                "quality": "", "run_date": year.group(0) if year else "", "source_url": r["url"]})
+    return out
 
 
 def evaluations(path: Path = SCORES) -> list[dict]:
