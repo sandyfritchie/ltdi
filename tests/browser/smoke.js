@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const BASE = process.env.SITE || 'http://localhost:8765';
 const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const VIEWS = ['/', '/#map', '/#charts', '/#opportunities', '/#plan', '/#compare', '/#compare?m=t&p=apple', '/#plan?t=mt&from=none&s=ready', '/#shortlist?codes=yo,ha',
+const VIEWS = ['/', '/#map', '/#charts', '/#opportunities', '/#plan', '/#compare', '/#compare?m=t&p=apple', '/#quality', '/#quality?t=speech_input&q=l', '/#plan?t=mt&from=none&s=ready', '/#shortlist?codes=yo,ha',
   '/#about', '/#providers', '/#download', '/#glossary', '/language/yo', '/language/en', '/language/cop', '/#opportunities-yo', '/language/xx',
   '/about', '/opportunities', '/#map?r=Africa', '/#opp-yo-llm-apps', '/#plan?s=toString', '/#opportunities-constructor'];
 const fail = [];
@@ -29,7 +29,7 @@ const fail = [];
   // growing); the first region in the first multi-select is ticked, and the block after the row is measured
   for (const width of [1280, 400, 320]) {
     const p = await b.newPage({ viewport: { width, height: 900 } });
-    for (const v of ['/', '/#map', '/#charts', '/#opportunities', '/#plan', '/#compare']) {
+    for (const v of ['/', '/#map', '/#charts', '/#opportunities', '/#plan', '/#compare', '/#quality']) {
       await p.goto(BASE + v); await p.waitForTimeout(1500);
       // the first block after the filter row, and on Ranking the table too, so a summary that grows
       // above it counts (elsewhere the blocks below change with what's filtered, as they should)
@@ -80,7 +80,7 @@ const fail = [];
   const at = async (u, want, title) => { await p.goto(BASE + u); await p.waitForTimeout(1000);
     const [path, t] = await p.evaluate(() => [location.pathname + location.hash, document.title]);
     // Plan and Compare write their settings into the address as they open (#plan?t=...)
-    if (path !== want && !(/^\/#(plan|compare)$/.test(want) && path.startsWith(want + '?'))) fail.push(`${u} ended at ${path}, not ${want}`);
+    if (path !== want && !(/^\/#(plan|compare|quality)$/.test(want) && path.startsWith(want + '?'))) fail.push(`${u} ended at ${path}, not ${want}`);
     if (title && !t.startsWith(title)) fail.push(`${u} title "${t}", not "${title}..."`); };
   await at('/language/yo', '/language/yo', 'Yoruba');
   await at('/#lang-ig', '/language/ig', 'Igbo');
@@ -176,7 +176,7 @@ const fail = [];
     await q.close();
   }
   // accessibility, both themes
-  for (const scheme of ['light', 'dark']) for (const v of ['/', '/#map', '/#charts', '/#opportunities', '/#plan', '/#compare', '/#about', '/#providers', '/language/yo', '/language/xx']) {
+  for (const scheme of ['light', 'dark']) for (const v of ['/', '/#map', '/#charts', '/#opportunities', '/#plan', '/#compare', '/#quality', '/#about', '/#providers', '/language/yo', '/language/xx']) {
     const q = await b.newPage({ viewport: { width: 1280, height: 900 }, colorScheme: scheme });
     await q.goto(BASE + v); await q.waitForTimeout(1200); await q.addScriptTag({ content: axe });
     const vs = await q.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map(x => `${x.id} (${x.impact}) x${x.nodes.length}: ${x.nodes[0].target.join(' ')}`));

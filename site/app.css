@@ -923,6 +923,12 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 .cmptab .cm-c .ql { position: relative; font-size: 12.5px; }  /* holds its screen-reader text inside the scrolling table */
 .cmptab .cm-part { font-size: 12.5px; color: var(--ink); cursor: help; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }
 
+/* Quality: the same columns, in the same widths, for every technology */
+.qtab { min-width: 1000px; } .qtab .pc-lang { width: 7.5rem; } .qtab .pc-code { width: 44px; } .qtab .qt-spk { width: 66px; } .qtab .qt-prov { width: 88px; } .qtab .qt-svc { width: 150px; }
+.qtab .qt-s { width: 82px; } .qtab .qt-ci { width: 40px; } .qtab .qt-q { width: 64px; } .qtab .qt-test { width: 70px; } .qtab .qt-date { width: 84px; }
+.plantab.qtab th, .plantab.qtab td { padding-left: 6px; padding-right: 6px; } .plantab.qtab th:first-child, .plantab.qtab td:first-child { padding-left: 12px; }
+.qtab td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; } .qtab td.pc-ln a { display: block; overflow: hidden; text-overflow: ellipsis; }
+.qtab td .ql { position: relative; font-size: 13px; }
 .plantab td.pc-src { cursor: help; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }  /* hover for the datasets */
 .plantab td { vertical-align: top; overflow-wrap: anywhere; }
 /* the language stays in view as a wide table scrolls sideways */

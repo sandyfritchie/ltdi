@@ -355,6 +355,29 @@ def country_online_5y() -> tuple[dict[str, float], dict[str, float]]:
     return online, growth
 
 
+def quality_table() -> dict:
+    """Every result of LTDI's own evaluations (data/quality_scores.csv), for the Quality tab: one row per
+    language, service and test set, each with its band (g, f or l; "" for a measure without bands). The
+    results files and models the rows come from are listed once, in "urls" and "models", and named by their place there."""
+    from .quality import SCORES, band
+    if not SCORES.exists():
+        return {"urls": [], "models": [], "rows": []}
+    num = lambda x: float(x) if x not in ("", None) else None
+    urls: list[str] = []
+    models: list[str] = []
+    rows = []
+    with SCORES.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["url"] not in urls:
+                urls.append(r["url"])
+            if r["model"] not in models:
+                models.append(r["model"])
+            b = band(r["technology"], r["measure"], float(r["value"])) or ""
+            rows.append([r["language"], r["technology"], r["service"], models.index(r["model"]), r["benchmark"], r["measure"], num(r["value"]), num(r["ci95"]),
+                         r["measure_2"], num(r["value_2"]), num(r["ci95_2"]), int(r["n"]) if r["n"] else None, r["n_unit"], r["run_date"], urls.index(r["url"]), b[:1]])
+    return {"urls": urls, "models": models, "rows": rows}
+
+
 def _dump(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
@@ -879,8 +902,10 @@ def main() -> None:
 
     src = template().replace("<!--__STATIC__-->", static_summary(scores))
     # the over-time history is only for the Charts page, so it's fetched when that opens
-    # likewise the top opportunities, for the Opportunities tab
-    for name, text in (("history", _dump(index.pop("history", None))), ("top_opportunities", _dump(table_opps(index.pop("top_opportunities", []))))):
+    # likewise the top opportunities, for the Opportunities tab,
+    # and every quality result, for the Quality tab
+    for name, text in (("history", _dump(index.pop("history", None))), ("top_opportunities", _dump(table_opps(index.pop("top_opportunities", [])))),
+                       ("quality", _dump(quality_table()))):
         build.update(text.encode())
         (SITE / "data" / f"{name}.json").write_text(text, encoding="utf-8")
     # Facts name their source by its place in the index's table, which moves between builds, so a file from
