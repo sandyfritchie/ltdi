@@ -4993,10 +4993,12 @@ function wireSearch() {
   });
   hintSearches();
 }
-// On Home, the search box's placeholder types out searches it understands, one after another, so it's plain the
-// box takes a phrase; focusing or typing stops it (it starts again on leaving the box empty), and elsewhere, or
-// with reduced motion, the box keeps its own text. Called on each view.
+// On Home, the search box's placeholder types out searches it understands, once through, so it's plain the box
+// takes a phrase, then rests on AS_DONE; focusing or typing stops it (it starts again on leaving the box empty,
+// until it has been through once), and elsewhere, or with reduced motion, the box keeps its own text. Called on
+// each view.
 const AS_HINTS = ['India no speech-to-text', 'Yoruba', 'Africa poor ASR', 'Arabic script no OCR', 'Kenya with MT no ASR', 'India good translation', 'Oceania no keyboards'];
+const AS_DONE = 'Search for languages, technologies and more';
 let asTyping = null, asHint = 0;
 function typeExamples() {
   clearTimeout(asTyping); asTyping = null;
@@ -5005,6 +5007,7 @@ function typeExamples() {
   const own = inp.getAttribute('aria-label') || 'Find anything';
   const home = () => ['', 'home'].includes(curRoute().split('?')[0]);
   if (!home() || matchMedia('(prefers-reduced-motion: reduce)').matches) { inp.placeholder = own; return; }
+  if (asHint >= AS_HINTS.length) { inp.placeholder = AS_DONE; return; }
   let n = 0, back = false;
   const tick = () => {
     if (!home() || document.activeElement === inp || inp.value) { inp.placeholder = own; asTyping = null; return; }
@@ -5012,7 +5015,7 @@ function typeExamples() {
     n += back ? -1 : 1;
     inp.placeholder = s.slice(0, n);
     if (!back && n >= s.length) { back = true; asTyping = setTimeout(tick, 1800); }
-    else if (back && n <= 0) { back = false; asHint++; asTyping = setTimeout(tick, 350); }
+    else if (back && n <= 0) { back = false; if (++asHint >= AS_HINTS.length) { inp.placeholder = AS_DONE; asTyping = null; return; } asTyping = setTimeout(tick, 350); }
     else asTyping = setTimeout(tick, back ? 25 : 65);
   };
   inp.placeholder = '';
@@ -5023,7 +5026,7 @@ function hintSearches() {
   const inp = $('#go');
   if (!inp || asWired) return;
   asWired = true;
-  inp.addEventListener('focus', () => { clearTimeout(asTyping); asTyping = null; inp.placeholder = inp.getAttribute('aria-label') || 'Find anything'; });
+  inp.addEventListener('focus', () => { clearTimeout(asTyping); asTyping = null; if (asHint < AS_HINTS.length) inp.placeholder = inp.getAttribute('aria-label') || 'Find anything'; });
   inp.addEventListener('blur', () => { if (!inp.value) typeExamples(); });
 }
 
