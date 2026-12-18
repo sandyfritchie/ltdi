@@ -5121,13 +5121,12 @@ function homeStory() {
   const share = Math.floor((DATA.served_l1_share || 0) * 20) / 20, nServed = served.length, rest = LANGS.length - nServed;
   const round = (n, to) => (Math.round(n / to) * to).toLocaleString();
   const bil = (world / 1e9).toFixed(1).replace(/\.0$/, '');
-  const nq = DATA.quality_n || 0;
   return [
-    `Over <b>7,000</b> languages are in use today by the world’s <b>${bil} billion</b> people.`,
-    `Around <b>${Math.round(share * 100)}%</b> of people have some kind of language technology in their first language, such as automatic translation, voice transcription or chatbots.`,
-    `But they speak only around <b>${Math.round(nServed / LANGS.length * 100)}%</b> of the world’s languages, about <b>${round(nServed, 10)}</b>.`,
-    `For the other <b>${round(rest, 100)}</b> languages, technology support is patchy, uneven or, in most cases, simply non-existent.`,
-    `We track <b>${LANGS.length.toLocaleString()}</b> spoken languages and the technologies that support them, with quality evaluations for <b>${nq}</b>.`,
+    `Over <b>7,000</b> languages are in use by the world’s <b>${bil} billion</b> people.`,
+    `Around <b>${Math.round(share * 100)}%</b> have access to some language technologies, like automatic translation, voice transcription or generative AI.`,
+    `But they speak only <b>${Math.round(nServed / LANGS.length * 100)}%</b> of the world’s languages, around <b>${round(nServed, 10)}</b>.`,
+    `For the other <b>${round(rest, 100)}</b> languages, support is patchy, uneven or simply non-existent.`,
+    `We track technology support and data availability for <b>${LANGS.length.toLocaleString()}</b> spoken languages.`,
   ].map(x => `<p>${x}</p>`).join('');
 }
 
