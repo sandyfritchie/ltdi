@@ -112,7 +112,7 @@ export function qualityPage(first = true) {
   }
   if (location.hash !== qtHash()) history.replaceState(history.state, '', qtHash());
   const all = qt.t === 'all' ? QD.rows : QD.rows.filter(r => r.t === qt.t);
-  const provs = [...new Set(all.map(r => r.prov))].sort((a, b) => provName(a).localeCompare(provName(b)));
+  const provs = [...new Set(all.filter(r => !r.none).map(r => r.prov))].sort((a, b) => provName(a).localeCompare(provName(b)));
   const tests = TEST_ORDER.filter(s => all.some(r => r.test === s));
   if (qt.p && !provs.includes(qt.p)) qt.p = '';
   if (qt.s && !tests.includes(qt.s)) qt.s = '';
