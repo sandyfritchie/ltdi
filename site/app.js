@@ -192,7 +192,7 @@ function setNavPhrase(fn) { navPhrase = fn; }
     const found = filtering ? (phrase ? [phrase] : []) : phrase ? (phrase.first ? [phrase, ...langHits] : [...langHits, phrase]) : langHits;
     ul._found = found; ul._active = found.length ? 0 : -1;
     ul.innerHTML = found.map((item, i) => item.hash
-      ? `<li role="option" class="pick-filter" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}"><span class="pf-tag">${item.tag || 'Filter Ranking'}</span> ${item.html} <span class="auto">${item.count.toLocaleString()} ${item.count === 1 ? 'language' : 'languages'}</span></li>`
+      ? `<li role="option" class="pick-filter" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${item.tag ? `<span class="pf-tag">${item.tag}</span> ` : ''}${item.html} <span class="auto">${item.count.toLocaleString()} ${item.count === 1 ? 'language' : 'languages'}</span></li>`
       : `<li role="option" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${esc(item.l.name)}
       <span class="auto">${item.also ? esc(item.also) : esc(item.l.autonym && item.l.autonym !== item.l.name ? item.l.autonym : '')} [${item.l.code}]</span></li>`).join('')
       || '<li class="none" aria-disabled="true">No language found</li>';
@@ -4988,8 +4988,9 @@ function wireSearch() {
     // the Ranking has, opens the Ranking
     const here = curRoute().split('?')[0], v = SEARCH_VIEWS[here];
     if (v && !f.techRules.size && !f.spkMin && !f.spkMax && (!f.provider || v.provider))
-      return { hash: rankingHash(f).replace(/^ranking/, here), tag: `Filter ${v.name}`, html: asUnderstood(f), count, first };
-    return { hash: rankingHash(f), html: asUnderstood(f), count, first };
+      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html: asUnderstood(f), count, first };
+    // the label says where a search goes only when it leaves the page: on the Ranking, none
+    return { hash: rankingHash(f), tag: here === 'ranking' ? '' : 'Filter Ranking', html: asUnderstood(f), count, first };
   });
   hintSearches();
 }

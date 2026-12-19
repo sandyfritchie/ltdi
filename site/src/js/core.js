@@ -195,7 +195,7 @@ export function setNavPhrase(fn) { navPhrase = fn; }
     const found = filtering ? (phrase ? [phrase] : []) : phrase ? (phrase.first ? [phrase, ...langHits] : [...langHits, phrase]) : langHits;
     ul._found = found; ul._active = found.length ? 0 : -1;
     ul.innerHTML = found.map((item, i) => item.hash
-      ? `<li role="option" class="pick-filter" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}"><span class="pf-tag">${item.tag || 'Filter Ranking'}</span> ${item.html} <span class="auto">${item.count.toLocaleString()} ${item.count === 1 ? 'language' : 'languages'}</span></li>`
+      ? `<li role="option" class="pick-filter" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${item.tag ? `<span class="pf-tag">${item.tag}</span> ` : ''}${item.html} <span class="auto">${item.count.toLocaleString()} ${item.count === 1 ? 'language' : 'languages'}</span></li>`
       : `<li role="option" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${esc(item.l.name)}
       <span class="auto">${item.also ? esc(item.also) : esc(item.l.autonym && item.l.autonym !== item.l.name ? item.l.autonym : '')} [${item.l.code}]</span></li>`).join('')
       || '<li class="none" aria-disabled="true">No language found</li>';

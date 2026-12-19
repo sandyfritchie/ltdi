@@ -362,8 +362,9 @@ export function wireSearch() {
     // the Ranking has, opens the Ranking
     const here = curRoute().split('?')[0], v = SEARCH_VIEWS[here];
     if (v && !f.techRules.size && !f.spkMin && !f.spkMax && (!f.provider || v.provider))
-      return { hash: rankingHash(f).replace(/^ranking/, here), tag: `Filter ${v.name}`, html: asUnderstood(f), count, first };
-    return { hash: rankingHash(f), html: asUnderstood(f), count, first };
+      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html: asUnderstood(f), count, first };
+    // the label says where a search goes only when it leaves the page: on the Ranking, none
+    return { hash: rankingHash(f), tag: here === 'ranking' ? '' : 'Filter Ranking', html: asUnderstood(f), count, first };
   });
   hintSearches();
 }
