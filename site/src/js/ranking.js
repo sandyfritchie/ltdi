@@ -300,7 +300,7 @@ export function rankSummary(ls) {
 export const altNames = l => l._alt ??= (l.alt ? l.alt.split('|') : []);
 // and by a variety's name ("Egba" finds Yoruba): a word of it starting with what's typed, three letters or more
 export const varNames = l => l.vn ? (l._vn ??= l.vn.split(';').sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))) : [];
-export const varHit = (l, q) => q.length >= 3 ? varNames(l).find(v => v.toLowerCase().split(/[\s:'-]+/).some(w => w.startsWith(q)) || v.toLowerCase().startsWith(q)) : undefined;
+export const varHit = (l, q) => q.length >= 3 ? varNames(l).find(v => v.toLowerCase().split(/[\s:'\/-]+/).some(w => w.startsWith(q)) || v.toLowerCase().startsWith(q)) : undefined;
 export const matches = (l, q) => [l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
   || altNames(l).some(a => a.toLowerCase().includes(q)) || !!varHit(l, q);
 const altHit = (l, q) => q && ![l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))

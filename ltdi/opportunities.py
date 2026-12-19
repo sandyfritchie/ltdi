@@ -452,7 +452,7 @@ def _va_needs(f: dict[str, Record], x: dict, offered: dict) -> list[list[str]]:
     asr = load_config()["dimensions"]["tech"]["technologies"]["speech_input"]
     got = [q for i in dict.fromkeys([*asr.get("consumer", []), *asr.get("regional", []), *asr.get("open", [])])
            if _v(f, i) and isinstance(q := f.get(f"{i}_quality"), Counted) and q.figure is not None]
-    best = max(got, key=lambda q: q.value, default=None)
+    best = max(got, key=lambda q: (q.value, -q.figure), default=None)  # ties below Low: the lower error rate
     if not (offered.get("speech_input") or x["speech_input"]):
         rows.append(["Build speech-to-text", "No open or commercial speech-to-text model found."])
     elif best:
@@ -699,7 +699,8 @@ def _best_measured(c: _Lang, tech: str) -> tuple[str, Counted, list[str]] | None
            if c.v(i) and isinstance(q := c.f.get(f"{i}_quality"), Counted) and q.figure is not None]
     if not got:
         return None
-    i, q = max(got, key=lambda x: x[1].value)
+    # value is the place within the bands, 0 for all below Low: ties go to the better figure (lower for error rates)
+    i, q = max(got, key=lambda x: (x[1].value, -x[1].figure if x[1].figure_unit in ("% WER", "% CER") else x[1].figure))
     return i, q, [j for j, _ in got]
 
 
@@ -1092,8 +1093,9 @@ def _merge_improve(out: list[dict]) -> list[dict]:
         if i.get("best"):
             m["fact"] = f"{m['gap_text']}, {i['best']}"
         m["steps"] = i["steps"] + [st for st in m["steps"] if st[0].startswith("Launch on")]
-        for k in ("checked", "evidence", "starter"):
+        for k in ("checked", "evidence", "starter", "teams"):
             m[k] = list(dict.fromkeys(m[k] + i[k]))
+        m["size"] = max(m["size"], i["size"], key="S M L XL".split().index)  # its steps now include the improve card's
         gone.add(imp)
     return [o for o in out if o["key"] not in gone]
 
@@ -1230,10 +1232,13 @@ def _test_results() -> dict[tuple[str, str, str], list[dict]]:
     return out
 
 
-def _best_size(code: str | None, indicator: str) -> str | None:
+def _best_size(code: str | None, indicator: str, facts: dict | None = None) -> str | None:
+    """Of the services that offer the language, as the improve rules count them (a figure for one not listed as
+    offering it, like an open model run on it anyway, would disagree with the card's own best)"""
     if not code or indicator not in _TEST_OF:
         return None
-    rs = _test_results().get((code, *_TEST_OF[indicator]))
+    rs = [r for r in _test_results().get((code, *_TEST_OF[indicator]), [])
+          if facts is None or (_v(facts, r["service"]) and isinstance(facts.get(f"{r['service']}_quality"), Counted))]
     if not rs:
         return None
     m = rs[0]["measure"]
@@ -1242,11 +1247,12 @@ def _best_size(code: str | None, indicator: str) -> str | None:
     return f"Best chrF++: {max(r['value'] for r in rs):.1f}"
 
 
-def starter_kit(o: dict, facts: dict[str, Record], code: str | None = None) -> list[dict]:
+def starter_kit(o: dict, facts: dict[str, Record], code: str | None = None, offered: dict[str, Record] | None = None) -> list[dict]:
+    """offered: the facts the card itself was found from (which services offer the language), for test-set results"""
     res = resources()
     return [{"indicator": i, "name": res[i]["name"], "what": res[i]["what"], "licence": res[i]["licence"],
              "commercial": res[i].get("commercial", ""),
-             "link": res[i]["link"], "size": _best_size(code, i) or _size(facts[i])} for i in o["starter"] if i in res and i in facts
+             "link": res[i]["link"], "size": _best_size(code, i, offered or facts) or _size(facts[i])} for i in o["starter"] if i in res and i in facts
             and o.get("technology") not in res[i].get("not_for", "").split()]  # its terms or recordings rule out that use
 
 

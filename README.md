@@ -241,7 +241,7 @@ Dataset locations come from `data/dataset_access.csv` (`tools/access_ids.py`, mo
 | Type | Meaning |
 | --- | --- |
 | Share or ship | Launch the product, or open up what exists |
-| Improve | Support exists, but quality lags |
+| Improve | Support exists, but quality lags (where services are also missing, this joins the share card for that technology: one card, its figure the best measured, its steps the improve card's then the launch) |
 | Collect | Underlying data is scarce |
 
 `Priority = reach × gap × need × weight`, where `reach = max(0, log10(potential users) − 4)`, `need = 1 − current_score` (counting commercial and regional services only on share/improve cards, never open models), and `weight` is the technology's index weight (`1` for data collection). Missing benchmarks and locale data do not generate standalone cards; they fold into the "Still needed" list of the technology they block (`FOLD`). Unserved main technologies without another rule get a first-step card (`FIRST`).
