@@ -808,6 +808,8 @@ async function oppDetail(id) {
     return `<tr><td><a href="${safeUrl(f.url.split(' ')[0])}" target="_blank" rel="noopener">${esc(name)}</a></td><td${yn}>${esc(v)}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td><td>${esc(f.note || '')}</td></tr>`;
   }).join('');
   const needs = o.steps && o.steps.length ? o.steps : [[o.gap_text || o.title, o.missing], ...(o.also || [])];  // practical steps
+  const measured = await qualityTableFor(l, o.technology);  // the technology's quality results (the Quality tab's)
+  if (curRoute() !== r) return;
   $('#view').innerHTML = `
     <button type="button" class="back" id="back">← Back to ${esc(l.name)}</button>
     <div class="opp-hero" style="--c:var(--opp)">
@@ -816,6 +818,7 @@ async function oppDetail(id) {
       <div class="opp-foot"><span></span><button type="button" class="chip" id="copylink">Copy link</button></div>
     </div>
     <h3 class="panel-h">Ready to use</h3>${kit}
+    ${measured ? `<h3 class="panel-h">Quality measured</h3>${measured}` : ''}
     <h3 class="panel-h">Still needed</h3><div class="tablebox"><table class="otab">
       <thead><tr><th>Step</th><th>Notes</th></tr></thead>
       <tbody>${needs.map(([g, w]) => `<tr><td>${esc(g)}</td><td>${esc(w)}</td></tr>`).join('')}</tbody></table></div>
@@ -4507,6 +4510,21 @@ function prepare(d) {
   // English has no translation results, since translation is measured into English: one row says so
   if (BY.en) rows.push({ l: BY.en, t: 'mt', svc: '', prov: '', model: '', test: '', measure: '', v: null, ci: null, v2: null, date: '', band: 'na', none: true });
   return { rows };
+}
+
+// A language's results for one technology, best first, as a table for its opportunity cards ('' if none)
+const QUALITY_TECHS = new Set(QT.slice(1));
+async function qualityTableFor(l, t) {
+  if (!QUALITY_TECHS.has(t)) return '';
+  const d = await qualityData();
+  const rs = d ? d.rows.filter(r => r.l === l && r.t === t && !r.none) : [];
+  if (!rs.length) return '';
+  const rank = r => r.band ? band3(r) : 3, score = r => qtBetter(r, r.v) ?? -1e9;
+  rs.sort((a, b) => rank(a) - rank(b) || score(b) - score(a) || provName(a.prov).localeCompare(provName(b.prov)));
+  const one = r => `<tr><td>${esc(provName(r.prov))}</td><td>${esc(svcName(r.svc))}</td><td class="num nw">${t === 'mt' || t === 'llm' && r.measure !== 'accuracy' ? `${r.v.toFixed(1)} chrF++` : t === 'langid' ? `F1 ${r.v.toFixed(1)}` : fmt(r, r.v, true)}</td>`
+    + `<td class="nw">${r.band ? `<span class="ql q-${r.band}"><i aria-hidden="true"></i>${qualityName(r.band)}</span>` : '<span class="muted">—</span>'}</td><td class="nw">${TEST_NAME[r.test] || esc(r.test)}</td><td class="nw">${showDate(r.date)}</td></tr>`;
+  return `<div class="tablebox"><table class="otab"><thead><tr><th>Provider</th><th>Service</th><th class="num">Score</th><th>Quality</th><th>Test set</th><th>Run</th></tr></thead>
+    <tbody>${rs.map(one).join('')}</tbody></table></div>`;
 }
 
 // name: a language's name typed in the search box, which narrows the table as on the Ranking (as typed, for the box)

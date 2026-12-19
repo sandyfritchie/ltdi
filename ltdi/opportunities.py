@@ -911,9 +911,11 @@ def _steps_asr(c: _Lang, key: str) -> list[list[str]]:
                   + (f"{_hours(cv)} found in open datasets so far." if cv else "None found in tracked open datasets yet.")])
     if key == "asr-collect":
         return s
-    s.append(["Test on FLEURS", "FLEURS provides read speech in this language as a shared benchmark for word error rate."]
-             if c.v("speech_fleurs") else
-             ["Create a test set", "A few hours of held-out speech from separate speakers to measure word error rate."])
+    # already measured here (LTDI's own results, shown on the card): no step to measure it again
+    if not _best_measured(c, "speech_input"):
+        s.append(["Test on FLEURS", "FLEURS provides read speech in this language as a shared benchmark for word error rate."]
+                 if c.v("speech_fleurs") else
+                 ["Create a test set", "A few hours of held-out speech from separate speakers to measure word error rate."])
     if key == "asr-measure":
         return s
     if key == "asr-improve":
@@ -964,8 +966,9 @@ def _steps_mt(c: _Lang, key: str) -> list[list[str]]:
              + (f"{_words(parallel)} found so far" if parallel else "None found so far")
              + ("; OLDI-Seed's 6,000 professional sentences are a clean start" if c.x["seed"] else "")
              + "; a million or more builds a reliable model."],
-            ["Test on FLORES+", "FLORES+ provides professionally translated sentences as a shared quality benchmark."] if c.x["flores"] else
-            ["Create a test set", "A few thousand professionally translated held-out sentences."],
+            *([] if _best_measured(c, "mt") else  # already measured here: no step to measure it again
+              [["Test on FLORES+", "FLORES+ provides professionally translated sentences as a shared quality benchmark."] if c.x["flores"] else
+               ["Create a test set", "A few thousand professionally translated held-out sentences."]]),
             ["Train and test a model", "Fine-tuning an open multilingual model is the usual start"
              + (" (NLLB-200 covers it under a non-commercial licence)." if c.v("mt_open_nllb") else ".")],
             c.launch("mt", "translation services")]

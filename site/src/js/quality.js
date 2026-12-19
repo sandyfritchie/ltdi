@@ -49,6 +49,21 @@ function prepare(d) {
   return { rows };
 }
 
+// A language's results for one technology, best first, as a table for its opportunity cards ('' if none)
+const QUALITY_TECHS = new Set(QT.slice(1));
+export async function qualityTableFor(l, t) {
+  if (!QUALITY_TECHS.has(t)) return '';
+  const d = await qualityData();
+  const rs = d ? d.rows.filter(r => r.l === l && r.t === t && !r.none) : [];
+  if (!rs.length) return '';
+  const rank = r => r.band ? band3(r) : 3, score = r => qtBetter(r, r.v) ?? -1e9;
+  rs.sort((a, b) => rank(a) - rank(b) || score(b) - score(a) || provName(a.prov).localeCompare(provName(b.prov)));
+  const one = r => `<tr><td>${esc(provName(r.prov))}</td><td>${esc(svcName(r.svc))}</td><td class="num nw">${t === 'mt' || t === 'llm' && r.measure !== 'accuracy' ? `${r.v.toFixed(1)} chrF++` : t === 'langid' ? `F1 ${r.v.toFixed(1)}` : fmt(r, r.v, true)}</td>`
+    + `<td class="nw">${r.band ? `<span class="ql q-${r.band}"><i aria-hidden="true"></i>${qualityName(r.band)}</span>` : '<span class="muted">—</span>'}</td><td class="nw">${TEST_NAME[r.test] || esc(r.test)}</td><td class="nw">${showDate(r.date)}</td></tr>`;
+  return `<div class="tablebox"><table class="otab"><thead><tr><th>Provider</th><th>Service</th><th class="num">Score</th><th>Quality</th><th>Test set</th><th>Run</th></tr></thead>
+    <tbody>${rs.map(one).join('')}</tbody></table></div>`;
+}
+
 // name: a language's name typed in the search box, which narrows the table as on the Ranking (as typed, for the box)
 const qt = { t: 'all', p: '', s: '', q: '', o: 'spk', d: -1, n: 100, name: '' };
 function qtHash() {
