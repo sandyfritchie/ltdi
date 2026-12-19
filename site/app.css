@@ -131,11 +131,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* The header, on every page: the title small at the left, the search box wide beside it, then Tools (every view
    but About, in a menu) and About */
-header.mast { display: grid; grid-template-columns: minmax(10em, 1fr) minmax(0, 2.4fr) auto; align-items: center; gap: 12px 28px;
+header.mast { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 24px;
   border-bottom: 1px solid var(--rule); padding-bottom: 16px; }
 .eyebrow { font: 500 12px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 h1 { font: 800 clamp(30px, 5vw, 50px)/1.02 var(--font-display); font-stretch: 78%; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
-.mast h1 { font-size: 20px; line-height: 1.1; font-stretch: 85%; letter-spacing: 0; }
+.mast h1 { font-size: 20px; line-height: 1.1; font-stretch: 85%; letter-spacing: 0; max-width: 10.5em; }  /* two lines, so the search box has the room */
 h1 a.home { color: inherit; text-decoration: none; }
 .lede { max-width: 66ch; margin: 0; color: var(--muted); }
 .w { color: var(--writing); } .d { color: var(--data); } .t { color: var(--tech); }

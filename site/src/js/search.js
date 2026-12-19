@@ -362,13 +362,13 @@ export function wireSearch() {
 // each view.
 // each in plain English, then the short way
 const AS_HINTS = [
-  'languages with over 10m speakers and no chatbots, or >10m no chatbots',
-  'languages in Nigeria in the data only tier, or Nigeria data only tier',
-  'Cyrillic-script languages without text-to-speech, or Cyrillic no TTS',
-  'languages in Australia with fewer than 100 speakers, or Australia <100',
+  'languages with 10m+ speakers and no chatbots, or >10m no chatbots',
+  'Nigerian languages in the data only tier, or Nigeria data only tier',
+  'Cyrillic languages with no text-to-speech, or Cyrillic no TTS',
+  'languages in Australia with under 100 speakers, or Australia <100',
   'Turkic languages with good speech-to-text, or Turkic good ASR',
-  'languages in Mexico with 100k-1m speakers, or Mexico 100k-1m',
-  "languages in Africa that don't have machine translation, or Africa no MT",
+  'Mexican languages with 100k-1m speakers, or Mexico 100k-1m',
+  'African languages with no machine translation, or Africa no MT',
 ];
 const AS_DONE = 'Search for languages, technologies and more';
 let asTyping = null, asHint = 0;
