@@ -3,7 +3,7 @@ import {
   $, flash, BY, CFG, DATA, big, csvText, dataLinks, safeUrl, download, L, LANGS, LH, REGION_INFO, REGION_OF, REGION_PARENT, regionLine, TOP, countryPool, curRoute, curView, dict, esc, go, navBox, need,
   people, showValue, tierOf, topOpps
 } from './core.js';
-import { TIER_KEYS, msel, pctBand, tierPicker, tierSel, wireMsel, inSpk, setSpkRange, spkMax, spkMin, spkPicker, wireSpk } from './ranking.js';
+import { TIER_KEYS, msel, pctBand, tierPicker, tierSel, wireMsel, inSpk, setSpkRange, spkMax, spkMin, spkPicker, wireSpk, spkUnknown } from './ranking.js';
 import { COMMERCIAL, ROLE_OF, SVC, TICON, TW, brief, flagLabels, fmtDay } from './language.js';
 import { AREAS, GEO, onMap, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
@@ -40,7 +40,7 @@ export const inScript = l => !scriptSel.size || l._sc.some(s => scriptSel.has(s)
 // region, country, tier, family and script together (the sets are shared by every page)
 export const inView = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0])) && inFamily(l) && inScript(l) && inSpk(l);
 // whether any of the shared filters is on, and taking them all off (each page's Reset filters)
-export const anyFilter = () => !!(regionSel.size || countrySel.size || tierSel.size || famSel.size || scriptSel.size || spkMin || spkMax);
+export const anyFilter = () => !!(regionSel.size || countrySel.size || tierSel.size || famSel.size || scriptSel.size || spkMin || spkMax || spkUnknown);
 export function clearFilters() { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); famSel.clear(); scriptSel.clear(); setSpkRange(0, 0); }
 export const COUNTRY_NAMES = dict(Object.entries(DATA.country_names || {}));
 // A rank, with "=" where languages share a score (and so a rank): "=1,914"

@@ -81,7 +81,7 @@ export function planFromHash(h) {
   pruneCountries();
   if (q.has('tier') || full) { tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k)); }
   famScriptFromParams(q, full);
-  if (q.has('smin') || q.has('smax') || full) setSpkRange(parseInt(q.get('smin') || '0', 10), parseInt(q.get('smax') || '0', 10));
+  if (q.has('smin') || q.has('smax') || q.has('su') || full) setSpkRange(parseInt(q.get('smin') || '0', 10), parseInt(q.get('smax') || '0', 10), q.get('su') === '1');
 }
 function planHash() {
   const q = new URLSearchParams({ t: plan.t });

@@ -88,8 +88,8 @@ export function wireMsel(wrap, make, sel, size, draw) {
 export const techRules = new Map();  // tech -> 'off' | 'pale' | 'on' | 'gap' | 'good' | 'fair' | 'low' | 'nm'
 export const QUALITY_RULES = ['good', 'fair', 'low', 'nm'];
 export const setTechRules = entries => { techRules.clear(); for (const [k, st] of entries) techRules.set(k, st); };
-export let spkMin = 0, spkMax = 0;
-export const setSpkRange = (lo, hi) => { spkMin = lo || 0; spkMax = hi || 0; };
+export let spkMin = 0, spkMax = 0, spkUnknown = false;  // a range, or the languages with no speaker count
+export const setSpkRange = (lo, hi, unknown = false) => { spkMin = lo || 0; spkMax = hi || 0; spkUnknown = unknown; };
 export const TECH_STATES = [['on', 'Offered'], ['pale', 'Open source only'], ['off', 'None found']];
 export const RULE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial', good: 'good quality', fair: 'fair quality', low: 'low quality', nm: 'not measured' };
 export const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models',
@@ -114,26 +114,25 @@ export const matchTechRule = (l, k, want, p = 'All') => {
   return st === want;
 };
 const inTech = l => [...techRules].every(([k, st]) => matchTechRule(l, k, st, provider));
-export const inSpk = l => (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (vSpk(l) || 0) <= spkMax);
+// an upper limit only counts languages with a count (0–10 isn't the ones with none)
+export const inSpk = l => spkUnknown ? !l.speakers : (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (!!l.speakers && (vSpk(l) || 0) <= spkMax));
 const spkNum = n => n >= 1e6 && n % 1e6 === 0 ? `${n / 1e6}M` : n >= 1e3 && n % 1e3 === 0 ? `${n / 1e3}K` : people(n);
-export const spkRangeText = () => spkMin && spkMax ? `${spkNum(spkMin)}–${spkNum(spkMax)} speakers`
-  : spkMin ? `${spkNum(spkMin)}+ speakers` : spkMax ? `≤ ${spkNum(spkMax)} speakers` : '';
-// The speakers filter in the panel: at least 100M, 10M... (the largest languages) or at most 10, 100... (the
-// smallest); a range set by a search ("1m-10m") shown as it is
-const SPK_MIN = [1e8, 1e7, 1e6, 1e5, 1e4, 1e3, 100], SPK_MAX = [10, 100, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8];
+export const spkRangeText = () => spkUnknown ? 'Unknown speaker count' : spkMin && spkMax ? `${spkNum(spkMin)}–${spkNum(spkMax)} speakers`
+  : spkMin ? `${spkNum(spkMin)}+ speakers` : spkMax ? `0–${spkNum(spkMax)} speakers` : '';
+// The speakers filter in the panel: 100M+ down to 10+, 0–10 (extinct or nearly) and no count; a range set by a
+// search ("1m-10m") shown as it is
+const SPK_MIN = [1e8, 1e7, 1e6, 1e5, 1e4, 1e3, 100, 10];
 export function spkPicker() {
-  const cur = spkMin && !spkMax ? `min:${spkMin}` : spkMax && !spkMin ? `max:${spkMax}` : spkMin ? 'cur' : '';
-  const opt = (v, t) => `<option value="${v}"${v === cur ? ' selected' : ''}>${t}</option>`;
-  const listed = !cur || SPK_MIN.some(n => cur === `min:${n}`) || SPK_MAX.some(n => cur === `max:${n}`);
-  return `<select id="spksel" aria-label="Speakers">${opt('', 'All speaker counts')}${listed ? '' : `<option value="${cur}" selected>${esc(spkRangeText())}</option>`}`
-    + `<optgroup label="At least">${SPK_MIN.map(n => opt(`min:${n}`, `${spkNum(n)}+ speakers`)).join('')}</optgroup>`
-    + `<optgroup label="At most">${SPK_MAX.map(n => opt(`max:${n}`, `≤ ${spkNum(n)} speakers`)).join('')}</optgroup></select>`;
+  const cur = spkUnknown ? 'unknown' : spkMin && !spkMax ? `min:${spkMin}` : spkMax && !spkMin ? `max:${spkMax}` : spkMin ? 'cur' : '';
+  const opts = [['', 'All speaker counts'], ...SPK_MIN.map(n => [`min:${n}`, `${spkNum(n)}+ speakers`]), ['max:10', '0–10 speakers'], ['unknown', 'Unknown speaker count']];
+  return `<select id="spksel" aria-label="Speakers">${opts.some(([v]) => v === cur) ? '' : `<option value="${cur}" selected>${esc(spkRangeText())}</option>`}`
+    + opts.map(([v, t]) => `<option value="${v}"${v === cur ? ' selected' : ''}>${t}</option>`).join('') + '</select>';
 }
 export function wireSpk(wrap, draw) {
   // drawn again once the change has reached the panel's listeners (which count the filters on)
   $(`#${wrap} select`).onchange = e => {
     const [k, n] = e.target.value.split(':');
-    if (k !== 'cur') setSpkRange(k === 'min' ? +n : 0, k === 'max' ? +n : 0);
+    if (k !== 'cur') setSpkRange(k === 'min' ? +n : 0, k === 'max' ? +n : 0, k === 'unknown');
     draw();
     setTimeout(() => { const w = $(`#${wrap}`); if (w) { w.innerHTML = spkPicker(); wireSpk(wrap, draw); } });
   };
@@ -340,7 +339,7 @@ function notHere() {
   const list = xs => xs.length > 3 ? `${xs.slice(0, 2).join(', ')} and ${xs.length - 2} others` : xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0] || '';
   const places = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c] || c.toUpperCase()) : [...regionSel];
   const tiers = TIER_KEYS.filter(([k]) => tierSel.has(k)).map(([, t]) => t);
-  const rest = famSel.size || scriptSel.size || techRules.size || spkMin || spkMax || provider !== 'All' || showGaps;
+  const rest = famSel.size || scriptSel.size || techRules.size || spkMin || spkMax || spkUnknown || provider !== 'All' || showGaps;
   return `${tiers.length ? ` in the ${list(tiers)} tier${tiers.length > 1 ? 's' : ''}` : ''}${places.length ? ` in ${list(places)}` : ''}${rest ? ' with these filters' : ''}`;
 }
 // The key for the last column: opportunities, or the chosen provider's support

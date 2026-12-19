@@ -277,7 +277,7 @@ export function matchesSearch(f) {
     && (!f.family.size || f.family.has(String(l._gp[0])))
     && (!f.script.size || l._sc.some(s => f.script.has(s)))
     && (!f.spkMin || asSpkInView(l, f) >= f.spkMin)
-    && (!f.spkMax || asSpkInView(l, f) <= f.spkMax)
+    && (!f.spkMax || (!!l.speakers && asSpkInView(l, f) <= f.spkMax))  // as the Ranking: an upper limit only counts known counts
     && [...f.techRules].every(([k, st]) => matchTechRule(l, k, st, f.provider || 'All'));
 }
 
