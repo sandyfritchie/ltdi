@@ -2435,14 +2435,6 @@ function onMap(l) { return mapMajors || !MAP_MAJORS.has(l.code) || l.code === ma
 let mapView = null;  // the map's zoom, kept while the map page redraws (switching areas and dots, say)
 // Map view: the areas where languages are spoken, shaded by tier (Glottography), or a dot per language
 let mapMode = 'areas';
-// The map's colours: each language's tier, or its quality label for one technology (ltdi/quality.py: labels),
-// with Not offered for a language no labelled service offers
-let mapColour = 'tier';
-const MAP_COLOURS = [['tier', 'Tier'], ['mt', 'Translation quality'], ['speech_input', 'Speech-to-text quality'], ['ocr', 'Text recognition quality'], ['llm', 'Language model quality']];
-const QKEYS = ['good', 'fair', 'low', 'nm', 'na', 'nil'];  // nm: not measured ('none' is the land with no area, in the shares)
-const QLABEL = { good: 'Good', fair: 'Fair', low: 'Low', nm: 'Not measured', na: 'Not applicable', nil: 'Not offered' };
-const QCOL = { good: '--q-good', fair: '--q-fair', low: '--q-low', nm: '--t-ln', na: '--land', nil: '--t-none' };  // na: English, uncoloured, for what's measured into English
-const QTECH = { mt: 'Translation', speech_input: 'Speech-to-text', ocr: 'Text recognition', llm: 'Language models' };
 let AREAS = GEO && GEO.areas;  // embedded with the basemap
 // Natural Earth 50m outlines (data/borders.json), fetched the first time the map is zoomed to chosen
 // countries; until they arrive the world map's own (110m) are drawn, then the map redraws in place
@@ -2515,10 +2507,8 @@ const keyCols = () => {
   const unscored = GEO ? Math.max(0, GEO.points.length - LANGS.length) : 99999;
   const slot = (t, n) => Math.ceil(12 + 6 + w(t) + 6 + n + 4);  // dot, label, number, a little to spare
   const last = Math.max(slot('No mapped area', w('100%')), slot('Not scored', w(unscored.toLocaleString())));
-  // the tiers' slots and the quality labels' in the same places, each as wide as the wider of the two
   const tiers = [...TIER_KEYS.map(([c]) => slot(TIER_LABEL[c], num(c))), last];
-  const quality = [...QKEYS.map(c => slot(QLABEL[c], Math.max(w('100%'), w(LANGS.length.toLocaleString())))), last];
-  return `grid-template-columns: ${tiers.map((x, i) => Math.max(x, quality[i] || 0)).map(x => `minmax(0, ${x}fr)`).join(' ')}`;
+  return `grid-template-columns: ${tiers.map(x => `minmax(0, ${x}fr)`).join(' ')}`;
 };
 function mapSection() {
   if (!GEO) return '';
@@ -2532,23 +2522,20 @@ function mapSection() {
   const r0 = Math.max(1.7, 0.9 / px), rs = many ? Math.max(3, 2.2 / px) : Math.max(6.5, 4.5 / px), sw = many ? Math.max(0.6, 0.5 / px) : Math.max(1.6, 1.1 / px);
   mapR = { r0, rs, sw };
   const bgPath = bgDots(bg, r0);
-  // coloured by tier, or by one technology's quality label (the provider filter is for the Charts)
-  const Q = mapColour !== 'tier';
-  const val = l => l.ltdi, tierKey = Q ? l => ({ none: 'nm' })[l.quality[mapColour]] || l.quality[mapColour] || 'nil' : l => tierOf(l)[0];
-  const colour = c => Q ? QCOL[c] : TIERC[c];
-  const tip = l => `LTDI ${l.ltdi.toFixed(3)} · ${tierOf(l)[1]} · rank ${rankLabel(l)}${Q ? `<br>${QTECH[mapColour]}: ${QLABEL[tierKey(l)]}` : ''}`;
+  // coloured by tier (the provider filter is for the Charts)
+  const val = l => l.ltdi, tierKey = l => tierOf(l)[0];
+  const colour = c => TIERC[c];
+  const tip = l => `LTDI ${l.ltdi.toFixed(3)} · ${tierOf(l)[1]} · rank ${rankLabel(l)}`;
   const dots = LANGS.filter(l => pt[l.code] && onMap(l)).sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || val(a) - val(b)).map(l => {
     const c = tierKey(l), p = pt[l.code];
     // out of the tab order (thousands of dots): from the keyboard, the search box above finds a language here
-    return `<a href="${LH(l.code)}" tabindex="-1"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${colour(c)})" stroke="var(${c === 'nil' ? '--t-none-edge' : '--surface'})" stroke-width="${sw.toFixed(1)}"
+    return `<a href="${LH(l.code)}" tabindex="-1"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${colour(c)})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"
       opacity="${inView(l) ? 1 : 0.25}" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/></a>`;
   }).join('');
-  const keys = Q ? QKEYS.filter(k => k !== 'na' || mapColour === 'mt' || mapColour === 'llm') : TIER_KEYS.map(([k]) => k);
+  const keys = TIER_KEYS.map(([k]) => k);
   const counts = Object.fromEntries(keys.map(k => [k, 0]));
   LANGS.filter(l => inView(l) && onMap(l)).forEach(l => counts[tierKey(l)]++);  // as drawn: the big languages too only when shown
-  const legendLabels = Q ? QLABEL : TIER_LABEL;
-  // the slots the tiers' key has and the quality key hasn't, kept empty so the key is the same height
-  const spare = '<span aria-hidden="true">&nbsp;</span>'.repeat(TIER_KEYS.length - keys.length);
+  const legendLabels = TIER_LABEL;
   const areasOn = mapMode === 'areas' && AREAS;
   const toggle = AREAS ? `<div class="chips mapmode" role="group" aria-label="Map view">
       <button type="button" class="chip" data-mode="areas" aria-pressed="${!!areasOn}">Areas</button>
@@ -2566,15 +2553,13 @@ function mapSection() {
     const drawn = withArea.sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || order[tierKey(a)] - order[tierKey(b)] || (AREAS.area[b.code] || 0) - (AREAS.area[a.code] || 0));
     const top = new Map(drawn.map(l => [AREAS.paths[l.code], l.code]));
     layer = `<g class="areas${mapFocus ? ' focusing' : ''}">${drawn.filter(l => top.get(AREAS.paths[l.code]) === l.code).map(l =>
-      `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${colour(tierKey(l))})" fill-opacity="0.5"${tierKey(l) === 'nil' ? ' style="fill-opacity:var(--t-nil-op, 0.5)"' : ''} data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/>`).join('')}</g>`;
+      `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${colour(tierKey(l))})" fill-opacity="0.5" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/>`).join('')}</g>`;
     const sh = tierLandShares(withArea, tierKey, frame && frame.outline, keys), pct = v => v == null ? '' : `<span class="n">${v > 0 && v < 0.01 ? '<1' : Math.round(v * 100)}%</span>`;
-    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})${c === 'nil' || c === 'na' ? ';box-shadow:inset 0 0 0 1px var(--t-none-edge)' : ''}"></i>${legendLabels[c]}${sh ? pct(sh[c]) : ''}</span>`).join('')}${spare}
+    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})"></i>${legendLabels[c]}${sh ? pct(sh[c]) : ''}</span>`).join('')}
       ${sh ? `<span><i class="dot" style="background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>No mapped area${pct(sh.none)}</span>` : ''}`;
   } else {
-    // by quality, the languages not scored are among those not offered, drawn the same
-    if (Q) counts.nil += bg.length;
-    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})${c === 'nil' || c === 'na' ? ';box-shadow:inset 0 0 0 1px var(--t-none-edge)' : ''}"></i>${legendLabels[c]}<span class="n">${counts[c].toLocaleString()}</span></span>`).join('')}${spare}
-      ${Q ? '<span aria-hidden="true">&nbsp;</span>' : `<span><i class="dot" style="background:var(--t-none);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>Not scored<span class="n">${bg.length.toLocaleString()}</span></span>`}`;
+    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})"></i>${legendLabels[c]}<span class="n">${counts[c].toLocaleString()}</span></span>`).join('')}
+      <span><i class="dot" style="background:var(--t-none);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>Not scored<span class="n">${bg.length.toLocaleString()}</span></span>`;
   }
   const F = mapFocus && BY[mapFocus], fp = F && pt[F.code];
   const C = countrySel.size > 0;  // countries chosen: borders, softened areas and the main languages named
@@ -2584,7 +2569,7 @@ function mapSection() {
   const outside = !C && regionSel.size ? Object.entries(GEO.basemap.countries || {})
     .filter(([c]) => !regionSel.has(REGION_OF[COUNTRY_REGION[c]])).map(([, f]) => f.outline).join('') : '';
   return `<section class="chart">
-    <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><select id="mcolour" aria-label="Colour the map by">${MAP_COLOURS.map(([k, n]) => `<option value="${k}"${k === mapColour ? ' selected' : ''}>${n}</option>`).join('')}</select><label class="switch"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish, Portuguese and Arabic</label>${toggle}</div></div>
+    <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><label class="switch"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish, Portuguese and Arabic</label>${toggle}</div></div>
     <div class="legend map" style="${keyCols()}">${legend}</div>
     <div class="mapwrap"><div class="mapctl">
         <button type="button" id="zin" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="zreset" class="reset" aria-label="Reset zoom" title="Reset">⟲</button>
@@ -3132,7 +3117,6 @@ function mapPage() {
   wireMsel('mscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { const y = scrollY; mapPage(); reopen('mscwrap'); scrollTo(0, y); });
   $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); mapFocus = null; mapView = null; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
-  $('#mcolour').onchange = e => { mapColour = e.target.value; const y = scrollY; mapPage(); scrollTo(0, y); };
   // a language found on the map (with the search box, or from a language page's small map) stays in the box
   const F = mapFocus && BY[mapFocus];
   navBox('map', 'Search for languages, technologies and more', F ? `${F.name} (${F.code})` : '');
