@@ -348,7 +348,7 @@ export async function opportunities(lang) {
 const KIT_GROUP = [[/^asr_open_/, 'Speech-to-text models'], [/^tts_open_/, 'Text-to-speech voices'],
   [/^llm_/, 'Language models'], [/^mt_open_/, 'Translation models'], [/^ocr_open_/, 'Text recognition models'],
   [/^kb_open_/, 'Keyboard layouts'], [/^proof_/, 'Spell-checkers'], [/^ui_/, 'Volunteer translations'],
-  [/^massive_/, 'Voice assistant data'], [/^(speech_fleurs|flores|belebele)/, 'Test sets'], [/^(cv_|speech_|open_speech)/, 'Speech data'],
+  [/^massive_/, 'Voice assistant data'], [/^(speech_fleurs|flores|belebele|test_)/, 'Test sets'], [/^(cv_|speech_|open_speech)/, 'Speech data'],
   [/^(parallel_|oldi_seed)/, 'Parallel text'], [/^(web_text|wikipedia|ud_)/, 'Text'], [/^cldr/, 'Locale data'], [/^font_/, 'Fonts'],
   [/^doc_/, 'Linguistic documentation']];
 function kitGroups(kit) {

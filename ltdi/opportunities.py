@@ -1219,41 +1219,45 @@ def _people(n: float) -> str:
 
 
 # A test set LTDI has run services on: the best result for the language, in place of its size ("Best WER: 15.3%")
-_TEST_OF = {"speech_fleurs": ("speech_input", "fleurs"), "flores_plus": ("mt", "flores")}
-
-
-@functools.cache
-def _test_results() -> dict[tuple[str, str, str], list[dict]]:
-    from .quality import all_results
-    out: dict[tuple[str, str, str], list[dict]] = {}
-    for r in all_results():
-        if r.get("evaluated_by") == "LTDI" and r.get("value") is not None:
-            out.setdefault((r["language"], r["technology"], r["test_set"]), []).append(r)
-    return out
+_TEST_OF = {"speech_fleurs": ("speech_input", "FLEURS"), "flores_plus": ("mt", "FLORES+"), "test_bouquet": ("mt", "BOUQuET"),
+            "test_ntrex": ("mt", "NTREX-128"), "test_salt31": ("mt", "SALT-31"), "test_gigaspeechbench": ("speech_input", "GigaSpeechBench")}
+# the other test sets with results (LTDI's own, or published and counted, as GigaSpeechBench): a row of their own,
+# with their best result, on any card for that technology
+_MORE_TESTS = {"flores_plus": ("test_bouquet", "test_ntrex", "test_salt31"), "speech_fleurs": ("test_gigaspeechbench",)}
 
 
 def _best_size(code: str | None, indicator: str, facts: dict | None = None) -> str | None:
-    """Of the services that offer the language, as the improve rules count them (a figure for one not listed as
-    offering it, like an open model run on it anyway, would disagree with the card's own best)"""
-    if not code or indicator not in _TEST_OF:
+    """The best figure on a test set among the services that offer the language: the same counted figures the
+    improve card and the language page use (one per service), so the two never disagree"""
+    if not facts or indicator not in _TEST_OF:
         return None
-    rs = [r for r in _test_results().get((code, *_TEST_OF[indicator]), [])
-          if facts is None or (_v(facts, r["service"]) and isinstance(facts.get(f"{r['service']}_quality"), Counted))]
-    if not rs:
+    tech, name = _TEST_OF[indicator]
+    qs = [q for k, q in facts.items() if k.endswith("_quality") and isinstance(q, Counted) and q.figure is not None
+          and q.test_set == name and k.startswith(_TECH_PREFIX[tech]) and _v(facts, k[:-len("_quality")])]
+    if not qs:
         return None
-    m = rs[0]["measure"]
-    if m in ("wer", "cer"):
-        return f"Best {m.upper()}: {min(r['value'] for r in rs):.1f}%"
-    return f"Best chrF++: {max(r['value'] for r in rs):.1f}"
+    unit = qs[0].figure_unit
+    if unit in ("% WER", "% CER"):
+        return f"Best {unit[2:]}: {min(q.figure for q in qs):.1f}%"
+    return f"Best chrF++: {max(q.figure for q in qs):.1f}"
+
+
+_TECH_PREFIX = {"speech_input": "asr_", "mt": "mt_"}
 
 
 def starter_kit(o: dict, facts: dict[str, Record], code: str | None = None, offered: dict[str, Record] | None = None) -> list[dict]:
     """offered: the facts the card itself was found from (which services offer the language), for test-set results"""
     res = resources()
-    return [{"indicator": i, "name": res[i]["name"], "what": res[i]["what"], "licence": res[i]["licence"],
-             "commercial": res[i].get("commercial", ""),
-             "link": res[i]["link"], "size": _best_size(code, i, offered or facts) or _size(facts[i])} for i in o["starter"] if i in res and i in facts
-            and o.get("technology") not in res[i].get("not_for", "").split()]  # its terms or recordings rule out that use
+    row = lambda i, size: {"indicator": i, "name": res[i]["name"], "what": res[i]["what"], "licence": res[i]["licence"],
+                           "commercial": res[i].get("commercial", ""), "link": res[i]["link"], "size": size}
+    # a test set's best result only on a card for the technology it measures (not FLORES+ on a language-model card)
+    best = lambda i: _best_size(code, i, offered or facts) if _TEST_OF.get(i, ("",))[0] == o.get("technology") else None
+    out = [row(i, best(i) or _size(facts[i])) for i in o["starter"] if i in res and i in facts
+           and o.get("technology") not in res[i].get("not_for", "").split()]  # its terms or recordings rule out that use
+    for main in (i for i in RULES.get(o["key"], {}).get("starter", o["starter"]) if i in _MORE_TESTS):  # after the main test set, or last where it doesn't cover the language
+        at = next((n + 1 for n, k in enumerate(out) if k["indicator"] == main), len(out))
+        out[at:at] = [row(i, b) for i in _MORE_TESTS[main] if (b := best(i))]
+    return out
 
 
 def explain(lang: dict, o: dict, facts: dict[str, Record]) -> str:
