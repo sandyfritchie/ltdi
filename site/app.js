@@ -4691,12 +4691,16 @@ const AS_REGION_EXTRA = [
   ['pacific', ['Oceania']],
 ];
 const AS_COUNTRY_EXTRA = [
-  ['usa', 'us'], ['united states of america', 'us'], ['uk', 'gb'], ['britain', 'gb'], ['great britain', 'gb'],
+  ['usa', 'us'], ['us', 'us'], ['united states of america', 'us'], ['uk', 'gb'], ['britain', 'gb'], ['great britain', 'gb'],
+  ['england', 'gb'], ['scotland', 'gb'], ['wales', 'gb'], ['uae', 'ae'], ['png', 'pg'], ['holland', 'nl'],
+  ['sao tome', 'st'], ['cabo verde', 'cv'], ['macau', 'mo'],
   ['drc', 'cd'], ['democratic republic of the congo', 'cd'], ['congo', 'cd'], ['congo', 'cg'],
   ['ivory coast', 'ci'], ['burma', 'mm'], ['turkey', 'tr'], ['czech republic', 'cz'], ['swaziland', 'sz'], ['east timor', 'tl'],
   ['nigerian', 'ng'], ['indian', 'in'], ['kenyan', 'ke'], ['ethiopian', 'et'], ['ugandan', 'ug'],
   ['ghanaian', 'gh'], ['tanzanian', 'tz'], ['brazilian', 'br'], ['mexican', 'mx'], ['pakistani', 'pk'],
 ];
+// short names that are also language codes (uk Ukrainian, usa Usarufa): the country comes first all the same
+const AS_COUNTRY_ABBR = new Set(['uk', 'usa', 'us', 'uae', 'drc', 'png']);
 const AS_PROVIDER_EXTRA = [
   ['azure', 'microsoft'], ['aws', 'amazon'], ['chatgpt', 'openai'], ['gpt', 'openai'],
   ['claude', 'anthropic'], ['gemini', 'google'], ['qwen', 'alibaba'], ['sarvam', 'sarvam'],
@@ -4971,10 +4975,10 @@ const SEARCH_VIEWS = { map: { name: 'Map', provider: false }, charts: { name: 'C
 function wireSearch() {
   setNavPhrase((raw, langHits) => {
     const q = (raw || '').trim();
-    if (q.length < 3) return null;
+    if (q.length < 3 && !AS_COUNTRY_ABBR.has(q.toLowerCase())) return null;  // two letters: only uk and us
     const f = parseSearch(q);
     if (!f.any) return null;
-    const exactLang = langHits.some(({ l }) => asFold(l.name) === asFold(q) || l.code.toLowerCase() === q.toLowerCase());
+    const exactLang = langHits.some(({ l }) => asFold(l.name) === asFold(q) || (l.code.toLowerCase() === q.toLowerCase() && !AS_COUNTRY_ABBR.has(q.toLowerCase())));
     // Put the filter suggestion first when there is no exact single-language hit (e.g. "Nigeria no ASR");
     // keep language hits first for single-word collisions like "Tonga".
     const first = !exactLang && (!langHits.length || q.includes(' ') || !f.rest.length || f.techRules.size > 0 || f.spkMin > 0 || f.spkMax > 0 || !!f.provider);  // a word that is all filter (Ghana) puts the filter first too
