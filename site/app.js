@@ -2525,7 +2525,7 @@ function mapSection() {
   // coloured by tier (the provider filter is for the Charts)
   const val = l => l.ltdi, tierKey = l => tierOf(l)[0];
   const colour = c => TIERC[c];
-  const tip = l => `LTDI ${l.ltdi.toFixed(3)} · ${tierOf(l)[1]} · rank ${rankLabel(l)}`;
+  const tip = l => `${l.speakers ? `${people(l.speakers)} speakers` : 'Speakers unknown'} · ${tierOf(l)[1]} · rank ${rankLabel(l)}`;
   const dots = LANGS.filter(l => pt[l.code] && onMap(l)).sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || val(a) - val(b)).map(l => {
     const c = tierKey(l), p = pt[l.code];
     // out of the tab order (thousands of dots): from the keyboard, the search box above finds a language here
