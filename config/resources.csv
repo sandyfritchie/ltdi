@@ -99,5 +99,5 @@ mt_open_seamless,SeamlessM4T v2 MT,Open multilingual MT model for 95 languages (
 mt_open_apertium,Apertium,Open rule-based MT platform and language pairs,GPL-3.0,yes,https://www.apertium.org/,
 test_bouquet,BOUQuET,Handwritten evaluation sentences across 8 domains,CC BY 4.0,yes,https://huggingface.co/datasets/facebook/bouquet,
 test_ntrex,NTREX-128,News sentences professionally translated from English,CC BY-SA 4.0,yes,https://github.com/MicrosoftTranslator/NTREX,
-test_salt31,SALT-31,Short Ugandan dialogues translated into 31 languages,,,https://huggingface.co/datasets/Sunbird/salt-31,
+test_salt31,SALT-31,Short Ugandan dialogues translated into 31 languages,CC BY-SA 4.0,yes,https://huggingface.co/datasets/Sunbird/salt-31,
 test_gigaspeechbench,GigaSpeechBench,"Everyday speech from online videos, with dialects and accents",CC BY 4.0,yes,https://huggingface.co/datasets/speechcolab/GigaSpeechBench,
