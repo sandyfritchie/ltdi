@@ -596,14 +596,14 @@ function oppItem(o, l) {
 
 // Grouped by language, each language where its best opportunity ranks; languages whose one opportunity is
 // to start documenting them share a group at the end, named by that action, with the languages as links
-function oppGroups(list) {
+function oppGroups(list, one = false) {
   const by = new Map();
   for (const x of list) {
     if (!by.has(x.l.code)) by.set(x.l.code, { l: x.l, n: x.n, items: [] });
     by.get(x.l.code).items.push(x.o);
   }
   const out = [], doc = { doc: true, langs: [] };
-  for (const g of by.values()) (g.items.length === 1 && g.items[0].key === 'document' ? doc.langs : out).push(g);
+  for (const g of by.values()) (!one && g.items.length === 1 && g.items[0].key === 'document' ? doc.langs : out).push(g);
   return doc.langs.length ? [...out, doc] : out;  // the documentation list always last
 }
 const GROUPS_SHOWN = 20, GROUPS_MORE = 100, DOC_SHOWN = 60;
@@ -653,7 +653,7 @@ async function opportunities(lang) {
   const byTeam = all.filter(x => inTeam(x) && ofEffort(x)), forTeams = all.filter(ofEffort), forEfforts = all.filter(inTeam);
   const tcount = Object.fromEntries(Object.keys(TEAMS).map(k => [k, forTeams.filter(x => x.o.teams.includes(k)).length]));
   const ecount = Object.fromEntries(Object.keys(EFFORTS).map(k => [k, forEfforts.filter(x => x.o.size === k).length]));
-  const groups = oppGroups(byTeam), shown = groups.slice(0, shownGroups);
+  const groups = oppGroups(byTeam, !!focus), shown = groups.slice(0, shownGroups);
   const filtered = (regionSel.size || tierSel.size || countrySel.size || famSel.size || scriptSel.size) && !focus;
   $('#view').innerHTML = `
     ${focus ? '' : `<div class="controls">
@@ -667,7 +667,7 @@ async function opportunities(lang) {
       ${focus ? '' : `<label class="switch"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>`}
       <button type="button" class="dlink hide-sm" id="op-csv">Download CSV</button>
     </div>
-    ${focus ? `<div class="lhead"><h2>${esc(focus.name)} <span class="auto">${byTeam.length} ${byTeam.length === 1 ? 'opportunity' : 'opportunities'}</span></h2><a href="${LH(focus.code)}">Language profile</a></div>` : '<h2 class="sronly">Opportunities</h2>'}
+    <h2 class="sronly">Opportunities</h2>
     ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">No opportunities match these filters.</p>'}
     ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button type="button" class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button type="button" class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
   if ($('#op-var')) $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
