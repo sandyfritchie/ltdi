@@ -161,7 +161,7 @@ const fail = [];
     const dots = () => q.$$eval('#worldmap circle.sdot', c => c.length);
     const [k1, d1] = [await key(), await dots()];
     await q.click('label:has(#mmajors)'); await q.waitForTimeout(500);
-    if (await key() === k1 || await dots() >= d1) fail.push('map: the big-languages switch changed neither the dots nor the key');
+    if (await key() === k1 || await dots() <= d1) fail.push('map: the big-languages switch changed neither the dots nor the key');
     await q.close();
   }
   // accessibility, both themes

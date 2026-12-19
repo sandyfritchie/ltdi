@@ -344,27 +344,48 @@ function asUnderstood(f, plain = false) {
 }
 
 
+// An unfinished place, family or script at the end of a search ("indon", "south af"): the search finished with
+// the shortest name it could be, as the language names are matched while typing
+const AS_COMPLETES = new Set(['region', 'country', 'family', 'script']);
+function asComplete(q) {
+  const lex = asLexicon(), w = asFold(q).split(' ').filter(Boolean);
+  for (let n = Math.min(3, w.length); n >= 1; n--) {
+    const frag = w.slice(-n).join(' ');
+    if (frag.length < 3 || lex.has(frag)) continue;
+    let best = null;
+    for (const [k, list] of lex) if (k.length > frag.length && k.startsWith(frag) && list.some(([kind]) => AS_COMPLETES.has(kind)) && (!best || k.length < best.length)) best = k;
+    if (best) return { text: [...w.slice(0, -n), best].join(' '), frag };
+  }
+  return null;
+}
 const SEARCH_VIEWS = { map: { name: 'Map', provider: false }, charts: { name: 'Charts', provider: true }, opportunities: { name: 'Opportunities', provider: true } };
 // Phrase search in the site's search box (#go), on every view
 export function wireSearch() {
   setNavPhrase((raw, langHits) => {
     const q = (raw || '').trim();
     if (q.length < 3 && !AS_COUNTRY_ABBR.has(q.toLowerCase())) return null;  // two letters: only uk and us
-    const f = parseSearch(q);
+    let f = parseSearch(q), part = null;
+    if (!f.any || f.rest.length) {  // not all understood: perhaps a name still being typed
+      const c = asComplete(q), g = c && parseSearch(c.text);
+      if (g && g.any && !g.rest.length) { f = g; part = c; }
+    }
     if (!f.any) return null;
     const exactLang = langHits.some(({ l }) => asFold(l.name) === asFold(q) || (l.code.toLowerCase() === q.toLowerCase() && !AS_COUNTRY_ABBR.has(q.toLowerCase())));
     // Put the filter suggestion first when there is no exact single-language hit (e.g. "Nigeria no ASR");
     // keep language hits first for single-word collisions like "Tonga".
-    const first = !exactLang && (!langHits.length || q.includes(' ') || !f.rest.length || f.techRules.size > 0 || f.spkMin > 0 || f.spkMax > 0 || !!f.provider);  // a word that is all filter (Ghana) puts the filter first too
+    // an unfinished name: first, unless a language's name starts the same way (indon: Indonesian, then Indonesia)
+    const first = part ? !langHits.some(({ l }) => asFold(l.name).startsWith(part.frag))
+      : !exactLang && (!langHits.length || q.includes(' ') || !f.rest.length || f.techRules.size > 0 || f.spkMin > 0 || f.spkMax > 0 || !!f.provider);  // a word that is all filter (Ghana) puts the filter first too
+    const second = !first && !!part;
     const count = LANGS.filter(matchesSearch(f)).length;
     // On the Map, Charts and Opportunities, a search using only that view's own filters (places, tiers, families,
     // scripts, and a provider where it has one) filters that view; one with technologies or speakers, which only
     // the Ranking has, opens the Ranking
     const here = curRoute().split('?')[0], v = SEARCH_VIEWS[here];
     if (v && !f.techRules.size && !f.spkMin && !f.spkMax && (!f.provider || v.provider))
-      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html: asUnderstood(f), count, first };
+      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html: asUnderstood(f), count, first, second };
     // the label says where a search goes only when it leaves the page: on the Ranking, none
-    return { hash: rankingHash(f), tag: here === 'ranking' ? '' : 'Filter Ranking', html: asUnderstood(f), count, first };
+    return { hash: rankingHash(f), tag: here === 'ranking' ? '' : 'Filter Ranking', html: asUnderstood(f), count, first, second };
   });
   hintSearches();
 }

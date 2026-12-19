@@ -189,7 +189,7 @@ function setNavPhrase(fn) { navPhrase = fn; }
     const phrase = inp.id === 'go' && navPhrase ? navPhrase(inp.value, langHits) : null;
     // on the Ranking the box filters the list by name as you type: its list offers only a phrase's filters
     const filtering = inp.id === 'go' && navMode === 'filter';
-    const found = filtering ? (phrase ? [phrase] : []) : phrase ? (phrase.first ? [phrase, ...langHits] : [...langHits, phrase]) : langHits;
+    const found = filtering ? (phrase ? [phrase] : []) : phrase ? (phrase.first ? [phrase, ...langHits] : phrase.second && langHits.length ? [langHits[0], phrase, ...langHits.slice(1)] : [...langHits, phrase]) : langHits;
     ul._found = found; ul._active = found.length ? 0 : -1;
     ul.innerHTML = found.map((item, i) => item.hash
       ? `<li role="option" class="pick-filter" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${item.tag ? `<span class="pf-tag">${item.tag}</span> ` : ''}${item.html} <span class="auto">${item.count.toLocaleString()} ${item.count === 1 ? 'language' : 'languages'}</span></li>`
@@ -2429,7 +2429,7 @@ const bgDots = (pts, r) => pts.map(p => `M${(p[2] - r).toFixed(2)},${p[3]}a${r.t
 let mapR = null;  // base radii for the current render
 let mapFocus = null, mapFocusFresh = false;  // a language found with the search box while the map is showing
 // "Show English, French, Spanish, Portuguese and Arabic" off: those five left off the map
-let mapMajors = true;
+let mapMajors = false;  // off to begin with: the languages that belong to each place
 const MAP_MAJORS = new Set(['en', 'fr', 'es', 'pt', 'ar']);
 function onMap(l) { return mapMajors || !MAP_MAJORS.has(l.code) || l.code === mapFocus; }
 let mapView = null;  // the map's zoom, kept while the map page redraws (switching areas and dots, say)
@@ -4971,27 +4971,48 @@ function asUnderstood(f, plain = false) {
 }
 
 
+// An unfinished place, family or script at the end of a search ("indon", "south af"): the search finished with
+// the shortest name it could be, as the language names are matched while typing
+const AS_COMPLETES = new Set(['region', 'country', 'family', 'script']);
+function asComplete(q) {
+  const lex = asLexicon(), w = asFold(q).split(' ').filter(Boolean);
+  for (let n = Math.min(3, w.length); n >= 1; n--) {
+    const frag = w.slice(-n).join(' ');
+    if (frag.length < 3 || lex.has(frag)) continue;
+    let best = null;
+    for (const [k, list] of lex) if (k.length > frag.length && k.startsWith(frag) && list.some(([kind]) => AS_COMPLETES.has(kind)) && (!best || k.length < best.length)) best = k;
+    if (best) return { text: [...w.slice(0, -n), best].join(' '), frag };
+  }
+  return null;
+}
 const SEARCH_VIEWS = { map: { name: 'Map', provider: false }, charts: { name: 'Charts', provider: true }, opportunities: { name: 'Opportunities', provider: true } };
 // Phrase search in the site's search box (#go), on every view
 function wireSearch() {
   setNavPhrase((raw, langHits) => {
     const q = (raw || '').trim();
     if (q.length < 3 && !AS_COUNTRY_ABBR.has(q.toLowerCase())) return null;  // two letters: only uk and us
-    const f = parseSearch(q);
+    let f = parseSearch(q), part = null;
+    if (!f.any || f.rest.length) {  // not all understood: perhaps a name still being typed
+      const c = asComplete(q), g = c && parseSearch(c.text);
+      if (g && g.any && !g.rest.length) { f = g; part = c; }
+    }
     if (!f.any) return null;
     const exactLang = langHits.some(({ l }) => asFold(l.name) === asFold(q) || (l.code.toLowerCase() === q.toLowerCase() && !AS_COUNTRY_ABBR.has(q.toLowerCase())));
     // Put the filter suggestion first when there is no exact single-language hit (e.g. "Nigeria no ASR");
     // keep language hits first for single-word collisions like "Tonga".
-    const first = !exactLang && (!langHits.length || q.includes(' ') || !f.rest.length || f.techRules.size > 0 || f.spkMin > 0 || f.spkMax > 0 || !!f.provider);  // a word that is all filter (Ghana) puts the filter first too
+    // an unfinished name: first, unless a language's name starts the same way (indon: Indonesian, then Indonesia)
+    const first = part ? !langHits.some(({ l }) => asFold(l.name).startsWith(part.frag))
+      : !exactLang && (!langHits.length || q.includes(' ') || !f.rest.length || f.techRules.size > 0 || f.spkMin > 0 || f.spkMax > 0 || !!f.provider);  // a word that is all filter (Ghana) puts the filter first too
+    const second = !first && !!part;
     const count = LANGS.filter(matchesSearch(f)).length;
     // On the Map, Charts and Opportunities, a search using only that view's own filters (places, tiers, families,
     // scripts, and a provider where it has one) filters that view; one with technologies or speakers, which only
     // the Ranking has, opens the Ranking
     const here = curRoute().split('?')[0], v = SEARCH_VIEWS[here];
     if (v && !f.techRules.size && !f.spkMin && !f.spkMax && (!f.provider || v.provider))
-      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html: asUnderstood(f), count, first };
+      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html: asUnderstood(f), count, first, second };
     // the label says where a search goes only when it leaves the page: on the Ranking, none
-    return { hash: rankingHash(f), tag: here === 'ranking' ? '' : 'Filter Ranking', html: asUnderstood(f), count, first };
+    return { hash: rankingHash(f), tag: here === 'ranking' ? '' : 'Filter Ranking', html: asUnderstood(f), count, first, second };
   });
   hintSearches();
 }

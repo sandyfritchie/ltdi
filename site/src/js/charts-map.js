@@ -123,7 +123,7 @@ const bgDots = (pts, r) => pts.map(p => `M${(p[2] - r).toFixed(2)},${p[3]}a${r.t
 let mapR = null;  // base radii for the current render
 let mapFocus = null, mapFocusFresh = false;  // a language found with the search box while the map is showing
 // "Show English, French, Spanish, Portuguese and Arabic" off: those five left off the map
-let mapMajors = true;
+let mapMajors = false;  // off to begin with: the languages that belong to each place
 const MAP_MAJORS = new Set(['en', 'fr', 'es', 'pt', 'ar']);
 export function onMap(l) { return mapMajors || !MAP_MAJORS.has(l.code) || l.code === mapFocus; }
 let mapView = null;  // the map's zoom, kept while the map page redraws (switching areas and dots, say)

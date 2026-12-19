@@ -192,7 +192,7 @@ export function setNavPhrase(fn) { navPhrase = fn; }
     const phrase = inp.id === 'go' && navPhrase ? navPhrase(inp.value, langHits) : null;
     // on the Ranking the box filters the list by name as you type: its list offers only a phrase's filters
     const filtering = inp.id === 'go' && navMode === 'filter';
-    const found = filtering ? (phrase ? [phrase] : []) : phrase ? (phrase.first ? [phrase, ...langHits] : [...langHits, phrase]) : langHits;
+    const found = filtering ? (phrase ? [phrase] : []) : phrase ? (phrase.first ? [phrase, ...langHits] : phrase.second && langHits.length ? [langHits[0], phrase, ...langHits.slice(1)] : [...langHits, phrase]) : langHits;
     ul._found = found; ul._active = found.length ? 0 : -1;
     ul.innerHTML = found.map((item, i) => item.hash
       ? `<li role="option" class="pick-filter" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${item.tag ? `<span class="pf-tag">${item.tag}</span> ` : ''}${item.html} <span class="auto">${item.count.toLocaleString()} ${item.count === 1 ? 'language' : 'languages'}</span></li>`
