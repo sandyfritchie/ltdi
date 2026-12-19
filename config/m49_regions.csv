@@ -1,0 +1,30 @@
+code,name,m49_name,parent,aliases
+002,Africa,Africa,,african
+015,North Africa,Northern Africa,002,northern africa;north african
+202,Sub-Saharan Africa,Sub-Saharan Africa,002,ssa;subsaharan africa;sub saharan africa;sub-saharan african
+014,East Africa,Eastern Africa,202,eastern africa;east african
+017,Central Africa,Middle Africa,202,middle africa;central african
+018,Southern Africa,Southern Africa,202,southern african
+011,West Africa,Western Africa,202,western africa;west african
+019,Americas,Americas,,america;american;the americas
+419,Latin America and the Caribbean,Latin America and the Caribbean,019,latin america;latam;lac;latin american
+029,Caribbean,Caribbean,419,the caribbean;caribbean islands
+013,Central America,Central America,419,central american
+005,South America,South America,419,south american
+021,North America,Northern America,019,northern america;north american
+142,Asia,Asia,,asian
+143,Central Asia,Central Asia,142,central asian
+030,East Asia,Eastern Asia,142,eastern asia;east asian
+035,Southeast Asia,South-eastern Asia,142,sea;south-eastern asia;south eastern asia;south east asia;southeast asian
+034,South Asia,Southern Asia,142,southern asia;south asian
+145,West Asia,Western Asia,142,western asia;west asian
+150,Europe,Europe,,european
+151,Eastern Europe,Eastern Europe,150,east europe;eastern european
+154,Northern Europe,Northern Europe,150,north europe;northern european
+039,Southern Europe,Southern Europe,150,south europe;southern european
+155,Western Europe,Western Europe,150,west europe;western european
+009,Oceania,Oceania,,pacific
+053,Australia and New Zealand,Australia and New Zealand,009,anz;australasia
+054,Melanesia,Melanesia,009,melanesian
+057,Micronesia,Micronesia,009,micronesian
+061,Polynesia,Polynesia,009,polynesian

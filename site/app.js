@@ -21,7 +21,12 @@ function go(h) {
   history.pushState(null, '', m ? `/language/${m[1]}` : VIEW_PATH.test('/' + h) ? '/' + h : '/#' + h);
   route();
 }
-const REGION_OF = { A: 'Africa', S: 'South Asia', R: 'Rest of Asia', E: 'Europe', M: 'Americas', O: 'Oceania' };
+// The UN M49 regions, in order (config/m49_regions.csv): a letter each, its parent, M49's own name and other names
+const REGION_OF = Object.fromEntries((DATA.regions || []).map(([k, n]) => [k, n]));
+const REGION_PARENT = Object.fromEntries((DATA.regions || []).map(([, n, p]) => [n, p ? REGION_OF[p] : '']));
+const REGION_INFO = (DATA.regions || []).map(([, n, , m49, aka]) => ({ name: n, m49, aka: aka ? aka.split(';') : [] }));
+// a region and every region above it: West Africa, Sub-Saharan Africa, Africa
+const regionLine = r => { const out = []; while (r && !out.includes(r)) { out.push(r); r = REGION_PARENT[r]; } return out; };
 // Extinct languages keep their pages and turn up in search, but are left out of the ranking, totals,
 // charts and map (LANGS) unless chosen in the ranking's endangerment drop-down
 // Tables an address indexes into have no prototype, so a name like "constructor" or "toString" in an
@@ -83,6 +88,7 @@ for (const l of ALL) {
   l._csc = Object.fromEntries((l.csc || '').split(' ').filter(Boolean).map(t => { const [c, v] = t.split('='); return [c, v.split(',')]; }));
   // every region it's spoken in, not just its home: English counts in the Americas and Oceania too
   l._rg = new Set([...(l.rg || '')].map(c => REGION_OF[c]).concat(l.region ? [l.region] : []));
+  l._hr = new Set(l.hr ? regionLine(REGION_OF[l.hr]) : l.region ? [l.region] : []);  // its home sub-region and those above it
   l._offers = new Set(l.offers.map(i => DATA.services[i].id));
   l.levels = Object.fromEntries(Object.keys(CFG.tech.technologies).map((t, i) => [t, LEVEL_CODE[l.levels[i]]]));
   l.quality = l.ql ? Object.fromEntries(DATA.quality_order.map((t, i) => [t, QUALITY_CODE[l.ql[i]]]).filter(([, v]) => v)) : {};  // its label for each technology with any
@@ -359,9 +365,15 @@ let weight = '5y';
 const prio = o => o[WEIGHT[weight].key] ?? o.priority;
 
 const TEAMS = DATA.teams;
-const REGION_ORDER = ['Africa', 'South Asia', 'Rest of Asia', 'Europe', 'Americas', 'Oceania'];
-const REGIONS = REGION_ORDER.filter(r => LANGS.some(l => l._rg.has(r)));
-// Regions are tick-boxes, so several can be looked at together (all of Asia; Africa and South Asia).
+// The UN M49 regions with languages, in order: each statistical region, then its sub-regions (and, in Africa and
+// Latin America, their intermediate regions). The top level alone is TOP_REGIONS
+const REGIONS = Object.values(REGION_OF).filter(r => LANGS.some(l => l._rg.has(r)));
+const TOP_REGIONS = REGIONS.filter(r => !REGION_PARENT[r]);
+const regionDepth = r => regionLine(r).length - 1;
+// An address's regions (r=West Africa|Asia): the site's older names too (Rest of Asia: the rest of Asia's sub-regions)
+const OLD_REGIONS = { 'Rest of Asia': ['Central Asia', 'East Asia', 'Southeast Asia', 'West Asia'] };
+const regionsFromParam = v => (v || '').split('|').flatMap(r => OLD_REGIONS[r] || [r]).filter(r => REGIONS.includes(r));
+// Regions are tick-boxes, so several can be looked at together (West Africa and Central Africa).
 // None ticked means every region; ticking them all clears the set.
 const regionSel = new Set();
 const inRegion = l => !regionSel.size || [...regionSel].some(r => l._rg.has(r));
@@ -383,13 +395,16 @@ const rankTitle = l => [l.tied ? `Tied with ${l.tied.toLocaleString()} other ${l
   rangeText(l) ? `Ranks ${rangeText(l)} under other reasonable weightings` : ''].filter(Boolean).join('\n');
 const rankLabel = l => l.rank ? `${l.tied ? '=' : ''}${l.rank.toLocaleString()}` : '–';
 const COUNTRY_REGION = DATA.country_regions || {};
+// every region a country is in (its sub-region and those above it)
+const COUNTRY_RGS = Object.fromEntries(Object.entries(COUNTRY_REGION).map(([c, k]) => [c, new Set(regionLine(REGION_OF[k]))]));
+const countryInRegions = (c, sel = regionSel) => !sel.size || [...sel].some(r => COUNTRY_RGS[c] && COUNTRY_RGS[c].has(r));
 const COUNTRY_ONLINE = DATA.country_online || {};
 // Speakers in view: with a region or country chosen, a language counts only its speakers in the
 // countries chosen (or the chosen regions' countries), from LinguaMeta's per-country figures; online,
 // each country's share of people using the internet. English in Africa is its speakers in Nigeria,
 // South Africa and the rest, not its world total.
 const narrowed = () => regionSel.size > 0 || countrySel.size > 0;
-const countryIn = c => (!countrySel.size || countrySel.has(c)) && (!regionSel.size || regionSel.has(REGION_OF[COUNTRY_REGION[c]]));
+const countryIn = c => (!countrySel.size || countrySel.has(c)) && countryInRegions(c);
 function inViewCounts(l) {
   const cs = Object.entries(l._cs), here = cs.filter(([c]) => countryIn(c)), known = here.filter(([, n]) => n);
   if (known.length) return known;
@@ -469,7 +484,6 @@ function areaLabels() {
 }
 // Two hundred countries: the drop-down has a search box, and lists the ticked ones first. With regions
 // chosen it lists only their countries, and choosing regions drops the countries outside them.
-const countryInRegions = c => !regionSel.size || regionSel.has(REGION_OF[COUNTRY_REGION[c]]);
 const pruneCountries = () => { for (const c of [...countrySel]) if (!countryInRegions(c)) countrySel.delete(c); };
 function countryPicker() {
   const opts = COUNTRIES.filter(countryInRegions).sort((a, b) => countrySel.has(b) - countrySel.has(a));
@@ -537,7 +551,7 @@ function famScriptFromParams(q, full) {
 }
 const scriptPicker = () => msel('scsel', scriptSel, SCRIPTS.map(([s, n]) => [s, n, '', ` <span class="cnt">${SC_N[s].toLocaleString()}</span>`]),
   'All scripts', 'All scripts', '', 'Show all scripts').replace('class="msel-pop"', 'class="msel-pop long"');
-const regionPicker = () => msel('regsel', regionSel, REGIONS.map(r => [r, r, '', ` <span class="cnt">${LANGS.filter(l => l._rg.has(r)).length.toLocaleString()}</span>`]),
+const regionPicker = () => msel('regsel', regionSel, REGIONS.map(r => [r, r, regionDepth(r) ? `<span class="rind" style="width:${regionDepth(r) * 16}px"></span>` : '', ` <span class="cnt">${LANGS.filter(l => l._rg.has(r)).length.toLocaleString()}</span>`]),
   'All regions', 'All regions', '', 'Show all regions');
 const regionNames = () => { const r = countrySel.size ? COUNTRIES.filter(c => countrySel.has(c)).map(c => COUNTRY_NAMES[c]) : REGIONS.filter(x => regionSel.has(x)); return r.length < 3 ? r.join(' and ') : `${r.slice(0, -1).join(', ')} and ${r.at(-1)}`; };
 // The map frame for the countries ticked (their outlines, and a box around their mainlands), else
@@ -2568,7 +2582,7 @@ function mapSection() {
   const land = C && BORDERS ? BORDERS.all : path;  // detailed coasts when zoomed to countries
   // a region chosen (and no countries): the countries outside it faded
   const outside = !C && regionSel.size ? Object.entries(GEO.basemap.countries || {})
-    .filter(([c]) => !regionSel.has(REGION_OF[COUNTRY_REGION[c]])).map(([, f]) => f.outline).join('') : '';
+    .filter(([c]) => !countryInRegions(c)).map(([, f]) => f.outline).join('') : '';
   return `<section class="chart">
     <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><label class="switch"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish, Portuguese and Arabic</label>${toggle}</div></div>
     <div class="legend map" style="${keyCols()}">${legend}</div>
@@ -2991,7 +3005,7 @@ function charts() {
       return `<td class="num">${any ? n : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '';
 
   // 3. LTDI by region: dot strip
-  const regs = REGIONS.filter(r => !regionSel.size || regionSel.has(r));
+  const regs = regionSel.size ? REGIONS.filter(r => regionSel.has(r)) : TOP_REGIONS;  // the five, or those chosen
   const sval = l => P ? provCoverage(l, provider, mainIds).share : l.ltdi;
   const SW = Math.max(340, Math.min(720, (window.innerWidth || 720) - 70)), lab = SW < 500 ? 92 : 120, top = 26, rowH = 58, x1 = 1.0;
   const x0 = P || LANGS.some(l => l.ltdi < 0.3) ? 0 : 0.3;  // start at 0 once any language scores that low
@@ -3006,7 +3020,7 @@ function charts() {
   const strip = `<svg id="strip" viewBox="0 0 ${SW} ${SH}" role="img" aria-label="${esc(P ? `Share of ${provSvcs(provider, pn)} covering each language, by region` : 'LTDI of each language, by region')}: one dot per language; the table below lists each region's figures" style="width:100%;height:auto">
     <g class="grid">${(P ? [0, 0.25, 0.5, 0.75, 1.0] : x0 ? [0.4, 0.6, 0.8, 1.0] : [0, 0.2, 0.4, 0.6, 0.8, 1.0]).map(v => `<line x1="${sx(v)}" x2="${sx(v)}" y1="${top - 6}" y2="${SH - 22}"/><text x="${sx(v)}" y="${SH - 6}" text-anchor="middle">${P ? Math.round(v * 100) + '%' : v.toFixed(1)}</text>`).join('')}</g>
     ${regs.map((r, i) => {
-      const ls = langs.filter(l => stripMode === 'home' ? l.region === r : l._rg.has(r)).sort((a, b) => sval(a) - sval(b)), cy = top + i * rowH + rowH / 2;
+      const ls = langs.filter(l => stripMode === 'home' ? l._hr.has(r) : l._rg.has(r)).sort((a, b) => sval(a) - sval(b)), cy = top + i * rowH + rowH / 2;
       if (!ls.length) return `<text x="0" y="${cy + 4}" fill="var(--ink)" font-size="13" font-weight="600">${esc(r)}</text>`;
       const lo = ls[0], hi = ls[ls.length - 1];
       // where several share the lowest (or highest) value, say how many rather than name one of them
@@ -3512,7 +3526,7 @@ function glossaryTerms() {
       ['Starter kit', 'The open data, models and test sets listed on an opportunity\'s page as a starting point.'],
     ]],
     ['Charts and maps', [
-      ['Region', 'One of six groupings of countries: Africa, South Asia, Rest of Asia, Europe, the Americas and Oceania.'],
+      ['Region', 'A grouping of countries from the UN M49 standard: Africa, the Americas, Asia, Europe and Oceania, and the sub-regions within them, such as West Africa or South Asia. A language is in every region where it is spoken.'],
       ['Speaker-weighted mean', 'An average of languages\' scores in which each counts by its number of speakers, so large languages count for more.'],
     ]],
     ['Sources, datasets and benchmarks', [
@@ -3915,7 +3929,7 @@ function planFromHash(h) {
   if (q.has('com') || full) plan.com = q.get('com') === '1';
   plan.s = Object.hasOwn(PLAN_SORTS, q.get('s')) ? q.get('s') : 'reach'; plan.d = q.get('d') === 'asc' ? 1 : q.get('d') === 'desc' ? -1 : 0;
   plan.q = 'all';
-  if (q.has('r') || full) { regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r)); }
+  if (q.has('r') || full) { regionSel.clear(); regionsFromParam(q.get('r')).forEach(r => regionSel.add(r)); }
   if (q.has('c') || full) { countrySel.clear(); (q.get('c') || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c)); }
   pruneCountries();
   if (q.has('tier') || full) { tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k)); }
@@ -4084,7 +4098,7 @@ function slFromHash(h) {
   plan.s = Object.hasOwn(PLAN_SORTS, q.get('s')) ? q.get('s') : 'reach'; plan.d = q.get('d') === 'asc' ? 1 : q.get('d') === 'desc' ? -1 : 0;
   // the region or country in view, as on Plan: a link with its codes sets them, a bare #shortlist keeps them
   if (q.has('codes')) {
-    regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
+    regionSel.clear(); regionsFromParam(q.get('r')).forEach(r => regionSel.add(r));
     countrySel.clear(); (q.get('c') || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
     pruneCountries();
   }
@@ -4682,26 +4696,20 @@ const AS_FILLER = [
   'support', 'supported', 'available', 'tier', 'tiers', 'script', 'scripts', 'a', 'an', 'all', 'by', 'that',
   'speakers', 'speaker', 'people', 'service', 'services',
 ];
-const AS_REGION_EXTRA = [
-  ['asia', ['South Asia', 'Rest of Asia']],
-  ['asian', ['South Asia', 'Rest of Asia']],
-  ['african', ['Africa']],
-  ['european', ['Europe']],
-  ['america', ['Americas']],
-  ['american', ['Americas']],
-  ['pacific', ['Oceania']],
-];
+// Each region's other names (config/m49_regions.csv): M49's own (Western Africa), demonyms (African) and
+// acronyms (SSA, SEA, LAC)
+const AS_REGION_EXTRA = REGION_INFO.flatMap(({ name, m49, aka }) => [[m49, [name]], ...aka.map(a => [a, [name]])]);
 const AS_COUNTRY_EXTRA = [
   ['usa', 'us'], ['us', 'us'], ['united states of america', 'us'], ['uk', 'gb'], ['britain', 'gb'], ['great britain', 'gb'],
   ['england', 'gb'], ['scotland', 'gb'], ['wales', 'gb'], ['uae', 'ae'], ['png', 'pg'], ['holland', 'nl'],
-  ['sao tome', 'st'], ['cabo verde', 'cv'], ['macau', 'mo'],
+  ['sao tome', 'st'], ['cabo verde', 'cv'], ['macau', 'mo'], ['federated states of micronesia', 'fm'], ['fsm', 'fm'],
   ['drc', 'cd'], ['democratic republic of the congo', 'cd'], ['congo', 'cd'], ['congo', 'cg'],
   ['ivory coast', 'ci'], ['burma', 'mm'], ['turkey', 'tr'], ['czech republic', 'cz'], ['swaziland', 'sz'], ['east timor', 'tl'],
   ['nigerian', 'ng'], ['indian', 'in'], ['kenyan', 'ke'], ['ethiopian', 'et'], ['ugandan', 'ug'],
   ['ghanaian', 'gh'], ['tanzanian', 'tz'], ['brazilian', 'br'], ['mexican', 'mx'], ['pakistani', 'pk'],
 ];
 // short names that are also language codes (uk Ukrainian, usa Usarufa): the country comes first all the same
-const AS_COUNTRY_ABBR = new Set(['uk', 'usa', 'us', 'uae', 'drc', 'png']);
+const AS_COUNTRY_ABBR = new Set(['uk', 'usa', 'us', 'uae', 'drc', 'png', 'sea', 'ssa', 'lac', 'anz', 'fsm']);  // regions' too (sea: Semai)
 const AS_PROVIDER_EXTRA = [
   ['azure', 'microsoft'], ['aws', 'amazon'], ['chatgpt', 'openai'], ['gpt', 'openai'],
   ['claude', 'anthropic'], ['gemini', 'google'], ['qwen', 'alibaba'], ['sarvam', 'sarvam'],
@@ -4765,7 +4773,7 @@ function asLexicon() {
   for (const r of REGIONS) add(r, 'region', r);
   for (const [p, rs] of AS_REGION_EXTRA) for (const r of rs) if (REGIONS.includes(r)) add(p, 'region', r);
   for (const [c, n] of Object.entries(COUNTRY_NAMES)) {
-    add(n, 'country', c);
+    if (!REGIONS.some(r => asFold(r) === asFold(n))) add(n, 'country', c);  // Micronesia: the region (the country is FSM)
     if (/^St\. /.test(n)) add(n.replace(/^St\. /, 'Saint '), 'country', c);
   }
   for (const [p, c] of AS_COUNTRY_EXTRA) if (COUNTRY_NAMES[c] && !AS_LANG_NAMES.has(p)) add(p, 'country', c);
@@ -4780,7 +4788,7 @@ function asLexicon() {
   for (const [k, n] of Object.entries(PROV_ALL)) {
     if (k === 'open') continue;
     add(n, 'provider', k);
-    if (k.length >= 3 && !AS_LANG_NAMES.has(k)) add(k, 'provider', k);
+    if (k.length >= 3 && !AS_LANG_NAMES.has(k) && !(AS_LEX.get(k) || []).some(([kind]) => kind === 'region')) add(k, 'provider', k);  // sea: Southeast Asia, not Sea AI Lab
   }
   for (const [p, k] of AS_PROVIDER_EXTRA) if (PROV_ALL[k]) add(p, 'provider', k);
   for (const [k, ps] of Object.entries(AS_TECH_WORDS)) if (CFG.tech.technologies[k]) for (const p of ps) add(p, 'tech', k);
@@ -4882,7 +4890,7 @@ function parseSearch(rawText) {
   // Countries outside the regions given are left out, matching Ranking's own filters
   if (f.region.size) {
     for (const c of [...f.country]) {
-      if (!f.region.has(REGION_OF[COUNTRY_REGION[c]])) {
+      if (!countryInRegions(c, f.region)) {
         f.country.delete(c);
         f.outside = (f.outside || []).concat(c);
       }
@@ -4898,7 +4906,7 @@ const AS_STATE_TEXT = { off: 'none found', pale: 'open source only', on: 'offere
 
 function asSpkInView(l, f) {  // as the Ranking's vSpk: with places given, only the speakers there
   if (!f.region.size && !f.country.size) return l.speakers || 0;
-  const inF = c => (!f.country.size || f.country.has(c)) && (!f.region.size || f.region.has(REGION_OF[COUNTRY_REGION[c]]));
+  const inF = c => (!f.country.size || f.country.has(c)) && countryInRegions(c, f.region);
   const cs = Object.entries(l._cs), here = cs.filter(([c]) => inF(c)), known = here.filter(([, n]) => n);
   if (known.length) return known.reduce((n, [, x]) => n + x, 0);
   return (!cs.length || here.length === cs.length) && l.speakers ? l.speakers : 0;
@@ -5095,7 +5103,7 @@ function searchPage() {
     <h2>Search guide</h2>
     <h3>Filters</h3>
     <table class="as-guide"><tbody>
-      <tr><th scope="row">Places</th><td>Any country (<i>Nigeria</i>, <i>Papua New Guinea</i>), common demonym (<i>African</i>, <i>Nigerian</i>), or region (${REGIONS.map(r => `<i>${esc(r)}</i>`).join(', ')}).</td></tr>
+      <tr><th scope="row">Places</th><td>Any country (<i>Nigeria</i>, <i>Papua New Guinea</i>), common demonym (<i>African</i>, <i>Nigerian</i>), or UN M49 region (${TOP_REGIONS.map(r => `<i>${esc(r)}</i>`).join(', ')}) and sub-region (<i>West Africa</i>, <i>South Asia</i>, <i>Southeast Asia</i> or <i>SEA</i>, <i>Sub-Saharan Africa</i> or <i>SSA</i>).</td></tr>
       <tr><th scope="row">Speakers</th><td>Thresholds like <i>&gt;1M</i>, <i>over 1 million speakers</i>, <i>under 100k</i>, or ranges like <i>500k–5m</i>.</td></tr>
       <tr><th scope="row">Families</th><td>Language families, such as <i>Austronesian</i>, <i>Atlantic-Congo</i> or <i>Sino-Tibetan</i>.</td></tr>
       <tr><th scope="row">Scripts</th><td>A script's name followed by "script" (<i>Arabic script</i>, <i>Ethiopic script</i>), or alone where no language shares the name (<i>Devanagari</i>).</td></tr>
@@ -5255,6 +5263,7 @@ function route() {
   if (base === 'opportunities') oppFromHash(full, revisit);
   let m;
   if (h !== 'map') { setMapFocus(null); setMapView(null); }
+  else if (full.includes('?') && !revisit) setMapView(null);  // filters from an address (a search): framed afresh
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
   navBox('go', 'Search for languages, technologies and more');  // each view may give the box another job
   if (missing !== undefined) notFound(missing);
@@ -5363,7 +5372,7 @@ function filtersFromHash(h, country = 'c', withProvider = true, full = false) {
     ...(q.get('tr') || '').split(',').map(p => p.split(':')).filter(([k, st]) => CFG.tech.technologies[k] && VALID_RULE.has(st))]);
   const lo = parseInt(q.get('smin') || '0', 10), hi = parseInt(q.get('smax') || '0', 10);
   setSpkRange(lo > 0 ? lo : 0, hi > 0 ? hi : 0);
-  regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
+  regionSel.clear(); regionsFromParam(q.get('r')).forEach(r => regionSel.add(r));
   countrySel.clear(); (q.get(country) || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
   pruneCountries();
   tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k));

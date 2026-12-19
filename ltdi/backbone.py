@@ -34,9 +34,8 @@ SOUTH_ASIA = "034"  # M49 Southern Asia
 
 
 def region_group(region: str | None, subregion: str | None) -> str | None:
-    """Regions for filtering, with South Asia split out from the rest of Asia."""
-    if region == "Asia":
-        return "South Asia" if subregion == SOUTH_ASIA else "Rest of Asia"
+    """A language's home region: the M49 statistical region of its main country (its sub-regions are worked out
+    from its countries when the site is built: ltdi/regions.py)."""
     return region
 
 
@@ -87,6 +86,7 @@ def _locales() -> dict[str, dict]:
         out[loc.get("locale_code")] = {
             "name": loc.get("locale_name"),
             "region": REGIONS.get(entry.get("region"), entry.get("region")),
+            "region_code": entry.get("region"),
             "subregion": entry.get("subregion"),
         }
     return out

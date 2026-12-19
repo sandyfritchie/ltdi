@@ -1,9 +1,9 @@
 // ----------------------------------------------------------------- charts
 import {
-  $, ALL, BY, CFG, abbrev, DATA, HIST, LANGS, LH, REGION_OF, bestMeasured, curRoute, curView, esc, getJSON, go, navBox, people, tierOf
+  $, ALL, BY, CFG, abbrev, DATA, HIST, LANGS, LH, bestMeasured, curRoute, curView, esc, getJSON, go, navBox, people, tierOf
 } from './core.js';
 import {
-  COUNTRY_REGION, FAMILIES, REGIONS, SCRIPTS, areaLabels, inFamily, inScript, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, rankLabel, regionFrame, regionPicker, regionSel, reopen,
+  FAMILIES, REGIONS, TOP_REGIONS, countryInRegions, SCRIPTS, areaLabels, inFamily, inScript, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, rankLabel, regionFrame, regionPicker, regionSel, reopen,
   reopenCountries, setCountryQuery, vSpk, wireCountries
 } from './opportunities.js';
 import { TIER_KEYS, TIER_LABEL, tierPicker, tierSel, wireMsel } from './ranking.js';
@@ -262,7 +262,7 @@ function mapSection() {
   const land = C && BORDERS ? BORDERS.all : path;  // detailed coasts when zoomed to countries
   // a region chosen (and no countries): the countries outside it faded
   const outside = !C && regionSel.size ? Object.entries(GEO.basemap.countries || {})
-    .filter(([c]) => !regionSel.has(REGION_OF[COUNTRY_REGION[c]])).map(([, f]) => f.outline).join('') : '';
+    .filter(([c]) => !countryInRegions(c)).map(([, f]) => f.outline).join('') : '';
   return `<section class="chart">
     <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><label class="switch"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish, Portuguese and Arabic</label>${toggle}</div></div>
     <div class="legend map" style="${keyCols()}">${legend}</div>
@@ -685,7 +685,7 @@ export function charts() {
       return `<td class="num">${any ? n : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '';
 
   // 3. LTDI by region: dot strip
-  const regs = REGIONS.filter(r => !regionSel.size || regionSel.has(r));
+  const regs = regionSel.size ? REGIONS.filter(r => regionSel.has(r)) : TOP_REGIONS;  // the five, or those chosen
   const sval = l => P ? provCoverage(l, provider, mainIds).share : l.ltdi;
   const SW = Math.max(340, Math.min(720, (window.innerWidth || 720) - 70)), lab = SW < 500 ? 92 : 120, top = 26, rowH = 58, x1 = 1.0;
   const x0 = P || LANGS.some(l => l.ltdi < 0.3) ? 0 : 0.3;  // start at 0 once any language scores that low
@@ -700,7 +700,7 @@ export function charts() {
   const strip = `<svg id="strip" viewBox="0 0 ${SW} ${SH}" role="img" aria-label="${esc(P ? `Share of ${provSvcs(provider, pn)} covering each language, by region` : 'LTDI of each language, by region')}: one dot per language; the table below lists each region's figures" style="width:100%;height:auto">
     <g class="grid">${(P ? [0, 0.25, 0.5, 0.75, 1.0] : x0 ? [0.4, 0.6, 0.8, 1.0] : [0, 0.2, 0.4, 0.6, 0.8, 1.0]).map(v => `<line x1="${sx(v)}" x2="${sx(v)}" y1="${top - 6}" y2="${SH - 22}"/><text x="${sx(v)}" y="${SH - 6}" text-anchor="middle">${P ? Math.round(v * 100) + '%' : v.toFixed(1)}</text>`).join('')}</g>
     ${regs.map((r, i) => {
-      const ls = langs.filter(l => stripMode === 'home' ? l.region === r : l._rg.has(r)).sort((a, b) => sval(a) - sval(b)), cy = top + i * rowH + rowH / 2;
+      const ls = langs.filter(l => stripMode === 'home' ? l._hr.has(r) : l._rg.has(r)).sort((a, b) => sval(a) - sval(b)), cy = top + i * rowH + rowH / 2;
       if (!ls.length) return `<text x="0" y="${cy + 4}" fill="var(--ink)" font-size="13" font-weight="600">${esc(r)}</text>`;
       const lo = ls[0], hi = ls[ls.length - 1];
       // where several share the lowest (or highest) value, say how many rather than name one of them

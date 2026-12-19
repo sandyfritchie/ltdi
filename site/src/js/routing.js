@@ -4,7 +4,7 @@ import {
   tierChip
 } from './core.js';
 import {
-  COUNTRY_NAMES, REGIONS, countrySel, famScriptFromParams, famScriptParams, famSel, oppDetail, oppFromHash, oppParams, scriptSel, opportunities, pruneCountries, regionSel
+  COUNTRY_NAMES, regionsFromParam, countrySel, famScriptFromParams, famScriptParams, famSel, oppDetail, oppFromHash, oppParams, scriptSel, opportunities, pruneCountries, regionSel
 } from './opportunities.js';
 import {
   TIER_LABEL, altNames, ranking, setSpkRange, setTechRules, spkMax, spkMin, techRules, tierSel
@@ -99,6 +99,7 @@ export function route() {
   if (base === 'opportunities') oppFromHash(full, revisit);
   let m;
   if (h !== 'map') { setMapFocus(null); setMapView(null); }
+  else if (full.includes('?') && !revisit) setMapView(null);  // filters from an address (a search): framed afresh
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
   navBox('go', 'Search for languages, technologies and more');  // each view may give the box another job
   if (missing !== undefined) notFound(missing);
@@ -207,7 +208,7 @@ export function filtersFromHash(h, country = 'c', withProvider = true, full = fa
     ...(q.get('tr') || '').split(',').map(p => p.split(':')).filter(([k, st]) => CFG.tech.technologies[k] && VALID_RULE.has(st))]);
   const lo = parseInt(q.get('smin') || '0', 10), hi = parseInt(q.get('smax') || '0', 10);
   setSpkRange(lo > 0 ? lo : 0, hi > 0 ? hi : 0);
-  regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
+  regionSel.clear(); regionsFromParam(q.get('r')).forEach(r => regionSel.add(r));
   countrySel.clear(); (q.get(country) || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
   pruneCountries();
   tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k));

@@ -24,7 +24,12 @@ export function go(h) {
   history.pushState(null, '', m ? `/language/${m[1]}` : VIEW_PATH.test('/' + h) ? '/' + h : '/#' + h);
   route();
 }
-export const REGION_OF = { A: 'Africa', S: 'South Asia', R: 'Rest of Asia', E: 'Europe', M: 'Americas', O: 'Oceania' };
+// The UN M49 regions, in order (config/m49_regions.csv): a letter each, its parent, M49's own name and other names
+export const REGION_OF = Object.fromEntries((DATA.regions || []).map(([k, n]) => [k, n]));
+export const REGION_PARENT = Object.fromEntries((DATA.regions || []).map(([, n, p]) => [n, p ? REGION_OF[p] : '']));
+export const REGION_INFO = (DATA.regions || []).map(([, n, , m49, aka]) => ({ name: n, m49, aka: aka ? aka.split(';') : [] }));
+// a region and every region above it: West Africa, Sub-Saharan Africa, Africa
+export const regionLine = r => { const out = []; while (r && !out.includes(r)) { out.push(r); r = REGION_PARENT[r]; } return out; };
 // Extinct languages keep their pages and turn up in search, but are left out of the ranking, totals,
 // charts and map (LANGS) unless chosen in the ranking's endangerment drop-down
 // Tables an address indexes into have no prototype, so a name like "constructor" or "toString" in an
@@ -86,6 +91,7 @@ for (const l of ALL) {
   l._csc = Object.fromEntries((l.csc || '').split(' ').filter(Boolean).map(t => { const [c, v] = t.split('='); return [c, v.split(',')]; }));
   // every region it's spoken in, not just its home: English counts in the Americas and Oceania too
   l._rg = new Set([...(l.rg || '')].map(c => REGION_OF[c]).concat(l.region ? [l.region] : []));
+  l._hr = new Set(l.hr ? regionLine(REGION_OF[l.hr]) : l.region ? [l.region] : []);  // its home sub-region and those above it
   l._offers = new Set(l.offers.map(i => DATA.services[i].id));
   l.levels = Object.fromEntries(Object.keys(CFG.tech.technologies).map((t, i) => [t, LEVEL_CODE[l.levels[i]]]));
   l.quality = l.ql ? Object.fromEntries(DATA.quality_order.map((t, i) => [t, QUALITY_CODE[l.ql[i]]]).filter(([, v]) => v)) : {};  // its label for each technology with any

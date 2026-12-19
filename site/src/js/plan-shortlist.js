@@ -5,7 +5,7 @@
 // (#plan?t=...&from=...), so a plan can be shared.
 import { $, flash, ALL, BY, CFG, DATA, LANGS, LH, RES, big, csvText, curRoute, download, esc, markScrollables, need, people, tierOf } from './core.js';
 import {
-  COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryIn, famScriptFromParams, famScriptParams, famSel, familyPicker, inFamily, inScript, scriptPicker, scriptSel, countryPicker, countrySel, inCountry, inRegion, narrowed, pruneCountries,
+  COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, regionsFromParam, countryIn, famScriptFromParams, famScriptParams, famSel, familyPicker, inFamily, inScript, scriptPicker, scriptSel, countryPicker, countrySel, inCountry, inRegion, narrowed, pruneCountries,
   regionPicker, regionSel, reopen, reopenCountries, setCountryQuery, vOn, vOnline5, wireCountries
 } from './opportunities.js';
 import { TIER_KEYS, TIER_LABEL, pctBand, tierPicker, tierSel, varNames, wireMsel } from './ranking.js';
@@ -75,7 +75,7 @@ export function planFromHash(h) {
   if (q.has('com') || full) plan.com = q.get('com') === '1';
   plan.s = Object.hasOwn(PLAN_SORTS, q.get('s')) ? q.get('s') : 'reach'; plan.d = q.get('d') === 'asc' ? 1 : q.get('d') === 'desc' ? -1 : 0;
   plan.q = 'all';
-  if (q.has('r') || full) { regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r)); }
+  if (q.has('r') || full) { regionSel.clear(); regionsFromParam(q.get('r')).forEach(r => regionSel.add(r)); }
   if (q.has('c') || full) { countrySel.clear(); (q.get('c') || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c)); }
   pruneCountries();
   if (q.has('tier') || full) { tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k)); }
@@ -244,7 +244,7 @@ export function slFromHash(h) {
   plan.s = Object.hasOwn(PLAN_SORTS, q.get('s')) ? q.get('s') : 'reach'; plan.d = q.get('d') === 'asc' ? 1 : q.get('d') === 'desc' ? -1 : 0;
   // the region or country in view, as on Plan: a link with its codes sets them, a bare #shortlist keeps them
   if (q.has('codes')) {
-    regionSel.clear(); (q.get('r') || '').split('|').filter(r => REGIONS.includes(r)).forEach(r => regionSel.add(r));
+    regionSel.clear(); regionsFromParam(q.get('r')).forEach(r => regionSel.add(r));
     countrySel.clear(); (q.get('c') || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
     pruneCountries();
   }

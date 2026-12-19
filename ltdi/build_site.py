@@ -56,8 +56,9 @@ def compact_source(l: dict) -> dict | None:
     return {k: v for k, v in s.items() if v}
 # Left out of a language's country list: places with no permanent population, and CLDR's
 # pseudo-regions (LinguaMeta lists them without speaker counts)
-# Region filter: one letter per region group, as the page reads them
-REGION_CODE = {"Africa": "A", "South Asia": "S", "Rest of Asia": "R", "Europe": "E", "Americas": "M", "Oceania": "O"}
+# Region filter: one letter per UN M49 region (config/m49_regions.csv, in its order), as the page reads them
+from . import regions as M49  # noqa: E402
+REGION_CODE = {r["name"]: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"[i] for i, r in enumerate(M49.table())}
 from .backbone import NOT_PLACES  # noqa: E402  (kept here for the modules that import it from build_site)
 # Hugging Face repositories that need their own loading script, which the datasets library no longer runs
 NO_LOAD = {"sil-ai/bloom-speech"}
@@ -418,9 +419,8 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
     for p in fam.values():
         for g in p:
             node_id.setdefault(g, len(node_id))
-    from .backbone import _locales, region_group  # LinguaMeta's country -> region table (cached)
-    country_region = {c: region_group(v["region"], v["subregion"]) for c, v in _locales().items() if v.get("region")}
-    country_region.setdefault("xk", "Europe")  # Kosovo: census figures only (config/census_extra.csv), not in LinguaMeta's table
+    # each country's M49 regions, most specific first (LinguaMeta's country table: ltdi/regions.py)
+    country_region = {c: M49.country_regions(c) for c in M49.country_leaf()}
     # Fields that are the same in every opportunity from a rule go to the rule, once
     rules = {k: dict(v) for k, v in scores["rules"].items()}
     by_rule: dict[str, list[dict]] = {}
@@ -537,8 +537,10 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
             # its family and the groups below it, as indexes into "gnodes" (base 36); "giso" for isolates
             **({"gp": " ".join(_b36(node_id[g]) for g in fam[l["code"]])} if l["code"] in fam else {}),
             **({"giso": 1} if l["code"] in isolates else {}),
-            # every region it's spoken in (its home region and its countries'), for the region filter
-            "rg": "".join(sorted({REGION_CODE[r] for r in [l.get("region"), *(country_region.get(c["code"]) for c in l["countries"])]
+            # its home sub-region: its main country's most specific M49 region (Charts' "From the region")
+            **({"hr": REGION_CODE[h[0]]} if (h := next((country_region[c["code"]] for c in l["countries"] if country_region.get(c["code"])), None)) else {}),
+            # every region it's spoken in (its home region and every region its countries are in), for the region filter
+            "rg": "".join(sorted({REGION_CODE[r] for r in [M49.top(l.get("region")), *(r for c in l["countries"] for r in country_region.get(c["code"], []))]
                                   if r in REGION_CODE})),
             **({"extinct": 1} if l.get("extinct") else {}),
             "online": round(l["speakers"] * reach["value"]) if l.get("speakers") and (
@@ -581,7 +583,10 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
     index = {k: scores[k] for k in ("edition", "labels", "config", "services", "resources",
                                     "opportunity_types", "teams")} | {"rules": rules, "quality_info": quality_info()}
     country_names = {c["code"]: c["name"] for l in scores["languages"] for c in l["countries"] if c["code"] not in NOT_PLACES}
-    index |= {"country_regions": {c: REGION_CODE[r] for c, r in country_region.items() if r in REGION_CODE},
+    index |= {"country_regions": {c: REGION_CODE[rs[0]] for c, rs in country_region.items() if rs and rs[0] in REGION_CODE},
+              # the regions in order: [letter, name, parent's letter, M49's own name, other names for search]
+              "regions": [[REGION_CODE[r["name"]], r["name"], REGION_CODE[M49.by_code()[r["parent"]]["name"]] if r["parent"] else "",
+                           r["m49_name"], r["aliases"]] for r in M49.table()],
               "country_online": country_online(), "country_pop": country_pop()}
     index["country_online_5y"], index["country_growth_5y"] = country_online_5y()
     from .demand import country_literacy
@@ -634,7 +639,7 @@ def compact(index: dict) -> None:
       raw {"data": 0.0}                   -> "rw": [0.0, null] in DIM_ORDER
       endangerment "not_endangered"       -> "en": index into ENDANGERMENT
       opportunity_count 11                -> "oc": 11
-      region "Africa"                     -> one letter (REGION_CODE)
+      region "Africa"                     -> its M49 statistical region's letter (REGION_CODE)
       shard                               -> left out: the page works it out (SHARD_SIZE, as "shard_size")"""
     techs = list(index["config"]["dimensions"]["tech"]["technologies"])
     dims = list(index["config"]["dimensions"])
@@ -663,8 +668,8 @@ def compact(index: dict) -> None:
         if (e := l.pop("endangerment", None)):
             l["en"] = levels.index(e)
         l["oc"] = l.pop("opportunity_count", 0)
-        if l.get("region") in REGION_CODE:
-            l["region"] = REGION_CODE[l["region"]]
+        if M49.top(l.get("region")) in REGION_CODE:
+            l["region"] = REGION_CODE[M49.top(l["region"])]
         l.pop("shard", None)
     index["shard_size"] = SHARD_SIZE
 

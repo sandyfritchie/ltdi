@@ -3,9 +3,9 @@
 // into Ranking filters (places, families, scripts, tiers, providers, speaker bounds, and per-technology
 // statuses) using only the names the site already has: no external service or model.
 import {
-  $, ALL, CFG, DATA, LANGS, REGION_OF, curRoute, esc, go, people, pickMatches, setNavPhrase, tierOf
+  $, ALL, CFG, DATA, LANGS, REGION_INFO, curRoute, esc, go, people, pickMatches, setNavPhrase, tierOf
 } from './core.js';
-import { COUNTRY_NAMES, COUNTRY_REGION, FAMILIES, REGIONS, SCRIPTS } from './opportunities.js';
+import { COUNTRY_NAMES, FAMILIES, REGIONS, TOP_REGIONS, SCRIPTS, countryInRegions } from './opportunities.js';
 import { PROV_ALL } from './language.js';
 import { QUALITY_RULES, TECH_SHORT, TIER_KEYS, matchTechRule } from './ranking.js';
 
@@ -55,26 +55,20 @@ const AS_FILLER = [
   'support', 'supported', 'available', 'tier', 'tiers', 'script', 'scripts', 'a', 'an', 'all', 'by', 'that',
   'speakers', 'speaker', 'people', 'service', 'services',
 ];
-const AS_REGION_EXTRA = [
-  ['asia', ['South Asia', 'Rest of Asia']],
-  ['asian', ['South Asia', 'Rest of Asia']],
-  ['african', ['Africa']],
-  ['european', ['Europe']],
-  ['america', ['Americas']],
-  ['american', ['Americas']],
-  ['pacific', ['Oceania']],
-];
+// Each region's other names (config/m49_regions.csv): M49's own (Western Africa), demonyms (African) and
+// acronyms (SSA, SEA, LAC)
+const AS_REGION_EXTRA = REGION_INFO.flatMap(({ name, m49, aka }) => [[m49, [name]], ...aka.map(a => [a, [name]])]);
 const AS_COUNTRY_EXTRA = [
   ['usa', 'us'], ['us', 'us'], ['united states of america', 'us'], ['uk', 'gb'], ['britain', 'gb'], ['great britain', 'gb'],
   ['england', 'gb'], ['scotland', 'gb'], ['wales', 'gb'], ['uae', 'ae'], ['png', 'pg'], ['holland', 'nl'],
-  ['sao tome', 'st'], ['cabo verde', 'cv'], ['macau', 'mo'],
+  ['sao tome', 'st'], ['cabo verde', 'cv'], ['macau', 'mo'], ['federated states of micronesia', 'fm'], ['fsm', 'fm'],
   ['drc', 'cd'], ['democratic republic of the congo', 'cd'], ['congo', 'cd'], ['congo', 'cg'],
   ['ivory coast', 'ci'], ['burma', 'mm'], ['turkey', 'tr'], ['czech republic', 'cz'], ['swaziland', 'sz'], ['east timor', 'tl'],
   ['nigerian', 'ng'], ['indian', 'in'], ['kenyan', 'ke'], ['ethiopian', 'et'], ['ugandan', 'ug'],
   ['ghanaian', 'gh'], ['tanzanian', 'tz'], ['brazilian', 'br'], ['mexican', 'mx'], ['pakistani', 'pk'],
 ];
 // short names that are also language codes (uk Ukrainian, usa Usarufa): the country comes first all the same
-const AS_COUNTRY_ABBR = new Set(['uk', 'usa', 'us', 'uae', 'drc', 'png']);
+const AS_COUNTRY_ABBR = new Set(['uk', 'usa', 'us', 'uae', 'drc', 'png', 'sea', 'ssa', 'lac', 'anz', 'fsm']);  // regions' too (sea: Semai)
 const AS_PROVIDER_EXTRA = [
   ['azure', 'microsoft'], ['aws', 'amazon'], ['chatgpt', 'openai'], ['gpt', 'openai'],
   ['claude', 'anthropic'], ['gemini', 'google'], ['qwen', 'alibaba'], ['sarvam', 'sarvam'],
@@ -138,7 +132,7 @@ function asLexicon() {
   for (const r of REGIONS) add(r, 'region', r);
   for (const [p, rs] of AS_REGION_EXTRA) for (const r of rs) if (REGIONS.includes(r)) add(p, 'region', r);
   for (const [c, n] of Object.entries(COUNTRY_NAMES)) {
-    add(n, 'country', c);
+    if (!REGIONS.some(r => asFold(r) === asFold(n))) add(n, 'country', c);  // Micronesia: the region (the country is FSM)
     if (/^St\. /.test(n)) add(n.replace(/^St\. /, 'Saint '), 'country', c);
   }
   for (const [p, c] of AS_COUNTRY_EXTRA) if (COUNTRY_NAMES[c] && !AS_LANG_NAMES.has(p)) add(p, 'country', c);
@@ -153,7 +147,7 @@ function asLexicon() {
   for (const [k, n] of Object.entries(PROV_ALL)) {
     if (k === 'open') continue;
     add(n, 'provider', k);
-    if (k.length >= 3 && !AS_LANG_NAMES.has(k)) add(k, 'provider', k);
+    if (k.length >= 3 && !AS_LANG_NAMES.has(k) && !(AS_LEX.get(k) || []).some(([kind]) => kind === 'region')) add(k, 'provider', k);  // sea: Southeast Asia, not Sea AI Lab
   }
   for (const [p, k] of AS_PROVIDER_EXTRA) if (PROV_ALL[k]) add(p, 'provider', k);
   for (const [k, ps] of Object.entries(AS_TECH_WORDS)) if (CFG.tech.technologies[k]) for (const p of ps) add(p, 'tech', k);
@@ -255,7 +249,7 @@ export function parseSearch(rawText) {
   // Countries outside the regions given are left out, matching Ranking's own filters
   if (f.region.size) {
     for (const c of [...f.country]) {
-      if (!f.region.has(REGION_OF[COUNTRY_REGION[c]])) {
+      if (!countryInRegions(c, f.region)) {
         f.country.delete(c);
         f.outside = (f.outside || []).concat(c);
       }
@@ -271,7 +265,7 @@ const AS_STATE_TEXT = { off: 'none found', pale: 'open source only', on: 'offere
 
 function asSpkInView(l, f) {  // as the Ranking's vSpk: with places given, only the speakers there
   if (!f.region.size && !f.country.size) return l.speakers || 0;
-  const inF = c => (!f.country.size || f.country.has(c)) && (!f.region.size || f.region.has(REGION_OF[COUNTRY_REGION[c]]));
+  const inF = c => (!f.country.size || f.country.has(c)) && countryInRegions(c, f.region);
   const cs = Object.entries(l._cs), here = cs.filter(([c]) => inF(c)), known = here.filter(([, n]) => n);
   if (known.length) return known.reduce((n, [, x]) => n + x, 0);
   return (!cs.length || here.length === cs.length) && l.speakers ? l.speakers : 0;
@@ -468,7 +462,7 @@ export function searchPage() {
     <h2>Search guide</h2>
     <h3>Filters</h3>
     <table class="as-guide"><tbody>
-      <tr><th scope="row">Places</th><td>Any country (<i>Nigeria</i>, <i>Papua New Guinea</i>), common demonym (<i>African</i>, <i>Nigerian</i>), or region (${REGIONS.map(r => `<i>${esc(r)}</i>`).join(', ')}).</td></tr>
+      <tr><th scope="row">Places</th><td>Any country (<i>Nigeria</i>, <i>Papua New Guinea</i>), common demonym (<i>African</i>, <i>Nigerian</i>), or UN M49 region (${TOP_REGIONS.map(r => `<i>${esc(r)}</i>`).join(', ')}) and sub-region (<i>West Africa</i>, <i>South Asia</i>, <i>Southeast Asia</i> or <i>SEA</i>, <i>Sub-Saharan Africa</i> or <i>SSA</i>).</td></tr>
       <tr><th scope="row">Speakers</th><td>Thresholds like <i>&gt;1M</i>, <i>over 1 million speakers</i>, <i>under 100k</i>, or ranges like <i>500k–5m</i>.</td></tr>
       <tr><th scope="row">Families</th><td>Language families, such as <i>Austronesian</i>, <i>Atlantic-Congo</i> or <i>Sino-Tibetan</i>.</td></tr>
       <tr><th scope="row">Scripts</th><td>A script's name followed by "script" (<i>Arabic script</i>, <i>Ethiopic script</i>), or alone where no language shares the name (<i>Devanagari</i>).</td></tr>

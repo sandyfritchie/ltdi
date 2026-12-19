@@ -1,6 +1,6 @@
 // ---------------------------------------------------------- opportunities
 import {
-  $, flash, BY, CFG, DATA, big, csvText, dataLinks, safeUrl, download, L, LANGS, LH, REGION_OF, TOP, countryPool, curRoute, curView, dict, esc, go, navBox, need,
+  $, flash, BY, CFG, DATA, big, csvText, dataLinks, safeUrl, download, L, LANGS, LH, REGION_OF, REGION_PARENT, regionLine, TOP, countryPool, curRoute, curView, dict, esc, go, navBox, need,
   people, showValue, tierOf, topOpps
 } from './core.js';
 import { TIER_KEYS, msel, pctBand, tierPicker, tierSel, wireMsel } from './ranking.js';
@@ -17,9 +17,15 @@ export let weight = '5y';
 export const prio = o => o[WEIGHT[weight].key] ?? o.priority;
 
 const TEAMS = DATA.teams;
-const REGION_ORDER = ['Africa', 'South Asia', 'Rest of Asia', 'Europe', 'Americas', 'Oceania'];
-export const REGIONS = REGION_ORDER.filter(r => LANGS.some(l => l._rg.has(r)));
-// Regions are tick-boxes, so several can be looked at together (all of Asia; Africa and South Asia).
+// The UN M49 regions with languages, in order: each statistical region, then its sub-regions (and, in Africa and
+// Latin America, their intermediate regions). The top level alone is TOP_REGIONS
+export const REGIONS = Object.values(REGION_OF).filter(r => LANGS.some(l => l._rg.has(r)));
+export const TOP_REGIONS = REGIONS.filter(r => !REGION_PARENT[r]);
+const regionDepth = r => regionLine(r).length - 1;
+// An address's regions (r=West Africa|Asia): the site's older names too (Rest of Asia: the rest of Asia's sub-regions)
+const OLD_REGIONS = { 'Rest of Asia': ['Central Asia', 'East Asia', 'Southeast Asia', 'West Asia'] };
+export const regionsFromParam = v => (v || '').split('|').flatMap(r => OLD_REGIONS[r] || [r]).filter(r => REGIONS.includes(r));
+// Regions are tick-boxes, so several can be looked at together (West Africa and Central Africa).
 // None ticked means every region; ticking them all clears the set.
 export const regionSel = new Set();
 export const inRegion = l => !regionSel.size || [...regionSel].some(r => l._rg.has(r));
@@ -41,13 +47,16 @@ export const rankTitle = l => [l.tied ? `Tied with ${l.tied.toLocaleString()} ot
   rangeText(l) ? `Ranks ${rangeText(l)} under other reasonable weightings` : ''].filter(Boolean).join('\n');
 export const rankLabel = l => l.rank ? `${l.tied ? '=' : ''}${l.rank.toLocaleString()}` : '–';
 export const COUNTRY_REGION = DATA.country_regions || {};
+// every region a country is in (its sub-region and those above it)
+const COUNTRY_RGS = Object.fromEntries(Object.entries(COUNTRY_REGION).map(([c, k]) => [c, new Set(regionLine(REGION_OF[k]))]));
+export const countryInRegions = (c, sel = regionSel) => !sel.size || [...sel].some(r => COUNTRY_RGS[c] && COUNTRY_RGS[c].has(r));
 const COUNTRY_ONLINE = DATA.country_online || {};
 // Speakers in view: with a region or country chosen, a language counts only its speakers in the
 // countries chosen (or the chosen regions' countries), from LinguaMeta's per-country figures; online,
 // each country's share of people using the internet. English in Africa is its speakers in Nigeria,
 // South Africa and the rest, not its world total.
 export const narrowed = () => regionSel.size > 0 || countrySel.size > 0;
-export const countryIn = c => (!countrySel.size || countrySel.has(c)) && (!regionSel.size || regionSel.has(REGION_OF[COUNTRY_REGION[c]]));
+export const countryIn = c => (!countrySel.size || countrySel.has(c)) && countryInRegions(c);
 function inViewCounts(l) {
   const cs = Object.entries(l._cs), here = cs.filter(([c]) => countryIn(c)), known = here.filter(([, n]) => n);
   if (known.length) return known;
@@ -127,7 +136,6 @@ export function areaLabels() {
 }
 // Two hundred countries: the drop-down has a search box, and lists the ticked ones first. With regions
 // chosen it lists only their countries, and choosing regions drops the countries outside them.
-const countryInRegions = c => !regionSel.size || regionSel.has(REGION_OF[COUNTRY_REGION[c]]);
 export const pruneCountries = () => { for (const c of [...countrySel]) if (!countryInRegions(c)) countrySel.delete(c); };
 export function countryPicker() {
   const opts = COUNTRIES.filter(countryInRegions).sort((a, b) => countrySel.has(b) - countrySel.has(a));
@@ -195,7 +203,7 @@ export function famScriptFromParams(q, full) {
 }
 export const scriptPicker = () => msel('scsel', scriptSel, SCRIPTS.map(([s, n]) => [s, n, '', ` <span class="cnt">${SC_N[s].toLocaleString()}</span>`]),
   'All scripts', 'All scripts', '', 'Show all scripts').replace('class="msel-pop"', 'class="msel-pop long"');
-export const regionPicker = () => msel('regsel', regionSel, REGIONS.map(r => [r, r, '', ` <span class="cnt">${LANGS.filter(l => l._rg.has(r)).length.toLocaleString()}</span>`]),
+export const regionPicker = () => msel('regsel', regionSel, REGIONS.map(r => [r, r, regionDepth(r) ? `<span class="rind" style="width:${regionDepth(r) * 16}px"></span>` : '', ` <span class="cnt">${LANGS.filter(l => l._rg.has(r)).length.toLocaleString()}</span>`]),
   'All regions', 'All regions', '', 'Show all regions');
 const regionNames = () => { const r = countrySel.size ? COUNTRIES.filter(c => countrySel.has(c)).map(c => COUNTRY_NAMES[c]) : REGIONS.filter(x => regionSel.has(x)); return r.length < 3 ? r.join(' and ') : `${r.slice(0, -1).join(', ')} and ${r.at(-1)}`; };
 // The map frame for the countries ticked (their outlines, and a box around their mainlands), else

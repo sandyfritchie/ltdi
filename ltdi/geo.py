@@ -275,14 +275,37 @@ def country_point(records: dict[str, dict], country: str) -> tuple[float, float]
     return best[1] if best else None
 
 
-# What the map shows when a region is chosen: lon/lat boxes framing each region group's land
+# What the map shows when a region is chosen: lon/lat boxes framing each M49 region's land (config/m49_regions.csv)
 REGION_VIEW = {
     "Africa": (-20, -36, 55, 38),
-    "Europe": (-25, 34, 65, 72),          # to the Urals; the region's Siberian languages lie beyond
-    "South Asia": (44, 5, 98, 40),        # with Iran and Afghanistan
-    "Rest of Asia": (25, -11, 150, 56),   # Turkey to Japan and Indonesia
-    "Oceania": (110, -48, 180, 2),
+    "North Africa": (-18, 8, 40, 38),            # with Sudan
+    "Sub-Saharan Africa": (-20, -36, 55, 25),
+    "East Africa": (20, -27, 60, 18),            # Eritrea to Madagascar and Zimbabwe
+    "Central Africa": (8, -19, 32, 24),          # M49's Middle Africa: Chad to Angola
+    "Southern Africa": (11, -35, 33, -17),
+    "West Africa": (-18, 3, 16, 28),             # Senegal to Niger (Cape Verde lies off the frame)
     "Americas": (-170, -56, -30, 72),
+    "Latin America and the Caribbean": (-118, -56, -33, 33),
+    "Caribbean": (-86, 10, -59, 28),
+    "Central America": (-118, 7, -77, 33),       # with Mexico
+    "South America": (-82, -56, -34, 13),
+    "North America": (-170, 24, -20, 75),        # with Greenland
+    "Asia": (25, -11, 150, 56),                  # Turkey to Japan and Indonesia (Russia is in Europe)
+    "Central Asia": (46, 35, 88, 56),
+    "East Asia": (73, 18, 146, 54),
+    "Southeast Asia": (92, -11, 141, 29),
+    "South Asia": (44, 5, 98, 40),               # with Iran and Afghanistan
+    "West Asia": (25, 12, 63, 43),               # Turkey and the Caucasus to Yemen
+    "Europe": (-25, 34, 65, 72),                 # to the Urals; the region's Siberian languages lie beyond
+    "Eastern Europe": (12, 40, 65, 70),
+    "Northern Europe": (-25, 49, 32, 72),
+    "Southern Europe": (-10, 34, 30, 48),
+    "Western Europe": (-6, 42, 17, 56),
+    "Oceania": (110, -48, 180, 2),
+    "Australia and New Zealand": (110, -48, 180, -9),
+    "Melanesia": (130, -23, 180, 0),
+    "Micronesia": (130, -2, 180, 22),
+    "Polynesia": (-180, -28, -128, -1),          # east of the date line
 }
 
 

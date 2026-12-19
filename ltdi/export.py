@@ -36,6 +36,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import urlparse
 
+from . import regions as M49
 from . import CONFIG, DATA, ROOT
 
 LICENCE = "CC BY-SA 4.0"  # as the site's data: its scripts come from QQ (CC BY-SA 4.0)
@@ -49,7 +50,8 @@ TABLES: dict[str, list[tuple[str, str, str]]] = {
         ("iso_639_3", "string", "ISO 639-3 code"), ("glottocode", "string", "Glottolog code"),
         ("scope", "string", "LinguaMeta scope (LANGUAGE, MACROLANGUAGE, etc.)"),
         ("speakers", "integer", "Total speakers, L1 + L2 where available (LinguaMeta, fallback Wikipedia)"),
-        ("region", "string", "World region"), ("countries", "string", "Countries where spoken (ISO 3166 codes, semicolon-separated)"),
+        ("region", "string", "UN M49 region of its main country (Africa, Americas, Asia, Europe, Oceania)"),
+        ("sub_region", "string", "UN M49 sub-region of its main country (or intermediate region, in Africa and Latin America), by its everyday name: West Africa, South Asia"), ("countries", "string", "Countries where spoken (ISO 3166 codes, semicolon-separated)"),
         ("scripts", "string", "Scripts used (ISO 15924 codes, semicolon-separated)"),
         ("endangerment", "string", "Endangerment level (LinguaMeta, fallback Glottolog)"),
         ("written_standard", "string", "Code of the written standard, for spoken varieties"),
@@ -258,7 +260,9 @@ def build(scores: dict) -> dict[str, list[dict]]:
         out["languages"].append({
             "code": l["code"], "name": l["name"], "autonym": l.get("autonym") or "", "iso_639_3": l.get("iso_639_3") or "",
             "glottocode": l.get("glottocode") or "", "scope": l.get("scope") or "", "speakers": l.get("speakers") or "",
-            "region": l.get("region") or "", "countries": ";".join(c["code"].upper() for c in l.get("countries") or []),
+            "region": M49.top(l.get("region")) or "",
+            "sub_region": next((M49.country_regions(c["code"])[0] for c in l.get("countries") or [] if M49.country_regions(c["code"])), ""),
+            "countries": ";".join(c["code"].upper() for c in l.get("countries") or []),
             "scripts": ";".join(s.title() for s in l.get("scripts") or []), "endangerment": l.get("endangerment") or "",
             "written_standard": l.get("written_in") or "", "members": ";".join(l.get("members") or []),
             "other_names": ";".join(m.get("alt_names") or l.get("alt_names") or []), "extinct": bool(l.get("extinct")),

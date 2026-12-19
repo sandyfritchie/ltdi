@@ -387,7 +387,7 @@ function glossaryTerms() {
       ['Starter kit', 'The open data, models and test sets listed on an opportunity\'s page as a starting point.'],
     ]],
     ['Charts and maps', [
-      ['Region', 'One of six groupings of countries: Africa, South Asia, Rest of Asia, Europe, the Americas and Oceania.'],
+      ['Region', 'A grouping of countries from the UN M49 standard: Africa, the Americas, Asia, Europe and Oceania, and the sub-regions within them, such as West Africa or South Asia. A language is in every region where it is spoken.'],
       ['Speaker-weighted mean', 'An average of languages\' scores in which each counts by its number of speakers, so large languages count for more.'],
     ]],
     ['Sources, datasets and benchmarks', [
