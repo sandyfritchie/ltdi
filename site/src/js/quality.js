@@ -2,11 +2,11 @@
 // one technology at a time: a row per language, service and test set. Language models have the published
 // results their pages show: each model's BOUQuET translation and Global PIQA accuracy. The columns are the same in number,
 // order and width for every technology; only the two scores' headings change.
-import { $, flash, BY, CFG, DATA, LH, esc, getJSON, navBox, people, qualityKey, qualityName, setNavFilter } from './core.js';
+import { $, flash, BY, CFG, DATA, LH, esc, getJSON, navBox, people, qualityKey, qualityName, setNavFilter, csvText, download } from './core.js';
 import {
-  COUNTRY_NAMES, countrySel, famSel, inView, scriptSel, regionSel, setCountryQuery, vSpk, filterBar, wireFilters
+  countrySel, famSel, inView, scriptSel, regionSel, setCountryQuery, vSpk, filterBar, wireFilters
 } from './opportunities.js';
-import { TIER_KEYS, TIER_LABEL, matches, tierSel } from './ranking.js';
+import { matches, tierSel, filterScope } from './ranking.js';
 import { PROV, SVC } from './language.js';
 import { filterParams, filtersFromHash } from './routing.js';
 import { slChip } from './plan-shortlist.js';
@@ -94,15 +94,6 @@ const qtSortBtn = (key, label) => {
   return `<button type="button" class="sort" data-qsort="${key}" aria-pressed="${on}" title="Sort column${on ? ' (select again to reverse)' : ''}">${label}<span class="arr" aria-hidden="true">${on ? (qt.d > 0 ? '▲' : '▼') : ''}</span></button>`;
 };
 
-// The filters in the headline, so none is forgotten: "Medium-tier languages of Africa"
-const Q_TIER = { vh: 'Very-high-tier', h: 'High-tier', m: 'Medium-tier', lc: 'Commercial-tier', lk: 'Keyboard-only', lo: 'Open-only', ld: 'Data-only', ln: 'Unrecorded' };
-function scope() {
-  const list = xs => xs.length > 3 ? `${xs.slice(0, 2).join(', ')} and ${xs.length - 2} more` : xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0];
-  const tiers = TIER_KEYS.map(([k]) => k).filter(k => tierSel.has(k)).map(k => Q_TIER[k] || TIER_LABEL[k]);
-  const where = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c] || c.toUpperCase()) : [...regionSel];
-  return `${tiers.length ? `${list(tiers)} languages` : famSel.size || scriptSel.size || where.length ? 'languages' : 'all languages'}${where.length ? ` of ${list(where)}` : ''}`;
-}
-
 export function qualityPage(first = true) {
   if (!QD) {
     $('#view').innerHTML = '';
@@ -133,7 +124,7 @@ export function qualityPage(first = true) {
       <select id="qt-s" aria-label="Test set">${opt('', 'All test sets', qt.s)}${tests.map(s => opt(s, TEST_NAME[s], qt.s)).join('')}</select>
       <select id="qt-q" aria-label="Quality">${opt('', 'Any quality', qt.q)}${['g', 'f', 'l'].map(k => opt(k, qualityName(BAND[k]), qt.q)).join('')}</select></div>
     <section class="chart">
-      <div class="plan-tablehead"><h3 class="oneline">${esc(label)}: ${results.toLocaleString()} result${results === 1 ? '' : 's'} for ${esc(name ? scope().replace(/^all languages/, 'languages') : scope())}${name ? ` matching “${esc(qt.name.trim())}”` : ''}</h3><span>${slChip()} <button type="button" class="chip" id="qt-csv">Download CSV</button> <button type="button" class="chip" id="qt-link">Copy link</button></span></div>
+      <div class="plan-tablehead"><h3 class="oneline">${esc(label)}: ${results.toLocaleString()} result${results === 1 ? '' : 's'} for ${esc(name ? filterScope('all languages').replace(/^all languages/, 'languages') : filterScope('all languages'))}${name ? ` matching “${esc(qt.name.trim())}”` : ''}</h3><span>${slChip()} <button type="button" class="chip" id="qt-csv">Download CSV</button> <button type="button" class="chip" id="qt-link">Copy link</button></span></div>
       <div class="legend">${qualityKey}</div>
       <div class="tablebox"><table class="plantab qtab"><thead><tr><th class="pc-lang">${qtSortBtn('lang', 'Language')}</th><th class="pc-code">${qtSortBtn('code', 'Code')}</th><th class="num qt-spk">${qtSortBtn('spk', 'Speakers')}</th>`
     + `<th class="qt-prov">${qtSortBtn('prov', 'Provider')}</th><th class="qt-svc">${qtSortBtn('svc', 'Service')}</th><th class="num qt-s">${qtSortBtn('s1', h1)}</th><th class="${qt.t === 'all' ? '' : 'num '}qt-s qt-s2">${qtSortBtn('s2', h2)}</th>`
@@ -167,13 +158,9 @@ export function qualityPage(first = true) {
   if ($('#qt-more')) $('#qt-more').onclick = () => { qt.n += 100; redraw(true); };
   if ($('#qt-all')) $('#qt-all').onclick = () => { qt.n = rows.length; redraw(true); };
   $('#qt-csv').onclick = () => {
-    const q = s => s == null ? '' : /[",\n]/.test(String(s)) ? `"${String(s).replace(/"/g, '""')}"` : String(s);
     const head = ['Language', 'Code', 'Speakers', 'Technology', 'Provider', 'Service', 'Model', 'Evaluated by', 'Test set', 'Measure', 'Score', 'Margin of error (95%)', 'Second measure', 'Second score', 'Second margin of error (95%)', 'Quality', 'Test items', 'Item type', 'Run date', 'Results file'];
-    const lines = [head.join(',')].concat(rows.filter(r => !r.none).map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), CFG.tech.technologies[r.t].label, provName(r.prov), svcName(r.svc), r.model, evaluator(r), TEST_NAME[r.test] || r.test,
-      r.measure, r.v, r.ci, r.measure2, r.v2, r.ci2, r.band ? qualityName(r.band) : '', r.n, r.nUnit, r.date, r.url].map(q).join(',')));
-    const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv' }), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = `ltdi-quality-${qt.t}.csv`; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 0);
+    download(csvText([head, ...rows.filter(r => !r.none).map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), CFG.tech.technologies[r.t].label, provName(r.prov), svcName(r.svc), r.model, evaluator(r), TEST_NAME[r.test] || r.test,
+      r.measure, r.v, r.ci, r.measure2, r.v2, r.ci2, r.band ? qualityName(r.band) : '', r.n, r.nUnit, r.date, r.url])]), `ltdi-quality-${qt.t}.csv`);
   };
   $('#qt-link').onclick = async e => {
     try { await navigator.clipboard.writeText(location.href.split('#')[0] + qtHash()); flash(e.target, 'Link copied'); } catch (err) { flash(e.target, 'Copy the address bar'); }

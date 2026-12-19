@@ -862,6 +862,15 @@ const endKey = l => l.extinct ? 'extinct' : l.endangerment || 'none';
 // Tiers ([tiers] in the methodology): score cut-offs for the top three, then stages by what's recorded
 const TIER_KEYS = [...DATA.config.tiers.cutoffs.map(([k, t]) => [k, t]), ...DATA.config.tiers.stages];
 const TIER_LABEL = dict(TIER_KEYS);
+// The filters as words, for a headline, so none is forgotten: "Medium-tier languages of Africa"; with none
+// chosen, none ("languages", or "all languages")
+const TIER_WORD = { vh: 'Very-high-tier', h: 'High-tier', m: 'Medium-tier', lc: 'Commercial-tier', lk: 'Keyboard-only', lo: 'Open-only', ld: 'Data-only', ln: 'Unrecorded' };
+function filterScope(none = 'languages') {
+  const list = xs => xs.length > 3 ? `${xs.slice(0, 2).join(', ')} and ${xs.length - 2} more` : xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0];
+  const tiers = TIER_KEYS.map(([k]) => k).filter(k => tierSel.has(k)).map(k => TIER_WORD[k] || TIER_LABEL[k]);
+  const where = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c] || c.toUpperCase()) : [...regionSel];
+  return `${tiers.length ? `${list(tiers)} languages` : famSel.size || scriptSel.size || where.length ? 'languages' : none}${where.length ? ` of ${list(where)}` : ''}`;
+}
 // what each tier means, on hover: the score range for the top three, what's recorded for the stages
 const TIER_DESC = Object.fromEntries([...DATA.config.tiers.cutoffs.map(([k, t, c], i, a) => [k, `${t}: LTDI ${c.toFixed(2)}${i ? `–${a[i - 1][2].toFixed(2)}` : ' and above'}`]),
   ...DATA.config.tiers.stages.map(([k, t, d]) => [k, `${t}: ${d.charAt(0).toLowerCase() + d.slice(1)}`])]);
@@ -3892,10 +3901,7 @@ function planHash() {
   if (plan.q !== 'all') q.set('q', plan.q);
   if (plan.s !== 'reach') q.set('s', plan.s);
   if (plan.d) q.set('d', plan.d > 0 ? 'asc' : 'desc');
-  if (regionSel.size) q.set('r', [...regionSel].join('|'));
-  if (countrySel.size) q.set('c', [...countrySel].join(','));
-  if (tierSel.size) q.set('tier', [...tierSel].join(','));
-  famScriptParams(q);
+  for (const [k, v] of filterParams(false)) q.set(k, v);
   return '#plan?' + q.toString();
 }
 // Languages in a pasted list, by code, ISO 639-3 code or name
@@ -4329,14 +4335,6 @@ const cmpRated = ([t]) => t !== 'llm' && DATA.quality_order.includes(t);
 const cmpMeasured = (l, [t, p]) => bestMeasured(l, cmpIds(t, p));
 const cmpMark = (l, col, v) => { const m = cmpMeasured(l, col); return m ? `<span class="ql q-${m.band}"><i aria-hidden="true"></i>${m.text}<span class="sr">, ${qualityName(m.band)}</span></span>` : CMP_MARK[v]; };
 
-// The filters in the headline, so none is forgotten: "Data-only languages of Africa"
-const CMP_TIER = { vh: 'Very-high-tier', h: 'High-tier', m: 'Medium-tier', lc: 'Commercial-tier', lk: 'Keyboard-only', lo: 'Open-only', ld: 'Data-only', ln: 'Unrecorded' };
-function cmpScope() {
-  const list = xs => xs.length > 3 ? `${xs.slice(0, 2).join(', ')} and ${xs.length - 2} more` : xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0];
-  const tiers = TIER_KEYS.map(([k]) => k).filter(k => tierSel.has(k)).map(k => CMP_TIER[k] || TIER_LABEL[k]);
-  const where = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c] || c.toUpperCase()) : [...regionSel];
-  return `${cmp.langs ? 'shortlisted ' : ''}${tiers.length ? `${list(tiers)} languages` : 'languages'}${where.length ? ` of ${list(where)}` : ''}`;
-}
 function comparePage() {
   if (location.hash !== cmpHash()) history.replaceState(history.state, '', cmpHash());  // the filters in view, in the address from the start
   const cols = cmpCols(), rows = cmpRows(cols), shown = rows.slice(0, cmp.n);
@@ -4358,7 +4356,7 @@ function comparePage() {
     <div class="viewbar"><select id="cm-m" aria-label="Compare"><option value="p"${cmp.m === 'p' ? ' selected' : ''}>Compare providers</option><option value="t"${cmp.m === 't' ? ' selected' : ''}>Compare technologies</option></select>
         ${what}${add}<label class="switch" title="Show only languages where columns differ"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label><label class="switch"><input type="checkbox" role="switch" id="cm-none"${cmp.none ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include unsupported languages</label></div>
     <section class="chart">
-      <div class="plan-tablehead"><h3>${esc(cmp.m === 'p' ? CFG.tech.technologies[cmp.t].label : cmpProvName(cmp.p))}: ${esc(cmpScope())} by ${cmp.m === 'p' ? 'provider' : 'technology'}</h3><span>${slChip()} <button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
+      <div class="plan-tablehead"><h3>${esc(cmp.m === 'p' ? CFG.tech.technologies[cmp.t].label : cmpProvName(cmp.p))}: ${esc(`${cmp.langs ? 'shortlisted ' : ''}${filterScope()}`)} by ${cmp.m === 'p' ? 'provider' : 'technology'}</h3><span>${slChip()} <button type="button" class="chip" id="cm-csv">Download CSV</button> <button type="button" class="chip" id="cm-link">Copy link</button></span></div>
       <div class="legend">${qualityKey}<span><span class="cm-on" aria-hidden="true">✓</span>Offered</span></div>
       <div class="tablebox"><table class="plantab cmptab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang">Language</th><th class="pc-code">Code</th><th class="num cm-spk">Speakers</th>${cols.map(head).join('')}</tr></thead>
       <tbody>${shown.map((r, i) => `<tr><td class="num">${i + 1}</td><td class="pc-ln"><a href="${LH(r.l.code)}" title="${esc(r.l.name)}">${esc(r.l.name)}</a></td><td class="pc-m">${r.l.code}</td><td class="num">${vSpk(r.l) ? people(vSpk(r.l)) : '—'}</td>${r.lv.map((v, j) => `<td class="cm-c"${v === 'part' ? ` title="${esc(cmpPartTitle(r.l, cols[j]))}"` : ''}>${cmpMark(r.l, cols[j], v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
@@ -4385,16 +4383,12 @@ function comparePage() {
   if ($('#cm-more')) $('#cm-more').onclick = () => { cmp.n += 100; redraw(); };
   if ($('#cm-all')) $('#cm-all').onclick = () => { cmp.n = rows.length; redraw(); };
   $('#cm-csv').onclick = () => {
-    const q = s => /[",\n]/.test(s) ? `"${String(s).replace(/"/g, '""')}"` : s;
     const name = ([t, p]) => cmp.m === 'p' ? cmpProvName(p) : CFG.tech.technologies[t].label;
-    const lines = [['Language', 'Code', 'Speakers', ...cols.flatMap(c => cmpRated(c) ? [name(c), `${name(c)} score`, `${name(c)} quality`] : [name(c)])].map(q).join(',')]
-      .concat(rows.map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), ...r.lv.flatMap((v, j) => {
+    download(csvText([['Language', 'Code', 'Speakers', ...cols.flatMap(c => cmpRated(c) ? [name(c), `${name(c)} score`, `${name(c)} quality`] : [name(c)])],
+      ...rows.map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), ...r.lv.flatMap((v, j) => {
         const on = { full: 'yes', part: 'some', none: '' }[v], m = cmpMeasured(r.l, cols[j]);
         return !cmpRated(cols[j]) ? [on] : [on, m ? m.text : '', m ? qualityName(m.band) : on ? qualityName('none') : ''];
-      })].map(q).join(',')));
-    const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv' }), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = `ltdi-compare-${cmp.m === 'p' ? cmp.t : cmp.p}.csv`; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 0);
+      })])]), `ltdi-compare-${cmp.m === 'p' ? cmp.t : cmp.p}.csv`);
   };
   $('#cm-link').onclick = async e => {
     try { await navigator.clipboard.writeText(location.href.split('#')[0] + cmpHash()); flash(e.target, 'Link copied'); } catch (err) { flash(e.target, 'Copy the address bar'); }
@@ -4494,15 +4488,6 @@ const qtSortBtn = (key, label) => {
   return `<button type="button" class="sort" data-qsort="${key}" aria-pressed="${on}" title="Sort column${on ? ' (select again to reverse)' : ''}">${label}<span class="arr" aria-hidden="true">${on ? (qt.d > 0 ? '▲' : '▼') : ''}</span></button>`;
 };
 
-// The filters in the headline, so none is forgotten: "Medium-tier languages of Africa"
-const Q_TIER = { vh: 'Very-high-tier', h: 'High-tier', m: 'Medium-tier', lc: 'Commercial-tier', lk: 'Keyboard-only', lo: 'Open-only', ld: 'Data-only', ln: 'Unrecorded' };
-function scope() {
-  const list = xs => xs.length > 3 ? `${xs.slice(0, 2).join(', ')} and ${xs.length - 2} more` : xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0];
-  const tiers = TIER_KEYS.map(([k]) => k).filter(k => tierSel.has(k)).map(k => Q_TIER[k] || TIER_LABEL[k]);
-  const where = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c] || c.toUpperCase()) : [...regionSel];
-  return `${tiers.length ? `${list(tiers)} languages` : famSel.size || scriptSel.size || where.length ? 'languages' : 'all languages'}${where.length ? ` of ${list(where)}` : ''}`;
-}
-
 function qualityPage(first = true) {
   if (!QD) {
     $('#view').innerHTML = '';
@@ -4533,7 +4518,7 @@ function qualityPage(first = true) {
       <select id="qt-s" aria-label="Test set">${opt('', 'All test sets', qt.s)}${tests.map(s => opt(s, TEST_NAME[s], qt.s)).join('')}</select>
       <select id="qt-q" aria-label="Quality">${opt('', 'Any quality', qt.q)}${['g', 'f', 'l'].map(k => opt(k, qualityName(BAND[k]), qt.q)).join('')}</select></div>
     <section class="chart">
-      <div class="plan-tablehead"><h3 class="oneline">${esc(label)}: ${results.toLocaleString()} result${results === 1 ? '' : 's'} for ${esc(name ? scope().replace(/^all languages/, 'languages') : scope())}${name ? ` matching “${esc(qt.name.trim())}”` : ''}</h3><span>${slChip()} <button type="button" class="chip" id="qt-csv">Download CSV</button> <button type="button" class="chip" id="qt-link">Copy link</button></span></div>
+      <div class="plan-tablehead"><h3 class="oneline">${esc(label)}: ${results.toLocaleString()} result${results === 1 ? '' : 's'} for ${esc(name ? filterScope('all languages').replace(/^all languages/, 'languages') : filterScope('all languages'))}${name ? ` matching “${esc(qt.name.trim())}”` : ''}</h3><span>${slChip()} <button type="button" class="chip" id="qt-csv">Download CSV</button> <button type="button" class="chip" id="qt-link">Copy link</button></span></div>
       <div class="legend">${qualityKey}</div>
       <div class="tablebox"><table class="plantab qtab"><thead><tr><th class="pc-lang">${qtSortBtn('lang', 'Language')}</th><th class="pc-code">${qtSortBtn('code', 'Code')}</th><th class="num qt-spk">${qtSortBtn('spk', 'Speakers')}</th>`
     + `<th class="qt-prov">${qtSortBtn('prov', 'Provider')}</th><th class="qt-svc">${qtSortBtn('svc', 'Service')}</th><th class="num qt-s">${qtSortBtn('s1', h1)}</th><th class="${qt.t === 'all' ? '' : 'num '}qt-s qt-s2">${qtSortBtn('s2', h2)}</th>`
@@ -4567,13 +4552,9 @@ function qualityPage(first = true) {
   if ($('#qt-more')) $('#qt-more').onclick = () => { qt.n += 100; redraw(true); };
   if ($('#qt-all')) $('#qt-all').onclick = () => { qt.n = rows.length; redraw(true); };
   $('#qt-csv').onclick = () => {
-    const q = s => s == null ? '' : /[",\n]/.test(String(s)) ? `"${String(s).replace(/"/g, '""')}"` : String(s);
     const head = ['Language', 'Code', 'Speakers', 'Technology', 'Provider', 'Service', 'Model', 'Evaluated by', 'Test set', 'Measure', 'Score', 'Margin of error (95%)', 'Second measure', 'Second score', 'Second margin of error (95%)', 'Quality', 'Test items', 'Item type', 'Run date', 'Results file'];
-    const lines = [head.join(',')].concat(rows.filter(r => !r.none).map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), CFG.tech.technologies[r.t].label, provName(r.prov), svcName(r.svc), r.model, evaluator(r), TEST_NAME[r.test] || r.test,
-      r.measure, r.v, r.ci, r.measure2, r.v2, r.ci2, r.band ? qualityName(r.band) : '', r.n, r.nUnit, r.date, r.url].map(q).join(',')));
-    const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv' }), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = `ltdi-quality-${qt.t}.csv`; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 0);
+    download(csvText([head, ...rows.filter(r => !r.none).map(r => [r.l.name, r.l.code, Math.round(vSpk(r.l) || 0), CFG.tech.technologies[r.t].label, provName(r.prov), svcName(r.svc), r.model, evaluator(r), TEST_NAME[r.test] || r.test,
+      r.measure, r.v, r.ci, r.measure2, r.v2, r.ci2, r.band ? qualityName(r.band) : '', r.n, r.nUnit, r.date, r.url])]), `ltdi-quality-${qt.t}.csv`);
   };
   $('#qt-link').onclick = async e => {
     try { await navigator.clipboard.writeText(location.href.split('#')[0] + qtHash()); flash(e.target, 'Link copied'); } catch (err) { flash(e.target, 'Copy the address bar'); }

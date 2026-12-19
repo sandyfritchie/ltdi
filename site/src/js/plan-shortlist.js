@@ -5,12 +5,13 @@
 // (#plan?t=...&from=...), so a plan can be shared.
 import { $, flash, ALL, BY, CFG, DATA, LANGS, LH, RES, big, csvText, curRoute, download, esc, markScrollables, need, people, tierOf } from './core.js';
 import {
-  COUNTRY_NAMES, regionsFromParam, countryIn, famScriptFromParams, famScriptParams, famSel, inFamily, inScript, scriptSel, countrySel, inCountry, inRegion, narrowed,
-  pruneCountries, regionSel, setCountryQuery, vOn, vOnline5, filterBar, wireFilters
+  COUNTRY_NAMES, regionsFromParam, countryIn, famScriptFromParams, famSel, inFamily, inScript, scriptSel, countrySel, inCountry, inRegion, narrowed, pruneCountries,
+  regionSel, setCountryQuery, vOn, vOnline5, filterBar, wireFilters
 } from './opportunities.js';
 import { TIER_LABEL, pctBand, tierSel, varNames } from './ranking.js';
 import { PROV_ORDER, SVC, branchName, famName, flagLabels, notFor, readiness } from './language.js';
 import { levelOf } from './charts-map.js';
+import { filterParams } from './routing.js';
 const PLAN_TECHS = ['speech_input', 'tts', 'mt', 'llm', 'keyboard', 'interface', 'ocr', 'proofing', 'assistant'];
 const PLAN_VOICE = new Set(['speech_input', 'tts', 'assistant']);
 let plan = { t: 'speech_input', from: 'under', picked: false, codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, n: 100 };
@@ -90,10 +91,7 @@ function planHash() {
   if (plan.q !== 'all') q.set('q', plan.q);
   if (plan.s !== 'reach') q.set('s', plan.s);
   if (plan.d) q.set('d', plan.d > 0 ? 'asc' : 'desc');
-  if (regionSel.size) q.set('r', [...regionSel].join('|'));
-  if (countrySel.size) q.set('c', [...countrySel].join(','));
-  if (tierSel.size) q.set('tier', [...tierSel].join(','));
-  famScriptParams(q);
+  for (const [k, v] of filterParams(false)) q.set(k, v);
   return '#plan?' + q.toString();
 }
 // Languages in a pasted list, by code, ISO 639-3 code or name

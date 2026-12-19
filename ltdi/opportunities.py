@@ -448,10 +448,7 @@ def _va_needs(f: dict[str, Record], x: dict, offered: dict) -> list[list[str]]:
     wers = sorted((r.value, r.note if r.unit == "WER band" else f"{r.value:.0f}% word error rate ({r.source})")
                   for i, r in f.items() if i.startswith("asr_") and i.endswith("_wer") and r.value is not None)
     # the best measured service, where any is (as the improve card), else the published figures
-    asr = load_config()["dimensions"]["tech"]["technologies"]["speech_input"]
-    got = [q for i in dict.fromkeys([*asr.get("consumer", []), *asr.get("regional", []), *asr.get("open", [])])
-           if _v(f, i) and isinstance(q := f.get(f"{i}_quality"), Counted) and q.figure is not None]
-    best = max(got, key=lambda q: (q.value, -q.figure), default=None)  # ties below Low: the lower error rate
+    best = (best_measured(f, load_config()["dimensions"]["tech"]["technologies"]["speech_input"]) or (None, None))[1]
     if not (offered.get("speech_input") or x["speech_input"]):
         rows.append(["Build speech-to-text", "No open or commercial speech-to-text model found."])
     elif best:
@@ -691,11 +688,15 @@ def _rules_keyboard(c: _Lang) -> None:
 
 
 def _best_measured(c: _Lang, tech: str) -> tuple[str, Counted, list[str]] | None:
+    return best_measured(c.f, c.tech_cfg[tech])
+
+
+def best_measured(f: dict[str, Record], t: dict) -> tuple[str, Counted, list[str]] | None:
     """The best measured of the services that offer the language, commercial or open (quality.counted: LTDI's own
-    evaluation, or a counted published figure), with every measured one: (service, its figure, all measured)."""
-    t = c.tech_cfg[tech]
+    evaluation, or a counted published figure), with every measured one: (service, its figure, all measured).
+    t: the technology's config."""
     got = [(i, q) for i in dict.fromkeys([*t.get("consumer", []), *t.get("regional", []), *t.get("open", [])])
-           if c.v(i) and isinstance(q := c.f.get(f"{i}_quality"), Counted) and q.figure is not None]
+           if _v(f, i) and isinstance(q := f.get(f"{i}_quality"), Counted) and q.figure is not None]
     if not got:
         return None
     # value is the place within the bands, 0 for all below Low: ties go to the better figure (lower for error rates)
