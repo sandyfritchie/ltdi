@@ -201,10 +201,10 @@ header.mast:has(~ .subbar[hidden]) { border-bottom-color: transparent; }  /* Hom
 :root[data-theme="dark"] .home-start { --hc-1: #7db4dc; --hc-2: #5cc0a3; --hc-3: #b49be0; --hc-4: #eb9a5f; --hc-5: #e58bb3; --hc-6: #d9b65a; }
 .home-card:nth-child(1) { --hc: var(--hc-1); } .home-card:nth-child(2) { --hc: var(--hc-2); } .home-card:nth-child(3) { --hc: var(--hc-3); }
 .home-card:nth-child(4) { --hc: var(--hc-4); } .home-card:nth-child(5) { --hc: var(--hc-5); } .home-card:nth-child(6) { --hc: var(--hc-6); }
-.home-card .home-ctas { padding-left: 11px; }  /* each first chip's arrow under the question's words (icon and gap, less the chip's padding and border) */
+.home-card .home-ctas { padding-left: 13px; }  /* each first chip's arrow under the question's words (icon and gap, less the chip's padding and border) */
 .home-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
-.home-cta { display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border: 1px solid var(--rule); border-radius: 999px;
-  color: var(--ink); text-decoration: none; font-size: 16px; font-weight: 600; background: var(--surface); }
+.home-cta { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border: 1px solid var(--rule); border-radius: 999px;
+  color: var(--ink); text-decoration: none; font-size: 17px; font-weight: 600; background: var(--surface); }
 .home-cta svg { color: var(--accent); flex: none; width: 17px; height: 12px; }
 /* raised a little off the page, and a little more under the pointer */
 .home-cta { border-color: color-mix(in srgb, var(--rule) 60%, transparent); box-shadow: 0 1px 2px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.06);
