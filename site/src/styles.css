@@ -194,6 +194,7 @@ header.mast:has(~ .subbar[hidden]) { border-bottom-color: transparent; }  /* Hom
 .home-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; }
 .home-card p { margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
 .home-card p svg { flex: none; color: var(--accent); }
+.home-card .home-ctas { padding-left: 32px; }  /* under the question's words: the icon's width and gap */
 .home-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
 .home-cta { display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border: 1px solid var(--rule); border-radius: 999px;
   color: var(--ink); text-decoration: none; font-size: 16px; font-weight: 600; background: var(--surface); }
