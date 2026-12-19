@@ -1220,7 +1220,7 @@ function ranking() {
     if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size || spkMin || spkMax ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
-    inTable = all;
+    inTable = all; drawTotals(all);
     $('#resetf').hidden = !anyFilter() && !techRules.size && provider === 'All' && !showGaps && !q;
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
@@ -5253,6 +5253,7 @@ function sidebarize() {
     document.querySelector('.subbar').hidden = home; btn.style.visibility = 'visible'; btn.classList.toggle('is-back', !filters);
     // the tool's name, as the page's heading, where the bar has the filters (pages with Back have their own)
     const name = $('#pagename'); name.textContent = filters ? TOOL_NAMES[curView()] || '' : ''; name.hidden = !name.textContent;
+    $('#totals').hidden = !filters;
     if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
     else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
   }
@@ -5381,7 +5382,15 @@ function countFilters() {
   const chips = filterChips(side);
   out.textContent = new Set(chips.map(c => c[0])).size;
   drawChips(chips);
+  if (curView() !== 'ranking') drawTotals(LANGS.filter(inView));  // the Ranking gives its table's, with its own filters and search
   filtersToAddress();
+}
+// The languages in view, the people who speak them and those online: "1,234 languages · 410M people · 220M online"
+function drawTotals(ls) {
+  const t = $('#totals');
+  if (!t) return;
+  const [ppl, on] = peopleIn(ls);
+  t.innerHTML = `<b>${ls.length.toLocaleString()}</b> ${ls.length === 1 ? 'language' : 'languages'} · <b>${people(ppl)}</b> people · <b>${people(on)}</b> online`;
 }
 // after a filter's own handler has redrawn the view (Opportunities' team, effort and varieties menus too)
 for (const id of ['tmsel', 'efsel', 'op-var']) document.addEventListener('change', e => { if (e.target.id === id) setTimeout(filtersToAddress); });

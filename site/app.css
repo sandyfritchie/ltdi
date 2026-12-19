@@ -210,6 +210,10 @@ button.reset[hidden] { display: none; }
 .fchip.more { margin: 0; padding: 0 12px; color: var(--muted); }
 @media (max-width: 700px) { .fchips > * { display: none; } }
 .subbar[hidden] { display: none; }
+/* under the bar: the languages the page shows, and their speakers and people online, as the filters change */
+.totals { margin: 6px 0 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.totals b { color: var(--ink); font-weight: 650; }
+.totals[hidden] { display: none; }
 .sidetoggle { font: 700 15px var(--font-display); font-stretch: 90%; line-height: normal; padding: 8px 6px; margin: 0 0 0 -6px;
   border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
 .sidetoggle svg { vertical-align: baseline; }
