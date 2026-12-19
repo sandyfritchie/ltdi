@@ -2161,9 +2161,7 @@ brd,brd,Mailung,Baram: Mailung,np,Nepal,24524,brd-x-HIS24524,,Mailung,rolv
 brf,brf,Lubira,Bira: Lubira,ug,Uganda,32332,brf-x-HIS32332,,Lubira; Rubira,rolv
 brg,brg,Carmelito,Carmelito Baure,,,,,carm1234,,glottolog
 brg,brg,Carmeltio,Baure: Carmeltio,bo,Bolivia,24525,brg-x-HIS24525,,Carmeltio; Joaquiniano,rolv
-brg,brg,Historical,Historical Baure,,,,,hist1234,,glottolog
 brg,brg,Joaquiniano,Joaquiniano,bo,Bolivia,1676,brg-x-HIS01676,joaq1235,Baure: Joaquiniano; Carmelitano; Juanquiniano,rolv; glottolog
-brg,brg,Modern,Modern Baure,,,,,baur1256,,glottolog
 brg,brg,Muxojeona,Muxojeona,,,,,muxo1234,,glottolog
 brg,brg,Paiconeca,Paiconeca,,,,,paic1240,,glottolog
 brh,brh,Jharawan,Brahui: Jharawan,pk,"Pakistan, Balochistan",8353,brh-x-HIS08353,jhar1241,Jhalawan; Jharawan; براہوی: جھراوان,rolv; glottolog
@@ -5085,7 +5083,6 @@ gmn,gmn,Ritime,Gimnime: Ritime,cm,"Cameroon, Nord",10247,gmn-x-HIS10247,riti1238
 gmv,gmv,Dache,Gamo: Dache,et,Ethiopia,25035,gmv-x-HIS25035,,Dache,rolv
 gmv,gmv,Gamognia,Gamognia,et,Ethiopia,1442,gmv-x-HIS01442,,Gamo; Gamo-Gofa-Dawro; Gamonygna; Gamu; Kafa; Wolayta: Gamu; Wollamo; Wollamo: Gamu,rolv
 gn,gug,Jopara,"Guarani, Paraguayan: Jopara",py,Paraguay,10380,gug-x-HIS10380,jopa1240,"Guarani, Paraguayan: Jopará; Jopará; Yopara; Yopará",rolv; glottolog
-gn,gug,Modern,Modern Paraguayan Guarani,,,,,mode1267,,glottolog
 gna,gna,Kpatogo,Kpatogo,bf,"Burkina Faso, Bougouriba",6319,gna-x-HIS06319,kpat1245,Bodoro; Dadoro; Gbadogo; Gbadoro; Kaansa: Gbadogo; Kaansa: Kpatogo; Kpatogoso; Padogho; Padorho; Padoro,rolv; glottolog
 gnd,gnd,Gemzek,Zulgo: Gemzek,cm,"Cameroon, Extrème-Nord",6450,gnd-x-HIS06450,gemz1238,Gadua; Gemjek; Gemzek; Guemshek; Zulgo; Zulgo-Gemzek: Gemzek,rolv; glottolog
 gnd,gnd,Mineo,Zulgo: Mineo,cm,"Cameroon, Extrème-Nord",2853,gnd-x-HIS02853,mine1239,Gemshek; Mineaou; Mineo; Zulgo-Gemzek: Mineo; Zulgo-Minew; Zulgwa,rolv; glottolog
@@ -6208,7 +6205,6 @@ inn,inn,Aritao,Isnay: Aritao,ph,"Philippines, Luzon, Cagayan Valley, Nueva Vizca
 inn,inn,Bambang,Isnay: Bambang,ph,"Philippines, Luzon, Cagayan Valley, Nueva Vizcaya, Bambang",26111,inn-x-HIS26111,,Bambang,rolv
 inn,inn,Dupax del Sur,Isnay: Dupax del Sur,ph,"Philippines, Luzon, Cagayan Valley, Nueva Vizcaya, Dupax del Sur",26112,inn-x-HIS26112,,Dupax del Sur,rolv
 ino,ino,Yate,Yate,pg,"Papua New Guinea, Eastern Highlands",462,ino-x-HIS00462,,Jate,rolv
-inp,inp,Modern,Modern Iñapari,,,,,inap1243,,glottolog
 inp,inp,Pacaguara-Mercier,Pacaguara-Mercier,,,,,paca1247,,glottolog
 int,int,Danu,Danu,,,,,danu1251,,glottolog
 int,int,Intha,Intha,,,,,inth1239,,glottolog
@@ -8216,7 +8212,6 @@ kvw,kvw,Maneta,Maneta,id,"Indonesia, Nusa Tenggara Timur (East), East Alor",3808
 kvx,kvx,Sindhi,Sindhi Koli,pk,"Pakistan, Sindh",22731,kvx-x-HIS22731,,سندھی: کوہلی,rolv
 kvy,kvy,Bawlake,Yintale: Bawlake,mm,Myanmar,27169,kvy-x-HIS27169,,Bawlake,rolv
 kvy,kvy,Wa Awng,Yintale: Wa Awng,mm,Myanmar,27170,kvy-x-HIS27170,,Wa Awng,rolv
-kw,cor,Modern,Modern Cornish,,,,,mode1263,,glottolog
 kwb,kwb,Gyakan,Kwa: Gyakan,ng,"Nigeria, Adamawa",12593,kwb-x-HIS12593,gyak1238,Gyakan,rolv; glottolog
 kwc,kwc,Kwala,Kwala,cm,"Cameroon, Nord",6204,kwc-x-HIS06204,,,rolv
 kwe,kwe,Nogukwabai,Kwerba: Nogukwabai,id,"Indonesia, Papua",12625,kwe-x-HIS12625,nogu1238,Nogukwabai,rolv; glottolog
@@ -17450,7 +17445,6 @@ zzj,zzj,Ningming Nakan,Zhuang: Ningming Nakan,cn,"China, Guangxi Zhuang",6131,zz
 ,xna,Taymanitic,Taymanitic,,,,,taym1240,,glottolog
 ,xpg,Mysian,Mysian,,,,,mysi1239,,glottolog
 ,xpu,Neo,Neo-Punic,,,,,neop1239,,glottolog
-,xtg,Modern,Modern Gaulish,,,,,mode1271,,glottolog
 ,xum,Aequian,Aequian,,,,,aequ1239,,glottolog
 ,xum,Marsian,Marsian,,,,,mars1253,,glottolog
 ,xum,Volscian,Volscian,,,,,vols1237,,glottolog

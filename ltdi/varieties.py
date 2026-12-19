@@ -52,11 +52,12 @@ def same(a: str, b: str) -> bool:
     return len(short) >= 5 and long_.startswith(short) and len(long_) - len(short) <= 3
 
 
-PERIOD = {"old", "middle", "early", "late", "classical", "ancient", "medieval", "archaic"}
+PERIOD = {"old", "middle", "early", "late", "classical", "ancient", "medieval", "archaic", "historical", "modern", "contemporary"}
 
 
 def historical(name: str, lang: set[str]) -> bool:
-    """A stage of the language rather than a variety spoken now: "Middle Cornish", "Early Middle Korean"
+    """A stage of the language rather than a variety spoken now: "Middle Cornish", "Early Middle Korean", "Historical
+    Baure" (and "Modern Baure", the language itself)
     (not "Middle Ob Khanty", where Middle is part of a place)."""
     w = [x for x in re.split(r"[^a-z]+", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()) if x]
     i = 0
