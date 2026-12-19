@@ -5039,10 +5039,10 @@ const SAMPLE_SEARCHES = [
   'Ethiopic-script languages with keyboards',
   ['Quechua', '#lang-qu'],
 ];
-const SS_ARROW = '<svg viewBox="0 0 14 10" width="14" height="10" aria-hidden="true"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SS_ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6.8"/><path d="M6.1 6.2a2 2 0 1 1 2.8 1.8c-.6.3-.9.7-.9 1.3v.4"/><circle cx="8" cy="11.6" r=".35" fill="currentColor"/></svg>';  // a question mark: these are questions put to the data
 const sampleSearches = () => `<div class="home-asks">${SAMPLE_SEARCHES.map(e => {
   const [q, h] = Array.isArray(e) ? e : [e, '#' + rankingHash(parseSearch(e))];
-  return `<a class="home-cta home-ask" href="${esc(h)}">${SS_ARROW}<span>${esc(q[0].toUpperCase() + q.slice(1)).replace(/-/g, '\u2011')}</span></a>`;  // hyphens that don't break a line
+  return `<a class="home-cta home-ask" href="${esc(h)}">${SS_ICON}<span>${esc(q[0].toUpperCase() + q.slice(1)).replace(/-/g, '\u2011')}</span></a>`;  // hyphens that don't break a line
 }).join('')}</div>`;
 
 // The Search guide, at #search: what the search box understands, then sample searches. An old address with a
