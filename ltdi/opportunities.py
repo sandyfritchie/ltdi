@@ -23,7 +23,6 @@ from __future__ import annotations
 import csv
 import functools
 import math
-import statistics
 from functools import lru_cache
 
 from . import CONFIG
@@ -721,7 +720,8 @@ def _rules_speech_input(c: _Lang) -> None:
             c.add("asr-improve", "improve", "speech_input", f"Speech-to-text makes about {q.figure:.0f} errors per 100 {what}",
                   f"The best of {n} service{'s' if n != 1 else ''} tested on {TEST_NAMES.get(q.test_set, q.test_set)}. "
                   f"Under {_good_mark('speech_input', q.figure_unit):g}% {q.figure_unit[2:]} counts as good.",
-                  1 - q.value, ids, f"{q.figure:.0f}% {q.figure_unit[2:]} at best, {c.available('speech_input')}")
+                  1 - q.value, ids, f"Best {q.figure_unit[2:]}: {q.figure:.1f}%, {c.available('speech_input')}")
+            c.out[-1]["best"] = f"best {q.figure_unit[2:]}: {q.figure:.1f}%"
     elif wer is not None and wer >= 100:
         if cv or any(c.v(i) for i in ASR_OPEN):  # something to measure
             c.add("asr-measure", "measure", "speech_input", "Not in the speech-to-text error rates tracked here",
@@ -730,7 +730,8 @@ def _rules_speech_input(c: _Lang) -> None:
     elif wer is not None and wer >= 25:
         c.add("asr-improve", "improve", "speech_input", f"Speech-to-text makes about {wer:.0f} errors per 100 words",
               "Measured on FLEURS with a leading open model. Under ~15% word error rate is comfortable for dictation.",
-              (wer - 10) / 40, ["asr_whisper_fleurs_wer"], f"{wer:.0f}% word error rate, {c.available('speech_input')}")
+              (wer - 10) / 40, ["asr_whisper_fleurs_wer"], f"Whisper WER: {wer:.1f}%, {c.available('speech_input')}")
+        c.out[-1]["best"] = f"Whisper WER: {wer:.1f}%"
     if cv < 20:
         c.add("asr-collect", "collect", "speech_input", f"Only {_hours(cv)} of open speech data found" if cv else "No open speech data found in the datasets tracked",
               "Summed across tracked open speech datasets. Image-prompted field collection has scaled well for Indian and African languages.",
@@ -748,7 +749,8 @@ def _rules_translation(c: _Lang) -> None:
         c.add("mt-improve", "improve", "mt", f"Translation into English scores about {q.figure:.0f} chrF++",
               f"The best of {n} service{'s' if n != 1 else ''} tested on {TEST_NAMES.get(q.test_set, q.test_set)}. "
               f"{_good_mark('mt', q.figure_unit):g} chrF++ or more counts as good.",
-              1 - q.value, ids, f"{q.figure:.0f} chrF++ into English at best, {c.available('mt')}")
+              1 - q.value, ids, f"Best chrF++: {q.figure:.1f}, {c.available('mt')}")
+        c.out[-1]["best"] = f"best chrF++: {q.figure:.1f}"
     mt_n, mt_reg = c.offered["mt"], int(any(c.v(i) for i in c.tech_cfg["mt"].get("regional", [])))
     if mt_n < len(MT) and (c.v("mt_open_nllb") or mt_n or mt_reg):
         c.add("mt-vendors", "share", "mt", f"Translation is offered by {mt_n} of {len(MT)} services sold worldwide" if mt_n or not mt_reg
@@ -1071,7 +1073,29 @@ def find(f: dict[str, Record], fold: bool = True, own: dict[str, Record] | None 
     for o in c.out:
         o["steps"] = _va_needs(f, c.x, c.offered) + [c.launch("assistant", "voice assistants")] \
             if o["technology"] == "assistant" else _steps(c, o["key"])
-    return _fold(c.out) if fold else c.out  # fold=False: every rule that fired, for tests of the rules themselves
+    return _fold(_merge_improve(c.out)) if fold else c.out  # fold=False: every rule that fired, for tests of the rules themselves
+
+
+# A technology with both a "more" card (services still to launch) and an "improve" card (the best measured below
+# Good) gets one card: the "more" card, with the best figure beside the services that offer it, and the improve
+# card's steps (collect, retrain and compare) before the launch
+MERGE_IMPROVE = {"asr-improve": "asr-vendors", "mt-improve": "mt-vendors"}
+
+
+def _merge_improve(out: list[dict]) -> list[dict]:
+    by = {o["key"]: o for o in out}
+    gone = set()
+    for imp, more in MERGE_IMPROVE.items():
+        i, m = by.get(imp), by.get(more)
+        if not (i and m):
+            continue
+        if i.get("best"):
+            m["fact"] = f"{m['gap_text']}, {i['best']}"
+        m["steps"] = i["steps"] + [st for st in m["steps"] if st[0].startswith("Launch on")]
+        for k in ("checked", "evidence", "starter"):
+            m[k] = list(dict.fromkeys(m[k] + i[k]))
+        gone.add(imp)
+    return [o for o in out if o["key"] not in gone]
 
 
 VOICE = {"speech_input", "tts", "assistant"}  # usable without reading or writing
@@ -1192,7 +1216,7 @@ def _people(n: float) -> str:
     return _scaled(n, lambda v: f"{v:.0f}" if v >= 10 else f"{v:.1f}")
 
 
-# A test set LTDI has run services on: the median of their results for the language, in place of its size
+# A test set LTDI has run services on: the best result for the language, in place of its size ("Best WER: 15.3%")
 _TEST_OF = {"speech_fleurs": ("speech_input", "fleurs"), "flores_plus": ("mt", "flores")}
 
 
@@ -1206,22 +1230,23 @@ def _test_results() -> dict[tuple[str, str, str], list[dict]]:
     return out
 
 
-def _median_size(code: str | None, indicator: str) -> str | None:
+def _best_size(code: str | None, indicator: str) -> str | None:
     if not code or indicator not in _TEST_OF:
         return None
     rs = _test_results().get((code, *_TEST_OF[indicator]))
     if not rs:
         return None
-    v = statistics.median(r["value"] for r in rs)
-    unit = {"wer": "% WER", "cer": "% CER"}.get(rs[0]["measure"], " chrF++")
-    return f"median {v:.1f}{unit} across {len(rs)} service{'s' if len(rs) != 1 else ''}"
+    m = rs[0]["measure"]
+    if m in ("wer", "cer"):
+        return f"Best {m.upper()}: {min(r['value'] for r in rs):.1f}%"
+    return f"Best chrF++: {max(r['value'] for r in rs):.1f}"
 
 
 def starter_kit(o: dict, facts: dict[str, Record], code: str | None = None) -> list[dict]:
     res = resources()
     return [{"indicator": i, "name": res[i]["name"], "what": res[i]["what"], "licence": res[i]["licence"],
              "commercial": res[i].get("commercial", ""),
-             "link": res[i]["link"], "size": _median_size(code, i) or _size(facts[i])} for i in o["starter"] if i in res and i in facts
+             "link": res[i]["link"], "size": _best_size(code, i) or _size(facts[i])} for i in o["starter"] if i in res and i in facts
             and o.get("technology") not in res[i].get("not_for", "").split()]  # its terms or recordings rule out that use
 
 

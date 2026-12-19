@@ -776,7 +776,7 @@ async function oppDetail(id) {
   // Document it: what's described and where, without a commercial-use column (documentation comes first)
   const isDoc = o.key === 'document', allKit = isDoc ? [...o.kit, ...docKit(l)] : o.kit;
   const kit = allKit.length ? `<div class="tablebox"><table class="otab">
-      <thead><tr><th>Resource</th><th>What it is</th><th>${isDoc ? 'Coverage' : 'Amount'}</th><th>Licence</th>${isDoc ? '' : '<th>Commercial use</th>'}</tr></thead>
+      <thead><tr><th>Resource</th><th>What it is</th><th>${isDoc ? 'Coverage' : 'Details'}</th><th>Licence</th>${isDoc ? '' : '<th>Commercial use</th>'}</tr></thead>
       <tbody>${kitGroups(allKit).map(([g, ks], _, all) => (all.length > 1 ? `<tr class="kgroup"><th colspan="${isDoc ? 4 : 5}" scope="colgroup">${esc(g)}</th></tr>` : '')
         + ks.map(k => `<tr><td><a href="${safeUrl(k.link)}" target="_blank" rel="noopener">${esc(k.name)}</a></td><td>${esc(k.what)}</td><td class="nw">${esc(k.size)}</td><td class="nw">${esc(k.licence || '—')}</td>${isDoc ? '' : `<td class="nw${k.commercial === 'yes' ? ' yn-yes' : k.commercial === 'no' ? ' yn-no' : ''}">${esc(COMMERCIAL[k.commercial] || '—')}</td>`}</tr>`).join('')).join('')}</tbody></table></div>`
     : '<p class="note">No open resources found in tracked sources.</p>';
