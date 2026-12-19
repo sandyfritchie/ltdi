@@ -562,7 +562,11 @@ const PICK_KEYS = ['reg', 'ctry', 'tier', 'fam', 'sc'];
 const filterBar = (p, keys = PICK_KEYS) => keys.map(k => `<span id="${p}${k}wrap">${k === 'ctry' ? countryPicker() : picks()[k][0]()}</span>`).join('');
 // Each choice redraws the page through draw(key) (which may return a promise), then opens its drop-down again
 // where it was, the page scrolled as it was
+// the page's own redraw, for the bar's filter chips: draw(key), the key of the filter taken off
+let refilter = null;
+const setRefilter = f => { refilter = f; };
 function wireFilters(p, draw, keys = PICK_KEYS) {
+  refilter = draw;
   for (const k of keys) {
     const w = `${p}${k}wrap`, after = async () => { const y = scrollY; await draw(k); (k === 'ctry' ? reopenCountries : reopen)(w); scrollTo(0, y); };
     if (!$(`#${w}`)) continue;
@@ -682,7 +686,6 @@ async function opportunities(lang) {
       ${focus ? '' : `<label class="switch"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>`}
       <button type="button" class="dlink hide-sm" id="op-csv">Download CSV</button>
     </div>
-    <h2 class="sronly">Opportunities</h2>
     ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">No opportunities match these filters.</p>'}
     ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button type="button" class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button type="button" class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
   if ($('#op-var')) $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
@@ -1172,13 +1175,10 @@ const rankKey = () => provider === 'All'
       <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
       <span class="hide-sm"><span class="pv-i na">${TICON.tts}</span>No service</span>`;
 function ranking() {
-  const spkLabel = spkRangeText();
-  $('#view').innerHTML = `<h2 class="sronly">Ranking</h2>
-    <div class="controls">
+  $('#view').innerHTML = `<div class="controls">
       ${filterBar('')}
       <span id="techwrap">${techPicker()}</span>
       ${providerSelect('rpsel')}
-      <button type="button" class="chip spk-chip" id="spkchip"${spkLabel ? '' : ' hidden'} title="Clear speaker filter">${esc(spkLabel)} <span aria-hidden="true">×</span></button>
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
     </div>
     <div class="legend">
@@ -1206,8 +1206,6 @@ function ranking() {
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
     inTable = all;
-    const spkT = spkRangeText(), spkEl = $('#spkchip');
-    if (spkEl) { spkEl.hidden = !spkT; if (spkT) spkEl.innerHTML = `${esc(spkT)} <span aria-hidden="true">×</span>`; }
     $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !techRules.size && !spkMin && !spkMax && provider === 'All' && !showGaps && !q;
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
@@ -1227,6 +1225,7 @@ function ranking() {
       </tr>`).join('') || `<tr><td colspan="7">${query ? `No language matches “${esc(query)}”${esc(notHere())}.` : 'No languages match these filters.'}</td></tr>`;
   };
   draw();
+  setRefilter(() => ranking());
   // a region choice changes the countries offered, so the country drop-down is drawn again too
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
   navBox('filter', 'Search for languages, technologies and more', query);
@@ -1237,7 +1236,6 @@ function ranking() {
     query = q && LANGS.some(l => matches(l, q)) ? v : '';
     clearTimeout(typing); typing = setTimeout(draw, 120);
   });
-  $('#spkchip').onclick = () => { spkMin = 0; spkMax = 0; draw(); };
   $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); techRules.clear(); spkMin = 0; spkMax = 0; setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireMsel('famwrap', familyPicker, famSel, FAMILIES.length, draw);
@@ -3085,8 +3083,7 @@ function charts() {
   const stripTable = `<div class="tablebox"><table><thead><tr><th>Region</th><th class="num">Languages</th><th class="num">Mean ${P ? 'share' : 'LTDI'}</th><th class="num">Speaker-weighted mean</th><th>Highest</th><th>Lowest</th></tr></thead><tbody>${stripRows.map(([r, n, mean, wmean, hi, lo]) =>
     `<tr><td>${esc(r)}</td><td class="num">${n.toLocaleString()}</td><td class="num">${fmtS(mean)}</td><td class="num">${fmtS(wmean)}</td><td>${esc(hi)}</td><td>${esc(lo)}</td></tr>`).join('')}</tbody></table></div>`;
 
-  $('#view').innerHTML = `<h2 class="sronly">Charts</h2>
-    <div class="controls">${filterBar('c')}${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
+  $('#view').innerHTML = `<div class="controls">${filterBar('c')}${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
       <button type="button" class="reset" id="cresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !P ? ' hidden' : ''}>Reset filters</button></div>
     <section class="chart">
       <h3>Languages reached by each technology</h3>
@@ -3148,8 +3145,7 @@ function mapPage() {
     return;
   }
   const N = LANGS.filter(inView).length;
-  $('#view').innerHTML = `<h2 class="sronly">Map</h2>
-    <div class="controls">${filterBar('m')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
+  $('#view').innerHTML = `<div class="controls">${filterBar('m')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
       <button type="button" class="reset" id="mresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !mapFocus ? ' hidden' : ''}>Reset filters</button></div>
     ${mapSection()}`;
   bindTips($('#view'));
@@ -4097,7 +4093,6 @@ function shortlistPage() {
       <button type="button" class="reset" id="slresetf"${!regionSel.size && !countrySel.size ? ' hidden' : ''}>Reset filters</button>
     </div>
     <section class="chart">
-      <h2 class="plan-h">Shortlist</h2>
       <div class="sl-controls">
         <label class="plan-l">Technology <select id="sl-t">${PLAN_TECHS.map(k => `<option value="${k}"${plan.t === k ? ' selected' : ''}>${esc(CFG.tech.technologies[k].label)}</option>`).join('')}</select></label>
         <label class="switch" title="Count only commercially licensed open data and models"><input type="checkbox" role="switch" id="sl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>
@@ -4227,7 +4222,6 @@ function planPage() {
   const scopeName = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c]).join(', ') : regionSel.size ? [...regionSel].join(', ') : 'the world';
 
   $('#view').innerHTML = `
-    <h2 class="sronly">Plan</h2>
     <div class="controls">${filterBar('pl')}
       <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size ? ' hidden' : ''}>Reset filters</button>
     </div>
@@ -4348,7 +4342,6 @@ function comparePage() {
   const what = cmp.m === 'p' ? `<select id="cm-t" aria-label="Technology">${Object.entries(CFG.tech.technologies).filter(([k]) => cmpProvsFor(k).length).map(([k, t]) => `<option value="${k}"${k === cmp.t ? ' selected' : ''}>${esc(t.label)}</option>`).join('')}</select>`
     : `<select id="cm-p" aria-label="Provider">${Object.entries(PROV).map(([k, n]) => `<option value="${k}"${k === cmp.p ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
   $('#view').innerHTML = `
-    <h2 class="sronly">Compare</h2>
     <div class="controls">${filterBar('cm')}
       <button type="button" class="reset" id="cmresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !cmp.langs ? ' hidden' : ''}>Reset filters</button></div>
     <div class="viewbar"><select id="cm-m" aria-label="Compare"><option value="p"${cmp.m === 'p' ? ' selected' : ''}>Compare providers</option><option value="t"${cmp.m === 't' ? ' selected' : ''}>Compare technologies</option></select>
@@ -4508,7 +4501,6 @@ function qualityPage(first = true) {
     + `<td class="num muted">${r.ci == null ? '—' : r.ci.toFixed(1)}</td><td>${r.none ? 'N/A' : r.band ? `<span class="ql q-${r.band}"><i aria-hidden="true"></i>${qualityName(r.band)}</span>` : '<span class="muted">—</span>'}</td>`
     + `<td>${r.none ? '—' : TEST_NAME[r.test] || esc(r.test)}</td><td>${r.none ? '—' : showDate(r.date)}</td></tr>`;
   $('#view').innerHTML = `
-    <h2 class="sronly">Quality</h2>
     <div class="controls">${filterBar('qt')}
       <button type="button" class="reset" id="qtresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !name ? ' hidden' : ''}>Reset filters</button></div>
     <div class="viewbar"><select id="qt-t" aria-label="Technology">${QT.map(k => opt(k, QT_LABEL(k), qt.t)).join('')}</select>
@@ -5241,6 +5233,8 @@ function sidebarize() {
     const filters = !!(c || v.querySelector(':scope > .withside'));
     const home = ['', 'home'].includes(curView());  // Home has no filters, and Back would lead nowhere: no row under the header
     document.querySelector('.subbar').hidden = home; btn.style.visibility = 'visible'; btn.classList.toggle('is-back', !filters);
+    // the tool's name, as the page's heading, where the bar has the filters (pages with Back have their own)
+    const name = $('#pagename'); name.textContent = filters ? TOOL_NAMES[curView()] || '' : ''; name.hidden = !name.textContent;
     if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
     else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
   }
@@ -5314,16 +5308,58 @@ function filtersToAddress() {
   if (PATHS && !q && VIEW_PATH.test('/' + base)) { if (location.pathname !== '/' + base || location.hash) history.replaceState(history.state, '', '/' + base); return; }
   if (want !== location.hash || location.pathname !== '/') history.replaceState(history.state, '', (PATHS ? '/' : location.pathname) + (want || (PATHS ? '' : '#')));
 }
-// How many of the panel's filters are on (regions, countries, tiers, and a provider where the panel has
-// one), on the button: "Filters (2)", so a filter set on one tab isn't forgotten on the next
+const TOOL_NAMES = { ranking: 'Ranking', map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare',
+  quality: 'Quality', shortlist: 'Shortlist' };
+// The filters on, as chips on the bar that each take theirs off: [key, value, label]
+function filterChips(side) {
+  const out = [], has = id => side && side.querySelector('#' + id), ps = side && side.querySelector('select[id$="psel"]'), hasTech = has('techsel');
+  const fam = Object.fromEntries(FAMILIES), sc = Object.fromEntries(SCRIPTS);  // only the filters this page has
+  if (has('regsel')) regionSel.forEach(r => out.push(['reg', r, r]));
+  if (has('ctrysel')) countrySel.forEach(c => out.push(['ctry', c, COUNTRY_NAMES[c] || c.toUpperCase()]));
+  if (has('tiersel')) tierSel.forEach(k => out.push(['tier', k, TIER_LABEL[k] + (['vh', 'h', 'm', 'lc'].includes(k) ? ' tier' : '')]));
+  if (has('famsel')) famSel.forEach(f => out.push(['fam', f, fam[f] || f]));
+  if (has('scsel')) scriptSel.forEach(x => out.push(['sc', x, sc[x] || x]));
+  if (hasTech) techRules.forEach((st, k) => out.push(['tech', k, `${TECH_SHORT[k] || k}: ${RULE_TEXT[st]}`]));
+  if (hasTech && (spkMin || spkMax)) out.push(['spk', '', spkRangeText()]);
+  if (ps && provider !== 'All') out.push(['prov', provider, ps.selectedOptions[0] ? ps.selectedOptions[0].textContent : provider]);
+  return out;
+}
+function drawChips(chips) {
+  const box = $('#fchips');
+  if (!box) return;
+  const chip = ([k, v, t]) => `<button type="button" class="fchip" data-k="${k}" data-v="${esc(v)}" aria-label="Remove filter: ${esc(t)}">${esc(t)}<span class="x" aria-hidden="true">×</span></button>`;
+  const show = n => { box.innerHTML = chips.slice(0, n).map(chip).join('') + (n < chips.length ? `<button type="button" class="fchip more" aria-label="Show all the filters on">+${chips.length - n} more</button>` : ''); };
+  // what doesn't fit on the line folds into "+2 more", which opens the panel
+  let n = chips.length;
+  show(n);
+  while (n > 1 && box.scrollWidth > box.clientWidth) show(--n);
+}
+$('#fchips').onclick = async e => {
+  const b = e.target.closest('.fchip');
+  if (!b) return;
+  if (b.classList.contains('more')) { e.stopPropagation(); return setSide(true); }
+  const { k, v } = b.dataset;
+  if (k === 'reg') { regionSel.delete(v); pruneCountries(); }
+  else if (k === 'ctry') countrySel.delete(v);
+  else if (k === 'tier') tierSel.delete(v);
+  else if (k === 'fam') famSel.delete(v);
+  else if (k === 'sc') scriptSel.delete(v);
+  else if (k === 'tech') techRules.delete(v);
+  else if (k === 'spk') setSpkRange(0, 0);
+  else if (k === 'prov') setProvider('All');
+  const y = scrollY;
+  if (refilter) await refilter(k);
+  scrollTo(0, y);
+  const next = $('#fchips .fchip') || $('#sidetoggle'); next.focus({ preventScroll: true });
+};
+// How many kinds of the page's filters are on, on the button: "Filters (2)", so a filter set on one tab isn't
+// forgotten on the next; and each filter on, as a chip on the bar
 function countFilters() {
   const side = document.getElementById('side'), out = document.getElementById('nfilters');
   if (!out) return;
-  const pickers = side && side.querySelector('.msel'), ps = side && side.querySelector('select[id$="psel"]');
-  const hasTech = side && side.querySelector('#techsel');
-  const techOn = hasTech && techRules.size ? 1 : 0;
-  const spkOn = hasTech && (spkMin || spkMax) ? 1 : 0;
-  out.textContent = (pickers ? [regionSel, countrySel, tierSel, famSel, scriptSel].filter(s => s.size).length : 0) + techOn + spkOn + (ps && provider !== 'All' ? 1 : 0);
+  const chips = filterChips(side);
+  out.textContent = new Set(chips.map(c => c[0])).size;
+  drawChips(chips);
   filtersToAddress();
 }
 // after a filter's own handler has redrawn the view (Opportunities' team, effort and varieties menus too)

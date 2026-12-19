@@ -125,7 +125,17 @@ button.reset[hidden] { display: none; }
 .sidemain > :first-child, .sidemain > .sronly + * { margin-top: 0; }
 /* The row under the header: the filters' menu, or Back on a page without filters, and Reset filters while any are on */
 .subbar { display: flex; align-items: center; gap: 12px; min-height: 40px; border-bottom: 1px solid var(--rule); }
-.subbar #navreset { margin-left: auto; }
+.subbar .pagename { margin: 0; font-size: 17px; font-weight: 650; white-space: nowrap; }
+/* the filters on, as chips that each take theirs off, before Reset at the bar's right end: they grow leftwards,
+   one line, the ones that don't fit folded into "+2 more" */
+.fchips { margin-left: auto; display: flex; gap: 6px; min-width: 0; overflow: hidden; }
+.fchip { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 28px; padding: 0 6px 0 12px; border: 1px solid var(--rule); border-radius: 14px;
+  background: var(--card, transparent); color: var(--ink); font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer; }
+.fchip .x { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; color: var(--muted); }
+.fchip:hover .x, .fchip:focus-visible .x { background: var(--rule); color: var(--ink); }
+.fchip.more { margin: 0; padding: 0 12px; color: var(--muted); }
+.subbar #navreset { margin-left: 4px; flex: none; }
+@media (max-width: 700px) { .fchips { display: none; } .subbar #navreset { margin-left: auto; } }
 .subbar[hidden] { display: none; }
 .sidetoggle { font: 700 15px var(--font-display); font-stretch: 90%; line-height: normal; padding: 8px 6px; margin: 0 0 0 -6px;
   border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
@@ -937,7 +947,6 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 .picklist li.pick-filter { border-bottom: 1px solid var(--rule); }
 .picklist .pf-tag { display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
   color: var(--accent); margin-right: 6px; }
-.spk-chip { font-size: 13px; padding: 5px 10px; }
 /* Phrase search guide & playground (#search) */
 .pick-filter .as-k { font-weight: 600; }
 .pick-filter .as-sep { color: var(--muted); }

@@ -289,7 +289,6 @@ export function shortlistPage() {
       <button type="button" class="reset" id="slresetf"${!regionSel.size && !countrySel.size ? ' hidden' : ''}>Reset filters</button>
     </div>
     <section class="chart">
-      <h2 class="plan-h">Shortlist</h2>
       <div class="sl-controls">
         <label class="plan-l">Technology <select id="sl-t">${PLAN_TECHS.map(k => `<option value="${k}"${plan.t === k ? ' selected' : ''}>${esc(CFG.tech.technologies[k].label)}</option>`).join('')}</select></label>
         <label class="switch" title="Count only commercially licensed open data and models"><input type="checkbox" role="switch" id="sl-com"${plan.com ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Commercially usable data and models only</label>
@@ -419,7 +418,6 @@ export function planPage() {
   const scopeName = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c]).join(', ') : regionSel.size ? [...regionSel].join(', ') : 'the world';
 
   $('#view').innerHTML = `
-    <h2 class="sronly">Plan</h2>
     <div class="controls">${filterBar('pl')}
       <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size ? ' hidden' : ''}>Reset filters</button>
     </div>

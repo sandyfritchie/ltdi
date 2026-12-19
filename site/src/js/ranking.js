@@ -5,7 +5,7 @@ import {
 } from './core.js';
 import {
   COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, narrowed, prio, pruneCountries, rankLabel,
-  rankTitle, regionPicker, peopleIn, regionSel, setCountryQuery, vOn, vSpk, weight, wireCountries, filterBar
+  rankTitle, regionPicker, peopleIn, regionSel, setCountryQuery, vOn, vSpk, weight, wireCountries, filterBar, setRefilter
 } from './opportunities.js';
 import { PROV_ALL, SVC, TICON, famName } from './language.js';
 import { TIERC, mainIds, ownOffers, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
@@ -91,7 +91,7 @@ export const setTechRules = entries => { techRules.clear(); for (const [k, st] o
 export let spkMin = 0, spkMax = 0;
 export const setSpkRange = (lo, hi) => { spkMin = lo || 0; spkMax = hi || 0; };
 export const TECH_STATES = [['on', 'Offered'], ['pale', 'Open source only'], ['off', 'None found']];
-const RULE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial', good: 'good quality', fair: 'fair quality', low: 'low quality', nm: 'not measured' };
+export const RULE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial', good: 'good quality', fair: 'fair quality', low: 'low quality', nm: 'not measured' };
 export const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models',
   assistant: 'Voice assistants', interface: 'Interface', ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', locale: 'Locale data' };
 const techName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
@@ -115,7 +115,7 @@ export const matchTechRule = (l, k, want, p = 'All') => {
 };
 const inTech = l => [...techRules].every(([k, st]) => matchTechRule(l, k, st, provider));
 const inSpk = l => (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (vSpk(l) || 0) <= spkMax);
-const spkRangeText = () => spkMin && spkMax ? `${people(spkMin)}–${people(spkMax)} speakers`
+export const spkRangeText = () => spkMin && spkMax ? `${people(spkMin)}–${people(spkMax)} speakers`
   : spkMin ? `≥ ${people(spkMin)} speakers` : spkMax ? `≤ ${people(spkMax)} speakers` : '';
 // a click moves a technology on: any, offered, open source only, none found, any again (with a provider
 // chosen, which has no open-source-only state: any, offered, none found)
@@ -333,13 +333,10 @@ const rankKey = () => provider === 'All'
       <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
       <span class="hide-sm"><span class="pv-i na">${TICON.tts}</span>No service</span>`;
 export function ranking() {
-  const spkLabel = spkRangeText();
-  $('#view').innerHTML = `<h2 class="sronly">Ranking</h2>
-    <div class="controls">
+  $('#view').innerHTML = `<div class="controls">
       ${filterBar('')}
       <span id="techwrap">${techPicker()}</span>
       ${providerSelect('rpsel')}
-      <button type="button" class="chip spk-chip" id="spkchip"${spkLabel ? '' : ' hidden'} title="Clear speaker filter">${esc(spkLabel)} <span aria-hidden="true">×</span></button>
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
     </div>
     <div class="legend">
@@ -367,8 +364,6 @@ export function ranking() {
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
     inTable = all;
-    const spkT = spkRangeText(), spkEl = $('#spkchip');
-    if (spkEl) { spkEl.hidden = !spkT; if (spkT) spkEl.innerHTML = `${esc(spkT)} <span aria-hidden="true">×</span>`; }
     $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !techRules.size && !spkMin && !spkMax && provider === 'All' && !showGaps && !q;
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
@@ -388,6 +383,7 @@ export function ranking() {
       </tr>`).join('') || `<tr><td colspan="7">${query ? `No language matches “${esc(query)}”${esc(notHere())}.` : 'No languages match these filters.'}</td></tr>`;
   };
   draw();
+  setRefilter(() => ranking());
   // a region choice changes the countries offered, so the country drop-down is drawn again too
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
   navBox('filter', 'Search for languages, technologies and more', query);
@@ -398,7 +394,6 @@ export function ranking() {
     query = q && LANGS.some(l => matches(l, q)) ? v : '';
     clearTimeout(typing); typing = setTimeout(draw, 120);
   });
-  $('#spkchip').onclick = () => { spkMin = 0; spkMax = 0; draw(); };
   $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); techRules.clear(); spkMin = 0; spkMax = 0; setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireMsel('famwrap', familyPicker, famSel, FAMILIES.length, draw);

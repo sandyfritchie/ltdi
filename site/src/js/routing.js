@@ -4,10 +4,11 @@ import {
   tierChip
 } from './core.js';
 import {
-  COUNTRY_NAMES, regionsFromParam, countrySel, famScriptFromParams, famScriptParams, famSel, oppDetail, oppFromHash, oppParams, scriptSel, opportunities, pruneCountries, regionSel
+  COUNTRY_NAMES, regionsFromParam, countrySel, famScriptFromParams, famScriptParams, famSel, oppDetail, oppFromHash, oppParams, scriptSel, opportunities, pruneCountries,
+  regionSel, FAMILIES, SCRIPTS, refilter
 } from './opportunities.js';
 import {
-  TIER_LABEL, altNames, ranking, setSpkRange, setTechRules, spkMax, spkMin, techRules, tierSel
+  TIER_LABEL, altNames, ranking, setSpkRange, setTechRules, spkMax, spkMin, techRules, tierSel, RULE_TEXT, TECH_SHORT, spkRangeText
 } from './ranking.js';
 import { PROV, hearAudio, language } from './language.js';
 import {
@@ -163,6 +164,8 @@ function sidebarize() {
     const filters = !!(c || v.querySelector(':scope > .withside'));
     const home = ['', 'home'].includes(curView());  // Home has no filters, and Back would lead nowhere: no row under the header
     document.querySelector('.subbar').hidden = home; btn.style.visibility = 'visible'; btn.classList.toggle('is-back', !filters);
+    // the tool's name, as the page's heading, where the bar has the filters (pages with Back have their own)
+    const name = $('#pagename'); name.textContent = filters ? TOOL_NAMES[curView()] || '' : ''; name.hidden = !name.textContent;
     if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
     else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
   }
@@ -236,16 +239,58 @@ function filtersToAddress() {
   if (PATHS && !q && VIEW_PATH.test('/' + base)) { if (location.pathname !== '/' + base || location.hash) history.replaceState(history.state, '', '/' + base); return; }
   if (want !== location.hash || location.pathname !== '/') history.replaceState(history.state, '', (PATHS ? '/' : location.pathname) + (want || (PATHS ? '' : '#')));
 }
-// How many of the panel's filters are on (regions, countries, tiers, and a provider where the panel has
-// one), on the button: "Filters (2)", so a filter set on one tab isn't forgotten on the next
+const TOOL_NAMES = { ranking: 'Ranking', map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare',
+  quality: 'Quality', shortlist: 'Shortlist' };
+// The filters on, as chips on the bar that each take theirs off: [key, value, label]
+function filterChips(side) {
+  const out = [], has = id => side && side.querySelector('#' + id), ps = side && side.querySelector('select[id$="psel"]'), hasTech = has('techsel');
+  const fam = Object.fromEntries(FAMILIES), sc = Object.fromEntries(SCRIPTS);  // only the filters this page has
+  if (has('regsel')) regionSel.forEach(r => out.push(['reg', r, r]));
+  if (has('ctrysel')) countrySel.forEach(c => out.push(['ctry', c, COUNTRY_NAMES[c] || c.toUpperCase()]));
+  if (has('tiersel')) tierSel.forEach(k => out.push(['tier', k, TIER_LABEL[k] + (['vh', 'h', 'm', 'lc'].includes(k) ? ' tier' : '')]));
+  if (has('famsel')) famSel.forEach(f => out.push(['fam', f, fam[f] || f]));
+  if (has('scsel')) scriptSel.forEach(x => out.push(['sc', x, sc[x] || x]));
+  if (hasTech) techRules.forEach((st, k) => out.push(['tech', k, `${TECH_SHORT[k] || k}: ${RULE_TEXT[st]}`]));
+  if (hasTech && (spkMin || spkMax)) out.push(['spk', '', spkRangeText()]);
+  if (ps && provider !== 'All') out.push(['prov', provider, ps.selectedOptions[0] ? ps.selectedOptions[0].textContent : provider]);
+  return out;
+}
+function drawChips(chips) {
+  const box = $('#fchips');
+  if (!box) return;
+  const chip = ([k, v, t]) => `<button type="button" class="fchip" data-k="${k}" data-v="${esc(v)}" aria-label="Remove filter: ${esc(t)}">${esc(t)}<span class="x" aria-hidden="true">×</span></button>`;
+  const show = n => { box.innerHTML = chips.slice(0, n).map(chip).join('') + (n < chips.length ? `<button type="button" class="fchip more" aria-label="Show all the filters on">+${chips.length - n} more</button>` : ''); };
+  // what doesn't fit on the line folds into "+2 more", which opens the panel
+  let n = chips.length;
+  show(n);
+  while (n > 1 && box.scrollWidth > box.clientWidth) show(--n);
+}
+$('#fchips').onclick = async e => {
+  const b = e.target.closest('.fchip');
+  if (!b) return;
+  if (b.classList.contains('more')) { e.stopPropagation(); return setSide(true); }
+  const { k, v } = b.dataset;
+  if (k === 'reg') { regionSel.delete(v); pruneCountries(); }
+  else if (k === 'ctry') countrySel.delete(v);
+  else if (k === 'tier') tierSel.delete(v);
+  else if (k === 'fam') famSel.delete(v);
+  else if (k === 'sc') scriptSel.delete(v);
+  else if (k === 'tech') techRules.delete(v);
+  else if (k === 'spk') setSpkRange(0, 0);
+  else if (k === 'prov') setProvider('All');
+  const y = scrollY;
+  if (refilter) await refilter(k);
+  scrollTo(0, y);
+  const next = $('#fchips .fchip') || $('#sidetoggle'); next.focus({ preventScroll: true });
+};
+// How many kinds of the page's filters are on, on the button: "Filters (2)", so a filter set on one tab isn't
+// forgotten on the next; and each filter on, as a chip on the bar
 function countFilters() {
   const side = document.getElementById('side'), out = document.getElementById('nfilters');
   if (!out) return;
-  const pickers = side && side.querySelector('.msel'), ps = side && side.querySelector('select[id$="psel"]');
-  const hasTech = side && side.querySelector('#techsel');
-  const techOn = hasTech && techRules.size ? 1 : 0;
-  const spkOn = hasTech && (spkMin || spkMax) ? 1 : 0;
-  out.textContent = (pickers ? [regionSel, countrySel, tierSel, famSel, scriptSel].filter(s => s.size).length : 0) + techOn + spkOn + (ps && provider !== 'All' ? 1 : 0);
+  const chips = filterChips(side);
+  out.textContent = new Set(chips.map(c => c[0])).size;
+  drawChips(chips);
   filtersToAddress();
 }
 // after a filter's own handler has redrawn the view (Opportunities' team, effort and varieties menus too)

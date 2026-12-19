@@ -214,7 +214,11 @@ const PICK_KEYS = ['reg', 'ctry', 'tier', 'fam', 'sc'];
 export const filterBar = (p, keys = PICK_KEYS) => keys.map(k => `<span id="${p}${k}wrap">${k === 'ctry' ? countryPicker() : picks()[k][0]()}</span>`).join('');
 // Each choice redraws the page through draw(key) (which may return a promise), then opens its drop-down again
 // where it was, the page scrolled as it was
+// the page's own redraw, for the bar's filter chips: draw(key), the key of the filter taken off
+export let refilter = null;
+export const setRefilter = f => { refilter = f; };
 export function wireFilters(p, draw, keys = PICK_KEYS) {
+  refilter = draw;
   for (const k of keys) {
     const w = `${p}${k}wrap`, after = async () => { const y = scrollY; await draw(k); (k === 'ctry' ? reopenCountries : reopen)(w); scrollTo(0, y); };
     if (!$(`#${w}`)) continue;
@@ -334,7 +338,6 @@ export async function opportunities(lang) {
       ${focus ? '' : `<label class="switch"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>`}
       <button type="button" class="dlink hide-sm" id="op-csv">Download CSV</button>
     </div>
-    <h2 class="sronly">Opportunities</h2>
     ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">No opportunities match these filters.</p>'}
     ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button type="button" class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button type="button" class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
   if ($('#op-var')) $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
