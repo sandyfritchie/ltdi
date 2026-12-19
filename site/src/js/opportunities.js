@@ -8,7 +8,6 @@ import { COMMERCIAL, ROLE_OF, SVC, TICON, TW, brief, flagLabels, fmtDay } from '
 import { AREAS, GEO, onMap, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
 import { slButton } from './plan-shortlist.js';
-import { qualityTableFor } from './quality.js';
 const WEIGHT = {
   '5y': { key: 'priority_5y', label: 'Users in five years', note: 'projected online speakers in five years, boosted for fast-growing languages' },
   now: { key: 'priority_now', label: 'Users today', note: 'speakers online today' },
@@ -461,8 +460,6 @@ export async function oppDetail(id) {
     return `<tr><td><a href="${safeUrl(f.url.split(' ')[0])}" target="_blank" rel="noopener">${esc(name)}</a></td><td${yn}>${esc(v)}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td><td>${esc(f.note || '')}</td></tr>`;
   }).join('');
   const needs = o.steps && o.steps.length ? o.steps : [[o.gap_text || o.title, o.missing], ...(o.also || [])];  // practical steps
-  const measured = await qualityTableFor(l, o.technology);  // the technology's quality results (the Quality tab's)
-  if (curRoute() !== r) return;
   $('#view').innerHTML = `
     <button type="button" class="back" id="back">← Back to ${esc(l.name)}</button>
     <div class="opp-hero" style="--c:var(--opp)">
@@ -471,7 +468,6 @@ export async function oppDetail(id) {
       <div class="opp-foot"><span></span><button type="button" class="chip" id="copylink">Copy link</button></div>
     </div>
     <h3 class="panel-h">Ready to use</h3>${kit}
-    ${measured ? `<h3 class="panel-h">Quality measured</h3>${measured}` : ''}
     <h3 class="panel-h">Still needed</h3><div class="tablebox"><table class="otab">
       <thead><tr><th>Step</th><th>Notes</th></tr></thead>
       <tbody>${needs.map(([g, w]) => `<tr><td>${esc(g)}</td><td>${esc(w)}</td></tr>`).join('')}</tbody></table></div>

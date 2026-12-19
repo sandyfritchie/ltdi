@@ -23,6 +23,7 @@ from __future__ import annotations
 import csv
 import functools
 import math
+import statistics
 from functools import lru_cache
 
 from . import CONFIG
@@ -72,13 +73,13 @@ RULES = {
         "missing": "Community agreement on a layout, converted to CLDR Keyboards format, then launches on phone keyboards."},
     "kb-features": {"teams": ["keyboards"], "starter": ["web_text_words", "wikipedia_articles"],
         "missing": "A word list and prediction model built from web text, reviewed by native speakers."},
-    "asr-vendors": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless"],
+    "asr-vendors": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless", "speech_fleurs"],
         "missing": "Launches on the remaining services, tested on held-out speech across main regional accents."},
-    "asr-none": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless"],
+    "asr-none": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless", "speech_fleurs"],
         "missing": "A production model and launch—plus more speaker diversity if existing recordings come from few voices."},
-    "asr-measure": {"teams": ["evaluation", "speech"], "starter": ["cv_validated_hours", "flores_plus"],
+    "asr-measure": {"teams": ["evaluation", "speech"], "starter": ["cv_validated_hours", "speech_fleurs", "flores_plus"],
         "missing": "A public read-speech test set (FLORES sentences work well as prompts) and published error rates for open and commercial models."},
-    "asr-improve": {"teams": ["speech", "data"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless"],
+    "asr-improve": {"teams": ["speech", "data"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless", "speech_fleurs"],
         "missing": "More everyday speech data and fine-tuning of open models."},
     "mt-improve": {"teams": ["translation", "data"], "starter": ["mt_open_madlad", "mt_open_indictrans2", "mt_open_nllb", "oldi_seed", "flores_plus", "parallel_sentences"],
         "missing": "More parallel text and fine-tuning of open models, tested on the same sentences."},
@@ -90,7 +91,7 @@ RULES = {
         "missing": "Studio recordings from one or two voice talents, plus rules for reading numbers and dates aloud."},
     "kb-first": {"teams": ["keyboards", "standards"], "starter": ["font_noto", "kb_open_keyman", "kb_open_xkb", "web_text_words"],
         "missing": "A layout designed with speakers covering every letter and mark, published in CLDR Keyboards format so any platform can adopt it."},
-    "asr-first": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless"],
+    "asr-first": {"teams": ["speech"], "starter": ["cv_validated_hours", "asr_open_omnilingual", "asr_open_whisper", "asr_open_cohere", "asr_open_seamless", "speech_fleurs"],
         "missing": "Transcribed speech from many speakers, then a trained model and launch."},
     "tts-first": {"teams": ["tts"], "starter": ["tts_open_piper", "tts_open_cosyvoice", "tts_open_mms", "tts_open_seamless", "cv_validated_hours", "cldr_coverage"],
         "missing": "Studio recordings from one or two voice talents, plus rules for reading numbers and dates aloud."},
@@ -1191,11 +1192,36 @@ def _people(n: float) -> str:
     return _scaled(n, lambda v: f"{v:.0f}" if v >= 10 else f"{v:.1f}")
 
 
-def starter_kit(o: dict, facts: dict[str, Record]) -> list[dict]:
+# A test set LTDI has run services on: the median of their results for the language, in place of its size
+_TEST_OF = {"speech_fleurs": ("speech_input", "fleurs"), "flores_plus": ("mt", "flores")}
+
+
+@functools.cache
+def _test_results() -> dict[tuple[str, str, str], list[dict]]:
+    from .quality import all_results
+    out: dict[tuple[str, str, str], list[dict]] = {}
+    for r in all_results():
+        if r.get("evaluated_by") == "LTDI" and r.get("value") is not None:
+            out.setdefault((r["language"], r["technology"], r["test_set"]), []).append(r)
+    return out
+
+
+def _median_size(code: str | None, indicator: str) -> str | None:
+    if not code or indicator not in _TEST_OF:
+        return None
+    rs = _test_results().get((code, *_TEST_OF[indicator]))
+    if not rs:
+        return None
+    v = statistics.median(r["value"] for r in rs)
+    unit = {"wer": "% WER", "cer": "% CER"}.get(rs[0]["measure"], " chrF++")
+    return f"median {v:.1f}{unit} across {len(rs)} service{'s' if len(rs) != 1 else ''}"
+
+
+def starter_kit(o: dict, facts: dict[str, Record], code: str | None = None) -> list[dict]:
     res = resources()
     return [{"indicator": i, "name": res[i]["name"], "what": res[i]["what"], "licence": res[i]["licence"],
              "commercial": res[i].get("commercial", ""),
-             "link": res[i]["link"], "size": _size(facts[i])} for i in o["starter"] if i in res and i in facts
+             "link": res[i]["link"], "size": _median_size(code, i) or _size(facts[i])} for i in o["starter"] if i in res and i in facts
             and o.get("technology") not in res[i].get("not_for", "").split()]  # its terms or recordings rule out that use
 
 
@@ -1214,7 +1240,7 @@ def explain(lang: dict, o: dict, facts: dict[str, Record]) -> str:
         people = f"{name} has about {_people(lang['speakers'])} speakers."
     else:
         people = f"No speaker count for {name}, so this can't be ranked by reach yet."
-    kit = [k for k in starter_kit(o, facts) if k["indicator"] not in ("kb_gboard", "wikipedia_active_editors")]
+    kit = [k for k in starter_kit(o, facts, lang.get("code")) if k["indicator"] not in ("kb_gboard", "wikipedia_active_editors")]
     ready = ""
     if kit and o["type"] != "collect":
         ready = " Ready to use: " + "; ".join(f"{k['name']} ({k['size']})" for k in kit[:2]) + "."

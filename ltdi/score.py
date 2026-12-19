@@ -514,7 +514,7 @@ def main() -> None:
             opps = [o for o in opps if o["technology"] not in text_techs or o["key"].endswith("-variety")]
         for o in opps:
             o["id"] = f"{code}-{o['key']}"
-            o["kit"] = starter_kit(o, facts_l)
+            o["kit"] = starter_kit(o, facts_l, code)
             o["why"] = explain(lang, o, opp_facts)
         results.append({**lang, **s, "tier": tier_of(s["ltdi"], facts_l, s["dimensions"], cfg),
                         **coverage(facts_l, cfg, s["ltdi"]), "opportunities": opps,
