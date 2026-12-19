@@ -960,21 +960,25 @@ const matchTechRule = (l, k, want, p = 'All') => {
 };
 const inTech = l => [...techRules].every(([k, st]) => matchTechRule(l, k, st, provider));
 const inSpk = l => (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (vSpk(l) || 0) <= spkMax);
-const spkNum = n => n >= 1e6 && n % 1e6 === 0 ? `${n / 1e6}M` : n < 1e6 && Number.isInteger(n) ? n.toLocaleString() : people(n);
+const spkNum = n => n >= 1e6 && n % 1e6 === 0 ? `${n / 1e6}M` : n >= 1e3 && n % 1e3 === 0 ? `${n / 1e3}K` : people(n);
 const spkRangeText = () => spkMin && spkMax ? `${spkNum(spkMin)}–${spkNum(spkMax)} speakers`
-  : spkMin ? `≥ ${spkNum(spkMin)} speakers` : spkMax ? `≤ ${spkNum(spkMax)} speakers` : '';
-// The speakers filter in the panel: at most 10, 100, 1,000... (a range set by a search, "10m+", shown as it is)
-const SPK_STEPS = [10, 100, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8];
+  : spkMin ? `${spkNum(spkMin)}+ speakers` : spkMax ? `≤ ${spkNum(spkMax)} speakers` : '';
+// The speakers filter in the panel: at least 100M, 10M... (the largest languages) or at most 10, 100... (the
+// smallest); a range set by a search ("1m-10m") shown as it is
+const SPK_MIN = [1e8, 1e7, 1e6, 1e5, 1e4, 1e3, 100], SPK_MAX = [10, 100, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8];
 function spkPicker() {
-  const mine = !spkMin && SPK_STEPS.includes(spkMax) || !spkMin && !spkMax;
-  return `<select id="spksel" aria-label="Speakers"><option value=""${!spkMin && !spkMax ? ' selected' : ''}>All speaker counts</option>`
-    + (mine ? '' : `<option value="cur" selected>${esc(spkRangeText())}</option>`)
-    + SPK_STEPS.map(n => `<option value="${n}"${!spkMin && spkMax === n ? ' selected' : ''}>≤ ${spkNum(n)} speakers</option>`).join('') + '</select>';
+  const cur = spkMin && !spkMax ? `min:${spkMin}` : spkMax && !spkMin ? `max:${spkMax}` : spkMin ? 'cur' : '';
+  const opt = (v, t) => `<option value="${v}"${v === cur ? ' selected' : ''}>${t}</option>`;
+  const listed = !cur || SPK_MIN.some(n => cur === `min:${n}`) || SPK_MAX.some(n => cur === `max:${n}`);
+  return `<select id="spksel" aria-label="Speakers">${opt('', 'All speaker counts')}${listed ? '' : `<option value="${cur}" selected>${esc(spkRangeText())}</option>`}`
+    + `<optgroup label="At least">${SPK_MIN.map(n => opt(`min:${n}`, `${spkNum(n)}+ speakers`)).join('')}</optgroup>`
+    + `<optgroup label="At most">${SPK_MAX.map(n => opt(`max:${n}`, `≤ ${spkNum(n)} speakers`)).join('')}</optgroup></select>`;
 }
 function wireSpk(wrap, draw) {
   // drawn again once the change has reached the panel's listeners (which count the filters on)
   $(`#${wrap} select`).onchange = e => {
-    if (e.target.value !== 'cur') setSpkRange(0, +e.target.value || 0);
+    const [k, n] = e.target.value.split(':');
+    if (k !== 'cur') setSpkRange(k === 'min' ? +n : 0, k === 'max' ? +n : 0);
     draw();
     setTimeout(() => { const w = $(`#${wrap}`); if (w) { w.innerHTML = spkPicker(); wireSpk(wrap, draw); } });
   };
