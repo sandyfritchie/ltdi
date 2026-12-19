@@ -27,11 +27,16 @@ export const TIER_LABEL = dict(TIER_KEYS);
 export const TIER_DESC = Object.fromEntries([...DATA.config.tiers.cutoffs.map(([k, t, c], i, a) => [k, `${t}: LTDI ${c.toFixed(2)}${i ? `–${a[i - 1][2].toFixed(2)}` : ' and above'}`]),
   ...DATA.config.tiers.stages.map(([k, t, d]) => [k, `${t}: ${d.charAt(0).toLowerCase() + d.slice(1)}`])]);
 // A drop-down of tick boxes, so several values can be chosen at once (Medium and Low, say)
-export function msel(id, sel, opts, none, all, prefix, clear) {
+// With find (its placeholder), a long list with a search box, as for countries: what's typed is kept in
+// MSEL_Q while the list is drawn again; each option's search text is its name and any other names (opts[4])
+export const MSEL_Q = {};
+export function msel(id, sel, opts, none, all, prefix, clear, find) {
   const label = !sel.size ? none : sel.size === opts.length && all ? all
     : prefix + opts.filter(([k]) => sel.has(k)).map(([, t]) => t).join(', ');
-  return `<details class="msel" id="${id}"><summary aria-label="${esc(none)}">${esc(label)}</summary><div class="msel-pop">
-    ${opts.map(([k, t, mark, after = '']) => `<label><input type="checkbox" value="${k}"${sel.has(k) ? ' checked' : ''}>${mark}${esc(t)}${after}</label>`).join('')}
+  const q = (MSEL_Q[id] || '').trim().toLowerCase(), names = (t, aka = []) => [t, ...aka].join(' ').toLowerCase();
+  return `<details class="msel" id="${id}"><summary aria-label="${esc(none)}">${esc(label)}</summary><div class="msel-pop${find ? ' long' : ''}">
+    ${find ? `<input type="search" class="msel-find" placeholder="${esc(find)}" aria-label="${esc(find)}" value="${esc(MSEL_Q[id] || '')}">` : ''}
+    ${opts.map(([k, t, mark, after = '', aka]) => `<label${find ? ` data-name="${esc(names(t, aka))}"${q && !names(t, aka).includes(q) && !sel.has(k) ? ' hidden' : ''}` : ''}><input type="checkbox" value="${k}"${sel.has(k) ? ' checked' : ''}>${mark}${esc(t)}${after}</label>`).join('')}
     ${sel.size ? `<button type="button" class="msel-clear">${esc(clear)}</button>` : ''}</div></details>`;
 }
 export const tierPicker = () => msel('tiersel', tierSel, TIER_KEYS.map(([k, t]) => [k, t, `<i style="background:var(${TIERC[k]})"></i>`]),
@@ -42,15 +47,30 @@ export function wireMsel(wrap, make, sel, size, draw) {
   // the picker is drawn again (and often the whole view): focus goes back to the box just ticked, or to
   // the picker's button after Clear, so a keyboard user carries on where they were
   const refocus = sel => { const el = document.querySelector(`#${wrap} ${sel}`); if (el) el.focus({ preventScroll: true }); };
+  const find = d.querySelector('.msel-find');
+  if (find) {  // filters as you type; Enter ticks the first shown
+    find.oninput = () => {
+      MSEL_Q[d.id] = find.value; const q = find.value.trim().toLowerCase();
+      d.querySelectorAll('label[data-name]').forEach(lab => { lab.hidden = !!q && !lab.dataset.name.includes(q) && !lab.querySelector('input').checked; });
+    };
+    d.ontoggle = () => { if (d.open && document.activeElement !== find) find.focus(); };
+    find.onkeydown = e => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      const first = [...d.querySelectorAll('label[data-name]')].find(lab => !lab.hidden && !lab.querySelector('input').checked);
+      if (first) { const box = first.querySelector('input'); box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true })); }
+    };
+  }
   d.onchange = e => {
-    if (e.target.checked) sel.add(e.target.value); else sel.delete(e.target.value);
+    if (e.target.type !== 'checkbox') return;
+    if (e.target.checked) { sel.add(e.target.value); delete MSEL_Q[d.id]; } else sel.delete(e.target.value);
     if (size && sel.size === size) sel.clear();
     if (sel === regionSel) pruneCountries();
     const box = `input[value="${CSS.escape(e.target.value)}"]`;
     $(`#${wrap}`).innerHTML = make(); $(`#${wrap} details`).open = true; wireMsel(wrap, make, sel, size, draw);
     Promise.resolve(draw()).then(() => refocus(box));  // (some views draw once their files arrive)
   };
-  d.onclick = e => { if (e.target.closest('.msel-clear')) { sel.clear(); $(`#${wrap}`).innerHTML = make(); wireMsel(wrap, make, sel, size, draw);
+  d.onclick = e => { if (e.target.closest('.msel-clear')) { sel.clear(); delete MSEL_Q[d.id]; $(`#${wrap}`).innerHTML = make(); wireMsel(wrap, make, sel, size, draw);
     Promise.resolve(draw()).then(() => refocus('summary')); } };
 }
 // The technology filter: each technology its own status (offered, open source only, none found; from a

@@ -1,6 +1,6 @@
 // ---------------------------------------------------------- opportunities
 import {
-  $, flash, BY, CFG, DATA, big, csvText, dataLinks, safeUrl, download, L, LANGS, LH, REGION_OF, REGION_PARENT, regionLine, TOP, countryPool, curRoute, curView, dict, esc, go, navBox, need,
+  $, flash, BY, CFG, DATA, big, csvText, dataLinks, safeUrl, download, L, LANGS, LH, REGION_INFO, REGION_OF, REGION_PARENT, regionLine, TOP, countryPool, curRoute, curView, dict, esc, go, navBox, need,
   people, showValue, tierOf, topOpps
 } from './core.js';
 import { TIER_KEYS, msel, pctBand, tierPicker, tierSel, wireMsel } from './ranking.js';
@@ -203,8 +203,9 @@ export function famScriptFromParams(q, full) {
 }
 export const scriptPicker = () => msel('scsel', scriptSel, SCRIPTS.map(([s, n]) => [s, n, '', ` <span class="cnt">${SC_N[s].toLocaleString()}</span>`]),
   'All scripts', 'All scripts', '', 'Show all scripts').replace('class="msel-pop"', 'class="msel-pop long"');
-export const regionPicker = () => msel('regsel', regionSel, REGIONS.map(r => [r, r, regionDepth(r) ? `<span class="rind" style="width:${regionDepth(r) * 16}px"></span>` : '', ` <span class="cnt">${LANGS.filter(l => l._rg.has(r)).length.toLocaleString()}</span>`]),
-  'All regions', 'All regions', '', 'Show all regions');
+export const regionPicker = () => msel('regsel', regionSel, REGIONS.map(r => [r, r, regionDepth(r) ? `<span class="rind" style="width:${regionDepth(r) * 16}px"></span>` : '', ` <span class="cnt">${LANGS.filter(l => l._rg.has(r)).length.toLocaleString()}</span>`, REGION_AKA[r]]),
+  'All regions', 'All regions', '', 'Show all regions', 'Find a region');
+const REGION_AKA = Object.fromEntries(REGION_INFO.map(x => [x.name, [...x.aka, x.m49 || '']]));
 const regionNames = () => { const r = countrySel.size ? COUNTRIES.filter(c => countrySel.has(c)).map(c => COUNTRY_NAMES[c]) : REGIONS.filter(x => regionSel.has(x)); return r.length < 3 ? r.join(' and ') : `${r.slice(0, -1).join(', ')} and ${r.at(-1)}`; };
 // The map frame for the countries ticked (their outlines, and a box around their mainlands), else
 // for the regions ticked: their outlines together, and a box around them all
