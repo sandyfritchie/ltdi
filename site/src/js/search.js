@@ -340,6 +340,7 @@ function asUnderstood(f, plain = false) {
 }
 
 
+const SEARCH_VIEWS = { map: { name: 'Map', provider: false }, charts: { name: 'Charts', provider: true }, opportunities: { name: 'Opportunities', provider: true } };
 // Phrase search in the site's search box (#go), on every view
 export function wireSearch() {
   setNavPhrase((raw, langHits) => {
@@ -350,12 +351,14 @@ export function wireSearch() {
     const exactLang = langHits.some(({ l }) => asFold(l.name) === asFold(q) || l.code.toLowerCase() === q.toLowerCase());
     // Put the filter suggestion first when there is no exact single-language hit (e.g. "Nigeria no ASR");
     // keep language hits first for single-word collisions like "Tonga".
-    const first = !exactLang && (!langHits.length || q.includes(' ') || f.techRules.size > 0 || f.spkMin > 0 || f.spkMax > 0 || !!f.provider);
+    const first = !exactLang && (!langHits.length || q.includes(' ') || !f.rest.length || f.techRules.size > 0 || f.spkMin > 0 || f.spkMax > 0 || !!f.provider);  // a word that is all filter (Ghana) puts the filter first too
     const count = LANGS.filter(matchesSearch(f)).length;
-    // On the Map, a search of places, tiers, families and scripts (the map's own filters) filters the map;
-    // one with technologies, speakers or a provider opens the Ranking, which has those filters
-    if (curRoute().split('?')[0] === 'map' && !f.techRules.size && !f.spkMin && !f.spkMax && !f.provider)
-      return { hash: rankingHash(f).replace(/^ranking/, 'map'), tag: 'Filter Map', html: asUnderstood(f), count, first };
+    // On the Map, Charts and Opportunities, a search using only that view's own filters (places, tiers, families,
+    // scripts, and a provider where it has one) filters that view; one with technologies or speakers, which only
+    // the Ranking has, opens the Ranking
+    const here = curRoute().split('?')[0], v = SEARCH_VIEWS[here];
+    if (v && !f.techRules.size && !f.spkMin && !f.spkMax && (!f.provider || v.provider))
+      return { hash: rankingHash(f).replace(/^ranking/, here), tag: `Filter ${v.name}`, html: asUnderstood(f), count, first };
     return { hash: rankingHash(f), html: asUnderstood(f), count, first };
   });
   hintSearches();
