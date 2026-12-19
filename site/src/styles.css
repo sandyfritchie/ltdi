@@ -585,10 +585,13 @@ details.info summary:hover, details.info[open] summary { border-color: var(--ink
 details.prov > summary::-webkit-details-marker { display: none; }
 .dt-body .tech-help { margin: 10px 0 0; font-size: 13px; color: var(--muted); max-width: 80ch; }
 .tech-h { display: flex; align-items: center; gap: 8px; }
-/* the disclosure triangle on every drop-down in the panels: points right when closed, down when open */
-.tw { flex: none; width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent var(--muted);
-  transition: transform .15s; margin-inline-end: 2px; }
-details[open] > summary .tw, details[open] > summary > .tech-h > .tw { transform: rotate(90deg); }
+/* the drop-down arrow (Sources): down when closed, up when open, as on the Tools and About menus */
+.tw { flex: none; display: inline-flex; color: var(--muted); transition: transform .15s; }
+details[open] > summary .tw, details[open] > summary > .tech-h > .tw { transform: rotate(180deg); }
+/* the language page's panels: down on a closed panel's face, up beside an open one's title */
+.lp-face .lp-t, .lp-close { display: inline-flex; align-items: center; gap: 8px; }
+.lp-face .chev, .lp-close .chev { flex: none; color: var(--muted); }
+.lp-close .chev { transform: rotate(180deg); }
 .dd-title { font-weight: 600; font-size: 16px; color: var(--ink); }
 details.more .dd-title, .srcpanel .dd-title { font-size: 14px; color: var(--muted); }
 details.prov > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }

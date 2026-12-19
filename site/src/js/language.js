@@ -415,7 +415,9 @@ const markKey = used => [used.includes(MARKS.own) ? `${MARKS.own} Provider-repor
   used.includes('W') ? 'WER = word error rate' : '',
   used.includes('C') ? 'CER = character error rate' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
 // a disclosure triangle, drawn the same for every drop-down in the panels
-export const TW = '<span class="tw" aria-hidden="true"></span>';
+// the drop-down arrow, as on the Tools and About menus: down when closed, up when open
+export const CHEV = '<svg class="chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+export const TW = `<span class="tw">${CHEV}</span>`;
 // Every source on the page in one table, at its foot: a group for each technology, then the data measures,
 // so a name isn't repeated on every line; open speech in detail after it
 // the sources tables' columns, the same in each so they line up
@@ -620,8 +622,8 @@ const statusLine = (status, more, q) => {
 // bar or the opportunities' technologies; a click opens one out across the row into the full panel, and a click on
 // its heading (but its menu and button) closes it again
 const panelFace = (title, fig, under, open) => `<button type="button" class="lp-face" aria-expanded="false"${open ? ' hidden' : ''}>
-    <span class="lp-top"><span class="lp-t">${esc(title)}</span><b class="lp-v">${fig}</b></span>${under || ''}</button>`;
-const panelTitle = title => `<button type="button" class="lp-close" aria-expanded="true">${esc(title)}</button>`;
+    <span class="lp-top"><span class="lp-t">${CHEV}${esc(title)}</span><b class="lp-v">${fig}</b></span>${under || ''}</button>`;
+const panelTitle = title => `<button type="button" class="lp-close" aria-expanded="true">${CHEV}${esc(title)}</button>`;
 // each opportunity's technology, shaded by its effort: the lighter, the smaller
 const EFFORT_NAME = { S: 'Small', M: 'Medium', L: 'Large', XL: 'Very large' };
 const oppIcons = os => os.length ? `<span class="lp-icons">${os.map(o => `<span class="lp-ic e${esc(o.size)}" title="${esc(o.short || o.title)}: ${(EFFORT_NAME[o.size] || '').toLowerCase()} effort">${TICON[o.technology] || ''}</span>`).join('')}</span>` : '';
