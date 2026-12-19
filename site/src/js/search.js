@@ -352,6 +352,10 @@ export function wireSearch() {
     // keep language hits first for single-word collisions like "Tonga".
     const first = !exactLang && (!langHits.length || q.includes(' ') || f.techRules.size > 0 || f.spkMin > 0 || f.spkMax > 0 || !!f.provider);
     const count = LANGS.filter(matchesSearch(f)).length;
+    // On the Map, a search of places, tiers, families and scripts (the map's own filters) filters the map;
+    // one with technologies, speakers or a provider opens the Ranking, which has those filters
+    if (curRoute().split('?')[0] === 'map' && !f.techRules.size && !f.spkMin && !f.spkMax && !f.provider)
+      return { hash: rankingHash(f).replace(/^ranking/, 'map'), tag: 'Filter Map', html: asUnderstood(f), count, first };
     return { hash: rankingHash(f), html: asUnderstood(f), count, first };
   });
   hintSearches();

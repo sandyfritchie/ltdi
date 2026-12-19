@@ -192,7 +192,7 @@ function setNavPhrase(fn) { navPhrase = fn; }
     const found = filtering ? (phrase ? [phrase] : []) : phrase ? (phrase.first ? [phrase, ...langHits] : [...langHits, phrase]) : langHits;
     ul._found = found; ul._active = found.length ? 0 : -1;
     ul.innerHTML = found.map((item, i) => item.hash
-      ? `<li role="option" class="pick-filter" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}"><span class="pf-tag">Filter Ranking</span> ${item.html} <span class="auto">${item.count.toLocaleString()} ${item.count === 1 ? 'language' : 'languages'}</span></li>`
+      ? `<li role="option" class="pick-filter" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}"><span class="pf-tag">${item.tag || 'Filter Ranking'}</span> ${item.html} <span class="auto">${item.count.toLocaleString()} ${item.count === 1 ? 'language' : 'languages'}</span></li>`
       : `<li role="option" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${esc(item.l.name)}
       <span class="auto">${item.also ? esc(item.also) : esc(item.l.autonym && item.l.autonym !== item.l.name ? item.l.autonym : '')} [${item.l.code}]</span></li>`).join('')
       || '<li class="none" aria-disabled="true">No language found</li>';
@@ -4978,6 +4978,10 @@ function wireSearch() {
     // keep language hits first for single-word collisions like "Tonga".
     const first = !exactLang && (!langHits.length || q.includes(' ') || f.techRules.size > 0 || f.spkMin > 0 || f.spkMax > 0 || !!f.provider);
     const count = LANGS.filter(matchesSearch(f)).length;
+    // On the Map, a search of places, tiers, families and scripts (the map's own filters) filters the map;
+    // one with technologies, speakers or a provider opens the Ranking, which has those filters
+    if (curRoute().split('?')[0] === 'map' && !f.techRules.size && !f.spkMin && !f.spkMax && !f.provider)
+      return { hash: rankingHash(f).replace(/^ranking/, 'map'), tag: 'Filter Map', html: asUnderstood(f), count, first };
     return { hash: rankingHash(f), html: asUnderstood(f), count, first };
   });
   hintSearches();
