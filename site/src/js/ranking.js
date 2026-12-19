@@ -128,7 +128,7 @@ export const inSpk = l => (!spkSel.size || [...spkSel].some(k => inBand(l, k)))
 const spkNum = n => n >= 1e6 && n % 1e6 === 0 ? `${n / 1e6}M` : n >= 1e3 && n % 1e3 === 0 ? `${n / 1e3}K` : people(n);
 export const spkRangeText = () => spkMin && spkMax ? `${spkNum(spkMin)}–${spkNum(spkMax)} speakers`
   : spkMin ? `${spkNum(spkMin)}+ speakers` : spkMax ? `0–${spkNum(spkMax)} speakers` : '';
-export const spkPicker = () => msel('spksel', spkSel, SPK_BANDS.map(([k, t]) => [k, t]), 'All speaker counts', 'All speaker counts', 'Speakers: ', 'Show all speaker counts');
+export const spkPicker = () => msel('spksel', spkSel, SPK_BANDS.map(([k, t]) => [k, t, '']), 'All speaker counts', 'All speaker counts', 'Speakers: ', 'Show all speaker counts');
 // a click moves a technology on: any, offered, open source only, none found, any again (with a provider
 // chosen, which has no open-source-only state: any, offered, none found)
 const nextRule = st => (provider === 'All' ? { '': 'on', on: 'pale', pale: 'off' } : { '': 'on', on: 'off' })[st || ''] || '';
