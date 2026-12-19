@@ -388,8 +388,8 @@ const inScript = l => !scriptSel.size || l._sc.some(s => scriptSel.has(s));
 // region, country, tier, family and script together (the sets are shared by every page)
 const inView = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0])) && inFamily(l) && inScript(l) && inSpk(l);
 // whether any of the shared filters is on, and taking them all off (each page's Reset filters)
-const anyFilter = () => !!(regionSel.size || countrySel.size || tierSel.size || famSel.size || scriptSel.size || spkMin || spkMax || spkUnknown);
-function clearFilters() { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); famSel.clear(); scriptSel.clear(); setSpkRange(0, 0); }
+const anyFilter = () => !!(regionSel.size || countrySel.size || tierSel.size || famSel.size || scriptSel.size || spkMin || spkMax || spkSel.size);
+function clearFilters() { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); famSel.clear(); scriptSel.clear(); setSpkRange(0, 0); spkSel.clear(); }
 const COUNTRY_NAMES = dict(Object.entries(DATA.country_names || {}));
 // A rank, with "=" where languages share a score (and so a rank): "=1,914"
 // Where the rank falls in 90% of re-scorings with other reasonable weights, goalposts and floors (ltdi.sensitivity)
@@ -560,9 +560,9 @@ const REGION_AKA = Object.fromEntries(REGION_INFO.map(x => [x.name, [...x.aka, x
 // The filter drop-downs a page shows, each in a span whose id is the page's prefix, the filter's key and "wrap"
 // (cregwrap): regions, countries, tiers, families and scripts (a function: the tiers' set is in a later module)
 const picks = () => ({ reg: [regionPicker, regionSel, REGIONS.length], tier: [tierPicker, tierSel, TIER_KEYS.length],
-  fam: [familyPicker, famSel, FAMILIES.length], sc: [scriptPicker, scriptSel, SCRIPTS.length] });
+  fam: [familyPicker, famSel, FAMILIES.length], sc: [scriptPicker, scriptSel, SCRIPTS.length], spk: [spkPicker, spkSel, SPK_BANDS.length] });
 const PICK_KEYS = ['reg', 'ctry', 'tier', 'fam', 'sc', 'spk'];
-const filterBar = (p, keys = PICK_KEYS) => keys.map(k => `<span id="${p}${k}wrap">${k === 'ctry' ? countryPicker() : k === 'spk' ? spkPicker() : picks()[k][0]()}</span>`).join('');
+const filterBar = (p, keys = PICK_KEYS) => keys.map(k => `<span id="${p}${k}wrap">${k === 'ctry' ? countryPicker() : picks()[k][0]()}</span>`).join('');
 // Each choice redraws the page through draw(key) (which may return a promise), then opens its drop-down again
 // where it was, the page scrolled as it was
 // the page's own redraw, for the bar's filter chips: draw(key), the key of the filter taken off
@@ -571,9 +571,9 @@ const setRefilter = f => { refilter = f; };
 function wireFilters(p, draw, keys = PICK_KEYS) {
   refilter = draw;
   for (const k of keys) {
-    const w = `${p}${k}wrap`, after = async () => { const y = scrollY; await draw(k); if (k !== 'spk') (k === 'ctry' ? reopenCountries : reopen)(w); scrollTo(0, y); };
+    const w = `${p}${k}wrap`, after = async () => { const y = scrollY; await draw(k); (k === 'ctry' ? reopenCountries : reopen)(w); scrollTo(0, y); };
     if (!$(`#${w}`)) continue;
-    if (k === 'ctry') wireCountries(w, after); else if (k === 'spk') wireSpk(w, after); else { const [make, sel, n] = picks()[k]; wireMsel(w, make, sel, n, after); }
+    if (k === 'ctry') wireCountries(w, after); else { const [make, sel, n] = picks()[k]; wireMsel(w, make, sel, n, after); }
   }
 }
 // The map frame for the countries ticked (their outlines, and a box around their mainlands), else
@@ -933,8 +933,16 @@ function wireMsel(wrap, make, sel, size, draw) {
 const techRules = new Map();  // tech -> 'off' | 'pale' | 'on' | 'gap' | 'good' | 'fair' | 'low' | 'nm'
 const QUALITY_RULES = ['good', 'fair', 'low', 'nm'];
 const setTechRules = entries => { techRules.clear(); for (const [k, st] of entries) techRules.set(k, st); };
-let spkMin = 0, spkMax = 0, spkUnknown = false;  // a range, or the languages with no speaker count
-const setSpkRange = (lo, hi, unknown = false) => { spkMin = lo || 0; spkMax = hi || 0; spkUnknown = unknown; };
+let spkMin = 0, spkMax = 0;  // a range, from a search ("10m+")
+const setSpkRange = (lo, hi) => { spkMin = lo || 0; spkMax = hi || 0; };
+// The speakers menu: bands, any number ticked, and the languages with no count. A band holds counts above its
+// lower end, up to and including its upper end (0–10: 10 or fewer)
+const spkSel = new Set();
+const SPK_BANDS = [['8', '100M+', 1e8, Infinity], ['7', '10M–100M', 1e7, 1e8], ['6', '1M–10M', 1e6, 1e7], ['5', '100K–1M', 1e5, 1e6],
+  ['4', '10K–100K', 1e4, 1e5], ['3', '1K–10K', 1e3, 1e4], ['2', '100–1K', 100, 1e3], ['1', '10–100', 10, 100], ['0', '0–10', -1, 10], ['u', 'Unknown', 0, 0]];
+const SPK_BAND = Object.fromEntries(SPK_BANDS.map(b => [b[0], b]));
+const spkBandLabel = k => k === 'u' ? 'Unknown speaker count' : `${SPK_BAND[k][1]} speakers`;
+const inBand = (l, k) => k === 'u' ? !l.speakers : !!l.speakers && (vSpk(l) || 0) > SPK_BAND[k][2] && (vSpk(l) || 0) <= SPK_BAND[k][3];
 const TECH_STATES = [['on', 'Offered'], ['pale', 'Open source only'], ['off', 'None found']];
 const RULE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial', good: 'good quality', fair: 'fair quality', low: 'low quality', nm: 'not measured' };
 const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models',
@@ -960,28 +968,12 @@ const matchTechRule = (l, k, want, p = 'All') => {
 };
 const inTech = l => [...techRules].every(([k, st]) => matchTechRule(l, k, st, provider));
 // an upper limit only counts languages with a count (0–10 isn't the ones with none)
-const inSpk = l => spkUnknown ? !l.speakers : (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (!!l.speakers && (vSpk(l) || 0) <= spkMax));
+const inSpk = l => (!spkSel.size || [...spkSel].some(k => inBand(l, k)))
+  && (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (!!l.speakers && (vSpk(l) || 0) <= spkMax));
 const spkNum = n => n >= 1e6 && n % 1e6 === 0 ? `${n / 1e6}M` : n >= 1e3 && n % 1e3 === 0 ? `${n / 1e3}K` : people(n);
-const spkRangeText = () => spkUnknown ? 'Unknown speaker count' : spkMin && spkMax ? `${spkNum(spkMin)}–${spkNum(spkMax)} speakers`
+const spkRangeText = () => spkMin && spkMax ? `${spkNum(spkMin)}–${spkNum(spkMax)} speakers`
   : spkMin ? `${spkNum(spkMin)}+ speakers` : spkMax ? `0–${spkNum(spkMax)} speakers` : '';
-// The speakers filter in the panel: 100M+ down to 10+, 0–10 (extinct or nearly) and no count; a range set by a
-// search ("1m-10m") shown as it is
-const SPK_MIN = [1e8, 1e7, 1e6, 1e5, 1e4, 1e3, 100, 10];
-function spkPicker() {
-  const cur = spkUnknown ? 'unknown' : spkMin && !spkMax ? `min:${spkMin}` : spkMax && !spkMin ? `max:${spkMax}` : spkMin ? 'cur' : '';
-  const opts = [['', 'All speaker counts'], ...SPK_MIN.map(n => [`min:${n}`, `${spkNum(n)}+ speakers`]), ['max:10', '0–10 speakers'], ['unknown', 'Unknown speaker count']];
-  return `<select id="spksel" aria-label="Speakers">${opts.some(([v]) => v === cur) ? '' : `<option value="${cur}" selected>${esc(spkRangeText())}</option>`}`
-    + opts.map(([v, t]) => `<option value="${v}"${v === cur ? ' selected' : ''}>${t}</option>`).join('') + '</select>';
-}
-function wireSpk(wrap, draw) {
-  // drawn again once the change has reached the panel's listeners (which count the filters on)
-  $(`#${wrap} select`).onchange = e => {
-    const [k, n] = e.target.value.split(':');
-    if (k !== 'cur') setSpkRange(k === 'min' ? +n : 0, k === 'max' ? +n : 0, k === 'unknown');
-    draw();
-    setTimeout(() => { const w = $(`#${wrap}`); if (w) { w.innerHTML = spkPicker(); wireSpk(wrap, draw); } });
-  };
-}
+const spkPicker = () => msel('spksel', spkSel, SPK_BANDS.map(([k, t]) => [k, t]), 'All speaker counts', 'All speaker counts', 'Speakers: ', 'Show all speaker counts');
 // a click moves a technology on: any, offered, open source only, none found, any again (with a provider
 // chosen, which has no open-source-only state: any, offered, none found)
 const nextRule = st => (provider === 'All' ? { '': 'on', on: 'pale', pale: 'off' } : { '': 'on', on: 'off' })[st || ''] || '';
@@ -1184,7 +1176,7 @@ function notHere() {
   const list = xs => xs.length > 3 ? `${xs.slice(0, 2).join(', ')} and ${xs.length - 2} others` : xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0] || '';
   const places = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c] || c.toUpperCase()) : [...regionSel];
   const tiers = TIER_KEYS.filter(([k]) => tierSel.has(k)).map(([, t]) => t);
-  const rest = famSel.size || scriptSel.size || techRules.size || spkMin || spkMax || spkUnknown || provider !== 'All' || showGaps;
+  const rest = famSel.size || scriptSel.size || techRules.size || spkMin || spkMax || spkSel.size || provider !== 'All' || showGaps;
   return `${tiers.length ? ` in the ${list(tiers)} tier${tiers.length > 1 ? 's' : ''}` : ''}${places.length ? ` in ${list(places)}` : ''}${rest ? ' with these filters' : ''}`;
 }
 // The key for the last column: opportunities, or the chosen provider's support
@@ -1263,7 +1255,7 @@ function ranking() {
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireMsel('famwrap', familyPicker, famSel, FAMILIES.length, draw);
   wireMsel('scwrap', scriptPicker, scriptSel, SCRIPTS.length, draw);
-  wireSpk('spkwrap', draw);
+  wireMsel('spkwrap', spkPicker, spkSel, SPK_BANDS.length, draw);
   wireTech(draw);
   wireCountries('ctrywrap', draw);
   // a provider has no open-source-only state: the technology menu's key and steps follow it
@@ -3909,7 +3901,8 @@ function planFromHash(h) {
   pruneCountries();
   if (q.has('tier') || full) { tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k)); }
   famScriptFromParams(q, full);
-  if (q.has('smin') || q.has('smax') || q.has('su') || full) setSpkRange(parseInt(q.get('smin') || '0', 10), parseInt(q.get('smax') || '0', 10), q.get('su') === '1');
+  if (q.has('smin') || q.has('smax') || full) setSpkRange(parseInt(q.get('smin') || '0', 10), parseInt(q.get('smax') || '0', 10));
+  if (q.has('sp') || full) { spkSel.clear(); (q.get('sp') || '').split(',').filter(k => SPK_BANDS.some(b => b[0] === k)).forEach(k => spkSel.add(k)); }
 }
 function planHash() {
   const q = new URLSearchParams({ t: plan.t });
@@ -5292,7 +5285,7 @@ function filterParams(withProvider, country = 'c') {
   famScriptParams(q);
   if (spkMin) q.set('smin', String(spkMin));
   if (spkMax) q.set('smax', String(spkMax));
-  if (spkUnknown) q.set('su', '1');
+  if (spkSel.size) q.set('sp', [...spkSel].join(','));
   if (withProvider && provider !== 'All') q.set('p', provider);
   return q;
 }
@@ -5301,13 +5294,14 @@ function filterParams(withProvider, country = 'c') {
 // with its own settings, which show exactly what their address says
 function filtersFromHash(h, country = 'c', withProvider = true, full = false) {
   const q = new URLSearchParams(h.split('?')[1] || '');
-  if (!full && !['r', country, 'tier', 'p', 'fam', 'sc', 'tech', 'tr', 'smin', 'smax', 'su'].some(k => q.has(k))) return;
+  if (!full && !['r', country, 'tier', 'p', 'fam', 'sc', 'tech', 'tr', 'smin', 'smax', 'sp'].some(k => q.has(k))) return;
   // a technology filter: tr=mt:on,speech_input:off, or the older tech=mt,speech_input&ts=open (one status for all)
   const VALID_RULE = new Set(['off', 'pale', 'on', 'gap', 'good', 'fair', 'low', 'nm']), ts = { none: 'off', open: 'pale', offered: 'on' }[q.get('ts')] || 'off';
   setTechRules([...(q.get('tech') || '').split(',').filter(k => CFG.tech.technologies[k]).map(k => [k, ts]),
     ...(q.get('tr') || '').split(',').map(p => p.split(':')).filter(([k, st]) => CFG.tech.technologies[k] && VALID_RULE.has(st))]);
   const lo = parseInt(q.get('smin') || '0', 10), hi = parseInt(q.get('smax') || '0', 10);
-  setSpkRange(lo > 0 ? lo : 0, hi > 0 ? hi : 0, q.get('su') === '1');
+  setSpkRange(lo > 0 ? lo : 0, hi > 0 ? hi : 0);
+  spkSel.clear(); (q.get('sp') || '').split(',').filter(k => SPK_BANDS.some(b => b[0] === k)).forEach(k => spkSel.add(k));
   regionSel.clear(); regionsFromParam(q.get('r')).forEach(r => regionSel.add(r));
   countrySel.clear(); (q.get(country) || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
   pruneCountries();
@@ -5346,7 +5340,7 @@ function filterChips(side) {
   if (has('famsel')) famSel.forEach(f => out.push(['fam', f, fam[f] || f]));
   if (has('scsel')) scriptSel.forEach(x => out.push(['sc', x, sc[x] || x]));
   if (hasTech) techRules.forEach((st, k) => out.push(['tech', k, `${TECH_SHORT[k] || k}: ${RULE_TEXT[st]}`]));
-  if (has('spksel') && (spkMin || spkMax || spkUnknown)) out.push(['spk', '', spkRangeText()]);
+  if (has('spksel')) { SPK_BANDS.forEach(([k]) => { if (spkSel.has(k)) out.push(['spkb', k, spkBandLabel(k)]); }); if (spkMin || spkMax) out.push(['spk', '', spkRangeText()]); }
   if (ps && provider !== 'All') out.push(['prov', provider, ps.selectedOptions[0] ? ps.selectedOptions[0].textContent : provider]);
   return out;
 }
@@ -5372,6 +5366,7 @@ $('#fchips').onclick = async e => {
   else if (k === 'sc') scriptSel.delete(v);
   else if (k === 'tech') techRules.delete(v);
   else if (k === 'spk') setSpkRange(0, 0);
+  else if (k === 'spkb') spkSel.delete(v);
   else if (k === 'prov') setProvider('All');
   const y = scrollY;
   if (refilter) await refilter(k);

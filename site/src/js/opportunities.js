@@ -3,7 +3,7 @@ import {
   $, flash, BY, CFG, DATA, big, csvText, dataLinks, safeUrl, download, L, LANGS, LH, REGION_INFO, REGION_OF, REGION_PARENT, regionLine, TOP, countryPool, curRoute, curView, dict, esc, go, navBox, need,
   people, showValue, tierOf, topOpps
 } from './core.js';
-import { TIER_KEYS, msel, pctBand, tierPicker, tierSel, wireMsel, inSpk, setSpkRange, spkMax, spkMin, spkPicker, wireSpk, spkUnknown } from './ranking.js';
+import { TIER_KEYS, msel, pctBand, tierPicker, tierSel, wireMsel, inSpk, setSpkRange, spkMax, spkMin, spkPicker, SPK_BANDS, spkSel } from './ranking.js';
 import { COMMERCIAL, ROLE_OF, SVC, TICON, TW, brief, flagLabels, fmtDay } from './language.js';
 import { AREAS, GEO, onMap, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
@@ -40,8 +40,8 @@ export const inScript = l => !scriptSel.size || l._sc.some(s => scriptSel.has(s)
 // region, country, tier, family and script together (the sets are shared by every page)
 export const inView = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0])) && inFamily(l) && inScript(l) && inSpk(l);
 // whether any of the shared filters is on, and taking them all off (each page's Reset filters)
-export const anyFilter = () => !!(regionSel.size || countrySel.size || tierSel.size || famSel.size || scriptSel.size || spkMin || spkMax || spkUnknown);
-export function clearFilters() { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); famSel.clear(); scriptSel.clear(); setSpkRange(0, 0); }
+export const anyFilter = () => !!(regionSel.size || countrySel.size || tierSel.size || famSel.size || scriptSel.size || spkMin || spkMax || spkSel.size);
+export function clearFilters() { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); famSel.clear(); scriptSel.clear(); setSpkRange(0, 0); spkSel.clear(); }
 export const COUNTRY_NAMES = dict(Object.entries(DATA.country_names || {}));
 // A rank, with "=" where languages share a score (and so a rank): "=1,914"
 // Where the rank falls in 90% of re-scorings with other reasonable weights, goalposts and floors (ltdi.sensitivity)
@@ -212,9 +212,9 @@ const REGION_AKA = Object.fromEntries(REGION_INFO.map(x => [x.name, [...x.aka, x
 // The filter drop-downs a page shows, each in a span whose id is the page's prefix, the filter's key and "wrap"
 // (cregwrap): regions, countries, tiers, families and scripts (a function: the tiers' set is in a later module)
 const picks = () => ({ reg: [regionPicker, regionSel, REGIONS.length], tier: [tierPicker, tierSel, TIER_KEYS.length],
-  fam: [familyPicker, famSel, FAMILIES.length], sc: [scriptPicker, scriptSel, SCRIPTS.length] });
+  fam: [familyPicker, famSel, FAMILIES.length], sc: [scriptPicker, scriptSel, SCRIPTS.length], spk: [spkPicker, spkSel, SPK_BANDS.length] });
 const PICK_KEYS = ['reg', 'ctry', 'tier', 'fam', 'sc', 'spk'];
-export const filterBar = (p, keys = PICK_KEYS) => keys.map(k => `<span id="${p}${k}wrap">${k === 'ctry' ? countryPicker() : k === 'spk' ? spkPicker() : picks()[k][0]()}</span>`).join('');
+export const filterBar = (p, keys = PICK_KEYS) => keys.map(k => `<span id="${p}${k}wrap">${k === 'ctry' ? countryPicker() : picks()[k][0]()}</span>`).join('');
 // Each choice redraws the page through draw(key) (which may return a promise), then opens its drop-down again
 // where it was, the page scrolled as it was
 // the page's own redraw, for the bar's filter chips: draw(key), the key of the filter taken off
@@ -223,9 +223,9 @@ export const setRefilter = f => { refilter = f; };
 export function wireFilters(p, draw, keys = PICK_KEYS) {
   refilter = draw;
   for (const k of keys) {
-    const w = `${p}${k}wrap`, after = async () => { const y = scrollY; await draw(k); if (k !== 'spk') (k === 'ctry' ? reopenCountries : reopen)(w); scrollTo(0, y); };
+    const w = `${p}${k}wrap`, after = async () => { const y = scrollY; await draw(k); (k === 'ctry' ? reopenCountries : reopen)(w); scrollTo(0, y); };
     if (!$(`#${w}`)) continue;
-    if (k === 'ctry') wireCountries(w, after); else if (k === 'spk') wireSpk(w, after); else { const [make, sel, n] = picks()[k]; wireMsel(w, make, sel, n, after); }
+    if (k === 'ctry') wireCountries(w, after); else { const [make, sel, n] = picks()[k]; wireMsel(w, make, sel, n, after); }
   }
 }
 // The map frame for the countries ticked (their outlines, and a box around their mainlands), else

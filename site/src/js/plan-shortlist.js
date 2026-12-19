@@ -8,7 +8,7 @@ import {
   COUNTRY_NAMES, regionsFromParam, countryIn, famScriptFromParams, countrySel, narrowed, pruneCountries, regionSel, setCountryQuery, vOn, vOnline5, filterBar, wireFilters,
   anyFilter, clearFilters, inView
 } from './opportunities.js';
-import { TIER_LABEL, pctBand, tierSel, varNames, setSpkRange } from './ranking.js';
+import { TIER_LABEL, pctBand, tierSel, varNames, setSpkRange, SPK_BANDS, spkSel } from './ranking.js';
 import { PROV_ORDER, SVC, branchName, famName, flagLabels, notFor, readiness } from './language.js';
 import { levelOf } from './charts-map.js';
 import { filterParams } from './routing.js';
@@ -81,7 +81,8 @@ export function planFromHash(h) {
   pruneCountries();
   if (q.has('tier') || full) { tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k)); }
   famScriptFromParams(q, full);
-  if (q.has('smin') || q.has('smax') || q.has('su') || full) setSpkRange(parseInt(q.get('smin') || '0', 10), parseInt(q.get('smax') || '0', 10), q.get('su') === '1');
+  if (q.has('smin') || q.has('smax') || full) setSpkRange(parseInt(q.get('smin') || '0', 10), parseInt(q.get('smax') || '0', 10));
+  if (q.has('sp') || full) { spkSel.clear(); (q.get('sp') || '').split(',').filter(k => SPK_BANDS.some(b => b[0] === k)).forEach(k => spkSel.add(k)); }
 }
 function planHash() {
   const q = new URLSearchParams({ t: plan.t });

@@ -8,7 +8,7 @@ import {
   regionSel, FAMILIES, SCRIPTS, refilter
 } from './opportunities.js';
 import {
-  TIER_LABEL, altNames, ranking, setSpkRange, setTechRules, spkMax, spkMin, techRules, tierSel, RULE_TEXT, TECH_SHORT, spkRangeText, spkUnknown
+  TIER_LABEL, altNames, ranking, setSpkRange, setTechRules, spkMax, spkMin, techRules, tierSel, RULE_TEXT, TECH_SHORT, spkRangeText, SPK_BANDS, spkBandLabel, spkSel
 } from './ranking.js';
 import { PROV, hearAudio, language } from './language.js';
 import {
@@ -198,7 +198,7 @@ export function filterParams(withProvider, country = 'c') {
   famScriptParams(q);
   if (spkMin) q.set('smin', String(spkMin));
   if (spkMax) q.set('smax', String(spkMax));
-  if (spkUnknown) q.set('su', '1');
+  if (spkSel.size) q.set('sp', [...spkSel].join(','));
   if (withProvider && provider !== 'All') q.set('p', provider);
   return q;
 }
@@ -207,13 +207,14 @@ export function filterParams(withProvider, country = 'c') {
 // with its own settings, which show exactly what their address says
 export function filtersFromHash(h, country = 'c', withProvider = true, full = false) {
   const q = new URLSearchParams(h.split('?')[1] || '');
-  if (!full && !['r', country, 'tier', 'p', 'fam', 'sc', 'tech', 'tr', 'smin', 'smax', 'su'].some(k => q.has(k))) return;
+  if (!full && !['r', country, 'tier', 'p', 'fam', 'sc', 'tech', 'tr', 'smin', 'smax', 'sp'].some(k => q.has(k))) return;
   // a technology filter: tr=mt:on,speech_input:off, or the older tech=mt,speech_input&ts=open (one status for all)
   const VALID_RULE = new Set(['off', 'pale', 'on', 'gap', 'good', 'fair', 'low', 'nm']), ts = { none: 'off', open: 'pale', offered: 'on' }[q.get('ts')] || 'off';
   setTechRules([...(q.get('tech') || '').split(',').filter(k => CFG.tech.technologies[k]).map(k => [k, ts]),
     ...(q.get('tr') || '').split(',').map(p => p.split(':')).filter(([k, st]) => CFG.tech.technologies[k] && VALID_RULE.has(st))]);
   const lo = parseInt(q.get('smin') || '0', 10), hi = parseInt(q.get('smax') || '0', 10);
-  setSpkRange(lo > 0 ? lo : 0, hi > 0 ? hi : 0, q.get('su') === '1');
+  setSpkRange(lo > 0 ? lo : 0, hi > 0 ? hi : 0);
+  spkSel.clear(); (q.get('sp') || '').split(',').filter(k => SPK_BANDS.some(b => b[0] === k)).forEach(k => spkSel.add(k));
   regionSel.clear(); regionsFromParam(q.get('r')).forEach(r => regionSel.add(r));
   countrySel.clear(); (q.get(country) || '').split(',').filter(c => COUNTRY_NAMES[c]).forEach(c => countrySel.add(c));
   pruneCountries();
@@ -252,7 +253,7 @@ function filterChips(side) {
   if (has('famsel')) famSel.forEach(f => out.push(['fam', f, fam[f] || f]));
   if (has('scsel')) scriptSel.forEach(x => out.push(['sc', x, sc[x] || x]));
   if (hasTech) techRules.forEach((st, k) => out.push(['tech', k, `${TECH_SHORT[k] || k}: ${RULE_TEXT[st]}`]));
-  if (has('spksel') && (spkMin || spkMax || spkUnknown)) out.push(['spk', '', spkRangeText()]);
+  if (has('spksel')) { SPK_BANDS.forEach(([k]) => { if (spkSel.has(k)) out.push(['spkb', k, spkBandLabel(k)]); }); if (spkMin || spkMax) out.push(['spk', '', spkRangeText()]); }
   if (ps && provider !== 'All') out.push(['prov', provider, ps.selectedOptions[0] ? ps.selectedOptions[0].textContent : provider]);
   return out;
 }
@@ -278,6 +279,7 @@ $('#fchips').onclick = async e => {
   else if (k === 'sc') scriptSel.delete(v);
   else if (k === 'tech') techRules.delete(v);
   else if (k === 'spk') setSpkRange(0, 0);
+  else if (k === 'spkb') spkSel.delete(v);
   else if (k === 'prov') setProvider('All');
   const y = scrollY;
   if (refilter) await refilter(k);

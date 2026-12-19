@@ -88,8 +88,16 @@ export function wireMsel(wrap, make, sel, size, draw) {
 export const techRules = new Map();  // tech -> 'off' | 'pale' | 'on' | 'gap' | 'good' | 'fair' | 'low' | 'nm'
 export const QUALITY_RULES = ['good', 'fair', 'low', 'nm'];
 export const setTechRules = entries => { techRules.clear(); for (const [k, st] of entries) techRules.set(k, st); };
-export let spkMin = 0, spkMax = 0, spkUnknown = false;  // a range, or the languages with no speaker count
-export const setSpkRange = (lo, hi, unknown = false) => { spkMin = lo || 0; spkMax = hi || 0; spkUnknown = unknown; };
+export let spkMin = 0, spkMax = 0;  // a range, from a search ("10m+")
+export const setSpkRange = (lo, hi) => { spkMin = lo || 0; spkMax = hi || 0; };
+// The speakers menu: bands, any number ticked, and the languages with no count. A band holds counts above its
+// lower end, up to and including its upper end (0–10: 10 or fewer)
+export const spkSel = new Set();
+export const SPK_BANDS = [['8', '100M+', 1e8, Infinity], ['7', '10M–100M', 1e7, 1e8], ['6', '1M–10M', 1e6, 1e7], ['5', '100K–1M', 1e5, 1e6],
+  ['4', '10K–100K', 1e4, 1e5], ['3', '1K–10K', 1e3, 1e4], ['2', '100–1K', 100, 1e3], ['1', '10–100', 10, 100], ['0', '0–10', -1, 10], ['u', 'Unknown', 0, 0]];
+const SPK_BAND = Object.fromEntries(SPK_BANDS.map(b => [b[0], b]));
+export const spkBandLabel = k => k === 'u' ? 'Unknown speaker count' : `${SPK_BAND[k][1]} speakers`;
+const inBand = (l, k) => k === 'u' ? !l.speakers : !!l.speakers && (vSpk(l) || 0) > SPK_BAND[k][2] && (vSpk(l) || 0) <= SPK_BAND[k][3];
 export const TECH_STATES = [['on', 'Offered'], ['pale', 'Open source only'], ['off', 'None found']];
 export const RULE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', gap: 'no commercial', good: 'good quality', fair: 'fair quality', low: 'low quality', nm: 'not measured' };
 export const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models',
@@ -115,28 +123,12 @@ export const matchTechRule = (l, k, want, p = 'All') => {
 };
 const inTech = l => [...techRules].every(([k, st]) => matchTechRule(l, k, st, provider));
 // an upper limit only counts languages with a count (0–10 isn't the ones with none)
-export const inSpk = l => spkUnknown ? !l.speakers : (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (!!l.speakers && (vSpk(l) || 0) <= spkMax));
+export const inSpk = l => (!spkSel.size || [...spkSel].some(k => inBand(l, k)))
+  && (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (!!l.speakers && (vSpk(l) || 0) <= spkMax));
 const spkNum = n => n >= 1e6 && n % 1e6 === 0 ? `${n / 1e6}M` : n >= 1e3 && n % 1e3 === 0 ? `${n / 1e3}K` : people(n);
-export const spkRangeText = () => spkUnknown ? 'Unknown speaker count' : spkMin && spkMax ? `${spkNum(spkMin)}–${spkNum(spkMax)} speakers`
+export const spkRangeText = () => spkMin && spkMax ? `${spkNum(spkMin)}–${spkNum(spkMax)} speakers`
   : spkMin ? `${spkNum(spkMin)}+ speakers` : spkMax ? `0–${spkNum(spkMax)} speakers` : '';
-// The speakers filter in the panel: 100M+ down to 10+, 0–10 (extinct or nearly) and no count; a range set by a
-// search ("1m-10m") shown as it is
-const SPK_MIN = [1e8, 1e7, 1e6, 1e5, 1e4, 1e3, 100, 10];
-export function spkPicker() {
-  const cur = spkUnknown ? 'unknown' : spkMin && !spkMax ? `min:${spkMin}` : spkMax && !spkMin ? `max:${spkMax}` : spkMin ? 'cur' : '';
-  const opts = [['', 'All speaker counts'], ...SPK_MIN.map(n => [`min:${n}`, `${spkNum(n)}+ speakers`]), ['max:10', '0–10 speakers'], ['unknown', 'Unknown speaker count']];
-  return `<select id="spksel" aria-label="Speakers">${opts.some(([v]) => v === cur) ? '' : `<option value="${cur}" selected>${esc(spkRangeText())}</option>`}`
-    + opts.map(([v, t]) => `<option value="${v}"${v === cur ? ' selected' : ''}>${t}</option>`).join('') + '</select>';
-}
-export function wireSpk(wrap, draw) {
-  // drawn again once the change has reached the panel's listeners (which count the filters on)
-  $(`#${wrap} select`).onchange = e => {
-    const [k, n] = e.target.value.split(':');
-    if (k !== 'cur') setSpkRange(k === 'min' ? +n : 0, k === 'max' ? +n : 0, k === 'unknown');
-    draw();
-    setTimeout(() => { const w = $(`#${wrap}`); if (w) { w.innerHTML = spkPicker(); wireSpk(wrap, draw); } });
-  };
-}
+export const spkPicker = () => msel('spksel', spkSel, SPK_BANDS.map(([k, t]) => [k, t]), 'All speaker counts', 'All speaker counts', 'Speakers: ', 'Show all speaker counts');
 // a click moves a technology on: any, offered, open source only, none found, any again (with a provider
 // chosen, which has no open-source-only state: any, offered, none found)
 const nextRule = st => (provider === 'All' ? { '': 'on', on: 'pale', pale: 'off' } : { '': 'on', on: 'off' })[st || ''] || '';
@@ -339,7 +331,7 @@ function notHere() {
   const list = xs => xs.length > 3 ? `${xs.slice(0, 2).join(', ')} and ${xs.length - 2} others` : xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0] || '';
   const places = countrySel.size ? [...countrySel].map(c => COUNTRY_NAMES[c] || c.toUpperCase()) : [...regionSel];
   const tiers = TIER_KEYS.filter(([k]) => tierSel.has(k)).map(([, t]) => t);
-  const rest = famSel.size || scriptSel.size || techRules.size || spkMin || spkMax || spkUnknown || provider !== 'All' || showGaps;
+  const rest = famSel.size || scriptSel.size || techRules.size || spkMin || spkMax || spkSel.size || provider !== 'All' || showGaps;
   return `${tiers.length ? ` in the ${list(tiers)} tier${tiers.length > 1 ? 's' : ''}` : ''}${places.length ? ` in ${list(places)}` : ''}${rest ? ' with these filters' : ''}`;
 }
 // The key for the last column: opportunities, or the chosen provider's support
@@ -418,7 +410,7 @@ export function ranking() {
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireMsel('famwrap', familyPicker, famSel, FAMILIES.length, draw);
   wireMsel('scwrap', scriptPicker, scriptSel, SCRIPTS.length, draw);
-  wireSpk('spkwrap', draw);
+  wireMsel('spkwrap', spkPicker, spkSel, SPK_BANDS.length, draw);
   wireTech(draw);
   wireCountries('ctrywrap', draw);
   // a provider has no open-source-only state: the technology menu's key and steps follow it
