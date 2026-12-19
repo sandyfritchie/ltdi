@@ -820,9 +820,8 @@ async function oppDetail(id) {
   }).join('');
   const needs = o.steps && o.steps.length ? o.steps : [[o.gap_text || o.title, o.missing], ...(o.also || [])];  // practical steps
   $('#view').innerHTML = `
-    <button type="button" class="back" id="back">← Back to ${esc(l.name)}</button>
     <div class="opp-hero" style="--c:var(--opp)">
-      <h2>${esc(l.name)}: ${esc(o.short || o.title)}${slButton(l).replace('class="slbtn"', 'class="slbtn inl"')}</h2>
+      <h2><a href="${LH(l.code)}">${esc(l.name)}</a>: ${esc(o.short || o.title)}${slButton(l).replace('class="slbtn"', 'class="slbtn inl"')}</h2>
       ${o.fact ? `<p class="why">${esc(o.fact)}</p>` : ''}
       <div class="opp-foot"><span></span><button type="button" class="chip" id="copylink">Copy link</button></div>
     </div>
@@ -836,7 +835,6 @@ async function oppDetail(id) {
       <thead><tr><th scope="col">Source</th><th scope="col">For ${esc(l.name)}</th><th scope="col">Retrieved</th><th scope="col">Notes</th></tr></thead>
       <tbody>${checked}</tbody></table></div>` : '<p class="note">None of the tracked sources record anything for this language.</p>'}${dataLinks(l.code)}</details></section>
     <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${l.name} [${l.code}] `)}&language=${encodeURIComponent(`${l.name} [${l.code}]`)}" target="_blank" rel="noopener">report a correction on GitHub</a>.</p>`;
-  $('#back').onclick = () => { go('lang-' + l.code); };
   document.querySelectorAll('.obuild a[data-lang]').forEach(a => a.onclick = e => { e.preventDefault(); go('lang-' + a.dataset.lang); });
   if ($('#copyload')) $('#copyload').onclick = async e => {
     try { await navigator.clipboard.writeText($('#loadpy').textContent); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select and copy'; }
