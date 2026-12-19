@@ -4,8 +4,8 @@ import {
   setNavFilter, tierChip, tierOf, topOpps
 } from './core.js';
 import {
-  COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, narrowed, prio, pruneCountries, rankLabel, rankTitle, regionPicker,
-  peopleIn, regionSel, setCountryQuery, vOn, vSpk, weight, wireCountries
+  COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, narrowed, prio, pruneCountries, rankLabel,
+  rankTitle, regionPicker, peopleIn, regionSel, setCountryQuery, vOn, vSpk, weight, wireCountries, filterBar
 } from './opportunities.js';
 import { PROV_ALL, SVC, TICON, famName } from './language.js';
 import { TIERC, mainIds, ownOffers, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
@@ -327,10 +327,7 @@ export function ranking() {
   const spkLabel = spkRangeText();
   $('#view').innerHTML = `<h2 class="sronly">Ranking</h2>
     <div class="controls">
-      <span id="regwrap">${regionPicker()}</span>
-      <span id="ctrywrap">${countryPicker()}</span>
-      <span id="tierwrap">${tierPicker()}</span>
-      <span id="famwrap">${familyPicker()}</span><span id="scwrap">${scriptPicker()}</span>
+      ${filterBar('')}
       <span id="techwrap">${techPicker()}</span>
       ${providerSelect('rpsel')}
       <button type="button" class="chip spk-chip" id="spkchip"${spkLabel ? '' : ' hidden'} title="Clear speaker filter">${esc(spkLabel)} <span aria-hidden="true">×</span></button>

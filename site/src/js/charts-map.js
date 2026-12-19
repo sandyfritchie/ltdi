@@ -3,10 +3,10 @@ import {
   $, ALL, BY, CFG, abbrev, DATA, HIST, LANGS, LH, bestMeasured, curRoute, curView, esc, getJSON, go, navBox, people, tierOf
 } from './core.js';
 import {
-  FAMILIES, REGIONS, TOP_REGIONS, countryInRegions, SCRIPTS, areaLabels, inFamily, inScript, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, rankLabel, regionFrame, regionPicker, regionSel, reopen,
-  reopenCountries, setCountryQuery, vSpk, wireCountries
+  REGIONS, TOP_REGIONS, countryInRegions, areaLabels, inFamily, inScript, countrySel, famSel, inView, scriptSel, rankLabel, regionFrame, regionSel, reopenCountries,
+  setCountryQuery, vSpk, filterBar, wireFilters
 } from './opportunities.js';
-import { TIER_KEYS, TIER_LABEL, tierPicker, tierSel, wireMsel } from './ranking.js';
+import { TIER_KEYS, TIER_LABEL, tierSel } from './ranking.js';
 import { PROV, PROV_ALL, SVC } from './language.js';
 const tipEl = () => document.getElementById('tip');
 function tipShow(e, html) { const t = tipEl(); if (!t) return; t.innerHTML = html; t.hidden = false;
@@ -733,7 +733,7 @@ export function charts() {
     `<tr><td>${esc(r)}</td><td class="num">${n.toLocaleString()}</td><td class="num">${fmtS(mean)}</td><td class="num">${fmtS(wmean)}</td><td>${esc(hi)}</td><td>${esc(lo)}</td></tr>`).join('')}</tbody></table></div>`;
 
   $('#view').innerHTML = `<h2 class="sronly">Charts</h2>
-    <div class="controls"><span id="cregwrap">${regionPicker()}</span><span id="cctrywrap">${countryPicker()}</span><span id="ctierwrap">${tierPicker()}</span><span id="cfamwrap">${familyPicker()}</span><span id="cscwrap">${scriptPicker()}</span>${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
+    <div class="controls">${filterBar('c')}${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
       <button type="button" class="reset" id="cresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !P ? ' hidden' : ''}>Reset filters</button></div>
     <section class="chart">
       <h3>Languages reached by each technology</h3>
@@ -778,11 +778,7 @@ export function charts() {
   bindStrip();
   // keep the page where it is when a filter redraws the charts below
   const keep = f => e => { const y = scrollY; f(e.target.value); charts(); scrollTo(0, y); };
-  wireMsel('cregwrap', regionPicker, regionSel, REGIONS.length, () => { const y = scrollY; charts(); reopen('cregwrap'); scrollTo(0, y); });
-  wireCountries('cctrywrap', () => { const y = scrollY; charts(); reopenCountries('cctrywrap'); scrollTo(0, y); });
-  wireMsel('ctierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { const y = scrollY; charts(); reopen('ctierwrap'); scrollTo(0, y); });
-  wireMsel('cfamwrap', familyPicker, famSel, FAMILIES.length, () => { const y = scrollY; charts(); reopen('cfamwrap'); scrollTo(0, y); });
-  wireMsel('cscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { const y = scrollY; charts(); reopen('cscwrap'); scrollTo(0, y); });
+  wireFilters('c', charts);
   $('#cpsel').onchange = keep(v => { provider = v; });
   $('#view').querySelectorAll('[data-sm]').forEach(b => b.onclick = () => { const y = scrollY; stripMode = b.dataset.sm; charts(); scrollTo(0, y); });
   $('#view').querySelectorAll('[data-qp]').forEach(b => b.onclick = () => { const y = scrollY; qProvTech = b.dataset.qp; charts(); scrollTo(0, y); });
@@ -800,16 +796,12 @@ export function mapPage() {
   }
   const N = LANGS.filter(inView).length;
   $('#view').innerHTML = `<h2 class="sronly">Map</h2>
-    <div class="controls"><span id="mregwrap">${regionPicker()}</span><span id="mctrywrap">${countryPicker()}</span><span id="mtierwrap">${tierPicker()}</span><span id="mfamwrap">${familyPicker()}</span><span id="mscwrap">${scriptPicker()}</span><span class="note" style="margin:0">${N.toLocaleString()} languages</span>
+    <div class="controls">${filterBar('m')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
       <button type="button" class="reset" id="mresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !mapFocus ? ' hidden' : ''}>Reset filters</button></div>
     ${mapSection()}`;
   bindTips($('#view'));
   bindMap();
-  wireMsel('mregwrap', regionPicker, regionSel, REGIONS.length, () => { const y = scrollY; mapView = null; mapPage(); reopen('mregwrap'); scrollTo(0, y); });
-  wireCountries('mctrywrap', () => { const y = scrollY; mapView = null; mapPage(); reopenCountries('mctrywrap'); scrollTo(0, y); });
-  wireMsel('mtierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { const y = scrollY; mapPage(); reopen('mtierwrap'); scrollTo(0, y); });
-  wireMsel('mfamwrap', familyPicker, famSel, FAMILIES.length, () => { const y = scrollY; mapPage(); reopen('mfamwrap'); scrollTo(0, y); });
-  wireMsel('mscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { const y = scrollY; mapPage(); reopen('mscwrap'); scrollTo(0, y); });
+  wireFilters('m', k => { if (k === 'reg' || k === 'ctry') mapView = null; mapPage(); });
   $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); mapFocus = null; mapView = null; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   // a language found on the map (with the search box, or from a language page's small map) stays in the box

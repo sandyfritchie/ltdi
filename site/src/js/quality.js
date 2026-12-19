@@ -4,10 +4,9 @@
 // order and width for every technology; only the two scores' headings change.
 import { $, flash, BY, CFG, DATA, LH, esc, getJSON, navBox, people, qualityKey, qualityName, setNavFilter } from './core.js';
 import {
-  COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, regionPicker, regionSel, reopen, reopenCountries,
-  setCountryQuery, vSpk, wireCountries
+  COUNTRY_NAMES, countrySel, famSel, inView, scriptSel, regionSel, setCountryQuery, vSpk, filterBar, wireFilters
 } from './opportunities.js';
-import { TIER_KEYS, TIER_LABEL, matches, tierPicker, tierSel, wireMsel } from './ranking.js';
+import { TIER_KEYS, TIER_LABEL, matches, tierSel } from './ranking.js';
 import { PROV, SVC } from './language.js';
 import { filterParams, filtersFromHash } from './routing.js';
 import { slChip } from './plan-shortlist.js';
@@ -127,7 +126,7 @@ export function qualityPage(first = true) {
     + `<td>${r.none ? '—' : TEST_NAME[r.test] || esc(r.test)}</td><td>${r.none ? '—' : showDate(r.date)}</td></tr>`;
   $('#view').innerHTML = `
     <h2 class="sronly">Quality</h2>
-    <div class="controls"><span id="qtregwrap">${regionPicker()}</span><span id="qtctrywrap">${countryPicker()}</span><span id="qttierwrap">${tierPicker()}</span><span id="qtfamwrap">${familyPicker()}</span><span id="qtscwrap">${scriptPicker()}</span>
+    <div class="controls">${filterBar('qt')}
       <button type="button" class="reset" id="qtresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !name ? ' hidden' : ''}>Reset filters</button></div>
     <div class="viewbar"><select id="qt-t" aria-label="Technology">${QT.map(k => opt(k, QT_LABEL(k), qt.t)).join('')}</select>
       <select id="qt-p" aria-label="Provider">${opt('', 'All providers', qt.p)}${provs.map(p => opt(p, provName(p), qt.p)).join('')}</select>
@@ -179,9 +178,5 @@ export function qualityPage(first = true) {
   $('#qt-link').onclick = async e => {
     try { await navigator.clipboard.writeText(location.href.split('#')[0] + qtHash()); flash(e.target, 'Link copied'); } catch (err) { flash(e.target, 'Copy the address bar'); }
   };
-  wireMsel('qtregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('qtregwrap'); });
-  wireCountries('qtctrywrap', () => { redraw(); reopenCountries('qtctrywrap'); });
-  wireMsel('qttierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { redraw(); reopen('qttierwrap'); });
-  wireMsel('qtfamwrap', familyPicker, famSel, FAMILIES.length, () => { redraw(); reopen('qtfamwrap'); });
-  wireMsel('qtscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { redraw(); reopen('qtscwrap'); });
+  wireFilters('qt', () => redraw());
 }

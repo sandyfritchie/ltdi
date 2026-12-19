@@ -206,6 +206,21 @@ export const scriptPicker = () => msel('scsel', scriptSel, SCRIPTS.map(([s, n]) 
 export const regionPicker = () => msel('regsel', regionSel, REGIONS.map(r => [r, r, regionDepth(r) ? `<span class="rind" style="width:${regionDepth(r) * 16}px"></span>` : '', ` <span class="cnt">${LANGS.filter(l => l._rg.has(r)).length.toLocaleString()}</span>`, REGION_AKA[r]]),
   'All regions', 'All regions', '', 'Show all regions', 'Find a region');
 const REGION_AKA = Object.fromEntries(REGION_INFO.map(x => [x.name, [...x.aka, x.m49 || '']]));
+// The filter drop-downs a page shows, each in a span whose id is the page's prefix, the filter's key and "wrap"
+// (cregwrap): regions, countries, tiers, families and scripts (a function: the tiers' set is in a later module)
+const picks = () => ({ reg: [regionPicker, regionSel, REGIONS.length], tier: [tierPicker, tierSel, TIER_KEYS.length],
+  fam: [familyPicker, famSel, FAMILIES.length], sc: [scriptPicker, scriptSel, SCRIPTS.length] });
+const PICK_KEYS = ['reg', 'ctry', 'tier', 'fam', 'sc'];
+export const filterBar = (p, keys = PICK_KEYS) => keys.map(k => `<span id="${p}${k}wrap">${k === 'ctry' ? countryPicker() : picks()[k][0]()}</span>`).join('');
+// Each choice redraws the page through draw(key) (which may return a promise), then opens its drop-down again
+// where it was, the page scrolled as it was
+export function wireFilters(p, draw, keys = PICK_KEYS) {
+  for (const k of keys) {
+    const w = `${p}${k}wrap`, after = async () => { const y = scrollY; await draw(k); (k === 'ctry' ? reopenCountries : reopen)(w); scrollTo(0, y); };
+    if (!$(`#${w}`)) continue;
+    if (k === 'ctry') wireCountries(w, after); else { const [make, sel, n] = picks()[k]; wireMsel(w, make, sel, n, after); }
+  }
+}
 // The map frame for the countries ticked (their outlines, and a box around their mainlands), else
 // for the regions ticked: their outlines together, and a box around them all
 export function regionFrame() {
@@ -236,7 +251,7 @@ document.addEventListener('toggle', e => {
   const r = pop.getBoundingClientRect(), over = r.right - (document.documentElement.clientWidth - 12);
   if (over > 0) pop.style.left = `${-8 - over}px`;
 }, true);
-export const reopen = wrap => { const d = $(`#${wrap} details`); if (d) d.open = true; };
+const reopen = wrap => { const d = $(`#${wrap} details`); if (d) d.open = true; };
 export const reopenCountries = wrap => { const d = $(`#${wrap} details`); if (!d) return; d.open = true;
   const f = d.querySelector('.msel-find'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } };
 // One opportunity as on a language's page: the action, its one line and its size; the language named
@@ -309,7 +324,7 @@ export async function opportunities(lang) {
   const filtered = (regionSel.size || tierSel.size || countrySel.size || famSel.size || scriptSel.size) && !focus;
   $('#view').innerHTML = `
     ${focus ? '' : `<div class="controls">
-      <span id="orwrap">${regionPicker()}</span><span id="octrywrap">${countryPicker()}</span><span id="otierwrap">${tierPicker()}</span><span id="ofamwrap">${familyPicker()}</span><span id="oscwrap">${scriptPicker()}</span>
+      ${filterBar('o')}
       <button type="button" class="reset" id="oresetf"${filtered ? '' : ' hidden'}>Reset filters</button>
     </div>`}
     <div class="viewbar">
@@ -331,11 +346,7 @@ export async function opportunities(lang) {
   $('#efsel').onchange = e => { effort = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   if ($('#oresetf')) $('#oresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); famSel.clear(); scriptSel.clear(); shownGroups = GROUPS_SHOWN; docAll = false;
     opportunities(lang); };
-  if ($('#orwrap')) wireMsel('orwrap', regionPicker, regionSel, REGIONS.length, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen('orwrap'); });
-  if ($('#octrywrap')) wireCountries('octrywrap', async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopenCountries('octrywrap'); });
-  if ($('#otierwrap')) wireMsel('otierwrap', tierPicker, tierSel, TIER_KEYS.length, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen('otierwrap'); });
-  for (const [w, make, sel, n] of [['ofamwrap', familyPicker, famSel, FAMILIES.length], ['oscwrap', scriptPicker, scriptSel, SCRIPTS.length]])
-    if ($(`#${w}`)) wireMsel(w, make, sel, n, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen(w); });
+  wireFilters('o', () => { shownGroups = GROUPS_SHOWN; docAll = false; return opportunities(lang); });
   $('#opsel').onchange = e => { setProvider(e.target.value); team = 'all'; effort = 'all'; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   const more = $('#showmore'); if (more) more.onclick = () => { shownGroups += GROUPS_MORE; opportunities(lang); };
   const every = $('#showall'); if (every) every.onclick = () => { shownGroups = groups.length; opportunities(lang); };

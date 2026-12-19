@@ -5,10 +5,10 @@
 // (#plan?t=...&from=...), so a plan can be shared.
 import { $, flash, ALL, BY, CFG, DATA, LANGS, LH, RES, big, csvText, curRoute, download, esc, markScrollables, need, people, tierOf } from './core.js';
 import {
-  COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, regionsFromParam, countryIn, famScriptFromParams, famScriptParams, famSel, familyPicker, inFamily, inScript, scriptPicker, scriptSel, countryPicker, countrySel, inCountry, inRegion, narrowed, pruneCountries,
-  regionPicker, regionSel, reopen, reopenCountries, setCountryQuery, vOn, vOnline5, wireCountries
+  COUNTRY_NAMES, regionsFromParam, countryIn, famScriptFromParams, famScriptParams, famSel, inFamily, inScript, scriptSel, countrySel, inCountry, inRegion, narrowed,
+  pruneCountries, regionSel, setCountryQuery, vOn, vOnline5, filterBar, wireFilters
 } from './opportunities.js';
-import { TIER_KEYS, TIER_LABEL, pctBand, tierPicker, tierSel, varNames, wireMsel } from './ranking.js';
+import { TIER_LABEL, pctBand, tierSel, varNames } from './ranking.js';
 import { PROV_ORDER, SVC, branchName, famName, flagLabels, notFor, readiness } from './language.js';
 import { levelOf } from './charts-map.js';
 const PLAN_TECHS = ['speech_input', 'tts', 'mt', 'llm', 'keyboard', 'interface', 'ocr', 'proofing', 'assistant'];
@@ -287,7 +287,7 @@ export function shortlistPage() {
   const sum5 = P.rows.reduce((n, r) => n + r.r5, 0), sum0 = P.rows.reduce((n, r) => n + r.r0, 0);
   const pct = v => `${Math.round(v * 100)}%`, n = P.rows.length;
   $('#view').innerHTML = `
-    <div class="controls"><span id="slregwrap">${regionPicker()}</span><span id="slctrywrap">${countryPicker()}</span>
+    <div class="controls">${filterBar('sl', ['reg', 'ctry'])}
       <button type="button" class="reset" id="slresetf"${!regionSel.size && !countrySel.size ? ' hidden' : ''}>Reset filters</button>
     </div>
     <section class="chart">
@@ -312,8 +312,7 @@ export function shortlistPage() {
   const redraw = () => { history.replaceState(history.state, '', slHash()); const y = scrollY; shortlistPage(); scrollTo(0, y); };
   $('#sl-t').onchange = e => { plan.t = e.target.value; redraw(); };
   $('#slresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); redraw(); };
-  wireMsel('slregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('slregwrap'); });
-  wireCountries('slctrywrap', () => { redraw(); reopenCountries('slctrywrap'); });
+  wireFilters('sl', redraw, ['reg', 'ctry']);
   $('#sl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
   $('#view').querySelectorAll('[data-psort]').forEach(b => b.onclick = () => { planSortClick(b.dataset.psort); redraw(); });
   $('#sl-form').onsubmit = e => {
@@ -423,7 +422,7 @@ export function planPage() {
 
   $('#view').innerHTML = `
     <h2 class="sronly">Plan</h2>
-    <div class="controls"><span id="plregwrap">${regionPicker()}</span><span id="plctrywrap">${countryPicker()}</span><span id="pltierwrap">${tierPicker()}</span><span id="plfamwrap">${familyPicker()}</span><span id="plscwrap">${scriptPicker()}</span>
+    <div class="controls">${filterBar('pl')}
       <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size ? ' hidden' : ''}>Reset filters</button>
     </div>
     <div class="viewbar">
@@ -456,10 +455,6 @@ export function planPage() {
       wirePlanTable(Q, redraw); markScrollables();
     }, 350); };
   }
-  wireMsel('plregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('plregwrap'); });
-  wireCountries('plctrywrap', () => { redraw(); reopenCountries('plctrywrap'); });
-  wireMsel('pltierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { redraw(); reopen('pltierwrap'); });
-  wireMsel('plfamwrap', familyPicker, famSel, FAMILIES.length, () => { redraw(); reopen('plfamwrap'); });
-  wireMsel('plscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { redraw(); reopen('plscwrap'); });
+  wireFilters('pl', redraw);
 }
 

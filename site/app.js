@@ -554,6 +554,21 @@ const scriptPicker = () => msel('scsel', scriptSel, SCRIPTS.map(([s, n]) => [s, 
 const regionPicker = () => msel('regsel', regionSel, REGIONS.map(r => [r, r, regionDepth(r) ? `<span class="rind" style="width:${regionDepth(r) * 16}px"></span>` : '', ` <span class="cnt">${LANGS.filter(l => l._rg.has(r)).length.toLocaleString()}</span>`, REGION_AKA[r]]),
   'All regions', 'All regions', '', 'Show all regions', 'Find a region');
 const REGION_AKA = Object.fromEntries(REGION_INFO.map(x => [x.name, [...x.aka, x.m49 || '']]));
+// The filter drop-downs a page shows, each in a span whose id is the page's prefix, the filter's key and "wrap"
+// (cregwrap): regions, countries, tiers, families and scripts (a function: the tiers' set is in a later module)
+const picks = () => ({ reg: [regionPicker, regionSel, REGIONS.length], tier: [tierPicker, tierSel, TIER_KEYS.length],
+  fam: [familyPicker, famSel, FAMILIES.length], sc: [scriptPicker, scriptSel, SCRIPTS.length] });
+const PICK_KEYS = ['reg', 'ctry', 'tier', 'fam', 'sc'];
+const filterBar = (p, keys = PICK_KEYS) => keys.map(k => `<span id="${p}${k}wrap">${k === 'ctry' ? countryPicker() : picks()[k][0]()}</span>`).join('');
+// Each choice redraws the page through draw(key) (which may return a promise), then opens its drop-down again
+// where it was, the page scrolled as it was
+function wireFilters(p, draw, keys = PICK_KEYS) {
+  for (const k of keys) {
+    const w = `${p}${k}wrap`, after = async () => { const y = scrollY; await draw(k); (k === 'ctry' ? reopenCountries : reopen)(w); scrollTo(0, y); };
+    if (!$(`#${w}`)) continue;
+    if (k === 'ctry') wireCountries(w, after); else { const [make, sel, n] = picks()[k]; wireMsel(w, make, sel, n, after); }
+  }
+}
 // The map frame for the countries ticked (their outlines, and a box around their mainlands), else
 // for the regions ticked: their outlines together, and a box around them all
 function regionFrame() {
@@ -657,7 +672,7 @@ async function opportunities(lang) {
   const filtered = (regionSel.size || tierSel.size || countrySel.size || famSel.size || scriptSel.size) && !focus;
   $('#view').innerHTML = `
     ${focus ? '' : `<div class="controls">
-      <span id="orwrap">${regionPicker()}</span><span id="octrywrap">${countryPicker()}</span><span id="otierwrap">${tierPicker()}</span><span id="ofamwrap">${familyPicker()}</span><span id="oscwrap">${scriptPicker()}</span>
+      ${filterBar('o')}
       <button type="button" class="reset" id="oresetf"${filtered ? '' : ' hidden'}>Reset filters</button>
     </div>`}
     <div class="viewbar">
@@ -679,11 +694,7 @@ async function opportunities(lang) {
   $('#efsel').onchange = e => { effort = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   if ($('#oresetf')) $('#oresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); famSel.clear(); scriptSel.clear(); shownGroups = GROUPS_SHOWN; docAll = false;
     opportunities(lang); };
-  if ($('#orwrap')) wireMsel('orwrap', regionPicker, regionSel, REGIONS.length, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen('orwrap'); });
-  if ($('#octrywrap')) wireCountries('octrywrap', async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopenCountries('octrywrap'); });
-  if ($('#otierwrap')) wireMsel('otierwrap', tierPicker, tierSel, TIER_KEYS.length, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen('otierwrap'); });
-  for (const [w, make, sel, n] of [['ofamwrap', familyPicker, famSel, FAMILIES.length], ['oscwrap', scriptPicker, scriptSel, SCRIPTS.length]])
-    if ($(`#${w}`)) wireMsel(w, make, sel, n, async () => { shownGroups = GROUPS_SHOWN; docAll = false; await opportunities(lang); reopen(w); });
+  wireFilters('o', () => { shownGroups = GROUPS_SHOWN; docAll = false; return opportunities(lang); });
   $('#opsel').onchange = e => { setProvider(e.target.value); team = 'all'; effort = 'all'; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   const more = $('#showmore'); if (more) more.onclick = () => { shownGroups += GROUPS_MORE; opportunities(lang); };
   const every = $('#showall'); if (every) every.onclick = () => { shownGroups = groups.length; opportunities(lang); };
@@ -1157,10 +1168,7 @@ function ranking() {
   const spkLabel = spkRangeText();
   $('#view').innerHTML = `<h2 class="sronly">Ranking</h2>
     <div class="controls">
-      <span id="regwrap">${regionPicker()}</span>
-      <span id="ctrywrap">${countryPicker()}</span>
-      <span id="tierwrap">${tierPicker()}</span>
-      <span id="famwrap">${familyPicker()}</span><span id="scwrap">${scriptPicker()}</span>
+      ${filterBar('')}
       <span id="techwrap">${techPicker()}</span>
       ${providerSelect('rpsel')}
       <button type="button" class="chip spk-chip" id="spkchip"${spkLabel ? '' : ' hidden'} title="Clear speaker filter">${esc(spkLabel)} <span aria-hidden="true">×</span></button>
@@ -3071,7 +3079,7 @@ function charts() {
     `<tr><td>${esc(r)}</td><td class="num">${n.toLocaleString()}</td><td class="num">${fmtS(mean)}</td><td class="num">${fmtS(wmean)}</td><td>${esc(hi)}</td><td>${esc(lo)}</td></tr>`).join('')}</tbody></table></div>`;
 
   $('#view').innerHTML = `<h2 class="sronly">Charts</h2>
-    <div class="controls"><span id="cregwrap">${regionPicker()}</span><span id="cctrywrap">${countryPicker()}</span><span id="ctierwrap">${tierPicker()}</span><span id="cfamwrap">${familyPicker()}</span><span id="cscwrap">${scriptPicker()}</span>${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
+    <div class="controls">${filterBar('c')}${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
       <button type="button" class="reset" id="cresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !P ? ' hidden' : ''}>Reset filters</button></div>
     <section class="chart">
       <h3>Languages reached by each technology</h3>
@@ -3116,11 +3124,7 @@ function charts() {
   bindStrip();
   // keep the page where it is when a filter redraws the charts below
   const keep = f => e => { const y = scrollY; f(e.target.value); charts(); scrollTo(0, y); };
-  wireMsel('cregwrap', regionPicker, regionSel, REGIONS.length, () => { const y = scrollY; charts(); reopen('cregwrap'); scrollTo(0, y); });
-  wireCountries('cctrywrap', () => { const y = scrollY; charts(); reopenCountries('cctrywrap'); scrollTo(0, y); });
-  wireMsel('ctierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { const y = scrollY; charts(); reopen('ctierwrap'); scrollTo(0, y); });
-  wireMsel('cfamwrap', familyPicker, famSel, FAMILIES.length, () => { const y = scrollY; charts(); reopen('cfamwrap'); scrollTo(0, y); });
-  wireMsel('cscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { const y = scrollY; charts(); reopen('cscwrap'); scrollTo(0, y); });
+  wireFilters('c', charts);
   $('#cpsel').onchange = keep(v => { provider = v; });
   $('#view').querySelectorAll('[data-sm]').forEach(b => b.onclick = () => { const y = scrollY; stripMode = b.dataset.sm; charts(); scrollTo(0, y); });
   $('#view').querySelectorAll('[data-qp]').forEach(b => b.onclick = () => { const y = scrollY; qProvTech = b.dataset.qp; charts(); scrollTo(0, y); });
@@ -3138,16 +3142,12 @@ function mapPage() {
   }
   const N = LANGS.filter(inView).length;
   $('#view').innerHTML = `<h2 class="sronly">Map</h2>
-    <div class="controls"><span id="mregwrap">${regionPicker()}</span><span id="mctrywrap">${countryPicker()}</span><span id="mtierwrap">${tierPicker()}</span><span id="mfamwrap">${familyPicker()}</span><span id="mscwrap">${scriptPicker()}</span><span class="note" style="margin:0">${N.toLocaleString()} languages</span>
+    <div class="controls">${filterBar('m')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
       <button type="button" class="reset" id="mresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !mapFocus ? ' hidden' : ''}>Reset filters</button></div>
     ${mapSection()}`;
   bindTips($('#view'));
   bindMap();
-  wireMsel('mregwrap', regionPicker, regionSel, REGIONS.length, () => { const y = scrollY; mapView = null; mapPage(); reopen('mregwrap'); scrollTo(0, y); });
-  wireCountries('mctrywrap', () => { const y = scrollY; mapView = null; mapPage(); reopenCountries('mctrywrap'); scrollTo(0, y); });
-  wireMsel('mtierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { const y = scrollY; mapPage(); reopen('mtierwrap'); scrollTo(0, y); });
-  wireMsel('mfamwrap', familyPicker, famSel, FAMILIES.length, () => { const y = scrollY; mapPage(); reopen('mfamwrap'); scrollTo(0, y); });
-  wireMsel('mscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { const y = scrollY; mapPage(); reopen('mscwrap'); scrollTo(0, y); });
+  wireFilters('m', k => { if (k === 'reg' || k === 'ctry') mapView = null; mapPage(); });
   $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); mapFocus = null; mapView = null; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   // a language found on the map (with the search box, or from a language page's small map) stays in the box
@@ -4089,7 +4089,7 @@ function shortlistPage() {
   const sum5 = P.rows.reduce((n, r) => n + r.r5, 0), sum0 = P.rows.reduce((n, r) => n + r.r0, 0);
   const pct = v => `${Math.round(v * 100)}%`, n = P.rows.length;
   $('#view').innerHTML = `
-    <div class="controls"><span id="slregwrap">${regionPicker()}</span><span id="slctrywrap">${countryPicker()}</span>
+    <div class="controls">${filterBar('sl', ['reg', 'ctry'])}
       <button type="button" class="reset" id="slresetf"${!regionSel.size && !countrySel.size ? ' hidden' : ''}>Reset filters</button>
     </div>
     <section class="chart">
@@ -4114,8 +4114,7 @@ function shortlistPage() {
   const redraw = () => { history.replaceState(history.state, '', slHash()); const y = scrollY; shortlistPage(); scrollTo(0, y); };
   $('#sl-t').onchange = e => { plan.t = e.target.value; redraw(); };
   $('#slresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); redraw(); };
-  wireMsel('slregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('slregwrap'); });
-  wireCountries('slctrywrap', () => { redraw(); reopenCountries('slctrywrap'); });
+  wireFilters('sl', redraw, ['reg', 'ctry']);
   $('#sl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
   $('#view').querySelectorAll('[data-psort]').forEach(b => b.onclick = () => { planSortClick(b.dataset.psort); redraw(); });
   $('#sl-form').onsubmit = e => {
@@ -4225,7 +4224,7 @@ function planPage() {
 
   $('#view').innerHTML = `
     <h2 class="sronly">Plan</h2>
-    <div class="controls"><span id="plregwrap">${regionPicker()}</span><span id="plctrywrap">${countryPicker()}</span><span id="pltierwrap">${tierPicker()}</span><span id="plfamwrap">${familyPicker()}</span><span id="plscwrap">${scriptPicker()}</span>
+    <div class="controls">${filterBar('pl')}
       <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size ? ' hidden' : ''}>Reset filters</button>
     </div>
     <div class="viewbar">
@@ -4258,11 +4257,7 @@ function planPage() {
       wirePlanTable(Q, redraw); markScrollables();
     }, 350); };
   }
-  wireMsel('plregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('plregwrap'); });
-  wireCountries('plctrywrap', () => { redraw(); reopenCountries('plctrywrap'); });
-  wireMsel('pltierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { redraw(); reopen('pltierwrap'); });
-  wireMsel('plfamwrap', familyPicker, famSel, FAMILIES.length, () => { redraw(); reopen('plfamwrap'); });
-  wireMsel('plscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { redraw(); reopen('plscwrap'); });
+  wireFilters('pl', redraw);
 }
 
 // Compare: which languages providers support now. Either one technology across several providers
@@ -4358,7 +4353,7 @@ function comparePage() {
     : `<select id="cm-p" aria-label="Provider">${Object.entries(PROV).map(([k, n]) => `<option value="${k}"${k === cmp.p ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
   $('#view').innerHTML = `
     <h2 class="sronly">Compare</h2>
-    <div class="controls"><span id="cmregwrap">${regionPicker()}</span><span id="cmctrywrap">${countryPicker()}</span><span id="cmtierwrap">${tierPicker()}</span><span id="cmfamwrap">${familyPicker()}</span><span id="cmscwrap">${scriptPicker()}</span>
+    <div class="controls">${filterBar('cm')}
       <button type="button" class="reset" id="cmresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !cmp.langs ? ' hidden' : ''}>Reset filters</button></div>
     <div class="viewbar"><select id="cm-m" aria-label="Compare"><option value="p"${cmp.m === 'p' ? ' selected' : ''}>Compare providers</option><option value="t"${cmp.m === 't' ? ' selected' : ''}>Compare technologies</option></select>
         ${what}${add}<label class="switch" title="Show only languages where columns differ"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label><label class="switch"><input type="checkbox" role="switch" id="cm-none"${cmp.none ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include unsupported languages</label></div>
@@ -4404,11 +4399,7 @@ function comparePage() {
   $('#cm-link').onclick = async e => {
     try { await navigator.clipboard.writeText(location.href.split('#')[0] + cmpHash()); flash(e.target, 'Link copied'); } catch (err) { flash(e.target, 'Copy the address bar'); }
   };
-  wireMsel('cmregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('cmregwrap'); });
-  wireCountries('cmctrywrap', () => { redraw(); reopenCountries('cmctrywrap'); });
-  wireMsel('cmtierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { redraw(); reopen('cmtierwrap'); });
-  wireMsel('cmfamwrap', familyPicker, famSel, FAMILIES.length, () => { redraw(); reopen('cmfamwrap'); });
-  wireMsel('cmscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { redraw(); reopen('cmscwrap'); });
+  wireFilters('cm', redraw);
 }
 // "In some of its products": which of them offer it
 function cmpPartTitle(l, [t, p]) {
@@ -4535,7 +4526,7 @@ function qualityPage(first = true) {
     + `<td>${r.none ? '—' : TEST_NAME[r.test] || esc(r.test)}</td><td>${r.none ? '—' : showDate(r.date)}</td></tr>`;
   $('#view').innerHTML = `
     <h2 class="sronly">Quality</h2>
-    <div class="controls"><span id="qtregwrap">${regionPicker()}</span><span id="qtctrywrap">${countryPicker()}</span><span id="qttierwrap">${tierPicker()}</span><span id="qtfamwrap">${familyPicker()}</span><span id="qtscwrap">${scriptPicker()}</span>
+    <div class="controls">${filterBar('qt')}
       <button type="button" class="reset" id="qtresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !name ? ' hidden' : ''}>Reset filters</button></div>
     <div class="viewbar"><select id="qt-t" aria-label="Technology">${QT.map(k => opt(k, QT_LABEL(k), qt.t)).join('')}</select>
       <select id="qt-p" aria-label="Provider">${opt('', 'All providers', qt.p)}${provs.map(p => opt(p, provName(p), qt.p)).join('')}</select>
@@ -4587,11 +4578,7 @@ function qualityPage(first = true) {
   $('#qt-link').onclick = async e => {
     try { await navigator.clipboard.writeText(location.href.split('#')[0] + qtHash()); flash(e.target, 'Link copied'); } catch (err) { flash(e.target, 'Copy the address bar'); }
   };
-  wireMsel('qtregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('qtregwrap'); });
-  wireCountries('qtctrywrap', () => { redraw(); reopenCountries('qtctrywrap'); });
-  wireMsel('qttierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { redraw(); reopen('qttierwrap'); });
-  wireMsel('qtfamwrap', familyPicker, famSel, FAMILIES.length, () => { redraw(); reopen('qtfamwrap'); });
-  wireMsel('qtscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { redraw(); reopen('qtscwrap'); });
+  wireFilters('qt', () => redraw());
 }
 // ---------------------------------------------------------------- phrase search
 // Parses a short phrase ("Africa >1M with translation no speech-to-text", "India no Google translation")

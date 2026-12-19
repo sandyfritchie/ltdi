@@ -3,10 +3,9 @@
 // Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts.
 import { $, flash, BY, CFG, DATA, LANGS, LH, bestMeasured, esc, people, qualityKey, qualityName } from './core.js';
 import {
-  COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, regionPicker, regionSel, reopen, reopenCountries,
-  setCountryQuery, vSpk, wireCountries
+  COUNTRY_NAMES, countrySel, famSel, inView, scriptSel, regionSel, setCountryQuery, vSpk, filterBar, wireFilters
 } from './opportunities.js';
-import { TIER_KEYS, TIER_LABEL, tierPicker, tierSel, wireMsel } from './ranking.js';
+import { TIER_KEYS, TIER_LABEL, tierSel } from './ranking.js';
 import { PROV, PROV_ALL, SVC, TICON } from './language.js';
 import { mainIds } from './charts-map.js';
 import { filterParams, filtersFromHash } from './routing.js';
@@ -101,7 +100,7 @@ export function comparePage() {
     : `<select id="cm-p" aria-label="Provider">${Object.entries(PROV).map(([k, n]) => `<option value="${k}"${k === cmp.p ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
   $('#view').innerHTML = `
     <h2 class="sronly">Compare</h2>
-    <div class="controls"><span id="cmregwrap">${regionPicker()}</span><span id="cmctrywrap">${countryPicker()}</span><span id="cmtierwrap">${tierPicker()}</span><span id="cmfamwrap">${familyPicker()}</span><span id="cmscwrap">${scriptPicker()}</span>
+    <div class="controls">${filterBar('cm')}
       <button type="button" class="reset" id="cmresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !cmp.langs ? ' hidden' : ''}>Reset filters</button></div>
     <div class="viewbar"><select id="cm-m" aria-label="Compare"><option value="p"${cmp.m === 'p' ? ' selected' : ''}>Compare providers</option><option value="t"${cmp.m === 't' ? ' selected' : ''}>Compare technologies</option></select>
         ${what}${add}<label class="switch" title="Show only languages where columns differ"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label><label class="switch"><input type="checkbox" role="switch" id="cm-none"${cmp.none ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include unsupported languages</label></div>
@@ -147,11 +146,7 @@ export function comparePage() {
   $('#cm-link').onclick = async e => {
     try { await navigator.clipboard.writeText(location.href.split('#')[0] + cmpHash()); flash(e.target, 'Link copied'); } catch (err) { flash(e.target, 'Copy the address bar'); }
   };
-  wireMsel('cmregwrap', regionPicker, regionSel, REGIONS.length, () => { redraw(); reopen('cmregwrap'); });
-  wireCountries('cmctrywrap', () => { redraw(); reopenCountries('cmctrywrap'); });
-  wireMsel('cmtierwrap', tierPicker, tierSel, TIER_KEYS.length, () => { redraw(); reopen('cmtierwrap'); });
-  wireMsel('cmfamwrap', familyPicker, famSel, FAMILIES.length, () => { redraw(); reopen('cmfamwrap'); });
-  wireMsel('cmscwrap', scriptPicker, scriptSel, SCRIPTS.length, () => { redraw(); reopen('cmscwrap'); });
+  wireFilters('cm', redraw);
 }
 // "In some of its products": which of them offer it
 function cmpPartTitle(l, [t, p]) {
