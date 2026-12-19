@@ -84,6 +84,33 @@ OTHER_NAMES = {
 # a ROLV variety under an older spelling of a Glottolog one's name: listed once, as the newer, the older among its other names
 OLDER_SPELLING = {"cmn": {"Hankow": "Wuhan", "Nanking": "Nanjing"}}
 
+# One variety spelled two ways by ROLV and Glottolog (East Godaveri, East Godaweri), reviewed by hand: one row,
+# shown with both spellings ("East Godaveri/East Godaweri") so neither is favoured, or with the accents an ASCII
+# or garbled copy lost (Camotlán). A row with nothing shown is a pair checked and kept apart (Huzhou, Wuzhou).
+SPELLINGS_CSV = DATA.parent / "config" / "variety_spellings.csv"
+
+
+def spellings() -> tuple[dict[str, dict[str, str]], set[tuple[str, frozenset]]]:
+    """({ISO code: {name: the name shown}}, {(ISO code, names) checked and kept apart})"""
+    same: dict[str, dict[str, str]] = defaultdict(dict)
+    apart: set[tuple[str, frozenset]] = set()
+    for r in _read(SPELLINGS_CSV):
+        names = r["spellings"].split("; ")
+        if r["shown"]:
+            same[r["iso_639_3"]].update({n: r["shown"] for n in names})
+        else:
+            apart.add((r["iso_639_3"], frozenset(names)))
+    return same, apart
+
+
+def _one_letter(a: str, b: str) -> bool:
+    if abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    s, l = sorted((a, b), key=len)
+    return any(l[:i] + l[i + 1:] == s for i in range(len(l)))
+
 
 def merge_same(rows: list[dict]) -> list[dict]:
     """One row per name ("Alqosh" and "Christian Alqosh" once the language's word is gone), the first's
@@ -235,6 +262,7 @@ def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
     for iso, names in OTHER_NAMES.items():
         lnames[iso] += names
     out, report = [], []
+    spelled, apart = spellings()
     rolv_keys: dict[str, dict[str, str]] = {}  # every ROLV name and other name -> ISO, for the other-language check
     for iso in sorted(set(R) | set(G)):
         code = index_code(iso, scored)
@@ -272,7 +300,18 @@ def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
             rows.append(row)
             if k:
                 seen[k] = row
-        out += merge_same([r for r in rows if r["name"] and not r["source_name"].lower().startswith("nuclear ")])
+        for r in rows:
+            r["name"] = spelled.get(iso, {}).get(r["name"], r["name"])
+        listed = merge_same([r for r in rows if r["name"] and not r["source_name"].lower().startswith("nuclear ")])
+        # names a letter apart from the two sources, not yet reviewed in config/variety_spellings.csv
+        ks = [(key(r["name"]), r) for r in listed]
+        for i, (a, ra) in enumerate(ks):
+            for b, rb in ks[i + 1:]:
+                if len(a) >= 6 and _one_letter(a, b) and ra["sources"] != rb["sources"] \
+                        and {"rolv", "glottolog"} <= set((ra["sources"] + "; " + rb["sources"]).split("; ")) and (iso, frozenset({ra["name"], rb["name"]})) not in apart:
+                    report.append({"iso_639_3": iso, "language": code or "", "kind": "spelling to review",
+                                   "detail": f"{ra['name']} ({ra['sources']}) and {rb['name']} ({rb['sources']})"})
+        out += listed
         report.append({"iso_639_3": iso, "language": code or "", "kind": "counts",
                        "detail": f"rolv {len(R.get(iso, []))}, glottolog {len(G.get(iso, []))}, matched {matched}, listed {len(rows)}"})
         if not code:
