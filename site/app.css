@@ -263,7 +263,14 @@ header.mast:has(~ .subbar[hidden]) { border-bottom-color: transparent; }  /* Hom
 .home-start { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));  /* two across, so each question and its chips take a line */ gap: 12px; margin: 0 0 22px; }
 .home-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; }
 .home-card p { margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
-.home-card p svg { flex: none; color: var(--accent); }
+.home-card p svg { flex: none; color: var(--hc, var(--accent)); }
+/* each card its own colour, for its icon and its chips' arrows */
+.home-card .home-cta svg { color: var(--hc, var(--accent)); }
+.home-start { --hc-1: #1f5f99; --hc-2: #1d7a62; --hc-3: #6a4c9c; --hc-4: #b5561b; --hc-5: #a33a6b; --hc-6: #86671a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home-start { --hc-1: #7db4dc; --hc-2: #5cc0a3; --hc-3: #b49be0; --hc-4: #eb9a5f; --hc-5: #e58bb3; --hc-6: #d9b65a; } }
+:root[data-theme="dark"] .home-start { --hc-1: #7db4dc; --hc-2: #5cc0a3; --hc-3: #b49be0; --hc-4: #eb9a5f; --hc-5: #e58bb3; --hc-6: #d9b65a; }
+.home-card:nth-child(1) { --hc: var(--hc-1); } .home-card:nth-child(2) { --hc: var(--hc-2); } .home-card:nth-child(3) { --hc: var(--hc-3); }
+.home-card:nth-child(4) { --hc: var(--hc-4); } .home-card:nth-child(5) { --hc: var(--hc-5); } .home-card:nth-child(6) { --hc: var(--hc-6); }
 .home-card .home-ctas { padding-left: 11px; }  /* each first chip's arrow under the question's words (icon and gap, less the chip's padding and border) */
 .home-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
 .home-cta { display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border: 1px solid var(--rule); border-radius: 999px;
