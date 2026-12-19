@@ -3,9 +3,9 @@
 // Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts.
 import { $, flash, BY, CFG, DATA, LANGS, LH, bestMeasured, esc, people, qualityKey, qualityName, csvText, download } from './core.js';
 import {
-  countrySel, famSel, inView, scriptSel, regionSel, setCountryQuery, vSpk, filterBar, wireFilters
+  inView, vSpk, filterBar, wireFilters, anyFilter, clearFilters
 } from './opportunities.js';
-import { tierSel, filterScope } from './ranking.js';
+import { filterScope } from './ranking.js';
 import { PROV, PROV_ALL, SVC, TICON } from './language.js';
 import { mainIds } from './charts-map.js';
 import { filterParams, filtersFromHash } from './routing.js';
@@ -92,7 +92,7 @@ export function comparePage() {
     : `<select id="cm-p" aria-label="Provider">${Object.entries(PROV).map(([k, n]) => `<option value="${k}"${k === cmp.p ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
   $('#view').innerHTML = `
     <div class="controls">${filterBar('cm')}
-      <button type="button" class="reset" id="cmresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !cmp.langs ? ' hidden' : ''}>Reset filters</button></div>
+      <button type="button" class="reset" id="cmresetf"${!anyFilter() && !cmp.langs ? ' hidden' : ''}>Reset filters</button></div>
     <div class="viewbar"><select id="cm-m" aria-label="Compare"><option value="p"${cmp.m === 'p' ? ' selected' : ''}>Compare providers</option><option value="t"${cmp.m === 't' ? ' selected' : ''}>Compare technologies</option></select>
         ${what}${add}<label class="switch" title="Show only languages where columns differ"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label><label class="switch"><input type="checkbox" role="switch" id="cm-none"${cmp.none ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include unsupported languages</label></div>
     <section class="chart">
@@ -106,7 +106,7 @@ export function comparePage() {
   $('#cm-m').onchange = e => { cmp.m = e.target.value; cmp.n = 100; redraw(); };
   $('#cm-diff').onchange = e => { cmp.diff = e.target.checked; cmp.n = 100; redraw(); };
   $('#cm-none').onchange = e => { cmp.none = e.target.checked; cmp.n = 100; redraw(); };
-  $('#cmresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); cmp.langs = null; cmp.n = 100; redraw(); };
+  $('#cmresetf').onclick = () => { clearFilters(); cmp.langs = null; cmp.n = 100; redraw(); };
   if ($('#cm-t')) $('#cm-t').onchange = e => { cmp.t = e.target.value; cmp.provs = null; cmp.n = 100; redraw(); };
   if ($('#cm-p')) $('#cm-p').onchange = e => { cmp.p = e.target.value; cmp.techs = null; cmp.n = 100; redraw(); };
   if ($('#cm-add')) $('#cm-add').onchange = e => {

@@ -4,9 +4,9 @@
 // order and width for every technology; only the two scores' headings change.
 import { $, flash, BY, CFG, DATA, LH, esc, getJSON, navBox, people, qualityKey, qualityName, setNavFilter, csvText, download } from './core.js';
 import {
-  countrySel, famSel, inView, scriptSel, regionSel, setCountryQuery, vSpk, filterBar, wireFilters
+  inView, vSpk, filterBar, wireFilters, anyFilter, clearFilters
 } from './opportunities.js';
-import { matches, tierSel, filterScope } from './ranking.js';
+import { matches, filterScope } from './ranking.js';
 import { PROV, SVC } from './language.js';
 import { filterParams, filtersFromHash } from './routing.js';
 import { slChip } from './plan-shortlist.js';
@@ -117,7 +117,7 @@ export function qualityPage(first = true) {
     + `<td>${r.none ? '—' : TEST_NAME[r.test] || esc(r.test)}</td><td>${r.none ? '—' : showDate(r.date)}</td></tr>`;
   $('#view').innerHTML = `
     <div class="controls">${filterBar('qt')}
-      <button type="button" class="reset" id="qtresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !name ? ' hidden' : ''}>Reset filters</button></div>
+      <button type="button" class="reset" id="qtresetf"${!anyFilter() && !name ? ' hidden' : ''}>Reset filters</button></div>
     <div class="viewbar"><select id="qt-t" aria-label="Technology">${QT.map(k => opt(k, QT_LABEL(k), qt.t)).join('')}</select>
       <select id="qt-p" aria-label="Provider">${opt('', 'All providers', qt.p)}${provs.map(p => opt(p, provName(p), qt.p)).join('')}</select>
       <select id="qt-s" aria-label="Test set">${opt('', 'All test sets', qt.s)}${tests.map(s => opt(s, TEST_NAME[s], qt.s)).join('')}</select>
@@ -141,7 +141,7 @@ export function qualityPage(first = true) {
     if (qt.o === k) qt.d = -qt.d; else { qt.o = k; qt.d = FIRST[k] ? 1 : -1; }
     redraw(true);
   });
-  $('#qtresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); qt.name = ''; $('#go').value = ''; redraw(); };
+  $('#qtresetf').onclick = () => { clearFilters(); qt.name = ''; $('#go').value = ''; redraw(); };
   // the search box narrows the table to the languages it names, as on the Ranking (drawn once typing pauses, and
   // only while some language with results matches, so a phrase half typed leaves the table as it is); set up
   // when the tab opens, not at each redraw, so the box keeps what's being typed

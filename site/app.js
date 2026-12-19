@@ -386,7 +386,10 @@ const famSel = new Set(), scriptSel = new Set();
 const inFamily = l => !famSel.size || famSel.has(String(l._gp[0]));
 const inScript = l => !scriptSel.size || l._sc.some(s => scriptSel.has(s));
 // region, country, tier, family and script together (the sets are shared by every page)
-const inView = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0])) && inFamily(l) && inScript(l);
+const inView = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0])) && inFamily(l) && inScript(l) && inSpk(l);
+// whether any of the shared filters is on, and taking them all off (each page's Reset filters)
+const anyFilter = () => !!(regionSel.size || countrySel.size || tierSel.size || famSel.size || scriptSel.size || spkMin || spkMax);
+function clearFilters() { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); famSel.clear(); scriptSel.clear(); setSpkRange(0, 0); }
 const COUNTRY_NAMES = dict(Object.entries(DATA.country_names || {}));
 // A rank, with "=" where languages share a score (and so a rank): "=1,914"
 // Where the rank falls in 90% of re-scorings with other reasonable weights, goalposts and floors (ltdi.sensitivity)
@@ -558,8 +561,8 @@ const REGION_AKA = Object.fromEntries(REGION_INFO.map(x => [x.name, [...x.aka, x
 // (cregwrap): regions, countries, tiers, families and scripts (a function: the tiers' set is in a later module)
 const picks = () => ({ reg: [regionPicker, regionSel, REGIONS.length], tier: [tierPicker, tierSel, TIER_KEYS.length],
   fam: [familyPicker, famSel, FAMILIES.length], sc: [scriptPicker, scriptSel, SCRIPTS.length] });
-const PICK_KEYS = ['reg', 'ctry', 'tier', 'fam', 'sc'];
-const filterBar = (p, keys = PICK_KEYS) => keys.map(k => `<span id="${p}${k}wrap">${k === 'ctry' ? countryPicker() : picks()[k][0]()}</span>`).join('');
+const PICK_KEYS = ['reg', 'ctry', 'tier', 'fam', 'sc', 'spk'];
+const filterBar = (p, keys = PICK_KEYS) => keys.map(k => `<span id="${p}${k}wrap">${k === 'ctry' ? countryPicker() : k === 'spk' ? spkPicker() : picks()[k][0]()}</span>`).join('');
 // Each choice redraws the page through draw(key) (which may return a promise), then opens its drop-down again
 // where it was, the page scrolled as it was
 // the page's own redraw, for the bar's filter chips: draw(key), the key of the filter taken off
@@ -568,9 +571,9 @@ const setRefilter = f => { refilter = f; };
 function wireFilters(p, draw, keys = PICK_KEYS) {
   refilter = draw;
   for (const k of keys) {
-    const w = `${p}${k}wrap`, after = async () => { const y = scrollY; await draw(k); (k === 'ctry' ? reopenCountries : reopen)(w); scrollTo(0, y); };
+    const w = `${p}${k}wrap`, after = async () => { const y = scrollY; await draw(k); if (k !== 'spk') (k === 'ctry' ? reopenCountries : reopen)(w); scrollTo(0, y); };
     if (!$(`#${w}`)) continue;
-    if (k === 'ctry') wireCountries(w, after); else { const [make, sel, n] = picks()[k]; wireMsel(w, make, sel, n, after); }
+    if (k === 'ctry') wireCountries(w, after); else if (k === 'spk') wireSpk(w, after); else { const [make, sel, n] = picks()[k]; wireMsel(w, make, sel, n, after); }
   }
 }
 // The map frame for the countries ticked (their outlines, and a box around their mainlands), else
@@ -673,7 +676,7 @@ async function opportunities(lang) {
   const tcount = Object.fromEntries(Object.keys(TEAMS).map(k => [k, forTeams.filter(x => x.o.teams.includes(k)).length]));
   const ecount = Object.fromEntries(Object.keys(EFFORTS).map(k => [k, forEfforts.filter(x => x.o.size === k).length]));
   const groups = oppGroups(byTeam, !!focus), shown = groups.slice(0, shownGroups);
-  const filtered = (regionSel.size || tierSel.size || countrySel.size || famSel.size || scriptSel.size) && !focus;
+  const filtered = anyFilter() && !focus;
   $('#view').innerHTML = `
     ${focus ? '' : `<div class="controls">
       ${filterBar('o')}
@@ -695,7 +698,7 @@ async function opportunities(lang) {
       prio(x.o).toFixed(3), new URL('#opp-' + x.o.id, location.href).href])]), `ltdi-opportunities${focus ? '-' + focus.code : ''}.csv`);
   $('#tmsel').onchange = e => { team = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#efsel').onchange = e => { effort = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
-  if ($('#oresetf')) $('#oresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); famSel.clear(); scriptSel.clear(); shownGroups = GROUPS_SHOWN; docAll = false;
+  if ($('#oresetf')) $('#oresetf').onclick = () => { clearFilters(); shownGroups = GROUPS_SHOWN; docAll = false;
     opportunities(lang); };
   wireFilters('o', () => { shownGroups = GROUPS_SHOWN; docAll = false; return opportunities(lang); });
   $('#opsel').onchange = e => { setProvider(e.target.value); team = 'all'; effort = 'all'; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
@@ -957,8 +960,25 @@ const matchTechRule = (l, k, want, p = 'All') => {
 };
 const inTech = l => [...techRules].every(([k, st]) => matchTechRule(l, k, st, provider));
 const inSpk = l => (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (vSpk(l) || 0) <= spkMax);
-const spkRangeText = () => spkMin && spkMax ? `${people(spkMin)}–${people(spkMax)} speakers`
-  : spkMin ? `≥ ${people(spkMin)} speakers` : spkMax ? `≤ ${people(spkMax)} speakers` : '';
+const spkNum = n => n >= 1e6 && n % 1e6 === 0 ? `${n / 1e6}M` : n < 1e6 && Number.isInteger(n) ? n.toLocaleString() : people(n);
+const spkRangeText = () => spkMin && spkMax ? `${spkNum(spkMin)}–${spkNum(spkMax)} speakers`
+  : spkMin ? `≥ ${spkNum(spkMin)} speakers` : spkMax ? `≤ ${spkNum(spkMax)} speakers` : '';
+// The speakers filter in the panel: at most 10, 100, 1,000... (a range set by a search, "10m+", shown as it is)
+const SPK_STEPS = [10, 100, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8];
+function spkPicker() {
+  const mine = !spkMin && SPK_STEPS.includes(spkMax) || !spkMin && !spkMax;
+  return `<select id="spksel" aria-label="Speakers"><option value=""${!spkMin && !spkMax ? ' selected' : ''}>All speaker counts</option>`
+    + (mine ? '' : `<option value="cur" selected>${esc(spkRangeText())}</option>`)
+    + SPK_STEPS.map(n => `<option value="${n}"${!spkMin && spkMax === n ? ' selected' : ''}>≤ ${spkNum(n)} speakers</option>`).join('') + '</select>';
+}
+function wireSpk(wrap, draw) {
+  // drawn again once the change has reached the panel's listeners (which count the filters on)
+  $(`#${wrap} select`).onchange = e => {
+    if (e.target.value !== 'cur') setSpkRange(0, +e.target.value || 0);
+    draw();
+    setTimeout(() => { const w = $(`#${wrap}`); if (w) { w.innerHTML = spkPicker(); wireSpk(wrap, draw); } });
+  };
+}
 // a click moves a technology on: any, offered, open source only, none found, any again (with a provider
 // chosen, which has no open-source-only state: any, offered, none found)
 const nextRule = st => (provider === 'All' ? { '': 'on', on: 'pale', pale: 'off' } : { '': 'on', on: 'off' })[st || ''] || '';
@@ -1200,13 +1220,13 @@ function ranking() {
     if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
     if (seq !== drawn || !document.getElementById('rows')) return;  // a later change has drawn already, or another view
     const q = query.trim().toLowerCase();
-    const all = LANGS.filter(l => inView(l) && inTech(l) && inSpk(l)
+    const all = LANGS.filter(l => inView(l) && inTech(l)
       && (!showGaps || gapCount(l) > 0) && (!q || matches(l, q)));  // a red or pale icon; ordered as on the Opportunities tab
     if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size || spkMin || spkMax ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
     inTable = all;
-    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !techRules.size && !spkMin && !spkMax && provider === 'All' && !showGaps && !q;
+    $('#resetf').hidden = !anyFilter() && !techRules.size && provider === 'All' && !showGaps && !q;
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
     $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button type="button" class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
@@ -1236,10 +1256,11 @@ function ranking() {
     query = q && LANGS.some(l => matches(l, q)) ? v : '';
     clearTimeout(typing); typing = setTimeout(draw, 120);
   });
-  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); techRules.clear(); spkMin = 0; spkMax = 0; setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
+  $('#resetf').onclick = () => { clearFilters(); techRules.clear(); setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireMsel('famwrap', familyPicker, famSel, FAMILIES.length, draw);
   wireMsel('scwrap', scriptPicker, scriptSel, SCRIPTS.length, draw);
+  wireSpk('spkwrap', draw);
   wireTech(draw);
   wireCountries('ctrywrap', draw);
   // a provider has no open-source-only state: the technology menu's key and steps follow it
@@ -3084,7 +3105,7 @@ function charts() {
     `<tr><td>${esc(r)}</td><td class="num">${n.toLocaleString()}</td><td class="num">${fmtS(mean)}</td><td class="num">${fmtS(wmean)}</td><td>${esc(hi)}</td><td>${esc(lo)}</td></tr>`).join('')}</tbody></table></div>`;
 
   $('#view').innerHTML = `<div class="controls">${filterBar('c')}${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
-      <button type="button" class="reset" id="cresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !P ? ' hidden' : ''}>Reset filters</button></div>
+      <button type="button" class="reset" id="cresetf"${!anyFilter() && !P ? ' hidden' : ''}>Reset filters</button></div>
     <section class="chart">
       <h3>Languages reached by each technology</h3>
       <div class="legend ord">${legendOrd}</div>
@@ -3133,7 +3154,7 @@ function charts() {
   $('#view').querySelectorAll('[data-sm]').forEach(b => b.onclick = () => { const y = scrollY; stripMode = b.dataset.sm; charts(); scrollTo(0, y); });
   $('#view').querySelectorAll('[data-qp]').forEach(b => b.onclick = () => { const y = scrollY; qProvTech = b.dataset.qp; charts(); scrollTo(0, y); });
   $('#view').querySelectorAll('[data-hm]').forEach(b => b.onclick = () => { const y = scrollY; histMode = b.dataset.hm; charts(); scrollTo(0, y); });
-  $('#cresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); provider = 'All'; charts(); scrollTo(0, y); };
+  $('#cresetf').onclick = () => { const y = scrollY; clearFilters(); provider = 'All'; charts(); scrollTo(0, y); };
 }
 
 // ---------------------------------------------------------------- map
@@ -3146,12 +3167,12 @@ function mapPage() {
   }
   const N = LANGS.filter(inView).length;
   $('#view').innerHTML = `<div class="controls">${filterBar('m')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
-      <button type="button" class="reset" id="mresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !mapFocus ? ' hidden' : ''}>Reset filters</button></div>
+      <button type="button" class="reset" id="mresetf"${!anyFilter() && !mapFocus ? ' hidden' : ''}>Reset filters</button></div>
     ${mapSection()}`;
   bindTips($('#view'));
   bindMap();
   wireFilters('m', k => { if (k === 'reg' || k === 'ctry') mapView = null; mapPage(); });
-  $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); mapFocus = null; mapView = null; mapPage(); scrollTo(0, y); };
+  $('#mresetf').onclick = () => { const y = scrollY; clearFilters(); mapFocus = null; mapView = null; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   // a language found on the map (with the search box, or from a language page's small map) stays in the box
   const F = mapFocus && BY[mapFocus];
@@ -3885,6 +3906,7 @@ function planFromHash(h) {
   pruneCountries();
   if (q.has('tier') || full) { tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k)); }
   famScriptFromParams(q, full);
+  if (q.has('smin') || q.has('smax') || full) setSpkRange(parseInt(q.get('smin') || '0', 10), parseInt(q.get('smax') || '0', 10));
 }
 function planHash() {
   const q = new URLSearchParams({ t: plan.t });
@@ -3933,7 +3955,7 @@ function planRows() {
     for (const l of LANGS) if ((l.under ? l.under[plan.t] : levelOf(l, plan.t) === 'full' && 'w') === 'w') supported.add(l.code);
     baseName = 'the languages already well served';
   }
-  const inScope = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0])) && inFamily(l) && inScript(l) && reach5(l) > 0;
+  const inScope = l => inView(l) && reach5(l) > 0;
   // varieties of major languages (those whose speakers write another language's standard) are left out,
   // from the list and the totals, unless the starting list includes them
   const considered = LANGS.filter(l => inScope(l) && !(plan.ex && l.wi && !supported.has(l.code)));
@@ -4223,7 +4245,7 @@ function planPage() {
 
   $('#view').innerHTML = `
     <div class="controls">${filterBar('pl')}
-      <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size ? ' hidden' : ''}>Reset filters</button>
+      <button type="button" class="reset" id="plresetf"${!anyFilter() ? ' hidden' : ''}>Reset filters</button>
     </div>
     <div class="viewbar">
       <select id="pl-from" aria-label="Starting from" title="Languages you already support. The table ranks remaining languages by projected online speakers in five years.">${plan.picked ? '' : '<option value="" selected disabled hidden>Starting from well-served languages</option>'}<option value="none"${plan.from === 'none' ? ' selected' : ''}>Starting from nothing</option><option value="under"${plan.picked && plan.from === 'under' ? ' selected' : ''} title="Languages offered by most worldwide services, better than Low quality, and either Medium+ overall or backed by sufficient open data">Starting from well-served languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>Starting from a list I paste</option><optgroup label="Starting from this list">${svcOpts}</optgroup></select>
@@ -4239,7 +4261,7 @@ function planPage() {
   $('#pl-from').onchange = e => { plan.from = e.target.value; plan.picked = true; plan.n = 100; redraw(); };
   $('#pl-ex').onchange = e => { plan.ex = !e.target.checked; redraw(); };
   $('#pl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
-  $('#plresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); plan.n = 100; redraw(); };
+  $('#plresetf').onclick = () => { clearFilters(); plan.n = 100; redraw(); };
   wirePlanTable(P, redraw);
   // a pasted or typed list applies as it's typed (after a short pause), redrawing the table and the
   // recognised line only, so the box keeps its focus (and a phone its keyboard)
@@ -4343,7 +4365,7 @@ function comparePage() {
     : `<select id="cm-p" aria-label="Provider">${Object.entries(PROV).map(([k, n]) => `<option value="${k}"${k === cmp.p ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
   $('#view').innerHTML = `
     <div class="controls">${filterBar('cm')}
-      <button type="button" class="reset" id="cmresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !cmp.langs ? ' hidden' : ''}>Reset filters</button></div>
+      <button type="button" class="reset" id="cmresetf"${!anyFilter() && !cmp.langs ? ' hidden' : ''}>Reset filters</button></div>
     <div class="viewbar"><select id="cm-m" aria-label="Compare"><option value="p"${cmp.m === 'p' ? ' selected' : ''}>Compare providers</option><option value="t"${cmp.m === 't' ? ' selected' : ''}>Compare technologies</option></select>
         ${what}${add}<label class="switch" title="Show only languages where columns differ"><input type="checkbox" role="switch" id="cm-diff"${cmp.diff ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show differences only</label><label class="switch"><input type="checkbox" role="switch" id="cm-none"${cmp.none ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include unsupported languages</label></div>
     <section class="chart">
@@ -4357,7 +4379,7 @@ function comparePage() {
   $('#cm-m').onchange = e => { cmp.m = e.target.value; cmp.n = 100; redraw(); };
   $('#cm-diff').onchange = e => { cmp.diff = e.target.checked; cmp.n = 100; redraw(); };
   $('#cm-none').onchange = e => { cmp.none = e.target.checked; cmp.n = 100; redraw(); };
-  $('#cmresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); cmp.langs = null; cmp.n = 100; redraw(); };
+  $('#cmresetf').onclick = () => { clearFilters(); cmp.langs = null; cmp.n = 100; redraw(); };
   if ($('#cm-t')) $('#cm-t').onchange = e => { cmp.t = e.target.value; cmp.provs = null; cmp.n = 100; redraw(); };
   if ($('#cm-p')) $('#cm-p').onchange = e => { cmp.p = e.target.value; cmp.techs = null; cmp.n = 100; redraw(); };
   if ($('#cm-add')) $('#cm-add').onchange = e => {
@@ -4502,7 +4524,7 @@ function qualityPage(first = true) {
     + `<td>${r.none ? '—' : TEST_NAME[r.test] || esc(r.test)}</td><td>${r.none ? '—' : showDate(r.date)}</td></tr>`;
   $('#view').innerHTML = `
     <div class="controls">${filterBar('qt')}
-      <button type="button" class="reset" id="qtresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !name ? ' hidden' : ''}>Reset filters</button></div>
+      <button type="button" class="reset" id="qtresetf"${!anyFilter() && !name ? ' hidden' : ''}>Reset filters</button></div>
     <div class="viewbar"><select id="qt-t" aria-label="Technology">${QT.map(k => opt(k, QT_LABEL(k), qt.t)).join('')}</select>
       <select id="qt-p" aria-label="Provider">${opt('', 'All providers', qt.p)}${provs.map(p => opt(p, provName(p), qt.p)).join('')}</select>
       <select id="qt-s" aria-label="Test set">${opt('', 'All test sets', qt.s)}${tests.map(s => opt(s, TEST_NAME[s], qt.s)).join('')}</select>
@@ -4526,7 +4548,7 @@ function qualityPage(first = true) {
     if (qt.o === k) qt.d = -qt.d; else { qt.o = k; qt.d = FIRST[k] ? 1 : -1; }
     redraw(true);
   });
-  $('#qtresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); qt.name = ''; $('#go').value = ''; redraw(); };
+  $('#qtresetf').onclick = () => { clearFilters(); qt.name = ''; $('#go').value = ''; redraw(); };
   // the search box narrows the table to the languages it names, as on the Ranking (drawn once typing pauses, and
   // only while some language with results matches, so a phrase half typed leaves the table as it is); set up
   // when the tab opens, not at each redraw, so the box keeps what's being typed
@@ -5265,6 +5287,8 @@ function filterParams(withProvider, country = 'c') {
   if (countrySel.size) q.set(country, [...countrySel].join(','));
   if (tierSel.size) q.set('tier', [...tierSel].join(','));
   famScriptParams(q);
+  if (spkMin) q.set('smin', String(spkMin));
+  if (spkMax) q.set('smax', String(spkMax));
   if (withProvider && provider !== 'All') q.set('p', provider);
   return q;
 }
@@ -5299,8 +5323,6 @@ function filtersToAddress() {
       params.set('tech', [...techRules.keys()].join(','));
       if (sts[0] !== 'off') params.set('ts', { pale: 'open', on: 'offered' }[sts[0]]);
     } else if (techRules.size) params.set('tr', [...techRules].map(([k, st]) => `${k}:${st}`).join(','));
-    if (spkMin) params.set('smin', String(spkMin));
-    if (spkMax) params.set('smax', String(spkMax));
   }
   if (base === 'opportunities') oppParams(params);
   const q = params.toString().replace(/%2C/g, ',').replace(/%7C/g, '|').replace(/%3A/g, ':'), want = q ? `#${base || 'ranking'}?${q}` : base ? `#${base}` : '';
@@ -5320,7 +5342,7 @@ function filterChips(side) {
   if (has('famsel')) famSel.forEach(f => out.push(['fam', f, fam[f] || f]));
   if (has('scsel')) scriptSel.forEach(x => out.push(['sc', x, sc[x] || x]));
   if (hasTech) techRules.forEach((st, k) => out.push(['tech', k, `${TECH_SHORT[k] || k}: ${RULE_TEXT[st]}`]));
-  if (hasTech && (spkMin || spkMax)) out.push(['spk', '', spkRangeText()]);
+  if (has('spksel') && (spkMin || spkMax)) out.push(['spk', '', spkRangeText()]);
   if (ps && provider !== 'All') out.push(['prov', provider, ps.selectedOptions[0] ? ps.selectedOptions[0].textContent : provider]);
   return out;
 }

@@ -5,7 +5,7 @@ import {
 } from './core.js';
 import {
   COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, narrowed, prio, pruneCountries, rankLabel,
-  rankTitle, regionPicker, peopleIn, regionSel, setCountryQuery, vOn, vSpk, weight, wireCountries, filterBar, setRefilter
+  rankTitle, regionPicker, peopleIn, regionSel, vOn, vSpk, weight, wireCountries, filterBar, setRefilter, anyFilter, clearFilters
 } from './opportunities.js';
 import { PROV_ALL, SVC, TICON, famName } from './language.js';
 import { TIERC, mainIds, ownOffers, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
@@ -114,9 +114,26 @@ export const matchTechRule = (l, k, want, p = 'All') => {
   return st === want;
 };
 const inTech = l => [...techRules].every(([k, st]) => matchTechRule(l, k, st, provider));
-const inSpk = l => (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (vSpk(l) || 0) <= spkMax);
-export const spkRangeText = () => spkMin && spkMax ? `${people(spkMin)}–${people(spkMax)} speakers`
-  : spkMin ? `≥ ${people(spkMin)} speakers` : spkMax ? `≤ ${people(spkMax)} speakers` : '';
+export const inSpk = l => (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (vSpk(l) || 0) <= spkMax);
+const spkNum = n => n >= 1e6 && n % 1e6 === 0 ? `${n / 1e6}M` : n < 1e6 && Number.isInteger(n) ? n.toLocaleString() : people(n);
+export const spkRangeText = () => spkMin && spkMax ? `${spkNum(spkMin)}–${spkNum(spkMax)} speakers`
+  : spkMin ? `≥ ${spkNum(spkMin)} speakers` : spkMax ? `≤ ${spkNum(spkMax)} speakers` : '';
+// The speakers filter in the panel: at most 10, 100, 1,000... (a range set by a search, "10m+", shown as it is)
+const SPK_STEPS = [10, 100, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8];
+export function spkPicker() {
+  const mine = !spkMin && SPK_STEPS.includes(spkMax) || !spkMin && !spkMax;
+  return `<select id="spksel" aria-label="Speakers"><option value=""${!spkMin && !spkMax ? ' selected' : ''}>All speaker counts</option>`
+    + (mine ? '' : `<option value="cur" selected>${esc(spkRangeText())}</option>`)
+    + SPK_STEPS.map(n => `<option value="${n}"${!spkMin && spkMax === n ? ' selected' : ''}>≤ ${spkNum(n)} speakers</option>`).join('') + '</select>';
+}
+export function wireSpk(wrap, draw) {
+  // drawn again once the change has reached the panel's listeners (which count the filters on)
+  $(`#${wrap} select`).onchange = e => {
+    if (e.target.value !== 'cur') setSpkRange(0, +e.target.value || 0);
+    draw();
+    setTimeout(() => { const w = $(`#${wrap}`); if (w) { w.innerHTML = spkPicker(); wireSpk(wrap, draw); } });
+  };
+}
 // a click moves a technology on: any, offered, open source only, none found, any again (with a provider
 // chosen, which has no open-source-only state: any, offered, none found)
 const nextRule = st => (provider === 'All' ? { '': 'on', on: 'pale', pale: 'off' } : { '': 'on', on: 'off' })[st || ''] || '';
@@ -358,13 +375,13 @@ export function ranking() {
     if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
     if (seq !== drawn || !document.getElementById('rows')) return;  // a later change has drawn already, or another view
     const q = query.trim().toLowerCase();
-    const all = LANGS.filter(l => inView(l) && inTech(l) && inSpk(l)
+    const all = LANGS.filter(l => inView(l) && inTech(l)
       && (!showGaps || gapCount(l) > 0) && (!q || matches(l, q)));  // a red or pale icon; ordered as on the Opportunities tab
     if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size || spkMin || spkMax ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
     inTable = all;
-    $('#resetf').hidden = !regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !techRules.size && !spkMin && !spkMax && provider === 'All' && !showGaps && !q;
+    $('#resetf').hidden = !anyFilter() && !techRules.size && provider === 'All' && !showGaps && !q;
     $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
     const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
     $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button type="button" class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
@@ -394,10 +411,11 @@ export function ranking() {
     query = q && LANGS.some(l => matches(l, q)) ? v : '';
     clearTimeout(typing); typing = setTimeout(draw, 120);
   });
-  $('#resetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); techRules.clear(); spkMin = 0; spkMax = 0; setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
+  $('#resetf').onclick = () => { clearFilters(); techRules.clear(); setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
   wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
   wireMsel('famwrap', familyPicker, famSel, FAMILIES.length, draw);
   wireMsel('scwrap', scriptPicker, scriptSel, SCRIPTS.length, draw);
+  wireSpk('spkwrap', draw);
   wireTech(draw);
   wireCountries('ctrywrap', draw);
   // a provider has no open-source-only state: the technology menu's key and steps follow it

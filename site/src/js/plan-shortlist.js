@@ -3,12 +3,12 @@
 // service's list, or a pasted list); the languages not yet supported are ranked by the people they
 // would reach online in five years, with what already exists for each. State lives in the address
 // (#plan?t=...&from=...), so a plan can be shared.
-import { $, flash, ALL, BY, CFG, DATA, LANGS, LH, RES, big, csvText, curRoute, download, esc, markScrollables, need, people, tierOf } from './core.js';
+import { $, flash, ALL, BY, CFG, DATA, LANGS, LH, RES, big, csvText, curRoute, download, esc, markScrollables, need, people } from './core.js';
 import {
-  COUNTRY_NAMES, regionsFromParam, countryIn, famScriptFromParams, famSel, inFamily, inScript, scriptSel, countrySel, inCountry, inRegion, narrowed, pruneCountries,
-  regionSel, setCountryQuery, vOn, vOnline5, filterBar, wireFilters
+  COUNTRY_NAMES, regionsFromParam, countryIn, famScriptFromParams, countrySel, narrowed, pruneCountries, regionSel, setCountryQuery, vOn, vOnline5, filterBar, wireFilters,
+  anyFilter, clearFilters, inView
 } from './opportunities.js';
-import { TIER_LABEL, pctBand, tierSel, varNames } from './ranking.js';
+import { TIER_LABEL, pctBand, tierSel, varNames, setSpkRange } from './ranking.js';
 import { PROV_ORDER, SVC, branchName, famName, flagLabels, notFor, readiness } from './language.js';
 import { levelOf } from './charts-map.js';
 import { filterParams } from './routing.js';
@@ -81,6 +81,7 @@ export function planFromHash(h) {
   pruneCountries();
   if (q.has('tier') || full) { tierSel.clear(); (q.get('tier') || '').split(',').filter(k => TIER_LABEL[k]).forEach(k => tierSel.add(k)); }
   famScriptFromParams(q, full);
+  if (q.has('smin') || q.has('smax') || full) setSpkRange(parseInt(q.get('smin') || '0', 10), parseInt(q.get('smax') || '0', 10));
 }
 function planHash() {
   const q = new URLSearchParams({ t: plan.t });
@@ -129,7 +130,7 @@ function planRows() {
     for (const l of LANGS) if ((l.under ? l.under[plan.t] : levelOf(l, plan.t) === 'full' && 'w') === 'w') supported.add(l.code);
     baseName = 'the languages already well served';
   }
-  const inScope = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0])) && inFamily(l) && inScript(l) && reach5(l) > 0;
+  const inScope = l => inView(l) && reach5(l) > 0;
   // varieties of major languages (those whose speakers write another language's standard) are left out,
   // from the list and the totals, unless the starting list includes them
   const considered = LANGS.filter(l => inScope(l) && !(plan.ex && l.wi && !supported.has(l.code)));
@@ -419,7 +420,7 @@ export function planPage() {
 
   $('#view').innerHTML = `
     <div class="controls">${filterBar('pl')}
-      <button type="button" class="reset" id="plresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size ? ' hidden' : ''}>Reset filters</button>
+      <button type="button" class="reset" id="plresetf"${!anyFilter() ? ' hidden' : ''}>Reset filters</button>
     </div>
     <div class="viewbar">
       <select id="pl-from" aria-label="Starting from" title="Languages you already support. The table ranks remaining languages by projected online speakers in five years.">${plan.picked ? '' : '<option value="" selected disabled hidden>Starting from well-served languages</option>'}<option value="none"${plan.from === 'none' ? ' selected' : ''}>Starting from nothing</option><option value="under"${plan.picked && plan.from === 'under' ? ' selected' : ''} title="Languages offered by most worldwide services, better than Low quality, and either Medium+ overall or backed by sufficient open data">Starting from well-served languages</option><option value="list"${plan.from === 'list' ? ' selected' : ''}>Starting from a list I paste</option><optgroup label="Starting from this list">${svcOpts}</optgroup></select>
@@ -435,7 +436,7 @@ export function planPage() {
   $('#pl-from').onchange = e => { plan.from = e.target.value; plan.picked = true; plan.n = 100; redraw(); };
   $('#pl-ex').onchange = e => { plan.ex = !e.target.checked; redraw(); };
   $('#pl-com').onchange = e => { plan.com = e.target.checked; redraw(); };
-  $('#plresetf').onclick = () => { regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); plan.n = 100; redraw(); };
+  $('#plresetf').onclick = () => { clearFilters(); plan.n = 100; redraw(); };
   wirePlanTable(P, redraw);
   // a pasted or typed list applies as it's typed (after a short pause), redrawing the table and the
   // recognised line only, so the box keeps its focus (and a phone its keyboard)

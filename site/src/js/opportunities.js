@@ -3,7 +3,7 @@ import {
   $, flash, BY, CFG, DATA, big, csvText, dataLinks, safeUrl, download, L, LANGS, LH, REGION_INFO, REGION_OF, REGION_PARENT, regionLine, TOP, countryPool, curRoute, curView, dict, esc, go, navBox, need,
   people, showValue, tierOf, topOpps
 } from './core.js';
-import { TIER_KEYS, msel, pctBand, tierPicker, tierSel, wireMsel } from './ranking.js';
+import { TIER_KEYS, msel, pctBand, tierPicker, tierSel, wireMsel, inSpk, setSpkRange, spkMax, spkMin, spkPicker, wireSpk } from './ranking.js';
 import { COMMERCIAL, ROLE_OF, SVC, TICON, TW, brief, flagLabels, fmtDay } from './language.js';
 import { AREAS, GEO, onMap, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
@@ -38,7 +38,10 @@ export const famSel = new Set(), scriptSel = new Set();
 export const inFamily = l => !famSel.size || famSel.has(String(l._gp[0]));
 export const inScript = l => !scriptSel.size || l._sc.some(s => scriptSel.has(s));
 // region, country, tier, family and script together (the sets are shared by every page)
-export const inView = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0])) && inFamily(l) && inScript(l);
+export const inView = l => inRegion(l) && inCountry(l) && (!tierSel.size || tierSel.has(tierOf(l)[0])) && inFamily(l) && inScript(l) && inSpk(l);
+// whether any of the shared filters is on, and taking them all off (each page's Reset filters)
+export const anyFilter = () => !!(regionSel.size || countrySel.size || tierSel.size || famSel.size || scriptSel.size || spkMin || spkMax);
+export function clearFilters() { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); famSel.clear(); scriptSel.clear(); setSpkRange(0, 0); }
 export const COUNTRY_NAMES = dict(Object.entries(DATA.country_names || {}));
 // A rank, with "=" where languages share a score (and so a rank): "=1,914"
 // Where the rank falls in 90% of re-scorings with other reasonable weights, goalposts and floors (ltdi.sensitivity)
@@ -210,8 +213,8 @@ const REGION_AKA = Object.fromEntries(REGION_INFO.map(x => [x.name, [...x.aka, x
 // (cregwrap): regions, countries, tiers, families and scripts (a function: the tiers' set is in a later module)
 const picks = () => ({ reg: [regionPicker, regionSel, REGIONS.length], tier: [tierPicker, tierSel, TIER_KEYS.length],
   fam: [familyPicker, famSel, FAMILIES.length], sc: [scriptPicker, scriptSel, SCRIPTS.length] });
-const PICK_KEYS = ['reg', 'ctry', 'tier', 'fam', 'sc'];
-export const filterBar = (p, keys = PICK_KEYS) => keys.map(k => `<span id="${p}${k}wrap">${k === 'ctry' ? countryPicker() : picks()[k][0]()}</span>`).join('');
+const PICK_KEYS = ['reg', 'ctry', 'tier', 'fam', 'sc', 'spk'];
+export const filterBar = (p, keys = PICK_KEYS) => keys.map(k => `<span id="${p}${k}wrap">${k === 'ctry' ? countryPicker() : k === 'spk' ? spkPicker() : picks()[k][0]()}</span>`).join('');
 // Each choice redraws the page through draw(key) (which may return a promise), then opens its drop-down again
 // where it was, the page scrolled as it was
 // the page's own redraw, for the bar's filter chips: draw(key), the key of the filter taken off
@@ -220,9 +223,9 @@ export const setRefilter = f => { refilter = f; };
 export function wireFilters(p, draw, keys = PICK_KEYS) {
   refilter = draw;
   for (const k of keys) {
-    const w = `${p}${k}wrap`, after = async () => { const y = scrollY; await draw(k); (k === 'ctry' ? reopenCountries : reopen)(w); scrollTo(0, y); };
+    const w = `${p}${k}wrap`, after = async () => { const y = scrollY; await draw(k); if (k !== 'spk') (k === 'ctry' ? reopenCountries : reopen)(w); scrollTo(0, y); };
     if (!$(`#${w}`)) continue;
-    if (k === 'ctry') wireCountries(w, after); else { const [make, sel, n] = picks()[k]; wireMsel(w, make, sel, n, after); }
+    if (k === 'ctry') wireCountries(w, after); else if (k === 'spk') wireSpk(w, after); else { const [make, sel, n] = picks()[k]; wireMsel(w, make, sel, n, after); }
   }
 }
 // The map frame for the countries ticked (their outlines, and a box around their mainlands), else
@@ -325,7 +328,7 @@ export async function opportunities(lang) {
   const tcount = Object.fromEntries(Object.keys(TEAMS).map(k => [k, forTeams.filter(x => x.o.teams.includes(k)).length]));
   const ecount = Object.fromEntries(Object.keys(EFFORTS).map(k => [k, forEfforts.filter(x => x.o.size === k).length]));
   const groups = oppGroups(byTeam, !!focus), shown = groups.slice(0, shownGroups);
-  const filtered = (regionSel.size || tierSel.size || countrySel.size || famSel.size || scriptSel.size) && !focus;
+  const filtered = anyFilter() && !focus;
   $('#view').innerHTML = `
     ${focus ? '' : `<div class="controls">
       ${filterBar('o')}
@@ -347,7 +350,7 @@ export async function opportunities(lang) {
       prio(x.o).toFixed(3), new URL('#opp-' + x.o.id, location.href).href])]), `ltdi-opportunities${focus ? '-' + focus.code : ''}.csv`);
   $('#tmsel').onchange = e => { team = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#efsel').onchange = e => { effort = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
-  if ($('#oresetf')) $('#oresetf').onclick = () => { regionSel.clear(); countrySel.clear(); countryQuery = ''; tierSel.clear(); famSel.clear(); scriptSel.clear(); shownGroups = GROUPS_SHOWN; docAll = false;
+  if ($('#oresetf')) $('#oresetf').onclick = () => { clearFilters(); shownGroups = GROUPS_SHOWN; docAll = false;
     opportunities(lang); };
   wireFilters('o', () => { shownGroups = GROUPS_SHOWN; docAll = false; return opportunities(lang); });
   $('#opsel').onchange = e => { setProvider(e.target.value); team = 'all'; effort = 'all'; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };

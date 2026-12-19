@@ -3,8 +3,8 @@ import {
   $, ALL, BY, CFG, abbrev, DATA, HIST, LANGS, LH, bestMeasured, curRoute, curView, esc, getJSON, go, navBox, people, tierOf
 } from './core.js';
 import {
-  REGIONS, TOP_REGIONS, countryInRegions, areaLabels, inFamily, inScript, countrySel, famSel, inView, scriptSel, rankLabel, regionFrame, regionSel, reopenCountries,
-  setCountryQuery, vSpk, filterBar, wireFilters
+  REGIONS, TOP_REGIONS, countryInRegions, areaLabels, inFamily, inScript, countrySel, inView, rankLabel, regionFrame, regionSel, reopenCountries, vSpk, filterBar,
+  wireFilters, anyFilter, clearFilters
 } from './opportunities.js';
 import { TIER_KEYS, TIER_LABEL, tierSel } from './ranking.js';
 import { PROV, PROV_ALL, SVC } from './language.js';
@@ -733,7 +733,7 @@ export function charts() {
     `<tr><td>${esc(r)}</td><td class="num">${n.toLocaleString()}</td><td class="num">${fmtS(mean)}</td><td class="num">${fmtS(wmean)}</td><td>${esc(hi)}</td><td>${esc(lo)}</td></tr>`).join('')}</tbody></table></div>`;
 
   $('#view').innerHTML = `<div class="controls">${filterBar('c')}${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
-      <button type="button" class="reset" id="cresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !P ? ' hidden' : ''}>Reset filters</button></div>
+      <button type="button" class="reset" id="cresetf"${!anyFilter() && !P ? ' hidden' : ''}>Reset filters</button></div>
     <section class="chart">
       <h3>Languages reached by each technology</h3>
       <div class="legend ord">${legendOrd}</div>
@@ -782,7 +782,7 @@ export function charts() {
   $('#view').querySelectorAll('[data-sm]').forEach(b => b.onclick = () => { const y = scrollY; stripMode = b.dataset.sm; charts(); scrollTo(0, y); });
   $('#view').querySelectorAll('[data-qp]').forEach(b => b.onclick = () => { const y = scrollY; qProvTech = b.dataset.qp; charts(); scrollTo(0, y); });
   $('#view').querySelectorAll('[data-hm]').forEach(b => b.onclick = () => { const y = scrollY; histMode = b.dataset.hm; charts(); scrollTo(0, y); });
-  $('#cresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); provider = 'All'; charts(); scrollTo(0, y); };
+  $('#cresetf').onclick = () => { const y = scrollY; clearFilters(); provider = 'All'; charts(); scrollTo(0, y); };
 }
 
 // ---------------------------------------------------------------- map
@@ -795,12 +795,12 @@ export function mapPage() {
   }
   const N = LANGS.filter(inView).length;
   $('#view').innerHTML = `<div class="controls">${filterBar('m')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
-      <button type="button" class="reset" id="mresetf"${!regionSel.size && !countrySel.size && !tierSel.size && !famSel.size && !scriptSel.size && !mapFocus ? ' hidden' : ''}>Reset filters</button></div>
+      <button type="button" class="reset" id="mresetf"${!anyFilter() && !mapFocus ? ' hidden' : ''}>Reset filters</button></div>
     ${mapSection()}`;
   bindTips($('#view'));
   bindMap();
   wireFilters('m', k => { if (k === 'reg' || k === 'ctry') mapView = null; mapPage(); });
-  $('#mresetf').onclick = () => { const y = scrollY; regionSel.clear(); countrySel.clear(); setCountryQuery(''); tierSel.clear(); famSel.clear(); scriptSel.clear(); mapFocus = null; mapView = null; mapPage(); scrollTo(0, y); };
+  $('#mresetf').onclick = () => { const y = scrollY; clearFilters(); mapFocus = null; mapView = null; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   // a language found on the map (with the search box, or from a language page's small map) stays in the box
   const F = mapFocus && BY[mapFocus];

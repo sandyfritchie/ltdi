@@ -196,6 +196,8 @@ export function filterParams(withProvider, country = 'c') {
   if (countrySel.size) q.set(country, [...countrySel].join(','));
   if (tierSel.size) q.set('tier', [...tierSel].join(','));
   famScriptParams(q);
+  if (spkMin) q.set('smin', String(spkMin));
+  if (spkMax) q.set('smax', String(spkMax));
   if (withProvider && provider !== 'All') q.set('p', provider);
   return q;
 }
@@ -230,8 +232,6 @@ function filtersToAddress() {
       params.set('tech', [...techRules.keys()].join(','));
       if (sts[0] !== 'off') params.set('ts', { pale: 'open', on: 'offered' }[sts[0]]);
     } else if (techRules.size) params.set('tr', [...techRules].map(([k, st]) => `${k}:${st}`).join(','));
-    if (spkMin) params.set('smin', String(spkMin));
-    if (spkMax) params.set('smax', String(spkMax));
   }
   if (base === 'opportunities') oppParams(params);
   const q = params.toString().replace(/%2C/g, ',').replace(/%7C/g, '|').replace(/%3A/g, ':'), want = q ? `#${base || 'ranking'}?${q}` : base ? `#${base}` : '';
@@ -251,7 +251,7 @@ function filterChips(side) {
   if (has('famsel')) famSel.forEach(f => out.push(['fam', f, fam[f] || f]));
   if (has('scsel')) scriptSel.forEach(x => out.push(['sc', x, sc[x] || x]));
   if (hasTech) techRules.forEach((st, k) => out.push(['tech', k, `${TECH_SHORT[k] || k}: ${RULE_TEXT[st]}`]));
-  if (hasTech && (spkMin || spkMax)) out.push(['spk', '', spkRangeText()]);
+  if (has('spksel') && (spkMin || spkMax)) out.push(['spk', '', spkRangeText()]);
   if (ps && provider !== 'All') out.push(['prov', provider, ps.selectedOptions[0] ? ps.selectedOptions[0].textContent : provider]);
   return out;
 }
