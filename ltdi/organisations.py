@@ -9,10 +9,9 @@ team would start."""
 
 from __future__ import annotations
 
-import csv
 from functools import lru_cache
 
-from . import CONFIG
+from . import CONFIG, read_csv
 
 # Community and university work first, then everyone else; companies alphabetically, whatever their size
 ORDER = ("collective", "community", "university", "nonprofit", "open-source", "standards", "company")
@@ -20,8 +19,7 @@ ORDER = ("collective", "community", "university", "nonprofit", "open-source", "s
 
 @lru_cache(maxsize=1)
 def table() -> dict[str, dict]:
-    with (CONFIG / "organisations.csv").open(encoding="utf-8") as f:
-        return {r["id"]: r for r in csv.DictReader(f)}
+    return {r["id"]: r for r in read_csv(CONFIG / "organisations.csv")}
 
 
 def _rank(kind: str) -> int:

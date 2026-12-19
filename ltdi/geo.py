@@ -18,14 +18,13 @@ config/language_overrides.csv), which take a member's location where they have n
 
 from __future__ import annotations
 
-import csv
 import io
 import json
 import math
 import subprocess
 import tarfile
 
-from . import CACHE, CONFIG, DATA
+from . import CACHE, CONFIG, DATA, read_csv
 from .http import fetch
 
 WORLD_ATLAS = "https://registry.npmjs.org/world-atlas/-/world-atlas-2.0.2.tgz"
@@ -326,8 +325,7 @@ def main() -> None:
     from .backbone import records as backbone_records, scope as backbone_scope
     from .glottolog import coordinates as glotto_coords
 
-    with (CONFIG / "language_overrides.csv").open(encoding="utf-8") as f:
-        slice_rows = {r["code"]: r for r in csv.DictReader(f)}
+    slice_rows = {r["code"]: r for r in read_csv(CONFIG / "language_overrides.csv")}
     records = backbone_records()
 
     by_gc, by_iso = glotto_coords()

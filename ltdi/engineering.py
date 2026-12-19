@@ -20,11 +20,10 @@ recorded in any source tracked here, so there are no flags for them."""
 
 from __future__ import annotations
 
-import csv
 import unicodedata
 from functools import lru_cache
 
-from . import DATA
+from . import DATA, read_csv
 from .collectors.scripts import URL as SCRIPT_METADATA
 from .http import fetch_json
 
@@ -66,8 +65,7 @@ def lookalikes() -> dict[str, list[tuple[str, str]]]:
         return {}
     langs = {l["code"]: l for l in _languages()}
     out: dict[str, list[tuple[str, str]]] = {}
-    with path.open(encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
+    rows = read_csv(path)
     for r in rows:
         if not r["subset"].endswith("_Latn") or r["language"] not in langs:
             continue

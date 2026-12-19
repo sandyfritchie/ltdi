@@ -3,11 +3,10 @@ language at every half-year each series has a snapshot."""
 
 from __future__ import annotations
 
-import csv
 import json
 from collections import defaultdict
 
-from . import DATA
+from . import DATA, read_csv
 
 PATH = DATA / "history.csv"
 
@@ -23,13 +22,12 @@ def read(codes=None) -> dict | None:
     snaps: dict[str, list[str]] = defaultdict(list)
     changes: dict[str, dict[str, dict[str, int]]] = defaultdict(lambda: defaultdict(dict))
     sources = {}
-    with PATH.open(encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if r["language"] == "*":
-                snaps[r["series"]].append(r["period"])
-                sources[r["series"]] = r["source"]
-            else:
-                changes[r["series"]][r["language"]][r["period"]] = int(r["value"])
+    for r in read_csv(PATH):
+        if r["language"] == "*":
+            snaps[r["series"]].append(r["period"])
+            sources[r["series"]] = r["source"]
+        else:
+            changes[r["series"]][r["language"]][r["period"]] = int(r["value"])
     values: dict[str, dict[str, dict[str, int]]] = {}
     for series, periods in snaps.items():
         periods.sort()

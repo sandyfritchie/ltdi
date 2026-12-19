@@ -8,12 +8,11 @@ LinguaMeta does not record, or records for another language, are in config/langu
 
 from __future__ import annotations
 
-import csv
 import re
 import unicodedata
 from functools import lru_cache
 
-from . import ROOT
+from . import ROOT, read_csv
 from .crosswalk import _resolve as _resolve_label
 
 
@@ -44,10 +43,9 @@ def _table() -> dict[str, str]:
                 if key not in best or rank > best[key][0]:
                     best[key] = (rank, code)
     table = {k: c for k, (_, c) in best.items() if k}  # a name with no Latin letters normalises to nothing
-    with open(ROOT / "config" / "language_names.csv", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            if norm(row["name"]):
-                table[norm(row["name"])] = row["ltdi"] if row["ltdi"] != "-" else ""
+    for row in read_csv(ROOT / "config" / "language_names.csv"):
+        if norm(row["name"]):
+            table[norm(row["name"])] = row["ltdi"] if row["ltdi"] != "-" else ""
     return table
 
 

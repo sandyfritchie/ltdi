@@ -31,7 +31,7 @@ from __future__ import annotations
 import json
 import subprocess
 
-from . import CACHE, DATA
+from . import CACHE, DATA, read_csv
 from .geo import LAT_MIN, to_svg
 
 REPO = "https://github.com/Glottography/asher2007world"
@@ -206,7 +206,6 @@ def main() -> None:
     from shapely.geometry import shape
     from shapely.ops import unary_union
 
-    import csv
     from shapely import STRtree
     from .geo import basemap, country_shapes
 
@@ -238,7 +237,7 @@ def main() -> None:
     tree = STRtree([shapes[c] for c in ccodes])
     population = {}
     if (DATA / "countries.csv").exists():
-        population = {r["country"]: float(r["value"]) for r in csv.DictReader((DATA / "countries.csv").open(encoding="utf-8"))
+        population = {r["country"]: float(r["value"]) for r in read_csv(DATA / "countries.csv")
                       if r["indicator"] == "population" and r["value"]}
     chosen = {code: prepare(g) for code, g in atlas.items()}
     switched = []

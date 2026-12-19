@@ -7,10 +7,9 @@ a country belongs to that region and every region above it.
 """
 from __future__ import annotations
 
-import csv
 from functools import cache
 
-from . import CONFIG
+from . import CONFIG, read_csv
 
 # Names the site used before M49 (still in older data and links): what each means now
 LEGACY = {"South Asia": ["South Asia"], "Rest of Asia": ["Central Asia", "East Asia", "Southeast Asia", "West Asia"]}
@@ -18,8 +17,7 @@ LEGACY = {"South Asia": ["South Asia"], "Rest of Asia": ["Central Asia", "East A
 
 @cache
 def table() -> list[dict]:
-    with (CONFIG / "m49_regions.csv").open(encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+    return read_csv(CONFIG / "m49_regions.csv")
 
 
 @cache

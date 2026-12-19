@@ -9,11 +9,10 @@ Reads LinguaMeta from a sparse git clone in .cache (see geo.linguameta_dir).
 
 from __future__ import annotations
 
-import csv
 import json
 import re
 
-from . import CONFIG, DATA
+from . import CONFIG, DATA, read_csv
 from .http import fetch_json
 
 # ISO 3166 codes with no settled population, and CLDR's codes for groups of places
@@ -40,13 +39,11 @@ def region_group(region: str | None, subregion: str | None) -> str | None:
 
 
 def overrides() -> dict[str, dict]:
-    with (CONFIG / "language_overrides.csv").open(encoding="utf-8") as f:
-        return {r["code"]: r for r in csv.DictReader(f)}
+    return {r["code"]: r for r in read_csv(CONFIG / "language_overrides.csv")}
 
 
 def macrolanguages() -> dict[str, dict]:
-    with (CONFIG / "macrolanguages.csv").open(encoding="utf-8") as f:
-        return {r["macro"]: r for r in csv.DictReader(f)}
+    return {r["macro"]: r for r in read_csv(CONFIG / "macrolanguages.csv")}
 
 
 def absorbed_by() -> dict[str, str]:
@@ -111,9 +108,8 @@ def sil_scripts() -> dict[str, list[str]]:
     out: dict[str, list[str]] = {}
     path = CONFIG / "sil_scripts.csv"
     if path.exists():
-        with path.open(encoding="utf-8") as f:
-            for r in csv.DictReader(x for x in f if not x.startswith("#")):
-                out.setdefault(r["code"], []).append(r["script"])
+        for r in read_csv(path, comments=True):
+            out.setdefault(r["code"], []).append(r["script"])
     return out
 
 
@@ -123,8 +119,7 @@ def autonyms() -> dict[str, dict]:
     path = CONFIG / "autonyms.csv"
     if not path.exists():
         return {}
-    with path.open(encoding="utf-8") as f:
-        rows = list(csv.DictReader(x for x in f if not x.startswith("#")))
+    rows = read_csv(path, comments=True)
     out = {r["code"]: r for r in rows if not r.get("script")}
     for r in rows:  # names in its other scripts
         if r.get("script"):
@@ -308,8 +303,7 @@ def held_scripts() -> set[str]:
     path = CONFIG / "qq_scripts_held.csv"
     if not path.exists():
         return set()
-    with path.open(encoding="utf-8") as f:
-        return {r["code"] for r in csv.DictReader(line for line in f if not line.startswith("#"))}
+    return {r["code"] for r in read_csv(path, comments=True)}
 
 
 def add_qq(lang: dict, row: dict, hold: bool = False) -> None:
@@ -332,17 +326,15 @@ ENDANGERMENT = {"Not endangered": "not_endangered", "Vulnerable": "vulnerable",
 def endangerment() -> dict[str, str]:
     from .geo import linguameta_dir
 
-    with (linguameta_dir().parent / "linguameta.tsv").open(encoding="utf-8") as f:
-        return {r["bcp_47_code"]: ENDANGERMENT.get(r["endangerment_status"], "")
-                for r in csv.DictReader(f, delimiter="\t")}
+    return {r["bcp_47_code"]: ENDANGERMENT.get(r["endangerment_status"], "")
+            for r in read_csv(linguameta_dir().parent / "linguameta.tsv", delimiter="\t")}
 
 
 def endangerment_overrides() -> dict[str, str]:
     path = CONFIG / "endangerment_overrides.csv"
     if not path.exists():
         return {}
-    with path.open(encoding="utf-8") as f:
-        return {r["code"]: r["level"] for r in csv.DictReader(line for line in f if not line.startswith("#"))}
+    return {r["code"]: r["level"] for r in read_csv(path, comments=True)}
 
 
 def add_endangerment(lang: dict, level: str) -> None:
@@ -404,16 +396,13 @@ def main() -> None:
     recs, over, macros, endonyms, more_scripts = records(), overrides(), macrolanguages(), autonyms(), sil_scripts()
     wiki = {}
     if (DATA / "wikipedia_speakers.csv").exists():
-        with (DATA / "wikipedia_speakers.csv").open(encoding="utf-8") as f:
-            wiki = {r["code"]: r for r in csv.DictReader(f)}
+        wiki = {r["code"]: r for r in read_csv(DATA / "wikipedia_speakers.csv")}
     l2 = {}
     if (DATA / "wikipedia_l2.csv").exists():
-        with (DATA / "wikipedia_l2.csv").open(encoding="utf-8") as f:
-            l2 = {r["code"]: r for r in csv.DictReader(f)}
+        l2 = {r["code"]: r for r in read_csv(DATA / "wikipedia_l2.csv")}
     qq = {}
     if (DATA / "qq.csv").exists():
-        with (DATA / "qq.csv").open(encoding="utf-8") as f:
-            qq = {r["code"]: r for r in csv.DictReader(f)}
+        qq = {r["code"]: r for r in read_csv(DATA / "qq.csv")}
     held = held_scripts()
     reviewed = endangerment_overrides()
     levels = endangerment() | reviewed

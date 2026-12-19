@@ -206,7 +206,6 @@ export const scriptPicker = () => msel('scsel', scriptSel, SCRIPTS.map(([s, n]) 
 export const regionPicker = () => msel('regsel', regionSel, REGIONS.map(r => [r, r, regionDepth(r) ? `<span class="rind" style="width:${regionDepth(r) * 16}px"></span>` : '', ` <span class="cnt">${LANGS.filter(l => l._rg.has(r)).length.toLocaleString()}</span>`, REGION_AKA[r]]),
   'All regions', 'All regions', '', 'Show all regions', 'Find a region');
 const REGION_AKA = Object.fromEntries(REGION_INFO.map(x => [x.name, [...x.aka, x.m49 || '']]));
-const regionNames = () => { const r = countrySel.size ? COUNTRIES.filter(c => countrySel.has(c)).map(c => COUNTRY_NAMES[c]) : REGIONS.filter(x => regionSel.has(x)); return r.length < 3 ? r.join(' and ') : `${r.slice(0, -1).join(', ')} and ${r.at(-1)}`; };
 // The map frame for the countries ticked (their outlines, and a box around their mainlands), else
 // for the regions ticked: their outlines together, and a box around them all
 export function regionFrame() {

@@ -36,7 +36,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import regions as M49
+from . import regions as M49, read_csv
 from . import CONFIG, DATA, ROOT
 
 LICENCE = "CC BY-SA 4.0"  # as the site's data: its scripts come from QQ (CC BY-SA 4.0)
@@ -199,8 +199,7 @@ def _url(url: str, code: str) -> str:
 def _csv_rows(path: Path) -> list[dict]:
     if not path.exists():
         return []
-    with path.open(encoding="utf-8") as f:
-        return list(csv.DictReader(l for l in f if not l.startswith("#")))
+    return read_csv(path, comments=True)
 
 
 KIN_MAX = 100  # the largest Glottolog group looked in for relatives, as the site's language pages did

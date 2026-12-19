@@ -20,12 +20,11 @@ open resources, never companies.
 
 from __future__ import annotations
 
-import csv
 import functools
 import math
 from functools import lru_cache
 
-from . import CONFIG
+from . import CONFIG, read_csv
 from .config import load_config, services
 from .records import Record
 from .quality import TEST_NAMES, Counted, bands
@@ -1176,8 +1175,7 @@ def rank(lang: dict, opps: list[dict], scores: dict, facts: dict[str, Record] | 
 
 @lru_cache(maxsize=1)
 def resources() -> dict[str, dict]:
-    with (CONFIG / "resources.csv").open(encoding="utf-8") as f:
-        return {r["indicator"]: r for r in csv.DictReader(f)}
+    return {r["indicator"]: r for r in read_csv(CONFIG / "resources.csv")}
 
 
 def not_for_hours(f: dict[str, Record], tech: str) -> float:

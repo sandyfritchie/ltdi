@@ -10,10 +10,9 @@ file or API answer a count was read from (which the page's Sources section and t
 
 from __future__ import annotations
 
-import csv
 from functools import cache
 
-from . import CONFIG
+from . import CONFIG, read_csv
 
 OPUS = "https://opus.nlpl.eu"
 
@@ -49,11 +48,10 @@ def _largest(path: str, key: str, label: str, size: str) -> dict:
     p = CONFIG / path
     if not p.exists():
         return {}
-    with p.open(encoding="utf-8") as f:
-        for r in csv.DictReader(l for l in f if not l.startswith("#")):
-            k, n = tuple(r[c] for c in key.split("+")), float(r[size] or 0)
-            if k not in best or n > best[k][0]:
-                best[k] = (n, r[label])
+    for r in read_csv(p, comments=True):
+        k, n = tuple(r[c] for c in key.split("+")), float(r[size] or 0)
+        if k not in best or n > best[k][0]:
+            best[k] = (n, r[label])
     return {k: v for k, (_, v) in best.items()}
 
 

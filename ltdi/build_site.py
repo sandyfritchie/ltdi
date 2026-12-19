@@ -26,7 +26,7 @@ import shutil
 from collections import Counter, defaultdict
 from html import escape as html_escape
 
-from . import CONFIG, DATA, ROOT
+from . import CONFIG, DATA, ROOT, read_csv
 
 SITE = ROOT / "site"
 EMBED_LIMIT = 3_000_000  # bytes of per-language data to embed in the page
@@ -78,9 +78,9 @@ def add_census(scores: dict) -> None:
         return
     # and counts from censuses outside the collector's sources (Kosovo's, Taiwan's...), added by hand
     extra = CONFIG / "census_extra.csv"
-    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    rows = read_csv(path)
     if extra.exists():
-        rows += list(csv.DictReader(extra.open(encoding="utf-8")))
+        rows += read_csv(extra)
     from .demand import official
     by = {l["code"]: l for l in scores["languages"]}
     names = {c["code"]: c["name"] for l in scores["languages"] for c in l["countries"]}
@@ -119,12 +119,12 @@ def udhr_samples() -> dict[str, list[list[str]]]:
         return {}
     names = {k.lower(): v for k, v in script_names().items()}
     out: dict[str, list[list[str]]] = {}
-    for r in csv.DictReader(path.open(encoding="utf-8")):
+    for r in read_csv(path):
         out.setdefault(r["language"], []).append([r["text"], r["bcp47"], r["dir"], r["name"], r["f"], r["script"],
                                                   names.get(r["script"].lower(), r["script"]), r.get("latin") or ""])
     # Texts from elsewhere for languages with a recording of Article 1 that UDHR in XML has no text for
     extra = CONFIG / "udhr_texts.csv"
-    for r in csv.DictReader(extra.open(encoding="utf-8")) if extra.exists() else []:
+    for r in read_csv(extra) if extra.exists() else []:
         if r["language"] not in out:
             out[r["language"]] = [[r["text"], r["bcp47"], r["dir"], r["name"], r["url"], r["script"],
                                    names.get(r["script"].lower(), r["script"]), r["latin"], r["source"]]]
@@ -132,7 +132,7 @@ def udhr_samples() -> dict[str, list[list[str]]]:
     # (never pair a non-UDHR writing sample with a UDHR Article 1 recording)
     has_udhr_audio = set(udhr_audio())
     non_udhr = DATA / "writing_samples.csv"
-    for r in csv.DictReader(non_udhr.open(encoding="utf-8")) if non_udhr.exists() else []:
+    for r in read_csv(non_udhr) if non_udhr.exists() else []:
         if r["language"] not in out and r["language"] not in has_udhr_audio and r.get("text"):
             out[r["language"]] = [[r["text"], r["bcp47"], r["dir"], r["credit"], r["url"], r["script"],
                                    names.get(r["script"].lower(), r["script"]), "", r["source"], r["english"]]]
@@ -146,7 +146,7 @@ def udhr_audio() -> dict[str, dict]:
     if not path.exists():
         return {}
     out: dict[str, dict] = {}
-    for r in csv.DictReader(path.open(encoding="utf-8")):
+    for r in read_csv(path):
         secs = float(r["seconds"] or 0)
         if r["mp3"] and 0 < secs <= 25:
             out[r["language"]] = {"mp3": r["mp3"], "artist": r["artist"], "page": r["page"], "licence": r["licence"],
@@ -200,7 +200,7 @@ def coverage(scores: dict) -> dict:
     if (DATA / "world_languages.json").exists():
         geo_points = {p[0] for p in json.loads((DATA / "world_languages.json").read_text(encoding="utf-8"))}
     areas = json.loads((DATA / "areas.json").read_text(encoding="utf-8"))["paths"] if (DATA / "areas.json").exists() else {}
-    census = {r["language"] for r in csv.DictReader((DATA / "census_languages.csv").open(encoding="utf-8"))} \
+    census = {r["language"] for r in read_csv(DATA / "census_languages.csv")} \
         if (DATA / "census_languages.csv").exists() else set()
     doc = json.loads((DATA / "documentation.json").read_text(encoding="utf-8")) if (DATA / "documentation.json").exists() else {}
     meta = [
@@ -321,12 +321,11 @@ def country_online() -> dict[str, float]:
     if not path.exists():
         return {}
     latest: dict[str, tuple[int, float]] = {}
-    with path.open(encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if r["indicator"] == "internet" and r["value"]:
-                y = int(r["year"] or 0)
-                if r["country"] not in latest or y > latest[r["country"]][0]:
-                    latest[r["country"]] = (y, round(float(r["value"]) / 100, 3))
+    for r in read_csv(path):
+        if r["indicator"] == "internet" and r["value"]:
+            y = int(r["year"] or 0)
+            if r["country"] not in latest or y > latest[r["country"]][0]:
+                latest[r["country"]] = (y, round(float(r["value"]) / 100, 3))
     return {c: v for c, (_, v) in latest.items()}
 
 
@@ -336,12 +335,11 @@ def country_pop() -> dict[str, int]:
     path = DATA / "countries.csv"
     latest: dict[str, tuple[int, int]] = {}
     if path.exists():
-        with path.open(encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                if r["indicator"] == "population" and r["value"]:
-                    y = int(r["year"] or 0)
-                    if r["country"] not in latest or y > latest[r["country"]][0]:
-                        latest[r["country"]] = (y, int(float(r["value"])))
+        for r in read_csv(path):
+            if r["indicator"] == "population" and r["value"]:
+                y = int(r["year"] or 0)
+                if r["country"] not in latest or y > latest[r["country"]][0]:
+                    latest[r["country"]] = (y, int(float(r["value"])))
     return {c: v for c, (_, v) in latest.items()}
 
 
@@ -352,12 +350,11 @@ def country_online_5y() -> tuple[dict[str, float], dict[str, float]]:
     path = DATA / "countries.csv"
     online, growth = {}, {}
     if path.exists():
-        with path.open(encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                if r["indicator"] == "internet_5y" and r["value"]:
-                    online[r["country"]] = round(float(r["value"]) / 100, 3)
-                elif r["indicator"] == "pop_growth" and r["value"]:
-                    growth[r["country"]] = round((1 + float(r["value"]) / 100) ** 5, 3)
+        for r in read_csv(path):
+            if r["indicator"] == "internet_5y" and r["value"]:
+                online[r["country"]] = round(float(r["value"]) / 100, 3)
+            elif r["indicator"] == "pop_growth" and r["value"]:
+                growth[r["country"]] = round((1 + float(r["value"]) / 100) ** 5, 3)
     return online, growth
 
 
@@ -365,8 +362,7 @@ def quality_info() -> dict:
     """For the About page: the bands (config/quality_bands.csv, as [technology, measure, higher is better, good, low,
     languages]) and LTDI's evaluations: when they ran (first and last day), how many services and results."""
     from .quality import evaluations
-    with (CONFIG / "quality_bands.csv").open(encoding="utf-8") as f:
-        bands = [[r["technology"], r["measure"], r["higher_is_better"] == "yes", float(r["good"]), float(r["low"]), r["languages"]] for r in csv.DictReader(f)]
+    bands = [[r["technology"], r["measure"], r["higher_is_better"] == "yes", float(r["good"]), float(r["low"]), r["languages"]] for r in read_csv(CONFIG / "quality_bands.csv")]
     ev = evaluations()
     dates = sorted(r["run_date"] for r in ev if r["run_date"])
     return {"bands": bands, "runs": [dates[0], dates[-1]] if dates else [], "services": len({r["service"] for r in ev}),
@@ -410,7 +406,7 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
     langs, details, top = [], {}, []
     rr = {}
     if (DATA / "sensitivity.csv").exists():
-        for r in csv.DictReader((DATA / "sensitivity.csv").open(encoding="utf-8")):
+        for r in read_csv(DATA / "sensitivity.csv"):
             rr[r["code"]] = [int(r["rank_p5"]), int(r["rank_p95"])]
     fam, isolates = families
     from .demand import official
@@ -453,13 +449,12 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
     from .export import relatives
     kin = relatives(scores["languages"])
     hf: dict[str, list] = defaultdict(list)
-    with open(DATA / "dataset_access.csv", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            repo = r["repository"].removeprefix("huggingface:")
-            if repo == r["repository"] or repo in NO_LOAD:
-                continue
-            for cfg in r["subset"].split() or [""]:
-                hf[r["language"]].append([r["indicator"], repo, cfg])
+    for r in read_csv(DATA / "dataset_access.csv"):
+        repo = r["repository"].removeprefix("huggingface:")
+        if repo == r["repository"] or repo in NO_LOAD:
+            continue
+        for cfg in r["subset"].split() or [""]:
+            hf[r["language"]].append([r["indicator"], repo, cfg])
     from .varieties import read as read_varieties
     variety_rows = read_varieties()
     for c in NO_VARIETIES:
@@ -603,15 +598,6 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
                                          for sc, n in zip(l.get("scripts") or [], l.get("script_names") or [])}.items()))
     from .engineering import FLAGS
     index["flags"] = {FLAG_LETTER[k]: [k, v] for k, v in FLAGS.items()}
-    # each script's type (abugida, abjad...), from SIL (config/script_types.csv, tools/script_types.py): Latin and Cyrillic not
-    script_types = {r["script"]: r["type"] for r in csv.DictReader(
-        (x for x in (CONFIG / "script_types.csv").open(encoding="utf-8") if not x.startswith("#")))}
-    # the About page's table of scripts by type: the scripts of each type in use (Latin and Cyrillic, which SIL's
-    # list leaves out, are alphabets); the page counts their languages
-    used = {sc.title() for l in scores["languages"] for sc in l.get("scripts") or []}
-    kind = {"latn": "alphabet", "cyrl": "alphabet"} | script_types
-    index["script_table"] = {t: sorted(sc for sc in used if kind.get(sc.lower()) == t)
-                             for t in ("alphabet", "abugida", "abjad", "syllabary", "logo-syllabary", "featural")}
     index["speech_kind"] = {i: SPEECH_KINDS.index(k) for i, k in SPEECH_KIND.items()}
     # codes of languages scored under another (North Azerbaijani azj under Azerbaijani az), so their addresses open it
     from .backbone import absorbed_by
@@ -678,7 +664,7 @@ def what_label(scores: dict):
     """Names what each organisations.csv id stands for, as the API lists it."""
     svc = {s["id"]: s for s in scores["services"]}
     techs = scores["config"]["dimensions"]["tech"]["technologies"]
-    res = {r["indicator"]: r["name"] for r in csv.DictReader((CONFIG / "resources.csv").open(encoding="utf-8"))}
+    res = {r["indicator"]: r["name"] for r in read_csv(CONFIG / "resources.csv")}
     bench = {"bench_global_mmlu": "Global-MMLU", "bench_mmmlu": "MMMLU", "bench_include": "INCLUDE", "bench_xnli": "XNLI",
              "bench_mgsm": "MGSM", "bench_irokobench": "IrokoBench", "llm_afrobench_gpt4o": "AfroBench results",
              "llm_afrobench_gemini": "AfroBench results", "llm_afrobench_tasks_gpt4o": "AfroBench results",

@@ -17,8 +17,6 @@ const END_LEVELS = [['not_endangered', 'Not endangered'], ['vulnerable', 'Vulner
   ['severely_endangered', 'Severely endangered'], ['critically_endangered', 'Critically endangered'], ['revitalizing', 'Revitalizing'],
   ['extinct', 'Extinct'], ['none', 'Not assessed']];
 export const END_LABEL = Object.fromEntries(END_LEVELS);
-export const END_SOURCE = { linguameta: 'from LinguaMeta', glottolog: 'from Glottolog 5.4',
-  member: 'from its most-spoken member language', review: 'reviewed by the LTDI team' };
 export const endKey = l => l.extinct ? 'extinct' : l.endangerment || 'none';
 // Tiers ([tiers] in the methodology): score cut-offs for the top three, then stages by what's recorded
 export const TIER_KEYS = [...DATA.config.tiers.cutoffs.map(([k, t]) => [k, t]), ...DATA.config.tiers.stages];

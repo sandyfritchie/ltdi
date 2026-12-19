@@ -52,7 +52,7 @@ The site bundles a compact index of all languages (scores, coverage, gaps and to
 | `config/script_behaviours.csv` | Script rendering behaviours and word spacing from SIL (`tools/script_types.py`), for the database export |
 | `config/udhr_texts.csv` | Wikisource UDHR Article 1 texts (with ICU transliteration) for recorded languages missing from UDHR in XML |
 | `config/autonyms.csv` | Endonyms in each language's main script (from CLDR or Wikipedia) where LinguaMeta uses another script or romanisation |
-| `config/script_types.csv` | Script types (abugida, abjad, syllabary, etc.) from SIL WSTR (CC BY-SA 4.0), powering the About page's Writing systems section |
+| `config/script_types.csv` | Script types (abugida, abjad, syllabary, etc.) from SIL WSTR (CC BY-SA 4.0), for each script's type in the JSON API |
 | `config/macrolanguages.csv` | Macrolanguages scored as single entries, absorbed members, and macrolanguage label routing |
 | `config/crosswalk.csv` | Source code → LTDI code overrides where standard resolution fails |
 | `config/written_standards.csv` | Spoken varieties mapped to the standard language their speakers write |

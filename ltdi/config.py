@@ -4,11 +4,10 @@ config/quality.csv (published quality figures: one row per service and test set)
 
 from __future__ import annotations
 
-import csv
 import tomllib
 from functools import lru_cache
 
-from . import CONFIG
+from . import CONFIG, read_csv
 
 
 # a service's main quality figure, under the names the score and the site know its fields by
@@ -23,17 +22,15 @@ QUALITY_SCORED = ("mt", "speech_input", "ocr")
 @lru_cache
 def quality_measures() -> tuple[dict, ...]:
     """config/quality.csv: every published quality figure, one row per service and test set."""
-    with (CONFIG / "quality.csv").open(encoding="utf-8") as f:
-        return tuple(csv.DictReader(f))
+    return tuple(read_csv(CONFIG / "quality.csv"))
 
 
 @lru_cache
 def services() -> tuple[dict, ...]:
     """config/services.csv, each service with its main quality figure (blank where it has none)."""
     main = {m["service"]: m for m in quality_measures() if m["main"] == "yes"}
-    with (CONFIG / "services.csv").open(encoding="utf-8") as f:
-        return tuple({**r, **{k: main.get(r["id"], {}).get(v, "") for k, v in QUALITY_FIELDS.items()}}
-                     for r in csv.DictReader(f))
+    return tuple({**r, **{k: main.get(r["id"], {}).get(v, "") for k, v in QUALITY_FIELDS.items()}}
+                 for r in read_csv(CONFIG / "services.csv"))
 
 
 def counted_source(m: dict, cfg: dict) -> bool:

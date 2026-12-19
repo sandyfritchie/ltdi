@@ -14,6 +14,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Iterable
 
+from . import read_csv
+
 FIELDS = [
     "language",   # LTDI language code (LinguaMeta BCP-47 key)
     "indicator",  # indicator id, defined in config/methodology.toml
@@ -67,9 +69,8 @@ def read_parts() -> dict[str, dict[str, list[dict]]]:
     out: dict[str, dict[str, list[dict]]] = {}
     d = Path(__file__).resolve().parent.parent / "data" / "records" / "parts"
     for p in sorted(d.glob("*.csv")) if d.exists() else []:
-        with p.open(encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                out.setdefault(r["language"], {}).setdefault(r["indicator"], []).append(r)
+        for r in read_csv(p):
+            out.setdefault(r["language"], {}).setdefault(r["indicator"], []).append(r)
     return out
 
 

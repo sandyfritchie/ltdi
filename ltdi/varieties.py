@@ -22,7 +22,7 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 
-from . import DATA
+from . import DATA, read_csv
 
 SOURCES = DATA / "sources"
 OUT = DATA / "varieties.csv"
@@ -32,8 +32,7 @@ COLUMNS = ["language", "iso_639_3", "name", "source_name", "country", "location"
 
 
 def _read(path) -> list[dict]:
-    with path.open(encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+    return read_csv(path)
 
 
 def key(name: str, drop: set[str] = frozenset()) -> str:

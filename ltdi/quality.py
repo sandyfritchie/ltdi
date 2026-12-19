@@ -31,7 +31,7 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
-from . import CONFIG, DATA
+from . import CONFIG, DATA, read_csv
 from .config import counted_source, load_config, quality_measures, services
 from .records import Record, read_dir
 
@@ -48,9 +48,8 @@ LLM_RESULT = "llm_bouquet_into_english"  # the best open-weight model's translat
 
 @lru_cache
 def bands() -> dict[tuple[str, str], dict]:
-    with (CONFIG / "quality_bands.csv").open(encoding="utf-8") as f:
-        return {(r["technology"], r["measure"]): {"higher": r["higher_is_better"] == "yes", "good": float(r["good"]), "low": float(r["low"])}
-                for r in csv.DictReader(f)}
+    return {(r["technology"], r["measure"]): {"higher": r["higher_is_better"] == "yes", "good": float(r["good"]), "low": float(r["low"])}
+            for r in read_csv(CONFIG / "quality_bands.csv")}
 
 
 def band(technology: str, measure: str, value: float) -> str | None:
@@ -160,24 +159,22 @@ def all_results() -> list[dict]:
                     "source_url": r["url"]})
     llm = dict(technology="llm", margin_95=None, margin_95_2=None)
     if LLM_MODELS.exists():
-        with LLM_MODELS.open(encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                v = float(r["chrf_into_english"])
-                out.append({**llm, "language": r["language"], "service": r["model"], "provider": r["provider"], "model": r["model"],
-                            "evaluated_by": "Meta (BOUQuET leaderboard)", "test_set": "bouquet", "measure": "chrf_into_english", "value": v,
-                            "measure_2": "chrf_into_language", "value_2": num(r["chrf_into_language"]), "items": int(r["n"]),
-                            "item_unit": "sentences", "quality": (band("llm", "chrf_into_english", v) or "").title(), "run_date": r["year"],
-                            "source_url": r["url"]})
+        for r in read_csv(LLM_MODELS):
+            v = float(r["chrf_into_english"])
+            out.append({**llm, "language": r["language"], "service": r["model"], "provider": r["provider"], "model": r["model"],
+                        "evaluated_by": "Meta (BOUQuET leaderboard)", "test_set": "bouquet", "measure": "chrf_into_english", "value": v,
+                        "measure_2": "chrf_into_language", "value_2": num(r["chrf_into_language"]), "items": int(r["n"]),
+                        "item_unit": "sentences", "quality": (band("llm", "chrf_into_english", v) or "").title(), "run_date": r["year"],
+                        "source_url": r["url"]})
     if LLM_PARTS.exists():
-        with LLM_PARTS.open(encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                if r["indicator"] == "llm_global_piqa":
-                    year = re.search(r"\d{4}", r.get("note") or "")
-                    out.append({**llm, "language": r["language"], "service": r["part"], "model": r["part"],
-                                "provider": next((p for m, p in PIQA_MAKERS if r["part"].startswith(m)), ""),
-                                "evaluated_by": "Global PIQA authors", "test_set": "global_piqa", "measure": "accuracy",
-                                "value": round(float(r["value"]) * 100, 1), "measure_2": "", "value_2": None, "items": None, "item_unit": "",
-                                "quality": "", "run_date": year.group(0) if year else "", "source_url": r["url"]})
+        for r in read_csv(LLM_PARTS):
+            if r["indicator"] == "llm_global_piqa":
+                year = re.search(r"\d{4}", r.get("note") or "")
+                out.append({**llm, "language": r["language"], "service": r["part"], "model": r["part"],
+                            "provider": next((p for m, p in PIQA_MAKERS if r["part"].startswith(m)), ""),
+                            "evaluated_by": "Global PIQA authors", "test_set": "global_piqa", "measure": "accuracy",
+                            "value": round(float(r["value"]) * 100, 1), "measure_2": "", "value_2": None, "items": None, "item_unit": "",
+                            "quality": "", "run_date": year.group(0) if year else "", "source_url": r["url"]})
     return out
 
 
@@ -185,8 +182,7 @@ def evaluations(path: Path = SCORES) -> list[dict]:
     """LTDI's own evaluations, one per language, service and test set; an error if two share all three."""
     if not path.exists():
         return []
-    with path.open(encoding="utf-8") as f:
-        rows = [{**r, "value": float(r["value"])} for r in csv.DictReader(f)]
+    rows = [{**r, "value": float(r["value"])} for r in read_csv(path)]
     seen: set[tuple] = set()
     for r in rows:
         key = tuple(r[k] for k in KEY)
@@ -213,9 +209,8 @@ def copy_in(source: Path) -> tuple[int, int]:
     """Copy the evaluations of services LTDI tracks, for languages the service lists. Returns kept, left out."""
     tracked = {s["id"] for s in services()}
     offered = {(r.language, r.indicator) for r in read_dir(DATA / "records") if r.indicator in tracked and r.value}
-    with source.open(encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        fields, rows = reader.fieldnames, list(reader)
+    reader = read_csv(source)
+    fields, rows = reader.fieldnames, list(reader)
     kept = [r for r in rows if (r["language"], r["service"]) in offered]
     with SCORES.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fields, lineterminator="\n")

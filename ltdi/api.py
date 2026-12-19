@@ -21,14 +21,13 @@ one edition alongside it. Written by build_site, so it always matches the site."
 
 from __future__ import annotations
 
-import csv
 import gzip
 import json
 import re
 import shutil
 from collections import Counter
 
-from . import DATA
+from . import DATA, read_csv
 from .backbone import absorbed_by
 
 API_VERSION = "1.0"
@@ -57,7 +56,7 @@ def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gname
     tier_label = {k: t for k, t, *_ in cfg["tiers"]["cutoffs"]} | {k: t for k, t, *_ in cfg["tiers"]["stages"]}
     rr = {}
     if (DATA / "sensitivity.csv").exists():
-        rr = {r["code"]: [int(r["rank_p5"]), int(r["rank_p95"])] for r in csv.DictReader((DATA / "sensitivity.csv").open(encoding="utf-8"))}
+        rr = {r["code"]: [int(r["rank_p5"]), int(r["rank_p95"])] for r in read_csv(DATA / "sensitivity.csv")}
     fam, isolates = families
     from .build_site import NOT_PLACES, PARTS, what_label
     from .demand import STATUS_LABEL, country_literacy, language_literacy, official

@@ -17,11 +17,10 @@ in config/crosswalk_speech.csv (ar-EG -> Egyptian Arabic), with any script subta
 
 from __future__ import annotations
 
-import csv
 import json
 from functools import lru_cache
 
-from . import CONFIG, DATA
+from . import CONFIG, DATA, read_csv
 
 
 # How each table entry was made, for the mapping audit (MAPPED, ltdi.collectors' mapping report)
@@ -67,10 +66,9 @@ def _table() -> dict[str, str | None]:
                 HOW[c] = "macrolanguage, to its most-spoken member"
             if d.get("iso_639_3_code") and c in table:
                 put(d["iso_639_3_code"], table[c], HOW[c])
-    with (CONFIG / "crosswalk.csv").open(encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            table[row["label"].lower()] = None if row["ltdi"] == "-" else row["ltdi"]
-            HOW[row["label"].lower()] = "excluded in crosswalk.csv" if row["ltdi"] == "-" else "crosswalk.csv"
+    for row in read_csv(CONFIG / "crosswalk.csv"):
+        table[row["label"].lower()] = None if row["ltdi"] == "-" else row["ltdi"]
+        HOW[row["label"].lower()] = "excluded in crosswalk.csv" if row["ltdi"] == "-" else "crosswalk.csv"
     return table
 
 
@@ -80,8 +78,7 @@ def _norm(label: str) -> str:
 
 @lru_cache(maxsize=1)
 def _speech() -> dict[str, str]:
-    with (CONFIG / "crosswalk_speech.csv").open(encoding="utf-8") as f:
-        return {r["label"].lower(): r["ltdi"] for r in csv.DictReader(f)}
+    return {r["label"].lower(): r["ltdi"] for r in read_csv(CONFIG / "crosswalk_speech.csv")}
 
 
 def to_ltdi(label: str, speech: bool = False) -> str | None:

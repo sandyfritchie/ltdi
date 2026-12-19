@@ -16,12 +16,11 @@ site/changes.xml."""
 
 from __future__ import annotations
 
-import csv
 from collections import defaultdict
 from html import escape
 from pathlib import Path
 
-from . import DATA
+from . import DATA, read_csv
 
 SITE_URL = "https://langtechindex.org"
 FEED_GROUPS = 60  # entries in the feed: one per service, direction and period
@@ -53,11 +52,11 @@ def edition_events(editions: Path | None = None) -> tuple[list[list], dict[str, 
         return [], {}
     (a, b) = tables[-2:]
     ea, eb = a.name[:-len("-services.csv")], b.name[:-len("-services.csv")]
-    old = {r["code"]: r for r in csv.DictReader(a.open(encoding="utf-8"))}
+    old = {r["code"]: r for r in read_csv(a)}
     from .config import services
     labels = {s["id"]: f"{s['name']} ({s['kind']})" for s in services()}
     out = []
-    for r in csv.DictReader(b.open(encoding="utf-8")):
+    for r in read_csv(b):
         o = old.get(r["code"], {})
         for sid in labels:
             x, y = o.get(sid, ""), r.get(sid, "")

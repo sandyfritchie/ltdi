@@ -6,14 +6,13 @@ Reads data/records/*.csv and data/manual/*.csv, writes data/scores.json.
 
 from __future__ import annotations
 
-import csv
 import dataclasses
 import json
 import math
 import re
 from collections import Counter, defaultdict
 
-from . import CONFIG, DATA
+from . import CONFIG, DATA, read_csv
 from .config import load_config, services
 from .edition import write_edition
 from .opportunities import RULES, TEAMS, TYPES, explain, find, rank, reach_by_country, resources, starter_kit
@@ -307,16 +306,14 @@ def score_language(facts: dict[str, Record], cfg: dict) -> dict:
 
 def written_standards() -> dict[str, str]:
     """Spoken variety -> the language its speakers write (config/written_standards.csv)."""
-    with (CONFIG / "written_standards.csv").open(encoding="utf-8") as f:
-        return {r["code"]: r["standard"] for r in csv.DictReader(f)}
+    return {r["code"]: r["standard"] for r in read_csv(CONFIG / "written_standards.csv")}
 
 
 def shares_written_form() -> set[str]:
     """Varieties whose written form is the standard itself (Dari's is Persian as written in
     Afghanistan), so sources label their text with the standard's code: these are scored and ranked with
     the standard's written resources as their own, and have no separate "through" score."""
-    with (CONFIG / "written_standards.csv").open(encoding="utf-8") as f:
-        return {r["code"] for r in csv.DictReader(f) if (r.get("shares_written_form") or "").strip() == "yes"}
+    return {r["code"] for r in read_csv(CONFIG / "written_standards.csv") if (r.get("shares_written_form") or "").strip() == "yes"}
 
 
 def inherited(cfg: dict) -> set[str]:
@@ -473,9 +470,8 @@ def main() -> None:
 
     countries: dict[str, dict[str, float]] = defaultdict(dict)
     if (DATA / "countries.csv").exists():
-        with (DATA / "countries.csv").open(encoding="utf-8") as f:
-            for row in csv.DictReader(f):
-                countries[row["country"]][row["indicator"]] = float(row["value"])
+        for row in read_csv(DATA / "countries.csv"):
+            countries[row["country"]][row["indicator"]] = float(row["value"])
     results = []
     written, shared = written_standards(), shares_written_form()
     for code in shared:  # its written form is the standard's, so the standard's written resources are its own

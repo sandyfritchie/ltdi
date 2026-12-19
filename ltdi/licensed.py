@@ -6,9 +6,8 @@ Linguistic Data Consortium's, read by tools/ldc_speech.py)."""
 
 from __future__ import annotations
 
-import csv
 
-from . import CONFIG, DATA
+from . import CONFIG, DATA, read_csv
 
 FIELDS = ("name", "steward", "task", "hours", "licence", "paid", "url", "distributor")
 
@@ -19,10 +18,9 @@ def rows() -> list[dict[str, str]]:
                           (CONFIG / "ldc_speech.csv", "the Linguistic Data Consortium")):
         if not path.exists():
             continue
-        with path.open(encoding="utf-8") as f:
-            for r in csv.DictReader(l for l in f if not l.startswith("#")):
-                r = dict(r)
-                r["distributor"] = r.get("distributor") or default
-                r["id"] = r.get("id") or "mdc_" + r["url"].rstrip("/").split("/")[-1]
-                out.append(r)
+        for r in read_csv(path, comments=True):
+            r = dict(r)
+            r["distributor"] = r.get("distributor") or default
+            r["id"] = r.get("id") or "mdc_" + r["url"].rstrip("/").split("/")[-1]
+            out.append(r)
     return out
