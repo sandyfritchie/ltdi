@@ -127,6 +127,7 @@ body { background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font-body)
 .wrap { max-width: 1080px; margin: 0 auto; padding-block: 0 64px;  /* the header starts at the window's top, where it stays */
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 a { color: var(--accent); }
+html.loading, html.loading * { cursor: progress; }  /* while Charts or Quality fetch their data */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, tr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* The header, on every page: the title small at the left, the search box wide beside it, then Tools (every view

@@ -12,6 +12,8 @@ import { filterParams, filtersFromHash } from './routing.js';
 import { slChip } from './plan-shortlist.js';
 
 let QD = null, QDP;
+// for the router: the results' loading, or nothing once they're here
+export const qualityPending = () => QD ? null : qualityData();
 const qualityData = () => QDP ??= getJSON(`data/quality.json?v=${DATA.v}`).catch(() => { QDP = null; return null; }).then(d => (QD = d && prepare(d)));
 const QT = ['all', 'mt', 'speech_input', 'ocr', 'langid', 'llm'];  // all: every technology, one headline figure each
 const QT_LABEL = k => k === 'all' ? 'All technologies' : CFG.tech.technologies[k].label;

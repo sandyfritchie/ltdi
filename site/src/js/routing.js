@@ -16,7 +16,7 @@ import {
 import { about, caveatsPage, downloadPage, feedbackPage, glossaryPage, methodPage, providersPage, sourcesPage } from './about.js';
 import { planFromHash, planPage, shortlistPage, slFromHash } from './plan-shortlist.js';
 import { cmpFromHash, comparePage } from './compare.js';
-import { qtFromHash, qualityPage } from './quality.js';
+import { qtFromHash, qualityPage, qualityPending } from './quality.js';
 import { homePage } from './home.js';
 import { typeExamples } from './search.js';
 import { searchFromHash, searchPage, wireSearch } from './search.js';
@@ -70,8 +70,19 @@ function countView() {
   gc.count ? send() : addEventListener('load', send, { once: true });
 }
 // How many pages deep this visit is, kept with each history entry, so Back stays on the site
-let depth = 0, routed = false;
+let depth = 0, routed = false, waited = '';
 export function route() {
+  // Charts and Quality need data of their own: fetched first, with the page left as it is meanwhile, so the
+  // view isn't drawn empty (once per address, so a failed fetch still shows the view's own message)
+  const want = curRoute().split('?')[0], pending = waited !== location.href &&
+    (want === 'charts' ? (HIST ? null : histData()) : want === 'quality' ? qualityPending() : null);
+  if (pending) {
+    const here = waited = location.href;
+    document.documentElement.classList.add('loading');
+    pending.then(() => { document.documentElement.classList.remove('loading'); if (location.href === here) route(); });
+    return;
+  }
+  waited = '';
   const st = history.state;
   // an entry already visited (Back, Forward, a reload) or the visit's first page: its address is the whole story
   const revisit = !!(st && st.depth != null) || !routed;
@@ -106,7 +117,7 @@ export function route() {
   else if ((m = h.match(/^lang-([a-z0-9]+)$/)) && BY[m[1]]) language(m[1]);
   else if (m) notFound(m[1]);  // #lang-xx for a code the Index doesn't have
   else if ((m = h.match(/^compare-([a-z]+)-([a-z]+)$/))) go('lang-' + m[1]);  // comparison pages are gone: the first language
-  else if (h === 'charts') { if (!HIST) $('#view').innerHTML = ''; histData().then(() => curView() === 'charts' && charts()); }
+  else if (h === 'charts') charts();  // its history fetched first (above); without it, the other charts
   else if (h === 'map') mapPage();
   else if (h === 'about') about();
   else if (h === 'method') methodPage();
