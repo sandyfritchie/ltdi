@@ -3782,18 +3782,8 @@ function aboutPage(which) {
       <li>The Plan tab ranks unsupported languages by projected online speakers in five years. Because estimates use LinguaMeta counts and national connectivity averages, they favour large languages, overstate rural reach, and ignore demand, cost and competition. "Commercially usable" reflects published licences and is not legal advice.</li>
       <li>Opportunities appear only where a practical first step exists (for example, text tools need written text). Unserved technologies still get a first-step card, while languages with nothing recorded get a single documentation card. Before a language is selected, cards group by language in reach order.</li></ul>`,
     sources: `    <h2>Sources and credits</h2>
-    <div class="tablebox"><table class="covtab srctab"><thead><tr><th>Data</th><th>Source</th></tr></thead><tbody>
-      <tr><td>Language metadata</td><td>LinguaMeta</td></tr>
-      <tr><td>Scripts</td><td><a href="https://github.com/WPoelman/qwanqwa" target="_blank" rel="noopener">QQ</a> (CC BY-SA 4.0)</td></tr>
-      <tr><td>Fallback endangerment and extra countries</td><td>Glottolog, with UNESCO Atlas via Wikidata to settle disagreements</td></tr>
-      <tr><td>Fallback and second-language speaker counts</td><td>Wikipedia</td></tr>
-      <tr><td>Varieties</td><td>Global Recordings Network's Registry of Language Varieties (used with permission), with Glottolog dialects</td></tr>
-      <tr><td>Census data</td><td>UNSD, the US Census Bureau and national statistics offices</td></tr>
-      <tr><td>Connectivity</td><td>World Bank</td></tr>
-      <tr><td>Map areas</td><td><a href="https://glottography.github.io" target="_blank" rel="noopener">Glottography</a> (CC BY 4.0), on a Natural Earth base map</td></tr>
-      <tr><td>Script types</td><td>SIL's <a href="https://writingsystems.info" target="_blank" rel="noopener">Writing Systems Technical Resources</a> (CC BY-SA 4.0)</td></tr>
-      <tr><td>Writing samples</td><td><a href="https://github.com/eric-muller/udhr" target="_blank" rel="noopener">UDHR in XML</a>, Wikisource, Tatoeba and Wikipedia</td></tr>
-      <tr><td>Article 1 recordings</td><td><a href="https://commons.wikimedia.org/wiki/Category:Audio_recordings_of_Article_1_of_the_Universal_Declaration_of_Human_Rights" target="_blank" rel="noopener">Wikimedia Commons</a> (many via LibriVox)</td></tr>
+    <div class="tablebox"><table class="covtab srctab"><thead><tr><th>Data</th><th>Source</th><th>Licence</th></tr></thead><tbody>
+${SOURCES.map(([d, n, u, l]) => `      <tr><td>${d}</td><td><a href="${u}" target="_blank" rel="noopener">${n}</a></td><td>${l}</td></tr>`).join('\n')}
     </tbody></table></div>
     <h3>References</h3>
     <ul class="refs">${REFS.map(([a, y, t, v, u]) => `<li>${esc(a)}${y ? ` (${y})` : ''}. ${esc(t)}.${v ? ` ${esc(v)}.` : ''} <a href="${u}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\//, '').replace(/\/$/, ''))}</a></li>`).join('')}</ul>`,
@@ -3802,6 +3792,31 @@ function aboutPage(which) {
 ${PAGES[which]}
   </article>`;
 }
+// Sources and credits: what each is used for, its name, its page and its licence (as in NOTICE)
+const SOURCES = [
+  ['Language metadata', 'LinguaMeta', 'https://github.com/google-research/url-nlp/tree/main/linguameta', 'Various'],
+  ['Scripts', 'QQ', 'https://github.com/WPoelman/qwanqwa', 'CC BY-SA 4.0'],
+  ['Script types', 'SIL Writing Systems Technical Resources', 'https://writingsystems.info', 'CC BY-SA 4.0'],
+  ['Endangerment, countries and dialects', 'Glottolog', 'https://glottolog.org', 'CC BY 4.0'],
+  ['Endangerment tie-breaks', 'UNESCO Atlas, via Wikidata', 'https://www.wikidata.org/wiki/Property:P1999', 'CC0'],
+  ['Varieties', 'Global Recordings Network', 'https://globalrecordings.net/en/rolv', 'Used with permission'],
+  ['Speaker counts', 'Wikipedia', 'https://www.wikipedia.org', 'CC BY-SA 4.0'],
+  ['Census data', 'UNdata', 'https://data.un.org/legacy/Data.aspx?d=POP&f=tableCode:27', 'Free with credit'],
+  ['Census data', 'US Census Bureau', 'https://www.census.gov/data/tables/time-series/demo/language-use/2017-2021-lang-tables.html', 'Public domain'],
+  ['Census data', 'UK Office for National Statistics', 'https://www.nomisweb.co.uk/datasets/c2021ts024', 'Open Government Licence v3.0'],
+  ['Census data', 'Australian Bureau of Statistics', 'https://www.abs.gov.au/statistics/people/people-and-communities/cultural-diversity-census/2021', 'CC BY 4.0'],
+  ['Census data', 'Statistics Canada', 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810017501', 'Statistics Canada Open Licence'],
+  ['Census data', 'IBGE', 'https://sidra.ibge.gov.br/tabela/10423', 'Free with credit'],
+  ['Connectivity', 'World Bank', 'https://data.worldbank.org', 'CC BY 4.0'],
+  ['Map areas', 'Glottography', 'https://glottography.github.io', 'CC BY 4.0'],
+  ['Base map', 'Natural Earth', 'https://www.naturalearthdata.com', 'Public domain'],
+  ['Writing samples', 'UDHR in XML', 'https://github.com/eric-muller/udhr', 'None stated'],
+  ['Writing samples', 'Wikisource', 'https://wikisource.org', 'CC BY-SA 4.0'],
+  ['Writing samples', 'Tatoeba', 'https://tatoeba.org', 'CC BY 2.0 FR'],
+  ['Writing samples', 'Wikipedia', 'https://www.wikipedia.org', 'CC BY-SA 4.0'],
+  ['Article 1 recordings', 'Wikimedia Commons', 'https://commons.wikimedia.org/wiki/Category:Audio_recordings_of_Article_1_of_the_Universal_Declaration_of_Human_Rights', 'Various'],
+  ['Article 1 recordings', 'LibriVox', 'https://librivox.org', 'Public domain'],
+];
 // Feedback: who to write to, and the GitHub issue forms
 function feedbackPage() {
   const mail = a => `<a class="email" href="mailto:${a}">${a}</a>`, gh = t => `${REPO_URL}/issues/new?template=${t}`;
