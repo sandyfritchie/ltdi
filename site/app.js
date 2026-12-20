@@ -5393,8 +5393,7 @@ function countFilters() {
   const side = document.getElementById('side'), out = document.getElementById('nfilters');
   if (!out) return;
   const chips = filterChips(side);
-  // the button counts what's in its panel, not Opportunities' menus above the list
-  out.textContent = new Set(chips.filter(c => !(c[0] === 'team' || c[0] === 'effort' || (c[0] === 'prov' && curView() === 'opportunities'))).map(c => c[0])).size;
+  out.textContent = new Set(chips.map(c => c[0])).size;
   drawChips(chips);
   if (curView() !== 'ranking') drawTotals(LANGS.filter(inView));  // the Ranking gives its table's, with its own filters and search
   filtersToAddress();
