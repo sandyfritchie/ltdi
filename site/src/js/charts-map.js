@@ -509,7 +509,9 @@ export function pinBar(bar) {
   const spot = document.createElement('div'); bar.before(spot);
   const update = () => {
     if (!bar.isConnected) { document.removeEventListener('scroll', update, true); removeEventListener('resize', update); return; }
-    const r = spot.getBoundingClientRect(), pin = r.top < topH();  // under the header and bar, which stay at the top
+    // pinned 12px under what stays at the top, once it would scroll above that; not while the panel is shut,
+    // when its place has no position
+    const r = spot.getBoundingClientRect(), pin = !!spot.offsetParent && r.top < topH() + 12;
     if (pin !== bar.classList.contains('stuck')) {
       bar.classList.toggle('stuck', pin);
       spot.style.height = pin ? bar.offsetHeight + 'px' : '';
@@ -518,6 +520,8 @@ export function pinBar(bar) {
   };
   document.addEventListener('scroll', update, true);
   addEventListener('resize', update);
+  // opening or shutting the panel (a class on the box round it) places it afresh
+  const box = bar.closest('.withside'); if (box) new MutationObserver(update).observe(box, { attributes: true, attributeFilter: ['class'] });
   update();
 }
 
