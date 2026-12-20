@@ -494,9 +494,16 @@ function frameMiniMap() {
 // Keep the filters at the top of the window once they scroll up there. Done in script rather than
 // with position: sticky, which stops working when the page is hosted inside a frame or a container
 // that clips overflow; a scroll listener on the document hears whichever element is scrolling.
-// the height of the header and bar at the top of the window, kept in --toph for the styles
-const topH = () => document.querySelector('.top')?.offsetHeight || 0;
-if (window.ResizeObserver && document.querySelector('.top')) new ResizeObserver(() => document.documentElement.style.setProperty('--toph', topH() + 'px')).observe(document.querySelector('.top'));
+// what stays at the top of the window: the header, bar and totals, or on a phone the header alone, held up so
+// only its search box shows (--stickoff); its height kept in --toph for the styles
+const stuckTop = () => { const t = document.querySelector('.top'); return t && getComputedStyle(t).display === 'contents' ? t.querySelector('header') : t; };
+const topH = () => { const e = stuckTop(); return e ? e.offsetHeight + (parseFloat(getComputedStyle(e).top) || 0) : 0; };
+function setTop() {
+  const t = document.querySelector('.top'), h = t.querySelector('header'), root = document.documentElement.style;
+  root.setProperty('--stickoff', -(document.getElementById('go').getBoundingClientRect().top - h.getBoundingClientRect().top - 12) + 'px');
+  root.setProperty('--toph', topH() + 'px');
+}
+if (window.ResizeObserver && document.querySelector('.top')) { const ro = new ResizeObserver(setTop); ro.observe(document.querySelector('.top')); ro.observe(document.querySelector('.top header')); }
 export function pinBar(bar) {
   if (!bar) return;
   const spot = document.createElement('div'); bar.before(spot);

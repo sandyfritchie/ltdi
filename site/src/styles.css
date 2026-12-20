@@ -124,9 +124,14 @@ button.reset[hidden] { display: none; }
 .side .controls button.reset, .side .controls .note { align-self: flex-start; }
 .sidemain { min-width: 0; padding-top: 20px; }
 .sidemain > :first-child { margin-top: 0; }
-/* The header and the bar under it stay at the top of the window while the page scrolls; --toph, their height,
-   set by the page, keeps the filter panel and jumps to a heading clear of them */
-.top { position: sticky; top: 0; z-index: 50; margin-top: -12px; padding-top: 12px; background: var(--bg); }
+/* The header, the bar under it and the totals stay at the top of the window while the page scrolls; on a phone
+   only the search box does (--stickoff, set by the page, hides the rows above it). --toph, the height that
+   stays, keeps the filter panel and jumps to a heading clear of them */
+.top { position: sticky; top: 0; z-index: 50; margin-block: -12px -6px; padding-block: 12px 6px; background: var(--bg); }  /* a little room below the totals */
+@media (max-width: 640px) {
+  .top { display: contents; }
+  header.mast { position: sticky; top: var(--stickoff, 0px); z-index: 50; margin-top: -12px; padding-top: 12px; background: var(--bg); }
+}
 html { scroll-padding-top: calc(var(--toph, 0px) + 8px); }
 /* The row under the header: the filters' menu, or Back on a page without filters, and Reset filters while any are on */
 .subbar { display: flex; align-items: center; gap: 12px; min-height: 40px; border-bottom: 1px solid var(--rule); }
@@ -947,7 +952,8 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: #fff; }
   .wrap { max-width: none; padding: 0; }
-  .top { position: static; margin: 0; padding: 0; }
+  .top, header.mast { position: static; margin-block: 0; padding-top: 0; }
+  .top { padding-bottom: 0; }
   .skip, .topnav, .subbar, .navsearch, #side, .side, .controls, .viewbar, #tip, button:not(.sort, .lp-close, .dt-btn), .chip, .slbtn, .reset, .switch, .player .play, details.more > summary { display: none !important; }
   .more { margin: 0; }
   :is(button.sort, .lp-close, .dt-btn) { pointer-events: none; }  /* column headings and tile headings stay, as text */
