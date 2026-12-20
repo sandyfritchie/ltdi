@@ -219,25 +219,26 @@ COVERAGE = {
 }
 OPEN_HOURS = {"speech_input": 20, "tts": 10}  # this much open speech also counts as an open resource
 
-# The compact form shown on a language's page: what to do, in a few words, and the one figure that matters
+# The compact form shown on a language's page: what to do, in a few words, and the one figure that matters; each on
+# one line of a card (language models as LLMs, the only way "Get listed by ..." fits)
 SHORT = {
     "kb-platform": "More keyboards", "kb-open": "More keyboards", "kb-none": "Design a keyboard",
     "kb-features": "Add predictive text", "asr-vendors": "More speech-to-text", "asr-none": "Build speech-to-text",
-    "asr-measure": "Measure speech-to-text", "asr-improve": "Improve speech-to-text", "mt-improve": "Improve translation",
+    "asr-measure": "Test speech-to-text", "asr-improve": "Better speech-to-text", "mt-improve": "Better translation",
     "asr-collect": "Collect speech data", "tts-vendors": "More text-to-speech", "tts-share": "Build a voice",
-    "mt-vendors": "More translation", "llm-measure": "Benchmark language models",
-    "llm-apps": "Get listed by language models", "llm-improve": "Improve language models", "llm-reading": "Add it to Belebele",
+    "mt-vendors": "More translation", "llm-measure": "Benchmark LLMs",
+    "llm-apps": "Get listed by LLMs", "llm-improve": "Better LLMs", "llm-reading": "Add it to Belebele",
     "cldr": "Complete CLDR", "text-collect": "Collect text", "ui-platforms": "Translate interfaces",
     "ui-community": "More interfaces", "ui-none": "Translate an interface",
     "ocr-vendors": "More text recognition", "ocr-open": "More text recognition", "ocr-collect": "Build text recognition",
     "proof-vendors": "More spell-checkers", "proof-share": "More spell-checkers", "proof-build": "Build a spell-checker",
-    "va-vendors": "More assistants", "va-ready": "Build an assistant", "va-none": "Build an assistant", "llm-none": "Build a language model",
+    "va-vendors": "More assistants", "va-ready": "Build an assistant", "va-none": "Build an assistant", "llm-none": "Build an LLM",
     "lid-none": "Add to language ID",
     "wiki-community": "Grow Wikipedia", "document": "Document it",
     "kb-first": "Design a keyboard", "asr-first": "Build speech-to-text",
     "tts-first": "Build a voice", "mt-first": "Build translation",
-    "llm-first": "Build a language model", "va-first": "Build an assistant",
-    "mt-variety": "Adapt translation", "llm-variety": "Adapt language models", "kb-variety": "Adapt a keyboard",
+    "llm-first": "Build an LLM", "va-first": "Build an assistant",
+    "mt-variety": "Adapt translation", "llm-variety": "Adapt LLMs", "kb-variety": "Adapt a keyboard",
 }
 # Data cards whose title states the gap ("Only 13 hours of open speech data found")
 TITLE_GAP = {"asr-collect", "text-collect", "wiki-community", "ocr-collect"}
@@ -245,7 +246,7 @@ TITLE_GAP = {"asr-collect", "text-collect", "wiki-community", "ocr-collect"}
 # Where an open model already exists, the step is bringing it to every platform, not building the first
 SHORT_OPEN = {"asr-none": ("speech_input", "More speech-to-text"),
               "tts-share": ("tts", "More text-to-speech"),
-              "llm-none": ("llm", "More language models")}
+              "llm-none": ("llm", "More LLMs")}
 
 
 # Effort, as a T-shirt size, from what the open world already offers for the language: open models,
