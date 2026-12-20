@@ -128,6 +128,8 @@ button.reset[hidden] { display: none; }
    only the search box does (--stickoff, set by the page, hides the rows above it). --toph, the height that
    stays, keeps the filter panel and jumps to a heading clear of them */
 .top { position: sticky; top: 0; z-index: 50; margin-block: -12px -6px; padding-block: 12px 6px; background: var(--bg); }  /* a little room below the totals */
+/* its background across the whole window, over Home's tint (a shadow, so the page doesn't get wider) */
+.top, header.mast { box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
 @media (max-width: 640px) {
   .top { display: contents; }
   header.mast { position: sticky; top: var(--stickoff, 0px); z-index: 50; margin-top: -12px; padding-top: 12px; background: var(--bg); }
@@ -952,7 +954,7 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: #fff; }
   .wrap { max-width: none; padding: 0; }
-  .top, header.mast { position: static; margin-block: 0; padding-top: 0; }
+  .top, header.mast { position: static; margin-block: 0; padding-top: 0; box-shadow: none; clip-path: none; }
   .top { padding-bottom: 0; }
   .skip, .topnav, .subbar, .navsearch, #side, .side, .controls, .viewbar, #tip, button:not(.sort, .lp-close, .dt-btn), .chip, .slbtn, .reset, .switch, .player .play, details.more > summary { display: none !important; }
   .more { margin: 0; }
