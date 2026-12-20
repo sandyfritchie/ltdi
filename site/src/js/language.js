@@ -194,7 +194,7 @@ function svcTile(id, facts, l, rated) {  // a language's own support only: a wri
   const lo = !on && LISTED_ONLY.has(id);  // an app's language setting: absence isn't a gap
   const measured = ['% of English', 'accuracy', 'chrF', 'chrF++', UNIT_MT].includes(f.unit);
   // figures, features and levels are in "Sources", not on the tile; hover still has the source
-  const hover = [f.source, lo ? 'Not in the app\u2019s language setting. Because the assistant may still work in unlisted languages, this is omitted rather than counted as missing.' : ''].filter(Boolean).join('\n');
+  const hover = [f.source, lo ? 'Not in the app\u2019s language setting. Because the assistant may still work in unlisted languages, this is left blank instead of marked as missing.' : ''].filter(Boolean).join('\n');
   const res = measured && on ? result(f) : '';
   // how good it is for the language, where the technology has labels: the label and the figure it's set by
   const m = l.qm[id];

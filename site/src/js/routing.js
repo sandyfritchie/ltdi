@@ -51,7 +51,7 @@ function notFound(raw) {
     .sort((a, b) => (b.speakers || 0) - (a.speakers || 0)).slice(0, 8) : [];
   $('#view').innerHTML = `<section class="chart">
     <h2 class="plan-h">${raw != null ? 'Language not found' : 'Page not found'}</h2>
-    <p class="sub">${raw != null ? `No language matches <b>${esc(q || raw)}</b>. Language URLs use BCP 47 codes—ISO 639-1 where available (like <a href="/language/yo">/language/yo</a> for Yoruba), otherwise ISO 639-3—or a language name.`
+    <p class="sub">${raw != null ? `No language matches <b>${esc(q || raw)}</b>. Language URLs use BCP 47 codes (ISO 639-1 where available, like <a href="/language/yo">/language/yo</a> for Yoruba, otherwise ISO 639-3) or a language name.`
       : `Nothing exists at <span class="code">${esc(location.pathname)}</span>.`} Use the search box above to find any language.</p>
     ${near.length ? `<h3 class="panel-h">Did you mean:</h3><ul class="rel-list">${near.map(l => `<li><a href="${LH(l.code)}">${esc(l.name)}</a> <span class="code">${l.code}</span> ${tierChip(l)}</li>`).join('')}</ul>` : ''}
     <p class="note"><a href="/#ranking">View all languages</a></p></section>`;
