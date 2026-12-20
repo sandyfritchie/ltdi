@@ -588,10 +588,10 @@ function regionFrame() {
 }
 // After a view redraws itself, open its drop-down again so several boxes can be ticked in a row
 document.addEventListener('click', e => {
-  document.querySelectorAll('details.msel[open], details.info[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+  document.querySelectorAll('details.msel[open], details.info[open], details.keydrop[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') document.querySelectorAll('details.msel[open], details.info[open]').forEach(d => { d.open = false; d.querySelector('summary')?.focus(); });
+  if (e.key === 'Escape') document.querySelectorAll('details.msel[open], details.info[open], details.keydrop[open]').forEach(d => { d.open = false; d.querySelector('summary')?.focus(); });
 });
 // A small "i" after a fact, opening a note about it (where its figures come from, how it's counted)
 function infoTip(label, html) {
@@ -1181,14 +1181,14 @@ function notHere() {
 }
 // The key for the last column: opportunities, or the chosen provider's support
 const rankKey = () => provider === 'All'
-  ? `<span class="hide-sm">Technologies:</span>
-      <span class="hide-sm"><span class="pv-i on">${TICON.tts}</span>Offered</span>
-      <span class="hide-sm"><span class="pv-i pale">${TICON.tts}</span>Open source only</span>
-      <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>None found</span>`
-  : `<span class="hide-sm">${esc(PROV_ALL[provider])}:</span>
-      <span class="hide-sm"><span class="pv-i on">${TICON.tts}</span>Offered</span>
-      <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
-      <span class="hide-sm"><span class="pv-i na">${TICON.tts}</span>No service</span>`;
+  ? `<span>Technologies:</span>
+      <span><span class="pv-i on">${TICON.tts}</span>Offered</span>
+      <span><span class="pv-i pale">${TICON.tts}</span>Open source only</span>
+      <span><span class="pv-i off">${TICON.tts}</span>None found</span>`
+  : `<span>${esc(PROV_ALL[provider])}:</span>
+      <span><span class="pv-i on">${TICON.tts}</span>Offered</span>
+      <span><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
+      <span><span class="pv-i na">${TICON.tts}</span>No service</span>`;
 function ranking() {
   $('#view').innerHTML = `<div class="controls">
       ${filterBar('')}
@@ -1196,19 +1196,19 @@ function ranking() {
       ${providerSelect('rpsel')}
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
     </div>
-    <div class="legend">
-      <span id="rkey" class="rkey">${rankKey()}</span>
-      <span class="qkey hide-sm">${qualityKey}</span>
-      <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
-    </div>
-    <div class="legend tkey hide-sm">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}
-      <button type="button" class="dlink" id="rk-csv">Download CSV</button></div>
     <div class="tablebox"><table class="ranktab">
       <thead><tr id="rankhead"></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <div id="rankmore"></div>
 `;
+  // on the totals line under the bar: the key, in a drop-down, then the switch and the download at its end
+  $('#totmore').innerHTML = `<details class="keydrop"><summary>Key${CHEV}</summary><div class="keypop">
+      <div class="legend"><span id="rkey" class="rkey">${rankKey()}</span></div>
+      <div class="legend">${qualityKey}</div>
+      <div class="legend tkey">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</div></div></details>
+    <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
+    <button type="button" class="dlink hide-sm" id="rk-csv">Download CSV</button>`;
   let drawn = 0, inTable = [];
   const draw = async () => {
     const seq = ++drawn;
@@ -5254,6 +5254,7 @@ function sidebarize() {
     // the tool's name, as the page's heading, where the bar has the filters (pages with Back have their own)
     const name = $('#pagename'); name.textContent = filters ? TOOL_NAMES[curView()] || '' : ''; name.hidden = !name.textContent;
     $('#totals').hidden = !filters;
+    if (curView() !== 'ranking') $('#totmore').innerHTML = '';  // the Ranking's key, switch and download
     if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
     else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
   }
@@ -5387,7 +5388,7 @@ function countFilters() {
 }
 // The languages in view, the people who speak them and those online: "1,234 languages · 410M people · 220M online"
 function drawTotals(ls) {
-  const t = $('#totals');
+  const t = $('#totnums');
   if (!t) return;
   const [ppl, on] = peopleIn(ls);
   t.innerHTML = `<b>${ls.length.toLocaleString()}</b> ${ls.length === 1 ? 'language' : 'languages'} · <b>${people(ppl)}</b> people · <b>${people(on)}</b> online`;

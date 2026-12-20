@@ -166,6 +166,7 @@ function sidebarize() {
     // the tool's name, as the page's heading, where the bar has the filters (pages with Back have their own)
     const name = $('#pagename'); name.textContent = filters ? TOOL_NAMES[curView()] || '' : ''; name.hidden = !name.textContent;
     $('#totals').hidden = !filters;
+    if (curView() !== 'ranking') $('#totmore').innerHTML = '';  // the Ranking's key, switch and download
     if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
     else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
   }
@@ -299,7 +300,7 @@ function countFilters() {
 }
 // The languages in view, the people who speak them and those online: "1,234 languages · 410M people · 220M online"
 export function drawTotals(ls) {
-  const t = $('#totals');
+  const t = $('#totnums');
   if (!t) return;
   const [ppl, on] = peopleIn(ls);
   t.innerHTML = `<b>${ls.length.toLocaleString()}</b> ${ls.length === 1 ? 'language' : 'languages'} · <b>${people(ppl)}</b> people · <b>${people(on)}</b> online`;

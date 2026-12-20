@@ -240,10 +240,10 @@ export function regionFrame() {
 }
 // After a view redraws itself, open its drop-down again so several boxes can be ticked in a row
 document.addEventListener('click', e => {
-  document.querySelectorAll('details.msel[open], details.info[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+  document.querySelectorAll('details.msel[open], details.info[open], details.keydrop[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') document.querySelectorAll('details.msel[open], details.info[open]').forEach(d => { d.open = false; d.querySelector('summary')?.focus(); });
+  if (e.key === 'Escape') document.querySelectorAll('details.msel[open], details.info[open], details.keydrop[open]').forEach(d => { d.open = false; d.querySelector('summary')?.focus(); });
 });
 // A small "i" after a fact, opening a note about it (where its figures come from, how it's counted)
 export function infoTip(label, html) {

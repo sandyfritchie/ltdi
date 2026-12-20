@@ -211,9 +211,21 @@ button.reset[hidden] { display: none; }
 @media (max-width: 700px) { .fchips > * { display: none; } }
 .subbar[hidden] { display: none; }
 /* under the bar: the languages the page shows, and their speakers and people online, as the filters change */
-.totals { margin: 6px 0 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.totals { display: flex; align-items: center; gap: 16px; min-height: 32px; margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+#totnums { min-width: 0; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .totals b { color: var(--ink); font-weight: 650; }
 .totals[hidden] { display: none; }
+/* the Ranking's: its key in a drop-down beside the totals; the switch and the download at the line's end */
+.totmore { flex: 1; display: flex; align-items: center; gap: 18px; }
+.totmore .keysw { margin-left: auto; color: var(--ink); font-size: 14px; }
+.totmore .dlink { margin-left: 0; }
+.keydrop { position: relative; }
+.keydrop summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--ink); }
+.keydrop summary::-webkit-details-marker { display: none; }
+.keydrop[open] summary .chev { transform: rotate(180deg); }
+.keypop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; width: min(620px, calc(100vw - 32px)); display: grid; gap: 10px; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, .12); }
+.keypop .legend { margin: 0; }
 .sidetoggle { font: 700 15px var(--font-display); font-stretch: 90%; line-height: normal; padding: 8px 6px; margin: 0 0 0 -6px;
   border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
 .sidetoggle svg { vertical-align: baseline; }

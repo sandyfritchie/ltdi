@@ -7,7 +7,7 @@ import {
   COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, narrowed, prio, pruneCountries, rankLabel,
   rankTitle, regionPicker, peopleIn, regionSel, vOn, vSpk, weight, wireCountries, filterBar, setRefilter, anyFilter, clearFilters
 } from './opportunities.js';
-import { PROV_ALL, SVC, TICON, famName } from './language.js';
+import { PROV_ALL, SVC, TICON, famName, CHEV } from './language.js';
 import { TIERC, mainIds, ownOffers, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
 import { drawTotals } from './routing.js';
 let query = '', rankAll = false, rankShown = 100, sortBy = 'rank', sortDir = 1, sortChosen = false;  // until a column is chosen: by rank, or by speakers with a region or country chosen
@@ -337,14 +337,14 @@ function notHere() {
 }
 // The key for the last column: opportunities, or the chosen provider's support
 const rankKey = () => provider === 'All'
-  ? `<span class="hide-sm">Technologies:</span>
-      <span class="hide-sm"><span class="pv-i on">${TICON.tts}</span>Offered</span>
-      <span class="hide-sm"><span class="pv-i pale">${TICON.tts}</span>Open source only</span>
-      <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>None found</span>`
-  : `<span class="hide-sm">${esc(PROV_ALL[provider])}:</span>
-      <span class="hide-sm"><span class="pv-i on">${TICON.tts}</span>Offered</span>
-      <span class="hide-sm"><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
-      <span class="hide-sm"><span class="pv-i na">${TICON.tts}</span>No service</span>`;
+  ? `<span>Technologies:</span>
+      <span><span class="pv-i on">${TICON.tts}</span>Offered</span>
+      <span><span class="pv-i pale">${TICON.tts}</span>Open source only</span>
+      <span><span class="pv-i off">${TICON.tts}</span>None found</span>`
+  : `<span>${esc(PROV_ALL[provider])}:</span>
+      <span><span class="pv-i on">${TICON.tts}</span>Offered</span>
+      <span><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
+      <span><span class="pv-i na">${TICON.tts}</span>No service</span>`;
 export function ranking() {
   $('#view').innerHTML = `<div class="controls">
       ${filterBar('')}
@@ -352,19 +352,19 @@ export function ranking() {
       ${providerSelect('rpsel')}
       <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
     </div>
-    <div class="legend">
-      <span id="rkey" class="rkey">${rankKey()}</span>
-      <span class="qkey hide-sm">${qualityKey}</span>
-      <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
-    </div>
-    <div class="legend tkey hide-sm">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}
-      <button type="button" class="dlink" id="rk-csv">Download CSV</button></div>
     <div class="tablebox"><table class="ranktab">
       <thead><tr id="rankhead"></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
     <div id="rankmore"></div>
 `;
+  // on the totals line under the bar: the key, in a drop-down, then the switch and the download at its end
+  $('#totmore').innerHTML = `<details class="keydrop"><summary>Key${CHEV}</summary><div class="keypop">
+      <div class="legend"><span id="rkey" class="rkey">${rankKey()}</span></div>
+      <div class="legend">${qualityKey}</div>
+      <div class="legend tkey">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</div></div></details>
+    <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
+    <button type="button" class="dlink hide-sm" id="rk-csv">Download CSV</button>`;
   let drawn = 0, inTable = [];
   const draw = async () => {
     const seq = ++drawn;
