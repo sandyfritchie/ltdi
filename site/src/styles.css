@@ -171,7 +171,9 @@ html { scroll-padding-top: calc(var(--toph, 0px) + 8px); }
 .keydrop[open] summary .chev { transform: rotate(180deg); }
 .keypop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; width: min(680px, calc(100vw - 32px)); padding: 12px 14px;
   display: grid; grid-template-columns: max-content 1fr; gap: 10px 16px; align-items: start;  /* titles, then their values, lined up on the left */
-  background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, .12); font-size: 12px; }
+  border: 1px solid var(--rule); border-radius: 8px; font-size: 12px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px -12px rgba(0,0,0,.3); }  /* translucent, as the filter panel */
 .keypop .kt { color: var(--muted); line-height: 20px; }
 .keypop .kv { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--ink); }  /* the values as the quality marks' */
 .keypop .kv > span { display: inline-flex; align-items: center; gap: 6px; line-height: 20px; }
