@@ -54,7 +54,7 @@
     --prov-anthropic: #8fd3f5; --prov-apple: #3fb59a; --prov-openai: #6e7b88; --prov-microsoft: #f5d86a; --prov-meta: #f08c45; --prov-google: #d9505e; --prov-deepl: #f1a3c8; --prov-mistral: #3d6fd1; --prov-alibaba: #a8663a; --prov-amazon: #8fcf5a; --prov-open: #c3b28f; --prov-elevenlabs: #b43b7d; --prov-speechmatics: #4169b1; --prov-abbyy: #bf3a3a; --prov-cohere: #497263; --prov-xai: #7160a7; --prov-samsung: #425ae7; --prov-intron: #8254a8; --prov-tilde: #62a9be; --prov-reverie: #e09c5a; --prov-lesan: #7fb87c; --prov-mcgill: #b5647f;
 }
 body { background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font-body); }
-.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 64px;
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 0 64px;  /* the header starts at the window's top, where it stays */
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 a { color: var(--accent); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, tr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -127,14 +127,15 @@ button.reset[hidden] { display: none; }
 /* The header, the bar under it and the totals stay at the top of the window while the page scrolls; on a phone
    only the search box does (--stickoff, set by the page, hides the rows above it). --toph, the height that
    stays, keeps the filter panel and jumps to a heading clear of them */
-.top { position: sticky; top: 0; z-index: 50; margin-block: -12px -6px; padding-block: 12px 6px; background: var(--bg); }  /* a little room below the totals */
+.top { position: sticky; top: 0; z-index: 50; margin-block: -8px -6px; padding-block: 12px 6px;  /* -8px: the body's margin, so it starts where it stays */
+   background: var(--bg); }  /* a little room below the totals */
 /* its background across the whole window, over Home's tint: a layer behind it, widened by a shadow so the page
    doesn't get wider, and clipped to its height on that layer alone, so its menus still open below it */
 .top::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
 @media (max-width: 640px) { .top::before { content: none; } header.mast::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); } }
 @media (max-width: 640px) {
   .top { display: contents; }
-  header.mast { position: sticky; top: var(--stickoff, 0px); z-index: 50; margin-top: -12px; padding-top: 12px; background: var(--bg); }
+  header.mast { position: sticky; top: var(--stickoff, 0px); z-index: 50; margin-top: -8px; padding-top: 12px; background: var(--bg); }
 }
 html { scroll-padding-top: calc(var(--toph, 0px) + 8px); }
 /* The row under the header: the filters' menu, or Back on a page without filters, and Reset filters while any are on */
