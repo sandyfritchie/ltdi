@@ -808,10 +808,11 @@ details.more > .dgrid { margin-top: 10px; }
 .tools > summary::-webkit-details-marker { display: none; }
 .tools[open] > summary svg { transform: rotate(180deg); }
 .toolmenu { position: absolute; z-index: 50; right: 0; top: calc(100% + 8px); min-width: 12em; display: grid; padding: 6px;
-  background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+  border: 1px solid var(--rule); border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px -12px rgba(0,0,0,.3); }  /* translucent, as the filter panel */
 .toolmenu a { padding: 8px 12px; border-radius: 6px; color: var(--ink); text-decoration: none; font: 600 15px var(--font-body); }
-.toolmenu a:hover { background: var(--bg); }
-.toolmenu a[aria-current="page"] { background: var(--bg); }
+.toolmenu a:hover, .toolmenu a[aria-current="page"] { background: color-mix(in srgb, var(--ink) 8%, transparent); }  /* shows on the see-through menu */
 /* a phone: the title, Tools and About on one row, the search box across the next */
 @media (max-width: 640px) {
   header.mast { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
