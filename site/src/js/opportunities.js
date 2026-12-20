@@ -292,6 +292,9 @@ function oppGroup(g) {
 }
 
 let team = 'all', effort = 'all', shownGroups = GROUPS_SHOWN, docAll = false;
+// for the bar's chips, which take a team or an effort off
+export const oppTeamEffort = () => [team, effort];
+export function setOppTeamEffort(t, e) { team = t; effort = e; }
 // Effort, from what's openly available (ltdi.opportunities EFFORT): the letters on the cards
 const EFFORTS = { S: 'Small effort', M: 'Medium effort', L: 'Large effort', XL: 'Very large effort' };
 let withVarieties = false;  // varieties whose speakers write a major standard (Egyptian Arabic, Wu): off by default, as on the Plan page
@@ -328,21 +331,23 @@ export async function opportunities(lang) {
   const tcount = Object.fromEntries(Object.keys(TEAMS).map(k => [k, forTeams.filter(x => x.o.teams.includes(k)).length]));
   const ecount = Object.fromEntries(Object.keys(EFFORTS).map(k => [k, forEfforts.filter(x => x.o.size === k).length]));
   const groups = oppGroups(byTeam, !!focus), shown = groups.slice(0, shownGroups);
-  const filtered = anyFilter() && !focus;
+  const filtered = (anyFilter() || provider !== 'All' || team !== 'all' || effort !== 'all') && !focus;
+  // the provider, team and effort menus: in the filter panel with the rest, or, for one language (no panel),
+  // above its list
+  const menus = `${providerSelect('opsel')}
+      <select id="tmsel" aria-label="Team focus"><option value="all">Every team (${forTeams.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k] || team === k).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
+      <select id="efsel" aria-label="Effort"><option value="all">Any effort (${forEfforts.length.toLocaleString()})</option>${Object.entries(EFFORTS).map(([k, t]) => `<option value="${k}"${effort === k ? ' selected' : ''}>${t} (${ecount[k].toLocaleString()})</option>`).join('')}</select>`;
   $('#view').innerHTML = `
-    ${focus ? '' : `<div class="controls">
+    ${focus ? `<div class="viewbar">${menus}
+      <button type="button" class="dlink hide-sm" id="op-csv">Download CSV</button></div>` : `<div class="controls">
       ${filterBar('o')}
+      ${menus}
       <button type="button" class="reset" id="oresetf"${filtered ? '' : ' hidden'}>Reset filters</button>
     </div>`}
-    <div class="viewbar">
-      ${providerSelect('opsel')}
-      <select id="tmsel" aria-label="Team focus"><option value="all">Every team (${forTeams.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k] || team === k).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
-      <select id="efsel" aria-label="Effort"><option value="all">Any effort (${forEfforts.length.toLocaleString()})</option>${Object.entries(EFFORTS).map(([k, t]) => `<option value="${k}"${effort === k ? ' selected' : ''}>${t} (${ecount[k].toLocaleString()})</option>`).join('')}</select>
-      ${focus ? '' : `<label class="switch"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>`}
-      <button type="button" class="dlink hide-sm" id="op-csv">Download CSV</button>
-    </div>
     ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">No opportunities match these filters.</p>'}
     ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button type="button" class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button type="button" class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
+  if (!focus) $('#totmore').innerHTML = `<label class="switch keysw"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
+    <button type="button" class="dlink hide-sm" id="op-csv">Download CSV</button>`;
   if ($('#op-var')) $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   // every opportunity the filters and menus leave in, in the list's order
   $('#op-csv').onclick = () => download(csvText([['rank', 'language', 'code', 'opportunity', 'teams', 'effort', 'priority', 'page'],
@@ -350,7 +355,7 @@ export async function opportunities(lang) {
       prio(x.o).toFixed(3), new URL('#opp-' + x.o.id, location.href).href])]), `ltdi-opportunities${focus ? '-' + focus.code : ''}.csv`);
   $('#tmsel').onchange = e => { team = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#efsel').onchange = e => { effort = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
-  if ($('#oresetf')) $('#oresetf').onclick = () => { clearFilters(); shownGroups = GROUPS_SHOWN; docAll = false;
+  if ($('#oresetf')) $('#oresetf').onclick = () => { clearFilters(); setProvider('All'); team = 'all'; effort = 'all'; shownGroups = GROUPS_SHOWN; docAll = false;
     opportunities(lang); };
   wireFilters('o', () => { shownGroups = GROUPS_SHOWN; docAll = false; return opportunities(lang); });
   $('#opsel').onchange = e => { setProvider(e.target.value); team = 'all'; effort = 'all'; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };

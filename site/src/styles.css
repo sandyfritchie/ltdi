@@ -146,9 +146,10 @@ button.reset[hidden] { display: none; }
 .totals b { color: var(--ink); font-weight: 650; }
 .totals[hidden] { display: none; }
 /* the Ranking's: its key in a drop-down beside the totals; the switch and the download at the line's end */
-.totmore { flex: 1; display: flex; align-items: center; gap: 18px; }
-.totmore .keysw { margin-left: auto; color: var(--ink); font-size: 14px; }
+.totmore { flex: 1; min-width: 0; display: flex; align-items: center; gap: 18px; }
+.totmore .keysw { margin-left: auto; color: var(--ink); font-size: 14px; white-space: normal; }  /* the long label wraps on a narrow phone */
 .totmore .dlink { margin-left: 0; }
+@media (max-width: 640px) { .totals { flex-wrap: wrap; } .totmore { flex-basis: 100%; } }  /* a phone: the switch under the totals */
 .keydrop { position: relative; }
 .keydrop summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--ink); }
 .keydrop summary::-webkit-details-marker { display: none; }
@@ -921,6 +922,7 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 
 /* Quality: the same columns, in the same widths, for every technology */
 .qtab { min-width: 1000px; } .qtab .pc-lang { width: 7.25rem; } .qtab .pc-code { width: 40px; } .qtab .qt-spk { width: 66px; } .qtab .qt-prov { width: 88px; } .qtab .qt-svc { width: 140px; }
+.qtab thead th { height: 49px; box-sizing: border-box; }  /* two lines' room for every technology's headings, so changing it doesn't move the table */
 .qtab .qt-s { width: 82px; } .qtab .qt-s2 { width: 110px; } .qtab .qt-ci { width: 40px; } .qtab .qt-q { width: 64px; } .qtab .qt-test { width: 70px; } .qtab .qt-date { width: 80px; }
 .plantab.qtab th, .plantab.qtab td { padding-left: 6px; padding-right: 6px; } .plantab.qtab th:first-child, .plantab.qtab td:first-child { padding-left: 12px; }
 .qtab td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; } .qtab td.pc-ln a { display: block; overflow: hidden; text-overflow: ellipsis; }

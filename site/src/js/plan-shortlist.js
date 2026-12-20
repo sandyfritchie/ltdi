@@ -14,7 +14,7 @@ import { levelOf } from './charts-map.js';
 import { filterParams } from './routing.js';
 const PLAN_TECHS = ['speech_input', 'tts', 'mt', 'llm', 'keyboard', 'interface', 'ocr', 'proofing', 'assistant'];
 const PLAN_VOICE = new Set(['speech_input', 'tts', 'assistant']);
-let plan = { t: 'speech_input', from: 'under', picked: false, codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, n: 100 };
+let plan = { t: 'llm', from: 'under', picked: false, codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, n: 100 };
 // The data target: how much open data each language should have, in the unit the Open data column counts
 // for the technology
 const PLAN_TARGETS = {

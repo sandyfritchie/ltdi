@@ -337,7 +337,7 @@ function notHere() {
 }
 // The key for the last column: opportunities, or the chosen provider's support
 // The key's availability row: across all providers, or one provider's (its title the provider's name)
-const rankKeyTitle = () => provider === 'All' ? 'Availability:' : `${esc(PROV_ALL[provider])}:`;
+const rankKeyTitle = () => provider === 'All' ? 'Availability' : esc(PROV_ALL[provider]);
 const rankKey = () => provider === 'All'
   ? `<span><span class="pv-i on">${TICON.tts}</span>Offered</span>
       <span><span class="pv-i pale">${TICON.tts}</span>Open source only</span>
@@ -360,9 +360,9 @@ export function ranking() {
 `;
   // on the totals line under the bar: the key, in a drop-down, then the switch and the download at its end
   $('#totmore').innerHTML = `<details class="keydrop"><summary>Key${CHEV}</summary><div class="keypop">
-      <span class="kt">Technologies:</span><span class="kv tkey">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</span>
+      <span class="kt">Technologies</span><span class="kv tkey">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</span>
       <span class="kt" id="rkeyt">${rankKeyTitle()}</span><span class="kv" id="rkey">${rankKey()}</span>
-      <span class="kt">Quality:</span><span class="kv">${['good', 'fair', 'low'].map(qualityMark).join('')}</span></div></details>
+      <span class="kt">Quality</span><span class="kv">${['good', 'fair', 'low'].map(qualityMark).join('')}</span></div></details>
     <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
     <button type="button" class="dlink hide-sm" id="rk-csv">Download CSV</button>`;
   let drawn = 0, inTable = [];

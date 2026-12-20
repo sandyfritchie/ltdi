@@ -264,7 +264,7 @@ function mapSection() {
   const outside = !C && regionSel.size ? Object.entries(GEO.basemap.countries || {})
     .filter(([c]) => !countryInRegions(c)).map(([, f]) => f.outline).join('') : '';
   return `<section class="chart">
-    <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><label class="switch"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish, Portuguese and Arabic</label>${toggle}</div></div>
+    ${toggle ? `<div class="maphead"><div class="mapopts">${toggle}</div></div>` : ''}
     <div class="legend map" style="${keyCols()}">${legend}</div>
     <div class="mapwrap"><div class="mapctl">
         <button type="button" id="zin" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="zreset" class="reset" aria-label="Reset zoom" title="Reset">⟲</button>
@@ -797,6 +797,8 @@ export function mapPage() {
   $('#view').innerHTML = `<div class="controls">${filterBar('m')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
       <button type="button" class="reset" id="mresetf"${!anyFilter() && !mapFocus ? ' hidden' : ''}>Reset filters</button></div>
     ${mapSection()}`;
+  // on the totals line under the bar, at its end
+  $('#totmore').innerHTML = `<label class="switch keysw"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish, Portuguese and Arabic</label>`;
   bindTips($('#view'));
   bindMap();
   wireFilters('m', k => { if (k === 'reg' || k === 'ctry') mapView = null; mapPage(); });

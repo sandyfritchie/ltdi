@@ -4,7 +4,7 @@ import {
 } from './core.js';
 import {
   COUNTRY_NAMES, regionsFromParam, countrySel, famScriptFromParams, famScriptParams, famSel, oppDetail, oppFromHash, oppParams, scriptSel, opportunities, pruneCountries,
-  regionSel, FAMILIES, SCRIPTS, refilter, inView, peopleIn
+  regionSel, FAMILIES, SCRIPTS, refilter, inView, peopleIn, oppTeamEffort, setOppTeamEffort
 } from './opportunities.js';
 import {
   TIER_LABEL, altNames, ranking, setSpkRange, setTechRules, spkMax, spkMin, techRules, tierSel, RULE_TEXT, TECH_SHORT, spkRangeText, SPK_BANDS, spkBandLabel, spkSel
@@ -166,7 +166,7 @@ function sidebarize() {
     // the tool's name, as the page's heading, where the bar has the filters (pages with Back have their own)
     const name = $('#pagename'); name.textContent = filters ? TOOL_NAMES[curView()] || '' : ''; name.hidden = !name.textContent;
     $('#totals').hidden = !filters;
-    if (curView() !== 'ranking') $('#totmore').innerHTML = '';  // the Ranking's key, switch and download
+    if (!['ranking', 'map', 'opportunities'].includes(curView())) $('#totmore').innerHTML = '';  // those pages' key, switches and downloads
     if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
     else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
   }
@@ -256,6 +256,10 @@ function filterChips(side) {
   if (hasTech) techRules.forEach((st, k) => out.push(['tech', k, `${TECH_SHORT[k] || k}: ${RULE_TEXT[st]}`]));
   if (has('spksel')) { SPK_BANDS.forEach(([k]) => { if (spkSel.has(k)) out.push(['spkb', k, spkBandLabel(k)]); }); if (spkMin || spkMax) out.push(['spk', '', spkRangeText()]); }
   if (ps && provider !== 'All') out.push(['prov', provider, ps.selectedOptions[0] ? ps.selectedOptions[0].textContent : provider]);
+  // Opportunities' team and effort menus, named as they are, without their counts
+  const [team, effort] = oppTeamEffort(), named = id => (has(id).selectedOptions[0]?.textContent || '').replace(/ \([\d,]+\)$/, '');
+  if (has('tmsel') && team !== 'all') out.push(['team', team, named('tmsel')]);
+  if (has('efsel') && effort !== 'all') out.push(['effort', effort, named('efsel')]);
   return out;
 }
 function drawChips(chips) {
@@ -281,6 +285,8 @@ $('#fchips').onclick = async e => {
   else if (k === 'tech') techRules.delete(v);
   else if (k === 'spk') setSpkRange(0, 0);
   else if (k === 'spkb') spkSel.delete(v);
+  else if (k === 'team') setOppTeamEffort('all', oppTeamEffort()[1]);
+  else if (k === 'effort') setOppTeamEffort(oppTeamEffort()[0], 'all');
   else if (k === 'prov') setProvider('All');
   const y = scrollY;
   if (refilter) await refilter(k);

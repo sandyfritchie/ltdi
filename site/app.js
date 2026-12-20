@@ -640,6 +640,9 @@ function oppGroup(g) {
 }
 
 let team = 'all', effort = 'all', shownGroups = GROUPS_SHOWN, docAll = false;
+// for the bar's chips, which take a team or an effort off
+const oppTeamEffort = () => [team, effort];
+function setOppTeamEffort(t, e) { team = t; effort = e; }
 // Effort, from what's openly available (ltdi.opportunities EFFORT): the letters on the cards
 const EFFORTS = { S: 'Small effort', M: 'Medium effort', L: 'Large effort', XL: 'Very large effort' };
 let withVarieties = false;  // varieties whose speakers write a major standard (Egyptian Arabic, Wu): off by default, as on the Plan page
@@ -676,21 +679,23 @@ async function opportunities(lang) {
   const tcount = Object.fromEntries(Object.keys(TEAMS).map(k => [k, forTeams.filter(x => x.o.teams.includes(k)).length]));
   const ecount = Object.fromEntries(Object.keys(EFFORTS).map(k => [k, forEfforts.filter(x => x.o.size === k).length]));
   const groups = oppGroups(byTeam, !!focus), shown = groups.slice(0, shownGroups);
-  const filtered = anyFilter() && !focus;
+  const filtered = (anyFilter() || provider !== 'All' || team !== 'all' || effort !== 'all') && !focus;
+  // the provider, team and effort menus: in the filter panel with the rest, or, for one language (no panel),
+  // above its list
+  const menus = `${providerSelect('opsel')}
+      <select id="tmsel" aria-label="Team focus"><option value="all">Every team (${forTeams.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k] || team === k).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
+      <select id="efsel" aria-label="Effort"><option value="all">Any effort (${forEfforts.length.toLocaleString()})</option>${Object.entries(EFFORTS).map(([k, t]) => `<option value="${k}"${effort === k ? ' selected' : ''}>${t} (${ecount[k].toLocaleString()})</option>`).join('')}</select>`;
   $('#view').innerHTML = `
-    ${focus ? '' : `<div class="controls">
+    ${focus ? `<div class="viewbar">${menus}
+      <button type="button" class="dlink hide-sm" id="op-csv">Download CSV</button></div>` : `<div class="controls">
       ${filterBar('o')}
+      ${menus}
       <button type="button" class="reset" id="oresetf"${filtered ? '' : ' hidden'}>Reset filters</button>
     </div>`}
-    <div class="viewbar">
-      ${providerSelect('opsel')}
-      <select id="tmsel" aria-label="Team focus"><option value="all">Every team (${forTeams.length.toLocaleString()})</option>${Object.entries(TEAMS).filter(([k]) => tcount[k] || team === k).map(([k, t]) => `<option value="${k}"${team === k ? ' selected' : ''}>${esc(t)} (${tcount[k].toLocaleString()})</option>`).join('')}</select>
-      <select id="efsel" aria-label="Effort"><option value="all">Any effort (${forEfforts.length.toLocaleString()})</option>${Object.entries(EFFORTS).map(([k, t]) => `<option value="${k}"${effort === k ? ' selected' : ''}>${t} (${ecount[k].toLocaleString()})</option>`).join('')}</select>
-      ${focus ? '' : `<label class="switch"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>`}
-      <button type="button" class="dlink hide-sm" id="op-csv">Download CSV</button>
-    </div>
     ${shown.length ? `<div class="opp-list">${shown.map(oppGroup).join('')}</div>` : '<p class="note">No opportunities match these filters.</p>'}
     ${groups.length > shown.length ? `${groups.length - shown.length > GROUPS_MORE ? `<button type="button" class="chip more" id="showmore">Show ${GROUPS_MORE} more</button> ` : ''}<button type="button" class="chip more" id="showall">Show all ${groups.length.toLocaleString()}</button>` : ''}`;
+  if (!focus) $('#totmore').innerHTML = `<label class="switch keysw"><input type="checkbox" role="switch" id="op-var"${withVarieties ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Include varieties of major languages</label>
+    <button type="button" class="dlink hide-sm" id="op-csv">Download CSV</button>`;
   if ($('#op-var')) $('#op-var').onchange = e => { withVarieties = e.target.checked; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   // every opportunity the filters and menus leave in, in the list's order
   $('#op-csv').onclick = () => download(csvText([['rank', 'language', 'code', 'opportunity', 'teams', 'effort', 'priority', 'page'],
@@ -698,7 +703,7 @@ async function opportunities(lang) {
       prio(x.o).toFixed(3), new URL('#opp-' + x.o.id, location.href).href])]), `ltdi-opportunities${focus ? '-' + focus.code : ''}.csv`);
   $('#tmsel').onchange = e => { team = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
   $('#efsel').onchange = e => { effort = e.target.value; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
-  if ($('#oresetf')) $('#oresetf').onclick = () => { clearFilters(); shownGroups = GROUPS_SHOWN; docAll = false;
+  if ($('#oresetf')) $('#oresetf').onclick = () => { clearFilters(); setProvider('All'); team = 'all'; effort = 'all'; shownGroups = GROUPS_SHOWN; docAll = false;
     opportunities(lang); };
   wireFilters('o', () => { shownGroups = GROUPS_SHOWN; docAll = false; return opportunities(lang); });
   $('#opsel').onchange = e => { setProvider(e.target.value); team = 'all'; effort = 'all'; shownGroups = GROUPS_SHOWN; docAll = false; opportunities(lang); };
@@ -1181,7 +1186,7 @@ function notHere() {
 }
 // The key for the last column: opportunities, or the chosen provider's support
 // The key's availability row: across all providers, or one provider's (its title the provider's name)
-const rankKeyTitle = () => provider === 'All' ? 'Availability:' : `${esc(PROV_ALL[provider])}:`;
+const rankKeyTitle = () => provider === 'All' ? 'Availability' : esc(PROV_ALL[provider]);
 const rankKey = () => provider === 'All'
   ? `<span><span class="pv-i on">${TICON.tts}</span>Offered</span>
       <span><span class="pv-i pale">${TICON.tts}</span>Open source only</span>
@@ -1204,9 +1209,9 @@ function ranking() {
 `;
   // on the totals line under the bar: the key, in a drop-down, then the switch and the download at its end
   $('#totmore').innerHTML = `<details class="keydrop"><summary>Key${CHEV}</summary><div class="keypop">
-      <span class="kt">Technologies:</span><span class="kv tkey">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</span>
+      <span class="kt">Technologies</span><span class="kv tkey">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</span>
       <span class="kt" id="rkeyt">${rankKeyTitle()}</span><span class="kv" id="rkey">${rankKey()}</span>
-      <span class="kt">Quality:</span><span class="kv">${['good', 'fair', 'low'].map(qualityMark).join('')}</span></div></details>
+      <span class="kt">Quality</span><span class="kv">${['good', 'fair', 'low'].map(qualityMark).join('')}</span></div></details>
     <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
     <button type="button" class="dlink hide-sm" id="rk-csv">Download CSV</button>`;
   let drawn = 0, inTable = [];
@@ -2631,7 +2636,7 @@ function mapSection() {
   const outside = !C && regionSel.size ? Object.entries(GEO.basemap.countries || {})
     .filter(([c]) => !countryInRegions(c)).map(([, f]) => f.outline).join('') : '';
   return `<section class="chart">
-    <div class="maphead"><h3>The world's languages</h3><div class="mapopts"><label class="switch"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish, Portuguese and Arabic</label>${toggle}</div></div>
+    ${toggle ? `<div class="maphead"><div class="mapopts">${toggle}</div></div>` : ''}
     <div class="legend map" style="${keyCols()}">${legend}</div>
     <div class="mapwrap"><div class="mapctl">
         <button type="button" id="zin" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="zreset" class="reset" aria-label="Reset zoom" title="Reset">⟲</button>
@@ -3164,6 +3169,8 @@ function mapPage() {
   $('#view').innerHTML = `<div class="controls">${filterBar('m')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
       <button type="button" class="reset" id="mresetf"${!anyFilter() && !mapFocus ? ' hidden' : ''}>Reset filters</button></div>
     ${mapSection()}`;
+  // on the totals line under the bar, at its end
+  $('#totmore').innerHTML = `<label class="switch keysw"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish, Portuguese and Arabic</label>`;
   bindTips($('#view'));
   bindMap();
   wireFilters('m', k => { if (k === 'reg' || k === 'ctry') mapView = null; mapPage(); });
@@ -3834,7 +3841,7 @@ const scoresSection = () => `    <h3>Index scores</h3>
 // (#plan?t=...&from=...), so a plan can be shared.
 const PLAN_TECHS = ['speech_input', 'tts', 'mt', 'llm', 'keyboard', 'interface', 'ocr', 'proofing', 'assistant'];
 const PLAN_VOICE = new Set(['speech_input', 'tts', 'assistant']);
-let plan = { t: 'speech_input', from: 'under', picked: false, codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, n: 100 };
+let plan = { t: 'llm', from: 'under', picked: false, codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, n: 100 };
 // The data target: how much open data each language should have, in the unit the Open data column counts
 // for the technology
 const PLAN_TARGETS = {
@@ -4280,7 +4287,7 @@ function planPage() {
 // (Google and Apple speech-to-text), or one provider across several technologies; never both at once.
 // Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts.
 const CMP_MAIN = Object.entries(CFG.tech.technologies).filter(([, t]) => !t.secondary).map(([k]) => k);
-const cmp = { m: 'p', t: 'speech_input', provs: null, p: 'google', techs: null, diff: false, none: false, n: 100, langs: null };  // langs: the shortlist's, from its Compare link
+const cmp = { m: 'p', t: 'llm', provs: null, p: 'google', techs: null, diff: false, none: false, n: 100, langs: null };  // langs: the shortlist's, from its Compare link
 const cmpProvName = p => PROV_ALL[p] || p;
 const cmpIds = (t, p) => mainIds(CFG.tech.technologies[t], p);
 // The providers with a main product for a technology, and the technologies a provider has one for
@@ -5254,7 +5261,7 @@ function sidebarize() {
     // the tool's name, as the page's heading, where the bar has the filters (pages with Back have their own)
     const name = $('#pagename'); name.textContent = filters ? TOOL_NAMES[curView()] || '' : ''; name.hidden = !name.textContent;
     $('#totals').hidden = !filters;
-    if (curView() !== 'ranking') $('#totmore').innerHTML = '';  // the Ranking's key, switch and download
+    if (!['ranking', 'map', 'opportunities'].includes(curView())) $('#totmore').innerHTML = '';  // those pages' key, switches and downloads
     if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
     else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
   }
@@ -5344,6 +5351,10 @@ function filterChips(side) {
   if (hasTech) techRules.forEach((st, k) => out.push(['tech', k, `${TECH_SHORT[k] || k}: ${RULE_TEXT[st]}`]));
   if (has('spksel')) { SPK_BANDS.forEach(([k]) => { if (spkSel.has(k)) out.push(['spkb', k, spkBandLabel(k)]); }); if (spkMin || spkMax) out.push(['spk', '', spkRangeText()]); }
   if (ps && provider !== 'All') out.push(['prov', provider, ps.selectedOptions[0] ? ps.selectedOptions[0].textContent : provider]);
+  // Opportunities' team and effort menus, named as they are, without their counts
+  const [team, effort] = oppTeamEffort(), named = id => (has(id).selectedOptions[0]?.textContent || '').replace(/ \([\d,]+\)$/, '');
+  if (has('tmsel') && team !== 'all') out.push(['team', team, named('tmsel')]);
+  if (has('efsel') && effort !== 'all') out.push(['effort', effort, named('efsel')]);
   return out;
 }
 function drawChips(chips) {
@@ -5369,6 +5380,8 @@ $('#fchips').onclick = async e => {
   else if (k === 'tech') techRules.delete(v);
   else if (k === 'spk') setSpkRange(0, 0);
   else if (k === 'spkb') spkSel.delete(v);
+  else if (k === 'team') setOppTeamEffort('all', oppTeamEffort()[1]);
+  else if (k === 'effort') setOppTeamEffort(oppTeamEffort()[0], 'all');
   else if (k === 'prov') setProvider('All');
   const y = scrollY;
   if (refilter) await refilter(k);

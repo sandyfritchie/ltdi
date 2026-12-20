@@ -11,7 +11,7 @@ import { mainIds } from './charts-map.js';
 import { filterParams, filtersFromHash } from './routing.js';
 import { slChip } from './plan-shortlist.js';
 const CMP_MAIN = Object.entries(CFG.tech.technologies).filter(([, t]) => !t.secondary).map(([k]) => k);
-const cmp = { m: 'p', t: 'speech_input', provs: null, p: 'google', techs: null, diff: false, none: false, n: 100, langs: null };  // langs: the shortlist's, from its Compare link
+const cmp = { m: 'p', t: 'llm', provs: null, p: 'google', techs: null, diff: false, none: false, n: 100, langs: null };  // langs: the shortlist's, from its Compare link
 const cmpProvName = p => PROV_ALL[p] || p;
 const cmpIds = (t, p) => mainIds(CFG.tech.technologies[t], p);
 // The providers with a main product for a technology, and the technologies a provider has one for
