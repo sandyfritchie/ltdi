@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------- ranking
 import {
-  $, BY, CFG, DATA, LANGS, LH, TOP, bestMeasured, countryPool, csvText, dict, download, esc, go, navBox, need, people, qualityKey, qualityName, rawText,
-  setNavFilter, tierChip, tierOf, topOpps
+  $, BY, CFG, DATA, LANGS, LH, TOP, bestMeasured, countryPool, csvText, dict, download, esc, go, navBox, need, people, qualityName, rawText, setNavFilter, tierChip,
+  tierOf, topOpps, qualityMark
 } from './core.js';
 import {
   COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, narrowed, prio, pruneCountries, rankLabel,
@@ -336,13 +336,13 @@ function notHere() {
   return `${tiers.length ? ` in the ${list(tiers)} tier${tiers.length > 1 ? 's' : ''}` : ''}${places.length ? ` in ${list(places)}` : ''}${rest ? ' with these filters' : ''}`;
 }
 // The key for the last column: opportunities, or the chosen provider's support
+// The key's availability row: across all providers, or one provider's (its title the provider's name)
+const rankKeyTitle = () => provider === 'All' ? 'Availability:' : `${esc(PROV_ALL[provider])}:`;
 const rankKey = () => provider === 'All'
-  ? `<span>Technologies:</span>
-      <span><span class="pv-i on">${TICON.tts}</span>Offered</span>
+  ? `<span><span class="pv-i on">${TICON.tts}</span>Offered</span>
       <span><span class="pv-i pale">${TICON.tts}</span>Open source only</span>
       <span><span class="pv-i off">${TICON.tts}</span>None found</span>`
-  : `<span>${esc(PROV_ALL[provider])}:</span>
-      <span><span class="pv-i on">${TICON.tts}</span>Offered</span>
+  : `<span><span class="pv-i on">${TICON.tts}</span>Offered</span>
       <span><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
       <span><span class="pv-i na">${TICON.tts}</span>No service</span>`;
 export function ranking() {
@@ -360,9 +360,9 @@ export function ranking() {
 `;
   // on the totals line under the bar: the key, in a drop-down, then the switch and the download at its end
   $('#totmore').innerHTML = `<details class="keydrop"><summary>Key${CHEV}</summary><div class="keypop">
-      <div class="legend"><span id="rkey" class="rkey">${rankKey()}</span></div>
-      <div class="legend">${qualityKey}</div>
-      <div class="legend tkey">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</div></div></details>
+      <span class="kt">Technologies:</span><span class="kv tkey">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</span>
+      <span class="kt" id="rkeyt">${rankKeyTitle()}</span><span class="kv" id="rkey">${rankKey()}</span>
+      <span class="kt">Quality:</span><span class="kv">${['good', 'fair', 'low'].map(qualityMark).join('')}</span></div></details>
     <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
     <button type="button" class="dlink hide-sm" id="rk-csv">Download CSV</button>`;
   let drawn = 0, inTable = [];
@@ -378,7 +378,7 @@ export function ranking() {
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
     inTable = all; drawTotals(all);
     $('#resetf').hidden = !anyFilter() && !techRules.size && provider === 'All' && !showGaps && !q;
-    $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey();
+    $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey(); $('#rkeyt').innerHTML = rankKeyTitle();
     const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
     $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button type="button" class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
       + `<button type="button" class="chip more" id="rankall">Show all ${all.length.toLocaleString()}</button>` : '';

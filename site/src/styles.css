@@ -153,9 +153,15 @@ button.reset[hidden] { display: none; }
 .keydrop summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--ink); }
 .keydrop summary::-webkit-details-marker { display: none; }
 .keydrop[open] summary .chev { transform: rotate(180deg); }
-.keypop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; width: min(620px, calc(100vw - 32px)); display: grid; gap: 10px; padding: 12px 14px;
-  background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, .12); }
-.keypop .legend { margin: 0; }
+.keypop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; width: min(620px, calc(100vw - 32px)); padding: 12px 14px;
+  display: grid; grid-template-columns: max-content 1fr; gap: 10px 16px; align-items: start;  /* titles, then their values, lined up on the left */
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, .12); font-size: 12px; }
+.keypop .kt { color: var(--muted); line-height: 20px; }
+.keypop .kv { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); }
+.keypop .kv > span { display: inline-flex; align-items: center; gap: 6px; line-height: 20px; }
+.keypop .kv .ticon { width: 14px; height: 14px; color: var(--muted); }
+.keypop .kv .pv-i { display: inline-flex; }
+.keypop .kv .pv-i .ticon { width: 14px; height: 14px; }
 .sidetoggle { font: 700 15px var(--font-display); font-stretch: 90%; line-height: normal; padding: 8px 6px; margin: 0 0 0 -6px;
   border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
 .sidetoggle svg { vertical-align: baseline; }
