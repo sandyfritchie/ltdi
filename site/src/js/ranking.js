@@ -5,7 +5,7 @@ import {
 } from './core.js';
 import {
   COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, narrowed, prio, pruneCountries, rankLabel,
-  rankTitle, regionPicker, peopleIn, regionSel, vOn, vSpk, weight, wireCountries, filterBar, setRefilter, anyFilter, clearFilters
+  rankTitle, regionPicker, peopleIn, regionSel, vOn, vSpk, weight, wireCountries, filterBar, setRefilter, anyFilter, clearFilters, keepPop, notePop
 } from './opportunities.js';
 import { PROV_ALL, SVC, TICON, famName, CHEV } from './language.js';
 import { TIERC, mainIds, ownOffers, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
@@ -75,7 +75,7 @@ export function wireMsel(wrap, make, sel, size, draw) {
     if (size && sel.size === size) sel.clear();
     if (sel === regionSel) pruneCountries();
     const box = `input[value="${CSS.escape(e.target.value)}"]`;
-    $(`#${wrap}`).innerHTML = make(); $(`#${wrap} details`).open = true; wireMsel(wrap, make, sel, size, draw);
+    notePop(wrap); $(`#${wrap}`).innerHTML = make(); $(`#${wrap} details`).open = true; keepPop(wrap); wireMsel(wrap, make, sel, size, draw);
     Promise.resolve(draw()).then(() => refocus(box));  // (some views draw once their files arrive)
   };
   d.onclick = e => { if (e.target.closest('.msel-clear')) { sel.clear(); delete MSEL_Q[d.id]; $(`#${wrap}`).innerHTML = make(); wireMsel(wrap, make, sel, size, draw);

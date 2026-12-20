@@ -170,7 +170,7 @@ export function wireCountries(wrap, draw) {
     if (first) { const box = first.querySelector('input'); box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true })); }
   };
   const redraw = () => {
-    $(`#${wrap}`).innerHTML = countryPicker(); const nd = $(`#${wrap} details`); nd.open = true;
+    notePop(wrap); $(`#${wrap}`).innerHTML = countryPicker(); const nd = $(`#${wrap} details`); nd.open = true; keepPop(wrap);
     wireCountries(wrap, draw); const f = nd.querySelector('.msel-find'); f.focus(); f.setSelectionRange(f.value.length, f.value.length);
   };
   d.onchange = e => {
@@ -219,11 +219,16 @@ export const filterBar = (p, keys = PICK_KEYS) => keys.map(k => `<span id="${p}$
 // where it was, the page scrolled as it was
 // the page's own redraw, for the bar's filter chips: draw(key), the key of the filter taken off
 export let refilter = null;
+// how far each open drop-down's list was scrolled when a box in it was ticked: drawn again, it's put back there
+export const popTop = {};
+export const notePop = w => { popTop[w] = $(`#${w} .msel-pop`)?.scrollTop || 0; };
+export const keepPop = w => { const pop = $(`#${w} .msel-pop`); if (pop) pop.scrollTop = popTop[w] || 0; };
 export const setRefilter = f => { refilter = f; };
 export function wireFilters(p, draw, keys = PICK_KEYS) {
   refilter = draw;
   for (const k of keys) {
-    const w = `${p}${k}wrap`, after = async () => { const y = scrollY; await draw(k); (k === 'ctry' ? reopenCountries : reopen)(w); scrollTo(0, y); };
+    // its list scrolled as it was too (popTop), so the next choice is where it was
+    const w = `${p}${k}wrap`, after = async () => { const y = scrollY; await draw(k); (k === 'ctry' ? reopenCountries : reopen)(w); keepPop(w); scrollTo(0, y); };
     if (!$(`#${w}`)) continue;
     if (k === 'ctry') wireCountries(w, after); else { const [make, sel, n] = picks()[k]; wireMsel(w, make, sel, n, after); }
   }
