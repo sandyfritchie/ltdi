@@ -254,6 +254,8 @@ html { scroll-padding-top: calc(var(--toph, 0px) + 8px); }
 .sidetoggle { font: 700 15px var(--font-display); font-stretch: 90%; line-height: normal; padding: 8px 6px; margin: 0 0 0 -6px;
   border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
 .sidetoggle svg { vertical-align: baseline; }
+.sidetoggle .i-menu .chev { margin-left: 6px; vertical-align: 1px; }  /* its arrow, as Tools' and the Key's, turned while the panel is open */
+.sidetoggle[aria-expanded="true"] .i-menu .chev { transform: rotate(180deg); }
 /* "Filters (2)" or "Back", one over the other, so the button is as wide either way and the tabs never move */
 .sidetoggle { display: inline-grid; justify-items: start; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sidetoggle > span { grid-area: 1 / 1; }
