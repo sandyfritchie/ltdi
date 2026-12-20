@@ -166,7 +166,7 @@ function sidebarize() {
     // the tool's name, as the page's heading, where the bar has the filters (pages with Back have their own)
     const name = $('#pagename'); name.textContent = filters ? TOOL_NAMES[curView()] || '' : ''; name.hidden = !name.textContent;
     $('#totals').hidden = !filters;
-    if (!['ranking', 'map', 'opportunities'].includes(curView())) $('#totmore').innerHTML = '';  // those pages' key, switches and downloads
+    if (!['ranking', 'map'].includes(curView())) $('#totmore').innerHTML = '';  // those pages' key, switches and downloads
     if (filters) { btn.setAttribute('aria-expanded', sideOpen); btn.setAttribute('aria-controls', 'side'); }
     else { btn.removeAttribute('aria-expanded'); btn.removeAttribute('aria-controls'); }
   }
@@ -246,7 +246,8 @@ const TOOL_NAMES = { ranking: 'Ranking', map: 'Map', charts: 'Charts', opportuni
   quality: 'Quality', shortlist: 'Shortlist' };
 // The filters on, as chips on the bar that each take theirs off: [key, value, label]
 function filterChips(side) {
-  const out = [], has = id => side && side.querySelector('#' + id), ps = side && side.querySelector('select[id$="psel"]'), hasTech = has('techsel');
+  const out = [], has = id => side && side.querySelector('#' + id), opp = id => document.querySelector('#view .viewbar #' + id),  // Opportunities' provider, team and effort menus, above its list
+    ps = (side && side.querySelector('select[id$="psel"]')) || opp('opsel'), hasTech = has('techsel');
   const fam = Object.fromEntries(FAMILIES), sc = Object.fromEntries(SCRIPTS);  // only the filters this page has
   if (has('regsel')) regionSel.forEach(r => out.push(['reg', r, r]));
   if (has('ctrysel')) countrySel.forEach(c => out.push(['ctry', c, COUNTRY_NAMES[c] || c.toUpperCase()]));
@@ -257,9 +258,9 @@ function filterChips(side) {
   if (has('spksel')) { SPK_BANDS.forEach(([k]) => { if (spkSel.has(k)) out.push(['spkb', k, spkBandLabel(k)]); }); if (spkMin || spkMax) out.push(['spk', '', spkRangeText()]); }
   if (ps && provider !== 'All') out.push(['prov', provider, ps.selectedOptions[0] ? ps.selectedOptions[0].textContent : provider]);
   // Opportunities' team and effort menus, named as they are, without their counts
-  const [team, effort] = oppTeamEffort(), named = id => (has(id).selectedOptions[0]?.textContent || '').replace(/ \([\d,]+\)$/, '');
-  if (has('tmsel') && team !== 'all') out.push(['team', team, named('tmsel')]);
-  if (has('efsel') && effort !== 'all') out.push(['effort', effort, named('efsel')]);
+  const [team, effort] = oppTeamEffort(), named = id => (opp(id).selectedOptions[0]?.textContent || '').replace(/ \([\d,]+\)$/, '');
+  if (opp('tmsel') && team !== 'all') out.push(['team', team, named('tmsel')]);
+  if (opp('efsel') && effort !== 'all') out.push(['effort', effort, named('efsel')]);
   return out;
 }
 function drawChips(chips) {
@@ -299,7 +300,8 @@ function countFilters() {
   const side = document.getElementById('side'), out = document.getElementById('nfilters');
   if (!out) return;
   const chips = filterChips(side);
-  out.textContent = new Set(chips.map(c => c[0])).size;
+  // the button counts what's in its panel, not Opportunities' menus above the list
+  out.textContent = new Set(chips.filter(c => !(c[0] === 'team' || c[0] === 'effort' || (c[0] === 'prov' && curView() === 'opportunities'))).map(c => c[0])).size;
   drawChips(chips);
   if (curView() !== 'ranking') drawTotals(LANGS.filter(inView));  // the Ranking gives its table's, with its own filters and search
   filtersToAddress();

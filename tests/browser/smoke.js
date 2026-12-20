@@ -84,7 +84,6 @@ const fail = [];
   if (await p.$('#mapwait') || !(await p.$('#worldmap'))) fail.push('/#map?r=Africa: the map never drew');
   // Opportunities: the effort menu keeps only cards of that size
   await p.goto(BASE + '/#opportunities'); await p.waitForTimeout(2000);
-  await p.click('#sidetoggle'); await p.waitForTimeout(200);  // the menu is in the filter panel
   await p.selectOption('#efsel', 'S'); await p.waitForTimeout(1000);
   const sizes = await p.$$eval('.otile .osize [aria-hidden]', e => [...new Set(e.map(x => x.textContent))]);
   if (sizes.join() !== 'S') fail.push(`effort menu: Small effort shows ${sizes.join(', ') || 'nothing'}`);
