@@ -494,12 +494,15 @@ function frameMiniMap() {
 // Keep the filters at the top of the window once they scroll up there. Done in script rather than
 // with position: sticky, which stops working when the page is hosted inside a frame or a container
 // that clips overflow; a scroll listener on the document hears whichever element is scrolling.
+// the height of the header and bar at the top of the window, kept in --toph for the styles
+const topH = () => document.querySelector('.top')?.offsetHeight || 0;
+if (window.ResizeObserver && document.querySelector('.top')) new ResizeObserver(() => document.documentElement.style.setProperty('--toph', topH() + 'px')).observe(document.querySelector('.top'));
 export function pinBar(bar) {
   if (!bar) return;
   const spot = document.createElement('div'); bar.before(spot);
   const update = () => {
     if (!bar.isConnected) { document.removeEventListener('scroll', update, true); removeEventListener('resize', update); return; }
-    const r = spot.getBoundingClientRect(), pin = r.top < 0;
+    const r = spot.getBoundingClientRect(), pin = r.top < topH();  // under the header and bar, which stay at the top
     if (pin !== bar.classList.contains('stuck')) {
       bar.classList.toggle('stuck', pin);
       spot.style.height = pin ? bar.offsetHeight + 'px' : '';

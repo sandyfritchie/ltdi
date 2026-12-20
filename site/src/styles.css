@@ -116,7 +116,7 @@ button.reset[hidden] { display: none; }
 .side-in { box-sizing: border-box; padding: 14px; border: 1px solid var(--rule); border-radius: 8px;
   background: color-mix(in srgb, var(--bg) 72%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   box-shadow: 0 10px 30px -12px rgba(0,0,0,.3); }
-.side-in.stuck { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+.side-in.stuck { position: fixed; top: calc(var(--toph, 0px) + 12px); }
 .side .controls { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; margin: 0; }
 .side .controls select, .side .controls .msel summary { width: 100%; }
 .side .msel-pop { left: auto; right: 0; }  /* the panel is at the right edge: its drop-downs open leftwards, on screen */
@@ -124,6 +124,10 @@ button.reset[hidden] { display: none; }
 .side .controls button.reset, .side .controls .note { align-self: flex-start; }
 .sidemain { min-width: 0; padding-top: 20px; }
 .sidemain > :first-child { margin-top: 0; }
+/* The header and the bar under it stay at the top of the window while the page scrolls; --toph, their height,
+   set by the page, keeps the filter panel and jumps to a heading clear of them */
+.top { position: sticky; top: 0; z-index: 50; margin-top: -12px; padding-top: 12px; background: var(--bg); }
+html { scroll-padding-top: calc(var(--toph, 0px) + 8px); }
 /* The row under the header: the filters' menu, or Back on a page without filters, and Reset filters while any are on */
 .subbar { display: flex; align-items: center; gap: 12px; min-height: 40px; border-bottom: 1px solid var(--rule); }
 .subbar .pagename { margin: 0; font-size: 17px; font-weight: 650; white-space: nowrap; }
@@ -943,6 +947,7 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: #fff; }
   .wrap { max-width: none; padding: 0; }
+  .top { position: static; margin: 0; padding: 0; }
   .skip, .topnav, .subbar, .navsearch, #side, .side, .controls, .viewbar, #tip, button:not(.sort, .lp-close, .dt-btn), .chip, .slbtn, .reset, .switch, .player .play, details.more > summary { display: none !important; }
   .more { margin: 0; }
   :is(button.sort, .lp-close, .dt-btn) { pointer-events: none; }  /* column headings and tile headings stay, as text */
