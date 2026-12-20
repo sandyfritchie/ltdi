@@ -53,7 +53,8 @@ def bands() -> dict[tuple[str, str], dict]:
 
 
 def band(technology: str, measure: str, value: float) -> str | None:
-    """"good", "fair" or "low"; None for a measure without bands (language identification's F1)."""
+    """"good", "fair" or "low"; None for a measure without bands (recall, and the second figures). Language
+    identification's F1 has bands for the Quality tab only: it sets no label and earns no credit (see TEST_SETS)."""
     b = bands().get((technology, measure))
     if b is None:
         return None
@@ -68,6 +69,7 @@ class Counted(Record):
     figure: float | None = None
     figure_unit: str = ""
     second: float | None = None  # into the language (translation), or without tone and vowel marks (speech, text recognition)
+    model: str = ""  # the model LTDI tested, where a service has more than one (Alibaba: Machine Translation or Qwen-MT)
 
 
 def level(technology: str, measure: str, value: float) -> float:
@@ -92,7 +94,8 @@ def counted(records: list[Record], rows: list[dict] | None = None) -> list[Recor
         out.setdefault((e["language"], e["service"]), Counted(
             e["language"], f"{e['service']}_quality", level(e["technology"], e["measure"], e["value"]), "level",
             f"LTDI evaluation ({e['run_date'][:4]})", e["url"], e["run_date"], test_set=TEST_NAMES[e["benchmark"]],
-            figure=e["value"], figure_unit=UNITS[e["measure"]], second=float(e["value_2"]) if e.get("value_2") else None))
+            figure=e["value"], figure_unit=UNITS[e["measure"]], second=float(e["value_2"]) if e.get("value_2") else None,
+            model=e.get("model", "")))
     on_fleurs = {e["language"] for e in rows if e["benchmark"] == "fleurs"}
     tech = {s["id"]: s["technology"] for s in services()}
     edition = load_config()
@@ -131,9 +134,9 @@ def labels(facts: dict[str, Record], cfg: dict, code: str | None = None) -> dict
 
 
 def shown(facts: dict[str, Record]) -> dict[str, list]:
-    """{service: [band, figure, unit, second figure, test set, date, page]}: each offered service's counted figure,
-    for the language page."""
-    return {i: [band_of_level(q.value), q.figure, q.figure_unit, q.second, q.test_set, q.retrieved, q.url]
+    """{service: [band, figure, unit, second figure, test set, date, page, model tested]}: each offered service's
+    counted figure, for the language page."""
+    return {i: [band_of_level(q.value), q.figure, q.figure_unit, q.second, q.test_set, q.retrieved, q.url, q.model]
             for i, f in facts.items() if f.value and isinstance(q := facts.get(f"{i}_quality"), Counted)}
 
 

@@ -349,7 +349,9 @@ header.mast:has(~ .subbar[hidden]) { border-bottom-color: transparent; }  /* Hom
 .tbar-row { display: grid; grid-template-columns: 5.6em 1fr; align-items: center; gap: 8px; font-size: 13px; margin: 3px 0; }
 .tbar-k { color: var(--muted); }
 .tbar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; background: var(--rule); }
-.tbar i { display: block; height: 100%; }
+.tbar i, .tbar a { display: block; height: 100%; }
+.tbar a:hover { filter: brightness(1.12); }  /* Home: a tier opens the Ranking with it */
+.tbar-key a { color: inherit; text-decoration: none; } .tbar-key a:hover { color: var(--ink); text-decoration: underline; }
 .tbar-key { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
 .tbar-key i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 .rgaps { display: grid; grid-template-columns: repeat(3, 6.6em); gap: 0 14px; justify-content: start; }
@@ -661,7 +663,8 @@ details.info summary:hover, details.info[open] summary { border-color: var(--ink
 .lp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
 .lp-face .lp-t { font: 700 18px var(--font-display); font-stretch: 88%; }
 .lp-face .lp-v { font: 700 28px/1.1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--c); }
-.lp-face > .bar, .lp-icons { margin-top: auto; }
+.lp-face > .bar, .lp-icons, .lp-tech { margin-top: auto; }
+.lp-tech { flex-wrap: wrap; } .lp-tech .pv-i { width: 24px; height: 24px; } .lp-tech .pv-i .ticon { width: 15px; height: 15px; color: inherit; }  /* as the Opportunities tile's icons, in the chip's ink, not the panel's colour */
 .lp-face .bar i { background: var(--c); }
 .lp-icons { display: flex; flex-wrap: wrap; gap: 4px; }
 .lp-ic { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; color: var(--opp-on); }  /* on the two darker shades in light, the two brighter in dark */
@@ -1010,7 +1013,7 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 .cmptab .cm-part { font-size: 12.5px; color: var(--ink); cursor: help; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }
 
 /* Quality: the same columns, in the same widths, for every technology */
-.qtab { min-width: 1000px; } .qtab .pc-lang { width: 7.25rem; } .qtab .pc-code { width: 40px; } .qtab .qt-spk { width: 66px; } .qtab .qt-prov { width: 88px; } .qtab .qt-svc { width: 140px; }
+.qtab { min-width: 1000px; } .qtab .pc-lang { width: 7.25rem; } .qtab .pc-code { width: 40px; } .qtab .qt-spk { width: 96px; }  /* room for the sort arrow beside Speakers */ .qtab .qt-prov { width: 88px; } .qtab .qt-svc { width: 140px; }
 .qtab thead th { height: 49px; box-sizing: border-box; }  /* two lines' room for every technology's headings, so changing it doesn't move the table */
 .qtab .qt-s { width: 82px; } .qtab .qt-s2 { width: 110px; } .qtab .qt-ci { width: 40px; } .qtab .qt-q { width: 64px; } .qtab .qt-test { width: 70px; } .qtab .qt-date { width: 80px; }
 .plantab.qtab th, .plantab.qtab td { padding-left: 6px; padding-right: 6px; } .plantab.qtab th:first-child, .plantab.qtab td:first-child { padding-left: 12px; }

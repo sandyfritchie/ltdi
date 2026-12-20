@@ -313,7 +313,7 @@ function countFilters() {
   const chips = filterChips(side);
   out.textContent = new Set(chips.map(c => c[0])).size;
   drawChips(chips);
-  if (curView() !== 'ranking') drawTotals(LANGS.filter(inView));  // the Ranking gives its table's, with its own filters and search
+  if (!['ranking', 'quality'].includes(curView())) drawTotals(LANGS.filter(inView));  // the Ranking and Quality give their tables'
   filtersToAddress();
 }
 // The languages in view, the people who speak them and those online: "1,234 languages · 410M people · 220M online"

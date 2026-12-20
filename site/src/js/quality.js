@@ -8,7 +8,7 @@ import {
 } from './opportunities.js';
 import { matches, filterScope } from './ranking.js';
 import { PROV, SVC } from './language.js';
-import { filterParams, filtersFromHash } from './routing.js';
+import { drawTotals, filterParams, filtersFromHash } from './routing.js';
 import { slChip } from './plan-shortlist.js';
 
 let QD = null, QDP;
@@ -31,9 +31,10 @@ const HEADS = { mt: ['Into English', 'Into the language'], speech_input: ['Error
 const LOWER_BETTER = t => t === 'speech_input' || t === 'ocr';
 const UNIT = { wer: 'WER', cer: 'CER' };
 // a language model's score names its measure, since the column holds two: "55.9 chrF++" (BOUQuET, into English) or "96%" (Global PIQA)
-// in the all view every headline figure names its measure: "55.2 chrF++", "F1 99.1"
+// translation's first figure names its measure in every view ("57.4 chrF++"); in the all view every headline figure
+// does: "55.2 chrF++", "F1 99.1"
 const fmt = (r, v, first) => v == null ? '—' : LOWER_BETTER(r.t) ? `${v.toFixed(1)}%${first ? ` ${UNIT[r.measure] || ''}` : ''}`
-  : r.measure === 'accuracy' ? `${Math.round(v)}%` : (r.t === 'llm' || r.t === 'mt' && qt.t === 'all') && first ? `${v.toFixed(1)} chrF++`
+  : r.measure === 'accuracy' ? `${Math.round(v)}%` : (r.t === 'llm' || r.t === 'mt') && first ? `${v.toFixed(1)} chrF++`
   : r.t === 'langid' && first && qt.t === 'all' ? `F1 ${v.toFixed(1)}` : v.toFixed(1);
 const MAKERS = { deepseek: 'DeepSeek', moonshot: 'Moonshot AI' };  // language models' makers the site has no other services from
 const provName = p => p === 'open' ? 'Open source' : PROV[p] || MAKERS[p] || p;
@@ -131,7 +132,7 @@ export function qualityPage(first = true) {
     + `<th class="qt-prov">${qtSortBtn('prov', 'Provider')}</th><th class="qt-svc">${qtSortBtn('svc', 'Service')}</th><th class="num qt-s">${qtSortBtn('s1', h1)}</th><th class="${qt.t === 'all' ? '' : 'num '}qt-s qt-s2">${qtSortBtn('s2', h2)}</th>`
     + `<th class="num qt-ci">${qtSortBtn('ci', '±')}</th><th class="qt-q">${qtSortBtn('q', 'Quality')}</th><th class="qt-test">${qtSortBtn('test', 'Test set')}</th><th class="qt-date">${qtSortBtn('date', 'Run date')}</th></tr></thead>
       <tbody>${shown.map(cell).join('')}</tbody></table></div>
-      ${!rows.length ? '<p class="note">No results match these settings.</p>' : rows.length > shown.length ? `${rows.length - shown.length > 100 ? '<button type="button" class="chip more" id="qt-more">Show 100 more</button> ' : ''}<button type="button" class="chip more" id="qt-all">Show all ${rows.length.toLocaleString()}</button>` : ''}
+      ${!rows.length ? `<p class="note">${name && !all.some(r => matches(r.l, name)) ? `No quality results for “${esc(qt.name.trim())}”.` : 'No results match these settings.'}</p>` : rows.length > shown.length ? `${rows.length - shown.length > 100 ? '<button type="button" class="chip more" id="qt-more">Show 100 more</button> ' : ''}<button type="button" class="chip more" id="qt-all">Show all ${rows.length.toLocaleString()}</button>` : ''}
     </section>`;
   const redraw = (keep = false) => { if (!keep) qt.n = 100; history.replaceState(history.state, '', qtHash()); const y = scrollY; qualityPage(false); scrollTo(0, y); };
   $('#qt-t').onchange = e => { qt.t = e.target.value; redraw(); };
@@ -144,15 +145,15 @@ export function qualityPage(first = true) {
     redraw(true);
   });
   $('#qtresetf').onclick = () => { clearFilters(); qt.name = ''; $('#go').value = ''; redraw(); };
-  // the search box narrows the table to the languages it names, as on the Ranking (drawn once typing pauses, and
-  // only while some language with results matches, so a phrase half typed leaves the table as it is); set up
+  // the search box narrows the table to the languages it names, as on the Ranking (drawn once typing pauses; a
+  // name with no results says so); set up
   // when the tab opens, not at each redraw, so the box keeps what's being typed
   if (first) {
     navBox('filter', 'Search for languages, technologies and more', qt.name);
     let typing;
     setNavFilter(v => {
       const q = (v || '').trim().toLowerCase();
-      qt.name = q && QD.rows.some(r => matches(r.l, q)) ? v : '';
+      qt.name = q ? v : '';
       clearTimeout(typing); typing = setTimeout(() => redraw(), 120);
     });
   }
@@ -167,4 +168,5 @@ export function qualityPage(first = true) {
     try { await navigator.clipboard.writeText(location.href.split('#')[0] + qtHash()); flash(e.target, 'Link copied'); } catch (err) { flash(e.target, 'Copy the address bar'); }
   };
   wireFilters('qt', () => redraw());
+  drawTotals([...new Set(rows.filter(r => !r.none).map(r => r.l))]);  // the totals line: the languages in the table
 }

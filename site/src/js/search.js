@@ -3,7 +3,7 @@
 // into Ranking filters (places, families, scripts, tiers, providers, speaker bounds, and per-technology
 // statuses) using only the names the site already has: no external service or model.
 import {
-  $, ALL, CFG, DATA, LANGS, REGION_INFO, curRoute, esc, go, people, pickMatches, setNavPhrase, tierOf
+  $, ALL, CFG, DATA, LANGS, REGION_INFO, curRoute, esc, go, people, pickMatches, setNavPhrase, tierOf, boxText, narrowBox
 } from './core.js';
 import { COUNTRY_NAMES, FAMILIES, REGIONS, TOP_REGIONS, SCRIPTS, countryInRegions } from './opportunities.js';
 import { PROV_ALL } from './language.js';
@@ -387,15 +387,15 @@ export function wireSearch() {
 // takes a phrase, then rests on AS_DONE, the box's own text everywhere; clicking into the box ends them for the
 // visit, and elsewhere, or with reduced motion, the box keeps its own text. Called on
 // each view.
-// each in plain English, then the short way
+// each in plain English, and the short way, which a phone shows (the long one wouldn't fit its box)
 const AS_HINTS = [
-  'languages with 10m+ speakers and no chatbots, or >10m no chatbots',
-  'Nigerian languages in the data only tier, or Nigeria data only tier',
-  'Cyrillic languages with no text-to-speech, or Cyrillic no TTS',
-  'languages in Australia with under 100 speakers, or Australia <100',
-  'Turkic languages with good speech-to-text, or Turkic good ASR',
-  'Mexican languages with 100k-1m speakers, or Mexico 100k-1m',
-  'African languages with no machine translation, or Africa no MT',
+  ['languages with 10m+ speakers and no chatbots', '>10m no chatbots'],
+  ['Nigerian languages in the data only tier', 'Nigeria data only tier'],
+  ['Cyrillic languages with no text-to-speech', 'Cyrillic no TTS'],
+  ['languages in Australia with under 100 speakers', 'Australia <100'],
+  ['Turkic languages with good speech-to-text', 'Turkic good ASR'],
+  ['Mexican languages with 100k-1m speakers', 'Mexico 100k-1m'],
+  ['African languages with no machine translation', 'Africa no MT'],
 ];
 const AS_DONE = 'Search for languages, technologies and more';
 let asTyping = null, asHint = 0;
@@ -403,18 +403,18 @@ export function typeExamples() {
   clearTimeout(asTyping); asTyping = null;
   const inp = $('#go');
   if (!inp) return;
-  const own = inp.getAttribute('aria-label') || 'Search for languages, technologies and more';
+  const own = boxText(inp.getAttribute('aria-label') || AS_DONE);
   const home = () => ['', 'home'].includes(curRoute().split('?')[0]);
   if (!home() || matchMedia('(prefers-reduced-motion: reduce)').matches) { inp.placeholder = own; return; }
-  if (asHint >= AS_HINTS.length) { inp.placeholder = AS_DONE; return; }
+  if (asHint >= AS_HINTS.length) { inp.placeholder = boxText(AS_DONE); return; }
   let n = 0, back = false;
   const tick = () => {
     if (!home() || document.activeElement === inp || inp.value) { inp.placeholder = own; asTyping = null; return; }
-    const s = AS_HINTS[asHint % AS_HINTS.length];
+    const s = AS_HINTS[asHint % AS_HINTS.length][narrowBox() ? 1 : 0];
     n += back ? -1 : 1;
     inp.placeholder = 'Try: ' + s.slice(0, n);
     if (!back && n >= s.length) { back = true; asTyping = setTimeout(tick, 3500); }  // held, to be read
-    else if (back && n <= 0) { back = false; if (++asHint >= AS_HINTS.length) { inp.placeholder = AS_DONE; asTyping = null; return; } asTyping = setTimeout(tick, 350); }
+    else if (back && n <= 0) { back = false; if (++asHint >= AS_HINTS.length) { inp.placeholder = boxText(AS_DONE); asTyping = null; return; } asTyping = setTimeout(tick, 350); }
     else asTyping = setTimeout(tick, back ? 12 : 28);
   };
   inp.placeholder = 'Try: ';
@@ -426,7 +426,7 @@ function hintSearches() {
   if (!inp || asWired) return;
   asWired = true;
   // clicking into the box ends the examples for the visit: they don't start again on leaving it
-  inp.addEventListener('focus', () => { clearTimeout(asTyping); asTyping = null; asHint = AS_HINTS.length; inp.placeholder = inp.getAttribute('aria-label') || AS_DONE; });
+  inp.addEventListener('focus', () => { clearTimeout(asTyping); asTyping = null; asHint = AS_HINTS.length; inp.placeholder = boxText(inp.getAttribute('aria-label') || AS_DONE); });
   inp.addEventListener('blur', () => { if (!inp.value) typeExamples(); });
 }
 

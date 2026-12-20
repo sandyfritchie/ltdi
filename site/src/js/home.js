@@ -48,7 +48,7 @@ export function homePage() {
   // the totals are for every language: the places chosen on another tab are set aside while they're counted
   const saved = [[...regionSel], [...countrySel]];
   regionSel.clear(); countrySel.clear();
-  const sum = rankSummary(LANGS);
+  const sum = rankSummary(LANGS, true);
   saved[0].forEach(r => regionSel.add(r)); saved[1].forEach(c => countrySel.add(c));
   const ARROW = '<svg viewBox="0 0 14 10" width="14" height="10" aria-hidden="true"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const link = ([t, h]) => `<a class="home-cta" href="${esc(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${ARROW}${esc(t)}</a>`;

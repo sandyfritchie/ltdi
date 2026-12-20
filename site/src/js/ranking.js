@@ -259,6 +259,13 @@ async function rankOppData() {
   }
   return rankOpp = { key, best, card, doc };
 }
+// a language's page, on its closed Technology tile: the same icons, with no provider chosen and not linked
+// (the tile is a button)
+export const techIcons = l => `<span class="gaps lp-tech">${ALL_TECH.map(k => {
+  const t = CFG.tech.technologies[k], st = techState(l, k), q = st === 'on' && MARKED.includes(k) && !['none', 'na'].includes(l.quality[k]) ? l.quality[k] : null;
+  const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
+  return `<span class="pv-i ${st}" title="${esc(what)}">${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span></span>`;
+}).join('')}</span>`;
 function gapsCell(l) {
   if (provider !== 'All') return provCell(l);
   return `<div class="gaps">${ALL_TECH.map(k => {
@@ -277,7 +284,8 @@ function gapsCell(l) {
 export const pctBand = r => r >= 0.75 ? 4 : r >= 0.5 ? 3 : r >= 0.25 ? 2 : 1;  // share online, for colour
 const GAP_SHORT = { speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models', keyboard: 'Keyboards', assistant: 'Voice assistants' };
 const GAP_GROUPS = [['Text', ['keyboard', 'mt']], ['Speech', ['speech_input', 'tts']], ['AI', ['llm', 'assistant']]];
-export function rankSummary(ls) {
+// linked (Home): each tier's segments and key entry open the Ranking with that tier alone
+export function rankSummary(ls, linked = false) {
   const sum = f => ls.reduce((n, l) => n + (f(l) || 0), 0);
   const sp = sum(vSpk), [ppl, on] = peopleIn(ls);
   const tiers = TIER_KEYS.map(([k]) => k), label = TIER_LABEL;
@@ -287,7 +295,10 @@ export function rankSummary(ls) {
   const fmtPct = v => v > 0 && v < 1 ? '<1%' : Math.round(v) + '%';
   const row = (name, key, total, tip) => `<div class="tbar-row"><span class="tbar-k"${tip ? ` title="${esc(tip)}"` : ''}>${name}</span><div class="tbar">${tiers.map(t => {
       const v = pct(by[t][key], total);
-      return v ? `<i style="width:${v}%;background:var(${TIERC[t]})" title="${label[t]}: ${fmtPct(v)} of ${key === 'n' ? 'languages' : 'speakers'}\n${by[t].n.toLocaleString()} ${by[t].n === 1 ? 'language' : 'languages'} with ${people(by[t].sp)} speakers"></i>` : '';
+      const tip = `${label[t]}: ${fmtPct(v)} of ${key === 'n' ? 'languages' : 'speakers'}\n${by[t].n.toLocaleString()} ${by[t].n === 1 ? 'language' : 'languages'} with ${people(by[t].sp)} speakers`;
+      // linked, the key's entries are the ones for the keyboard: the segments are for the pointer alone
+      return !v ? '' : linked ? `<a href="#ranking?tier=${t}" tabindex="-1" aria-hidden="true" style="width:${v}%;background:var(${TIERC[t]})" title="${tip}"></a>`
+        : `<i style="width:${v}%;background:var(${TIERC[t]})" title="${tip}"></i>`;
     }).join('')}</div></div>`;
   // Grouped by kind, two technologies each: no commercial service (an open model or benchmark
   // alone still counts), the same definition as the Gaps column and the Charts bars' last two segments
@@ -306,7 +317,8 @@ export function rankSummary(ls) {
     <div class="rsum-tiers">
       <div class="eyebrow">Share by tier</div>
       ${row('Languages', 'n', ls.length)}${row('Speakers', 'sp', sp, 'Exceeds total population because multilingual speakers are counted in each language')}
-      <div class="tbar-key">${tiers.map(t => `<span${TIER_DESC[t] ? ` title="${esc(TIER_DESC[t])}"` : ''}><i style="background:var(${TIERC[t]})"></i>${label[t]}</span>`).join('')}</div>
+      <div class="tbar-key">${tiers.map(t => { const tag = linked ? 'a' : 'span';
+        return `<${tag}${linked ? ` href="#ranking?tier=${t}"` : ''}${TIER_DESC[t] ? ` title="${esc(TIER_DESC[t])}"` : ''}><i style="background:var(${TIERC[t]})"></i>${label[t]}</${tag}>`; }).join('')}</div>
     </div>
     <div class="rsum-gaps">
       <div class="eyebrow" title="No commercial service found (open models excluded)">Speakers with no commercial service</div>
@@ -359,7 +371,7 @@ export function ranking() {
     <div id="rankmore"></div>
 `;
   // on the totals line under the bar: the key, in a drop-down, then the switch and the download at its end
-  $('#totmore').innerHTML = `<details class="keydrop"><summary>Key${CHEV}</summary><div class="keypop">
+  $('#totmore').innerHTML = `<details class="keydrop hide-sm"><summary>Key${CHEV}</summary><div class="keypop">
       <span class="kt">Technologies</span><span class="kv tkey">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</span>
       <span class="kt" id="rkeyt">${rankKeyTitle()}</span><span class="kv" id="rkey">${rankKey()}</span>
       <span class="kt">Quality</span><span class="kv">${['good', 'fair', 'low'].map(qualityMark).join('')}</span></div></details>

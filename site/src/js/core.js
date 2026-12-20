@@ -242,10 +242,15 @@ const pickedCode = v => { const m = /\(([^()]+)\)\s*$/.exec(v || ''); return m &
 //   map      charts: the choice is found on the map
 //   go       anywhere else: the choice's page opens (or a filter phrase opens Ranking)
 let navMode = 'go', navFilter = null;
+// on a phone the box's text is shorter, so it fits (its label stays whole)
+const NARROW = matchMedia('(max-width: 640px)'), BOX_TEXT = 'Search for languages, technologies and more', BOX_SHORT = 'Search languages and more';
+export const narrowBox = () => NARROW.matches;
+export const boxText = t => NARROW.matches && t === BOX_TEXT ? BOX_SHORT : t;
+NARROW.addEventListener('change', () => { const inp = document.getElementById('go'); if ([BOX_TEXT, BOX_SHORT].includes(inp.placeholder)) inp.placeholder = boxText(BOX_TEXT); });
 export function navBox(mode, placeholder, value = '') {
   const inp = document.getElementById('go');
   navMode = mode; navFilter = null;
-  inp.placeholder = placeholder; inp.setAttribute('aria-label', placeholder);
+  inp.placeholder = boxText(placeholder); inp.setAttribute('aria-label', placeholder);
   inp.value = value;
   const ul = document.getElementById('go-list'); ul.hidden = true;
   // a combobox in every view: on the Ranking its list opens only for a phrase's filters

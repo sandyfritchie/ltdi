@@ -4,7 +4,7 @@ import {
   tierChip
 } from './core.js';
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
-import { END_LABEL, endKey, ranking, varNames } from './ranking.js';
+import { END_LABEL, endKey, ranking, varNames, techIcons } from './ranking.js';
 import { TECH_GROUPS, bindMiniMap, miniMap } from './charts-map.js';
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
 import { slButton } from './plan-shortlist.js';
@@ -153,8 +153,10 @@ const regionalOn = (t, facts) => (t.regional || []).filter(id => facts[id] && fa
 const TILE_NAME = { tts_google: 'Cloud / Gemini API', va_gemini_live: 'Gemini Live', va_claude_voice: 'Voice mode', lid_azure: 'Azure Language', ocr_abbyy: 'FineReader',
   asr_open_cohere: 'Transcribe 2', bench_sunbird_speech: 'Sunbird benchmark' };
 // and shorter kinds beneath them, for the same reason
-const TILE_KIND = { mt_alibaba: 'Qwen-MT', mt_open_mint: 'Open, hosted', mt_open_tartunlp: 'Open Uralic MT',
+const TILE_KIND = { mt_alibaba: 'Machine Translation', mt_open_mint: 'Open, hosted', mt_open_tartunlp: 'Open Uralic MT',
   llm_afrobench_tasks_gpt4o: 'AfroBench', llm_afrobench_tasks_gemini: 'AfroBench' };
+// a service with more than one model: the kind of the one LTDI tested for the language
+const MODEL_KIND = { 'qwen-mt-plus': 'Qwen-MT', 'alibaba-alimt-general': 'Machine Translation' };
 // and shorter descriptions: no bracketed detail, benchmark year or long product name (all in the sources below)
 const tileKind = k => k.replace(/ \(.*\)$/, '').replace(/, \d{4}$/, '').replace('Open model language list', 'Model language list')
   .replace('Live Translate and Interpreter', 'Live Translate').replace('AfroBench translation', 'AfroBench').replace('BOUQuET translation', 'BOUQuET');
@@ -180,7 +182,7 @@ function svcTile(id, facts, l, rated) {  // a language's own support only: a wri
   let [name, kind, prov] = SVC[id] || [id, '', ''];
   const year = MEASURED_IDS.has(id) && kind.match(/, \d{4}$/);  // a benchmark's: its models are soon replaced
   if (TILE_NAME[id]) name = TILE_NAME[id];
-  kind = (TILE_KIND[id] || tileKind(kind)) + (year ? year[0] : '');
+  kind = (MODEL_KIND[(l.qm[id] || [])[7]] || TILE_KIND[id] || tileKind(kind)) + (year ? year[0] : '');
   // a benchmark's best result across several providers' models: the tile names the model ("Global PIQA: GPT-5.4 (2026)")
   const best = !prov && f && MEASURED_IDS.has(id) && modelOf(f);
   if (best) name = best;
@@ -627,6 +629,7 @@ const panelTitle = title => `<button type="button" class="lp-close" aria-expande
 // each opportunity's technology, shaded by its effort: the lighter, the smaller
 const EFFORT_NAME = { S: 'Small', M: 'Medium', L: 'Large', XL: 'Very large' };
 const oppIcons = os => os.length ? `<span class="lp-icons">${os.map(o => `<span class="lp-ic e${esc(o.size)}" title="${esc(o.short || o.title)}: ${(EFFORT_NAME[o.size] || '').toLowerCase()} effort">${TICON[o.technology] || ''}</span>`).join('')}</span>` : '';
+// Technology's closed tile shows what's offered and how good, as the Ranking does; Data's, its score's bar
 function dimPanel(l, key, color) {
   const d = l.dimensions[key], facts = DATA.facts[l.code] || {}, cfg = CFG[key];
   let body = '', provMenu = '', nTiles = 0;
@@ -720,7 +723,7 @@ function dimPanel(l, key, color) {
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
   const open = panelOpen.has(key);
   return `<section class="dim lpanel${open ? ' open' : ''}${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" data-panel="${key}" style="--c:var(${color})">
-    ${panelFace(CFG[key].label, d.score.toFixed(2), bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(CFG[key].label)}</h3>${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === nTiles ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></div></div>
+    ${panelFace(CFG[key].label, d.score.toFixed(2), key === 'tech' ? techIcons(l) : bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(CFG[key].label)}</h3>${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === nTiles ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></div></div>
     <div class="dim-body">${body}</div></div></section>`;
 }
 

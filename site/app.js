@@ -239,10 +239,15 @@ const pickedCode = v => { const m = /\(([^()]+)\)\s*$/.exec(v || ''); return m &
 //   map      charts: the choice is found on the map
 //   go       anywhere else: the choice's page opens (or a filter phrase opens Ranking)
 let navMode = 'go', navFilter = null;
+// on a phone the box's text is shorter, so it fits (its label stays whole)
+const NARROW = matchMedia('(max-width: 640px)'), BOX_TEXT = 'Search for languages, technologies and more', BOX_SHORT = 'Search languages and more';
+const narrowBox = () => NARROW.matches;
+const boxText = t => NARROW.matches && t === BOX_TEXT ? BOX_SHORT : t;
+NARROW.addEventListener('change', () => { const inp = document.getElementById('go'); if ([BOX_TEXT, BOX_SHORT].includes(inp.placeholder)) inp.placeholder = boxText(BOX_TEXT); });
 function navBox(mode, placeholder, value = '') {
   const inp = document.getElementById('go');
   navMode = mode; navFilter = null;
-  inp.placeholder = placeholder; inp.setAttribute('aria-label', placeholder);
+  inp.placeholder = boxText(placeholder); inp.setAttribute('aria-label', placeholder);
   inp.value = value;
   const ul = document.getElementById('go-list'); ul.hidden = true;
   // a combobox in every view: on the Ranking its list opens only for a phrase's filters
@@ -1106,6 +1111,13 @@ async function rankOppData() {
   }
   return rankOpp = { key, best, card, doc };
 }
+// a language's page, on its closed Technology tile: the same icons, with no provider chosen and not linked
+// (the tile is a button)
+const techIcons = l => `<span class="gaps lp-tech">${ALL_TECH.map(k => {
+  const t = CFG.tech.technologies[k], st = techState(l, k), q = st === 'on' && MARKED.includes(k) && !['none', 'na'].includes(l.quality[k]) ? l.quality[k] : null;
+  const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
+  return `<span class="pv-i ${st}" title="${esc(what)}">${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span></span>`;
+}).join('')}</span>`;
 function gapsCell(l) {
   if (provider !== 'All') return provCell(l);
   return `<div class="gaps">${ALL_TECH.map(k => {
@@ -1124,7 +1136,8 @@ function gapsCell(l) {
 const pctBand = r => r >= 0.75 ? 4 : r >= 0.5 ? 3 : r >= 0.25 ? 2 : 1;  // share online, for colour
 const GAP_SHORT = { speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models', keyboard: 'Keyboards', assistant: 'Voice assistants' };
 const GAP_GROUPS = [['Text', ['keyboard', 'mt']], ['Speech', ['speech_input', 'tts']], ['AI', ['llm', 'assistant']]];
-function rankSummary(ls) {
+// linked (Home): each tier's segments and key entry open the Ranking with that tier alone
+function rankSummary(ls, linked = false) {
   const sum = f => ls.reduce((n, l) => n + (f(l) || 0), 0);
   const sp = sum(vSpk), [ppl, on] = peopleIn(ls);
   const tiers = TIER_KEYS.map(([k]) => k), label = TIER_LABEL;
@@ -1134,7 +1147,10 @@ function rankSummary(ls) {
   const fmtPct = v => v > 0 && v < 1 ? '<1%' : Math.round(v) + '%';
   const row = (name, key, total, tip) => `<div class="tbar-row"><span class="tbar-k"${tip ? ` title="${esc(tip)}"` : ''}>${name}</span><div class="tbar">${tiers.map(t => {
       const v = pct(by[t][key], total);
-      return v ? `<i style="width:${v}%;background:var(${TIERC[t]})" title="${label[t]}: ${fmtPct(v)} of ${key === 'n' ? 'languages' : 'speakers'}\n${by[t].n.toLocaleString()} ${by[t].n === 1 ? 'language' : 'languages'} with ${people(by[t].sp)} speakers"></i>` : '';
+      const tip = `${label[t]}: ${fmtPct(v)} of ${key === 'n' ? 'languages' : 'speakers'}\n${by[t].n.toLocaleString()} ${by[t].n === 1 ? 'language' : 'languages'} with ${people(by[t].sp)} speakers`;
+      // linked, the key's entries are the ones for the keyboard: the segments are for the pointer alone
+      return !v ? '' : linked ? `<a href="#ranking?tier=${t}" tabindex="-1" aria-hidden="true" style="width:${v}%;background:var(${TIERC[t]})" title="${tip}"></a>`
+        : `<i style="width:${v}%;background:var(${TIERC[t]})" title="${tip}"></i>`;
     }).join('')}</div></div>`;
   // Grouped by kind, two technologies each: no commercial service (an open model or benchmark
   // alone still counts), the same definition as the Gaps column and the Charts bars' last two segments
@@ -1153,7 +1169,8 @@ function rankSummary(ls) {
     <div class="rsum-tiers">
       <div class="eyebrow">Share by tier</div>
       ${row('Languages', 'n', ls.length)}${row('Speakers', 'sp', sp, 'Exceeds total population because multilingual speakers are counted in each language')}
-      <div class="tbar-key">${tiers.map(t => `<span${TIER_DESC[t] ? ` title="${esc(TIER_DESC[t])}"` : ''}><i style="background:var(${TIERC[t]})"></i>${label[t]}</span>`).join('')}</div>
+      <div class="tbar-key">${tiers.map(t => { const tag = linked ? 'a' : 'span';
+        return `<${tag}${linked ? ` href="#ranking?tier=${t}"` : ''}${TIER_DESC[t] ? ` title="${esc(TIER_DESC[t])}"` : ''}><i style="background:var(${TIERC[t]})"></i>${label[t]}</${tag}>`; }).join('')}</div>
     </div>
     <div class="rsum-gaps">
       <div class="eyebrow" title="No commercial service found (open models excluded)">Speakers with no commercial service</div>
@@ -1206,7 +1223,7 @@ function ranking() {
     <div id="rankmore"></div>
 `;
   // on the totals line under the bar: the key, in a drop-down, then the switch and the download at its end
-  $('#totmore').innerHTML = `<details class="keydrop"><summary>Key${CHEV}</summary><div class="keypop">
+  $('#totmore').innerHTML = `<details class="keydrop hide-sm"><summary>Key${CHEV}</summary><div class="keypop">
       <span class="kt">Technologies</span><span class="kv tkey">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</span>
       <span class="kt" id="rkeyt">${rankKeyTitle()}</span><span class="kv" id="rkey">${rankKey()}</span>
       <span class="kt">Quality</span><span class="kv">${['good', 'fair', 'low'].map(qualityMark).join('')}</span></div></details>
@@ -1440,8 +1457,10 @@ const regionalOn = (t, facts) => (t.regional || []).filter(id => facts[id] && fa
 const TILE_NAME = { tts_google: 'Cloud / Gemini API', va_gemini_live: 'Gemini Live', va_claude_voice: 'Voice mode', lid_azure: 'Azure Language', ocr_abbyy: 'FineReader',
   asr_open_cohere: 'Transcribe 2', bench_sunbird_speech: 'Sunbird benchmark' };
 // and shorter kinds beneath them, for the same reason
-const TILE_KIND = { mt_alibaba: 'Qwen-MT', mt_open_mint: 'Open, hosted', mt_open_tartunlp: 'Open Uralic MT',
+const TILE_KIND = { mt_alibaba: 'Machine Translation', mt_open_mint: 'Open, hosted', mt_open_tartunlp: 'Open Uralic MT',
   llm_afrobench_tasks_gpt4o: 'AfroBench', llm_afrobench_tasks_gemini: 'AfroBench' };
+// a service with more than one model: the kind of the one LTDI tested for the language
+const MODEL_KIND = { 'qwen-mt-plus': 'Qwen-MT', 'alibaba-alimt-general': 'Machine Translation' };
 // and shorter descriptions: no bracketed detail, benchmark year or long product name (all in the sources below)
 const tileKind = k => k.replace(/ \(.*\)$/, '').replace(/, \d{4}$/, '').replace('Open model language list', 'Model language list')
   .replace('Live Translate and Interpreter', 'Live Translate').replace('AfroBench translation', 'AfroBench').replace('BOUQuET translation', 'BOUQuET');
@@ -1467,7 +1486,7 @@ function svcTile(id, facts, l, rated) {  // a language's own support only: a wri
   let [name, kind, prov] = SVC[id] || [id, '', ''];
   const year = MEASURED_IDS.has(id) && kind.match(/, \d{4}$/);  // a benchmark's: its models are soon replaced
   if (TILE_NAME[id]) name = TILE_NAME[id];
-  kind = (TILE_KIND[id] || tileKind(kind)) + (year ? year[0] : '');
+  kind = (MODEL_KIND[(l.qm[id] || [])[7]] || TILE_KIND[id] || tileKind(kind)) + (year ? year[0] : '');
   // a benchmark's best result across several providers' models: the tile names the model ("Global PIQA: GPT-5.4 (2026)")
   const best = !prov && f && MEASURED_IDS.has(id) && modelOf(f);
   if (best) name = best;
@@ -1914,6 +1933,7 @@ const panelTitle = title => `<button type="button" class="lp-close" aria-expande
 // each opportunity's technology, shaded by its effort: the lighter, the smaller
 const EFFORT_NAME = { S: 'Small', M: 'Medium', L: 'Large', XL: 'Very large' };
 const oppIcons = os => os.length ? `<span class="lp-icons">${os.map(o => `<span class="lp-ic e${esc(o.size)}" title="${esc(o.short || o.title)}: ${(EFFORT_NAME[o.size] || '').toLowerCase()} effort">${TICON[o.technology] || ''}</span>`).join('')}</span>` : '';
+// Technology's closed tile shows what's offered and how good, as the Ranking does; Data's, its score's bar
 function dimPanel(l, key, color) {
   const d = l.dimensions[key], facts = DATA.facts[l.code] || {}, cfg = CFG[key];
   let body = '', provMenu = '', nTiles = 0;
@@ -2007,7 +2027,7 @@ function dimPanel(l, key, color) {
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
   const open = panelOpen.has(key);
   return `<section class="dim lpanel${open ? ' open' : ''}${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" data-panel="${key}" style="--c:var(${color})">
-    ${panelFace(CFG[key].label, d.score.toFixed(2), bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(CFG[key].label)}</h3>${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === nTiles ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></div></div>
+    ${panelFace(CFG[key].label, d.score.toFixed(2), key === 'tech' ? techIcons(l) : bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(CFG[key].label)}</h3>${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === nTiles ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></div></div>
     <div class="dim-body">${body}</div></div></section>`;
 }
 
@@ -3220,7 +3240,7 @@ function inclusionSection() {
   const regional = [...new Set(by('regional').map(s => s.provider))].sort((a, b) => PROV_ORDER.indexOf(a) - PROV_ORDER.indexOf(b));
   return `<h3>What's included and why</h3>
     <p>The Index tracks ${by('consumer').length + by('regional').length} commercial services from ${companies.length} providers (${companies.map(p => esc(PROV_ALL[p] || p)).join(', ')}), ${by('open').length} open models and tools, and ${by('measured').length} published LLM benchmarks. Full details are in <a href="${REPO_URL}/blob/main/config/services.csv" target="_blank" rel="noopener">config/services.csv</a>.</p>
-    <p>We include widely used products and open tools whose makers publish an official, verifiable language list (or per-language benchmark results). Because we read official lists rather than testing products, unlisted languages aren't counted even if a tool handles them. Regional providers (${regional.map(p => esc(PROV_ALL[p] || p)).join(', ')}) count together as one extra service for the languages they list, so languages outside their regions aren't penalised.</p>
+    <p>We include widely used products and open tools whose makers publish an official, verifiable language list (or per-language benchmark results). Because coverage comes from official lists rather than testing every product, unlisted languages aren't counted even if a tool handles them. Regional providers (${regional.map(p => esc(PROV_ALL[p] || p)).join(', ')}) count together as one extra service for the languages they list, so languages outside their regions aren't penalised.</p>
     <p>Some major products are omitted because they publish no language list, such as Samsung Keyboard, Gemma 4 and DeepSeek; <a href="#providers">For providers</a> lists them all. If an official list exists, send us a link below.</p>`;
 }
 // How much ranks depend on the method's working choices (ltdi.sensitivity)
@@ -3287,7 +3307,8 @@ function providersPage() {
     <p>${COUNTING_NOTE}</p>
     <p>We read providers' public pages—automatically where possible, and by hand where not—and record the source URL and date on every language profile. Country-only lists (such as Siri's) map to each country's main language. Speech locales map to the local variety (so ar-EG counts for Egyptian Arabic), while country text-to-speech voices count for both the variety and the standard language.</p>
     <p>We count only documented support. Where a provider publishes no product list, we use the nearest official source: Android framework translations from AOSP, Meta AI's languages from the Llama 4 model card, and Gemini Live's from the Gemini Live API.</p>
-    <h3>Published quality</h3>
+    <h3>Quality</h3>
+    <p>We test services ourselves on public test sets, for translation, speech-to-text, text recognition and language identification. Every result is on the <a href="#quality">Quality</a> tab, and <a href="#method">How it works</a> explains how results set a technology's label and a service's credit.</p>
     <p>Where an independent evaluation from the last ${numWord(DATA.config.dimensions.tech.quality_max_age)} years measures a service's accuracy, it scales credit from half (poor) to full (good). Self-reported accuracy appears on language profiles for reference without affecting scores; results older than ${numWord(DATA.config.dimensions.tech.quality_max_age)} years are excluded.</p>
     <p>For language models, we track each provider's official language list—whether app interface languages or model languages (noted below). Because app-setting lists (ChatGPT, Claude, Grok) don't cover every language an assistant handles, absent languages are omitted rather than penalised. Counting documented support keeps the rules consistent across providers.</p>
     <h3>Which providers count, and how</h3>
@@ -4468,9 +4489,10 @@ const HEADS = { mt: ['Into English', 'Into the language'], speech_input: ['Error
 const LOWER_BETTER = t => t === 'speech_input' || t === 'ocr';
 const UNIT = { wer: 'WER', cer: 'CER' };
 // a language model's score names its measure, since the column holds two: "55.9 chrF++" (BOUQuET, into English) or "96%" (Global PIQA)
-// in the all view every headline figure names its measure: "55.2 chrF++", "F1 99.1"
+// translation's first figure names its measure in every view ("57.4 chrF++"); in the all view every headline figure
+// does: "55.2 chrF++", "F1 99.1"
 const fmt = (r, v, first) => v == null ? '—' : LOWER_BETTER(r.t) ? `${v.toFixed(1)}%${first ? ` ${UNIT[r.measure] || ''}` : ''}`
-  : r.measure === 'accuracy' ? `${Math.round(v)}%` : (r.t === 'llm' || r.t === 'mt' && qt.t === 'all') && first ? `${v.toFixed(1)} chrF++`
+  : r.measure === 'accuracy' ? `${Math.round(v)}%` : (r.t === 'llm' || r.t === 'mt') && first ? `${v.toFixed(1)} chrF++`
   : r.t === 'langid' && first && qt.t === 'all' ? `F1 ${v.toFixed(1)}` : v.toFixed(1);
 const MAKERS = { deepseek: 'DeepSeek', moonshot: 'Moonshot AI' };  // language models' makers the site has no other services from
 const provName = p => p === 'open' ? 'Open source' : PROV[p] || MAKERS[p] || p;
@@ -4568,7 +4590,7 @@ function qualityPage(first = true) {
     + `<th class="qt-prov">${qtSortBtn('prov', 'Provider')}</th><th class="qt-svc">${qtSortBtn('svc', 'Service')}</th><th class="num qt-s">${qtSortBtn('s1', h1)}</th><th class="${qt.t === 'all' ? '' : 'num '}qt-s qt-s2">${qtSortBtn('s2', h2)}</th>`
     + `<th class="num qt-ci">${qtSortBtn('ci', '±')}</th><th class="qt-q">${qtSortBtn('q', 'Quality')}</th><th class="qt-test">${qtSortBtn('test', 'Test set')}</th><th class="qt-date">${qtSortBtn('date', 'Run date')}</th></tr></thead>
       <tbody>${shown.map(cell).join('')}</tbody></table></div>
-      ${!rows.length ? '<p class="note">No results match these settings.</p>' : rows.length > shown.length ? `${rows.length - shown.length > 100 ? '<button type="button" class="chip more" id="qt-more">Show 100 more</button> ' : ''}<button type="button" class="chip more" id="qt-all">Show all ${rows.length.toLocaleString()}</button>` : ''}
+      ${!rows.length ? `<p class="note">${name && !all.some(r => matches(r.l, name)) ? `No quality results for “${esc(qt.name.trim())}”.` : 'No results match these settings.'}</p>` : rows.length > shown.length ? `${rows.length - shown.length > 100 ? '<button type="button" class="chip more" id="qt-more">Show 100 more</button> ' : ''}<button type="button" class="chip more" id="qt-all">Show all ${rows.length.toLocaleString()}</button>` : ''}
     </section>`;
   const redraw = (keep = false) => { if (!keep) qt.n = 100; history.replaceState(history.state, '', qtHash()); const y = scrollY; qualityPage(false); scrollTo(0, y); };
   $('#qt-t').onchange = e => { qt.t = e.target.value; redraw(); };
@@ -4581,15 +4603,15 @@ function qualityPage(first = true) {
     redraw(true);
   });
   $('#qtresetf').onclick = () => { clearFilters(); qt.name = ''; $('#go').value = ''; redraw(); };
-  // the search box narrows the table to the languages it names, as on the Ranking (drawn once typing pauses, and
-  // only while some language with results matches, so a phrase half typed leaves the table as it is); set up
+  // the search box narrows the table to the languages it names, as on the Ranking (drawn once typing pauses; a
+  // name with no results says so); set up
   // when the tab opens, not at each redraw, so the box keeps what's being typed
   if (first) {
     navBox('filter', 'Search for languages, technologies and more', qt.name);
     let typing;
     setNavFilter(v => {
       const q = (v || '').trim().toLowerCase();
-      qt.name = q && QD.rows.some(r => matches(r.l, q)) ? v : '';
+      qt.name = q ? v : '';
       clearTimeout(typing); typing = setTimeout(() => redraw(), 120);
     });
   }
@@ -4604,6 +4626,7 @@ function qualityPage(first = true) {
     try { await navigator.clipboard.writeText(location.href.split('#')[0] + qtHash()); flash(e.target, 'Link copied'); } catch (err) { flash(e.target, 'Copy the address bar'); }
   };
   wireFilters('qt', () => redraw());
+  drawTotals([...new Set(rows.filter(r => !r.none).map(r => r.l))]);  // the totals line: the languages in the table
 }
 // ---------------------------------------------------------------- phrase search
 // Parses a short phrase ("Africa >1M with translation no speech-to-text", "India no Google translation")
@@ -4988,15 +5011,15 @@ function wireSearch() {
 // takes a phrase, then rests on AS_DONE, the box's own text everywhere; clicking into the box ends them for the
 // visit, and elsewhere, or with reduced motion, the box keeps its own text. Called on
 // each view.
-// each in plain English, then the short way
+// each in plain English, and the short way, which a phone shows (the long one wouldn't fit its box)
 const AS_HINTS = [
-  'languages with 10m+ speakers and no chatbots, or >10m no chatbots',
-  'Nigerian languages in the data only tier, or Nigeria data only tier',
-  'Cyrillic languages with no text-to-speech, or Cyrillic no TTS',
-  'languages in Australia with under 100 speakers, or Australia <100',
-  'Turkic languages with good speech-to-text, or Turkic good ASR',
-  'Mexican languages with 100k-1m speakers, or Mexico 100k-1m',
-  'African languages with no machine translation, or Africa no MT',
+  ['languages with 10m+ speakers and no chatbots', '>10m no chatbots'],
+  ['Nigerian languages in the data only tier', 'Nigeria data only tier'],
+  ['Cyrillic languages with no text-to-speech', 'Cyrillic no TTS'],
+  ['languages in Australia with under 100 speakers', 'Australia <100'],
+  ['Turkic languages with good speech-to-text', 'Turkic good ASR'],
+  ['Mexican languages with 100k-1m speakers', 'Mexico 100k-1m'],
+  ['African languages with no machine translation', 'Africa no MT'],
 ];
 const AS_DONE = 'Search for languages, technologies and more';
 let asTyping = null, asHint = 0;
@@ -5004,18 +5027,18 @@ function typeExamples() {
   clearTimeout(asTyping); asTyping = null;
   const inp = $('#go');
   if (!inp) return;
-  const own = inp.getAttribute('aria-label') || 'Search for languages, technologies and more';
+  const own = boxText(inp.getAttribute('aria-label') || AS_DONE);
   const home = () => ['', 'home'].includes(curRoute().split('?')[0]);
   if (!home() || matchMedia('(prefers-reduced-motion: reduce)').matches) { inp.placeholder = own; return; }
-  if (asHint >= AS_HINTS.length) { inp.placeholder = AS_DONE; return; }
+  if (asHint >= AS_HINTS.length) { inp.placeholder = boxText(AS_DONE); return; }
   let n = 0, back = false;
   const tick = () => {
     if (!home() || document.activeElement === inp || inp.value) { inp.placeholder = own; asTyping = null; return; }
-    const s = AS_HINTS[asHint % AS_HINTS.length];
+    const s = AS_HINTS[asHint % AS_HINTS.length][narrowBox() ? 1 : 0];
     n += back ? -1 : 1;
     inp.placeholder = 'Try: ' + s.slice(0, n);
     if (!back && n >= s.length) { back = true; asTyping = setTimeout(tick, 3500); }  // held, to be read
-    else if (back && n <= 0) { back = false; if (++asHint >= AS_HINTS.length) { inp.placeholder = AS_DONE; asTyping = null; return; } asTyping = setTimeout(tick, 350); }
+    else if (back && n <= 0) { back = false; if (++asHint >= AS_HINTS.length) { inp.placeholder = boxText(AS_DONE); asTyping = null; return; } asTyping = setTimeout(tick, 350); }
     else asTyping = setTimeout(tick, back ? 12 : 28);
   };
   inp.placeholder = 'Try: ';
@@ -5027,7 +5050,7 @@ function hintSearches() {
   if (!inp || asWired) return;
   asWired = true;
   // clicking into the box ends the examples for the visit: they don't start again on leaving it
-  inp.addEventListener('focus', () => { clearTimeout(asTyping); asTyping = null; asHint = AS_HINTS.length; inp.placeholder = inp.getAttribute('aria-label') || AS_DONE; });
+  inp.addEventListener('focus', () => { clearTimeout(asTyping); asTyping = null; asHint = AS_HINTS.length; inp.placeholder = boxText(inp.getAttribute('aria-label') || AS_DONE); });
   inp.addEventListener('blur', () => { if (!inp.value) typeExamples(); });
 }
 
@@ -5123,7 +5146,7 @@ function homePage() {
   // the totals are for every language: the places chosen on another tab are set aside while they're counted
   const saved = [[...regionSel], [...countrySel]];
   regionSel.clear(); countrySel.clear();
-  const sum = rankSummary(LANGS);
+  const sum = rankSummary(LANGS, true);
   saved[0].forEach(r => regionSel.add(r)); saved[1].forEach(c => countrySel.add(c));
   const ARROW = '<svg viewBox="0 0 14 10" width="14" height="10" aria-hidden="true"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const link = ([t, h]) => `<a class="home-cta" href="${esc(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${ARROW}${esc(t)}</a>`;
@@ -5437,7 +5460,7 @@ function countFilters() {
   const chips = filterChips(side);
   out.textContent = new Set(chips.map(c => c[0])).size;
   drawChips(chips);
-  if (curView() !== 'ranking') drawTotals(LANGS.filter(inView));  // the Ranking gives its table's, with its own filters and search
+  if (!['ranking', 'quality'].includes(curView())) drawTotals(LANGS.filter(inView));  // the Ranking and Quality give their tables'
   filtersToAddress();
 }
 // The languages in view, the people who speak them and those online: "1,234 languages · 410M people · 220M online"
