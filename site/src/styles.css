@@ -333,8 +333,9 @@ table.ranktab { table-layout: fixed; }
 /* the name is a link (a new tab, a copied address), drawn as before */
 .ranktab a.lname { display: block; color: inherit; text-decoration: none; }
 @media (max-width: 1240px) { .ranktab .c-name { width: 12em; } }
-@media (max-width: 1040px) { .hide-tab { display: none; } }  /* the score already gives the tier */
-@media (max-width: 860px) { .hide-nar { display: none; } }  /* Online, with its share, says more than Speakers */
+/* phones show the speakers and the tier, in place of the score */
+@media (min-width: 641px) and (max-width: 1040px) { .hide-tab { display: none; } }  /* the score already gives the tier */
+@media (min-width: 641px) and (max-width: 860px) { .hide-nar { display: none; } }  /* Online, with its share, says more than Speakers */
 @media (max-width: 780px) { .ranktab .c-name { width: 9.5em; } .ranktab .c-spk { width: 5.8em; } .ranktab .c-onl { width: 8.4em; } .ranktab .c-rank { width: 3.5em; } }
 .rank { font: 700 18px var(--font-display); font-stretch: 80%; color: var(--muted); width: 3em; white-space: nowrap; }
 .lname { font-weight: 600; }
@@ -380,7 +381,9 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .legend .rkey { display: contents; }
 @media (max-width: 640px) { .hide-sm, .legend .hide-sm { display: none; } .bars { min-width: 90px; }
   .ranktab th, .ranktab td { padding-left: 6px; padding-right: 6px; }
-  .ranktab .c-rank { width: 2.8em; } .ranktab .c-name { width: auto; } .ranktab .c-ltdi { width: 4.8em; } }
+  .ranktab .c-rank { width: 2.8em; } .ranktab .c-name { width: auto; } .ranktab .c-spk { width: 70px; } .ranktab .c-tier { width: 88px; }
+  .ranktab :is(th, td):nth-child(3) { padding-left: 0; } .ranktab .tier { font-size: 10px; letter-spacing: 0; padding: 4px 5px; } }
+@media (max-width: 350px) { .ranktab .c-tier { width: 70px; } .ranktab .tier { display: inline-block; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; } }
 
 .note { margin-top: 16px; font-size: 14px; color: var(--muted); max-width: 72ch; }
 /* About */
