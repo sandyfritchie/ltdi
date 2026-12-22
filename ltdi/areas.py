@@ -26,7 +26,8 @@ tier covers is also its share of the land drawn.
 Run:  python -m ltdi.areas   (clones the two Glottography datasets into .cache; needs shapely)
 Writes data/areas.json: {"paths": {code: SVG path}, "area": {code: square pixels},
                          "labels": {country: [[code, x, y, square pixels], ...]},
-                         "official": [codes whose area is the official-language one]}
+                         "official": [codes whose area is the official-language one],
+                         "assumed": [codes whose area is an outline of countries or provinces]}
 """
 
 from __future__ import annotations
@@ -70,11 +71,23 @@ FALLBACK_MIN = 0.1  # for a language the atlases don't draw at all
 # always drawn across the countries where they're official, as on both maps the atlas draws them only where
 # they're the main language (Arabic, the standard language, not at all: the atlas draws the spoken varieties)
 ALWAYS_OFFICIAL = {"en", "fr", "es", "pt", "ar"}
-# Languages no atlas maps, drawn as the outline of where they're widely spoken: a country (ISO 3166), or
-# provinces of one (ISO 3166-2, from Natural Earth)
+# Where the main atlas draws only a speck, or somewhere else, and another one has the language where it's spoken: the
+# ones to use instead, together ("official": the official-language map; "atlas": the main one)
+PREFER = {
+    "ba": ["carling2025diacl"], "bej": ["carling2025diacl"], "bho": ["carling2025diacl"], "kg": ["carling2025diacl"],
+    "ku": ["carling2025diacl"], "oc": ["carling2025diacl"], "wuu": ["carling2025diacl"], "pa": ["carling2025diacl"],
+    "af": ["carling2025diacl", "atlas"], "gno": ["grierson1903lsi"], "mag": ["grierson1903lsi"], "mai": ["grierson1903lsi"],
+    "phr": ["grierson1903lsi"], "pnb": ["grierson1903lsi"], "fa": ["official"], "fil": ["official"], "ur": ["official", "atlas"],
+}
+NOT_DRAWN = {"sa"}  # Sanskrit: its only area is where it was spoken in antiquity
+# Languages no atlas maps, or maps nowhere near where they're spoken (Egyptian Arabic in 5% of Egypt), drawn
+# as the outline of where they're widely spoken: a country (ISO 3166), or
+# provinces of one (ISO 3166-2, from Natural Earth); "atlas": with the atlas's own area
 ASSUMED = {
     "pcm": ["ng"],  # Nigerian Pidgin
-    "ary": ["ma"],  # Moroccan Arabic: the atlas draws Algerian Arabic there
+    # Arabic varieties, which the atlas draws in a few large blocks
+    "ary": ["ma"], "arq": ["dz"], "aeb": ["tn"], "ayl": ["ly"], "arz": ["eg"],  # Moroccan, Algerian, Tunisian, Libyan, Egyptian
+    "acm": [f"IQ-{p}" for p in ("AN", "BA", "BB", "BG", "DI", "DQ", "KA", "MA", "MU", "NA", "QA", "WA")],  # Mesopotamian: central and southern Iraq
     "mey": ["mr"],  # Hassaniya Arabic
     "kri": ["sl"],  # Krio
     "jam": ["jm"],  # Jamaican Creole
@@ -86,8 +99,28 @@ ASSUMED = {
     "bar": [*(f"AT-{n}" for n in (1, 2, 3, 4, 5, 6, 7, 9)), "DE-BY", "IT-BZ"],
     "scn": [f"IT-{p}" for p in ("AG", "CL", "CT", "EN", "ME", "PA", "RG", "SR", "TP")],  # Sicilian: Sicily
     "sc": [f"IT-{p}" for p in ("CA", "CI", "NU", "OG", "OR", "OT", "SS", "VS")],  # Sardinian: Sardinia
+    "apc": ["lb", "sy", "jo", "ps"],  # Levantine Arabic
+    "apd": ["sd"],  # Sudanese Arabic
+    "afb": ["kw", "qa", "ae", "SA-04"],  # Gulf Arabic, with Saudi Arabia's Eastern Province
+    "ayp": ["IQ-NI", "IQ-SD", "atlas"],  # North Mesopotamian Arabic, with Nineveh and Saladin
+    "avl": ["EG-SIN", "EG-JS", "atlas"],  # Eastern Egyptian Bedawi Arabic, with Sinai
+    "om": ["ET-OR"],  # Oromo: Oromia
+    "wo": ["sn", "atlas"],  # Wolof
+    "aln": ["XK", "AL-02", "AL-07", "AL-08", "AL-09", "AL-10"],  # Gheg Albanian: Kosovo and northern Albania
+    "nod": [f"TH-{n}" for n in (50, 51, 52, 54, 55, 56, 57, 58)],  # Northern Thai
+    "ctg": ["BD-B"], "syl": ["BD-G", "atlas"],  # Chittagonian, Sylheti: their divisions
+    "ay": ["BO-L", "BO-O", "PE-PUN"],  # Aymara: the altiplano (the official-language map has all of Bolivia)
+    "gn": ["py"],  # Guarani, likewise
+    "nyn": [f"UG-{n}" for n in (325, 402, 410, 411, 416, 417, 422, 424, 425)],  # Nyankole: Ankole's districts
+    "cgg": [f"UG-{n}" for n in (404, 412, 414)],  # Chiga: Kigezi
+    "ffm": ["ML-5", "atlas"],  # Maasina Fulfulde: Mopti
     "gl": ["ES-C", "ES-LU", "ES-OR", "ES-PO"],  # Galician: Galicia
 }
+# Areas cut to the countries where the language is spoken, as the atlas's run far beyond them
+CUT = {"aao": ["dz", "ne"], "ars": ["sa"],  # Algerian Saharan and Najdi Arabic
+       "kr": ["ng", "ne", "cm"], "dje": ["ne", "bj", "ng"], "da": ["dk"], "pa": ["in"],  # Kanuri, Zarma, Danish, Punjabi in Gurmukhi
+       # drawn as one language by the atlas
+       "sr": ["rs", "ba", "me"], "hr": ["hr", "ba"], "bs": ["ba"], "cnr": ["me"]}
 PROVINCES = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson"
 SMALL = 3.0  # square pixels: a regional atlas's area this small is taken where the atlas's is too small to draw
 TOLERANCE = 0.5  # pixels at the basemap's 1000-pixel width
@@ -222,7 +255,7 @@ def labels(areas: dict) -> dict[str, list]:
             continue
         rows = []
         for i in tree.query(shape):
-            if a2 not in [c[:2].lower() for c in ASSUMED.get(codes[i], [a2])]:  # a sliver over the border, not somewhere it's drawn
+            if codes[i] in ASSUMED and a2 not in [c[:2].lower() for c in ASSUMED[codes[i]]] and "atlas" not in ASSUMED[codes[i]]:  # a sliver over the border, not somewhere it's drawn
                 continue
             inter = areas[codes[i]].intersection(shape)
             if inter.is_empty or inter.area < min(MIN_LABEL_AREA, 0.1 * shape.area):
@@ -286,9 +319,10 @@ def main() -> None:
             switched.append(code)
             print(f"  {code}: official-language area ({f_alt:.2f}) over the atlas's ({f_atlas:.2f})")
     # Regional Glottography atlases fill gaps left by Asher & Moseley (2007) contemporary + official
-    regional_added = 0
+    regional_added, sources = 0, {"atlas": atlas, "official": official}
     for repo, tag, path in REGIONAL_REPOS:
         reg, _ = gather(source(repo, tag, path))
+        sources[repo.rsplit("/", 1)[-1]] = reg
         added_here = 0
         for code, geoms in reg.items():
             if code in chosen and svg_path(chosen[code]):
@@ -309,19 +343,31 @@ def main() -> None:
         if fit(langs[code], alt, shapes, tree, ccodes, population) >= FALLBACK_MIN:
             chosen[code] = alt
             switched.append(code)
+    for code, names in PREFER.items():
+        chosen[code] = prepare([g for n in names for g in sources[n][code]])
+        if "official" in names and code not in switched:
+            switched.append(code)
     provinces = {}
     for f in province_outlines()["features"]:
         provinces.setdefault(f["properties"]["iso_3166_2"], []).append(shape(f["geometry"]).buffer(0))
     for code, places in ASSUMED.items():
-        if code in langs and not (code in chosen and svg_path(chosen[code])):
-            whole = [shapes[p] for p in places if p in shapes]
-            chosen[code] = unary_union(whole) if whole else prepare([g for p in places for g in provinces[p]])
+        whole = [shapes[p] for p in places if p in shapes]
+        parts = [g for p in places if p not in shapes and p != "atlas"
+                 for g in provinces.get(p) or [x for k, v in provinces.items() if (k or "").startswith(p + "-") for x in v]]
+        own = [chosen[code].buffer(0)] if "atlas" in places else []
+        chosen[code] = unary_union(whole + own + ([prepare(parts)] if parts else []))
+        if code in switched:
+            switched.remove(code)
+    for code, countries in CUT.items():
+        chosen[code] = chosen[code].buffer(0).intersection(unary_union([shapes[c] for c in countries]))
+    for code in NOT_DRAWN:
+        chosen.pop(code, None)
     paths, area, simplified = {}, {}, {}
     for code, g in sorted(chosen.items()):
         p = svg_path(g)
         if p:
             paths[code], area[code], simplified[code] = p, round(g.area, 1), g
-    out = {"paths": paths, "area": area, "labels": labels(simplified), "official": switched}
+    out = {"paths": paths, "area": area, "labels": labels(simplified), "official": switched, "assumed": sorted(ASSUMED)}
     (DATA / "areas.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
     size = (DATA / "areas.json").stat().st_size
     print(f"areas for {len(paths)} languages (+{regional_added} regional; {unmatched} atlas areas not matched), {size / 1e6:.1f} MB")
