@@ -132,6 +132,7 @@ const DICON = {
   hf_datasets: TICON.data,
   eval_benchmarks: ICON('<rect x="5" y="4.5" width="14" height="16.5" rx="1.5"/><path d="M9 3h6v3H9z"/><path d="M9 13.5l2 2 4-4.5"/>'),
   massive_utterances: TICON.assistant,
+  untranscribed_hours: ICON('<circle cx="7" cy="12" r="3.5"/><circle cx="17" cy="12" r="3.5"/><path d="M7 15.5h10"/>'),
 };
 function depthText(f, ind) {
   if (!f) return '';
@@ -239,6 +240,8 @@ function sldrTile(g) {
     <div><span class="by">SIL SLDR</span><b>Locale data</b><small>Character set</small></div></a>`;
 }
 // Commercial use: what each open resource's licence permits (resources.csv: yes, no, varies)
+// a small collection's hours, in minutes under one hour
+const fmtMinutes = h => h >= 0.995 ? fmtHours(h) : `${Math.max(1, Math.round(h * 60))} min`;
 const fmtHours = h => h >= 10 ? `${Math.round(h).toLocaleString()} hours` : `${(+h).toFixed(1)} hours`;
 // Licensed corpora shown on a page: the largest first (by hours where given), at most LICENSED_SHOWN
 const LICENSED_SHOWN = 6;
@@ -458,12 +461,13 @@ function sourcesPanel(l) {
   {  // the data measures, each with its value as the detail
     const rows = [];
     const add = (label, id) => {
-      if (facts[id]) rows.push(provRow(label, facts[id], { detailCol: true, detail: esc(showValue(facts[id])) }));
+      if (facts[id]) rows.push(provRow(label, facts[id], { detailCol: true, detail: esc(id === 'untranscribed_hours' ? fmtMinutes(facts[id].value) : showValue(facts[id])) }));
     };
     for (const [ik, spec] of Object.entries(CFG.data.indicators)) {
       add(spec.label, ik);
       if (spec.narrowed_by) add(spec.label + ' · Bible-site share', spec.narrowed_by);
     }
+    add('Untranscribed speech (not scored)', 'untranscribed_hours');
     add('Word-frequency list (not scored)', 'wordlist_corpuscrawler');
     if (rows.length) groups.push(`<tbody><tr class="pg"><th colspan="5" scope="rowgroup">${esc(CFG.data.label)}</th></tr>${rows.join('')}</tbody>`);
   }
@@ -709,6 +713,10 @@ function dimPanel(l, key, color) {
       } else dtiles.push(`<div class="dtile"><span class="dt-h">${DICON[ik] || ''}<b>${esc(tileValue(f))}</b></span><small>${lab}</small>${narrow}
         ${n == null ? '' : bar(n)}</div>`);
     }
+    // recordings nobody has transcribed: they order the lowest languages but aren't scored
+    const ut = facts.untranscribed_hours;
+    if (ut && ut.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.untranscribed_hours}<b>${fmtMinutes(ut.value)}</b></span>
+        <small><a class="dt-link" href="${safeUrl(ut.url)}" target="_blank" rel="noopener" aria-label="${esc(`Untranscribed speech, ${fmtMinutes(ut.value)}`)}">Untranscribed speech</a></small><div class="missing">Not scored</div></div>`);
     const ms = facts.massive_utterances;
     if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.massive_utterances}<b>${big(ms.value)} requests</b></span>
         <small><a class="dt-link" href="${safeUrl(viewUrl(ms.url.split(' ')[0]))}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored</div></div>`);

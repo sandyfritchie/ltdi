@@ -69,6 +69,7 @@ speech_wazobiaspeech_scripted_african_voices_nigeria,WaZoBiaSpeech scripted (Afr
 llm_app_qwen,Qwen3,"Open-weight LLMs, 0.6B–235B parameters (Alibaba)",Apache 2.0,yes,https://qwenlm.github.io/blog/qwen3/,
 llm_app_meta,Llama 4,Open-weight LLMs: Scout and Maverick (Meta),Llama 4 Community License (commercial use with conditions),yes,https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md,
 massive_utterances,MASSIVE,Professionally translated virtual assistant requests labelled by intent (Amazon),CC BY 4.0,yes,https://huggingface.co/datasets/AmazonScience/massive,
+untranscribed_hours,MMS ulab v2,"Untranscribed recordings in about 4,000 languages, for speech representation learning and language identification",CC BY-NC-SA 4.0,no,https://huggingface.co/datasets/espnet/mms_ulab_v2,
 font_noto,Noto fonts,Free fonts rendering the language's script,SIL Open Font License 1.1,yes,https://notofonts.github.io/,
 parallel_sentences,"OPUS, SMOL and GATITOS",English sentence pairs from open parallel corpora,Varies by corpus,varies,https://opus.nlpl.eu/,
 ui_mediawiki,MediaWiki localisation (translatewiki.net),Volunteer interface translations for Wikipedia's software,GPL 2.0 or later,yes,https://translatewiki.net/,

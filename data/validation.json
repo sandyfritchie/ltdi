@@ -15,8 +15,8 @@
      "lc": 98,
      "lk": 285,
      "lo": 745,
-     "ld": 299,
-     "ln": 340
+     "ld": 616,
+     "ln": 23
     }
    },
    {
@@ -51,8 +51,8 @@
     "n": 26,
     "median_ltdi": 0.819,
     "tiers": {
-     "vh": 2,
-     "h": 16,
+     "vh": 3,
+     "h": 15,
      "m": 6,
      "lc": 2
     }
@@ -61,7 +61,7 @@
     "group": 4,
     "label": "4 · The Underdogs",
     "n": 18,
-    "median_ltdi": 0.921,
+    "median_ltdi": 0.922,
     "tiers": {
      "vh": 11,
      "h": 6,
@@ -83,7 +83,7 @@
     "code": "pih",
     "name": "Pitcairn-Norfolk",
     "ltdi": 0.05,
-    "rank": 3384,
+    "rank": 2939,
     "tier": "ld",
     "other": 1,
     "gap": -0.716
@@ -92,7 +92,7 @@
     "code": "prp",
     "name": "Parsi",
     "ltdi": 0.05,
-    "rank": 4160,
+    "rank": 5870,
     "tier": "ln",
     "other": 1,
     "gap": -0.716
@@ -118,7 +118,7 @@
    {
     "code": "pcm",
     "name": "Nigerian Pidgin",
-    "ltdi": 0.3746,
+    "ltdi": 0.3749,
     "rank": 134,
     "tier": "lc",
     "other": 0,
@@ -127,7 +127,7 @@
    {
     "code": "brx",
     "name": "Bodo",
-    "ltdi": 0.3403,
+    "ltdi": 0.3404,
     "rank": 146,
     "tier": "lc",
     "other": 0,
@@ -136,7 +136,7 @@
    {
     "code": "lus",
     "name": "Mizo",
-    "ltdi": 0.3117,
+    "ltdi": 0.3115,
     "rank": 163,
     "tier": "lc",
     "other": 0,
@@ -145,7 +145,7 @@
    {
     "code": "bem",
     "name": "Bemba",
-    "ltdi": 0.2915,
+    "ltdi": 0.2917,
     "rank": 174,
     "tier": "lc",
     "other": 0,
@@ -154,8 +154,8 @@
    {
     "code": "ban",
     "name": "Balinese",
-    "ltdi": 0.2898,
-    "rank": 176,
+    "ltdi": 0.29,
+    "rank": 175,
     "tier": "lc",
     "other": 0,
     "gap": 0.483
@@ -163,8 +163,8 @@
    {
     "code": "shn",
     "name": "Shan",
-    "ltdi": 0.2899,
-    "rank": 175,
+    "ltdi": 0.29,
+    "rank": 176,
     "tier": "lc",
     "other": 0,
     "gap": 0.483
@@ -173,7 +173,7 @@
     "code": "dag",
     "name": "Dagbani",
     "ltdi": 0.2842,
-    "rank": 180,
+    "rank": 181,
     "tier": "lc",
     "other": 0,
     "gap": 0.481
@@ -181,8 +181,8 @@
    {
     "code": "mag",
     "name": "Magahi",
-    "ltdi": 0.2837,
-    "rank": 181,
+    "ltdi": 0.2842,
+    "rank": 180,
     "tier": "lc",
     "other": 0,
     "gap": 0.481
@@ -226,24 +226,33 @@
    {
     "code": "nyn",
     "name": "Nyankole",
-    "ltdi": 0.2396,
+    "ltdi": 0.24,
     "rank": 218,
     "tier": "lc",
     "other": 0,
     "gap": 0.466
    },
    {
-    "code": "kam",
-    "name": "Kamba",
-    "ltdi": 0.2353,
+    "code": "bew",
+    "name": "Betawi",
+    "ltdi": 0.2352,
     "rank": 220,
     "tier": "lc",
     "other": 0,
     "gap": 0.465
    },
    {
-    "code": "bew",
-    "name": "Betawi",
+    "code": "gsw",
+    "name": "Swiss German",
+    "ltdi": 0.2326,
+    "rank": 223,
+    "tier": "lc",
+    "other": 0,
+    "gap": 0.464
+   },
+   {
+    "code": "kam",
+    "name": "Kamba",
     "ltdi": 0.235,
     "rank": 221,
     "tier": "lc",
@@ -251,18 +260,9 @@
     "gap": 0.464
    },
    {
-    "code": "gsw",
-    "name": "Swiss German",
-    "ltdi": 0.2325,
-    "rank": 223,
-    "tier": "lc",
-    "other": 0,
-    "gap": 0.464
-   },
-   {
     "code": "fon",
     "name": "Fon",
-    "ltdi": 0.231,
+    "ltdi": 0.2312,
     "rank": 226,
     "tier": "lc",
     "other": 0,
@@ -271,7 +271,7 @@
    {
     "code": "mos",
     "name": "Mooré",
-    "ltdi": 0.2305,
+    "ltdi": 0.2304,
     "rank": 227,
     "tier": "lk",
     "other": 0,
@@ -281,7 +281,7 @@
     "code": "ach",
     "name": "Acoli",
     "ltdi": 0.2239,
-    "rank": 233,
+    "rank": 232,
     "tier": "lc",
     "other": 0,
     "gap": 0.46
@@ -289,17 +289,17 @@
    {
     "code": "chy",
     "name": "Cheyenne",
-    "ltdi": 0.0532,
+    "ltdi": 0.0531,
     "rank": 2159,
     "tier": "lo",
     "other": 1,
-    "gap": -0.459
+    "gap": -0.458
    },
    {
     "code": "mww",
     "name": "Hmong Daw",
-    "ltdi": 0.2203,
-    "rank": 238,
+    "ltdi": 0.2209,
+    "rank": 237,
     "tier": "lc",
     "other": 0,
     "gap": 0.458
@@ -307,16 +307,16 @@
    {
     "code": "yua",
     "name": "Yucatec Maya",
-    "ltdi": 0.2158,
-    "rank": 243,
+    "ltdi": 0.2154,
+    "rank": 242,
     "tier": "lc",
     "other": 0,
-    "gap": 0.455
+    "gap": 0.456
    },
    {
     "code": "iba",
     "name": "Iban",
-    "ltdi": 0.2106,
+    "ltdi": 0.2105,
     "rank": 246,
     "tier": "lc",
     "other": 0,
@@ -326,28 +326,28 @@
     "code": "wal",
     "name": "Wolaytta",
     "ltdi": 0.2094,
-    "rank": 248,
+    "rank": 249,
     "tier": "lk",
     "other": 0,
-    "gap": 0.454
+    "gap": 0.453
    },
    {
     "code": "dar",
     "name": "Dargwa",
-    "ltdi": 0.2057,
+    "ltdi": 0.2056,
     "rank": 255,
     "tier": "lc",
     "other": 0,
-    "gap": 0.451
+    "gap": 0.45
    },
    {
-    "code": "hil",
-    "name": "Hiligaynon",
-    "ltdi": 0.2047,
-    "rank": 258,
+    "code": "lua",
+    "name": "Luba-Lulua",
+    "ltdi": 0.2052,
+    "rank": 257,
     "tier": "lc",
     "other": 0,
-    "gap": 0.449
+    "gap": 0.45
    }
   ],
   "source": "https://aclanthology.org/2020.acl-main.560/",
@@ -363,8 +363,8 @@
     "n": 313,
     "median_ltdi": 0.05,
     "tiers": {
-     "ld": 52,
-     "ln": 238,
+     "ld": 197,
+     "ln": 93,
      "lo": 20,
      "lk": 3
     }
@@ -378,8 +378,8 @@
      "lo": 212,
      "lk": 44,
      "lc": 9,
-     "ln": 12,
-     "ld": 30
+     "ld": 38,
+     "ln": 4
     }
    },
    {
@@ -390,7 +390,7 @@
     "tiers": {
      "lo": 5,
      "lc": 17,
-     "ln": 1,
+     "ld": 1,
      "lk": 16
     }
    },
@@ -420,25 +420,25 @@
     "code": "cqd",
     "name": "Chuanqiandian Cluster Miao",
     "ltdi": 0.05,
-    "rank": 4160,
-    "tier": "ln",
+    "rank": 3430,
+    "tier": "ld",
     "other": "Ascending",
     "gap": -0.661
    },
    {
     "code": "irk",
     "name": "Iraqw",
-    "ltdi": 0.089,
-    "rank": 761,
+    "ltdi": 0.0889,
+    "rank": 758,
     "tier": "lk",
     "other": "Still",
-    "gap": 0.658
+    "gap": 0.656
    },
    {
     "code": "bfm",
     "name": "Mmen",
     "ltdi": 0.05,
-    "rank": 2796,
+    "rank": 2627,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.541
@@ -447,7 +447,7 @@
     "code": "bqm",
     "name": "Wumboko",
     "ltdi": 0.05,
-    "rank": 2811,
+    "rank": 4937,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.541
@@ -456,8 +456,8 @@
     "code": "cts",
     "name": "Northern Catanduanes Bikol",
     "ltdi": 0.05,
-    "rank": 4160,
-    "tier": "ln",
+    "rank": 4891,
+    "tier": "ld",
     "other": "Emerging",
     "gap": -0.541
    },
@@ -465,7 +465,7 @@
     "code": "kwu",
     "name": "Kwakum",
     "ltdi": 0.05,
-    "rank": 2679,
+    "rank": 4026,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.541
@@ -474,7 +474,7 @@
     "code": "mls",
     "name": "Masalit",
     "ltdi": 0.05,
-    "rank": 2838,
+    "rank": 2704,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.541
@@ -483,7 +483,7 @@
     "code": "ssc",
     "name": "Suba-Simbiti",
     "ltdi": 0.05,
-    "rank": 2647,
+    "rank": 4514,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.541
@@ -492,7 +492,7 @@
     "code": "ijs",
     "name": "Southeast Ijo",
     "ltdi": 0.05,
-    "rank": 2811,
+    "rank": 2814,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.522
@@ -501,7 +501,7 @@
     "code": "cuh",
     "name": "Chuka",
     "ltdi": 0.05,
-    "rank": 3714,
+    "rank": 3436,
     "tier": "ld",
     "other": "Emerging",
     "gap": -0.507
@@ -510,7 +510,7 @@
     "code": "cay",
     "name": "Cayuga",
     "ltdi": 0.05,
-    "rank": 2838,
+    "rank": 2939,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -519,7 +519,7 @@
     "code": "jct",
     "name": "Krymchak",
     "ltdi": 0.05,
-    "rank": 4160,
+    "rank": 5870,
     "tier": "ln",
     "other": "Emerging",
     "gap": -0.458
@@ -528,7 +528,7 @@
     "code": "klg",
     "name": "Tagakaulo",
     "ltdi": 0.05,
-    "rank": 2647,
+    "rank": 2884,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -537,7 +537,7 @@
     "code": "kya",
     "name": "Kwaya",
     "ltdi": 0.05,
-    "rank": 2604,
+    "rank": 2650,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -546,7 +546,7 @@
     "code": "mcw",
     "name": "Mawa",
     "ltdi": 0.05,
-    "rank": 2904,
+    "rank": 4622,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -555,7 +555,7 @@
     "code": "mgv",
     "name": "Matengo",
     "ltdi": 0.05,
-    "rank": 2612,
+    "rank": 2656,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -564,7 +564,7 @@
     "code": "mvf",
     "name": "Peripheral Mongolian",
     "ltdi": 0.05,
-    "rank": 2555,
+    "rank": 2552,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -573,7 +573,7 @@
     "code": "oka",
     "name": "Okanagan",
     "ltdi": 0.05,
-    "rank": 2904,
+    "rank": 3001,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -582,7 +582,7 @@
     "code": "piw",
     "name": "Pimbwe",
     "ltdi": 0.05,
-    "rank": 2784,
+    "rank": 2767,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -591,7 +591,7 @@
     "code": "pug",
     "name": "Phuie",
     "ltdi": 0.05,
-    "rank": 2904,
+    "rank": 3881,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -600,7 +600,7 @@
     "code": "rmf",
     "name": "Kalo Finnish Romani",
     "ltdi": 0.05,
-    "rank": 2838,
+    "rank": 3199,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -609,7 +609,7 @@
     "code": "sox",
     "name": "Swo",
     "ltdi": 0.05,
-    "rank": 2811,
+    "rank": 4937,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -618,7 +618,7 @@
     "code": "tbt",
     "name": "Tembo",
     "ltdi": 0.05,
-    "rank": 2647,
+    "rank": 3897,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -627,7 +627,7 @@
     "code": "ubi",
     "name": "Ubi",
     "ltdi": 0.05,
-    "rank": 2904,
+    "rank": 3476,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -636,7 +636,7 @@
     "code": "zpd",
     "name": "Southeastern Ixtlán Zapotec",
     "ltdi": 0.05,
-    "rank": 2904,
+    "rank": 4891,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -644,47 +644,47 @@
    {
     "code": "bjk",
     "name": "Barok",
-    "ltdi": 0.0533,
-    "rank": 2149,
+    "ltdi": 0.0532,
+    "rank": 2150,
     "tier": "lo",
     "other": "Still",
-    "gap": 0.446
+    "gap": 0.445
    },
    {
     "code": "jal",
     "name": "Yalahatan",
     "ltdi": 0.0532,
-    "rank": 2159,
+    "rank": 2153,
     "tier": "lo",
     "other": "Still",
-    "gap": 0.444
+    "gap": 0.445
    },
    {
     "code": "mgi",
     "name": "Lijili",
     "ltdi": 0.0532,
-    "rank": 2157,
+    "rank": 2155,
     "tier": "lo",
     "other": "Still",
-    "gap": 0.444
+    "gap": 0.445
    },
    {
     "code": "bux",
     "name": "Boghom",
-    "ltdi": 0.0529,
-    "rank": 2173,
+    "ltdi": 0.0526,
+    "rank": 2185,
     "tier": "lo",
     "other": "Still",
-    "gap": 0.441
+    "gap": 0.44
    },
    {
     "code": "miu",
     "name": "Cacaloxtepec Mixtec",
-    "ltdi": 0.0529,
-    "rank": 2173,
+    "ltdi": 0.0526,
+    "rank": 2183,
     "tier": "lo",
     "other": "Still",
-    "gap": 0.441
+    "gap": 0.44
    }
   ],
   "spearman_level": 0.693,

@@ -6,7 +6,14 @@
 Datasets tagged with many languages (Bible corpora, web crawls, machine-translated sets and their
 many re-uploads) would otherwise make up most of the count for smaller languages, whatever they hold
 for each one. A dataset tagged with more than 20 languages counts as 20 / (languages it tags):
-one tagged with 200 languages counts a tenth for each.
+one tagged with 200 languages counts a tenth for each. One tagged with more than 1,000 doesn't count: these
+are lists of language names, word lists, untranscribed recordings and copies of them, which say nothing
+about the language that PanLex and MMS ulab (panlex.py, untranscribed_speech.py) don't say directly.
+
+Some languages' codes are also words, other languages' abbreviations or the first choice in the Hub's menu,
+so datasets with nothing in the language carry them (human DNA for "dna", Upper Grand Valley Dani; test uploads
+for "aa", Afar). For those in config/hf_tags.csv, a dataset tagged with 50 languages or fewer counts only if
+its name has the word given there.
 
 Reads the whole dataset listing once (about a thousand datasets per request, within the Hub's
 rate limit) and keeps each dataset's language tags, so the cost does not grow with the number of
@@ -17,12 +24,13 @@ Run:  python -m ltdi.collectors hf_hub   (needs huggingface.co; takes several mi
 
 from __future__ import annotations
 
+import csv
 import json
 import re
 import time
 from collections import defaultdict
 
-from .. import CACHE
+from .. import CACHE, CONFIG
 from ..crosswalk import to_ltdi
 from ..http import cache_fresh, request
 from ..records import Record
@@ -57,18 +65,33 @@ def listing() -> dict[str, list[str]]:
 
 
 MANY = 20  # languages a dataset can tag and still count in full for each
+BLANKET = 1000  # and any more than this, and it counts for none
+NAMED = 50   # up to this many, one with a code in config/hf_tags.csv must name the language
+TESTERS = ("Menoviar28/", "Mimi1782/")  # accounts with hundreds of test uploads, each tagged with another language
+
+
+def named() -> dict[str, re.Pattern]:
+    """config/hf_tags.csv: language -> what a dataset's name must have for the language's tag to be meant."""
+    with open(CONFIG / "hf_tags.csv", newline="", encoding="utf-8") as f:
+        return {r["language"]: re.compile(r["name_has"], re.I) for r in csv.DictReader(f)}
+
+
+def meant(code: str, ds: str, width: int, needs: dict[str, re.Pattern]) -> bool:
+    """Whether a dataset counts for the language: not a blanket tag, nor one of another meaning of its code."""
+    return width <= BLANKET and not ds.startswith(TESTERS) and (width > NAMED or code not in needs or bool(needs[code].search(ds)))
 
 
 def collect() -> list[Record]:
     found: dict[str, set[str]] = defaultdict(set)
     tags: dict[str, set[str]] = defaultdict(set)
     width: dict[str, int] = {}
+    needs = named()
     for ds, labels in listing().items():
         codes = {c: l for l in labels if (c := to_ltdi(l))}
         width[ds] = len(set(codes))
         for label in labels:
             code = to_ltdi(label)
-            if code:
+            if code and meant(code, ds, width[ds], needs):
                 found[code].add(ds)
                 tags[code].add(label)
     out = []
@@ -80,6 +103,6 @@ def collect() -> list[Record]:
             note.append(f"{many} tagged with more than {MANY} languages, counted in part")
         if tags[code]:
             note.append("tags: " + ", ".join(sorted(tags[code])))
-        out.append(Record(code, "hf_datasets", round(weighted, 1), "datasets, weighted", "Hugging Face Hub",
+        out.append(Record(code, "hf_datasets", round(weighted, 2), "datasets, weighted", "Hugging Face Hub",
                           f"https://huggingface.co/datasets?language=language:{code}", note="; ".join(note)))
     return out

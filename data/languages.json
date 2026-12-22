@@ -241930,7 +241930,7 @@
   "iso_639_3": "nne",
   "glottocode": "ngan1300",
   "scope": "LANGUAGE",
-  "speakers": 1400000,
+  "speakers": 25000,
   "members": [],
   "scripts": [
    "latn"
@@ -241940,21 +241940,18 @@
   ],
   "countries": [
    {
-    "code": "ao",
-    "name": "Angola",
-    "speakers": 1400000,
-    "scripts": [
-     "latn"
-    ]
+    "code": "na",
+    "name": "Namibia",
+    "speakers": 25000
    }
   ],
   "region": "Africa",
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nne.json",
   "speakers_source": {
-   "by": "LinguaMeta",
-   "url": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/nne.json",
+   "by": "Correction",
+   "url": "",
    "date": "",
-   "note": "The sum of its figures by country, from Wikipedia; no dates given"
+   "note": "LinguaMeta has the figure for all Ovambo speakers, in Angola. Spoken in northern Namibia; estimates run from 21,000 (Joshua Project) to 29,000 (Global Recordings Network), taken here as 25,000"
   },
   "note": "",
   "extinct": false,
@@ -241964,7 +241961,7 @@
   "ud": false,
   "fact_sources": {
    "countries": [
-    "linguameta"
+    "correction"
    ],
    "scripts": [
     "linguameta"

@@ -91,7 +91,7 @@ max = 10000
 weight = 0.2
 
 # Dictionaries: words with translations in PanLex's last dump (2024-03-01). Below 1,000 a list is
-# mostly a short wordlist (a Swadesh list is about 200 words) and counts nothing.
+# mostly a short wordlist (a Swadesh list is about 200 words) and counts nothing here (see traces, below).
 [dimensions.data.indicators.lexicon_panlex]
 label = "Dictionary entries (PanLex expressions)"
 scale = "log"
@@ -102,7 +102,9 @@ weight = 0.05
 # Everything else
 # Datasets tagged with many languages (Bible corpora, crawls, machine-translated sets
 # and their re-uploads) count 20 / (languages tagged) for each language when they tag
-# more than 20, so mass tagging doesn't make up most of a small language's count.
+# more than 20, so mass tagging doesn't make up most of a small language's count. Those tagging more than
+# 1,000 (lists of language names, word lists, untranscribed recordings and copies of them) don't count, nor do
+# those tagged with a code that means something else there (config/hf_tags.csv).
 [dimensions.data.indicators.hf_datasets]
 label = "Datasets on the Hugging Face Hub"
 scale = "log"
@@ -116,6 +118,24 @@ scale = "linear"
 min = 0
 max = 6
 weight = 0.1
+
+# Traces: data too slight, or too far from use, to score. Among the languages the floor puts level they
+# add to the unfloored scores that order them, and a language with only these is in the "Data only" tier.
+# Untranscribed recordings are MMS ulab v2's (8,900 hours in about 4,000 languages); PanLex lists of 20
+# to 1,000 words count here and longer ones in full, as they also do in the score.
+[dimensions.data.traces.untranscribed_hours]
+label = "Untranscribed speech (hours)"
+scale = "log"
+min = 0
+max = 100
+weight = 0.1
+
+[dimensions.data.traces.lexicon_panlex]
+label = "Short word lists (PanLex expressions)"
+scale = "log"
+min = 0
+max = 1000
+weight = 0.05
 
 # ------------------------------------------------------------- technology ---
 # Each technology starts from a presence score (score.py, presence):

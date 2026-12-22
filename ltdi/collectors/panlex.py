@@ -9,9 +9,9 @@ each other.
 
   lexicon_panlex   distinct expressions in the language with at least one meaning, across its varieties
 
-Only files of 30 KB or more are read: a row takes at least 35 bytes, so a smaller file has fewer than
-1,000 entries, which the method counts as nothing. That keeps it to about 1,200 downloads, within what
-Hugging Face allows without an account.
+Every language's file is read. One with fewer than 20 expressions isn't a word list (often it's the language's
+name alone, or the numbers up to ten) and is left out. Lists under 1,000 words count nothing towards the score, but they order the
+languages the score's floor puts level (config/methodology.toml, traces).
 
 About 4 GB in all, so it runs on GitHub Actions (Actions -> PanLex -> Run workflow), or here:
   python -m ltdi.collectors panlex
@@ -35,7 +35,7 @@ TREE = f"https://huggingface.co/api/datasets/{DATASET}/tree/{REVISION}/data?expa
 FILE = f"https://huggingface.co/datasets/{DATASET}/resolve/{REVISION}/data/{{name}}"
 BLOB = f"https://huggingface.co/datasets/{DATASET}/blob/{REVISION}/data/{{stem}}.tsv"
 SOURCE = "PanLex (2024-03-01 dump)"
-MIN_BYTES = 30_000
+LEAST = 20  # expressions
 
 
 # Hugging Face limits anonymous downloads: stream() waits as asked and tries again (8 times here), and
@@ -92,19 +92,19 @@ def collect() -> list[Record]:
     if len(fs) < 7000:
         raise RuntimeError(f"panlex: only {len(fs)} files listed in {TREE}")
     note(f"https://huggingface.co/datasets/{DATASET}@{REVISION}", REVISION, __import__("datetime").date.today().isoformat())
-    big = [f["path"].split("/")[-1] for f in fs if f["size"] >= MIN_BYTES]
+    names = [f["path"].split("/")[-1] for f in fs]
     with ThreadPoolExecutor(3) as pool:
-        results = list(pool.map(count, big))
+        results = list(pool.map(count, names))
     best: dict[str, tuple[int, int, list[str], str]] = {}
     for iso, n, rows, uids in results:
         code = to_ltdi(iso)
-        if code and n and n > best.get(code, (0,))[0]:  # a macrolanguage and a member can share a code: the larger
+        if code and n >= LEAST and n > best.get(code, (0,))[0]:  # a macrolanguage and a member can share a code: the larger
             best[code] = (n, rows, uids, iso)
     found = [Record(code, "lexicon_panlex", n, "expressions", SOURCE, link(code, iso),
                     note=f"{n:,} expressions in {rows:,} entries (an expression with one of its meanings), "
                          f"in {len(uids)} {'variety' if len(uids) == 1 else 'varieties'}")
              for code, (n, rows, uids, iso) in sorted(best.items())]
-    # every other language: none in the dump (a zero, written as one "*" row), not "not collected", which
+    # every other language: no list in the dump (a zero, written as one "*" row), not "not collected", which
     # would leave the indicator out of its data score and put a small dictionary below none at all
     return found + [Record(code, "lexicon_panlex", 0, "expressions", SOURCE, f"https://huggingface.co/datasets/{DATASET}")
                     for code in ltdi_codes() if code not in best]

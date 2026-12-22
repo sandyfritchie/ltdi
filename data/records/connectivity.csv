@@ -4014,7 +4014,7 @@ nna,reach_voice_share,0.9613,share,World Bank,https://data.worldbank.org/indicat
 nnb,reach_voice_share,0.1967,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Speakers who use the internet. Weighted by speakers in 1 country: CD
 nnc,reach_voice_share,0.1263,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Speakers who use the internet. Weighted by speakers in 1 country: TD
 nnd,reach_voice_share,0.2235,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Speakers who use the internet. Weighted by speakers in 1 country: VU
-nne,reach_voice_share,0.407,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Speakers who use the internet. Weighted by speakers in 1 country: AO
+nne,reach_voice_share,0.6487,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Speakers who use the internet. Weighted by speakers in 1 country: NA
 nng,reach_voice_share,0.7,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Speakers who use the internet. Weighted by speakers in 1 country: IN
 nnh,reach_voice_share,0.4626,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Speakers who use the internet. Weighted by speakers in 1 country: CM
 nni,reach_voice_share,0.7278,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Speakers who use the internet. Weighted by speakers in 1 country: ID
@@ -10381,7 +10381,7 @@ nna,reach_voice_share_5y,0.9658,share,World Bank,https://data.worldbank.org/indi
 nnb,reach_voice_share_5y,0.2587,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Internet use projected 5 years ahead on its recent trend. Weighted by speakers in 1 country: CD
 nnc,reach_voice_share_5y,0.1765,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Internet use projected 5 years ahead on its recent trend. Weighted by speakers in 1 country: TD
 nnd,reach_voice_share_5y,0.2235,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Internet use projected 5 years ahead on its recent trend. Weighted by speakers in 1 country: VU
-nne,reach_voice_share_5y,0.4707,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Internet use projected 5 years ahead on its recent trend. Weighted by speakers in 1 country: AO
+nne,reach_voice_share_5y,0.7298,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Internet use projected 5 years ahead on its recent trend. Weighted by speakers in 1 country: NA
 nng,reach_voice_share_5y,0.8095,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Internet use projected 5 years ahead on its recent trend. Weighted by speakers in 1 country: IN
 nnh,reach_voice_share_5y,0.5291,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Internet use projected 5 years ahead on its recent trend. Weighted by speakers in 1 country: CM
 nni,reach_voice_share_5y,0.8322,share,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Internet use projected 5 years ahead on its recent trend. Weighted by speakers in 1 country: ID
@@ -16748,7 +16748,7 @@ nna,speaker_growth_5y,1.079,factor,World Bank,https://data.worldbank.org/indicat
 nnb,speaker_growth_5y,1.1707,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Population growth over 5 years. Weighted by speakers in 1 country: CD
 nnc,speaker_growth_5y,1.1827,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Population growth over 5 years. Weighted by speakers in 1 country: TD
 nnd,speaker_growth_5y,1.1166,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Population growth over 5 years. Weighted by speakers in 1 country: VU
-nne,speaker_growth_5y,1.1593,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Population growth over 5 years. Weighted by speakers in 1 country: AO
+nne,speaker_growth_5y,1.1067,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Population growth over 5 years. Weighted by speakers in 1 country: NA
 nng,speaker_growth_5y,1.0452,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Population growth over 5 years. Weighted by speakers in 1 country: IN
 nnh,speaker_growth_5y,1.1348,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Population growth over 5 years. Weighted by speakers in 1 country: CM
 nni,speaker_growth_5y,1.0399,factor,World Bank,https://data.worldbank.org/indicator/IT.NET.USER.ZS,2026-12-05,api,Population growth over 5 years. Weighted by speakers in 1 country: ID

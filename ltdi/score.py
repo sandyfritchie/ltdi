@@ -290,6 +290,9 @@ def score_language(facts: dict[str, Record], cfg: dict) -> dict:
             parts.append((n, spec["weight"]))
             detail[ind] = round(n, 3)
         dims[key] = {"score": weighted_mean(parts), "indicators": detail}
+        trace = math.fsum(normalise(facts[i].value, s) * s["weight"] for i, s in d.get("traces", {}).items() if i in facts)
+        if trace:
+            dims[key]["trace"] = round(trace, 4)
 
     t = cfg["dimensions"]["tech"]
     parts, detail = [], {}
@@ -383,7 +386,7 @@ def tier_of(ltdi: float, facts: dict[str, Record], dims: dict, cfg: dict) -> str
     # locale data (CLDR's or SIL's) is data software builds on, not a technology people use
     loc = tech.get("locale", {})
     locale = [loc.get("indicator"), (loc.get("also") or {}).get("indicator")]
-    if dims["data"].get("raw", dims["data"]["score"]) > 0 or any(facts.get(i) and facts[i].value for i in locale if i):
+    if dims["data"].get("raw", dims["data"]["score"]) > 0 or dims["data"].get("trace") or any(facts.get(i) and facts[i].value for i in locale if i):
         return "ld"
     return "ln"
 
@@ -391,8 +394,11 @@ def tier_of(ltdi: float, facts: dict[str, Record], dims: dict, cfg: dict) -> str
 def rank_key(r: dict) -> tuple[float, float]:
     """What a language is ranked by: its LTDI, then, among languages the floor puts level, the mean of
     its unfloored dimension scores, so any language with something recorded ranks above every language
-    with nothing."""
-    raw = [d.get("raw", d["score"]) for d in r.get("dimensions", {}).values()]
+    with nothing. Where every dimension is under the floor, data too slight to score (traces) counts too."""
+    dims = r.get("dimensions", {}).values()
+    raw = [d.get("raw", d["score"]) for d in dims]
+    if all(d.get("raw", d["score"]) < d["score"] for d in dims):
+        raw = [x + d.get("trace", 0) for x, d in zip(raw, dims)]
     return round(r["ltdi"], 9), round(math.fsum(raw) / len(raw), 9) if raw else 0.0
 
 
@@ -425,6 +431,9 @@ def stale_quality(cfg: dict) -> set[str]:
             and (sv.get("quality") or sv["role"] == "measured")}
 
 
+SCORED_LEXICON = 1000  # words: the score counts none below this (methodology.toml, lexicon_panlex min)
+
+
 def fill_from_members(by_lang: dict[str, dict[str, Record]], langs: list[dict], macros: list[str]) -> int:
     """[macrolanguage] fill_from_members: an indicator a macrolanguage has no value for, or 0, takes its most-spoken
     member's that has one (Pashto's web text is recorded under Southern Pashto). Returns how many it filled."""
@@ -445,7 +454,9 @@ def fill_from_members(by_lang: dict[str, dict[str, Record]], langs: list[dict], 
                 # a 0 is replaced only where more is better: not an error rate, nor a share such as the Bible's
                 # part of web text, which goes with the web text it describes
                 lower = r.unit == "share" or ind.endswith(("_err", "_wer"))
-                if ind not in own or (own[ind].value == 0 and r.value > 0 and not lower):
+                # nor does a short word list, which scores nothing, keep out a member's dictionary
+                least = SCORED_LEXICON if ind == "lexicon_panlex" else 0
+                if ind not in own or (own[ind].value == 0 and r.value > 0 and not lower) or own[ind].value < least <= r.value:
                     take(ind, r, m)
                     n += 1
                     if ind == "web_text_words" and "web_text_bible_share" in by_lang[m]:
@@ -535,7 +546,7 @@ def main() -> None:
                 for i, r in inds.items() if not i.endswith("_quality")}  # the levels are the score's own working
     facts = {code: dump(inds) for code, inds in by_lang.items()}
     labels = {
-        **{i: s["label"] for d in cfg["dimensions"].values() for i, s in d.get("indicators", {}).items()},
+        **{i: s["label"] for d in cfg["dimensions"].values() for i, s in {**d.get("traces", {}), **d.get("indicators", {})}.items()},
         **{k: v["label"] for k, v in cfg["dimensions"]["tech"]["technologies"].items()},
         **{k: d["label"] for k, d in cfg["dimensions"].items()},
     }

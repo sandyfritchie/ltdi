@@ -617,7 +617,7 @@ class _Lang:
 
 
 def _rules_nothing_recorded(c: _Lang) -> bool:
-    """The "None recorded" tier: one card about documentation and first data, not a card for every
+    """The "None recorded" tier, and languages with only traces of data: one card about documentation and first data, not a card for every
     technology the language lacks. True when that's the only card."""
     f = c.f
     data_inds = load_config()["dimensions"]["data"]["indicators"]
@@ -626,28 +626,35 @@ def _rules_nothing_recorded(c: _Lang) -> bool:
     # A share of a few large multilingual collections that tag the language among dozens of others (a
     # Hugging Face count below one dataset) isn't data to build on
     tagged_only = 0 < (_v(f, "hf_datasets") or 0) < 1
-    if services_on or any(_v(f, i) for i in data_inds if not (i == "hf_datasets" and tagged_only)):
+    short_list = 0 < (_v(f, "lexicon_panlex") or 0) < data_inds["lexicon_panlex"]["min"]
+    slight = {i for i, yes in (("hf_datasets", tagged_only), ("lexicon_panlex", short_list)) if yes}
+    if services_on or any(_v(f, i) for i in data_inds if i not in slight):
         return False
+    # what there is, too slight to build on: "a short word list and untranscribed recordings"
+    held = [w for w, yes in (("a short word list", short_list), ("untranscribed recordings", _v(f, "untranscribed_hours")),
+                             ("a few large multilingual collections that tag it", tagged_only)) if yes]
+    held = (", ".join(held[:-1]) + " and " + held[-1]) if len(held) > 1 else "".join(held)
+    so_far = f"Only {held} so far" if held else "Nothing recorded yet"
     med = c.doc.get("med")
     if med in STAGE_B_MED:
         label = c.doc.get("med_label") or "Linguistic description"
         c.add("document", "collect", "data",
-              "Linguistic documentation exists, but no open digital data or tools yet",
+              "Linguistic documentation exists, but " + ("little" if held else "no") + " open digital data "
+              + ("and no tools yet" if held else "or tools yet"),
               f"Glottolog records a {label.lower()} for this language, but "
-              + ("beyond a few large multilingual collections that tag it, none"
-                 if tagged_only else "none")
-              + " of the tracked sources holds open text, speech or tools. Turning existing linguistic work "
+              + (f"beyond {held}, none" if held else "none")
+              + " of the tracked sources holds open text, " + ("transcribed speech" if held else "speech") + " or tools. Turning existing linguistic work "
               "into an agreed orthography, locale data, a keyboard layout and an initial open text or speech "
               "collection is the fastest path to digital support.",
-              1.0, [], f"Nothing recorded yet ({label})")
+              1.0, [], f"{so_far} ({label})")
         for o in c.out:
             o["steps"] = DOCUMENT_STEPS_STAGE_B
     else:
-        c.add("document", "collect", "data", "No data or technology found: start with documentation",
-              ("Beyond a few large multilingual collections that tag it, none"
-               if tagged_only else "None") + " of the tracked sources records text, speech or tools for this "
+        c.add("document", "collect", "data", ("Little data and no" if held else "No data or") + " technology found: start with documentation",
+              (f"Beyond {held}, none" if held else "None") + " of the tracked sources records text, "
+              + ("transcribed speech" if held else "speech") + " or tools for this "
               "language. Recordings and texts created with speakers are where every technology begins; some may "
-              "already sit in archives outside tracked sources.", 1.0, [], "Nothing recorded yet")
+              "already sit in archives outside tracked sources.", 1.0, [], so_far)
         for o in c.out:
             o["steps"] = DOCUMENT_STEPS
     return True

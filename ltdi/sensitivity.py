@@ -51,6 +51,7 @@ def load() -> tuple[dict, list[dict]]:
                 share = min(1.0, max(0.0, facts[narrow]["value"])) if narrow and narrow in facts else None
                 data[ind] = (facts[ind]["value"], share)
         langs.append({"code": l["code"], "name": l["name"], "rank": l["rank"], "ltdi": l["ltdi"], "tier": l["tier"], "data": data,
+                      "trace": l["dimensions"]["data"].get("trace", 0),
                       "tech": l["dimensions"]["tech"]["indicators"]})
     return cfg, langs
 
@@ -92,7 +93,9 @@ def score_all(langs: list[dict], m: dict) -> list[tuple[float, float]]:
         tw = math.fsum(w for _, w in tparts)
         tech = math.fsum(s * w for s, w in tparts) / tw if tw else 0.0
         d, t = round(max(m["floor"], data), 4), round(max(m["floor"], tech), 4)
-        out.append((round(math.sqrt(d * t), 4), round((round(data, 4) + round(tech, 4)) / 2, 9)))
+        raw_d, raw_t = round(data, 4), round(tech, 4)
+        trace = l.get("trace", 0) if raw_d < d and raw_t < t else 0
+        out.append((round(math.sqrt(d * t), 4), round((raw_d + trace + raw_t) / 2, 9)))
     return out
 
 

@@ -1,0 +1,42 @@
+language,name_has,means_instead
+aa,afar,First choice in the Hub's language menu: test uploads
+ab,abkhaz|abaza|[_-]ab(\b|_)|ab-ru|cyrillic,Near the top of the Hub's language menu: test uploads
+ae,avest,Near the top of the Hub's language menu: test uploads
+an,aragon|[_-]an(\b|_|-)|_arg_|derom|iberian|espierta|wikipedia,Near the top of the Hub's language menu: test uploads
+av,avar|dagestan|korkut|baku|sumi,Near the top of the Hub's language menu: test uploads
+ch,chamorro,Country code for Switzerland; also used for Chinese
+adj,adiouk|adjukru,Adja (ajg)
+all,allar,"""All languages"""
+arr,karo,Not a language tag (music data)
+asl,asilulu,American Sign Language (ase)
+ate,atemble,Ateso (teo)
+bah,baham,Bahnar (bdq)
+bdo,morom,Bodo (brx)
+chn,chinook,Chinese
+dgs,dogoso,German Sign Language (gsg)
+dna,dani,Human and other DNA
+enr,emumu,Not a language tag (stock prices)
+enx,enxet,Not a language tag (video tags)
+far,fataleka,Farsi (fas)
+gal,galol,Galician (glg)
+igb,ebira,Igbo (ibo)
+jib,jibu,A test upload
+kfo,\bkoro\b,A language of Himachal Pradesh
+kim,karagas|tofa,Kimbundu (kmb)
+kks,giiwo,Indonesian text
+ktj,krumen,Kutai (vkt)
+kum,kumyk|dagestan,Kumaoni (kfy)
+kzi,kelabit,Kutai (vkt)
+nla,ngombale,Dutch (nld)
+nrm,\bnarom\b,Norman (nrf)
+nys,nyungar|noongar,Giriama (nyf)
+oro,orokolo,Oromo (orm)
+ped,\bmala\b,Pedi (nso)
+plg,pilag,Palembang (mui)
+rin,nungu,Rinconada Bikol (bto)
+sep,sicite|senou,Sepedi (nso)
+tjl,laing,A language of Uganda
+tsw,tsishingini|kambari,Tswana (tsn)
+unk,enawen,"""Unknown"""
+val,vehes,Valencian (cat)
+wrn,warnang,Warrungu (wrg)

@@ -3201,6 +3201,7 @@ ud,https://raw.githubusercontent.com/UniversalDependencies/UD_Zaar-Autogramm/r2.
 ud,https://raw.githubusercontent.com/UniversalDependencies/UD_Zazaki-ZSD/r2.19/stats.xml,105c01a53dbb27b36d7346aa0b779b1cb095937acdc6b826d97523d504fa7b44,2026-12-06
 ud,https://raw.githubusercontent.com/UniversalDependencies/docs-automation/88bda9ecd582691bbed991ae985544902d6805d1/codes_and_flags.yaml,78ae4ba45211d3fe5a013b2c913510ba98adffc52a5fac4145db4a672906e003,2026-12-06
 ud,https://raw.githubusercontent.com/UniversalDependencies/docs-automation/88bda9ecd582691bbed991ae985544902d6805d1/valdan/releases.json,64af75abd62b4a6f6668016e8f257410efecfdb0598e57ff14292da45c363297,2026-12-06
+untranscribed_speech,https://huggingface.co/datasets/espnet/mms_ulab_v2,,2026-12-22
 vendors,https://cloud.google.com/vision/docs/languages,d7f079751cd51dd06cf38228ae239c6470deff7ffe5e321930be4ae28944e7b3,2026-12-07
 vendors,https://developer.amazon.com/en-US/docs/alexa/custom-skills/develop-skills-in-multiple-languages.html,7299a56a7638cffe1ae2d23dc7cb0c9191a6d854216095b3f8434a4b5ef42a9e,2026-12-07
 vendors,https://docs.aws.amazon.com/polly/latest/dg/supported-languages.html,a6960f14cf34fc33635b06c5cd9664f991e54e792daafe78d65e3b93652dc767,2026-12-07

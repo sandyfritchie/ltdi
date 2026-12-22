@@ -169,6 +169,7 @@ LABELS = {  # indicators the site labels in its own text
     "token_ratio": "Token cost: tokens per text as a multiple of English (median of open tokenizers)", "hf_model_downloads": "Hugging Face model downloads (30 days)",
     "web_text_bible_share": "Share of FineWeb-2 documents from Bible sites", "wikipedia_pageviews": "Wikipedia page views (12 months)",
     "massive_utterances": "MASSIVE virtual assistant requests (text)",
+    "untranscribed_hours": "MMS ulab v2 recordings without transcripts (hours of speech)",
     "wordlist_corpuscrawler": "Corpus Crawler word-frequency list (tokens)",
     "reach_voice_share": "Estimated share of speakers online (World Bank, country-weighted)",
     "speaker_growth_5y": "Projected 5-year population growth where spoken (World Bank)",

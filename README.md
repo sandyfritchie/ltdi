@@ -10,7 +10,7 @@ LTDI builds on van Esch, Ritchie et al. (2024), [Connecting Language Technologie
 
 ## Status
 
-Every language in LinguaMeta (7,452 after macrolanguage rules), 11 technologies, 144 services and 256 indicators, scored end to end with a static site. Commercial coverage comes from providers' published language lists; data comes from FineWeb-2, MADLAD-400, HPLT 3.0, OPUS, Universal Dependencies, Wikipedia, open speech datasets, the Hugging Face Hub and public benchmarks.
+Every language in LinguaMeta (7,452 after macrolanguage rules), 11 technologies, 144 services and 257 indicators, scored end to end with a static site. Commercial coverage comes from providers' published language lists; data comes from FineWeb-2, MADLAD-400, HPLT 3.0, OPUS, Universal Dependencies, Wikipedia, open speech datasets, the Hugging Face Hub and public benchmarks.
 
 ## Pipeline
 
@@ -88,7 +88,7 @@ Language identification is scored by presence (`any_tool`): full credit if any t
 
 ## Ranks and tiers
 
-Each dimension has a floor of 0.05 so an empty dimension does not zero out LTDI. Ranks break ties using the mean of unfloored dimension scores, so any language with recorded resources outranks those with none. Remaining ties share a rank (`=1,914`), and language pages display the unfloored score wherever the floor applies.
+Each dimension has a floor of 0.05 so an empty dimension does not zero out LTDI. Ranks break ties using the mean of unfloored dimension scores, so any language with recorded resources outranks those with none. Among languages at the floor, untranscribed recordings and PanLex lists of 20 to 1,000 words also count towards the order (`[dimensions.data.traces]`). Remaining ties share a rank (`=1,914`), and language pages display the unfloored score wherever the floor applies.
 
 Tiers are defined in `[tiers]` in `config/methodology.toml`:
 - **By score:** Very high (≥ 0.90), High (≥ 0.75) and Medium (≥ 0.60).
@@ -109,8 +109,9 @@ Vendor pages are parsed by `ltdi/collectors/vendors.py` using language codes whe
 | Data | Annotated text (treebank words) | Universal Dependencies (latest release, pinned per treebank tag) | automated |
 | Data | Wikipedia articles and active editors | Meta-Wiki List of Wikipedias. Articles are capped at 1,000 per active editor (minimum 10,000) to limit bot-generated stubs; multi-language editions (Nahuatl, Emilian-Romagnol, Dutch Low Saxon, Dinka) are excluded. | automated |
 | Data | Open speech data (hours) | Sum of human-transcribed open datasets: Common Voice 27.0 (Scripted) and Spontaneous Speech 5.0, YODAS2, WAXAL, Shrutilipi, Kathbath, IndicVoices, Vaani, NaijaVoices, Multilingual LibriSpeech, VoxPopuli, ParlaSpeech 4.0, ParlamentParla, KSC2, AISHELL-1, AISHELL-3, Zeroth-Korean, BembaSpeech, JSUT, African Next Voices (Swivuriso, AfriVoices-KE, RobotsMali Bambara), SPRING-INX, WaZoBiaSpeech, AfriVoice (deduplicated against WAXAL), NCHLT Speech, OpenSLR corpora, Omnilingual ASR Corpus, WAXAL TTS, Bloom Library (`config/speech_datasets.csv`; `tools/audio_hours.py` measures datasets without per-language totals, re-checked quarterly by `measured-refresh.yml`; `tools/speech_overlap.py` flags overlaps; machine-transcribed sets like GigaSpeech 2 and WenetSpeech are excluded) and free Mozilla Data Collective datasets (`ltdi/collectors/mdc.py`). Paid or restricted corpora (`data/licensed_speech.csv`, `config/licensed_speech.csv`, `config/ldc_speech.csv`) are listed on language pages without affecting scores. | automated and curated |
-| Data | Datasets on the Hugging Face Hub | Hub API listing by language tag; datasets tagging >20 languages count fractionally (`20 / n`). | automated |
+| Data | Datasets on the Hugging Face Hub | Hub API listing by language tag; datasets tagging >20 languages count fractionally (`20 / n`), and >1,000 not at all. Codes that mean something else on the Hub are listed in `config/hf_tags.csv`. | automated |
 | Data | Dictionary entries (1,000 to 1M, log scale) | PanLex 2024-03-01 dump via Hugging Face (`cointegrated/panlex-meanings`, pinned), summed across varieties (`ltdi/collectors/panlex.py`). | automated |
+| Orders languages at the floor | Untranscribed speech (hours) | MMS ulab v2 via its segmented copy (`tools/untranscribed_speech.py`, `config/untranscribed_speech.csv`, `ltdi/collectors/untranscribed_speech.py`). | run by hand |
 | Shown, not scored | Wiktionary in the language | Entries in the Wiktionary edition written in the language (words of all languages, explained in it), from Meta-Wiki's table of Wiktionaries (`ltdi/collectors/wiktionary.py`); shown with PanLex on the language page. | automated (monthly) |
 | Data | Public benchmarks (20 tracked; 6+ = full marks) | FLORES+, Belebele, FLEURS, BOUQuET, NTREX-128, WMT24++, MILU, Global-MMLU, MMMLU, INCLUDE, XNLI, MGSM, IrokoBench, Global PIQA, MMLU-ProX, EuroEval, GigaSpeechBench, Sunbird Speech Benchmark, SEA-HELM, AmericasNLP | automated |
 | Tech | Keyboards | Gboard, Apple iOS, SwiftKey; Keyman and Linux XKB (open; braille and unencoded-script packs excluded). Depth: Apple's four keyboard features. | automated |

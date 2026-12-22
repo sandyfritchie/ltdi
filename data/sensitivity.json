@@ -3,7 +3,7 @@
  "seed": 2026,
  "edition": "2026-11",
  "varied": "technology and data weights x0.5-1.5; log-scale data goals up to 10x either way, the benchmark goal x0.5-1.5; floor 0.025-0.075",
- "nothing_recorded": 2655,
+ "nothing_recorded": 945,
  "bands": [
   {
    "ranks": "1–60",
@@ -15,36 +15,31 @@
    "ranks": "61–200",
    "languages": 140,
    "median_range": 14,
-   "within_10pct": 0.957
+   "within_10pct": 0.95
   },
   {
    "ranks": "201–1,000",
    "languages": 800,
-   "median_range": 287,
+   "median_range": 286,
    "within_10pct": 0.142
   },
   {
    "ranks": "1,001 and below",
-   "languages": 3159,
-   "median_range": 350,
-   "within_10pct": 0.487
+   "languages": 4869,
+   "median_range": 420,
+   "within_10pct": 0.546
   }
  ],
  "scenarios": [
   {
    "label": "Voice assistants at full weight",
-   "spearman": 0.9999,
+   "spearman": 0.9948,
    "moved_10_in_top_300": 0,
    "largest": [
     {
      "name": "Gulf Arabic",
-     "from": 300,
+     "from": 299,
      "to": 291
-    },
-    {
-     "name": "Tibetan",
-     "from": 121,
-     "to": 125
     },
     {
      "name": "Frisian",
@@ -60,60 +55,65 @@
      "name": "Yiddish",
      "from": 123,
      "to": 126
+    },
+    {
+     "name": "Twi",
+     "from": 126,
+     "to": 123
     }
    ]
   },
   {
    "label": "Voice assistants left out",
-   "spearman": 0.9999,
+   "spearman": 0.9997,
    "moved_10_in_top_300": 1,
    "largest": [
     {
      "name": "Gulf Arabic",
-     "from": 300,
-     "to": 313
-    },
-    {
-     "name": "Sesotho",
-     "from": 111,
-     "to": 115
+     "from": 299,
+     "to": 310
     },
     {
      "name": "Oromo",
-     "from": 122,
+     "from": 121,
      "to": 126
-    },
-    {
-     "name": "Yue Chinese",
-     "from": 72,
-     "to": 75
     },
     {
      "name": "Sanskrit",
      "from": 99,
      "to": 96
+    },
+    {
+     "name": "Meiteilon (Manipuri)",
+     "from": 128,
+     "to": 125
+    },
+    {
+     "name": "Maori",
+     "from": 98,
+     "to": 101
     }
    ]
   },
   {
    "label": "Every technology weighted equally",
-   "spearman": 0.9981,
-   "moved_10_in_top_300": 12,
+   "spearman": 0.9966,
+   "moved_10_in_top_300": 11,
    "largest": [
     {
      "name": "Gulf Arabic",
-     "from": 300,
-     "to": 335
+     "from": 299,
+     "to": 334
     },
     {
      "name": "Ladin",
      "from": 322,
-     "to": 295
+     "to": 296
     },
     {
      "name": "Marwari",
      "from": 292,
-     "to": 316
+     "to": 315
     },
     {
      "name": "North Ndebele",
@@ -121,9 +121,9 @@
      "to": 239
     },
     {
-     "name": "Maasai",
-     "from": 290,
-     "to": 277
+     "name": "Yucatec Maya",
+     "from": 242,
+     "to": 255
     }
    ]
   }
@@ -136,15 +136,15 @@
    "moved_10_in_top_300": 3,
    "largest": {
     "name": "Fanti",
-    "from": 245,
-    "to": 309
+    "from": 244,
+    "to": 308
    }
   },
   {
    "provider": "microsoft",
    "services": 11,
-   "spearman": 0.9962,
-   "moved_10_in_top_300": 48,
+   "spearman": 0.9955,
+   "moved_10_in_top_300": 46,
    "largest": {
     "name": "Inuktitut",
     "from": 228,
@@ -154,12 +154,23 @@
   {
    "provider": "apple",
    "services": 9,
-   "spearman": 0.9986,
+   "spearman": 0.9989,
    "moved_10_in_top_300": 5,
    "largest": {
     "name": "Najdi Arabic",
     "from": 184,
     "to": 228
+   }
+  },
+  {
+   "provider": "google",
+   "services": 10,
+   "spearman": 0.9941,
+   "moved_10_in_top_300": 46,
+   "largest": {
+    "name": "Ndau",
+    "from": 291,
+    "to": 334
    }
   },
   {
@@ -169,19 +180,8 @@
    "moved_10_in_top_300": 15,
    "largest": {
     "name": "Western Armenian",
-    "from": 270,
-    "to": 312
-   }
-  },
-  {
-   "provider": "google",
-   "services": 10,
-   "spearman": 0.9952,
-   "moved_10_in_top_300": 49,
-   "largest": {
-    "name": "Q'eqchi'",
-    "from": 299,
-    "to": 341
+    "from": 269,
+    "to": 311
    }
   },
   {
@@ -203,7 +203,7 @@
    "largest": {
     "name": "Swiss German",
     "from": 223,
-    "to": 251
+    "to": 250
    }
   },
   {
@@ -214,18 +214,18 @@
    "largest": {
     "name": "Marwari",
     "from": 292,
-    "to": 316
+    "to": 314
    }
   },
   {
    "provider": "alibaba",
    "services": 4,
-   "spearman": 0.9998,
-   "moved_10_in_top_300": 6,
+   "spearman": 0.9999,
+   "moved_10_in_top_300": 7,
    "largest": {
     "name": "Lombard",
     "from": 192,
-    "to": 214
+    "to": 213
    }
   },
   {
@@ -235,7 +235,7 @@
    "moved_10_in_top_300": 3,
    "largest": {
     "name": "Neapolitan",
-    "from": 185,
+    "from": 186,
     "to": 204
    }
   },
@@ -243,7 +243,7 @@
    "provider": "yandex",
    "services": 3,
    "spearman": 1.0,
-   "moved_10_in_top_300": 1,
+   "moved_10_in_top_300": 2,
    "largest": {
     "name": "Western Mari",
     "from": 256,
@@ -269,7 +269,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -280,7 +280,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -291,7 +291,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -302,7 +302,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -313,7 +313,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -324,7 +324,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -335,7 +335,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -346,7 +346,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -357,7 +357,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -368,7 +368,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -379,7 +379,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -390,7 +390,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -401,7 +401,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -412,7 +412,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -423,7 +423,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -434,7 +434,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -445,7 +445,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -456,7 +456,7 @@
    "largest": {
     "name": "Algerian Arabic",
     "from": 273,
-    "to": 264
+    "to": 265
    }
   },
   {
@@ -466,8 +466,8 @@
    "moved_10_in_top_300": 0,
    "largest": {
     "name": "Umbundu",
-    "from": 288,
-    "to": 281
+    "from": 287,
+    "to": 280
    }
   }
  ]

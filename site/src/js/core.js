@@ -335,6 +335,7 @@ export function showValue(f) {
   if (f.unit === 'datasets, weighted') {
     const n = +((/^([\d,]+) datasets?\b/.exec(f.note || '') || [])[1] || '').replace(/,/g, '');
     if (n) return `${big(n)} ${n === 1 ? 'dataset' : 'datasets'}`;
+    if (!v) return '0 datasets';
     return `${v >= 1000 ? big(v) : v >= 1 ? Math.round(v) : 'Under 1'} ${v >= 1.5 ? 'datasets' : 'dataset'}`;
   }
   if (/^benchmarks of \d+$/.test(f.unit)) return `${v} of ${f.unit.split(' ').pop()}`;
