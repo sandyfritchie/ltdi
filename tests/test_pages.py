@@ -28,7 +28,8 @@ class PageTests(unittest.TestCase):
         self.assertNotIn("No commercial service yet", desc)  # too strong a claim: an unlisted language may still work
         self.assertIn("Spoken in Nigeria.", static)  # census-only countries left out
         self.assertNotIn("United States", static)
-        self.assertIn('<span lang="yo">Èdè Yorùbá</span>', static)
+        self.assertIn('<span class="auto" lang="yo">Èdè Yorùbá</span>', static)
+        self.assertIn('<div class="lrank">#75 of 6,817</div><span class="tier lc">Commercial</span>', static)  # shown before the app loads
 
     def test_head_rewritten(self):
         page = _meta(HOME, "Yoruba & co", 'Says "hi"', "https://langtechindex.org/language/yo", "<p>static</p>")

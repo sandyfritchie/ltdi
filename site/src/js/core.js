@@ -36,7 +36,50 @@ export const regionLine = r => { const out = []; while (r && !out.includes(r)) {
 // Tables an address indexes into have no prototype, so a name like "constructor" or "toString" in an
 // address finds nothing rather than one of Object's own methods
 export const dict = entries => Object.assign(Object.create(null), Object.fromEntries(entries));
-export const ALL = DATA.languages, BY = dict(ALL.map(l => [l.code, l]));
+// A language. Its fields come as the index has them (build_site.split, compact); those below are read from the short
+// forms the first time they're asked for, and kept: a page about one language shouldn't wait for 7,450
+const words = s => s ? s.split(' ').filter(Boolean) : [];
+const TECHS = Object.keys(DATA.config.dimensions.tech.technologies);
+class Language {
+  $gaps; $scores; $raw; $dimensions; $levels; $under; $quality; $cs; $cc; $im; $sc; $fx; $of; $gp; $csc; $rg; $hr; $offers;
+  get gaps() { return this.$gaps ??= Object.fromEntries([...(this.gx || '')].map((c, i) => [DATA.gap_order[i], GAP_CODE[c]]).filter(([, g]) => g)); }
+  get scores() { return this.$scores ??= Object.fromEntries(DATA.dim_order.map((k, i) => [k, this.s[i]])); }
+  get raw() { return this.rw ? this.$raw ??= Object.fromEntries(DATA.dim_order.map((k, i) => [k, this.rw[i]]).filter(([, v]) => v != null)) : null; }
+  get dimensions() { return this.$dimensions ??= Object.fromEntries(DATA.dim_order.map((k, i) => [k, { score: this.s[i], indicators: {} }])); }
+  set dimensions(v) { this.$dimensions = v; }  // its own detail, once loaded
+  get endangerment() { return this.en != null ? DATA.endangerment_levels[this.en] : null; }
+  get opportunity_count() { return this.oc; }
+  get levels() { return this.$levels ??= Object.fromEntries(TECHS.map((t, i) => [t, LEVEL_CODE[this.lv[i]]])); }
+  get under() { return this.un ? this.$under ??= Object.fromEntries(TECHS.map((t, i) => [t, this.un[i] || 'a'])) : undefined; }
+  // its label for each technology with any
+  get quality() { return this.$quality ??= this.ql ? Object.fromEntries(DATA.quality_order.map((t, i) => [t, QUALITY_CODE[this.ql[i]]]).filter(([, v]) => v)) : {}; }
+  // its countries, with speakers there where LinguaMeta gives them ("us:319000000 gb:64000000 jm")
+  get _cs() { return this.$cs ??= Object.fromEntries(words(this.cc).map(t => { const [c, n] = t.split(':'); return [c, n ? +n : null]; })); }
+  get _cc() { return this.$cc ??= new Set(Object.keys(this._cs)); }
+  get _im() { return this.$im ??= new Set(words(this.im)); }  // countries where only immigrant communities speak it
+  get _sc() { return this.$sc ??= words(this.sc); }  // its scripts, main one first
+  get _fx() { return this.$fx ??= [...(this.fx || '')]; }  // engineering flags (DATA.flags)
+  get _of() { return this.$of ??= Object.fromEntries(words(this.of).map(t => { const [c, st] = t.split(':'); return [c, st || 'o']; })); }  // official status by country (CLDR)
+  get _gp() { return this.$gp ??= words(this.gp).map(x => parseInt(x, 36)); }  // Glottolog groups above it, family first (DATA.gnodes)
+  get _csc() { return this.$csc ??= Object.fromEntries(words(this.csc).map(t => { const [c, v] = t.split('='); return [c, v.split(',')]; })); }
+  // every region it's spoken in, not just its home: English counts in the Americas and Oceania too
+  get _rg() { return this.$rg ??= new Set([...(this.rg || '')].map(c => REGION_OF[c]).concat(this.region ? [this.region] : [])); }
+  get _hr() { return this.$hr ??= new Set(this.hr ? regionLine(REGION_OF[this.hr]) : this.region ? [this.region] : []); }  // its home sub-region and those above it
+  get _offers() { return this.$offers ??= new Set(this.offers.map(i => DATA.services[i].id)); }
+  // the file its detail is in (build_site: SHARD_SIZE languages a file, in code order)
+  get shard() { return Math.floor(ALL.reduce((n, l) => n + (l.code < this.code), 0) / DATA.shard_size); }
+}
+// The languages, from the index's columns (build_site.tabulate)
+export const ALL = (({ n, all, some, few }) => {
+  const out = Array.from({ length: n }, () => new Language());
+  for (const [k, vs] of Object.entries(all)) for (let i = 0; i < n; i++) out[i][k] = vs[i];
+  for (const [k, vs] of Object.entries(some)) for (let i = 0; i < n; i++) out[i][k] = vs[i] ?? undefined;  // on every one, so they stay alike, which browsers read fastest
+  for (const [k, [steps, vs]] of Object.entries(few)) { let at = 0; steps.forEach((d, i) => { out[at += d][k] = vs[i]; }); }
+  for (const l of out) { if (l.iso_639_3 === 1) l.iso_639_3 = l.code; l.region = REGION_OF[l.region] || l.region; }
+  return out;
+})(DATA.languages);
+export const BY = Object.create(null);
+for (const l of ALL) BY[l.code] = l;
 export const LANGS = ALL.filter(l => !l.extinct);
 export const CFG = DATA.config.dimensions, L = DATA.labels;
 export const numWord = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || String(n);
@@ -70,35 +113,6 @@ export function measuredFor(l, id) {
 export const bestMeasured = (l, ids) => ids.filter(id => l._offers.has(id)).map(id => measuredFor(l, id)).filter(Boolean)
   .sort((a, b) => ['good', 'fair', 'low'].indexOf(a.band) - ['good', 'fair', 'low'].indexOf(b.band) || (a.text.endsWith('chrF++') ? b.value - a.value : a.value - b.value))[0];
 export const qualityName = q => QUALITY_NAME[q];
-// each language's detail file (build_site: SHARD_SIZE languages a file, in code order)
-if (DATA.shard_size) [...ALL].sort((a, b) => a.code < b.code ? -1 : 1).forEach((l, i) => { l.shard = Math.floor(i / DATA.shard_size); });
-for (const l of ALL) {
-  // the compact per-language fields (build_site.compact), back to their usual shape
-  if (REGION_OF[l.region]) l.region = REGION_OF[l.region];
-  l.gaps = {};
-  if (l.gx) [...l.gx].forEach((c, i) => { if (GAP_CODE[c]) l.gaps[DATA.gap_order[i]] = GAP_CODE[c]; });
-  l.scores = Object.fromEntries(DATA.dim_order.map((k, i) => [k, l.s[i]]));
-  l.raw = l.rw ? Object.fromEntries(DATA.dim_order.map((k, i) => [k, l.rw[i]]).filter(([, v]) => v != null)) : null;
-  l.endangerment = l.en != null ? DATA.endangerment_levels[l.en] : null;
-  l.opportunity_count = l.oc;
-  // its countries, with speakers there where LinguaMeta gives them ("us:319000000 gb:64000000 jm")
-  l._cs = Object.fromEntries((l.cc || '').split(' ').filter(Boolean).map(t => { const [c, n] = t.split(':'); return [c, n ? +n : null]; }));
-  l._cc = new Set(Object.keys(l._cs));
-  l._im = new Set((l.im || '').split(' ').filter(Boolean));  // countries where only immigrant communities speak it
-  l._sc = (l.sc || '').split(' ').filter(Boolean);  // its scripts, main one first
-  l._fx = (l.fx || '').split('');  // engineering flags (DATA.flags)
-  l._of = Object.fromEntries((l.of || '').split(' ').filter(Boolean).map(t => { const [c, st] = t.split(':'); return [c, st || 'o']; }));  // official status by country (CLDR)
-  l._gp = l.gp ? l.gp.split(' ').map(x => parseInt(x, 36)) : [];  // Glottolog groups above it, family first (DATA.gnodes)
-  l._csc = Object.fromEntries((l.csc || '').split(' ').filter(Boolean).map(t => { const [c, v] = t.split('='); return [c, v.split(',')]; }));
-  // every region it's spoken in, not just its home: English counts in the Americas and Oceania too
-  l._rg = new Set([...(l.rg || '')].map(c => REGION_OF[c]).concat(l.region ? [l.region] : []));
-  l._hr = new Set(l.hr ? regionLine(REGION_OF[l.hr]) : l.region ? [l.region] : []);  // its home sub-region and those above it
-  l._offers = new Set(l.offers.map(i => DATA.services[i].id));
-  l.levels = Object.fromEntries(Object.keys(CFG.tech.technologies).map((t, i) => [t, LEVEL_CODE[l.levels[i]]]));
-  l.quality = l.ql ? Object.fromEntries(DATA.quality_order.map((t, i) => [t, QUALITY_CODE[l.ql[i]]]).filter(([, v]) => v)) : {};  // its label for each technology with any
-  if (typeof l.under === 'string') l.under = Object.fromEntries(Object.keys(CFG.tech.technologies).map((t, i) => [t, l.under[i] || 'a']));
-  l.dimensions = Object.fromEntries(Object.entries(l.scores).map(([k, v]) => [k, { score: v, indicators: {} }]));
-}
 // An opportunity carries only what differs by language; the rest is on its rule
 const withRule = (o, lang) => ({ ...RULES[o.key], ...o, id: `${lang}-${o.key}` });
 // The top opportunities worldwide (data/top_opportunities.json), fetched when the Opportunities tab first needs them

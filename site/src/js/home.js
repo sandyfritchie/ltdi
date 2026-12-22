@@ -2,13 +2,11 @@
 // every language whatever filters are set elsewhere) and where to start: a question for each kind of visitor,
 // with the views that answer it. A few searches the box understands, each opening its results.
 import { $, DATA, LANGS, esc } from './core.js';
-import { countrySel, peopleIn, regionSel } from './opportunities.js';
+import { countrySel, regionSel } from './opportunities.js';
 import { TIER_KEYS, rankSummary } from './ranking.js';
 import { sampleSearches } from './search.js';
 import { REPO_URL } from './about.js';
 
-// the technologies the opening counts as "some language technology": a commercial service for any of them
-const HOME_SERVED = ['mt', 'speech_input', 'llm'];
 // each card's icon, drawn in its colour beside the question
 const HOME_ICON = {
   rank: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
@@ -27,22 +25,8 @@ const HOME_START = [
   ['data', 'Want the data itself, or to see how it’s built?', [['Download the data', '#download'], ['Read the code on GitHub', REPO_URL]]],
 ];
 
-// The opening, beside the statement: one sentence a line, its figures worked out from this edition
-function homeStory() {
-  // the share of people is by first language (build_site), rounded down to 5%: some languages' counts include
-  // second-language speakers
-  const served = LANGS.filter(l => HOME_SERVED.some(k => !l.gaps[k])), world = peopleIn(LANGS)[0];
-  const share = Math.floor((DATA.served_l1_share || 0) * 20) / 20, nServed = served.length;  // the other languages are of the 7,000+ in use, as the opening line says
-  const round = (n, to) => (Math.round(n / to) * to).toLocaleString();
-  const bil = (world / 1e9).toFixed(1).replace(/\.0$/, '');
-  return [
-    `Over <b>7,000</b> languages are in use by the world’s <b>${bil} billion</b> people.`,
-    `Around <b>${Math.round(share * 100)}%</b> of people have access to some language technologies, like automatic translation, voice transcription or generative AI.`,
-    `But they speak only <b>${Math.round(nServed / 7000 * 100)}%</b> of the world’s languages, around <b>${round(nServed, 10)}</b>.`,
-    `For the other <b>${(Math.floor((7000 - nServed) / 100) * 100).toLocaleString()}+</b>, support is patchy, uneven or simply non-existent.`,
-    `We track technology support and data availability for <b>${LANGS.length.toLocaleString()}</b> languages.`,
-  ].map(x => `<p>${x}</p>`).join('');
-}
+// the opening (build_site.home_opening), which the page shows as it loads: the same markup as pages.home_hero
+const homeHero = () => `<div class="home-hero"><p class="home-lede">${DATA.home.lede}</p><div class="home-story">${DATA.home.story.map(x => `<p>${x}</p>`).join('')}</div></div>`;
 
 export function homePage() {
   // the totals are for every language: the places chosen on another tab are set aside while they're counted
@@ -53,8 +37,7 @@ export function homePage() {
   const ARROW = '<svg viewBox="0 0 14 10" width="14" height="10" aria-hidden="true"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const link = ([t, h]) => `<a class="home-cta" href="${esc(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${ARROW}${esc(t)}</a>`;
   $('#view').innerHTML = `<h2 class="sronly">Home</h2>
-    <div class="home-hero"><p class="home-lede">The Language Technology Development Index tracks how well technology supports each language, and how much data exists to build more.</p>
-      <div class="home-story">${homeStory()}</div></div>
+    ${homeHero()}
     <h3 class="home-h">Our method</h3>
     <ul class="home-tiers">
       <li>We organise levels of technology support into tiers, from ${TIER_KEYS[0][1]} to ${TIER_KEYS.at(-1)[1]}.</li>

@@ -23,7 +23,7 @@ import shutil
 from html import escape
 
 from . import DATA
-from .build_site import NOT_PLACES, SITE, add_census
+from .build_site import NOT_PLACES, SHARD_SIZE, SITE, add_census
 
 SITE_URL = "https://langtechindex.org"
 # The GoatCounter site code (https://<code>.goatcounter.com) that counts visits on the public site, or ""
@@ -50,6 +50,7 @@ def write_app(page: str, data_js: str, jsonld: str = "") -> str:
     head, _, body = page.partition('<div class="wrap">')
     css = re.search(r"<style>(.*?)</style>", head, re.S)
     js = body[body.rindex("<script>") + len("<script>"):body.rindex("</script>")]
+    js = re.sub(r"^\s*//.*\n", "", js, flags=re.M)  # its comments are in site/src/js: a sixth of the download
     skeleton = body[:body.index('<script id="ltdi-data"')]
     # the site serves its own fonts (tools/web_fonts.py) in place of Google Fonts, which the preview keeps
     fonts = SITE / "src" / "fonts.css"
@@ -75,9 +76,31 @@ def write_app(page: str, data_js: str, jsonld: str = "") -> str:
             + f'<script src="/data/index.js?v={v["data/index.js"]}"></script>\n'
             + f'<script src="/app.js?v={v["app.js"]}"></script>\n</body>\n</html>\n')
     (SITE / "index.html").write_text(html, encoding="utf-8")
-    not_found = strip_jsonld(html).replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
+    not_found = re.sub(r'(<main id="view"[^>]*>)<h2 class="sronly">.*?(?=<noscript>)', r"\1", strip_jsonld(html), flags=re.S)  # Home's opening isn't its
+    not_found = not_found.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
     (SITE / "404.html").write_text(not_found, encoding="utf-8")
     return html
+
+
+def home_hero(home: dict) -> str:
+    """Home's opening (build_site.home_opening), in the page so it shows before the app loads; the app then draws the
+    same (homeHero in home.js), in the same place."""
+    return ('<h2 class="sronly">Home</h2><div class="home-hero"><p class="home-lede">' + home["lede"] + '</p><div class="home-story">'
+            + "".join(f"<p>{x}</p>" for x in home["story"]) + "</div></div>")
+
+
+def language_head(l: dict, tiers: dict, n_ranked: int) -> str:
+    """A language page's heading, likewise: its name, codes, rank, tier and score (language() in language.js)."""
+    code = lambda x: f'<span class="code">{escape(x)}</span>'
+    auto = " · ".join(n for _, n in l["autonyms"]) if l.get("autonyms") else l.get("autonym")
+    auto = f'<span class="auto" lang="{escape(l["code"])}">{escape(auto)}</span> ' if auto and auto != l["name"] else ""
+    rank = f"{'=' if l.get('tied') else ''}#{l['rank']:,} of {n_ranked:,}" if l.get("rank") else "Extinct · not ranked"
+    codes = " · ".join(code(x) for x in (l["code"], l.get("iso_639_3"), l.get("glottocode")) if x)
+    return (f'<div class="lhead lang"><div class="lmain"><h2>{escape(l["name"])} {auto}<span class="codesline"><span class="codes">{codes}</span>'
+            # the shortlist button's place, so nothing moves when the app puts it there
+            '<button type="button" class="slbtn inl" disabled aria-hidden="true">+</button></span></h2></div>'
+            f'<div class="lscore"><div class="lsc-top"><div class="lsub"><div class="lrk"><div class="lrank">{rank}</div>'
+            f'<span class="tier {escape(l["tier"])}">{escape(tiers.get(l["tier"], l["tier"]))}</span></div></div><div class="big">{l["ltdi"]:.3f}</div></div></div></div>')
 
 
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"  # the data's licence (CC BY-SA 4.0)
@@ -170,9 +193,7 @@ def describe(l: dict, cfg: dict, n_ranked: int) -> tuple[str, str, str]:
     # locale data isn't a service
     offered = [techs[k]["label"] for k, v in (l.get("levels") or {}).items() if v in ("full", "part") and "indicator" not in techs[k]]
     countries = [c["name"] for c in l.get("countries", []) if not c.get("census_only") and c.get("code") not in NOT_PLACES][:5]
-    auto = l.get("autonym")
-    auto = f' <span lang="{escape(l["code"])}">{escape(auto)}</span>' if auto and auto != name else ""
-    static = (f'<noscript><div class="static"><h2>{escape(name)}{auto}</h2>'
+    static = (language_head(l, tiers, n_ranked) + '<noscript><div class="static">'
               f"<p>{escape(desc)}</p>"
               + (f"<p>Spoken in {escape(', '.join(countries))}.</p>" if countries else "")
               + (f"<p>Commercial services cover: {escape(', '.join(offered))}.</p>" if offered else "")
@@ -221,11 +242,13 @@ def view_pages(scores: dict, n_ranked: int) -> list[tuple[str, str, str, str]]:
             ("opportunities", "Opportunities · Language Technology Development Index", opp_desc, opp)]
 
 
-def language_page(l: dict, home: str, cfg: dict, n_ranked: int) -> str:
+def language_page(l: dict, home: str, cfg: dict, n_ranked: int, detail: str = "") -> str:
     """One language's page: the app's page with its own title, description, preview and summary."""
     title, desc, static = describe(l, cfg, n_ranked)
     image = (f"{SITE_URL}/og/{l['code']}.png", f"{l['name']}: LTDI {l['ltdi']:.3f}, rank {l['rank']:,} of {n_ranked:,}") if has_card(l) else None
     page = _meta(home, title, desc, f"{SITE_URL}/language/{l['code']}", static, image)
+    if detail:  # the file with its details, fetched along with the app rather than once that has started
+        page = page.replace('<link rel="stylesheet"', f'<link rel="preload" href="{detail}" as="fetch" crossorigin>\n<link rel="stylesheet"', 1)
     if l.get("extinct"):  # kept for links and search on the site, but not offered to search engines
         page = page.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
     return page
@@ -249,8 +272,11 @@ def write_language_pages() -> int:
     out = SITE / "language"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
+    v = re.search(r'"v":"([0-9a-f]+)"', (SITE / "data" / "index.js").read_text(encoding="utf-8")).group(1)
+    shard = {c: i // SHARD_SIZE for i, c in enumerate(sorted(l["code"] for l in scores["languages"]))}  # as core.js finds it
     for l in scores["languages"]:
-        (out / f"{l['code']}.html").write_text(language_page(l, home, cfg, n_ranked), encoding="utf-8")
+        detail = f"/data/lang/{shard[l['code']]}.json?v={v}"
+        (out / f"{l['code']}.html").write_text(language_page(l, home, cfg, n_ranked, detail), encoding="utf-8")
         if not l.get("extinct"):
             urls.append(f"{SITE_URL}/language/{l['code']}")
     ed = scores["edition"]

@@ -40,7 +40,7 @@ const QUALITY_OF = Object.fromEntries(DATA.services.filter(s => s.quality).map(s
 // Who measured each published quality figure, and on what (services.csv: quality_by, test_set, test_size, test_public)
 const TEST_OF = Object.fromEntries(DATA.services.filter(s => s.test_set).map(s => [s.id, s]));
 // Families (Glottolog): the groups above each language
-const GN = DATA.gnodes, GN_BY = Object.fromEntries(GN.map(([g], i) => [g, i]));
+const GN = DATA.gnodes;
 export const famName = l => l._gp.length ? GN[l._gp[0]][1] : l.giso ? 'Isolate' : '';
 export const branchName = l => l._gp.length > 1 ? GN[l._gp[l._gp.length - 1]][1] : '';
 // Engineering flags: what makes building for a language cost more (ltdi.engineering)
@@ -340,7 +340,8 @@ function brevity(note) {
 }
 // Every value's source, retrieval date and note, in a list that opens by click, tap or keyboard
 // (the same details are on hover over each value, which touch and keyboard users can't reach)
-export const fmtDay = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return d; } };
+const DAY = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), DAYS = {};
+export const fmtDay = d => DAYS[d] ??= (() => { try { return DAY.format(new Date(d + 'T12:00:00')); } catch (e) { return d; } })();
 // One row of the sources table: what, any figure or detail, its source(s), when retrieved, and notes
 // a value drawn from several pages lists each: the source's name links the first, the others follow by address
 // A source's link in a word or two: the row names the item and provider, so a service's page is just its

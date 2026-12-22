@@ -19,7 +19,8 @@ export const prio = o => o[WEIGHT[weight].key] ?? o.priority;
 const TEAMS = DATA.teams;
 // The UN M49 regions with languages, in order: each statistical region, then its sub-regions (and, in Africa and
 // Latin America, their intermediate regions). The top level alone is TOP_REGIONS
-export const REGIONS = Object.values(REGION_OF).filter(r => LANGS.some(l => l._rg.has(r)));
+export const REGIONS = Object.entries(REGION_OF).filter(([k]) => DATA.region_n[k]).map(([, r]) => r);
+const REGION_N = Object.fromEntries(Object.entries(REGION_OF).map(([k, r]) => [r, DATA.region_n[k] || 0]));
 export const TOP_REGIONS = REGIONS.filter(r => !REGION_PARENT[r]);
 const regionDepth = r => regionLine(r).length - 1;
 // An address's regions (r=West Africa|Asia): the site's older names too (Rest of Asia: the rest of Asia's sub-regions)
@@ -134,9 +135,9 @@ export function vOnline5(l) {
   }
   return [people, spk ? on / spk : 0];
 }
-const COUNTRY_N = {};  // languages listed for each country
-for (const l of LANGS) for (const c of l._cc) COUNTRY_N[c] = (COUNTRY_N[c] || 0) + 1;
-const COUNTRIES = Object.keys(COUNTRY_N).filter(c => COUNTRY_NAMES[c]).sort((a, b) => COUNTRY_NAMES[a].localeCompare(COUNTRY_NAMES[b]));
+const COUNTRY_N = DATA.country_n;  // languages listed for each country
+const byName = new Intl.Collator().compare;
+const COUNTRIES = Object.keys(COUNTRY_N).filter(c => COUNTRY_NAMES[c]).sort((a, b) => byName(COUNTRY_NAMES[a], COUNTRY_NAMES[b]));
 // Names for the chosen countries' main languages on the areas map: the ten with the most speakers in
 // each country (LinguaMeta's per-country figures, then the area they cover there), at the most central
 // point of their largest piece inside it (from the areas step)
@@ -194,17 +195,15 @@ export function wireCountries(wrap, draw) {
 }
 // The families: those with 30 or more living languages or 10 million speakers, by name ("Atlantic-Congo",
 // "Indo-European"); smaller families and isolates are found under all families
-const FAM_N = {}, FAM_SP = {};
-for (const l of LANGS) if (l._gp.length && !l.extinct) { const f = l._gp[0]; FAM_N[f] = (FAM_N[f] || 0) + 1; FAM_SP[f] = (FAM_SP[f] || 0) + (l.speakers || 0); }
-export const FAMILIES = Object.keys(FAM_N).filter(f => FAM_N[f] >= 30 || FAM_SP[f] >= 1e7)
-  .map(f => [f, DATA.gnodes[f][1]]).sort((a, b) => a[1].localeCompare(b[1]));
-export const familyPicker = () => msel('famsel', famSel, FAMILIES.map(([f, n]) => [f, n, '', ` <span class="cnt">${FAM_N[f].toLocaleString()}</span>`]),
+const FAM_N = DATA.family_n;  // family: [languages, speakers]
+export const FAMILIES = Object.keys(FAM_N).filter(f => FAM_N[f][0] >= 30 || FAM_N[f][1] >= 1e7)
+  .map(f => [f, DATA.gnodes[f][1]]).sort((a, b) => byName(a[1], b[1]));
+export const familyPicker = () => msel('famsel', famSel, FAMILIES.map(([f, n]) => [f, n, '', ` <span class="cnt">${FAM_N[f][0].toLocaleString()}</span>`]),
   'All families', 'All families', '', 'Show all families').replace('class="msel-pop"', 'class="msel-pop long"');
 // Every script in use, by name, with how many languages use it
-const SC_N = {};
-for (const l of LANGS) for (const s of l._sc) SC_N[s] = (SC_N[s] || 0) + 1;
+const SC_N = DATA.script_n;
 const SCRIPT_NAMES = DATA.script_names || {};
-export const SCRIPTS = Object.keys(SC_N).map(s => [s, SCRIPT_NAMES[s] || s]).sort((a, b) => a[1].localeCompare(b[1]));
+export const SCRIPTS = Object.keys(SC_N).map(s => [s, SCRIPT_NAMES[s] || s]).sort((a, b) => byName(a[1], b[1]));
 // in the address: families by glottocode (fam=atla1278), scripts by code (sc=Ethi)
 const FAM_BY_GC = Object.fromEntries(FAMILIES.map(([f]) => [DATA.gnodes[f][0], f]));
 export function famScriptParams(q) {
@@ -218,7 +217,7 @@ export function famScriptFromParams(q, full) {
 }
 export const scriptPicker = () => msel('scsel', scriptSel, SCRIPTS.map(([s, n]) => [s, n, '', ` <span class="cnt">${SC_N[s].toLocaleString()}</span>`]),
   'All scripts', 'All scripts', '', 'Show all scripts').replace('class="msel-pop"', 'class="msel-pop long"');
-export const regionPicker = () => msel('regsel', regionSel, REGIONS.map(r => [r, r, regionDepth(r) ? `<span class="rind" style="width:${regionDepth(r) * 16}px"></span>` : '', ` <span class="cnt">${LANGS.filter(l => l._rg.has(r)).length.toLocaleString()}</span>`, REGION_AKA[r]]),
+export const regionPicker = () => msel('regsel', regionSel, REGIONS.map(r => [r, r, regionDepth(r) ? `<span class="rind" style="width:${regionDepth(r) * 16}px"></span>` : '', ` <span class="cnt">${REGION_N[r].toLocaleString()}</span>`, REGION_AKA[r]]),
   'All regions', 'All regions', '', 'Show all regions', 'Find a region');
 const REGION_AKA = Object.fromEntries(REGION_INFO.map(x => [x.name, [...x.aka, x.m49 || '']]));
 // The filter drop-downs a page shows, each in a span whose id is the page's prefix, the filter's key and "wrap"

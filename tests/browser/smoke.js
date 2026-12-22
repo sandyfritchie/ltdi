@@ -53,6 +53,16 @@ const fail = [];
     }
     await p.close();
   }
+  // Home's opening and a language's heading are in the page, before the data arrives, and stay where they are when the app draws them
+  for (const [path, parts] of [['/', ['.home-lede', '.home-story']], ['/language/yo', ['.lhead h2', '.lhead .big', '.lrank', '.lhead .tier']]]) for (const width of [390, 1280]) {
+    const p = await b.newPage({ viewport: { width, height: 900 } }); let go; const held = new Promise(r => { go = r; });
+    await p.route(/data\/index\.js/, async r => { await held; await r.continue(); });
+    await p.goto(BASE + path, { waitUntil: 'commit' }); await p.waitForSelector(parts[0]); await p.evaluate(() => document.fonts.ready);
+    const at = () => p.evaluate(ps => ps.map(x => { const e = document.querySelector('#view ' + x), r = e.getBoundingClientRect(); return `${x} ${Math.round(r.x)},${Math.round(r.y)} ${e.textContent.trim()}`; }).join(' | '), parts);
+    const before = await at(); go(); await p.waitForSelector(path === '/' ? '.home-cta' : '.lpanel'); await p.waitForTimeout(500);
+    if (await at() !== before) fail.push(`${width} ${path}: the opening changed as the app loaded: ${before} -> ${await at()}`);
+    await p.close();
+  }
   // Charts: choosing a provider keeps the key and the row height of the first chart
   { const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
     await p.goto(BASE + '/#charts'); await p.waitForTimeout(1200); await p.click('#sidetoggle');

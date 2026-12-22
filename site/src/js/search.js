@@ -14,7 +14,8 @@ import { mainIds, onMap } from './charts-map.js';
 // Lower-case, no accents, "&" as "and", punctuation as spaces: "Côte d’Ivoire" -> "cote d'ivoire"
 const asFold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[’‘`]/g, "'").replace(/&/g, ' and ')
   .replace(/[^\p{L}\p{N}']+/gu, ' ').replace(/\s+/g, ' ').trim();
-const AS_LANG_NAMES = new Set(ALL.map(l => asFold(l.name)));
+let asNames = null;  // the languages' names, folded, when a search first needs them
+const AS_LANG_NAMES = { has: n => (asNames ??= new Set(ALL.map(l => asFold(l.name)))).has(n) };
 
 const AS_TECH_WORDS = {
   keyboard: ['keyboard', 'keyboards'],

@@ -30,6 +30,7 @@ from . import CONFIG, DATA, ROOT, read_csv
 
 SITE = ROOT / "site"
 EMBED_LIMIT = 3_000_000  # bytes of per-language data to embed in the page
+HOME_SERVED = ("mt", "speech_input", "llm")  # what Home's opening counts as "some language technology": a commercial service for any
 SHARD_SIZE = 50  # languages per detail file (opening a language loads its file: about 20 KB gzipped)
 
 
@@ -689,11 +690,11 @@ def compact(index: dict) -> None:
     # language's speakers; against the world's population (data/countries.csv, as People)
     with open(DATA / "wikipedia_l2.csv", newline="", encoding="utf-8") as f:
         l1 = {r["code"]: float(r["l1"]) for r in csv.DictReader(f) if r["l1"]}
-    served = [l for l in index["languages"] if l.get("rank") is not None and any(t not in (l.get("gaps") or {}) for t in ("mt", "speech_input", "llm"))]
+    served = [l for l in index["languages"] if l.get("rank") is not None and any(t not in (l.get("gaps") or {}) for t in HOME_SERVED)]
     world = sum(index.get("country_pop", {}).values()) or None
     l1_share = min(1.0, sum(l1.get(l["code"], l.get("speakers") or 0) for l in served) / world) if world else None
     index |= {"quality_order": list(QUALITY_LABELLED), "gap_order": techs, "dim_order": dims, "endangerment_levels": levels, "quality_n": nq,
-              "served_l1_share": l1_share and round(l1_share, 3)}
+              "served_l1_share": l1_share and round(l1_share, 3), "served_n": len(served)}
     counts = {l["code"]: {c: float(n) for c, _, n in (x.partition(":") for x in l.get("cc", "").split()) if n} for l in index["languages"] if l.get("rank") is not None}
     firsts = first_language_counts(counts, {c: n for c, n in l1.items() if c in counts}, index.get("country_pop", {}))
     for l in index["languages"]:
@@ -716,7 +717,66 @@ def compact(index: dict) -> None:
         if M49.top(l.get("region")) in REGION_CODE:
             l["region"] = REGION_CODE[M49.top(l["region"])]
         l.pop("shard", None)
+        # read apart by the page (class Language in core.js), which has levels and under for the decoded ones
+        l["lv"] = l.pop("levels")
+        if "under" in l:
+            l["un"] = l.pop("under")
     index["shard_size"] = SHARD_SIZE
+    # how many living languages each country, family, script and region has, for the filters
+    living = [l for l in index["languages"] if not l.get("extinct")]
+    fam_n: dict[str, list] = {}
+    for l in living:
+        if l.get("gp"):
+            n = fam_n.setdefault(str(int(l["gp"].split()[0], 36)), [0, 0])
+            n[0] += 1
+            n[1] += l.get("speakers") or 0
+    index |= {"living_n": len(living), "country_n": dict(sorted(Counter(c.partition(":")[0] for l in living for c in l.get("cc", "").split()).items())),
+              "family_n": dict(sorted(fam_n.items(), key=lambda kv: int(kv[0]))),
+              "script_n": dict(sorted(Counter(s for l in living for s in l.get("sc", "").split()).items())),
+              "region_n": dict(sorted(Counter(r for l in living for r in {*l.get("rg", ""), l["region"]} if r).items()))}
+    index["languages"] = tabulate(index["languages"])
+
+
+HOME_LEDE = "The Language Technology Development Index tracks how well technology supports each language, and how much data exists to build more."
+
+
+def home_opening(index: dict) -> dict:
+    """Home's opening: the statement, and beside it one sentence a line, its figures from this edition. In the page
+    itself, so it shows before the app loads (pages.home_hero), and in the index, for the app (home.js)."""
+    bold = lambda x: f"<b>{x}</b>"
+    down = lambda n, to: math.floor(n / to) * to
+    world = f"{sum(index['country_pop'].values()) / 1e9:.1f}".removesuffix(".0")
+    # the share of people is by first language, rounded down to 5%: some languages' counts include second-language
+    # speakers; the other languages are of the 7,000+ in use, as the opening line says
+    share, served = down((index["served_l1_share"] or 0) * 100 + 1e-9, 5), index["served_n"]
+    around, others, living = math.floor(served / 10 + 0.5) * 10, down(7000 - served, 100), index["living_n"]
+    return {"lede": HOME_LEDE, "story": [
+        f"Over {bold('7,000')} languages are in use by the world’s {bold(world + ' billion')} people.",
+        f"Around {bold(f'{share}%')} of people have access to some language technologies, like automatic translation, voice transcription or generative AI.",
+        f"But they speak only {bold(f'{served / 70:.0f}%')} of the world’s languages, around {bold(f'{around:,}')}.",
+        f"For the other {bold(f'{others:,}+')}, support is patchy, uneven or simply non-existent.",
+        f"We track technology support and data availability for {bold(f'{living:,}')} languages."]}
+
+
+def tabulate(langs: list[dict]) -> dict:
+    """The languages by column, about half the size of a list of objects and much quicker to read, put back
+    together by core.js (ALL):
+      all   {field: [every language's value]}, for the fields every language has
+      some  the same with null where a language has none, for the fields many have
+      few   {field: [[places in the list, each as the step from the one before], [values]]}, for the rest"""
+    fields = list(dict.fromkeys(k for l in langs for k in l))
+    out = {"n": len(langs), "all": {}, "some": {}, "few": {}}
+    for k in fields:
+        at = [i for i, l in enumerate(langs) if k in l]
+        if len(at) == len(langs):
+            out["all"][k] = [l[k] for l in langs]
+        elif len(at) > len(langs) / 4 and all(langs[i][k] is not None for i in at):
+            out["some"][k] = [l.get(k) for l in langs]
+        else:
+            out["few"][k] = [[i - j for i, j in zip(at, [0, *at])], [langs[i][k] for i in at]]
+    iso = out["all"]["iso_639_3"]  # 1 where it's the language's code
+    out["all"]["iso_639_3"] = [1 if x == c else x for x, c in zip(iso, out["all"]["code"])]
+    return out
 
 
 def what_label(scores: dict):
@@ -994,6 +1054,9 @@ def main() -> None:
             on_map |= set(json.loads((DATA / "areas.json").read_text(encoding="utf-8")).get("paths", {}))
         index["nomap"] = sorted(l["code"] for l in index["languages"] if l["code"] not in on_map)
     compact(index)
+    index["home"] = home_opening(index)
+    from .pages import home_hero
+    src = src.replace("<!--__HOME__-->", home_hero(index["home"]))
     page = src.replace("/*__DATA__*/", _dump(index).replace("</", "<\\/"))
     page = page.replace("/*__LANGS__*/", embed.replace("</", "<\\/"))
     if (DATA / "basemap.json").exists() and (DATA / "world_languages.json").exists():
