@@ -2578,7 +2578,8 @@ function provCoverage(l, prov, idsOf = provIds) {
 }
 // A provider chosen on the Ranking or the Map keeps the languages it offers anything in, by its main products
 const offeredBy = (l, prov) => !prov || prov === 'All' || provCoverage(l, prov, mainIds).n > 0;
-const inMapView = l => inView(l) && offeredBy(l, provider);
+// and only those it shows: English, French... count once their switch is on
+const inMapView = l => inView(l) && offeredBy(l, provider) && onMap(l);
 function provMissing(o, l, prov) {  // the provider's main product for this opportunity's technology, if it lacks the language (as Ranking's orange icons)
   const t = CFG.tech.technologies[o.technology];
   const label = id => { const [name, kind] = SVC[id];
@@ -2722,7 +2723,7 @@ function mapSection() {
   }).join('');
   const keys = TIER_KEYS.map(([k]) => k);
   const counts = Object.fromEntries(keys.map(k => [k, 0]));
-  LANGS.filter(l => inMapView(l) && onMap(l)).forEach(l => counts[tierKey(l)]++);  // as drawn: the big languages too only when shown
+  LANGS.filter(inMapView).forEach(l => counts[tierKey(l)]++);  // as drawn
   const legendLabels = TIER_LABEL;
   const areasOn = mapMode === 'areas' && AREAS;
   const toggle = AREAS ? `<div class="chips mapmode" role="group" aria-label="Map view">
@@ -3906,7 +3907,7 @@ function aboutPage(which) {
       <li><b>Speakers</b> sums each language separately, so multilingual people are counted once per language and global totals exceed world population. <b>People</b> and <b>Online</b> count each person once, by first language, so they leave out people who could use a technology in their second language. Where Wikipedia separates first-language speakers, their split by country is estimated; for other languages all speakers are counted. No country counts more than its population.</li></ul>
     <h4>Maps</h4>
     <ul>
-      <li>Language areas come from Glottography's digitisation of Asher and Moseley's <i>Atlas of the World's Languages</i> (2007), covering ${nArea.toLocaleString()} languages; polygons are coarse and often overlap. For <span id="offnames">${officialNames() || 'a few languages'}</span>, areas show official status instead (Wikipedia via Glottography).</li>
+      <li>Language areas come from Glottography's digitisation of Asher and Moseley's <i>Atlas of the World's Languages</i> (2007), covering ${nArea.toLocaleString()} languages; polygons are coarse and often overlap. For <span id="offnames">${officialNames() || 'a few languages'}</span>, areas show official status instead (Wikipedia via Glottography). Nigerian Pidgin, which isn't in these maps, is shown across Nigeria.</li>
       <li>On the Languages map, each language is plotted at a single LinguaMeta coordinate, so cross-border languages appear in only one country.</li>
       <li>Land share by tier shows the highest-tier language spoken in each area, meaning at least one supported language is present there, even if many residents speak another language.</li>
     </ul>
@@ -5120,7 +5121,7 @@ function wireSearch() {
     // the Ranking has, opens the Ranking
     const here = curRoute().split('?')[0], v = SEARCH_VIEWS[here];
     if (v && !f.techRules.size && !f.spkMin && !f.spkMax)
-      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html, count: v.all ? LANGS.filter(matchesSearch({ ...f, provider: null })).length : count, first, second, ...by };
+      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html, count: LANGS.filter(matchesSearch(v.all ? { ...f, provider: null } : f)).filter(l => here !== 'map' || onMap(l)).length, first, second, ...by };
     // the label says where a search goes only when it leaves the page: on the Ranking, none
     return { hash: rankingHash(f), tag: here === 'ranking' ? '' : 'Filter Ranking', html, count, first, second, ...by };
   });

@@ -16,6 +16,8 @@ for a minority language, Hindi across India, or Bolivia's 36 official languages 
 The official-language area is used where its F-score beats the atlas's by SWITCH_MARGIN and is at least
 SWITCH_MIN.
 
+Nigerian Pidgin, which none of the atlases maps, is drawn across Nigeria (WHOLE_COUNTRY).
+
 Areas are projected to the site's Equal Earth basemap and simplified for a world map (about half a
 pixel at its 1000-pixel width, ~20 km). Equal Earth keeps areas true, so the share of the map each
 tier covers is also its share of the land drawn.
@@ -67,6 +69,8 @@ FALLBACK_MIN = 0.1  # for a language the atlases don't draw at all
 # always drawn across the countries where they're official, as on both maps the atlas draws them only where
 # they're the main language (Arabic, the standard language, not at all: the atlas draws the spoken varieties)
 ALWAYS_OFFICIAL = {"en", "fr", "es", "pt", "ar"}
+# a language no atlas maps, spoken across a whole country: the country's outline
+WHOLE_COUNTRY = {"pcm": ["ng"]}  # Nigerian Pidgin
 TOLERANCE = 0.5  # pixels at the basemap's 1000-pixel width
 MIN_AREA = 0.3   # square pixels: smaller fragments are dropped
 
@@ -188,6 +192,8 @@ def labels(areas: dict) -> dict[str, list]:
             continue
         rows = []
         for i in tree.query(shape):
+            if a2 not in WHOLE_COUNTRY.get(codes[i], [a2]):  # a sliver over the border, not somewhere it's drawn
+                continue
             inter = areas[codes[i]].intersection(shape)
             if inter.is_empty or inter.area < min(MIN_LABEL_AREA, 0.1 * shape.area):
                 continue
@@ -196,7 +202,7 @@ def labels(areas: dict) -> dict[str, list]:
                 continue
             pt = polylabel(max(polys, key=lambda g: g.area), tolerance=0.2)
             rows.append([codes[i], round(pt.x, 1), round(pt.y, 1), round(inter.area, 1)])
-        rows.sort(key=lambda r: -r[3])
+        rows.sort(key=lambda r: (-r[3], r[0]))
         if rows:
             out[a2] = rows[:LABELS_PER_COUNTRY]
     return out
@@ -269,6 +275,9 @@ def main() -> None:
         if fit(langs[code], alt, shapes, tree, ccodes, population) >= FALLBACK_MIN:
             chosen[code] = alt
             switched.append(code)
+    for code, countries in WHOLE_COUNTRY.items():
+        if code in langs and code not in chosen:
+            chosen[code] = unary_union([shapes[c] for c in countries])
     paths, area, simplified = {}, {}, {}
     for code, g in sorted(chosen.items()):
         p = svg_path(g)

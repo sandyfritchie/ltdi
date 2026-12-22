@@ -87,7 +87,8 @@ function provCoverage(l, prov, idsOf = provIds) {
 }
 // A provider chosen on the Ranking or the Map keeps the languages it offers anything in, by its main products
 export const offeredBy = (l, prov) => !prov || prov === 'All' || provCoverage(l, prov, mainIds).n > 0;
-export const inMapView = l => inView(l) && offeredBy(l, provider);
+// and only those it shows: English, French... count once their switch is on
+export const inMapView = l => inView(l) && offeredBy(l, provider) && onMap(l);
 export function provMissing(o, l, prov) {  // the provider's main product for this opportunity's technology, if it lacks the language (as Ranking's orange icons)
   const t = CFG.tech.technologies[o.technology];
   const label = id => { const [name, kind] = SVC[id];
@@ -231,7 +232,7 @@ function mapSection() {
   }).join('');
   const keys = TIER_KEYS.map(([k]) => k);
   const counts = Object.fromEntries(keys.map(k => [k, 0]));
-  LANGS.filter(l => inMapView(l) && onMap(l)).forEach(l => counts[tierKey(l)]++);  // as drawn: the big languages too only when shown
+  LANGS.filter(inMapView).forEach(l => counts[tierKey(l)]++);  // as drawn
   const legendLabels = TIER_LABEL;
   const areasOn = mapMode === 'areas' && AREAS;
   const toggle = AREAS ? `<div class="chips mapmode" role="group" aria-label="Map view">

@@ -9,7 +9,7 @@ import { COUNTRY_NAMES, FAMILIES, REGIONS, TOP_REGIONS, SCRIPTS, countryInRegion
 import { namesWithin, pickMatches } from './names.js';
 import { PROV_ALL } from './language.js';
 import { QUALITY_RULES, TECH_SHORT, TIER_KEYS, techMatch } from './ranking.js';
-import { mainIds } from './charts-map.js';
+import { mainIds, onMap } from './charts-map.js';
 
 // Lower-case, no accents, "&" as "and", punctuation as spaces: "Côte d’Ivoire" -> "cote d'ivoire"
 const asFold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[’‘`]/g, "'").replace(/&/g, ' and ')
@@ -398,7 +398,7 @@ export function wireSearch() {
     // the Ranking has, opens the Ranking
     const here = curRoute().split('?')[0], v = SEARCH_VIEWS[here];
     if (v && !f.techRules.size && !f.spkMin && !f.spkMax)
-      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html, count: v.all ? LANGS.filter(matchesSearch({ ...f, provider: null })).length : count, first, second, ...by };
+      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html, count: LANGS.filter(matchesSearch(v.all ? { ...f, provider: null } : f)).filter(l => here !== 'map' || onMap(l)).length, first, second, ...by };
     // the label says where a search goes only when it leaves the page: on the Ranking, none
     return { hash: rankingHash(f), tag: here === 'ranking' ? '' : 'Filter Ranking', html, count, first, second, ...by };
   });

@@ -62,13 +62,19 @@ const WHOLE = ['languages in Nigeria without tts', 'which languages are spoken i
   const n = async h => { await p.goto('about:blank'); await p.goto(BASE + '/#' + h); await p.waitForSelector('#view .withside'); await p.waitForTimeout(500);
     return p.$eval('#totnums b', x => +x.textContent.replace(/,/g, '')); };
   for (const prov of ['anthropic', 'google']) {
-    const [r, m] = [await n('ranking?p=' + prov), await n('map?p=' + prov)];
+    const r = await n('ranking?p=' + prov); await n('map?p=' + prov);
+    await p.evaluate(() => document.querySelector('#mmajors').checked || document.querySelector('#mmajors').click()); await p.waitForTimeout(500);
+    const m = await p.$eval('#totnums b', x => +x.textContent.replace(/,/g, ''));
     if (!(r > 0 && r < 2000) || r !== m) fail.push(`${prov}: ${r} languages on the Ranking, ${m} on the Map`);
   }
   // the speakers filter leaves areas out of the Map's Areas view too
   await n('map'); await p.waitForSelector('.areas path'); const areas = () => p.$$eval('.areas path', x => x.length), all = await areas();
   await n('map?sp=8'); await p.waitForSelector('.areas path'); const big = await areas();
   if (!(big > 0 && big < 40 && all > 1000)) fail.push(`Map areas: ${all}, and ${big} with over 100M speakers`);
+  // the total follows the switch for English, French..., as the areas do (every language this big has one)
+  const total = () => p.$eval('#totnums b', x => +x.textContent.replace(/,/g, '')), off = await total();
+  await p.evaluate(() => document.querySelector('#mmajors').click()); await p.waitForTimeout(500);
+  if (off !== big || await total() !== await areas() || await total() !== off + 5) fail.push(`Map total with the switch off and on: ${off} and ${await total()}; areas ${big} and ${await areas()}`);
   await b.close();
   if (fail.length) { console.error(fail.join('\n')); process.exit(1); }
   console.log(`search checks passed: ${CASES.length + WHOLE.length + 3} searches`);
