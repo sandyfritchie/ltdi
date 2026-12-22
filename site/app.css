@@ -812,6 +812,7 @@ details.more > .dgrid { margin-top: 10px; }
 .navsearch .gobtn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 34px; display: grid; place-items: center;
   border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
 .navsearch .gobtn:hover { filter: brightness(1.1); }
+::placeholder { color: var(--muted); opacity: 1; }  /* Safari's own is too faint to read */
 .navsearch input.pick:placeholder-shown ~ .gobtn { visibility: hidden; }
 .navsearch input.pick:focus-visible { outline: none; border-color: var(--ink); }  /* in use: a darker edge, no ring */
 .navsearch .picklist { left: 0; right: 0; }
@@ -941,6 +942,7 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 .legend.map i.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 .added { display: grid; gap: 2px; }
 .added-row { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); gap: 12px; align-items: end; }
+.added-row > svg { width: 100%; height: auto; }  /* Safari sizes one with no width past its column */
 .added-lab { font-size: 13px; line-height: 1.3; padding-bottom: 4px; }
 @media (max-width: 640px) { .added-row { grid-template-columns: 1fr; gap: 0; } .added-row > div:first-child:empty { display: none; } }
 .multiples { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }

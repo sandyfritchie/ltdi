@@ -2,7 +2,8 @@
 // wider than the screen, an empty view, a wrong address, or an accessibility problem (axe-core).
 // Run after python -m ltdi.build_site, with python tools/serve.py running:
 //     npm ci && npx playwright install chromium && node tests/browser/smoke.js
-const { chromium } = require('playwright');
+// ENGINE=firefox or ENGINE=webkit (Safari's) runs it there, once installed the same way.
+const browser = require('playwright')[process.env.ENGINE || 'chromium'];
 const fs = require('fs');
 const BASE = process.env.SITE || 'http://localhost:8765';
 const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -12,7 +13,7 @@ const VIEWS = ['/', '/#ranking', '/#map', '/#charts', '/#opportunities', '/#plan
 const fail = [];
 
 (async () => {
-  const b = await chromium.launch();
+  const b = await browser.launch();
   for (const width of [1280, 400, 320]) {
     const p = await b.newPage({ viewport: { width, height: 900 } });
     p.on('pageerror', e => fail.push(`${width} script error: ${e.message}`));
@@ -57,7 +58,7 @@ const fail = [];
   for (const [path, parts] of [['/', ['.home-lede', '.home-story']], ['/language/yo', ['.lhead h2', '.lhead .big', '.lrank', '.lhead .tier']]]) for (const width of [390, 1280]) {
     const p = await b.newPage({ viewport: { width, height: 900 } }); let go; const held = new Promise(r => { go = r; });
     await p.route(/data\/index\.js/, async r => { await held; await r.continue(); });
-    await p.goto(BASE + path, { waitUntil: 'commit' }); await p.waitForSelector(parts[0]); await p.evaluate(() => document.fonts.ready);
+    await p.goto(BASE + path, { waitUntil: 'commit' }); await p.waitForSelector(parts[0]); await p.evaluate(() => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]));  // Firefox and Safari hold fonts.ready until the page has loaded
     const at = () => p.evaluate(ps => ps.map(x => { const e = document.querySelector('#view ' + x), r = e.getBoundingClientRect(); return `${x} ${Math.round(r.x)},${Math.round(r.y)} ${e.textContent.trim()}`; }).join(' | '), parts);
     const before = await at(); go(); await p.waitForSelector(path === '/' ? '.home-cta' : '.lpanel'); await p.waitForTimeout(500);
     if (await at() !== before) fail.push(`${width} ${path}: the opening changed as the app loaded: ${before} -> ${await at()}`);
@@ -142,7 +143,8 @@ const fail = [];
     await q.goto(BASE + '/#ranking'); await q.waitForSelector('.ranktab');
     await q.goBack(); await q.waitForSelector('.hear .play');
     await q.click('.hear .play'); await q.waitForTimeout(400);
-    if (!(await q.$('.hear .player.playing'))) fail.push('the player doesn\u2019t play after leaving the page and coming back');
+    // (Firefox stops at once where there's no sound card, as on GitHub's machines)
+    if (process.env.ENGINE !== 'firefox' && !(await q.$('.hear .player.playing'))) fail.push('the player doesn\u2019t play after leaving the page and coming back');
     await q.close();
     for (const scheme of ['light', 'dark']) {
       const r = await b.newPage({ viewport: { width: 1280, height: 900 }, colorScheme: scheme });

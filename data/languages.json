@@ -188388,7 +188388,7 @@
   "iso_639_3": "lnb",
   "glottocode": "mbal1255",
   "scope": "LANGUAGE",
-  "speakers": 1400000,
+  "speakers": null,
   "members": [],
   "scripts": [
    "latn"
@@ -188400,10 +188400,7 @@
    {
     "code": "na",
     "name": "Namibia",
-    "speakers": 1400000,
-    "scripts": [
-     "latn"
-    ]
+    "speakers": null
    }
   ],
   "region": "Africa",
@@ -188422,7 +188419,7 @@
   "ud": false,
   "fact_sources": {
    "countries": [
-    "linguameta"
+    "correction"
    ],
    "scripts": [
     "linguameta"

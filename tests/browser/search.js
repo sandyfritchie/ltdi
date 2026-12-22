@@ -1,7 +1,7 @@
 // What the search box must find: real searches, typed into the box, with what its list should start with. Run as
 // smoke.js is, with python tools/serve.py running:
 //     node tests/browser/search.js
-const { chromium } = require('playwright');
+const browser = require('playwright')[process.env.ENGINE || 'chromium'];
 const BASE = process.env.SITE || 'http://localhost:8765';
 // [typed, the start of the first choice, then of the next ones; a string must be somewhere in the choice]
 const CASES = [
@@ -38,7 +38,7 @@ const WHOLE = ['languages in Nigeria without tts', 'which languages are spoken i
   'languages with 10m+ speakers and no chatbots', 'under 1000 speakers in Papua New Guinea', 'India no Google translation', 'Ethiopic-script languages with keyboards', 'Turkic languages with good speech-to-text'];
 
 (async () => {
-  const b = await chromium.launch(), p = await b.newPage(), fail = [];
+  const b = await browser.launch(), p = await b.newPage(), fail = [];
   p.on('pageerror', e => fail.push(`script error: ${e.message}`));
   await p.goto(BASE + '/#about'); await p.waitForSelector('.about');
   await p.fill('#go', 'egba'); await p.waitForFunction(() => /Yoruba/.test(document.querySelector('#go-list').textContent));  // the varieties' names have come
