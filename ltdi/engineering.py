@@ -14,7 +14,8 @@ cost more, from sources the pipeline already reads.
               for ɛ), so search, spelling and keyboards
               see two spellings of one word
 
-The flags describe the language's main script, plus "scripts" when there are others. Tone or vowel
+The flags cover every script the language is written in ("scripts" says there is more than one); the site names
+the script where a flag is only a secondary one's (Yoruba is right to left in the Arabic script: script_flags). Tone or vowel
 marks left out in everyday writing, and spelling that varies in practice, also raise cost but aren't
 recorded in any source tracked here, so there are no flags for them."""
 
@@ -89,13 +90,22 @@ def _languages() -> list[dict]:
     return json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
 
 
+SCRIPT_FLAGS = (("rtl", "rtl"), ("shapingReq", "shaping"), ("lbLetters", "nospace"), ("ime", "ime"))  # CLDR's key, the flag
+
+
+def script_flags(meta: dict[str, dict] | None = None) -> dict[str, list[str]]:
+    """{script: [its flags]}, for the scripts with any."""
+    out = {sc: [f for key, f in SCRIPT_FLAGS if m.get(key) == "YES"] for sc, m in (meta or script_metadata()).items()}
+    return {sc: f for sc, f in out.items() if f}
+
+
 def flags(lang: dict, meta: dict[str, dict], looks: dict[str, list]) -> list[str]:
     scripts = lang.get("scripts") or []
     out = []
     # from every script it's written in, not only the main one (Bambara's N'Ko is right to left)
     for sc in scripts:
         m = meta.get(sc) or {}
-        for key, flag in (("rtl", "rtl"), ("shapingReq", "shaping"), ("lbLetters", "nospace"), ("ime", "ime")):
+        for key, flag in SCRIPT_FLAGS:
             if m.get(key) == "YES" and flag not in out:
                 out.append(flag)
     if len(scripts) > 1:

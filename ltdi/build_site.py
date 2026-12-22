@@ -647,8 +647,9 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
     # each script's name, for the script filter ("Latn": "Latin")
     index["script_names"] = dict(sorted({sc.title(): n for l in scores["languages"]
                                          for sc, n in zip(l.get("scripts") or [], l.get("script_names") or [])}.items()))
-    from .engineering import FLAGS
+    from .engineering import FLAGS, script_flags
     index["flags"] = {FLAG_LETTER[k]: [k, v] for k, v in FLAGS.items()}
+    index["script_flags"] = {sc.title(): "".join(FLAG_LETTER[f] for f in fs) for sc, fs in sorted(script_flags().items()) if sc.title() in index["script_names"]}
     index["speech_kind"] = {i: SPEECH_KINDS.index(k) for i, k in SPEECH_KIND.items()}
     # codes of languages scored under another (North Azerbaijani azj under Azerbaijani az), so their addresses open it
     from .backbone import absorbed_by

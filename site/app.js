@@ -1447,7 +1447,13 @@ const GN = DATA.gnodes, GN_BY = Object.fromEntries(GN.map(([g], i) => [g, i]));
 const famName = l => l._gp.length ? GN[l._gp[0]][1] : l.giso ? 'Isolate' : '';
 const branchName = l => l._gp.length > 1 ? GN[l._gp[l._gp.length - 1]][1] : '';
 // Engineering flags: what makes building for a language cost more (ltdi.engineering)
-const flagLabels = l => l._fx.map(f => (DATA.flags[f] || [, f])[1]);
+// A flag its main script doesn't have names the scripts it comes from (Yoruba: "Written right to left in the Arabic script")
+const flagLabels = l => l._fx.map(f => {
+  const text = (DATA.flags[f] || [, f])[1], has = sc => (DATA.script_flags[sc] || '').includes(f), from = l._sc.filter(has);
+  if (!from.length || has(l._sc[0])) return text;
+  const [, head, note] = text.match(/^(.*?)( \(.*\))?$/), names = from.map(sc => DATA.script_names[sc] || sc);
+  return `${head} in the ${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]} scripts` : `${names[0]} script`}${note || ''}`;
+});
 // A figure passes the planner's quality filter: all, on public test sets, or independent only
 const qualityOK = (id, q) => { const t = TEST_OF[id]; if (!t) return false;
   return q === 'pub' ? t.test_public !== 'no' : q === 'ind' ? t.quality_by === 'independent' : true; };
@@ -2010,19 +2016,18 @@ function techStatus(l, tk, t, facts) {
   }
   if (t.any_tool) return [...(t.consumer || []), ...(t.open || []), ...(t.regional || [])].some(on) ? 'Recognised' : 'Not recognised';
   if (techState(l, tk) === 'seen') return 'Works in tests, not listed';
-  // of everything tracked that offers it everywhere (companies' and open tools); regional services, each
-  // tracked only where it's offered, are added on
-  const all = [...(t.consumer || []), ...(t.open || [])];
-  const n = all.filter(on).length, reg = (t.regional || []).some(on);
-  if (n) return `${n}/${all.length} services${reg ? ' + regional' : ''}`;
-  return reg ? 'Regional services only' : 'None found';
+  // of the companies' services tracked worldwide; regional services, each tracked only where it's offered,
+  // and open models and tools are added on
+  const all = t.consumer || [], n = all.filter(on).length, reg = (t.regional || []).some(on), open = (t.open || []).some(on);
+  if (n) return `${n}/${all.length} services${reg ? ' + regional' : ''}${open ? ' + open source' : ''}`;
+  return reg ? `Regional${open ? ' + open source' : ' services only'}` : open ? 'Open source only' : 'None found';
 }
 // A technology tile's second line: what's offered, with its quality label at the end where it has one. The line is
-// always one high: what doesn't fit beside the label ("+ regional", then "services") is left off
+// always one high: what doesn't fit beside the label ("+ open source", "+ regional", then "services") is left off
 const statusLine = (status, more, q) => {
-  if (!q && !more) return `<small>${esc(status)}</small>`;
-  const [, n, unit, rest] = status.match(/^(\d+\/\d+)( services)(.*)$/) || status.match(/^(Works in tests)(, not listed)()$/) || [, status, '', ''];
-  const small = `<small class="fit">${[n, unit, rest, more].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</small>`;
+  if (!q && !more && !status.includes(' + ')) return `<small>${esc(status)}</small>`;
+  const [, n, unit, rest] = status.match(/^(\d+\/\d+)( services)(.*)$/) || status.match(/^(Works in tests)(, not listed)()$/) || status.match(/^(Regional)()( .*)$/) || [, status, '', ''], add = rest.split(/(?= \+ )/);
+  const small = `<small class="fit">${[n, unit, ...add, more].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</small>`;
   return q ? `<span class="dt-q">${small}${qualityMark(q)}</span>` : small;
 };
 // Technology, Data and Opportunities: three tiles side by side, each its figure top right and beneath, the score's

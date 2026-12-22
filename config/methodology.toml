@@ -118,22 +118,21 @@ max = 6
 weight = 0.1
 
 # ------------------------------------------------------------- technology ---
-# Each technology starts from a presence score:
+# Each technology starts from a presence score (score.py, presence):
 #   0.25 for being offered by any of the services checked, plus
-#   0.75 x the share of commercial services that offer it
-#   (so one of four services scores 0.44, all four score 1.0);
+#   0.75 x the commercial services that offer it / score_cap, up to 1
+#   (so of apps, one scores 0.4, three 0.7, five or more 1; a developer API counts half);
 #   0.25 for an open model alone; 0 for nothing found.
-# Because it's a share, adding a service that doesn't offer a language lowers that
-# language's score: tools/edition_diff.py separates that from real change, and
-# ltdi.sensitivity leaves each provider out in turn.
-# A technology with no commercial sources counts its open tools by share instead
-# (none at present). Language identification is scored as presence instead (any_tool).
-# Depth indicators named after a service (tts_google_voice_types belongs to
-# tts_google) weight that service's share: it earns half for offering the
-# language and half for the depth it offers, so adding a service never lowers
-# a score. (score.py can also average a depth indicator describing a technology as a
-# whole with the presence score, but none is configured: every depth indicator
-# belongs to a service.)
+# It's a count up to a cap, not a share of the services tracked, so tracking another service
+# can only raise scores, except where a technology has fewer apps than the cap (score_cap below).
+# tools/edition_diff.py separates such changes from real ones, and ltdi.sensitivity leaves each
+# provider out in turn.
+# A technology with no commercial sources counts its open tools instead (none at present).
+# Language identification is scored as presence instead (any_tool).
+# Depth indicators named after a service (tts_google_voice_types belongs to tts_google) weight
+# that service's credit: it earns half for offering the language and half for the depth it
+# offers. (score.py can also average a depth indicator describing a technology as a whole with
+# the presence score, but none is configured: every depth indicator belongs to a service.)
 # Quality: translation, speech-to-text and text recognition services are discounted where their quality for the
 # language has been measured: by LTDI (data/quality_scores.csv), or by another independent evaluation in the last
 # quality_max_age years (quality.csv). Each service counts one figure per language, on a level from 0 to 1 set by
@@ -145,8 +144,8 @@ weight = 0.1
 # published language list. Services covering only some regions (role "regional": Yandex,
 # Baidu, Naver, Sarvam AI, Bhashini, Lelapa AI, GhanaNLP, Sunbird AI, Intron) count together as
 # one extra commercial service, only for the languages one of them offers, at
-# the best credit among them; so they raise a score or close a gap but never
-# dilute the share for languages they don't serve.
+# the best credit among them; so they can raise a score or close a gap, and never
+# lower the score of a language they don't serve.
 # LLMs also use measured benchmark results (services.csv, role "measured").
 [dimensions.tech]
 label = "Technology support"

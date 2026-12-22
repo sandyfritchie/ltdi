@@ -118,7 +118,7 @@ def presence(facts: dict[str, Record], tech: dict, ids: list[str], regional: lis
 def tier(facts: dict[str, Record], tech: dict) -> float | None:
     """Presence score for a technology (see methodology.toml); None if nothing was collected.
 
-    Commercial services count by share, each weighted by its own depth. Without any,
+    Commercial services count up to score_cap, each weighted by its own depth (see presence). Without any,
     an open model alone scores the base 0.25. A technology with no commercial sources
     counts its open tools instead; one marked any_tool scores 1 when any tracked tool offers the
     language. LLMs combine product

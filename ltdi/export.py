@@ -57,7 +57,7 @@ TABLES: dict[str, list[tuple[str, str, str]]] = {
         ("written_standard", "string", "Code of the written standard, for spoken varieties"),
         ("members", "string", "Member language codes for a macrolanguage (semicolon-separated)"),
         ("other_names", "string", "Alternate names (semicolon-separated)"), ("extinct", "boolean", "No living speakers recorded"),
-        ("engineering", "string", "Writing traits that raise engineering effort (semicolon-separated): rtl, shaping, nospace, ime, scripts, lookalike"),
+        ("engineering", "string", "Writing traits that raise engineering effort, from every script it is written in (semicolon-separated): rtl, shaping, nospace, ime, scripts, lookalike"),
         ("lookalike_letters", "string", "Cross-script look-alike pairs as used>intended (semicolon-separated)"),
         ("script_behaviours", "string", "Rendering requirements of the main script from SIL WSTR (semicolon-separated): diacritics, contextual forms, complex positioning, reordering, split graphs, required or optional ligatures"),
         ("word_spaces", "string", "How the main script separates words (SIL): between words, between phrases, discretionary or none"),

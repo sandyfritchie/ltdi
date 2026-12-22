@@ -2,7 +2,7 @@
 
 import unittest
 
-from ltdi.engineering import flags
+from ltdi.engineering import flags, script_flags
 from ltdi.families import _common
 
 
@@ -22,6 +22,12 @@ class FlagTests(unittest.TestCase):
         self.assertEqual(flags({"code": "ur", "scripts": ["arab"]}, self.META, {}), ["rtl", "shaping"])
         self.assertEqual(flags({"code": "th", "scripts": ["thai"]}, self.META, {}), ["nospace"])
         self.assertEqual(flags({"code": "sd", "scripts": ["arab", "deva"]}, self.META, {}), ["rtl", "shaping", "scripts"])
+
+    def test_each_scripts_own_flags(self):
+        # the site names the script where a flag isn't the main one's (Yoruba, written in Latin and Arabic)
+        by = script_flags(self.META)
+        self.assertIn("rtl", by["arab"])
+        self.assertNotIn("latn", by)
 
     def test_lookalikes_and_none(self):
         self.assertEqual(flags({"code": "fat", "scripts": ["latn"]}, self.META, {"fat": [("ε", "ɛ")]}), ["lookalike"])
