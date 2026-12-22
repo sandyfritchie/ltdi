@@ -78,8 +78,15 @@ PREFER = {
     "ku": ["carling2025diacl"], "oc": ["carling2025diacl"], "wuu": ["carling2025diacl"], "pa": ["carling2025diacl"],
     "af": ["carling2025diacl", "atlas"], "gno": ["grierson1903lsi"], "mag": ["grierson1903lsi"], "mai": ["grierson1903lsi"],
     "phr": ["grierson1903lsi"], "pnb": ["grierson1903lsi"], "fa": ["official"], "fil": ["official"], "ur": ["official", "atlas"],
+    "mic": ["goddard1999native"], "chp": ["goddard1999native"], "ikt": ["goddard1999native"], "cod": ["queixalos2000linguas"],
+    "wca": ["queixalos2000linguas"], "mdf": ["rantanen2021uralic"],
 }
-NOT_DRAWN = {"sa"}  # Sanskrit: its only area is where it was spoken in antiquity
+# No area at all: the only ones are outside the countries where the language is spoken, or far from it (the dot stays)
+NOT_DRAWN = {
+    "peh", "yoy", "shx", "rnd", "gft", "cyb", "xpk", "ybn", "wyr", "mei", "knn", "abv", "cbv", "tav", "cnc", "tch", "ojc", "bdl",
+    # where it was once spoken, not where it is or last was: Sanskrit, Yiddish, and peoples moved in North America
+    "sa", "yi", "ofo", "akz", "cku", "mik", "umu", "apl", "qua", "sac", "mus",
+}
 # Languages no atlas maps, or maps nowhere near where they're spoken (Egyptian Arabic in 5% of Egypt), drawn
 # as the outline of where they're widely spoken: a country (ISO 3166), or
 # provinces of one (ISO 3166-2, from Natural Earth); "atlas": with the atlas's own area

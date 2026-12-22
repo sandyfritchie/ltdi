@@ -330,6 +330,7 @@ def main() -> None:
 
     by_gc, by_iso = glotto_coords()
     in_scope = set(backbone_scope(records))
+    corrected = {r["code"]: (float(r["latitude"]), float(r["longitude"])) for r in read_csv(CONFIG / "map_points.csv")}
     langs_by_code = {l["code"]: l for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))} \
         if (DATA / "languages.json").exists() else {}
 
@@ -359,6 +360,7 @@ def main() -> None:
             cc = origin or (langs_by_code.get(code, {}).get("countries") or [{}])[0].get("code")
             if cc:
                 p = country_point(records, cc)
+        p = corrected.get(code, p)  # placed far from where the language is spoken in the source
         if p is None:
             continue
         name = next((n["name"] for n in d.get("name_data", []) if n.get("bcp_47_code") == "en" and n.get("is_canonical")),
