@@ -27,6 +27,9 @@ const CASES = [
   ['which languages are spoken in Kenya', 'Country Kenya'], ['Africa >1M no ASR', 'Region Africa · Speakers ≥ 1'],
   ['Dravidian with good translation', 'Family Dravidian · Translation good quality'], ['Nigeria', 'Country Nigeria'],
   ['endangered languages in India', 'ignoring “endangered”'], ['low resource languages in africa', 'ignoring “low resource”'],
+  // a provider: what it offers, or what it doesn't
+  ['languages supported by Claude', /^Provider Anthropic \d\d languages$/], ['languages not supported by Claude', /^Not supported by Anthropic 6,/],
+  ['missing from Google', /^Not supported by Google /], ['languages not supported by Google Translate', /^Translation not in Google /],
   // nothing
   ['xyzzy', 'No language found'], ['Klingon', 'No language found'],
 ];
@@ -53,6 +56,13 @@ const WHOLE = ['languages in Nigeria without tts', 'which languages are spoken i
     await p.fill('#go', q); await p.waitForTimeout(400);
     const rows = await p.$$eval('.ranktab tbody .lname', a => a.map(x => x.textContent));
     if (!rows.length || rows.length > 40 || !rows.includes(name)) fail.push(`Ranking "${q}": ${rows.length} rows, ${rows.slice(0, 3).join(', ')}`);
+  }
+  // a provider keeps the languages it offers something in, the same ones on the Ranking and the Map
+  const n = async h => { await p.goto('about:blank'); await p.goto(BASE + '/#' + h); await p.waitForSelector('#view .withside'); await p.waitForTimeout(500);
+    return p.$eval('#totnums b', x => +x.textContent.replace(/,/g, '')); };
+  for (const prov of ['anthropic', 'google']) {
+    const [r, m] = [await n('ranking?p=' + prov), await n('map?p=' + prov)];
+    if (!(r > 0 && r < 2000) || r !== m) fail.push(`${prov}: ${r} languages on the Ranking, ${m} on the Map`);
   }
   await b.close();
   if (fail.length) { console.error(fail.join('\n')); process.exit(1); }

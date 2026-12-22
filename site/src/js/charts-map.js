@@ -53,7 +53,7 @@ function bindTips(root) {
 const LEVELS = [['full', 'Widely available'], ['part', 'In some services'], ['open', 'Open source only'], ['none', 'None found']];
 export const levelOf = (l, key) => l.levels[key];  // worked out when scoring: full, part, open or none
 
-// ---- provider filter (Charts) ----------------------------------------------
+// ---- provider filter --------------------------------------------------------
 // A provider's view counts its own services only: how many languages each one offers.
 export let provider = 'All';
 const SERIES_PROV = { deepl: 'deepl', open_mt: 'open', open_asr: 'open' };  // on Charts, open models count under Open source
@@ -85,6 +85,9 @@ function provCoverage(l, prov, idsOf = provIds) {
   }
   return covCache.get(key);
 }
+// A provider chosen on the Ranking or the Map keeps the languages it offers anything in, by its main products
+export const offeredBy = (l, prov) => !prov || prov === 'All' || provCoverage(l, prov, mainIds).n > 0;
+export const inMapView = l => inView(l) && offeredBy(l, provider);
 export function provMissing(o, l, prov) {  // the provider's main product for this opportunity's technology, if it lacks the language (as Ranking's orange icons)
   const t = CFG.tech.technologies[o.technology];
   const label = id => { const [name, kind] = SVC[id];
@@ -216,7 +219,7 @@ function mapSection() {
   const r0 = Math.max(1.7, 0.9 / px), rs = many ? Math.max(3, 2.2 / px) : Math.max(6.5, 4.5 / px), sw = many ? Math.max(0.6, 0.5 / px) : Math.max(1.6, 1.1 / px);
   mapR = { r0, rs, sw };
   const bgPath = bgDots(bg, r0);
-  // coloured by tier (the provider filter is for the Charts)
+  // coloured by tier
   const val = l => l.ltdi, tierKey = l => tierOf(l)[0];
   const colour = c => TIERC[c];
   const tip = l => `${l.speakers ? `${people(l.speakers)} speakers` : 'Speakers unknown'} · ${tierOf(l)[1]} · rank ${rankLabel(l)}`;
@@ -224,11 +227,11 @@ function mapSection() {
     const c = tierKey(l), p = pt[l.code];
     // out of the tab order (thousands of dots): from the keyboard, the search box above finds a language here
     return `<a href="${LH(l.code)}" tabindex="-1"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${colour(c)})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"
-      opacity="${inView(l) ? 1 : 0.25}" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/></a>`;
+      opacity="${inMapView(l) ? 1 : 0.25}" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/></a>`;
   }).join('');
   const keys = TIER_KEYS.map(([k]) => k);
   const counts = Object.fromEntries(keys.map(k => [k, 0]));
-  LANGS.filter(l => inView(l) && onMap(l)).forEach(l => counts[tierKey(l)]++);  // as drawn: the big languages too only when shown
+  LANGS.filter(l => inMapView(l) && onMap(l)).forEach(l => counts[tierKey(l)]++);  // as drawn: the big languages too only when shown
   const legendLabels = TIER_LABEL;
   const areasOn = mapMode === 'areas' && AREAS;
   const toggle = AREAS ? `<div class="chips mapmode" role="group" aria-label="Map view">
@@ -240,7 +243,7 @@ function mapSection() {
     // in the Americas, though their region group is Europe)
     const frame = regionFrame();
     const inTiers = l => !tierSel.size || tierSel.has(tierOf(l)[0]) || l.code === mapFocus;
-    const withArea = LANGS.filter(l => AREAS.paths[l.code] && inTiers(l) && inFamily(l) && inScript(l) && onMap(l));
+    const withArea = LANGS.filter(l => AREAS.paths[l.code] && inTiers(l) && inFamily(l) && inScript(l) && onMap(l) && (offeredBy(l, provider) || l.code === mapFocus));
     // One area the atlas draws for several LTDI languages (Serbian, Croatian, Bosnian, Montenegrin) is
     // drawn once, for the one on top, so the shared area isn't darkened by stacking
     // the biggest areas underneath and the smallest on top, whatever their tier, so a small language is never
@@ -277,7 +280,7 @@ function mapSection() {
       ${C ? `<path class="borders" d="${land}"/><path class="cborders" d="${[...countrySel].map(c => (BORDERS && BORDERS.countries[c]) || (GEO.basemap.countries || {})[c]?.outline || '').join('')}"/>` : ''}
       ${C ? [...countrySel].map(c => (GEO.basemap.countries || {})[c]).filter(f => f && Math.max(f.box[2] - f.box[0], f.box[3] - f.box[1]) < W / 150)
         .map(f => `<circle class="cring" cx="${(f.box[0] + f.box[2]) / 2}" cy="${(f.box[1] + f.box[3]) / 2}" r="0"/>`).join('') : ''}
-      ${C && areasOn ? `<g class="alabels">${areaLabels().map(([code, x, y]) => `<text x="${x}" y="${y}" data-code="${code}">${esc(BY[code].name)}</text>`).join('')}</g>` : ''}
+      ${C && areasOn ? `<g class="alabels">${areaLabels(l => offeredBy(l, provider)).map(([code, x, y]) => `<text x="${x}" y="${y}" data-code="${code}">${esc(BY[code].name)}</text>`).join('')}</g>` : ''}
       ${F && !F.extinct && areasOn && !AREAS.paths[F.code] && fp ? `<circle class="sdot hit" cx="${fp[2]}" cy="${fp[3]}" r="${rs.toFixed(1)}" fill="var(${colour(tierKey(F))})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"/>` : ''}
       ${F && !F.extinct && (fp || (areasOn && AREAS.paths[F.code])) ? '<circle id="focusring" r="0"/>' : ''}
     </svg></div>
@@ -807,16 +810,17 @@ export function mapPage() {
     loadGeo();
     return;
   }
-  const N = LANGS.filter(inView).length;
-  $('#view').innerHTML = `<div class="controls">${filterBar('m')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
-      <button type="button" class="reset" id="mresetf"${!anyFilter() && !mapFocus ? ' hidden' : ''}>Reset filters</button></div>
+  const N = LANGS.filter(inMapView).length;
+  $('#view').innerHTML = `<div class="controls">${filterBar('m')}${providerSelect('mpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
+      <button type="button" class="reset" id="mresetf"${!anyFilter() && provider === 'All' && !mapFocus ? ' hidden' : ''}>Reset filters</button></div>
     ${mapSection()}`;
   // on the totals line under the bar, at its end
   $('#totmore').innerHTML = `<label class="switch keysw"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish, Portuguese and Arabic</label>`;
   bindTips($('#view'));
   bindMap();
   wireFilters('m', k => { if (k === 'reg' || k === 'ctry') mapView = null; mapPage(); });
-  $('#mresetf').onclick = () => { const y = scrollY; clearFilters(); mapFocus = null; mapView = null; mapPage(); scrollTo(0, y); };
+  $('#mpsel').onchange = e => { provider = e.target.value; const y = scrollY; mapPage(); scrollTo(0, y); };
+  $('#mresetf').onclick = () => { const y = scrollY; clearFilters(); provider = 'All'; mapFocus = null; mapView = null; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   // a language found on the map (with the search box, or from a language page's small map) stays in the box
   const F = mapFocus && BY[mapFocus];

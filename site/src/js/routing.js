@@ -12,7 +12,7 @@ import {
 import { altNames } from './names.js';
 import { PROV, hearAudio, language } from './language.js';
 import {
-  charts, loadGeo, mapPage, pinBar, provider, setMapFocus, setMapView, setProvider, tipHide
+  charts, inMapView, loadGeo, mapPage, pinBar, provider, setMapFocus, setMapView, setProvider, tipHide
 } from './charts-map.js';
 import { about, caveatsPage, downloadPage, feedbackPage, glossaryPage, methodPage, providersPage, sourcesPage } from './about.js';
 import { planFromHash, planPage, shortlistPage, slFromHash } from './plan-shortlist.js';
@@ -202,7 +202,7 @@ document.addEventListener('scroll', e => {
 }, { capture: true, passive: true });
 // The filters in the address, so a view can be bookmarked or sent as it is: #ranking?r=Africa&tier=lk,lo
 // (regions, countries, tiers, and the provider where the view has one; the same names as Plan's)
-const FILTER_VIEWS = dict([['ranking', true], ['charts', true], ['opportunities', true], ['map', false]]);  // view: has a provider menu
+const FILTER_VIEWS = dict([['ranking', true], ['charts', true], ['opportunities', true], ['map', true]]);  // view: has a provider menu
 export function filterParams(withProvider, country = 'c') {
   const q = new URLSearchParams();
   if (regionSel.size) q.set('r', [...regionSel].join('|'));
@@ -314,7 +314,7 @@ function countFilters() {
   const chips = filterChips(side);
   out.textContent = new Set(chips.map(c => c[0])).size;
   drawChips(chips);
-  if (!['ranking', 'quality'].includes(curView())) drawTotals(LANGS.filter(inView));  // the Ranking and Quality give their tables'
+  if (!['ranking', 'quality'].includes(curView())) drawTotals(LANGS.filter(curView() === 'map' ? inMapView : inView));  // the Ranking and Quality give their tables'
   filtersToAddress();
 }
 // The languages in view, the people who speak them and those online: "1,234 languages · 410M people · 220M online"

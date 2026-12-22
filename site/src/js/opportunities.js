@@ -140,10 +140,10 @@ const COUNTRIES = Object.keys(COUNTRY_N).filter(c => COUNTRY_NAMES[c]).sort((a, 
 // Names for the chosen countries' main languages on the areas map: the ten with the most speakers in
 // each country (LinguaMeta's per-country figures, then the area they cover there), at the most central
 // point of their largest piece inside it (from the areas step)
-export function areaLabels() {
+export function areaLabels(also) {
   const L = (AREAS && AREAS.labels) || {}, seen = new Set(), out = [];
   for (const c of countrySel) {
-    const rows = (L[c] || []).filter(([code]) => BY[code] && !BY[code].extinct && inView(BY[code]) && onMap(BY[code]));
+    const rows = (L[c] || []).filter(([code]) => BY[code] && !BY[code].extinct && inView(BY[code]) && onMap(BY[code]) && also(BY[code]));
     rows.sort((a, b) => (BY[b[0]]._cs[c] || 0) - (BY[a[0]]._cs[c] || 0) || b[3] - a[3]);
     for (const r of rows.slice(0, 10)) if (!seen.has(r[0])) { seen.add(r[0]); out.push(r); }
   }

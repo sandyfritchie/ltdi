@@ -8,7 +8,7 @@ import {
   rankTitle, regionPicker, peopleIn, regionSel, vOn, vSpk, weight, wireCountries, filterBar, setRefilter, anyFilter, clearFilters, keepPop, notePop
 } from './opportunities.js';
 import { PROV_ALL, SVC, TICON, famName, CHEV } from './language.js';
-import { TIERC, mainIds, ownOffers, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
+import { TIERC, mainIds, offeredBy, ownOffers, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
 import { drawTotals } from './routing.js';
 import { altHit, matches, nearNames } from './names.js';
 let query = '', rankAll = false, rankShown = 100, sortBy = 'rank', sortDir = 1, sortChosen = false;  // until a column is chosen: by rank, or by speakers with a region or country chosen
@@ -126,7 +126,10 @@ export const matchTechRule = (l, k, want, p = 'All') => {
   if (st === 'seen') return want === 'pale' && l.levels[k] === 'open';  // there's an open model too
   return st === want;
 };
-const inTech = l => [...techRules].every(([k, st]) => matchTechRule(l, k, st, provider));
+// With a provider, the languages it offers something in; but a technology chosen says what it offers there or
+// doesn't ("no Google translation"), and Show opportunities wants what it lacks
+export const techMatch = (l, rules, p) => rules.size ? [...rules].every(([k, st]) => matchTechRule(l, k, st, p)) : offeredBy(l, p);
+const inTech = l => techMatch(l, techRules, showGaps && !techRules.size ? 'All' : provider);
 // an upper limit only counts languages with a count (0–10 isn't the ones with none)
 export const inSpk = l => (!spkSel.size || [...spkSel].some(k => inBand(l, k)))
   && (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (!!l.speakers && (vSpk(l) || 0) <= spkMax));

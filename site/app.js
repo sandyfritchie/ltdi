@@ -580,10 +580,10 @@ const COUNTRIES = Object.keys(COUNTRY_N).filter(c => COUNTRY_NAMES[c]).sort((a, 
 // Names for the chosen countries' main languages on the areas map: the ten with the most speakers in
 // each country (LinguaMeta's per-country figures, then the area they cover there), at the most central
 // point of their largest piece inside it (from the areas step)
-function areaLabels() {
+function areaLabels(also) {
   const L = (AREAS && AREAS.labels) || {}, seen = new Set(), out = [];
   for (const c of countrySel) {
-    const rows = (L[c] || []).filter(([code]) => BY[code] && !BY[code].extinct && inView(BY[code]) && onMap(BY[code]));
+    const rows = (L[c] || []).filter(([code]) => BY[code] && !BY[code].extinct && inView(BY[code]) && onMap(BY[code]) && also(BY[code]));
     rows.sort((a, b) => (BY[b[0]]._cs[c] || 0) - (BY[a[0]]._cs[c] || 0) || b[3] - a[3]);
     for (const r of rows.slice(0, 10)) if (!seen.has(r[0])) { seen.add(r[0]); out.push(r); }
   }
@@ -1081,7 +1081,10 @@ const matchTechRule = (l, k, want, p = 'All') => {
   if (st === 'seen') return want === 'pale' && l.levels[k] === 'open';  // there's an open model too
   return st === want;
 };
-const inTech = l => [...techRules].every(([k, st]) => matchTechRule(l, k, st, provider));
+// With a provider, the languages it offers something in; but a technology chosen says what it offers there or
+// doesn't ("no Google translation"), and Show opportunities wants what it lacks
+const techMatch = (l, rules, p) => rules.size ? [...rules].every(([k, st]) => matchTechRule(l, k, st, p)) : offeredBy(l, p);
+const inTech = l => techMatch(l, techRules, showGaps && !techRules.size ? 'All' : provider);
 // an upper limit only counts languages with a count (0–10 isn't the ones with none)
 const inSpk = l => (!spkSel.size || [...spkSel].some(k => inBand(l, k)))
   && (!spkMin || (vSpk(l) || 0) >= spkMin) && (!spkMax || (!!l.speakers && (vSpk(l) || 0) <= spkMax));
@@ -2541,7 +2544,7 @@ function bindTips(root) {
 const LEVELS = [['full', 'Widely available'], ['part', 'In some services'], ['open', 'Open source only'], ['none', 'None found']];
 const levelOf = (l, key) => l.levels[key];  // worked out when scoring: full, part, open or none
 
-// ---- provider filter (Charts) ----------------------------------------------
+// ---- provider filter --------------------------------------------------------
 // A provider's view counts its own services only: how many languages each one offers.
 let provider = 'All';
 const SERIES_PROV = { deepl: 'deepl', open_mt: 'open', open_asr: 'open' };  // on Charts, open models count under Open source
@@ -2573,6 +2576,9 @@ function provCoverage(l, prov, idsOf = provIds) {
   }
   return covCache.get(key);
 }
+// A provider chosen on the Ranking or the Map keeps the languages it offers anything in, by its main products
+const offeredBy = (l, prov) => !prov || prov === 'All' || provCoverage(l, prov, mainIds).n > 0;
+const inMapView = l => inView(l) && offeredBy(l, provider);
 function provMissing(o, l, prov) {  // the provider's main product for this opportunity's technology, if it lacks the language (as Ranking's orange icons)
   const t = CFG.tech.technologies[o.technology];
   const label = id => { const [name, kind] = SVC[id];
@@ -2704,7 +2710,7 @@ function mapSection() {
   const r0 = Math.max(1.7, 0.9 / px), rs = many ? Math.max(3, 2.2 / px) : Math.max(6.5, 4.5 / px), sw = many ? Math.max(0.6, 0.5 / px) : Math.max(1.6, 1.1 / px);
   mapR = { r0, rs, sw };
   const bgPath = bgDots(bg, r0);
-  // coloured by tier (the provider filter is for the Charts)
+  // coloured by tier
   const val = l => l.ltdi, tierKey = l => tierOf(l)[0];
   const colour = c => TIERC[c];
   const tip = l => `${l.speakers ? `${people(l.speakers)} speakers` : 'Speakers unknown'} · ${tierOf(l)[1]} · rank ${rankLabel(l)}`;
@@ -2712,11 +2718,11 @@ function mapSection() {
     const c = tierKey(l), p = pt[l.code];
     // out of the tab order (thousands of dots): from the keyboard, the search box above finds a language here
     return `<a href="${LH(l.code)}" tabindex="-1"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${colour(c)})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"
-      opacity="${inView(l) ? 1 : 0.25}" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/></a>`;
+      opacity="${inMapView(l) ? 1 : 0.25}" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/></a>`;
   }).join('');
   const keys = TIER_KEYS.map(([k]) => k);
   const counts = Object.fromEntries(keys.map(k => [k, 0]));
-  LANGS.filter(l => inView(l) && onMap(l)).forEach(l => counts[tierKey(l)]++);  // as drawn: the big languages too only when shown
+  LANGS.filter(l => inMapView(l) && onMap(l)).forEach(l => counts[tierKey(l)]++);  // as drawn: the big languages too only when shown
   const legendLabels = TIER_LABEL;
   const areasOn = mapMode === 'areas' && AREAS;
   const toggle = AREAS ? `<div class="chips mapmode" role="group" aria-label="Map view">
@@ -2728,7 +2734,7 @@ function mapSection() {
     // in the Americas, though their region group is Europe)
     const frame = regionFrame();
     const inTiers = l => !tierSel.size || tierSel.has(tierOf(l)[0]) || l.code === mapFocus;
-    const withArea = LANGS.filter(l => AREAS.paths[l.code] && inTiers(l) && inFamily(l) && inScript(l) && onMap(l));
+    const withArea = LANGS.filter(l => AREAS.paths[l.code] && inTiers(l) && inFamily(l) && inScript(l) && onMap(l) && (offeredBy(l, provider) || l.code === mapFocus));
     // One area the atlas draws for several LTDI languages (Serbian, Croatian, Bosnian, Montenegrin) is
     // drawn once, for the one on top, so the shared area isn't darkened by stacking
     // the biggest areas underneath and the smallest on top, whatever their tier, so a small language is never
@@ -2765,7 +2771,7 @@ function mapSection() {
       ${C ? `<path class="borders" d="${land}"/><path class="cborders" d="${[...countrySel].map(c => (BORDERS && BORDERS.countries[c]) || (GEO.basemap.countries || {})[c]?.outline || '').join('')}"/>` : ''}
       ${C ? [...countrySel].map(c => (GEO.basemap.countries || {})[c]).filter(f => f && Math.max(f.box[2] - f.box[0], f.box[3] - f.box[1]) < W / 150)
         .map(f => `<circle class="cring" cx="${(f.box[0] + f.box[2]) / 2}" cy="${(f.box[1] + f.box[3]) / 2}" r="0"/>`).join('') : ''}
-      ${C && areasOn ? `<g class="alabels">${areaLabels().map(([code, x, y]) => `<text x="${x}" y="${y}" data-code="${code}">${esc(BY[code].name)}</text>`).join('')}</g>` : ''}
+      ${C && areasOn ? `<g class="alabels">${areaLabels(l => offeredBy(l, provider)).map(([code, x, y]) => `<text x="${x}" y="${y}" data-code="${code}">${esc(BY[code].name)}</text>`).join('')}</g>` : ''}
       ${F && !F.extinct && areasOn && !AREAS.paths[F.code] && fp ? `<circle class="sdot hit" cx="${fp[2]}" cy="${fp[3]}" r="${rs.toFixed(1)}" fill="var(${colour(tierKey(F))})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"/>` : ''}
       ${F && !F.extinct && (fp || (areasOn && AREAS.paths[F.code])) ? '<circle id="focusring" r="0"/>' : ''}
     </svg></div>
@@ -3295,16 +3301,17 @@ function mapPage() {
     loadGeo();
     return;
   }
-  const N = LANGS.filter(inView).length;
-  $('#view').innerHTML = `<div class="controls">${filterBar('m')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
-      <button type="button" class="reset" id="mresetf"${!anyFilter() && !mapFocus ? ' hidden' : ''}>Reset filters</button></div>
+  const N = LANGS.filter(inMapView).length;
+  $('#view').innerHTML = `<div class="controls">${filterBar('m')}${providerSelect('mpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
+      <button type="button" class="reset" id="mresetf"${!anyFilter() && provider === 'All' && !mapFocus ? ' hidden' : ''}>Reset filters</button></div>
     ${mapSection()}`;
   // on the totals line under the bar, at its end
   $('#totmore').innerHTML = `<label class="switch keysw"><input type="checkbox" role="switch" id="mmajors"${mapMajors ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show English, French, Spanish, Portuguese and Arabic</label>`;
   bindTips($('#view'));
   bindMap();
   wireFilters('m', k => { if (k === 'reg' || k === 'ctry') mapView = null; mapPage(); });
-  $('#mresetf').onclick = () => { const y = scrollY; clearFilters(); mapFocus = null; mapView = null; mapPage(); scrollTo(0, y); };
+  $('#mpsel').onchange = e => { provider = e.target.value; const y = scrollY; mapPage(); scrollTo(0, y); };
+  $('#mresetf').onclick = () => { const y = scrollY; clearFilters(); provider = 'All'; mapFocus = null; mapView = null; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   // a language found on the map (with the search box, or from a language page's small map) stays in the box
   const F = mapFocus && BY[mapFocus];
@@ -4756,6 +4763,7 @@ const AS_STATE_WORDS = {
     'no open source', 'without open source', 'no open', 'without open', 'no open model', 'no open models',
     // plain English: "languages in Africa that don't have machine translation"
     "don't", "don't have", 'dont', 'dont have', 'do not', 'do not have', "doesn't", "doesn't have", 'doesnt', 'doesnt have',
+    'not supported', 'not supported by', 'not offered', 'not offered by', 'not available', 'unsupported', 'unsupported by', 'missing from',
     'does not', 'does not have', 'has no', 'have no', 'with no', 'without any', 'lack', 'lack of',
   ],
   pale: ['open', 'open source', 'open source only', 'only open source', 'open only', 'only open', 'open model', 'open models'],
@@ -4964,6 +4972,11 @@ function parseSearch(rawText) {
     if (QUALITY_RULES.includes(t.st) && !DATA.quality_order.includes(t.k)) { f.unrated = (f.unrated || []).concat(t.k); continue; }
     f.techRules.set(t.k, t.st);
   }
+  // "not supported by Claude", with no technology: none of what the provider has
+  if (f.provider && !techList.length && hits.some(([kind, v]) => kind === 'state' && v === 'off')) {
+    for (const [k, t] of Object.entries(CFG.tech.technologies)) if (mainIds(t, f.provider).length) f.techRules.set(k, 'off');
+    f.lacks = true;
+  }
   // Countries outside the regions given are left out, matching Ranking's own filters
   if (f.region.size) {
     for (const c of [...f.country]) {
@@ -4996,7 +5009,7 @@ function matchesSearch(f) {
     && (!f.script.size || l._sc.some(s => f.script.has(s)))
     && (!f.spkMin || asSpkInView(l, f) >= f.spkMin)
     && (!f.spkMax || (!!l.speakers && asSpkInView(l, f) <= f.spkMax))  // as the Ranking: an upper limit only counts known counts
-    && [...f.techRules].every(([k, st]) => matchTechRule(l, k, st, f.provider || 'All'));
+    && techMatch(l, f.techRules, f.provider || 'All');
 }
 
 function rankingHash(f) {
@@ -5049,8 +5062,8 @@ function asUnderstood(f, plain = false) {
   if (f.script.size) push(f.script.size > 1 ? 'Scripts' : 'Script', [...f.script].map(s => asScLabel[s]).join(', '));
   if (f.tier.size) push(f.tier.size > 1 ? 'Tiers' : 'Tier', [...f.tier].map(k => asTierLabel[k]).join(', '));
   if (spk) push('Speakers', spk);
-  if (f.provider && !f.techRules.size) push('Provider', PROV_ALL[f.provider]);
-  for (const [k, v] of asTechParts(f)) push(k, v);
+  if (f.provider && (!f.techRules.size || f.lacks)) push(f.lacks ? 'Not supported by' : 'Provider', PROV_ALL[f.provider]);
+  if (!f.lacks) for (const [k, v] of asTechParts(f)) push(k, v);
   if (plain) return items.map(([k, v]) => `${k} ${v}`).join(' · ');
   return items.map(([k, v]) => `<span class="as-k">${esc(k)}</span> ${esc(v)}`).join('<span class="as-sep" aria-hidden="true"> · </span>');
 }
@@ -5077,7 +5090,7 @@ function asUnused(f, raw, used) {
   if (last && !/\s$/.test(raw) && asFold(raw).endsWith(last) && [...asLexicon().keys()].some(k => k.startsWith(last))) rest.pop();
   return [...rest, ...f.negated];
 }
-const SEARCH_VIEWS = { map: { name: 'Map', provider: false }, charts: { name: 'Charts', provider: true }, opportunities: { name: 'Opportunities', provider: true } };
+const SEARCH_VIEWS = { map: { name: 'Map' }, charts: { name: 'Charts', all: true }, opportunities: { name: 'Opportunities', all: true } };  // all: a provider there doesn't leave languages out
 // Phrase search in the site's search box (#go), on every view
 function wireSearch() {
   setNavPhrase((raw, langHits) => {
@@ -5103,11 +5116,11 @@ function wireSearch() {
     const by = named.length ? { named } : {};
     const count = LANGS.filter(matchesSearch(f)).length;
     // On the Map, Charts and Opportunities, a search using only that view's own filters (places, tiers, families,
-    // scripts, and a provider where it has one) filters that view; one with technologies or speakers, which only
+    // scripts, a provider) filters that view; one with technologies or speakers, which only
     // the Ranking has, opens the Ranking
     const here = curRoute().split('?')[0], v = SEARCH_VIEWS[here];
-    if (v && !f.techRules.size && !f.spkMin && !f.spkMax && (!f.provider || v.provider))
-      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html, count, first, second, ...by };
+    if (v && !f.techRules.size && !f.spkMin && !f.spkMax)
+      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html, count: v.all ? LANGS.filter(matchesSearch({ ...f, provider: null })).length : count, first, second, ...by };
     // the label says where a search goes only when it leaves the page: on the Ranking, none
     return { hash: rankingHash(f), tag: here === 'ranking' ? '' : 'Filter Ranking', html, count, first, second, ...by };
   });
@@ -5456,7 +5469,7 @@ document.addEventListener('scroll', e => {
 }, { capture: true, passive: true });
 // The filters in the address, so a view can be bookmarked or sent as it is: #ranking?r=Africa&tier=lk,lo
 // (regions, countries, tiers, and the provider where the view has one; the same names as Plan's)
-const FILTER_VIEWS = dict([['ranking', true], ['charts', true], ['opportunities', true], ['map', false]]);  // view: has a provider menu
+const FILTER_VIEWS = dict([['ranking', true], ['charts', true], ['opportunities', true], ['map', true]]);  // view: has a provider menu
 function filterParams(withProvider, country = 'c') {
   const q = new URLSearchParams();
   if (regionSel.size) q.set('r', [...regionSel].join('|'));
@@ -5568,7 +5581,7 @@ function countFilters() {
   const chips = filterChips(side);
   out.textContent = new Set(chips.map(c => c[0])).size;
   drawChips(chips);
-  if (!['ranking', 'quality'].includes(curView())) drawTotals(LANGS.filter(inView));  // the Ranking and Quality give their tables'
+  if (!['ranking', 'quality'].includes(curView())) drawTotals(LANGS.filter(curView() === 'map' ? inMapView : inView));  // the Ranking and Quality give their tables'
   filtersToAddress();
 }
 // The languages in view, the people who speak them and those online: "1,234 languages · 410M people · 220M online"

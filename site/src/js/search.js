@@ -8,7 +8,8 @@ import {
 import { COUNTRY_NAMES, FAMILIES, REGIONS, TOP_REGIONS, SCRIPTS, countryInRegions } from './opportunities.js';
 import { namesWithin, pickMatches } from './names.js';
 import { PROV_ALL } from './language.js';
-import { QUALITY_RULES, TECH_SHORT, TIER_KEYS, matchTechRule } from './ranking.js';
+import { QUALITY_RULES, TECH_SHORT, TIER_KEYS, techMatch } from './ranking.js';
+import { mainIds } from './charts-map.js';
 
 // Lower-case, no accents, "&" as "and", punctuation as spaces: "Côte d’Ivoire" -> "cote d'ivoire"
 const asFold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[’‘`]/g, "'").replace(/&/g, ' and ')
@@ -40,6 +41,7 @@ const AS_STATE_WORDS = {
     'no open source', 'without open source', 'no open', 'without open', 'no open model', 'no open models',
     // plain English: "languages in Africa that don't have machine translation"
     "don't", "don't have", 'dont', 'dont have', 'do not', 'do not have', "doesn't", "doesn't have", 'doesnt', 'doesnt have',
+    'not supported', 'not supported by', 'not offered', 'not offered by', 'not available', 'unsupported', 'unsupported by', 'missing from',
     'does not', 'does not have', 'has no', 'have no', 'with no', 'without any', 'lack', 'lack of',
   ],
   pale: ['open', 'open source', 'open source only', 'only open source', 'open only', 'only open', 'open model', 'open models'],
@@ -248,6 +250,11 @@ export function parseSearch(rawText) {
     if (QUALITY_RULES.includes(t.st) && !DATA.quality_order.includes(t.k)) { f.unrated = (f.unrated || []).concat(t.k); continue; }
     f.techRules.set(t.k, t.st);
   }
+  // "not supported by Claude", with no technology: none of what the provider has
+  if (f.provider && !techList.length && hits.some(([kind, v]) => kind === 'state' && v === 'off')) {
+    for (const [k, t] of Object.entries(CFG.tech.technologies)) if (mainIds(t, f.provider).length) f.techRules.set(k, 'off');
+    f.lacks = true;
+  }
   // Countries outside the regions given are left out, matching Ranking's own filters
   if (f.region.size) {
     for (const c of [...f.country]) {
@@ -280,7 +287,7 @@ export function matchesSearch(f) {
     && (!f.script.size || l._sc.some(s => f.script.has(s)))
     && (!f.spkMin || asSpkInView(l, f) >= f.spkMin)
     && (!f.spkMax || (!!l.speakers && asSpkInView(l, f) <= f.spkMax))  // as the Ranking: an upper limit only counts known counts
-    && [...f.techRules].every(([k, st]) => matchTechRule(l, k, st, f.provider || 'All'));
+    && techMatch(l, f.techRules, f.provider || 'All');
 }
 
 export function rankingHash(f) {
@@ -333,8 +340,8 @@ function asUnderstood(f, plain = false) {
   if (f.script.size) push(f.script.size > 1 ? 'Scripts' : 'Script', [...f.script].map(s => asScLabel[s]).join(', '));
   if (f.tier.size) push(f.tier.size > 1 ? 'Tiers' : 'Tier', [...f.tier].map(k => asTierLabel[k]).join(', '));
   if (spk) push('Speakers', spk);
-  if (f.provider && !f.techRules.size) push('Provider', PROV_ALL[f.provider]);
-  for (const [k, v] of asTechParts(f)) push(k, v);
+  if (f.provider && (!f.techRules.size || f.lacks)) push(f.lacks ? 'Not supported by' : 'Provider', PROV_ALL[f.provider]);
+  if (!f.lacks) for (const [k, v] of asTechParts(f)) push(k, v);
   if (plain) return items.map(([k, v]) => `${k} ${v}`).join(' · ');
   return items.map(([k, v]) => `<span class="as-k">${esc(k)}</span> ${esc(v)}`).join('<span class="as-sep" aria-hidden="true"> · </span>');
 }
@@ -361,7 +368,7 @@ function asUnused(f, raw, used) {
   if (last && !/\s$/.test(raw) && asFold(raw).endsWith(last) && [...asLexicon().keys()].some(k => k.startsWith(last))) rest.pop();
   return [...rest, ...f.negated];
 }
-const SEARCH_VIEWS = { map: { name: 'Map', provider: false }, charts: { name: 'Charts', provider: true }, opportunities: { name: 'Opportunities', provider: true } };
+const SEARCH_VIEWS = { map: { name: 'Map' }, charts: { name: 'Charts', all: true }, opportunities: { name: 'Opportunities', all: true } };  // all: a provider there doesn't leave languages out
 // Phrase search in the site's search box (#go), on every view
 export function wireSearch() {
   setNavPhrase((raw, langHits) => {
@@ -387,11 +394,11 @@ export function wireSearch() {
     const by = named.length ? { named } : {};
     const count = LANGS.filter(matchesSearch(f)).length;
     // On the Map, Charts and Opportunities, a search using only that view's own filters (places, tiers, families,
-    // scripts, and a provider where it has one) filters that view; one with technologies or speakers, which only
+    // scripts, a provider) filters that view; one with technologies or speakers, which only
     // the Ranking has, opens the Ranking
     const here = curRoute().split('?')[0], v = SEARCH_VIEWS[here];
-    if (v && !f.techRules.size && !f.spkMin && !f.spkMax && (!f.provider || v.provider))
-      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html, count, first, second, ...by };
+    if (v && !f.techRules.size && !f.spkMin && !f.spkMax)
+      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html, count: v.all ? LANGS.filter(matchesSearch({ ...f, provider: null })).length : count, first, second, ...by };
     // the label says where a search goes only when it leaves the page: on the Ranking, none
     return { hash: rankingHash(f), tag: here === 'ranking' ? '' : 'Filter Ranking', html, count, first, second, ...by };
   });
