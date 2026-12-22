@@ -16,7 +16,8 @@ for a minority language, Hindi across India, or Bolivia's 36 official languages 
 The official-language area is used where its F-score beats the atlas's by SWITCH_MARGIN and is at least
 SWITCH_MIN.
 
-Nigerian Pidgin, which none of the atlases maps, is drawn across Nigeria (WHOLE_COUNTRY).
+A few large languages that none of these maps, or that the atlas draws as another language (Galician as Spanish),
+get an assumed area: the outline of the country or the provinces where they're spoken (ASSUMED).
 
 Areas are projected to the site's Equal Earth basemap and simplified for a world map (about half a
 pixel at its 1000-pixel width, ~20 km). Equal Earth keeps areas true, so the share of the map each
@@ -69,8 +70,26 @@ FALLBACK_MIN = 0.1  # for a language the atlases don't draw at all
 # always drawn across the countries where they're official, as on both maps the atlas draws them only where
 # they're the main language (Arabic, the standard language, not at all: the atlas draws the spoken varieties)
 ALWAYS_OFFICIAL = {"en", "fr", "es", "pt", "ar"}
-# a language no atlas maps, spoken across a whole country: the country's outline
-WHOLE_COUNTRY = {"pcm": ["ng"]}  # Nigerian Pidgin
+# Languages no atlas maps, drawn as the outline of where they're widely spoken: a country (ISO 3166), or
+# provinces of one (ISO 3166-2, from Natural Earth)
+ASSUMED = {
+    "pcm": ["ng"],  # Nigerian Pidgin
+    "ary": ["ma"],  # Moroccan Arabic: the atlas draws Algerian Arabic there
+    "mey": ["mr"],  # Hassaniya Arabic
+    "kri": ["sl"],  # Krio
+    "jam": ["jm"],  # Jamaican Creole
+    "trf": ["tt"],  # Trinidadian Creole
+    "srn": ["sr"],  # Sranan Tongo
+    "cjy": ["CN-SX"],  # Jin Chinese: Shanxi
+    "tts": [f"TH-{n}" for n in (*range(30, 50),)],  # Northeastern Thai: Isan's twenty provinces
+    # Bavarian: Austria but Vorarlberg, Bavaria and South Tyrol
+    "bar": [*(f"AT-{n}" for n in (1, 2, 3, 4, 5, 6, 7, 9)), "DE-BY", "IT-BZ"],
+    "scn": [f"IT-{p}" for p in ("AG", "CL", "CT", "EN", "ME", "PA", "RG", "SR", "TP")],  # Sicilian: Sicily
+    "sc": [f"IT-{p}" for p in ("CA", "CI", "NU", "OG", "OR", "OT", "SS", "VS")],  # Sardinian: Sardinia
+    "gl": ["ES-C", "ES-LU", "ES-OR", "ES-PO"],  # Galician: Galicia
+}
+PROVINCES = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson"
+SMALL = 3.0  # square pixels: a regional atlas's area this small is taken where the atlas's is too small to draw
 TOLERANCE = 0.5  # pixels at the basemap's 1000-pixel width
 MIN_AREA = 0.3   # square pixels: smaller fragments are dropped
 
@@ -84,6 +103,14 @@ def source(repo: str = REPO, tag: str = TAG, file: str = FILE) -> dict:
         subprocess.run(["git", "-C", str(root), "sparse-checkout", "set", "--no-cone", file], check=True)
         subprocess.run(["git", "-C", str(root), "checkout", "-q", tag], check=True)
     return json.loads((root / file).read_text(encoding="utf-8"))
+
+
+def province_outlines() -> dict:
+    path = CACHE / PROVINCES.rsplit("/", 1)[-1]
+    if not path.exists():
+        CACHE.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["curl", "-sfL", "-o", str(path), PROVINCES], check=True)
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def fit(lang: dict, geom, shapes: dict, tree, codes: list, population: dict) -> float:
@@ -156,7 +183,10 @@ def svg_path(geom) -> str:
 
 
 # Atlas areas drawn for one language that LTDI counts as several: each gets the whole area
-SHARED = {"sout1528": ["sr", "hr", "bs", "cnr"]}  # Serbian-Croatian-Bosnian
+SHARED = {"sout1528": ["sr", "hr", "bs", "cnr"],  # Serbian-Croatian-Bosnian
+          # and areas filed under a group's code, for the language of that name in it
+          "kuru1301": ["kru"], "dann1241": ["dnj"], "kuii1252": ["uki"], "akla1240": ["akl"], "iran1262": ["ilp"],
+          "sula1248": ["szn"], "bowa1234": ["kxr"], "shen1251": ["scv"]}
 
 LABELS_PER_COUNTRY = 15
 MIN_LABEL_AREA = 0.5  # square pixels of a language's area inside a country
@@ -192,7 +222,7 @@ def labels(areas: dict) -> dict[str, list]:
             continue
         rows = []
         for i in tree.query(shape):
-            if a2 not in WHOLE_COUNTRY.get(codes[i], [a2]):  # a sliver over the border, not somewhere it's drawn
+            if a2 not in [c[:2].lower() for c in ASSUMED.get(codes[i], [a2])]:  # a sliver over the border, not somewhere it's drawn
                 continue
             inter = areas[codes[i]].intersection(shape)
             if inter.is_empty or inter.area < min(MIN_LABEL_AREA, 0.1 * shape.area):
@@ -261,9 +291,13 @@ def main() -> None:
         reg, _ = gather(source(repo, tag, path))
         added_here = 0
         for code, geoms in reg.items():
-            if code in chosen:
+            if code in chosen and svg_path(chosen[code]):
                 continue
             g = prepare(geoms)
+            # where the atlas has it, but too small to draw: a small area, or one that fits its speakers, not the
+            # whole of a territory it was once spoken across (Arapaho)
+            if code in chosen and g.area > SMALL and fit(langs[code], g.buffer(0), shapes, tree, ccodes, population) < FALLBACK_MIN:
+                continue
             if svg_path(g):
                 chosen[code] = g
                 added_here += 1
@@ -275,9 +309,13 @@ def main() -> None:
         if fit(langs[code], alt, shapes, tree, ccodes, population) >= FALLBACK_MIN:
             chosen[code] = alt
             switched.append(code)
-    for code, countries in WHOLE_COUNTRY.items():
-        if code in langs and code not in chosen:
-            chosen[code] = unary_union([shapes[c] for c in countries])
+    provinces = {}
+    for f in province_outlines()["features"]:
+        provinces.setdefault(f["properties"]["iso_3166_2"], []).append(shape(f["geometry"]).buffer(0))
+    for code, places in ASSUMED.items():
+        if code in langs and not (code in chosen and svg_path(chosen[code])):
+            whole = [shapes[p] for p in places if p in shapes]
+            chosen[code] = unary_union(whole) if whole else prepare([g for p in places for g in provinces[p]])
     paths, area, simplified = {}, {}, {}
     for code, g in sorted(chosen.items()):
         p = svg_path(g)
