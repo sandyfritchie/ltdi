@@ -87,15 +87,15 @@ def first_language_counts(counts: dict[str, dict[str, float]], l1: dict[str, flo
         weight = {c: max(min(n, left.get(c, n)), 0.05 * n) * min(1.0, n / pop[c] if pop.get(c) else 0.1) ** 2 for c, n in cs.items()}
         got, open_, rest = {}, set(cs), min(total, sum(cs.values()))
         while open_ and rest > 1:  # where a country's share is more than its speakers, the rest goes to the others
-            w = sum(weight[c] for c in open_)
+            w = sum(weight[c] for c in sorted(open_))  # sorted, so every build adds in the same order
             full = {c for c in open_ if rest * weight[c] / w >= cs[c]}
             if not full:
                 got |= {c: rest * weight[c] / w for c in open_}
                 break
             got |= {c: cs[c] for c in full}
-            rest -= sum(cs[c] for c in full)
+            rest -= sum(cs[c] for c in sorted(full))
             open_ -= full
-        out[code] = {c: round(n) for c, n in got.items() if round(n)}
+        out[code] = {c: round(got[c]) for c in cs if round(got.get(c, 0))}
     return out
 
 
