@@ -1017,6 +1017,12 @@ async function rankOppData() {
   }
   return rankOpp = { key, best, card, doc };
 }
+const TECH_COUNT = { on: 'offered', seen: 'in tests', pale: 'open source', off: 'none found' };
+const techKey = l => {
+  const states = ALL_TECH.map(k => techState(l, k));
+  return `<span class="lp-key">${Object.entries(TECH_COUNT).map(([s, w]) => [s, w, states.filter(x => x === s).length])
+    .filter(([, , n]) => n).map(([s, w, n]) => `<span><i class="pv-i ${s}"></i>${n} ${w}</span>`).join(' ')}</span>`;
+};
 const techIcons = l => `<span class="gaps lp-tech">${ALL_TECH.map(k => {
   const t = CFG.tech.technologies[k], st = techState(l, k), q = st === 'on' && MARKED.includes(k) && !['none', 'na'].includes(l.quality[k]) ? l.quality[k] : null;
   const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'seen' ? SEEN_TEXT : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
@@ -1784,7 +1790,7 @@ function dimPanel(l, key, color) {
   }
   const open = panelOpen.has(key);
   return `<section class="dim lpanel${open ? ' open' : ''}${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" data-panel="${key}" style="--c:var(${color})">
-    ${panelFace(CFG[key].label, d.score.toFixed(2), key === 'tech' ? techIcons(l) : bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(CFG[key].label)}</h3>${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === nTiles ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></div></div>
+    ${panelFace(CFG[key].label, d.score.toFixed(2), key === 'tech' ? techIcons(l) + techKey(l) : bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(CFG[key].label)}</h3>${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === nTiles ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></div></div>
     <div class="dim-body">${body}</div></div></section>`;
 }
 function codesRow(l) {

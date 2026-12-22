@@ -4,7 +4,7 @@ import {
   tierChip
 } from './core.js';
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
-import { END_LABEL, endKey, ranking, techIcons, techState } from './ranking.js';
+import { END_LABEL, endKey, ranking, techIcons, techKey, techState } from './ranking.js';
 import { varNames } from './names.js';
 import { TECH_GROUPS, bindMiniMap, miniMap } from './charts-map.js';
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
@@ -731,7 +731,7 @@ function dimPanel(l, key, color) {
   // the panel's score and bar, then a tile for each technology or measure, five across at full width
   const open = panelOpen.has(key);
   return `<section class="dim lpanel${open ? ' open' : ''}${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" data-panel="${key}" style="--c:var(${color})">
-    ${panelFace(CFG[key].label, d.score.toFixed(2), key === 'tech' ? techIcons(l) : bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(CFG[key].label)}</h3>${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === nTiles ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></div></div>
+    ${panelFace(CFG[key].label, d.score.toFixed(2), key === 'tech' ? techIcons(l) + techKey(l) : bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(CFG[key].label)}</h3>${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === nTiles ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></div></div>
     <div class="dim-body">${body}</div></div></section>`;
 }
 

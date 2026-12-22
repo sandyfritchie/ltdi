@@ -666,8 +666,13 @@ details.info summary:hover, details.info[open] summary { border-color: var(--ink
 .lp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
 .lp-face .lp-t { font: 700 18px var(--font-display); font-stretch: 88%; }
 .lp-face .lp-v { font: 700 28px/1.1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--c); }
-.lp-face > .bar, .lp-icons, .lp-tech { margin-top: auto; }
+.lp-face > .bar { margin-top: auto; }
 .lp-tech { flex-wrap: wrap; } .lp-tech .pv-i { width: 24px; height: 24px; } .lp-tech .pv-i .ticon { width: 15px; height: 15px; color: inherit; }  /* as the Opportunities tile's icons, in the chip's ink, not the panel's colour */
+/* the icons' key and counts, close under them */
+.lp-key { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: -5px; font: 400 12px/14px var(--font-body); color: var(--muted); white-space: nowrap; }
+.lp-key > span { display: inline-flex; align-items: center; gap: 4px; }
+.lp-key .pv-i { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.lp-key .pv-i.seen { box-shadow: inset 0 0 0 1px var(--pv-on); }
 .lp-face .bar i { background: var(--c); }
 .lp-icons { display: flex; flex-wrap: wrap; gap: 4px; }
 .lp-ic { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; color: var(--opp-on); }  /* on the two darker shades in light, the two brighter in dark */

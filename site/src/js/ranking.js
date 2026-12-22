@@ -266,6 +266,13 @@ async function rankOppData() {
   }
   return rankOpp = { key, best, card, doc };
 }
+// under them on a language's closed panel, one line that is both their key and the count of each status
+const TECH_COUNT = { on: 'offered', seen: 'in tests', pale: 'open source', off: 'none found' };
+export const techKey = l => {
+  const states = ALL_TECH.map(k => techState(l, k));
+  return `<span class="lp-key">${Object.entries(TECH_COUNT).map(([s, w]) => [s, w, states.filter(x => x === s).length])
+    .filter(([, , n]) => n).map(([s, w, n]) => `<span><i class="pv-i ${s}"></i>${n} ${w}</span>`).join(' ')}</span>`;
+};
 // a language's page, on its closed Technology tile: the same icons, with no provider chosen and not linked
 // (the tile is a button)
 export const techIcons = l => `<span class="gaps lp-tech">${ALL_TECH.map(k => {
