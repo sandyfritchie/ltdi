@@ -6,7 +6,7 @@ import {
   REGIONS, TOP_REGIONS, countryInRegions, areaLabels, inFamily, inScript, countrySel, inView, rankLabel, regionFrame, regionSel, reopenCountries, vSpk, filterBar,
   wireFilters, anyFilter, clearFilters
 } from './opportunities.js';
-import { TIER_KEYS, TIER_LABEL, tierSel } from './ranking.js';
+import { inSpk, TIER_KEYS, TIER_LABEL, tierSel } from './ranking.js';
 import { PROV, PROV_ALL, SVC } from './language.js';
 const tipEl = () => document.getElementById('tip');
 function tipShow(e, html) { const t = tipEl(); if (!t) return; t.innerHTML = html; t.hidden = false;
@@ -243,7 +243,7 @@ function mapSection() {
     // in the Americas, though their region group is Europe)
     const frame = regionFrame();
     const inTiers = l => !tierSel.size || tierSel.has(tierOf(l)[0]) || l.code === mapFocus;
-    const withArea = LANGS.filter(l => AREAS.paths[l.code] && inTiers(l) && inFamily(l) && inScript(l) && onMap(l) && (offeredBy(l, provider) || l.code === mapFocus));
+    const withArea = LANGS.filter(l => AREAS.paths[l.code] && inTiers(l) && inFamily(l) && inScript(l) && onMap(l) && ((inSpk(l) && offeredBy(l, provider)) || l.code === mapFocus));
     // One area the atlas draws for several LTDI languages (Serbian, Croatian, Bosnian, Montenegrin) is
     // drawn once, for the one on top, so the shared area isn't darkened by stacking
     // the biggest areas underneath and the smallest on top, whatever their tier, so a small language is never

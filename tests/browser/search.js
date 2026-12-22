@@ -53,7 +53,8 @@ const WHOLE = ['languages in Nigeria without tts', 'which languages are spoken i
   // on the Ranking: a language named with a filter's words narrows the table to it, and a slip finds the nearest
   await p.goto(BASE + '/#ranking'); await p.waitForSelector('.ranktab tbody tr');
   for (const [q, name] of [['yoruba tts', 'Yoruba'], ['Tsimane', 'Tsimané'], ['Yourba', 'Yoruba']]) {
-    await p.fill('#go', q); await p.waitForTimeout(400);
+    await p.fill('#go', q);  // drawn once the typing pauses
+    await p.waitForFunction(() => document.querySelectorAll('.ranktab tbody .lname').length <= 40, null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(200);
     const rows = await p.$$eval('.ranktab tbody .lname', a => a.map(x => x.textContent));
     if (!rows.length || rows.length > 40 || !rows.includes(name)) fail.push(`Ranking "${q}": ${rows.length} rows, ${rows.slice(0, 3).join(', ')}`);
   }
@@ -64,6 +65,10 @@ const WHOLE = ['languages in Nigeria without tts', 'which languages are spoken i
     const [r, m] = [await n('ranking?p=' + prov), await n('map?p=' + prov)];
     if (!(r > 0 && r < 2000) || r !== m) fail.push(`${prov}: ${r} languages on the Ranking, ${m} on the Map`);
   }
+  // the speakers filter leaves areas out of the Map's Areas view too
+  await n('map'); await p.waitForSelector('.areas path'); const areas = () => p.$$eval('.areas path', x => x.length), all = await areas();
+  await n('map?sp=8'); await p.waitForSelector('.areas path'); const big = await areas();
+  if (!(big > 0 && big < 40 && all > 1000)) fail.push(`Map areas: ${all}, and ${big} with over 100M speakers`);
   await b.close();
   if (fail.length) { console.error(fail.join('\n')); process.exit(1); }
   console.log(`search checks passed: ${CASES.length + WHOLE.length + 3} searches`);
