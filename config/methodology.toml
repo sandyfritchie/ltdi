@@ -264,6 +264,10 @@ offered_from_min = ["llm_bouquet"]
 # companies say their assistants can be used in languages beyond the setting.
 # Grok's list is its App Store listing's languages, likewise its interface's.
 listed_only = ["llm_app_chatgpt", "llm_app_claude", "llm_app_grok"]
+# A language no commercial provider lists, that a commercial model is shown to handle by an independent test at or
+# above this mark (accuracy; Global PIQA has two choices a question, so guessing scores 0.5), is shown as "works in
+# tests, not listed" instead of as open source only or none found. It's a label: the score and the gaps are unchanged.
+shown_by = { indicator = "llm_global_piqa", min = 0.9 }
 
 [dimensions.tech.technologies.mt]
 group = "capabilities"

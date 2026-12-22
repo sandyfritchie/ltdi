@@ -4,7 +4,8 @@ import {
   tierChip
 } from './core.js';
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
-import { END_LABEL, endKey, ranking, varNames, techIcons } from './ranking.js';
+import { END_LABEL, endKey, ranking, techIcons, techState } from './ranking.js';
+import { varNames } from './names.js';
 import { TECH_GROUPS, bindMiniMap, miniMap } from './charts-map.js';
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
 import { slButton } from './plan-shortlist.js';
@@ -570,7 +571,7 @@ const DATA_FIRST = ['web_text_words', 'parallel_sentences', 'wikipedia_articles'
 // Shorter names on the technology tiles, so each fits on one line beside its score
 // A technology's icon coloured by what's found, as in the Ranking: offered, open model only, none found
 const STATE = { full: ['on', 'Offered'], part: ['on', 'Offered'], open: ['pale', 'Open source only'] };
-const stateIcon = (l, tk) => { const [c, w] = STATE[l.levels[tk]] || ['off', 'None found'];
+const stateIcon = (l, tk) => { const [c, w] = techState(l, tk) === 'seen' ? ['seen', 'Works in tests, not listed'] : STATE[l.levels[tk]] || ['off', 'None found'];
   return `<span class="pv-i ${c}">${TICON[tk] || ''}<span class="sr">${w}</span></span>`; };
 const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface', llm: 'Language models', assistant: 'Voice assistants' };
 // The technology panel in its two groups (methodology.toml), each named by its band beside it: from the weighted
@@ -605,6 +606,7 @@ function techStatus(l, tk, t, facts) {
     return !lv && t.also && on(t.also.indicator) ? "In SIL's locale data" : CLDR_LEVEL[lv];
   }
   if (t.any_tool) return [...(t.consumer || []), ...(t.open || []), ...(t.regional || [])].some(on) ? 'Recognised' : 'Not recognised';
+  if (techState(l, tk) === 'seen') return 'Works in tests, not listed';
   // of everything tracked that offers it everywhere (companies' and open tools); regional services, each
   // tracked only where it's offered, are added on
   const all = [...(t.consumer || []), ...(t.open || [])];
@@ -616,7 +618,7 @@ function techStatus(l, tk, t, facts) {
 // always one high: what doesn't fit beside the label ("+ regional", then "services") is left off
 const statusLine = (status, more, q) => {
   if (!q && !more) return `<small>${esc(status)}</small>`;
-  const [, n, unit, rest] = status.match(/^(\d+\/\d+)( services)(.*)$/) || [, status, '', ''];
+  const [, n, unit, rest] = status.match(/^(\d+\/\d+)( services)(.*)$/) || status.match(/^(Works in tests)(, not listed)()$/) || [, status, '', ''];
   const small = `<small class="fit">${[n, unit, rest, more].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</small>`;
   return q ? `<span class="dt-q">${small}${qualityMark(q)}</span>` : small;
 };

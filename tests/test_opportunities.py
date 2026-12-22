@@ -87,6 +87,14 @@ class FindTests(unittest.TestCase):
         fs = facts(**{**FULL, "ui_ios": 0, "ui_windows": 0, "ui_office": 0, "ui_android": 0, "ui_firefox": 1})
         self.assertIn("Volunteers translate Firefox, but no platform tracked", titles(fs, "share"))
 
+    def test_an_unlisted_llm_that_works_in_tests_says_so(self):
+        listed = lambda k: k.startswith("llm_") and not k.startswith("llm_global")
+        fs = facts(**{k: v for k, v in FULL.items() if not listed(k)} | {"llm_global_piqa": 0.95})
+        llm = next(o for o in find(fs) if o["technology"] == "llm")
+        self.assertIn("handle it in independent tests", llm["title"])
+        fs = facts(**{k: v for k, v in FULL.items() if not listed(k)} | {"llm_global_piqa": 0.7})
+        self.assertFalse(any("handle it in independent tests" in o["title"] for o in find(fs)))
+
     def test_unmeasured_llm_joins_the_llm_card(self):
         fs = facts(**{k: v for k, v in FULL.items() if k not in ("llm_global_mmlu_rel", "llm_app_copilot")})
         opps = find(fs)

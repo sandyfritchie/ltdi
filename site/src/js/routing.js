@@ -7,8 +7,9 @@ import {
   regionSel, FAMILIES, SCRIPTS, refilter, inView, peopleIn, oppTeamEffort, setOppTeamEffort
 } from './opportunities.js';
 import {
-  TIER_LABEL, altNames, ranking, setSpkRange, setTechRules, spkMax, spkMin, techRules, tierSel, RULE_TEXT, TECH_SHORT, spkRangeText, SPK_BANDS, spkBandLabel, spkSel
+  TIER_LABEL, ranking, setSpkRange, setTechRules, spkMax, spkMin, techRules, tierSel, RULE_TEXT, TECH_SHORT, spkRangeText, SPK_BANDS, spkBandLabel, spkSel
 } from './ranking.js';
+import { altNames } from './names.js';
 import { PROV, hearAudio, language } from './language.js';
 import {
   charts, loadGeo, mapPage, pinBar, provider, setMapFocus, setMapView, setProvider, tipHide

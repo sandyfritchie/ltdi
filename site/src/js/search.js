@@ -3,9 +3,10 @@
 // into Ranking filters (places, families, scripts, tiers, providers, speaker bounds, and per-technology
 // statuses) using only the names the site already has: no external service or model.
 import {
-  $, ALL, CFG, DATA, LANGS, REGION_INFO, curRoute, esc, go, people, pickMatches, setNavPhrase, tierOf, boxText, narrowBox
+  $, ALL, CFG, DATA, LANGS, REGION_INFO, curRoute, esc, go, people, setNavPhrase, tierOf, boxText, narrowBox
 } from './core.js';
 import { COUNTRY_NAMES, FAMILIES, REGIONS, TOP_REGIONS, SCRIPTS, countryInRegions } from './opportunities.js';
+import { namesWithin, pickMatches } from './names.js';
 import { PROV_ALL } from './language.js';
 import { QUALITY_RULES, TECH_SHORT, TIER_KEYS, matchTechRule } from './ranking.js';
 
@@ -54,6 +55,7 @@ const AS_FILLER = [
   'languages', 'language', 'in', 'of', 'the', 'and', 'or', 'but', 'for', 'spoken', 'any', 'only',
   'support', 'supported', 'available', 'tier', 'tiers', 'script', 'scripts', 'a', 'an', 'all', 'by', 'that',
   'speakers', 'speaker', 'people', 'service', 'services',
+  'which', 'what', "what's", 'where', 'are', 'is', 'there', 'show', 'me', 'find', 'list', 'to', 'on', 'can', 'do', 'does', 'i', 'my',
 ];
 // Each region's other names (config/m49_regions.csv): M49's own (Western Africa), demonyms (African) and
 // acronyms (SSA, SEA, LAC)
@@ -352,6 +354,13 @@ function asComplete(q) {
   }
   return null;
 }
+// The words of a search that no filter or language name took up ("endangered languages in India"), said beside
+// what it does find rather than dropped without a word; not the last one while it could still be a filter's name
+function asUnused(f, raw, used) {
+  const rest = f.rest.filter(w => !used.includes(w)), last = rest[rest.length - 1];
+  if (last && !/\s$/.test(raw) && asFold(raw).endsWith(last) && [...asLexicon().keys()].some(k => k.startsWith(last))) rest.pop();
+  return [...rest, ...f.negated];
+}
 const SEARCH_VIEWS = { map: { name: 'Map', provider: false }, charts: { name: 'Charts', provider: true }, opportunities: { name: 'Opportunities', provider: true } };
 // Phrase search in the site's search box (#go), on every view
 export function wireSearch() {
@@ -363,23 +372,28 @@ export function wireSearch() {
       const c = asComplete(q), g = c && parseSearch(c.text);
       if (g && g.any && !g.rest.length) { f = g; part = c; }
     }
-    if (!f.any) return null;
+    // languages it names besides ("Swahili" in "best ASR for Swahili") come first, for their pages
+    const [named, used] = langHits.length ? [[], []] : namesWithin(f.rest);
+    if (!f.any) return named.length ? { named } : null;
+    const unused = asUnused(f, raw, used), note = [...used.length ? [used.join(' ')] : [], ...unused];
     const exactLang = langHits.some(({ l }) => asFold(l.name) === asFold(q) || (l.code.toLowerCase() === q.toLowerCase() && !AS_COUNTRY_ABBR.has(q.toLowerCase())));
     // Put the filter suggestion first when there is no exact single-language hit (e.g. "Nigeria no ASR");
     // keep language hits first for single-word collisions like "Tonga".
     // an unfinished name: first, unless a language's name starts the same way (indon: Indonesian, then Indonesia)
-    const first = part ? !langHits.some(({ l }) => asFold(l.name).startsWith(part.frag))
+    const first = named.length ? false : part ? !langHits.some(({ l }) => asFold(l.name).startsWith(part.frag))
       : !exactLang && (!langHits.length || q.includes(' ') || !f.rest.length || f.techRules.size > 0 || f.spkMin > 0 || f.spkMax > 0 || !!f.provider);  // a word that is all filter (Ghana) puts the filter first too
     const second = !first && !!part;
+    const html = asUnderstood(f) + (note.length ? ` <span class="as-no">ignoring “${esc(note.join(' '))}”</span>` : '');
+    const by = named.length ? { named } : {};
     const count = LANGS.filter(matchesSearch(f)).length;
     // On the Map, Charts and Opportunities, a search using only that view's own filters (places, tiers, families,
     // scripts, and a provider where it has one) filters that view; one with technologies or speakers, which only
     // the Ranking has, opens the Ranking
     const here = curRoute().split('?')[0], v = SEARCH_VIEWS[here];
     if (v && !f.techRules.size && !f.spkMin && !f.spkMax && (!f.provider || v.provider))
-      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html: asUnderstood(f), count, first, second };
+      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html, count, first, second, ...by };
     // the label says where a search goes only when it leaves the page: on the Ranking, none
-    return { hash: rankingHash(f), tag: here === 'ranking' ? '' : 'Filter Ranking', html: asUnderstood(f), count, first, second };
+    return { hash: rankingHash(f), tag: here === 'ranking' ? '' : 'Filter Ranking', html, count, first, second, ...by };
   });
   hintSearches();
 }
@@ -452,8 +466,10 @@ let asText = '';
 export const searchFromHash = h => { asText = new URLSearchParams(h.split('?')[1] || '').get('q') || ''; };
 export function searchPage() {
   if (asText.trim()) {
-    const f = parseSearch(asText), m = f.any ? null : pickMatches(f.rest.join(' '));
+    // a language it names, else its filters, else the closest name
+    const f = parseSearch(asText), [named] = pickMatches(asText).length ? [[]] : namesWithin(f.rest), m = f.any ? null : pickMatches(asText);
     asText = '';
+    if (named.length) return go('lang-' + named[0].code);
     if (f.any) return go(rankingHash(f));
     if (m && m.length) return go('lang-' + m[0].l.code);
   }

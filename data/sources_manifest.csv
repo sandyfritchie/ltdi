@@ -2845,7 +2845,7 @@ speech_vendors,https://docs.speechmatics.com/speech-to-text/languages.md,9670f37
 speech_vendors,https://elevenlabs.io/docs/help-center/other/what-languages-do-you-support.md,206f7f4dd9fb8a16352d974dc141673dcafdbb6cff72f5015e06fb6ab508951e,2026-11-22
 speech_vendors,https://elevenlabs.io/docs/overview/capabilities/speech-to-text.md,a8c92dd1fa8e6f8c2ef7a3a8fd986bf7b579761f181cafc8bca6df1b3db04c22,2026-11-22
 speech_vendors,https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4.md,7401698a1930e824ccb71ee408016e5b459ff5cfaadb6060156c657a456489d3,2026-11-22
-speech_vendors,https://www.assemblyai.com/docs/pre-recorded-audio/supported-languages.md,d433d2200aa8a33831ee9282b111c7fb71c7f8fa2fc5e79a01689fb1b58b3a3f,2026-11-22
+speech_vendors,https://www.assemblyai.com/docs/pre-recorded-audio/supported-languages.md,d6c3f5399c3d73347bb70f6cae896786172361340cd5e18d4db5d3420424fd00,2026-12-21
 ud,https://raw.githubusercontent.com/UniversalDependencies/UD_Abaza-ATB/r2.19/stats.xml,67d6ea43b4de1cfba922c00ab513355222a9b3995a22df5d2d94de0d60c51065,2026-12-06
 ud,https://raw.githubusercontent.com/UniversalDependencies/UD_Abkhaz-AbNC/r2.19/stats.xml,d390f140d2b4eed093e77f65d8c942126b73403e1c70a328b5d17e3337115735,2026-12-06
 ud,https://raw.githubusercontent.com/UniversalDependencies/UD_Afrikaans-AfriBooms/r2.19/stats.xml,cb392d1c0d32abb0eac29e887b280c269723e07ca74d25efd3528f5d23d2ec06,2026-12-06

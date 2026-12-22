@@ -15,7 +15,7 @@
    "ranks": "61–200",
    "languages": 140,
    "median_range": 14,
-   "within_10pct": 0.95
+   "within_10pct": 0.957
   },
   {
    "ranks": "201–1,000",
@@ -42,24 +42,24 @@
      "to": 291
     },
     {
-     "name": "Yiddish",
-     "from": 125,
-     "to": 128
-    },
-    {
-     "name": "Twi",
-     "from": 126,
-     "to": 123
-    },
-    {
-     "name": "Turkmen",
-     "from": 127,
-     "to": 124
-    },
-    {
      "name": "Tibetan",
+     "from": 121,
+     "to": 125
+    },
+    {
+     "name": "Frisian",
      "from": 124,
-     "to": 127
+     "to": 120
+    },
+    {
+     "name": "Dari",
+     "from": 73,
+     "to": 77
+    },
+    {
+     "name": "Yiddish",
+     "from": 123,
+     "to": 126
     }
    ]
   },
@@ -74,14 +74,14 @@
      "to": 313
     },
     {
-     "name": "Oromo",
-     "from": 121,
-     "to": 126
+     "name": "Sesotho",
+     "from": 111,
+     "to": 115
     },
     {
-     "name": "Tajik",
-     "from": 88,
-     "to": 92
+     "name": "Oromo",
+     "from": 122,
+     "to": 126
     },
     {
      "name": "Yue Chinese",
@@ -89,9 +89,9 @@
      "to": 75
     },
     {
-     "name": "Sesotho",
-     "from": 111,
-     "to": 114
+     "name": "Sanskrit",
+     "from": 99,
+     "to": 96
     }
    ]
   },
@@ -144,7 +144,7 @@
    "provider": "microsoft",
    "services": 11,
    "spearman": 0.9962,
-   "moved_10_in_top_300": 50,
+   "moved_10_in_top_300": 48,
    "largest": {
     "name": "Inuktitut",
     "from": 228,
@@ -210,7 +210,7 @@
    "provider": "bhashini",
    "services": 3,
    "spearman": 1.0,
-   "moved_10_in_top_300": 3,
+   "moved_10_in_top_300": 4,
    "largest": {
     "name": "Marwari",
     "from": 292,

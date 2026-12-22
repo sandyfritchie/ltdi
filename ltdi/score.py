@@ -208,8 +208,10 @@ def coverage(facts: dict[str, Record], cfg: dict, ltdi: float | None = None) -> 
     under   per technology, why it's underrepresented: a (not widely available), d (its open data is scarce),
             q (the best quality measured for a commercial service is Low), or w (well served): widely
             available, no Low quality (quality_min), and either an LTDI of at least [dimensions.tech] served_min
-            (a little above where Medium starts), whatever its open data, or enough open data (well_served)"""
-    levels, gaps, under = {}, {}, {}
+            (a little above where Medium starts), whatever its open data, or enough open data (well_served)
+    tested  technologies no commercial service lists the language for, though an independent test shows a
+            commercial one handles it (shown_by in methodology.toml): a label, not part of the score"""
+    levels, gaps, under, tested = {}, {}, {}, []
     tech_cfg = cfg["dimensions"]["tech"]
     for name, t in cfg["dimensions"]["tech"]["technologies"].items():
         if "indicator" in t:  # locale data: modern coverage is full, basic or moderate part
@@ -232,6 +234,9 @@ def coverage(facts: dict[str, Record], cfg: dict, ltdi: float | None = None) -> 
             "open" if cons and any(facts.get(i) and facts[i].value for i in opn) else "none"
         if (not t.get("secondary") or t.get("gap")) and not any(_on(facts.get(i)) for i in cons + reg):
             gaps[name] = "open" if any(_on(facts.get(i)) for i in opn + meas) else "none"
+        shown = t.get("shown_by")
+        if shown and levels[name] in ("open", "none") and shown["indicator"] in facts and facts[shown["indicator"]].value >= shown["min"]:
+            tested.append(name)
         need = (tech_cfg.get("well_served") or {}).get(name)
         published = [quality_factor(facts, t, i) for i in cons + reg
                      if _on(facts.get(i)) and i in t.get("quality", {}) and t["quality"][i]["indicator"] in facts]
@@ -245,7 +250,7 @@ def coverage(facts: dict[str, Record], cfg: dict, ltdi: float | None = None) -> 
     for name in cfg["dimensions"]["tech"]["technologies"]:
         under.setdefault(name, "w" if levels.get(name) == "full" else "a")
     offers = [sv["id"] for sv in services() if _on(facts.get(sv["id"]))]
-    return {"levels": levels, "gaps": gaps, "offers": offers, "under": under}
+    return {"levels": levels, "gaps": gaps, "offers": offers, "under": under, "tested": tested}
 
 
 def evidence(facts: dict[str, Record], cfg: dict) -> dict:

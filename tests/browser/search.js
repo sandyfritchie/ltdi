@@ -1,0 +1,60 @@
+// What the search box must find: real searches, typed into the box, with what its list should start with. Run as
+// smoke.js is, with python tools/serve.py running:
+//     node tests/browser/search.js
+const { chromium } = require('playwright');
+const BASE = process.env.SITE || 'http://localhost:8765';
+// [typed, the start of the first choice, then of the next ones; a string must be somewhere in the choice]
+const CASES = [
+  // a language by its own name, another name, its autonym or a code
+  ['Yoruba', 'Yoruba'], ['yo', 'Yoruba'], ['yor', 'Yoruba'], ['Akan', 'Twi'], ['Twi', 'Twi'], ['Cantonese', 'Yue Chinese'],
+  ['Chinese', 'Mandarin Chinese'], ['zh', 'Mandarin Chinese'], ['no', 'Norwegian Bokmål'], ['Mandarin', 'Mandarin Chinese'], ['Farsi', 'Persian'],
+  ['Tagalog', 'Filipino'], ['isiZulu', 'Zulu'], ['Flemish', 'Dutch'], ['Hokkien', 'Min Nan Chinese'], ['Taiwanese', 'Min Nan Chinese'],
+  ['Kiswahili', 'Swahili'], ['Gikuyu', 'Kikuyu'], ['Dholuo', 'Luo'], ['Uighur', 'Uyghur'], ['Moldovan', 'Romanian'],
+  ['Pidgin', 'Nigerian Pidgin'], ['Dinka', 'Southwestern Dinka'], ['Kurdish', 'Kurmanji'], ['Creole', 'Haitian Creole'],
+  ['Romani', /^(Vlax|Balkan) Romani/], ['Punjabi', /^Punjabi \((Gur|Shah)mukhi\)/, /^Punjabi \((Gur|Shah)mukhi\)/], ['Egba', 'Yoruba'],
+  // accents, vowel points, scripts, capitals
+  ['Tsimane', 'Tsimané'], ['tsimane\'', 'Tsimané'], ['Chimane', 'Tsimané'], ['Maori', 'Maori'], ['Māori', 'Maori'], ['bokmal', 'Norwegian Bokmål'],
+  ['中文', 'Mandarin Chinese'], ['עברית', 'Hebrew'], ['हिन्दी', 'Hindi'], ['العربية', 'Arabic'], ['日本語', 'Japanese'], ['Yorùbá', 'Yoruba'],
+  // slips
+  ['Yourba', 'Yoruba'], ['yoruuba', 'Yoruba'], ['Swahilli', 'Swahili'], ['Portugese', 'Portuguese'], ['Kinyarwandan', 'Kinyarwanda'],
+  // being typed
+  ['Portug', 'Portuguese'], ['Indon', 'Indonesian'], ['Engl', 'English'], ['Span', 'Spanish'],
+  // a language named in a longer search: its page first, then the filters, saying what they leave out
+  ['best ASR for Swahili', 'Swahili', 'ignoring “swahili best”'], ['yoruba tts', 'Yoruba', 'Text-to-speech offered'],
+  ['hausa translation', 'Hausa', 'Translation offered'], ['speech datasets for Hausa', 'Hausa'], ['Mandarin Chinese speech to text', 'Mandarin Chinese'],
+  // filters
+  ['languages in Nigeria without tts', 'Country Nigeria · Text-to-speech none found'], ['languages of Peru', 'Country Peru'],
+  ['which languages are spoken in Kenya', 'Country Kenya'], ['Africa >1M no ASR', 'Region Africa · Speakers ≥ 1'],
+  ['Dravidian with good translation', 'Family Dravidian · Translation good quality'], ['Nigeria', 'Country Nigeria'],
+  ['endangered languages in India', 'ignoring “endangered”'], ['low resource languages in africa', 'ignoring “low resource”'],
+  // nothing
+  ['xyzzy', 'No language found'], ['Klingon', 'No language found'],
+];
+// searches understood in full, so with nothing left out
+const WHOLE = ['languages in Nigeria without tts', 'which languages are spoken in Kenya', 'languages of Peru', 'Africa >1M no ASR', 'African languages with no keyboard',
+  'languages with 10m+ speakers and no chatbots', 'under 1000 speakers in Papua New Guinea', 'India no Google translation', 'Ethiopic-script languages with keyboards', 'Turkic languages with good speech-to-text'];
+
+(async () => {
+  const b = await chromium.launch(), p = await b.newPage(), fail = [];
+  p.on('pageerror', e => fail.push(`script error: ${e.message}`));
+  await p.goto(BASE + '/#about'); await p.waitForSelector('.about');
+  await p.fill('#go', 'egba'); await p.waitForFunction(() => /Yoruba/.test(document.querySelector('#go-list').textContent));  // the varieties' names have come
+  const list = q => p.evaluate(q => { const i = document.querySelector('#go'); i.value = q; i.dispatchEvent(new Event('input', { bubbles: true }));
+    return [...document.querySelectorAll('#go-list li')].map(l => { const c = l.cloneNode(true); c.querySelector('.pf-tag')?.remove(); return c.textContent.replace(/\s+/g, ' ').trim(); }); }, q);
+  const ok = (got, want) => got && (want instanceof RegExp ? want.test(got) : /^(ignoring|Country|Region|Family|Text-to-speech|Translation|No language)/.test(want) ? got.includes(want) : got.startsWith(want + ' '));
+  for (const [q, ...want] of CASES) {
+    const got = await list(q);
+    want.forEach((w, i) => { if (!ok(got[i], w)) fail.push(`"${q}": choice ${i + 1} should be ${w}; the list: ${got.slice(0, 3).join(' | ')}`); });
+  }
+  for (const q of WHOLE) { const got = await list(q); if (!got[0] || /ignoring|No language/.test(got[0])) fail.push(`"${q}" should be understood in full: ${got[0]}`); }
+  // on the Ranking: a language named with a filter's words narrows the table to it, and a slip finds the nearest
+  await p.goto(BASE + '/#ranking'); await p.waitForSelector('.ranktab tbody tr');
+  for (const [q, name] of [['yoruba tts', 'Yoruba'], ['Tsimane', 'Tsimané'], ['Yourba', 'Yoruba']]) {
+    await p.fill('#go', q); await p.waitForTimeout(400);
+    const rows = await p.$$eval('.ranktab tbody .lname', a => a.map(x => x.textContent));
+    if (!rows.length || rows.length > 40 || !rows.includes(name)) fail.push(`Ranking "${q}": ${rows.length} rows, ${rows.slice(0, 3).join(', ')}`);
+  }
+  await b.close();
+  if (fail.length) { console.error(fail.join('\n')); process.exit(1); }
+  console.log(`search checks passed: ${CASES.length + WHOLE.length + 3} searches`);
+})();

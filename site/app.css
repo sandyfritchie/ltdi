@@ -442,6 +442,7 @@ table.ranktab { table-layout: fixed; }
 @media (max-width: 840px) { .legend .qkey { flex-basis: 100%; } }
 .pv-i.on { background: var(--pv-on); color: var(--pv-on-ink); } .pv-i.on .ticon { stroke-width: 2.3; }
 .pv-i.pale { background: var(--pv-pale); color: var(--pv-pale-ink); } .pv-i.pale .ticon { stroke-width: 2.1; }
+.pv-i.seen { background: transparent; box-shadow: inset 0 0 0 1.5px var(--pv-on); color: var(--ink); } .pv-i.seen .ticon { stroke-width: 2.1; }  /* not listed, but works in tests */
 .pv-i.off { background: #c62828; color: #fff; } .pv-i.off .ticon { stroke-width: 2.3; }
 .pv-i.na { background: color-mix(in srgb, var(--muted) 16%, transparent); color: var(--muted); }
 a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -1074,6 +1075,7 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 /* Phrase search guide & playground (#search) */
 .pick-filter .as-k { font-weight: 600; }
 .pick-filter .as-sep { color: var(--muted); }
+.pick-filter .as-no { color: var(--muted); font-style: italic; }  /* words of a search it couldn't use */
 .asearch .as-guide { max-width: 720px; margin-top: 6px; }
 .asearch .as-guide th { width: 8.5em; vertical-align: top; padding: 10px 12px 10px 0; text-align: left; }
 .asearch .as-guide td { vertical-align: top; padding-left: 0; line-height: 1.5; }

@@ -10,6 +10,7 @@ import {
 import { PROV_ALL, SVC, TICON, famName, CHEV } from './language.js';
 import { TIERC, mainIds, ownOffers, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
 import { drawTotals } from './routing.js';
+import { altHit, matches, nearNames } from './names.js';
 let query = '', rankAll = false, rankShown = 100, sortBy = 'rank', sortDir = 1, sortChosen = false;  // until a column is chosen: by rank, or by speakers with a region or country chosen
 export const tierSel = new Set();  // tiers shown in the ranking; empty means all
 let showGaps = false;       // only languages with something in the Gaps column
@@ -104,7 +105,9 @@ export const RULE_TEXT = { off: 'none found', pale: 'open source only', on: 'off
 export const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models',
   assistant: 'Voice assistants', interface: 'Interface', ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', locale: 'Locale data' };
 const techName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
-export const techState = (l, k) => ({ full: 'on', part: 'on', open: 'pale' })[l.levels[k]] || 'off';
+// seen: no provider lists the language, but an independent test shows their models handle it (score.coverage)
+export const techState = (l, k) => ({ full: 'on', part: 'on' })[l.levels[k]] || (l.tested?.includes(k) ? 'seen' : l.levels[k] === 'open' ? 'pale' : 'off');
+export const SEEN_TEXT = 'works in tests, not listed';
 export function provTechState(l, k, p) {
   if (!p || p === 'All') return techState(l, k);
   const ids = mainIds(CFG.tech.technologies[k], p);
@@ -120,6 +123,7 @@ export const matchTechRule = (l, k, want, p = 'All') => {
   }
   const st = provTechState(l, k, p);
   if (want === 'gap') return p && p !== 'All' ? st === 'off' : st !== 'on';
+  if (st === 'seen') return want === 'pale' && l.levels[k] === 'open';  // there's an open model too
   return st === want;
 };
 const inTech = l => [...techRules].every(([k, st]) => matchTechRule(l, k, st, provider));
@@ -263,7 +267,7 @@ async function rankOppData() {
 // (the tile is a button)
 export const techIcons = l => `<span class="gaps lp-tech">${ALL_TECH.map(k => {
   const t = CFG.tech.technologies[k], st = techState(l, k), q = st === 'on' && MARKED.includes(k) && !['none', 'na'].includes(l.quality[k]) ? l.quality[k] : null;
-  const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
+  const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'seen' ? SEEN_TEXT : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
   return `<span class="pv-i ${st}" title="${esc(what)}">${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span></span>`;
 }).join('')}</span>`;
 function gapsCell(l) {
@@ -271,7 +275,7 @@ function gapsCell(l) {
   return `<div class="gaps">${ALL_TECH.map(k => {
     const t = CFG.tech.technologies[k], st = techState(l, k);
     const q = st === 'on' ? qualityOn(l, k) : null;
-    const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
+    const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'seen' ? SEEN_TEXT : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
     // opens the opportunity behind it, found when clicked (the opportunities load only then); its address,
     // for a new tab or a copied link, is the language's page
     return `<a class="pv-i ${st}" href="${LH(l.code)}" data-opp="${k}" title="${esc(what)}">${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span></a>`;
@@ -327,17 +331,6 @@ export function rankSummary(ls, linked = false) {
 `;
 }
 
-// Search by name, autonym, code or any other English name LinguaMeta records ("Cantonese" finds Yue
-// Chinese, "Buryat" the Buriat languages)
-export const altNames = l => l._alt ??= (l.alt ? l.alt.split('|') : []);
-// and by a variety's name ("Egba" finds Yoruba): a word of it starting with what's typed, three letters or more
-export const varNames = l => l.vn ? (l._vn ??= l.vn.split(';').sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))) : [];
-export const varHit = (l, q) => q.length >= 3 ? varNames(l).find(v => v.toLowerCase().split(/[\s:'\/-]+/).some(w => w.startsWith(q)) || v.toLowerCase().startsWith(q)) : undefined;
-export const matches = (l, q) => [l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
-  || altNames(l).some(a => a.toLowerCase().includes(q)) || !!varHit(l, q);
-const altHit = (l, q) => q && ![l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
-  ? ((a, v) => a ? 'also ' + a : v ? 'including ' + v : null)(altNames(l).find(a => a.toLowerCase().includes(q)), varHit(l, q)) : null;
-
 // Where a name searched for isn't: "in Africa", "in the Medium tier in Kenya and Uganda", and "with these filters"
 // for the rest (families, scripts, technologies, speakers, a provider, opportunities), which the menus show
 function notHere() {
@@ -353,6 +346,7 @@ const rankKeyTitle = () => provider === 'All' ? 'Availability' : esc(PROV_ALL[pr
 const rankKey = () => provider === 'All'
   ? `<span><span class="pv-i on">${TICON.tts}</span>Offered</span>
       <span><span class="pv-i pale">${TICON.tts}</span>Open source only</span>
+      <span><span class="pv-i seen">${TICON.llm}</span>${SEEN_TEXT[0].toUpperCase() + SEEN_TEXT.slice(1)}</span>
       <span><span class="pv-i off">${TICON.tts}</span>None found</span>`
   : `<span><span class="pv-i on">${TICON.tts}</span>Offered</span>
       <span><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
@@ -382,9 +376,9 @@ export function ranking() {
     const seq = ++drawn;
     if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
     if (seq !== drawn || !document.getElementById('rows')) return;  // a later change has drawn already, or another view
-    const q = query.trim().toLowerCase();
+    const q = query.trim(), near = q && !LANGS.some(l => matches(l, q)) ? new Set(nearNames(q, LANGS).map(x => x.l)) : null;  // a misspelt name: the nearest
     const all = LANGS.filter(l => inView(l) && inTech(l)
-      && (!showGaps || gapCount(l) > 0) && (!q || matches(l, q)));  // a red or pale icon; ordered as on the Opportunities tab
+      && (!showGaps || gapCount(l) > 0) && (!q || (near ? near.has(l) : matches(l, q))));  // a red or pale icon; ordered as on the Opportunities tab
     if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size || spkMin || spkMax ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
@@ -415,8 +409,8 @@ export function ranking() {
   // typed: drawn once the typing pauses, not on every keystroke; only while it could be a language's name, so a
   // phrase half typed ("Africa >") leaves the list as it is rather than emptying it
   let typing; setNavFilter(v => {
-    const q = (v || '').trim().toLowerCase();
-    query = q && LANGS.some(l => matches(l, q)) ? v : '';
+    const q = (v || '').trim();
+    query = q && (LANGS.some(l => matches(l, q)) || nearNames(q, LANGS).length) ? v : '';
     clearTimeout(typing); typing = setTimeout(draw, 120);
   });
   $('#resetf').onclick = () => { clearFilters(); techRules.clear(); setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };

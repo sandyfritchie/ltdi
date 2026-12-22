@@ -79,31 +79,43 @@ export function vOn(l) {
   const on = k.reduce((n, [c, x]) => n + x * (COUNTRY_ONLINE[c] ?? (c in COUNTRY_POP ? 0 : rate ?? 0)), 0);
   return on || (rate == null ? null : 0);
 }
-// People rather than speakers: in each country, the speakers of the languages in view, but never more than
-// live there (or are online there). A language's speakers with no country figure are added as they are.
+// People rather than speakers: each person once, by first language, so the languages with text-to-speech don't add
+// up to everyone on Earth because most people also speak one of them. A language's first-language speakers are its
+// own count where Wikipedia separates them (l.l1, by country in l.l1c: build_site.first_language_counts), else its
+// speakers. Where a country's languages come to more than live there, all are scaled down to its population.
 const COUNTRY_POP = DATA.country_pop || {};
 const WORLD = Object.entries(COUNTRY_POP).reduce(([p, o], [c, n]) => [p + n, o + n * (COUNTRY_ONLINE[c] ?? 0)], [0, 0]);
-function spread(l) {  // [[country, speakers in view]], and the speakers in view with no country figure
-  if (narrowed()) { const k = inViewCounts(l); return k === null ? [[], l.speakers || 0] : [k, 0]; }
-  const known = Object.entries(l._cs).filter(([, n]) => n), sum = known.reduce((n, [, x]) => n + x, 0);
-  // countries that add up to more than the language's speakers are scaled down to them
-  const f = l.speakers && sum > l.speakers ? l.speakers / sum : 1;
-  return [f < 1 ? known.map(([c, x]) => [c, x * f]) : known, Math.max(0, (l.speakers || 0) - sum)];
+const toCounts = s => Object.fromEntries((s || '').split(' ').filter(Boolean).map(t => { const [c, n] = t.split(':'); return [c, +n || 0]; }));
+// its first-language speakers: [[country, how many]], and those with no country figure
+function firsts(l) {
+  if (l._l1) return l._l1;
+  const all = l.l1 ?? l.speakers ?? 0, known = Object.entries(l.l1c ? toCounts(l.l1c) : l._cs).filter(([, n]) => n), sum = known.reduce((n, [, x]) => n + x, 0);
+  const f = all && sum > all ? all / sum : 1;  // countries that add up to more than the language's speakers are scaled down to them
+  return l._l1 = [f < 1 ? known.map(([c, x]) => [c, x * f]) : known, Math.max(0, all - sum)];
 }
+let FILL = null;  // country -> what its languages' counts are scaled by, so they come to no more than live there
+const fill = c => {
+  if (!FILL) { const t = {}; for (const l of LANGS) for (const [k, n] of firsts(l)[0]) t[k] = (t[k] || 0) + n;
+    FILL = Object.fromEntries(Object.entries(t).map(([k, n]) => [k, COUNTRY_POP[k] ? Math.min(1, COUNTRY_POP[k] / n) : 1])); }
+  return FILL[c] ?? 1;
+};
 export function peopleIn(ls) {
-  const sp = {}, on = {};
+  // every language there is, or of the places chosen: everyone there
+  const place = narrowed(), here = l => !place || Object.keys(l._cs).some(countryIn), set = new Set(ls);
+  if (LANGS.every(l => set.has(l) || !here(l))) {
+    if (!place) return WORLD;
+    return Object.entries(COUNTRY_POP).filter(([c]) => countryIn(c)).reduce(([p, o], [c, n]) => [p + n, o + n * (COUNTRY_ONLINE[c] ?? 0)], [0, 0]);
+  }
+  if (ls.length === 1) return [vSpk(ls[0]) || 0, vOn(ls[0]) || 0];  // one language: its speakers, as its row gives them
   let people = 0, online = 0;
   for (const l of ls) {
-    const [known, rest] = spread(l), rate = l.speakers && l.online ? l.online / l.speakers : 0;
-    people += rest; online += rest * rate;
-    for (const [c, x] of known) { sp[c] = (sp[c] || 0) + x; on[c] = (on[c] || 0) + x * (COUNTRY_ONLINE[c] ?? rate); }
+    const [known, rest] = firsts(l), rate = l.speakers && l.online ? l.online / l.speakers : 0;
+    // with places chosen, those there; a language with no figure for any country, where all its countries are chosen
+    const at = place ? known.filter(([c]) => countryIn(c)) : known, left = !place || (!known.length && inViewCounts(l) === null) ? rest : 0;
+    people += left; online += left * rate;
+    // a country with a population but no internet figure: nobody counted online
+    for (const [c, x] of at) { const n = x * fill(c); people += n; online += n * (COUNTRY_ONLINE[c] ?? (c in COUNTRY_POP ? 0 : rate)); }
   }
-  for (const c in sp) {
-    const pop = COUNTRY_POP[c];
-    people += pop ? Math.min(sp[c], pop) : sp[c];
-    online += pop ? Math.min(on[c], pop * (COUNTRY_ONLINE[c] ?? 0)) : on[c];  // no internet figure: nobody counted online
-  }
-  // and never more than the world's (speakers with no country figure aren't capped above)
   return [Math.min(people, WORLD[0]), Math.min(online, WORLD[1])];
 }
 // In five years, in the countries chosen (Plan): [people online, the share of the speakers there that is],

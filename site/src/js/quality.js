@@ -6,7 +6,8 @@ import { $, flash, BY, CFG, DATA, LH, esc, getJSON, navBox, people, qualityKey, 
 import {
   inView, vSpk, filterBar, wireFilters, anyFilter, clearFilters
 } from './opportunities.js';
-import { matches, filterScope } from './ranking.js';
+import { filterScope } from './ranking.js';
+import { matches } from './names.js';
 import { PROV, SVC } from './language.js';
 import { drawTotals, filterParams, filtersFromHash } from './routing.js';
 import { slChip } from './plan-shortlist.js';
@@ -109,7 +110,7 @@ export function qualityPage(first = true) {
   const tests = TEST_ORDER.filter(s => all.some(r => r.test === s));
   if (qt.p && !provs.includes(qt.p)) qt.p = '';
   if (qt.s && !tests.includes(qt.s)) qt.s = '';
-  const name = qt.name.trim().toLowerCase();
+  const name = qt.name.trim();
   const rows = sorted(all.filter(r => inView(r.l) && (!qt.p || r.prov === qt.p) && (!qt.s || r.test === qt.s) && (!qt.q || r.band === BAND[qt.q]) && (!name || matches(r.l, name))));
   const shown = rows.slice(0, qt.n), [h1, h2] = HEADS[qt.t], label = QT_LABEL(qt.t);
   const opt = (v, label, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${esc(label)}</option>`;

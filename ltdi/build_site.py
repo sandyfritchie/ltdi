@@ -66,6 +66,55 @@ QUALITY_LABELLED = ("mt", "speech_input", "ocr", "llm")  # the technologies with
 PARTS = {"ic", "ea", "dg", "cq"}  # CLDR codes for parts of other countries: in CLDR's official lists only
 
 
+def first_language_counts(counts: dict[str, dict[str, float]], l1: dict[str, float], pop: dict[str, float]) -> dict[str, dict[str, int]]:
+    """{language: {country: people whose first language it is}} for the languages Wikipedia gives a first-language
+    total for (l1), whose speakers by country (counts) take in people who speak it as a second language. The total is
+    shared among the countries by how many speak it there and, squared, by what share of the people there do, and
+    by how many of them the languages without second-language counts leave: so most of English's goes to the
+    United States and the United Kingdom, not to India or Nigeria. Never more in a country than its speakers there.
+    An estimate, for the totals of people (site/src/js/opportunities.js, peopleIn)."""
+    left = {c: float(p) for c, p in pop.items()}
+    for code, cs in counts.items():
+        if code not in l1:
+            for c, n in cs.items():
+                if c in left:
+                    left[c] -= n
+    out = {}
+    for code, total in l1.items():
+        cs = {c: n for c, n in counts.get(code, {}).items() if n}
+        if not cs:
+            continue
+        weight = {c: max(min(n, left.get(c, n)), 0.05 * n) * min(1.0, n / pop[c] if pop.get(c) else 0.1) ** 2 for c, n in cs.items()}
+        got, open_, rest = {}, set(cs), min(total, sum(cs.values()))
+        while open_ and rest > 1:  # where a country's share is more than its speakers, the rest goes to the others
+            w = sum(weight[c] for c in open_)
+            full = {c for c in open_ if rest * weight[c] / w >= cs[c]}
+            if not full:
+                got |= {c: rest * weight[c] / w for c in open_}
+                break
+            got |= {c: cs[c] for c in full}
+            rest -= sum(cs[c] for c in full)
+            open_ -= full
+        out[code] = {c: round(n) for c, n in got.items() if round(n)}
+    return out
+
+
+def search_names(l: dict) -> list[str]:
+    """Names the search box finds a language by besides its own, its autonyms and its recorded other names: those
+    providers' lists use (config/language_names.csv, leaving out ones with a bracket, comma or slash) and names in
+    other scripts or spellings (config/search_names.csv)."""
+    if not _SEARCH_NAMES:
+        for path in (CONFIG / "search_names.csv", CONFIG / "language_names.csv"):
+            for r in read_csv(path, comments=True):
+                if not re.search(r"[(,/|]", r["name"]):
+                    _SEARCH_NAMES[r["ltdi"]].append(r["name"])
+    known = {n.lower() for n in [l["name"], *(l.get("autonym") or "").split(" · "), *(l.get("alt_names") or [])]}
+    return [n for n in dict.fromkeys(_SEARCH_NAMES.get(l["code"], ())) if n.lower() not in known]
+
+
+_SEARCH_NAMES: dict[str, list[str]] = defaultdict(list)
+
+
 def add_census(scores: dict) -> None:
     """Census counts (data/census_languages.csv, ltdi.collectors.census_languages) for languages
     LinguaMeta doesn't list in a country, or lists there without a count: Tagalog, Chinese or
@@ -503,9 +552,11 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
             "under": "".join((l.get("under") or {}).get(t, "a" if l["levels"][t] != "full" else "w") for t in techs),
             # its quality label for each technology that has them: g(ood), f(air), l(ow), n(ot measured), - (not offered)
             **({"ql": "".join({"na": "x"}.get(q, q[0]) for q in (l["quality"].get(t, "-") for t in QUALITY_LABELLED))} if l["quality"] else {}),
+            **({"tested": l["tested"]} if l["tested"] else {}),  # not listed, but shown to work (score.coverage)
             "offers": [svc_index[i] for i in l["offers"]],
             "opportunity_count": len(opps),
             "alt": "|".join(l.get("alt_names") or []),  # other names, for search
+            **({"sn": "|".join(sn)} if (sn := search_names(l)) else {}),  # and names only the search knows
             # how many varieties it has (ltdi.varieties: ROLV and Glottolog), for Plan and the shortlist; their
             # names are in its own file, for its page, and in data/varnames.json, for search
             **({"nv": len({r["name"] for r in variety_rows[l["code"]]})} if l["code"] in variety_rows else {}),
@@ -642,6 +693,13 @@ def compact(index: dict) -> None:
     l1_share = min(1.0, sum(l1.get(l["code"], l.get("speakers") or 0) for l in served) / world) if world else None
     index |= {"quality_order": list(QUALITY_LABELLED), "gap_order": techs, "dim_order": dims, "endangerment_levels": levels, "quality_n": nq,
               "served_l1_share": l1_share and round(l1_share, 3)}
+    counts = {l["code"]: {c: float(n) for c, _, n in (x.partition(":") for x in l.get("cc", "").split()) if n} for l in index["languages"] if l.get("rank") is not None}
+    firsts = first_language_counts(counts, {c: n for c, n in l1.items() if c in counts}, index.get("country_pop", {}))
+    for l in index["languages"]:
+        if l["code"] in l1:  # its first-language speakers, and an estimate of them by country, for totals of people
+            l["l1"] = round(l1[l["code"]])
+            if firsts.get(l["code"]):
+                l["l1c"] = " ".join(f"{c}:{n}" for c, n in firsts[l["code"]].items())
     code = {"none": "n", "open": "o"}
     for l in index["languages"]:
         gaps = l.pop("gaps", None) or {}

@@ -1,0 +1,21 @@
+# Names people type for a language that aren't among its recorded names: found by the search box, not shown on its
+# page. config/language_names.csv (the names in providers' lists) is searched too.
+name,ltdi
+zh,cmn
+中文,cmn
+汉语,cmn
+漢語,cmn
+华语,cmn
+華語,cmn
+Putonghua,cmn
+广东话,yue
+廣東話,yue
+粤语,yue
+台語,nan
+台语,nan
+Chimane,cas
+Tsimané',cas
+Farsi,fa
+Myanmar,my
+no,nb
+tl,fil

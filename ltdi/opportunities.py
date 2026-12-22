@@ -547,6 +547,12 @@ class _Lang:
                              "teams": rule["teams"], "missing": rule["missing"], "size": EFFORT[key](self.x),
                              "starter": [i for i in self.expand(rule["starter"], tech) if self.v(i)]})
 
+    @property
+    def llm_tested(self) -> bool:
+        """No LLM provider lists it, but an independent test shows commercial models handle it (score.coverage's tested)"""
+        shown = self.tech_cfg.get("llm", {}).get("shown_by")
+        return bool(shown and not self.offered.get("llm") and (self.v(shown["indicator"]) or 0) >= shown["min"])
+
     def exists(self, name: str) -> str:
         """What exists: how many of the services tracked offer it"""
         noun, verb = NOUN.get(name, ("services", "Offered by"))
@@ -782,7 +788,13 @@ def _rules_llms(c: _Lang) -> None:
                   "Benchmark results: " + "; ".join(weak) + ".", 0.5, llm, "; ".join(weak) + f", {c.available('llm')}")
     apps_n = c.offered["llm"]
     apps = [i for i in APPS if i not in APPS_LISTED_ONLY or c.v(i)]
-    if any(i in f for i in apps) and apps_n < len(apps) and (apps_n or llm):
+    if c.llm_tested:
+        name, pct = BEST_OF["llm_global_piqa"][0], f"{c.v('llm_global_piqa') * 100:.0f}%"
+        c.add("llm-apps", "share", "llm", "Commercial LLMs handle it in independent tests, but no provider tracked lists it",
+              f"The best of three commercial models scores {pct} on {name}, an independent reasoning test written in the "
+              "language (guessing scores 50%). Listing it would tell speakers it is supported.",
+              1.0, APPS + llm, f"{pct} on {name}, not in any provider's list")
+    elif any(i in f for i in apps) and apps_n < len(apps) and (apps_n or llm):
         c.add("llm-apps", "share", "llm", (f"Listed by {apps_n} of {len(apps)} providers" if apps_n
                                           else "Not in the LLM providers' language lists tracked"),
               ("Already listed by some assistants. " if apps_n else "")
@@ -995,7 +1007,8 @@ def _steps_llm(c: _Lang, key: str) -> list[list[str]]:
     if key in ("llm-none", "llm-first", "llm-improve"):
         s.append(["Adapt a multilingual model", "Add more text during pretraining or fine-tuning, then re-evaluate."])
     s.append(["Add to official lists", f"{n_of['llm'] - offered['llm']} of {n_of['llm']} tracked worldwide LLM providers "
-              + ("doesn't" if n_of['llm'] - offered['llm'] == 1 else "don't") + " list it yet." if offered["llm"] else f"None of the {n_of['llm']} tracked worldwide LLM providers lists it yet."])
+              + ("doesn't" if n_of['llm'] - offered['llm'] == 1 else "don't") + " list it yet." if offered["llm"] else f"None of the {n_of['llm']} tracked worldwide LLM providers lists it yet"
+              + (", though commercial models handle it in tests." if c.llm_tested else ".")])
     return s
 
 

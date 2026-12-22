@@ -162,24 +162,6 @@ async function need(...codes) {
       return { ...withRule(o, c), kit: o.kit.map(([i, size]) => ({ ...RES[i], id: i, size, ...kitLink(c, i) })) }; });
   }));
 }
-function pickMatches(q) {
-  q = q.trim().toLowerCase();
-  if (!q) return [];
-  const rank = l => {
-    const n = l.name.toLowerCase(), a = (l.autonym || '').toLowerCase();
-    if (l.code.toLowerCase() === q || (l.iso_639_3 || '') === q) return 0;
-    if (n.startsWith(q)) return 1;
-    if (n.includes(q)) return 2;
-    if (a.includes(q)) return 3;
-    if (altNames(l).some(x => x.toLowerCase().includes(q))) return 4;
-    if (varHit(l, q)) return 5;
-    return 9;
-  };
-  // A language found only by another name shows that one name ("also Cantonese"), as the ranking does
-  return ALL.map(l => [rank(l), l]).filter(([r]) => r < 9)
-    .sort((x, y) => x[0] - y[0] || (y[1].speakers || 0) - (x[1].speakers || 0)).slice(0, 12)
-    .map(([r, l]) => ({ l, also: r === 4 ? 'also ' + altNames(l).find(x => x.toLowerCase().includes(q)) : r === 5 ? 'including ' + varHit(l, q) : null }));
-}
 let navPhrase = null;
 function setNavPhrase(fn) { navPhrase = fn; }
 (function wirePickers() {
@@ -191,11 +173,15 @@ function setNavPhrase(fn) { navPhrase = fn; }
     inp.value = `${l.name} (${l.code})`; close(inp); inp.dispatchEvent(new Event('change', { bubbles: true }));
   };
   const show = inp => {
-    const ul = listOf(inp), langHits = pickMatches(inp.value);
+    // the languages by that name; else those a longer search names; else, where it isn't filters either, the
+    // nearest names
+    const ul = listOf(inp); let langHits = pickMatches(inp.value);
     const phrase = inp.id === 'go' && navPhrase ? navPhrase(inp.value, langHits) : null;
+    if (!langHits.length) langHits = phrase?.named?.map(l => ({ l })) || (phrase ? [] : nearNames(inp.value));
     // on the Ranking the box filters the list by name as you type: its list offers only a phrase's filters
     const filtering = inp.id === 'go' && navMode === 'filter';
-    const found = filtering ? (phrase ? [phrase] : []) : phrase ? (phrase.first ? [phrase, ...langHits] : phrase.second && langHits.length ? [langHits[0], phrase, ...langHits.slice(1)] : [...langHits, phrase]) : langHits;
+    const filters = phrase?.hash ? phrase : null;
+    const found = filtering ? (filters ? [filters] : []) : filters ? (filters.first ? [filters, ...langHits] : filters.second && langHits.length ? [langHits[0], filters, ...langHits.slice(1)] : [...langHits, filters]) : langHits;
     ul._found = found; ul._active = found.length ? 0 : -1;
     ul.innerHTML = found.map((item, i) => item.hash
       ? `<li role="option" class="pick-filter" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${item.tag ? `<span class="pf-tag">${item.tag}</span> ` : ''}${item.html} <span class="auto">${item.count.toLocaleString()} ${item.count === 1 ? 'language' : 'languages'}</span></li>`
@@ -256,7 +242,7 @@ function navBox(mode, placeholder, value = '') {
 }
 document.getElementById('go').addEventListener('input', e => {
   // a phrase that reads as filters ("Kenya no ASR") doesn't also filter the list by name: its choice opens below
-  if (navMode === 'filter' && navFilter) { const v = e.target.value, ph = navPhrase && navPhrase(v, pickMatches(v)); navFilter(ph && ph.first ? '' : v); }
+  if (navMode === 'filter' && navFilter) { const v = e.target.value, ph = navPhrase && navPhrase(v, pickMatches(v)); navFilter(ph?.named ? ph.named[0].name : ph && ph.first ? '' : v); }
   if (navMode === 'opps' && !e.target.value && /^opportunities-/.test(curRoute())) go('opportunities');  // cleared: all again
   if (navMode === 'map' && !e.target.value && document.getElementById('worldmap')) { setMapFocus(null); const y = scrollY; mapPage(); scrollTo(0, y); }  // cleared: the whole map
 });
@@ -360,6 +346,107 @@ function markScrollables() {
     if (t.scrollWidth > t.clientWidth + 1) t.tabIndex = 0; else t.removeAttribute('tabindex');
   }
 }
+// ---------------------------------------------------------------- names
+// Finding a language by name: its own, its autonym, other names, codes and varieties, whatever the accents, and
+// the nearest names to a misspelt one. tests/js/search.mjs has the searches this must get right.
+
+// A name as it's compared: lower case, without accents or vowel points (Tsimané, עִבְרִית), special Latin letters
+// as plain ones (Ɓ, ŋ), punctuation as spaces. The signs of Indic scripts stay: they're part of the word
+const LETTERS = { 'ɓ': 'b', 'ɗ': 'd', 'ɖ': 'd', 'đ': 'd', 'ð': 'd', 'ɛ': 'e', 'ə': 'e', 'ǝ': 'e', 'ƒ': 'f', 'ɣ': 'g', 'ɠ': 'g', 'ħ': 'h', 'ı': 'i', 'ɨ': 'i', 'ɩ': 'i', 'ƙ': 'k', 'ł': 'l', 'ŋ': 'n', 'ɲ': 'n', 'ɔ': 'o', 'ø': 'o', 'ʉ': 'u', 'ʋ': 'v', 'ƴ': 'y', 'ß': 'ss', 'æ': 'ae', 'œ': 'oe' };
+const LETTER_RE = new RegExp(`[${Object.keys(LETTERS).join('')}]`, 'g');
+const fold = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7\u064b-\u065f\u0670]/g, '').normalize('NFC')
+  .toLowerCase().replace(LETTER_RE, c => LETTERS[c]).replace(/['’‘`´ʼʻʿʾꞌ]/g, '').replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim();
+
+// Any other English name LinguaMeta records ("Cantonese" finds Yue Chinese, "Buryat" the Buriat languages)
+const altNames = l => l._alt ??= (l.alt ? l.alt.split('|') : []);
+// and its varieties' names ("Egba" finds Yoruba): a word of one starting with what's typed, three letters or more
+const varNames = l => l.vn ? (l._vn ??= l.vn.split(';').sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))) : [];
+const varHit = (l, q) => q.length >= 3 ? varNames(l).find(v => ` ${fold(v)}`.includes(' ' + q)) : undefined;
+// its other names, each as written and as compared; l.sn: names only the search knows (config/search_names.csv)
+const others = l => l._others ??= [...(l.autonym || '').split(' · '), ...altNames(l), ...(l.sn ? l.sn.split('|') : [])].filter(Boolean).map(n => [n, fold(n)]);
+const ownName = l => l._fold ??= fold(l.name);
+
+// How a language answers to a name (folded): [how closely, 0 best; the other name or variety it was found by].
+// Null: it doesn't
+function nameHit(l, q) {
+  if (!q) return null;
+  const n = ownName(l), o = others(l), word = x => ` ${x} `.includes(` ${q} `), starts = x => ` ${x}`.includes(' ' + q);
+  const by = f => (o.find(([, x]) => f(x)) || [])[0];
+  let a;
+  if (n === q) return [0];
+  if (l.code.toLowerCase() === q || l.iso_639_3 === q) return [1];
+  if ((a = by(x => x === q))) return [2, a];
+  if (word(n)) return [3];
+  if (starts(n)) return [3.5];
+  if ((a = by(word))) return [4, a];
+  if ((a = by(starts))) return [5, a];
+  if ((a = varHit(l, q))) return [6, a];
+  if (n.includes(q)) return [7];
+  if ((a = by(x => x.includes(q)))) return [8, a];
+  return null;
+}
+const matches = (l, q) => !!nameHit(l, fold(q));
+// "also Cantonese", "including Egba": the name a language was found by, where it isn't its own name or autonym
+const alsoText = (l, hit) => !hit || !hit[1] || (l.autonym || '').split(' · ').includes(hit[1]) ? null : `${hit[0] === 6 ? 'including' : 'also'} ${hit[1]}`;
+const altHit = (l, q) => alsoText(l, nameHit(l, fold(q)));
+
+// Edits between two names (a letter added, dropped, changed or two swapped), up to max
+function edits(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let p2 = [], p = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const c = [i]; let low = i;
+    for (let j = 1; j <= b.length; j++) {
+      c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1);
+      if (c[j] < low) low = c[j];
+    }
+    if (low > max) return max + 1;
+    [p2, p] = [p, c];
+  }
+  return p[b.length];
+}
+// The languages with the nearest names to one that nothing matches ("Yourba"): one slip in a name of four to
+// seven letters, two in a longer one; the nearest first, then the most spoken
+function nearNames(raw, among = ALL) {
+  const q = fold(raw), max = q.length < 4 ? 0 : q.length < 8 ? 1 : 2, out = [];
+  if (!max) return out;
+  for (const l of among) {
+    let best = edits(q, ownName(l), max), by = null;
+    for (const [n, x] of others(l)) { const d = edits(q, x, max); if (d < best) { best = d; by = n; } }
+    if (best <= max) out.push({ l, d: best, also: alsoText(l, [2, by]) });
+  }
+  return out.sort((a, b) => a.d - b.d || (b.l.speakers || 0) - (a.l.speakers || 0)).slice(0, 6);
+}
+// The search box's languages for a name, the closest first: 12 at most. Where it's another name of some languages,
+// and a word of others' names or the start of them, the most spoken come first, a whole name counting for more
+// than a word and a word for more than a start ("Akan": Twi; "Pidgin": Nigerian Pidgin before Hawai'i's, whose
+// autonym it is; "Romani": the Romani languages before Romanian)
+function pickMatches(raw) {
+  const q = fold(raw), weight = ([, h, l]) => (l.speakers || 0) * ({ 2: 1000, 3: 100 }[h[0]] || 1);
+  return ALL.map(l => [0, nameHit(l, q), l]).filter(([, h]) => h).map(([, h, l]) => [h[0] === 2 ? 3 : Math.floor(h[0]), h, l])
+    .sort((x, y) => x[0] - y[0] || weight(y) - weight(x)).slice(0, 12)
+    .map(([, h, l]) => ({ l, also: alsoText(l, h) }));
+}
+// Languages named within a longer search ("best ASR for Swahili"), by a whole name; words: those that aren't
+// filters. The longest name wins, and each word is used once: [[language, ...], the words used]
+let NAMED = null;
+function namesWithin(words) {
+  if (!NAMED) {
+    NAMED = new Map();
+    for (const l of ALL) for (const n of new Set([ownName(l), ...others(l).map(([, x]) => x)])) NAMED.has(n) ? NAMED.get(n).push(l) : NAMED.set(n, [l]);
+  }
+  const w = words.map(fold), found = [], used = new Set();
+  for (let n = Math.min(4, w.length); n; n--) for (let i = 0; i + n <= w.length; i++) {
+    const at = [...Array(n).keys()].map(j => i + j), name = at.map(j => w[j]).join(' ');
+    if (name.length < 3 || at.some(j => used.has(j)) || !NAMED.has(name)) continue;
+    at.forEach(j => used.add(j));
+    // the language of that very name alone, else the most spoken of those also called it
+    const ls = NAMED.get(name), own = ls.filter(l => ownName(l) === name);
+    found.push(...(own.length ? own : ls).slice().sort((a, b) => (b.speakers || 0) - (a.speakers || 0)).slice(0, 3));
+  }
+  return [[...new Set(found)], words.filter((x, i) => used.has(i))];
+}
 // ---------------------------------------------------------- opportunities
 const WEIGHT = {
   '5y': { key: 'priority_5y', label: 'Users in five years', note: 'projected online speakers in five years, boosted for fast-growing languages' },
@@ -432,31 +519,43 @@ function vOn(l) {
   const on = k.reduce((n, [c, x]) => n + x * (COUNTRY_ONLINE[c] ?? (c in COUNTRY_POP ? 0 : rate ?? 0)), 0);
   return on || (rate == null ? null : 0);
 }
-// People rather than speakers: in each country, the speakers of the languages in view, but never more than
-// live there (or are online there). A language's speakers with no country figure are added as they are.
+// People rather than speakers: each person once, by first language, so the languages with text-to-speech don't add
+// up to everyone on Earth because most people also speak one of them. A language's first-language speakers are its
+// own count where Wikipedia separates them (l.l1, by country in l.l1c: build_site.first_language_counts), else its
+// speakers. Where a country's languages come to more than live there, all are scaled down to its population.
 const COUNTRY_POP = DATA.country_pop || {};
 const WORLD = Object.entries(COUNTRY_POP).reduce(([p, o], [c, n]) => [p + n, o + n * (COUNTRY_ONLINE[c] ?? 0)], [0, 0]);
-function spread(l) {  // [[country, speakers in view]], and the speakers in view with no country figure
-  if (narrowed()) { const k = inViewCounts(l); return k === null ? [[], l.speakers || 0] : [k, 0]; }
-  const known = Object.entries(l._cs).filter(([, n]) => n), sum = known.reduce((n, [, x]) => n + x, 0);
-  // countries that add up to more than the language's speakers are scaled down to them
-  const f = l.speakers && sum > l.speakers ? l.speakers / sum : 1;
-  return [f < 1 ? known.map(([c, x]) => [c, x * f]) : known, Math.max(0, (l.speakers || 0) - sum)];
+const toCounts = s => Object.fromEntries((s || '').split(' ').filter(Boolean).map(t => { const [c, n] = t.split(':'); return [c, +n || 0]; }));
+// its first-language speakers: [[country, how many]], and those with no country figure
+function firsts(l) {
+  if (l._l1) return l._l1;
+  const all = l.l1 ?? l.speakers ?? 0, known = Object.entries(l.l1c ? toCounts(l.l1c) : l._cs).filter(([, n]) => n), sum = known.reduce((n, [, x]) => n + x, 0);
+  const f = all && sum > all ? all / sum : 1;  // countries that add up to more than the language's speakers are scaled down to them
+  return l._l1 = [f < 1 ? known.map(([c, x]) => [c, x * f]) : known, Math.max(0, all - sum)];
 }
+let FILL = null;  // country -> what its languages' counts are scaled by, so they come to no more than live there
+const fill = c => {
+  if (!FILL) { const t = {}; for (const l of LANGS) for (const [k, n] of firsts(l)[0]) t[k] = (t[k] || 0) + n;
+    FILL = Object.fromEntries(Object.entries(t).map(([k, n]) => [k, COUNTRY_POP[k] ? Math.min(1, COUNTRY_POP[k] / n) : 1])); }
+  return FILL[c] ?? 1;
+};
 function peopleIn(ls) {
-  const sp = {}, on = {};
+  // every language there is, or of the places chosen: everyone there
+  const place = narrowed(), here = l => !place || Object.keys(l._cs).some(countryIn), set = new Set(ls);
+  if (LANGS.every(l => set.has(l) || !here(l))) {
+    if (!place) return WORLD;
+    return Object.entries(COUNTRY_POP).filter(([c]) => countryIn(c)).reduce(([p, o], [c, n]) => [p + n, o + n * (COUNTRY_ONLINE[c] ?? 0)], [0, 0]);
+  }
+  if (ls.length === 1) return [vSpk(ls[0]) || 0, vOn(ls[0]) || 0];  // one language: its speakers, as its row gives them
   let people = 0, online = 0;
   for (const l of ls) {
-    const [known, rest] = spread(l), rate = l.speakers && l.online ? l.online / l.speakers : 0;
-    people += rest; online += rest * rate;
-    for (const [c, x] of known) { sp[c] = (sp[c] || 0) + x; on[c] = (on[c] || 0) + x * (COUNTRY_ONLINE[c] ?? rate); }
+    const [known, rest] = firsts(l), rate = l.speakers && l.online ? l.online / l.speakers : 0;
+    // with places chosen, those there; a language with no figure for any country, where all its countries are chosen
+    const at = place ? known.filter(([c]) => countryIn(c)) : known, left = !place || (!known.length && inViewCounts(l) === null) ? rest : 0;
+    people += left; online += left * rate;
+    // a country with a population but no internet figure: nobody counted online
+    for (const [c, x] of at) { const n = x * fill(c); people += n; online += n * (COUNTRY_ONLINE[c] ?? (c in COUNTRY_POP ? 0 : rate)); }
   }
-  for (const c in sp) {
-    const pop = COUNTRY_POP[c];
-    people += pop ? Math.min(sp[c], pop) : sp[c];
-    online += pop ? Math.min(on[c], pop * (COUNTRY_ONLINE[c] ?? 0)) : on[c];  // no internet figure: nobody counted online
-  }
-  // and never more than the world's (speakers with no country figure aren't capped above)
   return [Math.min(people, WORLD[0]), Math.min(online, WORLD[1])];
 }
 // In five years, in the countries chosen (Plan): [people online, the share of the speakers there that is],
@@ -961,7 +1060,9 @@ const RULE_TEXT = { off: 'none found', pale: 'open source only', on: 'offered', 
 const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts: 'Text-to-speech', mt: 'Translation', llm: 'Language models',
   assistant: 'Voice assistants', interface: 'Interface', ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', locale: 'Locale data' };
 const techName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
-const techState = (l, k) => ({ full: 'on', part: 'on', open: 'pale' })[l.levels[k]] || 'off';
+// seen: no provider lists the language, but an independent test shows their models handle it (score.coverage)
+const techState = (l, k) => ({ full: 'on', part: 'on' })[l.levels[k]] || (l.tested?.includes(k) ? 'seen' : l.levels[k] === 'open' ? 'pale' : 'off');
+const SEEN_TEXT = 'works in tests, not listed';
 function provTechState(l, k, p) {
   if (!p || p === 'All') return techState(l, k);
   const ids = mainIds(CFG.tech.technologies[k], p);
@@ -977,6 +1078,7 @@ const matchTechRule = (l, k, want, p = 'All') => {
   }
   const st = provTechState(l, k, p);
   if (want === 'gap') return p && p !== 'All' ? st === 'off' : st !== 'on';
+  if (st === 'seen') return want === 'pale' && l.levels[k] === 'open';  // there's an open model too
   return st === want;
 };
 const inTech = l => [...techRules].every(([k, st]) => matchTechRule(l, k, st, provider));
@@ -1120,7 +1222,7 @@ async function rankOppData() {
 // (the tile is a button)
 const techIcons = l => `<span class="gaps lp-tech">${ALL_TECH.map(k => {
   const t = CFG.tech.technologies[k], st = techState(l, k), q = st === 'on' && MARKED.includes(k) && !['none', 'na'].includes(l.quality[k]) ? l.quality[k] : null;
-  const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
+  const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'seen' ? SEEN_TEXT : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
   return `<span class="pv-i ${st}" title="${esc(what)}">${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span></span>`;
 }).join('')}</span>`;
 function gapsCell(l) {
@@ -1128,7 +1230,7 @@ function gapsCell(l) {
   return `<div class="gaps">${ALL_TECH.map(k => {
     const t = CFG.tech.technologies[k], st = techState(l, k);
     const q = st === 'on' ? qualityOn(l, k) : null;
-    const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
+    const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'seen' ? SEEN_TEXT : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
     // opens the opportunity behind it, found when clicked (the opportunities load only then); its address,
     // for a new tab or a copied link, is the language's page
     return `<a class="pv-i ${st}" href="${LH(l.code)}" data-opp="${k}" title="${esc(what)}">${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span></a>`;
@@ -1184,17 +1286,6 @@ function rankSummary(ls, linked = false) {
 `;
 }
 
-// Search by name, autonym, code or any other English name LinguaMeta records ("Cantonese" finds Yue
-// Chinese, "Buryat" the Buriat languages)
-const altNames = l => l._alt ??= (l.alt ? l.alt.split('|') : []);
-// and by a variety's name ("Egba" finds Yoruba): a word of it starting with what's typed, three letters or more
-const varNames = l => l.vn ? (l._vn ??= l.vn.split(';').sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))) : [];
-const varHit = (l, q) => q.length >= 3 ? varNames(l).find(v => v.toLowerCase().split(/[\s:'\/-]+/).some(w => w.startsWith(q)) || v.toLowerCase().startsWith(q)) : undefined;
-const matches = (l, q) => [l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
-  || altNames(l).some(a => a.toLowerCase().includes(q)) || !!varHit(l, q);
-const altHit = (l, q) => q && ![l.name, l.autonym, l.code, l.iso_639_3].some(s => (s || '').toLowerCase().includes(q))
-  ? ((a, v) => a ? 'also ' + a : v ? 'including ' + v : null)(altNames(l).find(a => a.toLowerCase().includes(q)), varHit(l, q)) : null;
-
 // Where a name searched for isn't: "in Africa", "in the Medium tier in Kenya and Uganda", and "with these filters"
 // for the rest (families, scripts, technologies, speakers, a provider, opportunities), which the menus show
 function notHere() {
@@ -1210,6 +1301,7 @@ const rankKeyTitle = () => provider === 'All' ? 'Availability' : esc(PROV_ALL[pr
 const rankKey = () => provider === 'All'
   ? `<span><span class="pv-i on">${TICON.tts}</span>Offered</span>
       <span><span class="pv-i pale">${TICON.tts}</span>Open source only</span>
+      <span><span class="pv-i seen">${TICON.llm}</span>${SEEN_TEXT[0].toUpperCase() + SEEN_TEXT.slice(1)}</span>
       <span><span class="pv-i off">${TICON.tts}</span>None found</span>`
   : `<span><span class="pv-i on">${TICON.tts}</span>Offered</span>
       <span><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
@@ -1239,9 +1331,9 @@ function ranking() {
     const seq = ++drawn;
     if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
     if (seq !== drawn || !document.getElementById('rows')) return;  // a later change has drawn already, or another view
-    const q = query.trim().toLowerCase();
+    const q = query.trim(), near = q && !LANGS.some(l => matches(l, q)) ? new Set(nearNames(q, LANGS).map(x => x.l)) : null;  // a misspelt name: the nearest
     const all = LANGS.filter(l => inView(l) && inTech(l)
-      && (!showGaps || gapCount(l) > 0) && (!q || matches(l, q)));  // a red or pale icon; ordered as on the Opportunities tab
+      && (!showGaps || gapCount(l) > 0) && (!q || (near ? near.has(l) : matches(l, q))));  // a red or pale icon; ordered as on the Opportunities tab
     if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size || spkMin || spkMax ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
     const [, val, natural] = SORTS[sortBy], dir = sortDir;
     all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
@@ -1272,8 +1364,8 @@ function ranking() {
   // typed: drawn once the typing pauses, not on every keystroke; only while it could be a language's name, so a
   // phrase half typed ("Africa >") leaves the list as it is rather than emptying it
   let typing; setNavFilter(v => {
-    const q = (v || '').trim().toLowerCase();
-    query = q && LANGS.some(l => matches(l, q)) ? v : '';
+    const q = (v || '').trim();
+    query = q && (LANGS.some(l => matches(l, q)) || nearNames(q, LANGS).length) ? v : '';
     clearTimeout(typing); typing = setTimeout(draw, 120);
   });
   $('#resetf').onclick = () => { clearFilters(); techRules.clear(); setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
@@ -1879,7 +1971,7 @@ const DATA_FIRST = ['web_text_words', 'parallel_sentences', 'wikipedia_articles'
 // Shorter names on the technology tiles, so each fits on one line beside its score
 // A technology's icon coloured by what's found, as in the Ranking: offered, open model only, none found
 const STATE = { full: ['on', 'Offered'], part: ['on', 'Offered'], open: ['pale', 'Open source only'] };
-const stateIcon = (l, tk) => { const [c, w] = STATE[l.levels[tk]] || ['off', 'None found'];
+const stateIcon = (l, tk) => { const [c, w] = techState(l, tk) === 'seen' ? ['seen', 'Works in tests, not listed'] : STATE[l.levels[tk]] || ['off', 'None found'];
   return `<span class="pv-i ${c}">${TICON[tk] || ''}<span class="sr">${w}</span></span>`; };
 const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface', llm: 'Language models', assistant: 'Voice assistants' };
 // The technology panel in its two groups (methodology.toml), each named by its band beside it: from the weighted
@@ -1914,6 +2006,7 @@ function techStatus(l, tk, t, facts) {
     return !lv && t.also && on(t.also.indicator) ? "In SIL's locale data" : CLDR_LEVEL[lv];
   }
   if (t.any_tool) return [...(t.consumer || []), ...(t.open || []), ...(t.regional || [])].some(on) ? 'Recognised' : 'Not recognised';
+  if (techState(l, tk) === 'seen') return 'Works in tests, not listed';
   // of everything tracked that offers it everywhere (companies' and open tools); regional services, each
   // tracked only where it's offered, are added on
   const all = [...(t.consumer || []), ...(t.open || [])];
@@ -1925,7 +2018,7 @@ function techStatus(l, tk, t, facts) {
 // always one high: what doesn't fit beside the label ("+ regional", then "services") is left off
 const statusLine = (status, more, q) => {
   if (!q && !more) return `<small>${esc(status)}</small>`;
-  const [, n, unit, rest] = status.match(/^(\d+\/\d+)( services)(.*)$/) || [, status, '', ''];
+  const [, n, unit, rest] = status.match(/^(\d+\/\d+)( services)(.*)$/) || status.match(/^(Works in tests)(, not listed)()$/) || [, status, '', ''];
   const small = `<small class="fit">${[n, unit, rest, more].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</small>`;
   return q ? `<span class="dt-q">${small}${qualityMark(q)}</span>` : small;
 };
@@ -3444,6 +3537,7 @@ function glossaryTerms() {
       ['In some services', 'Some tracked commercial services offer the technology for the language, but fewer than needed for widely available.'],
       ['Offered', 'At least one tracked commercial service offers the technology for the language.'],
       ['Open source only', 'The technology exists for the language only as an open model or tool, with no commercial service.'],
+      ['Works in tests, not listed', 'No provider lists the language, but a commercial model scores 90% or more in it on Global PIQA, an independent test. Used for language models only.'],
       ['None found', 'No tracked service or open tool offers the technology for the language.'],
       ['Well served', `A language is well served for a technology when the technology is widely available for it, its best measured service isn't of Low quality, and either its LTDI score is at least ${T.served_min} or it has enough open data to build on (1,000 hours of transcribed speech, a million sentence pairs or a billion words of web text).`],
       ['Underrepresented', 'A language that isn\'t well served for a technology.'],
@@ -3685,7 +3779,7 @@ function qualitySection() {
   }).join(' ');
   return `<h3>Quality measurements</h3>
     <p>Alongside tracking language lists, LTDI runs evaluations on public benchmarks: ${Q.services} commercial and open services across ${Q.languages.toLocaleString()} languages (${Q.results.toLocaleString()} results, run ${when}). Translation is tested on FLORES+ (falling back to BOUQuET, NTREX-128 or SALT-31 for languages missing from FLORES+); speech-to-text on FLEURS read speech; text recognition on FLORES+ and BOUQuET sentences; and language identification on FLORES+, BOUQuET and SALT-31. Every score, along with its test set, 95% margin of error and run date, is on the <a href="#quality">Quality</a> tab and in the <a href="#download">database</a>.</p>
-    <p>On each language page, a technology gets the quality label of its best measured commercial service (Good, Fair or Low using the thresholds below, or Not measured if none of the listed services has been tested). For language models, the label comes from the best open-weight model's translation into English on Meta's BOUQuET benchmark, because commercial LLMs don't have per-language results there; Global PIQA scores from its authors are shown alongside it. Published benchmark results include their year because models go out of date quickly. English has no quality label for translation or language models, since both are measured by translating into English.</p>
+    <p>On each language page, a technology gets the quality label of its best measured commercial service (Good, Fair or Low using the thresholds below, or Not measured if none of the listed services has been tested). For language models, the label comes from the best open-weight model's translation into English on Meta's BOUQuET benchmark, because commercial LLMs don't have per-language results there; Global PIQA scores from its authors are shown alongside it. Where no provider lists a language but a commercial model scores 90% or more on Global PIQA, language models are marked “Works in tests, not listed”; the score stays the same. Published benchmark results include their year because models go out of date quickly. English has no quality label for translation or language models, since both are measured by translating into English.</p>
     <div class="tablebox"><table class="covtab"><thead><tr><th>Technology</th><th>Measure</th><th>Good</th><th>Fair</th><th>Low</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${scoped ? `<p class="muted small">${scoped}</p>` : ''}
     <p>When a service has been measured, its score scales its contribution to the language's technology score: 100% at or above the Good threshold, 75% at the Low threshold, and 50% for results as far below Low as Good is above it, or lower (scaled linearly in between). Unmeasured services still receive full credit. If a technology's best measured service is rated Low, that language isn't counted as well served for that technology. For speech-to-text, FLEURS sets the label; everyday-speech scores from GigaSpeechBench are used only for the Arabic and Chinese varieties absent from FLEURS.</p>
@@ -3802,7 +3896,7 @@ function aboutPage(which) {
     </ul>
     <h4>Reach</h4>
     <ul><li>Online speaker estimates rely on World Bank national averages, which overstate internet access among rural and minority-language speakers.</li>
-      <li><b>Speakers</b> sums each language separately, so multilingual people are counted once per language and global totals exceed world population. <b>People</b> and <b>Online</b> cap each country's sum at its total (or online) population before adding countries together. Within a country, speakers of different languages are still treated as distinct up to that cap, so the figures are upper estimates.</li></ul>
+      <li><b>Speakers</b> sums each language separately, so multilingual people are counted once per language and global totals exceed world population. <b>People</b> and <b>Online</b> count each person once, by first language, so they leave out people who could use a technology in their second language. Where Wikipedia separates first-language speakers, their split by country is estimated; for other languages all speakers are counted. No country counts more than its population.</li></ul>
     <h4>Maps</h4>
     <ul>
       <li>Language areas come from Glottography's digitisation of Asher and Moseley's <i>Atlas of the World's Languages</i> (2007), covering ${nArea.toLocaleString()} languages; polygons are coarse and often overlap. For <span id="offnames">${officialNames() || 'a few languages'}</span>, areas show official status instead (Wikipedia via Glottography).</li>
@@ -4144,7 +4238,7 @@ async function builderPack(langs) {
   return langs.map(l => ({
     code: l.code, name: l.name, autonym: l.autonym || '', family: famName(l), scripts: l._sc,
     engineering: flagLabels(l), speakers: l.speakers ?? null, varieties: varNames(l),
-    technologies: Object.fromEntries(PLAN_TECHS.map(t => [t, LEVEL_WORD[levelOf(l, t)] || LEVEL_WORD.none])),
+    technologies: Object.fromEntries(PLAN_TECHS.map(t => [t, techState(l, t) === 'seen' ? SEEN_TEXT : LEVEL_WORD[levelOf(l, t)] || LEVEL_WORD.none])),
     better_supported_relatives: (l.kin || []).filter(c => BY[c]).map(c => ({ code: c, name: BY[c].name })),
     huggingface: (l.hf || []).map(([indicator, repo, config]) => ({ indicator, repo, config, load: `load_dataset("${repo}"${config ? `, "${config}"` : ''})` })),
     page: new URL(LH(l.code), location.href).href,
@@ -4566,7 +4660,7 @@ function qualityPage(first = true) {
   const tests = TEST_ORDER.filter(s => all.some(r => r.test === s));
   if (qt.p && !provs.includes(qt.p)) qt.p = '';
   if (qt.s && !tests.includes(qt.s)) qt.s = '';
-  const name = qt.name.trim().toLowerCase();
+  const name = qt.name.trim();
   const rows = sorted(all.filter(r => inView(r.l) && (!qt.p || r.prov === qt.p) && (!qt.s || r.test === qt.s) && (!qt.q || r.band === BAND[qt.q]) && (!name || matches(r.l, name))));
   const shown = rows.slice(0, qt.n), [h1, h2] = HEADS[qt.t], label = QT_LABEL(qt.t);
   const opt = (v, label, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${esc(label)}</option>`;
@@ -4677,6 +4771,7 @@ const AS_FILLER = [
   'languages', 'language', 'in', 'of', 'the', 'and', 'or', 'but', 'for', 'spoken', 'any', 'only',
   'support', 'supported', 'available', 'tier', 'tiers', 'script', 'scripts', 'a', 'an', 'all', 'by', 'that',
   'speakers', 'speaker', 'people', 'service', 'services',
+  'which', 'what', "what's", 'where', 'are', 'is', 'there', 'show', 'me', 'find', 'list', 'to', 'on', 'can', 'do', 'does', 'i', 'my',
 ];
 // Each region's other names (config/m49_regions.csv): M49's own (Western Africa), demonyms (African) and
 // acronyms (SSA, SEA, LAC)
@@ -4975,6 +5070,13 @@ function asComplete(q) {
   }
   return null;
 }
+// The words of a search that no filter or language name took up ("endangered languages in India"), said beside
+// what it does find rather than dropped without a word; not the last one while it could still be a filter's name
+function asUnused(f, raw, used) {
+  const rest = f.rest.filter(w => !used.includes(w)), last = rest[rest.length - 1];
+  if (last && !/\s$/.test(raw) && asFold(raw).endsWith(last) && [...asLexicon().keys()].some(k => k.startsWith(last))) rest.pop();
+  return [...rest, ...f.negated];
+}
 const SEARCH_VIEWS = { map: { name: 'Map', provider: false }, charts: { name: 'Charts', provider: true }, opportunities: { name: 'Opportunities', provider: true } };
 // Phrase search in the site's search box (#go), on every view
 function wireSearch() {
@@ -4986,23 +5088,28 @@ function wireSearch() {
       const c = asComplete(q), g = c && parseSearch(c.text);
       if (g && g.any && !g.rest.length) { f = g; part = c; }
     }
-    if (!f.any) return null;
+    // languages it names besides ("Swahili" in "best ASR for Swahili") come first, for their pages
+    const [named, used] = langHits.length ? [[], []] : namesWithin(f.rest);
+    if (!f.any) return named.length ? { named } : null;
+    const unused = asUnused(f, raw, used), note = [...used.length ? [used.join(' ')] : [], ...unused];
     const exactLang = langHits.some(({ l }) => asFold(l.name) === asFold(q) || (l.code.toLowerCase() === q.toLowerCase() && !AS_COUNTRY_ABBR.has(q.toLowerCase())));
     // Put the filter suggestion first when there is no exact single-language hit (e.g. "Nigeria no ASR");
     // keep language hits first for single-word collisions like "Tonga".
     // an unfinished name: first, unless a language's name starts the same way (indon: Indonesian, then Indonesia)
-    const first = part ? !langHits.some(({ l }) => asFold(l.name).startsWith(part.frag))
+    const first = named.length ? false : part ? !langHits.some(({ l }) => asFold(l.name).startsWith(part.frag))
       : !exactLang && (!langHits.length || q.includes(' ') || !f.rest.length || f.techRules.size > 0 || f.spkMin > 0 || f.spkMax > 0 || !!f.provider);  // a word that is all filter (Ghana) puts the filter first too
     const second = !first && !!part;
+    const html = asUnderstood(f) + (note.length ? ` <span class="as-no">ignoring “${esc(note.join(' '))}”</span>` : '');
+    const by = named.length ? { named } : {};
     const count = LANGS.filter(matchesSearch(f)).length;
     // On the Map, Charts and Opportunities, a search using only that view's own filters (places, tiers, families,
     // scripts, and a provider where it has one) filters that view; one with technologies or speakers, which only
     // the Ranking has, opens the Ranking
     const here = curRoute().split('?')[0], v = SEARCH_VIEWS[here];
     if (v && !f.techRules.size && !f.spkMin && !f.spkMax && (!f.provider || v.provider))
-      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html: asUnderstood(f), count, first, second };
+      return { hash: rankingHash(f).replace(/^ranking/, here), tag: '', html, count, first, second, ...by };
     // the label says where a search goes only when it leaves the page: on the Ranking, none
-    return { hash: rankingHash(f), tag: here === 'ranking' ? '' : 'Filter Ranking', html: asUnderstood(f), count, first, second };
+    return { hash: rankingHash(f), tag: here === 'ranking' ? '' : 'Filter Ranking', html, count, first, second, ...by };
   });
   hintSearches();
 }
@@ -5075,8 +5182,10 @@ let asText = '';
 const searchFromHash = h => { asText = new URLSearchParams(h.split('?')[1] || '').get('q') || ''; };
 function searchPage() {
   if (asText.trim()) {
-    const f = parseSearch(asText), m = f.any ? null : pickMatches(f.rest.join(' '));
+    // a language it names, else its filters, else the closest name
+    const f = parseSearch(asText), [named] = pickMatches(asText).length ? [[]] : namesWithin(f.rest), m = f.any ? null : pickMatches(asText);
     asText = '';
+    if (named.length) return go('lang-' + named[0].code);
     if (f.any) return go(rankingHash(f));
     if (m && m.length) return go('lang-' + m[0].l.code);
   }

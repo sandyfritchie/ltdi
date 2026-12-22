@@ -8,7 +8,8 @@ import {
   COUNTRY_NAMES, regionsFromParam, countryIn, famScriptFromParams, countrySel, narrowed, pruneCountries, regionSel, setCountryQuery, vOn, vOnline5, filterBar, wireFilters,
   anyFilter, clearFilters, inView
 } from './opportunities.js';
-import { TIER_LABEL, pctBand, tierSel, varNames, setSpkRange, SPK_BANDS, spkSel } from './ranking.js';
+import { TIER_LABEL, pctBand, tierSel, setSpkRange, SPK_BANDS, spkSel, techState, SEEN_TEXT } from './ranking.js';
+import { varNames } from './names.js';
 import { PROV_ORDER, SVC, branchName, famName, flagLabels, notFor, readiness } from './language.js';
 import { levelOf } from './charts-map.js';
 import { filterParams } from './routing.js';
@@ -270,7 +271,7 @@ async function builderPack(langs) {
   return langs.map(l => ({
     code: l.code, name: l.name, autonym: l.autonym || '', family: famName(l), scripts: l._sc,
     engineering: flagLabels(l), speakers: l.speakers ?? null, varieties: varNames(l),
-    technologies: Object.fromEntries(PLAN_TECHS.map(t => [t, LEVEL_WORD[levelOf(l, t)] || LEVEL_WORD.none])),
+    technologies: Object.fromEntries(PLAN_TECHS.map(t => [t, techState(l, t) === 'seen' ? SEEN_TEXT : LEVEL_WORD[levelOf(l, t)] || LEVEL_WORD.none])),
     better_supported_relatives: (l.kin || []).filter(c => BY[c]).map(c => ({ code: c, name: BY[c].name })),
     huggingface: (l.hf || []).map(([indicator, repo, config]) => ({ indicator, repo, config, load: `load_dataset("${repo}"${config ? `, "${config}"` : ''})` })),
     page: new URL(LH(l.code), location.href).href,

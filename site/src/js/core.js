@@ -1,7 +1,8 @@
 // The public site loads its data as data/index.js (window.LTDI_DATA, LTDI_MAP, LTDI_LANGS) and gives each
 // language its own address, /language/<code>; the preview inlines the data and uses #lang-<code>.
 import { countryIn, inView } from './opportunities.js';
-import { TIER_DESC, TIER_LABEL, altNames, varHit } from './ranking.js';
+import { TIER_DESC, TIER_LABEL } from './ranking.js';
+import { nearNames, pickMatches } from './names.js';
 import { GEO, mapPage, setMapFocus, setMapFocusFresh } from './charts-map.js';
 import { route } from './routing.js';
 export const DATA = window.LTDI_DATA || JSON.parse(document.getElementById('ltdi-data').textContent);
@@ -165,24 +166,6 @@ export async function need(...codes) {
       return { ...withRule(o, c), kit: o.kit.map(([i, size]) => ({ ...RES[i], id: i, size, ...kitLink(c, i) })) }; });
   }));
 }
-export function pickMatches(q) {
-  q = q.trim().toLowerCase();
-  if (!q) return [];
-  const rank = l => {
-    const n = l.name.toLowerCase(), a = (l.autonym || '').toLowerCase();
-    if (l.code.toLowerCase() === q || (l.iso_639_3 || '') === q) return 0;
-    if (n.startsWith(q)) return 1;
-    if (n.includes(q)) return 2;
-    if (a.includes(q)) return 3;
-    if (altNames(l).some(x => x.toLowerCase().includes(q))) return 4;
-    if (varHit(l, q)) return 5;
-    return 9;
-  };
-  // A language found only by another name shows that one name ("also Cantonese"), as the ranking does
-  return ALL.map(l => [rank(l), l]).filter(([r]) => r < 9)
-    .sort((x, y) => x[0] - y[0] || (y[1].speakers || 0) - (x[1].speakers || 0)).slice(0, 12)
-    .map(([r, l]) => ({ l, also: r === 4 ? 'also ' + altNames(l).find(x => x.toLowerCase().includes(q)) : r === 5 ? 'including ' + varHit(l, q) : null }));
-}
 let navPhrase = null;
 export function setNavPhrase(fn) { navPhrase = fn; }
 (function wirePickers() {
@@ -194,11 +177,15 @@ export function setNavPhrase(fn) { navPhrase = fn; }
     inp.value = `${l.name} (${l.code})`; close(inp); inp.dispatchEvent(new Event('change', { bubbles: true }));
   };
   const show = inp => {
-    const ul = listOf(inp), langHits = pickMatches(inp.value);
+    // the languages by that name; else those a longer search names; else, where it isn't filters either, the
+    // nearest names
+    const ul = listOf(inp); let langHits = pickMatches(inp.value);
     const phrase = inp.id === 'go' && navPhrase ? navPhrase(inp.value, langHits) : null;
+    if (!langHits.length) langHits = phrase?.named?.map(l => ({ l })) || (phrase ? [] : nearNames(inp.value));
     // on the Ranking the box filters the list by name as you type: its list offers only a phrase's filters
     const filtering = inp.id === 'go' && navMode === 'filter';
-    const found = filtering ? (phrase ? [phrase] : []) : phrase ? (phrase.first ? [phrase, ...langHits] : phrase.second && langHits.length ? [langHits[0], phrase, ...langHits.slice(1)] : [...langHits, phrase]) : langHits;
+    const filters = phrase?.hash ? phrase : null;
+    const found = filtering ? (filters ? [filters] : []) : filters ? (filters.first ? [filters, ...langHits] : filters.second && langHits.length ? [langHits[0], filters, ...langHits.slice(1)] : [...langHits, filters]) : langHits;
     ul._found = found; ul._active = found.length ? 0 : -1;
     ul.innerHTML = found.map((item, i) => item.hash
       ? `<li role="option" class="pick-filter" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${item.tag ? `<span class="pf-tag">${item.tag}</span> ` : ''}${item.html} <span class="auto">${item.count.toLocaleString()} ${item.count === 1 ? 'language' : 'languages'}</span></li>`
@@ -259,7 +246,7 @@ export function navBox(mode, placeholder, value = '') {
 }
 document.getElementById('go').addEventListener('input', e => {
   // a phrase that reads as filters ("Kenya no ASR") doesn't also filter the list by name: its choice opens below
-  if (navMode === 'filter' && navFilter) { const v = e.target.value, ph = navPhrase && navPhrase(v, pickMatches(v)); navFilter(ph && ph.first ? '' : v); }
+  if (navMode === 'filter' && navFilter) { const v = e.target.value, ph = navPhrase && navPhrase(v, pickMatches(v)); navFilter(ph?.named ? ph.named[0].name : ph && ph.first ? '' : v); }
   if (navMode === 'opps' && !e.target.value && /^opportunities-/.test(curRoute())) go('opportunities');  // cleared: all again
   if (navMode === 'map' && !e.target.value && document.getElementById('worldmap')) { setMapFocus(null); const y = scrollY; mapPage(); scrollTo(0, y); }  // cleared: the whole map
 });

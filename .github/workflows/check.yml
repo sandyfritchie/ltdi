@@ -62,3 +62,4 @@ jobs:
           python tools/serve.py 8765 &
           sleep 2
           node tests/browser/smoke.js
+          node tests/browser/search.js

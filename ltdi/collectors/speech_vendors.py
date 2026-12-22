@@ -8,9 +8,8 @@ documentation site publishes (the page's URL with .md added):
   Deepgram     speech-to-text: Nova-3, Nova-2 and the older general models (Nova, Enhanced, Base); not
                Deepgram's hosted Whisper, which is OpenAI's model and counted as Whisper. Text to speech:
                Aura's languages
-  AssemblyAI   speech-to-text: the languages named in Universal-2's accuracy table. The page says Universal-2
-               supports 99 languages but lists them only in a table drawn by script, which can't be read,
-               so the 83 named in the accuracy table are counted
+  AssemblyAI   speech-to-text: the languages listed for AssemblyAI-STT-3.7, the current model, and Universal-2,
+               which takes the languages STT-3.7 doesn't. The error rates are Universal-2's
   Speechmatics speech-to-text: the transcription languages (not the bilingual packs, whose languages are
                listed singly). Its text-to-speech, in preview with English voices only, isn't counted
 
@@ -44,7 +43,7 @@ META = {  # indicator: (source, url)
     "tts_elevenlabs": ("ElevenLabs text-to-speech (Eleven v4, Eleven v3)", ELEVEN_TTS_V4),
     "asr_deepgram": ("Deepgram speech-to-text (Nova-3, Nova-2)", DEEPGRAM_STT),
     "tts_deepgram": ("Deepgram Aura text-to-speech", DEEPGRAM_TTS),
-    "asr_assemblyai": ("AssemblyAI speech-to-text (Universal-2)", ASSEMBLY),
+    "asr_assemblyai": ("AssemblyAI speech-to-text (STT-3.7, Universal-2)", ASSEMBLY),
     "asr_speechmatics": ("Speechmatics speech-to-text", SPEECHMATICS),
 }
 
@@ -145,18 +144,27 @@ def deepgram() -> tuple[set[str], set[str], int, int]:
 
 
 def assemblyai() -> tuple[set[str], int]:
-    text = section(md(ASSEMBLY), "## Universal-2", "## Unsupported feature behavior")
-    names = []
-    for block in re.findall(r"> \[accordion\][^\n]*\n>\s*\n((?:>[^\n]*\n?)+)", text):
-        names += [n.strip() for n in re.sub(r"^>\s?", "", block, flags=re.M).replace("\n", " ").split(",")]
-    names = [re.sub(r"\s*\(Farsi\)$", "", n) for n in names if n]
+    """The languages listed for either model ("* Spanish (`es`)"): Universal-2's, and AssemblyAI-STT-3.7's, which
+    has a few more. Regional English has the code of the country too (en_au) and is English; Swiss German (de_ch)
+    is read by its name. The accuracy groups below them name only some of the languages."""
+    page = md(ASSEMBLY)
+    lists = [section(page, "## AssemblyAI-STT", "\n## "), section(page, "## Universal-2", "### Accuracy metrics")]
+    pairs = {(n, c) for text in lists for n, c in re.findall(r"^\*\s+(.+?)\s+\(`([a-z_]+)`\)", text, flags=re.M) if not c.startswith("en_")}
+    said = [int(n) for text in lists for n in re.findall(r"supports (?:the following )?(\d+) languages", text)]
+    if len(said) != len(lists):
+        raise RuntimeError("asr_assemblyai: the page no longer says how many languages each model has")
+    for text, n in zip(lists, said):
+        got = len({c for c in re.findall(r"^\*\s+.+?\(`([a-z_]+)`\)", text, flags=re.M) if not c.startswith("en_")})
+        if got < n:
+            raise RuntimeError(f"asr_assemblyai: the page says {n} languages but lists {got}; has it changed?")
     wer = WER.setdefault("asr_assemblyai_wer", {})
-    for head, block in re.findall(r"> \[accordion\]([^\n]*)\n>\s*\n((?:>[^\n]*\n?)+)", text):
+    for head, block in re.findall(r"> \[accordion\]([^\n]*)\n>\s*\n((?:>[^\n]*\n?)+)", section(page, "### Accuracy metrics", "\n## ")):
         b = band(head)
         for n in re.sub(r"^>\s?", "", block, flags=re.M).replace("\n", " ").split(","):
             for c in named([re.sub(r"\s*\(Farsi\)$", "", n.strip())], "asr_assemblyai_wer", speech=True) if b and n.strip() else ():
                 wer[c] = b
-    return named(names, "asr_assemblyai", speech=True), len(names)
+    have = by_codes([(n, c) for n, c in sorted(pairs) if "_" not in c], "asr_assemblyai")
+    return have | named([n for n, c in sorted(pairs) if "_" in c], "asr_assemblyai", speech=True), len({c for _, c in pairs})
 
 
 def speechmatics() -> tuple[set[str], int]:

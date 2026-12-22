@@ -1,5 +1,6 @@
 // The app: its modules, run in this order (ltdi/build_site.py joins them into one script)
 import './core.js';
+import './names.js';
 import './opportunities.js';
 import './ranking.js';
 import './language.js';

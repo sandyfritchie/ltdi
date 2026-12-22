@@ -10,7 +10,7 @@ asr_amazon,speech_input,consumer,Transcribe,Speech-to-text,amazon,,,,,,yes
 asr_youtube,speech_input,consumer,YouTube,Automatic captions,google,,,,,,
 asr_elevenlabs,speech_input,consumer,Scribe,Speech-to-text,elevenlabs,,,,,"ElevenLabs's published word error rate band per language (its midpoint) (shown on language pages, not scored: it was measured by the provider)",yes
 asr_deepgram,speech_input,consumer,Nova,Speech-to-text,deepgram,,,,,"GigaSpeechBench error rate for Nova-3 (SpeechColab, 2026)",yes
-asr_assemblyai,speech_input,consumer,Universal-2,Speech-to-text,assemblyai,,,,,"AssemblyAI's published word error rate band per language (its midpoint) (shown on language pages, not scored: it was measured by the provider)",yes
+asr_assemblyai,speech_input,consumer,"STT-3.7, Universal-2",Speech-to-text,assemblyai,,,,,"AssemblyAI's published word error rate band per language (its midpoint) (shown on language pages, not scored: it was measured by the provider)",yes
 asr_speechmatics,speech_input,consumer,Speechmatics,Speech-to-text,speechmatics,,,,,,yes
 asr_xai,speech_input,consumer,Grok,Speech-to-text,xai,,,,,,yes
 asr_mistral,speech_input,consumer,Voxtral,Speech-to-text,mistral,,,,,,yes

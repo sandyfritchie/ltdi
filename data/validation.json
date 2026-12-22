@@ -23,11 +23,11 @@
     "group": 1,
     "label": "1 · The Scraping-Bys",
     "n": 194,
-    "median_ltdi": 0.28,
+    "median_ltdi": 0.279,
     "tiers": {
      "h": 4,
-     "m": 16,
-     "lc": 137,
+     "m": 15,
+     "lc": 138,
      "lk": 29,
      "lo": 6,
      "ld": 1,
@@ -38,11 +38,11 @@
     "group": 2,
     "label": "2 · The Hopefuls",
     "n": 18,
-    "median_ltdi": 0.615,
+    "median_ltdi": 0.608,
     "tiers": {
      "h": 2,
-     "m": 8,
-     "lc": 8
+     "m": 7,
+     "lc": 9
     }
    },
    {
@@ -51,8 +51,8 @@
     "n": 26,
     "median_ltdi": 0.819,
     "tiers": {
-     "vh": 3,
-     "h": 15,
+     "vh": 2,
+     "h": 16,
      "m": 6,
      "lc": 2
     }
@@ -100,7 +100,7 @@
    {
     "code": "prs",
     "name": "Dari",
-    "ltdi": 0.637,
+    "ltdi": 0.6361,
     "rank": 73,
     "tier": "m",
     "other": 0,
@@ -109,8 +109,8 @@
    {
     "code": "mni",
     "name": "Meiteilon (Manipuri)",
-    "ltdi": 0.3979,
-    "rank": 129,
+    "ltdi": 0.3969,
+    "rank": 128,
     "tier": "lc",
     "other": 0,
     "gap": 0.504
@@ -127,8 +127,8 @@
    {
     "code": "brx",
     "name": "Bodo",
-    "ltdi": 0.3404,
-    "rank": 147,
+    "ltdi": 0.3403,
+    "rank": 146,
     "tier": "lc",
     "other": 0,
     "gap": 0.496
@@ -136,7 +136,7 @@
    {
     "code": "lus",
     "name": "Mizo",
-    "ltdi": 0.3149,
+    "ltdi": 0.3117,
     "rank": 163,
     "tier": "lc",
     "other": 0,
@@ -145,16 +145,7 @@
    {
     "code": "bem",
     "name": "Bemba",
-    "ltdi": 0.2937,
-    "rank": 173,
-    "tier": "lc",
-    "other": 0,
-    "gap": 0.484
-   },
-   {
-    "code": "shn",
-    "name": "Shan",
-    "ltdi": 0.293,
+    "ltdi": 0.2915,
     "rank": 174,
     "tier": "lc",
     "other": 0,
@@ -170,10 +161,19 @@
     "gap": 0.483
    },
    {
+    "code": "shn",
+    "name": "Shan",
+    "ltdi": 0.2899,
+    "rank": 175,
+    "tier": "lc",
+    "other": 0,
+    "gap": 0.483
+   },
+   {
     "code": "dag",
     "name": "Dagbani",
     "ltdi": 0.2842,
-    "rank": 181,
+    "rank": 180,
     "tier": "lc",
     "other": 0,
     "gap": 0.481
@@ -181,8 +181,8 @@
    {
     "code": "mag",
     "name": "Magahi",
-    "ltdi": 0.285,
-    "rank": 180,
+    "ltdi": 0.2837,
+    "rank": 181,
     "tier": "lc",
     "other": 0,
     "gap": 0.481
@@ -191,7 +191,7 @@
     "code": "awa",
     "name": "Awadhi",
     "ltdi": 0.2689,
-    "rank": 197,
+    "rank": 196,
     "tier": "lc",
     "other": 0,
     "gap": 0.474
@@ -209,7 +209,7 @@
     "code": "dga",
     "name": "Southern Dagaare",
     "ltdi": 0.251,
-    "rank": 211,
+    "rank": 209,
     "tier": "lc",
     "other": 0,
     "gap": 0.469
@@ -217,11 +217,11 @@
    {
     "code": "kac",
     "name": "Kachin",
-    "ltdi": 0.2518,
-    "rank": 209,
+    "ltdi": 0.2493,
+    "rank": 213,
     "tier": "lc",
     "other": 0,
-    "gap": 0.469
+    "gap": 0.468
    },
    {
     "code": "nyn",
@@ -235,7 +235,7 @@
    {
     "code": "kam",
     "name": "Kamba",
-    "ltdi": 0.2377,
+    "ltdi": 0.2353,
     "rank": 220,
     "tier": "lc",
     "other": 0,
@@ -251,19 +251,19 @@
     "gap": 0.464
    },
    {
-    "code": "fon",
-    "name": "Fon",
-    "ltdi": 0.2346,
-    "rank": 222,
+    "code": "gsw",
+    "name": "Swiss German",
+    "ltdi": 0.2325,
+    "rank": 223,
     "tier": "lc",
     "other": 0,
     "gap": 0.464
    },
    {
-    "code": "gsw",
-    "name": "Swiss German",
-    "ltdi": 0.2325,
-    "rank": 225,
+    "code": "fon",
+    "name": "Fon",
+    "ltdi": 0.231,
+    "rank": 226,
     "tier": "lc",
     "other": 0,
     "gap": 0.463
@@ -280,8 +280,8 @@
    {
     "code": "ach",
     "name": "Acoli",
-    "ltdi": 0.2244,
-    "rank": 234,
+    "ltdi": 0.2239,
+    "rank": 233,
     "tier": "lc",
     "other": 0,
     "gap": 0.46
@@ -298,20 +298,20 @@
    {
     "code": "mww",
     "name": "Hmong Daw",
-    "ltdi": 0.2231,
-    "rank": 236,
+    "ltdi": 0.2203,
+    "rank": 238,
     "tier": "lc",
     "other": 0,
-    "gap": 0.459
+    "gap": 0.458
    },
    {
     "code": "yua",
     "name": "Yucatec Maya",
-    "ltdi": 0.2194,
-    "rank": 240,
+    "ltdi": 0.2158,
+    "rank": 243,
     "tier": "lc",
     "other": 0,
-    "gap": 0.457
+    "gap": 0.455
    },
    {
     "code": "iba",
@@ -332,22 +332,22 @@
     "gap": 0.454
    },
    {
-    "code": "lua",
-    "name": "Luba-Lulua",
-    "ltdi": 0.2071,
-    "rank": 254,
+    "code": "dar",
+    "name": "Dargwa",
+    "ltdi": 0.2057,
+    "rank": 255,
     "tier": "lc",
     "other": 0,
     "gap": 0.451
    },
    {
-    "code": "dar",
-    "name": "Dargwa",
-    "ltdi": 0.2057,
-    "rank": 256,
+    "code": "hil",
+    "name": "Hiligaynon",
+    "ltdi": 0.2047,
+    "rank": 258,
     "tier": "lc",
     "other": 0,
-    "gap": 0.45
+    "gap": 0.449
    }
   ],
   "source": "https://aclanthology.org/2020.acl-main.560/",
