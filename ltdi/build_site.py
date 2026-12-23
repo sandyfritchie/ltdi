@@ -204,88 +204,100 @@ def udhr_audio() -> dict[str, dict]:
     return out
 
 
+def _has(f: dict | None) -> bool:
+    """Whether a fact says the language has it."""
+    v = (f or {}).get("value")
+    if v is None or isinstance(v, str):
+        return bool(v)
+    return v < 100 if f.get("unit") == "% WER" else v > 0
+
+
 def coverage(scores: dict) -> dict:
     """How many of the ranked languages each source covers, for the About page: a value missing from
     a language's page usually means its source doesn't cover the language.
 
     {"n": ranked languages, "meta": [[label, count], ...], "data": [[label, count], ...],
-     "tech": [[technology label, any service, [[service, provider, role, count, entries], ...]], ...]}
-    entries: how many entries the service's own list has, where known (data/list_entries.json), since a
-    list often has several for one language (English (India), English (UK)), so it's 0 where unknown"""
-    from collections import Counter
+     "tech": [[technology label, any service, [[service, provider, role, count, entries], ...]], ...],
+     "quality": {technology: [listed, measured]}}"""
     ranked = [l for l in scores["languages"] if not l.get("extinct")]
-    codes = {l["code"] for l in ranked}
-    facts = scores["facts"]
-
-    def has(f: dict) -> bool:
-        v = f.get("value")
-        if v is None or isinstance(v, str):
-            return bool(v)
-        return v < 100 if f.get("unit") == "% WER" else v > 0
-
-    count = Counter(ind for c in codes for ind, f in facts.get(c, {}).items() if has(f))
+    facts = {l["code"]: scores["facts"].get(l["code"], {}) for l in ranked}
+    count = Counter(ind for fs in facts.values() for ind, f in fs.items() if _has(f))
     dims = scores["config"]["dimensions"]
     svc = {x["id"]: x for x in scores["services"]}
+    return {"n": len(ranked), "meta": _profile_coverage(ranked, count),
+            "data": [[i["label"], count[k]] for k, i in dims["data"]["indicators"].items()],
+            "tech": _service_coverage(ranked, facts, count, dims["tech"]["technologies"], svc),
+            "quality": _quality_coverage(facts, dims["tech"]["technologies"], svc)}
+
+
+def _service_ids(t: dict) -> list[str]:
+    return [*t.get("consumer", []), *t.get("open", []), *(t.get("regional") or [])]
+
+
+def _service_coverage(ranked: list[dict], facts: dict, count: Counter, techs: dict, svc: dict) -> list:
+    """Each technology's services. entries: how many entries the service's own list has, where known
+    (data/list_entries.json), since a list often has several for one language (English (India), English (UK)),
+    so it's 0 where unknown."""
+    entries = _read("list_entries.json", {})
     tech = []
-    entries = json.loads((DATA / "list_entries.json").read_text(encoding="utf-8")) if (DATA / "list_entries.json").exists() else {}
-    for key, t in dims["tech"]["technologies"].items():
+    for key, t in techs.items():
         if "indicator" in t:  # locale data: CLDR's coverage, and SIL's locales where CLDR has none
             also = (t.get("also") or {}).get("indicator")
             rows = [["Unicode CLDR", "", "quality", count[t["indicator"]], 0]]
             if also:
                 rows.append(["SIL Locale Data Repository (SLDR)", "SIL", "quality", count[also], 0])
-            anyc = sum(1 for c in codes if any(has(facts.get(c, {}).get(i) or {}) for i in (t["indicator"], also) if i))
-            tech.append([t["label"], anyc, rows])
+            tech.append([t["label"], sum(1 for fs in facts.values() if _has(fs.get(t["indicator"])) or _has(fs.get(also))), rows])
             continue
-        ids = [*t.get("consumer", []), *t.get("open", []), *(t.get("regional") or [])]
-        rows = [[svc[i]["name"], svc[i]["provider"], "regional" if i in (t.get("regional") or []) else svc[i]["role"], count[i],
-                 entries.get(i, 0)] for i in ids if i in svc]
+        regional = t.get("regional") or []
+        rows = [[svc[i]["name"], svc[i]["provider"], "regional" if i in regional else svc[i]["role"], count[i], entries.get(i, 0)]
+                for i in _service_ids(t) if i in svc]
         rows += [[svc[i]["name"] if i in svc else i, svc.get(i, {}).get("provider", ""), "quality", count[i], 0]
                  for i in (t.get("measured") or {})]
         # any service: as the Charts count it, from each language's level
         anyc = sum(1 for l in ranked if l["levels"].get(key, "none") != "none")
         tech.append([t["label"], anyc, sorted(rows, key=lambda r: -r[3])])
+    return tech
 
-    geo_points = set()
-    if (DATA / "world_languages.json").exists():
-        geo_points = {p[0] for p in json.loads((DATA / "world_languages.json").read_text(encoding="utf-8"))}
-    areas = json.loads((DATA / "areas.json").read_text(encoding="utf-8"))["paths"] if (DATA / "areas.json").exists() else {}
-    census = {r["language"] for r in read_csv(DATA / "census_languages.csv")} \
-        if (DATA / "census_languages.csv").exists() else set()
-    doc = json.loads((DATA / "documentation.json").read_text(encoding="utf-8")) if (DATA / "documentation.json").exists() else {}
-    meta = [
-        ["Speaker count (LinguaMeta, fallback Wikipedia)", sum(1 for l in ranked if l.get("speakers"))],
-        ["Script (LinguaMeta, fallback QQ)", sum(1 for l in ranked if l.get("script_names"))],
-        ["Endonym (LinguaMeta, CLDR, SLDR, Wikidata, Wikipedia)", sum(1 for l in ranked if l.get("autonym"))],
+
+def _profile_coverage(ranked: list[dict], count: Counter) -> list:
+    codes = {l["code"] for l in ranked}
+    having = lambda k: sum(1 for l in ranked if l.get(k))
+    within = lambda have: len(codes & set(have))
+    census = read_csv(DATA / "census_languages.csv") if (DATA / "census_languages.csv").exists() else []
+    return [
+        ["Speaker count (LinguaMeta, fallback Wikipedia)", having("speakers")],
+        ["Script (LinguaMeta, fallback QQ)", having("script_names")],
+        ["Endonym (LinguaMeta, CLDR, SLDR, Wikidata, Wikipedia)", having("autonym")],
         ["Unicode script encoding (not scored)", count["script_encoded"]],
-        ["Endangerment level (LinguaMeta, fallback Glottolog)", sum(1 for l in ranked if l.get("endangerment"))],
-        ["Map location (LinguaMeta, fallback Glottolog)", len(codes & geo_points)],
-        ["Area on the map (Glottography)", len(codes & set(areas))],
-        ["Linguistic documentation (Glottolog, Lexibank, WALS, Grambank, PHOIBLE, UniMorph, Wiktionary; not scored)", len(codes & set(doc))],
-        ["Census diaspora speakers (UNSD, US, UK, Brazil, Australia, Canada)", len(codes & census)],
-        ["Writing sample (UDHR in XML, Wikisource, Tatoeba, Wikipedia)", len(codes & set(udhr_samples()))],
-        ["UDHR Article 1 recording (Wikimedia Commons)", len(codes & set(udhr_audio()))],
+        ["Endangerment level (LinguaMeta, fallback Glottolog)", having("endangerment")],
+        ["Map location (LinguaMeta, fallback Glottolog)", within(p[0] for p in _read("world_languages.json", []))],
+        ["Area on the map (Glottography)", within(_read("areas.json", {"paths": {}})["paths"])],
+        ["Linguistic documentation (Glottolog, Lexibank, WALS, Grambank, PHOIBLE, UniMorph, Wiktionary; not scored)",
+         within(_read("documentation.json", {}))],
+        ["Census diaspora speakers (UNSD, US, UK, Brazil, Australia, Canada)", within(r["language"] for r in census)],
+        ["Writing sample (UDHR in XML, Wikisource, Tatoeba, Wikipedia)", within(udhr_samples())],
+        ["UDHR Article 1 recording (Wikimedia Commons)", within(udhr_audio())],
     ]
-    # how many languages have a technology listed, against how many have an independent measure of its quality (any
-    # age; a published result from someone other than the provider), for the About page's caveats
-    # (LTDI's own evaluations count too)
+
+
+def _quality_coverage(facts: dict, techs: dict, svc: dict) -> dict[str, list[int]]:
+    """How many languages have a technology listed, against how many have an independent measure of its quality
+    (any age; a published result from someone other than the provider, LTDI's own evaluations included), for the
+    About page's caveats."""
     from .quality import evaluations
     evaluated: dict[str, set] = defaultdict(set)
     for r in evaluations():
         evaluated[r["technology"]].add(r["language"])
-    quality = {}
-    for key, t in dims["tech"]["technologies"].items():
+    out = {}
+    for key, t in techs.items():
         if "indicator" in t:
             continue
-        ids = [*t.get("consumer", []), *t.get("open", []), *(t.get("regional") or [])]
+        ids = _service_ids(t)
         measures = [svc[i]["quality"] for i in ids if i in svc and svc[i].get("quality") and svc[i].get("quality_by") == "independent"]
         measures += [i for i in (t.get("measured") or {}) if svc.get(i, {}).get("quality_by") == "independent"]
-        listed = sum(1 for c in codes if any(has(facts.get(c, {}).get(i) or {}) for i in ids))
-        measured = sum(1 for c in codes if c in evaluated.get(key, ()) or any((facts.get(c, {}).get(i) or {}).get("value") is not None for i in measures))
-        quality[key] = [listed, measured]
-    return {"n": len(codes), "meta": meta,
-            "data": [[i["label"], count[k]] for k, i in dims["data"]["indicators"].items()],
-            "tech": tech, "quality": quality}
+        out[key] = [sum(1 for fs in facts.values() if any(_has(fs.get(i)) for i in ids)),
+                    sum(1 for c, fs in facts.items() if c in evaluated[key] or any((fs.get(i) or {}).get("value") is not None for i in measures))]
+    return out
 
 
 def _country_name(code: str) -> str:

@@ -29,13 +29,6 @@ SHORT_NAMES = {"HK": "Hong Kong", "MO": "Macao", "MM": "Myanmar", "PS": "Palesti
 
 # UN M49 region codes used in LinguaMeta's locales.json
 REGIONS = {"002": "Africa", "019": "Americas", "142": "Asia", "150": "Europe", "009": "Oceania"}
-SOUTH_ASIA = "034"  # M49 Southern Asia
-
-
-def region_group(region: str | None, subregion: str | None) -> str | None:
-    """A language's home region: the M49 statistical region of its main country (its sub-regions are worked out
-    from its countries when the site is built: ltdi/regions.py)."""
-    return region
 
 
 def overrides() -> dict[str, dict]:
@@ -200,7 +193,7 @@ def load_language(code: str, locales: dict[str, dict], d: dict) -> dict:
             for c, n in top
         ],
         "region": next(
-            (region_group(locales[c]["region"], locales[c]["subregion"])
+            (locales[c]["region"]
              for c, _ in top if locales.get(c, {}).get("region")),
             None,
         ),
@@ -242,7 +235,7 @@ def apply_overrides(lang: dict, row: dict, locales: dict[str, dict]) -> None:
                                       "speakers": int(n) if n else None})
         if not row.get("speakers"):
             lang["speakers"] = sum(c["speakers"] or 0 for c in lang["countries"]) or None
-        lang["region"] = next((region_group(locales[c["code"]]["region"], locales[c["code"]]["subregion"])
+        lang["region"] = next((locales[c["code"]]["region"]
                                for c in lang["countries"] if locales.get(c["code"], {}).get("region")), lang["region"])
     if row.get("speakers") not in (None, "", "-") or re.search(r":\d", row.get("countries") or ""):
         # a corrected figure: where it comes from is in the row's reason
@@ -389,121 +382,160 @@ def records() -> dict[str, dict]:
     return out
 
 
+class _Sources:
+    """Everything main() draws on beyond LinguaMeta's own record of each language, read once."""
+
+    def __init__(self):
+        from . import glottolog
+        self.locales, self.recs, self.over = _locales(), records(), overrides()
+        self.macros, self.endonyms, self.more_scripts, self.held = macrolanguages(), autonyms(), sil_scripts(), held_scripts()
+        self.wiki, self.l2, self.qq = (_by_code(f) for f in ("wikipedia_speakers.csv", "wikipedia_l2.csv", "qq.csv"))
+        self.reviewed = endangerment_overrides()
+        self.levels = endangerment() | self.reviewed
+        self.aes, self.glotto_countries, self.iso_gc = glottolog.aes(), glottolog.countries(), glottolog.iso_to_glottocode()
+        self.classification, self.suspect = glottolog.classification(), glottolog.suspect
+        self.absorbed: dict[str, list[str]] = {}  # a language's codes scored under it
+        for m, unit in absorbed_by().items():
+            self.absorbed.setdefault(unit, []).append(m)
+
+    def population(self, code: str) -> float:
+        return self.recs.get(code, {}).get("total_population") or 0
+
+    def member_glottocode(self, code: str) -> str | None:
+        r = self.recs.get(code, {})
+        return r.get("glottocode") or self.iso_gc.get(r.get("iso_639_3_code") or "")
+
+
+def _by_code(name: str) -> dict[str, dict]:
+    return {r["code"]: r for r in read_csv(DATA / name)} if (DATA / name).exists() else {}
+
+
+def drop_uninhabited(lang: dict) -> None:
+    """Uninhabited places (Bouvet Island, Antarctica, the US's minor outlying islands) aren't where a language
+    is spoken: their speakers come off the total too."""
+    gone = sum(c.get("speakers") or 0 for c in lang["countries"] if c["code"] in NOT_PLACES)
+    lang["countries"] = [c for c in lang["countries"] if c["code"] not in NOT_PLACES]
+    if gone and lang.get("speakers"):
+        lang["speakers"] = max(0, lang["speakers"] - gone) or None
+
+
+def add_scripts(lang: dict, more: list[str], src: dict) -> None:
+    """SIL's scripts for it, after its own."""
+    if any(sc not in lang["scripts"] for sc in more):
+        src["scripts"].append("sil")
+    lang["scripts"] = lang["scripts"] + [sc for sc in more if sc not in lang["scripts"]]
+    lang["script_names"] = [SCRIPT.get(sc, sc.title()) for sc in lang["scripts"]]
+
+
+def add_autonyms(lang: dict, e: dict) -> None:
+    """Its name for itself, in its main script and any others (e: its row of autonyms())."""
+    if "source" in e:  # an empty one: none in its main script was found
+        lang["autonym"] = e["autonym"] or None
+        if lang["autonym"]:
+            lang["autonym_source"] = [e["source"], e["url"]]
+    others = e.get("others") or {}
+    if others:  # and in its other scripts, in their order: српски · srpski
+        more = [[sc, others[sc]["autonym"]] for sc in lang["scripts"][1:] if sc in others]
+        if lang["autonym"]:
+            lang["autonyms"] = [[lang["scripts"][0], lang["autonym"]]] + more
+        elif more:  # none in its main script: its name in the others alone (Lhomi ल्होमी)
+            lang["autonyms"] = more
+            lang["autonym"], lang["autonym_source"] = more[0][1], [others[more[0][0]]["source"], others[more[0][0]]["url"]]
+    if lang.get("autonyms"):
+        lang["autonyms_source"] = {sc: [others[sc]["source"], others[sc]["url"]] for sc, _ in lang["autonyms"][1:]}
+
+
+def add_glottocode(lang: dict, members: list[str], ctx: _Sources) -> None:
+    if not lang["glottocode"] and lang.get("iso_639_3") in ctx.iso_gc:
+        lang["glottocode"] = ctx.iso_gc[lang["iso_639_3"]]
+    if not lang["glottocode"] and members:
+        # a macrolanguage scored as the language vendors mean by it takes that language's glottocode
+        # (Azerbaijani North Azerbaijani's), the most-spoken one where it absorbs more than one
+        lang["glottocode"] = ctx.member_glottocode(max(members, key=ctx.population))
+
+
+def add_glottolog_countries(lang: dict, row: dict, src: dict, ctx: _Sources) -> None:
+    """The countries Glottolog lists that LinguaMeta doesn't, without a count (Northern Sami's Sweden and
+    Finland, Hausa's Niger): where it's spoken, for the map and country pages. Not where an override gives the
+    whole list, nor for constructed languages, which have no homeland (Glottolog lists Esperanto in Poland, where
+    it was created)."""
+    artificial = (ctx.classification.get(lang.get("glottocode") or "") or [""])[0] == "arti1236"
+    if artificial or (row.get("countries") and not row["countries"].startswith("+")):
+        return
+    have = {c["code"] for c in lang["countries"]}
+    for cc in ctx.glotto_countries.get(lang.get("glottocode") or "", []):
+        if cc not in have and cc not in NOT_PLACES and len(cc) == 2:
+            lang["countries"].append({"code": cc, "name": COUNTRY.get(cc) or ctx.locales.get(cc, {}).get("name", cc),
+                                      "speakers": None, "source": "glottolog"})
+            have.add(cc)
+            if "glottolog" not in src["countries"]:
+                src["countries"].append("glottolog")
+
+
+def vitality(lang: dict, members: list[str], ctx: _Sources) -> tuple[str, str]:
+    """(endangerment level, where it's from): a reviewed one, LinguaMeta's, Glottolog's, or a member's."""
+    code = lang["code"]
+    level, source = ctx.levels.get(code, ""), "review" if code in ctx.reviewed else "linguameta"
+    if not level and lang.get("glottocode") in ctx.aes:
+        g_level, comment = ctx.aes[lang["glottocode"]]
+        # An assessment that seems to rest on a variety or community is held for review
+        if not ctx.suspect(comment, lang.get("iso_639_3"), lang["name"]):
+            level, source = g_level, "glottolog"
+    if not level:
+        # A macrolanguage with no level of its own takes its most-spoken member's
+        # (Guarani from Paraguayan Guarani, Kongo from Koongo, Fulah from Pulaar/Adamawa Fulfulde)
+        for m in sorted(members, key=lambda m: -ctx.population(m)):
+            level = ctx.levels.get(m) or (ctx.aes.get(ctx.member_glottocode(m)) or ("", ""))[0]
+            if level:
+                source = "member"
+                break
+    if level == "extinct" and lang["speakers"]:
+        level, new_source = recorded_speakers(level, ctx.aes.get(lang.get("glottocode")), lang)
+        source = new_source or source
+    return level, source
+
+
+def build_language(code: str, ctx: _Sources) -> dict:
+    """One language: LinguaMeta's record, corrected (config/language_overrides.csv) and filled in from the
+    other sources."""
+    lang, row = load_language(code, ctx.locales, ctx.recs[code]), ctx.over.get(code, {})
+    # where the countries and scripts came from, for the language page's Sources (in the order they're added)
+    src = {"countries": ["linguameta"] if lang["countries"] else [], "scripts": ["linguameta"] if lang["scripts"] else []}
+    for k in ("countries", "scripts"):
+        if row.get(k):
+            src[k] = ([] if k == "scripts" or not row[k].startswith("+") else src[k]) + ["correction"]
+    lang["name"] = row.get("name") or lang["name"] or code
+    lang["note"] = row.get("note") or ctx.macros.get(code, {}).get("note") or ""
+    apply_overrides(lang, row, ctx.locales)
+    drop_uninhabited(lang)
+    if lang["scripts"] and code in ctx.more_scripts:
+        add_scripts(lang, ctx.more_scripts[code], src)
+    add_autonyms(lang, ctx.endonyms.get(code, {}))
+    members = ctx.absorbed.get(code) or lang.get("members") or []
+    add_glottocode(lang, members, ctx)
+    if not lang["speakers"] and row.get("speakers") != "-" and code in ctx.wiki:
+        add_wikipedia_count(lang, ctx.wiki[code])
+    if code in ctx.l2 and not row.get("speakers"):  # not where an override gives a reviewed count
+        add_second_language(lang, ctx.l2[code])
+    add_glottolog_countries(lang, row, src, ctx)
+    level, source = vitality(lang, members, ctx)
+    add_endangerment(lang, level)
+    if lang["endangerment"] or lang["extinct"]:
+        lang["endangerment_source"] = source
+    if code in ctx.qq:
+        add_qq(lang, ctx.qq[code], code in ctx.held)
+        if lang.get("script_source") == "qq":
+            src["scripts"] = ["qq"]
+    lang["fact_sources"] = {k: v for k, v in src.items() if v and lang[k]}
+    lang["alt_names"] = alt_names(code, lang["name"], ctx.recs, ctx.absorbed.get(code, []))
+    return lang
+
+
 def main() -> None:
-    locales = _locales()
     COUNTRY.update(country_names())
     SCRIPT.update(script_names())
-    recs, over, macros, endonyms, more_scripts = records(), overrides(), macrolanguages(), autonyms(), sil_scripts()
-    wiki = {}
-    if (DATA / "wikipedia_speakers.csv").exists():
-        wiki = {r["code"]: r for r in read_csv(DATA / "wikipedia_speakers.csv")}
-    l2 = {}
-    if (DATA / "wikipedia_l2.csv").exists():
-        l2 = {r["code"]: r for r in read_csv(DATA / "wikipedia_l2.csv")}
-    qq = {}
-    if (DATA / "qq.csv").exists():
-        qq = {r["code"]: r for r in read_csv(DATA / "qq.csv")}
-    held = held_scripts()
-    reviewed = endangerment_overrides()
-    levels = endangerment() | reviewed
-    from .glottolog import aes, classification, countries as glotto_countries, iso_to_glottocode, suspect
-    glotto = aes()
-    g_countries = glotto_countries()
-    iso_gc = iso_to_glottocode()
-    members: dict[str, list[str]] = {}
-    for m, unit in absorbed_by().items():
-        members.setdefault(unit, []).append(m)
-    langs = []
-    for code in scope(recs):
-        lang = load_language(code, locales, recs[code])
-        row = over.get(code, {})
-        # where the countries and scripts came from, for the language page's Sources (in the order they're added)
-        src = {"countries": ["linguameta"] if lang["countries"] else [], "scripts": ["linguameta"] if lang["scripts"] else []}
-        for k in ("countries", "scripts"):
-            if row.get(k):
-                src[k] = ([] if k == "scripts" or not row[k].startswith("+") else src[k]) + ["correction"]
-        lang["name"] = row.get("name") or lang["name"] or code
-        lang["note"] = row.get("note") or macros.get(code, {}).get("note") or ""
-        apply_overrides(lang, row, locales)
-        # uninhabited places (Bouvet Island, Antarctica, the US's minor outlying islands) aren't where a
-        # language is spoken: their speakers come off the total too
-        gone = sum(c.get("speakers") or 0 for c in lang["countries"] if c["code"] in NOT_PLACES)
-        lang["countries"] = [c for c in lang["countries"] if c["code"] not in NOT_PLACES]
-        if gone and lang.get("speakers"):
-            lang["speakers"] = max(0, lang["speakers"] - gone) or None
-        if lang["scripts"] and code in more_scripts:  # SIL's, after its own
-            if any(sc not in lang["scripts"] for sc in more_scripts[code]):
-                src["scripts"].append("sil")
-            lang["scripts"] = lang["scripts"] + [sc for sc in more_scripts[code] if sc not in lang["scripts"]]
-            lang["script_names"] = [SCRIPT.get(sc, sc.title()) for sc in lang["scripts"]]
-        e = endonyms.get(code, {})
-        if "source" in e:  # an empty one: none in its main script was found
-            lang["autonym"] = e["autonym"] or None
-            if lang["autonym"]:
-                lang["autonym_source"] = [e["source"], e["url"]]
-        if e.get("others"):  # and in its other scripts, in their order: српски · srpski
-            more = [[sc, e["others"][sc]["autonym"]] for sc in lang["scripts"][1:] if sc in e["others"]]
-            if lang["autonym"]:
-                lang["autonyms"] = [[lang["scripts"][0], lang["autonym"]]] + more
-            elif more:  # none in its main script: its name in the others alone (Lhomi ल्होमी)
-                lang["autonyms"] = more
-                lang["autonym"], lang["autonym_source"] = more[0][1], [e["others"][more[0][0]]["source"], e["others"][more[0][0]]["url"]]
-        if lang.get("autonyms"):
-            lang["autonyms_source"] = {sc: [e["others"][sc]["source"], e["others"][sc]["url"]] for sc, _ in lang["autonyms"][1:]}
-        macro_members = members.get(code) or lang.get("members") or []
-        if not lang["glottocode"] and lang.get("iso_639_3") in iso_gc:
-            lang["glottocode"] = iso_gc[lang["iso_639_3"]]
-        if not lang["glottocode"] and macro_members:
-            # a macrolanguage scored as the language vendors mean by it takes that language's glottocode
-            # (Azerbaijani North Azerbaijani's), the most-spoken one where it absorbs more than one
-            m = max(macro_members, key=lambda m: recs.get(m, {}).get("total_population") or 0)
-            lang["glottocode"] = recs.get(m, {}).get("glottocode") or iso_gc.get(recs.get(m, {}).get("iso_639_3_code") or "")
-        if not lang["speakers"] and row.get("speakers") != "-" and code in wiki:
-            add_wikipedia_count(lang, wiki[code])
-        if code in l2 and not row.get("speakers"):  # not where an override gives a reviewed count
-            add_second_language(lang, l2[code])
-        # the countries Glottolog lists that LinguaMeta doesn't, without a count (Northern Sami's Sweden and
-        # Finland, Hausa's Niger): where it's spoken, for the map and country pages. Not where an override
-        # gives the whole list
-        # Constructed languages have no homeland (Glottolog lists Esperanto in Poland, where it was created)
-        artificial = (classification().get(lang.get("glottocode") or "") or [""])[0] == "arti1236"
-        if not artificial and not (row.get("countries") and not row["countries"].startswith("+")):
-            have = {c["code"] for c in lang["countries"]}
-            for cc in g_countries.get(lang.get("glottocode") or "", []):
-                if cc not in have and cc not in NOT_PLACES and len(cc) == 2:
-                    lang["countries"].append({"code": cc, "name": COUNTRY.get(cc) or locales.get(cc, {}).get("name", cc),
-                                              "speakers": None, "source": "glottolog"})
-                    have.add(cc)
-                    if "glottolog" not in src["countries"]:
-                        src["countries"].append("glottolog")
-        level, source = levels.get(code, ""), "review" if code in reviewed else "linguameta"
-        if not level and lang.get("glottocode") in glotto:
-            g_level, comment = glotto[lang["glottocode"]]
-            # An assessment that seems to rest on a variety or community is held for review
-            if not suspect(comment, lang.get("iso_639_3"), lang["name"]):
-                level, source = g_level, "glottolog"
-        if not level and macro_members:
-            # A macrolanguage with no level of its own takes its most-spoken member's
-            # (Guarani from Paraguayan Guarani, Kongo from Koongo, Fulah from Pulaar/Adamawa Fulfulde)
-            for m in sorted(macro_members, key=lambda m: -(recs.get(m, {}).get("total_population") or 0)):
-                gc = recs.get(m, {}).get("glottocode") or iso_gc.get(recs.get(m, {}).get("iso_639_3_code") or "")
-                level = levels.get(m) or (glotto.get(gc) or ("", ""))[0]
-                if level:
-                    source = "member"
-                    break
-        if level == "extinct" and lang["speakers"]:
-            level, new_source = recorded_speakers(level, glotto.get(lang.get("glottocode")), lang)
-            source = new_source or source
-        add_endangerment(lang, level)
-        if lang["endangerment"] or lang["extinct"]:
-            lang["endangerment_source"] = source
-        if code in qq:
-            add_qq(lang, qq[code], code in held)
-            if lang.get("script_source") == "qq":
-                src["scripts"] = ["qq"]
-        lang["fact_sources"] = {k: v for k, v in src.items() if v and lang[k]}
-        lang["alt_names"] = alt_names(code, lang["name"], recs, members.get(code, []))
-        langs.append(lang)
+    ctx = _Sources()
+    langs = [build_language(code, ctx) for code in scope(ctx.recs)]
     DATA.mkdir(exist_ok=True)
     (DATA / "languages.json").write_text(json.dumps(langs, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"wrote {len(langs)} languages to data/languages.json")

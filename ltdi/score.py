@@ -464,108 +464,148 @@ def fill_from_members(by_lang: dict[str, dict[str, Record]], langs: list[dict], 
     return n
 
 
-def main() -> None:
-    cfg = load_config()
-    langs = json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
-    codes = [l["code"] for l in langs]
-    records = read_dir(DATA / "records", codes) + read_dir(DATA / "manual", codes)
-    stale = stale_quality(cfg)
-    by_lang: dict[str, dict[str, Record]] = defaultdict(dict)
-    for r in records:
-        if r.indicator not in stale:
-            by_lang[r.language][r.indicator] = r
-    for r in counted([r for r in records if r.indicator not in stale]):  # how good each service is, where measured
-        by_lang[r.language][r.indicator] = r
-    fill_from_members(by_lang, langs, cfg.get("macrolanguage", {}).get("fill_from_members", []))
-    # A spoken variety is scored, ranked and shown on its own records; what its speakers can use through the
-    # standard they write (Kölsch through German) only shapes its opportunities
-    effective = defaultdict(dict, {c: dict(f) for c, f in by_lang.items()})
-    inherit_written(effective, {l["code"]: l["name"] for l in langs}, cfg)
-    data_inds = set(cfg["dimensions"]["data"]["indicators"]) | {
-        s["narrowed_by"] for s in cfg["dimensions"]["data"]["indicators"].values() if s.get("narrowed_by")}
+def _data(name: str, default):
+    return json.loads((DATA / name).read_text(encoding="utf-8")) if (DATA / name).exists() else default
 
-    countries: dict[str, dict[str, float]] = defaultdict(dict)
+
+def country_values() -> dict[str, dict[str, float]]:
+    out: dict[str, dict[str, float]] = defaultdict(dict)
     if (DATA / "countries.csv").exists():
         for row in read_csv(DATA / "countries.csv"):
-            countries[row["country"]][row["indicator"]] = float(row["value"])
-    results = []
-    written, shared = written_standards(), shares_written_form()
-    for code in shared:  # its written form is the standard's, so the standard's written resources are its own
-        if code in effective:
-            by_lang[code] = effective[code]
-    # Part of the standard's score for what its readers can use only in part ([written_standard] partial):
-    # how far a variety's speakers already have it, for its opportunities' priority
-    partial = cfg.get("written_standard", {}).get("partial", {})
-    text_techs = set(cfg.get("written_standard", {}).get("technologies", []))
-    std_tech: dict[str, dict] = {}
-    names = {l["code"]: l["name"] for l in langs}
-    docs = json.loads((DATA / "documentation.json").read_text(encoding="utf-8")) if (DATA / "documentation.json").exists() else {}
-    for lang in langs:
-        code = lang["code"]
-        facts_l = by_lang.get(code, {})
-        s = score_language(facts_l, cfg)
-        eff = effective.get(code, {})
-        inherited_here = any(facts_l.get(i) is not f for i, f in eff.items())
-        std = written.get(code)
-        if std and std in by_lang and std not in std_tech:
-            std_tech[std] = score_language(by_lang[std], cfg)["dimensions"]["tech"]["indicators"]
-        floors = {t: round(share * std_tech[std][t], 3) for t, share in partial.items()
-                  if std in std_tech and std_tech[std].get(t)}
-        # Opportunities: technology gaps as speakers meet them (a Kölsch speaker isn't short of a keyboard: they
-        # type German), with cards for adapting the standard's translation and LLMs to the variety; data gaps
-        # and starter kits from the language's own records only. Everything shown and counted elsewhere is the
-        # language's own.
-        opp_facts = {i: f for i, f in eff.items() if i not in data_inds} | {i: f for i, f in facts_l.items() if i in data_inds}
-        # An extinct language keeps its page and scores but has no speakers to reach, so no opportunities
-        std_name = names.get(std) if inherited_here else None
-        opps = [] if lang.get("extinct") else rank(lang, find(opp_facts, own=facts_l if std_name else None,
-                                                              std_name=std_name, doc=docs.get(code)),
-                                                   s, opp_facts, floors)
-        if std_name:  # the standard's own text gaps (a service that lacks Arabic OCR) are the standard's cards, not the
-            # variety's: it keeps only the cards for adapting the standard's tools ("-variety") for those technologies
-            opps = [o for o in opps if o["technology"] not in text_techs or o["key"].endswith("-variety")]
-        for o in opps:
-            o["id"] = f"{code}-{o['key']}"
-            o["kit"] = starter_kit(o, facts_l, code, opp_facts)
-            o["why"] = explain(lang, o, opp_facts)
-        results.append({**lang, **s, "tier": tier_of(s["ltdi"], facts_l, s["dimensions"], cfg),
-                        **coverage(facts_l, cfg, s["ltdi"]), "opportunities": opps,
-                        "evidence": evidence(facts_l, cfg), "quality": labels_of(facts_l, cfg, code), "measured": shown(facts_l),
-                        "written_in": written.get(code), "shares_written": code in shared,
-                        "reach_by_country": reach_by_country(lang, countries)})
-    assign_ranks(results)
+            out[row["country"]][row["indicator"]] = float(row["value"])
+    return out
+
+
+def load_facts(langs: list[dict], cfg: dict) -> dict[str, dict[str, Record]]:
+    """{language: {indicator: record}} from data/records and data/manual, leaving out quality figures too old to count."""
+    codes = [l["code"] for l in langs]
+    stale = stale_quality(cfg)
+    records = [r for r in read_dir(DATA / "records", codes) + read_dir(DATA / "manual", codes) if r.indicator not in stale]
+    by_lang: dict[str, dict[str, Record]] = defaultdict(dict)
+    for r in records + counted(records):  # then how good each service is, where measured
+        by_lang[r.language][r.indicator] = r
+    fill_from_members(by_lang, langs, cfg.get("macrolanguage", {}).get("fill_from_members", []))
+    return by_lang
+
+
+class _Varieties:
+    """Spoken varieties and the standards they write. A variety is scored, ranked and shown on its own records;
+    what its speakers can use through the standard (Kölsch through German) only shapes its opportunities."""
+
+    def __init__(self, by_lang: dict[str, dict[str, Record]], langs: list[dict], cfg: dict):
+        self.by_lang, self.cfg = by_lang, cfg
+        self.names = {l["code"]: l["name"] for l in langs}
+        self.written, self.shared = written_standards(), shares_written_form()
+        # each language's records with those of the standard it writes
+        self.effective = defaultdict(dict, {c: dict(f) for c, f in by_lang.items()})
+        inherit_written(self.effective, self.names, cfg)
+        for code in self.shared:  # its written form is the standard's, so the standard's written resources are its own
+            if code in self.effective:
+                by_lang[code] = self.effective[code]
+        self.text_techs = set(cfg.get("written_standard", {}).get("technologies", []))
+        inds = cfg["dimensions"]["data"]["indicators"]
+        self.data_inds = set(inds) | {s["narrowed_by"] for s in inds.values() if s.get("narrowed_by")}
+        self._std_tech: dict[str, dict] = {}
+
+    def standard(self, code: str) -> str | None:
+        """The standard's name, where the language's speakers can use something of the standard's."""
+        own = self.by_lang.get(code, {})
+        inherited = any(own.get(i) is not f for i, f in self.effective.get(code, {}).items())
+        return self.names.get(self.written.get(code)) if inherited else None
+
+    def floors(self, code: str) -> dict[str, float]:
+        """Part of the standard's score for what its readers can use only in part ([written_standard] partial):
+        how far a variety's speakers already have it, for its opportunities' priority."""
+        std = self.written.get(code)
+        if not std or std not in self.by_lang:
+            return {}
+        if std not in self._std_tech:
+            self._std_tech[std] = score_language(self.by_lang[std], self.cfg)["dimensions"]["tech"]["indicators"]
+        tech = self._std_tech[std]
+        partial = self.cfg.get("written_standard", {}).get("partial", {})
+        return {t: round(share * tech[t], 3) for t, share in partial.items() if tech.get(t)}
+
+    def opportunity_facts(self, code: str) -> dict[str, Record]:
+        """Technology gaps as speakers meet them (a Kölsch speaker isn't short of a keyboard: they type German), with
+        cards for adapting the standard's translation and LLMs to the variety; data gaps and starter kits from the
+        language's own records only."""
+        own = self.by_lang.get(code, {})
+        return ({i: f for i, f in self.effective.get(code, {}).items() if i not in self.data_inds}
+                | {i: f for i, f in own.items() if i in self.data_inds})
+
+
+def opportunities_for(lang: dict, scored: dict, own: dict[str, Record], varieties: _Varieties, doc: dict | None) -> list[dict]:
+    if lang.get("extinct"):  # keeps its page and scores but has no speakers to reach
+        return []
+    code = lang["code"]
+    facts, std_name = varieties.opportunity_facts(code), varieties.standard(code)
+    opps = rank(lang, find(facts, own=own if std_name else None, std_name=std_name, doc=doc), scored, facts, varieties.floors(code))
+    if std_name:  # the standard's own text gaps (a service that lacks Arabic OCR) are the standard's cards, not the
+        # variety's: it keeps only the cards for adapting the standard's tools ("-variety") for those technologies
+        opps = [o for o in opps if o["technology"] not in varieties.text_techs or o["key"].endswith("-variety")]
+    for o in opps:
+        o["id"] = f"{code}-{o['key']}"
+        o["kit"] = starter_kit(o, own, code, facts)
+        o["why"] = explain(lang, o, facts)
+    return opps
+
+
+def output(cfg: dict, results: list[dict], by_lang: dict[str, dict[str, Record]]) -> dict:
+    """data/scores.json: the languages' scores and facts, and what the site needs to explain them."""
+    from .history_data import read as read_history
+    history = read_history()
+    if history:
+        history.pop("sources")
+    dims = cfg["dimensions"]
+    labels = {
+        **{i: s["label"] for d in dims.values() for i, s in {**d.get("traces", {}), **d.get("indicators", {})}.items()},
+        **{k: v["label"] for k, v in dims["tech"]["technologies"].items()},
+        **{k: d["label"] for k, d in dims.items()},
+    }
+    svc = [{k: sv[k] for k in ("id", "technology", "role", "name", "kind", "provider", "depth", "quality", "quality_poor",
+                               "quality_good", "quality_year", "quality_by", "test_set", "test_size", "test_public")} for sv in services()]
+    facts = {code: {i: {k: getattr(r, k) for k in ("value", "unit", "source", "url", "retrieved", "method", "note")}
+                    for i, r in inds.items() if not i.endswith("_quality")}  # the levels are the score's own working
+             for code, inds in by_lang.items()}
+    return {"edition": cfg["meta"]["edition"], "labels": labels, "config": cfg, "services": svc,
+            "rules": {k: {"teams": r["teams"], "missing": r["missing"]} for k, r in RULES.items()},
+            "resources": resources(), "opportunity_types": TYPES, "teams": TEAMS, "history": history,
+            "languages": results, "facts": facts}
+
+
+def report(results: list[dict]) -> None:
     by_rule = Counter(o["key"] for r in results for o in r["opportunities"])
     print(f"opportunities: {sum(by_rule.values()):,} ("
           + ", ".join(f"{k} {n:,}" for k, n in by_rule.most_common()) + ")")
     big = max((r for r in results if r["rank"]), key=lambda r: r["tied"], default=None)
     if big:
         print(f"largest tie: {big['tied'] + 1} languages share rank {big['rank']} (LTDI {big['ltdi']}, tier {big['tier']})")
-
-    def dump(inds: dict[str, Record]) -> dict:
-        return {i: {k: getattr(r, k) for k in ("value", "unit", "source", "url", "retrieved", "method", "note")}
-                for i, r in inds.items() if not i.endswith("_quality")}  # the levels are the score's own working
-    facts = {code: dump(inds) for code, inds in by_lang.items()}
-    labels = {
-        **{i: s["label"] for d in cfg["dimensions"].values() for i, s in {**d.get("traces", {}), **d.get("indicators", {})}.items()},
-        **{k: v["label"] for k, v in cfg["dimensions"]["tech"]["technologies"].items()},
-        **{k: d["label"] for k, d in cfg["dimensions"].items()},
-    }
-    from .history_data import read as read_history
-    history = read_history()
-    if history:
-        history.pop("sources")
-    svc = [{k: sv[k] for k in ("id", "technology", "role", "name", "kind", "provider", "depth", "quality", "quality_poor",
-                               "quality_good", "quality_year", "quality_by", "test_set", "test_size", "test_public")} for sv in services()]
-    rules = {k: {"teams": r["teams"], "missing": r["missing"]} for k, r in RULES.items()}
-    out = {"edition": cfg["meta"]["edition"], "labels": labels, "config": cfg, "services": svc, "rules": rules,
-           "resources": resources(), "opportunity_types": TYPES, "teams": TEAMS, "history": history,
-           "languages": results, "facts": facts}
-    (DATA / "scores.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    write_edition(results, cfg, by_lang)
     for r in results:
         d = r["dimensions"]
         print(f"{r['rank'] or '-':>4} {r['code']:<4} {r['name']:<18} LTDI {r['ltdi']:.3f}  "
               f"D {d['data']['score']:.2f}  T {d['tech']['score']:.2f}  {r['tier']}")
+
+
+def main() -> None:
+    cfg = load_config()
+    langs = _data("languages.json", [])
+    by_lang = load_facts(langs, cfg)
+    varieties = _Varieties(by_lang, langs, cfg)
+    countries, docs = country_values(), _data("documentation.json", {})
+    results = []
+    for lang in langs:
+        code = lang["code"]
+        facts = by_lang.get(code, {})
+        s = score_language(facts, cfg)
+        results.append({**lang, **s, "tier": tier_of(s["ltdi"], facts, s["dimensions"], cfg),
+                        **coverage(facts, cfg, s["ltdi"]), "opportunities": opportunities_for(lang, s, facts, varieties, docs.get(code)),
+                        "evidence": evidence(facts, cfg), "quality": labels_of(facts, cfg, code), "measured": shown(facts),
+                        "written_in": varieties.written.get(code), "shares_written": code in varieties.shared,
+                        "reach_by_country": reach_by_country(lang, countries)})
+    assign_ranks(results)
+    (DATA / "scores.json").write_text(json.dumps(output(cfg, results, by_lang), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    write_edition(results, cfg, by_lang)
+    report(results)
 
 
 if __name__ == "__main__":
