@@ -278,106 +278,138 @@ def labels(areas: dict) -> dict[str, list]:
     return out
 
 
-def main() -> None:
+def gather(fc: dict, langs: dict, to_code: dict) -> tuple[dict[str, list], int]:
+    """({LTDI code: its shapes in an atlas}, how many of the atlas's areas are no LTDI language's)"""
     from shapely.geometry import shape
+
+    by_code, unmatched = {}, 0
+    for f in fc["features"]:
+        gc = f["properties"].get("cldf:languageReference")
+        codes = [c for c in SHARED.get(gc) or [to_code.get(gc)] if c in langs]
+        if not codes or not f.get("geometry"):
+            unmatched += 1
+            continue
+        for code in codes:
+            by_code.setdefault(code, []).append(shape(f["geometry"]).buffer(0))
+    return by_code, unmatched
+
+
+def prepare(geoms):
+    """Shapes joined, projected and simplified for the map."""
     from shapely.ops import unary_union
 
-    from shapely import STRtree
-    from .geo import basemap, country_shapes
+    return project(unary_union(geoms)).simplify(TOLERANCE, preserve_topology=True)
 
-    langs = {l["code"]: l for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
-    to_code = glottocode_to_ltdi()
 
-    def gather(fc) -> tuple[dict[str, list], int]:
-        by_code, unmatched = {}, 0
-        for f in fc["features"]:
-            gc = f["properties"].get("cldf:languageReference")
-            codes = SHARED.get(gc) or [to_code.get(gc)]
-            if not any(c in langs for c in codes) or not f.get("geometry"):
-                unmatched += 1
-                continue
-            for code in codes:
-                if code in langs:
-                    by_code.setdefault(code, []).append(shape(f["geometry"]).buffer(0))
-        return by_code, unmatched
+class Areas:
+    """The area chosen for each language, step by step (module docstring)."""
 
-    def prepare(geoms):
-        return project(unary_union(geoms)).simplify(TOLERANCE, preserve_topology=True)
+    def __init__(self):
+        from shapely import STRtree
 
-    atlas, unmatched = gather(source())
-    official, _ = gather(source(OFFICIAL_REPO, OFFICIAL_TAG, OFFICIAL_FILE))
-    # which area fits the language's countries better, for languages in both or official-only
-    basemap()
-    shapes = {k: v.buffer(0) for k, v in country_shapes().items()}
-    ccodes = list(shapes)
-    tree = STRtree([shapes[c] for c in ccodes])
-    population = {}
-    if (DATA / "countries.csv").exists():
-        population = {r["country"]: float(r["value"]) for r in read_csv(DATA / "countries.csv")
-                      if r["indicator"] == "population" and r["value"]}
-    chosen = {code: prepare(g) for code, g in atlas.items()}
-    switched = []
-    for code in sorted(set(official)):
-        alt = prepare(official[code]).buffer(0)
-        f_atlas = fit(langs[code], chosen[code].buffer(0), shapes, tree, ccodes, population) if code in chosen else 0.0
-        f_alt = fit(langs[code], alt, shapes, tree, ccodes, population)
-        if code in ALWAYS_OFFICIAL or (f_alt >= SWITCH_MIN and f_alt > f_atlas + SWITCH_MARGIN):
-            chosen[code] = alt
-            switched.append(code)
-            print(f"  {code}: official-language area ({f_alt:.2f}) over the atlas's ({f_atlas:.2f})")
-    # Regional Glottography atlases fill gaps left by Asher & Moseley (2007) contemporary + official
-    regional_added, sources = 0, {"atlas": atlas, "official": official}
-    for repo, tag, path in REGIONAL_REPOS:
-        reg, _ = gather(source(repo, tag, path))
-        sources[repo.rsplit("/", 1)[-1]] = reg
-        added_here = 0
-        for code, geoms in reg.items():
-            if code in chosen and svg_path(chosen[code]):
-                continue
-            g = prepare(geoms)
-            # where the atlas has it, but too small to draw: a small area, or one that fits its speakers, not the
-            # whole of a territory it was once spoken across (Arapaho)
-            if code in chosen and g.area > SMALL and fit(langs[code], g.buffer(0), shapes, tree, ccodes, population) < FALLBACK_MIN:
-                continue
-            if svg_path(g):
-                chosen[code] = g
-                added_here += 1
-        regional_added += added_here
-        print(f"  +{added_here} from {repo.rsplit('/', 1)[-1]} ({tag})")
-    # a language with no other area keeps its official-language one at a looser fit (Aymara across Bolivia)
-    for code in sorted(set(official) - set(chosen)):
-        alt = prepare(official[code]).buffer(0)
-        if fit(langs[code], alt, shapes, tree, ccodes, population) >= FALLBACK_MIN:
-            chosen[code] = alt
-            switched.append(code)
-    for code, names in PREFER.items():
-        chosen[code] = prepare([g for n in names for g in sources[n][code]])
-        if "official" in names and code not in switched:
-            switched.append(code)
-    provinces = {}
-    for f in province_outlines()["features"]:
-        provinces.setdefault(f["properties"]["iso_3166_2"], []).append(shape(f["geometry"]).buffer(0))
-    for code, places in ASSUMED.items():
-        whole = [shapes[p] for p in places if p in shapes]
-        parts = [g for p in places if p not in shapes and p != "atlas"
-                 for g in provinces.get(p) or [x for k, v in provinces.items() if (k or "").startswith(p + "-") for x in v]]
-        own = [chosen[code].buffer(0)] if "atlas" in places else []
-        chosen[code] = unary_union(whole + own + ([prepare(parts)] if parts else []))
-        if code in switched:
-            switched.remove(code)
-    for code, countries in CUT.items():
-        chosen[code] = chosen[code].buffer(0).intersection(unary_union([shapes[c] for c in countries]))
-    for code in NOT_DRAWN:
-        chosen.pop(code, None)
-    paths, area, simplified = {}, {}, {}
-    for code, g in sorted(chosen.items()):
-        p = svg_path(g)
-        if p:
-            paths[code], area[code], simplified[code] = p, round(g.area, 1), g
-    out = {"paths": paths, "area": area, "labels": labels(simplified), "official": switched, "assumed": sorted(ASSUMED)}
+        from .geo import basemap, country_shapes
+
+        self.langs = {l["code"]: l for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
+        self.to_code = glottocode_to_ltdi()
+        basemap()
+        self.shapes = {k: v.buffer(0) for k, v in country_shapes().items()}
+        self.ccodes = list(self.shapes)
+        self.tree = STRtree([self.shapes[c] for c in self.ccodes])
+        path = DATA / "countries.csv"
+        self.population = {r["country"]: float(r["value"]) for r in read_csv(path)
+                           if r["indicator"] == "population" and r["value"]} if path.exists() else {}
+        self.chosen: dict[str, object] = {}
+        self.official: list[str] = []  # those whose area is the official-language one
+        self.sources: dict[str, dict[str, list]] = {}  # each atlas's shapes, for PREFER
+
+    def fit(self, code: str, geom) -> float:
+        return fit(self.langs[code], geom.buffer(0), self.shapes, self.tree, self.ccodes, self.population)
+
+    def atlas(self) -> int:
+        """Asher & Moseley's areas; returns how many match no language."""
+        self.sources["atlas"], unmatched = gather(source(), self.langs, self.to_code)
+        self.chosen = {code: prepare(g) for code, g in self.sources["atlas"].items()}
+        return unmatched
+
+    def official_where_better(self) -> None:
+        self.sources["official"], _ = gather(source(OFFICIAL_REPO, OFFICIAL_TAG, OFFICIAL_FILE), self.langs, self.to_code)
+        for code, geoms in sorted(self.sources["official"].items()):
+            alt = prepare(geoms).buffer(0)
+            f_atlas = self.fit(code, self.chosen[code]) if code in self.chosen else 0.0
+            f_alt = self.fit(code, alt)
+            if code in ALWAYS_OFFICIAL or (f_alt >= SWITCH_MIN and f_alt > f_atlas + SWITCH_MARGIN):
+                self.chosen[code] = alt
+                self.official.append(code)
+                print(f"  {code}: official-language area ({f_alt:.2f}) over the atlas's ({f_atlas:.2f})")
+
+    def regional(self) -> int:
+        """Regional atlases, for languages without an area that can be drawn; returns how many they add."""
+        added = 0
+        for repo, tag, path in REGIONAL_REPOS:
+            name, here = repo.rsplit("/", 1)[-1], 0
+            self.sources[name], _ = gather(source(repo, tag, path), self.langs, self.to_code)
+            for code, geoms in self.sources[name].items():
+                if code in self.chosen and svg_path(self.chosen[code]):
+                    continue
+                g = prepare(geoms)
+                # where the atlas has it, but too small to draw: a small area, or one that fits its speakers, not the
+                # whole of a territory it was once spoken across (Arapaho)
+                if code in self.chosen and g.area > SMALL and self.fit(code, g) < FALLBACK_MIN:
+                    continue
+                if svg_path(g):
+                    self.chosen[code] = g
+                    here += 1
+            added += here
+            print(f"  +{here} from {name} ({tag})")
+        return added
+
+    def official_fallback(self) -> None:
+        """A language with no other area keeps its official-language one at a looser fit (Aymara across Bolivia)."""
+        for code in sorted(set(self.sources["official"]) - set(self.chosen)):
+            alt = prepare(self.sources["official"][code]).buffer(0)
+            if self.fit(code, alt) >= FALLBACK_MIN:
+                self.chosen[code] = alt
+                self.official.append(code)
+
+    def by_hand(self) -> None:
+        """The languages whose area is chosen by hand: PREFER, ASSUMED, CUT and NOT_DRAWN."""
+        from shapely.geometry import shape
+        from shapely.ops import unary_union
+
+        for code, names in PREFER.items():
+            self.chosen[code] = prepare([g for n in names for g in self.sources[n][code]])
+            if "official" in names and code not in self.official:
+                self.official.append(code)
+        provinces = {}
+        for f in province_outlines()["features"]:
+            provinces.setdefault(f["properties"]["iso_3166_2"], []).append(shape(f["geometry"]).buffer(0))
+        for code, places in ASSUMED.items():
+            whole = [self.shapes[p] for p in places if p in self.shapes]
+            parts = [g for p in places if p not in self.shapes and p != "atlas"
+                     for g in provinces.get(p) or [x for k, v in provinces.items() if (k or "").startswith(p + "-") for x in v]]
+            own = [self.chosen[code].buffer(0)] if "atlas" in places else []
+            self.chosen[code] = unary_union(whole + own + ([prepare(parts)] if parts else []))
+            if code in self.official:
+                self.official.remove(code)
+        for code, countries in CUT.items():
+            self.chosen[code] = self.chosen[code].buffer(0).intersection(unary_union([self.shapes[c] for c in countries]))
+        for code in NOT_DRAWN:
+            self.chosen.pop(code, None)
+
+
+def main() -> None:
+    a = Areas()
+    unmatched = a.atlas()
+    a.official_where_better()
+    added = a.regional()
+    a.official_fallback()
+    a.by_hand()
+    drawn = {code: (p, g) for code, g in sorted(a.chosen.items()) if (p := svg_path(g))}
+    out = {"paths": {c: p for c, (p, _) in drawn.items()}, "area": {c: round(g.area, 1) for c, (_, g) in drawn.items()},
+           "labels": labels({c: g for c, (_, g) in drawn.items()}), "official": a.official, "assumed": sorted(ASSUMED)}
     (DATA / "areas.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
     size = (DATA / "areas.json").stat().st_size
-    print(f"areas for {len(paths)} languages (+{regional_added} regional; {unmatched} atlas areas not matched), {size / 1e6:.1f} MB")
+    print(f"areas for {len(drawn)} languages (+{added} regional; {unmatched} atlas areas not matched), {size / 1e6:.1f} MB")
 
 
 if __name__ == "__main__":

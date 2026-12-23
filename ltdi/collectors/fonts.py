@@ -235,95 +235,88 @@ def hyperglot_support(paths: list[Path]) -> tuple[dict, dict[tuple[str, str], st
     return Languages(), ok
 
 
-def collect() -> list[Record]:
+def listed(missing: set[str]) -> str:
+    """Characters no font has, with their code points, the first MISSING_SHOWN of them."""
+    return " ".join(f"{c} (U+{'+'.join(f'{ord(x):04X}' for x in c)})" for c in sorted(missing)[:MISSING_SHOWN])
+
+
+def fonts_by_script(cmaps: dict[str, set[int]]) -> dict[str, list[str]]:
+    """Each script's fonts, those with at least 20 of its characters."""
     from fontTools import unicodedata as fud
+
+    out = defaultdict(set)
+    for name, cps in cmaps.items():
+        for sc, n in Counter(fud.script(chr(c)) for c in cps).items():
+            if n >= 20:
+                out[sc.lower()].add(name)
+    return {sc: sorted(names) for sc, names in out.items()}
+
+
+def by_hyperglot(iso: str, langs: dict, ok: dict[tuple[str, str], str], cmaps: dict) -> tuple[bool, str]:
+    """Whether a font sets each of the language's main orthographies in Hyperglot, and which, or what's missing."""
     from hyperglot.orthography import Orthography
 
+    good, bad = set(), []
+    for o in langs[iso].get("orthographies", []):
+        if o.get("status", "primary") != "primary":
+            continue
+        script = o["script"]
+        if font := ok.get((iso, script)):
+            good.add(font)
+            continue
+        name, missing = best(set(Orthography(o).get_chars("base")), cmaps)
+        more = f" and {len(missing) - MISSING_SHOWN} more" if len(missing) > MISSING_SHOWN else ""
+        bad.append(f"{script}: no Noto font has {listed(missing)}{more} (closest: {name})" if missing else
+                   f"{script}: {name} has the characters but doesn't attach all the marks or joining forms correctly")
+    return not bad, "; ".join(bad) or "Displayed with " + ", ".join(sorted(good))
+
+
+def by_letters(letters: set[str], cmaps: dict, displayed: str = "Displayed with {}", also: str = "") -> tuple[bool, str]:
+    """Whether one font has every one of these characters."""
+    name, missing = best(letters, cmaps)
+    if missing:
+        return False, f"No Noto font has {listed(missing)} (closest: {name}){also}"
+    return True, displayed.format(name) + also
+
+
+def by_script(script: str, fonts_for: dict[str, list[str]]) -> tuple[bool, str]:
+    """Whether any font covers the language's script, where nothing lists its characters."""
+    if not script:
+        return False, "No script recorded"
+    if names := fonts_for.get(SCRIPT_ALIAS.get(script, script)):
+        return True, (f"The script is covered ({names[0]}); the language's own characters aren't listed in Hyperglot or CLDR, "
+                      "so weren't checked")
+    return False, f"No Noto font covers script {script}"
+
+
+def collect() -> list[Record]:
     paths = fonts()
     print(f"{len(paths)} fonts", flush=True)
     cmaps = {p.stem: cmap(p) for p in paths}
     langs, ok = hyperglot_support(paths)
-    exemplars = cldr_exemplars()
+    exemplars, web, fonts_for = cldr_exemplars(), web_letters(), fonts_by_script(cmaps)
     info = {l["code"]: l for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
-    # Scripts each font covers well (at least 20 characters), for the script-only fallback
-    by_script: dict[str, set[str]] = defaultdict(set)
-    for name, cps in cmaps.items():
-        n = Counter(fud.script(chr(c)) for c in cps)
-        for sc, k in n.items():
-            if k >= 20:
-                by_script[sc.lower()].add(name)
-
-    hg: dict[str, list[str]] = defaultdict(list)
+    in_hyperglot: dict[str, list[str]] = defaultdict(list)
     for iso in langs:
-        code = to_ltdi(iso)
-        if code:
-            hg[code].append(iso)
+        if code := to_ltdi(iso):
+            in_hyperglot[code].append(iso)
 
     out = []
-    src_h = f"Noto fonts, checked with Hyperglot ({HYPERGLOT})"
-    src_c = "Noto fonts, checked against Unicode CLDR exemplar characters"
-    src_w = "Noto fonts, checked against the letters in its FineWeb-2 web text"
-    src_s = "Noto fonts, script only"
-    web = web_letters()
-    for code in ltdi_codes():
-        isos = sorted(hg.get(code, []), key=lambda i: (i != info.get(code, {}).get("iso_639_3"), i))
-        if isos:
-            iso = isos[0]
-            orths = [o for o in langs[iso].get("orthographies", []) if o.get("status", "primary") == "primary"]
-            good, bad = [], []
-            for o in orths:
-                font = ok.get((iso, o["script"]))
-                if font:
-                    good.append(font)
-                else:
-                    chars = set(Orthography(o).get_chars("base"))
-                    name, missing = best(chars, cmaps)
-                    bad.append((o["script"], name, missing))
-            if bad:
-                notes = []
-                for script, name, missing in bad:
-                    if missing:
-                        shown = " ".join(f"{c} (U+{'+'.join(f'{ord(x):04X}' for x in c)})"
-                                         for c in sorted(missing)[:MISSING_SHOWN])
-                        more = f" and {len(missing) - MISSING_SHOWN} more" if len(missing) > MISSING_SHOWN else ""
-                        notes.append(f"{script}: no Noto font has {shown}{more} (closest: {name})")
-                    else:
-                        notes.append(f"{script}: {name} has the characters but doesn't attach all the marks "
-                                     "or joining forms correctly")
-                out.append(Record(code, "font_noto", 0, "bool", src_h, PAGE, note="; ".join(notes)))
-            else:
-                out.append(Record(code, "font_noto", 1, "bool", src_h, PAGE,
-                                  note="Displayed with " + ", ".join(sorted(set(good)))))
+    for code in ltdi_codes():  # by the fullest account of its characters there is
+        if isos := in_hyperglot.get(code):
+            source = f"Noto fonts, checked with Hyperglot ({HYPERGLOT})"
+            own = info.get(code, {}).get("iso_639_3")
+            has, note = by_hyperglot(min(isos, key=lambda i: (i != own, i)), langs, ok, cmaps)
         elif code in exemplars:
-            name, missing = best(exemplars[code], cmaps)
-            if missing:
-                shown = " ".join(f"{c} (U+{'+'.join(f'{ord(x):04X}' for x in c)})" for c in sorted(missing)[:MISSING_SHOWN])
-                out.append(Record(code, "font_noto", 0, "bool", src_c, PAGE,
-                                  note=f"No Noto font has {shown} (closest: {name})"))
-            else:
-                out.append(Record(code, "font_noto", 1, "bool", src_c, PAGE, note=f"Displayed with {name}"))
+            source = "Noto fonts, checked against Unicode CLDR exemplar characters"
+            has, note = by_letters(exemplars[code], cmaps)
         elif code in web:
+            source = "Noto fonts, checked against the letters in its FineWeb-2 web text"
             subset, letters, other = web[code]
-            looks = f"; letters from other scripts in its text: {' '.join(sorted(other))}" if other else ""
-            name, missing = best(letters, cmaps)
-            if missing:
-                shown = " ".join(f"{c} (U+{ord(c):04X})" for c in sorted(missing)[:MISSING_SHOWN])
-                out.append(Record(code, "font_noto", 0, "bool", src_w, PAGE,
-                                  note=f"No Noto font has {shown} (closest: {name}){looks}"))
-            else:
-                out.append(Record(code, "font_noto", 1, "bool", src_w, PAGE,
-                                  note=f"The {len(letters)} letters and marks seen in its FineWeb-2 text "
-                                       f"({subset}) display with {name}{looks}"))
+            has, note = by_letters(letters, cmaps, f"The {len(letters)} letters and marks seen in its FineWeb-2 text ({subset}) display with {{}}",
+                                   f"; letters from other scripts in its text: {' '.join(sorted(other))}" if other else "")
         else:
-            main = (info.get(code, {}).get("scripts") or [""])[0]
-            fonts_for = sorted(by_script.get(SCRIPT_ALIAS.get(main, main), []))
-            if main and fonts_for:
-                out.append(Record(code, "font_noto", 1, "bool", src_s, PAGE,
-                                  note=f"The script is covered ({fonts_for[0]}); the language's own characters "
-                                       "aren't listed in Hyperglot or CLDR, so weren't checked"))
-            elif not main:
-                out.append(Record(code, "font_noto", 0, "bool", src_s, PAGE, note="No script recorded"))
-            else:
-                out.append(Record(code, "font_noto", 0, "bool", src_s, PAGE,
-                                  note=f"No Noto font covers script {main}"))
+            source = "Noto fonts, script only"
+            has, note = by_script((info.get(code, {}).get("scripts") or [""])[0], fonts_for)
+        out.append(Record(code, "font_noto", int(has), "bool", source, PAGE, note=note))
     return out

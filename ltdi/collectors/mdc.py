@@ -95,44 +95,68 @@ def kind_of(d: dict) -> str:
     return "restricted" if RESTRICTED.search(lic) else "licensed"
 
 
+def version_of(name: str) -> int:
+    v = VERSION.search(name)
+    return int(v.group(1)) if v else 1
+
+
+def left_out(d: dict, latest: dict[str, int]) -> bool:
+    """Whether a listing is one the module docstring leaves out, by its name, maker and size."""
+    org = (d.get("organization") or {}).get("name") or ""
+    name, text = name_of(d), text_of(d)
+    return (d.get("task") not in ("ASR", "TTS") or org == "Mozilla Common Voice" or name.startswith("Common Voice")
+            or bool(re.search(r"\bsynthe(?:tic|ic|sized)\b", text, re.I)) or bool(COUNTED_ELSEWHERE.search(f"{text} {org}"))
+            or (d.get("sizeBytes") or 0) < 5e6
+            or version_of(name) < latest[VERSION.sub("", name)] or bool(SUPERSEDED.match(name))
+            or bool(re.search(r"\bAudio$", name))  # field recordings; their transcribed part is shared as its own dataset
+            or bool(MACHINE.search(text)))  # transcripts made by a model, as with other sources' machine-labelled hours
+
+
+def text_of(d: dict) -> str:
+    return " ".join(filter(None, [d.get("name"), d.get("shortDescription")]))
+
+
+def language_of(d: dict) -> str | None:
+    """The one language a dataset is in; None for several, or one the Index doesn't have."""
+    locs = [p.strip() for p in re.split(r"[,;]", d.get("locale") or "") if p.strip()]
+    return to_ltdi(LOCALE_FIX.get(locs[0], locs[0])) if len(locs) == 1 else None
+
+
+def drop_samples(counted: list[dict]) -> list[dict]:
+    """Without the sample sets shared beside the full dataset they come from ('TWB Voice Hausa TTS Sample Set'
+    beside 'TWB Voice 1.0 - Hausa'), which has them in it."""
+    is_sample = lambda d: re.search(r"\bsample\b", d["label"], re.I)
+    stem = lambda d: " ".join((re.sub(r"\bsample\b", "", d["label"], flags=re.I) if is_sample(d) else d["label"]).split()[:2]).lower()
+    return [d for d in counted if not is_sample(d) or not any(
+        o["language"] == d["language"] and o["key"] != d["key"] and o["exact"] > d["exact"]
+        and " ".join(o["label"].split()[:2]).lower() == stem(d) for o in counted)]
+
+
+def _write(path, fields: list[str], rows: list[dict], by: tuple[str, ...]) -> None:
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n", extrasaction="ignore")
+        w.writeheader()
+        w.writerows(sorted(rows, key=lambda r: tuple(r[k] for k in by)))
+
+
 def collect() -> list[Record]:
-    codes = set(ltdi_codes())
-    counted: dict[tuple[str, str], dict[str, tuple[float, str]]] = defaultdict(dict)  # (code, indicator) -> key -> (hours, label)
-    licensed = []
-    detail: dict[tuple, dict] = {}
-    items = catalog()
-    # of a dataset shared in versions, only the latest counts: (name without its version) -> latest version
-    latest: dict[str, int] = {}
+    codes, items = set(ltdi_codes()), catalog()
+    latest: dict[str, int] = defaultdict(int)  # of a dataset shared in versions, only the latest counts
     for d in items:
-        v = VERSION.search(name_of(d))
         base = VERSION.sub("", name_of(d))
-        latest[base] = max(latest.get(base, 1), int(v.group(1)) if v else 1)
+        latest[base] = max(latest[base], version_of(name_of(d)))
+    counted: dict[tuple, dict] = {}  # (language, indicator, dataset) -> what's counted for it
+    licensed = []
     for d in items:
-        org = (d.get("organization") or {}).get("name") or ""
-        name, text = name_of(d), " ".join(filter(None, [d.get("name"), d.get("shortDescription")]))
-        if d.get("task") not in ("ASR", "TTS") or org == "Mozilla Common Voice" or name.startswith("Common Voice"):
-            continue
-        if re.search(r"\bsynthe(?:tic|ic|sized)\b", text, re.I) or COUNTED_ELSEWHERE.search(f"{text} {org}") or (d.get("sizeBytes") or 0) < 5e6:
-            continue
-        v = VERSION.search(name)
-        if (int(v.group(1)) if v else 1) < latest.get(VERSION.sub("", name), 1) or SUPERSEDED.match(name):
-            continue
-        if re.search(r"\bAudio$", name):  # field recordings; their transcribed part is shared as its own dataset
-            continue
-        if MACHINE.search(text):  # transcripts made by a model, as with other sources' machine-labelled hours
-            continue
-        locs = [p.strip() for p in re.split(r"[,;]", d.get("locale") or "") if p.strip()]
-        if len(locs) != 1:
-            continue
-        code = to_ltdi(LOCALE_FIX.get(locs[0], locs[0]))
+        code = None if left_out(d, latest) else language_of(d)
         if code not in codes:
             continue
-        h, kind = hours_of(d), kind_of(d)
-        url = d.get("datasetUrl") or f"{SITE}/{d['id']}"
-        task = "speech recognition" if d.get("task") == "ASR" else "text-to-speech"
+        name, text, org, lic = name_of(d), text_of(d), (d.get("organization") or {}).get("name") or "", d.get("licenseAbbreviation") or ""
+        h, kind, url = hours_of(d), kind_of(d), d.get("datasetUrl") or f"{SITE}/{d['id']}"
         if kind == "licensed":
-            licensed.append({"language": code, "name": name, "steward": org, "task": task,
-                             "hours": "" if h is None else round(h, 1), "licence": d.get("licenseAbbreviation") or "",
+            licensed.append({"language": code, "name": name, "steward": org,
+                             "task": "speech recognition" if d.get("task") == "ASR" else "text-to-speech",
+                             "hours": "" if h is None else round(h, 1), "licence": lic,
                              "paid": "yes" if (d.get("pricing") or {}).get("isPaid") else "no", "url": url})
             continue
         if not h or re.search(r"evaluation|test set|benchmark", text, re.I):
@@ -140,38 +164,20 @@ def collect() -> list[Record]:
         ind = "speech_mdc" + ("_spontaneous" if SPONTANEOUS.search(text) else "") + ("_nc" if kind == "restricted" else "")
         slr = re.search(r"OpenSLR\s*(\d+)", text, re.I)
         key = f"openslr{slr.group(1)}" if slr else d["id"]
-        label = f"{name}{f' ({org})' if org else ''} {h:,.1f} h, {d.get('licenseAbbreviation')}"
-        if h > counted[(code, ind)].get(key, (0, ""))[0]:
-            counted[(code, ind)][key] = (h, label)
-            detail[(code, ind, key)] = {"language": code, "indicator": ind, "name": name, "steward": org, "hours": round(h, 1),
-                                        "licence": d.get("licenseAbbreviation") or "", "url": url}
+        if h > counted.get((code, ind, key), {"exact": 0})["exact"]:
+            counted[code, ind, key] = {
+                "language": code, "indicator": ind, "key": key, "name": name, "steward": org, "hours": round(h, 1), "exact": h, "licence": lic,
+                "url": url, "label": f"{name}{f' ({org})' if org else ''} {h:,.1f} h, {d.get('licenseAbbreviation')}"}
 
-    with LICENSED.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["language", "name", "steward", "task", "hours", "licence", "paid", "url"], lineterminator="\n")
-        w.writeheader()
-        w.writerows(sorted(licensed, key=lambda r: (r["language"], r["name"])))
-    # a sample set shared beside the full dataset it comes from ('TWB Voice Hausa TTS Sample Set' beside
-    # 'TWB Voice 1.0 - Hausa'): the sample is part of it, so it counts once
-    for (code, ind), ds in counted.items():
-        for key, (h, label) in list(ds.items()):
-            if not re.search(r"\bsample\b", label, re.I):
-                continue
-            stem = " ".join(re.sub(r"\bsample\b", "", label, flags=re.I).split()[:2]).lower()
-            if any(k != key and hh > h and " ".join(ll.split()[:2]).lower() == stem
-                   for cc_ind in [i for (c, i) in counted if c == code] for k, (hh, ll) in counted[(code, cc_ind)].items()):
-                del ds[key]
-    with COUNTED.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["language", "indicator", "name", "steward", "hours", "licence", "url"], lineterminator="\n")
-        w.writeheader()
-        w.writerows(sorted((detail[(c, i, k)] for (c, i), ds in counted.items() for k in ds), key=lambda r: (r["language"], r["indicator"], r["name"])))
-    out = []
-    for (code, ind), ds in sorted(counted.items()):
-        if not ds:
-            continue
-        total = sum(h for h, _ in ds.values())
-        out.append(Record(code, ind, round(total, 1), "hours", "Mozilla Data Collective", SITE, method="listing",
-                          note="; ".join(label for _, label in sorted(ds.values(), key=lambda x: -x[0]))))
-    return out
+    kept = drop_samples(list(counted.values()))
+    _write(LICENSED, ["language", "name", "steward", "task", "hours", "licence", "paid", "url"], licensed, ("language", "name"))
+    _write(COUNTED, ["language", "indicator", "name", "steward", "hours", "licence", "url"], kept, ("language", "indicator", "name"))
+    by: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for d in kept:
+        by[d["language"], d["indicator"]].append(d)
+    return [Record(code, ind, round(sum(d["exact"] for d in ds), 1), "hours", "Mozilla Data Collective", SITE, method="listing",
+                   note="; ".join(d["label"] for d in sorted(ds, key=lambda d: -d["exact"])))
+            for (code, ind), ds in sorted(by.items())]
 
 
 if __name__ == "__main__":

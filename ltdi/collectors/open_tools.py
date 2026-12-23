@@ -175,89 +175,97 @@ def _opusmt() -> set[str]:
     return present(tags)
 
 
-def lists() -> dict[str, set[str]]:
-    firefox = fetch_text(FIREFOX).split()
-    lo_done, lo_pct = _weblate_stats(LIBREOFFICE_STATS)
-    lo_all = [x.strip() for x in re.findall(r"^\s*([a-zA-Z]{2,3}(?:-[A-Za-z0-9]+)*)\s*\\?$", fetch_text(LIBREOFFICE), re.M)]
-    weblate = lambda t: next((w for w in LIBREOFFICE_WEBLATE.get(_tag(t), [_tag(t)]) if w in lo_pct), None)
-    print("  LibreOffice translated: " + ", ".join(f"{t} {lo_pct[w]:.0f}%" if (w := weblate(t)) else f"{t} (no statistics)"
-                                                  for t in lo_all), file=sys.stderr)
-    libreoffice = [t for t in lo_all if weblate(t) in lo_done] + ["en"]
-    wp_tags = [x["language"].replace("_", "-") for x in fetch_json(WORDPRESS).get("translations", [])]
-    wordpress = {"en"} | {
-        "cmn" if t.lower().startswith("zh-") else c
-        for t in wp_tags
-        if (c := to_ltdi(t) or to_ltdi(t.split("-")[0]))
-    }
-    tess = [n.removesuffix(".traineddata") for n in git_tree(TESSERACT, TESSERACT_COMMIT) if n.endswith(".traineddata")]
-    tess = [n for n in tess if n not in ("osd", "equ")]  # orientation and equation models, not languages
-    eo_txt = fetch_text(EASYOCR)
-    easyocr = [EASYOCR_ALIAS.get(tok, tok)
-               for _, body in re.findall(r"(\w+_lang_list)\s*=\s*(\[[^\]]+\])", eo_txt, re.S)
-               for tok in re.findall(r"'([^']+)'", body)]
-    surya = re.findall(r"^\|\s*`([a-z]{2,3}(?:-[A-Za-z]+)?)`\s*\|", fetch_text(SURYA), flags=re.M)
-    dicts = [n for n in git_tree(DICTIONARIES, DICTIONARIES_COMMIT, dirs=True) if not n.startswith(".") and n != "util"]
-    lt = [n for n in git_tree(LANGUAGETOOL, LANGUAGETOOL_COMMIT, "languagetool-language-modules", dirs=True) if n != "all"]
-    glot = re.findall(r"^\|\s*\d+\s*\|\s*([a-z]{3}_[A-Z][a-z]{3})\s*\|", fetch_text(GLOTLID), flags=re.M)
-    afrolid = [line.split("\t")[0].strip() for line in fetch_text(AFROLID).splitlines()[1:] if line.strip()]
-    espeak = re.findall(r"^\|[^|]*\|\s*`([a-z]{2,3}(?:-[A-Za-z0-9-]+)?)`\s*\|", fetch_text(ESPEAK), flags=re.M)
-    piper_tags = re.findall(r"`([a-z]{2,3}_[A-Z]{2})`", fetch_text(PIPER))
-    piper = {c for t in piper_tags if (c := to_ltdi(t.replace("_", "-"), speech=True))}
-    xkb_isos = set(re.findall(r"<iso639Id>([^<]+)</iso639Id>", fetch_text(XKB_BASE) + fetch_text(XKB_EXTRAS)))
-    mint_data = fetch_json(MINT).get("MinT", {})
-    mint_tags = set(mint_data.keys()) | {t for ts in mint_data.values() for t in ts}
-    tartu_data = fetch_json(TARTUNLP)
-    tartu_tags = {x for d in tartu_data.get("domains", []) for pair in d.get("languages", []) for x in pair.split("-")}
-    it2_sec = fetch_text(INDICTRANS2).split("Here is the list of languages supported by the IndicTrans2 models:", 1)[1].split("</table>", 1)[0]
-    it2_tags = [m.split("_")[0] for m in re.findall(r"\(([a-z]{3}_[A-Z][a-z]{3})\)", it2_sec)]
-    sm_lists = {
-        n.targets[0].id: [e.value for e in n.value.elts if isinstance(e, ast.Constant)]
-        for n in ast.parse(fetch_text(SEAMLESS)).body
-        if isinstance(n, ast.Assign) and isinstance(n.value, ast.List)
-    }
-    sm_text = sm_lists["text_source_language_codes"]
-    sm_tts = sm_lists["s2st_target_language_codes"]
-    ap_pairs = fetch_json(APERTIUM).get("responseData") or []
-    ap_tags = {p[k].split("_")[0] for p in ap_pairs for k in ("sourceLanguage", "targetLanguage")}
-    cosy_tags = (fetch_json(COSYVOICE_API).get("cardData") or {}).get("language") or []
-    cohere_asr_tags = (fetch_json(COHERE_ASR_API).get("cardData") or {}).get("language") or []
-    cld3 = re.findall(r"^\|?\s*([a-z]{2,3}(?:-Latn)?)\s*\|", fetch_text(CLD3), flags=re.M)
-    keyman: dict[str, int] = {}
+# Each group's lists: {indicator: LTDI codes}
+
+def speech_tags(tags) -> set[str]:
+    """As present(), with a country's locale read as the variety spoken there (crosswalk.to_ltdi)."""
+    return {c for t in tags if (c := to_ltdi(t, speech=True))}
+
+
+def card_languages(api: str) -> list[str]:
+    """The languages a Hugging Face model's card names."""
+    return (fetch_json(api).get("cardData") or {}).get("language") or []
+
+
+def keyboards() -> dict[str, set[str]]:
+    KEYBOARDS.clear()
     for text in git_files(KEYMAN, "/release/**/*.kps", KEYMAN_COMMIT).values():
         # Braille packs (malar_braille tags a hundred languages -Brai) and scripts Unicode doesn't encode (-Zzzz)
         # don't give a language a keyboard for writing it
         tags = {t for t in re.findall(r'<Language ID="([^"]+)"', text) if not re.search(r"-(brai|zzzz|qa[a-b][a-x])\b", t, re.I)}
         for code in present(tags):
-            keyman[code] = keyman.get(code, 0) + 1
-    KEYBOARDS.clear()
-    KEYBOARDS.update(keyman)
-    return {
-        "kb_open_keyman": set(keyman),
-        "kb_open_xkb": present(xkb_isos),
-        "ui_firefox": present(firefox),
-        "ui_libreoffice": present(libreoffice),
-        "ui_wordpress": wordpress,
-        "ocr_open_tesseract": present(tess),
-        "ocr_open_easyocr": present(easyocr),
-        "ocr_open_surya": present(surya),
-        "proof_hunspell": present(dicts),
-        "proof_languagetool": present(lt),
-        "lid_glotlid": present(glot),
-        "lid_cld3": present(cld3),
-        "lid_afrolid": present(afrolid),
-        "tts_open_espeak": present(espeak),
-        "tts_open_piper": piper,
-        "tts_open_seamless": {c for t in sm_tts if (c := to_ltdi(t, speech=True))},
-        "tts_open_cosyvoice": present(cosy_tags),
-        "asr_open_seamless": {c for t in sm_text if (c := to_ltdi(t, speech=True))},
-        "asr_open_cohere": present(cohere_asr_tags),
-        "mt_open_mint": present(mint_tags),
-        "mt_open_tartunlp": present(tartu_tags),
-        "mt_open_opusmt": _opusmt(),
-        "mt_open_indictrans2": present(it2_tags),
-        "mt_open_seamless": present(sm_text),
-        "mt_open_apertium": present(ap_tags),
-    }
+            KEYBOARDS[code] = KEYBOARDS.get(code, 0) + 1
+    xkb = re.findall(r"<iso639Id>([^<]+)</iso639Id>", fetch_text(XKB_BASE) + fetch_text(XKB_EXTRAS))
+    return {"kb_open_keyman": set(KEYBOARDS), "kb_open_xkb": present(xkb)}
+
+
+def libreoffice() -> set[str]:
+    """The locales LibreOffice is built with that are at least UI_COMPLETE % translated, and English."""
+    done, pct = _weblate_stats(LIBREOFFICE_STATS)
+    built = [x.strip() for x in re.findall(r"^\s*([a-zA-Z]{2,3}(?:-[A-Za-z0-9]+)*)\s*\\?$", fetch_text(LIBREOFFICE), re.M)]
+    weblate = {t: next((w for w in LIBREOFFICE_WEBLATE.get(_tag(t), [_tag(t)]) if w in pct), None) for t in built}
+    print("  LibreOffice translated: " + ", ".join(f"{t} {pct[w]:.0f}%" if w else f"{t} (no statistics)" for t, w in weblate.items()),
+          file=sys.stderr)
+    return present([t for t, w in weblate.items() if w in done] + ["en"])
+
+
+def interfaces() -> dict[str, set[str]]:
+    wp = [x["language"].replace("_", "-") for x in fetch_json(WORDPRESS).get("translations", [])]
+    wordpress = {"cmn" if t.lower().startswith("zh-") else c for t in wp if (c := to_ltdi(t) or to_ltdi(t.split("-")[0]))}
+    return {"ui_firefox": present(fetch_text(FIREFOX).split()), "ui_libreoffice": libreoffice(), "ui_wordpress": wordpress | {"en"}}
+
+
+def ocr() -> dict[str, set[str]]:
+    tess = [n.removesuffix(".traineddata") for n in git_tree(TESSERACT, TESSERACT_COMMIT) if n.endswith(".traineddata")]
+    easy = [tok for _, body in re.findall(r"(\w+_lang_list)\s*=\s*(\[[^\]]+\])", fetch_text(EASYOCR), re.S) for tok in re.findall(r"'([^']+)'", body)]
+    return {"ocr_open_tesseract": present(n for n in tess if n not in ("osd", "equ")),  # orientation and equation models, not languages
+            "ocr_open_easyocr": present(EASYOCR_ALIAS.get(tok, tok) for tok in easy),
+            "ocr_open_surya": present(re.findall(r"^\|\s*`([a-z]{2,3}(?:-[A-Za-z]+)?)`\s*\|", fetch_text(SURYA), flags=re.M))}
+
+
+def proofing() -> dict[str, set[str]]:
+    dicts = [n for n in git_tree(DICTIONARIES, DICTIONARIES_COMMIT, dirs=True) if not n.startswith(".") and n != "util"]
+    lt = [n for n in git_tree(LANGUAGETOOL, LANGUAGETOOL_COMMIT, "languagetool-language-modules", dirs=True) if n != "all"]
+    return {"proof_hunspell": present(dicts), "proof_languagetool": present(lt)}
+
+
+def detection() -> dict[str, set[str]]:
+    return {"lid_glotlid": present(re.findall(r"^\|\s*\d+\s*\|\s*([a-z]{3}_[A-Z][a-z]{3})\s*\|", fetch_text(GLOTLID), flags=re.M)),
+            "lid_cld3": present(re.findall(r"^\|?\s*([a-z]{2,3}(?:-Latn)?)\s*\|", fetch_text(CLD3), flags=re.M)),
+            "lid_afrolid": present(line.split("\t")[0].strip() for line in fetch_text(AFROLID).splitlines()[1:] if line.strip())}
+
+
+def synthesis() -> dict[str, set[str]]:
+    espeak = re.findall(r"^\|[^|]*\|\s*`([a-z]{2,3}(?:-[A-Za-z0-9-]+)?)`\s*\|", fetch_text(ESPEAK), flags=re.M)
+    piper = re.findall(r"`([a-z]{2,3}_[A-Z]{2})`", fetch_text(PIPER))
+    return {"tts_open_espeak": present(espeak), "tts_open_piper": speech_tags(t.replace("_", "-") for t in piper),
+            "tts_open_cosyvoice": present(card_languages(COSYVOICE_API))}
+
+
+def seamless() -> dict[str, set[str]]:
+    """Meta's SeamlessM4T, from the lists its demo's lang_list.py defines."""
+    lists_ = {n.targets[0].id: [e.value for e in n.value.elts if isinstance(e, ast.Constant)]
+              for n in ast.parse(fetch_text(SEAMLESS)).body if isinstance(n, ast.Assign) and isinstance(n.value, ast.List)}
+    text = lists_["text_source_language_codes"]
+    return {"tts_open_seamless": speech_tags(lists_["s2st_target_language_codes"]), "asr_open_seamless": speech_tags(text),
+            "mt_open_seamless": present(text)}
+
+
+def translation() -> dict[str, set[str]]:
+    mint = fetch_json(MINT).get("MinT", {})
+    tartu = {x for d in fetch_json(TARTUNLP).get("domains", []) for pair in d.get("languages", []) for x in pair.split("-")}
+    it2 = fetch_text(INDICTRANS2).split("Here is the list of languages supported by the IndicTrans2 models:", 1)[1].split("</table>", 1)[0]
+    apertium = {p[k].split("_")[0] for p in fetch_json(APERTIUM).get("responseData") or [] for k in ("sourceLanguage", "targetLanguage")}
+    return {"mt_open_mint": present(set(mint) | {t for ts in mint.values() for t in ts}), "mt_open_tartunlp": present(tartu),
+            "mt_open_opusmt": _opusmt(), "mt_open_indictrans2": present(re.findall(r"\(([a-z]{3})_[A-Z][a-z]{3}\)", it2)),
+            "mt_open_apertium": present(apertium)}
+
+
+def lists() -> dict[str, set[str]]:
+    out = {"asr_open_cohere": present(card_languages(COHERE_ASR_API))}
+    for group in (keyboards, interfaces, ocr, proofing, detection, synthesis, seamless, translation):
+        out |= group()
+    return out
 
 
 def madlad_mt() -> list[Record]:

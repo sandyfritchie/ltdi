@@ -29,8 +29,8 @@ from ._common import ltdi_codes
 UNRESOLVED: dict[str, set[str]] = defaultdict(set)
 
 
-# Pages that couldn't be read this run: their lists keep their last records (collect), so one broken page
-# doesn't stop the other vendors
+# Pages that couldn't be read this run, or no longer have the list they had: their lists keep their last records
+# (collect), so one broken page doesn't stop the other vendors
 BROKEN: set[str] = set()
 
 
@@ -130,10 +130,16 @@ def named(names, indicator: str, speech: bool = False) -> set[str]:
 
 
 def between(url: str, start: str, end: str) -> list[str]:
-    """Lines of a page's text after the first `start` line and before the next `end` line."""
+    """Lines of a page's text after the first `start` line and before the next `end` line; none if the page
+    couldn't be read or no longer has them, so its list keeps its last records (collect)."""
     lines = [l.strip() for l in text(page(url)).split("\n") if l.strip()]
-    i = lines.index(start) + 1
-    j = next(k for k in range(i, len(lines)) if lines[k].startswith(end))
+    i = lines.index(start) + 1 if start in lines else len(lines)
+    j = next((k for k in range(i, len(lines)) if lines[k].startswith(end)), None)
+    if j is None:
+        if lines:
+            print(f"  warning: no list from {start!r} to {end!r} on {url}; its page may have changed", flush=True)
+            BROKEN.add(url)
+        return []
     return lines[i:j]
 
 
@@ -260,11 +266,36 @@ def _codes(rows, col, speech: bool = False) -> set[str]:
     return {c for c in (code(r.get(col, ""), speech, row_text(r)) for r in rows) if c}
 
 
-def _features(found, notes, indicator, by_lang: dict[str, set[str]], weights: dict | None = None):
-    _read.clear()  # names read for features aren't a list's entries
-    for c, feats in by_lang.items():
-        found[indicator][c] = sum((weights or {}).get(f, 1) for f in feats)
-        notes[indicator][c] = "Has: " + ", ".join(sorted(feats)) if feats else "None counted"
+class Found:
+    """What the pages say: each indicator's languages and values, with a note on some."""
+
+    def __init__(self):
+        self.value: dict[str, dict[str, float]] = defaultdict(dict)
+        self.note: dict[str, dict[str, str]] = defaultdict(dict)
+
+    def mark(self, indicator: str, codes, note: str | None = None) -> None:
+        """The languages a list has, and how many entries it has (those read since the last mark)."""
+        ENTRIES[indicator] += len(_read)
+        _read.clear()
+        # a country's voice (ar-EG) speaks with that country's accent but mostly reads the standard
+        # written language, so it counts for both the variety and the standard
+        for c in with_standard(indicator, codes):
+            self.value[indicator][c] = 1
+            if note:
+                self.note[indicator].setdefault(c, note)
+
+    def level(self, name: str, c: str, level: int, note: str = "") -> None:
+        """A language's support at a level (2 full, 1 partial); the highest the page gives counts."""
+        self.value[name][c] = 1
+        if level > self.value[name + "_level"].get(c, 0):
+            self.value[name + "_level"][c] = level
+            self.note[name + "_level"][c] = note
+
+    def features(self, indicator: str, by_lang: dict[str, set[str]], weights: dict | None = None) -> None:
+        _read.clear()  # names read for features aren't a list's entries
+        for c, feats in by_lang.items():
+            self.value[indicator][c] = sum((weights or {}).get(f, 1) for f in feats)
+            self.note[indicator][c] = "Has: " + ", ".join(sorted(feats)) if feats else "None counted"
 
 
 PENDING: dict[str, int] = {}  # each list's entries, saved once the records pass the drop check (after_write)
@@ -282,27 +313,7 @@ def save_entries(entries: dict[str, int]) -> None:
     path.write_text(json.dumps(dict(sorted(have.items())), indent=1) + "\n", encoding="utf-8")
 
 
-def collect() -> list[Record]:
-    UNRESOLVED.clear()  # this collector's own unplaced names
-    found: dict[str, dict[str, float]] = defaultdict(dict)
-    notes: dict[str, dict[str, str]] = defaultdict(dict)
-    # names that collectors run before this one read through named() aren't this collector's lists' entries
-    _read.clear()
-    ENTRIES.clear()
-
-    def mark(indicator, codes, note=None):
-        ENTRIES[indicator] += len(_read)
-        _read.clear()
-        # a country's voice (ar-EG) speaks with that country's accent but mostly reads the standard
-        # written language, so it counts for both the variety and the standard
-        codes = with_standard(indicator, codes)
-        for c in codes:
-            found[indicator][c] = 1
-            if note:
-                notes[indicator].setdefault(c, note)
-
-    # Google
-    mark("asr_google", _codes(table(GOOGLE_STT, first="Location"), "BCP-47", speech=True))
+def google_tts(found: Found) -> None:
     types: dict[str, set[str]] = defaultdict(set)
     for r in table(GOOGLE_TTS[0], first="Language"):  # the type is in the voice name: en-US-Neural2-A
         if (c := code(r.get("Language code", ""), speech=True, name=row_text(r))):
@@ -317,94 +328,102 @@ def collect() -> list[Record]:
         if (c := code(r.get("BCP-47 code", ""), speech=True, name=row_text(r))):
             types[c].add("Gemini-TTS" + ("" if r.get("Launch readiness") == "GA" else " (preview)"))
     # the Gemini API's TTS models: a Markdown table of language names, ticked for each model
-    body = fetch(GOOGLE_TTS[3]).decode("utf-8")
-    body = body[body.index("## Supported languages"):]
-    body = body[:body.index("\n## ", 5)]
-    for c in named(re.findall(r"^\|\s*([^|\n]+?)\s*\|\s*\u2714", body, flags=re.M), "tts_google", speech=True):
+    body = re.search(r"## Supported languages(.*?)\n## ", page(GOOGLE_TTS[3]), flags=re.S)
+    if not body:
+        BROKEN.add(GOOGLE_TTS[3])
+        return
+    for c in named(re.findall(r"^\|\s*([^|\n]+?)\s*\|\s*\u2714", body.group(1), flags=re.M), "tts_google", speech=True):
         types[c].add("Gemini-TTS")
-    mark("tts_google", types)
-    _features(found, notes, "tts_google_voice_types",
-              {c: {t.replace(" (preview)", "") for t in ts} for c, ts in types.items()})
-    # Google Translate (mt_google) is its language menu, read by hand: translate_app.py
-    for r in table(GOOGLE_OCR, heading="Supported languages"):
-        if (c := code(r["languageHints code"])):
-            found["ocr_google"][c] = 1
-            found["ocr_google_level"][c] = 2
-    for r in table(GOOGLE_OCR, heading="Experimental languages"):
-        if (c := code(r["languageHints code"])) and c not in found["ocr_google_level"]:
-            found["ocr_google"][c] = 1
-            found["ocr_google_level"][c] = 1
-            notes["ocr_google"][c] = notes["ocr_google_level"][c] = "Experimental"
-    mark("kb_gboard", named(between(GBOARD, "Find supported languages", "Android phone"), "kb_gboard"))
+    found.mark("tts_google", types)
+    found.features("tts_google_voice_types", {c: {t.replace(" (preview)", "") for t in ts} for c, ts in types.items()})
+
+
+def google_ocr(found: Found) -> None:
+    for heading, level, note in (("Supported languages", 2, ""), ("Experimental languages", 1, "Experimental")):
+        for r in table(GOOGLE_OCR, heading=heading):
+            if (c := code(r["languageHints code"])):
+                if note and c not in found.value["ocr_google"]:
+                    found.note["ocr_google"][c] = note
+                found.level("ocr_google", c, level, note)
+
+
+def google(found: Found) -> None:
+    """Google Translate (mt_google) is its language menu, read by hand: translate_app.py."""
+    found.mark("asr_google", _codes(table(GOOGLE_STT, first="Location"), "BCP-47", speech=True))
+    google_tts(found)
+    google_ocr(found)
+    found.mark("kb_gboard", named(between(GBOARD, "Find supported languages", "Android phone"), "kb_gboard"))
     gemini = [n for t in tables(page(GEMINI)) if t["heading"].startswith("Supported languages")
               for row in t["rows"] for cell in row for n in cell.split("\n")]
-    mark("llm_app_gemini", named(gemini, "llm_app_gemini"))
+    found.mark("llm_app_gemini", named(gemini, "llm_app_gemini"))
+    # YouTube: automatic captions, Google's speech recognition on videos and Shorts
+    t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page(YOUTUBE))))
+    m = re.search(r"Automatic captions are available in (.*?)\. ", t)
+    if m:
+        names = [n.strip() for n in re.split(r",\s*", m.group(1).replace(" and ", ", ")) if n.strip()]
+        found.mark("asr_youtube", named([{"Cantonese/Hong Kong": "Cantonese (Hong Kong)"}.get(n, n) for n in names],
+                                        "asr_youtube", speech=True))
 
-    # Microsoft
+
+# Azure's speech-to-text table: its columns, and the words its custom-speech column can hold
+AZURE_STT = {"Real-time transcription support": "real-time", "Batch transcription support": "batch",
+             "Monolingual post-stream refinement support": "monolingual refinement",
+             "Multilingual post-stream refinement support": "multilingual refinement",
+             "Fast transcription support": "fast transcription", "Azure LLM Speech transcription support": "LLM speech"}
+AZURE_CUSTOM = {"Labeled audio": "custom speech with labeled audio", "Pronunciation": "custom pronunciation",
+                "Output format": "display format"}
+AZURE_MT_FEATURES = ("Custom Translator", "Auto Language Detection", "Dictionary", "LLM translation",
+                     "Adaptive custom translation")
+
+
+def azure_speech(found: Found) -> None:
     stt = defaultdict(set)
     for r in table(AZURE_SPEECH + "?tabs=stt", first="Locale (BCP-47)"):
         c = code(r["Locale (BCP-47)"], speech=True, name=row_text(r))
-        if not c:
-            continue
-        for col, feat in (("Real-time transcription support", "real-time"), ("Batch transcription support", "batch"),
-                          ("Monolingual post-stream refinement support", "monolingual refinement"),
-                          ("Multilingual post-stream refinement support", "multilingual refinement"),
-                          ("Fast transcription support", "fast transcription"),
-                          ("Azure LLM Speech transcription support", "LLM speech")):
-            if r.get(col, "").startswith(TICK):
-                stt[c].add(feat)
-        custom = r.get("Custom speech support", "")
-        for word, feat in (("Labeled audio", "custom speech with labeled audio"),
-                           ("Pronunciation", "custom pronunciation"), ("Output format", "display format")):
-            if word in custom:
-                stt[c].add(feat)
-        if "Real-time transcription support" in r or "Batch transcription support" in r:
-            stt.setdefault(c, set())
+        if c:
+            stt[c] |= {feat for col, feat in AZURE_STT.items() if r.get(col, "").startswith(TICK)}
+            stt[c] |= {feat for word, feat in AZURE_CUSTOM.items() if word in r.get("Custom speech support", "")}
     for r in table(AZURE_SPEECH + "?tabs=stt", heading="MAI-Transcribe"):
         if (c := code(r["Language code"], speech=True, name=row_text(r))) and any(v.startswith(TICK) for v in r.values()):
-            stt.setdefault(c, set()).add("MAI-Transcribe")
+            stt[c].add("MAI-Transcribe")
     asr = {c for c, f in stt.items() if f & {"real-time", "batch", "fast transcription", "MAI-Transcribe"}}
-    mark("asr_azure", asr)
-    _features(found, notes, "asr_azure_features", {c: stt[c] for c in asr})
-    mark("tts_azure", _codes(table(AZURE_SPEECH + "?tabs=tts", heading="Text to speech voices"), "Locale (BCP-47)",
-                             speech=True))
-    mt = defaultdict(set)
+    found.mark("asr_azure", asr)
+    found.features("asr_azure_features", {c: stt[c] for c in asr})
+    found.mark("tts_azure", _codes(table(AZURE_SPEECH + "?tabs=tts", heading="Text to speech voices"),
+                                   "Locale (BCP-47)", speech=True))
+
+
+def azure_mt(found: Found) -> None:
+    def language(r: dict, col: str) -> str | None:
+        c = code(r[col])
+        return "ckb" if c == "ku" and "Central" in r.get("Language", "") else c  # Azure's "ku" is Sorani; Kurmanji is "kmr"
+
+    mt = {}
     for r in table(AZURE_MT, heading="Translation"):
-        c = code(r["Language code"])
-        if c == "ku" and "Central" in r.get("Language", ""):
-            c = "ckb"  # Azure's "ku" is Kurdish (Central), Sorani; Kurmanji is "kmr"
-        if not c or not r.get("Cloud – Text translation and Document translation", "").startswith(TICK):
-            continue
-        mt[c]
-        for col in ("Custom Translator", "Auto Language Detection", "Dictionary", "LLM translation",
-                    "Adaptive custom translation"):
-            if r.get(col, "").startswith(TICK):
-                mt[c].add(col.lower())
+        c = language(r, "Language code")
+        if c and r.get("Cloud – Text translation and Document translation", "").startswith(TICK):
+            mt.setdefault(c, set()).update(col.lower() for col in AZURE_MT_FEATURES if r.get(col, "").startswith(TICK))
     for r in table(AZURE_MT, heading="Document translation"):
-        c = code(r["Language Code"])
-        if c == "ku" and "Central" in r.get("Language", ""):
-            c = "ckb"
+        c = language(r, "Language Code")
         if c in mt:
             if r.get("Supported for target language?") == "Yes":
                 mt[c].add("scanned documents")
             elif r.get("Supported for source language?") == "Yes":
                 mt[c].add("scanned documents (source only)")
-    mark("mt_azure", mt)
-    _features(found, notes, "mt_azure_features", mt, {"scanned documents (source only)": 0.5})
+    found.mark("mt_azure", mt)
+    found.features("mt_azure_features", mt, {"scanned documents (source only)": 0.5})
+
+
+def azure_ocr(found: Found) -> None:
     for heading, ind in (("Printed text", "ocr_azure"), ("Handwritten text", "ocr_azure_handwriting")):
         for t in tables(page(AZURE_OCR)):
             if t["heading"].startswith(heading):
                 # "Punjabi (Arabic) | pa" is Shahmukhi Punjabi, whatever its code says
-                mark(ind, {("pnb" if c == "pa" and "Arabic" in n else c) for r in t["rows"][1:]
-                           for n, c in zip(r[0::2], map(code, r[1::2])) if c})
-    mark("kb_swiftkey", named(between(SWIFTKEY, "The following list is regularly updated.", "(* = no Flow)"),
-                              "kb_swiftkey"))
-    copilot = between(COPILOT, "What languages are currently supported in Microsoft Copilot prompts and responses?",
-                      "Copilot Voice languages")
-    # Copilot Voice: spoken conversations with Copilot, in languages its text list doesn't always name
-    voice = between(COPILOT, "The following spoken languages are supported for voice conversations with Copilot in a personal Microsoft account.",
-                    "What causes an unsupported-language error?")
-    mark("llm_app_copilot", named([n for n in copilot + voice if "accounts" not in n], "llm_app_copilot"))
+                found.mark(ind, {("pnb" if c == "pa" and "Arabic" in n else c) for r in t["rows"][1:]
+                                 for n, c in zip(r[0::2], map(code, r[1::2])) if c})
+
+
+def office(found: Found) -> None:
     seen = set()
     for t in tables(page(OFFICE)):  # one table per language, for each Office version; the first set is current
         rows = t["rows"]
@@ -419,29 +438,49 @@ def collect() -> list[Record]:
             continue
         extent, desc = r["Extent of localization"], r["Description"]
         if extent == "Proofing Tools only" or "roofing" in desc and "not include proofing" not in desc.lower():
-            found["proof_office"][c] = 1
-        if extent in ("Full", "Partial"):
-            found["ui_office"][c] = 1
-            level = 2 if extent == "Full" else 1
-            found["ui_office_level"][c] = max(found["ui_office_level"].get(c, 0), level)
-            if found["ui_office_level"][c] == 1:
-                notes["ui_office_level"][c] = "Partial: some apps and menus stay in another language"
+            found.value["proof_office"][c] = 1
+        if extent == "Full":
+            found.level("ui_office", c, 2)
+        elif extent == "Partial":
+            found.level("ui_office", c, 1, "Partial: some apps and menus stay in another language")
+
+
+def windows(found: Found) -> None:
     for t in tables(page(WINDOWS)):
         if not t["rows"] or t["rows"][0][:2] != ["Language/region", "Language/region tag"]:
             continue
         full = t["heading"].startswith("Language Packs")
         for r in t["rows"][1:]:
             if (c := code(r[1])):
-                found["ui_windows"][c] = 1
-                level = 2 if full else 1
-                if level > found["ui_windows_level"].get(c, 0):
-                    found["ui_windows_level"][c] = level
-                    notes["ui_windows_level"][c] = "" if full else \
-                        "Language interface pack: partly translated, over a base language"
+                found.level("ui_windows", c, 2 if full else 1,
+                            "" if full else "Language interface pack: partly translated, over a base language")
 
-    # Apple
-    mark("asr_apple", named(apple("dictation"), "asr_apple", speech=True))
-    mark("kb_apple", named(apple("quicktype-keyboard-language-support"), "kb_apple"))
+
+def microsoft(found: Found) -> None:
+    azure_speech(found)
+    azure_mt(found)
+    azure_ocr(found)
+    found.mark("kb_swiftkey", named(between(SWIFTKEY, "The following list is regularly updated.", "(* = no Flow)"),
+                                    "kb_swiftkey"))
+    copilot = between(COPILOT, "What languages are currently supported in Microsoft Copilot prompts and responses?",
+                      "Copilot Voice languages")
+    # Copilot Voice: spoken conversations with Copilot, in languages its text list doesn't always name
+    voice = between(COPILOT, "The following spoken languages are supported for voice conversations with Copilot in a personal Microsoft account.",
+                    "What causes an unsupported-language error?")
+    found.mark("llm_app_copilot", named([n for n in copilot + voice if "accounts" not in n], "llm_app_copilot"))
+    office(found)
+    windows(found)
+
+
+def apple_ios(found: Found) -> None:
+    for ind, section, speech in (("asr_apple", "dictation", True),
+                                 ("kb_apple", "quicktype-keyboard-language-support", False),
+                                 ("ocr_apple", "live-text-live-text", False),
+                                 # VoiceOver reads the screen aloud in each of these voices: text-to-speech on iPhone
+                                 ("tts_apple", "accessibility-voiceover", True),
+                                 ("mt_apple", "translate-translate-app", False),
+                                 ("ui_ios", "system-language-system-language", False)):
+        found.mark(ind, named(apple(section), ind, speech=speech))
     feats = defaultdict(set)
     for section, feat in (("quicktype-keyboard-autocorrection", "Autocorrection"),
                           ("quicktype-keyboard-predictive-typing", "Predictive typing"),
@@ -449,44 +488,46 @@ def collect() -> list[Record]:
                           ("quicktype-keyboard-quickpath", "QuickPath")):
         for c in named(apple(section), "kb_apple_features"):
             feats[c].add(feat)
-    _features(found, notes, "kb_apple_features", {c: feats.get(c, set()) for c in found["kb_apple"]})
-    mark("ocr_apple", named(apple("live-text-live-text"), "ocr_apple"))
-    # VoiceOver reads the screen aloud in each of these voices: Apple's text-to-speech on iPhone
-    mark("tts_apple", named(apple("accessibility-voiceover"), "tts_apple", speech=True))
-    mark("mt_apple", named(apple("translate-translate-app"), "mt_apple"))
+    found.features("kb_apple_features", {c: feats.get(c, set()) for c in found.value["kb_apple"]})
+    found.mark("va_siri", siri())
 
-    # YouTube: automatic captions, Google's speech recognition on videos and Shorts
-    t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page(YOUTUBE))))
-    m = re.search(r"Automatic captions are available in (.*?)\. ", t)
-    if m:
-        names = [n.strip() for n in re.split(r",\s*", m.group(1).replace(" and ", ", ")) if n.strip()]
-        mark("asr_youtube", named([{"Cantonese/Hong Kong": "Cantonese (Hong Kong)"}.get(n, n) for n in names], "asr_youtube", speech=True))
-    mark("ui_ios", named(apple("system-language-system-language"), "ui_ios"))
-    mark("va_siri", siri())
 
-    # Amazon
-    mark("asr_amazon", _codes(table(TRANSCRIBE, heading="Supported languages"), "Language code", speech=True))
-    mark("tts_amazon", _codes(table(POLLY, first="Language"), "Language code", speech=True))
-    mark("mt_amazon", _codes(table(AMAZON_MT, heading="Supported languages"), "Language code"))
-    mark("va_alexa", _codes(table(ALEXA, first="Locale code"), "Locale code", speech=True))
-    mark("va_alexa", ALEXA_PLUS, "Also Alexa+ (early access in most countries)")
+def amazon(found: Found) -> None:
+    found.mark("asr_amazon", _codes(table(TRANSCRIBE, heading="Supported languages"), "Language code", speech=True))
+    found.mark("tts_amazon", _codes(table(POLLY, first="Language"), "Language code", speech=True))
+    found.mark("mt_amazon", _codes(table(AMAZON_MT, heading="Supported languages"), "Language code"))
+    found.mark("va_alexa", _codes(table(ALEXA, first="Locale code"), "Locale code", speech=True))
+    found.mark("va_alexa", ALEXA_PLUS, "Also Alexa+ (early access in most countries)")
+
+
+def collect() -> list[Record]:
+    # this collector's own unplaced names and entries, not those of collectors run before it that read through named()
+    UNRESOLVED.clear()
+    _read.clear()
+    ENTRIES.clear()
+    BROKEN.clear()
+    found = Found()
+    for company in (google, microsoft, apple_ios, amazon):
+        company(found)
 
     for ind, names in sorted(UNRESOLVED.items()):
         print(f"  {ind}: {len(names)} names not resolved, e.g. {', '.join(sorted(names)[:12])}")
+    unread = {ind for ind, (_, _, url) in META.items()
+              if not found.value.get(ind) or any(u.split("#")[0] in BROKEN for u in url.split())}
     PENDING.clear()
-    PENDING.update({ind: n for ind, n in ENTRIES.items() if n and ind in META})
+    PENDING.update({ind: n for ind, n in ENTRIES.items() if n and ind in META and ind not in unread})
     out = []
     path = DATA / "records" / "vendors.csv"
     last = read_records(path, ltdi_codes()) if path.exists() else []
     for ind, (unit, source, url) in META.items():
-        if not found.get(ind):
+        if ind in unread:
             kept = [r for r in last if r.indicator == ind]
             if not kept:
                 raise RuntimeError(f"{ind}: nothing read from {url}; has the page changed?")
             print(f"  warning: {ind}: nothing read from {url}; keeping its last records ({kept[0].retrieved})", flush=True)
             out += kept
             continue
-        langs = sorted(found[ind]) if ind in DEPTH else ltdi_codes()
-        out += [Record(c, ind, found[ind].get(c, 0), unit, source, url, method="scrape",
-                       note=notes[ind].get(c, "")) for c in langs]
+        langs = sorted(found.value[ind]) if ind in DEPTH else ltdi_codes()
+        out += [Record(c, ind, found.value[ind].get(c, 0), unit, source, url, method="scrape",
+                       note=found.note[ind].get(c, "")) for c in langs]
     return out

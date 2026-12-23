@@ -239,91 +239,115 @@ def index_code(iso: str, scored: set[str]) -> str | None:
     return code if code in scored else None
 
 
+class _Names:
+    """Each language's names, in ROLV, Glottolog and OTHER_NAMES."""
+
+    def __init__(self, R: dict, G: dict):
+        from .glottolog import names as gnames
+        glot_name = gnames()
+        # its name's words, left out when matching ("Ila (Yoruba)" is Ila, "Ijebu Yoruba" Ijebu)
+        self.words = {iso: words(rs[0]["LanguageName"]) for iso, rs in R.items()}
+        # its names, left out of its varieties' names as shown
+        self.full: dict[str, list[str]] = defaultdict(list)
+        for iso, rs in R.items():
+            self.full[iso].append(rs[0]["LanguageName"])
+        for iso, gs in G.items():
+            name = glot_name.get(gs[0]["Language_ID"], "")
+            self.words.setdefault(iso, set()).update(words(name))
+            self.full[iso].append(name)
+        for iso, names in OTHER_NAMES.items():
+            self.full[iso] += names
+        langs = json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
+        self.alt = {l["code"]: {w for a in l.get("alt_names") or [] for w in words(a)} for l in langs}
+
+
+ROW = dict.fromkeys(("country", "location", "rolv_code", "language_tag", "glottocode", "other_names"), "")
+
+
+def rolv_rows(iso: str, code: str | None, rs: list[dict], names: _Names) -> tuple[list[dict], dict[str, dict]]:
+    """(ROLV's varieties of a language, {each of their names as a key: its row})"""
+    drop = names.words.get(iso, set())
+    rows, seen = [], {}
+    for r, name in zip(rs, display_names([r["VarietyName"] for r in rs], drop | names.alt.get(code, set()))):
+        row = {**ROW, "language": code or "", "iso_639_3": iso, "name": without_language(name, names.full[iso]) if name else "",
+               "source_name": r["VarietyName"], "country": r["CountryCode"].lower(), "location": r["LocationName"], "rolv_code": r["ROLVCode"],
+               "language_tag": r["LanguageTag"], "other_names": "; ".join(r["alt"]), "sources": "rolv"}
+        if new := OLDER_SPELLING.get(iso, {}).get(row["name"]):
+            row["other_names"] = "; ".join(filter(None, [row["name"], row["other_names"]]))
+            row["name"] = new
+        rows.append(row)  # one that is only the language's name is matched, then left out
+        for n in [r["VarietyName"], _prefix(r["VarietyName"])[1], row["name"], *r["alt"], *(_prefix(a)[1] for a in r["alt"])]:
+            if k := key(n, drop):
+                seen.setdefault(k, row)
+    return rows, seen
+
+
+def add_glottolog(iso: str, code: str | None, gs: list[dict], rows: list[dict], seen: dict[str, dict], names: _Names) -> int:
+    """Match Glottolog's dialects of a language to the rows by name, adding those with no match; returns how
+    many matched."""
+    drop, matched = names.words.get(iso, set()), 0
+    for g in sorted(gs, key=lambda g: g["Name"]):
+        if historical(g["Name"], drop):
+            continue
+        k = key(g["Name"], drop)
+        hit = k and (seen.get(k) or next((v for s_, v in seen.items() if same(k, s_)), None))
+        if hit:
+            if not hit["glottocode"]:
+                hit["glottocode"], hit["sources"] = g["ID"], "rolv; glottolog"
+                matched += 1
+            continue
+        row = {**ROW, "language": code or "", "iso_639_3": iso, "name": without_language(g["Name"], names.full[iso]),
+               "source_name": g["Name"], "glottocode": g["ID"], "sources": "glottolog"}
+        rows.append(row)
+        if k:
+            seen[k] = row
+    return matched
+
+
+def near_spellings(iso: str, listed: list[dict], apart: set) -> list[str]:
+    """Names a letter apart from the two sources, not yet reviewed in config/variety_spellings.csv."""
+    ks, out = [(key(r["name"]), r) for r in listed], []
+    for i, (a, ra) in enumerate(ks):
+        for b, rb in ks[i + 1:]:
+            if len(a) >= 6 and _one_letter(a, b) and ra["sources"] != rb["sources"] \
+                    and {"rolv", "glottolog"} <= set((ra["sources"] + "; " + rb["sources"]).split("; ")) and (iso, frozenset({ra["name"], rb["name"]})) not in apart:
+                out.append(f"{ra['name']} ({ra['sources']}) and {rb['name']} ({rb['sources']})")
+    return out
+
+
 def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
     """(the varieties table, the match report)"""
-    from .glottolog import names as gnames
-    glot_name = gnames()
     R = defaultdict(list)
     for r in rolv():
         R[r["LanguageCode"]].append(r)
     G, _ = glottolog()
-    alt = {l["code"]: l.get("alt_names") or [] for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
-    # each language's name words, left out when matching ("Ila (Yoruba)" is Ila, "Ijebu Yoruba" Ijebu)
-    lname = {iso: words(rs[0]["LanguageName"]) for iso, rs in R.items()}
-    for iso, gs in G.items():
-        lname.setdefault(iso, set()).update(words(glot_name.get(gs[0]["Language_ID"], "")))
-    # each language's names, left out of its varieties' names as shown
-    lnames: dict[str, list[str]] = defaultdict(list)
-    for iso, rs in R.items():
-        lnames[iso].append(rs[0]["LanguageName"])
-    for iso, gs in G.items():
-        lnames[iso].append(glot_name.get(gs[0]["Language_ID"], ""))
-    for iso, names in OTHER_NAMES.items():
-        lnames[iso] += names
+    names = _Names(R, G)
     out, report = [], []
+    say = lambda iso, code, kind, detail: report.append({"iso_639_3": iso, "language": code or "", "kind": kind, "detail": detail})
     spelled, apart = spellings()
-    rolv_keys: dict[str, dict[str, str]] = {}  # every ROLV name and other name -> ISO, for the other-language check
+    rolv_keys: dict[str, set[str]] = defaultdict(set)  # every ROLV name and other name -> ISO, for the other-language check
     for iso in sorted(set(R) | set(G)):
         code = index_code(iso, scored)
-        drop = lname.get(iso, set())
-        rows = []
-        shown = display_names([r["VarietyName"] for r in R.get(iso, [])], lname.get(iso, set()) | {w for a in alt.get(code, []) for w in words(a)})
-        seen: dict[str, dict] = {}
-        for r, name in zip(R.get(iso, []), shown):
-            row = {"language": code or "", "iso_639_3": iso, "name": without_language(name, lnames[iso]) if name else "", "source_name": r["VarietyName"],
-                   "country": r["CountryCode"].lower(), "location": r["LocationName"], "rolv_code": r["ROLVCode"],
-                   "language_tag": r["LanguageTag"], "glottocode": "", "other_names": "; ".join(r["alt"]), "sources": "rolv"}
-            if new := OLDER_SPELLING.get(iso, {}).get(row["name"]):
-                row["other_names"] = "; ".join(filter(None, [row["name"], row["other_names"]]))
-                row["name"] = new
-            rows.append(row)  # one that is only the language's name is matched, then left out
-            for n in [r["VarietyName"], _prefix(r["VarietyName"])[1], row["name"], *r["alt"], *(_prefix(a)[1] for a in r["alt"])]:
-                k = key(n, drop)
-                if k:
-                    seen.setdefault(k, row)
-                    rolv_keys.setdefault(k, {})[iso] = iso
-        matched = 0
-        for g in sorted(G.get(iso, []), key=lambda g: g["Name"]):
-            if historical(g["Name"], drop):
-                continue
-            k = key(g["Name"], drop)
-            hit = seen.get(k) or next((v for s_, v in seen.items() if k and same(k, s_)), None)
-            if k and hit:
-                if not hit["glottocode"]:
-                    hit["glottocode"], hit["sources"] = g["ID"], "rolv; glottolog"
-                    matched += 1
-                continue
-            row = {"language": code or "", "iso_639_3": iso, "name": without_language(g["Name"], lnames[iso]), "source_name": g["Name"], "country": "",
-                   "location": "", "rolv_code": "", "language_tag": "", "glottocode": g["ID"], "other_names": "",
-                   "sources": "glottolog"}
-            rows.append(row)
-            if k:
-                seen[k] = row
+        rows, seen = rolv_rows(iso, code, R.get(iso, []), names)
+        for k in seen:
+            rolv_keys[k].add(iso)
+        matched = add_glottolog(iso, code, G.get(iso, []), rows, seen, names)
         for r in rows:
             r["name"] = spelled.get(iso, {}).get(r["name"], r["name"])
         listed = merge_same([r for r in rows if r["name"] and not r["source_name"].lower().startswith("nuclear ")])
-        # names a letter apart from the two sources, not yet reviewed in config/variety_spellings.csv
-        ks = [(key(r["name"]), r) for r in listed]
-        for i, (a, ra) in enumerate(ks):
-            for b, rb in ks[i + 1:]:
-                if len(a) >= 6 and _one_letter(a, b) and ra["sources"] != rb["sources"] \
-                        and {"rolv", "glottolog"} <= set((ra["sources"] + "; " + rb["sources"]).split("; ")) and (iso, frozenset({ra["name"], rb["name"]})) not in apart:
-                    report.append({"iso_639_3": iso, "language": code or "", "kind": "spelling to review",
-                                   "detail": f"{ra['name']} ({ra['sources']}) and {rb['name']} ({rb['sources']})"})
+        for detail in near_spellings(iso, listed, apart):
+            say(iso, code, "spelling to review", detail)
         out += listed
-        report.append({"iso_639_3": iso, "language": code or "", "kind": "counts",
-                       "detail": f"rolv {len(R.get(iso, []))}, glottolog {len(G.get(iso, []))}, matched {matched}, listed {len(rows)}"})
+        say(iso, code, "counts", f"rolv {len(R.get(iso, []))}, glottolog {len(G.get(iso, []))}, matched {matched}, listed {len(rows)}")
         if not code:
-            report.append({"iso_639_3": iso, "language": "", "kind": "no Index language",
-                           "detail": f"{len(rows)} varieties not shown"})
+            say(iso, code, "no Index language", f"{len(rows)} varieties not shown")
     # a Glottolog dialect that matches a ROLV variety of another language only: the language boundary is uncertain
     for iso, gs in G.items():
         for g in gs:
-            k = key(g["Name"], lname.get(iso, set()))
-            others = set(rolv_keys.get(k, {})) - {iso}
-            if len(k) >= 4 and others and iso not in rolv_keys.get(k, {}):
-                report.append({"iso_639_3": iso, "language": index_code(iso, scored) or "", "kind": "other language in ROLV",
-                               "detail": f"{g['Name']} ({g['ID']}) is under {', '.join(sorted(others))} in ROLV"})
+            k = key(g["Name"], names.words.get(iso, set()))
+            others = rolv_keys.get(k, set())
+            if len(k) >= 4 and others and iso not in others:
+                say(iso, index_code(iso, scored), "other language in ROLV", f"{g['Name']} ({g['ID']}) is under {', '.join(sorted(others))} in ROLV")
     out.sort(key=lambda r: (r["language"] or "~", r["iso_639_3"], r["name"].lower()))
     return out, report
 

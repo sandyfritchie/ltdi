@@ -116,105 +116,98 @@ def _wiktionary(living: set[str]) -> dict[str, tuple[str, int]]:
     return out
 
 
-def build() -> dict[str, dict]:
-    langs = json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
-    living = {l["code"] for l in langs if not l.get("extinct")}
-    med_by_gc = glotto_med()
-    unimorph = _unimorph()
-    try:
-        wiktionary = _wiktionary(living)
-    except Exception as e:  # kaikki.org unreachable: keep the last build's entries rather than dropping them
-        print(f"documentation: kaikki.org not read ({e}); keeping the last build's Wiktionary entries")
-        old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-        wiktionary = {c: tuple(v["wiktionary"]) for c, v in old.items() if "wiktionary" in v}
+def _keys(r: dict) -> tuple[str, str]:
+    """A source's row's language: (Glottocode, ISO 639-3 code), either of them empty if it has none."""
+    return (r.get("Glottocode") or "").strip(), (r.get("ISO639P3code") or "").strip().lower()
 
-    # Lexibank 2: max concept count & dataset count per glottocode / ISO
-    lb_gc: dict[str, tuple[int, int]] = {}  # gc -> (max_concepts, n_datasets)
-    lb_iso: dict[str, tuple[int, int]] = {}
-    lb_ds_gc: dict[str, set[str]] = defaultdict(set)
-    lb_ds_iso: dict[str, set[str]] = defaultdict(set)
+
+class ByLanguage(dict):
+    """A source's entries by Glottocode and by ISO 639-3 code; a language's own Glottocode comes first."""
+
+    def of(self, gc: str, iso: str, default=None):
+        return (gc and self.get(("gc", gc))) or (iso and self.get(("iso", iso))) or default
+
+    @classmethod
+    def ids(cls, url: str) -> "ByLanguage":
+        """Every entry's ID, listed under each language it's for."""
+        out = cls()
+        for r in _rows(url):
+            gc, iso = _keys(r)
+            if wid := (r.get("ID") or "").strip():
+                for k in (("gc", gc), ("iso", iso)):
+                    if k[1]:
+                        out.setdefault(k, []).append(wid)
+        return out
+
+
+def _lexibank() -> ByLanguage:
+    """[the most concepts in one of its wordlists, datasets]"""
+    datasets, out = defaultdict(set), ByLanguage()
     for r in _rows(LEXIBANK_URL):
-        gc = (r.get("Glottocode") or "").strip()
-        iso = (r.get("ISO639P3code") or "").strip().lower()
-        ds = (r.get("Dataset") or "").strip()
+        gc, iso = _keys(r)
         try:
             concepts = int(float(r.get("Concepts") or 0))
         except ValueError:
             concepts = 0
-        if gc:
-            lb_ds_gc[gc].add(ds)
-            lb_gc[gc] = (max(concepts, lb_gc.get(gc, (0, 0))[0]), len(lb_ds_gc[gc]))
-        if iso:
-            lb_ds_iso[iso].add(ds)
-            lb_iso[iso] = (max(concepts, lb_iso.get(iso, (0, 0))[0]), len(lb_ds_iso[iso]))
+        for k in (("gc", gc), ("iso", iso)):
+            if k[1]:
+                datasets[k].add((r.get("Dataset") or "").strip())
+                out[k] = [max(concepts, out.get(k, [0])[0]), len(datasets[k])]
+    return out
 
-    # WALS: wals_codes per glottocode / ISO; the one with most features is used (German, not German (Berlin))
-    wals_gc: dict[str, list[str]] = defaultdict(list)
-    wals_iso: dict[str, list[str]] = defaultdict(list)
-    for r in _rows(WALS_URL):
-        wid = (r.get("ID") or "").strip()
-        gc = (r.get("Glottocode") or "").strip()
-        iso = (r.get("ISO639P3code") or "").strip().lower()
-        if wid and gc:
-            wals_gc[gc].append(wid)
-        if wid and iso:
-            wals_iso[iso].append(wid)
 
-    # Grambank: ID per glottocode / ISO
-    gb_gc: dict[str, str] = {}
-    gb_iso: dict[str, str] = {}
-    gb_lvl: dict[str, list[str]] = defaultdict(list)  # a language Grambank codes only through a dialect (Min Nan)
+def _grambank_dialects() -> dict[str, list[str]]:
+    """Grambank's entries for a dialect, by its language's Glottocode: some languages have no other (Min Nan)."""
+    out = defaultdict(list)
     for r in _rows(GRAMBANK_URL):
-        gid = (r.get("ID") or "").strip()
-        gc = (r.get("Glottocode") or "").strip()
-        iso = (r.get("ISO639P3code") or "").strip().lower()
-        if gid and gc:
-            gb_gc.setdefault(gc, gid)
-        if gid and (lvl := (r.get("Language_level_ID") or "").strip()) and lvl != gc:
-            gb_lvl[lvl].append(gid)
-        if gid and iso:
-            gb_iso.setdefault(iso, gid)
+        gid, level = (r.get("ID") or "").strip(), (r.get("Language_level_ID") or "").strip()
+        if gid and level and level != _keys(r)[0]:
+            out[level].append(gid)
+    return out
 
-    # PHOIBLE: ID per glottocode / ISO
-    ph_gc: dict[str, str] = {}
-    ph_iso: dict[str, str] = {}
-    for r in _rows(PHOIBLE_URL):
-        pid = (r.get("ID") or "").strip()
-        gc = (r.get("Glottocode") or "").strip()
-        iso = (r.get("ISO639P3code") or "").strip().lower()
-        if pid and gc:
-            ph_gc.setdefault(gc, pid)
-        if pid and iso:
-            ph_iso.setdefault(iso, pid)
 
-    wals_n = _counts(WALS_VALUES)
-    gb_n = _counts(GRAMBANK_VALUES, keep=lambda r: r["Value"] not in ("?", ""))
-    ph_n = _phonemes()
+def _wiktionary_or_last(living: set[str]) -> dict[str, tuple[str, int]]:
+    try:
+        return _wiktionary(living)
+    except Exception as e:  # kaikki.org unreachable: keep the last build's entries rather than dropping them
+        print(f"documentation: kaikki.org not read ({e}); keeping the last build's Wiktionary entries")
+        old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+        return {c: tuple(v["wiktionary"]) for c, v in old.items() if "wiktionary" in v}
+
+
+def build() -> dict[str, dict]:
+    langs = json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
+    med_by_gc, unimorph = glotto_med(), _unimorph()
+    wiktionary = _wiktionary_or_last({l["code"] for l in langs if not l.get("extinct")})
+    lexibank, wals, grambank, phoible = _lexibank(), *map(ByLanguage.ids, (WALS_URL, GRAMBANK_URL, PHOIBLE_URL))
+    dialects = _grambank_dialects()
+    features, answers, phonemes = _counts(WALS_VALUES), _counts(GRAMBANK_VALUES, keep=lambda r: r["Value"] not in ("?", "")), _phonemes()
 
     out: dict[str, dict] = {}
     for l in langs:
-        code = l["code"]
-        gc = (l.get("glottocode") or "").strip()
-        iso = (l.get("iso_639_3") or "").strip().lower()
+        code, gc, iso = l["code"], (l.get("glottocode") or "").strip(), (l.get("iso_639_3") or "").strip().lower()
         entry: dict = {}
-        if gc and gc in med_by_gc:
-            m = med_by_gc[gc]
+        if m := med_by_gc.get(gc):
             entry["med"] = m["type"]
             entry["med_label"] = m["label"]
             if m["comment"]:
                 entry["med_ref"] = m["comment"]
-        if lb := (lb_gc.get(gc) or lb_iso.get(iso)):
-            entry["lexibank"] = [lb[0], lb[1]]  # [max concepts, datasets]
-        if wid := max(wals_gc.get(gc) or wals_iso.get(iso) or [""], key=lambda w: wals_n.get(w, 0)):
-            entry["wals"] = [wid, wals_n.get(wid, 0)]  # [code, features]
-        if gid := (gb_gc.get(gc) or gb_iso.get(iso) or max(gb_lvl.get(gc) or [""], key=lambda g: gb_n.get(g, 0))):
-            entry["grambank"] = [gid, gb_n.get(gid, 0)]  # [id, features answered]
-        if pid := (ph_gc.get(gc) or ph_iso.get(iso)):
-            entry["phoible"] = [pid, ph_n.get(pid, 0)]  # [id, phonemes]
+        if lb := lexibank.of(gc, iso):
+            entry["lexibank"] = lb
+        if ids := wals.of(gc, iso):  # the one with most features: German, not German (Berlin)
+            wid = max(ids, key=lambda w: features.get(w, 0))
+            entry["wals"] = [wid, features.get(wid, 0)]
+        if ids := grambank.of(gc, iso):
+            entry["grambank"] = [ids[0], answers.get(ids[0], 0)]
+        elif ids := dialects.get(gc):
+            gid = max(ids, key=lambda g: answers.get(g, 0))
+            entry["grambank"] = [gid, answers.get(gid, 0)]
+        if ids := phoible.of(gc, iso):
+            entry["phoible"] = [ids[0], phonemes.get(ids[0], 0)]
         if code in unimorph:
-            entry["unimorph"] = [unimorph[code][0], unimorph[code][1]]
+            entry["unimorph"] = list(unimorph[code][:2])  # [the repository's code, inflected forms]
         if code in wiktionary:
-            entry["wiktionary"] = [wiktionary[code][0], wiktionary[code][1]]
+            entry["wiktionary"] = list(wiktionary[code][:2])  # [kaikki.org's page, senses]
         if entry:
             out[code] = entry
     return out
