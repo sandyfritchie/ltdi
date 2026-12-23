@@ -78,9 +78,9 @@ def compare(old: dict[str, dict], new: dict[str, dict], tiers: list[str]) -> tup
     gone, added = sorted(set(old) - set(new)), sorted(set(new) - set(old))
     problems, lines = [], [f"{len(new):,} languages; {moved:,} changed tier"
                            + (f"; {len(added)} added" if added else "") + (f"; {len(gone)} no longer listed" if gone else "")]
-    for label, items, limit in (("Index score moved more than %.2f" % SCORE_JUMP, jumps, None),
-                                (f"Tier moved {TIER_STEPS} or more steps", steps, None),
-                                (f"Speakers more than {SPEAKER_RATIO:g}x up or down (over {SPEAKER_FLOOR:,})", speakers, None)):
+    for label, items in (("Index score moved more than %.2f" % SCORE_JUMP, jumps),
+                                (f"Tier moved {TIER_STEPS} or more steps", steps),
+                                (f"Speakers more than {SPEAKER_RATIO:g}x up or down (over {SPEAKER_FLOOR:,})", speakers)):
         if items:
             problems.append(f"{len(items)} {label[0].lower() + label[1:]}")
             lines += [f"{label}: {len(items)}"] + [f"  {i}" for i in items[:SHOW]] + ([f"  ... {len(items) - SHOW} more"] if len(items) > SHOW else [])

@@ -3,7 +3,7 @@
 import { $, DATA, LANGS, LH, PATHS, curRoute, esc, numWord } from './core.js';
 import { TIER_KEYS, TIER_LABEL } from './ranking.js';
 import { PROV_ALL, PROV_ORDER } from './language.js';
-import { TIERC, loadGeo, officialNames } from './charts-map.js';
+import { TIERC, loadGeo, officialNames } from './map.js';
 // Widely used products that publish no list of the languages they support, so the Index can't count them:
 // [technology, product, provider, what the provider says, its page]. Shown on For providers, in About's caveats and
 // under each technology in About's coverage table

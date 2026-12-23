@@ -11,7 +11,7 @@ on the BOUQuET sentence-level benchmark (854 sentences across 8 domains and regi
   llm_bouquet              Best ChrF++ from English among six independently evaluated
                            non-Meta frontier and open LLMs (Qwen3.5 397B, Gemma 4 31B,
                            Command A+, DeepSeek-V4 Pro, Kimi K3.1 Pro, GPT-OSS 120B).
-                           Recorded whatever it is: below USABLE_MIN (25 ChrF++, the poor mark) it
+                           Recorded whatever it is: below 25 ChrF++ (the poor mark in config/services.csv) it
                            discounts a language the LLM apps list but doesn't make an unlisted one
                            offered (offered_from_min in config/methodology.toml).
 
@@ -39,7 +39,6 @@ COMMIT = "d46eb19de65febdb21edd7a7f801a2cdc70ab60d"
 RAW = f"{SPACE}/raw/{COMMIT}/data/mt_benchmark/{{}}/scores.csv"
 PAGE = f"{SPACE}/tree/{COMMIT}/data/mt_benchmark"
 RETRIEVED_YEAR = "2026"
-USABLE_MIN = 25.0  # poor mark in config/services.csv: below this, output isn't usable translation
 
 MODELS_FILE = DATA / "llm_bouquet_models.csv"
 # each model's maker, as the site names providers (site/src/js/language.js: PROV)

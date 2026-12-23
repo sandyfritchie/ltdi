@@ -5,7 +5,8 @@ import {
 } from './core.js';
 import { TIER_KEYS, msel, pctBand, tierPicker, tierSel, wireMsel, inSpk, setSpkRange, spkMax, spkMin, spkPicker, SPK_BANDS, spkSel } from './ranking.js';
 import { COMMERCIAL, ROLE_OF, SVC, TICON, TW, brief, flagLabels, fmtDay } from './language.js';
-import { AREAS, GEO, onMap, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
+import { AREAS, GEO, onMap } from './map.js';
+import { provMissing, provider, providerSelect, setProvider } from './providers.js';
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
 import { slButton } from './plan-shortlist.js';
 const WEIGHT = {

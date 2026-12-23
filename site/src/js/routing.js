@@ -11,9 +11,10 @@ import {
 } from './ranking.js';
 import { altNames } from './names.js';
 import { PROV, hearAudio, language } from './language.js';
-import {
-  charts, inMapView, loadGeo, mapPage, pinBar, provider, setMapFocus, setMapView, setProvider, tipHide
-} from './charts-map.js';
+import { pinBar, tipHide } from './layout.js';
+import { provider, setProvider } from './providers.js';
+import { charts } from './charts.js';
+import { inMapView, loadGeo, mapPage, setMapFocus, setMapView } from './map.js';
 import { about, caveatsPage, downloadPage, feedbackPage, glossaryPage, methodPage, providersPage, sourcesPage } from './about.js';
 import { planFromHash, planPage, shortlistPage, slFromHash } from './plan-shortlist.js';
 import { cmpFromHash, comparePage } from './compare.js';

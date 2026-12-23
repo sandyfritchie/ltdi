@@ -11,7 +11,7 @@ import {
 import { TIER_LABEL, pctBand, tierSel, setSpkRange, SPK_BANDS, spkSel, techState, SEEN_TEXT } from './ranking.js';
 import { varNames } from './names.js';
 import { PROV_ORDER, SVC, branchName, famName, flagLabels, notFor, readiness } from './language.js';
-import { levelOf } from './charts-map.js';
+import { levelOf } from './providers.js';
 import { filterParams } from './routing.js';
 const PLAN_TECHS = ['speech_input', 'tts', 'mt', 'llm', 'keyboard', 'interface', 'ocr', 'proofing', 'assistant'];
 const PLAN_VOICE = new Set(['speech_input', 'tts', 'assistant']);

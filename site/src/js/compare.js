@@ -1,13 +1,13 @@
 // Compare: which languages providers support now. Either one technology across several providers
 // (Google and Apple speech-to-text), or one provider across several technologies; never both at once.
-// Each provider counts by its main product for a technology (charts-map.js: mainIds), as on Charts.
+// Each provider counts by its main product for a technology (providers.js: mainIds), as on Charts.
 import { $, flash, BY, CFG, DATA, LANGS, LH, bestMeasured, esc, people, qualityKey, qualityName, csvText, download } from './core.js';
 import {
   inView, vSpk, filterBar, wireFilters, anyFilter, clearFilters
 } from './opportunities.js';
 import { filterScope } from './ranking.js';
 import { PROV, PROV_ALL, SVC, TICON } from './language.js';
-import { mainIds } from './charts-map.js';
+import { mainIds } from './providers.js';
 import { filterParams, filtersFromHash } from './routing.js';
 import { slChip } from './plan-shortlist.js';
 const CMP_MAIN = Object.entries(CFG.tech.technologies).filter(([, t]) => !t.secondary).map(([k]) => k);

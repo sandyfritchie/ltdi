@@ -8,7 +8,8 @@ import {
   rankTitle, regionPicker, peopleIn, regionSel, vOn, vSpk, weight, wireCountries, filterBar, setRefilter, anyFilter, clearFilters, keepPop, notePop
 } from './opportunities.js';
 import { PROV_ALL, SVC, TICON, famName, CHEV } from './language.js';
-import { TIERC, mainIds, offeredBy, ownOffers, provMissing, provider, providerSelect, setProvider } from './charts-map.js';
+import { TIERC } from './map.js';
+import { mainIds, offeredBy, ownOffers, provMissing, provider, providerSelect, setProvider } from './providers.js';
 import { drawTotals } from './routing.js';
 import { altHit, matches, nearNames } from './names.js';
 let query = '', rankAll = false, rankShown = 100, sortBy = 'rank', sortDir = 1, sortChosen = false;  // until a column is chosen: by rank, or by speakers with a region or country chosen

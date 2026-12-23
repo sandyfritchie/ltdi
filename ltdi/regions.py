@@ -11,9 +11,6 @@ from functools import cache
 
 from . import CONFIG, read_csv
 
-# Names the site used before M49 (still in older data and links): what each means now
-LEGACY = {"South Asia": ["South Asia"], "Rest of Asia": ["Central Asia", "East Asia", "Southeast Asia", "West Asia"]}
-
 
 @cache
 def table() -> list[dict]:

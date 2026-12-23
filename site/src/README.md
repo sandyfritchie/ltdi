@@ -12,7 +12,10 @@
 | `js/opportunities.js` | Opportunities tab and opportunity detail pages |
 | `js/ranking.js` | Ranking table, filters and summary |
 | `js/language.js` | Individual language pages |
-| `js/charts-map.js` | Tooltips, provider picker, world and mini maps, Charts tab and Map tab |
+| `js/layout.js` | Tooltips, and bars that stay in view |
+| `js/providers.js` | Levels, the provider picker and which products are a provider's main ones |
+| `js/charts.js` | Charts tab, one function per chart |
+| `js/map.js` | Map tab, and the small map on a language's page |
 | `js/about.js` | About, For providers and Download pages |
 | `js/plan-shortlist.js` | Plan tab and shortlist |
 | `js/compare.js` | Compare tab |

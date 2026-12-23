@@ -2118,6 +2118,272 @@ function tipShow(e, html) { const t = tipEl(); if (!t) return; t.innerHTML = htm
   const x = Math.max(8, Math.min(e.clientX + 14, W - w - 8)), y = e.clientY + 14 + h > H - 8 ? Math.max(8, e.clientY - h - 10) : e.clientY + 14;
   t.style.left = x + 'px'; t.style.top = y + 'px'; }
 function tipHide() { const t = tipEl(); if (t) t.hidden = true; }
+function bindTips(root) {
+  if (root._tips) return;
+  root._tips = true;
+  let over = null;
+  root.addEventListener('mousemove', e => { const el = e.target.closest && e.target.closest('[data-tip]');
+    if (el && root.contains(el)) { over = el; tipShow(e, el.getAttribute('data-tip')); } else if (over) { over = null; tipHide(); } });
+  root.addEventListener('mouseleave', () => { over = null; tipHide(); });
+  root.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-tip]');
+    if (el && root.contains(el)) { const r = el.getBoundingClientRect(); tipShow({ clientX: r.left, clientY: r.bottom }, el.getAttribute('data-tip')); } });
+  root.addEventListener('focusout', tipHide);
+}
+const stuckTop = () => { const t = document.querySelector('.top'); return t && getComputedStyle(t).display === 'contents' ? t.querySelector('header') : t; };
+const topH = () => { const e = stuckTop(); return e ? e.offsetHeight + (parseFloat(getComputedStyle(e).top) || 0) : 0; };
+function setTop() {
+  const t = document.querySelector('.top'), h = t.querySelector('header'), root = document.documentElement.style;
+  root.setProperty('--stickoff', -(document.getElementById('go').getBoundingClientRect().top - h.getBoundingClientRect().top - 12) + 'px');
+  root.setProperty('--toph', topH() + 'px');
+}
+if (window.ResizeObserver && document.querySelector('.top')) { const ro = new ResizeObserver(setTop); ro.observe(document.querySelector('.top')); ro.observe(document.querySelector('.top header')); }
+function pinBar(bar) {
+  if (!bar) return;
+  const spot = document.createElement('div'); bar.before(spot);
+  const update = () => {
+    if (!bar.isConnected) { document.removeEventListener('scroll', update, true); removeEventListener('resize', update); return; }
+    const r = spot.getBoundingClientRect(), pin = !!spot.offsetParent && r.top < topH() + 12;
+    if (pin !== bar.classList.contains('stuck')) {
+      bar.classList.toggle('stuck', pin);
+      spot.style.height = pin ? bar.offsetHeight + 'px' : '';
+    }
+    if (pin) { bar.style.left = r.left + 'px'; bar.style.width = r.width + 'px'; } else { bar.style.left = bar.style.width = ''; }
+  };
+  document.addEventListener('scroll', update, true);
+  addEventListener('resize', update);
+  const box = bar.closest('.withside'); if (box) new MutationObserver(update).observe(box, { attributes: true, attributeFilter: ['class'] });
+  update();
+}
+
+const LEVELS = [['full', 'Widely available'], ['part', 'In some services'], ['open', 'Open source only'], ['none', 'None found']];
+const levelOf = (l, key) => l.levels[key];  // worked out when scoring: full, part, open or none
+const TECH_GROUPS = [['foundations', 'Foundations'], ['capabilities', 'Capabilities']];
+let provider = 'All';
+const setProvider = v => { provider = v; };
+const ownOffers = (l, id) => l._offers.has(id);  // whether a service's own list has the language
+const covCache = new Map();
+const SECONDARY = new Set(['asr_youtube', 'ui_office']);
+const mainIds = (t, prov) => prov === 'open' ? [...(t.open || [])]
+  : [...(t.consumer || []), ...(t.regional || [])].filter(id => (SVC[id] || [])[2] === prov && !SECONDARY.has(id));
+function provCoverage(l, prov) {
+  const key = prov + ' ' + l.code;
+  if (!covCache.has(key)) {
+    const ids = Object.values(CFG.tech.technologies).flatMap(t => mainIds(t, prov));
+    const n = ids.filter(id => ownOffers(l, id)).length;
+    covCache.set(key, { n, of: ids.length, share: ids.length ? n / ids.length : 0 });
+  }
+  return covCache.get(key);
+}
+const offeredBy = (l, prov) => !prov || prov === 'All' || provCoverage(l, prov).n > 0;
+function provMissing(o, l, prov) {  // the provider's main product for this opportunity's technology, if it lacks the language (as Ranking's orange icons)
+  const t = CFG.tech.technologies[o.technology];
+  const label = id => { const [name, kind] = SVC[id];
+    if (t.measured && id in t.measured) return `${kind} results`;
+    return /^(iOS|Google Cloud(?: \/ Gemini API)?|Azure|Microsoft 365|YouTube)$/.test(name) ? `${name} ${/[A-Z]/.test(kind.slice(1)) ? kind : kind.toLowerCase()}` : name; };
+  return t ? mainIds(t, prov).filter(id => !ownOffers(l, id) && !(t.listed_only || []).includes(id)).map(label) : [];
+}
+function providerSelect(id) {
+  const opt = ([k, n]) => `<option value="${k}"${k === provider ? ' selected' : ''}>${esc(n)}</option>`;
+  return `<select id="${id}" aria-label="Provider"><option value="All"${provider === 'All' ? ' selected' : ''}>All providers</option>${Object.entries(PROV).map(opt).join('')}</select>`;
+}
+
+let histMode = 'langs';  // the growth charts count languages, or their speakers
+let qProvTech = 'mt';    // the technology the quality-by-provider chart shows
+let stripMode = 'all';   // the region chart: every language spoken in a region, or only those from it
+let STRIP = [];          // the region chart's dots: {x, y, r, l, tip}
+const SERIES_PROV = { deepl: 'deepl', open_mt: 'open', open_asr: 'open' };  // open models count under Open source
+const PLEVELS = [['full', 'Offered'], ['part', 'In some of its services'], ['none', 'Not found']];
+const OPEN_PLEVELS = [['full', 'Offered'], ['part', 'In some services'], ['none', 'Not found']];
+const provSvcs = (prov, name) => prov === 'open' ? 'open source services' : `${name}'s services`;
+function provLevel(l, ids) { const n = ids.filter(id => ownOffers(l, id)).length; return n === ids.length ? 'full' : n ? 'part' : 'none'; }
+const topNames = ls => {  // the 12 most spoken, picked in one pass rather than sorting the whole list
+  let top = ls;
+  if (ls.length > 12) { top = []; for (const l of ls) { const s = l.speakers || 0;
+    if (top.length < 12 || s > (top[11].speakers || 0)) { let k = top.length; while (k && (top[k - 1].speakers || 0) < s) k--; top.splice(k, 0, l); if (top.length > 12) top.pop(); } } }
+  return (top.map(l => esc(l.name)).join(', ') || '—') + (ls.length > 12 ? ` and ${(ls.length - 12).toLocaleString()} more` : ''); };
+function chartData() {
+  const langs = LANGS.filter(inView), P = provider !== 'All';
+  return { langs, N: langs.length, P, pn: P ? PROV_ALL[provider] : '', LV: P ? (provider === 'open' ? OPEN_PLEVELS : PLEVELS) : LEVELS };
+}
+const chartTable = (head, rows) => `<div class="tablebox"><table><thead><tr>${head}</tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+const numTh = lab => `<th class="num">${esc(lab)}</th>`;
+function levelKey({ P, LV }) {
+  const set = (L, on) => `<div class="lgset"${on ? '' : ' aria-hidden="true"'}>${L.map(([lv, lab]) => `<span><i class="sw" style="background:var(--ord-${lv})"></i>${esc(lab)}</span>`).join('')}</div>`;
+  return set(LEVELS, !P) + set(P ? LV : PLEVELS, P);
+}
+function levelRows({ langs, P, LV }) {
+  return Object.entries(CFG.tech.technologies).map(([k, t]) => {
+    const ids = P ? mainIds(t, provider) : null, off = P && !ids.length;
+    const lvl = l => P ? provLevel(l, ids) : levelOf(l, k);
+    return { t, off, by: Object.fromEntries(LV.map(([lv]) => [lv, off ? [] : langs.filter(l => lvl(l) === lv)])),
+      label: P ? `${t.label} (${ids.map(id => SVC[id][0]).join(', ')})` : t.label };
+  });
+}
+const offRow = t => `<div class="lab off">${esc(t.short || t.label)}</div><div class="stack off"></div>`;
+const covRows = html => TECH_GROUPS.map(([g, name]) => {
+  const rows = Object.values(CFG.tech.technologies).map((t, i) => (t.group || 'capabilities') === g ? html[i] : '').filter(Boolean);
+  return rows.length ? `<p class="prov-sub">${name}</p><div class="covrows">${rows.join('')}</div>` : '';
+}).join('');
+
+function languageBars({ N, LV }, rows) {
+  return covRows(rows.map(r => {
+    if (r.off) return offRow(r.t);
+    const segs = LV.filter(([lv]) => r.by[lv].length).map(([lv, lab]) => {
+      const n = r.by[lv].length;
+      return `<div class="seg ${lv}" tabindex="0" style="flex:${n}" data-tip="${esc(`<b>${esc(r.label)}: ${esc(lab)}</b><br>${n} of ${N}: ${topNames(r.by[lv])}`)}">${n / N >= 0.08 ? n : ''}</div>`;
+    }).join('');
+    return `<div class="lab" title="${esc(r.label)}">${esc(r.t.short || r.t.label)}</div><div class="stack" role="img" aria-label="${esc(r.label)}: ${LV.map(([lv, lab]) => `${r.by[lv].length} ${lab.toLowerCase()}`).join(', ')}">${segs}</div>`;
+  }));
+}
+const languageTable = ({ LV }, rows) => chartTable(`<th>Technology</th>${LV.map(([, lab]) => numTh(lab)).join('')}`,
+  rows.map(r => `<tr><td>${esc(r.t.label)}</td>${LV.map(([lv]) => r.off ? '<td class="num">–</td>' : `<td class="num" title="${topNames(r.by[lv])}">${r.by[lv].length}</td>`).join('')}</tr>`).join(''));
+const spkSum = ls => ls.reduce((n, l) => n + (vSpk(l) || 0), 0);
+function speakerShares(langs) {
+  const all = spkSum(langs) || 1;
+  return { all, pct: v => { const p = v / all * 100; return p > 0 && p < 1 ? '<1%' : Math.round(p) + '%'; } };
+}
+function speakerBars({ langs, LV }, rows) {
+  const { all, pct } = speakerShares(langs);
+  return covRows(rows.map(r => {
+    if (r.off) return offRow(r.t);
+    const segs = LV.filter(([lv]) => spkSum(r.by[lv])).map(([lv, lab]) => {
+      const n = spkSum(r.by[lv]);
+      return `<div class="seg ${lv}" tabindex="0" style="flex:${n}" data-tip="${esc(`<b>${esc(r.t.label)}: ${esc(lab)}</b><br>${people(n)} speakers (${pct(n)}) in ${r.by[lv].length.toLocaleString()} ${r.by[lv].length === 1 ? 'language' : 'languages'}: ${topNames(r.by[lv])}`)}">${n / all >= 0.08 ? people(n) : ''}</div>`;
+    }).join('');
+    return `<div class="lab" title="${esc(r.label)}">${esc(r.t.short || r.t.label)}</div><div class="stack" role="img" aria-label="${esc(r.t.label)}: ${LV.map(([lv, lab]) => `${people(spkSum(r.by[lv]))} speakers ${lab.toLowerCase()}`).join(', ')}">${segs}</div>`;
+  }));
+}
+function speakerTable({ langs, LV }, rows) {
+  const { pct } = speakerShares(langs);
+  return chartTable(`<th>Technology</th>${LV.map(([, lab]) => numTh(lab)).join('')}`,
+    rows.map(r => `<tr><td>${esc(r.t.label)}</td>${LV.map(([lv]) => r.off ? '<td class="num">–</td>' : `<td class="num">${people(spkSum(r.by[lv]))} <span class="pct">(${pct(spkSum(r.by[lv]))})</span></td>`).join('')}</tr>`).join(''));
+}
+const QL = [['good', 'Good'], ['fair', 'Fair'], ['low', 'Low'], ['none', 'Not measured']];
+const QP_TECHS = ['mt', 'speech_input', 'ocr'];
+const qKey = `<div class="legend ord"><div class="lgset">${QL.map(([q, lab]) => `<span><i class="sw q${q}"></i>${lab}</span>`).join('')}</div></div>`;
+function byBand(langs, band) {  // band: a language's; one of none of these (English's "na") isn't counted
+  const by = Object.fromEntries(QL.map(([q]) => [q, []]));
+  for (const l of langs) { const q = band(l); if (by[q]) by[q].push(l); }
+  return by;
+}
+const bandCount = by => QL.reduce((a, [q]) => a + by[q].length, 0);
+const mostBands = rows => Math.max(1, ...rows.filter(Boolean).map(bandCount));
+function provBand(k, p) {
+  const ids = mainIds(CFG.tech.technologies[k], p);
+  return l => ids.some(id => ownOffers(l, id)) ? (bestMeasured(l, ids) || { band: 'none' }).band : null;
+}
+function bandStack(label, by, max) {
+  const n = bandCount(by), segs = QL.filter(([q]) => by[q].length).map(([q, lab]) => {
+    const k = by[q].length;
+    return `<div class="seg q${q}" tabindex="0" style="flex:${k}" data-tip="${esc(`<b>${esc(label)}: ${esc(lab)}</b><br>${k} of ${n}: ${topNames(by[q])}`)}">${k / max >= 0.06 ? k : ''}</div>`;
+  }).join('');
+  return `<div class="stack" role="img" aria-label="${esc(label)}: ${QL.map(([q, lab]) => `${by[q].length} ${lab.toLowerCase()}`).join(', ')}">${segs}${max > n ? `<div class="seg-pad" style="flex:${max - n}"></div>` : ''}</div>`;
+}
+const bandTable = (rows, head) => chartTable(`<th>${head}</th>${QL.map(([, lab]) => numTh(lab)).join('')}`,
+  rows.map(([name, by]) => `<tr><td>${esc(name)}</td>${QL.map(([q]) => `<td class="num">${by ? by[q].length : '–'}</td>`).join('')}</tr>`).join(''));
+
+function qualityByTech({ langs, P }) {
+  const rows = DATA.quality_order.map(k => {
+    const t = CFG.tech.technologies[k], off = P && (k === 'llm' || !mainIds(t, provider).length);
+    return [t, off ? null : byBand(langs, P ? provBand(k, provider) : l => l.quality[k])];
+  }), max = mostBands(rows.map(r => r[1]));
+  return { bars: rows.map(([t, by]) => by ? `<div class="lab">${esc(t.short || t.label)}</div>${bandStack(t.label, by, max)}` : offRow(t)).join(''),
+    table: bandTable(rows.map(([t, by]) => [t.label, by]), 'Technology') };
+}
+function qualityByProvider({ langs }) {
+  const measured = k => {
+    const has = p => mainIds(CFG.tech.technologies[k], p).some(id => DATA.figures[id]);
+    return [...Object.keys(PROV).filter(p => p !== 'open' && has(p)).sort((a, b) => PROV[a].localeCompare(PROV[b])), ...(has('open') ? ['open'] : [])];
+  };
+  const rows = measured(qProvTech).map(p => [p === 'open' ? 'Open source' : PROV[p], byBand(langs, provBand(qProvTech, p))]);
+  const max = mostBands(rows.map(r => r[1])), spare = Math.max(...QP_TECHS.map(k => measured(k).length)) - rows.length;
+  return { bars: rows.map(([name, by]) => `<div class="lab">${esc(name)}</div>${bandStack(`${CFG.tech.technologies[qProvTech].label}, ${name}`, by, max)}`).join('')
+      + '<div class="lab" aria-hidden="true"></div><div class="stack" aria-hidden="true"></div>'.repeat(spare),
+    table: bandTable(rows, 'Provider') };
+}
+const histStr = (key, code) => (HIST.values[key] || {})[code] ?? (HIST.base || {})[key] ?? '';
+const histSeries = () => Object.entries(HIST ? HIST.series : {}).filter(([key]) => provider === 'All' || SERIES_PROV[key] === provider);
+function historyCounts(langs, series, wt) {
+  const P = HIST.periods, vals = {}, gained = {};
+  for (const [key] of series) {
+    const strs = langs.map(l => histStr(key, l.code)), tot = P.map(() => 0), seen = P.map(() => false);
+    strs.forEach((str, j) => { for (let i = 0; i < str.length; i++) { const c = str[i]; if (c === '1') { tot[i] += wt(langs[j]); seen[i] = true; } else if (c === '0') seen[i] = true; } });
+    vals[key] = tot.map((v, i) => seen[i] ? v : null);
+    const avail = P.map((p, i) => i).filter(i => vals[key][i] != null);
+    gained[key] = Object.fromEntries(avail.slice(1).map((i, k) => [i, strs.flatMap((str, j) => str[i] === '1' && str[avail[k]] !== '1' ? [langs[j]] : [])]));
+  }
+  return { vals, gained };
+}
+function growthPanel([key, label], { N }, { vals: VALS, gained: GAINED }, YMAX) {
+  const spkMode = histMode === 'speakers', vals = VALS[key];
+  const P = HIST.periods, W = 300, Ht = 150, L = spkMode ? 38 : 30, R = spkMode ? 44 : 34, T = 12, B = 26;
+  const axisN = v => !v ? '0' : abbrev(v, () => 1).replace(/\.0(?=[A-Z])/, '');
+  const x = i => L + i * (W - L - R) / (P.length - 1), y = v => T + (Ht - T - B) * (1 - v / Math.max(YMAX, 1));
+  const yearTicks = P.map((p, i) => [p, i]).filter(([p]) => p.endsWith('-12') && ['2019', '2022', '2025'].includes(p.slice(0, 4)));
+  const pts = vals.map((v, i) => v == null ? null : [x(i), y(v), v, i]).filter(Boolean);
+  if (!pts.length) return '';
+  const step = pts.map(([px, py], j) => j ? `H${px.toFixed(1)}V${py.toFixed(1)}` : `M${px.toFixed(1)},${py.toFixed(1)}`).join('');
+  const area = `${step}V${y(0)}H${pts[0][0].toFixed(1)}Z`;
+  const last = pts[pts.length - 1];
+  const hits = pts.map(([px, , v, i], j) => {
+    const prev = j ? vals[pts[j - 1][3]] : null;
+    const gained = j ? GAINED[key][i] || [] : [];
+    const when = (P[i].endsWith('-06') ? 'Mid ' : 'End ') + P[i].slice(0, 4);
+    const tip = `<b>${when}</b><br>${histMode === 'speakers' ? `${people(v)} speakers` : `${v} of ${N} languages`}${gained.length ? `<br>New: ${topNames(gained)}` : ''}`;
+    const w = (W - L - R) / (P.length - 1);
+    return `<rect x="${(px - w / 2).toFixed(1)}" y="${T}" width="${w.toFixed(1)}" height="${Ht - T - B}" fill="transparent" tabindex="0" role="img" aria-label="${esc(tip.replace(/<br>/g, ', ').replace(/<[^>]+>/g, ''))}" data-tip="${esc(tip)}"/>`;
+  }).join('');
+  return `<div class="panel"><h4>${esc(label)}</h4><div class="now">${histMode === 'speakers' ? `${people(last[2])} speakers now` : `${last[2]} of ${N.toLocaleString()} languages now`}</div>
+    <svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${esc(label)}: ${pts.map(([, , v, i]) => `${P[i]} ${v}`).join(', ')}">
+      <g class="grid">${[0, YMAX / 2, YMAX].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${spkMode ? axisN(v) : v}</text>`).join('')}</g>
+      <g class="axis">${yearTicks.map(([p, i]) => `<text x="${x(i)}" y="${Ht - 8}" text-anchor="middle">${p.slice(0, 4)}</text>`).join('')}</g>
+      <path d="${area}" fill="var(--accent)" fill-opacity="0.12"/>
+      <path d="${step}" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <circle cx="${last[0]}" cy="${last[1]}" r="4.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+      <text x="${last[0] + 8}" y="${last[1] + 4}" fill="var(--ink)" font-size="12" font-weight="600">${spkMode ? axisN(last[2]) : last[2]}</text>
+      ${hits}
+    </svg></div>`;
+}
+function additions(series, { vals: VALS, gained: GAINED }, wt) {
+  const P = HIST.periods;
+  const gains = series.map(([key, label]) => {
+    const avail = P.map((p, i) => i).filter(i => VALS[key][i] != null);
+    return [key, label, avail.slice(1).map(i => { const g = GAINED[key][i] || [];
+      return [i, g, g.reduce((n, l) => n + wt(l), 0)]; })];
+  }).filter(([, , gs]) => gs.some(g => g[1].length));  // sources that launched in one release add nothing later
+  const gTop = Math.max(1, ...gains.flatMap(([, , gs]) => gs.map(g => g[2])));
+  const AW = 720, AH = 64, AL = 8, AR = 8, AT = 16, AB = 4, bw = (AW - AL - AR) / P.length;
+  const ax = i => AL + i * bw;
+  return gains.length ? `<div class="added">${gains.map(([key, label, gs]) => `<div class="added-row"><div class="added-lab">${esc(label)}</div>
+      <svg viewBox="0 0 ${AW} ${AH}" role="img" aria-label="${esc(label)}: ${gs.filter(g => g[1].length).map(([i, g]) => `${P[i]} ${g.length}`).join(', ') || 'no additions'}">
+        <line x1="${AL}" x2="${AW - AR}" y1="${AH - AB}" y2="${AH - AB}" stroke="var(--rule)"/>
+        ${gs.map(([i, g, v]) => { const h = v ? Math.max(2, (AH - AT - AB) * v / gTop) : 0, when = (P[i].endsWith('-06') ? 'First half of ' : 'Second half of ') + P[i].slice(0, 4);
+          return `${h ? `<rect x="${(ax(i) + 2).toFixed(1)}" y="${(AH - AB - h).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="var(--accent)"/>` : ''}${g.length && v / gTop > 0.06 ? `<text x="${(ax(i) + bw / 2).toFixed(1)}" y="${(AH - AB - h - 4).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--ink)">${histMode === 'speakers' ? people(v) : g.length}</text>` : ''}
+            <rect x="${ax(i).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${AH}" fill="transparent" tabindex="0" role="img" aria-label="${esc(`${when}: ${g.length ? `${g.length} ${g.length === 1 ? 'language' : 'languages'} added` : 'none added'}`)}" data-tip="${esc(`<b>${when}</b><br>${g.length ? `${g.length} ${g.length === 1 ? 'language' : 'languages'} added${histMode === 'speakers' ? ` (${people(v)} speakers)` : ''}: ${topNames(g)}` : 'None added'}`)}"/>`; }).join('')}
+      </svg></div>`).join('')}
+      <div class="added-row"><div></div><svg viewBox="0 0 ${AW} 16" aria-hidden="true">${P.map((p, i) => p.endsWith('-12') ? `<text x="${(ax(i)).toFixed(1)}" y="12" text-anchor="middle" font-size="11" fill="var(--muted)">${p.slice(0, 4)}</text>` : '').join('')}</svg></div></div>` : '';
+}
+
+function growthTable(langs, series) {
+  const years = HIST.periods.map((p, i) => [p, i]).filter(([p]) => p.endsWith('-12'));
+  return chartTable(`<th>Kind of support</th>${years.map(([p]) => numTh(p.slice(0, 4))).join('')}`,
+    series.map(([k, lab]) => `<tr><td>${esc(lab)}</td>${years.map(([, i]) => { let n = 0, any = false;
+      for (const l of langs) { const c = histStr(k, l.code)[i]; if (c === '1') { n++; any = true; } else if (c === '0') any = true; }
+      return `<td class="num">${any ? n : '—'}</td>`; }).join('')}</tr>`).join(''));
+}
+
+function growthCharts(c) {
+  if (!HIST) return { panels: '<p class="note">No history collected yet.</p>', added: '', table: '' };
+  const spkMode = histMode === 'speakers', series = histSeries(), wt = spkMode ? (l => vSpk(l) || 0) : (() => 1);
+  const counts = historyCounts(c.langs, series, wt);
+  const top = Math.max(1, ...Object.values(counts.vals).flat().filter(v => v != null));
+  const mag = 10 ** Math.floor(Math.log10(top)), round = [1, 2, 2.5, 5, 10].map(m => m * mag).find(v => v >= top);
+  const panels = series.map(s => growthPanel(s, c, counts, spkMode ? round : Math.min(c.N, round))).join('');
+  return { added: additions(series, counts, wt), table: growthTable(c.langs, series),
+    panels: series.length ? `<div class="multiples">${panels}</div>`
+      : `<p class="note">No history collected yet for ${esc(provSvcs(provider, c.pn))}.</p>` };
+}
 function bindStrip() {
   const svg = document.getElementById('strip'), hit = document.getElementById('strip-hit');
   if (!svg) return;
@@ -2138,59 +2404,102 @@ function bindStrip() {
   svg.addEventListener('mouseleave', () => { hit.setAttribute('visibility', 'hidden'); tipHide(); });
   svg.addEventListener('click', e => { const d = at(e); if (d) { tipHide(); go('lang-' + d.l.code); } });
 }
-function bindTips(root) {
-  if (root._tips) return;
-  root._tips = true;
-  let over = null;
-  root.addEventListener('mousemove', e => { const el = e.target.closest && e.target.closest('[data-tip]');
-    if (el && root.contains(el)) { over = el; tipShow(e, el.getAttribute('data-tip')); } else if (over) { over = null; tipHide(); } });
-  root.addEventListener('mouseleave', () => { over = null; tipHide(); });
-  root.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-tip]');
-    if (el && root.contains(el)) { const r = el.getBoundingClientRect(); tipShow({ clientX: r.left, clientY: r.bottom }, el.getAttribute('data-tip')); } });
-  root.addEventListener('focusout', tipHide);
+function regionStrip({ langs, P, pn }) {
+  const regs = regionSel.size ? REGIONS.filter(r => regionSel.has(r)) : TOP_REGIONS;  // the five, or those chosen
+  const sval = l => P ? provCoverage(l, provider).share : l.ltdi;
+  const SW = Math.max(340, Math.min(720, (window.innerWidth || 720) - 70)), lab = SW < 500 ? 92 : 120, top = 26, rowH = 58, x1 = 1.0;
+  const x0 = P || LANGS.some(l => l.ltdi < 0.3) ? 0 : 0.3;  // start at 0 once any language scores that low
+  const sx = v => lab + (Math.max(x0, v) - x0) / (x1 - x0) * (SW - lab - 30);
+  const SH = top + regs.length * rowH + 24;
+  STRIP = [];
+  const stripRows = [];
+  const tipOf = l => `<b>${esc(l.name)}</b><br>${P ? `${esc(pn)}: ${provCoverage(l, provider).n} of ${provCoverage(l, provider).of} services` : `LTDI ${l.ltdi.toFixed(3)} · rank ${rankLabel(l)}`}`;
+  const row = (r, i) => {
+    const ls = langs.filter(l => stripMode === 'home' ? l._hr.has(r) : l._rg.has(r)).sort((a, b) => sval(a) - sval(b)), cy = top + i * rowH + rowH / 2;
+    if (!ls.length) return `<text x="0" y="${cy + 4}" fill="var(--ink)" font-size="13" font-weight="600">${esc(r)}</text>`;
+    const lo = ls[0], hi = ls[ls.length - 1];
+    const nLo = ls.filter(l => sval(l) === sval(lo)).length, nHi = ls.filter(l => sval(l) === sval(hi)).length;
+    const loName = nLo > 1 ? `${nLo.toLocaleString()} tied lowest` : lo.name, hiName = nHi > 1 ? `${nHi.toLocaleString()} tied highest` : hi.name;
+    const crowd = ls.length > 60;
+    let prevX = -99, flip = 1;
+    const dots = ls.map((l, k) => { const x = sx(sval(l)); let dy = 0;
+      if (crowd) dy = ((k * 7919) % 17 - 8) * 1.2;
+      else if (x - prevX < 13) { dy = 6 * flip; flip = -flip; } else flip = 1;
+      prevX = x; return { l, x, y: cy + dy }; });
+    const rad = crowd ? 3 : 6.5;
+    dots.forEach(d => STRIP.push({ x: d.x, y: d.y, r: rad, l: d.l, tip: () => tipOf(d.l) }));
+    const mean = ls.reduce((n, l) => n + sval(l), 0) / ls.length, spk = spkSum(ls);
+    const wmean = spk ? ls.reduce((n, l) => n + (vSpk(l) || 0) * sval(l), 0) / spk : null;
+    stripRows.push([r, ls.length, mean, wmean, hiName, loName]);
+    return `<text x="0" y="${cy + 4}" fill="var(--ink)" font-size="13" font-weight="600">${esc(r)}</text>
+      ${[...Array(crowd ? 8 : 1).keys()].map(g => `<path d="${dots.filter((d, k) => !crowd || k % 8 === g).map(d => `M${(d.x - rad).toFixed(1)},${d.y}a${rad},${rad} 0 1,0 ${2 * rad},0a${rad},${rad} 0 1,0 ${-2 * rad},0`).join('')}" fill="var(--accent)" fill-opacity="${crowd ? 0.45 : 0.85}" stroke="var(--surface)" stroke-width="${crowd ? 0 : 2}"/>`).join('')}
+      <text x="${sx(sval(lo))}" y="${cy + 24}" text-anchor="middle" fill="var(--muted)" font-size="11">${esc(loName)}</text>
+      ${ls.length > 1 ? `<text x="${Math.min(sx(sval(hi)), SW - 4)}" y="${cy - 14}" text-anchor="${sx(sval(hi)) > SW - 40 ? 'end' : 'middle'}" fill="var(--muted)" font-size="11">${esc(hiName)}</text>` : ''}`;
+  };
+  const svg = `<svg id="strip" viewBox="0 0 ${SW} ${SH}" role="img" aria-label="${esc(P ? `Share of ${provSvcs(provider, pn)} covering each language, by region` : 'LTDI of each language, by region')}: one dot per language; the table below lists each region's figures" style="width:100%;height:auto">
+    <g class="grid">${(P ? [0, 0.25, 0.5, 0.75, 1.0] : x0 ? [0.4, 0.6, 0.8, 1.0] : [0, 0.2, 0.4, 0.6, 0.8, 1.0]).map(v => `<line x1="${sx(v)}" x2="${sx(v)}" y1="${top - 6}" y2="${SH - 22}"/><text x="${sx(v)}" y="${SH - 6}" text-anchor="middle">${P ? Math.round(v * 100) + '%' : v.toFixed(1)}</text>`).join('')}</g>
+    ${regs.map(row).join('')}
+    <circle id="strip-hit" r="7" fill="none" stroke="var(--ink)" stroke-width="2" visibility="hidden" pointer-events="none"/>
+  </svg>`;
+  const fmtS = v => v == null ? '—' : P ? Math.round(v * 100) + '%' : v.toFixed(3);
+  return { svg, table: `<div class="tablebox"><table><thead><tr><th>Region</th><th class="num">Languages</th><th class="num">Mean ${P ? 'share' : 'LTDI'}</th><th class="num">Speaker-weighted mean</th><th>Highest</th><th>Lowest</th></tr></thead><tbody>${stripRows.map(([r, n, mean, wmean, hi, lo]) =>
+    `<tr><td>${esc(r)}</td><td class="num">${n.toLocaleString()}</td><td class="num">${fmtS(mean)}</td><td class="num">${fmtS(wmean)}</td><td>${esc(hi)}</td><td>${esc(lo)}</td></tr>`).join('')}</tbody></table></div>` };
 }
+const chartChips = (label, attr, opts, on) => `<span class="chips" role="group" aria-label="${label}">${opts.map(([k, lab]) => `<button type="button" class="chip" data-${attr}="${k}" aria-pressed="${on === k}">${lab}</button>`).join('')}</span>`;
 
-const LEVELS = [['full', 'Widely available'], ['part', 'In some services'], ['open', 'Open source only'], ['none', 'None found']];
-const levelOf = (l, key) => l.levels[key];  // worked out when scoring: full, part, open or none
-let provider = 'All';
-const SERIES_PROV = { deepl: 'deepl', open_mt: 'open', open_asr: 'open' };  // on Charts, open models count under Open source
-let histMode = 'langs';
-let qProvTech = 'mt';  // the technology the quality-by-provider chart shows
-let stripMode = 'all';
-let STRIP = [];  // the region chart's dots: {x, y, r, l, tip}  // the region chart: every language spoken in a region, or only those from it  // the growth charts count languages, or their speakers
-const offers = (l, id) => l._offers.has(id);
-const ownOffers = offers;
-const provIds = (t, prov) => [...(t.consumer || []), ...(t.regional || []), ...(t.open || []), ...Object.keys(t.measured || {})].filter(id => (SVC[id] || [])[2] === prov);
-const PLEVELS = [['full', 'Offered'], ['part', 'In some of its services'], ['none', 'Not found']];
-const OPEN_PLEVELS = [['full', 'Offered'], ['part', 'In some services'], ['none', 'Not found']];
-const provSvcs = (prov, name) => prov === 'open' ? 'open source services' : `${name}'s services`;
-function provLevel(l, ids) { const n = ids.filter(id => ownOffers(l, id)).length; return n === ids.length ? 'full' : n ? 'part' : 'none'; }
-const covCache = new Map();
-const SECONDARY = new Set(['asr_youtube', 'ui_office']);
-const mainIds = (t, prov) => prov === 'open' ? [...(t.open || [])]
-  : [...(t.consumer || []), ...(t.regional || [])].filter(id => (SVC[id] || [])[2] === prov && !SECONDARY.has(id));
-function provCoverage(l, prov, idsOf = provIds) {
-  const key = prov + ' ' + l.code + (idsOf === mainIds ? ' main' : '');
-  if (!covCache.has(key)) {
-    const ids = Object.values(CFG.tech.technologies).flatMap(t => idsOf(t, prov));
-    const n = ids.filter(id => ownOffers(l, id)).length;
-    covCache.set(key, { n, of: ids.length, share: ids.length ? n / ids.length : 0 });
-  }
-  return covCache.get(key);
-}
-const offeredBy = (l, prov) => !prov || prov === 'All' || provCoverage(l, prov, mainIds).n > 0;
-const inMapView = l => inView(l) && offeredBy(l, provider) && onMap(l);
-function provMissing(o, l, prov) {  // the provider's main product for this opportunity's technology, if it lacks the language (as Ranking's orange icons)
-  const t = CFG.tech.technologies[o.technology];
-  const label = id => { const [name, kind] = SVC[id];
-    if (t.measured && id in t.measured) return `${kind} results`;
-    return /^(iOS|Google Cloud(?: \/ Gemini API)?|Azure|Microsoft 365|YouTube)$/.test(name) ? `${name} ${/[A-Z]/.test(kind.slice(1)) ? kind : kind.toLowerCase()}` : name; };
-  const has = /-variety$/.test(o.key || '') ? ownOffers : offers;
-  return t ? mainIds(t, prov).filter(id => !has(l, id) && !(t.listed_only || []).includes(id)).map(label) : [];
-}
-function providerSelect(id) {
-  const opt = ([k, n]) => `<option value="${k}"${k === provider ? ' selected' : ''}>${esc(n)}</option>`;
-  return `<select id="${id}" aria-label="Provider"><option value="All"${provider === 'All' ? ' selected' : ''}>All providers</option>${Object.entries(PROV).map(opt).join('')}</select>`;
+function charts() {
+  const c = chartData(), { N, P } = c, rows = levelRows(c), key = levelKey(c);
+  const quality = qualityByTech(c), byProv = qualityByProvider(c), strip = regionStrip(c), growth = growthCharts(c);
+  const short = k => esc(CFG.tech.technologies[k].short || CFG.tech.technologies[k].label);
+  $('#view').innerHTML = `<div class="controls">${filterBar('c')}${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
+      <button type="button" class="reset" id="cresetf"${!anyFilter() && !P ? ' hidden' : ''}>Reset filters</button></div>
+    <section class="chart">
+      <h3>Languages reached by each technology</h3>
+      <div class="legend ord">${key}</div>
+      ${languageBars(c, rows)}
+
+      <details class="tbl"><summary>Show as a table</summary>${languageTable(c, rows)}</details>
+    </section>
+    <section class="chart">
+      <h3>Speakers reached by each technology</h3>
+      <div class="legend ord">${key}</div>
+      ${speakerBars(c, rows)}
+      <details class="tbl"><summary>Show as a table</summary>${speakerTable(c, rows)}</details>
+    </section>
+    <section class="chart">
+      <h3>Languages by quality</h3>
+      ${qKey}
+      <div class="covrows">${quality.bars}</div>
+      <details class="tbl"><summary>Show as a table</summary>${quality.table}</details>
+    </section>
+    <section class="chart">
+      <div class="plan-tablehead"><h3>Languages by quality, for each provider</h3>${chartChips('Technology', 'qp', QP_TECHS.map(k => [k, short(k)]), qProvTech)}</div>
+      ${qKey}
+      <div class="covrows">${byProv.bars}</div>
+      <details class="tbl"><summary>Show as a table</summary>${byProv.table}</details>
+    </section>
+    <section class="chart">
+      <div class="plan-tablehead"><h3>${P ? 'Provider coverage by region' : 'Scores by region'}</h3>${chartChips('Which languages', 'sm', [['all', 'Spoken in region'], ['home', 'From the region']], stripMode)}</div>
+      ${strip.svg}
+      <details class="tbl"><summary>Show as a table</summary>${strip.table}</details>
+    </section>
+    ${P && !histSeries().length ? '' : `<section class="chart">
+      <div class="plan-tablehead"><h3>Support growth since 2019</h3>${chartChips('Count', 'hm', [['langs', 'Languages'], ['speakers', 'Speakers']], histMode)}</div>
+      ${growth.panels}
+      <details class="tbl"><summary>Show as a table</summary>${growth.table}</details>
+    </section>
+    ${growth.added ? `<section class="chart">
+      <h3>When languages were added</h3>
+      ${growth.added}
+    </section>` : ''}`}`;
+  bindTips($('#view'));
+  bindStrip();
+  const redraw = change => { const y = scrollY; change(); charts(); scrollTo(0, y); };
+  const chips = (attr, set) => $('#view').querySelectorAll(`[data-${attr}]`).forEach(b => b.onclick = () => redraw(() => set(b.dataset[attr])));
+  wireFilters('c', charts);
+  $('#cpsel').onchange = e => redraw(() => setProvider(e.target.value));
+  chips('sm', v => { stripMode = v; }); chips('qp', v => { qProvTech = v; }); chips('hm', v => { histMode = v; });
+  $('#cresetf').onclick = () => redraw(() => { clearFilters(); setProvider('All'); });
 }
 let GEO = window.LTDI_DATA ? null : JSON.parse(document.getElementById('ltdi-map').textContent || 'null');
 let geoLoading = null;
@@ -2533,271 +2842,7 @@ function frameMiniMap() {
   const ring = svg.querySelector('.mring');
   ring.setAttribute('cx', cx); ring.setAttribute('cy', cy); ring.setAttribute('r', small ? (w * 0.06).toFixed(3) : 0);
 }
-const stuckTop = () => { const t = document.querySelector('.top'); return t && getComputedStyle(t).display === 'contents' ? t.querySelector('header') : t; };
-const topH = () => { const e = stuckTop(); return e ? e.offsetHeight + (parseFloat(getComputedStyle(e).top) || 0) : 0; };
-function setTop() {
-  const t = document.querySelector('.top'), h = t.querySelector('header'), root = document.documentElement.style;
-  root.setProperty('--stickoff', -(document.getElementById('go').getBoundingClientRect().top - h.getBoundingClientRect().top - 12) + 'px');
-  root.setProperty('--toph', topH() + 'px');
-}
-if (window.ResizeObserver && document.querySelector('.top')) { const ro = new ResizeObserver(setTop); ro.observe(document.querySelector('.top')); ro.observe(document.querySelector('.top header')); }
-function pinBar(bar) {
-  if (!bar) return;
-  const spot = document.createElement('div'); bar.before(spot);
-  const update = () => {
-    if (!bar.isConnected) { document.removeEventListener('scroll', update, true); removeEventListener('resize', update); return; }
-    const r = spot.getBoundingClientRect(), pin = !!spot.offsetParent && r.top < topH() + 12;
-    if (pin !== bar.classList.contains('stuck')) {
-      bar.classList.toggle('stuck', pin);
-      spot.style.height = pin ? bar.offsetHeight + 'px' : '';
-    }
-    if (pin) { bar.style.left = r.left + 'px'; bar.style.width = r.width + 'px'; } else { bar.style.left = bar.style.width = ''; }
-  };
-  document.addEventListener('scroll', update, true);
-  addEventListener('resize', update);
-  const box = bar.closest('.withside'); if (box) new MutationObserver(update).observe(box, { attributes: true, attributeFilter: ['class'] });
-  update();
-}
-const TECH_GROUPS = [['foundations', 'Foundations'], ['capabilities', 'Capabilities']];
-const covRows = html => TECH_GROUPS.map(([g, name]) => {
-  const rows = Object.values(CFG.tech.technologies).map((t, i) => (t.group || 'capabilities') === g ? html[i] : '').filter(Boolean);
-  return rows.length ? `<p class="prov-sub">${name}</p><div class="covrows">${rows.join('')}</div>` : '';
-}).join('');
-
-function charts() {
-  const langs = LANGS.filter(inView), N = langs.length;
-  const techs = Object.entries(CFG.tech.technologies);
-  const names = ls => {  // the 12 most spoken, picked in one pass rather than sorting the whole list
-    let top = ls;
-    if (ls.length > 12) { top = []; for (const l of ls) { const s = l.speakers || 0;
-      if (top.length < 12 || s > (top[11].speakers || 0)) { let k = top.length; while (k && (top[k - 1].speakers || 0) < s) k--; top.splice(k, 0, l); if (top.length > 12) top.pop(); } } }
-    return (top.map(l => esc(l.name)).join(', ') || '—') + (ls.length > 12 ? ` and ${(ls.length - 12).toLocaleString()} more` : ''); };
-  const P = provider !== 'All', pn = P ? PROV_ALL[provider] : '';
-  const LV = P ? (provider === 'open' ? OPEN_PLEVELS : PLEVELS) : LEVELS;
-  const keySet = (L, on) => `<div class="lgset"${on ? '' : ' aria-hidden="true"'}>${L.map(([lv, lab]) => `<span><i class="sw" style="background:var(--ord-${lv})"></i>${esc(lab)}</span>`).join('')}</div>`;
-  const legendOrd = keySet(LEVELS, !P) + keySet(P ? LV : PLEVELS, P);
-  const rows = techs.map(([k, t]) => [k, t, P ? mainIds(t, provider) : null]).map(([k, t, ids]) => {
-    const off = P && !ids.length;
-    if (off) return { k, t, off, by: Object.fromEntries(LV.map(([lv]) => [lv, []])),
-      html: `<div class="lab off">${esc(t.short || t.label)}</div><div class="stack off"></div>` };
-    const lvl = l => P ? provLevel(l, ids) : levelOf(l, k, t);
-    const by = Object.fromEntries(LV.map(([lv]) => [lv, langs.filter(l => lvl(l) === lv)]));
-    const label = P ? `${t.label} (${ids.map(id => SVC[id][0]).join(', ')})` : t.label;
-    const segs = LV.filter(([lv]) => by[lv].length).map(([lv, lab]) => {
-      const n = by[lv].length;
-      return `<div class="seg ${lv}" tabindex="0" style="flex:${n}" data-tip="${esc(`<b>${esc(label)}: ${esc(lab)}</b><br>${n} of ${N}: ${names(by[lv])}`)}">${n / N >= 0.08 ? n : ''}</div>`;
-    }).join('');
-    return { k, t, by, label, html: `<div class="lab" title="${esc(label)}">${esc(t.short || t.label)}</div><div class="stack" role="img" aria-label="${esc(label)}: ${LV.map(([lv, lab]) => `${by[lv].length} ${lab.toLowerCase()}`).join(', ')}">${segs}</div>` };
-  });
-  const spk = ls => ls.reduce((n, l) => n + (vSpk(l) || 0), 0), SP = spk(langs) || 1;
-  const pctS = v => { const p = v / SP * 100; return p > 0 && p < 1 ? '<1%' : Math.round(p) + '%'; };
-  const rowsS = rows.map(r => {
-    if (r.off) return r.html;
-    const segs = LV.filter(([lv]) => spk(r.by[lv])).map(([lv, lab]) => {
-      const n = spk(r.by[lv]);
-      return `<div class="seg ${lv}" tabindex="0" style="flex:${n}" data-tip="${esc(`<b>${esc(r.t.label)}: ${esc(lab)}</b><br>${people(n)} speakers (${pctS(n)}) in ${r.by[lv].length.toLocaleString()} ${r.by[lv].length === 1 ? 'language' : 'languages'}: ${names(r.by[lv])}`)}">${n / SP >= 0.08 ? people(n) : ''}</div>`;
-    }).join('');
-    return `<div class="lab" title="${esc(r.label)}">${esc(r.t.short || r.t.label)}</div><div class="stack" role="img" aria-label="${esc(r.t.label)}: ${LV.map(([lv, lab]) => `${people(spk(r.by[lv]))} speakers ${lab.toLowerCase()}`).join(', ')}">${segs}</div>`;
-  });
-  const tableS = `<div class="tablebox"><table><thead><tr><th>Technology</th>${LV.map(([, lab]) => `<th class="num">${esc(lab)}</th>`).join('')}</tr></thead>
-    <tbody>${rows.map(r => `<tr><td>${esc(r.t.label)}</td>${LV.map(([lv]) => r.off ? '<td class="num">–</td>' : `<td class="num">${people(spk(r.by[lv]))} <span class="pct">(${pctS(spk(r.by[lv]))})</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  const table1 = `<div class="tablebox"><table><thead><tr><th>Technology</th>${LV.map(([, lab]) => `<th class="num">${esc(lab)}</th>`).join('')}</tr></thead>
-    <tbody>${rows.map(r => `<tr><td>${esc(r.t.label)}</td>${LV.map(([lv]) => r.off ? '<td class="num">–</td>' : `<td class="num" title="${names(r.by[lv])}">${r.by[lv].length}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  const QL = [['good', 'Good'], ['fair', 'Fair'], ['low', 'Low'], ['none', 'Not measured']];
-  const qBy = lab => { const by = Object.fromEntries(QL.map(([q]) => [q, []])); for (const l of langs) { const q = lab(l); if (by[q]) by[q].push(l); } return by; };  // not English's na
-  const qN = by => QL.reduce((a, [q]) => a + by[q].length, 0);
-  const qStack = (label, by, max) => {
-    const n = qN(by), segs = QL.filter(([q]) => by[q].length).map(([q, lab]) => {
-      const k = by[q].length;
-      return `<div class="seg q${q}" tabindex="0" style="flex:${k}" data-tip="${esc(`<b>${esc(label)}: ${esc(lab)}</b><br>${k} of ${n}: ${names(by[q])}`)}">${k / max >= 0.06 ? k : ''}</div>`;
-    }).join('');
-    return `<div class="stack" role="img" aria-label="${esc(label)}: ${QL.map(([q, lab]) => `${by[q].length} ${lab.toLowerCase()}`).join(', ')}">${segs}${max > n ? `<div class="seg-pad" style="flex:${max - n}"></div>` : ''}</div>`;
-  };
-  const provLab = (t, p) => { const ids = mainIds(CFG.tech.technologies[t], p); return l => ids.some(id => offers(l, id)) ? (bestMeasured(l, ids) || { band: 'none' }).band : null; };
-  const qRows = DATA.quality_order.map(k => {
-    const t = CFG.tech.technologies[k], off = P && (k === 'llm' || !mainIds(t, provider).length);
-    return { k, t, off, by: off ? null : qBy(P ? provLab(k, provider) : l => l.quality[k]) };
-  });
-  const qMax = Math.max(1, ...qRows.filter(r => !r.off).map(r => qN(r.by)));
-  const qualityRows = qRows.map(r => r.off ? `<div class="lab off">${esc(r.t.short || r.t.label)}</div><div class="stack off"></div>`
-    : `<div class="lab">${esc(r.t.short || r.t.label)}</div>${qStack(r.t.label, r.by, qMax)}`).join('');
-  const qTable = (rs, head) => `<div class="tablebox"><table><thead><tr><th>${head}</th>${QL.map(([, lab]) => `<th class="num">${lab}</th>`).join('')}</tr></thead>
-    <tbody>${rs.map(([name, by]) => `<tr><td>${esc(name)}</td>${QL.map(([q]) => `<td class="num">${by ? by[q].length : '–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  const QP_TECHS = ['mt', 'speech_input', 'ocr'];
-  const measuredProvs = k => {
-    const t = CFG.tech.technologies[k], has = p => mainIds(t, p).some(id => DATA.figures[id]);
-    return [...Object.keys(PROV).filter(p => p !== 'open' && has(p)).sort((a, b) => PROV[a].localeCompare(PROV[b])), ...(has('open') ? ['open'] : [])];
-  };
-  const qpRowsMax = Math.max(...QP_TECHS.map(k => measuredProvs(k).length));
-  const qpRows = measuredProvs(qProvTech).map(p => [p === 'open' ? 'Open source' : PROV[p], qBy(provLab(qProvTech, p))]);
-  const qpMax = Math.max(1, ...qpRows.map(([, by]) => qN(by)));
-  const qpChart = qpRows.map(([name, by]) => `<div class="lab">${esc(name)}</div>${qStack(`${CFG.tech.technologies[qProvTech].label}, ${name}`, by, qpMax)}`).join('')
-    + '<div class="lab" aria-hidden="true"></div><div class="stack" aria-hidden="true"></div>'.repeat(qpRowsMax - qpRows.length);
-  const qKey = `<div class="legend ord"><div class="lgset">${QL.map(([q, lab]) => `<span><i class="sw q${q}"></i>${lab}</span>`).join('')}</div></div>`;
-  const H = HIST;
-  const hstr = (key, code) => (H.values[key] || {})[code] ?? (H.base || {})[key] ?? '';
-  const hv = (key, code, i) => { const c = hstr(key, code)[i]; return c === '1' ? 1 : c === '0' ? 0 : null; };
-  let multiples = '<p class="note">No history collected yet.</p>', added = '';
-  if (H) {
-    const spkMode = histMode === 'speakers';
-    const P = H.periods, W = 300, Ht = 150, L = spkMode ? 38 : 30, R = spkMode ? 44 : 34, T = 12, B = 26;
-    const axisN = v => !v ? '0' : abbrev(v, () => 1).replace(/\.0(?=[A-Z])/, '');
-    const series = Object.entries(H.series).filter(([key]) => provider === 'All' || SERIES_PROV[key] === provider);  // P is the periods here
-    const wt = histMode === 'speakers' ? (l => vSpk(l) || 0) : (() => 1), fmtH = histMode === 'speakers' ? people : (v => v.toLocaleString());
-    const HS = Object.fromEntries(series.map(([key]) => [key, langs.map(l => hstr(key, l.code))]));
-    const VALS = Object.fromEntries(series.map(([key]) => {
-      const tot = P.map(() => 0), seen = P.map(() => false);
-      HS[key].forEach((str, j) => { for (let i = 0; i < str.length; i++) { const c = str[i]; if (c === '1') { tot[i] += wt(langs[j]); seen[i] = true; } else if (c === '0') seen[i] = true; } });
-      return [key, tot.map((v, i) => seen[i] ? v : null)];
-    }));
-    const GAINED = Object.fromEntries(series.map(([key]) => {
-      const avail = P.map((p, i) => i).filter(i => VALS[key][i] != null), out = {};
-      avail.slice(1).forEach((i, k) => { const prev = avail[k]; out[i] = HS[key].flatMap((str, j) => str[i] === '1' && str[prev] !== '1' ? [langs[j]] : []); });
-      return [key, out];
-    }));
-    const top = Math.max(1, ...Object.values(VALS).flat().filter(v => v != null));
-    const mag = 10 ** Math.floor(Math.log10(top)), YMAX0 = [1, 2, 2.5, 5, 10].map(m => m * mag).find(v => v >= top), YMAX = histMode === 'speakers' ? YMAX0 : Math.min(N, YMAX0);
-    const x = i => L + i * (W - L - R) / (P.length - 1), y = v => T + (Ht - T - B) * (1 - v / Math.max(YMAX, 1));
-    const yearTicks = P.map((p, i) => [p, i]).filter(([p]) => p.endsWith('-12') && ['2019', '2022', '2025'].includes(p.slice(0, 4)));
-    multiples = series.map(([key, label]) => {
-      const vals = VALS[key];
-      const pts = vals.map((v, i) => v == null ? null : [x(i), y(v), v, i]).filter(Boolean);
-      if (!pts.length) return '';
-      const step = pts.map(([px, py], j) => j ? `H${px.toFixed(1)}V${py.toFixed(1)}` : `M${px.toFixed(1)},${py.toFixed(1)}`).join('');
-      const area = `${step}V${y(0)}H${pts[0][0].toFixed(1)}Z`;
-      const last = pts[pts.length - 1];
-      const hits = pts.map(([px, , v, i], j) => {
-        const prev = j ? vals[pts[j - 1][3]] : null;
-        const gained = j ? GAINED[key][i] || [] : [];
-        const when = (P[i].endsWith('-06') ? 'Mid ' : 'End ') + P[i].slice(0, 4);
-        const tip = `<b>${when}</b><br>${histMode === 'speakers' ? `${people(v)} speakers` : `${v} of ${N} languages`}${gained.length ? `<br>New: ${names(gained)}` : ''}`;
-        const w = (W - L - R) / (P.length - 1);
-        return `<rect x="${(px - w / 2).toFixed(1)}" y="${T}" width="${w.toFixed(1)}" height="${Ht - T - B}" fill="transparent" tabindex="0" role="img" aria-label="${esc(tip.replace(/<br>/g, ', ').replace(/<[^>]+>/g, ''))}" data-tip="${esc(tip)}"/>`;
-      }).join('');
-      return `<div class="panel"><h4>${esc(label)}</h4><div class="now">${histMode === 'speakers' ? `${people(last[2])} speakers now` : `${last[2]} of ${N.toLocaleString()} languages now`}</div>
-        <svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${esc(label)}: ${pts.map(([, , v, i]) => `${P[i]} ${v}`).join(', ')}">
-          <g class="grid">${[0, YMAX / 2, YMAX].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${spkMode ? axisN(v) : v}</text>`).join('')}</g>
-          <g class="axis">${yearTicks.map(([p, i]) => `<text x="${x(i)}" y="${Ht - 8}" text-anchor="middle">${p.slice(0, 4)}</text>`).join('')}</g>
-          <path d="${area}" fill="var(--accent)" fill-opacity="0.12"/>
-          <path d="${step}" fill="none" stroke="var(--accent)" stroke-width="2"/>
-          <circle cx="${last[0]}" cy="${last[1]}" r="4.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
-          <text x="${last[0] + 8}" y="${last[1] + 4}" fill="var(--ink)" font-size="12" font-weight="600">${spkMode ? axisN(last[2]) : last[2]}</text>
-          ${hits}
-        </svg></div>`;
-    }).join('');
-    const gains = series.map(([key, label]) => {
-      const avail = P.map((p, i) => i).filter(i => VALS[key][i] != null);
-      return [key, label, avail.slice(1).map(i => { const g = GAINED[key][i] || [];
-        return [i, g, g.reduce((n, l) => n + wt(l), 0)]; })];
-    }).filter(([, , gs]) => gs.some(g => g[1].length));  // sources that launched in one release add nothing later
-    const gTop = Math.max(1, ...gains.flatMap(([, , gs]) => gs.map(g => g[2])));
-    const AW = 720, AH = 64, AL = 8, AR = 8, AT = 16, AB = 4, bw = (AW - AL - AR) / P.length;
-    const ax = i => AL + i * bw;
-    added = gains.length ? `<div class="added">${gains.map(([key, label, gs]) => `<div class="added-row"><div class="added-lab">${esc(label)}</div>
-      <svg viewBox="0 0 ${AW} ${AH}" role="img" aria-label="${esc(label)}: ${gs.filter(g => g[1].length).map(([i, g]) => `${P[i]} ${g.length}`).join(', ') || 'no additions'}">
-        <line x1="${AL}" x2="${AW - AR}" y1="${AH - AB}" y2="${AH - AB}" stroke="var(--rule)"/>
-        ${gs.map(([i, g, v]) => { const h = v ? Math.max(2, (AH - AT - AB) * v / gTop) : 0, when = (P[i].endsWith('-06') ? 'First half of ' : 'Second half of ') + P[i].slice(0, 4);
-          return `${h ? `<rect x="${(ax(i) + 2).toFixed(1)}" y="${(AH - AB - h).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="var(--accent)"/>` : ''}${g.length && v / gTop > 0.06 ? `<text x="${(ax(i) + bw / 2).toFixed(1)}" y="${(AH - AB - h - 4).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--ink)">${histMode === 'speakers' ? people(v) : g.length}</text>` : ''}
-            <rect x="${ax(i).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${AH}" fill="transparent" tabindex="0" role="img" aria-label="${esc(`${when}: ${g.length ? `${g.length} ${g.length === 1 ? 'language' : 'languages'} added` : 'none added'}`)}" data-tip="${esc(`<b>${when}</b><br>${g.length ? `${g.length} ${g.length === 1 ? 'language' : 'languages'} added${histMode === 'speakers' ? ` (${people(v)} speakers)` : ''}: ${names(g)}` : 'None added'}`)}"/>`; }).join('')}
-      </svg></div>`).join('')}
-      <div class="added-row"><div></div><svg viewBox="0 0 ${AW} 16" aria-hidden="true">${P.map((p, i) => p.endsWith('-12') ? `<text x="${(ax(i)).toFixed(1)}" y="12" text-anchor="middle" font-size="11" fill="var(--muted)">${p.slice(0, 4)}</text>` : '').join('')}</svg></div></div>` : '';
-    multiples = series.length ? `<div class="multiples">${multiples}</div>`
-      : `<p class="note">No history collected yet for ${esc(provSvcs(provider, pn))}.</p>`;
-  }
-  const table2 = H ? `<div class="tablebox"><table><thead><tr><th>Kind of support</th>${H.periods.filter(p => p.endsWith('-12')).map(p => `<th class="num">${p.slice(0, 4)}</th>`).join('')}</tr></thead>
-    <tbody>${Object.entries(H.series).filter(([k]) => provider === 'All' || SERIES_PROV[k] === provider).map(([k, lab]) => `<tr><td>${esc(lab)}</td>${H.periods.map((p, pi) => [p, pi]).filter(([p]) => p.endsWith('-12')).map(([, pi]) => { let n = 0, any = false;
-      for (const l of langs) { const c = hstr(k, l.code)[pi]; if (c === '1') { n++; any = true; } else if (c === '0') any = true; }
-      return `<td class="num">${any ? n : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '';
-  const regs = regionSel.size ? REGIONS.filter(r => regionSel.has(r)) : TOP_REGIONS;  // the five, or those chosen
-  const sval = l => P ? provCoverage(l, provider, mainIds).share : l.ltdi;
-  const SW = Math.max(340, Math.min(720, (window.innerWidth || 720) - 70)), lab = SW < 500 ? 92 : 120, top = 26, rowH = 58, x1 = 1.0;
-  const x0 = P || LANGS.some(l => l.ltdi < 0.3) ? 0 : 0.3;  // start at 0 once any language scores that low
-  const sx = v => lab + (Math.max(x0, v) - x0) / (x1 - x0) * (SW - lab - 30);
-  const SH = top + regs.length * rowH + 24;
-  STRIP = [];
-  const stripRows = [];
-  const tipOf = l => `<b>${esc(l.name)}</b><br>${P ? `${esc(pn)}: ${provCoverage(l, provider, mainIds).n} of ${provCoverage(l, provider, mainIds).of} services` : `LTDI ${l.ltdi.toFixed(3)} · rank ${rankLabel(l)}`}`;
-  const strip = `<svg id="strip" viewBox="0 0 ${SW} ${SH}" role="img" aria-label="${esc(P ? `Share of ${provSvcs(provider, pn)} covering each language, by region` : 'LTDI of each language, by region')}: one dot per language; the table below lists each region's figures" style="width:100%;height:auto">
-    <g class="grid">${(P ? [0, 0.25, 0.5, 0.75, 1.0] : x0 ? [0.4, 0.6, 0.8, 1.0] : [0, 0.2, 0.4, 0.6, 0.8, 1.0]).map(v => `<line x1="${sx(v)}" x2="${sx(v)}" y1="${top - 6}" y2="${SH - 22}"/><text x="${sx(v)}" y="${SH - 6}" text-anchor="middle">${P ? Math.round(v * 100) + '%' : v.toFixed(1)}</text>`).join('')}</g>
-    ${regs.map((r, i) => {
-      const ls = langs.filter(l => stripMode === 'home' ? l._hr.has(r) : l._rg.has(r)).sort((a, b) => sval(a) - sval(b)), cy = top + i * rowH + rowH / 2;
-      if (!ls.length) return `<text x="0" y="${cy + 4}" fill="var(--ink)" font-size="13" font-weight="600">${esc(r)}</text>`;
-      const lo = ls[0], hi = ls[ls.length - 1];
-      const nLo = ls.filter(l => sval(l) === sval(lo)).length, nHi = ls.filter(l => sval(l) === sval(hi)).length;
-      const loName = nLo > 1 ? `${nLo.toLocaleString()} tied lowest` : lo.name, hiName = nHi > 1 ? `${nHi.toLocaleString()} tied highest` : hi.name;
-      const crowd = ls.length > 60;
-      let prevX = -99, flip = 1;
-      const dots = ls.map((l, k) => { const x = sx(sval(l)); let dy = 0;
-        if (crowd) dy = ((k * 7919) % 17 - 8) * 1.2;
-        else if (x - prevX < 13) { dy = 6 * flip; flip = -flip; } else flip = 1;
-        prevX = x; return { l, x, y: cy + dy }; });
-      const rad = crowd ? 3 : 6.5;
-      dots.forEach(d => STRIP.push({ x: d.x, y: d.y, r: rad, l: d.l, tip: () => tipOf(d.l) }));
-      const mean = ls.reduce((n, l) => n + sval(l), 0) / ls.length, spk = ls.reduce((n, l) => n + (vSpk(l) || 0), 0);
-      const wmean = spk ? ls.reduce((n, l) => n + (vSpk(l) || 0) * sval(l), 0) / spk : null;
-      stripRows.push([r, ls.length, mean, wmean, hiName, loName]);
-      return `<text x="0" y="${cy + 4}" fill="var(--ink)" font-size="13" font-weight="600">${esc(r)}</text>
-        ${[...Array(crowd ? 8 : 1).keys()].map(g => `<path d="${dots.filter((d, k) => !crowd || k % 8 === g).map(d => `M${(d.x - rad).toFixed(1)},${d.y}a${rad},${rad} 0 1,0 ${2 * rad},0a${rad},${rad} 0 1,0 ${-2 * rad},0`).join('')}" fill="var(--accent)" fill-opacity="${crowd ? 0.45 : 0.85}" stroke="var(--surface)" stroke-width="${crowd ? 0 : 2}"/>`).join('')}
-        <text x="${sx(sval(lo))}" y="${cy + 24}" text-anchor="middle" fill="var(--muted)" font-size="11">${esc(loName)}</text>
-        ${ls.length > 1 ? `<text x="${Math.min(sx(sval(hi)), SW - 4)}" y="${cy - 14}" text-anchor="${sx(sval(hi)) > SW - 40 ? 'end' : 'middle'}" fill="var(--muted)" font-size="11">${esc(hiName)}</text>` : ''}`;
-    }).join('')}
-    <circle id="strip-hit" r="7" fill="none" stroke="var(--ink)" stroke-width="2" visibility="hidden" pointer-events="none"/>
-  </svg>`;
-  const fmtS = v => v == null ? '—' : P ? Math.round(v * 100) + '%' : v.toFixed(3);
-  const stripTable = `<div class="tablebox"><table><thead><tr><th>Region</th><th class="num">Languages</th><th class="num">Mean ${P ? 'share' : 'LTDI'}</th><th class="num">Speaker-weighted mean</th><th>Highest</th><th>Lowest</th></tr></thead><tbody>${stripRows.map(([r, n, mean, wmean, hi, lo]) =>
-    `<tr><td>${esc(r)}</td><td class="num">${n.toLocaleString()}</td><td class="num">${fmtS(mean)}</td><td class="num">${fmtS(wmean)}</td><td>${esc(hi)}</td><td>${esc(lo)}</td></tr>`).join('')}</tbody></table></div>`;
-
-  $('#view').innerHTML = `<div class="controls">${filterBar('c')}${providerSelect('cpsel')}<span class="note" style="margin:0">${N.toLocaleString()} languages</span>
-      <button type="button" class="reset" id="cresetf"${!anyFilter() && !P ? ' hidden' : ''}>Reset filters</button></div>
-    <section class="chart">
-      <h3>Languages reached by each technology</h3>
-      <div class="legend ord">${legendOrd}</div>
-      ${covRows(rows.map(r => r.html), 'n')}
-
-      <details class="tbl"><summary>Show as a table</summary>${table1}</details>
-    </section>
-    <section class="chart">
-      <h3>Speakers reached by each technology</h3>
-      <div class="legend ord">${legendOrd}</div>
-      ${covRows(rowsS, 's')}
-      <details class="tbl"><summary>Show as a table</summary>${tableS}</details>
-    </section>
-    <section class="chart">
-      <h3>Languages by quality</h3>
-      ${qKey}
-      <div class="covrows">${qualityRows}</div>
-      <details class="tbl"><summary>Show as a table</summary>${qTable(qRows.map(r => [r.t.label, r.by]), 'Technology')}</details>
-    </section>
-    <section class="chart">
-      <div class="plan-tablehead"><h3>Languages by quality, for each provider</h3><span class="chips" role="group" aria-label="Technology">${QP_TECHS.map(k => `<button type="button" class="chip" data-qp="${k}" aria-pressed="${qProvTech === k}">${esc(CFG.tech.technologies[k].short || CFG.tech.technologies[k].label)}</button>`).join('')}</span></div>
-      ${qKey}
-      <div class="covrows">${qpChart}</div>
-      <details class="tbl"><summary>Show as a table</summary>${qTable(qpRows, 'Provider')}</details>
-    </section>
-    <section class="chart">
-      <div class="plan-tablehead"><h3>${P ? 'Provider coverage by region' : 'Scores by region'}</h3><span class="chips" role="group" aria-label="Which languages">${[['all', 'Spoken in region'], ['home', 'From the region']].map(([k, lab]) => `<button type="button" class="chip" data-sm="${k}" aria-pressed="${stripMode === k}">${lab}</button>`).join('')}</span></div>
-      ${strip}
-      <details class="tbl"><summary>Show as a table</summary>${stripTable}</details>
-    </section>
-    ${P && !Object.keys(H ? H.series : {}).some(k => SERIES_PROV[k] === provider) ? '' : `<section class="chart">
-      <div class="plan-tablehead"><h3>Support growth since 2019</h3><span class="chips" role="group" aria-label="Count">${[['langs', 'Languages'], ['speakers', 'Speakers']].map(([k, lab]) => `<button type="button" class="chip" data-hm="${k}" aria-pressed="${histMode === k}">${lab}</button>`).join('')}</span></div>
-      ${multiples}
-      <details class="tbl"><summary>Show as a table</summary>${table2}</details>
-    </section>
-    ${added ? `<section class="chart">
-      <h3>When languages were added</h3>
-      ${added}
-    </section>` : ''}`}`;
-  bindTips($('#view'));
-  bindStrip();
-  const keep = f => e => { const y = scrollY; f(e.target.value); charts(); scrollTo(0, y); };
-  wireFilters('c', charts);
-  $('#cpsel').onchange = keep(v => { provider = v; });
-  $('#view').querySelectorAll('[data-sm]').forEach(b => b.onclick = () => { const y = scrollY; stripMode = b.dataset.sm; charts(); scrollTo(0, y); });
-  $('#view').querySelectorAll('[data-qp]').forEach(b => b.onclick = () => { const y = scrollY; qProvTech = b.dataset.qp; charts(); scrollTo(0, y); });
-  $('#view').querySelectorAll('[data-hm]').forEach(b => b.onclick = () => { const y = scrollY; histMode = b.dataset.hm; charts(); scrollTo(0, y); });
-  $('#cresetf').onclick = () => { const y = scrollY; clearFilters(); provider = 'All'; charts(); scrollTo(0, y); };
-}
+const inMapView = l => inView(l) && offeredBy(l, provider) && onMap(l);
 function mapPage() {
   if (!GEO && window.LTDI_MAP_URL) {  // the map's file is still on its way: draw the page when it arrives
     $('#view').innerHTML = '<div id="mapwait" class="muted" role="status" style="min-height:70vh">Loading map\u2026</div>';
@@ -2812,8 +2857,8 @@ function mapPage() {
   bindTips($('#view'));
   bindMap();
   wireFilters('m', k => { if (k === 'reg' || k === 'ctry') mapView = null; mapPage(); });
-  $('#mpsel').onchange = e => { provider = e.target.value; const y = scrollY; mapPage(); scrollTo(0, y); };
-  $('#mresetf').onclick = () => { const y = scrollY; clearFilters(); provider = 'All'; mapFocus = null; mapView = null; mapPage(); scrollTo(0, y); };
+  $('#mpsel').onchange = e => { setProvider(e.target.value); const y = scrollY; mapPage(); scrollTo(0, y); };
+  $('#mresetf').onclick = () => { const y = scrollY; clearFilters(); setProvider('All'); mapFocus = null; mapView = null; mapPage(); scrollTo(0, y); };
   $('#mmajors').onchange = e => { mapMajors = e.target.checked; const y = scrollY; mapPage(); scrollTo(0, y); };
   const F = mapFocus && BY[mapFocus];
   navBox('map', 'Search for languages, technologies and more', F ? `${F.name} (${F.code})` : '');
@@ -2821,7 +2866,6 @@ function mapPage() {
 function setMapFocus(v) { mapFocus = v; }
 function setMapFocusFresh(v) { mapFocusFresh = v; }
 function setMapView(v) { mapView = v; }
-function setProvider(v) { provider = v; }
 const UNLISTED = [
   ['llm', 'DeepSeek-V4', 'DeepSeek', 'No statement of supported languages', 'https://api-docs.deepseek.com/news/news260424'],
   ['llm', 'Gemma 4', 'Google', 'Out-of-the-box support for 35+ languages, pre-trained on 140+', 'https://ai.google.dev/gemma/docs/core/model_card_4'],

@@ -28,11 +28,6 @@ def opus_corpus(corpus: str, label: str) -> str:
     return f"{OPUS}/datasets/{corpus}?pair={a}&{b}"
 
 
-def opus_search(label: str) -> str:
-    a, b = opus_pair(label)
-    return f"{OPUS}/corpora-search/{a}&{b}"
-
-
 def fineweb2(subset: str) -> str:
     return f"https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/viewer/{subset}/train"
 

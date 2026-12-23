@@ -6,7 +6,8 @@ import {
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
 import { END_LABEL, endKey, ranking, techIcons, techKey, techState } from './ranking.js';
 import { varNames } from './names.js';
-import { TECH_GROUPS, bindMiniMap, miniMap } from './charts-map.js';
+import { bindMiniMap, miniMap } from './map.js';
+import { TECH_GROUPS } from './providers.js';
 import { CORRECTIONS_EMAIL, REPO_URL } from './about.js';
 import { slButton } from './plan-shortlist.js';
 

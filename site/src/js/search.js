@@ -9,7 +9,8 @@ import { COUNTRY_NAMES, FAMILIES, REGIONS, TOP_REGIONS, SCRIPTS, countryInRegion
 import { namesWithin, pickMatches } from './names.js';
 import { PROV_ALL } from './language.js';
 import { QUALITY_RULES, TECH_SHORT, TIER_KEYS, techMatch } from './ranking.js';
-import { mainIds, onMap } from './charts-map.js';
+import { onMap } from './map.js';
+import { mainIds } from './providers.js';
 
 // Lower-case, no accents, "&" as "and", punctuation as spaces: "Côte d’Ivoire" -> "cote d'ivoire"
 const asFold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[’‘`]/g, "'").replace(/&/g, ' and ')

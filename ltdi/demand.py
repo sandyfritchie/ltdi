@@ -62,7 +62,6 @@ CONSTITUTIONS = {
 for _cc, (_why, _codes) in CONSTITUTIONS.items():
     for _code in _codes.split():
         OVERRIDES.setdefault((_code, _cc), ("o", _why))
-OVERRIDE_URL = "https://nigeriareposit.nln.gov.ng/handle/20.500.14186/466"  # National Library of Nigeria's copy
 
 
 @lru_cache(maxsize=1)

@@ -3,7 +3,7 @@
 import { countryIn, inView } from './opportunities.js';
 import { TIER_DESC, TIER_LABEL } from './ranking.js';
 import { nearNames, pickMatches } from './names.js';
-import { GEO, mapPage, setMapFocus, setMapFocusFresh } from './charts-map.js';
+import { GEO, mapPage, setMapFocus, setMapFocusFresh } from './map.js';
 import { route } from './routing.js';
 export const DATA = window.LTDI_DATA || JSON.parse(document.getElementById('ltdi-data').textContent);
 export const PATHS = !!window.LTDI_DATA;
