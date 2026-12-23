@@ -203,6 +203,17 @@ def _csv_rows(path: Path) -> list[dict]:
     return read_csv(path, comments=True)
 
 
+def _by_language(path: Path) -> dict[str, list[dict]]:
+    out = defaultdict(list)
+    for r in _csv_rows(path):
+        out[r["language"]].append(r)
+    return out
+
+
+def _int(s: str) -> int:
+    return int(s.replace(",", ""))
+
+
 KIN_MAX = 100  # the largest Glottolog group looked in for relatives, as the site's language pages did
 
 
@@ -236,270 +247,320 @@ def relatives(languages: list[dict]) -> dict[str, list[str]]:
     return out
 
 
+NO_META = ("", "", "", "")
+HF_DATASETS = "huggingface.co/datasets/"
+FINEWEB2 = "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2"
+MADLAD = "https://huggingface.co/datasets/allenai/MADLAD-400"
+HPLT = "https://hplt-project.org/datasets/v3.0"
+SMOL = "https://huggingface.co/datasets/google/smol"
+
+
 def build(scores: dict) -> dict[str, list[dict]]:
-    from .build_site import SPEECH_KIND  # the speech datasets' kinds, as the Plan tab uses them
+    """Every table's rows (TABLES), in the order the files list them."""
+    return _Tables(scores).fill()
 
-    from .engineering import all_flags
-    langs = {l["code"]: l for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
-    eng = all_flags(scores["languages"])
-    rel = relatives(scores["languages"])
-    beh = {r["script"]: r for r in _csv_rows(CONFIG / "script_behaviours.csv")}  # SIL's, by script
-    facts: dict[str, dict] = scores["facts"]
-    res = scores["resources"]
-    orgs = {r["id"]: r for r in _csv_rows(CONFIG / "organisations.csv")}
-    access = {(r["indicator"], r["language"]): r for r in _csv_rows(DATA / "dataset_access.csv")}
-    techs = scores["config"]["dimensions"]["tech"]["technologies"]
-    out: dict[str, list[dict]] = {t: [] for t in TABLES}
-    from .varieties import read as read_varieties
-    scored = {l["code"] for l in scores["languages"]}
-    varieties = {c: v for c, v in read_varieties().items() if c in scored}
-    used: set[str] = set()  # indicators exported in a table of their own
 
-    for l in scores["languages"]:
-        m = langs.get(l["code"], {})
-        out["languages"].append({
-            "code": l["code"], "name": l["name"], "autonym": l.get("autonym") or "", "iso_639_3": l.get("iso_639_3") or "",
-            "glottocode": l.get("glottocode") or "", "scope": l.get("scope") or "", "speakers": l.get("speakers") or "",
-            "region": M49.top(l.get("region")) or "",
-            "sub_region": next((M49.country_regions(c["code"])[0] for c in l.get("countries") or [] if M49.country_regions(c["code"])), ""),
-            "countries": ";".join(c["code"].upper() for c in l.get("countries") or []),
-            "scripts": ";".join(s.title() for s in l.get("scripts") or []), "endangerment": l.get("endangerment") or "",
-            "written_standard": l.get("written_in") or "", "members": ";".join(l.get("members") or []),
-            "other_names": ";".join(m.get("alt_names") or l.get("alt_names") or []), "extinct": bool(l.get("extinct")),
-            "engineering": ";".join(eng.get(l["code"], {}).get("flags", [])),
-            "lookalike_letters": ";".join(f"{a}>{b}" for a, b in eng.get(l["code"], {}).get("lookalikes", [])),
-            "script_behaviours": beh.get(((l.get("scripts") or [""])[0]), {}).get("behaviour", ""),
-            "word_spaces": beh.get(((l.get("scripts") or [""])[0]), {}).get("word_spaces", ""),
-            "better_supported_relatives": ";".join(rel.get(l["code"], [])),
-            "varieties": len({v["name"] for v in varieties.get(l["code"], [])})})
-    for code in sorted(varieties):
-        for v in varieties[code]:
-            out["varieties"].append({k: v[k].replace("; ", ";") if k in ("sources", "other_names") else v[k] for k, _, _ in TABLES["varieties"]})
+class _Tables:
+    """The tables as they fill: one method for each, or for each kind of dataset. They run in fill()'s order,
+    which is the order of the rows, and each adds the indicators it exports to `used`, so facts() can put
+    what's left in language_facts."""
 
-    listed_only = set()
-    for t, spec in techs.items():
-        out["technologies"].append({"id": t, "name": spec["label"], "group": spec.get("group", "capabilities")})
-        listed_only |= set(spec.get("listed_only", []))
-    svc_ids = set()
-    quality = {}  # quality indicator -> service
-    svc_notes = {r["id"]: r["note"] for r in _csv_rows(CONFIG / "services.csv")}
-    for s in scores["services"]:
-        sid = s["id"]
-        svc_ids.add(sid)
-        urls = Counter(_url(f[sid]["url"], code) for code, f in facts.items() if sid in f and f[sid]["value"])
-        out["services"].append({"id": sid, "name": s["name"], "technology": s["technology"],
-                                "provider": PROVIDERS.get(s.get("provider") or "", s.get("provider") or ""),
-                                "role": s["role"], "kind": s.get("kind") or "", "listed_only": sid in listed_only,
-                                "source_url": urls.most_common(1)[0][0] if urls else "", "quality_measure": s.get("quality") or "",
-                                "quality_test_set": s.get("test_set") or "", "note": svc_notes.get(sid, "")})
-        if s.get("quality"):
-            quality[s["quality"]] = s
-    used |= svc_ids | set(quality)
-    for code, fs in facts.items():
-        for s in scores["services"]:
-            sid, f = s["id"], fs.get(s["id"])
-            q = fs.get(s.get("quality") or "")
-            if f and f["value"] and s["role"] != "measured":
-                out["service_languages"].append({
-                    "service": sid, "language": code, "listing": "listed",
-                    # a measured 0 (a perfect word error rate) is a result too
-                    "result": q["value"] if q and q["value"] is not None else "", "result_unit": q["unit"] if q and q["value"] is not None else "",
-                    "quality_year": s.get("quality_year") or "" if q and q["value"] is not None else "",
-                    "quality_by": s.get("quality_by") or "" if q and q["value"] is not None else "",
-                    "source_url": _url(f["url"], code), "retrieved": f["retrieved"], "note": f["note"]})
-            elif f and f["value"] is not None and s["role"] == "measured":
-                out["service_languages"].append({
-                    "service": sid, "language": code, "listing": "result", "result": f["value"],
-                    "result_unit": f["unit"], "quality_year": s.get("quality_year") or "", "quality_by": s.get("quality_by") or "",
-                    "source_url": _url(f["url"], code), "retrieved": f["retrieved"], "note": f["note"]})
+    def __init__(self, scores: dict):
+        self.scores = scores
+        self.facts: dict[str, dict] = scores["facts"]
+        self.res = scores["resources"]
+        self.langs = {l["code"]: l for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
+        self.orgs = {r["id"]: r for r in _csv_rows(CONFIG / "organisations.csv")}
+        self.access = {(r["indicator"], r["language"]): r for r in _csv_rows(DATA / "dataset_access.csv")}
+        self.scored = {l["code"] for l in scores["languages"]}
+        self.out: dict[str, list[dict]] = {t: [] for t in TABLES}
+        self.used: set[str] = set()       # indicators exported in a table of their own
+        self.services_used: set[str] = set()  # of those, the services and their quality figures
 
-    # Datasets: speech (resources.csv), the Data Collective's one by one, the licensed ones, text and benchmarks
-    def dataset(id_, name, org, category, speech_type, description, licence, commercial, acc, counted, url):
-        out["datasets"].append({"id": id_, "name": name, "organisation": org, "category": category, "speech_type": speech_type,
-                                "description": description, "licence": licence, "commercial_use": commercial, "access": acc,
-                                "counted": counted, "url": url})
+    def fill(self) -> dict[str, list[dict]]:
+        self.languages()
+        self.services()
+        self.service_languages()
+        # datasets: speech (resources.csv), the Data Collective's one by one, the licensed ones, text and benchmarks
+        self.open_speech()
+        self.shared_speech()
+        self.fineweb_and_madlad()
+        self.other_text()
+        self.smol()
+        self.benchmarks()
+        self.language_facts()
+        self.quality_results()
+        self.indicators()
+        return self.out
 
-    def row(ds, code, amount, unit, how, ind, f=None, note="", src="", acc=None, retrieved=""):
+    # --- shared by the tables below
+    def values(self, ind: str):
+        """(language, fact) for every language with some of an indicator."""
+        for code, fs in self.facts.items():
+            f = fs.get(ind)
+            if f and f["value"]:
+                yield code, f
+
+    def sample(self, ind: str) -> dict:
+        """Any one language's fact for an indicator, for its source and page."""
+        return next((f for _, f in self.values(ind)), {})
+
+    def dataset(self, id_, name, org, category, speech_type, description, licence, commercial, acc, counted, url):
+        self.out["datasets"].append({"id": id_, "name": name, "organisation": org, "category": category, "speech_type": speech_type,
+                                     "description": description, "licence": licence, "commercial_use": commercial, "access": acc,
+                                     "counted": counted, "url": url})
+
+    def row(self, ds, code, amount, unit, how, ind, f=None, note="", src="", acc=None, retrieved=""):
+        """How much of a dataset a language has: `f`, its fact, gives the page, day and note not given."""
         if f and "nominal" in f["note"]:  # English's placeholder in FineWeb-2 and OPUS, not a count
             return
-        a = acc or access.get((ind, code), {})
-        out["dataset_languages"].append({
+        a = acc or self.access.get((ind, code), {})
+        self.out["dataset_languages"].append({
             "dataset": ds, "language": code, "amount": amount, "unit": unit, "how_counted": how,
             "repository": a.get("repository", ""), "subset": a.get("subset", ""), "access_url": a.get("url", ""),
             "source_url": src or (_url(f["url"], code) if f else ""), "retrieved": retrieved or (f["retrieved"] if f else ""),
             "note": note or (f["note"] if f else "")})
 
-    speech_ids = [i for i in res if i.startswith(("speech_", "cv_")) and not i.startswith("speech_mdc")]
-    for i in speech_ids:
-        r, o = res[i], orgs.get(i, {})
-        dataset(i, r["name"], o.get("organisation", ""), "speech", SPEECH_KIND.get(i, ""), r["what"], r["licence"],
-                r["commercial"], "open", True, r["link"])
-        for code, fs in facts.items():
-            f = fs.get(i)
-            if f and f["value"]:
-                how = "published" if i.startswith("cv_") else f["method"] if f["method"] in ("measured", "sampled", "published", "listing") else "counted"
-                row(i, code, f["value"], f["unit"], how, i, f)
-    used |= set(speech_ids) | {i for i in res if i.startswith("speech_mdc")} | {"open_speech_hours"}
-    mdc_ids = {}
-    for r in _csv_rows(DATA / "mdc_datasets.csv"):
-        did = "mdc_" + r["url"].rstrip("/").split("/")[-1]
-        if did not in mdc_ids:
-            mdc_ids[did] = r
-            dataset(did, r["name"], r["steward"], "speech", SPEECH_KIND.get(r["indicator"], ""), "Shared on the Mozilla Data Collective",
-                    r["licence"], "no" if r["indicator"].endswith("_nc") else "yes", "open", True, r["url"])
-        row(did, r["language"], float(r["hours"]), "hours", "listing", "", note="", src=r["url"],
-            acc={"repository": "mozilladatacollective", "subset": "", "url": r["url"]})
-    from .licensed import rows as licensed_rows
-    for r in licensed_rows():
-        did = r["id"]
-        mdc = r["distributor"] == "the Mozilla Data Collective"
-        if did not in mdc_ids:
-            mdc_ids[did] = r
-            dataset(did, r["name"], r["steward"], "speech", "", f"For {r['task']}; {'on' if mdc else 'from'} {r['distributor']}",
-                    r["licence"], "varies", "licence", False, r["url"])
-        row(did, r["language"], float(r["hours"]) if r["hours"] else "", "hours", "listing", "",
-            note="for a fee" if r["paid"] == "yes" else "under a data licence agreement", src=r["url"],
-            acc={"repository": "mozilladatacollective" if mdc else r["distributor"].lower(), "subset": "", "url": r["url"]})
+    # --- the tables, in order
+    def languages(self) -> None:
+        from .engineering import all_flags
+        from .varieties import read as read_varieties
+        eng = all_flags(self.scores["languages"])
+        rel = relatives(self.scores["languages"])
+        beh = {r["script"]: r for r in _csv_rows(CONFIG / "script_behaviours.csv")}  # SIL's, by script
+        varieties = {c: v for c, v in read_varieties().items() if c in self.scored}
+        for l in self.scores["languages"]:
+            m = self.langs.get(l["code"], {})
+            flags = eng.get(l["code"], {})
+            script = beh.get((l.get("scripts") or [""])[0], {})
+            self.out["languages"].append({
+                "code": l["code"], "name": l["name"], "autonym": l.get("autonym") or "", "iso_639_3": l.get("iso_639_3") or "",
+                "glottocode": l.get("glottocode") or "", "scope": l.get("scope") or "", "speakers": l.get("speakers") or "",
+                "region": M49.top(l.get("region")) or "",
+                "sub_region": next((M49.country_regions(c["code"])[0] for c in l.get("countries") or [] if M49.country_regions(c["code"])), ""),
+                "countries": ";".join(c["code"].upper() for c in l.get("countries") or []),
+                "scripts": ";".join(s.title() for s in l.get("scripts") or []), "endangerment": l.get("endangerment") or "",
+                "written_standard": l.get("written_in") or "", "members": ";".join(l.get("members") or []),
+                "other_names": ";".join(m.get("alt_names") or l.get("alt_names") or []), "extinct": bool(l.get("extinct")),
+                "engineering": ";".join(flags.get("flags", [])),
+                "lookalike_letters": ";".join(f"{a}>{b}" for a, b in flags.get("lookalikes", [])),
+                "script_behaviours": script.get("behaviour", ""),
+                "word_spaces": script.get("word_spaces", ""),
+                "better_supported_relatives": ";".join(rel.get(l["code"], [])),
+                "varieties": len({v["name"] for v in varieties.get(l["code"], [])})})
+        for code in sorted(varieties):
+            for v in varieties[code]:
+                self.out["varieties"].append({k: v[k].replace("; ", ";") if k in ("sources", "other_names") else v[k]
+                                              for k, _, _ in TABLES["varieties"]})
 
-    # Web text: FineWeb-2 and MADLAD-400, each with its own count (the Index uses the larger, never both)
-    dataset("fineweb2", "FineWeb-2", "Hugging Face", "web text", "", "Filtered web text from Common Crawl", "ODC-By 1.0", "yes", "open", True,
-            "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2")
-    dataset("madlad400", "MADLAD-400 (clean)", "Google", "web text", "", "Audited web text from Common Crawl; counted where it holds more than FineWeb-2",
-            "CC BY 4.0", "yes", "open", True, "https://huggingface.co/datasets/allenai/MADLAD-400")
-    for code, fs in facts.items():
-        f = fs.get("web_text_words")
-        if not f or not f["value"]:
-            continue
-        if not f["source"].startswith("FineWeb"):  # MADLAD-400 or HPLT counted instead
-            m = re.search(r"FineWeb-2's ([\d,]+) words", f["note"])
-            if m and int(m.group(1).replace(",", "")):
-                row("fineweb2", code, int(m.group(1).replace(",", "")), "words", "published", "web_text_fineweb2",
-                    note="Train split, all scripts summed", src="https://huggingface.co/datasets/HuggingFaceFW/fineweb-2",
-                    retrieved=f["retrieved"])
-        else:
-            row("fineweb2", code, f["value"], "words", "published", "web_text_fineweb2", f)
-    dataset("hplt3", "HPLT 3.0", "HPLT project (EU Horizon consortium)", "web text", "",
-            "Web text from the Internet Archive and Common Crawl; counted where it holds more than FineWeb-2 and MADLAD-400",
-            "CC0 1.0 (packaging; see its terms of use)", "yes", "open", True, "https://hplt-project.org/datasets/v3.0")
-    hplt = defaultdict(list)
-    for r in _csv_rows(CONFIG / "hplt_words.csv"):
-        hplt[r["language"]].append(r)
-    for code, rs in sorted(hplt.items()):
-        n = sum(int(r["words"]) for r in rs)
-        if not n:
-            continue
-        row("hplt3", code, n, "words", "sampled", "", src="https://hplt-project.org/datasets/v3.0",
-            note="; ".join(f"{r['label']}: {int(r['characters']):,} characters, {float(r['in_language_share']):.0%} in the language "
-                           f"in {r['docs_checked']} documents checked" for r in rs),
-            acc={"repository": "data.hplt-project.org", "subset": " ".join(r["label"] for r in rs),
-                 "url": f"https://data.hplt-project.org/three/sorted/{rs[0]['label']}/"})
-    madlad = defaultdict(list)  # a language can have several MADLAD labels (qu and quy), summed as the Index sums them
-    for r in _csv_rows(CONFIG / "madlad_words.csv"):
-        madlad[r["language"]].append(r)
-    for code, rs in madlad.items():
-        notes = [f"{r['label']}: {int(r['documents']):,} documents" + (f", auditors' note: {r['audit_note']}" if r["audit_note"] else "")
-                 for r in rs]
-        row("madlad400", code, sum(int(r["words"]) for r in rs), "words", "measured", "web_text_madlad",
-            note="; ".join(notes) if len(rs) > 1 else notes[0].split(": ", 1)[1], src="https://huggingface.co/datasets/allenai/MADLAD-400")
-    used |= {"web_text_words"}
-    for ind, (did, cat) in TEXT.items():
-        r = res.get(ind, {})
-        sample = next((fs[ind] for fs in facts.values() if ind in fs and fs[ind]["value"]), None)
-        m = META.get(ind, ("", "", "", ""))
-        dataset(did, (r.get("name") or (sample or {}).get("source") or did), orgs.get(ind, {}).get("organisation", "") or m[0], cat, "",
-                r.get("what", "") or LABELS.get(ind) or scores.get("labels", {}).get(ind, ""), r.get("licence", "") or m[1],
-                r.get("commercial", "") or m[2], "open", True, r.get("link", "") or m[3])
-        for code, fs in facts.items():
-            f = fs.get(ind)
-            if f and f["value"]:
-                u = _url(f["url"], code)
-                if ind == "wikipedia_articles":
-                    # the language's own Wikipedia (https://ab.wikipedia.org/), and any other editions in the note
-                    m = re.search(r"Editions: ([\w, -]+)", f["note"] or "")
-                    wikis = m.group(1).split(", ") if m else [urlparse(u).hostname.split(".")[0]]
-                    acc = {"repository": "dumps.wikimedia.org", "subset": " ".join(f"{w.replace('-', '_')}wiki" for w in wikis),
-                           "url": f"https://{wikis[0]}.wikipedia.org/"}
-                elif ind == "parallel_sentences":
-                    m = re.search(r"OPUS codes? ([\w, ]+)$", f["note"])
-                    acc = {"repository": "opus.nlpl.eu", "subset": " ".join(m.group(1).split(", ")) if m else code, "url": u}
-                elif ind == "lexicon_panlex":
-                    acc = {"repository": "panlex.org", "subset": u.rstrip("/").split("/")[-1], "url": u}
+    def services(self) -> None:
+        listed_only = set()
+        for t, spec in self.scores["config"]["dimensions"]["tech"]["technologies"].items():
+            self.out["technologies"].append({"id": t, "name": spec["label"], "group": spec.get("group", "capabilities")})
+            listed_only |= set(spec.get("listed_only", []))
+        svc_notes = {r["id"]: r["note"] for r in _csv_rows(CONFIG / "services.csv")}
+        for s in self.scores["services"]:
+            sid = s["id"]
+            urls = Counter(_url(f["url"], code) for code, f in self.values(sid))
+            self.out["services"].append({"id": sid, "name": s["name"], "technology": s["technology"],
+                                         "provider": PROVIDERS.get(s.get("provider") or "", s.get("provider") or ""),
+                                         "role": s["role"], "kind": s.get("kind") or "", "listed_only": sid in listed_only,
+                                         "source_url": urls.most_common(1)[0][0] if urls else "", "quality_measure": s.get("quality") or "",
+                                         "quality_test_set": s.get("test_set") or "", "note": svc_notes.get(sid, "")})
+            self.services_used |= {sid} | ({s["quality"]} if s.get("quality") else set())
+        self.used |= self.services_used
+
+    def service_languages(self) -> None:
+        for code, fs in self.facts.items():
+            for s in self.scores["services"]:
+                f = fs.get(s["id"])
+                if not f:
+                    continue
+                if s["role"] == "measured":
+                    listing, result = "result", f if f["value"] is not None else None
+                    if not result:
+                        continue
                 else:
-                    acc = access.get((ind, code)) or {"repository": re.sub(r"^https?://(www\.)?", "", u).split("/")[0], "subset": "", "url": u}
+                    q = fs.get(s.get("quality") or "")
+                    # a measured 0 (a perfect word error rate) is a result too
+                    listing, result = "listed", q if q and q["value"] is not None else None
+                    if not f["value"]:
+                        continue
+                self.out["service_languages"].append({
+                    "service": s["id"], "language": code, "listing": listing,
+                    "result": result["value"] if result else "", "result_unit": result["unit"] if result else "",
+                    "quality_year": s.get("quality_year") or "" if result else "",
+                    "quality_by": s.get("quality_by") or "" if result else "",
+                    "source_url": _url(f["url"], code), "retrieved": f["retrieved"], "note": f["note"]})
+
+    def open_speech(self) -> None:
+        from .build_site import SPEECH_KIND  # the speech datasets' kinds, as the Plan tab uses them
+        ids = [i for i in self.res if i.startswith(("speech_", "cv_")) and not i.startswith("speech_mdc")]
+        for i in ids:
+            r = self.res[i]
+            self.dataset(i, r["name"], self.orgs.get(i, {}).get("organisation", ""), "speech", SPEECH_KIND.get(i, ""), r["what"],
+                         r["licence"], r["commercial"], "open", True, r["link"])
+            for code, f in self.values(i):
+                how = "published" if i.startswith("cv_") else f["method"] if f["method"] in ("measured", "sampled", "published", "listing") else "counted"
+                self.row(i, code, f["value"], f["unit"], how, i, f)
+        self.used |= set(ids) | {i for i in self.res if i.startswith("speech_mdc")} | {"open_speech_hours"}
+
+    def shared_speech(self) -> None:
+        """The Mozilla Data Collective's datasets, and those shared under a data licence or for a fee."""
+        from .build_site import SPEECH_KIND
+        from .licensed import rows as licensed_rows
+        seen = set()
+        for r in _csv_rows(DATA / "mdc_datasets.csv"):
+            did = "mdc_" + r["url"].rstrip("/").split("/")[-1]
+            if did not in seen:
+                seen.add(did)
+                self.dataset(did, r["name"], r["steward"], "speech", SPEECH_KIND.get(r["indicator"], ""), "Shared on the Mozilla Data Collective",
+                             r["licence"], "no" if r["indicator"].endswith("_nc") else "yes", "open", True, r["url"])
+            self.row(did, r["language"], float(r["hours"]), "hours", "listing", "", src=r["url"],
+                     acc={"repository": "mozilladatacollective", "subset": "", "url": r["url"]})
+        for r in licensed_rows():
+            did = r["id"]
+            mdc = r["distributor"] == "the Mozilla Data Collective"
+            if did not in seen:
+                seen.add(did)
+                self.dataset(did, r["name"], r["steward"], "speech", "", f"For {r['task']}; {'on' if mdc else 'from'} {r['distributor']}",
+                             r["licence"], "varies", "licence", False, r["url"])
+            self.row(did, r["language"], float(r["hours"]) if r["hours"] else "", "hours", "listing", "",
+                     note="for a fee" if r["paid"] == "yes" else "under a data licence agreement", src=r["url"],
+                     acc={"repository": "mozilladatacollective" if mdc else r["distributor"].lower(), "subset": "", "url": r["url"]})
+
+    def fineweb_and_madlad(self) -> None:
+        """Web text: FineWeb-2, HPLT and MADLAD-400, each with its own count (the Index uses the largest, never
+        their sum)."""
+        self.dataset("fineweb2", "FineWeb-2", "Hugging Face", "web text", "", "Filtered web text from Common Crawl", "ODC-By 1.0", "yes",
+                     "open", True, FINEWEB2)
+        self.dataset("madlad400", "MADLAD-400 (clean)", "Google", "web text", "",
+                     "Audited web text from Common Crawl; counted where it holds more than FineWeb-2", "CC BY 4.0", "yes", "open", True, MADLAD)
+        for code, f in self.values("web_text_words"):
+            if f["source"].startswith("FineWeb"):
+                self.row("fineweb2", code, f["value"], "words", "published", "web_text_fineweb2", f)
+                continue
+            m = re.search(r"FineWeb-2's ([\d,]+) words", f["note"])  # MADLAD-400 or HPLT counted instead
+            if m and _int(m[1]):
+                self.row("fineweb2", code, _int(m[1]), "words", "published", "web_text_fineweb2",
+                         note="Train split, all scripts summed", src=FINEWEB2, retrieved=f["retrieved"])
+        self.dataset("hplt3", "HPLT 3.0", "HPLT project (EU Horizon consortium)", "web text", "",
+                     "Web text from the Internet Archive and Common Crawl; counted where it holds more than FineWeb-2 and MADLAD-400",
+                     "CC0 1.0 (packaging; see its terms of use)", "yes", "open", True, HPLT)
+        for code, rs in sorted(_by_language(CONFIG / "hplt_words.csv").items()):
+            n = sum(int(r["words"]) for r in rs)
+            if n:
+                self.row("hplt3", code, n, "words", "sampled", "", src=HPLT,
+                         note="; ".join(f"{r['label']}: {int(r['characters']):,} characters, {float(r['in_language_share']):.0%} in the language "
+                                        f"in {r['docs_checked']} documents checked" for r in rs),
+                         acc={"repository": "data.hplt-project.org", "subset": " ".join(r["label"] for r in rs),
+                              "url": f"https://data.hplt-project.org/three/sorted/{rs[0]['label']}/"})
+        # a language can have several MADLAD labels (qu and quy), summed as the Index sums them
+        for code, rs in _by_language(CONFIG / "madlad_words.csv").items():
+            notes = [f"{r['label']}: {int(r['documents']):,} documents" + (f", auditors' note: {r['audit_note']}" if r["audit_note"] else "")
+                     for r in rs]
+            self.row("madlad400", code, sum(int(r["words"]) for r in rs), "words", "measured", "web_text_madlad",
+                     note="; ".join(notes) if len(rs) > 1 else notes[0].split(": ", 1)[1], src=MADLAD)
+        self.used.add("web_text_words")
+
+    def other_text(self) -> None:
+        for ind, (did, cat) in TEXT.items():
+            r, m = self.res.get(ind, {}), META.get(ind, NO_META)
+            self.dataset(did, r.get("name") or self.sample(ind).get("source") or did, self.orgs.get(ind, {}).get("organisation", "") or m[0],
+                         cat, "", r.get("what", "") or LABELS.get(ind) or self.scores.get("labels", {}).get(ind, ""),
+                         r.get("licence", "") or m[1], r.get("commercial", "") or m[2], "open", True, r.get("link", "") or m[3])
+            for code, f in self.values(ind):
                 amount = f["value"]
-                if ind == "parallel_sentences" and (m := re.search(r"plus ([\d,]+) pairs professionally", f["note"])):
-                    amount -= int(m.group(1).replace(",", ""))  # SMOL and GATITOS have rows of their own
+                if ind == "parallel_sentences" and (pro := re.search(r"plus ([\d,]+) pairs professionally", f["note"])):
+                    amount -= _int(pro[1])  # SMOL and GATITOS have rows of their own
                     if amount <= 0:
                         continue
-                row(did, code, amount, f["unit"], "counted", ind, f, acc=acc)
-        used.add(ind)
-    # Google's SMOL and GATITOS: professionally translated pairs, counted with OPUS's in parallel_sentences
-    dataset("smol", "SMOL and GATITOS", "Google", "parallel text", "",
-            "Professionally translated sentences (SmolSent), documents (SmolDoc) and words and phrases (GATITOS)",
-            "CC BY 4.0", "yes", "open", True, "https://huggingface.co/datasets/google/smol")
-    smol_files = defaultdict(lambda: defaultdict(list))
-    for r in _csv_rows(CONFIG / "smol_counts.csv"):
-        smol_files[r["language"]][r["subset"]].append((int(r["pairs"]), r["file"]))
-    for code, subs in sorted(smol_files.items()):
-        if code not in langs and code not in facts:
-            continue
-        n = sum(max(p for p, _ in fs) for fs in subs.values())
-        files = " ".join(f for fs in subs.values() for _, f in sorted(fs))
-        row("smol", code, n, "sentence pairs", "counted", "",
-            note="; ".join(f"{k} {max(p for p, _ in fs):,}" for k, fs in sorted(subs.items())), src="https://huggingface.co/datasets/google/smol",
-            acc={"repository": "huggingface:google/smol", "subset": files, "url": "https://huggingface.co/datasets/google/smol"})
-    benches = sorted({i for fs in facts.values() for i in fs if i.startswith("bench_")})
-    for i in benches:
-        sample = next((fs[i] for fs in facts.values() if i in fs and fs[i]["value"]), None)
-        url = (sample or {}).get("url") or META.get(i, ("", "", "", ""))[3]
-        repo = url.split("huggingface.co/datasets/")[-1] if "huggingface.co/datasets/" in url else ""
-        m, r = META.get(i, ("", "", "", "")), res.get(i.removeprefix("bench_"), {})
-        dataset(i, (sample or {}).get("source", i), m[0], "benchmark", "", r.get("what") or "Public evaluation set (licence on its page)",
-                m[1] or r.get("licence", ""), m[2] or r.get("commercial", ""), "open", True, url)
-        for code, fs in facts.items():
-            f = fs.get(i)
-            if f and f["value"]:
-                row(i, code, "", "", "counted", i, f, note="Covered",
-                    acc={"repository": f"huggingface:{repo}" if repo else re.sub(r"^https?://", "", url), "subset": "", "url": url})
-    used |= set(benches)
+                self.row(did, code, amount, f["unit"], "counted", ind, f, acc=self.where(ind, code, f))
+            self.used.add(ind)
 
-    # Everything else, and what wasn't collected
-    units = {}
-    for fs in facts.values():
-        for i, f in fs.items():
-            units.setdefault(i, f["unit"])
-    for l in scores["languages"]:
-        for i in l.get("missing") or []:
-            out["not_collected"].append({"language": l["code"], "indicator": i, "note": "Not collected for this language"})
-    for code, fs in facts.items():
-        for i, f in sorted(fs.items()):
-            if (i in used and i not in ("open_speech_hours", "web_text_words")) or i in SKIP:
+    def where(self, ind: str, code: str, f: dict) -> dict:
+        """Where to get a language's part of one of the TEXT datasets."""
+        u = _url(f["url"], code)
+        if ind == "wikipedia_articles":
+            # the language's own Wikipedia (https://ab.wikipedia.org/), and any other editions in the note
+            m = re.search(r"Editions: ([\w, -]+)", f["note"] or "")
+            wikis = m[1].split(", ") if m else [urlparse(u).hostname.split(".")[0]]
+            return {"repository": "dumps.wikimedia.org", "subset": " ".join(f"{w.replace('-', '_')}wiki" for w in wikis),
+                    "url": f"https://{wikis[0]}.wikipedia.org/"}
+        if ind == "parallel_sentences":
+            m = re.search(r"OPUS codes? ([\w, ]+)$", f["note"])
+            return {"repository": "opus.nlpl.eu", "subset": " ".join(m[1].split(", ")) if m else code, "url": u}
+        if ind == "lexicon_panlex":
+            return {"repository": "panlex.org", "subset": u.rstrip("/").split("/")[-1], "url": u}
+        return self.access.get((ind, code)) or {"repository": re.sub(r"^https?://(www\.)?", "", u).split("/")[0], "subset": "", "url": u}
+
+    def smol(self) -> None:
+        """Google's SMOL and GATITOS: professionally translated pairs, counted with OPUS's in parallel_sentences."""
+        self.dataset("smol", "SMOL and GATITOS", "Google", "parallel text", "",
+                     "Professionally translated sentences (SmolSent), documents (SmolDoc) and words and phrases (GATITOS)",
+                     "CC BY 4.0", "yes", "open", True, SMOL)
+        for code, rs in sorted(_by_language(CONFIG / "smol_counts.csv").items()):
+            if code not in self.langs and code not in self.facts:
                 continue
-            if f["value"]:
-                out["language_facts"].append({"language": code, "indicator": i, "value": f["value"], "unit": f["unit"],
-                                              "source": f["source"], "source_url": _url(f["url"], code), "retrieved": f["retrieved"],
-                                              "note": f["note"]})
-    from .quality import all_results
-    out["quality_results"] = [{k: "" if v is None else v for k, v in r.items()} for r in all_results() if r["language"] in scored]
-    labels = {**scores.get("labels", {}), **LABELS}
-    svc = {s["id"]: s for s in scores["services"]}
-    labels.setdefault("llm_bouquet_into_english", "Best open-weight language model: BOUQuET translation into English, 2026")
-    for s in scores["services"]:
-        if s.get("quality"):
-            labels.setdefault(s["quality"], f"{s['name']} ({PROVIDERS.get(s['provider'], s['provider'])}): published quality per language")
-    table_of = {**{i: "service_languages" for i in svc_ids | set(quality)}, **{i: "dataset_languages" for i in used - svc_ids - set(quality)},
-                "open_speech_hours": "language_facts", "web_text_words": "language_facts"}
-    for i in sorted(units):
-        if i in SKIP:
-            continue
-        label = labels.get(i) or (res.get(i) or {}).get("name", "")
-        if not label and i in svc:
-            prov = PROVIDERS.get(svc[i]["provider"], svc[i]["provider"])
-            label = f"{svc[i]['name']}{'' if prov in svc[i]['name'] else f' ({prov})'}: {svc[i]['kind']}"
-        if not label and i.startswith("bench_"):
-            label = f"Benchmark: {next(d['name'] for d in out['datasets'] if d['id'] == i)}"
-        out["indicators"].append({"id": i, "label": label, "unit": units[i], "table": table_of.get(i, "language_facts")})
-    return out
+            subs = defaultdict(list)
+            for r in rs:
+                subs[r["subset"]].append((int(r["pairs"]), r["file"]))
+            most = {k: max(p for p, _ in fs) for k, fs in subs.items()}
+            self.row("smol", code, sum(most.values()), "sentence pairs", "counted", "", src=SMOL,
+                     note="; ".join(f"{k} {n:,}" for k, n in sorted(most.items())),
+                     acc={"repository": "huggingface:google/smol", "url": SMOL,
+                          "subset": " ".join(f for fs in subs.values() for _, f in sorted(fs))})
+
+    def benchmarks(self) -> None:
+        ids = sorted({i for fs in self.facts.values() for i in fs if i.startswith("bench_")})
+        for i in ids:
+            m, r, sample = META.get(i, NO_META), self.res.get(i.removeprefix("bench_"), {}), self.sample(i)
+            url = sample.get("url") or m[3]
+            repository = f"huggingface:{url.split(HF_DATASETS)[-1]}" if HF_DATASETS in url else re.sub(r"^https?://", "", url)
+            self.dataset(i, sample.get("source", i), m[0], "benchmark", "", r.get("what") or "Public evaluation set (licence on its page)",
+                         m[1] or r.get("licence", ""), m[2] or r.get("commercial", ""), "open", True, url)
+            for code, f in self.values(i):
+                self.row(i, code, "", "", "counted", i, f, note="Covered", acc={"repository": repository, "subset": "", "url": url})
+        self.used |= set(ids)
+
+    def language_facts(self) -> None:
+        """Everything else, and what wasn't collected."""
+        for l in self.scores["languages"]:
+            for i in l.get("missing") or []:
+                self.out["not_collected"].append({"language": l["code"], "indicator": i, "note": "Not collected for this language"})
+        elsewhere = (self.used - {"open_speech_hours", "web_text_words"}) | set(SKIP)
+        for code, fs in self.facts.items():
+            for i, f in sorted(fs.items()):
+                if f["value"] and i not in elsewhere:
+                    self.out["language_facts"].append({"language": code, "indicator": i, "value": f["value"], "unit": f["unit"],
+                                                       "source": f["source"], "source_url": _url(f["url"], code), "retrieved": f["retrieved"],
+                                                       "note": f["note"]})
+
+    def quality_results(self) -> None:
+        from .quality import all_results
+        self.out["quality_results"] = [{k: "" if v is None else v for k, v in r.items()} for r in all_results() if r["language"] in self.scored]
+
+    def indicators(self) -> None:
+        labels = {**self.scores.get("labels", {}), **LABELS}
+        labels.setdefault("llm_bouquet_into_english", "Best open-weight language model: BOUQuET translation into English, 2026")
+        for s in self.scores["services"]:
+            if s.get("quality"):
+                labels.setdefault(s["quality"], f"{s['name']} ({PROVIDERS.get(s['provider'], s['provider'])}): published quality per language")
+        names = {i: r.get("name") for i, r in self.res.items()}
+        for s in self.scores["services"]:
+            prov = PROVIDERS.get(s["provider"], s["provider"])
+            names[s["id"]] = names.get(s["id"]) or f"{s['name']}{'' if prov in s['name'] else f' ({prov})'}: {s['kind']}"
+        for d in self.out["datasets"]:
+            if d["id"].startswith("bench_"):
+                names[d["id"]] = names.get(d["id"]) or f"Benchmark: {d['name']}"
+        units = {}
+        for fs in self.facts.values():
+            for i, f in fs.items():
+                units.setdefault(i, f["unit"])
+        for i in sorted(set(units) - set(SKIP)):
+            table = ("language_facts" if i in ("open_speech_hours", "web_text_words") or i not in self.used
+                     else "service_languages" if i in self.services_used else "dataset_languages")
+            self.out["indicators"].append({"id": i, "label": labels.get(i) or names.get(i) or "", "unit": units[i], "table": table})
 
 
 def readme(edition: str, counts: dict[str, int]) -> str:

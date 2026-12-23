@@ -443,31 +443,80 @@ def _dump(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
 
-def split(scores: dict, eng: dict, families: tuple[dict, set],
-          gnames: dict[str, str]) -> tuple[dict, dict[str, dict]]:
-    """eng: engineering flags (ltdi.engineering), families: Glottolog groups above each language
-    (ltdi.families), gnames: Glottolog's names, all computed once in main and shared with the API."""
-    """Index for the whole site, and detail per language. Facts keep their source as an index into
-    a shared table; opportunities drop what their rule or the resource catalogue already says."""
-    sources: dict[tuple, int] = {}
-    units: dict[str, str] = {}
-    svc_index = {sv["id"]: i for i, sv in enumerate(scores["services"])}
-    techs = list(scores["config"]["dimensions"]["tech"]["technologies"])
-    langs, details, top = [], {}, []
-    rr = {}
-    if (DATA / "sensitivity.csv").exists():
-        for r in read_csv(DATA / "sensitivity.csv"):
-            rr[r["code"]] = [int(r["rank_p5"]), int(r["rank_p95"])]
-    fam, isolates = families
-    from .demand import official
-    off = official()  # CLDR: official status by country (ltdi.demand)
-    node_id: dict[str, int] = {}
-    for p in fam.values():
-        for g in p:
-            node_id.setdefault(g, len(node_id))
-    # each country's M49 regions, most specific first (LinguaMeta's country table: ltdi/regions.py)
-    country_region = {c: M49.country_regions(c) for c in M49.country_leaf()}
-    # Fields that are the same in every opportunity from a rule go to the rule, once
+class _Site:
+    """What the index and the languages' files both draw on, read once. eng: engineering flags
+    (ltdi.engineering), families: Glottolog groups above each language (ltdi.families), both computed in
+    main and shared with the API."""
+
+    def __init__(self, scores: dict, eng: dict, families: tuple[dict, set]):
+        from .demand import official
+        from .export import relatives
+        from .records import read_parts
+        from .varieties import read as read_varieties
+        self.scores, self.eng = scores, eng
+        self.families, self.isolates = families
+        self.service_no = {sv["id"]: i for i, sv in enumerate(scores["services"])}
+        self.techs = list(scores["config"]["dimensions"]["tech"]["technologies"])
+        self.official = official()  # CLDR: official status by country (ltdi.demand)
+        self.node_id: dict[str, int] = {}
+        for p in self.families.values():
+            for g in p:
+                self.node_id.setdefault(g, len(self.node_id))
+        # each country's M49 regions, most specific first (LinguaMeta's country table: ltdi/regions.py)
+        self.country_region = {c: M49.country_regions(c) for c in M49.country_leaf()}
+        self.rank_range = {}
+        if (DATA / "sensitivity.csv").exists():
+            self.rank_range = {r["code"]: [int(r["rank_p5"]), int(r["rank_p95"])] for r in read_csv(DATA / "sensitivity.csv")}
+        self.licensed, self.hf = _licensed_speech(), _load_configs()
+        # close better-scored relatives writing the same script (export.relatives), for builders
+        self.kin = relatives(scores["languages"])
+        self.varieties = {c: v for c, v in read_varieties().items() if c not in NO_VARIETIES}
+        # a macrolanguage's member languages with pages of their own, linked from its page, and it from theirs
+        by_code = {l["code"]: l for l in scores["languages"]}
+        self.members = {c: [m for m in (by_code[c].get("members") or []) if m in by_code] for c in MEMBER_ROWS if c in by_code}
+        self.macro_of = {m: c for c, ms in self.members.items() for m in ms}
+        # what each measure is made of (data/records/parts/), for the data tiles: [part, value, page, note], largest first
+        self.parts = {c: {i: [[r["part"], float(r["value"]) if r["value"] else None, r["url"], r["note"]] for r in rs]
+                          for i, rs in by.items()} for c, by in read_parts().items()}
+        # a fact's source is sent as its place in one list, and its unit once for each indicator
+        self.sources: dict[tuple, int] = {}
+        self.units: dict[str, str] = {}
+
+    def encode(self, code: str, inds: dict) -> dict:
+        """A language's facts as [value, source's number, note if any]."""
+        out = {}
+        for ind, f in inds.items():
+            url = re.sub(rf"(?<=[=:&/#]){re.escape(code)}(?=$|[/&#?.])", "{lang}", f["url"])
+            key = (f["source"], url, f["retrieved"], f["method"])
+            out[ind] = [f["value"], self.sources.setdefault(key, len(self.sources))] + ([f["note"]] if f["note"] else [])
+            self.units[ind] = f["unit"]
+        return out
+
+
+def _licensed_speech() -> dict[str, list]:
+    """Speech datasets shared under a data licence or for a fee, not counted as open (collectors/mdc.py), and
+    corpora from other distributors (config/licensed_speech.csv; ltdi/licensed.py)."""
+    from .licensed import FIELDS, rows
+    out: dict[str, list] = defaultdict(list)
+    for r in rows():
+        out[r["language"]].append([r[k] for k in FIELDS])
+    return out
+
+
+def _load_configs() -> dict[str, list]:
+    """For builders: Hugging Face load_dataset() configs by indicator (data/dataset_access.csv)."""
+    out: dict[str, list] = defaultdict(list)
+    for r in read_csv(DATA / "dataset_access.csv"):
+        repo = r["repository"].removeprefix("huggingface:")
+        if repo != r["repository"] and repo not in NO_LOAD:
+            for cfg in r["subset"].split() or [""]:
+                out[r["language"]].append([r["indicator"], repo, cfg])
+    return out
+
+
+def _hoist(scores: dict) -> tuple[dict, dict[str, set]]:
+    """The opportunity rules, with the fields that are the same in every opportunity from a rule moved to it;
+    and which fields those are, for each rule."""
     rules = {k: dict(v) for k, v in scores["rules"].items()}
     by_rule: dict[str, list[dict]] = {}
     for l in scores["languages"]:
@@ -479,126 +528,92 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
                 if f not in ("key", "id", "kit") and all(o.get(f) == v for o in opps)}
         rules.setdefault(key, {}).update(same)
         hoisted[key] = set(same)
-    def encode(code: str, inds: dict) -> dict:
-        out = {}
-        for ind, f in inds.items():
-            url = re.sub(rf"(?<=[=:&/#]){re.escape(code)}(?=$|[/&#?.])", "{lang}", f["url"])
-            key = (f["source"], url, f["retrieved"], f["method"])
-            out[ind] = [f["value"], sources.setdefault(key, len(sources))] + ([f["note"]] if f["note"] else [])
-            units[ind] = f["unit"]
-        return out
+    return rules, hoisted
 
-    # speech datasets shared under a data licence or for a fee, not counted as open (collectors/mdc.py)
-    # and corpora from other distributors (config/licensed_speech.csv; ltdi/licensed.py)
-    from .licensed import FIELDS, rows as licensed_rows
-    licensed: dict[str, list] = defaultdict(list)
-    for r in licensed_rows():
-        licensed[r["language"]].append([r[k] for k in FIELDS])
-    # for builders: Hugging Face load_dataset() configs by indicator (data/dataset_access.csv), and close
-    # better-scored relatives writing the same script (export.relatives)
-    from .export import relatives
-    kin = relatives(scores["languages"])
-    hf: dict[str, list] = defaultdict(list)
-    for r in read_csv(DATA / "dataset_access.csv"):
-        repo = r["repository"].removeprefix("huggingface:")
-        if repo == r["repository"] or repo in NO_LOAD:
-            continue
-        for cfg in r["subset"].split() or [""]:
-            hf[r["language"]].append([r["indicator"], repo, cfg])
-    from .varieties import read as read_varieties
-    variety_rows = read_varieties()
-    for c in NO_VARIETIES:
-        variety_rows.pop(c, None)
-    # a macrolanguage's member languages with pages of their own, linked from its page, and it from theirs
-    by_code = {l["code"]: l for l in scores["languages"]}
-    members = {c: [m for m in (by_code[c].get("members") or []) if m in by_code] for c in MEMBER_ROWS if c in by_code}
-    macro_of = {m: c for c, ms in members.items() for m in ms}
-    # what each measure is made of (data/records/parts/), for the data tiles: [part, value, page, note], largest first
-    from .records import read_parts
-    measure_parts = {c: {i: [[r["part"], float(r["value"]) if r["value"] else None, r["url"], r["note"]] for r in rs]
-                         for i, rs in by.items()} for c, by in read_parts().items()}
-    for l in scores["languages"]:
-        facts = encode(l["code"], scores["facts"].get(l["code"], {}))
-        opps = []
-        for o in l["opportunities"]:
-            top.append(opp_item(o) | {"lang": l["code"], "_p": o["priority_5y"]})
-            o = {k: v for k, v in o.items() if k not in ("teams", "missing", "starter", "id", *hoisted[o["key"]])}
-            o["kit"] = [[k["indicator"], k["size"]] for k in o["kit"]]
-            opps.append(o)
-        details[l["code"]] = {"dimensions": l["dimensions"], "facts": facts, "opportunities": opps,
-                              **({"licensed": licensed[l["code"]]} if l["code"] in licensed else {}),
-                              **({"hf": hf[l["code"]]} if l["code"] in hf else {}),
-                              **({"kin": kin[l["code"]]} if l["code"] in kin else {}),
-                              **({"pt": measure_parts[l["code"]]} if l["code"] in measure_parts else {}),
-                              # how good each service is, where measured (quality.shown)
-                              **({"qm": l["measured"]} if l["measured"] else {}),
-                              **({"mem": members[l["code"]]} if members.get(l["code"]) else {}),
-                              **({"mac": macro_of[l["code"]]} if l["code"] in macro_of else {}),
-                              # once each: a name can come from two of the languages scored as one (Asante, in Twi and Akan)
-                              **({"vn": ";".join(dict.fromkeys(r["name"] for r in variety_rows[l["code"]]))} if l["code"] in variety_rows else {}),
-                              "reach_by_country": l["reach_by_country"],
-                              # where it's mainly spoken: not the countries only a census adds (immigrant and
-                              # diaspora communities), unless those are all there are
-                              "countries": [c["name"] for c in l["countries"] if c["code"] not in NOT_PLACES
-                                            and (not c.get("census_only") or all(x.get("census_only") for x in l["countries"]))],
-                              **{k: l.get(k) for k in PROFILE}, "speakers_source": compact_source(l)}
-        langs.append({k: l.get(k) for k in SUMMARY} | ({"autonym": " · ".join(n for _, n in l["autonyms"])} if l.get("autonyms") else {}) | {
-            "scores": {k: d["score"] for k, d in l["dimensions"].items()},
-            # unfloored dimension scores, shown where the floor lifts a dimension (and used for the rank)
-            "raw": {k: d["raw"] for k, d in l["dimensions"].items() if d["raw"] < d["score"]} or None,
-            # where the rank falls in 90% of re-scorings with other reasonable choices (ltdi.sensitivity)
-            **({"rr": rr[l["code"]]} if l["code"] in rr else {}),
-            "levels": "".join(l["levels"][t][0] for t in techs),  # f(ull) p(art) o(pen) n(one), in config order
-            # why each technology is underrepresented: a(vailability), d(ata), q(uality), or w(ell served)
-            "under": "".join((l.get("under") or {}).get(t, "a" if l["levels"][t] != "full" else "w") for t in techs),
-            # its quality label for each technology that has them: g(ood), f(air), l(ow), n(ot measured), - (not offered)
-            **({"ql": "".join({"na": "x"}.get(q, q[0]) for q in (l["quality"].get(t, "-") for t in QUALITY_LABELLED))} if l["quality"] else {}),
-            **({"tested": l["tested"]} if l["tested"] else {}),  # not listed, but shown to work (score.coverage)
-            "offers": [svc_index[i] for i in l["offers"]],
-            "opportunity_count": len(opps),
-            "alt": "|".join(l.get("alt_names") or []),  # other names, for search
-            **({"sn": "|".join(sn)} if (sn := search_names(l)) else {}),  # and names only the search knows
-            # how many varieties it has (ltdi.varieties: ROLV and Glottolog), for Plan and the shortlist; their
-            # names are in its own file, for its page, and in data/varnames.json, for search
-            **({"nv": len({r["name"] for r in variety_rows[l["code"]]})} if l["code"] in variety_rows else {}),
-            # its countries, with LinguaMeta's speakers in each where known ("us:319000000 gb:64000000 jm"),
-            # for the country and region filters and the speakers counted in them
-            "cc": " ".join(c["code"] + (f":{c['speakers']}" if c.get("speakers") else "")
-                           for c in l["countries"] if c["code"] not in NOT_PLACES),
-            # of those, the ones only a census adds (immigrant and diaspora communities), which the planner's
-            # country codes leave out
-            **({"im": im} if (im := " ".join(c["code"] for c in l["countries"] if c.get("census_only"))) else {}),
-            # its scripts (ISO 15924), main one first, and the countries that use others ("tw=Hant rs=Cyrl,Latn"),
-            # for locale codes in the planner
-            **({"sc": " ".join(x.title() for x in l["scripts"])} if l.get("scripts") else {}),
-            **({"csc": cs} if (cs := " ".join(f"{c['code']}={','.join(x.title() for x in c['scripts'])}" for c in l["countries"]
-                                              if c.get("scripts") and c["scripts"] != l["scripts"][:1] and c["code"] not in NOT_PLACES)) else {}),
-            # engineering flags, one letter each (FLAG_LETTER)
-            **({"fx": "".join(FLAG_LETTER[f] for f in eng[l["code"]]["flags"])} if l["code"] in eng else {}),
-            # countries where it's official (CLDR): "ng", or "in:r" (regionally), "us:d" (in practice)
-            # (not CLDR's codes for parts of other countries, the Canary Islands, Ceuta & Melilla, Diego Garcia
-            # and Sark, nor uninhabited places)
-            **({"of": " ".join(c + ("" if st == "o" else ":" + st) for c, st in sorted(off[l["code"]].items())
-                               if c not in NOT_PLACES | PARTS)}
-               if l["code"] in off else {}),
-            # its family and the groups below it, as indexes into "gnodes" (base 36); "giso" for isolates
-            **({"gp": " ".join(_b36(node_id[g]) for g in fam[l["code"]])} if l["code"] in fam else {}),
-            **({"giso": 1} if l["code"] in isolates else {}),
-            # its home sub-region: its main country's most specific M49 region (Charts' "From the region")
-            **({"hr": REGION_CODE[h[0]]} if (h := next((country_region[c["code"]] for c in l["countries"] if country_region.get(c["code"])), None)) else {}),
-            # every region it's spoken in (its home region and every region its countries are in), for the region filter
-            "rg": "".join(sorted({REGION_CODE[r] for r in [M49.top(l.get("region")), *(r for c in l["countries"] for r in country_region.get(c["code"], []))]
-                                  if r in REGION_CODE})),
-            **({"extinct": 1} if l.get("extinct") else {}),
-            "online": round(l["speakers"] * reach["value"]) if l.get("speakers") and (
-                reach := scores["facts"].get(l["code"], {}).get("reach_voice_share")) else None,
-            **planner_fields(l, scores["facts"].get(l["code"], {}), scores["resources"]),
-        })
-    top.sort(key=lambda o: (-o["_p"], o["lang"], o["key"]))
-    for o in top:
-        del o["_p"]
-    # A fact most languages share (usually "not offered") is sent once; each language lists only its own
-    # facts and the shared ones it lacks
+
+def _language_detail(l: dict, ctx: _Site, hoisted: dict[str, set]) -> dict:
+    """A language's own file: everything its page shows beyond the index."""
+    facts = ctx.encode(l["code"], ctx.scores["facts"].get(l["code"], {}))
+    opps = [{k: v for k, v in o.items() if k not in ("teams", "missing", "starter", "id", *hoisted[o["key"]])}
+            | {"kit": [[k["indicator"], k["size"]] for k in o["kit"]]} for o in l["opportunities"]]
+    return {"dimensions": l["dimensions"], "facts": facts, "opportunities": opps,
+                          **({"licensed": ctx.licensed[l["code"]]} if l["code"] in ctx.licensed else {}),
+                          **({"hf": ctx.hf[l["code"]]} if l["code"] in ctx.hf else {}),
+                          **({"kin": ctx.kin[l["code"]]} if l["code"] in ctx.kin else {}),
+                          **({"pt": ctx.parts[l["code"]]} if l["code"] in ctx.parts else {}),
+                          # how good each service is, where measured (quality.shown)
+                          **({"qm": l["measured"]} if l["measured"] else {}),
+                          **({"mem": ctx.members[l["code"]]} if ctx.members.get(l["code"]) else {}),
+                          **({"mac": ctx.macro_of[l["code"]]} if l["code"] in ctx.macro_of else {}),
+                          # once each: a name can come from two of the languages scored as one (Asante, in Twi and Akan)
+                          **({"vn": ";".join(dict.fromkeys(r["name"] for r in ctx.varieties[l["code"]]))} if l["code"] in ctx.varieties else {}),
+                          "reach_by_country": l["reach_by_country"],
+                          # where it's mainly spoken: not the countries only a census adds (immigrant and
+                          # diaspora communities), unless those are all there are
+                          "countries": [c["name"] for c in l["countries"] if c["code"] not in NOT_PLACES
+                                        and (not c.get("census_only") or all(x.get("census_only") for x in l["countries"]))],
+                          **{k: l.get(k) for k in PROFILE}, "speakers_source": compact_source(l)}
+
+
+def _index_row(l: dict, ctx: _Site) -> dict:
+    """A language's row in the index: what the pages that show many languages need, and search."""
+    return {k: l.get(k) for k in SUMMARY} | ({"autonym": " · ".join(n for _, n in l["autonyms"])} if l.get("autonyms") else {}) | {
+        "scores": {k: d["score"] for k, d in l["dimensions"].items()},
+        # unfloored dimension scores, shown where the floor lifts a dimension (and used for the rank)
+        "raw": {k: d["raw"] for k, d in l["dimensions"].items() if d["raw"] < d["score"]} or None,
+        # where the rank falls in 90% of re-scorings with other reasonable choices (ltdi.sensitivity)
+        **({"rr": ctx.rank_range[l["code"]]} if l["code"] in ctx.rank_range else {}),
+        "levels": "".join(l["levels"][t][0] for t in ctx.techs),  # f(ull) p(art) o(pen) n(one), in config order
+        # why each technology is underrepresented: a(vailability), d(ata), q(uality), or w(ell served)
+        "under": "".join((l.get("under") or {}).get(t, "a" if l["levels"][t] != "full" else "w") for t in ctx.techs),
+        # its quality label for each technology that has them: g(ood), f(air), l(ow), n(ot measured), - (not offered)
+        **({"ql": "".join({"na": "x"}.get(q, q[0]) for q in (l["quality"].get(t, "-") for t in QUALITY_LABELLED))} if l["quality"] else {}),
+        **({"tested": l["tested"]} if l["tested"] else {}),  # not listed, but shown to work (score.coverage)
+        "offers": [ctx.service_no[i] for i in l["offers"]],
+        "opportunity_count": len(l["opportunities"]),
+        "alt": "|".join(l.get("alt_names") or []),  # other names, for search
+        **({"sn": "|".join(sn)} if (sn := search_names(l)) else {}),  # and names only the search knows
+        # how many varieties it has (ltdi.varieties: ROLV and Glottolog), for Plan and the shortlist; their
+        # names are in its own file, for its page, and in data/varnames.json, for search
+        **({"nv": len({r["name"] for r in ctx.varieties[l["code"]]})} if l["code"] in ctx.varieties else {}),
+        # its countries, with LinguaMeta's speakers in each where known ("us:319000000 gb:64000000 jm"),
+        # for the country and region filters and the speakers counted in them
+        "cc": " ".join(c["code"] + (f":{c['speakers']}" if c.get("speakers") else "")
+                       for c in l["countries"] if c["code"] not in NOT_PLACES),
+        # of those, the ones only a census adds (immigrant and diaspora communities), which the planner's
+        # country codes leave out
+        **({"im": im} if (im := " ".join(c["code"] for c in l["countries"] if c.get("census_only"))) else {}),
+        # its scripts (ISO 15924), main one first, and the countries that use others ("tw=Hant rs=Cyrl,Latn"),
+        # for locale codes in the planner
+        **({"sc": " ".join(x.title() for x in l["scripts"])} if l.get("scripts") else {}),
+        **({"csc": cs} if (cs := " ".join(f"{c['code']}={','.join(x.title() for x in c['scripts'])}" for c in l["countries"]
+                                          if c.get("scripts") and c["scripts"] != l["scripts"][:1] and c["code"] not in NOT_PLACES)) else {}),
+        # engineering flags, one letter each (FLAG_LETTER)
+        **({"fx": "".join(FLAG_LETTER[f] for f in ctx.eng[l["code"]]["flags"])} if l["code"] in ctx.eng else {}),
+        # countries where it's official (CLDR): "ng", or "in:r" (regionally), "us:d" (in practice)
+        # (not CLDR's codes for parts of other countries, the Canary Islands, Ceuta & Melilla, Diego Garcia
+        # and Sark, nor uninhabited places)
+        **({"of": " ".join(c + ("" if st == "o" else ":" + st) for c, st in sorted(ctx.official[l["code"]].items())
+                           if c not in NOT_PLACES | PARTS)}
+           if l["code"] in ctx.official else {}),
+        # its family and the groups below it, as indexes into "gnodes" (base 36); "giso" for isolates
+        **({"gp": " ".join(_b36(ctx.node_id[g]) for g in ctx.families[l["code"]])} if l["code"] in ctx.families else {}),
+        **({"giso": 1} if l["code"] in ctx.isolates else {}),
+        # its home sub-region: its main country's most specific M49 region (Charts' "From the region")
+        **({"hr": REGION_CODE[h[0]]} if (h := next((ctx.country_region[c["code"]] for c in l["countries"] if ctx.country_region.get(c["code"])), None)) else {}),
+        # every region it's spoken in (its home region and every region its countries are in), for the region filter
+        "rg": "".join(sorted({REGION_CODE[r] for r in [M49.top(l.get("region")), *(r for c in l["countries"] for r in ctx.country_region.get(c["code"], []))]
+                              if r in REGION_CODE})),
+        **({"extinct": 1} if l.get("extinct") else {}),
+        "online": round(l["speakers"] * reach["value"]) if l.get("speakers") and (
+            reach := ctx.scores["facts"].get(l["code"], {}).get("reach_voice_share")) else None,
+        **planner_fields(l, ctx.scores["facts"].get(l["code"], {}), ctx.scores["resources"]),
+    }
+
+
+def _share_facts(details: dict[str, dict]) -> dict[str, str]:
+    """A fact most languages share (usually "not offered") is sent once; each language keeps only its own
+    facts, and lists the shared ones it lacks. Returns the shared facts, as JSON."""
     count: dict[str, Counter] = {}
     for d in details.values():
         for ind, f in d["facts"].items():
@@ -613,59 +628,90 @@ def split(scores: dict, eng: dict, families: tuple[dict, set],
         d["facts"] = {ind: f for ind, f in d["facts"].items() if _dump(f) != defaults.get(ind)}
         if lacks:
             d["lacks"] = lacks
-    opp_usual = usual_opportunity_fields(details)
-    shard = {c: i // SHARD_SIZE for i, c in enumerate(sorted(details))}
-    for l in langs:
-        l["shard"] = shard[l["code"]]
-    hist = scores.get("history")
-    if hist:  # one string per language and series: 1, 0, or . (no data) for each period
-        periods = hist["periods"]
-        values = {s: {c: "".join(".01"[v[p] + 1] if p in v else "." for p in periods)
-                      for c, v in by.items()} for s, by in hist["values"].items()}
-        # most languages share one string per series (never offered): that one once, in "base", and only
-        # the languages that differ from it
-        base = {s: Counter(by.values()).most_common(1)[0][0] for s, by in values.items() if by}
-        hist = {**hist, "base": base, "values": {s: {c: v for c, v in by.items() if v != base.get(s)}
-                                                 for s, by in values.items()}}
-    index = {k: scores[k] for k in ("edition", "labels", "config", "services", "resources",
-                                    "opportunity_types", "teams")} | {"rules": rules, "quality_info": quality_info()}
-    country_names = {c["code"]: c["name"] for l in scores["languages"] for c in l["countries"] if c["code"] not in NOT_PLACES}
-    index |= {"country_regions": {c: REGION_CODE[rs[0]] for c, rs in country_region.items() if rs and rs[0] in REGION_CODE},
-              # the regions in order: [letter, name, parent's letter, M49's own name, other names for search]
-              "regions": [[REGION_CODE[r["name"]], r["name"], REGION_CODE[M49.by_code()[r["parent"]]["name"]] if r["parent"] else "",
-                           r["m49_name"], r["aliases"]] for r in M49.table()],
-              "country_online": country_online(), "country_pop": country_pop()}
-    index["country_online_5y"], index["country_growth_5y"] = country_online_5y()
+    return defaults
+
+
+def _compact_history(hist: dict | None) -> dict | None:
+    """One string per language and series: 1, 0, or . (no data) for each period. Most languages share one
+    string per series (never offered): that one once, in "base", and only the languages that differ from it."""
+    if not hist:
+        return hist
+    values = {s: {c: "".join(".01"[v[p] + 1] if p in v else "." for p in hist["periods"])
+                  for c, v in by.items()} for s, by in hist["values"].items()}
+    base = {s: Counter(by.values()).most_common(1)[0][0] for s, by in values.items() if by}
+    return {**hist, "base": base, "values": {s: {c: v for c, v in by.items() if v != base.get(s)}
+                                             for s, by in values.items()}}
+
+
+def _places(ctx: _Site) -> dict:
+    """The index's tables about countries and regions."""
     from .demand import country_literacy
     # each country's most widely spoken language (not counting census-only immigrant languages), for literacy
     most = {}
-    for l in scores["languages"]:
+    for l in ctx.scores["languages"]:
         for c in l["countries"]:
             if c.get("speakers") and not c.get("census_only") and c["speakers"] > most.get(c["code"], (0, ""))[0]:
                 most[c["code"]] = (c["speakers"], l["code"])
-    index |= {"country_literacy": country_literacy(), "country_top": {c: code for c, (_, code) in most.items()}}
-    index["gnodes"] = [[g, gnames.get(g, g)] for g in sorted(node_id, key=node_id.get)]
-    # each script's name, for the script filter ("Latn": "Latin")
-    index["script_names"] = dict(sorted({sc.title(): n for l in scores["languages"]
-                                         for sc, n in zip(l.get("scripts") or [], l.get("script_names") or [])}.items()))
+    online_5y, growth_5y = country_online_5y()
+    return {"country_regions": {c: REGION_CODE[rs[0]] for c, rs in ctx.country_region.items() if rs and rs[0] in REGION_CODE},
+            # the regions in order: [letter, name, parent's letter, M49's own name, other names for search]
+            "regions": [[REGION_CODE[r["name"]], r["name"], REGION_CODE[M49.by_code()[r["parent"]]["name"]] if r["parent"] else "",
+                         r["m49_name"], r["aliases"]] for r in M49.table()],
+            "country_online": country_online(), "country_pop": country_pop(),
+            "country_online_5y": online_5y, "country_growth_5y": growth_5y,
+            "country_literacy": country_literacy(), "country_top": {c: code for c, (_, code) in most.items()}}
+
+
+def _writing(ctx: _Site) -> dict:
+    """The index's tables about families, scripts and engineering flags."""
     from .engineering import FLAGS, script_flags
-    index["flags"] = {FLAG_LETTER[k]: [k, v] for k, v in FLAGS.items()}
-    index["script_flags"] = {sc.title(): "".join(FLAG_LETTER[f] for f in fs) for sc, fs in sorted(script_flags().items()) if sc.title() in index["script_names"]}
-    index["speech_kind"] = {i: SPEECH_KINDS.index(k) for i, k in SPEECH_KIND.items()}
-    # codes of languages scored under another (North Azerbaijani azj under Azerbaijani az), so their addresses open it
-    from .backbone import absorbed_by
-    index["absorbed"] = {m: u for m, u in sorted(absorbed_by().items()) if m not in {l["code"] for l in langs}}
-    # each service's counted figures ("yo:l39.5 ja:g2.1c"): language, band (g, f or l), and the figure, c for one in
-    # characters; for the pages that show many languages at once (a language's own page has more: "qm")
+    # each script's name, for the script filter ("Latn": "Latin")
+    names = dict(sorted({sc.title(): n for l in ctx.scores["languages"]
+                         for sc, n in zip(l.get("scripts") or [], l.get("script_names") or [])}.items()))
+    return {"script_names": names, "flags": {FLAG_LETTER[k]: [k, v] for k, v in FLAGS.items()},
+            "script_flags": {sc.title(): "".join(FLAG_LETTER[f] for f in fs) for sc, fs in sorted(script_flags().items()) if sc.title() in names}}
+
+
+def _figures(scores: dict) -> dict[str, str]:
+    """Each service's counted figures ("yo:l39.5 ja:g2.1c"): language, band (g, f or l), and the figure, c for one
+    in characters; for the pages that show many languages at once (a language's own page has more: "qm")."""
     figures: dict[str, list] = defaultdict(list)
     for l in scores["languages"]:
         for i, (band, value, unit, *_) in l["measured"].items():
             figures[i].append(f"{l['code']}:{band[0]}{value:g}{'c' if 'CER' in unit else ''}")
-    index |= {"figures": {i: " ".join(v) for i, v in sorted(figures.items())}, "opp_usual": opp_usual, "history": hist, "languages": langs, "top_opportunities": top, "country_names": country_names,
-              "units": units,
-              "fact_defaults": {ind: json.loads(f) for ind, f in defaults.items()},
-              "sources": [list(k) for k in sorted(sources, key=sources.get)]}
-    return index, details
+    return {i: " ".join(v) for i, v in sorted(figures.items())}
+
+
+def split(scores: dict, eng: dict, families: tuple[dict, set],
+          gnames: dict[str, str]) -> tuple[dict, dict[str, dict]]:
+    """Index for the whole site, and detail per language (_Site for eng and families; gnames: Glottolog's
+    names for its groups). Facts keep their source as an index into a shared table; opportunities drop what
+    their rule or the resource catalogue already says."""
+    from .backbone import absorbed_by
+    ctx = _Site(scores, eng, families)
+    rules, hoisted = _hoist(scores)
+    details = {l["code"]: _language_detail(l, ctx, hoisted) for l in scores["languages"]}
+    langs = [_index_row(l, ctx) for l in scores["languages"]]
+    defaults = _share_facts(details)
+    opp_usual = usual_opportunity_fields(details)
+    for i, code in enumerate(sorted(details)):
+        details[code]["shard"] = i // SHARD_SIZE
+    for l in langs:
+        l["shard"] = details[l["code"]].pop("shard")
+    top = sorted(((o["priority_5y"], opp_item(o) | {"lang": l["code"]}) for l in scores["languages"] for o in l["opportunities"]),
+                 key=lambda t: (-t[0], t[1]["lang"], t[1]["key"]))
+    codes = {l["code"] for l in langs}
+    return {k: scores[k] for k in ("edition", "labels", "config", "services", "resources", "opportunity_types", "teams")} | {
+        "rules": rules, "quality_info": quality_info(), **_places(ctx),
+        "gnodes": [[g, gnames.get(g, g)] for g in sorted(ctx.node_id, key=ctx.node_id.get)], **_writing(ctx),
+        "speech_kind": {i: SPEECH_KINDS.index(k) for i, k in SPEECH_KIND.items()},
+        # codes of languages scored under another (North Azerbaijani azj under Azerbaijani az), so their addresses open it
+        "absorbed": {m: u for m, u in sorted(absorbed_by().items()) if m not in codes},
+        "figures": _figures(scores), "opp_usual": opp_usual, "history": _compact_history(scores.get("history")), "languages": langs,
+        "top_opportunities": [o for _, o in top],
+        "country_names": {c["code"]: c["name"] for l in scores["languages"] for c in l["countries"] if c["code"] not in NOT_PLACES},
+        "units": ctx.units, "fact_defaults": {ind: json.loads(f) for ind, f in defaults.items()},
+        "sources": [list(k) for k in sorted(ctx.sources, key=ctx.sources.get)]}, details
 
 
 def compact(index: dict) -> None:
