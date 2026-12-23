@@ -73,91 +73,121 @@ function countView() {
 }
 // How many pages deep this visit is, kept with each history entry, so Back stays on the site
 let depth = 0, routed = false, waited = '';
-export function route() {
-  // Charts and Quality need data of their own: fetched first, with the page left as it is meanwhile, so the
-  // view isn't drawn empty (once per address, so a failed fetch still shows the view's own message)
-  const want = curRoute().split('?')[0], pending = waited !== location.href &&
-    (want === 'charts' ? (HIST ? null : histData()) : want === 'quality' ? qualityPending() : null);
-  if (pending) {
-    const here = waited = location.href;
-    document.documentElement.classList.add('loading');
-    pending.then(() => { document.documentElement.classList.remove('loading'); if (location.href === here) route(); });
-    return;
-  }
-  waited = '';
-  const st = history.state;
-  // an entry already visited (Back, Forward, a reload) or the visit's first page: its address is the whole story
-  const revisit = !!(st && st.depth != null) || !routed;
-  if (st && st.depth != null) depth = st.depth;
+// Charts and Quality need data of their own: fetched first, with the page left as it is meanwhile, so the
+// view isn't drawn empty (once per address, so a failed fetch still shows the view's own message)
+function waitForData() {
+  const view = curView();
+  const pending = waited === location.href ? null : view === 'charts' ? (HIST ? null : histData()) : view === 'quality' ? qualityPending() : null;
+  if (!pending) { waited = ''; return false; }
+  const here = waited = location.href;
+  document.documentElement.classList.add('loading');
+  pending.then(() => { document.documentElement.classList.remove('loading'); if (location.href === here) route(); });
+  return true;
+}
+
+// Count how deep this page is, and say whether its address is the whole story: an entry already visited
+// (Back, Forward, a reload) or the visit's first page
+function noteDepth() {
+  const st = history.state, seen = !!(st && st.depth != null), revisit = seen || !routed;
+  if (seen) depth = st.depth;
   else { depth = routed ? depth + 1 : 0; history.replaceState({ ...(st || {}), depth }, ''); }
-  const wasRouted = routed;
   routed = true;
-  let missing;  // set when the address names nothing: the language asked for, or null for any other path
-  if (PATHS) {  // old /#lang-yo links move to /language/yo; a # view on a language's path moves home
-    // (then resolved like any language address: /#lang-eng finds English, /language/en)
-    if (location.hash.startsWith('#lang-')) history.replaceState(history.state, '', `/language/${location.hash.slice(6)}`);
-    // /#about and /#opportunities move to the views' own pages
-    else if (location.pathname === '/' && VIEW_PATH.test('/' + location.hash.slice(1))) history.replaceState(history.state, '', '/' + location.hash.slice(1));
-    const lp = location.pathname.match(/^\/language\/([^/]+)\/?$/);
-    if (location.hash && location.pathname !== '/') history.replaceState(history.state, '', '/' + location.hash);
-    else if (lp && !BY[lp[1]]) {
-      const hit = resolveLang(lp[1]);
-      if (hit) history.replaceState(history.state, '', `/language/${hit.code}`); else missing = lp[1];
-    } else if (location.pathname !== '/' && !lp && !VIEW_PATH.test(location.pathname)) missing = null;
+  return revisit;
+}
+
+// Move old and loose addresses to the page's own: /#lang-yo to /language/yo, /#about to /about, a # view on a
+// language's path to the home page. Returns what's missing if the address names nothing: the language asked
+// for, or null for any other path
+function tidyAddress() {
+  if (!PATHS) return undefined;
+  const move = to => { history.replaceState(history.state, '', to); };
+  // (then resolved like any language address: /#lang-eng finds English, /language/en)
+  if (location.hash.startsWith('#lang-')) move(`/language/${location.hash.slice(6)}`);
+  else if (location.pathname === '/' && VIEW_PATH.test('/' + location.hash.slice(1))) move('/' + location.hash.slice(1));
+  const lp = location.pathname.match(/^\/language\/([^/]+)\/?$/);
+  if (location.hash && location.pathname !== '/') move('/' + location.hash);
+  else if (lp && !BY[lp[1]]) {
+    const hit = resolveLang(lp[1]);
+    if (!hit) return lp[1];
+    move(`/language/${hit.code}`);
+  } else if (location.pathname !== '/' && !lp && !VIEW_PATH.test(location.pathname)) return null;
+  return undefined;
+}
+
+// Each view, by its address: how it's drawn, its tab, and its title where that isn't the tab's
+const HOME_TITLE = 'Language Technology Development Index';
+const VIEWS = dict([
+  ['', { draw: homePage, tab: 'home' }],
+  ['home', { draw: homePage, tab: 'home' }],
+  ['ranking', { draw: ranking, tab: 'ranking' }],
+  ['charts', { draw: charts, tab: 'charts', title: 'Charts' }],  // its history fetched first; without it, the other charts
+  ['map', { draw: mapPage, tab: 'map', title: 'Map' }],
+  ['opportunities', { draw: () => opportunities(), tab: 'opportunities', title: 'Opportunities' }],
+  ['about', { draw: about, tab: 'about', title: 'About' }],
+  ['method', { draw: methodPage, tab: 'about', title: 'How it works' }],
+  ['caveats', { draw: caveatsPage, tab: 'about', title: 'Caveats' }],
+  ['sources', { draw: sourcesPage, tab: 'about', title: 'Sources' }],
+  ['providers', { draw: providersPage, tab: 'about', title: 'For providers' }],
+  ['glossary', { draw: glossaryPage, tab: 'about', title: 'Glossary' }],
+  ['download', { draw: downloadPage, tab: 'about', title: 'Download the database' }],
+  ['feedback', { draw: feedbackPage, tab: 'feedback', title: 'Feedback' }],
+  // settings: what the view reads from the rest of its address (#plan?t=mt)
+  ['plan', { settings: planFromHash, draw: planPage, tab: 'plan', title: 'Plan' }],
+  ['shortlist', { settings: slFromHash, draw: shortlistPage, tab: 'plan', title: 'Plan' }],
+  ['compare', { settings: cmpFromHash, draw: comparePage, tab: 'compare', title: 'Compare' }],
+  ['quality', { settings: qtFromHash, draw: qualityPage, tab: 'quality', title: 'Quality' }],
+  ['search', { settings: searchFromHash, draw: searchPage, tab: 'about', title: 'Search guide' }],
+]);
+// The view an address names, with its draw ready to call; anything not known shows the Ranking
+function viewAt(h) {
+  let m;
+  if ((m = h.match(/^lang-([a-z0-9]+)$/))) {
+    const l = BY[m[1]];
+    return l ? { draw: () => language(m[1]), title: `${l.name}: language technology support · LTDI`, whole: true } : nothingAt(m[1]);
   }
+  if ((m = h.match(/^compare-([a-z]+)-([a-z]+)$/))) return { draw: () => go('lang-' + m[1]) };  // comparison pages are gone: the first language
+  if ((m = h.match(/^opportunities-([a-z0-9]+)$/))) return { ...VIEWS.opportunities, draw: () => opportunities(m[1]) };
+  if ((m = h.match(/^opp-([a-z0-9-]+)$/))) return { ...VIEWS.opportunities, draw: () => oppDetail(m[1]) };
+  const base = h.split('?')[0], v = VIEWS[base];
+  if (v && (h === base || v.settings)) return { ...v, draw: () => { if (v.settings) v.settings(h); v.draw(); } };
+  return { draw: ranking };
+}
+const nothingAt = raw => ({ draw: () => notFound(raw), title: `Not found · ${HOME_TITLE}`, whole: true });
+
+// The tabs and the About menu: the view open marked, the menus shut
+function markTabs(view, h) {
+  const mark = (a, on) => on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  for (const t of new Set(Object.values(VIEWS).map(v => v.tab))) {
+    const a = document.getElementById('tab-' + t);
+    if (a) mark(a, t === view.tab);
+  }
+  // The Opportunities tab always opens the full list, with the filters left as they were
+  const otab = document.getElementById('tab-opportunities');
+  if (otab) otab.setAttribute('href', PATHS ? '/opportunities' : '#opportunities');
+  // (the search guide's address carries its search)
+  const page = h.startsWith('search?') ? 'search' : h;
+  for (const a of document.querySelectorAll('#aboutmenu a[id^="page-"]')) mark(a, a.id === 'page-' + page);
+  for (const d of document.querySelectorAll('details.tools')) d.removeAttribute('open');
+}
+
+export function route() {
+  if (waitForData()) return;
+  const wasRouted = routed, revisit = noteDepth(), missing = tidyAddress();
   const full = missing !== undefined ? '' : curRoute(), base = full.split('?')[0];
   // the views with filters in their address: the view's name alone below, the filters set from the rest
   const h = base in FILTER_VIEWS ? base : full;
   if (base in FILTER_VIEWS) filtersFromHash(full, 'c', true, revisit);
   if (base === 'opportunities') oppFromHash(full, revisit);
-  let m;
   if (h !== 'map') { setMapFocus(null); setMapView(null); }
   else if (full.includes('?') && !revisit) setMapView(null);  // filters from an address (a search): framed afresh
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
   navBox('go', 'Search for languages, technologies and more');  // each view may give the box another job
-  if (missing !== undefined) notFound(missing);
-  else if ((m = h.match(/^lang-([a-z0-9]+)$/)) && BY[m[1]]) language(m[1]);
-  else if (m) notFound(m[1]);  // #lang-xx for a code the Index doesn't have
-  else if ((m = h.match(/^compare-([a-z]+)-([a-z]+)$/))) go('lang-' + m[1]);  // comparison pages are gone: the first language
-  else if (h === 'charts') charts();  // its history fetched first (above); without it, the other charts
-  else if (h === 'map') mapPage();
-  else if (h === 'about') about();
-  else if (h === 'method') methodPage();
-  else if (h === 'feedback') feedbackPage();
-  else if (h === 'caveats') caveatsPage();
-  else if (h === 'sources') sourcesPage();
-  else if (h === 'providers') providersPage();
-  else if (h === 'glossary') glossaryPage();
-  else if (h === 'download') downloadPage();
-  else if (h === 'opportunities') opportunities();
-  else if ((m = h.match(/^opportunities-([a-z0-9]+)$/))) opportunities(m[1]);
-  else if ((m = h.match(/^opp-([a-z0-9-]+)$/))) oppDetail(m[1]);
-  else if (h === 'plan' || h.startsWith('plan?')) { planFromHash(h); planPage(); }
-  else if (h === 'shortlist' || h.startsWith('shortlist?')) { slFromHash(h); shortlistPage(); }
-  else if (h === 'compare' || h.startsWith('compare?')) { cmpFromHash(h); comparePage(); }
-  else if (h === 'quality' || h.startsWith('quality?')) { qtFromHash(h); qualityPage(); }
-  else if (h === 'search' || h.startsWith('search?')) { searchFromHash(h); searchPage(); }
-  else if (h === '' || h === 'home') homePage();
-  else ranking();
-  // The Opportunities tab always opens the full list, with the filters left as they were
-  const otab = document.getElementById('tab-opportunities');
-  if (otab) otab.setAttribute('href', PATHS ? '/opportunities' : '#opportunities');
-  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : h === 'quality' || h.startsWith('quality?') ? 'quality' : ['charts', 'map', 'about', 'feedback'].includes(h) ? h : ['providers', 'download', 'glossary', 'method', 'caveats', 'sources'].includes(h) || h === 'search' || h.startsWith('search?') ? 'about' : h === 'ranking' || h.startsWith('ranking?') ? 'ranking' : h === '' || h === 'home' ? 'home' : '';
+  const view = missing !== undefined ? nothingAt(missing) : viewAt(h);
+  view.draw();
+  markTabs(view, h);
   tipHide();
-  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', quality: 'Quality', about: 'About', search: 'Search guide', providers: 'For providers', download: 'Download the database', glossary: 'Glossary', method: 'How it works', caveats: 'Caveats', sources: 'Sources', feedback: 'Feedback' };
-  const titleKey = ['providers', 'download', 'glossary', 'method', 'caveats', 'sources', 'feedback'].includes(h) ? h : (h === 'search' || h.startsWith('search?')) ? 'search' : tab;
-  document.title = missing !== undefined || (lm && !BY[lm[1]]) ? 'Not found · Language Technology Development Index'
-    : lm && BY[lm[1]] ? `${BY[lm[1]].name}: language technology support · LTDI`
-    : TT[titleKey] ? `${TT[titleKey]} · Language Technology Development Index` : 'Language Technology Development Index';
+  document.title = view.whole ? view.title : view.title ? `${view.title} · ${HOME_TITLE}` : HOME_TITLE;
   countView();
-  for (const t of ['home', 'ranking', 'map', 'charts', 'opportunities', 'plan', 'compare', 'quality', 'about', 'feedback']) {
-    const a = document.getElementById('tab-' + t);
-    if (a) t === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
-  }
-  // in the About menu, the page open (the search guide's address carries its search)
-  const page = h === 'search' || h.startsWith('search?') ? 'search' : h;
-  for (const a of document.querySelectorAll('#aboutmenu a[id^="page-"]')) a.id === 'page-' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
-  for (const d of document.querySelectorAll('details.tools')) d.removeAttribute('open');  // a page chosen: the menus shut
   typeExamples();
   window.scrollTo(0, 0);
   // after following a link or Back, keyboard and screen reader users start on the new page, not on the

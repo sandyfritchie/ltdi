@@ -163,97 +163,106 @@ function asLexicon() {
 }
 const AS_MAXW = 8;
 
+const AS_FILTER_KINDS = new Set(['region', 'country', 'family', 'script', 'tier']);
+// How many of the words from i on make the longest phrase the search knows (0: none)
+function asPhraseAt(w, i) {
+  const lex = asLexicon();
+  let n = Math.min(AS_MAXW, w.length - i);
+  while (n > 0 && !lex.has(w.slice(i, i + n).join(' '))) n--;
+  return n;
+}
+
+// The words as phrases the search knows: [{ raw, entries, at }] (at, the word it starts at). Words not
+// understood go to rest, and "non-Latin script" or "non African" to negated
+function asTokens(w, negated, rest) {
+  const tokens = [], entriesAt = (i, n) => asLexicon().get(w.slice(i, i + n).join(' '));
+  for (let i = 0; i < w.length;) {
+    if (w[i] === 'non') {
+      const m = asPhraseAt(w, i + 1);
+      if (m && entriesAt(i + 1, m).some(([k]) => AS_FILTER_KINDS.has(k))) {
+        negated.push('non-' + w.slice(i + 1, i + 1 + m).join(' '));
+        i += 1 + m;
+        continue;
+      }
+    }
+    const n = asPhraseAt(w, i);
+    if (n) tokens.push({ raw: w.slice(i, i + n).join(' '), entries: entriesAt(i, n), at: i });
+    else if (AS_NEG_WORDS.has(w[i])) tokens.push({ raw: w[i], entries: [['neg', w[i]]], at: i });
+    else rest.push([i, w[i]]);
+    i += n || 1;
+  }
+  return tokens;
+}
+
+// What each phrase stands for: [kind, value, raw, at]. A negation right before a filter other than a technology
+// ("not Latin script", "outside Africa", "not Nigeria") goes to negated with it, rather than silently giving
+// the positive set
+function asHits(tokens, negated, rest) {
+  const hits = [];
+  const isNegation = ({ raw, entries }) => entries.every(([k]) => k === 'neg')
+    || (entries.length === 1 && entries[0][0] === 'state' && entries[0][1] === 'off' && AS_NEG_WORDS.has(raw));
+  for (let i = 0; i < tokens.length; i++) {
+    const { raw, entries, at } = tokens[i], next = tokens[i + 1];
+    if (next && isNegation(tokens[i]) && next.entries.every(([k]) => AS_FILTER_KINDS.has(k))) {
+      negated.push(`${raw} ${next.raw}`);
+      i++;
+      continue;
+    }
+    for (const [k, v] of entries) {
+      if (k !== 'neg') hits.push([k, v, raw, at]);
+      else rest.push([at, raw]);
+    }
+  }
+  return hits;
+}
+
+// The technologies asked for, each with its status: one applies to the technologies after it (even across a
+// provider name, e.g. "no Google translation"), or to those before it if it trails ("translation missing")
+function asTechs(hits, rest) {
+  const techs = [], used = new Set();  // used: the statuses that went with a technology
+  let st = null, since = [];
+  hits.forEach(([kind, v], i) => {
+    if (kind === 'state') {
+      if (hits.slice(i + 1).some(h => h[0] === 'tech')) used.add(i);
+      else if (since.length) { since.forEach(t => { t.st = v; }); used.add(i); }
+      st = v; since = [];
+    } else if (kind === 'tech') {
+      const t = { k: v, st };
+      techs.push(t);
+      if (!st) since.push(t);
+    }
+  });
+  // a quality word with no technology is left for the language names ("Low German")
+  hits.forEach(([kind, v, raw, at], i) => {
+    if (kind === 'state' && QUALITY_RULES.includes(v) && !used.has(i)) raw.split(' ').forEach((x, j) => rest.push([at + j, x]));
+  });
+  return techs.map(t => ({ k: t.k, st: t.st || 'on' }));
+}
+
 // Parse a phrase into Ranking filters (supporting mixed tech statuses, speaker ranges, and providers,
 // while catching negations before non-tech filters so "non-Latin script" never silently returns Latin).
 export function parseSearch(rawText) {
   const { text, min: spkMin, max: spkMax } = asExtractSpeakers(rawText || '');
-  const lex = asLexicon(), w = asFold(text).split(' ').filter(Boolean);
   const f = {
     region: new Set(), country: new Set(), family: new Set(), script: new Set(), tier: new Set(),
     provider: null, techRules: new Map(), spkMin, spkMax,
     negated: [], outside: null, rest: [], any: false,
   };
-  const tokens = [];  // [{ raw, entries, at }]: at, the word it starts at
-  const restAt = [];  // where each word not understood was, so words put back keep their order
-  for (let i = 0; i < w.length;) {
-    // Handle "non-Latin script" / "non African" where "non" precedes a known non-tech filter
-    if (w[i] === 'non' && i + 1 < w.length) {
-      let m = Math.min(AS_MAXW, w.length - (i + 1));
-      while (m > 0 && !lex.has(w.slice(i + 1, i + 1 + m).join(' '))) m--;
-      const next = m > 0 ? lex.get(w.slice(i + 1, i + 1 + m).join(' ')) : null;
-      if (next && next.some(([k]) => ['region', 'country', 'family', 'script', 'tier'].includes(k))) {
-        f.negated.push('non-' + w.slice(i + 1, i + 1 + m).join(' '));
-        i += 1 + m;
-        continue;
-      }
-    }
-    let n = Math.min(AS_MAXW, w.length - i);
-    while (n > 0 && !lex.has(w.slice(i, i + n).join(' '))) n--;
-    if (!n) {
-      if (AS_NEG_WORDS.has(w[i])) tokens.push({ raw: w[i], entries: [['neg', w[i]]], at: i });
-      else { f.rest.push(w[i]); restAt.push(i); }
-      i++;
-      continue;
-    }
-    const phrase = w.slice(i, i + n).join(' ');
-    tokens.push({ raw: phrase, entries: lex.get(phrase), at: i });
-    i += n;
+  const rest = [];  // [where it was, a word not understood], so words put back keep their order
+  const hits = asHits(asTokens(asFold(text).split(' ').filter(Boolean), f.negated, rest), f.negated, rest);
+  for (const [kind, v] of hits) {
+    if (AS_FILTER_KINDS.has(kind)) f[kind].add(v);
+    else if (kind === 'provider') f.provider ||= v;
   }
-
-  // Flag negations immediately preceding non-tech filters ("not Latin script", "outside Africa", "not Nigeria")
-  // rather than silently returning the positive set.
-  const hits = [];
-  for (let i = 0; i < tokens.length; i++) {
-    const { raw, entries, at } = tokens[i];
-    const isPureNeg = entries.every(([k]) => k === 'neg') || (entries.length === 1 && entries[0][0] === 'state' && entries[0][1] === 'off' && AS_NEG_WORDS.has(raw));
-    if (isPureNeg && i + 1 < tokens.length) {
-      const next = tokens[i + 1];
-      const nextNonTech = next.entries.every(([k]) => ['region', 'country', 'family', 'script', 'tier'].includes(k));
-      if (nextNonTech) {
-        f.negated.push(`${raw} ${next.raw}`);
-        i++;
-        continue;
-      }
-    }
-    for (const [k, v] of entries) {
-      if (k !== 'neg') hits.push([k, v, raw, at]);
-      else { f.rest.push(raw); restAt.push(at); }
-    }
-  }
-
-  // Status applies to technologies after it (even across a provider name, e.g. "no Google translation"),
-  // or to technologies before it if it appears trailing ("translation missing").
-  let st = null, since = [];
-  const techList = [];
-  const used = new Set();  // the quality words that went with a technology
-  hits.forEach(([kind, v, raw], i) => {
-    if (kind === 'state') {
-      if (since.length && !hits.slice(i + 1).some(h => h[0] === 'tech')) { since.forEach(t => { t.st = v; }); used.add(i); }
-      else if (hits.slice(i + 1).some(h => h[0] === 'tech')) used.add(i);
-      st = v; since = [];
-    } else if (kind === 'tech') {
-      const t = { k: v, st };
-      techList.push(t);
-      if (!st) since.push(t);
-    } else if (kind === 'provider') {
-      if (!f.provider) f.provider = v;
-    } else if (kind !== 'filler') {
-      f[kind].add(v);
-    }
-  });
-  // a quality word with no technology is left for the language names ("Low German")
-  hits.forEach(([kind, v, raw, at], i) => {
-    if (kind === 'state' && QUALITY_RULES.includes(v) && !used.has(i)) raw.split(' ').forEach((x, j) => { f.rest.push(x); restAt.push(at + j); });
-  });
-  f.rest = f.rest.map((x, j) => [restAt[j] ?? 1e9, x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
-  for (const t of techList) {
-    t.st ||= 'on';
+  const techs = asTechs(hits, rest);
+  f.rest = rest.sort((a, b) => a[0] - b[0]).map(([, x]) => x);
+  for (const { k, st } of techs) {
     // a quality label only for a technology that has them ("poor keyboards" isn't understood)
-    if (QUALITY_RULES.includes(t.st) && !DATA.quality_order.includes(t.k)) { f.unrated = (f.unrated || []).concat(t.k); continue; }
-    f.techRules.set(t.k, t.st);
+    if (QUALITY_RULES.includes(st) && !DATA.quality_order.includes(k)) f.unrated = (f.unrated || []).concat(k);
+    else f.techRules.set(k, st);
   }
   // "not supported by Claude", with no technology: none of what the provider has
-  if (f.provider && !techList.length && hits.some(([kind, v]) => kind === 'state' && v === 'off')) {
+  if (f.provider && !techs.length && hits.some(([kind, v]) => kind === 'state' && v === 'off')) {
     for (const [k, t] of Object.entries(CFG.tech.technologies)) if (mainIds(t, f.provider).length) f.techRules.set(k, 'off');
     f.lacks = true;
   }
@@ -266,7 +275,7 @@ export function parseSearch(rawText) {
       }
     }
   }
-  f.any = f.region.size + f.country.size + f.family.size + f.script.size + f.tier.size + f.techRules.size + (f.provider ? 1 : 0) + (f.spkMin || f.spkMax ? 1 : 0) > 0;
+  f.any = !!(f.region.size || f.country.size || f.family.size || f.script.size || f.tier.size || f.techRules.size || f.provider || f.spkMin || f.spkMax);
   return f;
 }
 

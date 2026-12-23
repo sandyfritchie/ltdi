@@ -113,104 +113,131 @@ const keyCols = () => {
   const tiers = [...TIER_KEYS.map(([c]) => slot(TIER_LABEL[c], num(c))), last];
   return `grid-template-columns: ${tiers.map(x => `minmax(0, ${x}fr)`).join(' ')}`;
 };
+// The languages with a point and no score (not the extinct ones, which are neither)
+function unscoredPoints() {
+  const scored = new Set(ALL.map(l => l.code));
+  return GEO.points.filter(p => !scored.has(p[0]));
+}
+const tierColour = l => TIERC[tierOf(l)[0]];
+const mapTip = l => esc(`<b>${esc(l.name)}</b><br>${l.speakers ? `${people(l.speakers)} speakers` : 'Speakers unknown'} · ${tierOf(l)[1]} · rank ${rankLabel(l)}`);
+const legendKey = (style, label, n) => `<span><i class="dot" style="${style}"></i>${label}${n == null ? '' : `<span class="n">${n}</span>`}</span>`;
+const tierKeys = n => TIER_KEYS.map(([k]) => legendKey(`background:var(${TIERC[k]})`, TIER_LABEL[k], n(k))).join('');
+
+// Dots of a readable size on screen whatever the map's rendered width
+function dotSizes() {
+  const px = Math.max(300, Math.min(1000, (window.innerWidth || 1000) - 70)) / GEO.basemap.width;
+  const many = LANGS.length > 500;  // thousands of dots: smaller, so neighbours stay visible
+  return { r0: Math.max(1.7, 0.9 / px), rs: many ? Math.max(3, 2.2 / px) : Math.max(6.5, 4.5 / px), sw: many ? Math.max(0.6, 0.5 / px) : Math.max(1.6, 1.1 / px) };
+}
+
+// The Languages view: a dot for each language, coloured by tier, over the unscored ones
+function dotsView(pt, bg) {
+  const { r0, rs, sw } = mapR;
+  const dots = LANGS.filter(l => pt[l.code] && onMap(l)).sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || a.ltdi - b.ltdi).map(l => {
+    const p = pt[l.code];
+    // out of the tab order (thousands of dots): from the keyboard, the search box above finds a language here
+    return `<a href="${LH(l.code)}" tabindex="-1"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${tierColour(l)})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"
+      opacity="${inMapView(l) ? 1 : 0.25}" data-tip="${mapTip(l)}"/></a>`;
+  }).join('');
+  const counts = Object.fromEntries(TIER_KEYS.map(([k]) => [k, 0]));
+  LANGS.filter(inMapView).forEach(l => counts[tierOf(l)[0]]++);  // as drawn
+  return {
+    layer: `<path id="bgdots" d="${bgDots(bg, r0)}" fill="var(--t-none)" stroke="var(--t-none-edge)" stroke-width="0.4" fill-opacity="var(--t-none-op)" stroke-opacity="var(--t-none-op)"/>
+      ${dots}`,
+    legend: `${tierKeys(k => counts[k].toLocaleString())}
+      ${legendKey('background:var(--t-none);box-shadow:inset 0 0 0 1px var(--t-none-edge)', 'Not scored', bg.length.toLocaleString())}`,
+  };
+}
+
+// The Areas view: where each language is spoken, coloured by tier, and each tier's share of the land
+function areasView() {
+  // a region is a place here: its frame, with every area in it at full strength (English and Spanish
+  // in the Americas, though their region group is Europe)
+  const frame = regionFrame();
+  const inTiers = l => !tierSel.size || tierSel.has(tierOf(l)[0]) || l.code === mapFocus;
+  const withArea = LANGS.filter(l => AREAS.paths[l.code] && inTiers(l) && inFamily(l) && inScript(l) && onMap(l) && ((inSpk(l) && offeredBy(l, provider)) || l.code === mapFocus));
+  // the biggest areas underneath and the smallest on top, whatever their tier, so a small language is never
+  // hidden under a big one (Indonesian, Swahili, Tok Pisin): the big one is reached wherever nothing smaller lies
+  const drawn = withArea.sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || (AREAS.area[b.code] || 0) - (AREAS.area[a.code] || 0));
+  // One area the atlas draws for several LTDI languages (Serbian, Croatian, Bosnian, Montenegrin) is
+  // drawn once, for the one on top, so the shared area isn't darkened by stacking
+  const top = new Map(drawn.map(l => [AREAS.paths[l.code], l.code]));
+  const sh = tierLandShares(withArea, l => tierOf(l)[0], frame && frame.outline, TIER_KEYS.map(([k]) => k));
+  const pct = v => v == null ? null : `${v > 0 && v < 0.01 ? '<1' : Math.round(v * 100)}%`;
+  return {
+    layer: `<g clip-path="url(#landclip)"><g class="areas${mapFocus ? ' focusing' : ''}">${drawn.filter(l => top.get(AREAS.paths[l.code]) === l.code).map(l =>
+      `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${tierColour(l)})" fill-opacity="0.5" data-tip="${mapTip(l)}"/>`).join('')}</g></g>`,
+    legend: `${tierKeys(k => sh ? pct(sh[k]) : null)}
+      ${sh ? legendKey('background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)', 'No mapped area', pct(sh.none)) : ''}`,
+  };
+}
+
+// Countries chosen: their borders, a ring round any too small to see, and the main languages named
+function countryMarks(land, areasOn) {
+  if (!countrySel.size) return '';
+  const shapes = GEO.basemap.countries || {};
+  const tiny = [...countrySel].map(c => shapes[c]).filter(f => f && Math.max(f.box[2] - f.box[0], f.box[3] - f.box[1]) < GEO.basemap.width / 150);
+  return `<path class="borders" d="${land}"/><path class="cborders" d="${[...countrySel].map(c => (BORDERS && BORDERS.countries[c]) || shapes[c]?.outline || '').join('')}"/>
+      ${tiny.map(f => `<circle class="cring" cx="${(f.box[0] + f.box[2]) / 2}" cy="${(f.box[1] + f.box[3]) / 2}" r="0"/>`).join('')}
+      ${areasOn ? `<g class="alabels">${areaLabels(l => offeredBy(l, provider)).map(([code, x, y]) => `<text x="${x}" y="${y}" data-code="${code}">${esc(BY[code].name)}</text>`).join('')}</g>` : ''}`;
+}
+
+// A language found with the search box: its dot, where the Areas view has no area for it, and its ring
+function focusMarks(pt, areasOn) {
+  const l = mapFocus && BY[mapFocus], p = l && pt[l.code], area = l && areasOn && AREAS.paths[l.code];
+  if (!l || l.extinct) return '';
+  return `${areasOn && !area && p ? `<circle class="sdot hit" cx="${p[2]}" cy="${p[3]}" r="${mapR.rs.toFixed(1)}" fill="var(${tierColour(l)})" stroke="var(--surface)" stroke-width="${mapR.sw.toFixed(1)}"/>` : ''}
+      ${p || area ? '<circle id="focusring" r="0"/>' : ''}`;
+}
+
 function mapSection() {
   if (!GEO) return '';
-  const { width: W, height: Hh, path } = GEO.basemap;
-  const scored = new Set(ALL.map(l => l.code));  // extinct languages: neither scored dots nor background
+  const { width: W, height: H, path, countries = {} } = GEO.basemap;
   const pt = Object.fromEntries(GEO.points.map(p => [p[0], p]));
-  const bg = GEO.points.filter(p => !scored.has(p[0]));
-  // keep dots a readable size on screen whatever the map's rendered width
-  const px = Math.max(300, Math.min(1000, (window.innerWidth || 1000) - 70)) / W;
-  const many = LANGS.length > 500;  // thousands of dots: smaller, so neighbours stay visible
-  const r0 = Math.max(1.7, 0.9 / px), rs = many ? Math.max(3, 2.2 / px) : Math.max(6.5, 4.5 / px), sw = many ? Math.max(0.6, 0.5 / px) : Math.max(1.6, 1.1 / px);
-  mapR = { r0, rs, sw };
-  const bgPath = bgDots(bg, r0);
-  // coloured by tier
-  const val = l => l.ltdi, tierKey = l => tierOf(l)[0];
-  const colour = c => TIERC[c];
-  const tip = l => `${l.speakers ? `${people(l.speakers)} speakers` : 'Speakers unknown'} · ${tierOf(l)[1]} · rank ${rankLabel(l)}`;
-  const dots = LANGS.filter(l => pt[l.code] && onMap(l)).sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || val(a) - val(b)).map(l => {
-    const c = tierKey(l), p = pt[l.code];
-    // out of the tab order (thousands of dots): from the keyboard, the search box above finds a language here
-    return `<a href="${LH(l.code)}" tabindex="-1"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${colour(c)})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"
-      opacity="${inMapView(l) ? 1 : 0.25}" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/></a>`;
-  }).join('');
-  const keys = TIER_KEYS.map(([k]) => k);
-  const counts = Object.fromEntries(keys.map(k => [k, 0]));
-  LANGS.filter(inMapView).forEach(l => counts[tierKey(l)]++);  // as drawn
-  const legendLabels = TIER_LABEL;
-  const areasOn = mapMode === 'areas' && AREAS;
-  const toggle = AREAS ? `<div class="chips mapmode" role="group" aria-label="Map view">
-      <button type="button" class="chip" data-mode="areas" aria-pressed="${!!areasOn}">Areas</button>
-      <button type="button" class="chip" data-mode="dots" aria-pressed="${!areasOn}">Languages</button></div>` : '';
-  let layer = dots, legend;
-  if (areasOn) {
-    // a region is a place here: its frame, with every area in it at full strength (English and Spanish
-    // in the Americas, though their region group is Europe)
-    const frame = regionFrame();
-    const inTiers = l => !tierSel.size || tierSel.has(tierOf(l)[0]) || l.code === mapFocus;
-    const withArea = LANGS.filter(l => AREAS.paths[l.code] && inTiers(l) && inFamily(l) && inScript(l) && onMap(l) && ((inSpk(l) && offeredBy(l, provider)) || l.code === mapFocus));
-    // One area the atlas draws for several LTDI languages (Serbian, Croatian, Bosnian, Montenegrin) is
-    // drawn once, for the one on top, so the shared area isn't darkened by stacking
-    // the biggest areas underneath and the smallest on top, whatever their tier, so a small language is never
-    // hidden under a big one (Indonesian, Swahili, Tok Pisin): the big one is reached wherever nothing smaller lies
-    const drawn = withArea.sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || (AREAS.area[b.code] || 0) - (AREAS.area[a.code] || 0));
-    const top = new Map(drawn.map(l => [AREAS.paths[l.code], l.code]));
-    layer = `<g class="areas${mapFocus ? ' focusing' : ''}">${drawn.filter(l => top.get(AREAS.paths[l.code]) === l.code).map(l =>
-      `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${colour(tierKey(l))})" fill-opacity="0.5" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/>`).join('')}</g>`;
-    const sh = tierLandShares(withArea, tierKey, frame && frame.outline, keys), pct = v => v == null ? '' : `<span class="n">${v > 0 && v < 0.01 ? '<1' : Math.round(v * 100)}%</span>`;
-    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})"></i>${legendLabels[c]}${sh ? pct(sh[c]) : ''}</span>`).join('')}
-      ${sh ? `<span><i class="dot" style="background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>No mapped area${pct(sh.none)}</span>` : ''}`;
-  } else {
-    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})"></i>${legendLabels[c]}<span class="n">${counts[c].toLocaleString()}</span></span>`).join('')}
-      <span><i class="dot" style="background:var(--t-none);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>Not scored<span class="n">${bg.length.toLocaleString()}</span></span>`;
-  }
-  const F = mapFocus && BY[mapFocus], fp = F && pt[F.code];
-  const C = countrySel.size > 0;  // countries chosen: borders, softened areas and the main languages named
-  if (C && !BORDERS) loadBorders();
-  const land = C && BORDERS ? BORDERS.all : path;  // detailed coasts when zoomed to countries
+  const areasOn = mapMode === 'areas' && !!AREAS;
+  mapR = dotSizes();
+  const { layer, legend } = areasOn ? areasView() : dotsView(pt, unscoredPoints());
+  const chosen = countrySel.size > 0;
+  if (chosen && !BORDERS) loadBorders();
+  const land = chosen && BORDERS ? BORDERS.all : path;  // detailed coasts when zoomed to countries
   // a region chosen (and no countries): the countries outside it faded
-  const outside = !C && regionSel.size ? Object.entries(GEO.basemap.countries || {})
-    .filter(([c]) => !countryInRegions(c)).map(([, f]) => f.outline).join('') : '';
+  const outside = !chosen && regionSel.size ? Object.entries(countries).filter(([c]) => !countryInRegions(c)).map(([, f]) => f.outline).join('') : '';
   return `<section class="chart">
-    ${toggle ? `<div class="maphead"><div class="mapopts">${toggle}</div></div>` : ''}
+    ${AREAS ? `<div class="maphead"><div class="mapopts"><div class="chips mapmode" role="group" aria-label="Map view">
+      <button type="button" class="chip" data-mode="areas" aria-pressed="${areasOn}">Areas</button>
+      <button type="button" class="chip" data-mode="dots" aria-pressed="${!areasOn}">Languages</button></div></div></div>` : ''}
     <div class="legend map" style="${keyCols()}">${legend}</div>
     <div class="mapwrap"><div class="mapctl">
         <button type="button" id="zin" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="zreset" class="reset" aria-label="Reset zoom" title="Reset">⟲</button>
-      </div><svg id="worldmap"${F ? ' class="focusing"' : ''} viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Map of ${GEO.points.length} languages; ${LANGS.length} scored">
+      </div><svg id="worldmap"${mapFocus && BY[mapFocus] ? ' class="focusing"' : ''} viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of ${GEO.points.length} languages; ${LANGS.length} scored">
       ${areasOn ? `<defs><clipPath id="landclip"><path d="${land}"/></clipPath></defs>` : ''}
       <path d="${land}" fill="var(--land)" stroke="var(--surface)" stroke-width="0.8" vector-effect="non-scaling-stroke"/>
-      ${areasOn ? `<g clip-path="url(#landclip)">${layer}</g>` : `<path id="bgdots" d="${bgPath}" fill="var(--t-none)" stroke="var(--t-none-edge)" stroke-width="0.4" fill-opacity="var(--t-none-op)" stroke-opacity="var(--t-none-op)"/>
-      ${dots}`}
+      ${layer}
       ${outside ? `<path class="fadeout" d="${outside}"/>` : ''}
-      ${C ? `<path class="borders" d="${land}"/><path class="cborders" d="${[...countrySel].map(c => (BORDERS && BORDERS.countries[c]) || (GEO.basemap.countries || {})[c]?.outline || '').join('')}"/>` : ''}
-      ${C ? [...countrySel].map(c => (GEO.basemap.countries || {})[c]).filter(f => f && Math.max(f.box[2] - f.box[0], f.box[3] - f.box[1]) < W / 150)
-        .map(f => `<circle class="cring" cx="${(f.box[0] + f.box[2]) / 2}" cy="${(f.box[1] + f.box[3]) / 2}" r="0"/>`).join('') : ''}
-      ${C && areasOn ? `<g class="alabels">${areaLabels(l => offeredBy(l, provider)).map(([code, x, y]) => `<text x="${x}" y="${y}" data-code="${code}">${esc(BY[code].name)}</text>`).join('')}</g>` : ''}
-      ${F && !F.extinct && areasOn && !AREAS.paths[F.code] && fp ? `<circle class="sdot hit" cx="${fp[2]}" cy="${fp[3]}" r="${rs.toFixed(1)}" fill="var(${colour(tierKey(F))})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"/>` : ''}
-      ${F && !F.extinct && (fp || (areasOn && AREAS.paths[F.code])) ? '<circle id="focusring" r="0"/>' : ''}
+      ${countryMarks(land, areasOn)}
+      ${focusMarks(pt, areasOn)}
     </svg></div>
     <p class="maphint">Drag to pan · double-click or + to zoom · Ctrl/⌘ + scroll to zoom</p>
   </section>`;
 }
-function bindMap() {
-  document.querySelectorAll('.mapmode [data-mode]').forEach(b => b.onclick = () => {
-    mapMode = b.dataset.mode; const y = scrollY; mapPage(); scrollTo(0, y);  // same place, same zoom
-  });
-  const svg = document.getElementById('worldmap');
-  if (!svg || !GEO || !svg.getScreenCTM) return;
-  const scored = new Set(ALL.map(l => l.code));  // extinct languages: neither scored dots nor background
-  const bg = GEO.points.filter(p => !scored.has(p[0]));
-  const { width: W, height: H } = GEO.basemap;
-  let vb = mapView ? { ...mapView } : { x: 0, y: 0, w: W, h: H }, raf = 0;
-  const k = () => W / vb.w;
+// The part of the world in view: where it is, and moving it
+class MapCamera {
+  constructor(svg, bg) {
+    this.svg = svg; this.bg = bg; this.raf = 0;
+    this.W = GEO.basemap.width; this.H = GEO.basemap.height;
+    this.vb = mapView ? { ...mapView } : this.world();
+    this.labels = [...svg.querySelectorAll('.alabels text')];
+  }
+  world() { return { x: 0, y: 0, w: this.W, h: this.H }; }
+  zoom() { return this.W / this.vb.w; }
+  centre() { const { x, y, w, h } = this.vb; return [x + w / 2, y + h / 2]; }
+
   // Language names keep about 13px on screen; where two would overlap, the one listed first (more
   // speakers) stays
-  const labs = [...svg.querySelectorAll('.alabels text')];
-  const placeLabels = () => {
-    if (!labs.length) return;
-    const fs = vb.w / 80, kept = [];
-    for (const t of labs) {
+  placeLabels() {
+    if (!this.labels.length) return;
+    const fs = this.vb.w / 80, kept = [];
+    for (const t of this.labels) {
       t.setAttribute('font-size', fs.toFixed(3)); t.setAttribute('stroke-width', (fs * 0.28).toFixed(3));
       const x = +t.getAttribute('x'), y = +t.getAttribute('y'), w = t.textContent.length * fs * 0.56, h = fs * 1.1;
       const box = [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
@@ -218,120 +245,166 @@ function bindMap() {
       t.style.display = clash ? 'none' : '';
       if (!clash) kept.push(box);
     }
-  };
-  const apply = () => {
+  }
+
+  sizeDots() {   // keep dots the same size on screen
+    const z = this.zoom();
+    this.svg.querySelectorAll('circle.sdot').forEach(c => { c.setAttribute('r', (mapR.rs / Math.sqrt(z)).toFixed(2)); c.setAttribute('stroke-width', (mapR.sw / Math.sqrt(z)).toFixed(2)); });
+    const bgEl = document.getElementById('bgdots');
+    if (bgEl) { bgEl.setAttribute('d', bgDots(this.bg, mapR.r0 / Math.sqrt(z))); bgEl.setAttribute('stroke-width', (0.4 / z).toFixed(3)); }
+  }
+
+  apply() {
+    const { vb, svg } = this;
     svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
     mapView = { ...vb };
-    placeLabels();
+    this.placeLabels();
     svg.querySelectorAll('.cring').forEach(c => c.setAttribute('r', (vb.w * 0.025).toFixed(3)));
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {   // keep dots the same size on screen
-      const z = k();
-      svg.querySelectorAll('circle.sdot').forEach(c => { c.setAttribute('r', (mapR.rs / Math.sqrt(z)).toFixed(2)); c.setAttribute('stroke-width', (mapR.sw / Math.sqrt(z)).toFixed(2)); });
-      const bgEl = document.getElementById('bgdots');
-      if (bgEl) { bgEl.setAttribute('d', bgDots(bg, mapR.r0 / Math.sqrt(z))); bgEl.setAttribute('stroke-width', (0.4 / z).toFixed(3)); }
-    });
-  };
-  const clamp = () => {
+    cancelAnimationFrame(this.raf);
+    this.raf = requestAnimationFrame(() => this.sizeDots());
+  }
+
+  clamp() {
+    const { vb, W, H } = this;
     vb.w = Math.min(W, Math.max(W / 16, vb.w)); vb.h = vb.w * H / W;
     vb.x = Math.min(W - vb.w, Math.max(0, vb.x)); vb.y = Math.min(H - vb.h, Math.max(0, vb.y));
-  };
-  const toMap = (cx, cy) => { const pnt = svg.createSVGPoint(); pnt.x = cx; pnt.y = cy; return pnt.matrixTransform(svg.getScreenCTM().inverse()); };
-  const zoomAt = (factor, mx, my) => {
-    const nw = Math.min(W, Math.max(W / 16, vb.w / factor)), nh = nw * H / W;
-    vb.x = mx - (mx - vb.x) * nw / vb.w; vb.y = my - (my - vb.y) * nh / vb.h; vb.w = nw; vb.h = nh;
-    clamp(); apply();
-  };
-  const centre = () => [vb.x + vb.w / 2, vb.y + vb.h / 2];
-  // A region chosen in the filter: start framed on that region's land (boxes from ltdi.geo)
-  const rv = !mapView && regionFrame();
-  if (mapView) apply();
-  else if (rv) {
-    // a region fills the view; a country gets a margin, and a small one still shows its neighbours
-    // (the view is never narrower than a twelfth of the world), centred on it
-    const [x0, y0, x1, y1] = rv.box, fit = Math.max(x1 - x0, (y1 - y0) * W / H);
-    const w = countrySel.size ? Math.min(W, Math.max(W / 12, fit * 1.3)) : fit * 1.04;
-    vb = { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - w * H / W / 2, w, h: w * H / W };
-    clamp(); apply();
   }
-  // A language found with the search box: zoom to its area. The area fills about two-fifths of the
-  // view, but the view never narrows below an eighth of the world, so a small area still shows enough
-  // coast and borders around it to tell where it is (and a ring marks it). The dots view uses the same
-  // frame, ringing the dot; a language with no area is shown a third of the world across.
-  const F = mapFocus && BY[mapFocus], ring = document.getElementById('focusring');
-  if (F && ring) {
-    const hit = svg.querySelector('.areas path.hit'), p = GEO.points.find(q => q[0] === F.code);
-    // the area's outline frames the view in either mode (in the dots view it's measured, not drawn),
-    // so switching views keeps the same frame; a language with no area gets a third of the world
-    let area = hit;
-    if (!area && AREAS && AREAS.paths[F.code]) {
-      area = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      area.setAttribute('d', AREAS.paths[F.code]); area.setAttribute('visibility', 'hidden'); svg.appendChild(area);
-    }
-    let cx, cy, w, small = true;
-    if (area) {
-      const b = area.getBBox();
-      if (area !== hit) area.remove();
-      cx = b.x + b.width / 2; cy = b.y + b.height / 2;
-      w = Math.min(W, Math.max(W / 8, Math.max(b.width, b.height * W / H) * 2.5));
-      small = Math.max(b.width, b.height * W / H) < w / 12;
-    } else { cx = p[2]; cy = p[3]; w = W / 3; }
-    if (!hit && p) { small = true; ring.setAttribute('cx', p[2]); ring.setAttribute('cy', p[3]); }  // a dot is always ringed
-    const target = { w, h: w * H / W, x: cx - w / 2, y: cy - w * H / W / 2 };
-    target.x = Math.min(W - target.w, Math.max(0, target.x)); target.y = Math.min(H - target.h, Math.max(0, target.y));
-    if (hit || !p) { ring.setAttribute('cx', cx); ring.setAttribute('cy', cy); }
-    ring.setAttribute('r', small ? (w * 0.03).toFixed(2) : 0);
-    const from = { ...vb }, t0 = performance.now(), ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700;
-    if (!mapFocusFresh) { target.x = vb.x; target.y = vb.y; target.w = vb.w; target.h = vb.h; }  // a redraw keeps the view
-    mapFocusFresh = false;
+
+  show(vb) { this.vb = vb; this.clamp(); this.apply(); }
+  toMap(cx, cy) { const pnt = this.svg.createSVGPoint(); pnt.x = cx; pnt.y = cy; return pnt.matrixTransform(this.svg.getScreenCTM().inverse()); }
+  zoomAt(factor, mx, my) {
+    const { vb, W, H } = this;
+    const w = Math.min(W, Math.max(W / 16, vb.w / factor)), h = w * H / W;
+    this.show({ x: mx - (mx - vb.x) * w / vb.w, y: my - (my - vb.y) * h / vb.h, w, h });
+  }
+
+  glide(target) {
+    const from = { ...this.vb }, t0 = performance.now(), ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700;
     const ease = t => t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
     const step = now => {
       const t = ms ? Math.min(1, (now - t0) / ms) : 1, e = ease(t);
-      vb = Object.fromEntries(Object.keys(target).map(k2 => [k2, from[k2] + (target[k2] - from[k2]) * e]));
-      apply();
+      this.vb = Object.fromEntries(Object.keys(target).map(k => [k, from[k] + (target[k] - from[k]) * e]));
+      this.apply();
       if (t < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   }
-  document.getElementById('zin').onclick = () => zoomAt(2, ...centre());
-  document.getElementById('zout').onclick = () => zoomAt(0.5, ...centre());
-  document.getElementById('zreset').onclick = () => { vb = { x: 0, y: 0, w: W, h: H }; apply(); };
-  svg.addEventListener('dblclick', e => { e.preventDefault(); const q = toMap(e.clientX, e.clientY); zoomAt(2, q.x, q.y); });
+}
+
+// A region chosen in the filter: start framed on that region's land (boxes from ltdi.geo)
+function frameRegion(cam) {
+  const rv = regionFrame();
+  if (!rv) return;
+  // a region fills the view; a country gets a margin, and a small one still shows its neighbours
+  // (the view is never narrower than a twelfth of the world), centred on it
+  const { W, H } = cam, [x0, y0, x1, y1] = rv.box, fit = Math.max(x1 - x0, (y1 - y0) * W / H);
+  const w = countrySel.size ? Math.min(W, Math.max(W / 12, fit * 1.3)) : fit * 1.04;
+  cam.show({ x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - w * H / W / 2, w, h: w * H / W });
+}
+
+// A language's area on the map, measured: its outline frames the view in either mode (in the dots view
+// it isn't drawn), so switching views keeps the same frame
+function areaBox(svg, code, drawn) {
+  if (drawn) return drawn.getBBox();
+  if (!AREAS || !AREAS.paths[code]) return null;
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', AREAS.paths[code]); path.setAttribute('visibility', 'hidden'); svg.appendChild(path);
+  const box = path.getBBox();
+  path.remove();
+  return box;
+}
+
+// A language found with the search box: zoom to its area. The area fills about two-fifths of the
+// view, but the view never narrows below an eighth of the world, so a small area still shows enough
+// coast and borders around it to tell where it is (and a ring marks it). The dots view uses the same
+// frame, ringing the dot; a language with no area is shown a third of the world across.
+function frameLanguage(cam) {
+  const l = mapFocus && BY[mapFocus], ring = document.getElementById('focusring');
+  if (!l || !ring) return;
+  const { svg, W, H } = cam;
+  const hit = svg.querySelector('.areas path.hit'), p = GEO.points.find(q => q[0] === l.code), b = areaBox(svg, l.code, hit);
+  let cx, cy, w, small = true;
+  if (b) {
+    const across = Math.max(b.width, b.height * W / H);
+    cx = b.x + b.width / 2; cy = b.y + b.height / 2;
+    w = Math.min(W, Math.max(W / 8, across * 2.5));
+    small = across < w / 12;
+  } else { cx = p[2]; cy = p[3]; w = W / 3; }
+  const dot = !hit && p;  // a dot is always ringed
+  ring.setAttribute('cx', dot ? p[2] : cx); ring.setAttribute('cy', dot ? p[3] : cy);
+  ring.setAttribute('r', small || dot ? (w * 0.03).toFixed(2) : 0);
+  const h = w * H / W;
+  cam.glide(mapFocusFresh ? { w, h, x: Math.min(W - w, Math.max(0, cx - w / 2)), y: Math.min(H - h, Math.max(0, cy - h / 2)) }
+    : { ...cam.vb });  // a redraw keeps the view
+  mapFocusFresh = false;
+}
+
+function bindZoom(cam) {
+  const { svg } = cam;
+  document.getElementById('zin').onclick = () => cam.zoomAt(2, ...cam.centre());
+  document.getElementById('zout').onclick = () => cam.zoomAt(0.5, ...cam.centre());
+  document.getElementById('zreset').onclick = () => cam.show(cam.world());
+  svg.addEventListener('dblclick', e => { e.preventDefault(); const q = cam.toMap(e.clientX, e.clientY); cam.zoomAt(2, q.x, q.y); });
   svg.addEventListener('wheel', e => {
     if (!(e.ctrlKey || e.metaKey)) return;   // plain scrolling scrolls the page
-    e.preventDefault(); const q = toMap(e.clientX, e.clientY); zoomAt(Math.exp(-e.deltaY * 0.0025), q.x, q.y);
+    e.preventDefault(); const q = cam.toMap(e.clientX, e.clientY); cam.zoomAt(Math.exp(-e.deltaY * 0.0025), q.x, q.y);
   }, { passive: false });
-  // drag to pan, pinch to zoom
-  const pts = new Map(); let last = null, moved = false, pinch = null;
-  svg.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); last = [e.clientX, e.clientY]; moved = false;
-    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+}
+
+// Drag to pan, pinch to zoom
+function bindDrag(cam) {
+  const { svg } = cam, pts = new Map(), apart = ([a, b]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  let last = null, moved = false, pinch = null;
+  svg.addEventListener('pointerdown', e => {
+    pts.set(e.pointerId, [e.clientX, e.clientY]); last = [e.clientX, e.clientY]; moved = false;
+    if (pts.size === 2) pinch = apart([...pts.values()]);
+  });
   svg.addEventListener('pointermove', e => {
     if (!pts.has(e.pointerId)) return;
     pts.set(e.pointerId, [e.clientX, e.clientY]);
     if (pts.size === 2 && pinch) {
-      const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-      const q = toMap((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); zoomAt(d / pinch, q.x, q.y); pinch = d; moved = true; return;
+      const [a, b] = [...pts.values()], d = apart([a, b]);
+      const q = cam.toMap((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); cam.zoomAt(d / pinch, q.x, q.y); pinch = d; moved = true; return;
     }
     const dx = e.clientX - last[0], dy = e.clientY - last[1];
     if (!moved && Math.hypot(dx, dy) < 4) return;
     if (!moved) { moved = true; svg.setPointerCapture(e.pointerId); svg.classList.add('dragging'); tipHide(); }
-    const s = vb.w / svg.getBoundingClientRect().width;
-    vb.x -= dx * s; vb.y -= dy * s; last = [e.clientX, e.clientY]; clamp(); apply();
+    const s = cam.vb.w / svg.getBoundingClientRect().width;
+    last = [e.clientX, e.clientY];
+    cam.show({ ...cam.vb, x: cam.vb.x - dx * s, y: cam.vb.y - dy * s });
   });
   const end = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; svg.classList.remove('dragging'); };
   svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
   svg.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-  // an area opens its language (areas are plain paths, not links, so dragging doesn't leave a focus box)
-  svg.addEventListener('click', e => { const a = e.target.closest('.areas path[data-code]'); if (a) go('lang-' + a.dataset.code); });
-  // hover names for the unscored languages
+}
+
+// Hover names for the unscored languages
+function bindUnscoredTips(cam) {
+  const { svg, bg } = cam;
   svg.addEventListener('mousemove', e => {
     if (svg.classList.contains('dragging') || e.target.closest('[data-tip]') || mapMode === 'areas') return;  // those have their own tips
-    const q = toMap(e.clientX, e.clientY), lim = (6 / k()) ** 2;
-    let best = null, bd = lim;
+    const q = cam.toMap(e.clientX, e.clientY);
+    let best = null, bd = (6 / cam.zoom()) ** 2;
     for (const p of bg) { const d = (p[2] - q.x) ** 2 + (p[3] - q.y) ** 2; if (d < bd) { bd = d; best = p; } }
     if (best) tipShow(e, `<b>${esc(best[1])}</b><br>${best[4] ? people(best[4]) + ' speakers · ' : ''}not yet scored`); else tipHide();
   });
   svg.addEventListener('mouseleave', tipHide);
+}
+
+function bindMap() {
+  document.querySelectorAll('.mapmode [data-mode]').forEach(b => b.onclick = () => {
+    mapMode = b.dataset.mode; const y = scrollY; mapPage(); scrollTo(0, y);  // same place, same zoom
+  });
+  const svg = document.getElementById('worldmap');
+  if (!svg || !GEO || !svg.getScreenCTM) return;
+  const cam = new MapCamera(svg, unscoredPoints());
+  if (mapView) cam.apply(); else frameRegion(cam);
+  frameLanguage(cam);
+  bindZoom(cam);
+  bindDrag(cam);
+  // an area opens its language (areas are plain paths, not links, so dragging doesn't leave a focus box)
+  svg.addEventListener('click', e => { const a = e.target.closest('.areas path[data-code]'); if (a) go('lang-' + a.dataset.code); });
+  bindUnscoredTips(cam);
 }
 
 // The languages whose area is where they're official (Wikipedia, via Glottography) rather than the atlas's

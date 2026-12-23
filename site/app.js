@@ -1095,6 +1095,98 @@ const rankKey = () => provider === 'All'
   : `<span><span class="pv-i on">${TICON.tts}</span>Offered</span>
       <span><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
       <span><span class="pv-i na">${TICON.tts}</span>No service</span>`;
+function rankRow(l, q) {
+  const spk = vSpk(l), on = vOn(l), alt = altHit(l, q), why = rankTitle(l);
+  return `
+      <tr data-code="${l.code}">
+        <td class="rank"${why ? ` title="${esc(why)}"` : ''}>${rankLabel(l)}</td>
+        <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><a class="lname" href="${LH(l.code)}">${esc(l.name)}</a><div class="auto">${alt ? esc(alt) : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
+        <td class="num hide-nar">${people(spk)}</td>
+        <td class="num hide-sm">${people(on)}${on && spk ? ` <span class="pct p${pctBand(on / spk)}">(${Math.round(on / spk * 100)}%)</span>` : ''}</td>
+        <td class="num hide-sm score"${l.raw ? ` title="${esc(rawText(l))}"` : ''}>${l.ltdi.toFixed(3)}</td>
+        <td class="c-tier hide-tab">${tierChip(l)}</td>
+        <td class="hide-sm">${gapsCell(l)}</td>
+      </tr>`;
+}
+function rankedLanguages(q) {
+  const near = q && !LANGS.some(l => matches(l, q)) ? new Set(nearNames(q, LANGS).map(x => x.l)) : null;  // a misspelt name: the nearest
+  const ls = LANGS.filter(l => inView(l) && inTech(l)
+    && (!showGaps || gapCount(l) > 0) && (!q || (near ? near.has(l) : matches(l, q))));  // a red or pale icon; ordered as on the Opportunities tab
+  if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size || spkMin || spkMax ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
+  const val = SORTS[sortBy][1];
+  return ls.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * sortDir; });
+}
+
+let rankDrawn = 0, inTable = [];  // the last drawing begun, and the languages in the table
+async function drawRanking() {
+  const seq = ++rankDrawn;
+  if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
+  if (seq !== rankDrawn || !document.getElementById('rows')) return;  // a later change has drawn already, or another view
+  const q = query.trim(), all = inTable = rankedLanguages(q);
+  drawTotals(all);
+  $('#resetf').hidden = !anyFilter() && !techRules.size && provider === 'All' && !showGaps && !q;
+  $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey(); $('#rkeyt').innerHTML = rankKeyTitle();
+  const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
+  $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button type="button" class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
+    + `<button type="button" class="chip more" id="rankall">Show all ${all.length.toLocaleString()}</button>` : '';
+  const btn = $('#rankall'); if (btn) btn.onclick = () => { rankAll = true; drawRanking(); };
+  const more = $('#rank100'); if (more) more.onclick = () => { rankShown += RANK_PAGE; drawRanking(); };
+  $('#rows').innerHTML = rows.map(l => rankRow(l, q)).join('')
+    || `<tr><td colspan="7">${query ? `No language matches “${esc(query)}”${esc(notHere())}.` : 'No languages match these filters.'}</td></tr>`;
+}
+function rankingCsv() {
+  const techs = Object.keys(CFG.tech.technologies);
+  return csvText([['rank', 'name', 'autonym', 'code', 'speakers', 'speakers_online', 'ltdi', 'technology', 'data', 'tier', 'family', 'scripts', ...techs, ...DATA.quality_order.map(t => `${t}_quality`)],
+    ...inTable.map(l => [l.rank ?? '', l.name, l.autonym || '', l.code, Math.round(vSpk(l) || 0) || '', Math.round(vOn(l) || 0) || '', l.ltdi.toFixed(3),
+      l.dimensions.tech.score.toFixed(3), l.dimensions.data.score.toFixed(3), tierOf(l)[1], famName(l), l._sc.join(' '), ...techs.map(t => l.levels[t] || ''), ...DATA.quality_order.map(t => l.quality[t] ? qualityName(l.quality[t]) : '')])]);
+}
+
+function wireRankFilters() {
+  const draw = drawRanking;
+  setRefilter(() => ranking());
+  wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
+  navBox('filter', 'Search for languages, technologies and more', query);
+  let typing; setNavFilter(v => {
+    const q = (v || '').trim();
+    query = q && (LANGS.some(l => matches(l, q)) || nearNames(q, LANGS).length) ? v : '';
+    clearTimeout(typing); typing = setTimeout(draw, 120);
+  });
+  $('#resetf').onclick = () => { clearFilters(); techRules.clear(); setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
+  wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
+  wireMsel('famwrap', familyPicker, famSel, FAMILIES.length, draw);
+  wireMsel('scwrap', scriptPicker, scriptSel, SCRIPTS.length, draw);
+  wireMsel('spkwrap', spkPicker, spkSel, SPK_BANDS.length, draw);
+  wireTech(draw);
+  wireCountries('ctrywrap', draw);
+  $('#rpsel').onchange = e => { setProvider(e.target.value); $('#techwrap').innerHTML = techPicker(); wireTech(draw); draw(); };
+  $('#gapsw').onchange = e => { showGaps = e.target.checked; draw(); };
+  if (!ranking.closer) {  // once: a click elsewhere closes the drop-downs
+    ranking.closer = e => document.querySelectorAll('details.msel[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+    document.addEventListener('click', ranking.closer);
+  }
+}
+
+function wireRankTable() {
+  $('#rk-csv').onclick = () => download(rankingCsv(), 'ltdi-ranking.csv');
+  $('#rows').onclick = async e => {
+    const tr = e.target.closest('tr[data-code]'), a = e.target.closest('a');
+    if (a && a.dataset.opp && tr) {  // an icon: its opportunity, or the language's page if it has none
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;  // a new tab or window: the language's page
+      e.preventDefault();
+      const c = tr.dataset.code, card = await iconCard(c, a.dataset.opp);
+      go(card ? 'opp-' + card.id : 'lang-' + c);
+    } else if (!a && tr) go('lang-' + tr.dataset.code);
+  };
+  $('#rankhead').onclick = e => {
+    const b = e.target.closest('[data-sort]'); if (!b) return;
+    const k = b.dataset.sort;
+    if (sortBy === k) sortDir = -sortDir; else { sortBy = k; sortDir = SORTS[k][2]; }
+    sortChosen = true;
+    drawRanking();
+    $(`#rankhead [data-sort="${k}"]`)?.focus();
+  };
+}
+
 function ranking() {
   $('#view').innerHTML = `<div class="controls">
       ${filterBar('')}
@@ -1114,81 +1206,9 @@ function ranking() {
       <span class="kt">Quality</span><span class="kv">${['good', 'fair', 'low'].map(qualityMark).join('')}</span></div></details>
     <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
     <button type="button" class="dlink hide-sm" id="rk-csv">Download CSV</button>`;
-  let drawn = 0, inTable = [];
-  const draw = async () => {
-    const seq = ++drawn;
-    if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
-    if (seq !== drawn || !document.getElementById('rows')) return;  // a later change has drawn already, or another view
-    const q = query.trim(), near = q && !LANGS.some(l => matches(l, q)) ? new Set(nearNames(q, LANGS).map(x => x.l)) : null;  // a misspelt name: the nearest
-    const all = LANGS.filter(l => inView(l) && inTech(l)
-      && (!showGaps || gapCount(l) > 0) && (!q || (near ? near.has(l) : matches(l, q))));  // a red or pale icon; ordered as on the Opportunities tab
-    if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size || spkMin || spkMax ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
-    const [, val, natural] = SORTS[sortBy], dir = sortDir;
-    all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
-    inTable = all; drawTotals(all);
-    $('#resetf').hidden = !anyFilter() && !techRules.size && provider === 'All' && !showGaps && !q;
-    $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey(); $('#rkeyt').innerHTML = rankKeyTitle();
-    const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
-    $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button type="button" class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
-      + `<button type="button" class="chip more" id="rankall">Show all ${all.length.toLocaleString()}</button>` : '';
-    const btn = $('#rankall'); if (btn) btn.onclick = () => { rankAll = true; draw(); };
-    const more = $('#rank100'); if (more) more.onclick = () => { rankShown += RANK_PAGE; draw(); };
-    $('#rows').innerHTML = rows.map(l => `
-      <tr data-code="${l.code}">
-        <td class="rank"${rankTitle(l) ? ` title="${esc(rankTitle(l))}"` : ''}>${rankLabel(l)}</td>
-        <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><a class="lname" href="${LH(l.code)}">${esc(l.name)}</a><div class="auto">${altHit(l, q) ? esc(altHit(l, q)) : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
-        <td class="num hide-nar">${people(vSpk(l))}</td>
-        <td class="num hide-sm">${people(vOn(l))}${vOn(l) && vSpk(l) ? ` <span class="pct p${pctBand(vOn(l) / vSpk(l))}">(${Math.round(vOn(l) / vSpk(l) * 100)}%)</span>` : ''}</td>
-        <td class="num hide-sm score"${l.raw ? ` title="${esc(rawText(l))}"` : ''}>${l.ltdi.toFixed(3)}</td>
-        <td class="c-tier hide-tab">${tierChip(l)}</td>
-        <td class="hide-sm">${gapsCell(l)}</td>
-      </tr>`).join('') || `<tr><td colspan="7">${query ? `No language matches “${esc(query)}”${esc(notHere())}.` : 'No languages match these filters.'}</td></tr>`;
-  };
-  draw();
-  setRefilter(() => ranking());
-  wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
-  navBox('filter', 'Search for languages, technologies and more', query);
-  let typing; setNavFilter(v => {
-    const q = (v || '').trim();
-    query = q && (LANGS.some(l => matches(l, q)) || nearNames(q, LANGS).length) ? v : '';
-    clearTimeout(typing); typing = setTimeout(draw, 120);
-  });
-  $('#resetf').onclick = () => { clearFilters(); techRules.clear(); setProvider('All'); showGaps = false; query = ''; rankAll = false; rankShown = RANK_PAGE; sortChosen = false; ranking(); };
-  wireMsel('tierwrap', tierPicker, tierSel, TIER_KEYS.length, draw);
-  wireMsel('famwrap', familyPicker, famSel, FAMILIES.length, draw);
-  wireMsel('scwrap', scriptPicker, scriptSel, SCRIPTS.length, draw);
-  wireMsel('spkwrap', spkPicker, spkSel, SPK_BANDS.length, draw);
-  wireTech(draw);
-  wireCountries('ctrywrap', draw);
-  $('#rpsel').onchange = e => { setProvider(e.target.value); $('#techwrap').innerHTML = techPicker(); wireTech(draw); draw(); };
-  $('#gapsw').onchange = e => { showGaps = e.target.checked; draw(); };
-  $('#rk-csv').onclick = () => {
-    const techs = Object.keys(CFG.tech.technologies);
-    download(csvText([['rank', 'name', 'autonym', 'code', 'speakers', 'speakers_online', 'ltdi', 'technology', 'data', 'tier', 'family', 'scripts', ...techs, ...DATA.quality_order.map(t => `${t}_quality`)],
-      ...inTable.map(l => [l.rank ?? '', l.name, l.autonym || '', l.code, Math.round(vSpk(l) || 0) || '', Math.round(vOn(l) || 0) || '', l.ltdi.toFixed(3),
-        l.dimensions.tech.score.toFixed(3), l.dimensions.data.score.toFixed(3), tierOf(l)[1], famName(l), l._sc.join(' '), ...techs.map(t => l.levels[t] || ''), ...DATA.quality_order.map(t => l.quality[t] ? qualityName(l.quality[t]) : '')])]), 'ltdi-ranking.csv');
-  };
-  if (!ranking.closer) {  // once: a click elsewhere closes the drop-downs
-    ranking.closer = e => document.querySelectorAll('details.msel[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
-    document.addEventListener('click', ranking.closer);
-  }
-  $('#rows').onclick = async e => {
-    const tr = e.target.closest('tr[data-code]'), a = e.target.closest('a');
-    if (a && a.dataset.opp && tr) {  // an icon: its opportunity, or the language's page if it has none
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;  // a new tab or window: the language's page
-      e.preventDefault();
-      const c = tr.dataset.code, card = await iconCard(c, a.dataset.opp);
-      go(card ? 'opp-' + card.id : 'lang-' + c);
-    } else if (!a && tr) go('lang-' + tr.dataset.code);
-  };
-  $('#rankhead').onclick = e => {
-    const b = e.target.closest('[data-sort]'); if (!b) return;
-    const k = b.dataset.sort;
-    if (sortBy === k) sortDir = -sortDir; else { sortBy = k; sortDir = SORTS[k][2]; }
-    sortChosen = true;
-    draw();
-    $(`#rankhead [data-sort="${k}"]`)?.focus();
-  };
+  drawRanking();
+  wireRankFilters();
+  wireRankTable();
 }
 const kindParts = k => { const i = k.search(/, [a-z]/); return i < 0 ? [k, ''] : [k.slice(0, i), k.slice(i + 2)]; };  // not "MMMLU, 2025"
 const SVC = dict(DATA.services.map(s => [s.id, [s.name, kindParts(s.kind)[0], s.provider, kindParts(s.kind)[1]]]));
@@ -1713,91 +1733,105 @@ const panelFace = (title, fig, under, open) => `<button type="button" class="lp-
 const panelTitle = title => `<button type="button" class="lp-close" aria-expanded="true">${CHEV}${esc(title)}</button>`;
 const EFFORT_NAME = { S: 'Small', M: 'Medium', L: 'Large', XL: 'Very large' };
 const oppIcons = os => os.length ? `<span class="lp-icons">${os.map(o => `<span class="lp-ic e${esc(o.size)}" title="${esc(o.short || o.title)}: ${(EFFORT_NAME[o.size] || '').toLowerCase()} effort">${TICON[o.technology] || ''}</span>`).join('')}</span>` : '';
-function dimPanel(l, key, color) {
-  const d = l.dimensions[key], facts = DATA.facts[l.code] || {}, cfg = CFG[key];
-  let body = '', provMenu = '', nTiles = 0;
-  if (key === 'tech') {
-    const onPage = new Set(Object.entries(cfg.technologies).flatMap(([tk, t]) => t.indicator ? [] : techIds(t, tk, facts)).map(id => (SVC[id] || [])[2]));
-    provMenu = `<select id="lpsel" aria-label="Highlight a provider"${techOpen.size ? '' : ' class="off"'}><option value="">All providers</option>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
-      `<option value="${k}"${provFocus === k ? ' selected' : ''}>${esc(PROV[k])}</option>`).join('')}</select>`;
-    const tiles = {};
-    const enc = facts.script_encoded, noto = facts.font_noto, uni = !!(enc && enc.value), uopen = techOpen.has('unicode');
-    const uv = (uni ? 0.5 : 0) + (noto && noto.value ? 0.5 : 0);
-    tiles.unicode = `<div class="dtile tk${uopen ? ' open' : ''}" data-tk="unicode">
-        <button type="button" class="dt-btn" aria-expanded="${uopen}" aria-controls="td-unicode">
-        <span class="dt-h"><span class="pv-i ${uni ? 'on' : 'off'}">${TICON.unicode}<span class="sr">${uni ? 'Encoded' : 'Not encoded'}</span></span><b>Unicode and fonts</b><span class="dt-v">${uv.toFixed(2)}</span></span>
-        <small>${!uni ? 'Script not encoded' : noto && noto.value ? 'Encoded, Noto font' : 'Encoded, no Noto font'}</small>${bar(uv)}</button>
-        <div class="dt-body" id="td-unicode"${uopen ? '' : ' hidden'}><div class="tiles">${unicodeTile(enc)}${notoTile(noto)}</div></div></div>`;
-    for (const [tk, t] of Object.entries(cfg.technologies)) {
-      const s = d.indicators[tk], sv = s == null ? '–' : s.toFixed(2);
-      const ids = t.indicator ? [] : techIds(t, tk, facts), rated = tk !== 'llm' && DATA.quality_order.includes(tk) && (l.quality[tk] === 'na' ? 'na' : true);
-      const tile = id => svcTile(id, facts, l, rated);
-      const bench = ids.filter(id => MEASURED_IDS.has(id) && (facts[id] || facts[INTO_ENGLISH[id]]));
-      const svcs = t.indicator ? localeTile(facts[t.indicator]) + (t.also ? sldrTile(facts[t.also.indicator]) : '')
-        : ids.filter(id => !bench.includes(id)).map(tile).join('');
-      const open = techOpen.has(tk);
-      const sets = [...new Set(ids.filter(id => l.qm[id]).map(id => l.qm[id][4]))].sort();
-      const tr = tk === 'llm' && facts.token_ratio, times = v => `${v.toFixed(v < 10 ? 1 : 0)}× English`;
-      const tokens = tr && tr.value ? `<p class="prov-sub">Median token cost: ${times(tr.value)}</p><div class="tiles">${((l.pt || {}).token_ratio || [])
-        .map(([name, v, url]) => partTile(name, times(v), url, tr.source)).join('')}</div>` : '';
-      tiles[tk] = (`<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
+function unicodeTechTile(facts) {
+  const enc = facts.script_encoded, noto = facts.font_noto, uni = !!(enc && enc.value), font = !!(noto && noto.value), open = techOpen.has('unicode');
+  const score = (uni ? 0.5 : 0) + (font ? 0.5 : 0);
+  return [score, `<div class="dtile tk${open ? ' open' : ''}" data-tk="unicode">
+        <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-unicode">
+        <span class="dt-h"><span class="pv-i ${uni ? 'on' : 'off'}">${TICON.unicode}<span class="sr">${uni ? 'Encoded' : 'Not encoded'}</span></span><b>Unicode and fonts</b><span class="dt-v">${score.toFixed(2)}</span></span>
+        <small>${!uni ? 'Script not encoded' : font ? 'Encoded, Noto font' : 'Encoded, no Noto font'}</small>${bar(score)}</button>
+        <div class="dt-body" id="td-unicode"${open ? '' : ' hidden'}><div class="tiles">${unicodeTile(enc)}${notoTile(noto)}</div></div></div>`];
+}
+const timesEnglish = v => `${v.toFixed(v < 10 ? 1 : 0)}× English`;
+function tokenTiles(l, ratio) {
+  if (!ratio || !ratio.value) return '';
+  return `<p class="prov-sub">Median token cost: ${timesEnglish(ratio.value)}</p><div class="tiles">${((l.pt || {}).token_ratio || [])
+    .map(([name, v, url]) => partTile(name, timesEnglish(v), url, ratio.source)).join('')}</div>`;
+}
+function techTile(l, tk, t, score, facts) {
+  const ids = t.indicator ? [] : techIds(t, tk, facts), rated = tk !== 'llm' && DATA.quality_order.includes(tk) && (l.quality[tk] === 'na' ? 'na' : true);
+  const tile = id => svcTile(id, facts, l, rated);
+  const bench = ids.filter(id => MEASURED_IDS.has(id) && (facts[id] || facts[INTO_ENGLISH[id]]));
+  const svcs = t.indicator ? localeTile(facts[t.indicator]) + (t.also ? sldrTile(facts[t.also.indicator]) : '')
+    : ids.filter(id => !bench.includes(id)).map(tile).join('');
+  const open = techOpen.has(tk), ratio = tk === 'llm' && facts.token_ratio;
+  const sets = [...new Set(ids.filter(id => l.qm[id]).map(id => l.qm[id][4]))].sort();
+  return `<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
         <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-${tk}">
-        <span class="dt-h">${stateIcon(l, tk)}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${sv}</span></span>
-        ${statusLine(techStatus(l, tk, t, facts), tr && tr.value ? ` · ${times(tr.value)} tokens` : '', l.quality[tk])}${s == null ? '' : bar(s)}</button>
-        <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}${sets.length ? `<p class="prov-sub">Tested on ${esc(sets.join(' and '))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${benchTiles(bench, l, tile)}</div>` : ''}${tokens}</div></div>`);
-    }
-    nTiles = Object.keys(tiles).length;
-    body += TECH_GROUPS.map(([g, name]) => {
-      const keys = [...Object.keys(cfg.technologies).filter(tk => (cfg.technologies[tk].group || 'capabilities') === g), ...(g === 'foundations' ? ['unicode'] : [])];
-      const v = groupScore(d, g, uv);
-      return `<p class="prov-sub tgh"><span>${name}</span>${v == null ? '' : `<span class="tgv">${groupBand(v)}</span>`}</p>${tileRows(keys.map(tk => tiles[tk]))}`;
-    }).join('');
-  } else {
-    const dtiles = [];
-    const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };
-    const inds = Object.entries(cfg.indicators).sort(([a], [b]) => rank(a) - rank(b));
-    for (const [ik, spec] of inds) {
-      const f = facts[ik], n = d.indicators[ik];
-      const name = ik === 'web_text_words' && f && f.source && ik in facts && f.source !== 'FineWeb' ? `Web text (${f.source.replace(' (clean)', '')} words)` : spec.label;
-      const short = name.replace(/ \(.*\)$/, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'Hugging Face datasets');
-      const lab = f && tileUrl(ik, f, l.code) ? `<a class="dt-link" href="${safeUrl(tileUrl(ik, f, l.code))}" target="_blank" rel="noopener" aria-label="${esc(`${short}, ${tileValue(f)}`)}">${esc(short)}</a>` : esc(short);
-      const nb = spec.narrowed_by && facts[spec.narrowed_by];  // e.g. how much of the web text is from Bible sites
-      const narrow = nb && nb.value >= 0.1 && f && f.value
-        ? `<div class="missing">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
-      const parts = measureParts(l, ik, facts);
-      if (parts.length) {
-        const open = dataOpen.has(ik);
-        dtiles.push(`<div class="dtile tk dk${open ? ' open' : ''}" data-dk="${ik}">
-        <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="dd-${ik}"><span class="dt-h">${DICON[ik] || ''}<b>${esc(tileValue(f))}</b></span><small>${esc(short)}</small>${narrow}
-        ${n == null ? '' : bar(n)}</button>
-        <div class="dt-body" id="dd-${ik}"${open ? '' : ' hidden'}><div class="tiles">${parts.join('')}</div></div></div>`);
-      } else dtiles.push(`<div class="dtile"><span class="dt-h">${DICON[ik] || ''}<b>${esc(tileValue(f))}</b></span><small>${lab}</small>${narrow}
-        ${n == null ? '' : bar(n)}</div>`);
-    }
-    const ut = facts.untranscribed_hours;
-    if (ut && ut.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.untranscribed_hours}<b>${fmtMinutes(ut.value)}</b></span>
-        <small><a class="dt-link" href="${safeUrl(ut.url)}" target="_blank" rel="noopener" aria-label="${esc(`Untranscribed speech, ${fmtMinutes(ut.value)}`)}">Untranscribed speech</a></small><div class="missing">Not scored</div></div>`);
-    const ms = facts.massive_utterances;
-    if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.massive_utterances}<b>${big(ms.value)} requests</b></span>
-        <small><a class="dt-link" href="${safeUrl(viewUrl(ms.url.split(' ')[0]))}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored</div></div>`);
-    const doc = l.doc || {};
-    const dlinks = [];
-    const docTile = (icon, head, what, url) => dlinks.push(`<div class="dtile"><span class="dt-h">${DOC_ICON[icon]}<b>${esc(head)}</b></span>
-      <small><a class="dt-link" href="${safeUrl(url)}" target="_blank" rel="noopener" aria-label="${esc(`${what}, ${head}`)}">${esc(what)}</a></small></div>`);
-    const n = (x, one, many) => `${big(x)} ${x === 1 ? one : many}`;
-    if (doc.med_label && l.glottocode) docTile('grammar', doc.med_label.replace(/ \(.*\)$/, ''), "Glottolog's fullest source", `https://glottolog.org/resource/languoid/id/${encodeURIComponent(l.glottocode)}`);
-    if (doc.lexibank) docTile('words', n(doc.lexibank[0], 'concept', 'concepts'), `Lexibank: ${n(doc.lexibank[1], 'wordlist', 'wordlists')}`, 'https://lexibank.clld.org/');
-    if (doc.wals) docTile('typology', doc.wals[1] ? n(doc.wals[1], 'feature', 'features') : 'Typology', 'WALS typology data', `https://wals.info/languoid/lect/wals_code_${encodeURIComponent(doc.wals[0])}`);
-    if (doc.grambank) docTile('grammar_features', n(doc.grambank[1], 'feature', 'features'), 'Grambank grammar', `https://grambank.clld.org/languages/${encodeURIComponent(doc.grambank[0])}`);
-    if (doc.phoible) docTile('sounds', n(doc.phoible[1], 'phoneme', 'phonemes'), 'PHOIBLE sound system', `https://phoible.org/languages/${encodeURIComponent(doc.phoible[0])}`);
-    if (doc.unimorph) docTile('forms', doc.unimorph[1] ? n(doc.unimorph[1], 'form', 'forms') : 'Morphology', 'UniMorph word forms', `https://github.com/unimorph/${encodeURIComponent(doc.unimorph[0])}`);
-    if (l.iso_639_3) docTile('archives', 'Archives', 'OLAC catalogue search', `http://www.language-archives.org/language/${encodeURIComponent(l.iso_639_3)}`);
-    const docExtra = dlinks.length ? `<p class="prov-sub">Linguistic documentation</p><div class="dgrid">${dlinks.join('')}</div>` : '';
-    body += tileRows(dtiles, 'dgrid', docExtra);
+        <span class="dt-h">${stateIcon(l, tk)}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${score == null ? '–' : score.toFixed(2)}</span></span>
+        ${statusLine(techStatus(l, tk, t, facts), ratio && ratio.value ? ` · ${timesEnglish(ratio.value)} tokens` : '', l.quality[tk])}${score == null ? '' : bar(score)}</button>
+        <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}${sets.length ? `<p class="prov-sub">Tested on ${esc(sets.join(' and '))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${benchTiles(bench, l, tile)}</div>` : ''}${tokenTiles(l, ratio)}</div></div>`;
+}
+function provMenu(facts) {
+  const onPage = new Set(Object.entries(CFG.tech.technologies).flatMap(([tk, t]) => t.indicator ? [] : techIds(t, tk, facts)).map(id => (SVC[id] || [])[2]));
+  return `<select id="lpsel" aria-label="Highlight a provider"${techOpen.size ? '' : ' class="off"'}><option value="">All providers</option>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
+    `<option value="${k}"${provFocus === k ? ' selected' : ''}>${esc(PROV[k])}</option>`).join('')}</select>`;
+}
+function techPanel(l, color) {
+  const d = l.dimensions.tech, facts = DATA.facts[l.code] || {}, techs = Object.entries(CFG.tech.technologies);
+  const [encoded, unicode] = unicodeTechTile(facts);
+  const tiles = { unicode, ...Object.fromEntries(techs.map(([tk, t]) => [tk, techTile(l, tk, t, d.indicators[tk], facts)])) };
+  const body = TECH_GROUPS.map(([g, name]) => {
+    const keys = [...techs.filter(([, t]) => (t.group || 'capabilities') === g).map(([tk]) => tk), ...(g === 'foundations' ? ['unicode'] : [])];
+    const v = groupScore(d, g, encoded);
+    return `<p class="prov-sub tgh"><span>${name}</span>${v == null ? '' : `<span class="tgv">${groupBand(v)}</span>`}</p>${tileRows(keys.map(tk => tiles[tk]))}`;
+  }).join('');
+  const menu = provMenu(facts), focus = provFocus && menu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : '';
+  return dimPanel('tech', color, d.score, {
+    cls: ' techdim' + focus, face: techIcons(l) + techKey(l), body,
+    tools: `${menu}<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(tiles).length ? 'Hide all' : 'Show all'}</button>`,
+  });
+}
+const measureName = (ik, spec, f) => (ik === 'web_text_words' && f && f.source && f.source !== 'FineWeb' ? `Web text (${f.source.replace(' (clean)', '')} words)` : spec.label)
+  .replace(/ \(.*\)$/, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'Hugging Face datasets');
+function measureTile(l, ik, spec, score, facts) {
+  const f = facts[ik], name = measureName(ik, spec, f), url = f && tileUrl(ik, f, l.code), scoreBar = score == null ? '' : bar(score);
+  const nb = spec.narrowed_by && facts[spec.narrowed_by];  // e.g. how much of the web text is from Bible sites
+  const narrow = nb && nb.value >= 0.1 && f && f.value
+    ? `<div class="missing">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
+  const head = `<span class="dt-h">${DICON[ik] || ''}<b>${esc(tileValue(f))}</b></span>`;
+  const parts = measureParts(l, ik, facts);
+  if (parts.length) {
+    const open = dataOpen.has(ik);
+    return `<div class="dtile tk dk${open ? ' open' : ''}" data-dk="${ik}">
+        <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="dd-${ik}">${head}<small>${esc(name)}</small>${narrow}
+        ${scoreBar}</button>
+        <div class="dt-body" id="dd-${ik}"${open ? '' : ' hidden'}><div class="tiles">${parts.join('')}</div></div></div>`;
   }
-  const open = panelOpen.has(key);
-  return `<section class="dim lpanel${open ? ' open' : ''}${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" data-panel="${key}" style="--c:var(${color})">
-    ${panelFace(CFG[key].label, d.score.toFixed(2), key === 'tech' ? techIcons(l) + techKey(l) : bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(CFG[key].label)}</h3>${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === nTiles ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></div></div>
+  return `<div class="dtile">${head}<small>${url ? tileLink(name, tileValue(f), url) : esc(name)}</small>${narrow}
+        ${scoreBar}</div>`;
+}
+const tileLink = (name, figure, url) => `<a class="dt-link" href="${safeUrl(url)}" target="_blank" rel="noopener" aria-label="${esc(`${name}, ${figure}`)}">${esc(name)}</a>`;
+const unscoredTile = (icon, figure, name, url) => `<div class="dtile"><span class="dt-h">${DICON[icon]}<b>${figure}</b></span>
+        <small>${tileLink(name, figure, url)}</small><div class="missing">Not scored</div></div>`;
+function docTiles(l) {
+  const doc = l.doc || {}, out = [], enc = encodeURIComponent, n = (x, one, many) => `${big(x)} ${x === 1 ? one : many}`;
+  const add = (icon, head, what, url) => out.push(`<div class="dtile"><span class="dt-h">${DOC_ICON[icon]}<b>${esc(head)}</b></span>
+      <small><a class="dt-link" href="${safeUrl(url)}" target="_blank" rel="noopener" aria-label="${esc(`${what}, ${head}`)}">${esc(what)}</a></small></div>`);
+  if (doc.med_label && l.glottocode) add('grammar', doc.med_label.replace(/ \(.*\)$/, ''), "Glottolog's fullest source", `https://glottolog.org/resource/languoid/id/${enc(l.glottocode)}`);
+  if (doc.lexibank) add('words', n(doc.lexibank[0], 'concept', 'concepts'), `Lexibank: ${n(doc.lexibank[1], 'wordlist', 'wordlists')}`, 'https://lexibank.clld.org/');
+  if (doc.wals) add('typology', doc.wals[1] ? n(doc.wals[1], 'feature', 'features') : 'Typology', 'WALS typology data', `https://wals.info/languoid/lect/wals_code_${enc(doc.wals[0])}`);
+  if (doc.grambank) add('grammar_features', n(doc.grambank[1], 'feature', 'features'), 'Grambank grammar', `https://grambank.clld.org/languages/${enc(doc.grambank[0])}`);
+  if (doc.phoible) add('sounds', n(doc.phoible[1], 'phoneme', 'phonemes'), 'PHOIBLE sound system', `https://phoible.org/languages/${enc(doc.phoible[0])}`);
+  if (doc.unimorph) add('forms', doc.unimorph[1] ? n(doc.unimorph[1], 'form', 'forms') : 'Morphology', 'UniMorph word forms', `https://github.com/unimorph/${enc(doc.unimorph[0])}`);
+  if (l.iso_639_3) add('archives', 'Archives', 'OLAC catalogue search', `http://www.language-archives.org/language/${enc(l.iso_639_3)}`);
+  return out;
+}
+function dataPanel(l, color) {
+  const d = l.dimensions.data, facts = DATA.facts[l.code] || {};
+  const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };
+  const tiles = Object.entries(CFG.data.indicators).sort(([a], [b]) => rank(a) - rank(b)).map(([ik, spec]) => measureTile(l, ik, spec, d.indicators[ik], facts));
+  const ut = facts.untranscribed_hours, ms = facts.massive_utterances;
+  if (ut && ut.value) tiles.push(unscoredTile('untranscribed_hours', fmtMinutes(ut.value), 'Untranscribed speech', ut.url));
+  if (ms && ms.value) tiles.push(unscoredTile('massive_utterances', `${big(ms.value)} requests`, 'Voice assistant data', viewUrl(ms.url.split(' ')[0])));
+  const docs = docTiles(l);
+  const body = tileRows(tiles, 'dgrid', docs.length ? `<p class="prov-sub">Linguistic documentation</p><div class="dgrid">${docs.join('')}</div>` : '');
+  return dimPanel('data', color, d.score, { face: bar(d.score), body });
+}
+function dimPanel(key, color, score, { cls = '', face, tools = '', body }) {
+  const open = panelOpen.has(key), label = CFG[key].label;
+  return `<section class="dim lpanel${open ? ' open' : ''}${cls}" data-panel="${key}" style="--c:var(${color})">
+    ${panelFace(label, score.toFixed(2), face, open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(label)}</h3>${tools}<span class="hs">${score.toFixed(2)}</span></div></div>
     <div class="dim-body">${body}</div></div></section>`;
 }
 function codesRow(l) {
@@ -2046,7 +2080,7 @@ async function language(code) {
     </div>
     <div class="ipanels">${peoplePanel(l)}${voicePanel(l)}${placePanel(l)}</div>
     <div class="lpanels">${PANEL_ORDER.filter(k => !panelOpen.has(k)).concat(PANEL_ORDER.filter(k => panelOpen.has(k)))
-      .map(k => k === 'opps' ? oppPanel(l) : dimPanel(l, k, DIMS.find(d => d[0] === k)[2])).join('')}</div>
+      .map(k => { const color = (DIMS.find(d => d[0] === k) || [])[2]; return k === 'opps' ? oppPanel(l) : k === 'tech' ? techPanel(l, color) : dataPanel(l, color); }).join('')}</div>
     ${sourcesPanel(l)}
     <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${l.name} [${l.code}] `)}&language=${encodeURIComponent(`${l.name} [${l.code}]`)}" target="_blank" rel="noopener">report a correction on GitHub</a>.</p>`;
   bindMiniMap(l);
@@ -2587,92 +2621,108 @@ const keyCols = () => {
   const tiers = [...TIER_KEYS.map(([c]) => slot(TIER_LABEL[c], num(c))), last];
   return `grid-template-columns: ${tiers.map(x => `minmax(0, ${x}fr)`).join(' ')}`;
 };
+function unscoredPoints() {
+  const scored = new Set(ALL.map(l => l.code));
+  return GEO.points.filter(p => !scored.has(p[0]));
+}
+const tierColour = l => TIERC[tierOf(l)[0]];
+const mapTip = l => esc(`<b>${esc(l.name)}</b><br>${l.speakers ? `${people(l.speakers)} speakers` : 'Speakers unknown'} · ${tierOf(l)[1]} · rank ${rankLabel(l)}`);
+const legendKey = (style, label, n) => `<span><i class="dot" style="${style}"></i>${label}${n == null ? '' : `<span class="n">${n}</span>`}</span>`;
+const tierKeys = n => TIER_KEYS.map(([k]) => legendKey(`background:var(${TIERC[k]})`, TIER_LABEL[k], n(k))).join('');
+function dotSizes() {
+  const px = Math.max(300, Math.min(1000, (window.innerWidth || 1000) - 70)) / GEO.basemap.width;
+  const many = LANGS.length > 500;  // thousands of dots: smaller, so neighbours stay visible
+  return { r0: Math.max(1.7, 0.9 / px), rs: many ? Math.max(3, 2.2 / px) : Math.max(6.5, 4.5 / px), sw: many ? Math.max(0.6, 0.5 / px) : Math.max(1.6, 1.1 / px) };
+}
+function dotsView(pt, bg) {
+  const { r0, rs, sw } = mapR;
+  const dots = LANGS.filter(l => pt[l.code] && onMap(l)).sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || a.ltdi - b.ltdi).map(l => {
+    const p = pt[l.code];
+    return `<a href="${LH(l.code)}" tabindex="-1"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${tierColour(l)})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"
+      opacity="${inMapView(l) ? 1 : 0.25}" data-tip="${mapTip(l)}"/></a>`;
+  }).join('');
+  const counts = Object.fromEntries(TIER_KEYS.map(([k]) => [k, 0]));
+  LANGS.filter(inMapView).forEach(l => counts[tierOf(l)[0]]++);  // as drawn
+  return {
+    layer: `<path id="bgdots" d="${bgDots(bg, r0)}" fill="var(--t-none)" stroke="var(--t-none-edge)" stroke-width="0.4" fill-opacity="var(--t-none-op)" stroke-opacity="var(--t-none-op)"/>
+      ${dots}`,
+    legend: `${tierKeys(k => counts[k].toLocaleString())}
+      ${legendKey('background:var(--t-none);box-shadow:inset 0 0 0 1px var(--t-none-edge)', 'Not scored', bg.length.toLocaleString())}`,
+  };
+}
+function areasView() {
+  const frame = regionFrame();
+  const inTiers = l => !tierSel.size || tierSel.has(tierOf(l)[0]) || l.code === mapFocus;
+  const withArea = LANGS.filter(l => AREAS.paths[l.code] && inTiers(l) && inFamily(l) && inScript(l) && onMap(l) && ((inSpk(l) && offeredBy(l, provider)) || l.code === mapFocus));
+  const drawn = withArea.sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || (AREAS.area[b.code] || 0) - (AREAS.area[a.code] || 0));
+  const top = new Map(drawn.map(l => [AREAS.paths[l.code], l.code]));
+  const sh = tierLandShares(withArea, l => tierOf(l)[0], frame && frame.outline, TIER_KEYS.map(([k]) => k));
+  const pct = v => v == null ? null : `${v > 0 && v < 0.01 ? '<1' : Math.round(v * 100)}%`;
+  return {
+    layer: `<g clip-path="url(#landclip)"><g class="areas${mapFocus ? ' focusing' : ''}">${drawn.filter(l => top.get(AREAS.paths[l.code]) === l.code).map(l =>
+      `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${tierColour(l)})" fill-opacity="0.5" data-tip="${mapTip(l)}"/>`).join('')}</g></g>`,
+    legend: `${tierKeys(k => sh ? pct(sh[k]) : null)}
+      ${sh ? legendKey('background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)', 'No mapped area', pct(sh.none)) : ''}`,
+  };
+}
+function countryMarks(land, areasOn) {
+  if (!countrySel.size) return '';
+  const shapes = GEO.basemap.countries || {};
+  const tiny = [...countrySel].map(c => shapes[c]).filter(f => f && Math.max(f.box[2] - f.box[0], f.box[3] - f.box[1]) < GEO.basemap.width / 150);
+  return `<path class="borders" d="${land}"/><path class="cborders" d="${[...countrySel].map(c => (BORDERS && BORDERS.countries[c]) || shapes[c]?.outline || '').join('')}"/>
+      ${tiny.map(f => `<circle class="cring" cx="${(f.box[0] + f.box[2]) / 2}" cy="${(f.box[1] + f.box[3]) / 2}" r="0"/>`).join('')}
+      ${areasOn ? `<g class="alabels">${areaLabels(l => offeredBy(l, provider)).map(([code, x, y]) => `<text x="${x}" y="${y}" data-code="${code}">${esc(BY[code].name)}</text>`).join('')}</g>` : ''}`;
+}
+function focusMarks(pt, areasOn) {
+  const l = mapFocus && BY[mapFocus], p = l && pt[l.code], area = l && areasOn && AREAS.paths[l.code];
+  if (!l || l.extinct) return '';
+  return `${areasOn && !area && p ? `<circle class="sdot hit" cx="${p[2]}" cy="${p[3]}" r="${mapR.rs.toFixed(1)}" fill="var(${tierColour(l)})" stroke="var(--surface)" stroke-width="${mapR.sw.toFixed(1)}"/>` : ''}
+      ${p || area ? '<circle id="focusring" r="0"/>' : ''}`;
+}
+
 function mapSection() {
   if (!GEO) return '';
-  const { width: W, height: Hh, path } = GEO.basemap;
-  const scored = new Set(ALL.map(l => l.code));  // extinct languages: neither scored dots nor background
+  const { width: W, height: H, path, countries = {} } = GEO.basemap;
   const pt = Object.fromEntries(GEO.points.map(p => [p[0], p]));
-  const bg = GEO.points.filter(p => !scored.has(p[0]));
-  const px = Math.max(300, Math.min(1000, (window.innerWidth || 1000) - 70)) / W;
-  const many = LANGS.length > 500;  // thousands of dots: smaller, so neighbours stay visible
-  const r0 = Math.max(1.7, 0.9 / px), rs = many ? Math.max(3, 2.2 / px) : Math.max(6.5, 4.5 / px), sw = many ? Math.max(0.6, 0.5 / px) : Math.max(1.6, 1.1 / px);
-  mapR = { r0, rs, sw };
-  const bgPath = bgDots(bg, r0);
-  const val = l => l.ltdi, tierKey = l => tierOf(l)[0];
-  const colour = c => TIERC[c];
-  const tip = l => `${l.speakers ? `${people(l.speakers)} speakers` : 'Speakers unknown'} · ${tierOf(l)[1]} · rank ${rankLabel(l)}`;
-  const dots = LANGS.filter(l => pt[l.code] && onMap(l)).sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || val(a) - val(b)).map(l => {
-    const c = tierKey(l), p = pt[l.code];
-    return `<a href="${LH(l.code)}" tabindex="-1"><circle class="sdot${l.code === mapFocus ? ' hit' : ''}" cx="${p[2]}" cy="${p[3]}" r="${rs.toFixed(1)}" fill="var(${colour(c)})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"
-      opacity="${inMapView(l) ? 1 : 0.25}" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/></a>`;
-  }).join('');
-  const keys = TIER_KEYS.map(([k]) => k);
-  const counts = Object.fromEntries(keys.map(k => [k, 0]));
-  LANGS.filter(inMapView).forEach(l => counts[tierKey(l)]++);  // as drawn
-  const legendLabels = TIER_LABEL;
-  const areasOn = mapMode === 'areas' && AREAS;
-  const toggle = AREAS ? `<div class="chips mapmode" role="group" aria-label="Map view">
-      <button type="button" class="chip" data-mode="areas" aria-pressed="${!!areasOn}">Areas</button>
-      <button type="button" class="chip" data-mode="dots" aria-pressed="${!areasOn}">Languages</button></div>` : '';
-  let layer = dots, legend;
-  if (areasOn) {
-    const frame = regionFrame();
-    const inTiers = l => !tierSel.size || tierSel.has(tierOf(l)[0]) || l.code === mapFocus;
-    const withArea = LANGS.filter(l => AREAS.paths[l.code] && inTiers(l) && inFamily(l) && inScript(l) && onMap(l) && ((inSpk(l) && offeredBy(l, provider)) || l.code === mapFocus));
-    const drawn = withArea.sort((a, b) => (a.code === mapFocus) - (b.code === mapFocus) || (AREAS.area[b.code] || 0) - (AREAS.area[a.code] || 0));
-    const top = new Map(drawn.map(l => [AREAS.paths[l.code], l.code]));
-    layer = `<g class="areas${mapFocus ? ' focusing' : ''}">${drawn.filter(l => top.get(AREAS.paths[l.code]) === l.code).map(l =>
-      `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${colour(tierKey(l))})" fill-opacity="0.5" data-tip="${esc(`<b>${esc(l.name)}</b><br>${tip(l)}`)}"/>`).join('')}</g>`;
-    const sh = tierLandShares(withArea, tierKey, frame && frame.outline, keys), pct = v => v == null ? '' : `<span class="n">${v > 0 && v < 0.01 ? '<1' : Math.round(v * 100)}%</span>`;
-    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})"></i>${legendLabels[c]}${sh ? pct(sh[c]) : ''}</span>`).join('')}
-      ${sh ? `<span><i class="dot" style="background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>No mapped area${pct(sh.none)}</span>` : ''}`;
-  } else {
-    legend = `${keys.map(c => `<span><i class="dot" style="background:var(${colour(c)})"></i>${legendLabels[c]}<span class="n">${counts[c].toLocaleString()}</span></span>`).join('')}
-      <span><i class="dot" style="background:var(--t-none);box-shadow:inset 0 0 0 1px var(--t-none-edge)"></i>Not scored<span class="n">${bg.length.toLocaleString()}</span></span>`;
-  }
-  const F = mapFocus && BY[mapFocus], fp = F && pt[F.code];
-  const C = countrySel.size > 0;  // countries chosen: borders, softened areas and the main languages named
-  if (C && !BORDERS) loadBorders();
-  const land = C && BORDERS ? BORDERS.all : path;  // detailed coasts when zoomed to countries
-  const outside = !C && regionSel.size ? Object.entries(GEO.basemap.countries || {})
-    .filter(([c]) => !countryInRegions(c)).map(([, f]) => f.outline).join('') : '';
+  const areasOn = mapMode === 'areas' && !!AREAS;
+  mapR = dotSizes();
+  const { layer, legend } = areasOn ? areasView() : dotsView(pt, unscoredPoints());
+  const chosen = countrySel.size > 0;
+  if (chosen && !BORDERS) loadBorders();
+  const land = chosen && BORDERS ? BORDERS.all : path;  // detailed coasts when zoomed to countries
+  const outside = !chosen && regionSel.size ? Object.entries(countries).filter(([c]) => !countryInRegions(c)).map(([, f]) => f.outline).join('') : '';
   return `<section class="chart">
-    ${toggle ? `<div class="maphead"><div class="mapopts">${toggle}</div></div>` : ''}
+    ${AREAS ? `<div class="maphead"><div class="mapopts"><div class="chips mapmode" role="group" aria-label="Map view">
+      <button type="button" class="chip" data-mode="areas" aria-pressed="${areasOn}">Areas</button>
+      <button type="button" class="chip" data-mode="dots" aria-pressed="${!areasOn}">Languages</button></div></div></div>` : ''}
     <div class="legend map" style="${keyCols()}">${legend}</div>
     <div class="mapwrap"><div class="mapctl">
         <button type="button" id="zin" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="zreset" class="reset" aria-label="Reset zoom" title="Reset">⟲</button>
-      </div><svg id="worldmap"${F ? ' class="focusing"' : ''} viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Map of ${GEO.points.length} languages; ${LANGS.length} scored">
+      </div><svg id="worldmap"${mapFocus && BY[mapFocus] ? ' class="focusing"' : ''} viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of ${GEO.points.length} languages; ${LANGS.length} scored">
       ${areasOn ? `<defs><clipPath id="landclip"><path d="${land}"/></clipPath></defs>` : ''}
       <path d="${land}" fill="var(--land)" stroke="var(--surface)" stroke-width="0.8" vector-effect="non-scaling-stroke"/>
-      ${areasOn ? `<g clip-path="url(#landclip)">${layer}</g>` : `<path id="bgdots" d="${bgPath}" fill="var(--t-none)" stroke="var(--t-none-edge)" stroke-width="0.4" fill-opacity="var(--t-none-op)" stroke-opacity="var(--t-none-op)"/>
-      ${dots}`}
+      ${layer}
       ${outside ? `<path class="fadeout" d="${outside}"/>` : ''}
-      ${C ? `<path class="borders" d="${land}"/><path class="cborders" d="${[...countrySel].map(c => (BORDERS && BORDERS.countries[c]) || (GEO.basemap.countries || {})[c]?.outline || '').join('')}"/>` : ''}
-      ${C ? [...countrySel].map(c => (GEO.basemap.countries || {})[c]).filter(f => f && Math.max(f.box[2] - f.box[0], f.box[3] - f.box[1]) < W / 150)
-        .map(f => `<circle class="cring" cx="${(f.box[0] + f.box[2]) / 2}" cy="${(f.box[1] + f.box[3]) / 2}" r="0"/>`).join('') : ''}
-      ${C && areasOn ? `<g class="alabels">${areaLabels(l => offeredBy(l, provider)).map(([code, x, y]) => `<text x="${x}" y="${y}" data-code="${code}">${esc(BY[code].name)}</text>`).join('')}</g>` : ''}
-      ${F && !F.extinct && areasOn && !AREAS.paths[F.code] && fp ? `<circle class="sdot hit" cx="${fp[2]}" cy="${fp[3]}" r="${rs.toFixed(1)}" fill="var(${colour(tierKey(F))})" stroke="var(--surface)" stroke-width="${sw.toFixed(1)}"/>` : ''}
-      ${F && !F.extinct && (fp || (areasOn && AREAS.paths[F.code])) ? '<circle id="focusring" r="0"/>' : ''}
+      ${countryMarks(land, areasOn)}
+      ${focusMarks(pt, areasOn)}
     </svg></div>
     <p class="maphint">Drag to pan · double-click or + to zoom · Ctrl/⌘ + scroll to zoom</p>
   </section>`;
 }
-function bindMap() {
-  document.querySelectorAll('.mapmode [data-mode]').forEach(b => b.onclick = () => {
-    mapMode = b.dataset.mode; const y = scrollY; mapPage(); scrollTo(0, y);  // same place, same zoom
-  });
-  const svg = document.getElementById('worldmap');
-  if (!svg || !GEO || !svg.getScreenCTM) return;
-  const scored = new Set(ALL.map(l => l.code));  // extinct languages: neither scored dots nor background
-  const bg = GEO.points.filter(p => !scored.has(p[0]));
-  const { width: W, height: H } = GEO.basemap;
-  let vb = mapView ? { ...mapView } : { x: 0, y: 0, w: W, h: H }, raf = 0;
-  const k = () => W / vb.w;
-  const labs = [...svg.querySelectorAll('.alabels text')];
-  const placeLabels = () => {
-    if (!labs.length) return;
-    const fs = vb.w / 80, kept = [];
-    for (const t of labs) {
+class MapCamera {
+  constructor(svg, bg) {
+    this.svg = svg; this.bg = bg; this.raf = 0;
+    this.W = GEO.basemap.width; this.H = GEO.basemap.height;
+    this.vb = mapView ? { ...mapView } : this.world();
+    this.labels = [...svg.querySelectorAll('.alabels text')];
+  }
+  world() { return { x: 0, y: 0, w: this.W, h: this.H }; }
+  zoom() { return this.W / this.vb.w; }
+  centre() { const { x, y, w, h } = this.vb; return [x + w / 2, y + h / 2]; }
+  placeLabels() {
+    if (!this.labels.length) return;
+    const fs = this.vb.w / 80, kept = [];
+    for (const t of this.labels) {
       t.setAttribute('font-size', fs.toFixed(3)); t.setAttribute('stroke-width', (fs * 0.28).toFixed(3));
       const x = +t.getAttribute('x'), y = +t.getAttribute('y'), w = t.textContent.length * fs * 0.56, h = fs * 1.1;
       const box = [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
@@ -2680,108 +2730,149 @@ function bindMap() {
       t.style.display = clash ? 'none' : '';
       if (!clash) kept.push(box);
     }
-  };
-  const apply = () => {
+  }
+
+  sizeDots() {   // keep dots the same size on screen
+    const z = this.zoom();
+    this.svg.querySelectorAll('circle.sdot').forEach(c => { c.setAttribute('r', (mapR.rs / Math.sqrt(z)).toFixed(2)); c.setAttribute('stroke-width', (mapR.sw / Math.sqrt(z)).toFixed(2)); });
+    const bgEl = document.getElementById('bgdots');
+    if (bgEl) { bgEl.setAttribute('d', bgDots(this.bg, mapR.r0 / Math.sqrt(z))); bgEl.setAttribute('stroke-width', (0.4 / z).toFixed(3)); }
+  }
+
+  apply() {
+    const { vb, svg } = this;
     svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
     mapView = { ...vb };
-    placeLabels();
+    this.placeLabels();
     svg.querySelectorAll('.cring').forEach(c => c.setAttribute('r', (vb.w * 0.025).toFixed(3)));
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {   // keep dots the same size on screen
-      const z = k();
-      svg.querySelectorAll('circle.sdot').forEach(c => { c.setAttribute('r', (mapR.rs / Math.sqrt(z)).toFixed(2)); c.setAttribute('stroke-width', (mapR.sw / Math.sqrt(z)).toFixed(2)); });
-      const bgEl = document.getElementById('bgdots');
-      if (bgEl) { bgEl.setAttribute('d', bgDots(bg, mapR.r0 / Math.sqrt(z))); bgEl.setAttribute('stroke-width', (0.4 / z).toFixed(3)); }
-    });
-  };
-  const clamp = () => {
+    cancelAnimationFrame(this.raf);
+    this.raf = requestAnimationFrame(() => this.sizeDots());
+  }
+
+  clamp() {
+    const { vb, W, H } = this;
     vb.w = Math.min(W, Math.max(W / 16, vb.w)); vb.h = vb.w * H / W;
     vb.x = Math.min(W - vb.w, Math.max(0, vb.x)); vb.y = Math.min(H - vb.h, Math.max(0, vb.y));
-  };
-  const toMap = (cx, cy) => { const pnt = svg.createSVGPoint(); pnt.x = cx; pnt.y = cy; return pnt.matrixTransform(svg.getScreenCTM().inverse()); };
-  const zoomAt = (factor, mx, my) => {
-    const nw = Math.min(W, Math.max(W / 16, vb.w / factor)), nh = nw * H / W;
-    vb.x = mx - (mx - vb.x) * nw / vb.w; vb.y = my - (my - vb.y) * nh / vb.h; vb.w = nw; vb.h = nh;
-    clamp(); apply();
-  };
-  const centre = () => [vb.x + vb.w / 2, vb.y + vb.h / 2];
-  const rv = !mapView && regionFrame();
-  if (mapView) apply();
-  else if (rv) {
-    const [x0, y0, x1, y1] = rv.box, fit = Math.max(x1 - x0, (y1 - y0) * W / H);
-    const w = countrySel.size ? Math.min(W, Math.max(W / 12, fit * 1.3)) : fit * 1.04;
-    vb = { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - w * H / W / 2, w, h: w * H / W };
-    clamp(); apply();
   }
-  const F = mapFocus && BY[mapFocus], ring = document.getElementById('focusring');
-  if (F && ring) {
-    const hit = svg.querySelector('.areas path.hit'), p = GEO.points.find(q => q[0] === F.code);
-    let area = hit;
-    if (!area && AREAS && AREAS.paths[F.code]) {
-      area = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      area.setAttribute('d', AREAS.paths[F.code]); area.setAttribute('visibility', 'hidden'); svg.appendChild(area);
-    }
-    let cx, cy, w, small = true;
-    if (area) {
-      const b = area.getBBox();
-      if (area !== hit) area.remove();
-      cx = b.x + b.width / 2; cy = b.y + b.height / 2;
-      w = Math.min(W, Math.max(W / 8, Math.max(b.width, b.height * W / H) * 2.5));
-      small = Math.max(b.width, b.height * W / H) < w / 12;
-    } else { cx = p[2]; cy = p[3]; w = W / 3; }
-    if (!hit && p) { small = true; ring.setAttribute('cx', p[2]); ring.setAttribute('cy', p[3]); }  // a dot is always ringed
-    const target = { w, h: w * H / W, x: cx - w / 2, y: cy - w * H / W / 2 };
-    target.x = Math.min(W - target.w, Math.max(0, target.x)); target.y = Math.min(H - target.h, Math.max(0, target.y));
-    if (hit || !p) { ring.setAttribute('cx', cx); ring.setAttribute('cy', cy); }
-    ring.setAttribute('r', small ? (w * 0.03).toFixed(2) : 0);
-    const from = { ...vb }, t0 = performance.now(), ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700;
-    if (!mapFocusFresh) { target.x = vb.x; target.y = vb.y; target.w = vb.w; target.h = vb.h; }  // a redraw keeps the view
-    mapFocusFresh = false;
+
+  show(vb) { this.vb = vb; this.clamp(); this.apply(); }
+  toMap(cx, cy) { const pnt = this.svg.createSVGPoint(); pnt.x = cx; pnt.y = cy; return pnt.matrixTransform(this.svg.getScreenCTM().inverse()); }
+  zoomAt(factor, mx, my) {
+    const { vb, W, H } = this;
+    const w = Math.min(W, Math.max(W / 16, vb.w / factor)), h = w * H / W;
+    this.show({ x: mx - (mx - vb.x) * w / vb.w, y: my - (my - vb.y) * h / vb.h, w, h });
+  }
+
+  glide(target) {
+    const from = { ...this.vb }, t0 = performance.now(), ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700;
     const ease = t => t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
     const step = now => {
       const t = ms ? Math.min(1, (now - t0) / ms) : 1, e = ease(t);
-      vb = Object.fromEntries(Object.keys(target).map(k2 => [k2, from[k2] + (target[k2] - from[k2]) * e]));
-      apply();
+      this.vb = Object.fromEntries(Object.keys(target).map(k => [k, from[k] + (target[k] - from[k]) * e]));
+      this.apply();
       if (t < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   }
-  document.getElementById('zin').onclick = () => zoomAt(2, ...centre());
-  document.getElementById('zout').onclick = () => zoomAt(0.5, ...centre());
-  document.getElementById('zreset').onclick = () => { vb = { x: 0, y: 0, w: W, h: H }; apply(); };
-  svg.addEventListener('dblclick', e => { e.preventDefault(); const q = toMap(e.clientX, e.clientY); zoomAt(2, q.x, q.y); });
+}
+function frameRegion(cam) {
+  const rv = regionFrame();
+  if (!rv) return;
+  const { W, H } = cam, [x0, y0, x1, y1] = rv.box, fit = Math.max(x1 - x0, (y1 - y0) * W / H);
+  const w = countrySel.size ? Math.min(W, Math.max(W / 12, fit * 1.3)) : fit * 1.04;
+  cam.show({ x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - w * H / W / 2, w, h: w * H / W });
+}
+function areaBox(svg, code, drawn) {
+  if (drawn) return drawn.getBBox();
+  if (!AREAS || !AREAS.paths[code]) return null;
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', AREAS.paths[code]); path.setAttribute('visibility', 'hidden'); svg.appendChild(path);
+  const box = path.getBBox();
+  path.remove();
+  return box;
+}
+function frameLanguage(cam) {
+  const l = mapFocus && BY[mapFocus], ring = document.getElementById('focusring');
+  if (!l || !ring) return;
+  const { svg, W, H } = cam;
+  const hit = svg.querySelector('.areas path.hit'), p = GEO.points.find(q => q[0] === l.code), b = areaBox(svg, l.code, hit);
+  let cx, cy, w, small = true;
+  if (b) {
+    const across = Math.max(b.width, b.height * W / H);
+    cx = b.x + b.width / 2; cy = b.y + b.height / 2;
+    w = Math.min(W, Math.max(W / 8, across * 2.5));
+    small = across < w / 12;
+  } else { cx = p[2]; cy = p[3]; w = W / 3; }
+  const dot = !hit && p;  // a dot is always ringed
+  ring.setAttribute('cx', dot ? p[2] : cx); ring.setAttribute('cy', dot ? p[3] : cy);
+  ring.setAttribute('r', small || dot ? (w * 0.03).toFixed(2) : 0);
+  const h = w * H / W;
+  cam.glide(mapFocusFresh ? { w, h, x: Math.min(W - w, Math.max(0, cx - w / 2)), y: Math.min(H - h, Math.max(0, cy - h / 2)) }
+    : { ...cam.vb });  // a redraw keeps the view
+  mapFocusFresh = false;
+}
+
+function bindZoom(cam) {
+  const { svg } = cam;
+  document.getElementById('zin').onclick = () => cam.zoomAt(2, ...cam.centre());
+  document.getElementById('zout').onclick = () => cam.zoomAt(0.5, ...cam.centre());
+  document.getElementById('zreset').onclick = () => cam.show(cam.world());
+  svg.addEventListener('dblclick', e => { e.preventDefault(); const q = cam.toMap(e.clientX, e.clientY); cam.zoomAt(2, q.x, q.y); });
   svg.addEventListener('wheel', e => {
     if (!(e.ctrlKey || e.metaKey)) return;   // plain scrolling scrolls the page
-    e.preventDefault(); const q = toMap(e.clientX, e.clientY); zoomAt(Math.exp(-e.deltaY * 0.0025), q.x, q.y);
+    e.preventDefault(); const q = cam.toMap(e.clientX, e.clientY); cam.zoomAt(Math.exp(-e.deltaY * 0.0025), q.x, q.y);
   }, { passive: false });
-  const pts = new Map(); let last = null, moved = false, pinch = null;
-  svg.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); last = [e.clientX, e.clientY]; moved = false;
-    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+}
+function bindDrag(cam) {
+  const { svg } = cam, pts = new Map(), apart = ([a, b]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  let last = null, moved = false, pinch = null;
+  svg.addEventListener('pointerdown', e => {
+    pts.set(e.pointerId, [e.clientX, e.clientY]); last = [e.clientX, e.clientY]; moved = false;
+    if (pts.size === 2) pinch = apart([...pts.values()]);
+  });
   svg.addEventListener('pointermove', e => {
     if (!pts.has(e.pointerId)) return;
     pts.set(e.pointerId, [e.clientX, e.clientY]);
     if (pts.size === 2 && pinch) {
-      const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-      const q = toMap((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); zoomAt(d / pinch, q.x, q.y); pinch = d; moved = true; return;
+      const [a, b] = [...pts.values()], d = apart([a, b]);
+      const q = cam.toMap((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); cam.zoomAt(d / pinch, q.x, q.y); pinch = d; moved = true; return;
     }
     const dx = e.clientX - last[0], dy = e.clientY - last[1];
     if (!moved && Math.hypot(dx, dy) < 4) return;
     if (!moved) { moved = true; svg.setPointerCapture(e.pointerId); svg.classList.add('dragging'); tipHide(); }
-    const s = vb.w / svg.getBoundingClientRect().width;
-    vb.x -= dx * s; vb.y -= dy * s; last = [e.clientX, e.clientY]; clamp(); apply();
+    const s = cam.vb.w / svg.getBoundingClientRect().width;
+    last = [e.clientX, e.clientY];
+    cam.show({ ...cam.vb, x: cam.vb.x - dx * s, y: cam.vb.y - dy * s });
   });
   const end = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; svg.classList.remove('dragging'); };
   svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
   svg.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-  svg.addEventListener('click', e => { const a = e.target.closest('.areas path[data-code]'); if (a) go('lang-' + a.dataset.code); });
+}
+function bindUnscoredTips(cam) {
+  const { svg, bg } = cam;
   svg.addEventListener('mousemove', e => {
     if (svg.classList.contains('dragging') || e.target.closest('[data-tip]') || mapMode === 'areas') return;  // those have their own tips
-    const q = toMap(e.clientX, e.clientY), lim = (6 / k()) ** 2;
-    let best = null, bd = lim;
+    const q = cam.toMap(e.clientX, e.clientY);
+    let best = null, bd = (6 / cam.zoom()) ** 2;
     for (const p of bg) { const d = (p[2] - q.x) ** 2 + (p[3] - q.y) ** 2; if (d < bd) { bd = d; best = p; } }
     if (best) tipShow(e, `<b>${esc(best[1])}</b><br>${best[4] ? people(best[4]) + ' speakers · ' : ''}not yet scored`); else tipHide();
   });
   svg.addEventListener('mouseleave', tipHide);
+}
+
+function bindMap() {
+  document.querySelectorAll('.mapmode [data-mode]').forEach(b => b.onclick = () => {
+    mapMode = b.dataset.mode; const y = scrollY; mapPage(); scrollTo(0, y);  // same place, same zoom
+  });
+  const svg = document.getElementById('worldmap');
+  if (!svg || !GEO || !svg.getScreenCTM) return;
+  const cam = new MapCamera(svg, unscoredPoints());
+  if (mapView) cam.apply(); else frameRegion(cam);
+  frameLanguage(cam);
+  bindZoom(cam);
+  bindDrag(cam);
+  svg.addEventListener('click', e => { const a = e.target.closest('.areas path[data-code]'); if (a) go('lang-' + a.dataset.code); });
+  bindUnscoredTips(cam);
 }
 let OFFICIAL_AREA = new Set((AREAS && AREAS.official) || []);
 function officialNames() {
@@ -4290,85 +4381,90 @@ function asLexicon() {
   return AS_LEX;
 }
 const AS_MAXW = 8;
+
+const AS_FILTER_KINDS = new Set(['region', 'country', 'family', 'script', 'tier']);
+function asPhraseAt(w, i) {
+  const lex = asLexicon();
+  let n = Math.min(AS_MAXW, w.length - i);
+  while (n > 0 && !lex.has(w.slice(i, i + n).join(' '))) n--;
+  return n;
+}
+function asTokens(w, negated, rest) {
+  const tokens = [], entriesAt = (i, n) => asLexicon().get(w.slice(i, i + n).join(' '));
+  for (let i = 0; i < w.length;) {
+    if (w[i] === 'non') {
+      const m = asPhraseAt(w, i + 1);
+      if (m && entriesAt(i + 1, m).some(([k]) => AS_FILTER_KINDS.has(k))) {
+        negated.push('non-' + w.slice(i + 1, i + 1 + m).join(' '));
+        i += 1 + m;
+        continue;
+      }
+    }
+    const n = asPhraseAt(w, i);
+    if (n) tokens.push({ raw: w.slice(i, i + n).join(' '), entries: entriesAt(i, n), at: i });
+    else if (AS_NEG_WORDS.has(w[i])) tokens.push({ raw: w[i], entries: [['neg', w[i]]], at: i });
+    else rest.push([i, w[i]]);
+    i += n || 1;
+  }
+  return tokens;
+}
+function asHits(tokens, negated, rest) {
+  const hits = [];
+  const isNegation = ({ raw, entries }) => entries.every(([k]) => k === 'neg')
+    || (entries.length === 1 && entries[0][0] === 'state' && entries[0][1] === 'off' && AS_NEG_WORDS.has(raw));
+  for (let i = 0; i < tokens.length; i++) {
+    const { raw, entries, at } = tokens[i], next = tokens[i + 1];
+    if (next && isNegation(tokens[i]) && next.entries.every(([k]) => AS_FILTER_KINDS.has(k))) {
+      negated.push(`${raw} ${next.raw}`);
+      i++;
+      continue;
+    }
+    for (const [k, v] of entries) {
+      if (k !== 'neg') hits.push([k, v, raw, at]);
+      else rest.push([at, raw]);
+    }
+  }
+  return hits;
+}
+function asTechs(hits, rest) {
+  const techs = [], used = new Set();  // used: the statuses that went with a technology
+  let st = null, since = [];
+  hits.forEach(([kind, v], i) => {
+    if (kind === 'state') {
+      if (hits.slice(i + 1).some(h => h[0] === 'tech')) used.add(i);
+      else if (since.length) { since.forEach(t => { t.st = v; }); used.add(i); }
+      st = v; since = [];
+    } else if (kind === 'tech') {
+      const t = { k: v, st };
+      techs.push(t);
+      if (!st) since.push(t);
+    }
+  });
+  hits.forEach(([kind, v, raw, at], i) => {
+    if (kind === 'state' && QUALITY_RULES.includes(v) && !used.has(i)) raw.split(' ').forEach((x, j) => rest.push([at + j, x]));
+  });
+  return techs.map(t => ({ k: t.k, st: t.st || 'on' }));
+}
 function parseSearch(rawText) {
   const { text, min: spkMin, max: spkMax } = asExtractSpeakers(rawText || '');
-  const lex = asLexicon(), w = asFold(text).split(' ').filter(Boolean);
   const f = {
     region: new Set(), country: new Set(), family: new Set(), script: new Set(), tier: new Set(),
     provider: null, techRules: new Map(), spkMin, spkMax,
     negated: [], outside: null, rest: [], any: false,
   };
-  const tokens = [];  // [{ raw, entries, at }]: at, the word it starts at
-  const restAt = [];  // where each word not understood was, so words put back keep their order
-  for (let i = 0; i < w.length;) {
-    if (w[i] === 'non' && i + 1 < w.length) {
-      let m = Math.min(AS_MAXW, w.length - (i + 1));
-      while (m > 0 && !lex.has(w.slice(i + 1, i + 1 + m).join(' '))) m--;
-      const next = m > 0 ? lex.get(w.slice(i + 1, i + 1 + m).join(' ')) : null;
-      if (next && next.some(([k]) => ['region', 'country', 'family', 'script', 'tier'].includes(k))) {
-        f.negated.push('non-' + w.slice(i + 1, i + 1 + m).join(' '));
-        i += 1 + m;
-        continue;
-      }
-    }
-    let n = Math.min(AS_MAXW, w.length - i);
-    while (n > 0 && !lex.has(w.slice(i, i + n).join(' '))) n--;
-    if (!n) {
-      if (AS_NEG_WORDS.has(w[i])) tokens.push({ raw: w[i], entries: [['neg', w[i]]], at: i });
-      else { f.rest.push(w[i]); restAt.push(i); }
-      i++;
-      continue;
-    }
-    const phrase = w.slice(i, i + n).join(' ');
-    tokens.push({ raw: phrase, entries: lex.get(phrase), at: i });
-    i += n;
+  const rest = [];  // [where it was, a word not understood], so words put back keep their order
+  const hits = asHits(asTokens(asFold(text).split(' ').filter(Boolean), f.negated, rest), f.negated, rest);
+  for (const [kind, v] of hits) {
+    if (AS_FILTER_KINDS.has(kind)) f[kind].add(v);
+    else if (kind === 'provider') f.provider ||= v;
   }
-  const hits = [];
-  for (let i = 0; i < tokens.length; i++) {
-    const { raw, entries, at } = tokens[i];
-    const isPureNeg = entries.every(([k]) => k === 'neg') || (entries.length === 1 && entries[0][0] === 'state' && entries[0][1] === 'off' && AS_NEG_WORDS.has(raw));
-    if (isPureNeg && i + 1 < tokens.length) {
-      const next = tokens[i + 1];
-      const nextNonTech = next.entries.every(([k]) => ['region', 'country', 'family', 'script', 'tier'].includes(k));
-      if (nextNonTech) {
-        f.negated.push(`${raw} ${next.raw}`);
-        i++;
-        continue;
-      }
-    }
-    for (const [k, v] of entries) {
-      if (k !== 'neg') hits.push([k, v, raw, at]);
-      else { f.rest.push(raw); restAt.push(at); }
-    }
+  const techs = asTechs(hits, rest);
+  f.rest = rest.sort((a, b) => a[0] - b[0]).map(([, x]) => x);
+  for (const { k, st } of techs) {
+    if (QUALITY_RULES.includes(st) && !DATA.quality_order.includes(k)) f.unrated = (f.unrated || []).concat(k);
+    else f.techRules.set(k, st);
   }
-  let st = null, since = [];
-  const techList = [];
-  const used = new Set();  // the quality words that went with a technology
-  hits.forEach(([kind, v, raw], i) => {
-    if (kind === 'state') {
-      if (since.length && !hits.slice(i + 1).some(h => h[0] === 'tech')) { since.forEach(t => { t.st = v; }); used.add(i); }
-      else if (hits.slice(i + 1).some(h => h[0] === 'tech')) used.add(i);
-      st = v; since = [];
-    } else if (kind === 'tech') {
-      const t = { k: v, st };
-      techList.push(t);
-      if (!st) since.push(t);
-    } else if (kind === 'provider') {
-      if (!f.provider) f.provider = v;
-    } else if (kind !== 'filler') {
-      f[kind].add(v);
-    }
-  });
-  hits.forEach(([kind, v, raw, at], i) => {
-    if (kind === 'state' && QUALITY_RULES.includes(v) && !used.has(i)) raw.split(' ').forEach((x, j) => { f.rest.push(x); restAt.push(at + j); });
-  });
-  f.rest = f.rest.map((x, j) => [restAt[j] ?? 1e9, x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
-  for (const t of techList) {
-    t.st ||= 'on';
-    if (QUALITY_RULES.includes(t.st) && !DATA.quality_order.includes(t.k)) { f.unrated = (f.unrated || []).concat(t.k); continue; }
-    f.techRules.set(t.k, t.st);
-  }
-  if (f.provider && !techList.length && hits.some(([kind, v]) => kind === 'state' && v === 'off')) {
+  if (f.provider && !techs.length && hits.some(([kind, v]) => kind === 'state' && v === 'off')) {
     for (const [k, t] of Object.entries(CFG.tech.technologies)) if (mainIds(t, f.provider).length) f.techRules.set(k, 'off');
     f.lacks = true;
   }
@@ -4380,7 +4476,7 @@ function parseSearch(rawText) {
       }
     }
   }
-  f.any = f.region.size + f.country.size + f.family.size + f.script.size + f.tier.size + f.techRules.size + (f.provider ? 1 : 0) + (f.spkMin || f.spkMax ? 1 : 0) > 0;
+  f.any = !!(f.region.size || f.country.size || f.family.size || f.script.size || f.tier.size || f.techRules.size || f.provider || f.spkMin || f.spkMax);
   return f;
 }
 
@@ -4673,83 +4769,102 @@ function countView() {
   gc.count ? send() : addEventListener('load', send, { once: true });
 }
 let depth = 0, routed = false, waited = '';
-function route() {
-  const want = curRoute().split('?')[0], pending = waited !== location.href &&
-    (want === 'charts' ? (HIST ? null : histData()) : want === 'quality' ? qualityPending() : null);
-  if (pending) {
-    const here = waited = location.href;
-    document.documentElement.classList.add('loading');
-    pending.then(() => { document.documentElement.classList.remove('loading'); if (location.href === here) route(); });
-    return;
-  }
-  waited = '';
-  const st = history.state;
-  const revisit = !!(st && st.depth != null) || !routed;
-  if (st && st.depth != null) depth = st.depth;
+function waitForData() {
+  const view = curView();
+  const pending = waited === location.href ? null : view === 'charts' ? (HIST ? null : histData()) : view === 'quality' ? qualityPending() : null;
+  if (!pending) { waited = ''; return false; }
+  const here = waited = location.href;
+  document.documentElement.classList.add('loading');
+  pending.then(() => { document.documentElement.classList.remove('loading'); if (location.href === here) route(); });
+  return true;
+}
+function noteDepth() {
+  const st = history.state, seen = !!(st && st.depth != null), revisit = seen || !routed;
+  if (seen) depth = st.depth;
   else { depth = routed ? depth + 1 : 0; history.replaceState({ ...(st || {}), depth }, ''); }
-  const wasRouted = routed;
   routed = true;
-  let missing;  // set when the address names nothing: the language asked for, or null for any other path
-  if (PATHS) {  // old /#lang-yo links move to /language/yo; a # view on a language's path moves home
-    if (location.hash.startsWith('#lang-')) history.replaceState(history.state, '', `/language/${location.hash.slice(6)}`);
-    else if (location.pathname === '/' && VIEW_PATH.test('/' + location.hash.slice(1))) history.replaceState(history.state, '', '/' + location.hash.slice(1));
-    const lp = location.pathname.match(/^\/language\/([^/]+)\/?$/);
-    if (location.hash && location.pathname !== '/') history.replaceState(history.state, '', '/' + location.hash);
-    else if (lp && !BY[lp[1]]) {
-      const hit = resolveLang(lp[1]);
-      if (hit) history.replaceState(history.state, '', `/language/${hit.code}`); else missing = lp[1];
-    } else if (location.pathname !== '/' && !lp && !VIEW_PATH.test(location.pathname)) missing = null;
+  return revisit;
+}
+function tidyAddress() {
+  if (!PATHS) return undefined;
+  const move = to => { history.replaceState(history.state, '', to); };
+  if (location.hash.startsWith('#lang-')) move(`/language/${location.hash.slice(6)}`);
+  else if (location.pathname === '/' && VIEW_PATH.test('/' + location.hash.slice(1))) move('/' + location.hash.slice(1));
+  const lp = location.pathname.match(/^\/language\/([^/]+)\/?$/);
+  if (location.hash && location.pathname !== '/') move('/' + location.hash);
+  else if (lp && !BY[lp[1]]) {
+    const hit = resolveLang(lp[1]);
+    if (!hit) return lp[1];
+    move(`/language/${hit.code}`);
+  } else if (location.pathname !== '/' && !lp && !VIEW_PATH.test(location.pathname)) return null;
+  return undefined;
+}
+const HOME_TITLE = 'Language Technology Development Index';
+const VIEWS = dict([
+  ['', { draw: homePage, tab: 'home' }],
+  ['home', { draw: homePage, tab: 'home' }],
+  ['ranking', { draw: ranking, tab: 'ranking' }],
+  ['charts', { draw: charts, tab: 'charts', title: 'Charts' }],  // its history fetched first; without it, the other charts
+  ['map', { draw: mapPage, tab: 'map', title: 'Map' }],
+  ['opportunities', { draw: () => opportunities(), tab: 'opportunities', title: 'Opportunities' }],
+  ['about', { draw: about, tab: 'about', title: 'About' }],
+  ['method', { draw: methodPage, tab: 'about', title: 'How it works' }],
+  ['caveats', { draw: caveatsPage, tab: 'about', title: 'Caveats' }],
+  ['sources', { draw: sourcesPage, tab: 'about', title: 'Sources' }],
+  ['providers', { draw: providersPage, tab: 'about', title: 'For providers' }],
+  ['glossary', { draw: glossaryPage, tab: 'about', title: 'Glossary' }],
+  ['download', { draw: downloadPage, tab: 'about', title: 'Download the database' }],
+  ['feedback', { draw: feedbackPage, tab: 'feedback', title: 'Feedback' }],
+  ['plan', { settings: planFromHash, draw: planPage, tab: 'plan', title: 'Plan' }],
+  ['shortlist', { settings: slFromHash, draw: shortlistPage, tab: 'plan', title: 'Plan' }],
+  ['compare', { settings: cmpFromHash, draw: comparePage, tab: 'compare', title: 'Compare' }],
+  ['quality', { settings: qtFromHash, draw: qualityPage, tab: 'quality', title: 'Quality' }],
+  ['search', { settings: searchFromHash, draw: searchPage, tab: 'about', title: 'Search guide' }],
+]);
+function viewAt(h) {
+  let m;
+  if ((m = h.match(/^lang-([a-z0-9]+)$/))) {
+    const l = BY[m[1]];
+    return l ? { draw: () => language(m[1]), title: `${l.name}: language technology support · LTDI`, whole: true } : nothingAt(m[1]);
   }
+  if ((m = h.match(/^compare-([a-z]+)-([a-z]+)$/))) return { draw: () => go('lang-' + m[1]) };  // comparison pages are gone: the first language
+  if ((m = h.match(/^opportunities-([a-z0-9]+)$/))) return { ...VIEWS.opportunities, draw: () => opportunities(m[1]) };
+  if ((m = h.match(/^opp-([a-z0-9-]+)$/))) return { ...VIEWS.opportunities, draw: () => oppDetail(m[1]) };
+  const base = h.split('?')[0], v = VIEWS[base];
+  if (v && (h === base || v.settings)) return { ...v, draw: () => { if (v.settings) v.settings(h); v.draw(); } };
+  return { draw: ranking };
+}
+const nothingAt = raw => ({ draw: () => notFound(raw), title: `Not found · ${HOME_TITLE}`, whole: true });
+function markTabs(view, h) {
+  const mark = (a, on) => on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  for (const t of new Set(Object.values(VIEWS).map(v => v.tab))) {
+    const a = document.getElementById('tab-' + t);
+    if (a) mark(a, t === view.tab);
+  }
+  const otab = document.getElementById('tab-opportunities');
+  if (otab) otab.setAttribute('href', PATHS ? '/opportunities' : '#opportunities');
+  const page = h.startsWith('search?') ? 'search' : h;
+  for (const a of document.querySelectorAll('#aboutmenu a[id^="page-"]')) mark(a, a.id === 'page-' + page);
+  for (const d of document.querySelectorAll('details.tools')) d.removeAttribute('open');
+}
+
+function route() {
+  if (waitForData()) return;
+  const wasRouted = routed, revisit = noteDepth(), missing = tidyAddress();
   const full = missing !== undefined ? '' : curRoute(), base = full.split('?')[0];
   const h = base in FILTER_VIEWS ? base : full;
   if (base in FILTER_VIEWS) filtersFromHash(full, 'c', true, revisit);
   if (base === 'opportunities') oppFromHash(full, revisit);
-  let m;
   if (h !== 'map') { setMapFocus(null); setMapView(null); }
   else if (full.includes('?') && !revisit) setMapView(null);  // filters from an address (a search): framed afresh
   if (hearAudio && !hearAudio.paused) hearAudio.pause();  // a language's recording stops when its page is left
   navBox('go', 'Search for languages, technologies and more');  // each view may give the box another job
-  if (missing !== undefined) notFound(missing);
-  else if ((m = h.match(/^lang-([a-z0-9]+)$/)) && BY[m[1]]) language(m[1]);
-  else if (m) notFound(m[1]);  // #lang-xx for a code the Index doesn't have
-  else if ((m = h.match(/^compare-([a-z]+)-([a-z]+)$/))) go('lang-' + m[1]);  // comparison pages are gone: the first language
-  else if (h === 'charts') charts();  // its history fetched first (above); without it, the other charts
-  else if (h === 'map') mapPage();
-  else if (h === 'about') about();
-  else if (h === 'method') methodPage();
-  else if (h === 'feedback') feedbackPage();
-  else if (h === 'caveats') caveatsPage();
-  else if (h === 'sources') sourcesPage();
-  else if (h === 'providers') providersPage();
-  else if (h === 'glossary') glossaryPage();
-  else if (h === 'download') downloadPage();
-  else if (h === 'opportunities') opportunities();
-  else if ((m = h.match(/^opportunities-([a-z0-9]+)$/))) opportunities(m[1]);
-  else if ((m = h.match(/^opp-([a-z0-9-]+)$/))) oppDetail(m[1]);
-  else if (h === 'plan' || h.startsWith('plan?')) { planFromHash(h); planPage(); }
-  else if (h === 'shortlist' || h.startsWith('shortlist?')) { slFromHash(h); shortlistPage(); }
-  else if (h === 'compare' || h.startsWith('compare?')) { cmpFromHash(h); comparePage(); }
-  else if (h === 'quality' || h.startsWith('quality?')) { qtFromHash(h); qualityPage(); }
-  else if (h === 'search' || h.startsWith('search?')) { searchFromHash(h); searchPage(); }
-  else if (h === '' || h === 'home') homePage();
-  else ranking();
-  const otab = document.getElementById('tab-opportunities');
-  if (otab) otab.setAttribute('href', PATHS ? '/opportunities' : '#opportunities');
-  const tab = missing !== undefined ? '' : h.startsWith('opp') ? 'opportunities' : h.startsWith('plan') || h.startsWith('shortlist') ? 'plan' : h === 'compare' || h.startsWith('compare?') ? 'compare' : h === 'quality' || h.startsWith('quality?') ? 'quality' : ['charts', 'map', 'about', 'feedback'].includes(h) ? h : ['providers', 'download', 'glossary', 'method', 'caveats', 'sources'].includes(h) || h === 'search' || h.startsWith('search?') ? 'about' : h === 'ranking' || h.startsWith('ranking?') ? 'ranking' : h === '' || h === 'home' ? 'home' : '';
+  const view = missing !== undefined ? nothingAt(missing) : viewAt(h);
+  view.draw();
+  markTabs(view, h);
   tipHide();
-  const lm = h.match(/^lang-([a-z0-9]+)$/), TT = { map: 'Map', charts: 'Charts', opportunities: 'Opportunities', plan: 'Plan', compare: 'Compare', quality: 'Quality', about: 'About', search: 'Search guide', providers: 'For providers', download: 'Download the database', glossary: 'Glossary', method: 'How it works', caveats: 'Caveats', sources: 'Sources', feedback: 'Feedback' };
-  const titleKey = ['providers', 'download', 'glossary', 'method', 'caveats', 'sources', 'feedback'].includes(h) ? h : (h === 'search' || h.startsWith('search?')) ? 'search' : tab;
-  document.title = missing !== undefined || (lm && !BY[lm[1]]) ? 'Not found · Language Technology Development Index'
-    : lm && BY[lm[1]] ? `${BY[lm[1]].name}: language technology support · LTDI`
-    : TT[titleKey] ? `${TT[titleKey]} · Language Technology Development Index` : 'Language Technology Development Index';
+  document.title = view.whole ? view.title : view.title ? `${view.title} · ${HOME_TITLE}` : HOME_TITLE;
   countView();
-  for (const t of ['home', 'ranking', 'map', 'charts', 'opportunities', 'plan', 'compare', 'quality', 'about', 'feedback']) {
-    const a = document.getElementById('tab-' + t);
-    if (a) t === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
-  }
-  const page = h === 'search' || h.startsWith('search?') ? 'search' : h;
-  for (const a of document.querySelectorAll('#aboutmenu a[id^="page-"]')) a.id === 'page-' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
-  for (const d of document.querySelectorAll('details.tools')) d.removeAttribute('open');  // a page chosen: the menus shut
   typeExamples();
   window.scrollTo(0, 0);
   if (wasRouted && document.activeElement !== $('#go')) $('#view').focus({ preventScroll: true });

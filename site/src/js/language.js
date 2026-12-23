@@ -643,104 +643,122 @@ const panelTitle = title => `<button type="button" class="lp-close" aria-expande
 const EFFORT_NAME = { S: 'Small', M: 'Medium', L: 'Large', XL: 'Very large' };
 const oppIcons = os => os.length ? `<span class="lp-icons">${os.map(o => `<span class="lp-ic e${esc(o.size)}" title="${esc(o.short || o.title)}: ${(EFFORT_NAME[o.size] || '').toLowerCase()} effort">${TICON[o.technology] || ''}</span>`).join('')}</span>` : '';
 // Technology's closed tile shows what's offered and how good, as the Ranking does; Data's, its score's bar
-function dimPanel(l, key, color) {
-  const d = l.dimensions[key], facts = DATA.facts[l.code] || {}, cfg = CFG[key];
-  let body = '', provMenu = '', nTiles = 0;
-  if (key === 'tech') {
-    // a menu of the providers with a tile on the page, as on the other views: choosing one highlights its tiles
-    const onPage = new Set(Object.entries(cfg.technologies).flatMap(([tk, t]) => t.indicator ? [] : techIds(t, tk, facts)).map(id => (SVC[id] || [])[2]));
-    provMenu = `<select id="lpsel" aria-label="Highlight a provider"${techOpen.size ? '' : ' class="off"'}><option value="">All providers</option>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
-      `<option value="${k}"${provFocus === k ? ' selected' : ''}>${esc(PROV[k])}</option>`).join('')}</select>`;
-    const tiles = {};
-    const enc = facts.script_encoded, noto = facts.font_noto, uni = !!(enc && enc.value), uopen = techOpen.has('unicode');
-    const uv = (uni ? 0.5 : 0) + (noto && noto.value ? 0.5 : 0);
-    tiles.unicode = `<div class="dtile tk${uopen ? ' open' : ''}" data-tk="unicode">
-        <button type="button" class="dt-btn" aria-expanded="${uopen}" aria-controls="td-unicode">
-        <span class="dt-h"><span class="pv-i ${uni ? 'on' : 'off'}">${TICON.unicode}<span class="sr">${uni ? 'Encoded' : 'Not encoded'}</span></span><b>Unicode and fonts</b><span class="dt-v">${uv.toFixed(2)}</span></span>
-        <small>${!uni ? 'Script not encoded' : noto && noto.value ? 'Encoded, Noto font' : 'Encoded, no Noto font'}</small>${bar(uv)}</button>
-        <div class="dt-body" id="td-unicode"${uopen ? '' : ' hidden'}><div class="tiles">${unicodeTile(enc)}${notoTile(noto)}</div></div></div>`;
-    for (const [tk, t] of Object.entries(cfg.technologies)) {
-      const s = d.indicators[tk], sv = s == null ? '–' : s.toFixed(2);
-      const ids = t.indicator ? [] : techIds(t, tk, facts), rated = tk !== 'llm' && DATA.quality_order.includes(tk) && (l.quality[tk] === 'na' ? 'na' : true);
-      const tile = id => svcTile(id, facts, l, rated);
-      const bench = ids.filter(id => MEASURED_IDS.has(id) && (facts[id] || facts[INTO_ENGLISH[id]]));
-      const svcs = t.indicator ? localeTile(facts[t.indicator]) + (t.also ? sldrTile(facts[t.also.indicator]) : '')
-        : ids.filter(id => !bench.includes(id)).map(tile).join('');
-      const open = techOpen.has(tk);
-      // the test sets its services' figures come from, over them
-      const sets = [...new Set(ids.filter(id => l.qm[id]).map(id => l.qm[id][4]))].sort();
-      // LLMs: on the tile's one line after what's offered, where it fits; and opened, what open models' tokenizers spend on the language, as a multiple of English (not scored), the median and each tokenizer
-      const tr = tk === 'llm' && facts.token_ratio, times = v => `${v.toFixed(v < 10 ? 1 : 0)}× English`;
-      const tokens = tr && tr.value ? `<p class="prov-sub">Median token cost: ${times(tr.value)}</p><div class="tiles">${((l.pt || {}).token_ratio || [])
-        .map(([name, v, url]) => partTile(name, times(v), url, tr.source)).join('')}</div>` : '';
-      // the tile: the score top right, what's offered and the bar; a click opens it across its grid's first row, with the
-      // services it rests on, and the other tiles move down beneath it
-      tiles[tk] = (`<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
+// The technology panel's tiles. Each has the score top right, what's offered and the bar; a click opens it across
+// its grid's first row, with the services it rests on, and the other tiles move down beneath it
+function unicodeTechTile(facts) {
+  const enc = facts.script_encoded, noto = facts.font_noto, uni = !!(enc && enc.value), font = !!(noto && noto.value), open = techOpen.has('unicode');
+  const score = (uni ? 0.5 : 0) + (font ? 0.5 : 0);
+  return [score, `<div class="dtile tk${open ? ' open' : ''}" data-tk="unicode">
+        <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-unicode">
+        <span class="dt-h"><span class="pv-i ${uni ? 'on' : 'off'}">${TICON.unicode}<span class="sr">${uni ? 'Encoded' : 'Not encoded'}</span></span><b>Unicode and fonts</b><span class="dt-v">${score.toFixed(2)}</span></span>
+        <small>${!uni ? 'Script not encoded' : font ? 'Encoded, Noto font' : 'Encoded, no Noto font'}</small>${bar(score)}</button>
+        <div class="dt-body" id="td-unicode"${open ? '' : ' hidden'}><div class="tiles">${unicodeTile(enc)}${notoTile(noto)}</div></div></div>`];
+}
+// What open models' tokenizers spend on the language, as a multiple of English (not scored): the median on the
+// LLMs tile's one line, where it fits, and each tokenizer's in the opened tile
+const timesEnglish = v => `${v.toFixed(v < 10 ? 1 : 0)}× English`;
+function tokenTiles(l, ratio) {
+  if (!ratio || !ratio.value) return '';
+  return `<p class="prov-sub">Median token cost: ${timesEnglish(ratio.value)}</p><div class="tiles">${((l.pt || {}).token_ratio || [])
+    .map(([name, v, url]) => partTile(name, timesEnglish(v), url, ratio.source)).join('')}</div>`;
+}
+function techTile(l, tk, t, score, facts) {
+  const ids = t.indicator ? [] : techIds(t, tk, facts), rated = tk !== 'llm' && DATA.quality_order.includes(tk) && (l.quality[tk] === 'na' ? 'na' : true);
+  const tile = id => svcTile(id, facts, l, rated);
+  const bench = ids.filter(id => MEASURED_IDS.has(id) && (facts[id] || facts[INTO_ENGLISH[id]]));
+  const svcs = t.indicator ? localeTile(facts[t.indicator]) + (t.also ? sldrTile(facts[t.also.indicator]) : '')
+    : ids.filter(id => !bench.includes(id)).map(tile).join('');
+  const open = techOpen.has(tk), ratio = tk === 'llm' && facts.token_ratio;
+  // the test sets its services' figures come from, over them
+  const sets = [...new Set(ids.filter(id => l.qm[id]).map(id => l.qm[id][4]))].sort();
+  return `<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
         <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-${tk}">
-        <span class="dt-h">${stateIcon(l, tk)}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${sv}</span></span>
-        ${statusLine(techStatus(l, tk, t, facts), tr && tr.value ? ` · ${times(tr.value)} tokens` : '', l.quality[tk])}${s == null ? '' : bar(s)}</button>
-        <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}${sets.length ? `<p class="prov-sub">Tested on ${esc(sets.join(' and '))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${benchTiles(bench, l, tile)}</div>` : ''}${tokens}</div></div>`);
-    }
-    nTiles = Object.keys(tiles).length;
-    body += TECH_GROUPS.map(([g, name]) => {
-      const keys = [...Object.keys(cfg.technologies).filter(tk => (cfg.technologies[tk].group || 'capabilities') === g), ...(g === 'foundations' ? ['unicode'] : [])];
-      const v = groupScore(d, g, uv);
-      return `<p class="prov-sub tgh"><span>${name}</span>${v == null ? '' : `<span class="tgv">${groupBand(v)}</span>`}</p>${tileRows(keys.map(tk => tiles[tk]))}`;
-    }).join('');
-  } else {
-    const dtiles = [];
-    const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };
-    const inds = Object.entries(cfg.indicators).sort(([a], [b]) => rank(a) - rank(b));
-    for (const [ik, spec] of inds) {
-      const f = facts[ik], n = d.indicators[ik];
-      // web text comes from FineWeb-2, MADLAD-400 or HPLT 3.0, whichever holds most: the label names the one counted
-      const name = ik === 'web_text_words' && f && f.source && ik in facts && f.source !== 'FineWeb' ? `Web text (${f.source.replace(' (clean)', '')} words)` : spec.label;
-      // on one line: the label without its bracketed source or unit, which the link's page gives
-      const short = name.replace(/ \(.*\)$/, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'Hugging Face datasets');
-      // the whole tile links to the source: the label's link reaches across it (.dt-link)
-      // its name read with the figure ("Web text, 1.2B words"), as the tile shows them
-      const lab = f && tileUrl(ik, f, l.code) ? `<a class="dt-link" href="${safeUrl(tileUrl(ik, f, l.code))}" target="_blank" rel="noopener" aria-label="${esc(`${short}, ${tileValue(f)}`)}">${esc(short)}</a>` : esc(short);
-      const nb = spec.narrowed_by && facts[spec.narrowed_by];  // e.g. how much of the web text is from Bible sites
-      const narrow = nb && nb.value >= 0.1 && f && f.value
-        ? `<div class="missing">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
-      // a measure made of several parts opens, like a technology, into them, each linking to its source
-      const parts = measureParts(l, ik, facts);
-      if (parts.length) {
-        const open = dataOpen.has(ik);
-        dtiles.push(`<div class="dtile tk dk${open ? ' open' : ''}" data-dk="${ik}">
-        <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="dd-${ik}"><span class="dt-h">${DICON[ik] || ''}<b>${esc(tileValue(f))}</b></span><small>${esc(short)}</small>${narrow}
-        ${n == null ? '' : bar(n)}</button>
-        <div class="dt-body" id="dd-${ik}"${open ? '' : ' hidden'}><div class="tiles">${parts.join('')}</div></div></div>`);
-      } else dtiles.push(`<div class="dtile"><span class="dt-h">${DICON[ik] || ''}<b>${esc(tileValue(f))}</b></span><small>${lab}</small>${narrow}
-        ${n == null ? '' : bar(n)}</div>`);
-    }
-    // recordings nobody has transcribed: they order the lowest languages but aren't scored
-    const ut = facts.untranscribed_hours;
-    if (ut && ut.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.untranscribed_hours}<b>${fmtMinutes(ut.value)}</b></span>
-        <small><a class="dt-link" href="${safeUrl(ut.url)}" target="_blank" rel="noopener" aria-label="${esc(`Untranscribed speech, ${fmtMinutes(ut.value)}`)}">Untranscribed speech</a></small><div class="missing">Not scored</div></div>`);
-    const ms = facts.massive_utterances;
-    if (ms && ms.value) dtiles.push(`<div class="dtile"><span class="dt-h">${DICON.massive_utterances}<b>${big(ms.value)} requests</b></span>
-        <small><a class="dt-link" href="${safeUrl(viewUrl(ms.url.split(' ')[0]))}" target="_blank" rel="noopener" aria-label="Voice assistant data, ${big(ms.value)} requests">Voice assistant data</a></small><div class="missing">Not scored</div></div>`);
-    const doc = l.doc || {};
-    const dlinks = [];
-    // each resource as a data tile: its icon, a figure, and what it is, linking to it
-    const docTile = (icon, head, what, url) => dlinks.push(`<div class="dtile"><span class="dt-h">${DOC_ICON[icon]}<b>${esc(head)}</b></span>
-      <small><a class="dt-link" href="${safeUrl(url)}" target="_blank" rel="noopener" aria-label="${esc(`${what}, ${head}`)}">${esc(what)}</a></small></div>`);
-    const n = (x, one, many) => `${big(x)} ${x === 1 ? one : many}`;
-    if (doc.med_label && l.glottocode) docTile('grammar', doc.med_label.replace(/ \(.*\)$/, ''), "Glottolog's fullest source", `https://glottolog.org/resource/languoid/id/${encodeURIComponent(l.glottocode)}`);
-    if (doc.lexibank) docTile('words', n(doc.lexibank[0], 'concept', 'concepts'), `Lexibank: ${n(doc.lexibank[1], 'wordlist', 'wordlists')}`, 'https://lexibank.clld.org/');
-    if (doc.wals) docTile('typology', doc.wals[1] ? n(doc.wals[1], 'feature', 'features') : 'Typology', 'WALS typology data', `https://wals.info/languoid/lect/wals_code_${encodeURIComponent(doc.wals[0])}`);
-    if (doc.grambank) docTile('grammar_features', n(doc.grambank[1], 'feature', 'features'), 'Grambank grammar', `https://grambank.clld.org/languages/${encodeURIComponent(doc.grambank[0])}`);
-    if (doc.phoible) docTile('sounds', n(doc.phoible[1], 'phoneme', 'phonemes'), 'PHOIBLE sound system', `https://phoible.org/languages/${encodeURIComponent(doc.phoible[0])}`);
-    if (doc.unimorph) docTile('forms', doc.unimorph[1] ? n(doc.unimorph[1], 'form', 'forms') : 'Morphology', 'UniMorph word forms', `https://github.com/unimorph/${encodeURIComponent(doc.unimorph[0])}`);
-    if (l.iso_639_3) docTile('archives', 'Archives', 'OLAC catalogue search', `http://www.language-archives.org/language/${encodeURIComponent(l.iso_639_3)}`);
-    const docExtra = dlinks.length ? `<p class="prov-sub">Linguistic documentation</p><div class="dgrid">${dlinks.join('')}</div>` : '';
-    body += tileRows(dtiles, 'dgrid', docExtra);
+        <span class="dt-h">${stateIcon(l, tk)}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${score == null ? '–' : score.toFixed(2)}</span></span>
+        ${statusLine(techStatus(l, tk, t, facts), ratio && ratio.value ? ` · ${timesEnglish(ratio.value)} tokens` : '', l.quality[tk])}${score == null ? '' : bar(score)}</button>
+        <div class="dt-body" id="td-${tk}"${open ? '' : ' hidden'}>${t.help ? `<p class="tech-help">${esc(t.help.replace('{name}', l.name))}</p>` : ''}${sets.length ? `<p class="prov-sub">Tested on ${esc(sets.join(' and '))}</p>` : ''}<div class="tiles">${svcs}</div>${bench.length ? `<p class="prov-sub">Benchmarks</p><div class="tiles">${benchTiles(bench, l, tile)}</div>` : ''}${tokenTiles(l, ratio)}</div></div>`;
+}
+// The menu of the providers with a tile on the page, as on the other views: choosing one highlights its tiles
+function provMenu(facts) {
+  const onPage = new Set(Object.entries(CFG.tech.technologies).flatMap(([tk, t]) => t.indicator ? [] : techIds(t, tk, facts)).map(id => (SVC[id] || [])[2]));
+  return `<select id="lpsel" aria-label="Highlight a provider"${techOpen.size ? '' : ' class="off"'}><option value="">All providers</option>${PROV_ORDER.filter(k => onPage.has(k)).map(k =>
+    `<option value="${k}"${provFocus === k ? ' selected' : ''}>${esc(PROV[k])}</option>`).join('')}</select>`;
+}
+function techPanel(l, color) {
+  const d = l.dimensions.tech, facts = DATA.facts[l.code] || {}, techs = Object.entries(CFG.tech.technologies);
+  const [encoded, unicode] = unicodeTechTile(facts);
+  const tiles = { unicode, ...Object.fromEntries(techs.map(([tk, t]) => [tk, techTile(l, tk, t, d.indicators[tk], facts)])) };
+  const body = TECH_GROUPS.map(([g, name]) => {
+    const keys = [...techs.filter(([, t]) => (t.group || 'capabilities') === g).map(([tk]) => tk), ...(g === 'foundations' ? ['unicode'] : [])];
+    const v = groupScore(d, g, encoded);
+    return `<p class="prov-sub tgh"><span>${name}</span>${v == null ? '' : `<span class="tgv">${groupBand(v)}</span>`}</p>${tileRows(keys.map(tk => tiles[tk]))}`;
+  }).join('');
+  const menu = provMenu(facts), focus = provFocus && menu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : '';
+  return dimPanel('tech', color, d.score, {
+    cls: ' techdim' + focus, face: techIcons(l) + techKey(l), body,
+    tools: `${menu}<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(tiles).length ? 'Hide all' : 'Show all'}</button>`,
+  });
+}
+
+// The data panel's tiles: one for each measure
+// web text comes from FineWeb-2, MADLAD-400 or HPLT 3.0, whichever holds most: the label names the one counted. On one
+// line: without its bracketed source or unit, which the link's page gives
+const measureName = (ik, spec, f) => (ik === 'web_text_words' && f && f.source && f.source !== 'FineWeb' ? `Web text (${f.source.replace(' (clean)', '')} words)` : spec.label)
+  .replace(/ \(.*\)$/, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'Hugging Face datasets');
+function measureTile(l, ik, spec, score, facts) {
+  const f = facts[ik], name = measureName(ik, spec, f), url = f && tileUrl(ik, f, l.code), scoreBar = score == null ? '' : bar(score);
+  const nb = spec.narrowed_by && facts[spec.narrowed_by];  // e.g. how much of the web text is from Bible sites
+  const narrow = nb && nb.value >= 0.1 && f && f.value
+    ? `<div class="missing">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
+  const head = `<span class="dt-h">${DICON[ik] || ''}<b>${esc(tileValue(f))}</b></span>`;
+  // a measure made of several parts opens, like a technology, into them, each linking to its source
+  const parts = measureParts(l, ik, facts);
+  if (parts.length) {
+    const open = dataOpen.has(ik);
+    return `<div class="dtile tk dk${open ? ' open' : ''}" data-dk="${ik}">
+        <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="dd-${ik}">${head}<small>${esc(name)}</small>${narrow}
+        ${scoreBar}</button>
+        <div class="dt-body" id="dd-${ik}"${open ? '' : ' hidden'}><div class="tiles">${parts.join('')}</div></div></div>`;
   }
-  // the panel's score and bar, then a tile for each technology or measure, five across at full width
-  const open = panelOpen.has(key);
-  return `<section class="dim lpanel${open ? ' open' : ''}${key === 'tech' ? ' techdim' : ''}${key === 'tech' && provFocus && provMenu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : ''}" data-panel="${key}" style="--c:var(${color})">
-    ${panelFace(CFG[key].label, d.score.toFixed(2), key === 'tech' ? techIcons(l) + techKey(l) : bar(d.score), open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(CFG[key].label)}</h3>${provMenu}${key === 'tech' ? `<button type="button" class="chip xall" data-xall>${techOpen.size === nTiles ? 'Hide all' : 'Show all'}</button>` : ''}<span class="hs">${d.score.toFixed(2)}</span></div></div>
+  return `<div class="dtile">${head}<small>${url ? tileLink(name, tileValue(f), url) : esc(name)}</small>${narrow}
+        ${scoreBar}</div>`;
+}
+// The whole tile links to the source: the label's link reaches across it (.dt-link), its name read with the figure
+// ("Web text, 1.2B words"), as the tile shows them
+const tileLink = (name, figure, url) => `<a class="dt-link" href="${safeUrl(url)}" target="_blank" rel="noopener" aria-label="${esc(`${name}, ${figure}`)}">${esc(name)}</a>`;
+const unscoredTile = (icon, figure, name, url) => `<div class="dtile"><span class="dt-h">${DICON[icon]}<b>${figure}</b></span>
+        <small>${tileLink(name, figure, url)}</small><div class="missing">Not scored</div></div>`;
+// Dictionaries, grammars and databases, for reference: each a tile with its icon, a figure, and what it is, linking to it
+function docTiles(l) {
+  const doc = l.doc || {}, out = [], enc = encodeURIComponent, n = (x, one, many) => `${big(x)} ${x === 1 ? one : many}`;
+  const add = (icon, head, what, url) => out.push(`<div class="dtile"><span class="dt-h">${DOC_ICON[icon]}<b>${esc(head)}</b></span>
+      <small><a class="dt-link" href="${safeUrl(url)}" target="_blank" rel="noopener" aria-label="${esc(`${what}, ${head}`)}">${esc(what)}</a></small></div>`);
+  if (doc.med_label && l.glottocode) add('grammar', doc.med_label.replace(/ \(.*\)$/, ''), "Glottolog's fullest source", `https://glottolog.org/resource/languoid/id/${enc(l.glottocode)}`);
+  if (doc.lexibank) add('words', n(doc.lexibank[0], 'concept', 'concepts'), `Lexibank: ${n(doc.lexibank[1], 'wordlist', 'wordlists')}`, 'https://lexibank.clld.org/');
+  if (doc.wals) add('typology', doc.wals[1] ? n(doc.wals[1], 'feature', 'features') : 'Typology', 'WALS typology data', `https://wals.info/languoid/lect/wals_code_${enc(doc.wals[0])}`);
+  if (doc.grambank) add('grammar_features', n(doc.grambank[1], 'feature', 'features'), 'Grambank grammar', `https://grambank.clld.org/languages/${enc(doc.grambank[0])}`);
+  if (doc.phoible) add('sounds', n(doc.phoible[1], 'phoneme', 'phonemes'), 'PHOIBLE sound system', `https://phoible.org/languages/${enc(doc.phoible[0])}`);
+  if (doc.unimorph) add('forms', doc.unimorph[1] ? n(doc.unimorph[1], 'form', 'forms') : 'Morphology', 'UniMorph word forms', `https://github.com/unimorph/${enc(doc.unimorph[0])}`);
+  if (l.iso_639_3) add('archives', 'Archives', 'OLAC catalogue search', `http://www.language-archives.org/language/${enc(l.iso_639_3)}`);
+  return out;
+}
+function dataPanel(l, color) {
+  const d = l.dimensions.data, facts = DATA.facts[l.code] || {};
+  const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };
+  const tiles = Object.entries(CFG.data.indicators).sort(([a], [b]) => rank(a) - rank(b)).map(([ik, spec]) => measureTile(l, ik, spec, d.indicators[ik], facts));
+  // recordings nobody has transcribed: they order the lowest languages but aren't scored
+  const ut = facts.untranscribed_hours, ms = facts.massive_utterances;
+  if (ut && ut.value) tiles.push(unscoredTile('untranscribed_hours', fmtMinutes(ut.value), 'Untranscribed speech', ut.url));
+  if (ms && ms.value) tiles.push(unscoredTile('massive_utterances', `${big(ms.value)} requests`, 'Voice assistant data', viewUrl(ms.url.split(' ')[0])));
+  const docs = docTiles(l);
+  const body = tileRows(tiles, 'dgrid', docs.length ? `<p class="prov-sub">Linguistic documentation</p><div class="dgrid">${docs.join('')}</div>` : '');
+  return dimPanel('data', color, d.score, { face: bar(d.score), body });
+}
+
+// A dimension's panel: its score and bar (or icons), then a tile for each technology or measure, five across at full width
+function dimPanel(key, color, score, { cls = '', face, tools = '', body }) {
+  const open = panelOpen.has(key), label = CFG[key].label;
+  return `<section class="dim lpanel${open ? ' open' : ''}${cls}" data-panel="${key}" style="--c:var(${color})">
+    ${panelFace(label, score.toFixed(2), face, open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(label)}</h3>${tools}<span class="hs">${score.toFixed(2)}</span></div></div>
     <div class="dim-body">${body}</div></div></section>`;
 }
 
@@ -1031,7 +1049,7 @@ export async function language(code) {
     </div>
     <div class="ipanels">${peoplePanel(l)}${voicePanel(l)}${placePanel(l)}</div>
     <div class="lpanels">${PANEL_ORDER.filter(k => !panelOpen.has(k)).concat(PANEL_ORDER.filter(k => panelOpen.has(k)))
-      .map(k => k === 'opps' ? oppPanel(l) : dimPanel(l, k, DIMS.find(d => d[0] === k)[2])).join('')}</div>
+      .map(k => { const color = (DIMS.find(d => d[0] === k) || [])[2]; return k === 'opps' ? oppPanel(l) : k === 'tech' ? techPanel(l, color) : dataPanel(l, color); }).join('')}</div>
     ${sourcesPanel(l)}
     <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${l.name} [${l.code}] `)}&language=${encodeURIComponent(`${l.name} [${l.code}]`)}" target="_blank" rel="noopener">report a correction on GitHub</a>.</p>`;
   bindMiniMap(l);

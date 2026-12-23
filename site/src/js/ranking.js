@@ -362,57 +362,58 @@ const rankKey = () => provider === 'All'
   : `<span><span class="pv-i on">${TICON.tts}</span>Offered</span>
       <span><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
       <span><span class="pv-i na">${TICON.tts}</span>No service</span>`;
-export function ranking() {
-  $('#view').innerHTML = `<div class="controls">
-      ${filterBar('')}
-      <span id="techwrap">${techPicker()}</span>
-      ${providerSelect('rpsel')}
-      <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
-    </div>
-    <div class="tablebox"><table class="ranktab">
-      <thead><tr id="rankhead"></tr></thead>
-      <tbody id="rows"></tbody>
-    </table></div>
-    <div id="rankmore"></div>
-`;
-  // on the totals line under the bar: the key, in a drop-down, then the switch and the download at its end
-  $('#totmore').innerHTML = `<details class="keydrop hide-sm"><summary>Key${CHEV}</summary><div class="keypop">
-      <span class="kt">Technologies</span><span class="kv tkey">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</span>
-      <span class="kt" id="rkeyt">${rankKeyTitle()}</span><span class="kv" id="rkey">${rankKey()}</span>
-      <span class="kt">Quality</span><span class="kv">${['good', 'fair', 'low'].map(qualityMark).join('')}</span></div></details>
-    <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
-    <button type="button" class="dlink hide-sm" id="rk-csv">Download CSV</button>`;
-  let drawn = 0, inTable = [];
-  const draw = async () => {
-    const seq = ++drawn;
-    if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
-    if (seq !== drawn || !document.getElementById('rows')) return;  // a later change has drawn already, or another view
-    const q = query.trim(), near = q && !LANGS.some(l => matches(l, q)) ? new Set(nearNames(q, LANGS).map(x => x.l)) : null;  // a misspelt name: the nearest
-    const all = LANGS.filter(l => inView(l) && inTech(l)
-      && (!showGaps || gapCount(l) > 0) && (!q || (near ? near.has(l) : matches(l, q))));  // a red or pale icon; ordered as on the Opportunities tab
-    if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size || spkMin || spkMax ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
-    const [, val, natural] = SORTS[sortBy], dir = sortDir;
-    all.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * dir; });
-    inTable = all; drawTotals(all);
-    $('#resetf').hidden = !anyFilter() && !techRules.size && provider === 'All' && !showGaps && !q;
-    $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey(); $('#rkeyt').innerHTML = rankKeyTitle();
-    const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
-    $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button type="button" class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
-      + `<button type="button" class="chip more" id="rankall">Show all ${all.length.toLocaleString()}</button>` : '';
-    const btn = $('#rankall'); if (btn) btn.onclick = () => { rankAll = true; draw(); };
-    const more = $('#rank100'); if (more) more.onclick = () => { rankShown += RANK_PAGE; draw(); };
-    $('#rows').innerHTML = rows.map(l => `
+function rankRow(l, q) {
+  const spk = vSpk(l), on = vOn(l), alt = altHit(l, q), why = rankTitle(l);
+  return `
       <tr data-code="${l.code}">
-        <td class="rank"${rankTitle(l) ? ` title="${esc(rankTitle(l))}"` : ''}>${rankLabel(l)}</td>
-        <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><a class="lname" href="${LH(l.code)}">${esc(l.name)}</a><div class="auto">${altHit(l, q) ? esc(altHit(l, q)) : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
-        <td class="num hide-nar">${people(vSpk(l))}</td>
-        <td class="num hide-sm">${people(vOn(l))}${vOn(l) && vSpk(l) ? ` <span class="pct p${pctBand(vOn(l) / vSpk(l))}">(${Math.round(vOn(l) / vSpk(l) * 100)}%)</span>` : ''}</td>
+        <td class="rank"${why ? ` title="${esc(why)}"` : ''}>${rankLabel(l)}</td>
+        <td class="c-name" title="${esc(l.name)}${l.autonym && l.autonym !== l.name ? ' · ' + esc(l.autonym) : ''}"><a class="lname" href="${LH(l.code)}">${esc(l.name)}</a><div class="auto">${alt ? esc(alt) : esc(l.autonym !== l.name ? l.autonym : '')} <span class="code">[${l.code}]</span></div></td>
+        <td class="num hide-nar">${people(spk)}</td>
+        <td class="num hide-sm">${people(on)}${on && spk ? ` <span class="pct p${pctBand(on / spk)}">(${Math.round(on / spk * 100)}%)</span>` : ''}</td>
         <td class="num hide-sm score"${l.raw ? ` title="${esc(rawText(l))}"` : ''}>${l.ltdi.toFixed(3)}</td>
         <td class="c-tier hide-tab">${tierChip(l)}</td>
         <td class="hide-sm">${gapsCell(l)}</td>
-      </tr>`).join('') || `<tr><td colspan="7">${query ? `No language matches “${esc(query)}”${esc(notHere())}.` : 'No languages match these filters.'}</td></tr>`;
-  };
-  draw();
+      </tr>`;
+}
+
+// The languages the filters and the search leave in, in the order chosen
+function rankedLanguages(q) {
+  const near = q && !LANGS.some(l => matches(l, q)) ? new Set(nearNames(q, LANGS).map(x => x.l)) : null;  // a misspelt name: the nearest
+  const ls = LANGS.filter(l => inView(l) && inTech(l)
+    && (!showGaps || gapCount(l) > 0) && (!q || (near ? near.has(l) : matches(l, q))));  // a red or pale icon; ordered as on the Opportunities tab
+  if (!sortChosen) { sortBy = showGaps ? 'gaps' : countrySel.size || regionSel.size || spkMin || spkMax ? 'speakers' : 'rank'; sortDir = SORTS[sortBy][2]; }
+  const val = SORTS[sortBy][1];
+  return ls.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a.rank ?? 1e9) - (b.rank ?? 1e9)) * sortDir; });
+}
+
+let rankDrawn = 0, inTable = [];  // the last drawing begun, and the languages in the table
+async function drawRanking() {
+  const seq = ++rankDrawn;
+  if (showGaps || provider !== 'All') await rankOppData();  // the opportunities behind the last column
+  if (seq !== rankDrawn || !document.getElementById('rows')) return;  // a later change has drawn already, or another view
+  const q = query.trim(), all = inTable = rankedLanguages(q);
+  drawTotals(all);
+  $('#resetf').hidden = !anyFilter() && !techRules.size && provider === 'All' && !showGaps && !q;
+  $('#rankhead').innerHTML = rankHead(); $('#rkey').innerHTML = rankKey(); $('#rkeyt').innerHTML = rankKeyTitle();
+  const rows = rankAll ? all : all.slice(0, rankShown);  // a search shows its matches a page at a time too
+  $('#rankmore').innerHTML = rows.length < all.length ? (all.length - rows.length > RANK_PAGE ? `<button type="button" class="chip more" id="rank100">Show ${RANK_PAGE} more</button> ` : '')
+    + `<button type="button" class="chip more" id="rankall">Show all ${all.length.toLocaleString()}</button>` : '';
+  const btn = $('#rankall'); if (btn) btn.onclick = () => { rankAll = true; drawRanking(); };
+  const more = $('#rank100'); if (more) more.onclick = () => { rankShown += RANK_PAGE; drawRanking(); };
+  $('#rows').innerHTML = rows.map(l => rankRow(l, q)).join('')
+    || `<tr><td colspan="7">${query ? `No language matches “${esc(query)}”${esc(notHere())}.` : 'No languages match these filters.'}</td></tr>`;
+}
+
+// The table as a CSV: every language the filters leave in, in the table's order
+function rankingCsv() {
+  const techs = Object.keys(CFG.tech.technologies);
+  return csvText([['rank', 'name', 'autonym', 'code', 'speakers', 'speakers_online', 'ltdi', 'technology', 'data', 'tier', 'family', 'scripts', ...techs, ...DATA.quality_order.map(t => `${t}_quality`)],
+    ...inTable.map(l => [l.rank ?? '', l.name, l.autonym || '', l.code, Math.round(vSpk(l) || 0) || '', Math.round(vOn(l) || 0) || '', l.ltdi.toFixed(3),
+      l.dimensions.tech.score.toFixed(3), l.dimensions.data.score.toFixed(3), tierOf(l)[1], famName(l), l._sc.join(' '), ...techs.map(t => l.levels[t] || ''), ...DATA.quality_order.map(t => l.quality[t] ? qualityName(l.quality[t]) : '')])]);
+}
+
+function wireRankFilters() {
+  const draw = drawRanking;
   setRefilter(() => ranking());
   // a region choice changes the countries offered, so the country drop-down is drawn again too
   wireMsel('regwrap', regionPicker, regionSel, REGIONS.length, () => { $('#ctrywrap').innerHTML = countryPicker(); wireCountries('ctrywrap', draw); draw(); });
@@ -434,17 +435,14 @@ export function ranking() {
   // a provider has no open-source-only state: the technology menu's key and steps follow it
   $('#rpsel').onchange = e => { setProvider(e.target.value); $('#techwrap').innerHTML = techPicker(); wireTech(draw); draw(); };
   $('#gapsw').onchange = e => { showGaps = e.target.checked; draw(); };
-  // every language the filters leave in, in the table's order
-  $('#rk-csv').onclick = () => {
-    const techs = Object.keys(CFG.tech.technologies);
-    download(csvText([['rank', 'name', 'autonym', 'code', 'speakers', 'speakers_online', 'ltdi', 'technology', 'data', 'tier', 'family', 'scripts', ...techs, ...DATA.quality_order.map(t => `${t}_quality`)],
-      ...inTable.map(l => [l.rank ?? '', l.name, l.autonym || '', l.code, Math.round(vSpk(l) || 0) || '', Math.round(vOn(l) || 0) || '', l.ltdi.toFixed(3),
-        l.dimensions.tech.score.toFixed(3), l.dimensions.data.score.toFixed(3), tierOf(l)[1], famName(l), l._sc.join(' '), ...techs.map(t => l.levels[t] || ''), ...DATA.quality_order.map(t => l.quality[t] ? qualityName(l.quality[t]) : '')])]), 'ltdi-ranking.csv');
-  };
   if (!ranking.closer) {  // once: a click elsewhere closes the drop-downs
     ranking.closer = e => document.querySelectorAll('details.msel[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
     document.addEventListener('click', ranking.closer);
   }
+}
+
+function wireRankTable() {
+  $('#rk-csv').onclick = () => download(rankingCsv(), 'ltdi-ranking.csv');
   $('#rows').onclick = async e => {
     const tr = e.target.closest('tr[data-code]'), a = e.target.closest('a');
     if (a && a.dataset.opp && tr) {  // an icon: its opportunity, or the language's page if it has none
@@ -459,8 +457,33 @@ export function ranking() {
     const k = b.dataset.sort;
     if (sortBy === k) sortDir = -sortDir; else { sortBy = k; sortDir = SORTS[k][2]; }
     sortChosen = true;
-    draw();
+    drawRanking();
     $(`#rankhead [data-sort="${k}"]`)?.focus();
   };
+}
+
+export function ranking() {
+  $('#view').innerHTML = `<div class="controls">
+      ${filterBar('')}
+      <span id="techwrap">${techPicker()}</span>
+      ${providerSelect('rpsel')}
+      <button type="button" class="reset" id="resetf" hidden>Reset filters</button>
+    </div>
+    <div class="tablebox"><table class="ranktab">
+      <thead><tr id="rankhead"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div id="rankmore"></div>
+`;
+  // on the totals line under the bar: the key, in a drop-down, then the switch and the download at its end
+  $('#totmore').innerHTML = `<details class="keydrop hide-sm"><summary>Key${CHEV}</summary><div class="keypop">
+      <span class="kt">Technologies</span><span class="kv tkey">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</span>
+      <span class="kt" id="rkeyt">${rankKeyTitle()}</span><span class="kv" id="rkey">${rankKey()}</span>
+      <span class="kt">Quality</span><span class="kv">${['good', 'fair', 'low'].map(qualityMark).join('')}</span></div></details>
+    <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
+    <button type="button" class="dlink hide-sm" id="rk-csv">Download CSV</button>`;
+  drawRanking();
+  wireRankFilters();
+  wireRankTable();
 }
 
