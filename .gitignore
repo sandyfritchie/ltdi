@@ -15,3 +15,4 @@ site/og/
 .hyperglot-cache
 site/about.html
 site/opportunities.html
+.coverage*
