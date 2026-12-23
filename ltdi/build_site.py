@@ -1007,130 +1007,151 @@ def template() -> str:
     return "\n".join(out)
 
 
-def main() -> None:
-    scores = json.loads((DATA / "scores.json").read_text(encoding="utf-8"))
-    add_census(scores)
-    from .changes import all_events
-    from .engineering import all_flags
-    from .families import paths as family_paths
-    from .glottolog import names as glottolog_names
-    eng, families, gnames = all_flags(scores["languages"]), family_paths(scores["languages"]), glottolog_names()
-    changes = all_events(scores["edition"], scores.get("history"))
-    index, details = split(scores, eng, families, gnames)
-    index["coverage"] = coverage(scores)
-    # comparison with Joshi et al.'s classes and SIL's DLS levels (tools/validate.py)
-    if (DATA / "sensitivity.json").exists():
-        index["sensitivity"] = json.loads((DATA / "sensitivity.json").read_text(encoding="utf-8"))
-    if (DATA / "validation.json").exists():
-        index["validation"] = json.loads((DATA / "validation.json").read_text(encoding="utf-8"))
-    for code, sample in udhr_samples().items():
-        if code in details:
-            details[code]["samples"] = sample
-    for code, hear in udhr_audio().items():
-        if code in details:
-            details[code]["hear"] = hear
-    if (DATA / "documentation.json").exists():
-        for code, doc in json.loads((DATA / "documentation.json").read_text(encoding="utf-8")).items():
+def _read(name: str, default=None):
+    """A data/ file's JSON, or the default where it hasn't been built."""
+    return json.loads((DATA / name).read_text(encoding="utf-8")) if (DATA / name).exists() else default
+
+
+class _DataFiles:
+    """The files the page fetches (site/data/), and a hash of them all. Facts name their source by its place in
+    the index's table, which moves between builds, so a file from one build read with the index of another links
+    to the wrong page: the page asks for its own build's (core.js: DATA.v)."""
+
+    def __init__(self):
+        self.build = hashlib.sha256()
+
+    def write(self, name: str, obj) -> int:
+        body = _dump(obj).encode()
+        self.build.update(body)
+        (SITE / "data" / name).write_bytes(body)
+        return len(body)
+
+    @property
+    def version(self) -> str:
+        return self.build.hexdigest()[:10]
+
+
+def add_page_extras(details: dict[str, dict]) -> None:
+    """What only a language's own page shows: its writing samples, recording and documentation."""
+    for key, by in (("samples", udhr_samples()), ("hear", udhr_audio()), ("doc", _read("documentation.json", {}))):
+        for code, v in by.items():
             if code in details:
-                details[code]["doc"] = doc
+                details[code][key] = v
+
+
+def write_language_files(files: _DataFiles, index: dict, details: dict[str, dict]) -> tuple[int, int]:
+    """data/lang/<n>.json, SHARD_SIZE languages in each: (how many files, their total size)."""
     out = SITE / "data" / "lang"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     shards: dict[int, dict] = {}
     for l in index["languages"]:
         shards.setdefault(l["shard"], {})[l["code"]] = details[l["code"]]
-    total = 0
-    build = hashlib.sha256()  # of every data file the page fetches, so it can ask for this build's (core.js: DATA.v)
-    for n, group in shards.items():
-        text = _dump(group)
-        build.update(text.encode())
-        total += len(text.encode())
-        (out / f"{n}.json").write_text(text, encoding="utf-8")
-    embed = _dump(details) if total <= EMBED_LIMIT else "null"
-    # detailed borders and coasts, fetched when the map is first zoomed to chosen countries
-    if (DATA / "borders.json").exists():
-        shutil.copyfile(DATA / "borders.json", SITE / "data" / "borders.json")
-        # the same, simplified for the small map on a language's page (at most 420px across an eighth of
-        # the world: a tenth of a map unit is about a third of a pixel there), a third the size
+    return len(shards), sum(files.write(f"lang/{n}.json", group) for n, group in shards.items())
+
+
+def write_borders() -> None:
+    """Detailed borders and coasts, fetched when the map is first zoomed to chosen countries; and the same,
+    simplified for the small map on a language's page (at most 420px across an eighth of the world: a tenth of
+    a map unit is about a third of a pixel there), a third the size."""
+    b = _read("borders.json")
+    if b:
         from .geo import simplify_path
-        b = json.loads((DATA / "borders.json").read_text(encoding="utf-8"))
+        shutil.copyfile(DATA / "borders.json", SITE / "data" / "borders.json")
         mini = {"countries": {k: simplify_path(v, 0.1) for k, v in b["countries"].items()}, "other": simplify_path(b["other"], 0.1)}
         (SITE / "data" / "borders_mini.json").write_text(_dump(mini), encoding="utf-8")
-    # each language's variety names, fetched for search when three letters are first typed
-    text = _dump({c: d["vn"] for c, d in sorted(details.items()) if d.get("vn")})
-    build.update(text.encode())
-    (SITE / "data" / "varnames.json").write_text(text, encoding="utf-8")
-    # each country's own top opportunities, fetched when the country filter is first used
-    text = _dump(country_opportunities(scores))
-    build.update(text.encode())
-    (SITE / "data" / "country_opportunities.json").write_text(text, encoding="utf-8")
 
-    # what changed, and when, as an Atom feed (ltdi.changes)
-    from .changes import write_feed
-    write_feed(SITE, changes, {l["code"]: l["name"] for l in scores["languages"]})
-    (SITE / "data" / "changes.json").unlink(missing_ok=True)
 
-    # one JSON file per language, with a schema, for other people's tools (ltdi.api)
-    from .api import write_api
-    write_api(SITE, scores, eng, families, gnames)
-
-    # the edition's scores, for download (written by ltdi.score: data/editions/)
-    edition = scores["edition"]
+def copy_edition(edition: str) -> None:
+    """The edition's scores, for download (written by ltdi.score: data/editions/)."""
     for name in (f"{edition}.csv", f"{edition}.json", f"{edition}-services.csv"):
         src = DATA / "editions" / name
         if src.exists():
             shutil.copyfile(src, SITE / "data" / f"ltdi-{name}")
 
-    src = template().replace("<!--__STATIC__-->", static_summary(scores))
-    # the over-time history is only for the Charts page, so it's fetched when that opens
-    # likewise the top opportunities, for the Opportunities tab,
-    # and every quality result, for the Quality tab
-    for name, text in (("history", _dump(index.pop("history", None))), ("top_opportunities", _dump(table_opps(index.pop("top_opportunities", [])))),
-                       ("quality", _dump(quality_table()))):
-        build.update(text.encode())
-        (SITE / "data" / f"{name}.json").write_text(text, encoding="utf-8")
-    # Facts name their source by its place in the index's table, which moves between builds, so a file from
-    # one build read with the index of another links to the wrong page: the page asks for its own build's
-    index["v"] = build.hexdigest()[:10]
-    # languages with neither an area nor a point on the map: their pages leave out the small map, so the
-    # space it takes is known before the map's own file (data/map.json) arrives
-    if (DATA / "world_languages.json").exists():
-        on_map = {p[0] for p in json.loads((DATA / "world_languages.json").read_text(encoding="utf-8"))}
-        if (DATA / "areas.json").exists():
-            on_map |= set(json.loads((DATA / "areas.json").read_text(encoding="utf-8")).get("paths", {}))
-        index["nomap"] = sorted(l["code"] for l in index["languages"] if l["code"] not in on_map)
-    compact(index)
-    index["home"] = home_opening(index)
-    from .pages import home_hero
-    src = src.replace("<!--__HOME__-->", home_hero(index["home"]))
-    page = src.replace("/*__DATA__*/", _dump(index).replace("</", "<\\/"))
-    page = page.replace("/*__LANGS__*/", embed.replace("</", "<\\/"))
-    if (DATA / "basemap.json").exists() and (DATA / "world_languages.json").exists():
-        areas = (DATA / "areas.json").read_text(encoding="utf-8") if (DATA / "areas.json").exists() else "null"
-        geo = '{"basemap":' + (DATA / "basemap.json").read_text(encoding="utf-8") + ',"points":' + \
-              (DATA / "world_languages.json").read_text(encoding="utf-8") + ',"areas":' + areas + '}'
-        page = page.replace("/*__MAP__*/", geo.replace("</", "<\\/"))
-        geo_text = geo
-    else:
-        page = page.replace("/*__MAP__*/", "null")
-        geo_text = "null"
-    # The preview keeps everything inline. The public site splits it into cached files (app.css, app.js,
-    # data/index.js) and small pages that load them: the home page here, a page per language at publish
-    # time (ltdi.pages)
+
+def off_the_map(index: dict) -> list[str]:
+    """Languages with neither an area nor a point on the map: their pages leave out the small map, so the
+    space it takes is known before the map's own file (data/map.json) arrives."""
+    on_map = {p[0] for p in _read("world_languages.json")} | set(_read("areas.json", {}).get("paths", {}))
+    return sorted(l["code"] for l in index["languages"] if l["code"] not in on_map)
+
+
+def map_data() -> str:
+    """The map's outlines, points and areas, as they are in data/."""
+    if not (DATA / "basemap.json").exists() or not (DATA / "world_languages.json").exists():
+        return "null"
+    text = lambda name: (DATA / name).read_text(encoding="utf-8") if (DATA / name).exists() else "null"
+    return f'{{"basemap":{text("basemap.json")},"points":{text("world_languages.json")},"areas":{text("areas.json")}}}'
+
+
+def write_pages(scores: dict, index: dict, embed: str) -> tuple[str, str, str]:
+    """The site's pages: (the home page, data/index.js, data/map.json) as written. The preview (artifact.html)
+    keeps everything inline. The public site splits it into cached files (app.css, app.js, data/index.js) and
+    small pages that load them: the home page here, a page per language at publish time (ltdi.pages)."""
+    from .pages import dataset_jsonld, home_hero, write_app, write_language_pages
+    inline = lambda text: text.replace("</", "<\\/")
+    geo, data = map_data(), _dump(index)
+    page = (template().replace("<!--__STATIC__-->", static_summary(scores)).replace("<!--__HOME__-->", home_hero(index["home"]))
+            .replace("/*__DATA__*/", inline(data)).replace("/*__LANGS__*/", inline(embed)).replace("/*__MAP__*/", inline(geo)))
     (SITE / "artifact.html").write_text(page, encoding="utf-8")
-    from .pages import dataset_jsonld, write_app, write_language_pages
     # the map's outlines, areas and points are a third of the data and only the map and language pages draw
     # them, so the public site loads them on their own (data/map.json), after the first view is drawn
-    (SITE / "data" / "map.json").write_text(geo_text, encoding="utf-8")
-    map_url = f"/data/map.json?v={hashlib.sha256(geo_text.encode()).hexdigest()[:10]}"
+    (SITE / "data" / "map.json").write_text(geo, encoding="utf-8")
+    map_url = f"/data/map.json?v={hashlib.sha256(geo.encode()).hexdigest()[:10]}"
     # as a JSON string parsed at run time, which browsers read much faster than the same object as script
     # (in single quotes: the JSON's own double quotes then need no escaping)
-    quoted = "'" + _dump(index).replace("\\", "\\\\").replace("'", "\\'") + "'"
+    quoted = "'" + data.replace("\\", "\\\\").replace("'", "\\'") + "'"
     data_js = ("window.LTDI_DATA=JSON.parse(" + quoted + ");\nwindow.LTDI_MAP_URL=" + json.dumps(map_url) + ";\nwindow.LTDI_LANGS=" + embed + ";\n")
     html = write_app(page, data_js, dataset_jsonld(scores["edition"], sum(1 for l in scores["languages"] if l.get("rank"))))
     write_language_pages()
-    print(f"wrote site/index.html ({len(html.encode()) / 1e3:.0f} KB, data/index.js {len(data_js.encode()) / 1e6:.2f} MB, data/map.json {len(geo_text.encode()) / 1e6:.2f} MB; index {len(_dump(index).encode()) / 1e6:.2f} MB, "
-          f"{len(details)} languages in {len(shards)} files, {total / 1e6:.2f} MB, {'embedded' if embed != 'null' else 'loaded on demand'})")
+    return html, data_js, geo
+
+
+def main() -> None:
+    from .api import write_api
+    from .changes import all_events, write_feed
+    from .engineering import all_flags
+    from .families import paths as family_paths
+    from .glottolog import names as glottolog_names
+    scores = _read("scores.json")
+    add_census(scores)
+    eng, families, gnames = all_flags(scores["languages"]), family_paths(scores["languages"]), glottolog_names()
+    index, details = split(scores, eng, families, gnames)
+    index["coverage"] = coverage(scores)
+    for name in ("sensitivity", "validation"):  # validation: against Joshi et al.'s classes and SIL's DLS levels (tools/validate.py)
+        if (found := _read(f"{name}.json")) is not None:
+            index[name] = found
+    add_page_extras(details)
+
+    files = _DataFiles()
+    shards, total = write_language_files(files, index, details)
+    write_borders()
+    # each language's variety names, fetched for search when three letters are first typed
+    files.write("varnames.json", {c: d["vn"] for c, d in sorted(details.items()) if d.get("vn")})
+    # each country's own top opportunities, fetched when the country filter is first used
+    files.write("country_opportunities.json", country_opportunities(scores))
+    # for the Charts, Opportunities and Quality pages, fetched when each opens
+    files.write("history.json", index.pop("history", None))
+    files.write("top_opportunities.json", table_opps(index.pop("top_opportunities", [])))
+    files.write("quality.json", quality_table())
+    index["v"] = files.version
+
+    # what changed, and when, as an Atom feed (ltdi.changes)
+    write_feed(SITE, all_events(scores["edition"], scores.get("history")), {l["code"]: l["name"] for l in scores["languages"]})
+    # one JSON file per language, with a schema, for other people's tools (ltdi.api)
+    write_api(SITE, scores, eng, families, gnames)
+    copy_edition(scores["edition"])
+
+    if (DATA / "world_languages.json").exists():
+        index["nomap"] = off_the_map(index)
+    compact(index)
+    index["home"] = home_opening(index)
+    embed = _dump(details) if total <= EMBED_LIMIT else "null"
+    html, data_js, geo = write_pages(scores, index, embed)
+    mb = lambda text: len(text.encode()) / 1e6
+    print(f"wrote site/index.html ({mb(html) * 1e3:.0f} KB, data/index.js {mb(data_js):.2f} MB, data/map.json {mb(geo):.2f} MB; index {mb(_dump(index)):.2f} MB, "
+          f"{len(details)} languages in {shards} files, {total / 1e6:.2f} MB, {'embedded' if embed != 'null' else 'loaded on demand'})")
 
 
 if __name__ == "__main__":

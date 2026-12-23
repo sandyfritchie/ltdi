@@ -39,154 +39,174 @@ def _dump(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
 
+class _Api:
+    """What the language files draw on, read once, and the tables they share: sources (a url may hold {lang}),
+    and each indicator's unit and most common note."""
+
+    def __init__(self, scores: dict, flags: dict, families: tuple[dict, set], gnames: dict[str, str]):
+        from . import CONFIG
+        from .build_site import udhr_audio, udhr_samples, what_label
+        from .demand import country_literacy, language_literacy, official
+        from .export import _csv_rows, relatives
+        from .varieties import read as read_varieties
+        cfg = scores["config"]
+        self.meta = {"api_version": API_VERSION, "edition": scores["edition"],
+                     "methodology_version": cfg["meta"].get("methodology_version"), "schema": f"{BASE}/schema.json"}
+        self.scores, self.flags, self.gnames = scores, flags, gnames
+        self.families, self.isolates = families
+        self.techs = cfg["dimensions"]["tech"]["technologies"]
+        self.tier_label = {k: t for k, t, *_ in cfg["tiers"]["cutoffs"]} | {k: t for k, t, *_ in cfg["tiers"]["stages"]}
+        self.rank_range = {}
+        if (DATA / "sensitivity.csv").exists():
+            self.rank_range = {r["code"]: [int(r["rank_p5"]), int(r["rank_p95"])] for r in read_csv(DATA / "sensitivity.csv")}
+        self.official, self.literacy_in, self.literacy = official(), language_literacy(), country_literacy()
+        self.label = what_label(scores)
+        self.samples, self.audio, self.relatives = udhr_samples(), udhr_audio(), relatives(scores["languages"])
+        self.varieties = read_varieties()
+        self.script_type = {r["script"]: r["type"] for r in _csv_rows(CONFIG / "script_types.csv")}
+        self.behaviour = {r["script"]: r for r in _csv_rows(CONFIG / "script_behaviours.csv")}
+        self.langs = {l["code"]: l for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
+        self.locale_ids = [i for t in self.techs.values() if "indicator" in t
+                           for i in (t["indicator"], (t.get("also") or {}).get("indicator")) if i]
+        self.service_ids: dict[str, set[str]] = {}
+        for s in scores["services"]:
+            self.service_ids.setdefault(s["technology"], set()).add(s["id"])
+        self.sources: dict[tuple, int] = {}
+        self.units: dict[str, str] = {}
+        notes: dict[str, Counter] = {}
+        for fs in scores["facts"].values():
+            for i, f in fs.items():
+                self.units[i] = f["unit"]
+                notes.setdefault(i, Counter())[f["note"] or ""] += 1
+        self.usual = {i: c.most_common(1)[0][0] for i, c in notes.items()}
+
+    def fact(self, code: str, f: dict, i: str) -> dict:
+        url = re.sub(rf"(?<=[=:&/#]){re.escape(code)}(?=$|[/&#?.])", "{lang}", f["url"])  # yo.wikipedia.org too
+        sid = self.sources.setdefault((f["source"], url, f["retrieved"], f["method"]), len(self.sources))
+        return {"value": f["value"], "source": sid, **({"note": f["note"]} if f["note"] and f["note"] != self.usual[i] else {})}
+
+
+def opportunity(o: dict) -> dict:
+    return {"key": o["key"], "type": o["type"], "technology": o["technology"], "title": o["title"],
+            "why": o.get("why") or o.get("detail"), "priority_now": o.get("priority_now"),
+            "priority_5y": o.get("priority_5y"), "id": o["id"], "size": o.get("size"),
+            "page": f"{SITE_URL}/#opp-{o['id']}",
+            "steps": [{"step": s[0], "detail": s[1]} for s in o.get("steps") or []],
+            "still_needed": o.get("missing"),
+            "starter_kit": [{"indicator": k["indicator"], "name": k["name"], "what": k.get("what"),
+                             "amount": k.get("size"), "licence": k.get("licence"),
+                             "commercial_use": k.get("commercial"), "link": k.get("link")}
+                            for k in o.get("kit") or []]}
+
+
+def language_doc(l: dict, ctx: _Api) -> dict:
+    """One language's file (its fields: SCHEMA, below)."""
+    from .build_site import NOT_PLACES, PARTS
+    from .demand import STATUS_LABEL
+    from .organisations import for_language
+    code = l["code"]
+    fs = ctx.scores["facts"].get(code, {})
+    p = ctx.families.get(code, [])
+    return {
+        **ctx.meta,
+        "code": code, "name": l["name"], "autonym": l.get("autonym"), "iso_639_3": l.get("iso_639_3"),
+        "glottocode": l.get("glottocode"), "alt_names": l.get("alt_names") or [],
+        "speakers": l.get("speakers"), "speakers_source": l.get("speakers_source") if l.get("speakers") else None,
+        "extinct": bool(l.get("extinct")), "endangerment": l.get("endangerment") or None,
+        "family": ({"isolate": True} if code in ctx.isolates else
+                   {"isolate": False, "path": [{"glottocode": g, "name": ctx.gnames.get(g, g)} for g in p]} if p else None),
+        "scripts": l.get("scripts") or [],
+        # each script with its type and what it needs from fonts and text engines (SIL's Writing Systems
+        # Technical Resources), main script first
+        "script_details": [{"script": sc, "type": ctx.script_type.get(sc) or None,
+                            "behaviours": [b for b in (ctx.behaviour.get(sc, {}).get("behaviour") or "").split(";") if b],
+                            "word_spaces": ctx.behaviour.get(sc, {}).get("word_spaces") or None} for sc in l.get("scripts") or []],
+        "autonyms": [{"script": sc, "name": n} for sc, n in (ctx.langs.get(code, {}).get("autonyms") or
+                                                             ([[(l.get("scripts") or [""])[0], l["autonym"]]] if l.get("autonym") else []))],
+        "writing_samples": [{"text": sm[0], "tag": sm[1], "script": sm[5], "romanisation": sm[7] or None,
+                             "source": sm[8] if len(sm) > 8 else "UDHR in XML"} for sm in ctx.samples.get(code, [])],
+        **({"recording": {"url": ctx.audio[code]["mp3"], "seconds": ctx.audio[code]["seconds"], "licence": ctx.audio[code]["licence"],
+                          "reader": ctx.audio[code]["artist"] or None, "page": ctx.audio[code]["page"]}} if code in ctx.audio else {}),
+        "better_supported_relatives": ctx.relatives.get(code, []),
+        # its dialects and regional varieties (ltdi.varieties: GRN's Registry of Language Varieties and Glottolog)
+        "varieties": [{"name": v["name"], "country": v["country"] or None, "location": v["location"] or None,
+                       "other_names": [n for n in v["other_names"].split("; ") if n], "rolv_code": v["rolv_code"] or None,
+                       "language_tag": v["language_tag"] or None, "glottocode": v["glottocode"] or None}
+                      for v in ctx.varieties.get(code, [])],
+        # places people live: not CLDR's pseudo-locales (XA) or uninhabited territories (Antarctica, say),
+        # and, for locales, not its codes for parts of other countries (the Canary Islands, say)
+        "countries": [{"code": c["code"], "speakers": c.get("speakers"), "scripts": c.get("scripts") or [],
+                       "census_only": bool(c.get("census_only"))} for c in l["countries"] if c["code"] not in NOT_PLACES],
+        "locales": [f"{code}-{s.title()}-{c['code'].upper()}" for c in l["countries"]
+                    if not c.get("census_only") and c["code"] not in NOT_PLACES | PARTS
+                    for s in (c.get("scripts") or (l.get("scripts") or [])[:1])],
+        # countries only, as in countries and locales: no uninhabited territories or parts of a country
+        "official_in": {c: STATUS_LABEL[st] for c, st in sorted(ctx.official.get(code, {}).items()) if c not in NOT_PLACES | PARTS},
+        "literacy": {c["code"]: {"adults": ctx.literacy.get(c["code"]), **({"in_language": ctx.literacy_in[code][c["code"]]} if c["code"] in ctx.literacy_in.get(code, {}) else {})}
+                     for c in l["countries"] if not c.get("census_only") and c["code"] in ctx.literacy and c["code"] not in NOT_PLACES | PARTS},
+        "organisations": for_language(set(l["offers"]), fs, ctx.label),
+        "engineering_flags": ctx.flags.get(code, {}).get("flags", []),
+        **({"lookalike_letters": ctx.flags[code]["lookalikes"]} if "lookalikes" in ctx.flags.get(code, {}) else {}),
+        "score": {"ltdi": l["ltdi"], "rank": l.get("rank"), "tied_with": l.get("tied") or 0,
+                  "rank_range_90": ctx.rank_range.get(code), "tier": ctx.tier_label.get(l["tier"], l["tier"]),
+                  "dimensions": {k: {"score": d["score"], "unfloored": d["raw"]} for k, d in l["dimensions"].items()}},
+        "technologies": {t: {"level": l["levels"].get(t), **({"gap": l["gaps"][t]} if l["gaps"].get(t) else {}),
+                             # locale data: CLDR's and SIL's, where the language has them
+                             "offered_by": [s for s in l["offers"] if s in ctx.service_ids.get(t, set())] if "indicator" not in ctx.techs[t]
+                             else [i for i in ctx.locale_ids if (fs.get(i) or {}).get("value")]} for t in ctx.techs},
+        "values": {i: ctx.fact(code, f, i) for i, f in fs.items() if not (f["unit"] == "bool" and not f["value"])},
+        "opportunities": [opportunity(o) for o in l["opportunities"]],
+        "links": {"page": f"{SITE_URL}/language/{code}", "linguameta": l.get("source")},
+    }
+
+
+def lookup(langs: list[dict]) -> dict:
+    """From other identifiers to the Index's code; a name several languages share isn't listed."""
+    codes, by_name = {l["code"] for l in langs}, {}
+    for l in langs:
+        for n in {l["name"], *(l.get("alt_names") or [])}:
+            by_name.setdefault(n.casefold(), set()).add(l["code"])
+    return {# and the codes scored under another (azj -> az, swh -> sw, arb -> ar)
+            "iso_639_3": {**{m: c for m, c in absorbed_by().items() if c in codes},
+                          **{l["iso_639_3"]: l["code"] for l in langs if l.get("iso_639_3")}},
+            "glottocode": {l["glottocode"]: l["code"] for l in langs if l.get("glottocode")},
+            "name": {n: next(iter(c)) for n, c in sorted(by_name.items()) if len(c) == 1}}
+
+
 def write_api(site, scores: dict, flags: dict, families: tuple[dict, set], gnames: dict[str, str]) -> int:
     """Write site/api/v1; returns the number of language files."""
     out = site / "api" / "v1"
     shutil.rmtree(out, ignore_errors=True)
     (out / "languages").mkdir(parents=True)
-    cfg = scores["config"]
-    meta = {"api_version": API_VERSION, "edition": scores["edition"],
-            "methodology_version": cfg["meta"].get("methodology_version"), "schema": f"{BASE}/schema.json"}
-    about = {"licence": "CC BY-SA 4.0", "documentation": f"{SITE_URL}/about",
-             "cite": f"Ritchie, Sandy ({scores['edition'][:4]}). Language Technology Development Index (LTDI), edition {scores['edition']}. {SITE_URL}",
-             "stability": "Within v1, fields are only added, never renamed or removed, and their meanings don't change. "
-                          "Values change with each edition; a change of method raises methodology_version. "
-                          "Breaking changes go to /api/v2/, with v1 kept alongside it for at least one edition."}
-    techs = cfg["dimensions"]["tech"]["technologies"]
-    tier_label = {k: t for k, t, *_ in cfg["tiers"]["cutoffs"]} | {k: t for k, t, *_ in cfg["tiers"]["stages"]}
-    rr = {}
-    if (DATA / "sensitivity.csv").exists():
-        rr = {r["code"]: [int(r["rank_p5"]), int(r["rank_p95"])] for r in read_csv(DATA / "sensitivity.csv")}
-    fam, isolates = families
-    from .build_site import NOT_PLACES, PARTS, what_label
-    from .demand import STATUS_LABEL, country_literacy, language_literacy, official
-    from .organisations import for_language
-    off, lit, clit, label = official(), language_literacy(), country_literacy(), what_label(scores)
-    from .build_site import udhr_audio, udhr_samples
-    from .export import _csv_rows, relatives
-    from . import CONFIG
-    samples, audio, rel = udhr_samples(), udhr_audio(), relatives(scores["languages"])
-    stype = {r["script"]: r["type"] for r in _csv_rows(CONFIG / "script_types.csv")}
-    beh = {r["script"]: r for r in _csv_rows(CONFIG / "script_behaviours.csv")}
-    langs_meta = {l["code"]: l for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
-    locale_ids = [i for t in techs.values() if "indicator" in t for i in (t["indicator"], (t.get("also") or {}).get("indicator")) if i]
-    svc_tech: dict[str, set[str]] = {}
-    for s in scores["services"]:
-        svc_tech.setdefault(s["technology"], set()).add(s["id"])
-
-    # shared tables: sources (url may hold {lang}), and each indicator's unit and most common note
-    sources: dict[tuple, int] = {}
-    notes: dict[str, Counter] = {}
-    units: dict[str, str] = {}
-    for fs in scores["facts"].values():
-        for i, f in fs.items():
-            units[i] = f["unit"]
-            notes.setdefault(i, Counter())[f["note"] or ""] += 1
-    usual = {i: c.most_common(1)[0][0] for i, c in notes.items()}
-
-    def fact(code: str, f: dict, i: str) -> dict:
-        url = re.sub(rf"(?<=[=:&/#]){re.escape(code)}(?=$|[/&#?.])", "{lang}", f["url"])  # yo.wikipedia.org too
-        sid = sources.setdefault((f["source"], url, f["retrieved"], f["method"]), len(sources))
-        return {"value": f["value"], "source": sid, **({"note": f["note"]} if f["note"] and f["note"] != usual[i] else {})}
-
-    from .varieties import read as read_varieties
-    varieties = read_varieties()
+    ctx = _Api(scores, flags, families, gnames)
+    write = lambda name, obj: (out / name).write_text(_dump({**ctx.meta, **obj}), encoding="utf-8")
     index, docs = [], []
     for l in scores["languages"]:
-        code = l["code"]
-        fs = scores["facts"].get(code, {})
-        p = fam.get(code, [])
-        doc = {
-            **meta,
-            "code": code, "name": l["name"], "autonym": l.get("autonym"), "iso_639_3": l.get("iso_639_3"),
-            "glottocode": l.get("glottocode"), "alt_names": l.get("alt_names") or [],
-            "speakers": l.get("speakers"), "speakers_source": l.get("speakers_source") if l.get("speakers") else None,
-            "extinct": bool(l.get("extinct")), "endangerment": l.get("endangerment") or None,
-            "family": ({"isolate": True} if code in isolates else
-                       {"isolate": False, "path": [{"glottocode": g, "name": gnames.get(g, g)} for g in p]} if p else None),
-            "scripts": l.get("scripts") or [],
-            # each script with its type and what it needs from fonts and text engines (SIL's Writing Systems
-            # Technical Resources), main script first
-            "script_details": [{"script": sc, "type": stype.get(sc) or None,
-                                "behaviours": [b for b in (beh.get(sc, {}).get("behaviour") or "").split(";") if b],
-                                "word_spaces": beh.get(sc, {}).get("word_spaces") or None} for sc in l.get("scripts") or []],
-            "autonyms": [{"script": sc, "name": n} for sc, n in (langs_meta.get(code, {}).get("autonyms") or
-                                                                 ([[(l.get("scripts") or [""])[0], l["autonym"]]] if l.get("autonym") else []))],
-            "writing_samples": [{"text": sm[0], "tag": sm[1], "script": sm[5], "romanisation": sm[7] or None,
-                                 "source": sm[8] if len(sm) > 8 else "UDHR in XML"} for sm in samples.get(code, [])],
-            **({"recording": {"url": audio[code]["mp3"], "seconds": audio[code]["seconds"], "licence": audio[code]["licence"],
-                              "reader": audio[code]["artist"] or None, "page": audio[code]["page"]}} if code in audio else {}),
-            "better_supported_relatives": rel.get(code, []),
-            # its dialects and regional varieties (ltdi.varieties: GRN's Registry of Language Varieties and Glottolog)
-            "varieties": [{"name": v["name"], "country": v["country"] or None, "location": v["location"] or None,
-                           "other_names": [n for n in v["other_names"].split("; ") if n], "rolv_code": v["rolv_code"] or None,
-                           "language_tag": v["language_tag"] or None, "glottocode": v["glottocode"] or None}
-                          for v in varieties.get(code, [])],
-            # places people live: not CLDR's pseudo-locales (XA) or uninhabited territories (Antarctica, say),
-            # and, for locales, not its codes for parts of other countries (the Canary Islands, say)
-            "countries": [{"code": c["code"], "speakers": c.get("speakers"), "scripts": c.get("scripts") or [],
-                           "census_only": bool(c.get("census_only"))} for c in l["countries"] if c["code"] not in NOT_PLACES],
-            "locales": [f"{code}-{s.title()}-{c['code'].upper()}" for c in l["countries"]
-                        if not c.get("census_only") and c["code"] not in NOT_PLACES | PARTS
-                        for s in (c.get("scripts") or (l.get("scripts") or [])[:1])],
-            # countries only, as in countries and locales: no uninhabited territories or parts of a country
-            "official_in": {c: STATUS_LABEL[st] for c, st in sorted(off.get(code, {}).items()) if c not in NOT_PLACES | PARTS},
-            "literacy": {c["code"]: {"adults": clit.get(c["code"]), **({"in_language": lit[code][c["code"]]} if c["code"] in lit.get(code, {}) else {})}
-                         for c in l["countries"] if not c.get("census_only") and c["code"] in clit and c["code"] not in NOT_PLACES | PARTS},
-            "organisations": for_language(set(l["offers"]), fs, label),
-            "engineering_flags": flags.get(code, {}).get("flags", []),
-            **({"lookalike_letters": flags[code]["lookalikes"]} if "lookalikes" in flags.get(code, {}) else {}),
-            "score": {"ltdi": l["ltdi"], "rank": l.get("rank"), "tied_with": l.get("tied") or 0,
-                      "rank_range_90": rr.get(code), "tier": tier_label.get(l["tier"], l["tier"]),
-                      "dimensions": {k: {"score": d["score"], "unfloored": d["raw"]} for k, d in l["dimensions"].items()}},
-            "technologies": {t: {"level": l["levels"].get(t), **({"gap": l["gaps"][t]} if l["gaps"].get(t) else {}),
-                                 # locale data: CLDR's and SIL's, where the language has them
-                                 "offered_by": [s for s in l["offers"] if s in svc_tech.get(t, set())] if "indicator" not in techs[t]
-                                 else [i for i in locale_ids if (fs.get(i) or {}).get("value")]} for t in techs},
-            "values": {i: fact(code, f, i) for i, f in fs.items() if not (f["unit"] == "bool" and not f["value"])},
-            "opportunities": [{"key": o["key"], "type": o["type"], "technology": o["technology"], "title": o["title"],
-                               "why": o.get("why") or o.get("detail"), "priority_now": o.get("priority_now"),
-                               "priority_5y": o.get("priority_5y"), "id": o["id"], "size": o.get("size"),
-                               "page": f"{SITE_URL}/#opp-{o['id']}",
-                               "steps": [{"step": s[0], "detail": s[1]} for s in o.get("steps") or []],
-                               "still_needed": o.get("missing"),
-                               "starter_kit": [{"indicator": k["indicator"], "name": k["name"], "what": k.get("what"),
-                                                "amount": k.get("size"), "licence": k.get("licence"),
-                                                "commercial_use": k.get("commercial"), "link": k.get("link")}
-                                               for k in o.get("kit") or []]}
-                              for o in l["opportunities"]],
-            "links": {"page": f"{SITE_URL}/language/{code}", "linguameta": l.get("source")},
-        }
-        (out / "languages" / f"{code}.json").write_text(_dump(doc), encoding="utf-8")
-        docs.append(_dump(doc))
-        index.append({"code": code, "name": l["name"], "iso_639_3": l.get("iso_639_3"), "ltdi": l["ltdi"],
-                      "rank": l.get("rank"), "tier": tier_label.get(l["tier"], l["tier"]), "file": f"languages/{code}.json"})
-
-    (out / "index.json").write_text(_dump({**meta, **about, "count": len(index), "languages": index}), encoding="utf-8")
-    (out / "services.json").write_text(_dump({**meta, "technologies": {t: techs[t]["label"] for t in techs}, "services": [
-        {k: v for k, v in s.items() if v not in ("", None)} for s in scores["services"]]}), encoding="utf-8")
-    (out / "indicators.json").write_text(_dump({**meta, "indicators": {
-        i: {"unit": units[i], **({"note": usual[i]} if usual[i] else {})} for i in sorted(units)}}), encoding="utf-8")
-    (out / "sources.json").write_text(_dump({**meta, "note": "A source's url may contain {lang}: replace it with the language's code. "
-        "A value drawn from several pages has each in urls; url then holds them all, separated by spaces.",
-        "sources": [{"id": i, "name": k[0], "url": k[1], **({"urls": k[1].split()} if " " in (k[1] or "") else {}),
-                     "retrieved": k[2], "method": k[3]} for k, i in sources.items()]}),
-        encoding="utf-8")
+        docs.append(_dump(language_doc(l, ctx)))
+        file = f"languages/{l['code']}.json"
+        (out / file).write_text(docs[-1], encoding="utf-8")
+        index.append({"code": l["code"], "name": l["name"], "iso_639_3": l.get("iso_639_3"), "ltdi": l["ltdi"],
+                      "rank": l.get("rank"), "tier": ctx.tier_label.get(l["tier"], l["tier"]), "file": file})
     # all the language files in one (mtime 0: the same bytes for the same data)
     with gzip.GzipFile(out / "languages.ndjson.gz", "wb", mtime=0) as z:
         z.write(("\n".join(docs) + "\n").encode("utf-8"))
-    # from other identifiers to the Index's code; a name several languages share isn't listed
-    langs = scores["languages"]
-    alt: dict[str, set[str]] = {}
-    for l in langs:
-        for n in {l["name"], *(l.get("alt_names") or [])}:
-            alt.setdefault(n.casefold(), set()).add(l["code"])
-    (out / "lookup.json").write_text(_dump({**meta,
-        # and the codes scored under another (azj -> az, swh -> sw, arb -> ar)
-        "iso_639_3": {**{m: c for m, c in absorbed_by().items() if any(l["code"] == c for l in langs)},
-                      **{l["iso_639_3"]: l["code"] for l in langs if l.get("iso_639_3")}},
-        "glottocode": {l["glottocode"]: l["code"] for l in langs if l.get("glottocode")},
-        "name": {n: next(iter(c)) for n, c in sorted(alt.items()) if len(c) == 1}}), encoding="utf-8")
+    write("index.json", {
+        "licence": "CC BY-SA 4.0", "documentation": f"{SITE_URL}/about",
+        "cite": f"Ritchie, Sandy ({scores['edition'][:4]}). Language Technology Development Index (LTDI), edition {scores['edition']}. {SITE_URL}",
+        "stability": "Within v1, fields are only added, never renamed or removed, and their meanings don't change. "
+                     "Values change with each edition; a change of method raises methodology_version. "
+                     "Breaking changes go to /api/v2/, with v1 kept alongside it for at least one edition.",
+        "count": len(index), "languages": index})
+    write("services.json", {"technologies": {t: spec["label"] for t, spec in ctx.techs.items()},
+                            "services": [{k: v for k, v in s.items() if v not in ("", None)} for s in scores["services"]]})
+    write("indicators.json", {"indicators": {i: {"unit": ctx.units[i], **({"note": ctx.usual[i]} if ctx.usual[i] else {})}
+                                             for i in sorted(ctx.units)}})
+    write("sources.json", {
+        "note": "A source's url may contain {lang}: replace it with the language's code. "
+                "A value drawn from several pages has each in urls; url then holds them all, separated by spaces.",
+        "sources": [{"id": i, "name": k[0], "url": k[1], **({"urls": k[1].split()} if " " in (k[1] or "") else {}),
+                     "retrieved": k[2], "method": k[3]} for k, i in ctx.sources.items()]})
+    write("lookup.json", lookup(scores["languages"]))
     (out / "schema.json").write_text(json.dumps(SCHEMA, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return len(index)
 
