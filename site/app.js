@@ -1018,7 +1018,7 @@ async function rankOppData() {
   }
   return rankOpp = { key, best, card, doc };
 }
-const TECH_COUNT = { on: 'offered', seen: 'in tests', pale: 'open source', off: 'none found' };
+const TECH_COUNT = { on: 'offered', seen: 'in tests', pale: 'open source', off: 'not found' };
 const techKey = l => {
   const states = ALL_TECH.map(k => techState(l, k));
   return `<span class="lp-key">${Object.entries(TECH_COUNT).map(([s, w]) => [s, w, states.filter(x => x === s).length])
