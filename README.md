@@ -10,7 +10,7 @@ LTDI builds on van Esch, Ritchie et al. (2024), [Connecting Language Technologie
 
 ## Status
 
-Every language in LinguaMeta (7,452 after macrolanguage rules), 11 technologies, 144 services and 257 indicators, scored end to end with a static site. Commercial coverage comes from providers' published language lists; data comes from FineWeb-2, MADLAD-400, HPLT 3.0, OPUS, Universal Dependencies, Wikipedia, open speech datasets, the Hugging Face Hub and public benchmarks.
+Every language in LinguaMeta (7,452 after macrolanguage rules), 11 technologies, 144 services and 258 indicators, scored end to end with a static site. Commercial coverage comes from providers' published language lists; data comes from FineWeb-2, MADLAD-400, HPLT 3.0, OPUS, Universal Dependencies, Wikipedia, open speech datasets, the Hugging Face Hub and public benchmarks.
 
 ## Pipeline
 
@@ -372,6 +372,7 @@ Works and standards the Index draws on (also listed on the About page):
 - SpeechColab (2026). GigaSpeechBench: Multilingual Real-World Speech Recognition Benchmark. https://github.com/SpeechColab/GigaSpeechBench
 - Tiedemann, Jörg (2012). Parallel Data, Tools and Interfaces in OPUS. Proceedings of the Eighth International Conference on Language Resources and Evaluation (LREC 2012): 2214–2218. https://aclanthology.org/L12-1246/
 - Unicode Consortium (2026). Unicode Common Locale Data Repository (CLDR), version 49. https://cldr.unicode.org
+- Vayani, Ashmal, et al. (2025). All Languages Matter: Evaluating LMMs on Culturally Diverse 100 Languages. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2025). https://arxiv.org/abs/2411.16508
 
 ## Maintainer, corrections and inclusion
 
