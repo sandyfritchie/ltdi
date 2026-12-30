@@ -354,3 +354,26 @@ def test_statcounter_pages_are_matched_by_name():
                           '<a href="/os-market-share/mobile/bolivia">Bolivia</a>')
     assert (found["ci"], found["bo"], found["us"]) == ("cote-divoire", "bolivia", "united-states-of-america")
     assert rest == {"qq": "Nowhere"}
+
+
+CATALOGUE = """id,name,provider,language,type,format,hours,items
+maria,Programmes,Radio Maria,Chichewa,Audio,.mp3,34.5,120
+islam,Talks,Radio Islam,"Chichewa, some Arabic",Audio,.mp3,"1,000",9
+yoneco,Health,YONECO,Chichewa,Audio & Text,.mp3,10,
+times,News,The Times Group,Chichewa,Text,.txt,99,5
+nyanthepa,News,Nyanthepa,Chisena,Audio,.mp3,,553
+other,News,Someone,Nosuchlanguage,Audio,.mp3,7,1
+"""
+
+
+def test_the_language_data_trust_is_listed_by_language(sources, monkeypatch, tmp_path, capsys):
+    from ltdi.collectors import language_trust as trust
+    monkeypatch.setattr(trust, "OUT", tmp_path / "trust.csv")
+    sources({trust.COLLECTIONS: CATALOGUE})
+    assert trust.collect() == []  # listed, never counted
+    rows = {r["language"]: r["hours"] for r in csv.DictReader((tmp_path / "trust.csv").open())}
+    assert rows == {"ny": "1044.5", "swk": ""}  # text isn't speech; a collection without hours adds none
+    assert "Nosuchlanguage" in capsys.readouterr().out
+    sources({trust.COLLECTIONS: "a,b\n1,2\n"})
+    with pytest.raises(RuntimeError):
+        trust.collect()

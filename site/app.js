@@ -1418,7 +1418,8 @@ function speechSets(l, facts) {
 }
 const DIST = { 'the Linguistic Data Consortium': 'LDC', 'the Mozilla Data Collective': 'MDC' };
 const licPrice = lc => { const m = (lc || '').match(/non-members (\$[\d,]+)(?:\.00)?/) || (lc || '').match(/(NT\$[\d,]+(?: an? \w+)?)/); return m ? m[1] : ''; };
-const licNotes = (steward, task, where) => { const d = DIST[where] || where;
+const licNotes = (steward, task, where) => { const d = DIST[where] || (where === 'Language Data Trust' ? '' : where);  // the trust is the dataset's own name
+ 
   return [task && task[0].toUpperCase() + task.slice(1), steward && !/^(Linguistic Data Consortium|MDC Datasets)$/.test(steward) ? steward : '', d].filter(Boolean).join('; '); };
 function speechDetail(l, facts) {
   const sets = speechSets(l, facts);

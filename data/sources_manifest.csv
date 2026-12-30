@@ -85,6 +85,7 @@ flores_plus,https://huggingface.co/api/datasets/openlanguagedata/flores_plus/tre
 flores_plus,https://huggingface.co/api/datasets/openlanguagedata/flores_plus/tree/286d1e920e5ad8cf3a5bbbb5baac111d13d082de/devtest,e45e7dbea241c075024c0960efec3986ae3cfe648fbef289001ff451acfc3802,2026-12-01
 gigaspeechbench,https://raw.githubusercontent.com/SpeechColab/GigaSpeechBench/5f59505/README.md,b5a81d7338dfac56ef6b144364f321d3315b245f392a659d6b3f78bd8dc2b2e4,2026-12-08
 hf_models,https://huggingface.co/api/models,2437 language tags,2026-12-08
+language_trust,https://raw.githubusercontent.com/datapartnership/lrl-catalog/main/collections.csv,df4d3bcf63a1cb4292513cde1dbe109c7107e707b4336b3ef943041df1ebe433,2026-12-30
 llm_results,https://raw.githubusercontent.com/mmluprox/mmluprox.github.io/ce9b9aba794613e3796d5eeb34c6f9a6d2c2074f/index.html,59db1c55208937b1cdd4bf016f6d5e83ed17cbeef1fd33e47e134ec534efbbfa,2026-12-17
 llm_results,https://raw.githubusercontent.com/mrlbenchmarks/global-piqa/bc0400baa847beb058862e161a6bdf040a7d9967/eval_results/results_per_language.csv,ebd3012a9b3182f22832628a6fbc6958614673d2c8a47e783384189462cc22b8,2026-12-17
 massive,https://huggingface.co/datasets/AmazonScience/massive/raw/main/README.md,9a74b2298db2cb509eb39725612ef5d5b9eb99d59ef7c960ab01f58526051e3d,2026-11-27

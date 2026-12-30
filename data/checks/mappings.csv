@@ -21090,6 +21090,8 @@ hf_models,code,zyn,zyn,code
 hf_models,code,zyp,zyp,code
 hf_models,code,zza,diq,"macrolanguage, to its most-spoken member"
 hf_models,code,zzj,zzj,code
+language_trust,name,Chichewa,ny,name
+language_trust,name,English,en,name
 llm_lists,name,Afrikaans,af,name
 llm_lists,name,Amharic,am,name
 llm_lists,name,Arabic,ar,name
