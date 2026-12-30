@@ -107,6 +107,7 @@ speech_jsut,University of Tokyo (Saruwatari Lab),University research lab,https:/
 bench_euroeval,Alexandra Institute and European NLP contributors,Research institute and community,https://euroeval.com/,https://github.com/EuroEval/EuroEval
 bench_gigaspeechbench,SpeechColab,Open-source research consortium,https://github.com/SpeechColab,https://github.com/SpeechColab/GigaSpeechBench
 bench_sunbird_speech,Sunbird AI,Nonprofit research lab,https://sunbird.ai/,https://huggingface.co/datasets/Sunbird/speech-benchmark
+bench_alm_bench,Mohamed bin Zayed University of AI and co-authors,University lab,https://mbzuai-oryx.github.io/ALM-Bench/,https://arxiv.org/abs/2411.16508
 bench_seahelm,AI Singapore,National AI research programme,https://sea-lion.ai/,https://github.com/aisingapore/SEA-HELM
 bench_americasnlp,AmericasNLP workshop community,Research community,https://turing.iimas.unam.mx/americasnlp/,https://github.com/AmericasNLP/americasnlp2025
 ui_wordpress,WordPress Polyglots volunteers,Volunteer community,https://make.wordpress.org/polyglots/,https://api.wordpress.org/translations/core/1.0/

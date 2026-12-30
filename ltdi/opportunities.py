@@ -430,7 +430,7 @@ OPEN_LLM_NAMES = {"llm_app_qwen": "Qwen3", "llm_open_aya": "Tiny Aya", "llm_app_
 BENCH_NAMES = {"bench_global_mmlu": "Global-MMLU", "bench_include": "INCLUDE", "bench_mmmlu": "MMMLU",
                "bench_belebele": "Belebele", "bench_mgsm": "MGSM", "bench_xnli": "XNLI",
                "bench_irokobench": "IrokoBench", "bench_flores_plus": "FLORES+",
-               "bench_global_piqa": "Global PIQA", "bench_mmlu_prox": "MMLU-ProX"}  # LLM benchmarks (collectors/benchmarks.py)
+               "bench_global_piqa": "Global PIQA", "bench_mmlu_prox": "MMLU-ProX", "bench_alm_bench": "ALM-bench"}  # LLM benchmarks (collectors/benchmarks.py)
 
 
 def _bench_note(f: dict[str, Record]) -> str:

@@ -112,12 +112,13 @@ def test_benchmarks_reads_each_sets_way_of_naming_languages(sources, monkeypatch
              "include": ["Tagalog", "North Macedonian"], "global_piqa": ["cls_deva", "yor_latn"], "mmmlu": ["default", "YO_NG"]}
     configs = {b.API.format(repo): {"cardData": {"configs": [{"config_name": c} for c in names.get(k, [])]}} for k, (_, repo) in b.HF.items()}
     sources({**configs, b.GSB_RAW: "| EGY | Arabic |\n| YUE | Cantonese |", b.API.format(b.SUNBIRD_REPO): {"cardData": {"language": ["lug", "ach"]}},
+             b.ALM_STATS: {"statistics": [{"column_name": "Category"}, {"column_name": "Language", "column_statistics": {"frequencies": {"Welsh": 221, "Saudi Arabic": 222, "Kurdish": 180, "Chinese (Simplified)": 251}}}]},
              b.SEAHELM_RAW: "tasks:\n  jv: [a]\n  th: [b]\n",
              b.AMERICAS25_RAW: "## Languages\n| aym | Aymara |\n## Data\n| yor |", b.AMERICAS26_RAW: "Yucatec Maya\n## Languages\nGuarani (grn)\n## Data\n(yor)"})
     out = b.collect()
     want = {"bouquet": {"yo", "arz"}, "wmt24pp": {"en", "sw", "cmn"}, "include": {"en", "fil", "mk"}, "global_piqa": {"sa", "yo"}, "mmmlu": {"en", "yo"},
             "ntrex": {"en", "yo"}, "euroeval": {"cy", "fo"}, "gigaspeechbench": {"en", "cmn", "arz", "yue"}, "sunbird_speech": {"lg", "ach"},
-            "seahelm": {"jv", "th"}, "americasnlp": {"es", "ay", "yua", "gn"}, "belebele": {"ig"}, "fleurs": set(), "xnli": set()}
+            "seahelm": {"jv", "th"}, "americasnlp": {"es", "ay", "yua", "gn"}, "alm_bench": {"cy", "ars", "ckb", "cmn"}, "belebele": {"ig"}, "fleurs": set(), "xnli": set()}
     assert {k: set(values(out, f"bench_{k}")) for k in want} == want
     assert record(out, "eval_benchmarks", "yo").value == 4
     assert record(out, "eval_benchmarks", "ig").note == "Belebele"

@@ -9,7 +9,7 @@ other collectors write):
   Belebele (reading comprehension), FLEURS, GigaSpeechBench and Sunbird Speech Benchmark
   (speech recognition), Global-MMLU, MMMLU, INCLUDE, MMLU-ProX, MILU, EuroEval and SEA-HELM
   (knowledge and reasoning), XNLI (inference), MGSM (maths), IrokoBench (AfriXNLI and AfriMMLU,
-  African languages), Global PIQA (commonsense)
+  African languages), Global PIQA (commonsense), ALM-bench (questions about pictures and local culture)
 
 Run:  python -m ltdi.collectors benchmarks   (needs huggingface.co; run flores_plus, belebele, speech first)
 """
@@ -48,6 +48,8 @@ GSB_REPO = "https://github.com/SpeechColab/GigaSpeechBench"
 GSB_COMMIT = "5f59505"
 GSB_RAW = f"https://raw.githubusercontent.com/SpeechColab/GigaSpeechBench/{GSB_COMMIT}/README.md"
 SUNBIRD_REPO = "Sunbird/speech-benchmark"
+ALM_REPO = "MBZUAI/ALM-Bench"
+ALM_STATS = f"https://datasets-server.huggingface.co/statistics?dataset={ALM_REPO}&config=default&split=test"
 SEAHELM_REPO = "https://github.com/aisingapore/SEA-HELM"
 SEAHELM_COMMIT = "9be3986d00185dc6d6ec362b71542ed29642a6be"
 SEAHELM_RAW = f"https://raw.githubusercontent.com/aisingapore/SEA-HELM/{SEAHELM_COMMIT}/seahelm_tasks/task_config.yaml"
@@ -64,6 +66,7 @@ GSB_CODES = {
     "GAN": "gan", "JIN": "cjy", "MIN": "nan", "WU": "wuu", "XIANG": "hsn", "YUE": "yue",
 }
 ALIASES = {"cls": "san"}  # config labels the crosswalk doesn't know: Classical Sanskrit (Global PIQA)
+ALM_NAMES = {"Emirati Arabic": "afb", "Saudi Arabic": "ars", "Kurdish": "ckb"}  # the Arabics as in GigaSpeechBench; its Kurdish is Sorani
 FROM_RECORDS = {"flores_plus": ("FLORES+", "flores_plus"), "belebele": ("Belebele", "belebele"),
                 "fleurs": ("FLEURS", "speech_fleurs")}
 ORIGINAL_ENGLISH = {"mmmlu", "include", "wmt24pp"}  # translated from (or alongside) English originals
@@ -74,6 +77,7 @@ EXTRA = {
     "sunbird_speech": ("Sunbird Speech Benchmark", f"https://huggingface.co/datasets/{SUNBIRD_REPO}"),
     "seahelm": ("SEA-HELM", SEAHELM_REPO),
     "americasnlp": ("AmericasNLP", AMERICAS25_REPO),
+    "alm_bench": ("ALM-bench", f"https://huggingface.co/datasets/{ALM_REPO}"),
 }
 
 
@@ -113,6 +117,12 @@ def _gigaspeechbench() -> set[str]:
 def _sunbird_speech() -> set[str]:
     langs = (fetch_json(API.format(SUNBIRD_REPO)).get("cardData") or {}).get("language") or []
     return present(langs)
+
+
+def _alm_bench() -> set[str]:
+    """Its card names no languages: read from the Language column's values, which the Hub counts."""
+    column = next(c for c in fetch_json(ALM_STATS)["statistics"] if c["column_name"] == "Language")
+    return {ALM_NAMES.get(n) or resolve(n) for n in column["column_statistics"]["frequencies"]} - {None}
 
 
 def _seahelm() -> set[str]:
@@ -167,6 +177,7 @@ def collect() -> list[Record]:
     covered["sunbird_speech"] = _sunbird_speech()
     covered["seahelm"] = _seahelm()
     covered["americasnlp"] = _americasnlp()
+    covered["alm_bench"] = _alm_bench()
     current = {}
     for f in (DATA / "records").glob("*.csv"):
         for r in read_records(f):

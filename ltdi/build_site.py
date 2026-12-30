@@ -847,7 +847,7 @@ def what_label(scores: dict):
              "llm_afrobench_gemini": "AfroBench results", "llm_afrobench_tasks_gpt4o": "AfroBench results",
              "llm_afrobench_tasks_gemini": "AfroBench results", "bench_global_piqa": "Global PIQA",
              "bench_mmlu_prox": "MMLU-ProX", "bench_bouquet": "BOUQuET", "bench_ntrex": "NTREX-128",
-             "bench_wmt24pp": "WMT24++", "bench_milu": "MILU", "llm_bouquet": "BOUQuET results",
+             "bench_wmt24pp": "WMT24++", "bench_milu": "MILU", "bench_alm_bench": "ALM-bench", "llm_bouquet": "BOUQuET results",
              "ud_treebank_words": "Universal Dependencies treebank", "wikipedia_articles": "Wikipedia"}
 
     def label(i: str) -> str:

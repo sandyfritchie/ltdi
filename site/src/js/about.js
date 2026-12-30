@@ -186,6 +186,7 @@ const REFS = [
   ["Tu, Yujie, et al.", "2026", "GigaSpeechBench: A Real-World Multilingual Speech-to-Text Benchmark", "arXiv:2606.28884", "https://arxiv.org/abs/2606.28884"],
   ["Unicode Consortium", "2026", "Unicode Common Locale Data Repository (CLDR), version 49", "", "https://cldr.unicode.org"],
   ["United Nations Statistics Division", "", "Standard Country or Area Codes for Statistical Use (M49)", "", "https://unstats.un.org/unsd/methodology/m49/"],
+  ["Vayani, Ashmal, et al.", "2025", "All Languages Matter: Evaluating LMMs on Culturally Diverse 100 Languages", "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2025)", "https://arxiv.org/abs/2411.16508"],
   ["Xuan, Weihao, et al.", "2025", "MMLU-ProX: A Multilingual Benchmark for Advanced Large Language Model Evaluation", "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing: 1514–1533", "https://aclanthology.org/2025.emnlp-main.79/"]
 ];
 const dbCite = () => `Ritchie, Sandy (${DATA.edition.slice(0, 4)}). Language Technology Development Index (LTDI) database, edition ${DATA.edition}. https://langtechindex.org/#download`;
