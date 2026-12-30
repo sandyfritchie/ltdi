@@ -38,7 +38,9 @@ from ..records import Record, write_parts
 from ._common import ltdi_codes
 
 LANGUAGES = "https://opus.nlpl.eu/opusapi/?source=en&languages=True"
-API = "https://opus.nlpl.eu/opusapi/?source={a}&target={b}&preprocessing=moses&version=latest"
+# Every pairing of a label. Asking for one pair (source and target) misses those OPUS files out of alphabetical
+# order, such as en-ee in NLLB, so a label's whole list is read and the pairing picked from it.
+API = "https://opus.nlpl.eu/opusapi/?source={label}&preprocessing=moses&version=latest"
 MINED = {"CCMatrix", "CCAligned", "MultiCCAligned", "NLLB", "WikiMatrix", "HPLT", "MaCoCu", "ParaCrawl"}
 ENGLISH_NOMINAL = 1e9
 
@@ -93,10 +95,15 @@ def page_url(label: str) -> str:
     return f"https://opus.nlpl.eu/opusapi/?source={a}&target={b}&preprocessing=moses&version=latest"
 
 
+def pairings(label: str, other: str = "en", **kw) -> list[dict]:
+    """OPUS's entries for the label paired with the other one, whichever way round it files them."""
+    return [c for c in fetch_json(API.format(label=label), **kw).get("corpora", [])
+            if {c.get("source"), c.get("target")} == {label, other}]
+
+
 def corpora(label: str, other: str = "en") -> dict[str, int]:
-    a, b = sorted([other, label])
     out = {}
-    for c in fetch_json(API.format(a=a, b=b)).get("corpora", []):
+    for c in pairings(label, other):
         n = c.get("alignment_pairs")
         if isinstance(n, int):
             out[c["corpus"]] = max(out.get(c["corpus"], 0), n)

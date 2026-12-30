@@ -39,7 +39,7 @@ from pathlib import Path
 from .. import CACHE, DATA
 from ..crosswalk import to_ltdi
 from ..http import fetch_json, request, stream
-from .opus import API, LANGUAGES, MINED
+from .opus import LANGUAGES, MINED, pairings
 
 MODEL_REPO = "https://huggingface.co/cis-lmu/glotlid"
 MODEL_REV = "e9592e0a9bc3b6f2a946de94faaa188d1dd6f522"
@@ -133,9 +133,8 @@ def model():
 
 
 def mined_corpora(label: str) -> list[dict]:
-    a, b = sorted(["en", label])
     out = {}
-    for c in fetch_json(API.format(a=a, b=b), cache=False).get("corpora", []):
+    for c in pairings(label, cache=False):
         if c.get("corpus") in MINED and isinstance(c.get("alignment_pairs"), int) and c.get("url"):
             out[c["corpus"]] = c  # one entry per corpus: the latest version
     return sorted(out.values(), key=lambda c: c["corpus"])

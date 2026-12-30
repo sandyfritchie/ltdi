@@ -69,5 +69,5 @@ jobs:
         run: python -m ltdi.collectors opus
       - uses: ./.github/actions/rebuild
         with:
-          add: data/opus_lid.csv data/records/opus.csv
+          add: data/opus_lid.csv data/records/opus.csv data/records/parts/opus.csv
           message: "OPUS language check: results from run ${{ github.run_id }}"

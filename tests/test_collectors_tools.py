@@ -65,9 +65,11 @@ def test_opus_counts_mined_text_at_the_share_in_the_language(sources, parts, mon
     monkeypatch.setattr(opus, "smol", lambda: {"yo": {"gatitos": 4000}})
     monkeypatch.setattr(opus, "checked", lambda code_of: {("yo", "NLLB"): 0.25})
     monkeypatch.setattr(opus, "other_pairs", dict)
-    pair = lambda a, b, **corpora: {opus.API.format(a=a, b=b): {"corpora": [{"corpus": c, "alignment_pairs": n} for c, n in corpora.items()]}}
-    sources({opus.LANGUAGES: {"languages": ["en", "yo", "yo_NG", "zzzz"]},
-             **pair("en", "yo", NLLB=1000, Bible=300, Empty=""), **pair("en", "yo_NG", Bible=900, NLLB=10)})
+    listed = lambda label, other, **corpora: [{"source": other, "target": label, "corpus": c, "alignment_pairs": n} for c, n in corpora.items()]
+    page = lambda label: opus.API.format(label=label)
+    sources({opus.LANGUAGES: {"languages": ["en", "yo", "yo_NG", "zzzz"]},  # filed as en-yo, and other pairings beside
+             page("yo"): {"corpora": listed("yo", "en", NLLB=1000, Bible=300, Empty="") + listed("yo", "fr", Bible=9000)},
+             page("yo_NG"): {"corpora": listed("yo_NG", "en", Bible=900, NLLB=10)}})
     out = opus.collect()
     assert values(out, "parallel_sentences") == {"en": opus.ENGLISH_NOMINAL, "yo": 250 + 900 + 4000}  # each corpus once, the larger
     note = record(out, "parallel_sentences", "yo").note
@@ -81,9 +83,9 @@ def test_opus_counts_a_corpus_without_english_once_and_only_then(sources, parts,
     monkeypatch.setattr(opus, "smol", dict)
     monkeypatch.setattr(opus, "checked", lambda code_of: {})
     monkeypatch.setattr(opus, "other_pairs", lambda: {"eu": [("Elhuyar", "eu", "es"), ("Bible", "eu", "es")]})
-    corpora = lambda **c: {"corpora": [{"corpus": k, "alignment_pairs": n} for k, n in c.items()]}
-    sources({opus.LANGUAGES: {"languages": ["en", "eu"]}, opus.API.format(a="en", b="eu"): corpora(Bible=300),
-             opus.API.format(a="es", b="eu"): corpora(Bible=900, Elhuyar=5000, Other=70)})
+    listed = lambda other, **corpora: [{"source": "eu", "target": other, "corpus": c, "alignment_pairs": n} for c, n in corpora.items()]
+    sources({opus.LANGUAGES: {"languages": ["en", "eu"]}, opus.API.format(label="eu"): {
+        "corpora": listed("en", Bible=300) + listed("es", Bible=900, Elhuyar=5000, Other=70)}})
     out = opus.collect()
     assert values(out, "parallel_sentences")["eu"] == 300 + 5000  # not the Bible's Spanish pairs, nor a corpus not listed
     assert "1 corpora; plus Elhuyar's 5,000 pairs with Spanish" in record(out, "parallel_sentences", "eu").note
