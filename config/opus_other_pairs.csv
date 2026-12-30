@@ -1,0 +1,30 @@
+# Whole OPUS corpora a language has only in a pairing with a language other than English (OPUS lists no English
+# version of them for it), so their sentences aren't counted already. Each counts once, at this pairing. Left out:
+# corpora with an English version for the language, web-mined text, software messages, those split into one corpus
+# per pairing (ELRC, ELRA), and those under 10,000 pairs. Labels are OPUS's. Read by ltdi/collectors/opus.py.
+corpus,label,paired_with
+ChuBiCo,ru,chv
+DOGC,ca,es
+DOGC,es,ca
+EOPC,de,et
+EOPC,fi,et
+EOPC,fr,et
+EOPC,ru,et
+EOPC,sv,et
+EhuHac,es,eu
+EhuHac,fr,eu
+EiTB-ParCC,es,eu
+EiTB-ParCC,eu,es
+Elhuyar,es,eu
+Elhuyar,eu,es
+FFR,fon,fr
+FFR,fr,fon
+Finlex,fi,sv
+Finlex,sv,fi
+GoURMET,ru,ky
+MBS,fr,nl
+MBS,nl,fr
+OfisPublik,br,fr
+OfisPublik,fr,br
+fiskmo,fi,sv
+fiskmo,sv,fi

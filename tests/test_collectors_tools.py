@@ -64,6 +64,7 @@ def test_opus_counts_mined_text_at_the_share_in_the_language(sources, parts, mon
     kept = parts(opus)
     monkeypatch.setattr(opus, "smol", lambda: {"yo": {"gatitos": 4000}})
     monkeypatch.setattr(opus, "checked", lambda code_of: {("yo", "NLLB"): 0.25})
+    monkeypatch.setattr(opus, "other_pairs", dict)
     pair = lambda a, b, **corpora: {opus.API.format(a=a, b=b): {"corpora": [{"corpus": c, "alignment_pairs": n} for c, n in corpora.items()]}}
     sources({opus.LANGUAGES: {"languages": ["en", "yo", "yo_NG", "zzzz"]},
              **pair("en", "yo", NLLB=1000, Bible=300, Empty=""), **pair("en", "yo_NG", Bible=900, NLLB=10)})
@@ -72,6 +73,21 @@ def test_opus_counts_mined_text_at_the_share_in_the_language(sources, parts, mon
     note = record(out, "parallel_sentences", "yo").note
     assert "2 corpora; 53% web-mined" in note and "NLLB 25%" in note and "OPUS codes yo, yo_NG" in note
     assert {(p[2], p[3]) for p in kept["parts"]} == {("NLLB", 250), ("Bible", 900), ("GATITOS", 4000)}
+
+
+def test_opus_counts_a_corpus_without_english_once_and_only_then(sources, parts, monkeypatch):
+    from ltdi.collectors import opus
+    kept = parts(opus)
+    monkeypatch.setattr(opus, "smol", dict)
+    monkeypatch.setattr(opus, "checked", lambda code_of: {})
+    monkeypatch.setattr(opus, "other_pairs", lambda: {"eu": [("Elhuyar", "eu", "es"), ("Bible", "eu", "es")]})
+    corpora = lambda **c: {"corpora": [{"corpus": k, "alignment_pairs": n} for k, n in c.items()]}
+    sources({opus.LANGUAGES: {"languages": ["en", "eu"]}, opus.API.format(a="en", b="eu"): corpora(Bible=300),
+             opus.API.format(a="es", b="eu"): corpora(Bible=900, Elhuyar=5000, Other=70)})
+    out = opus.collect()
+    assert values(out, "parallel_sentences")["eu"] == 300 + 5000  # not the Bible's Spanish pairs, nor a corpus not listed
+    assert "1 corpora; plus Elhuyar's 5,000 pairs with Spanish" in record(out, "parallel_sentences", "eu").note
+    assert {(p[2], p[3], p[6]) for p in kept["parts"]} == {("Bible", 300, ""), ("Elhuyar", 5000, "Paired with Spanish")}
 
 
 def test_opus_language_check_accepts_close_relatives_only():

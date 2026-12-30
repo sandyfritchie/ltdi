@@ -291,8 +291,8 @@ const top3 = s => { const xs = s.split(', ').map(x => x.match(/^(.+) ([\d,]+)$/)
   const n = xs.length - 3; return xs.slice(0, 3).map(m => `${m[1]} ${m[2]}`).join(', ') + (n > 0 ? ` and ${n} more` : ''); };
 const NOTE_RULES = [
   // parallel text: the corpora, how much is web-mined, and the professionally translated pairs
-  [/^(\d+ corpora)(?:; (\d+% web-mined))?(?:; [\d,]+ pairs listed)?(?:; checked web-mined [^;]*)?(?:; plus ([\d,]+) pairs professionally translated for Google's SMOL and GATITOS \([^)]*\))?(?:; OPUS codes .*)?$/,
-    (_, c, w, p) => [c, w, p && `${p} pairs from SMOL and GATITOS`].filter(Boolean).join('; ')],
+  [/^(\d+ corpora)(?:; (\d+% web-mined))?(?:; [\d,]+ pairs listed)?(?:; checked web-mined [^;]*)?(?:; plus ([\d,]+) pairs professionally translated for Google's SMOL and GATITOS \([^)]*\))?((?:; plus \S+'s [\d,]+ pairs with [^;]+)*)(?:; OPUS codes .*)?$/,
+    (_, c, w, p, o) => [c, w, p && `${p} pairs from SMOL and GATITOS`, o && `${o.split('; plus ').length - 1} more paired with other languages`].filter(Boolean).join('; ')],
   [/^(HPLT 3\.0|MADLAD-400) holds more than .*?, so it's used instead(; its words are estimated from its characters.*)?$/, (_, s, est) => 'Largest source' + (est ? '; words estimated from characters' : '')],
   [/^English is not in FineWeb-2; FineWeb \(English\) holds ~15T tokens\. Recorded at a nominal 1T words.*$/, 'Not in FineWeb-2; FineWeb’s ~15T tokens recorded as 1T words'],
   [/^Active in the past year\. ([\d,]+) interface messages translated or updated in the year to [\d-]+; (\d+%) of MediaWiki's interface translated.*$/, '$2 translated; $1 messages updated in the past year'],

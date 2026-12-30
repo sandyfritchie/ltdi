@@ -20,7 +20,7 @@ let plan = { t: 'llm', from: 'under', picked: false, codes: '', ex: true, com: f
 // for the technology
 const PLAN_TARGETS = {
   hours: { def: 1e3, label: 'hours of speech data' },
-  pairs: { def: 1e6, label: 'sentence pairs with English' },
+  pairs: { def: 1e6, label: 'sentence pairs' },
   words: { def: 1e8, label: 'words of web text' },
 };
 const planUnit = t => PLAN_VOICE.has(t) ? 'hours' : t === 'mt' ? 'pairs' : 'words';
@@ -371,7 +371,7 @@ function planHead(T, P, who, scopeName, sl) {
   const voice = PLAN_VOICE.has(plan.t), U = PLAN_TARGETS[planUnit(plan.t)];
   const data = voice
     ? `<th class="num pc-need" title="Read, spontaneous and media hours combined (excluding test sets)"${psAria('total')}>${psBtn('total', 'Speech hours')}</th><th class="pc-fl pc-test"${psAria('test')} title="Covered by a public speech test set (FLEURS or Common Voice)">${psBtn('test', 'Test set')}</th><th class="pc-fl pc-flo"${psAria('flores')} title="Covered by FLORES+ (~2,000 professionally translated evaluation sentences)">${psBtn('flores', 'In FLORES')}</th>`
-    : `<th class="num pc-h"${psAria('data')}>${psBtn('data', plan.t === 'mt' ? 'Sentence pairs with English' : 'Words of web text')}</th>`;
+    : `<th class="num pc-h"${psAria('data')}>${psBtn('data', plan.t === 'mt' ? 'Sentence pairs' : 'Words of web text')}</th>`;
   return `<table class="plantab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang"${psAria('name')}>${psBtn('name', 'Language')}</th><th class="pc-code"${psAria('code')}>${psBtn('code', 'Code')}</th><th class="pc-code"${psAria('script')}>${psBtn('script', 'Script')}</th><th class="pc-cty"${psAria('countries')}>${psBtn('countries', 'Countries')}</th><th class="num pc-var"${psAria('vars')}>${psBtn('vars', 'Varieties')}</th><th class="num pc-now"${psAria('reach')}>${psBtn('reach', 'Online in 5&nbsp;yrs')}</th><th class="pc-mod"${psAria('models')}>${psBtn('models', 'Open models')}</th>${PLAN_QCOL[plan.t] ? `<th class="num pc-q"${psAria('qual')}>${psBtn('qual', PLAN_QCOL[plan.t][1])}</th>` : ''}${data}${voice ? ''
     : `<th class="num pc-need" title="Additional open data needed to reach ${esc(magn(planTarget()))} ${esc(U.label)}"${psAria('short')}>${psBtn('short', `Short of ${esc(magn(planTarget()))}`)}</th>`}${READY[plan.t] ? `<th class="pc-fl pc-rdy" title="${esc(READY[plan.t][1])}"${psAria('ready')}>${psBtn('ready', 'Ready to build')}</th>` : ''}</tr></thead>`;
 }

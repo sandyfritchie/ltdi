@@ -1434,8 +1434,8 @@ function speechDetail(l, facts) {
 const top3 = s => { const xs = s.split(', ').map(x => x.match(/^(.+) ([\d,]+)$/)).filter(Boolean); if (xs.length < 2) return s;
   const n = xs.length - 3; return xs.slice(0, 3).map(m => `${m[1]} ${m[2]}`).join(', ') + (n > 0 ? ` and ${n} more` : ''); };
 const NOTE_RULES = [
-  [/^(\d+ corpora)(?:; (\d+% web-mined))?(?:; [\d,]+ pairs listed)?(?:; checked web-mined [^;]*)?(?:; plus ([\d,]+) pairs professionally translated for Google's SMOL and GATITOS \([^)]*\))?(?:; OPUS codes .*)?$/,
-    (_, c, w, p) => [c, w, p && `${p} pairs from SMOL and GATITOS`].filter(Boolean).join('; ')],
+  [/^(\d+ corpora)(?:; (\d+% web-mined))?(?:; [\d,]+ pairs listed)?(?:; checked web-mined [^;]*)?(?:; plus ([\d,]+) pairs professionally translated for Google's SMOL and GATITOS \([^)]*\))?((?:; plus \S+'s [\d,]+ pairs with [^;]+)*)(?:; OPUS codes .*)?$/,
+    (_, c, w, p, o) => [c, w, p && `${p} pairs from SMOL and GATITOS`, o && `${o.split('; plus ').length - 1} more paired with other languages`].filter(Boolean).join('; ')],
   [/^(HPLT 3\.0|MADLAD-400) holds more than .*?, so it's used instead(; its words are estimated from its characters.*)?$/, (_, s, est) => 'Largest source' + (est ? '; words estimated from characters' : '')],
   [/^English is not in FineWeb-2; FineWeb \(English\) holds ~15T tokens\. Recorded at a nominal 1T words.*$/, 'Not in FineWeb-2; FineWeb’s ~15T tokens recorded as 1T words'],
   [/^Active in the past year\. ([\d,]+) interface messages translated or updated in the year to [\d-]+; (\d+%) of MediaWiki's interface translated.*$/, '$2 translated; $1 messages updated in the past year'],
@@ -3223,7 +3223,7 @@ function glossaryTerms() {
       ['Dictionary entries', 'Words with their translations, counted from PanLex.'],
       ['Media speech', 'Speech from broadcasts, parliaments and subtitled video, such as VoxPopuli and YODAS2.'],
       ['Open data', 'Data published under a licence that lets anyone use it, sometimes for non-commercial purposes only.'],
-      ['Parallel text', 'The same text in two languages, aligned sentence by sentence, used to build translation. Counted in sentence pairs with English.'],
+      ['Parallel text', 'The same text in two languages, aligned sentence by sentence, used to build translation. Counted in sentence pairs, nearly all with English.'],
       ['Read speech', 'Recordings of people reading set sentences aloud, such as Common Voice.'],
       ['Sentence pairs', 'Sentences in the language matched with their English translations, from OPUS and Google\'s SMOL and GATITOS.'],
       ['Speech hours', 'Hours of openly licensed, human-transcribed recordings in the language: read, spontaneous and media speech, excluding test sets.'],
@@ -3596,7 +3596,7 @@ const PLAN_VOICE = new Set(['speech_input', 'tts', 'assistant']);
 let plan = { t: 'llm', from: 'under', picked: false, codes: '', ex: true, com: false, q: 'all', s: 'reach', d: 0, n: 100 };
 const PLAN_TARGETS = {
   hours: { def: 1e3, label: 'hours of speech data' },
-  pairs: { def: 1e6, label: 'sentence pairs with English' },
+  pairs: { def: 1e6, label: 'sentence pairs' },
   words: { def: 1e8, label: 'words of web text' },
 };
 const planUnit = t => PLAN_VOICE.has(t) ? 'hours' : t === 'mt' ? 'pairs' : 'words';
@@ -3906,7 +3906,7 @@ function planHead(T, P, who, scopeName, sl) {
   const voice = PLAN_VOICE.has(plan.t), U = PLAN_TARGETS[planUnit(plan.t)];
   const data = voice
     ? `<th class="num pc-need" title="Read, spontaneous and media hours combined (excluding test sets)"${psAria('total')}>${psBtn('total', 'Speech hours')}</th><th class="pc-fl pc-test"${psAria('test')} title="Covered by a public speech test set (FLEURS or Common Voice)">${psBtn('test', 'Test set')}</th><th class="pc-fl pc-flo"${psAria('flores')} title="Covered by FLORES+ (~2,000 professionally translated evaluation sentences)">${psBtn('flores', 'In FLORES')}</th>`
-    : `<th class="num pc-h"${psAria('data')}>${psBtn('data', plan.t === 'mt' ? 'Sentence pairs with English' : 'Words of web text')}</th>`;
+    : `<th class="num pc-h"${psAria('data')}>${psBtn('data', plan.t === 'mt' ? 'Sentence pairs' : 'Words of web text')}</th>`;
   return `<table class="plantab"><thead><tr><th class="num pc-n">#</th><th class="pc-lang"${psAria('name')}>${psBtn('name', 'Language')}</th><th class="pc-code"${psAria('code')}>${psBtn('code', 'Code')}</th><th class="pc-code"${psAria('script')}>${psBtn('script', 'Script')}</th><th class="pc-cty"${psAria('countries')}>${psBtn('countries', 'Countries')}</th><th class="num pc-var"${psAria('vars')}>${psBtn('vars', 'Varieties')}</th><th class="num pc-now"${psAria('reach')}>${psBtn('reach', 'Online in 5&nbsp;yrs')}</th><th class="pc-mod"${psAria('models')}>${psBtn('models', 'Open models')}</th>${PLAN_QCOL[plan.t] ? `<th class="num pc-q"${psAria('qual')}>${psBtn('qual', PLAN_QCOL[plan.t][1])}</th>` : ''}${data}${voice ? ''
     : `<th class="num pc-need" title="Additional open data needed to reach ${esc(magn(planTarget()))} ${esc(U.label)}"${psAria('short')}>${psBtn('short', `Short of ${esc(magn(planTarget()))}`)}</th>`}${READY[plan.t] ? `<th class="pc-fl pc-rdy" title="${esc(READY[plan.t][1])}"${psAria('ready')}>${psBtn('ready', 'Ready to build')}</th>` : ''}</tr></thead>`;
 }

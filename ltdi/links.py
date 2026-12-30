@@ -17,14 +17,14 @@ from . import CONFIG, read_csv
 OPUS = "https://opus.nlpl.eu"
 
 
-def opus_pair(label: str) -> tuple[str, str]:
+def opus_pair(label: str, other: str = "en") -> tuple[str, str]:
     """OPUS names a pair with its two codes in alphabetical order."""
-    a, b = sorted(["en", label])
+    a, b = sorted([other, label])
     return a, b
 
 
-def opus_corpus(corpus: str, label: str) -> str:
-    a, b = opus_pair(label)
+def opus_corpus(corpus: str, label: str, other: str = "en") -> str:
+    a, b = opus_pair(label, other)
     return f"{OPUS}/datasets/{corpus}?pair={a}&{b}"
 
 

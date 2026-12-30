@@ -285,7 +285,7 @@ function glossaryTerms() {
       ['Dictionary entries', 'Words with their translations, counted from PanLex.'],
       ['Media speech', 'Speech from broadcasts, parliaments and subtitled video, such as VoxPopuli and YODAS2.'],
       ['Open data', 'Data published under a licence that lets anyone use it, sometimes for non-commercial purposes only.'],
-      ['Parallel text', 'The same text in two languages, aligned sentence by sentence, used to build translation. Counted in sentence pairs with English.'],
+      ['Parallel text', 'The same text in two languages, aligned sentence by sentence, used to build translation. Counted in sentence pairs, nearly all with English.'],
       ['Read speech', 'Recordings of people reading set sentences aloud, such as Common Voice.'],
       ['Sentence pairs', 'Sentences in the language matched with their English translations, from OPUS and Google\'s SMOL and GATITOS.'],
       ['Speech hours', 'Hours of openly licensed, human-transcribed recordings in the language: read, spontaneous and media speech, excluding test sets.'],

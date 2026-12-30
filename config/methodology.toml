@@ -48,7 +48,7 @@ narrow_floor = 0.5
 # language (repeated lines count once)
 # (data/opus_lid.csv); corpora over 20M pairs aren't checked and count in full.
 [dimensions.data.indicators.parallel_sentences]
-label = "Parallel text with English (OPUS sentence pairs)"
+label = "Parallel text (OPUS sentence pairs)"
 scale = "log"
 min = 1e4
 max = 1e9

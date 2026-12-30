@@ -1,7 +1,11 @@
-"""Parallel text with English, from OPUS (opus.nlpl.eu): sentence pairs summed over
-the latest version of every corpus for the pair.
+"""Parallel text from OPUS (opus.nlpl.eu): sentence pairs with English, summed over the latest version of
+every corpus for the pair, plus the whole corpora a language has only in another pairing.
 
-  parallel_sentences   sentence pairs with English (corpora overlap, so this is an upper bound)
+  parallel_sentences   sentence pairs (corpora overlap, so this is an upper bound)
+
+A corpus counts once, paired with English where it can be: the same sentences in other pairings add no text
+in the language. One with no English version for the language (Basque and Spanish news, say) counts at the
+pairing in config/opus_other_pairs.csv.
 
 OPUS lists the languages it pairs with English (about a thousand labels, some with script or region
 suffixes such as zh_CN or aeb_arab). Every label that resolves to an LTDI language is queried; when
@@ -89,8 +93,8 @@ def page_url(label: str) -> str:
     return f"https://opus.nlpl.eu/opusapi/?source={a}&target={b}&preprocessing=moses&version=latest"
 
 
-def corpora(label: str) -> dict[str, int]:
-    a, b = sorted(["en", label])
+def corpora(label: str, other: str = "en") -> dict[str, int]:
+    a, b = sorted([other, label])
     out = {}
     for c in fetch_json(API.format(a=a, b=b)).get("corpora", []):
         n = c.get("alignment_pairs")
@@ -111,6 +115,17 @@ def smol() -> dict[str, dict[str, int]]:
     return out
 
 
+def other_pairs() -> dict[str, list[tuple[str, str, str]]]:
+    """code -> [(corpus, label, the label it's paired with)] from config/opus_other_pairs.csv."""
+    out: dict[str, list[tuple[str, str, str]]] = defaultdict(list)
+    with (CONFIG / "opus_other_pairs.csv").open(encoding="utf-8") as f:
+        for r in csv.DictReader(l for l in f if not l.startswith("#")):
+            out[to_ltdi(r["label"].replace("_", "-"))].append((r["corpus"], r["label"], r["paired_with"]))
+    return out
+
+
+NAMES = {"chv": "Chuvash", "es": "Spanish", "ca": "Catalan", "et": "Estonian", "eu": "Basque", "fr": "French", "fon": "Fon",
+         "sv": "Swedish", "fi": "Finnish", "ky": "Kyrgyz", "nl": "Dutch", "br": "Breton"}
 SMOL_NAMES = {"smolsent": "SmolSent", "smoldoc": "SmolDoc", "gatitos": "GATITOS"}
 
 
@@ -124,7 +139,7 @@ def collect() -> list[Record]:
     with ThreadPoolExecutor(8) as pool:
         by_label = dict(zip(flat, pool.map(corpora, flat)))
     out, check, parts = [], checked(lambda l: to_ltdi(l.replace("_", "-"))), []
-    prof = smol()
+    prof, others = smol(), other_pairs()
     for code in ltdi_codes():
         if code == "en":
             out.append(Record(code, "parallel_sentences", ENGLISH_NOMINAL, "sentence pairs", "OPUS",
@@ -164,6 +179,13 @@ def collect() -> list[Record]:
             total += n
             note.append(f"plus {n:,} pairs professionally translated for Google's SMOL and GATITOS ("
                         + ", ".join(f"{SMOL_NAMES[k]} {v:,}" for k, v in sorted(prof[code].items())) + ")")
+        for name, label, other in others.get(code, []):
+            n = 0 if name in merged else corpora(label, other).get(name, 0)  # once OPUS has it with English, that counts
+            if n:
+                total += n
+                parts.append((code, "parallel_sentences", name, n, "sentence pairs", links.opus_corpus(name, label, other),
+                              f"Paired with {NAMES.get(other, other)}"))
+                note.append(f"plus {name}'s {n:,} pairs with {NAMES.get(other, other)}")
         if len(labels.get(code, [])) > 1:
             note.append("OPUS codes " + ", ".join(sorted(labels[code])))
         out.append(Record(code, "parallel_sentences", total, "sentence pairs", "OPUS",
