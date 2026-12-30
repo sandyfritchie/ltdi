@@ -79,19 +79,19 @@
      "to": 126
     },
     {
+     "name": "Sesotho",
+     "from": 111,
+     "to": 114
+    },
+    {
      "name": "Sanskrit",
-     "from": 99,
-     "to": 96
+     "from": 100,
+     "to": 97
     },
     {
      "name": "Meiteilon (Manipuri)",
      "from": 128,
      "to": 125
-    },
-    {
-     "name": "Maori",
-     "from": 98,
-     "to": 101
     }
    ]
   },
@@ -177,7 +177,7 @@
    "provider": "abbyy",
    "services": 1,
    "spearman": 0.9999,
-   "moved_10_in_top_300": 15,
+   "moved_10_in_top_300": 14,
    "largest": {
     "name": "Western Armenian",
     "from": 269,

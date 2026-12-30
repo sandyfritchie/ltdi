@@ -181,6 +181,7 @@ arz,parallel_sentences,SmolSent,863,sentence pairs,https://huggingface.co/datase
 arz,parallel_sentences,Tatoeba,740,sentence pairs,https://opus.nlpl.eu/datasets/Tatoeba?pair=arz&en,
 arz,parallel_sentences,QED,3,sentence pairs,https://opus.nlpl.eu/datasets/QED?pair=arz&en,
 as,parallel_sentences,NLLB,4.66569e+06,sentence pairs,https://opus.nlpl.eu/datasets/NLLB?pair=as&en,Web-mined; 90% in the language
+as,parallel_sentences,Samanantar,141228,sentence pairs,https://opus.nlpl.eu/datasets/Samanantar?pair=as&en,
 as,parallel_sentences,GNOME,120868,sentence pairs,https://opus.nlpl.eu/datasets/GNOME?pair=as&en,
 as,parallel_sentences,Anuvaad,47177,sentence pairs,https://opus.nlpl.eu/datasets/Anuvaad?pair=as&en,
 as,parallel_sentences,wikimedia,13276,sentence pairs,https://opus.nlpl.eu/datasets/wikimedia?pair=as&en,
@@ -436,6 +437,7 @@ bm,parallel_sentences,Tatoeba,8,sentence pairs,https://opus.nlpl.eu/datasets/Tat
 bn,parallel_sentences,NLLB,6.20067e+07,sentence pairs,https://opus.nlpl.eu/datasets/NLLB?pair=bn&en,Web-mined
 bn,parallel_sentences,CCMatrix,9.78246e+06,sentence pairs,https://opus.nlpl.eu/datasets/CCMatrix?pair=bn&en,Web-mined; 97% in the language
 bn,parallel_sentences,OpenSubtitles,8.93163e+06,sentence pairs,https://opus.nlpl.eu/datasets/OpenSubtitles?pair=bn&en,
+bn,parallel_sentences,Samanantar,8.60458e+06,sentence pairs,https://opus.nlpl.eu/datasets/Samanantar?pair=bn&en,
 bn,parallel_sentences,CCAligned,2.91966e+06,sentence pairs,https://opus.nlpl.eu/datasets/CCAligned?pair=bn&en,Web-mined; 83% in the language
 bn,parallel_sentences,XLEnt,1.61654e+06,sentence pairs,https://opus.nlpl.eu/datasets/XLEnt?pair=bn&en,
 bn,parallel_sentences,Anuvaad,1.00174e+06,sentence pairs,https://opus.nlpl.eu/datasets/Anuvaad?pair=bn&en,
@@ -480,6 +482,7 @@ bqi,parallel_sentences,translatewiki,2859,sentence pairs,https://opus.nlpl.eu/da
 br,parallel_sentences,CCMatrix,147153,sentence pairs,https://opus.nlpl.eu/datasets/CCMatrix?pair=br&en,Web-mined; 32% in the language
 br,parallel_sentences,XLEnt,108668,sentence pairs,https://opus.nlpl.eu/datasets/XLEnt?pair=br&en,
 br,parallel_sentences,KDE4,72601,sentence pairs,https://opus.nlpl.eu/datasets/KDE4?pair=br&en,
+br,parallel_sentences,OfisPublik,63422,sentence pairs,https://opus.nlpl.eu/datasets/OfisPublik?pair=br&fr,Paired with French
 br,parallel_sentences,GNOME,53502,sentence pairs,https://opus.nlpl.eu/datasets/GNOME?pair=br&en,
 br,parallel_sentences,translatewiki,39330,sentence pairs,https://opus.nlpl.eu/datasets/translatewiki?pair=br&en,
 br,parallel_sentences,WikiMatrix,14824,sentence pairs,https://opus.nlpl.eu/datasets/WikiMatrix?pair=br&en,Web-mined; 88% in the language
@@ -545,6 +548,7 @@ ca,parallel_sentences,CCMatrix,2.12844e+07,sentence pairs,https://opus.nlpl.eu/d
 ca,parallel_sentences,NLLB,2.12844e+07,sentence pairs,https://opus.nlpl.eu/datasets/NLLB?pair=ca&en,Web-mined
 ca,parallel_sentences,MultiHPLT,1.76012e+07,sentence pairs,https://opus.nlpl.eu/datasets/MultiHPLT?pair=ca&en,
 ca,parallel_sentences,HPLT,1.73548e+07,sentence pairs,https://opus.nlpl.eu/datasets/HPLT?pair=ca&en,Web-mined; 99% in the language
+ca,parallel_sentences,DOGC,8.47279e+06,sentence pairs,https://opus.nlpl.eu/datasets/DOGC?pair=ca&es,Paired with Spanish
 ca,parallel_sentences,CCAligned,4.3229e+06,sentence pairs,https://opus.nlpl.eu/datasets/CCAligned?pair=ca&en,Web-mined; 74% in the language
 ca,parallel_sentences,MultiMaCoCu,3.13052e+06,sentence pairs,https://opus.nlpl.eu/datasets/MultiMaCoCu?pair=ca&en,
 ca,parallel_sentences,MaCoCu,3.046e+06,sentence pairs,https://opus.nlpl.eu/datasets/MaCoCu?pair=ca&en,Web-mined; 97% in the language
@@ -632,6 +636,7 @@ cjm,parallel_sentences,translatewiki,1,sentence pairs,https://opus.nlpl.eu/datas
 cjp,parallel_sentences,bible-uedin,15895,sentence pairs,https://opus.nlpl.eu/datasets/bible-uedin?pair=cjp&en,
 cjy,parallel_sentences,translatewiki,140,sentence pairs,https://opus.nlpl.eu/datasets/translatewiki?pair=cjy_hans&en,
 cjy,parallel_sentences,Tatoeba,10,sentence pairs,https://opus.nlpl.eu/datasets/Tatoeba?pair=cjy&en,
+ckb,parallel_sentences,NLLB,8.55806e+06,sentence pairs,https://opus.nlpl.eu/datasets/NLLB?pair=en&ku_Arab,Web-mined; 86% in the language
 ckb,parallel_sentences,wikimedia,47718,sentence pairs,https://opus.nlpl.eu/datasets/wikimedia?pair=ckb&en,
 ckb,parallel_sentences,translatewiki,14230,sentence pairs,https://opus.nlpl.eu/datasets/translatewiki?pair=ckb&en,
 ckb,parallel_sentences,GATITOS,3986,sentence pairs,https://huggingface.co/datasets/google/smol/viewer/gatitos__en_ckb,Professionally translated
@@ -922,6 +927,7 @@ de,parallel_sentences,ELRC_2682,626094,sentence pairs,https://opus.nlpl.eu/datas
 de,parallel_sentences,Tanzil,537128,sentence pairs,https://opus.nlpl.eu/datasets/Tanzil?pair=de&en,
 de,parallel_sentences,QED,527173,sentence pairs,https://opus.nlpl.eu/datasets/QED?pair=de&en,
 de,parallel_sentences,wikimedia,386160,sentence pairs,https://opus.nlpl.eu/datasets/wikimedia?pair=de&en,
+de,parallel_sentences,EOPC,371203,sentence pairs,https://opus.nlpl.eu/datasets/EOPC?pair=de&et,Paired with Estonian
 de,parallel_sentences,Tatoeba,363922,sentence pairs,https://opus.nlpl.eu/datasets/Tatoeba?pair=de&en,
 de,parallel_sentences,ELRC-1077-EUIPO_law,340052,sentence pairs,https://opus.nlpl.eu/datasets/ELRC-1077-EUIPO_law?pair=de&en,
 de,parallel_sentences,ELRC-EUIPO_law,340052,sentence pairs,https://opus.nlpl.eu/datasets/ELRC-EUIPO_law?pair=de&en,
@@ -1080,6 +1086,7 @@ dz,parallel_sentences,wikimedia,196,sentence pairs,https://opus.nlpl.eu/datasets
 dz,parallel_sentences,TED2020,151,sentence pairs,https://opus.nlpl.eu/datasets/TED2020?pair=dz&en,
 dz,parallel_sentences,GNOME,71,sentence pairs,https://opus.nlpl.eu/datasets/GNOME?pair=dz&en,
 dz,parallel_sentences,QED,42,sentence pairs,https://opus.nlpl.eu/datasets/QED?pair=dz&en,
+ee,parallel_sentences,NLLB,2.92692e+06,sentence pairs,https://opus.nlpl.eu/datasets/NLLB?pair=ee&en,Web-mined; 66% in the language
 ee,parallel_sentences,bible-uedin,16001,sentence pairs,https://opus.nlpl.eu/datasets/bible-uedin?pair=ee&en,
 ee,parallel_sentences,GATITOS,3990,sentence pairs,https://huggingface.co/datasets/google/smol/viewer/gatitos__en_ee,Professionally translated
 ee,parallel_sentences,SmolDoc,2372,sentence pairs,https://huggingface.co/datasets/google/smol/viewer/smoldoc__ee_en,Professionally translated
@@ -1241,6 +1248,7 @@ es,parallel_sentences,ELRC-EMEA,1.36061e+07,sentence pairs,https://opus.nlpl.eu/
 es,parallel_sentences,CCAligned,1.17123e+07,sentence pairs,https://opus.nlpl.eu/datasets/CCAligned?pair=en&es,Web-mined; 77% in the language
 es,parallel_sentences,MultiUN,1.1351e+07,sentence pairs,https://opus.nlpl.eu/datasets/MultiUN?pair=en&es,
 es,parallel_sentences,XLEnt,9.25173e+06,sentence pairs,https://opus.nlpl.eu/datasets/XLEnt?pair=en&es,
+es,parallel_sentences,DOGC,8.47279e+06,sentence pairs,https://opus.nlpl.eu/datasets/DOGC?pair=ca&es,Paired with Catalan
 es,parallel_sentences,DGT,5.85648e+06,sentence pairs,https://opus.nlpl.eu/datasets/DGT?pair=en&es,
 es,parallel_sentences,EUbookshop,5.21552e+06,sentence pairs,https://opus.nlpl.eu/datasets/EUbookshop?pair=en&es,
 es,parallel_sentences,TildeMODEL,3.7755e+06,sentence pairs,https://opus.nlpl.eu/datasets/TildeMODEL?pair=en&es,
@@ -1252,6 +1260,9 @@ es,parallel_sentences,QED,1.11544e+06,sentence pairs,https://opus.nlpl.eu/datase
 es,parallel_sentences,EMEA,1.09833e+06,sentence pairs,https://opus.nlpl.eu/datasets/EMEA?pair=en&es,
 es,parallel_sentences,JRC-Acquis,805756,sentence pairs,https://opus.nlpl.eu/datasets/JRC-Acquis?pair=en&es,
 es,parallel_sentences,ELRC-2722-EMEA,777372,sentence pairs,https://opus.nlpl.eu/datasets/ELRC-2722-EMEA?pair=en&es,
+es,parallel_sentences,Elhuyar,642347,sentence pairs,https://opus.nlpl.eu/datasets/Elhuyar?pair=es&eu,Paired with Basque
+es,parallel_sentences,EiTB-ParCC,637182,sentence pairs,https://opus.nlpl.eu/datasets/EiTB-ParCC?pair=es&eu,Paired with Basque
+es,parallel_sentences,EhuHac,609912,sentence pairs,https://opus.nlpl.eu/datasets/EhuHac?pair=es&eu,Paired with Basque
 es,parallel_sentences,SciELO,433695,sentence pairs,https://opus.nlpl.eu/datasets/SciELO?pair=en&es,
 es,parallel_sentences,ELITR-ECA,427599,sentence pairs,https://opus.nlpl.eu/datasets/ELITR-ECA?pair=en&es,
 es,parallel_sentences,TED2020,416846,sentence pairs,https://opus.nlpl.eu/datasets/TED2020?pair=en&es,
@@ -1442,6 +1453,8 @@ eu,parallel_sentences,HPLT,2.59323e+06,sentence pairs,https://opus.nlpl.eu/datas
 eu,parallel_sentences,OpenSubtitles,1.02494e+06,sentence pairs,https://opus.nlpl.eu/datasets/OpenSubtitles?pair=en&eu,
 eu,parallel_sentences,XLEnt,800631,sentence pairs,https://opus.nlpl.eu/datasets/XLEnt?pair=en&eu,
 eu,parallel_sentences,GNOME,652298,sentence pairs,https://opus.nlpl.eu/datasets/GNOME?pair=en&eu,
+eu,parallel_sentences,Elhuyar,642347,sentence pairs,https://opus.nlpl.eu/datasets/Elhuyar?pair=es&eu,Paired with Spanish
+eu,parallel_sentences,EiTB-ParCC,637182,sentence pairs,https://opus.nlpl.eu/datasets/EiTB-ParCC?pair=es&eu,Paired with Spanish
 eu,parallel_sentences,EhuHac,585210,sentence pairs,https://opus.nlpl.eu/datasets/EhuHac?pair=en&eu,
 eu,parallel_sentences,WikiMatrix,117807,sentence pairs,https://opus.nlpl.eu/datasets/WikiMatrix?pair=en&eu,Web-mined; 99% in the language
 eu,parallel_sentences,wikimedia,112886,sentence pairs,https://opus.nlpl.eu/datasets/wikimedia?pair=en&eu,
@@ -1515,13 +1528,16 @@ fi,parallel_sentences,ELRC-4239-NTEU_TierA,1.28553e+07,sentence pairs,https://op
 fi,parallel_sentences,CCAligned,7.49766e+06,sentence pairs,https://opus.nlpl.eu/datasets/CCAligned?pair=en&fi,Web-mined; 77% in the language
 fi,parallel_sentences,DGT,5.80612e+06,sentence pairs,https://opus.nlpl.eu/datasets/DGT?pair=en&fi,
 fi,parallel_sentences,LinguaTools-WikiTitles,5.05969e+06,sentence pairs,https://opus.nlpl.eu/datasets/LinguaTools-WikiTitles?pair=en&fi,
+fi,parallel_sentences,Finlex,3.11414e+06,sentence pairs,https://opus.nlpl.eu/datasets/Finlex?pair=fi&sv,Paired with Swedish
 fi,parallel_sentences,TildeMODEL,3.05956e+06,sentence pairs,https://opus.nlpl.eu/datasets/TildeMODEL?pair=en&fi,
 fi,parallel_sentences,XLEnt,2.63065e+06,sentence pairs,https://opus.nlpl.eu/datasets/XLEnt?pair=en&fi,
+fi,parallel_sentences,fiskmo,2.1e+06,sentence pairs,https://opus.nlpl.eu/datasets/fiskmo?pair=fi&sv,Paired with Swedish
 fi,parallel_sentences,EUbookshop,2.03983e+06,sentence pairs,https://opus.nlpl.eu/datasets/EUbookshop?pair=en&fi,
 fi,parallel_sentences,Europarl,1.96962e+06,sentence pairs,https://opus.nlpl.eu/datasets/Europarl?pair=en&fi,
 fi,parallel_sentences,EMEA,1.08386e+06,sentence pairs,https://opus.nlpl.eu/datasets/EMEA?pair=en&fi,
 fi,parallel_sentences,ELRC-2708-EMEA,753744,sentence pairs,https://opus.nlpl.eu/datasets/ELRC-2708-EMEA?pair=en&fi,
 fi,parallel_sentences,ELRC-5067-SciPar,457342,sentence pairs,https://opus.nlpl.eu/datasets/ELRC-5067-SciPar?pair=en&fi,
+fi,parallel_sentences,EOPC,404966,sentence pairs,https://opus.nlpl.eu/datasets/EOPC?pair=et&fi,Paired with Estonian
 fi,parallel_sentences,ELITR-ECA,375254,sentence pairs,https://opus.nlpl.eu/datasets/ELITR-ECA?pair=en&fi,
 fi,parallel_sentences,WikiMatrix,368585,sentence pairs,https://opus.nlpl.eu/datasets/WikiMatrix?pair=en&fi,Web-mined; 98% in the language
 fi,parallel_sentences,ECB,157603,sentence pairs,https://opus.nlpl.eu/datasets/ECB?pair=en&fi,
@@ -1631,6 +1647,7 @@ fo,parallel_sentences,wikimedia,620,sentence pairs,https://opus.nlpl.eu/datasets
 fo,parallel_sentences,Tatoeba,299,sentence pairs,https://opus.nlpl.eu/datasets/Tatoeba?pair=en&fo,
 fo,parallel_sentences,QED,52,sentence pairs,https://opus.nlpl.eu/datasets/QED?pair=en&fo,
 fon,parallel_sentences,NLLB,996085,sentence pairs,https://opus.nlpl.eu/datasets/NLLB?pair=en&fon,Web-mined; 52% in the language
+fon,parallel_sentences,FFR,82135,sentence pairs,https://opus.nlpl.eu/datasets/FFR?pair=fon&fr,Paired with French
 fon,parallel_sentences,GATITOS,3998,sentence pairs,https://huggingface.co/datasets/google/smol/viewer/gatitos__en_fon,Professionally translated
 fon,parallel_sentences,SmolDoc,1609,sentence pairs,https://huggingface.co/datasets/google/smol/viewer/smoldoc__en_fon,Professionally translated
 fon,parallel_sentences,SmolSent,863,sentence pairs,https://huggingface.co/datasets/google/smol/viewer/smolsent__en_fon,Professionally translated
@@ -1651,6 +1668,7 @@ fr,parallel_sentences,EUbookshop,1.06179e+07,sentence pairs,https://opus.nlpl.eu
 fr,parallel_sentences,XLEnt,8.19026e+06,sentence pairs,https://opus.nlpl.eu/datasets/XLEnt?pair=en&fr,
 fr,parallel_sentences,DGT,5.67951e+06,sentence pairs,https://opus.nlpl.eu/datasets/DGT?pair=en&fr,
 fr,parallel_sentences,TildeMODEL,5.1494e+06,sentence pairs,https://opus.nlpl.eu/datasets/TildeMODEL?pair=en&fr,
+fr,parallel_sentences,MBS,5.02874e+06,sentence pairs,https://opus.nlpl.eu/datasets/MBS?pair=fr&nl,Paired with Dutch
 fr,parallel_sentences,ELRC-EUIPO_law,3.28455e+06,sentence pairs,https://opus.nlpl.eu/datasets/ELRC-EUIPO_law?pair=en&fr,
 fr,parallel_sentences,WikiMatrix,2.69721e+06,sentence pairs,https://opus.nlpl.eu/datasets/WikiMatrix?pair=en&fr,Web-mined; 98% in the language
 fr,parallel_sentences,wikimedia,2.11065e+06,sentence pairs,https://opus.nlpl.eu/datasets/wikimedia?pair=en&fr,
@@ -1661,6 +1679,7 @@ fr,parallel_sentences,Wikipedia,818302,sentence pairs,https://opus.nlpl.eu/datas
 fr,parallel_sentences,JRC-Acquis,814167,sentence pairs,https://opus.nlpl.eu/datasets/JRC-Acquis?pair=en&fr,
 fr,parallel_sentences,QED,790411,sentence pairs,https://opus.nlpl.eu/datasets/QED?pair=en&fr,
 fr,parallel_sentences,ELRC-2720-EMEA,773623,sentence pairs,https://opus.nlpl.eu/datasets/ELRC-2720-EMEA?pair=en&fr,
+fr,parallel_sentences,EhuHac,602360,sentence pairs,https://opus.nlpl.eu/datasets/EhuHac?pair=eu&fr,Paired with Basque
 fr,parallel_sentences,ELITR-ECA,441081,sentence pairs,https://opus.nlpl.eu/datasets/ELITR-ECA?pair=en&fr,
 fr,parallel_sentences,TED2020,410443,sentence pairs,https://opus.nlpl.eu/datasets/TED2020?pair=en&fr,
 fr,parallel_sentences,Tatoeba,296096,sentence pairs,https://opus.nlpl.eu/datasets/Tatoeba?pair=en&fr,
@@ -1680,10 +1699,13 @@ fr,parallel_sentences,ELRC-CORDIS_News,132414,sentence pairs,https://opus.nlpl.e
 fr,parallel_sentences,Books,127085,sentence pairs,https://opus.nlpl.eu/datasets/Books?pair=en&fr,
 fr,parallel_sentences,translatewiki,112741,sentence pairs,https://opus.nlpl.eu/datasets/translatewiki?pair=en&fr,
 fr,parallel_sentences,ELRC-wikipedia_health,102307,sentence pairs,https://opus.nlpl.eu/datasets/ELRC-wikipedia_health?pair=en&fr,
+fr,parallel_sentences,EOPC,90395,sentence pairs,https://opus.nlpl.eu/datasets/EOPC?pair=et&fr,Paired with Estonian
 fr,parallel_sentences,ELRC-638-Luxembourg.lu,87212,sentence pairs,https://opus.nlpl.eu/datasets/ELRC-638-Luxembourg.lu?pair=en&fr,
 fr,parallel_sentences,ELRA-W0201,87211,sentence pairs,https://opus.nlpl.eu/datasets/ELRA-W0201?pair=en&fr,
 fr,parallel_sentences,ELRC-1075-EUIPO_law,86654,sentence pairs,https://opus.nlpl.eu/datasets/ELRC-1075-EUIPO_law?pair=en&fr,
 fr,parallel_sentences,ELRA-W0138,86653,sentence pairs,https://opus.nlpl.eu/datasets/ELRA-W0138?pair=en&fr,
+fr,parallel_sentences,FFR,82135,sentence pairs,https://opus.nlpl.eu/datasets/FFR?pair=fon&fr,Paired with Fon
+fr,parallel_sentences,OfisPublik,63422,sentence pairs,https://opus.nlpl.eu/datasets/OfisPublik?pair=br&fr,Paired with Breton
 fr,parallel_sentences,bible-uedin,62195,sentence pairs,https://opus.nlpl.eu/datasets/bible-uedin?pair=en&fr,
 fr,parallel_sentences,infopankki,56120,sentence pairs,https://opus.nlpl.eu/datasets/infopankki?pair=en&fr,
 fr,parallel_sentences,PHP,42222,sentence pairs,https://opus.nlpl.eu/datasets/PHP?pair=en&fr,
@@ -3471,6 +3493,7 @@ nl,parallel_sentences,LinguaTools-WikiTitles,7.04479e+06,sentence pairs,https://
 nl,parallel_sentences,XLEnt,6.25271e+06,sentence pairs,https://opus.nlpl.eu/datasets/XLEnt?pair=en&nl,
 nl,parallel_sentences,EUbookshop,5.96456e+06,sentence pairs,https://opus.nlpl.eu/datasets/EUbookshop?pair=en&nl,
 nl,parallel_sentences,DGT,5.7235e+06,sentence pairs,https://opus.nlpl.eu/datasets/DGT?pair=en&nl,
+nl,parallel_sentences,MBS,5.02874e+06,sentence pairs,https://opus.nlpl.eu/datasets/MBS?pair=fr&nl,Paired with French
 nl,parallel_sentences,TildeMODEL,3.5282e+06,sentence pairs,https://opus.nlpl.eu/datasets/TildeMODEL?pair=en&nl,
 nl,parallel_sentences,Europarl,2.02745e+06,sentence pairs,https://opus.nlpl.eu/datasets/Europarl?pair=en&nl,
 nl,parallel_sentences,EMEA,1.09089e+06,sentence pairs,https://opus.nlpl.eu/datasets/EMEA?pair=en&nl,
@@ -4164,11 +4187,13 @@ ru,parallel_sentences,ParaCrawl,5.17365e+06,sentence pairs,https://opus.nlpl.eu/
 ru,parallel_sentences,WikiMatrix,1.5705e+06,sentence pairs,https://opus.nlpl.eu/datasets/WikiMatrix?pair=en&ru,Web-mined; 94% in the language
 ru,parallel_sentences,WikiTitles,1.18906e+06,sentence pairs,https://opus.nlpl.eu/datasets/WikiTitles?pair=en&ru,
 ru,parallel_sentences,Tanzil,1.06784e+06,sentence pairs,https://opus.nlpl.eu/datasets/Tanzil?pair=en&ru,
+ru,parallel_sentences,ChuBiCo,1.00201e+06,sentence pairs,https://opus.nlpl.eu/datasets/ChuBiCo?pair=chv&ru,Paired with Chuvash
 ru,parallel_sentences,wikimedia,745573,sentence pairs,https://opus.nlpl.eu/datasets/wikimedia?pair=en&ru,
 ru,parallel_sentences,Tatoeba,589883,sentence pairs,https://opus.nlpl.eu/datasets/Tatoeba?pair=en&ru,
 ru,parallel_sentences,Wikipedia,572717,sentence pairs,https://opus.nlpl.eu/datasets/Wikipedia?pair=en&ru,
 ru,parallel_sentences,QED,563700,sentence pairs,https://opus.nlpl.eu/datasets/QED?pair=en&ru,
 ru,parallel_sentences,TED2020,390015,sentence pairs,https://opus.nlpl.eu/datasets/TED2020?pair=en&ru,
+ru,parallel_sentences,EOPC,313727,sentence pairs,https://opus.nlpl.eu/datasets/EOPC?pair=et&ru,Paired with Estonian
 ru,parallel_sentences,News-Commentary,265809,sentence pairs,https://opus.nlpl.eu/datasets/News-Commentary?pair=en&ru,
 ru,parallel_sentences,NeuLab-TedTalks,221999,sentence pairs,https://opus.nlpl.eu/datasets/NeuLab-TedTalks?pair=en&ru,
 ru,parallel_sentences,KDE4,180793,sentence pairs,https://opus.nlpl.eu/datasets/KDE4?pair=en&ru,
@@ -4181,6 +4206,7 @@ ru,parallel_sentences,bible-uedin,62195,sentence pairs,https://opus.nlpl.eu/data
 ru,parallel_sentences,EUbookshop,49830,sentence pairs,https://opus.nlpl.eu/datasets/EUbookshop?pair=en&ru,
 ru,parallel_sentences,WMT-News,36637,sentence pairs,https://opus.nlpl.eu/datasets/WMT-News?pair=en&ru,
 ru,parallel_sentences,PHP,30064,sentence pairs,https://opus.nlpl.eu/datasets/PHP?pair=en&ru,
+ru,parallel_sentences,GoURMET,23017,sentence pairs,https://opus.nlpl.eu/datasets/GoURMET?pair=ky&ru,Paired with Kyrgyz
 ru,parallel_sentences,Books,17496,sentence pairs,https://opus.nlpl.eu/datasets/Books?pair=en&ru,
 ru,parallel_sentences,TildeMODEL,10977,sentence pairs,https://opus.nlpl.eu/datasets/TildeMODEL?pair=en&ru,
 ru,parallel_sentences,MDN_Web_Docs,8134,sentence pairs,https://opus.nlpl.eu/datasets/MDN_Web_Docs?pair=en&ru,
@@ -4591,6 +4617,8 @@ sv,parallel_sentences,LinguaTools-WikiTitles,8.05869e+06,sentence pairs,https://
 sv,parallel_sentences,DGT,5.82129e+06,sentence pairs,https://opus.nlpl.eu/datasets/DGT?pair=en&sv,
 sv,parallel_sentences,XLEnt,3.67401e+06,sentence pairs,https://opus.nlpl.eu/datasets/XLEnt?pair=en&sv,
 sv,parallel_sentences,TildeMODEL,3.23421e+06,sentence pairs,https://opus.nlpl.eu/datasets/TildeMODEL?pair=en&sv,
+sv,parallel_sentences,Finlex,3.11414e+06,sentence pairs,https://opus.nlpl.eu/datasets/Finlex?pair=fi&sv,Paired with Finnish
+sv,parallel_sentences,fiskmo,2.1e+06,sentence pairs,https://opus.nlpl.eu/datasets/fiskmo?pair=fi&sv,Paired with Finnish
 sv,parallel_sentences,EUbookshop,1.91548e+06,sentence pairs,https://opus.nlpl.eu/datasets/EUbookshop?pair=en&sv,
 sv,parallel_sentences,Europarl,1.89272e+06,sentence pairs,https://opus.nlpl.eu/datasets/Europarl?pair=en&sv,
 sv,parallel_sentences,EMEA,1.08622e+06,sentence pairs,https://opus.nlpl.eu/datasets/EMEA?pair=en&sv,
@@ -4599,6 +4627,7 @@ sv,parallel_sentences,ELRC-2725-EMEA,759846,sentence pairs,https://opus.nlpl.eu/
 sv,parallel_sentences,ELRC-5067-SciPar,670816,sentence pairs,https://opus.nlpl.eu/datasets/ELRC-5067-SciPar?pair=en&sv,
 sv,parallel_sentences,WikiMatrix,537548,sentence pairs,https://opus.nlpl.eu/datasets/WikiMatrix?pair=en&sv,Web-mined; 98% in the language
 sv,parallel_sentences,ELITR-ECA,389808,sentence pairs,https://opus.nlpl.eu/datasets/ELITR-ECA?pair=en&sv,
+sv,parallel_sentences,EOPC,372132,sentence pairs,https://opus.nlpl.eu/datasets/EOPC?pair=et&sv,Paired with Estonian
 sv,parallel_sentences,KDE4,232485,sentence pairs,https://opus.nlpl.eu/datasets/KDE4?pair=en&sv,
 sv,parallel_sentences,QED,171126,sentence pairs,https://opus.nlpl.eu/datasets/QED?pair=en&sv,
 sv,parallel_sentences,ELRC-presscorner_covid,147973,sentence pairs,https://opus.nlpl.eu/datasets/ELRC-presscorner_covid?pair=en&sv,
