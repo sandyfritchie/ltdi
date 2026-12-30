@@ -777,66 +777,100 @@ benchmarks,code,zu,zu,code
 benchmarks,code,zu-ZA,zu,"code, shortened to zu"
 benchmarks,code,zul,zu,ISO 639-3 code
 benchmarks,code,zul-Latn,zu,"ISO 639-3 code, shortened to zul"
+benchmarks,name,Afrikaans,af,name
 benchmarks,name,Albanian,sq,name
 benchmarks,name,albanian,sq,name
+benchmarks,name,Amharic,am,name
 benchmarks,name,Arabic,ar,name
 benchmarks,name,Armenian,hy,name
+benchmarks,name,Assamese,as,name
 benchmarks,name,Azerbaijani,az,name
 benchmarks,name,Basque,eu,name
 benchmarks,name,Belarusian,be,name
 benchmarks,name,belarusian,be,name
 benchmarks,name,Bengali,bn,name
+benchmarks,name,Bhojpuri,bho,name
 benchmarks,name,bosnian,bs,name
+benchmarks,name,Bosnian,bs,name
 benchmarks,name,Bulgarian,bg,name
 benchmarks,name,bulgarian,bg,name
 benchmarks,name,catalan,ca,name
+benchmarks,name,Catalan,ca,name
+benchmarks,name,Cebuano,ceb,name
 benchmarks,name,Chinese,cmn,name
+benchmarks,name,Chinese (Simplified),cmn,name
+benchmarks,name,Chinese (Traditional),cmn,name
 benchmarks,name,Croatian,hr,name
 benchmarks,name,croatian,hr,name
 benchmarks,name,czech,cs,name
+benchmarks,name,Czech,cs,name
 benchmarks,name,danish,da,name
+benchmarks,name,Danish,da,name
 benchmarks,name,Dutch,nl,name
 benchmarks,name,dutch,nl,name
 benchmarks,name,Dutch - Flemish,,not matched
 benchmarks,name,Dutch-Flemish,,not matched
+benchmarks,name,Egyptian Arabic,arz,name
 benchmarks,name,English,en,name
 benchmarks,name,english,en,name
 benchmarks,name,Estonian,et,name
 benchmarks,name,estonian,et,name
 benchmarks,name,faroese,fo,name
+benchmarks,name,Filipino,fil,name
 benchmarks,name,Finnish,fi,name
 benchmarks,name,finnish,fi,name
 benchmarks,name,French,fr,name
 benchmarks,name,french,fr,name
+benchmarks,name,Galician,gl,name
 benchmarks,name,Georgian,ka,name
 benchmarks,name,German,de,name
 benchmarks,name,german,de,name
 benchmarks,name,Greek,el,name
 benchmarks,name,greek,el,name
 benchmarks,name,Gujarati,gu,name
+benchmarks,name,Hausa,ha,name
+benchmarks,name,Hawaiian,haw,name
 benchmarks,name,Hebrew,he,name
 benchmarks,name,Hindi,hi,name
 benchmarks,name,Hungarian,hu,name
 benchmarks,name,hungarian,hu,name
 benchmarks,name,icelandic,is,name
+benchmarks,name,Icelandic,is,name
+benchmarks,name,Igbo,ig,name
 benchmarks,name,Indonesian,id,name
+benchmarks,name,Irish,ga,name
 benchmarks,name,Italian,it,name
 benchmarks,name,italian,it,name
 benchmarks,name,Japanese,ja,name
+benchmarks,name,Javanese,jv,name
 benchmarks,name,Kannada,kn,name
 benchmarks,name,Kazakh,kk,name
+benchmarks,name,Kinyarwanda,rw,name
 benchmarks,name,Korean,ko,name
+benchmarks,name,Kyrgyz,ky,name
+benchmarks,name,Lao,lo,name
+benchmarks,name,Latin,la,name
 benchmarks,name,latvian,lv,name
+benchmarks,name,Latvian,lv,name
 benchmarks,name,Lithuanian,lt,name
 benchmarks,name,lithuanian,lt,name
 benchmarks,name,luxembourgish,lb,name
+benchmarks,name,Luxembourgish,lb,name
+benchmarks,name,Macedonian,mk,name
+benchmarks,name,Malagasy,mg,name
 benchmarks,name,Malay,ms,name
 benchmarks,name,Malayalam,ml,name
+benchmarks,name,Maltese,mt,name
 benchmarks,name,Marathi,mr,name
+benchmarks,name,Mongolian,mn,name
+benchmarks,name,Myanmar (Burmese),my,name
 benchmarks,name,Nepali,ne,name
 benchmarks,name,North Macedonian,mk,name
 benchmarks,name,norwegian,nb,name
+benchmarks,name,Norwegian,nb,name
 benchmarks,name,Odia,or,name
+benchmarks,name,Odia (Oriya),or,name
+benchmarks,name,Pashto,ps,name
 benchmarks,name,Persian,fa,name
 benchmarks,name,Polish,pl,name
 benchmarks,name,polish,pl,name
@@ -844,23 +878,41 @@ benchmarks,name,Portuguese,pt,name
 benchmarks,name,portuguese,pt,name
 benchmarks,name,Punjabi,pa,name
 benchmarks,name,romanian,ro,name
+benchmarks,name,Romanian,ro,name
 benchmarks,name,Russian,ru,name
+benchmarks,name,Sanskrit,sa,name
+benchmarks,name,Scots Gaelic,gd,name
 benchmarks,name,Serbian,sr,name
 benchmarks,name,serbian,sr,name
+benchmarks,name,Shona,sn,name
+benchmarks,name,Sindhi,sd,name
+benchmarks,name,Sinhala,si,name
 benchmarks,name,slovak,sk,name
+benchmarks,name,Slovak,sk,name
 benchmarks,name,slovene,sl,name
+benchmarks,name,Slovenian,sl,name
+benchmarks,name,Somali,so,name
 benchmarks,name,Spanish,es,name
 benchmarks,name,spanish,es,name
+benchmarks,name,Sundanese,su,name
+benchmarks,name,Swahili,sw,name
 benchmarks,name,swedish,sv,name
+benchmarks,name,Swedish,sv,name
 benchmarks,name,Tagalog,fil,name
+benchmarks,name,Tajik,tg,name
 benchmarks,name,Tamil,ta,name
 benchmarks,name,Telugu,te,name
+benchmarks,name,Thai,th,name
 benchmarks,name,Turkish,tr,name
 benchmarks,name,Ukrainian,uk,name
 benchmarks,name,ukrainian,uk,name
 benchmarks,name,Urdu,ur,name
+benchmarks,name,Uyghur,ug,name
 benchmarks,name,Uzbek,uz,name
 benchmarks,name,Vietnamese,vi,name
+benchmarks,name,Welsh,cy,name
+benchmarks,name,Yiddish,yi,name
+benchmarks,name,Yoruba,yo,name
 bouquet_results,code,aar-latn,aa,"ISO 639-3 code, shortened to aar"
 bouquet_results,code,abl-latn,abl,"code, shortened to abl"
 bouquet_results,code,afr-latn,af,"ISO 639-3 code, shortened to afr"
