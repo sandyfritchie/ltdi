@@ -128,7 +128,7 @@
     "code": "brx",
     "name": "Bodo",
     "ltdi": 0.3404,
-    "rank": 146,
+    "rank": 147,
     "tier": "lc",
     "other": 0,
     "gap": 0.496
@@ -262,8 +262,8 @@
    {
     "code": "fon",
     "name": "Fon",
-    "ltdi": 0.2312,
-    "rank": 226,
+    "ltdi": 0.2317,
+    "rank": 224,
     "tier": "lc",
     "other": 0,
     "gap": 0.463
@@ -409,7 +409,7 @@
     "group": "Thriving",
     "label": "Thriving",
     "n": 3,
-    "median_ltdi": 0.952,
+    "median_ltdi": 0.953,
     "tiers": {
      "vh": 3
     }
