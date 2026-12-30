@@ -38,7 +38,7 @@
     "group": 2,
     "label": "2 · The Hopefuls",
     "n": 18,
-    "median_ltdi": 0.608,
+    "median_ltdi": 0.611,
     "tiers": {
      "h": 2,
      "m": 7,
@@ -52,8 +52,8 @@
     "median_ltdi": 0.819,
     "tiers": {
      "vh": 3,
-     "h": 15,
-     "m": 6,
+     "h": 16,
+     "m": 5,
      "lc": 2
     }
    },
@@ -101,7 +101,7 @@
     "code": "prs",
     "name": "Dari",
     "ltdi": 0.6361,
-    "rank": 73,
+    "rank": 74,
     "tier": "m",
     "other": 0,
     "gap": 0.53
@@ -173,7 +173,7 @@
     "code": "dag",
     "name": "Dagbani",
     "ltdi": 0.2842,
-    "rank": 181,
+    "rank": 182,
     "tier": "lc",
     "other": 0,
     "gap": 0.481
@@ -182,7 +182,7 @@
     "code": "mag",
     "name": "Magahi",
     "ltdi": 0.2842,
-    "rank": 180,
+    "rank": 181,
     "tier": "lc",
     "other": 0,
     "gap": 0.481
