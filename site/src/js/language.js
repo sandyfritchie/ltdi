@@ -759,18 +759,19 @@ function measureTile(l, ik, spec, score, facts) {
   const f = facts[ik], name = measureName(ik, spec, f), url = f && tileUrl(ik, f, l.code), scoreBar = score == null ? '' : bar(score);
   const nb = spec.narrowed_by && facts[spec.narrowed_by];  // e.g. how much of the web text is from Bible sites
   const narrow = nb && nb.value >= 0.1 && f && f.value
-    ? `<div class="missing">${/MADLAD/.test(nb.source) ? `${nb.value >= 1 ? 'Only' : 'Partly'} Bible or jw.org text` : `${Math.round(nb.value * 100)}% from Bible sites`}</div>` : '';
+    ? (/MADLAD/.test(nb.source) ? [`${nb.value >= 1 ? 'only' : 'partly'} Bible`, ' or jw.org'] : [`${Math.round(nb.value * 100)}% Bible`, ' sites']) : null;
   const head = `<span class="dt-h">${DICON[ik] || ''}<b>${esc(tileValue(f))}</b></span>`;
+  const line = label => (narrow ? `<small class="fit"><span>${label}</span><span> · ${narrow[0]}</span><span>${narrow[1]}</span></small>` : `<small>${label}</small>`);
   // a measure made of several parts opens, like a technology, into them, each linking to its source
   const parts = measureParts(l, ik, facts);
   if (parts.length) {
     const open = dataOpen.has(ik);
     return `<div class="dtile tk dk${open ? ' open' : ''}" data-dk="${ik}">
-        <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="dd-${ik}">${head}<small>${esc(name)}</small>${narrow}
+        <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="dd-${ik}">${head}${line(esc(name))}
         ${scoreBar}</button>
         <div class="dt-body" id="dd-${ik}"${open ? '' : ' hidden'}><div class="tiles">${parts.join('')}</div></div></div>`;
   }
-  return `<div class="dtile">${head}<small>${url ? tileLink(name, tileValue(f), url) : esc(name)}</small>${narrow}
+  return `<div class="dtile">${head}${line(url ? tileLink(name, tileValue(f), url) : esc(name))}
         ${scoreBar}</div>`;
 }
 // The whole tile links to the source: the label's link reaches across it (.dt-link), its name read with the figure
