@@ -142,6 +142,7 @@ function setNavPhrase(fn) { navPhrase = fn; }
   const choose = (inp, item) => {
     if (item.hash) { inp.value = ''; if (navMode === 'filter' && navFilter) navFilter(''); close(inp); inp.blur(); go(item.hash); return; }
     const { l } = item;
+    if (inp.id === 'go' && navMode === 'filter') { close(inp); inp.blur(); go(`lang-${l.code}`); return; }
     inp.value = `${l.name} (${l.code})`; close(inp); inp.dispatchEvent(new Event('change', { bubbles: true }));
   };
   const show = inp => {
@@ -150,7 +151,10 @@ function setNavPhrase(fn) { navPhrase = fn; }
     if (!langHits.length) langHits = phrase?.named?.map(l => ({ l })) || (phrase ? [] : nearNames(inp.value));
     const filtering = inp.id === 'go' && navMode === 'filter';
     const filters = phrase?.hash ? phrase : null;
-    const found = filtering ? (filters ? [filters] : []) : filters ? (filters.first ? [filters, ...langHits] : filters.second && langHits.length ? [langHits[0], filters, ...langHits.slice(1)] : [...langHits, filters]) : langHits;
+    const typed = inp.value.trim().toLowerCase(), isCode = l => [l.code, l.iso_639_3].includes(typed);
+    const coded = filters && !filters.first ? langHits.filter(({ l }) => isCode(l)) : [];
+    const unranked = langHits.filter(x => x.l.extinct && !coded.includes(x) && (isCode(x.l) || x.l.name.toLowerCase() === typed));
+    const found = filtering ? [...coded, ...(filters ? [filters] : []), ...unranked] : filters ? (filters.first ? [filters, ...langHits] : filters.second && langHits.length ? [langHits[0], filters, ...langHits.slice(1)] : [...langHits, filters]) : langHits;
     ul._found = found; ul._active = found.length ? 0 : -1;
     ul.innerHTML = found.map((item, i) => item.hash
       ? `<li role="option" class="pick-filter" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${item.tag ? `<span class="pf-tag">${item.tag}</span> ` : ''}${item.html} <span class="auto">${item.count.toLocaleString()} ${item.count === 1 ? 'language' : 'languages'}</span></li>`
@@ -812,8 +816,8 @@ let query = '', rankAll = false, rankShown = 100, sortBy = 'rank', sortDir = 1, 
 const tierSel = new Set();  // tiers shown in the ranking; empty means all
 let showGaps = false;       // only languages with something in the Gaps column
 const END_LEVELS = [['not_endangered', 'Not endangered'], ['vulnerable', 'Vulnerable'], ['definitely_endangered', 'Definitely endangered'],
-  ['severely_endangered', 'Severely endangered'], ['critically_endangered', 'Critically endangered'], ['revitalizing', 'Revitalizing'],
-  ['extinct', 'Extinct'], ['none', 'Not assessed']];
+  ['severely_endangered', 'Severely endangered'], ['critically_endangered', 'Critically endangered'], ['revitalizing', 'Revitalising'],
+  ['extinct', 'No first-language speakers'], ['none', 'Not assessed']];
 const END_LABEL = Object.fromEntries(END_LEVELS);
 const endKey = l => l.extinct ? 'extinct' : l.endangerment || 'none';
 const TIER_KEYS = [...DATA.config.tiers.cutoffs.map(([k, t]) => [k, t]), ...DATA.config.tiers.stages];
@@ -1739,7 +1743,8 @@ function ring(figure, segments) {  // [name around it, filled 0-1, class, what i
     side.forEach((p, i) => { p.y = Math.max(p.y, i ? side[i - 1].y + side[i - 1].hh + p.hh : p.hh); });
     side.reverse().forEach((p, i) => { p.y = Math.min(p.y, i ? side[i - 1].y - side[i - 1].hh - p.hh : h - p.hh); });
   }
-  return `<svg class="ring" viewBox="0 0 ${w} ${h}" aria-hidden="true">${n ? '' : `<circle class="rg-none" cx="${cx}" cy="${cy}" r="${(r + hole) / 2}" stroke-width="${r - hole}"/>`}${parts.map(p => {
+  if (!n) return `<svg class="ring" viewBox="0 0 ${w} ${h}" aria-hidden="true"><text class="nil" x="${cx}" y="${cy}" text-anchor="middle">None listed</text></svg><span class="sr">None listed</span>`;
+  return `<svg class="ring" viewBox="0 0 ${w} ${h}" aria-hidden="true">${parts.map(p => {
     const x = (cx + (p.foot ? 0 : (p.right ? 1 : -1) * start(p.y, p.hh - 3, p.mid))).toFixed(1);
     return `<g><title>${esc(p.says)}</title><path class="rg-bg" d="${p.shape(r)}"/>${p.d ? `<path class="rg-on ${p.cls || ''}" d="${p.shape(p.d)}"/>` : ''}
       <text${p.foot ? ' text-anchor="middle"' : p.right ? '' : ' text-anchor="end"'}${p.d ? '' : ' class="nil"'}>${p.lines.map((t, i) => `<tspan x="${x}" y="${(p.y + (i - (p.lines.length - 1) / 2) * line + 4.7).toFixed(1)}">${esc(t)}</tspan>`).join('')}</text></g>`; }).join('')}<text class="rg-v" x="${cx}" y="${cy + 10}" text-anchor="middle">${figure}</text></svg>
@@ -1970,14 +1975,6 @@ function bindHear() {
     else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); seek(e.key === 'Home' ? 0 : length()); }
   };
 }
-function scoreNotes(l) {
-  const out = [];
-  if (l.raw) {  // nothing recorded at all reads 0.000, as any other language beneath the floor does
-    const un = Math.sqrt(DIMS.reduce((p, [k]) => p * (k in l.raw ? l.raw[k] : l.scores[k]), 1));
-    out.push(`<div class="snote" title="${esc(rawText(l))}. Rankings use unfloored scores so any recorded resource counts.">${un.toFixed(3)} before the floor</div>`);
-  }
-  return out.join('');
-}
 function peoplePanel(l) {
   const f = DATA.facts[l.code] || {}, sp = l.speakers || 0;
   const pct = v => `${Math.round(v * 100)}%`, wp = f.wikipedia_pageviews && f.wikipedia_pageviews.value;
@@ -1985,6 +1982,7 @@ function peoplePanel(l) {
     sp && f.reach_voice_share && [people(sp * f.reach_voice_share.value), 'online'],
     wp && [big(wp), 'Wikipedia views / yr'],
     f.mobile_android_share && f.mobile_ios_share && [`${pct(f.mobile_android_share.value)} / ${pct(f.mobile_ios_share.value)}`, 'Android / iOS']].filter(Boolean);
+  if (!sp && stats.length === 1) return '';  // nothing but a dash to show
   const tip = (lab) => lab === 'speakers' && sp && l.speakers_note ? ` title="${esc(l.speakers_note)}"` : '';
   return `<section class="ipanel ppl"><div class="dgrid" style="--n:${stats.length}">${stats.map(([n, lab]) => `<div class="pstat"${tip(lab)}><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
@@ -2040,6 +2038,7 @@ function fitLines(el, total, line, lines) {
 }
 const fitMembers = (el, codes) => fitLines(el, codes.length, k => memberLine(codes, false, k), 2);
 function placePanel(l) {
+  if (!l.countries.length && !famName(l) && !varNames(l).length) return '';  // Esperanto has nowhere to show
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
   return `<section class="ipanel place">${miniMap(l)}
     <div class="pfacts">${names.length ? `<div class="pfact"><span class="plab">Countries</span><span id="ctry">${countryLine(names, false)}</span></div>` : ''}
@@ -2118,9 +2117,8 @@ async function language(code) {
     <div class="lhead lang">
       <div class="lmain"><h2>${esc(l.name)} <span class="auto">${esc(l.autonym !== l.name ? l.autonym : '')}</span> <span class="codesline">${codesRow(l)}${l.note ? infoTip('About this language', esc(l.note)) : ''}${slButton(l).replace('class="slbtn"', 'class="slbtn inl"')}</span></h2>
       </div>
-      <div class="lscore"><div class="lsc-top"><div class="lsub"><div class="lrk"><div class="lrank"${l.tied ? ` title="Tied with ${l.tied.toLocaleString()} ${l.tied === 1 ? 'other language' : 'other languages'}"` : ''}>${!l.rank ? 'Extinct · not ranked' : `${l.tied ? '=' : ''}#${l.rank.toLocaleString()} of ${LANGS.length.toLocaleString()}`}</div>
-          ${tierChip(l)}</div></div><div class="big">${l.ltdi.toFixed(3)}</div></div>
-        <div class="lnotes">${scoreNotes(l)}</div></div>
+      <div class="lscore"><div class="lsc-top"><div class="lsub"><div class="lrk"><div class="lrank"${l.tied ? ` title="Tied with ${l.tied.toLocaleString()} ${l.tied === 1 ? 'other language' : 'other languages'}"` : ''}>${!l.rank ? 'Not ranked' : `${l.tied ? '=' : ''}#${l.rank.toLocaleString()} of ${LANGS.length.toLocaleString()}`}</div>
+          ${tierChip(l)}</div></div><div class="big">${l.ltdi.toFixed(3)}</div></div></div>
     </div>
     <div class="ipanels">${peoplePanel(l)}${voicePanel(l)}${placePanel(l)}</div>
     <div class="lpanels">${PANEL_ORDER
@@ -3021,7 +3019,7 @@ function stabilitySection() {
   const S = DATA.sensitivity;
   if (!S) return '';
   return `<h3>How stable the ranks are</h3>
-    <p>The indicator weights, data targets and floor are all modelling choices. To see how much the rankings depend on them, I re-scored every language ${S.draws.toLocaleString()} times with random perturbations: varying each weight between 0.5× and 1.5× its default, each data target up to 10× higher or lower, and the floor between 0.025 and 0.075. The table below shows how far ranks move across 90% of those runs.</p>
+    <p>The indicator weights, data targets and floor are all modelling choices. To see how much the rankings depend on them, I re-scored every language ${S.draws.toLocaleString()} times with random perturbations: varying each weight between 0.5× and 1.5× its default, each data target up to 10× higher or lower, and the floor between 0.025 and 0.075. The table below shows how far ranks move across 90% of those runs, leaving out the ${S.nothing_recorded.toLocaleString()} languages tied in last place with nothing recorded.</p>
     <div class="tablebox"><table class="covtab"><thead><tr><th>Ranks</th><th class="num">Languages</th><th class="num">Typical range</th><th class="num">Within ±10% of rank</th></tr></thead>
     <tbody>${S.bands.map(b => `<tr><td>${esc(b.ranks)}</td><td class="num">${b.languages.toLocaleString()}</td><td class="num">${b.median_range.toLocaleString()} places</td><td class="num">${Math.round(b.within_10pct * 100)}%</td></tr>`).join('')}</tbody></table></div>`;
 }
@@ -3104,6 +3102,7 @@ function providersPage() {
 const REPO_URL = 'https://github.com/sandyfritchie/ltdi';
 const DB_TABLES = [
   ['languages', 'One row per language or variety: codes, names, speakers, countries, scripts and endangerment'],
+  ['varieties', 'Each language\'s dialects and regional varieties'],
   ['technologies', 'The technologies tracked'],
   ['services', 'Every product, open model and benchmark checked, with its provider and source URL'],
   ['service_languages', 'Which services cover which languages, with source URL, date and any published quality figure'],
@@ -3111,7 +3110,6 @@ const DB_TABLES = [
   ['datasets', 'Each dataset: contents, steward, licence and commercial-use status'],
   ['dataset_languages', 'Amount of data per language, how it was counted, and where to access it'],
   ['language_facts', 'All other recorded values: Wikipedia, Hugging Face, fonts, Unicode, service features and connectivity'],
-  ['not_collected', 'Indicators not collected for a language, distinguishing uncollected data from zero'],
   ['indicators', 'Indicator definitions, units and target tables'],
 ];
 let DB_INFO = null;
@@ -3182,7 +3180,7 @@ function glossaryTerms() {
       ['Indicator', 'A single measure within a dimension, such as hours of open speech or Wikipedia articles, scaled from 0 to 1 before it is averaged.'],
       ['Logarithmic scale', 'How most indicators are scaled: each tenfold increase adds the same amount, so the first thousand sentences count for more than the millionth.'],
       ['LTDI (Language Technology Development Index)', 'A score from 0 to 1 for each language: the geometric mean of its data and technology scores, √(data × technology).'],
-      ['Rank', 'A language\'s position by score; = marks a tie. Extinct languages keep their pages but aren\'t ranked.'],
+      ['Rank', 'A language\'s position by score; = marks a tie. Languages no longer spoken keep their pages but aren\'t ranked.'],
       ['Technology', 'The Index\'s other dimension, also called technology support: how many of the tracked services offer the language, across eleven technologies.'],
       ['Tier', 'A band of languages. The top three tiers are set by score; below them, tiers describe what is recorded (Commercial, Keyboard only, Open only, Data only, None recorded), since small differences in low scores mean little.'],
     ]],
@@ -3238,8 +3236,8 @@ function glossaryTerms() {
     ]],
     ['Languages', [
       ['Autonym', 'A language\'s name for itself, such as Yorùbá or Deutsch.'],
-      ['BCP 47 tag', 'The standard code for a language on computers and the web, built from a language code and optionally a script and country, such as pnb-Arab-PK (Western Punjabi in Arabic script, as used in Pakistan). Its parts are listed in the IANA subtag registry.'],
-      ['Endangerment', 'How threatened a language is, on UNESCO\'s levels: not endangered, vulnerable, definitely, severely or critically endangered, and extinct; revitalising marks languages being brought back into use. From LinguaMeta, or Glottolog\'s Agglomerated Endangerment Status (AES) where LinguaMeta has none.'],
+      ['BCP 47 tag', 'The standard code for a language on computers and the web, built from a language code and optionally a script and country, such as pnb-Arab-PK (Punjabi in Arabic script, as used in Pakistan). Its parts are listed in the IANA subtag registry.'],
+      ['Endangerment', 'How threatened a language is, on UNESCO\'s levels: not endangered, vulnerable, definitely, severely or critically endangered, and extinct, shown here as no first-language speakers; revitalising marks languages being brought back into use, which are ranked. From LinguaMeta, or Glottolog\'s Agglomerated Endangerment Status (AES) where LinguaMeta has none.'],
       ['Family', 'The group of related languages a language belongs to, from Glottolog, such as Atlantic-Congo or Indo-European.'],
       ['Glottocode', 'Glottolog\'s identifier for a language, dialect or family, such as stan1295 for German.'],
       ['ISO 639-1 and ISO 639-3', 'The international standards for language codes: two letters for major languages (de) and three letters for all (deu). SIL International maintains ISO 639-3.'],
@@ -3393,13 +3391,13 @@ function downloadPage() {
     <p>In <span class="code">dataset_languages</span>, <span class="code">repository</span> identifies the host (such as <span class="code">huggingface:google/fleurs</span>, <span class="code">commonvoice</span>, <span class="code">openslr</span> or <span class="code">mozilladatacollective</span>), <span class="code">subset</span> gives the language config, folder or locale (e.g. <span class="code">ha_ng</span>), and <span class="code">access_url</span> links to the source page. Hugging Face datasets load directly as <span class="code">load_dataset("google/fleurs", "ha_ng")</span>.</p>
     <p>Some datasets require accepting terms on the host page; always check <span class="code">datasets.licence</span> and the source page before use. Paid or restricted corpora have <span class="code">access</span> set to <span class="code">licence</span> and are excluded from scores.</p>
     <p>Example: all open speech datasets for Hausa that allow commercial use, largest first:</p>
-    <pre class="dbcode">SELECT d.name, dl.amount, dl.unit, d.licence, dl.repository, dl.subset
+    <pre class="dbcode" tabindex="0">SELECT d.name, dl.amount, dl.unit, d.licence, dl.repository, dl.subset
 FROM dataset_languages dl JOIN datasets d ON d.id = dl.dataset
 WHERE dl.language = 'ha' AND d.category = 'speech'
   AND d.counted AND d.commercial_use = 'yes'
 ORDER BY dl.amount DESC;</pre>
     <p>Or in Python (pandas): languages with over 100 hours of open speech and no worldwide speech-to-text service:</p>
-    <pre class="dbcode">import pandas as pd
+    <pre class="dbcode" tabindex="0">import pandas as pd
 t = lambda n: pd.read_csv(f"ltdi-database-${esc(ed)}/{n}.csv")
 langs, facts, svc, offers = t("languages"), t("language_facts"), t("services"), t("service_languages")
 hours = facts[facts.indicator == "open_speech_hours"].set_index("language").value
@@ -3408,7 +3406,7 @@ served = set(offers[offers.service.isin(worldwide_asr) &amp; (offers.listing == 
 print(langs[langs.code.map(hours).gt(100) &amp; ~langs.code.isin(served)][["code", "name", "speakers"]])</pre>
     <h3>Notes on the tables</h3>
     <ul>
-      <li>No row in <span class="code">service_languages</span> means the service doesn't list the language; no row in <span class="code">dataset_languages</span> means no data was found. Uncollected values are listed in <span class="code">not_collected</span>.</li>
+      <li>No row in <span class="code">service_languages</span> means the service doesn't list the language; no row in <span class="code">dataset_languages</span> means no data was found.</li>
       <li><span class="code">how_counted</span> records how each amount was obtained: <span class="code">measured</span> across all files, <span class="code">sampled</span> and scaled up, <span class="code">published</span> by the source, <span class="code">listing</span> from catalogue text, or <span class="code">counted</span> from source files.</li>
       <li>Datasets can overlap. Use <span class="code">open_speech_hours</span> in <span class="code">language_facts</span> for deduplicated totals rather than summing rows in <span class="code">dataset_languages</span>.</li>
       <li>Service lists reflect documented support, not quality. Speech locales (like ar-EG) map to local varieties (Egyptian Arabic); country TTS voices count for both the variety and the standard. Published quality figures appear in <span class="code">result</span> with evaluator and date; every score from LTDI's own evaluations, and each language model's published result, is in <span class="code">quality_results</span>.</li>
@@ -3480,7 +3478,7 @@ function aboutPage(which) {
     <p>Most benchmarks and product lists only look at the hundred or so languages that commercial tools already support. LTDI maps all of them, putting commercial services, open models and quality evaluations alongside the open datasets available to build more. Combining that with speaker counts, geography and internet access makes it easier to see where large populations are still left out.</p>
     <p>Where tools or datasets are missing, the Opportunities and Plan pages point to the open data, models and benchmarks a team can start from. Every number links back to its source, all code and data are public on <a href="${REPO_URL}" target="_blank" rel="noopener">GitHub</a>, and where historical records exist, the Charts tab tracks how support has grown since 2019.</p>
     <h3>Scope and approach</h3>
-    <p>LTDI covers languages spoken and written today, including constructed and classical languages still in active use (such as Esperanto, Latin and Sanskrit). Extinct languages keep their pages for reference, though they aren't ranked. Sign languages aren't included yet: the tools and datasets tracked here are built around speech and text, and sign language technology needs measures of its own.</p>
+    <p>LTDI covers languages spoken and written today, including constructed and classical languages still in active use (such as Esperanto, Latin and Sanskrit). Languages no longer spoken keep their pages for reference, though they aren't ranked. Sign languages aren't included yet: the tools and datasets tracked here are built around speech and text, and sign language technology needs measures of its own.</p>
     <p>A low score only reflects what the tracked services and repositories contain. Some communities have no interest in outside technology for their language, prefer to build tools themselves, or restrict access to recordings and texts (especially sacred or ceremonial material). The Opportunities pages show where tracked tools are absent; they aren't a recommendation to build anything without the people who speak the language.</p>
     <p>Work on any language should be led by its speakers or done in partnership with them, following the <a href="https://doi.org/10.5334/dsj-2020-043" target="_blank" rel="noopener">CARE Principles for Indigenous Data Governance</a> (collective benefit, authority to control, responsibility and ethics) where they apply. LTDI only counts openly licensed or published data, and an open licence doesn't override community wishes. Language pages also link to PanLex wordlists; if a community would prefer its list removed, email <span class="email">${CORRECTIONS_EMAIL}</span> and I'll take it down.</p>
     <h3>Independence and accuracy</h3>
@@ -3495,10 +3493,10 @@ function aboutPage(which) {
     <p>For each technology, a language's score depends on how many commercial services support it, capped at five (once five services cover a language, users have real choice and it gets full credit). End-user apps and devices count as 1, while developer APIs count as 0.5 because people can't use them directly; a company's API list counts as an app when its own consumer products rely on it. Services are weighted by feature depth (such as voice types or capabilities) and discounted where quality measurements show poor accuracy. Because the score counts services instead of taking a share of those tracked, adding a new provider to the Index doesn't push existing languages down. The only exceptions are keyboards, interface languages and OCR, where fewer than five major apps exist to track, so the cap is the number of tracked apps and a new app raises the bar. Open models count only when no commercial service covers the language.</p>
     <p>Technologies fall into two groups: foundations (keyboards, interface language, locale data, language identification, and Unicode and fonts), which other tools depend on, and capabilities (language models, translation, speech-to-text, text-to-speech, voice assistants, spelling and grammar, and OCR). On language pages, each group gets a summary label from its weighted mean: Strong (0.75+), Fair (0.50+), Limited (0.25+) and Very limited (below 0.25).</p>
     <p>Three technologies carry half weight: locale data (CLDR dates, numbers and names, or SIL's SLDR at half of CLDR basic when CLDR has no entry), voice assistants (which mostly bundle speech-to-text, text-to-speech and LLMs that are already scored), and language identification. Language ID gets full credit as soon as any tracked tool (open or commercial) covers the language, since the practical question is whether its text can be detected at all. Unicode encoding and Noto font support carry half weight in the Foundations summary label once a language has at least one other foundation, though they don't enter the technology score itself because nearly every documented script is already in Unicode.</p>
-    <p>Both dimensions have a floor of ${DATA.config.meta.floor} so a zero in one dimension doesn't wipe out the overall score. Rankings use the unfloored scores, so any language with recorded data or technology still ranks above one with none. Among the languages at the floor, recordings without transcripts (from MMS ulab v2) and short word lists (from PanLex) also count towards the order. Where the floor applies, language pages also show the unfloored score.</p>
+    <p>Both dimensions have a floor of ${DATA.config.meta.floor} so a zero in one dimension doesn't wipe out the overall score. Rankings use the unfloored scores, so any language with recorded data or technology still ranks above one with none. Among the languages at the floor, recordings without transcripts (from MMS ulab v2) and short word lists (from PanLex) also count towards the order.</p>
     <p>The top three tiers use fixed score cut-offs: ${DATA.config.tiers.cutoffs.map(([, t, c]) => `${t} from ${c}`).join(', ')}. Below Medium, tiny score differences mean little, so the remaining tiers describe what kind of support is recorded: ${DATA.config.tiers.stages.map(([, t, d]) => `${esc(t)} (${esc(d.charAt(0).toLowerCase() + d.slice(1))})`).join('; ')}. Because these lower tiers group by type instead of score, a language with open tools only can occasionally have a higher numeric score than one with a single commercial service.</p>
-    <p>Spoken varieties whose speakers normally read and write a standard language (such as Swiss German, Kölsch or Egyptian Arabic) are scored and ranked on their own resources, while written data and text tools for the standard stay with the standard. Dari and Southern Pashto are exceptions because their written forms are standard Persian and Pashto and sources label them accordingly.</p>
-    <p>This rule applies when schooling, media and official writing use the standard and writing in the variety itself is mostly informal (like Cantonese or Swiss German in messaging). Varieties with their own written standard, literature or official status (including Saraiki, Western Punjabi, Low German, Scots, Sicilian, Neapolitan, Venetian and Montenegrin) are scored independently.</p>
+    <p>Spoken varieties whose speakers normally read and write a standard language (such as Swiss German, Colognian or Egyptian Arabic) are scored and ranked on their own resources, while written data and text tools for the standard stay with the standard. Dari and Southern Pashto are exceptions because their written forms are standard Persian and Pashto and sources label them accordingly.</p>
+    <p>This rule applies when schooling, media and official writing use the standard and writing in the variety itself is mostly informal (like Cantonese or Swiss German in messaging). Varieties with their own written standard, literature or official status (including Saraiki, Punjabi (Shahmukhi), Low German, Scots, Sicilian, Neapolitan, Venetian and Montenegrin) are scored independently.</p>
     ${qualitySection()}
     <h3>Why something is missing for a language</h3>
     <p>Most sources only cover a small share of the world's languages, so blank fields are the norm. A missing entry usually just means a source doesn't track that language; it may still have archived recordings or an unlisted keyboard. Here is how many of the ${N.toLocaleString()} ranked languages each source covers.</p>
@@ -3516,9 +3514,9 @@ function aboutPage(which) {
     <h4>Languages and speakers</h4>
     <ul>
       <li>Language codes, names, countries, speaker counts, scripts and endangerment come from <a href="https://github.com/google-research/url-nlp/tree/main/linguameta" target="_blank" rel="noopener">LinguaMeta</a>, which compiles sources from different dates. For the 250 largest languages, Wikipedia's total is used where larger than LinguaMeta's to include second-language speakers; most other entries count first-language speakers only. All speaker figures are rough: sources disagree, censuses ask different questions and rely on self-reporting, and many counts are decades old. Each language page notes its count's source and date where known.</li>
-      <li>Language boundaries follow LinguaMeta and ISO 639-3. A few macrolanguages (Arabic, Swahili, Persian) are scored as single entries, noted on their pages, while spoken varieties whose speakers write a standard language (such as Yue Chinese and Mandarin) are ranked on their own resources.</li>
+      <li>Language boundaries follow LinguaMeta and ISO 639-3. A few macrolanguages (Arabic, Swahili, Persian) are scored as single entries, noted on their pages, while spoken varieties whose speakers write a standard language (such as Yue Chinese and Swiss German) are ranked on their own resources.</li>
       <li>Languages without a speaker count can't be ranked by reach in Opportunities.</li>
-      <li>Endangerment uses UNESCO levels from LinguaMeta, falling back to Glottolog's Agglomerated Endangerment Status (mapped from safe through to extinct). Clear cases where a minority variety's status was applied to a whole language have been corrected. Extinct languages with no recorded speakers keep their pages for reference, though they are left out of rankings, totals and charts.</li>
+      <li>Endangerment uses UNESCO levels from LinguaMeta, falling back to Glottolog's Agglomerated Endangerment Status (mapped from safe through to extinct). Clear cases where a minority variety's status was applied to a whole language have been corrected. Languages being revived by their communities are marked revitalising and ranked. Languages with no first-language speakers and no revival recorded keep their pages for reference, though they are left out of rankings, totals and charts.</li>
     </ul>
     <h4>Quality</h4>
     <ul>
@@ -3538,7 +3536,7 @@ function aboutPage(which) {
     <ul>
       <li>Web text for underrepresented languages often contains wrong-language noise (Kreutzer et al., 2022). LTDI takes the largest count among FineWeb-2 (LID-filtered), MADLAD-400 (manually audited) and HPLT 3.0 (sampled and checked with GlotLID), discounting Bible-dominated sites. Web-mined OPUS corpora are LID-sampled to catch mislabelled text, though noisy translations remain, making OPUS an upper bound; SMOL and GATITOS count in full.</li>
       <li>Wikipedia article counts are capped per active editor to limit bot-generated stubs. Hugging Face datasets tagged with more than 20 languages count fractionally, and those tagged with more than 1,000 don't count.</li>
-      <li>Open speech hours combine studio reads, crowdsourced clips and subtitled video equally, except that YODAS2 YouTube audio is excluded for text-to-speech due to background music and loose alignment. Only human-transcribed or human-corrected speech counts; machine-transcribed sets (GigaSpeech 2, WenetSpeech, auto-captions) are excluded. Free Mozilla Data Collective datasets count at stated hours, while paid or restricted corpora (LDC, ELRA, ACLCLP) are listed for reference only. Each language's Sources section lists every dataset and how its hours were counted.</li>
+      <li>Open speech hours combine studio reads, crowdsourced clips and subtitled video equally, except that YODAS2 YouTube audio is excluded for text-to-speech due to background music and loose alignment. Only human-transcribed or human-corrected speech counts; machine-transcribed sets (GigaSpeech 2, WenetSpeech, auto-captions) are excluded. Free Mozilla Data Collective datasets count at stated hours, while paid or restricted corpora (from LDC, ELRA, ACLCLP and the World Bank's Language Data Trust) are listed for reference only. Each language's Sources section lists every dataset and how its hours were counted.</li>
       <li>Open non-commercial models and datasets (such as NLLB-200, SeamlessM4T v2, MMS-TTS, Tiny Aya and NaijaVoices) are counted in the main index because researchers and communities can use them freely. Use the commercial-use switch on the Plan tab to exclude them, or check commercial status under Sources and in the database.</li>
       <li>Font coverage is tracked for reference without entering the score, as Google Noto already covers almost every language with a documented character set.</li>
     </ul>
@@ -4734,7 +4732,7 @@ const HOME_ICON = {
 const HOME_START = [
   ['rank', 'How does each language rank, and which are best served?', [['Search the ranking', '#ranking']]],
   ['map', 'Where are languages spoken, and by how many people?', [['Explore the map', '#map']]],
-  ['plan', 'Planning which languages to add to a product?', [['Build a plan', '#plan'], ['Compare languages', '#compare']]],
+  ['plan', 'Planning which languages to add to a product?', [['Build a plan', '#plan'], ['Compare providers', '#compare']]],
   ['gaps', 'Looking for the biggest gaps to fund or work on?', [['Find opportunities', '#opportunities'], ['Browse the charts', '#charts']]],
   ['quality', 'How good is the technology that exists?', [['See quality results', '#quality']]],
   ['data', 'Want the data itself, or to see how it’s built?', [['Download the data', '#download'], ['Read the code on GitHub', REPO_URL]]],

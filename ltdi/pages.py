@@ -94,7 +94,7 @@ def language_head(l: dict, tiers: dict, n_ranked: int) -> str:
     code = lambda x: f'<span class="code">{escape(x)}</span>'
     auto = " · ".join(n for _, n in l["autonyms"]) if l.get("autonyms") else l.get("autonym")
     auto = f'<span class="auto" lang="{escape(l["code"])}">{escape(auto)}</span> ' if auto and auto != l["name"] else ""
-    rank = f"{'=' if l.get('tied') else ''}#{l['rank']:,} of {n_ranked:,}" if l.get("rank") else "Extinct · not ranked"
+    rank = f"{'=' if l.get('tied') else ''}#{l['rank']:,} of {n_ranked:,}" if l.get("rank") else "Not ranked"
     codes = " · ".join(code(x) for x in (l["code"], l.get("iso_639_3"), l.get("glottocode")) if x)
     return (f'<div class="lhead lang"><div class="lmain"><h2>{escape(l["name"])} {auto}<span class="codesline"><span class="codes">{codes}</span>'
             # the shortlist button's place, so nothing moves when the app puts it there

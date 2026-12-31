@@ -17,8 +17,8 @@ export const tierSel = new Set();  // tiers shown in the ranking; empty means al
 let showGaps = false;       // only languages with something in the Gaps column
 // UNESCO's levels as LinguaMeta gives them; "extinct" covers languages LTDI keeps out of the ranking
 const END_LEVELS = [['not_endangered', 'Not endangered'], ['vulnerable', 'Vulnerable'], ['definitely_endangered', 'Definitely endangered'],
-  ['severely_endangered', 'Severely endangered'], ['critically_endangered', 'Critically endangered'], ['revitalizing', 'Revitalizing'],
-  ['extinct', 'Extinct'], ['none', 'Not assessed']];
+  ['severely_endangered', 'Severely endangered'], ['critically_endangered', 'Critically endangered'], ['revitalizing', 'Revitalising'],
+  ['extinct', 'No first-language speakers'], ['none', 'Not assessed']];
 export const END_LABEL = Object.fromEntries(END_LEVELS);
 export const endKey = l => l.extinct ? 'extinct' : l.endangerment || 'none';
 // Tiers ([tiers] in the methodology): score cut-offs for the top three, then stages by what's recorded

@@ -19,7 +19,7 @@ const HOME_ICON = {
 const HOME_START = [
   ['rank', 'How does each language rank, and which are best served?', [['Search the ranking', '#ranking']]],
   ['map', 'Where are languages spoken, and by how many people?', [['Explore the map', '#map']]],
-  ['plan', 'Planning which languages to add to a product?', [['Build a plan', '#plan'], ['Compare languages', '#compare']]],
+  ['plan', 'Planning which languages to add to a product?', [['Build a plan', '#plan'], ['Compare providers', '#compare']]],
   ['gaps', 'Looking for the biggest gaps to fund or work on?', [['Find opportunities', '#opportunities'], ['Browse the charts', '#charts']]],
   ['quality', 'How good is the technology that exists?', [['See quality results', '#quality']]],
   ['data', 'Want the data itself, or to see how it’s built?', [['Download the data', '#download'], ['Read the code on GitHub', REPO_URL]]],

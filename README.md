@@ -231,7 +231,7 @@ Within v1, fields are only added, never renamed or removed. Values update each e
 
 ## Database download
 
-`#download` provides every recorded value as plain tables without LTDI scores: `site/data/ltdi-database-<edition>.zip` (CSVs, column README and `datapackage.json`) and `ltdi-database-<edition>-sqlite.zip` (indexed SQLite database). Tables: `languages`, `varieties`, `technologies`, `services`, `service_languages`, `datasets`, `dataset_languages`, `language_facts`, `not_collected` and `indicators`.
+`#download` provides every recorded value as plain tables without LTDI scores: `site/data/ltdi-database-<edition>.zip` (CSVs, column README and `datapackage.json`) and `ltdi-database-<edition>-sqlite.zip` (indexed SQLite database). Tables: `languages`, `varieties`, `technologies`, `services`, `service_languages`, `datasets`, `dataset_languages`, `language_facts` and `indicators`.
 
 Dataset locations come from `data/dataset_access.csv` (`tools/access_ids.py`, monthly) and per-dataset Mozilla Data Collective records (`data/mdc_datasets.csv`). The archives and `site/data/database.json` are generated at publish time (`python -m ltdi.export` in `pages.yml`) and are not committed. Licensed CC BY-SA 4.0; listed datasets retain their own licences.
 

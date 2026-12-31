@@ -538,7 +538,6 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
   .lhead.lang .big { order: 1; margin-top: 12px; grid-column: 1; grid-row: 2; }
   .lhead.lang .lsub { order: 1; justify-content: flex-start; grid-column: 2; grid-row: 2; align-self: center; margin-top: 12px; }
   .lhead.lang .lrk { align-items: flex-start; text-align: left; }
-  .lhead.lang .lnotes { order: 1; grid-column: 1 / -1; align-items: flex-start; text-align: left; margin-top: 8px; }
 }
 /* a language's page: under its name, five figures about its people (speakers, online now and in five years,
    phones, Wikipedia page views), then two panels: its voice (a sentence written, a few words spoken) and its place (map, countries, family) */
@@ -546,6 +545,7 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
   /* three fifths and two: the gap between the panels centred on the one between the third and fourth tiles below,
      whose columns are (width - 2 x 17px panel edge - 4 x 8px gaps) / 5 */
   grid-template-columns: calc((100% - 66px) * 3 / 5 + 29px) minmax(0, 1fr); }
+.ipanels:not(:has(.place)) .voice { grid-column: 1 / -1; }  /* nowhere to show: the sample across */
 .ipanels:not(:has(.voice)) .place { grid-column: 1 / -1; }  /* no sample: the map panel across */
 @media (max-width: 760px) { .ipanels { grid-template-columns: minmax(0, 1fr); } }
 .ipanel { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px; min-width: 0; }
@@ -588,8 +588,6 @@ a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offs
 .lsc-top .lrk { gap: 2px; }
 .lsc-top .lrank { margin-top: 0; line-height: 1.2; }
 .lrank { margin-top: 6px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.snote { margin-top: 6px; font-size: 13px; color: var(--muted); }
-.snote b { color: var(--ink); font-weight: 700; }
 .email { font-family: var(--font-mono); font-size: .92em; user-select: all; }
 details.prov { margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 10px; font-size: 13px; }
 /* a language page's sources: one small grey panel under Opportunities */
@@ -626,8 +624,6 @@ details.prov li { overflow-wrap: anywhere; }
 .lsub { display: flex; justify-content: flex-end; }
 .lrk { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
 .lrk .lrank { white-space: nowrap; }
-.lnotes { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
-.lnotes:empty { display: none; }
 .codes { display: inline-block; vertical-align: baseline; margin-inline-start: 6px; padding: 3px 8px; border: 1px solid var(--rule); border-radius: 6px;
   background: var(--surface); font: 400 11px/1.45 var(--font-body); font-stretch: normal; color: var(--muted); white-space: nowrap; }
 .codes a.code { font-family: var(--font-mono); font-weight: 600; }
@@ -678,7 +674,7 @@ details.info summary:hover, details.info[open] summary { border-color: var(--ink
 /* a technology's colour, on its segment and on its tile's icon and bar (language.js: segment); an opportunity's shade, by its effort, the same way */
 .lpanel .eS { --seg: color-mix(in srgb, var(--opp) 30%, var(--surface)); --seg-ink: var(--ink); } .lpanel .eM { --seg: color-mix(in srgb, var(--opp) 55%, var(--surface)); --seg-ink: var(--ink); }
 .lpanel .eL { --seg: color-mix(in srgb, var(--opp) 80%, var(--surface)); --seg-ink: var(--opp-on); } .lpanel .eXL { --seg: var(--opp); --seg-ink: var(--opp-on); }
-.rg-on { fill: var(--seg, var(--c)); } .rg-none { fill: none; stroke: color-mix(in srgb, var(--ink) 9%, var(--surface)); }
+.rg-on { fill: var(--seg, var(--c)); } 
 .lpanel .pv-i:is(.sg-i, .eS, .eM, .eL, .eXL) { background: var(--seg); color: var(--seg-ink); } .lpanel .pv-i.sg-i .ticon, .lpanel .ocard .pv-i .ticon { width: 14px; height: 14px; margin: 0; color: inherit; stroke-width: 2.3; }
 .lpanel .dtile[class*="sg-"] .bar i { background: var(--seg); }
 .lpanel .q-none { color: var(--ink); } .lpanel .q-none i { background: var(--pv-on); border: 0; opacity: 1; }

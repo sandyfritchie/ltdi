@@ -133,9 +133,21 @@ APOSTROPHE_CAPITAL_OK = {"N'Ko"}
 
 
 def fix_apostrophes(name: str) -> str:
+    """Its capitals put right: after an apostrophe (Gwichʼin, Hawaiʻi), and in the small words of place names and
+    of names joined by "and" (San Mateo del Mar Huave, Antigua and Barbuda Creole English)."""
     if name in APOSTROPHE_CAPITAL_OK:
         return name
-    return re.sub(r"(?<=[A-Za-z]['’])[A-Z]", lambda m: m.group().lower(), name)
+    # not at the start of a word that opens with a click (ǂʼAmkoe), but after one inside it (Juǀʼhoan)
+    letter = r"[^\W\d_ǀǁǂǃ]"
+    name = re.sub(rf"(?:(?<={letter}['’ʼʻꞌ])|(?<={letter}[ǀǁǂǃ]['’ʼʻꞌ]))(?:{letter}[\u0300-\u036f]*)+", lambda m: m.group().lower(), name)
+    name = re.sub(r"(?<=[ -])(De|Del|And|Of|The)(?= )", lambda m: m.group().lower(), name)
+    return re.sub(r"(?<=San Miguel )El(?= Grande)|(?<=Santa María )La(?= Alta)", lambda m: m.group().lower(), name)
+
+
+# Names LinguaMeta takes from page titles and descriptions, not names of the language: a dictionary's page about
+# it, its ISO code, its script, a description, and a few wrong ones
+NOT_A_NAME = re.compile(r"^(wiktionary:|iso 639|language (of|spoken) )| is a language | (script|alphabet)$", re.I)
+WRONG_NAMES = {("kn", "canada"), ("my", "burmese english"), ("af", "african"), ("ne", "nepal"), ("mr", "devanagri")}
 
 
 WIKI = "https://en.wikipedia.org/wiki/"
@@ -362,7 +374,8 @@ def alt_names(code: str, name: str, recs: dict[str, dict], absorbed: list[str]) 
         sources.append(macro)
     for c in sources:
         for n in recs.get(c, {}).get("name_data", []):
-            if n.get("bcp_47_code") == "en" and n["name"].lower() != name.lower():
+            if n.get("bcp_47_code") == "en" and n["name"].lower() != name.lower() and not (
+                    NOT_A_NAME.search(n["name"]) or (code, n["name"].lower()) in WRONG_NAMES):
                 out.setdefault(n["name"].lower(), fix_apostrophes(n["name"]))
     return list(out.values())
 
@@ -475,6 +488,8 @@ def add_glottolog_countries(lang: dict, row: dict, src: dict, ctx: _Sources) -> 
 def vitality(lang: dict, members: list[str], ctx: _Sources) -> tuple[str, str]:
     """(endangerment level, where it's from): a reviewed one, LinguaMeta's, Glottolog's, or a member's."""
     code = lang["code"]
+    if ctx.reviewed.get(code) == "":  # reviewed as having no level (Latin)
+        return "", "review"
     level, source = ctx.levels.get(code, ""), "review" if code in ctx.reviewed else "linguameta"
     if not level and lang.get("glottocode") in ctx.aes:
         g_level, comment = ctx.aes[lang["glottocode"]]
@@ -518,6 +533,8 @@ def build_language(code: str, ctx: _Sources) -> dict:
     if code in ctx.l2 and not row.get("speakers"):  # not where an override gives a reviewed count
         add_second_language(lang, ctx.l2[code])
     add_glottolog_countries(lang, row, src, ctx)
+    if not lang["region"]:  # its countries all came after LinguaMeta's: Dyula's, from Glottolog
+        lang["region"] = next((r for c in lang["countries"] if (r := ctx.locales.get(c["code"], {}).get("region"))), None)
     level, source = vitality(lang, members, ctx)
     add_endangerment(lang, level)
     if lang["endangerment"] or lang["extinct"]:

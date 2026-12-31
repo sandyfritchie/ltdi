@@ -267,7 +267,7 @@ def _profile_coverage(ranked: list[dict], count: Counter) -> list:
     return [
         ["Speaker count (LinguaMeta, fallback Wikipedia)", having("speakers")],
         ["Script (LinguaMeta, fallback QQ)", having("script_names")],
-        ["Endonym (LinguaMeta, CLDR, SLDR, Wikidata, Wikipedia)", having("autonym")],
+        ["Autonym (LinguaMeta, CLDR, SLDR, Wikidata, Wikipedia)", having("autonym")],
         ["Unicode script encoding (not scored)", count["script_encoded"]],
         ["Endangerment level (LinguaMeta, fallback Glottolog)", having("endangerment")],
         ["Map location (LinguaMeta, fallback Glottolog)", within(p[0] for p in _read("world_languages.json", []))],
@@ -561,9 +561,9 @@ def _language_detail(l: dict, ctx: _Site, hoisted: dict[str, set]) -> dict:
                           **({"vn": ";".join(dict.fromkeys(r["name"] for r in ctx.varieties[l["code"]]))} if l["code"] in ctx.varieties else {}),
                           "reach_by_country": l["reach_by_country"],
                           # where it's mainly spoken: not the countries only a census adds (immigrant and
-                          # diaspora communities), unless those are all there are
+                          # diaspora communities, and Esperanto's speakers in the US)
                           "countries": [c["name"] for c in l["countries"] if c["code"] not in NOT_PLACES
-                                        and (not c.get("census_only") or all(x.get("census_only") for x in l["countries"]))],
+                                        and not c.get("census_only")],
                           **{k: l.get(k) for k in PROFILE}, "speakers_source": compact_source(l)}
 
 
@@ -1086,7 +1086,8 @@ def off_the_map(index: dict) -> list[str]:
     """Languages with neither an area nor a point on the map: their pages leave out the small map, so the
     space it takes is known before the map's own file (data/map.json) arrives."""
     on_map = {p[0] for p in _read("world_languages.json")} | set(_read("areas.json", {}).get("paths", {}))
-    return sorted(l["code"] for l in index["languages"] if l["code"] not in on_map)
+    # nor Esperanto, whose point is where its first congress met: it has no home country
+    return sorted(l["code"] for l in index["languages"] if l["code"] not in on_map or l["code"] == "eo")
 
 
 def map_data() -> str:

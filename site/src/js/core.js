@@ -188,6 +188,7 @@ export function setNavPhrase(fn) { navPhrase = fn; }
   const choose = (inp, item) => {
     if (item.hash) { inp.value = ''; if (navMode === 'filter' && navFilter) navFilter(''); close(inp); inp.blur(); go(item.hash); return; }
     const { l } = item;
+    if (inp.id === 'go' && navMode === 'filter') { close(inp); inp.blur(); go(`lang-${l.code}`); return; }
     inp.value = `${l.name} (${l.code})`; close(inp); inp.dispatchEvent(new Event('change', { bubbles: true }));
   };
   const show = inp => {
@@ -196,10 +197,14 @@ export function setNavPhrase(fn) { navPhrase = fn; }
     const ul = listOf(inp); let langHits = pickMatches(inp.value);
     const phrase = inp.id === 'go' && navPhrase ? navPhrase(inp.value, langHits) : null;
     if (!langHits.length) langHits = phrase?.named?.map(l => ({ l })) || (phrase ? [] : nearNames(inp.value));
-    // on the Ranking the box filters the list by name as you type: its list offers only a phrase's filters
+    // on the Ranking the box filters the list by name as you type: its list offers a phrase's filters, before them a
+    // language whose code was typed ("eng", which also begins England), and languages the Ranking leaves out
     const filtering = inp.id === 'go' && navMode === 'filter';
     const filters = phrase?.hash ? phrase : null;
-    const found = filtering ? (filters ? [filters] : []) : filters ? (filters.first ? [filters, ...langHits] : filters.second && langHits.length ? [langHits[0], filters, ...langHits.slice(1)] : [...langHits, filters]) : langHits;
+    const typed = inp.value.trim().toLowerCase(), isCode = l => [l.code, l.iso_639_3].includes(typed);
+    const coded = filters && !filters.first ? langHits.filter(({ l }) => isCode(l)) : [];
+    const unranked = langHits.filter(x => x.l.extinct && !coded.includes(x) && (isCode(x.l) || x.l.name.toLowerCase() === typed));
+    const found = filtering ? [...coded, ...(filters ? [filters] : []), ...unranked] : filters ? (filters.first ? [filters, ...langHits] : filters.second && langHits.length ? [langHits[0], filters, ...langHits.slice(1)] : [...langHits, filters]) : langHits;
     ul._found = found; ul._active = found.length ? 0 : -1;
     ul.innerHTML = found.map((item, i) => item.hash
       ? `<li role="option" class="pick-filter" id="${inp.id}-o${i}" data-i="${i}" aria-selected="${i === 0}">${item.tag ? `<span class="pf-tag">${item.tag}</span> ` : ''}${item.html} <span class="auto">${item.count.toLocaleString()} ${item.count === 1 ? 'language' : 'languages'}</span></li>`

@@ -33,7 +33,7 @@ class ExportTests(unittest.TestCase):
         services = {r["id"] for r in self.tables["services"]}
         indicators = {r["id"] for r in self.tables["indicators"]}
         self.assertEqual(len(datasets), len(self.tables["datasets"]))  # ids are unique
-        for t in ("service_languages", "dataset_languages", "language_facts", "not_collected"):
+        for t in ("service_languages", "dataset_languages", "language_facts"):
             self.assertLessEqual({r["language"] for r in self.tables[t]}, langs, t)
         self.assertLessEqual({r["dataset"] for r in self.tables["dataset_languages"]}, datasets)
         self.assertLessEqual({r["service"] for r in self.tables["service_languages"]}, services)

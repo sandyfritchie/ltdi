@@ -16,12 +16,10 @@ Tables (README.md, written below, describes every column):
     dataset_languages   how much of each dataset each language has, how that was obtained, and where
                         to get it (repository, subset, URL)
     language_facts      every other recorded value (Wikipedia, Hugging Face, fonts, service features, ...)
-    not_collected       values the Index didn't collect for a language (so their absence means nothing)
     indicators          what each value in language_facts and the other tables means
 
 A language missing from service_languages or dataset_languages has nothing recorded there: the
-service's list was checked and doesn't include it, or the dataset has none of it, unless not_collected
-says the value wasn't collected for that language.
+service's list was checked and doesn't include it, or the dataset has none of it.
 """
 
 from __future__ import annotations
@@ -136,9 +134,6 @@ TABLES: dict[str, list[tuple[str, str, str]]] = {
         ("value", "number", "Recorded value (empty if uncollected)"), ("unit", "string", "Unit"),
         ("source", "string", "Source name"), ("source_url", "string", "Source URL(s), space-separated"), ("retrieved", "date", "Download date"),
         ("note", "string", "Notes"),
-    ],
-    "not_collected": [
-        ("language", "string", "languages.code"), ("indicator", "string", "indicators.id"), ("note", "string", "Reason"),
     ],
     "indicators": [
         ("id", "string", "Indicator ID"), ("label", "string", "Description"), ("unit", "string", "Unit"),
@@ -524,10 +519,7 @@ class _Tables:
         self.used |= set(ids)
 
     def language_facts(self) -> None:
-        """Everything else, and what wasn't collected."""
-        for l in self.scores["languages"]:
-            for i in l.get("missing") or []:
-                self.out["not_collected"].append({"language": l["code"], "indicator": i, "note": "Not collected for this language"})
+        """Everything else."""
         elsewhere = (self.used - {"open_speech_hours", "web_text_words"}) | set(SKIP)
         for code, fs in self.facts.items():
             for i, f in sorted(fs.items()):
@@ -570,8 +562,8 @@ def readme(edition: str, counts: dict[str, int]) -> str:
              f"Index scores and opportunity rankings aren't included here; see {SITE}.", "",
              f"Licence: {LICENCE} (cite: Ritchie, Sandy ({edition[:4]}). Language Technology Development Index (LTDI) database, edition {edition}. {SITE}).",
              "Listed datasets keep their own licences; check each before use.", "",
-             "Absence from service_languages or dataset_languages means nothing was found in tracked sources, unless",
-             "not_collected marks the indicator as uncollected. Absence from language_facts likewise means zero or unrecorded.",
+             "Absence from service_languages or dataset_languages means nothing was found in tracked sources. Absence from",
+             "language_facts likewise means zero or unrecorded.",
              "Join all tables to languages on its language code. See how_counted for how amounts were obtained, and avoid",
              "summing across datasets without checking for overlap (use open_speech_hours in language_facts for deduplicated totals).", "",
              "Example (SQLite): openly licensed speech datasets for Hausa permitting commercial use, largest first:", "",

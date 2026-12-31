@@ -47,6 +47,8 @@ OVERRIDES = {
     ("so", "et"): ("o", "Ethiopia Council of Ministers federal working language resolution (2020); Somali Region Constitution"),
     ("ti", "et"): ("o", "Ethiopia Council of Ministers federal working language resolution (2020); Tigray Constitution"),
     # CLDR gives Montenegro's official status to Serbian; the constitution names Montenegrin.
+    # Hong Kong's official Chinese is Cantonese in speech ("biliterate and trilingual"), as Macao's is
+    ("yue", "hk"): ("o", "Basic Law of Hong Kong 1990, article 9"),
     ("cnr", "me"): ("o", "Constitution of Montenegro 2007, article 13"),
     ("sw", "rw"): ("o", "Organic Law N° 02/2017/OL of 20/04/2017 establishing Kiswahili as an official language (Rwanda)"),
 }

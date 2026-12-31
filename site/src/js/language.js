@@ -1,6 +1,6 @@
 // --------------------------------------------------------------- language
 import {
-  $, BY, CFG, DATA, DIMS, LANGS, RES, abbrev, bar, big, curRoute, dataLinks, dict, esc, safeUrl, navBox, need, people, qualityMark, rawText, showValue,
+  $, BY, CFG, DATA, DIMS, LANGS, RES, abbrev, bar, big, curRoute, dataLinks, dict, esc, safeUrl, navBox, need, people, qualityMark, showValue,
   tierChip
 } from './core.js';
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
@@ -672,7 +672,8 @@ function ring(figure, segments) {  // [name around it, filled 0-1, class, what i
     side.reverse().forEach((p, i) => { p.y = Math.min(p.y, i ? side[i - 1].y - side[i - 1].hh - p.hh : h - p.hh); });
   }
   // each name's baseline is set a little under its middle: Safari has no dominant-baseline on a line within a text
-  return `<svg class="ring" viewBox="0 0 ${w} ${h}" aria-hidden="true">${n ? '' : `<circle class="rg-none" cx="${cx}" cy="${cy}" r="${(r + hole) / 2}" stroke-width="${r - hole}"/>`}${parts.map(p => {
+  if (!n) return `<svg class="ring" viewBox="0 0 ${w} ${h}" aria-hidden="true"><text class="nil" x="${cx}" y="${cy}" text-anchor="middle">None listed</text></svg><span class="sr">None listed</span>`;
+  return `<svg class="ring" viewBox="0 0 ${w} ${h}" aria-hidden="true">${parts.map(p => {
     const x = (cx + (p.foot ? 0 : (p.right ? 1 : -1) * start(p.y, p.hh - 3, p.mid))).toFixed(1);
     return `<g><title>${esc(p.says)}</title><path class="rg-bg" d="${p.shape(r)}"/>${p.d ? `<path class="rg-on ${p.cls || ''}" d="${p.shape(p.d)}"/>` : ''}
       <text${p.foot ? ' text-anchor="middle"' : p.right ? '' : ' text-anchor="end"'}${p.d ? '' : ' class="nil"'}>${p.lines.map((t, i) => `<tspan x="${x}" y="${(p.y + (i - (p.lines.length - 1) / 2) * line + 4.7).toFixed(1)}">${esc(t)}</tspan>`).join('')}</text></g>`; }).join('')}<text class="rg-v" x="${cx}" y="${cy + 10}" text-anchor="middle">${figure}</text></svg>
@@ -941,15 +942,6 @@ function bindHear() {
     else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); seek(e.key === 'Home' ? 0 : length()); }
   };
 }
-// Under the score: the score before the floor
-function scoreNotes(l) {
-  const out = [];
-  if (l.raw) {  // nothing recorded at all reads 0.000, as any other language beneath the floor does
-    const un = Math.sqrt(DIMS.reduce((p, [k]) => p * (k in l.raw ? l.raw[k] : l.scores[k]), 1));
-    out.push(`<div class="snote" title="${esc(rawText(l))}. Rankings use unfloored scores so any recorded resource counts.">${un.toFixed(3)} before the floor</div>`);
-  }
-  return out.join('');
-}
 // Across the top, one column for each figure: its speakers, how many are online
 // (World Bank internet use), Wikipedia's page views in it over the last 12 months and the mobile systems they use (StatCounter)
 function peoplePanel(l) {
@@ -959,6 +951,7 @@ function peoplePanel(l) {
     sp && f.reach_voice_share && [people(sp * f.reach_voice_share.value), 'online'],
     wp && [big(wp), 'Wikipedia views / yr'],
     f.mobile_android_share && f.mobile_ios_share && [`${pct(f.mobile_android_share.value)} / ${pct(f.mobile_ios_share.value)}`, 'Android / iOS']].filter(Boolean);
+  if (!sp && stats.length === 1) return '';  // nothing but a dash to show
   // the speaker count's source, where it isn't LinguaMeta's, on hover over the count and its label
   const tip = (lab) => lab === 'speakers' && sp && l.speakers_note ? ` title="${esc(l.speakers_note)}"` : '';
   return `<section class="ipanel ppl"><div class="dgrid" style="--n:${stats.length}">${stats.map(([n, lab]) => `<div class="pstat"${tip(lab)}><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
@@ -1028,6 +1021,7 @@ function fitLines(el, total, line, lines) {
 }
 const fitMembers = (el, codes) => fitLines(el, codes.length, k => memberLine(codes, false, k), 2);
 function placePanel(l) {
+  if (!l.countries.length && !famName(l) && !varNames(l).length) return '';  // Esperanto has nowhere to show
   const names = countryNames(l), fam = famName(l), path = l._gp.map(i => GN[i][1]).join(' › '), end = endKey(l);
   return `<section class="ipanel place">${miniMap(l)}
     <div class="pfacts">${names.length ? `<div class="pfact"><span class="plab">Countries</span><span id="ctry">${countryLine(names, false)}</span></div>` : ''}
@@ -1116,9 +1110,8 @@ export async function language(code) {
     <div class="lhead lang">
       <div class="lmain"><h2>${esc(l.name)} <span class="auto">${esc(l.autonym !== l.name ? l.autonym : '')}</span> <span class="codesline">${codesRow(l)}${l.note ? infoTip('About this language', esc(l.note)) : ''}${slButton(l).replace('class="slbtn"', 'class="slbtn inl"')}</span></h2>
       </div>
-      <div class="lscore"><div class="lsc-top"><div class="lsub"><div class="lrk"><div class="lrank"${l.tied ? ` title="Tied with ${l.tied.toLocaleString()} ${l.tied === 1 ? 'other language' : 'other languages'}"` : ''}>${!l.rank ? 'Extinct · not ranked' : `${l.tied ? '=' : ''}#${l.rank.toLocaleString()} of ${LANGS.length.toLocaleString()}`}</div>
-          ${tierChip(l)}</div></div><div class="big">${l.ltdi.toFixed(3)}</div></div>
-        <div class="lnotes">${scoreNotes(l)}</div></div>
+      <div class="lscore"><div class="lsc-top"><div class="lsub"><div class="lrk"><div class="lrank"${l.tied ? ` title="Tied with ${l.tied.toLocaleString()} ${l.tied === 1 ? 'other language' : 'other languages'}"` : ''}>${!l.rank ? 'Not ranked' : `${l.tied ? '=' : ''}#${l.rank.toLocaleString()} of ${LANGS.length.toLocaleString()}`}</div>
+          ${tierChip(l)}</div></div><div class="big">${l.ltdi.toFixed(3)}</div></div></div>
     </div>
     <div class="ipanels">${peoplePanel(l)}${voicePanel(l)}${placePanel(l)}</div>
     <div class="lpanels">${PANEL_ORDER
