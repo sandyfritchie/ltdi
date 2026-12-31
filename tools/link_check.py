@@ -30,11 +30,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 UA = "ltdi-collector/0.1 (+https://github.com/sandyfritchie/ltdi)"
 FILES = ["config/resources.csv", "config/organisations.csv", "config/speech_datasets.csv", "config/services.csv",
-         "config/openslr_archives.csv", "data/dataset_access.csv", "data/mdc_datasets.csv", "data/licensed_speech.csv", "data/manual/vendors.lists.csv"]
+         "config/openslr_archives.csv", "data/dataset_access.csv", "data/mdc_datasets.csv", "data/licensed_speech.csv", "data/manual/vendors.lists.csv",
+         "config/autonyms.csv", "config/endangerment_overrides.csv", "config/census_extra.csv"]
 URL = re.compile(r"https?://[^\s,;\"')<>|]+")
 # Per-language URLs of one shape: a sample shows whether the shape still works
 SAMPLED = re.compile(r"huggingface\.co/(datasets|models)\?|vocab\.panlex\.org|opus\.nlpl\.eu/results|pageviews\.wmcloud|"
                      r"www\.gstatic\.com|meta\.wikimedia\.org|[a-z-]+\.wikipedia\.org")
+MANY = 200  # so is any other folder of a site with more pages than this (PanLex files, keyboard data, releases)
 DOWNLOADS = re.compile(r"\.(tar\.gz|tgz|zip|tar|gz|bz2|xz|parquet|flac|wav)(\?|$)")
 
 
@@ -50,11 +52,11 @@ def collect() -> dict[str, tuple[int, str]]:
             uses[u] += 1
             where.setdefault(u, src)
 
-    for f in sorted((ROOT / "data" / "records").glob("*.csv")):
+    for f in sorted((ROOT / "data" / "records").rglob("*.csv")):
         with f.open(encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
-                add(r.get("url", ""), f"data/records/{f.name}")
-                add(r.get("note", ""), f"data/records/{f.name}")
+                add(r.get("url", ""), str(f.relative_to(ROOT)))
+                add(r.get("note", ""), str(f.relative_to(ROOT)))
     for name in FILES:
         p = ROOT / name
         if not p.exists():
@@ -73,7 +75,9 @@ def check(url: str) -> tuple[int, str, str]:
     host = re.sub(r"^https?://", "", url).split("/")[0]
     ctx = ssl.create_default_context()
     method = "HEAD" if DOWNLOADS.search(url) else "GET"
+    wait = 0
     for attempt in range(3):
+        time.sleep(wait)  # outside the lock, so other pages of the host aren't held up
         with _locks[host]:
             headers = {"User-Agent": UA, "Accept": "*/*"}
             if host == "huggingface.co" and os.environ.get("HF_TOKEN"):
@@ -89,12 +93,12 @@ def check(url: str) -> tuple[int, str, str]:
                     method = "GET"
                     continue
                 if e.code in (429, 502, 503, 504) and attempt < 2:
-                    time.sleep(30 * (attempt + 1))
+                    wait = 30 * (attempt + 1)
                     continue
                 return e.code, e.geturl() or url, e.reason if isinstance(e.reason, str) else ""
             except Exception as e:  # noqa: BLE001 (network errors of every kind are a result here)
                 if attempt < 2:
-                    time.sleep(5)
+                    wait = 5
                     continue
                 return 0, url, f"{type(e).__name__}: {e}"[:200]
     return 0, url, "gave up"
@@ -111,7 +115,9 @@ def main() -> None:
     for u in urls:
         m = SAMPLED.search(u)
         groups[m.group(0) if m else ""].append(u)
-    todo = list(groups.pop("", []))
+    for u in groups.pop("", []):
+        groups["/".join(u.split("?")[0].split("/")[:6])].append(u)
+    todo = [u for g in [g for g, us in groups.items() if g.startswith("http") and len(us) <= MANY] for u in groups.pop(g)]
     for g, us in sorted(groups.items()):
         todo += random.sample(sorted(us), min(a.sample, len(us)))
     print(f"{len(urls)} URLs cited; checking {len(todo)} ({len(urls) - len(todo)} per-language URLs not sampled)", flush=True)
