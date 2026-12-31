@@ -12,7 +12,7 @@ ja,Japanese,,,,,,,,,
 id,Indonesian,,,,,,,,,
 ur,Urdu,,,,,,,,,
 ta,Tamil,,,,,+my,,,,Malaysia: 4.2% of people (Unicode CLDR)
-pa,Punjabi (Gurmukhi),,,,,in:37000000,guru,,"Punjabi as written in Gurmukhi, mainly in India. Punjabi written in Shahmukhi, mainly in Pakistan, is Punjabi (Shahmukhi). LinguaMeta's 163 million Punjabi speakers in Pakistan are left out here, as they're counted there.",LinguaMeta's figure for India; its Pakistan figure is counted for Punjabi (Shahmukhi)
+pa,Punjabi (Gurmukhi),,,,,in:37000000,guru,,"Punjabi as written in Gurmukhi, mainly in India. Punjabi written in Shahmukhi, mainly in Pakistan, is Punjabi (Shahmukhi). Punjabi speakers in Pakistan are counted there.",LinguaMeta's figure for India; its Pakistan figure is counted for Punjabi (Shahmukhi)
 sw,Swahili,,,,,,,,,
 ha,Hausa,,,,,,,,,
 yo,Yoruba,,,,,,,,,

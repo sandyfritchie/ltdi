@@ -1224,7 +1224,7 @@ def _abbr(n: float) -> str:
 def _size(fact: Record) -> str:
     v, u = fact.value, fact.unit
     if u == "hours":
-        return _abbr(v) + " hours of speech data"
+        return _abbr(v) + (" hour" if _abbr(v) == "1" else " hours") + " of speech data"
     if u in ("words", "articles", "sentence pairs", "utterances"):
         return f"{_abbr(v)} {u}"
     if u == "editors":

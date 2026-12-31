@@ -1,31 +1,31 @@
 macro,unit,absorbs,label_to,note
-ar,macro,arb,,Vendors label Modern Standard Arabic [arb] as Arabic [ar].
+ar,macro,arb,,Providers label Modern Standard Arabic [arb] as Arabic [ar].
 sw,macro,swh,,The speaker count sits on the macrolanguage. Congo Swahili [swc] is separate.
-om,macro,gaz,,Vendors label West Central Oromo [gaz] as Oromo [om].
-qu,macro,quy quz,,Vendors label Ayacucho [quy] and Cusco Quechua [quz] as Quechua [qu]. Other Quechuas are separate.
-gn,macro,gug,,Vendors label Paraguayan Guarani [gug] as Guarani [gn].
+om,macro,gaz,,Providers label West Central Oromo [gaz] as Oromo [om].
+qu,macro,quy quz,,Providers label Ayacucho [quy] and Cusco Quechua [quz] as Quechua [qu]. Other Quechuas are separate.
+gn,macro,gug,,Providers label Paraguayan Guarani [gug] as Guarani [gn].
 et,macro,ekk,,Standard Estonian has no separate speaker count.
 lv,macro,lvs,,Standard Latvian has no separate speaker count.
-fa,macro,pes,,Vendors label Iranian Persian [pes] as Persian [fa]. Dari [prs] is separate.
-ms,macro,zsm,,Vendors label Standard Malay [zsm] as Malay [ms]. Indonesian [id] is separate.
-mg,macro,plt,,Vendors label Plateau Malagasy [plt] as Malagasy [mg].
+fa,macro,pes,,Providers label Iranian Persian [pes] as Persian [fa]. Dari [prs] is separate.
+ms,macro,zsm,,Providers label Standard Malay [zsm] as Malay [ms]. Indonesian [id] is separate.
+mg,macro,plt,,Providers label Plateau Malagasy [plt] as Malagasy [mg].
 ps,macro,pbu,,Northern Pashto has no separate speaker count. Southern Pashto [pbt] is separate.
-uz,macro,uzn,,Vendors label Northern Uzbek [uzn] as Uzbek [uz].
-az,macro,azj,,Vendors label North Azerbaijani [azj] as Azerbaijani [az]. South Azerbaijani [azb] is separate.
+uz,macro,uzn,,Providers label Northern Uzbek [uzn] as Uzbek [uz].
+az,macro,azj,,Providers label North Azerbaijani [azj] as Azerbaijani [az]. South Azerbaijani [azb] is separate.
 ne,macro,npi,,
-sq,macro,als,,Vendors label Tosk Albanian [als] as Albanian [sq]. Gheg Albanian [aln] is separate.
-mn,macro,khk,,Vendors label Halh Mongolian [khk] as Mongolian [mn].
+sq,macro,als,,Providers label Tosk Albanian [als] as Albanian [sq]. Gheg Albanian [aln] is separate.
+mn,macro,khk,,Providers label Halh Mongolian [khk] as Mongolian [mn].
 or,macro,ory,,
 yi,macro,ydd,,
-ak,macro,tw,,Vendors label Twi [tw] as Akan [ak] or as Twi [tw].
+ak,macro,tw,,Providers label Twi [tw] as Akan [ak] or as Twi [tw].
 ay,macro,ayr,,
 kg,macro,kng,,
 kr,macro,knc,,
 kv,macro,kpv,,
 iu,macro,ike,,
-ku,macro,kmr,,Vendors label Northern Kurdish (Kurmanji) [kmr] as Kurdish [ku]. Central Kurdish [ckb] is separate.
+ku,macro,kmr,,Providers label Northern Kurdish (Kurmanji) [kmr] as Kurdish [ku]. Central Kurdish [ckb] is separate.
 za,macro,zyb,,
-zh,members,,cmn,Vendors label Mandarin Chinese [cmn] as Chinese [zh]. Cantonese [yue] and others are separate.
+zh,members,,cmn,Providers label Mandarin Chinese [cmn] as Chinese [zh]. Cantonese [yue] and others are separate.
 sh,members,,,"Serbian, Croatian and Bosnian are scored separately."
-no,members,,nb,Vendors label Norwegian Bokmål [nb] as Norwegian [no].
-hmn,members,,mww,Vendors label Hmong Daw [mww] as Hmong [hmn].
+no,members,,nb,Providers label Norwegian Bokmål [nb] as Norwegian [no].
+hmn,members,,mww,Providers label Hmong Daw [mww] as Hmong [hmn].

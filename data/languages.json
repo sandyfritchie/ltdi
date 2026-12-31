@@ -10074,7 +10074,7 @@
    "date": "",
    "note": "The sum of its figures by country, from CLDR; no dates given"
   },
-  "note": "Vendors label Twi [tw] as Akan [ak] or as Twi [tw].",
+  "note": "Providers label Twi [tw] as Akan [ak] or as Twi [tw].",
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -18300,7 +18300,7 @@
    "date": "2020–2024",
    "note": "Arabic article: first- and second-language speakers, larger than the 346,277,000 otherwise used"
   },
-  "note": "Vendors label Modern Standard Arabic [arb] as Arabic [ar].",
+  "note": "Providers label Modern Standard Arabic [arb] as Arabic [ar].",
   "speakers_note": "Speaker count, first and second language, from Wikipedia's Arabic article (480,522,950).",
   "extinct": false,
   "endangerment": "not_endangered",
@@ -25976,7 +25976,7 @@
    "date": "",
    "note": "LinguaMeta's figures for North Azerbaijani (azj): Azerbaijan and Russia; Georgia from its 2014 census. South Azerbaijani in Iran has its own page"
   },
-  "note": "Vendors label North Azerbaijani [azj] as Azerbaijani [az]. South Azerbaijani [azb] is separate.",
+  "note": "Providers label North Azerbaijani [azj] as Azerbaijani [az]. South Azerbaijani [azb] is separate.",
   "autonyms": [
    [
     "latn",
@@ -97756,7 +97756,7 @@
    "date": "2023–2024",
    "note": "Persian language article: first- and second-language speakers, larger than the 82,000,000 otherwise used"
   },
-  "note": "Vendors label Iranian Persian [pes] as Persian [fa]. Dari [prs] is separate.",
+  "note": "Providers label Iranian Persian [pes] as Persian [fa]. Dari [prs] is separate.",
   "speakers_note": "Speaker count, first and second language, from Wikipedia's Persian language article (126,639,910).",
   "extinct": false,
   "endangerment": "not_endangered",
@@ -112210,7 +112210,7 @@
    "date": "",
    "note": "The sum of its figures by country, from CLDR; no dates given"
   },
-  "note": "Vendors label Paraguayan Guarani [gug] as Guarani [gn].",
+  "note": "Providers label Paraguayan Guarani [gug] as Guarani [gn].",
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "member",
@@ -169947,7 +169947,7 @@
    "date": "",
    "note": "LinguaMeta's 25 million in Iraq is more than its own total; 17 million is the midpoint of Haig & Öpengin (2014, 2018): 15-20 million across Türkiye, Iraq, Syria, Iran and the diaspora"
   },
-  "note": "Vendors label Northern Kurdish (Kurmanji) [kmr] as Kurdish [ku]. Central Kurdish [ckb] is separate.",
+  "note": "Providers label Northern Kurdish (Kurmanji) [kmr] as Kurdish [ku]. Central Kurdish [ckb] is separate.",
   "autonyms": [
    [
     "latn",
@@ -202348,7 +202348,7 @@
    "date": "",
    "note": "The sum of its figures by country, from CLDR; no dates given"
   },
-  "note": "Vendors label Plateau Malagasy [plt] as Malagasy [mg].",
+  "note": "Providers label Plateau Malagasy [plt] as Malagasy [mg].",
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "review",
@@ -211300,7 +211300,7 @@
    "date": "",
    "note": "The sum of its figures by country, from CLDR; no dates given"
   },
-  "note": "Vendors label Halh Mongolian [khk] as Mongolian [mn].",
+  "note": "Providers label Halh Mongolian [khk] as Mongolian [mn].",
   "autonyms": [
    [
     "cyrl",
@@ -255045,7 +255045,7 @@
    "date": "",
    "note": "The sum of its figures by country, from Wikipedia; no dates given"
   },
-  "note": "Vendors label West Central Oromo [gaz] as Oromo [om].",
+  "note": "Providers label West Central Oromo [gaz] as Oromo [om].",
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "review",
@@ -259336,7 +259336,7 @@
    "date": "",
    "note": "LinguaMeta's figure for India; its Pakistan figure is counted for Punjabi (Shahmukhi)"
   },
-  "note": "Punjabi as written in Gurmukhi, mainly in India. Punjabi written in Shahmukhi, mainly in Pakistan, is Punjabi (Shahmukhi). LinguaMeta's 163 million Punjabi speakers in Pakistan are left out here, as they're counted there.",
+  "note": "Punjabi as written in Gurmukhi, mainly in India. Punjabi written in Shahmukhi, mainly in Pakistan, is Punjabi (Shahmukhi). Punjabi speakers in Pakistan are counted there.",
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -276047,7 +276047,7 @@
    "date": "",
    "note": "The sum of its figures by country, from CLDR; no dates given"
   },
-  "note": "Vendors label Ayacucho [quy] and Cusco Quechua [quz] as Quechua [qu]. Other Quechuas are separate.",
+  "note": "Providers label Ayacucho [quy] and Cusco Quechua [quz] as Quechua [qu]. Other Quechuas are separate.",
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "review",
@@ -305379,7 +305379,7 @@
    "date": "",
    "note": "Censuses: INSTAT Albania 2023 (2.19 million), MakStat North Macedonia 2021 (447,000), RZS Serbia 2022 (65,000), Monstat Montenegro 2023 (33,000). Kosovo is left out: its Albanians speak Gheg, scored as aln. No sourced diaspora figure, so the total is the sum"
   },
-  "note": "Vendors label Tosk Albanian [als] as Albanian [sq]. Gheg Albanian [aln] is separate.",
+  "note": "Providers label Tosk Albanian [als] as Albanian [sq]. Gheg Albanian [aln] is separate.",
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "review",
@@ -347025,7 +347025,7 @@
    "date": "",
    "note": "The sum of its figures by country, from CLDR; no dates given"
   },
-  "note": "Vendors label Northern Uzbek [uzn] as Uzbek [uz].",
+  "note": "Providers label Northern Uzbek [uzn] as Uzbek [uz].",
   "autonyms": [
    [
     "latn",

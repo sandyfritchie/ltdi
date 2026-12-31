@@ -160,7 +160,12 @@ WRONG = {
     "kng": "Koongo: the text is the Kituba one, word for word (kng_AO is Koongo)",
     "hsn": "Xiang Chinese: the Mandarin text with two characters changed",
     "cjy": "Jinyu Chinese: the Mandarin text with two characters swapped",
+    "pcd": "Picard: the text is Walloon (of Liège)",
+    "tzm": "Central Atlas Tamazight: the text is Kabyle",
 }
+# and texts filed under a neighbour's code: the language each is in
+MOVED = {"nbl": "nde",  # Ndebele of Zimbabwe, not South Ndebele
+         "krl": "olo"}  # Livvi (Olonets Karelian), not Karelian
 
 
 # Typos in the source texts, corrected against the translations OHCHR publishes: Thai's text keeps an editor's
@@ -188,6 +193,8 @@ def main(argv=None):
     for e in index():
         if e.get("stage") != "4" or e.get("iso639-3") in (None, "", "und") or e["f"] in WRONG:
             continue
+        if e["f"] in MOVED:
+            e = e | {"iso639-3": MOVED[e["f"]], "bcp47": MOVED[e["f"]]}
         code = to_ltdi(e["iso639-3"]) or to_ltdi(e.get("bcp47", ""))
         if code not in langs:
             continue
