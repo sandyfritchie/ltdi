@@ -1252,7 +1252,7 @@
   "note": "",
   "autonym_source": [
    "Unicode CLDR (ab locale's name for the language)",
-   "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/ab/languages.json"
+   "https://github.com/unicode-org/cldr/blob/main/common/main/ab.xml"
   ],
   "extinct": false,
   "endangerment": "vulnerable",

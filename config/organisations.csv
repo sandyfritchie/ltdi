@@ -74,7 +74,7 @@ speech_openslr_broadcast,ALFFA project (via OpenSLR),University research project
 speech_openslr_spontaneous,Kallaama project (via OpenSLR),University research project,https://www.openslr.org/151/,https://www.openslr.org/151/
 speech_bloom_library,SIL International (Bloom Library),Nonprofit,https://bloomlibrary.org/,https://huggingface.co/datasets/sil-ai/bloom-speech
 speech_bloom_library_non_commercial,SIL International (Bloom Library),Nonprofit,https://bloomlibrary.org/,https://huggingface.co/datasets/sil-ai/bloom-speech
-speech_spring_inx,"SPRING Lab, IIT Madras",University research lab,https://asr.iitm.ac.in/,https://asr.iitm.ac.in/dataset
+speech_spring_inx,"SPRING Lab, IIT Madras",University research lab,https://asr.iitm.ac.in/,https://huggingface.co/SPRINGLab
 llm_open_aya,Cohere Labs,Company research lab,https://cohere.com/research,https://docs.cohere.com/docs/tiny-aya
 llm_open_afriquellm,McGill NLP,University research lab,https://mcgill-nlp.github.io/,https://huggingface.co/McGill-NLP/AfriqueQwen3.5-9B-50Langs
 llm_open_sunflower,Sunbird AI,Company,https://sunbird.ai/,https://huggingface.co/Sunbird/Sunflower-Qwen3.8-27B
@@ -109,7 +109,7 @@ bench_gigaspeechbench,SpeechColab,Open-source research consortium,https://github
 bench_sunbird_speech,Sunbird AI,Nonprofit research lab,https://sunbird.ai/,https://huggingface.co/datasets/Sunbird/speech-benchmark
 bench_alm_bench,Mohamed bin Zayed University of AI and co-authors,University lab,https://mbzuai-oryx.github.io/ALM-Bench/,https://arxiv.org/abs/2411.16508
 bench_seahelm,AI Singapore,National AI research programme,https://sea-lion.ai/,https://github.com/aisingapore/SEA-HELM
-bench_americasnlp,AmericasNLP workshop community,Research community,https://turing.iimas.unam.mx/americasnlp/,https://github.com/AmericasNLP/americasnlp2025
+bench_americasnlp,AmericasNLP workshop community,Research community,https://americasnlp.org/,https://github.com/AmericasNLP/americasnlp2025
 ui_wordpress,WordPress Polyglots volunteers,Volunteer community,https://make.wordpress.org/polyglots/,https://api.wordpress.org/translations/core/1.0/
 ocr_open_surya,Datalab (Surya),Company,https://www.datalab.to/,https://github.com/datalab-to/surya
 lid_afrolid,UBC Deep Learning and NLP Group,University research lab,https://nlp.cs.ubc.ca/,https://github.com/UBC-NLP/afrolid

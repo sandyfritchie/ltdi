@@ -51,7 +51,7 @@ speech_openslr_broadcast,OpenSLR broadcast news,Transcribed broadcast news (ALFF
 speech_openslr_spontaneous,OpenSLR spontaneous speech,"Unscripted speech (Kallaama: Wolof, Pulaar and Sereer)",CC BY 4.0,yes,https://www.openslr.org/151/,
 speech_bloom_library,Bloom Library (SIL),Read speech aligned with illustrated books from bloomlibrary.org,CC BY-SA 4.0 / CC0,yes,https://huggingface.co/datasets/sil-ai/bloom-speech,
 speech_bloom_library_non_commercial,Bloom Library (SIL; non-commercial),Non-commercial read speech aligned with illustrated books from bloomlibrary.org,CC BY-NC and similar,no,https://huggingface.co/datasets/sil-ai/bloom-speech,
-speech_spring_inx,SPRING-INX,Transcribed monologues and conversations in 10 Indian languages (IIT Madras),CC BY 4.0,yes,https://asr.iitm.ac.in/dataset,
+speech_spring_inx,SPRING-INX,Transcribed monologues and conversations in 10 Indian languages (IIT Madras),CC BY 4.0,yes,https://huggingface.co/SPRINGLab,
 llm_open_aya,Tiny Aya,Open-weight 3.35B multilingual LLM (Cohere Labs),CC BY-NC 4.0,no,https://docs.cohere.com/docs/tiny-aya,
 llm_open_afriquellm,AfriqueLLM,Open-weight LLMs adapted to 50 African languages (McGill NLP; AfriqueQwen 4B and 9B),CC BY 4.0,yes,https://huggingface.co/McGill-NLP/AfriqueQwen3.5-9B-50Langs,
 llm_open_sunflower,Sunflower,Open-weight LLMs for Uganda's and other African languages (Sunbird AI; 9B and 27B),Apache 2.0,yes,https://huggingface.co/Sunbird/Sunflower-Qwen3.8-27B,
