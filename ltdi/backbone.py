@@ -145,8 +145,8 @@ def fix_apostrophes(name: str) -> str:
 
 
 # Names LinguaMeta takes from page titles and descriptions, not names of the language: a dictionary's page about
-# it, its ISO code, its script, a description, and a few wrong ones
-NOT_A_NAME = re.compile(r"^(wiktionary:|iso 639|language (of|spoken) )| is a language | (script|alphabet)$", re.I)
+# it, its ISO code, its script, a description, a garbled form of Nggerikudi that reads as a slur, and a few wrong ones
+NOT_A_NAME = re.compile(r"^(wiktionary:|iso 639|language (of|spoken) )| is a language | (script|alphabet)$| ikudi$", re.I)
 WRONG_NAMES = {("kn", "canada"), ("my", "burmese english"), ("af", "african"), ("ne", "nepal"), ("mr", "devanagri")}
 
 

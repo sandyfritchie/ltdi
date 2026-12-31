@@ -3,7 +3,7 @@
  "seed": 2026,
  "edition": "2026-11",
  "varied": "technology and data weights x0.5-1.5; log-scale data goals up to 10x either way, the benchmark goal x0.5-1.5; floor 0.025-0.075",
- "nothing_recorded": 950,
+ "nothing_recorded": 951,
  "bands": [
   {
    "ranks": "1–60",
@@ -25,9 +25,9 @@
   },
   {
    "ranks": "1,001 and below",
-   "languages": 4902,
-   "median_range": 419,
-   "within_10pct": 0.548
+   "languages": 4913,
+   "median_range": 418,
+   "within_10pct": 0.549
   }
  ],
  "scenarios": [

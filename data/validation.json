@@ -2,21 +2,21 @@
  "edition": "2026-11",
  "methodology_version": "1.0",
  "joshi": {
-  "n": 2053,
-  "spearman": 0.578,
+  "n": 2060,
+  "spearman": 0.577,
   "groups": [
    {
     "group": 0,
     "label": "0 · The Left-Behinds",
-    "n": 1790,
+    "n": 1797,
     "median_ltdi": 0.051,
     "tiers": {
      "m": 1,
      "lc": 98,
      "lk": 287,
      "lo": 749,
-     "ld": 631,
-     "ln": 24
+     "ld": 637,
+     "ln": 25
     }
    },
    {
@@ -86,16 +86,16 @@
     "rank": 2944,
     "tier": "ld",
     "other": 1,
-    "gap": -0.714
+    "gap": -0.713
    },
    {
     "code": "prp",
     "name": "Parsi",
     "ltdi": 0.05,
-    "rank": 5904,
+    "rank": 5915,
     "tier": "ln",
     "other": 1,
-    "gap": -0.714
+    "gap": -0.713
    },
    {
     "code": "prs",
@@ -242,6 +242,24 @@
     "gap": 0.465
    },
    {
+    "code": "kam",
+    "name": "Kamba",
+    "ltdi": 0.235,
+    "rank": 222,
+    "tier": "lc",
+    "other": 0,
+    "gap": 0.465
+   },
+   {
+    "code": "fon",
+    "name": "Fon",
+    "ltdi": 0.2317,
+    "rank": 225,
+    "tier": "lc",
+    "other": 0,
+    "gap": 0.464
+   },
+   {
     "code": "gsw",
     "name": "Swiss German",
     "ltdi": 0.2326,
@@ -251,31 +269,13 @@
     "gap": 0.464
    },
    {
-    "code": "kam",
-    "name": "Kamba",
-    "ltdi": 0.235,
-    "rank": 222,
-    "tier": "lc",
-    "other": 0,
-    "gap": 0.464
-   },
-   {
-    "code": "fon",
-    "name": "Fon",
-    "ltdi": 0.2317,
-    "rank": 225,
-    "tier": "lc",
-    "other": 0,
-    "gap": 0.463
-   },
-   {
     "code": "mos",
     "name": "Mooré",
     "ltdi": 0.2304,
     "rank": 228,
     "tier": "lk",
     "other": 0,
-    "gap": 0.462
+    "gap": 0.463
    },
    {
     "code": "ach",
@@ -314,15 +314,6 @@
     "gap": 0.455
    },
    {
-    "code": "chy",
-    "name": "Cheyenne",
-    "ltdi": 0.0531,
-    "rank": 2162,
-    "tier": "lo",
-    "other": 1,
-    "gap": -0.454
-   },
-   {
     "code": "wal",
     "name": "Wolaytta",
     "ltdi": 0.2094,
@@ -330,6 +321,15 @@
     "tier": "lk",
     "other": 0,
     "gap": 0.454
+   },
+   {
+    "code": "chy",
+    "name": "Cheyenne",
+    "ltdi": 0.0531,
+    "rank": 2162,
+    "tier": "lo",
+    "other": 1,
+    "gap": -0.453
    },
    {
     "code": "dar",
@@ -341,10 +341,10 @@
     "gap": 0.451
    },
    {
-    "code": "lua",
-    "name": "Luba-Lulua",
-    "ltdi": 0.2052,
-    "rank": 258,
+    "code": "hil",
+    "name": "Hiligaynon",
+    "ltdi": 0.2051,
+    "rank": 259,
     "tier": "lc",
     "other": 0,
     "gap": 0.45
@@ -447,7 +447,7 @@
     "code": "bqm",
     "name": "Wumboko",
     "ltdi": 0.05,
-    "rank": 4967,
+    "rank": 4978,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.541
@@ -456,7 +456,7 @@
     "code": "cts",
     "name": "Northern Catanduanes Bikol",
     "ltdi": 0.05,
-    "rank": 4920,
+    "rank": 4930,
     "tier": "ld",
     "other": "Emerging",
     "gap": -0.541
@@ -465,7 +465,7 @@
     "code": "kwu",
     "name": "Kwakum",
     "ltdi": 0.05,
-    "rank": 4046,
+    "rank": 4048,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.541
@@ -483,7 +483,7 @@
     "code": "ssc",
     "name": "Suba-Simbiti",
     "ltdi": 0.05,
-    "rank": 4537,
+    "rank": 4541,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.541
@@ -519,7 +519,7 @@
     "code": "jct",
     "name": "Krymchak",
     "ltdi": 0.05,
-    "rank": 5904,
+    "rank": 5915,
     "tier": "ln",
     "other": "Emerging",
     "gap": -0.458
@@ -546,7 +546,7 @@
     "code": "mcw",
     "name": "Mawa",
     "ltdi": 0.05,
-    "rank": 4648,
+    "rank": 4654,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -591,7 +591,7 @@
     "code": "pug",
     "name": "Phuie",
     "ltdi": 0.05,
-    "rank": 3900,
+    "rank": 3902,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -609,7 +609,7 @@
     "code": "sox",
     "name": "Swo",
     "ltdi": 0.05,
-    "rank": 4967,
+    "rank": 4978,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -618,7 +618,7 @@
     "code": "tbt",
     "name": "Tembo",
     "ltdi": 0.05,
-    "rank": 3916,
+    "rank": 3918,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
@@ -636,7 +636,7 @@
     "code": "zpd",
     "name": "Southeastern Ixtlán Zapotec",
     "ltdi": 0.05,
-    "rank": 4920,
+    "rank": 4930,
     "tier": "lo",
     "other": "Emerging",
     "gap": -0.458
