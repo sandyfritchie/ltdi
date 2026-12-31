@@ -133,6 +133,7 @@ const DICON = {
   hf_datasets: TICON.data,
   eval_benchmarks: ICON('<rect x="5" y="4.5" width="14" height="16.5" rx="1.5"/><path d="M9 3h6v3H9z"/><path d="M9 13.5l2 2 4-4.5"/>'),
   massive_utterances: TICON.assistant,
+  nonopen_speech: ICON('<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>'),
   untranscribed_hours: ICON('<circle cx="7" cy="12" r="3.5"/><circle cx="17" cy="12" r="3.5"/><path d="M7 15.5h10"/>'),
 };
 function depthText(f, ind) {
@@ -779,6 +780,18 @@ function measureTile(l, ik, spec, score, facts) {
 const tileLink = (name, figure, url) => `<a class="dt-link" href="${safeUrl(url)}" target="_blank" rel="noopener" aria-label="${esc(`${name}, ${figure}`)}">${esc(name)}</a>`;
 const unscoredTile = (icon, figure, name, url) => `<div class="dtile"><span class="dt-h">${DICON[icon]}<b>${figure}</b></span>
         <small>${tileLink(name, figure, url)}</small><div class="missing">Not scored</div></div>`;
+// Speech that isn't open (sold, or lent under an agreement), for reference: its hours, opening into its datasets, the
+// largest first. Speech made by a voice model is left out
+function nonOpenTile(l) {
+  const sets = (l.licensed || []).filter(([name, , , h]) => +h > 0 && !/synthetic/i.test(name)).sort((a, b) => b[3] - a[3]);
+  if (!sets.length) return '';
+  const open = dataOpen.has('nonopen_speech'), hours = fmtHours(sets.reduce((n, x) => n + +x[3], 0));
+  const parts = sets.map(([name, steward, , h, licence, paid, url, where]) => partTile(name.replace(/ \([^()]*\)$/, '').replace(/ IARPA-babel\S*$/, ''), fmtHours(+h), url,
+    /approved proposals/.test(licence) ? `${steward}, by proposal` : `${(DIST[where] || where).replace(/^the /, '')}, ${paid === 'yes' ? 'paid' : 'by agreement'}`));
+  return `<div class="dtile tk dk${open ? ' open' : ''}" data-dk="nonopen_speech">
+        <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="dd-nonopen_speech"><span class="dt-h">${DICON.nonopen_speech}<b>${hours}</b></span><small>Non-open speech</small><div class="missing">Not scored</div></button>
+        <div class="dt-body" id="dd-nonopen_speech"${open ? '' : ' hidden'}><div class="tiles">${parts.join('')}</div></div></div>`;
+}
 // Dictionaries, grammars and databases, for reference: each a tile with its icon, a figure, and what it is, linking to it
 function docTiles(l) {
   const doc = l.doc || {}, out = [], enc = encodeURIComponent, n = (x, one, many) => `${big(x)} ${x === 1 ? one : many}`;
@@ -796,6 +809,8 @@ function docTiles(l) {
 function dataPanel(l, color) {
   const d = l.dimensions.data, facts = DATA.facts[l.code] || {};
   const tiles = dataMeasures().map(([ik, spec]) => measureTile(l, ik, spec, d.indicators[ik], facts));
+  const no = nonOpenTile(l);
+  if (no) tiles.push(no);
   // recordings nobody has transcribed: they order the lowest languages but aren't scored
   const ut = facts.untranscribed_hours, ms = facts.massive_utterances;
   if (ut && ut.value) tiles.push(unscoredTile('untranscribed_hours', fmtMinutes(ut.value), 'Untranscribed speech', ut.url));

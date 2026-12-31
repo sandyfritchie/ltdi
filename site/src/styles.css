@@ -659,7 +659,8 @@ a.tile:hover { border-color: var(--muted); }
 .tile { transition: opacity .15s; }
 .tile.off b { color: var(--muted); }
 .missing { font-size: 13px; color: var(--muted); font-style: italic; }
-.dtile > .missing { margin-top: auto; font-size: 12px; line-height: 14px; }  /* in the bar's place and no taller, so the tile matches the others */
+#dd-nonopen_speech .tile :is(b, small) { white-space: normal; }  /* names and terms in full */
+:is(.dtile, .dt-btn) > .missing { margin-top: auto; font-size: 12px; line-height: 14px; }  /* in the bar's place and no taller, so the tile matches the others */
 /* The language page's panels: a tile for each technology, data measure or opportunity, five across at full width,
    each with its bar along the foot (strength) */
 .dgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
@@ -668,7 +669,7 @@ a.tile:hover { border-color: var(--muted); }
 .dtile { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 10px 12px 12px; border: 1px solid var(--rule); border-radius: 6px;
   background: var(--surface); color: var(--ink); font: inherit; text-align: left; }
 .dtile > .bar { margin-top: auto; }
-.dtile > :nth-last-child(2) { margin-bottom: 8px; } .dtile > :nth-last-child(2):has(+ :is(.missing, small)) { margin-bottom: 0; }
+.dtile > :nth-last-child(2) { margin-bottom: 8px; } .dtile > :nth-last-child(2):has(+ :is(.missing, small)), .dtile .dt-btn > :nth-last-child(2):has(+ .missing) { margin-bottom: 0; }
 .dtile .bar i { background: var(--c); }
 /* a technology's tile is a button over its services: opened, it spans its grid's first row, the others beneath */
 .dtile.tk { padding: 0; }
