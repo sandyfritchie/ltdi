@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------- ranking
 import {
   $, BY, CFG, DATA, LANGS, LH, TOP, bestMeasured, countryPool, csvText, dict, download, esc, go, navBox, need, people, qualityName, rawText, setNavFilter, tierChip,
-  tierOf, topOpps, qualityMark
+  tierOf, topOpps
 } from './core.js';
 import {
   COUNTRY_NAMES, FAMILIES, REGIONS, SCRIPTS, countryPicker, countrySel, famSel, familyPicker, inView, scriptPicker, scriptSel, narrowed, prio, pruneCountries, rankLabel,
@@ -108,6 +108,12 @@ export const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text
 const techName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
 // seen: no provider lists the language, but an independent test shows their models handle it (score.coverage)
 export const techState = (l, k) => ({ full: 'on', part: 'on' })[l.levels[k]] || (l.tested?.includes(k) ? 'seen' : l.levels[k] === 'open' ? 'pale' : 'off');
+// A technology's colour for a language, the same here and on a language's page (its ring, and its
+// tiles' icons and bars): its tested quality; grey where it's offered but not measured; lighter where only an open model
+// is; and left empty where nothing is found
+const BANDS = ['good', 'fair', 'low'];
+export const techColour = (l, k) => { const st = techState(l, k), q = l.quality[k];
+  return st === 'off' ? 'off' : BANDS.includes(q) ? q : st === 'on' ? 'none' : 'open'; };
 export const SEEN_TEXT = 'works in tests, not listed';
 export function provTechState(l, k, p) {
   if (!p || p === 'All') return techState(l, k);
@@ -158,9 +164,7 @@ function syncTech() {
   const w = $('#techwrap'); if (!w) return;
   w.querySelector('summary').textContent = techLabel();
   w.querySelectorAll('.trow').forEach(b => { const st = techRules.get(b.dataset.k) || '', q = QUALITY_RULES.includes(st), i = b.querySelector('.pv-i');
-    i.className = `pv-i ${q ? 'on' : st || 'any'}`;
-    i.querySelector('.qd')?.remove();
-    if (q && st !== 'nm') i.insertAdjacentHTML('beforeend', `<i class="qd q-${st}" aria-hidden="true"></i>`);
+    i.className = `pv-i ${{ on: 'sg-none', pale: 'sg-open', off: 'sg-off', nm: 'sg-none' }[st] || (q ? `sg-${st}` : st || 'any')}`;
     b.setAttribute('aria-label', `${techName(b.dataset.k)}: ${st ? RULE_TEXT[st] : 'any'}`); });
   for (const k of ['gap', ...QUALITY_RULES]) w.querySelector(`.tkey [data-st="${k}"]`).hidden = ![...techRules.values()].includes(k);
   w.querySelector('.msel-clear').hidden = !techRules.size;
@@ -200,10 +204,9 @@ function rankHead() {
 }
 const RANK_PAGE = 100;  // rows shown at first and added by "Show 100 more"; searching shows every match
 // The last column: every technology's icon in its place, the six main ones above the other five.
-// All providers: full colour where a commercial service offers it, pale where only an open model (or a
-// benchmark result) does, red where none was found. With a provider chosen: full colour where its main
-// product offers it, red where it has the technology but not for this language, grey where it has no such
-// product. An icon with an opportunity behind it opens it.
+// All providers: techColour. With a provider chosen: its quality or grey where its main product offers it, empty where
+// it has the technology but not for this language, and the icon alone where it has no such product. An icon with an
+// opportunity behind it opens it.
 const ALL_TECH = Object.keys(CFG.tech.technologies);
 const provTechIds = k => mainIds(CFG.tech.technologies[k], provider);
 // a gap, as the Opportunities filter counts one (provMissing): the main product lacks the language, and its list
@@ -211,15 +214,9 @@ const provTechIds = k => mainIds(CFG.tech.technologies[k], provider);
 const provGap = (l, k) => provMissing({ technology: k }, l, provider).length > 0 || rankOpp.card.has(l.code + ' ' + k);
 const provGapCount = l => ALL_TECH.filter(k => provGap(l, k)).length;
 const gapCount = l => provider === 'All' ? ALL_TECH.reduce((n, k) => n + (GAP_WEIGHT[l.levels[k]] || 0), 0) : provGapCount(l);
-// The quality mark on an icon: Good, Fair or Low in its corner, for the technologies whose services are measured
-// (the language models' label is from open models, not from the services their icon stands for)
+// A chosen provider's best measured quality, for the technologies whose services are measured
 const MARKED = ['mt', 'speech_input', 'ocr'];
-const qualityOn = (l, k) => {
-  if (!MARKED.includes(k)) return null;
-  const q = provider === 'All' ? l.quality[k] : bestMeasured(l, provTechIds(k))?.band;
-  return q && q !== 'none' && q !== 'na' ? q : null;
-};
-const iconMark = q => q ? `<i class="qd q-${q}" aria-hidden="true"></i>` : '';
+const provQuality = (l, k) => { const q = MARKED.includes(k) && bestMeasured(l, provTechIds(k))?.band; return BANDS.includes(q) ? q : null; };
 const iconText = q => q ? `, ${qualityName(q)} quality` : '';
 function provCell(l) {
   return `<div class="gaps">${ALL_TECH.map(k => {
@@ -230,13 +227,13 @@ function provCell(l) {
     // linked where there's an opportunity
     const on = ids.some(id => ownOffers(l, id)), names = ids.map(id => SVC[id][0]).join(', ');
     const gap = !on && ids.some(id => !ownOffers(l, id) && !(t.listed_only || []).includes(id));
-    const q = on ? qualityOn(l, k) : null;
+    const q = on ? provQuality(l, k) : null;
     const what = `${t.label} (${names}): ${on ? `offered${iconText(q)}` : gap ? 'not for this language' : 'not in app language settings (may still work)'}`;
-    // a red icon opens the opportunity behind it: for a language with nothing recorded yet, documenting it
+    // an empty icon opens the opportunity behind it: for a language with nothing recorded yet, documenting it
     const card = gap && provGap(l, k) && (rankOpp.card.get(l.code + ' ' + k) || rankOpp.doc.get(l.code));
-    const inner = `${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span>`;
-    return card ? `<a class="pv-i off" href="#opp-${card.id}" title="${esc(what)}">${inner}</a>`
-      : `<span class="pv-i ${on ? 'on' : gap ? 'off' : 'na'}" title="${esc(what)}">${inner}</span>`;
+    const inner = `${TICON[k]}<span class="sr">${esc(what)}</span>`;
+    return card ? `<a class="pv-i sg-off" href="#opp-${card.id}" title="${esc(what)}">${inner}</a>`
+      : `<span class="pv-i ${on ? `sg-${q || 'none'}` : gap ? 'sg-off' : 'na'}" title="${esc(what)}">${inner}</span>`;
   }).join('')}</div>`;
 }
 // The opportunities behind the Ranking's last column, as the Opportunities tab ranks them with the same filters:
@@ -267,29 +264,15 @@ async function rankOppData() {
   }
   return rankOpp = { key, best, card, doc };
 }
-// under them on a language's closed panel, one line that is both their key and the count of each status
-const TECH_COUNT = { on: 'offered', seen: 'in tests', pale: 'open source', off: 'not found' };
-export const techKey = l => {
-  const states = ALL_TECH.map(k => techState(l, k));
-  return `<span class="lp-key">${Object.entries(TECH_COUNT).map(([s, w]) => [s, w, states.filter(x => x === s).length])
-    .filter(([, , n]) => n).map(([s, w, n]) => `<span><i class="pv-i ${s}"></i>${n} ${w}</span>`).join(' ')}</span>`;
-};
-// a language's page, on its closed Technology tile: the same icons, with no provider chosen and not linked
-// (the tile is a button)
-export const techIcons = l => `<span class="gaps lp-tech">${ALL_TECH.map(k => {
-  const t = CFG.tech.technologies[k], st = techState(l, k), q = st === 'on' && MARKED.includes(k) && !['none', 'na'].includes(l.quality[k]) ? l.quality[k] : null;
-  const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'seen' ? SEEN_TEXT : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
-  return `<span class="pv-i ${st}" title="${esc(what)}">${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span></span>`;
-}).join('')}</span>`;
+const techSays = (l, k) => { const t = CFG.tech.technologies[k], st = techState(l, k), q = techColour(l, k);
+  return `${t.label}: ${st === 'on' ? 'offered' : st === 'seen' ? SEEN_TEXT : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}${l.quality[k] === 'na' ? ', quality not applicable' : iconText(BANDS.includes(q) ? q : null)}`; };
 function gapsCell(l) {
   if (provider !== 'All') return provCell(l);
   return `<div class="gaps">${ALL_TECH.map(k => {
-    const t = CFG.tech.technologies[k], st = techState(l, k);
-    const q = st === 'on' ? qualityOn(l, k) : null;
-    const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'seen' ? SEEN_TEXT : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
+    const what = techSays(l, k);
     // opens the opportunity behind it, found when clicked (the opportunities load only then); its address,
     // for a new tab or a copied link, is the language's page
-    return `<a class="pv-i ${st}" href="${LH(l.code)}" data-opp="${k}" title="${esc(what)}">${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span></a>`;
+    return `<a class="pv-i sg-${techColour(l, k)}" href="${LH(l.code)}" data-opp="${k}" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></a>`;
   }).join('')}</div>`;
 }
 
@@ -320,7 +303,7 @@ export function rankSummary(ls, linked = false) {
   const gapItem = k => {
     const t = CFG.tech.technologies[k], n = sum(l => l.gaps[k] ? vSpk(l) : 0);
     return `<span class="rgap">
-      <span class="pv-i off">${TICON[k]}</span><b>${n ? people(n) : '0'}</b><small>${esc(GAP_SHORT[k] || t.label)}</small></span>`;
+      <span class="pv-i sg-off">${TICON[k]}</span><b>${n ? people(n) : '0'}</b><small>${esc(GAP_SHORT[k] || t.label)}</small></span>`;
   };
   const gaps = GAP_GROUPS.map(([g, ks]) => `<div class="rgcol" aria-label="${g}">${ks.map(gapItem).join('')}</div>`).join('');
   return `
@@ -352,16 +335,11 @@ function notHere() {
   return `${tiers.length ? ` in the ${list(tiers)} tier${tiers.length > 1 ? 's' : ''}` : ''}${places.length ? ` in ${list(places)}` : ''}${rest ? ' with these filters' : ''}`;
 }
 // The key for the last column: opportunities, or the chosen provider's support
-// The key's availability row: across all providers, or one provider's (its title the provider's name)
-const rankKeyTitle = () => provider === 'All' ? 'Availability' : esc(PROV_ALL[provider]);
-const rankKey = () => provider === 'All'
-  ? `<span><span class="pv-i on">${TICON.tts}</span>Offered</span>
-      <span><span class="pv-i pale">${TICON.tts}</span>Open source only</span>
-      <span><span class="pv-i seen">${TICON.llm}</span>${SEEN_TEXT[0].toUpperCase() + SEEN_TEXT.slice(1)}</span>
-      <span><span class="pv-i off">${TICON.tts}</span>None found</span>`
-  : `<span><span class="pv-i on">${TICON.tts}</span>Offered</span>
-      <span><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
-      <span><span class="pv-i na">${TICON.tts}</span>No service</span>`;
+// The key's row of colours: across all providers, or one provider's (its title the provider's name)
+const rankKeyTitle = () => provider === 'All' ? 'Support' : esc(PROV_ALL[provider]);
+const rankKey = () => [['good', 'Good'], ['fair', 'Fair'], ['low', 'Low'], ['none', 'Not measured'],
+  ...(provider === 'All' ? [['open', 'Open source only'], ['off', 'None found']] : [['off', 'Not for this language'], ['na', 'No service']])]
+  .map(([c, t]) => `<span><span class="pv-i ${c === 'na' ? c : `sg-${c}`}">${TICON.tts}</span>${t}</span>`).join('');
 function rankRow(l, q) {
   const spk = vSpk(l), on = vOn(l), alt = altHit(l, q), why = rankTitle(l);
   return `
@@ -478,8 +456,7 @@ export function ranking() {
   // on the totals line under the bar: the key, in a drop-down, then the switch and the download at its end
   $('#totmore').innerHTML = `<details class="keydrop hide-sm"><summary>Key${CHEV}</summary><div class="keypop">
       <span class="kt">Technologies</span><span class="kv tkey">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</span>
-      <span class="kt" id="rkeyt">${rankKeyTitle()}</span><span class="kv" id="rkey">${rankKey()}</span>
-      <span class="kt">Quality</span><span class="kv">${['good', 'fair', 'low'].map(qualityMark).join('')}</span></div></details>
+      <span class="kt" id="rkeyt">${rankKeyTitle()}</span><span class="kv" id="rkey">${rankKey()}</span></div></details>
     <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
     <button type="button" class="dlink hide-sm" id="rk-csv">Download CSV</button>`;
   drawRanking();

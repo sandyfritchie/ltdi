@@ -885,6 +885,9 @@ const TECH_SHORT = { keyboard: 'Keyboards', speech_input: 'Speech-to-text', tts:
   assistant: 'Voice assistants', interface: 'Interface', ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', locale: 'Locale data' };
 const techName = k => TECH_SHORT[k] || CFG.tech.technologies[k].label;
 const techState = (l, k) => ({ full: 'on', part: 'on' })[l.levels[k]] || (l.tested?.includes(k) ? 'seen' : l.levels[k] === 'open' ? 'pale' : 'off');
+const BANDS = ['good', 'fair', 'low'];
+const techColour = (l, k) => { const st = techState(l, k), q = l.quality[k];
+  return st === 'off' ? 'off' : BANDS.includes(q) ? q : st === 'on' ? 'none' : 'open'; };
 const SEEN_TEXT = 'works in tests, not listed';
 function provTechState(l, k, p) {
   if (!p || p === 'All') return techState(l, k);
@@ -928,9 +931,7 @@ function syncTech() {
   const w = $('#techwrap'); if (!w) return;
   w.querySelector('summary').textContent = techLabel();
   w.querySelectorAll('.trow').forEach(b => { const st = techRules.get(b.dataset.k) || '', q = QUALITY_RULES.includes(st), i = b.querySelector('.pv-i');
-    i.className = `pv-i ${q ? 'on' : st || 'any'}`;
-    i.querySelector('.qd')?.remove();
-    if (q && st !== 'nm') i.insertAdjacentHTML('beforeend', `<i class="qd q-${st}" aria-hidden="true"></i>`);
+    i.className = `pv-i ${{ on: 'sg-none', pale: 'sg-open', off: 'sg-off', nm: 'sg-none' }[st] || (q ? `sg-${st}` : st || 'any')}`;
     b.setAttribute('aria-label', `${techName(b.dataset.k)}: ${st ? RULE_TEXT[st] : 'any'}`); });
   for (const k of ['gap', ...QUALITY_RULES]) w.querySelector(`.tkey [data-st="${k}"]`).hidden = ![...techRules.values()].includes(k);
   w.querySelector('.msel-clear').hidden = !techRules.size;
@@ -973,12 +974,7 @@ const provGap = (l, k) => provMissing({ technology: k }, l, provider).length > 0
 const provGapCount = l => ALL_TECH.filter(k => provGap(l, k)).length;
 const gapCount = l => provider === 'All' ? ALL_TECH.reduce((n, k) => n + (GAP_WEIGHT[l.levels[k]] || 0), 0) : provGapCount(l);
 const MARKED = ['mt', 'speech_input', 'ocr'];
-const qualityOn = (l, k) => {
-  if (!MARKED.includes(k)) return null;
-  const q = provider === 'All' ? l.quality[k] : bestMeasured(l, provTechIds(k))?.band;
-  return q && q !== 'none' && q !== 'na' ? q : null;
-};
-const iconMark = q => q ? `<i class="qd q-${q}" aria-hidden="true"></i>` : '';
+const provQuality = (l, k) => { const q = MARKED.includes(k) && bestMeasured(l, provTechIds(k))?.band; return BANDS.includes(q) ? q : null; };
 const iconText = q => q ? `, ${qualityName(q)} quality` : '';
 function provCell(l) {
   return `<div class="gaps">${ALL_TECH.map(k => {
@@ -987,12 +983,12 @@ function provCell(l) {
       return `<span class="pv-i na" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></span>`; }
     const on = ids.some(id => ownOffers(l, id)), names = ids.map(id => SVC[id][0]).join(', ');
     const gap = !on && ids.some(id => !ownOffers(l, id) && !(t.listed_only || []).includes(id));
-    const q = on ? qualityOn(l, k) : null;
+    const q = on ? provQuality(l, k) : null;
     const what = `${t.label} (${names}): ${on ? `offered${iconText(q)}` : gap ? 'not for this language' : 'not in app language settings (may still work)'}`;
     const card = gap && provGap(l, k) && (rankOpp.card.get(l.code + ' ' + k) || rankOpp.doc.get(l.code));
-    const inner = `${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span>`;
-    return card ? `<a class="pv-i off" href="#opp-${card.id}" title="${esc(what)}">${inner}</a>`
-      : `<span class="pv-i ${on ? 'on' : gap ? 'off' : 'na'}" title="${esc(what)}">${inner}</span>`;
+    const inner = `${TICON[k]}<span class="sr">${esc(what)}</span>`;
+    return card ? `<a class="pv-i sg-off" href="#opp-${card.id}" title="${esc(what)}">${inner}</a>`
+      : `<span class="pv-i ${on ? `sg-${q || 'none'}` : gap ? 'sg-off' : 'na'}" title="${esc(what)}">${inner}</span>`;
   }).join('')}</div>`;
 }
 let rankOpp = { key: null, best: new Map(), card: new Map(), doc: new Map() };
@@ -1018,24 +1014,13 @@ async function rankOppData() {
   }
   return rankOpp = { key, best, card, doc };
 }
-const TECH_COUNT = { on: 'offered', seen: 'in tests', pale: 'open source', off: 'not found' };
-const techKey = l => {
-  const states = ALL_TECH.map(k => techState(l, k));
-  return `<span class="lp-key">${Object.entries(TECH_COUNT).map(([s, w]) => [s, w, states.filter(x => x === s).length])
-    .filter(([, , n]) => n).map(([s, w, n]) => `<span><i class="pv-i ${s}"></i>${n} ${w}</span>`).join(' ')}</span>`;
-};
-const techIcons = l => `<span class="gaps lp-tech">${ALL_TECH.map(k => {
-  const t = CFG.tech.technologies[k], st = techState(l, k), q = st === 'on' && MARKED.includes(k) && !['none', 'na'].includes(l.quality[k]) ? l.quality[k] : null;
-  const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'seen' ? SEEN_TEXT : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
-  return `<span class="pv-i ${st}" title="${esc(what)}">${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span></span>`;
-}).join('')}</span>`;
+const techSays = (l, k) => { const t = CFG.tech.technologies[k], st = techState(l, k), q = techColour(l, k);
+  return `${t.label}: ${st === 'on' ? 'offered' : st === 'seen' ? SEEN_TEXT : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}${l.quality[k] === 'na' ? ', quality not applicable' : iconText(BANDS.includes(q) ? q : null)}`; };
 function gapsCell(l) {
   if (provider !== 'All') return provCell(l);
   return `<div class="gaps">${ALL_TECH.map(k => {
-    const t = CFG.tech.technologies[k], st = techState(l, k);
-    const q = st === 'on' ? qualityOn(l, k) : null;
-    const what = `${t.label}: ${st === 'on' ? `offered${iconText(q)}` : st === 'seen' ? SEEN_TEXT : st === 'pale' ? (t.measured && !t.consumer?.length ? 'benchmark results only' : 'open model only') : 'none found'}`;
-    return `<a class="pv-i ${st}" href="${LH(l.code)}" data-opp="${k}" title="${esc(what)}">${TICON[k]}${iconMark(q)}<span class="sr">${esc(what)}</span></a>`;
+    const what = techSays(l, k);
+    return `<a class="pv-i sg-${techColour(l, k)}" href="${LH(l.code)}" data-opp="${k}" title="${esc(what)}">${TICON[k]}<span class="sr">${esc(what)}</span></a>`;
   }).join('')}</div>`;
 }
 const pctBand = r => r >= 0.75 ? 4 : r >= 0.5 ? 3 : r >= 0.25 ? 2 : 1;  // share online, for colour
@@ -1058,7 +1043,7 @@ function rankSummary(ls, linked = false) {
   const gapItem = k => {
     const t = CFG.tech.technologies[k], n = sum(l => l.gaps[k] ? vSpk(l) : 0);
     return `<span class="rgap">
-      <span class="pv-i off">${TICON[k]}</span><b>${n ? people(n) : '0'}</b><small>${esc(GAP_SHORT[k] || t.label)}</small></span>`;
+      <span class="pv-i sg-off">${TICON[k]}</span><b>${n ? people(n) : '0'}</b><small>${esc(GAP_SHORT[k] || t.label)}</small></span>`;
   };
   const gaps = GAP_GROUPS.map(([g, ks]) => `<div class="rgcol" aria-label="${g}">${ks.map(gapItem).join('')}</div>`).join('');
   return `
@@ -1086,15 +1071,10 @@ function notHere() {
   const rest = famSel.size || scriptSel.size || techRules.size || spkMin || spkMax || spkSel.size || provider !== 'All' || showGaps;
   return `${tiers.length ? ` in the ${list(tiers)} tier${tiers.length > 1 ? 's' : ''}` : ''}${places.length ? ` in ${list(places)}` : ''}${rest ? ' with these filters' : ''}`;
 }
-const rankKeyTitle = () => provider === 'All' ? 'Availability' : esc(PROV_ALL[provider]);
-const rankKey = () => provider === 'All'
-  ? `<span><span class="pv-i on">${TICON.tts}</span>Offered</span>
-      <span><span class="pv-i pale">${TICON.tts}</span>Open source only</span>
-      <span><span class="pv-i seen">${TICON.llm}</span>${SEEN_TEXT[0].toUpperCase() + SEEN_TEXT.slice(1)}</span>
-      <span><span class="pv-i off">${TICON.tts}</span>None found</span>`
-  : `<span><span class="pv-i on">${TICON.tts}</span>Offered</span>
-      <span><span class="pv-i off">${TICON.tts}</span>Not for this language</span>
-      <span><span class="pv-i na">${TICON.tts}</span>No service</span>`;
+const rankKeyTitle = () => provider === 'All' ? 'Support' : esc(PROV_ALL[provider]);
+const rankKey = () => [['good', 'Good'], ['fair', 'Fair'], ['low', 'Low'], ['none', 'Not measured'],
+  ...(provider === 'All' ? [['open', 'Open source only'], ['off', 'None found']] : [['off', 'Not for this language'], ['na', 'No service']])]
+  .map(([c, t]) => `<span><span class="pv-i ${c === 'na' ? c : `sg-${c}`}">${TICON.tts}</span>${t}</span>`).join('');
 function rankRow(l, q) {
   const spk = vSpk(l), on = vOn(l), alt = altHit(l, q), why = rankTitle(l);
   return `
@@ -1202,8 +1182,7 @@ function ranking() {
 `;
   $('#totmore').innerHTML = `<details class="keydrop hide-sm"><summary>Key${CHEV}</summary><div class="keypop">
       <span class="kt">Technologies</span><span class="kv tkey">${ALL_TECH.map(k => `<span>${TICON[k]}${esc(techName(k))}</span>`).join('')}</span>
-      <span class="kt" id="rkeyt">${rankKeyTitle()}</span><span class="kv" id="rkey">${rankKey()}</span>
-      <span class="kt">Quality</span><span class="kv">${['good', 'fair', 'low'].map(qualityMark).join('')}</span></div></details>
+      <span class="kt" id="rkeyt">${rankKeyTitle()}</span><span class="kv" id="rkey">${rankKey()}</span></div></details>
     <label class="switch keysw hide-sm" title="Show only languages with opportunities, ranked by priority"><input type="checkbox" role="switch" id="gapsw"${showGaps ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Show opportunities</label>
     <button type="button" class="dlink hide-sm" id="rk-csv">Download CSV</button>`;
   drawRanking();
@@ -1223,7 +1202,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>${Object.keys(PROV).map(k 
 let provFocus = null, openFor = null;
 const techOpen = new Set();  // the technologies whose services are shown
 const dataOpen = new Set();  // the data measures whose parts are shown
-const panelOpen = new Set();  // the Technology, Data and Opportunities panels opened out from their tiles (kept between languages)
+let panelOpen = null;  // which of the Technology, Data and Opportunities tiles is open, if any (kept between languages)
 const ROLE_OF = Object.fromEntries(DATA.services.map(s => [s.id, s.role]));
 const DEPTH_OF = Object.fromEntries(DATA.services.filter(s => s.depth).map(s => [s.id, s.depth]));
 const QUALITY_OF = Object.fromEntries(DATA.services.filter(s => s.quality).map(s => [s.id, s]));
@@ -1510,7 +1489,7 @@ const srcLinks = (fs, prov) => { const seen = new Set(), out = [];
   return out.length ? out.join('<br>') : esc(srcText(fs[0].source, prov)); };
 function provRow(label, f, o = {}) {
   const more = (o.extra || []).filter(g => g && g.source && g.source !== f.source);
-  return `<tr><td><b>${esc(label.replace(/ \([^)]*\)/g, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'Hugging Face datasets'))}</b></td>
+  return `<tr><td><b>${esc(label.replace(/ \([^)]*\)/g, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'AI datasets'))}</b></td>
     <td>${srcLinks([f, ...more], o.prov)}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td>${o.detailCol ? `<td class="det">${o.detail || ''}</td>` : ''}<td>${esc(brevity([...new Set((o.notes || [f.note]).filter(Boolean))].join(' ')))}</td></tr>`;
 }
 const UNIT_MT = 'chrF++ into English';
@@ -1687,9 +1666,9 @@ function measureParts(l, ik, facts) {
   return [];
 }
 const DATA_FIRST = ['web_text_words', 'parallel_sentences', 'wikipedia_articles', 'open_speech_hours', 'lexicon_panlex'];
-const STATE = { full: ['on', 'Offered'], part: ['on', 'Offered'], open: ['pale', 'Open source only'] };
-const stateIcon = (l, tk) => { const [c, w] = techState(l, tk) === 'seen' ? ['seen', 'Works in tests, not listed'] : STATE[l.levels[tk]] || ['off', 'None found'];
-  return `<span class="pv-i ${c}">${TICON[tk] || ''}<span class="sr">${w}</span></span>`; };
+const STATE = { full: 'Offered', part: 'Offered', open: 'Open source only' };
+const segIcon = (icon, says) => `<span class="pv-i sg-i">${icon || ''}<span class="sr">${says}</span></span>`;
+const stateIcon = (l, tk) => segIcon(TICON[tk], techState(l, tk) === 'seen' ? 'Works in tests, not listed' : STATE[l.levels[tk]] || 'None found');
 const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface', llm: 'Language models', assistant: 'Voice assistants' };
 const groupScore = (d, g, uv) => {
   const ts = Object.entries(CFG.tech.technologies).filter(([tk, t]) => (t.group || 'capabilities') === g && d.indicators[tk] != null)
@@ -1729,17 +1708,61 @@ const statusLine = (status, more, q) => {
   const small = `<small class="fit">${[n, unit, ...add, more].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</small>`;
   return q ? `<span class="dt-q">${small}${qualityMark(q)}</span>` : small;
 };
-const panelFace = (title, fig, under, open) => `<button type="button" class="lp-face" aria-expanded="false"${open ? ' hidden' : ''}>
-    <span class="lp-top"><span class="lp-t">${CHEV}${esc(title)}</span><b class="lp-v">${fig}</b></span>${under || ''}</button>`;
-const panelTitle = title => `<button type="button" class="lp-close" aria-expanded="true">${CHEV}${esc(title)}</button>`;
-const EFFORT_NAME = { S: 'Small', M: 'Medium', L: 'Large', XL: 'Very large' };
-const oppIcons = os => os.length ? `<span class="lp-icons">${os.map(o => `<span class="lp-ic e${esc(o.size)}" title="${esc(o.short || o.title)}: ${(EFFORT_NAME[o.size] || '').toLowerCase()} effort">${TICON[o.technology] || ''}</span>`).join('')}</span>` : '';
+const panelFace = (key, title, under) => `<button type="button" class="lp-face" aria-expanded="${panelOpen === key}" aria-controls="lp-${key}">
+    <span class="lp-top"><span class="lp-t">${CHEV}${esc(title)}</span></span>${under}</button>`;
+const panelFull = (key, title, body) => `<div class="lp-full" id="lp-${key}"${panelOpen === key ? '' : ' hidden'}>
+    <h3 class="sr">${esc(title)}</h3>${body}</div>`;
+const openClass = key => (panelOpen === key ? ' open' : '');
+const RING_NAME = { keyboard: 'Keyboards', interface: 'Interface', locale: 'Locale data', langid: 'Language ID', llm: 'Language models', mt: 'Translation',
+  speech_input: 'Speech-to-text', tts: 'Text-to-speech', assistant: 'Voice assistants', proofing: 'Spelling', ocr: 'OCR',
+  web_text_words: 'Web text', parallel_sentences: 'Parallel text', ud_treebank_words: 'Annotated text', wikipedia_articles: 'Wikipedia articles',
+  wikipedia_active_editors: 'Wikipedia editors', open_speech_hours: 'Speech data', lexicon_panlex: 'Dictionaries', hf_datasets: 'AI datasets', eval_benchmarks: 'Benchmarks' };
+const RING = { w: 316, h: 214, r: 80, hole: 37, line: 15, gap: 0.05, letter: 6.7 };  // letter: a name's average letter, in width
+const twoLines = name => { const at = name.includes(' ') ? name.indexOf(' ') : name.indexOf('-', name.indexOf('-') + 1); return at < 0 ? [name] : [name.slice(0, at + 1).trim(), name.slice(at + 1)]; };
+function ring(figure, segments) {  // [name around it, filled 0-1, class, what it says on hover and to a screen reader]
+  const { w, h, r, hole, line, gap, letter } = RING, cx = w / 2, cy = h / 2, n = segments.length;
+  const turn = 2 * Math.PI / n - gap;
+  const at = (a, d) => `${(cx + d * Math.sin(a)).toFixed(1)} ${(cy - d * Math.cos(a)).toFixed(1)}`;
+  let a = gap / 2;
+  const start = (y, hh, mid) => { const dy = Math.max(0, Math.abs(y - cy) - hh), out = r + 7; return Math.max(dy < out ? Math.sqrt(out * out - dy * dy) : 0, out * Math.abs(Math.sin(mid))); };
+  const parts = segments.map(([name, fill, cls, says]) => {
+    const from = a, to = a + turn, mid = (from + to) / 2, big = to - from > Math.PI ? 1 : 0;
+    a = to + gap;
+    const shape = d => `M${at(from, hole)}L${at(from, d)}A${d.toFixed(1)} ${d.toFixed(1)} 0 ${big} 1 ${at(to, d)}L${at(to, hole)}A${hole} ${hole} 0 ${big} 0 ${at(from, hole)}Z`;
+    const y = cy - (r + 9 + 6 * Math.cos(mid) ** 2) * Math.cos(mid), foot = Math.abs(Math.sin(mid)) < 0.01;
+    const lines = foot || name.length * letter <= w / 2 - start(y, 4, mid) ? [name] : twoLines(name);
+    return { lines, foot, mid, cls, says, shape, d: fill ? Math.sqrt(hole * hole + fill * (r * r - hole * hole)) : 0, right: Math.sin(mid) >= 0, y, hh: lines.length * line / 2 };
+  });
+  for (const right of [true, false]) {
+    const side = parts.filter(p => p.foot || p.right === right).sort((a, b) => a.y - b.y);
+    side.forEach((p, i) => { p.y = Math.max(p.y, i ? side[i - 1].y + side[i - 1].hh + p.hh : p.hh); });
+    side.reverse().forEach((p, i) => { p.y = Math.min(p.y, i ? side[i - 1].y - side[i - 1].hh - p.hh : h - p.hh); });
+  }
+  return `<svg class="ring" viewBox="0 0 ${w} ${h}" aria-hidden="true">${n ? '' : `<circle class="rg-none" cx="${cx}" cy="${cy}" r="${(r + hole) / 2}" stroke-width="${r - hole}"/>`}${parts.map(p => {
+    const x = (cx + (p.foot ? 0 : (p.right ? 1 : -1) * start(p.y, p.hh - 3, p.mid))).toFixed(1);
+    return `<g><title>${esc(p.says)}</title><path class="rg-bg" d="${p.shape(r)}"/>${p.d ? `<path class="rg-on ${p.cls || ''}" d="${p.shape(p.d)}"/>` : ''}
+      <text${p.foot ? ' text-anchor="middle"' : p.right ? '' : ' text-anchor="end"'}${p.d ? '' : ' class="nil"'}>${p.lines.map((t, i) => `<tspan x="${x}" y="${(p.y + (i - (p.lines.length - 1) / 2) * line + 4.7).toFixed(1)}">${esc(t)}</tspan>`).join('')}</text></g>`; }).join('')}<text class="rg-v" x="${cx}" y="${cy + 10}" text-anchor="middle">${figure}</text></svg>
+    <span class="sr">${figure}. ${esc(parts.map(p => p.says).join('; '))}</span>`;
+}
+const scored = (label, score, q) => `${label}: ${score == null ? '–' : score.toFixed(2)}${q ? `, ${q}` : ''}`;
+const ringTechs = () => TECH_GROUPS.flatMap(([g]) => Object.entries(CFG.tech.technologies).filter(([, t]) => (t.group || 'capabilities') === g));
+const techRing = (l, d) => ring(d.score.toFixed(2), ringTechs().map(([tk, t]) => { const v = d.indicators[tk], c = techColour(l, tk);
+  return [RING_NAME[tk] || t.label, v, `sg-${c}`, scored(t.label, v, l.quality[tk] === 'na' ? 'quality not applicable' : ['good', 'fair', 'low'].includes(c) ? `${c} quality` : '')]; }));
+const dataMeasures = () => { const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };
+  return Object.entries(CFG.data.indicators).sort(([a], [b]) => rank(a) - rank(b)); };
+const dataRing = d => ring(d.score.toFixed(2), dataMeasures().map(([ik, spec]) => { const v = d.indicators[ik], label = measureName(ik, spec);
+  return [RING_NAME[ik] || label, v, '', scored(label, v)]; }));
+const EFFORT = { S: ['Small', 0.25], M: ['Medium', 0.5], L: ['Large', 0.75], XL: ['Very large', 1] };
+const OPP_DATA = { document: 'Documentation', 'text-collect': 'Text data', 'wiki-community': 'Wikipedia', 'asr-collect': 'Speech data' };
+const oppName = o => OPP_DATA[o.key] || (o.key === 'llm-apps' ? 'LLM apps' : RING_NAME[o.technology]) || o.short;
+const oppRing = os => ring(os.length, os.map(o => { const [effort, fill] = EFFORT[o.size];
+  return [oppName(o), fill, `e${o.size}`, `${o.short || o.title}: ${effort.toLowerCase()} effort`]; }));
 function unicodeTechTile(facts) {
   const enc = facts.script_encoded, noto = facts.font_noto, uni = !!(enc && enc.value), font = !!(noto && noto.value), open = techOpen.has('unicode');
   const score = (uni ? 0.5 : 0) + (font ? 0.5 : 0);
-  return [score, `<div class="dtile tk${open ? ' open' : ''}" data-tk="unicode">
+  return [score, `<div class="dtile tk sg-${score ? 'none' : 'off'}${open ? ' open' : ''}" data-tk="unicode">
         <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-unicode">
-        <span class="dt-h"><span class="pv-i ${uni ? 'on' : 'off'}">${TICON.unicode}<span class="sr">${uni ? 'Encoded' : 'Not encoded'}</span></span><b>Unicode and fonts</b><span class="dt-v">${score.toFixed(2)}</span></span>
+        <span class="dt-h">${segIcon(TICON.unicode, uni ? 'Encoded' : 'Not encoded')}<b>Unicode and fonts</b><span class="dt-v">${score.toFixed(2)}</span></span>
         <small>${!uni ? 'Script not encoded' : font ? 'Encoded, Noto font' : 'Encoded, no Noto font'}</small>${bar(score)}</button>
         <div class="dt-body" id="td-unicode"${open ? '' : ' hidden'}><div class="tiles">${unicodeTile(enc)}${notoTile(noto)}</div></div></div>`];
 }
@@ -1757,7 +1780,7 @@ function techTile(l, tk, t, score, facts) {
     : ids.filter(id => !bench.includes(id)).map(tile).join('');
   const open = techOpen.has(tk), ratio = tk === 'llm' && facts.token_ratio;
   const sets = [...new Set(ids.filter(id => l.qm[id]).map(id => l.qm[id][4]))].sort();
-  return `<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
+  return `<div class="dtile tk sg-${techColour(l, tk)}${open ? ' open' : ''}" data-tk="${tk}">
         <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-${tk}">
         <span class="dt-h">${stateIcon(l, tk)}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${score == null ? '–' : score.toFixed(2)}</span></span>
         ${statusLine(techStatus(l, tk, t, facts), ratio && ratio.value ? ` · ${timesEnglish(ratio.value)} tokens` : '', l.quality[tk])}${score == null ? '' : bar(score)}</button>
@@ -1772,19 +1795,20 @@ function techPanel(l, color) {
   const d = l.dimensions.tech, facts = DATA.facts[l.code] || {}, techs = Object.entries(CFG.tech.technologies);
   const [encoded, unicode] = unicodeTechTile(facts);
   const tiles = { unicode, ...Object.fromEntries(techs.map(([tk, t]) => [tk, techTile(l, tk, t, d.indicators[tk], facts)])) };
-  const body = TECH_GROUPS.map(([g, name]) => {
+  const menu = provMenu(facts), focus = provFocus && menu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : '';
+  const tools = `${menu}<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(tiles).length ? 'Hide all' : 'Show all'}</button>`;
+  const body = TECH_GROUPS.map(([g, name], i) => {
     const keys = [...techs.filter(([, t]) => (t.group || 'capabilities') === g).map(([tk]) => tk), ...(g === 'foundations' ? ['unicode'] : [])];
     const v = groupScore(d, g, encoded);
-    return `<p class="prov-sub tgh"><span>${name}</span>${v == null ? '' : `<span class="tgv">${groupBand(v)}</span>`}</p>${tileRows(keys.map(tk => tiles[tk]))}`;
+    const head = `<p class="prov-sub tgh"><span>${name}</span>${v == null ? '' : `<span class="tgv">${groupBand(v)}</span>`}</p>`;
+    return `${i ? head : `<div class="lp-head">${head}${tools}</div>`}${tileRows(keys.map(tk => tiles[tk]))}`;
   }).join('');
-  const menu = provMenu(facts), focus = provFocus && menu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : '';
   return dimPanel('tech', color, d.score, {
-    cls: ' techdim' + focus, face: techIcons(l) + techKey(l), body,
-    tools: `${menu}<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(tiles).length ? 'Hide all' : 'Show all'}</button>`,
+    cls: ' techdim' + focus, face: techRing(l, d), body,
   });
 }
 const measureName = (ik, spec, f) => (ik === 'web_text_words' && f && f.source && f.source !== 'FineWeb' ? `Web text (${f.source.replace(' (clean)', '')} words)` : spec.label)
-  .replace(/ \(.*\)$/, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'Hugging Face datasets');
+  .replace(/ \(.*\)$/, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'AI datasets');
 function measureTile(l, ik, spec, score, facts) {
   const f = facts[ik], name = measureName(ik, spec, f), url = f && tileUrl(ik, f, l.code), scoreBar = score == null ? '' : bar(score);
   const nb = spec.narrowed_by && facts[spec.narrowed_by];  // e.g. how much of the web text is from Bible sites
@@ -1820,20 +1844,18 @@ function docTiles(l) {
 }
 function dataPanel(l, color) {
   const d = l.dimensions.data, facts = DATA.facts[l.code] || {};
-  const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };
-  const tiles = Object.entries(CFG.data.indicators).sort(([a], [b]) => rank(a) - rank(b)).map(([ik, spec]) => measureTile(l, ik, spec, d.indicators[ik], facts));
+  const tiles = dataMeasures().map(([ik, spec]) => measureTile(l, ik, spec, d.indicators[ik], facts));
   const ut = facts.untranscribed_hours, ms = facts.massive_utterances;
   if (ut && ut.value) tiles.push(unscoredTile('untranscribed_hours', fmtMinutes(ut.value), 'Untranscribed speech', ut.url));
   if (ms && ms.value) tiles.push(unscoredTile('massive_utterances', `${big(ms.value)} requests`, 'Voice assistant data', viewUrl(ms.url.split(' ')[0])));
   const docs = docTiles(l);
   const body = tileRows(tiles, 'dgrid', docs.length ? `<p class="prov-sub">Linguistic documentation</p><div class="dgrid">${docs.join('')}</div>` : '');
-  return dimPanel('data', color, d.score, { face: bar(d.score), body });
+  return dimPanel('data', color, d.score, { face: dataRing(d), body });
 }
-function dimPanel(key, color, score, { cls = '', face, tools = '', body }) {
-  const open = panelOpen.has(key), label = CFG[key].label;
-  return `<section class="dim lpanel${open ? ' open' : ''}${cls}" data-panel="${key}" style="--c:var(${color})">
-    ${panelFace(label, score.toFixed(2), face, open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(label)}</h3>${tools}<span class="hs">${score.toFixed(2)}</span></div></div>
-    <div class="dim-body">${body}</div></div></section>`;
+function dimPanel(key, color, score, { cls = '', face, body }) {
+  const label = CFG[key].label;
+  return `<section class="dim lpanel${openClass(key)}${cls}" data-panel="${key}" style="--c:var(${color})">
+    ${panelFace(key, label, face)}${panelFull(key, label, body)}</section>`;
 }
 function codesRow(l) {
   const code = (title, href, text) => `<a class="code" href="${href}" target="_blank" rel="noopener" title="${title}">${esc(text)}</a>`;
@@ -2050,19 +2072,26 @@ const whole = h => h.replace(/[^\s<>]+-[^\s<>]+/g, w => `<span class="whole">${w
 function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
   const card = o => `<a class="otile ocard" href="#opp-${o.id}">
-      <span class="dt-h">${TICON[o.technology] || ''}<b>${whole(esc(o.short || o.title))}</b><span class="osize" title="Estimated effort from open resources"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORT_NAME[o.size] || ''} effort</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
-  const open = panelOpen.has('opps');
-  return `<section class="dim lpanel opps-panel${open ? ' open' : ''}" data-panel="opps" style="--c:var(--opp)">
-    ${panelFace('Opportunities', os.length.toLocaleString(), oppIcons(os), open)}<div class="lp-full"${open ? '' : ' hidden'}>
-    <div class="lp-head"><h3>${panelTitle('Opportunities')}</h3>${os.length ? `<span class="hs">${os.length}</span>` : ''}</div>
-    ${os.length ? tileRows(os.map(card), 'otiles dgrid')
-      : `<p class="note">${l.extinct ? 'None listed (no speakers recorded).' : 'No opportunities found from tracked indicators.'}</p>`}</div></section>`;
+      <span class="dt-h"><span class="pv-i e${esc(o.size)}">${TICON[o.technology] || ''}</span><b>${whole(esc(o.short || o.title))}</b><span class="osize" title="Estimated effort from open resources"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORT[o.size][0]} effort</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
+  return `<section class="dim lpanel opps-panel${openClass('opps')}" data-panel="opps" style="--c:var(--opp)">
+    ${panelFace('opps', 'Opportunities', oppRing(os))}${panelFull('opps', 'Opportunities', os.length ? tileRows(os.map(card), 'otiles dgrid')
+      : `<p class="note">${l.extinct ? 'None listed (no speakers recorded).' : 'No opportunities found from tracked indicators.'}</p>`)}</section>`;
 }
-const PANEL_ORDER = ['tech', 'data', 'opps'];
-function arrangePanels(box) {
-  const secs = [...box.children], at = k => PANEL_ORDER.indexOf(k);
-  secs.sort((a, b) => a.classList.contains('open') - b.classList.contains('open') || at(a.dataset.panel) - at(b.dataset.panel))
-    .forEach(s => box.appendChild(s));
+const PANEL_ORDER = ['tech', 'data', 'opps'], PANEL_PEEK = 260;
+function showPanel(face, key) {
+  const top = face.getBoundingClientRect().top;
+  panelOpen = key;
+  face.closest('.lpanels').querySelectorAll('.lpanel').forEach(sec => {
+    const open = sec.dataset.panel === key;
+    sec.classList.toggle('open', open);
+    sec.querySelector('.lp-face').setAttribute('aria-expanded', String(open)); sec.querySelector('.lp-full').hidden = !open;
+  });
+  const moved = face.getBoundingClientRect().top - top;
+  if (Math.abs(moved) > 1) scrollBy({ top: moved, behavior: 'instant' });
+  if (!key) return;
+  const full = $(`#lp-${key}`).getBoundingClientRect(), under = full.top + Math.min(full.height, PANEL_PEEK) - innerHeight;
+  const room = face.getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop || 0);  // the tile stays in view
+  if (under > 0 && room > 0) scrollBy({ top: Math.min(under, room), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 }
 async function language(code) {
   if (code !== openFor) { provFocus = null; techOpen.clear(); dataOpen.clear(); openFor = code; }
@@ -2080,7 +2109,7 @@ async function language(code) {
         <div class="lnotes">${scoreNotes(l)}</div></div>
     </div>
     <div class="ipanels">${peoplePanel(l)}${voicePanel(l)}${placePanel(l)}</div>
-    <div class="lpanels">${PANEL_ORDER.filter(k => !panelOpen.has(k)).concat(PANEL_ORDER.filter(k => panelOpen.has(k)))
+    <div class="lpanels">${PANEL_ORDER
       .map(k => { const color = (DIMS.find(d => d[0] === k) || [])[2]; return k === 'opps' ? oppPanel(l) : k === 'tech' ? techPanel(l, color) : dataPanel(l, color); }).join('')}</div>
     ${sourcesPanel(l)}
     <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${l.name} [${l.code}] `)}&language=${encodeURIComponent(`${l.name} [${l.code}]`)}" target="_blank" rel="noopener">report a correction on GitHub</a>.</p>`;
@@ -2106,14 +2135,9 @@ async function language(code) {
   }
   bindTechPanel();
   bindDataPanel();
-  $('#view').querySelectorAll('.lpanel .lp-face, .lpanel .lp-head').forEach(b => b.onclick = e => {
-    if (e.target.closest('select, .xall')) return;  // the tech panel's provider menu and Show all
-    const sec = b.closest('.lpanel'), key = sec.dataset.panel, open = !panelOpen.has(key);
-    open ? panelOpen.add(key) : panelOpen.delete(key);
-    sec.classList.toggle('open', open);
-    sec.querySelector('.lp-face').hidden = open; sec.querySelector('.lp-full').hidden = !open;
-    arrangePanels(sec.parentNode);
-    (open ? sec.querySelector('.lp-close') : sec.querySelector('.lp-face')).focus();
+  $('#view').querySelectorAll('.lpanel .lp-face').forEach(b => b.onclick = () => {
+    const key = b.closest('.lpanel').dataset.panel;
+    showPanel(b, panelOpen === key ? null : key);
   });
   const lpsel = $('#lpsel');
   if (lpsel) lpsel.onchange = () => {

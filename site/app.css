@@ -81,10 +81,10 @@
   --writing: #b07a1c;
   --data: #1f6f5c;
   --tech: #3a3a3a;
-  --pv-on: #3a3a3a; --pv-on-ink: #fff; --pv-pale: #e4e4e4; --pv-pale-ink: #262626;  /* technology chips: offered, open only */
+  --pv-on: #6f7975; --pv-on-ink: #fff; --pv-pale: #bcc4c1; --pv-pale-ink: #1a1a1a;  /* technology icons: offered but not measured, open source only */
   --track: #e6ebe9;
   --ord-full: #184f95; --ord-part: #2d74cf; --ord-open: #86b6ef; --ord-none: #e3e8e6;
-  --q-good: #1c5cab; --q-fair: #d09a2c; --q-low: #b3421a;  /* quality labels */
+  --q-ink: #fff; --q-good: #1c5cab; --q-fair: #d09a2c; --q-low: #b3421a;  /* quality labels */
   --on-full: #ffffff; --on-part: #ffffff; --on-open: #0d2a4d;
   /* share-online text, blue (most online) to red (few): the tier hues, darkened to read as text */
   --pct-4: #1c5cab; --pct-3: #3570b3; --pct-2: #a65a15; --pct-1: #b3421a;
@@ -100,10 +100,10 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #101614; --surface: #17201d; --ink: #e5ece9; --muted: #98a6a1; --rule: #2a3632;
-    --accent: #7db4dc; --writing: #d9a54a; --data: #3f9a82; --tech: #bdbdbd; --opp: #7db4dc; --opp-ink: #7db4dc; --opp-on: #0f1a20; --pv-on: #bdbdbd; --pv-on-ink: #1a1a1a; --pv-pale: #383838; --pv-pale-ink: #e6e6e6; --yes: #8db8ea; --no: #e9a061; --cross: #ef7a7a;
+    --accent: #7db4dc; --writing: #d9a54a; --data: #3f9a82; --tech: #bdbdbd; --opp: #7db4dc; --opp-ink: #7db4dc; --opp-on: #0f1a20; --pv-on: #a5afab; --pv-on-ink: #1a1a1a; --pv-pale: #59645f; --pv-pale-ink: #fff; --yes: #8db8ea; --no: #e9a061; --cross: #ef7a7a;
     --track: #24302c; color-scheme: dark;
     --ord-full: #9ec5f4; --ord-part: #5598e7; --ord-open: #256abf; --ord-none: #26322e;
-  --q-good: #7fb0ee; --q-fair: #e0b454; --q-low: #ef7444;
+  --q-ink: #1a1a1a; --q-good: #7fb0ee; --q-fair: #e0b454; --q-low: #ef7444;
     --on-full: #0d2a4d; --on-part: #0d2a4d; --on-open: #ffffff;
     --pct-4: #7fb0ee; --pct-3: #a6c8f2; --pct-2: #e9a061; --pct-1: #f27f52;
   --t-vh: #2a6cc0; --t-h: #4b94e8; --t-m: #8db8ea; --t-lc: #e9a061; --t-lk: #dc8d4b; --t-lo: #cf7b36; --t-ld: #a9410f; --t-ln: #4f5a57;
@@ -113,10 +113,10 @@
 }
 :root[data-theme="dark"] {
   --bg: #101614; --surface: #17201d; --ink: #e5ece9; --muted: #98a6a1; --rule: #2a3632;
-  --accent: #7db4dc; --writing: #d9a54a; --data: #3f9a82; --tech: #bdbdbd; --opp: #7db4dc; --opp-ink: #7db4dc; --opp-on: #0f1a20; --pv-on: #bdbdbd; --pv-on-ink: #1a1a1a; --pv-pale: #383838; --pv-pale-ink: #e6e6e6; --yes: #8db8ea; --no: #e9a061; --cross: #ef7a7a;
+  --accent: #7db4dc; --writing: #d9a54a; --data: #3f9a82; --tech: #bdbdbd; --opp: #7db4dc; --opp-ink: #7db4dc; --opp-on: #0f1a20; --pv-on: #a5afab; --pv-on-ink: #1a1a1a; --pv-pale: #59645f; --pv-pale-ink: #fff; --yes: #8db8ea; --no: #e9a061; --cross: #ef7a7a;
   --track: #24302c; color-scheme: dark;
   --ord-full: #9ec5f4; --ord-part: #5598e7; --ord-open: #256abf; --ord-none: #26322e;
-  --q-good: #7fb0ee; --q-fair: #e0b454; --q-low: #ef7444;
+  --q-ink: #1a1a1a; --q-good: #7fb0ee; --q-fair: #e0b454; --q-low: #ef7444;
   --on-full: #0d2a4d; --on-part: #0d2a4d; --on-open: #ffffff;
   --pct-4: #7fb0ee; --pct-3: #a6c8f2; --pct-2: #e9a061; --pct-1: #f27f52;
   --t-vh: #2a6cc0; --t-h: #4b94e8; --t-m: #8db8ea; --t-lc: #e9a061; --t-lk: #dc8d4b; --t-lo: #cf7b36; --t-ld: #a9410f; --t-ln: #4f5a57;
@@ -173,10 +173,10 @@ button.reset[hidden] { display: none; }
 .msel-pop label i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 .msel-pop label .ticon { width: 16px; height: 16px; color: var(--muted); }
 .msel-st { padding-bottom: 4px; margin-bottom: 4px; border-bottom: 1px solid var(--rule); }
-.msel-pop i.st-on { background: var(--pv-on); } .msel-pop i.st-pale { background: var(--pv-pale); } .msel-pop i.st-off { background: #c62828; } .msel-pop i.st-gap { box-shadow: inset 0 0 0 2px #c62828; }
+.msel-pop i.st-on { background: var(--pv-on); } .msel-pop i.st-pale { background: var(--pv-pale); } .msel-pop i.st-off { background: color-mix(in srgb, var(--ink) 9%, var(--surface)); box-shadow: inset 0 0 0 1px var(--rule); } .msel-pop i.st-gap { box-shadow: inset 0 0 0 2px var(--muted); }
 .msel-pop .rind { display: inline-block; flex: none; order: -1; margin-right: -8px; }  /* a sub-region's indent under its region, before its box */
 .msel-pop i.st-good { background: var(--q-good); } .msel-pop i.st-fair { background: var(--q-fair); } .msel-pop i.st-low { background: var(--q-low); }
-.msel-pop i.st-nm { box-shadow: inset 0 0 0 1.5px var(--muted); opacity: .6; }
+.msel-pop i.st-nm { background: var(--pv-on); }
 .msel-clear { display: block; width: 100%; margin-top: 4px; padding: 6px 8px; font: 13px var(--font-body); color: var(--accent, var(--muted));
   background: none; border: 0; border-top: 1px solid var(--rule); text-align: left; cursor: pointer; }
 /* The filters, in a panel over the content on the left, shown and hidden by the button beside the tabs; it
@@ -431,8 +431,7 @@ table.ranktab { table-layout: fixed; }
 .gaps { display: flex; gap: 4px; align-items: center; min-height: 20px; }
 .gaps .ticon { width: 18px; height: 18px; vertical-align: middle; }
 /* Ranking with a provider chosen: its support for each main technology, each in its own place */
-/* Technology icons as on a language's Technology panel: tiles, solid where offered, pale where only an
-   open model is, red where it's missing, grey where a provider has no such service */
+/* Technology icons, as on a language's Technology panel */
 .pv-i { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 5px; line-height: 0; }
 .pv-i > .ticon { display: block; }  /* a block, so no browser sets it on a text baseline */
 .ranktab .gaps .pv-i .ticon, .legend .pv-i .ticon, .rgap .pv-i .ticon { width: 14px; height: 14px; }
@@ -441,11 +440,12 @@ table.ranktab { table-layout: fixed; }
 /* on lines of their own, whatever the key beside them says */
 @media (max-width: 1000px) { .legend .switch.keysw { flex-basis: 100%; justify-content: flex-end; } }
 @media (max-width: 840px) { .legend .qkey { flex-basis: 100%; } }
-.pv-i.on { background: var(--pv-on); color: var(--pv-on-ink); } .pv-i.on .ticon { stroke-width: 2.3; }
-.pv-i.pale { background: var(--pv-pale); color: var(--pv-pale-ink); } .pv-i.pale .ticon { stroke-width: 2.1; }
-.pv-i.seen { background: transparent; box-shadow: inset 0 0 0 1.5px var(--pv-on); color: var(--ink); } .pv-i.seen .ticon { stroke-width: 2.1; }  /* not listed, but works in tests */
-.pv-i.off { background: #c62828; color: #fff; } .pv-i.off .ticon { stroke-width: 2.3; }
-.pv-i.na { background: color-mix(in srgb, var(--muted) 16%, transparent); color: var(--muted); }
+/* a technology's colour (ranking.js: techColour) */
+.sg-good { --seg: var(--q-good); --seg-ink: var(--q-ink); } .sg-fair { --seg: var(--q-fair); --seg-ink: #1a1a1a; } .sg-low { --seg: var(--q-low); --seg-ink: var(--q-ink); }
+.sg-none { --seg: var(--pv-on); --seg-ink: var(--pv-on-ink); } .sg-open { --seg: var(--pv-pale); --seg-ink: var(--pv-pale-ink); }
+.sg-off { --seg: color-mix(in srgb, var(--ink) 9%, var(--surface)); --seg-ink: var(--muted); }
+.pv-i[class*="sg-"] { background: var(--seg); color: var(--seg-ink); } .pv-i[class*="sg-"] .ticon { stroke-width: 2.3; }
+.pv-i.na { background: none; color: color-mix(in srgb, var(--muted) 60%, var(--surface)); }  /* a chosen provider has no such service: the icon alone */
 a.pv-i:hover, a.pv-i:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 .ranktab .gaps { display: grid; grid-template-columns: repeat(6, 22px); gap: 3px; }  /* the six main technologies, then the other five */
 .legend .rkey { display: contents; }
@@ -647,56 +647,53 @@ details.info summary:hover, details.info[open] summary { border-color: var(--ink
   border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .12); color: var(--ink); font-size: 13px; line-height: 1.5; font-weight: 400; }
 .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 .dim { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 16px 8px; min-width: 0; }
-.dim h3, .dim .lp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 10px; font: 700 18px var(--font-display); font-stretch: 88%; }  /* as every panel's heading */
-.dim h3, .dim .lp-head { flex-wrap: wrap; min-height: 37px; align-content: center; }  /* every panel's heading the same height as the tech panel's (with its menu and button), its title, controls and figure centred in it, so all three panels' titles sit at the same height */
-.dim :is(h3, .lp-head) .hs { font-size: 24px; color: var(--c); }
-/* the technology panel's provider menu, left of the score, as wide as the other views' menus */
+/* the technology panel's first group's heading, with the provider menu and button on its line */
+.lp-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; min-height: 37px; margin: 0 0 8px; }
+.lp-head .tgh { margin: 0; }
 .dim .lp-head .xall { align-self: center; min-width: 6.5em; text-align: center; font: 14px var(--font-body); }  /* one width for both labels */
 .dim .lp-head #lpsel.off { visibility: hidden; }  /* until a technology is open, keeping its place */
 .dim .lp-head #lpsel { margin-left: auto; align-self: center; width: 13em; max-width: 100%; font: 15px var(--font-body); }
 @media (max-width: 640px) { .dim .lp-head .xall { order: 3; } .dim .lp-head #lpsel { order: 4; margin-left: 0; width: 100%; } .dim .lp-head #lpsel.off { display: none; } }  /* on phones the button first, the menu (hidden until Show all) beneath it */
-/* the language page's Technology, Data and Opportunities: three tiles in a row, each opening out across it into its panel */
-/* closed tiles share their row, however many there are; open panels take a row each, below them, in the page's
-   order (language.js arranges them so, so Tab order follows what's on screen) */
-.lpanels { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
-.lpanel { flex: 1 1 0; min-width: 0; margin: 0; box-sizing: border-box; }
-.lpanel.open { flex: 0 0 100%; }
-.lpanel:not(.open) { display: flex; padding: 0; }
-.lpanel:not(.open):hover { border-color: var(--c); }
-.lp-face { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 10px 16px 14px;
-  background: none; border: 0; border-radius: 8px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-.lp-face[hidden] { display: none; }
-.lp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
+/* the language page's Technology, Data and Opportunities: three tiles in a row that never move. The open one is
+   outlined, and its panel sits under the row, outlined the same, with a point up to the tile it belongs to */
+.lpanels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 16px; margin-top: 16px; }
+.lpanel { display: contents; }
+.lp-face, .lp-full { box-sizing: border-box; min-width: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; }
+.lp-face { grid-row: 1; display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 10px 16px 14px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.lp-face:hover { border-color: var(--c); }
+.lpanel.open .lp-face { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); }
+.lp-full { grid-row: 2; grid-column: 1 / -1; position: relative; margin-top: 16px; padding: 16px; border: 2px solid var(--c); --at: calc((100% - 32px) / 6); }
+.lp-full[hidden] { display: none; }
+.lpanel[data-panel="tech"] .lp-full { padding-top: 10px; } .lpanel[data-panel="data"] .lp-full { --at: 50%; } .lpanel[data-panel="opps"] .lp-full { --at: calc(100% - (100% - 32px) / 6); }
+.lp-full::before { content: ''; position: absolute; top: -9px; left: var(--at); width: 14px; height: 14px; margin-left: -8px; background: var(--surface);
+  border: solid var(--c); border-width: 2px 0 0 2px; transform: rotate(45deg); }
+.lp-top { display: flex; justify-content: space-between; align-items: center; min-height: 31px; gap: 8px; min-width: 0; }
 .lp-face .lp-t { font: 700 18px var(--font-display); font-stretch: 88%; }
-.lp-face .lp-v { font: 700 28px/1.1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--c); }
-.lp-face > .bar { margin-top: auto; }
-.lp-tech { flex-wrap: wrap; } .lp-tech .pv-i { width: 24px; height: 24px; } .lp-tech .pv-i .ticon { width: 15px; height: 15px; color: inherit; }  /* as the Opportunities tile's icons, in the chip's ink, not the panel's colour */
-/* the icons' key and counts, close under them */
-.lp-key { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: -5px; font: 400 12px/14px var(--font-body); color: var(--muted); white-space: nowrap; }
-.lp-key > span { display: inline-flex; align-items: center; gap: 4px; }
-.lp-key .pv-i { width: 9px; height: 9px; border-radius: 2px; flex: none; }
-.lp-key .pv-i.seen { box-shadow: inset 0 0 0 1px var(--pv-on); }
-.lp-face .bar i { background: var(--c); }
-.lp-icons { display: flex; flex-wrap: wrap; gap: 4px; }
-.lp-ic { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; color: var(--opp-on); }  /* on the two darker shades in light, the two brighter in dark */
-.lp-ic .ticon { width: 15px; height: 15px; color: inherit; stroke-width: 2.1; }
-.lp-ic.eS { background: color-mix(in srgb, var(--opp) 30%, var(--surface)); color: var(--ink); }
-.lp-ic.eM { background: color-mix(in srgb, var(--opp) 55%, var(--surface)); color: var(--ink); }
-.lp-ic.eL { background: color-mix(in srgb, var(--opp) 80%, var(--surface)); }
-.lp-ic.eXL { background: var(--opp); }
-.lp-head { cursor: pointer; }
-.dim .lp-head h3 { display: block; min-height: 0; margin: 0; font: inherit; }  /* the heading is the title alone; the menu, button and score sit beside it */
-.lp-close { padding: 0; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
-@media (max-width: 640px) { .lpanels { gap: 10px; } .lpanel { flex-basis: 100%; } .lp-face { padding: 10px 10px 12px; } .lp-face .lp-t { font-size: 16px; } .lp-face .lp-v { font-size: 24px; } }
+/* on tablets two tiles a row, as the rings' names need the width, each row with its panel under it; on phones one */
+@media (max-width: 960px) { .lpanels { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lp-full { --at: calc((100% - 16px) / 4); } .lpanel[data-panel="data"] .lp-full { --at: calc(100% - (100% - 16px) / 4); }
+  .lpanel[data-panel="opps"] .lp-face { grid-row: 3; grid-column: 1 / -1; margin-top: 16px; } .lpanel[data-panel="opps"] .lp-full { grid-row: 4; --at: 50%; } }
+/* the ring on the Technology and Data tiles (language.js: ring) */
+.ring { display: block; width: calc(100% + 16px); max-width: 400px; height: auto; margin: -4px auto 0; align-self: center; margin-inline: -8px; }
+.rg-bg { fill: color-mix(in srgb, var(--ink) 9%, var(--surface)); }
+/* a technology's colour, on its segment and on its tile's icon and bar (language.js: segment); an opportunity's shade, by its effort, the same way */
+.lpanel .eS { --seg: color-mix(in srgb, var(--opp) 30%, var(--surface)); --seg-ink: var(--ink); } .lpanel .eM { --seg: color-mix(in srgb, var(--opp) 55%, var(--surface)); --seg-ink: var(--ink); }
+.lpanel .eL { --seg: color-mix(in srgb, var(--opp) 80%, var(--surface)); --seg-ink: var(--opp-on); } .lpanel .eXL { --seg: var(--opp); --seg-ink: var(--opp-on); }
+.rg-on { fill: var(--seg, var(--c)); } .rg-none { fill: none; stroke: color-mix(in srgb, var(--ink) 9%, var(--surface)); }
+.lpanel .pv-i:is(.sg-i, .eS, .eM, .eL, .eXL) { background: var(--seg); color: var(--seg-ink); } .lpanel .pv-i.sg-i .ticon, .lpanel .ocard .pv-i .ticon { width: 14px; height: 14px; margin: 0; color: inherit; stroke-width: 2.3; }
+.lpanel .dtile[class*="sg-"] .bar i { background: var(--seg); }
+.lpanel .q-none { color: var(--ink); } .lpanel .q-none i { background: var(--pv-on); border: 0; opacity: 1; }
+.ring text { font: 500 13.5px var(--font-body); fill: var(--ink); } .ring text.nil { fill: var(--muted); }
+.ring text.rg-v { font: 700 28px var(--font-display); font-variant-numeric: tabular-nums; fill: var(--c); }
+@media (max-width: 640px) { .lpanels { grid-template-columns: minmax(0, 1fr); } .lpanel :is(.lp-face, .lp-full) { grid-row: auto !important; } .lpanel ~ .lpanel .lp-face { margin-top: 10px; } .lpanel .lp-full { --at: 50% !important; margin-top: 10px; padding: 10px; } .lp-face { padding: 10px 10px 12px; } .lp-face .lp-t { font-size: 16px; } }
 details.prov > summary::-webkit-details-marker { display: none; }
 .dt-body .tech-help { margin: 10px 0 0; font-size: 13px; color: var(--muted); max-width: 80ch; }
 /* the drop-down arrow (Sources): down when closed, up when open, as on the Tools and About menus */
 .tw { flex: none; display: inline-flex; color: var(--muted); transition: transform .15s; }
 details[open] > summary .tw { transform: rotate(180deg); }
-/* the language page's panels: down on a closed panel's face, up beside an open one's title */
-.lp-face .lp-t, .lp-close { display: inline-flex; align-items: center; gap: 8px; }
-.lp-face .chev, .lp-close .chev { flex: none; color: var(--muted); }
-.lp-close .chev { transform: rotate(180deg); }
+/* the language page's tiles: down when closed, up when open */
+.lp-face .lp-t { display: inline-flex; align-items: center; gap: 8px; }
+.lp-face .chev { flex: none; color: var(--muted); }
+.lpanel.open .lp-face .chev { transform: rotate(180deg); }
 .dd-title { font-weight: 600; font-size: 16px; color: var(--ink); }
 details.more .dd-title, .srcpanel .dd-title { font-size: 14px; color: var(--muted); }
 details.prov > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
@@ -778,7 +775,6 @@ a.tile:hover { border-color: var(--muted); }
 .legend .ql-key { gap: 10px; } .legend .ql { gap: 5px; color: inherit; }
 /* on a technology's icon: its square in the corner, set off from the icon */
 .pv-i { position: relative; }
-.qd { position: absolute; right: -2px; bottom: -2px; width: 9px; height: 9px; border-radius: 3px; background: var(--q); border: 1.5px solid var(--surface); }
 /* on a technology's tile: at the end of its second line, where the line always has room for it */
 .dt-q { display: flex; align-items: center; gap: 8px; min-width: 0; height: 18px; }
 .dt-q > small { flex: 1; min-width: 0; } .dt-q > .ql { flex: none; font-size: 12px; line-height: 18px; }
@@ -1051,14 +1047,14 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
   .top, header.mast { position: static; margin-block: 0; padding-top: 0; }
   .top::before, header.mast::before { content: none; }
   .top { padding-bottom: 0; }
-  .skip, .topnav, .subbar, .navsearch, #side, .side, .controls, .viewbar, #tip, button:not(.sort, .lp-close, .dt-btn), .chip, .slbtn, .reset, .switch, .player .play, details.more > summary { display: none !important; }
+  .skip, .topnav, .subbar, .navsearch, #side, .side, .controls, .viewbar, #tip, button:not(.sort, .lp-face, .dt-btn), .chip, .slbtn, .reset, .switch, .player .play, details.more > summary { display: none !important; }
   .more { margin: 0; }
-  :is(button.sort, .lp-close, .dt-btn) { pointer-events: none; }  /* column headings and tile headings stay, as text */
+  :is(button.sort, .lp-face, .dt-btn) { pointer-events: none; }  /* column headings and tile headings stay, as text */
   /* a language page's Technology, Data and Opportunities print opened out, each across the page */
   .lpanels { display: block; }
-  .lpanel { display: block !important; margin-bottom: 12px; padding: 10px 16px 8px; }
-  .lpanel .lp-face { display: none !important; }
-  .lpanel .lp-full[hidden] { display: block !important; }
+  .lpanel { display: block; margin-bottom: 12px; }
+  .lpanel .lp-face { width: 100%; border: 0; box-shadow: none; } .lp-face .chev, .lp-full::before { display: none; }
+  .lpanel .lp-full { display: block !important; margin: 0; border: 0; }
   .lpanel .dgrid { display: flex; flex-wrap: wrap; gap: 8px; }  /* grids split badly across pages; rows of tiles don't */
   .lpanel .dgrid > * { flex: 0 0 calc((100% - 16px) / 3); min-width: 0; box-sizing: border-box; break-inside: avoid; }
   #lpsel, .xall { display: none !important; }
@@ -1103,4 +1099,4 @@ svg.focusing circle.sdot:not(.hit) { opacity: 0.35; }
 .techpop .trow:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .techpop .trow .pv-i .ticon { width: 14px; height: 14px; }
 .pv-i.any { background: none; box-shadow: inset 0 0 0 1px var(--rule); color: var(--muted); }
-.pv-i.gap { background: none; box-shadow: inset 0 0 0 2px #c62828; color: #c62828; }
+.pv-i.gap { background: none; box-shadow: inset 0 0 0 2px var(--muted); color: var(--ink); }

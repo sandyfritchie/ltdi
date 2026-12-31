@@ -149,16 +149,23 @@ const fail = [];
     for (const scheme of ['light', 'dark']) {
       const r = await b.newPage({ viewport: { width: 1280, height: 900 }, colorScheme: scheme });
       await r.goto(BASE + '/language/yo'); await r.waitForSelector('.lp-face');
-      for (const k of ['tech', 'data', 'opps']) await r.click(`.lpanel[data-panel=${k}] .lp-face`);
+      // the tiles never move: each opens its panel under the row, in place of the last
+      const tiles = () => r.$$eval('.lp-face', fs => JSON.stringify(fs.map(f => { const b = f.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round); })));
+      const before = await tiles();
+      for (const k of ['data', 'opps', 'tech']) {
+        await r.click(`.lpanel[data-panel=${k}] .lp-face`); await r.waitForTimeout(500);
+        const open = await r.$$eval('.lp-full:not([hidden])', fs => fs.map(f => f.id).join());
+        if (open !== `lp-${k}`) fail.push(`language page: clicking the ${k} tile left open: ${open || 'nothing'}`);
+        if (await tiles() !== before) fail.push(`language page: the tiles moved when ${k} opened`);
+      }
       await r.click('.dtile.tk .dt-btn'); await r.waitForTimeout(300);
-      if ((await r.$$('.lpanel.open')).length !== 3) fail.push('language page: the three tiles didn\u2019t all open');
       await r.addScriptTag({ content: axe });
       const vs = await r.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map(x => `${x.id} (${x.impact}) x${x.nodes.length}: ${x.nodes[0].target.join(' ')}`));
       vs.forEach(x => fail.push(`${scheme} /language/yo, tiles open, accessibility: ${x}`));
       if (scheme === 'light') {
         await r.emulateMedia({ media: 'print' });
         const shown = await r.$$eval('.lpanel .lp-full', fs => fs.filter(f => f.getBoundingClientRect().height > 0).length);
-        const buttons = await r.$$eval('button', bs => bs.filter(x => x.getBoundingClientRect().width > 0 && !x.matches('.sort, .lp-close, .dt-btn')).length);
+        const buttons = await r.$$eval('button', bs => bs.filter(x => x.getBoundingClientRect().width > 0 && !x.matches('.sort, .lp-face, .dt-btn')).length);
         if (shown !== 3 || buttons) fail.push(`printed language page: ${shown} of 3 panels, ${buttons} buttons showing`);
       }
       await r.close();

@@ -4,7 +4,7 @@ import {
   tierChip
 } from './core.js';
 import { COUNTRY_NAMES, infoTip, prio } from './opportunities.js';
-import { END_LABEL, endKey, ranking, techIcons, techKey, techState } from './ranking.js';
+import { END_LABEL, endKey, ranking, techColour, techState } from './ranking.js';
 import { varNames } from './names.js';
 import { bindMiniMap, miniMap } from './map.js';
 import { TECH_GROUPS } from './providers.js';
@@ -33,7 +33,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>${Object.keys(PROV).map(k 
 let provFocus = null, openFor = null;
 const techOpen = new Set();  // the technologies whose services are shown
 const dataOpen = new Set();  // the data measures whose parts are shown
-const panelOpen = new Set();  // the Technology, Data and Opportunities panels opened out from their tiles (kept between languages)
+let panelOpen = null;  // which of the Technology, Data and Opportunities tiles is open, if any (kept between languages)
 export const ROLE_OF = Object.fromEntries(DATA.services.map(s => [s.id, s.role]));
 const DEPTH_OF = Object.fromEntries(DATA.services.filter(s => s.depth).map(s => [s.id, s.depth]));
 // A published quality measure that discounts a service where it's poor (services.csv: quality)
@@ -376,7 +376,7 @@ const srcLinks = (fs, prov) => { const seen = new Set(), out = [];
   return out.length ? out.join('<br>') : esc(srcText(fs[0].source, prov)); };
 function provRow(label, f, o = {}) {
   const more = (o.extra || []).filter(g => g && g.source && g.source !== f.source);
-  return `<tr><td><b>${esc(label.replace(/ \([^)]*\)/g, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'Hugging Face datasets'))}</b></td>
+  return `<tr><td><b>${esc(label.replace(/ \([^)]*\)/g, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'AI datasets'))}</b></td>
     <td>${srcLinks([f, ...more], o.prov)}</td><td class="nw">${esc(fmtDay(f.retrieved))}</td>${o.detailCol ? `<td class="det">${o.detail || ''}</td>` : ''}<td>${esc(brevity([...new Set((o.notes || [f.note]).filter(Boolean))].join(' ')))}</td></tr>`;
 }
 // Who measured a quality figure, as marks on it: * by its makers, † on test data that isn't public (a key under the table)
@@ -582,10 +582,9 @@ const DATA_FIRST = ['web_text_words', 'parallel_sentences', 'wikipedia_articles'
 // A technology tile's one line: how many of the worldwide services tracked offer the language, as the opportunity
 // cards count them, and whether services covering some regions do; failing that, an open model; or what CLDR and
 // Shorter names on the technology tiles, so each fits on one line beside its score
-// A technology's icon coloured by what's found, as in the Ranking: offered, open model only, none found
-const STATE = { full: ['on', 'Offered'], part: ['on', 'Offered'], open: ['pale', 'Open source only'] };
-const stateIcon = (l, tk) => { const [c, w] = techState(l, tk) === 'seen' ? ['seen', 'Works in tests, not listed'] : STATE[l.levels[tk]] || ['off', 'None found'];
-  return `<span class="pv-i ${c}">${TICON[tk] || ''}<span class="sr">${w}</span></span>`; };
+const STATE = { full: 'Offered', part: 'Offered', open: 'Open source only' };
+const segIcon = (icon, says) => `<span class="pv-i sg-i">${icon || ''}<span class="sr">${says}</span></span>`;
+const stateIcon = (l, tk) => segIcon(TICON[tk], techState(l, tk) === 'seen' ? 'Works in tests, not listed' : STATE[l.levels[tk]] || 'None found');
 const TECH_TILE = { ocr: 'OCR', proofing: 'Spelling', langid: 'Language ID', interface: 'Interface', llm: 'Language models', assistant: 'Voice assistants' };
 // The technology panel in its two groups (methodology.toml), each named by its band beside it: from the weighted
 // mean of its technologies, and for Foundations, Unicode and fonts too (half for the script's encoding, half for a
@@ -634,24 +633,73 @@ const statusLine = (status, more, q) => {
   const small = `<small class="fit">${[n, unit, ...add, more].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</small>`;
   return q ? `<span class="dt-q">${small}${qualityMark(q)}</span>` : small;
 };
-// Technology, Data and Opportunities: three tiles side by side, each its figure top right and beneath, the score's
-// bar or the opportunities' technologies; a click opens one out across the row into the full panel, and a click on
-// its heading (but its menu and button) closes it again
-const panelFace = (title, fig, under, open) => `<button type="button" class="lp-face" aria-expanded="false"${open ? ' hidden' : ''}>
-    <span class="lp-top"><span class="lp-t">${CHEV}${esc(title)}</span><b class="lp-v">${fig}</b></span>${under || ''}</button>`;
-const panelTitle = title => `<button type="button" class="lp-close" aria-expanded="true">${CHEV}${esc(title)}</button>`;
-// each opportunity's technology, shaded by its effort: the lighter, the smaller
-const EFFORT_NAME = { S: 'Small', M: 'Medium', L: 'Large', XL: 'Very large' };
-const oppIcons = os => os.length ? `<span class="lp-icons">${os.map(o => `<span class="lp-ic e${esc(o.size)}" title="${esc(o.short || o.title)}: ${(EFFORT_NAME[o.size] || '').toLowerCase()} effort">${TICON[o.technology] || ''}</span>`).join('')}</span>` : '';
-// Technology's closed tile shows what's offered and how good, as the Ranking does; Data's, its score's bar
+// Technology, Data and Opportunities: three tiles side by side: each a ring round its score or count. The tiles never move: a click opens one's panel under the row (on phones,
+// under the tile), in place of any other that's open, and a second click closes it
+const panelFace = (key, title, under) => `<button type="button" class="lp-face" aria-expanded="${panelOpen === key}" aria-controls="lp-${key}">
+    <span class="lp-top"><span class="lp-t">${CHEV}${esc(title)}</span></span>${under}</button>`;
+const panelFull = (key, title, body) => `<div class="lp-full" id="lp-${key}"${panelOpen === key ? '' : ' hidden'}>
+    <h3 class="sr">${esc(title)}</h3>${body}</div>`;
+const openClass = key => (panelOpen === key ? ' open' : '');
+// A dimension's tile: a ring round its score, with an equal segment for each technology or measure, filled outwards by its
+// score, by area. Technology's segments are coloured by tested quality. The
+// names sit around the ring, each on its own side, on two lines where one would run out of room, moved apart where two would touch
+const RING_NAME = { keyboard: 'Keyboards', interface: 'Interface', locale: 'Locale data', langid: 'Language ID', llm: 'Language models', mt: 'Translation',
+  speech_input: 'Speech-to-text', tts: 'Text-to-speech', assistant: 'Voice assistants', proofing: 'Spelling', ocr: 'OCR',
+  web_text_words: 'Web text', parallel_sentences: 'Parallel text', ud_treebank_words: 'Annotated text', wikipedia_articles: 'Wikipedia articles',
+  wikipedia_active_editors: 'Wikipedia editors', open_speech_hours: 'Speech data', lexicon_panlex: 'Dictionaries', hf_datasets: 'AI datasets', eval_benchmarks: 'Benchmarks' };
+const RING = { w: 316, h: 214, r: 80, hole: 37, line: 15, gap: 0.05, letter: 6.7 };  // letter: a name's average letter, in width
+const twoLines = name => { const at = name.includes(' ') ? name.indexOf(' ') : name.indexOf('-', name.indexOf('-') + 1); return at < 0 ? [name] : [name.slice(0, at + 1).trim(), name.slice(at + 1)]; };
+function ring(figure, segments) {  // [name around it, filled 0-1, class, what it says on hover and to a screen reader]
+  const { w, h, r, hole, line, gap, letter } = RING, cx = w / 2, cy = h / 2, n = segments.length;
+  const turn = 2 * Math.PI / n - gap;
+  const at = (a, d) => `${(cx + d * Math.sin(a)).toFixed(1)} ${(cy - d * Math.cos(a)).toFixed(1)}`;
+  let a = gap / 2;
+  // how far from the centre a name starts: just clear of the ring at its height (hh: half the name's own), and no nearer than its segment's middle
+  const start = (y, hh, mid) => { const dy = Math.max(0, Math.abs(y - cy) - hh), out = r + 7; return Math.max(dy < out ? Math.sqrt(out * out - dy * dy) : 0, out * Math.abs(Math.sin(mid))); };
+  const parts = segments.map(([name, fill, cls, says]) => {
+    const from = a, to = a + turn, mid = (from + to) / 2, big = to - from > Math.PI ? 1 : 0;
+    a = to + gap;
+    const shape = d => `M${at(from, hole)}L${at(from, d)}A${d.toFixed(1)} ${d.toFixed(1)} 0 ${big} 1 ${at(to, d)}L${at(to, hole)}A${hole} ${hole} 0 ${big} 0 ${at(from, hole)}Z`;
+    const y = cy - (r + 9 + 6 * Math.cos(mid) ** 2) * Math.cos(mid), foot = Math.abs(Math.sin(mid)) < 0.01;
+    const lines = foot || name.length * letter <= w / 2 - start(y, 4, mid) ? [name] : twoLines(name);
+    return { lines, foot, mid, cls, says, shape, d: fill ? Math.sqrt(hole * hole + fill * (r * r - hole * hole)) : 0, right: Math.sin(mid) >= 0, y, hh: lines.length * line / 2 };
+  });
+  // names down each side (one centred at the foot is on both) keep clear of each other, within the drawing
+  for (const right of [true, false]) {
+    const side = parts.filter(p => p.foot || p.right === right).sort((a, b) => a.y - b.y);
+    side.forEach((p, i) => { p.y = Math.max(p.y, i ? side[i - 1].y + side[i - 1].hh + p.hh : p.hh); });
+    side.reverse().forEach((p, i) => { p.y = Math.min(p.y, i ? side[i - 1].y - side[i - 1].hh - p.hh : h - p.hh); });
+  }
+  // each name's baseline is set a little under its middle: Safari has no dominant-baseline on a line within a text
+  return `<svg class="ring" viewBox="0 0 ${w} ${h}" aria-hidden="true">${n ? '' : `<circle class="rg-none" cx="${cx}" cy="${cy}" r="${(r + hole) / 2}" stroke-width="${r - hole}"/>`}${parts.map(p => {
+    const x = (cx + (p.foot ? 0 : (p.right ? 1 : -1) * start(p.y, p.hh - 3, p.mid))).toFixed(1);
+    return `<g><title>${esc(p.says)}</title><path class="rg-bg" d="${p.shape(r)}"/>${p.d ? `<path class="rg-on ${p.cls || ''}" d="${p.shape(p.d)}"/>` : ''}
+      <text${p.foot ? ' text-anchor="middle"' : p.right ? '' : ' text-anchor="end"'}${p.d ? '' : ' class="nil"'}>${p.lines.map((t, i) => `<tspan x="${x}" y="${(p.y + (i - (p.lines.length - 1) / 2) * line + 4.7).toFixed(1)}">${esc(t)}</tspan>`).join('')}</text></g>`; }).join('')}<text class="rg-v" x="${cx}" y="${cy + 10}" text-anchor="middle">${figure}</text></svg>
+    <span class="sr">${figure}. ${esc(parts.map(p => p.says).join('; '))}</span>`;
+}
+const scored = (label, score, q) => `${label}: ${score == null ? '–' : score.toFixed(2)}${q ? `, ${q}` : ''}`;
+const ringTechs = () => TECH_GROUPS.flatMap(([g]) => Object.entries(CFG.tech.technologies).filter(([, t]) => (t.group || 'capabilities') === g));
+const techRing = (l, d) => ring(d.score.toFixed(2), ringTechs().map(([tk, t]) => { const v = d.indicators[tk], c = techColour(l, tk);
+  return [RING_NAME[tk] || t.label, v, `sg-${c}`, scored(t.label, v, l.quality[tk] === 'na' ? 'quality not applicable' : ['good', 'fair', 'low'].includes(c) ? `${c} quality` : '')]; }));
+// the data measures in the order both the ring and the panel show them
+const dataMeasures = () => { const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };
+  return Object.entries(CFG.data.indicators).sort(([a], [b]) => rank(a) - rank(b)); };
+const dataRing = d => ring(d.score.toFixed(2), dataMeasures().map(([ik, spec]) => { const v = d.indicators[ik], label = measureName(ik, spec);
+  return [RING_NAME[ik] || label, v, '', scored(label, v)]; }));
+// Opportunities: a segment each, in the panel's order (highest priority first), filled by the effort it's estimated to take
+const EFFORT = { S: ['Small', 0.25], M: ['Medium', 0.5], L: ['Large', 0.75], XL: ['Very large', 1] };
+const OPP_DATA = { document: 'Documentation', 'text-collect': 'Text data', 'wiki-community': 'Wikipedia', 'asr-collect': 'Speech data' };
+const oppName = o => OPP_DATA[o.key] || (o.key === 'llm-apps' ? 'LLM apps' : RING_NAME[o.technology]) || o.short;
+const oppRing = os => ring(os.length, os.map(o => { const [effort, fill] = EFFORT[o.size];
+  return [oppName(o), fill, `e${o.size}`, `${o.short || o.title}: ${effort.toLowerCase()} effort`]; }));
 // The technology panel's tiles. Each has the score top right, what's offered and the bar; a click opens it across
 // its grid's first row, with the services it rests on, and the other tiles move down beneath it
 function unicodeTechTile(facts) {
   const enc = facts.script_encoded, noto = facts.font_noto, uni = !!(enc && enc.value), font = !!(noto && noto.value), open = techOpen.has('unicode');
   const score = (uni ? 0.5 : 0) + (font ? 0.5 : 0);
-  return [score, `<div class="dtile tk${open ? ' open' : ''}" data-tk="unicode">
+  return [score, `<div class="dtile tk sg-${score ? 'none' : 'off'}${open ? ' open' : ''}" data-tk="unicode">
         <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-unicode">
-        <span class="dt-h"><span class="pv-i ${uni ? 'on' : 'off'}">${TICON.unicode}<span class="sr">${uni ? 'Encoded' : 'Not encoded'}</span></span><b>Unicode and fonts</b><span class="dt-v">${score.toFixed(2)}</span></span>
+        <span class="dt-h">${segIcon(TICON.unicode, uni ? 'Encoded' : 'Not encoded')}<b>Unicode and fonts</b><span class="dt-v">${score.toFixed(2)}</span></span>
         <small>${!uni ? 'Script not encoded' : font ? 'Encoded, Noto font' : 'Encoded, no Noto font'}</small>${bar(score)}</button>
         <div class="dt-body" id="td-unicode"${open ? '' : ' hidden'}><div class="tiles">${unicodeTile(enc)}${notoTile(noto)}</div></div></div>`];
 }
@@ -672,7 +720,7 @@ function techTile(l, tk, t, score, facts) {
   const open = techOpen.has(tk), ratio = tk === 'llm' && facts.token_ratio;
   // the test sets its services' figures come from, over them
   const sets = [...new Set(ids.filter(id => l.qm[id]).map(id => l.qm[id][4]))].sort();
-  return `<div class="dtile tk${open ? ' open' : ''}" data-tk="${tk}">
+  return `<div class="dtile tk sg-${techColour(l, tk)}${open ? ' open' : ''}" data-tk="${tk}">
         <button type="button" class="dt-btn" aria-expanded="${open}" aria-controls="td-${tk}">
         <span class="dt-h">${stateIcon(l, tk)}<b>${esc(TECH_TILE[tk] || t.label)}</b><span class="dt-v">${score == null ? '–' : score.toFixed(2)}</span></span>
         ${statusLine(techStatus(l, tk, t, facts), ratio && ratio.value ? ` · ${timesEnglish(ratio.value)} tokens` : '', l.quality[tk])}${score == null ? '' : bar(score)}</button>
@@ -688,15 +736,17 @@ function techPanel(l, color) {
   const d = l.dimensions.tech, facts = DATA.facts[l.code] || {}, techs = Object.entries(CFG.tech.technologies);
   const [encoded, unicode] = unicodeTechTile(facts);
   const tiles = { unicode, ...Object.fromEntries(techs.map(([tk, t]) => [tk, techTile(l, tk, t, d.indicators[tk], facts)])) };
-  const body = TECH_GROUPS.map(([g, name]) => {
+  const menu = provMenu(facts), focus = provFocus && menu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : '';
+  // the provider menu and Show all sit on the first group's heading line
+  const tools = `${menu}<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(tiles).length ? 'Hide all' : 'Show all'}</button>`;
+  const body = TECH_GROUPS.map(([g, name], i) => {
     const keys = [...techs.filter(([, t]) => (t.group || 'capabilities') === g).map(([tk]) => tk), ...(g === 'foundations' ? ['unicode'] : [])];
     const v = groupScore(d, g, encoded);
-    return `<p class="prov-sub tgh"><span>${name}</span>${v == null ? '' : `<span class="tgv">${groupBand(v)}</span>`}</p>${tileRows(keys.map(tk => tiles[tk]))}`;
+    const head = `<p class="prov-sub tgh"><span>${name}</span>${v == null ? '' : `<span class="tgv">${groupBand(v)}</span>`}</p>`;
+    return `${i ? head : `<div class="lp-head">${head}${tools}</div>`}${tileRows(keys.map(tk => tiles[tk]))}`;
   }).join('');
-  const menu = provMenu(facts), focus = provFocus && menu.includes(`value="${provFocus}"`) ? ' focus-' + provFocus : '';
   return dimPanel('tech', color, d.score, {
-    cls: ' techdim' + focus, face: techIcons(l) + techKey(l), body,
-    tools: `${menu}<button type="button" class="chip xall" data-xall>${techOpen.size === Object.keys(tiles).length ? 'Hide all' : 'Show all'}</button>`,
+    cls: ' techdim' + focus, face: techRing(l, d), body,
   });
 }
 
@@ -704,7 +754,7 @@ function techPanel(l, color) {
 // web text comes from FineWeb-2, MADLAD-400 or HPLT 3.0, whichever holds most: the label names the one counted. On one
 // line: without its bracketed source or unit, which the link's page gives
 const measureName = (ik, spec, f) => (ik === 'web_text_words' && f && f.source && f.source !== 'FineWeb' ? `Web text (${f.source.replace(' (clean)', '')} words)` : spec.label)
-  .replace(/ \(.*\)$/, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'Hugging Face datasets');
+  .replace(/ \(.*\)$/, '').replace(' covering the language', '').replace('Datasets on the Hugging Face Hub', 'AI datasets');
 function measureTile(l, ik, spec, score, facts) {
   const f = facts[ik], name = measureName(ik, spec, f), url = f && tileUrl(ik, f, l.code), scoreBar = score == null ? '' : bar(score);
   const nb = spec.narrowed_by && facts[spec.narrowed_by];  // e.g. how much of the web text is from Bible sites
@@ -744,23 +794,21 @@ function docTiles(l) {
 }
 function dataPanel(l, color) {
   const d = l.dimensions.data, facts = DATA.facts[l.code] || {};
-  const rank = k => { const i = DATA_FIRST.indexOf(k); return i < 0 ? DATA_FIRST.length : i; };
-  const tiles = Object.entries(CFG.data.indicators).sort(([a], [b]) => rank(a) - rank(b)).map(([ik, spec]) => measureTile(l, ik, spec, d.indicators[ik], facts));
+  const tiles = dataMeasures().map(([ik, spec]) => measureTile(l, ik, spec, d.indicators[ik], facts));
   // recordings nobody has transcribed: they order the lowest languages but aren't scored
   const ut = facts.untranscribed_hours, ms = facts.massive_utterances;
   if (ut && ut.value) tiles.push(unscoredTile('untranscribed_hours', fmtMinutes(ut.value), 'Untranscribed speech', ut.url));
   if (ms && ms.value) tiles.push(unscoredTile('massive_utterances', `${big(ms.value)} requests`, 'Voice assistant data', viewUrl(ms.url.split(' ')[0])));
   const docs = docTiles(l);
   const body = tileRows(tiles, 'dgrid', docs.length ? `<p class="prov-sub">Linguistic documentation</p><div class="dgrid">${docs.join('')}</div>` : '');
-  return dimPanel('data', color, d.score, { face: bar(d.score), body });
+  return dimPanel('data', color, d.score, { face: dataRing(d), body });
 }
 
-// A dimension's panel: its score and bar (or icons), then a tile for each technology or measure, five across at full width
-function dimPanel(key, color, score, { cls = '', face, tools = '', body }) {
-  const open = panelOpen.has(key), label = CFG[key].label;
-  return `<section class="dim lpanel${open ? ' open' : ''}${cls}" data-panel="${key}" style="--c:var(${color})">
-    ${panelFace(label, score.toFixed(2), face, open)}<div class="lp-full"${open ? '' : ' hidden'}><div class="dim-top"><div class="lp-head"><h3>${panelTitle(label)}</h3>${tools}<span class="hs">${score.toFixed(2)}</span></div></div>
-    <div class="dim-body">${body}</div></div></section>`;
+// A dimension's tile, with its ring, and its panel: a tile for each technology or measure, five across at full width
+function dimPanel(key, color, score, { cls = '', face, body }) {
+  const label = CFG[key].label;
+  return `<section class="dim lpanel${openClass(key)}${cls}" data-panel="${key}" style="--c:var(${color})">
+    ${panelFace(key, label, face)}${panelFull(key, label, body)}</section>`;
 }
 
 // Its codes, each linking to where it's defined or described: a small box beside the endonym
@@ -1016,22 +1064,30 @@ export function brief(fact) {
 const whole = h => h.replace(/[^\s<>]+-[^\s<>]+/g, w => `<span class="whole">${w}</span>`);
 function oppPanel(l) {
   const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
-  // the technology's icon by the title, as on the technology tiles; the figure only
+  // the technology's icon by the title, in the shade of its effort, as on the ring; the figure only
   const card = o => `<a class="otile ocard" href="#opp-${o.id}">
-      <span class="dt-h">${TICON[o.technology] || ''}<b>${whole(esc(o.short || o.title))}</b><span class="osize" title="Estimated effort from open resources"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORT_NAME[o.size] || ''} effort</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
-  const open = panelOpen.has('opps');
-  return `<section class="dim lpanel opps-panel${open ? ' open' : ''}" data-panel="opps" style="--c:var(--opp)">
-    ${panelFace('Opportunities', os.length.toLocaleString(), oppIcons(os), open)}<div class="lp-full"${open ? '' : ' hidden'}>
-    <div class="lp-head"><h3>${panelTitle('Opportunities')}</h3>${os.length ? `<span class="hs">${os.length}</span>` : ''}</div>
-    ${os.length ? tileRows(os.map(card), 'otiles dgrid')
-      : `<p class="note">${l.extinct ? 'None listed (no speakers recorded).' : 'No opportunities found from tracked indicators.'}</p>`}</div></section>`;
+      <span class="dt-h"><span class="pv-i e${esc(o.size)}">${TICON[o.technology] || ''}</span><b>${whole(esc(o.short || o.title))}</b><span class="osize" title="Estimated effort from open resources"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORT[o.size][0]} effort</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
+  return `<section class="dim lpanel opps-panel${openClass('opps')}" data-panel="opps" style="--c:var(--opp)">
+    ${panelFace('opps', 'Opportunities', oppRing(os))}${panelFull('opps', 'Opportunities', os.length ? tileRows(os.map(card), 'otiles dgrid')
+      : `<p class="note">${l.extinct ? 'None listed (no speakers recorded).' : 'No opportunities found from tracked indicators.'}</p>`)}</section>`;
 }
-// The closed tiles first, then the open panels, each in this order: what's on screen is the Tab order
-const PANEL_ORDER = ['tech', 'data', 'opps'];
-function arrangePanels(box) {
-  const secs = [...box.children], at = k => PANEL_ORDER.indexOf(k);
-  secs.sort((a, b) => a.classList.contains('open') - b.classList.contains('open') || at(a.dataset.panel) - at(b.dataset.panel))
-    .forEach(s => box.appendChild(s));
+// Opens one tile's panel, or none. The tile clicked stays where it is on screen, even where a panel above it closes (on
+// phones); then, where too little of its panel is in view to see that it opened, the page scrolls down to show some of it
+const PANEL_ORDER = ['tech', 'data', 'opps'], PANEL_PEEK = 260;
+function showPanel(face, key) {
+  const top = face.getBoundingClientRect().top;
+  panelOpen = key;
+  face.closest('.lpanels').querySelectorAll('.lpanel').forEach(sec => {
+    const open = sec.dataset.panel === key;
+    sec.classList.toggle('open', open);
+    sec.querySelector('.lp-face').setAttribute('aria-expanded', String(open)); sec.querySelector('.lp-full').hidden = !open;
+  });
+  const moved = face.getBoundingClientRect().top - top;
+  if (Math.abs(moved) > 1) scrollBy({ top: moved, behavior: 'instant' });
+  if (!key) return;
+  const full = $(`#lp-${key}`).getBoundingClientRect(), under = full.top + Math.min(full.height, PANEL_PEEK) - innerHeight;
+  const room = face.getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop || 0);  // the tile stays in view
+  if (under > 0 && room > 0) scrollBy({ top: Math.min(under, room), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 }
 export async function language(code) {
   if (code !== openFor) { provFocus = null; techOpen.clear(); dataOpen.clear(); openFor = code; }
@@ -1049,7 +1105,7 @@ export async function language(code) {
         <div class="lnotes">${scoreNotes(l)}</div></div>
     </div>
     <div class="ipanels">${peoplePanel(l)}${voicePanel(l)}${placePanel(l)}</div>
-    <div class="lpanels">${PANEL_ORDER.filter(k => !panelOpen.has(k)).concat(PANEL_ORDER.filter(k => panelOpen.has(k)))
+    <div class="lpanels">${PANEL_ORDER
       .map(k => { const color = (DIMS.find(d => d[0] === k) || [])[2]; return k === 'opps' ? oppPanel(l) : k === 'tech' ? techPanel(l, color) : dataPanel(l, color); }).join('')}</div>
     ${sourcesPanel(l)}
     <p class="note">Something out of date or missing for ${esc(l.name)}? Email <span class="email">${CORRECTIONS_EMAIL}</span> or <a href="${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${l.name} [${l.code}] `)}&language=${encodeURIComponent(`${l.name} [${l.code}]`)}" target="_blank" rel="noopener">report a correction on GitHub</a>.</p>`;
@@ -1076,14 +1132,9 @@ export async function language(code) {
   }
   bindTechPanel();
   bindDataPanel();
-  $('#view').querySelectorAll('.lpanel .lp-face, .lpanel .lp-head').forEach(b => b.onclick = e => {
-    if (e.target.closest('select, .xall')) return;  // the tech panel's provider menu and Show all
-    const sec = b.closest('.lpanel'), key = sec.dataset.panel, open = !panelOpen.has(key);
-    open ? panelOpen.add(key) : panelOpen.delete(key);
-    sec.classList.toggle('open', open);
-    sec.querySelector('.lp-face').hidden = open; sec.querySelector('.lp-full').hidden = !open;
-    arrangePanels(sec.parentNode);
-    (open ? sec.querySelector('.lp-close') : sec.querySelector('.lp-face')).focus();
+  $('#view').querySelectorAll('.lpanel .lp-face').forEach(b => b.onclick = () => {
+    const key = b.closest('.lpanel').dataset.panel;
+    showPanel(b, panelOpen === key ? null : key);
   });
   const lpsel = $('#lpsel');
   if (lpsel) lpsel.onchange = () => {
