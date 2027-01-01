@@ -1437,6 +1437,7 @@ const NOTE_RULES = [
   [/^Absolute accuracy$/, ''], [/^English: the original MMLU, which MMMLU translates$/, 'The original MMLU'],
   [/^Registered users with an edit in the last 30 days$/, 'Edited in the last 30 days'],
   [/^Train split, all scripts summed$/, 'All scripts'],
+  [/^Train split, all scripts summed; (\d+%) of a sample of its text is in the language, so [\d,]+ of ([\d,]+) words are counted$/, 'All scripts; $1 of its $2 words are in the language'],
   [/^Speakers who use the internet\. /, ''], [/^Internet use projected 5 years ahead on its recent trend\. /, ''],
   [/^Mobile page views, (\d{4}-\d\d) to (\d{4}-\d\d), weighted/, '$1 to $2, weighted'], [/, by people; editions: .*$/, ''],
   [/^Language interface pack: partly translated, over a base language$/, 'Interface pack over a base language'],
@@ -3534,7 +3535,7 @@ function aboutPage(which) {
     </ul>
     <h4>Data</h4>
     <ul>
-      <li>Web text for underrepresented languages often contains wrong-language noise (Kreutzer et al., 2022). LTDI takes the largest count among FineWeb-2 (LID-filtered), MADLAD-400 (manually audited) and HPLT 3.0 (sampled and checked with GlotLID), discounting Bible-dominated sites. Web-mined OPUS corpora are LID-sampled to catch mislabelled text, though noisy translations remain, making OPUS an upper bound; SMOL and GATITOS count in full.</li>
+      <li>Web text for underrepresented languages often contains wrong-language noise (Kreutzer et al., 2022). LTDI takes the largest count among FineWeb-2 and HPLT 3.0 (both sampled and checked with GlotLID, counting only text in the language) and MADLAD-400 (manually audited), discounting Bible-dominated sites. Web-mined OPUS corpora are LID-sampled to catch mislabelled text, though noisy translations remain, making OPUS an upper bound; SMOL and GATITOS count in full.</li>
       <li>Wikipedia article counts are capped per active editor to limit bot-generated stubs. Hugging Face datasets tagged with more than 20 languages count fractionally, and those tagged with more than 1,000 don't count.</li>
       <li>Open speech hours combine studio reads, crowdsourced clips and subtitled video equally, except that YODAS2 YouTube audio is excluded for text-to-speech due to background music and loose alignment. Only human-transcribed or human-corrected speech counts; machine-transcribed sets (GigaSpeech 2, WenetSpeech, auto-captions) are excluded. Free Mozilla Data Collective datasets count at stated hours, while paid or restricted corpora (from LDC, ELRA, ACLCLP and the World Bank's Language Data Trust) are listed for reference only. Each language's Sources section lists every dataset and how its hours were counted.</li>
       <li>Open non-commercial models and datasets (such as NLLB-200, SeamlessM4T v2, MMS-TTS, Tiny Aya and NaijaVoices) are counted in the main index because researchers and communities can use them freely. Use the commercial-use switch on the Plan tab to exclude them, or check commercial status under Sources and in the database.</li>

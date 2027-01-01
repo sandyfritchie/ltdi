@@ -78456,7 +78456,7 @@
  },
  {
   "code": "dcr",
-  "name": "Negerhollands",
+  "name": "Virgin Islands Dutch Creole",
   "autonym": null,
   "iso_639_3": "dcr",
   "glottocode": "nege1244",
@@ -171344,7 +171344,7 @@
  },
  {
   "code": "kvb",
-  "name": "Kubu",
+  "name": "Rimba",
   "autonym": null,
   "iso_639_3": "kvb",
   "glottocode": "kubu1239",
@@ -171392,7 +171392,6 @@
   "alt_names": [
    "Anak Dalam",
    "Anak Rimba",
-   "Rimba",
    "Rimbo",
    "Malay"
   ]

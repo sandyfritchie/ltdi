@@ -78,7 +78,7 @@ def measure() -> None:
 
     from ltdi.crosswalk import to_ltdi
 
-    lid = fasttext.load_model(hf_hub_download("cis-lmu/glotlid", "model.bin"))
+    lid = fasttext.load_model(hf_hub_download("cis-lmu/glotlid", "model_v3.bin"))
 
     def label(text: str) -> str:
         return lid.predict(" ".join(text.split())[:3000])[0][0].replace("__label__", "")

@@ -664,7 +664,7 @@ WaZoBiaSpeech scripted (African Voices Nigeria),pcm,77.2,CC BY 4.0,https://huggi
 AISHELL-1,cmn,178,Apache 2.0,https://www.openslr.org/33/,Read Mandarin speech from 400 speakers (SLR33; stated hours),published
 AISHELL-3,cmn,85,Apache 2.0,https://www.openslr.org/93/,Multi-speaker Mandarin read speech from 218 speakers (SLR93; stated hours),published
 Zeroth-Korean,ko,51.6,CC BY 4.0,https://www.openslr.org/40/,Read Korean speech from 115 speakers (SLR40; stated hours),published
-ParlamentParla,ca,611.7,CC BY 4.0,https://huggingface.co/datasets/projecte-aina/parlament_parla,"Parliament of Catalonia speeches aligned with transcripts (Projecte AINA / BSC): 211.5 hours clean and 400.2 hours other",published
+ParlamentParla,ca,611.7,CC BY 4.0,https://huggingface.co/datasets/projecte-aina/parlament_parla,Parliament of Catalonia speeches aligned with transcripts (Projecte AINA / BSC): 211.5 hours clean and 400.2 hours other,published
 ParlaSpeech 4.0,hr,3100,CC BY-SA 4.0,https://clarinsi.github.io/parlaspeech/,Croatian national parliament speeches aligned with transcripts (CLARIN.SI; distinct from VoxPopuli European Parliament),published
 ParlaSpeech 4.0,cs,1200,CC BY-SA 4.0,https://clarinsi.github.io/parlaspeech/,Czech national parliament speeches aligned with transcripts (CLARIN.SI; distinct from VoxPopuli European Parliament),published
 ParlaSpeech 4.0,pl,1000,CC BY-SA 4.0,https://clarinsi.github.io/parlaspeech/,Polish national parliament speeches aligned with transcripts (CLARIN.SI; distinct from VoxPopuli European Parliament),published
@@ -672,3 +672,101 @@ ParlaSpeech 4.0,sr,900,CC BY-SA 4.0,https://clarinsi.github.io/parlaspeech/,Serb
 ParlaSpeech 4.0,sl,4100,CC BY-SA 4.0,https://clarinsi.github.io/parlaspeech/,Slovenian national parliament speeches aligned with transcripts (CLARIN.SI; distinct from VoxPopuli European Parliament),published
 BembaSpeech,bem,24.5,CC BY-NC-ND 4.0,https://github.com/csikasote/BembaSpeech,"Read Bemba speech (14,438 utterances, 24.5 hours); non-commercial licence",published
 JSUT,ja,10,Research and personal use (audio); CC BY-SA 4.0 (text),https://sites.google.com/site/shinnosuketakamichi/publication/jsut,"Single-speaker Japanese read speech (University of Tokyo); audio for research and personal use only, commercial use by agreement; no redistribution",published
+WorldSpeech,af,11.3,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of South Africa's parliament, with transcripts; 11 of 20 hours are counted, leaving out speech or transcripts in another language and repeats",measured
+WorldSpeech,am,39.5,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Voice of America news, with transcripts",measured
+WorldSpeech,ar,818.0,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of the parliaments of Algeria, Bahrain, Iraq, Kuwait, Morocco and Tunisia, and some speeches, with transcripts; 818 of 1,001 hours are counted, leaving out repeats",measured
+WorldSpeech,as,54.0,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"All India Radio news, with transcripts",measured
+WorldSpeech,az,302.0,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Voice of America news, with transcripts",measured
+WorldSpeech,be,24.2,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Audiobooks, with transcripts",measured
+EuroSpeech,bg,2178.2,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Bulgarian parliament, with transcripts",measured
+WorldSpeech,bn,72.7,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Voice of America news and All India Radio news, with transcripts",measured
+EuroSpeech,bs,688.6,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Bosnian and Herzegovinian parliament, with transcripts",measured
+WorldSpeech,ca,122.5,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Catalonia's parliament, with transcripts; 122 of 169 hours are counted, leaving out speech or transcripts in another language, repeats and what's already in ParlamentParla",measured
+WorldSpeech,ckb,7.2,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of the Kurdistan Region's parliament, with transcripts; 7 of 35 hours are counted, leaving out speech or transcripts in another language",measured
+WorldSpeech,cmn,1310.7,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Taiwan's parliament, with transcripts; 1,311 of 1,482 hours are counted, leaving out speech or transcripts in another language and repeats",measured
+WorldSpeech,cnr,47.8,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Montenegro's parliament, with transcripts",measured
+WorldSpeech,crs,1523.5,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Seychelles' National Assembly, with transcripts",measured
+WorldSpeech,cs,2311.2,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of the Czech parliament, with transcripts; 2,311 of 3,717 hours are counted, leaving out repeats and what's already in ParlaSpeech",measured
+EuroSpeech,da,5527.0,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Danish parliament, with transcripts",measured
+EuroSpeech,de,2148.5,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the German parliament, with transcripts",measured
+WorldSpeech,de,1900.7,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Austria's parliament and Liechtenstein's parliament, with transcripts",measured
+WorldSpeech,dgo,33.1,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"All India Radio news, with transcripts",measured
+WorldSpeech,dv,20.0,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of the Maldives' parliament, with transcripts",measured
+EuroSpeech,el,2385.3,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Greek parliament, with transcripts",measured
+WorldSpeech,el,426.7,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Cyprus's parliament and audiobooks, with transcripts",measured
+EuroSpeech,en,2592.9,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the UK parliament, with transcripts",measured
+WorldSpeech,en,5216.8,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of the US House, Australia's parliament, New Zealand's parliament, Zambia's parliament and other parliaments, with transcripts",measured
+WorldSpeech,eo,13.3,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Audiobooks, with transcripts; 13 of 15 hours are counted, leaving out speech or transcripts in another language",measured
+WorldSpeech,es,6154.3,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Chile's Senate, Spain's parliament, Uruguay's parliament, Mexico's Supreme Court and state congresses and other parliaments, with transcripts; 6,154 of 6,792 hours are counted, leaving out repeats",measured
+EuroSpeech,et,897.2,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Estonian parliament, with transcripts",measured
+WorldSpeech,fa,27.6,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Voice of America news, with transcripts",measured
+EuroSpeech,fi,1831.6,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Finnish parliament, with transcripts",measured
+WorldSpeech,fil,78.7,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of the Philippine Senate, with transcripts; 79 of 219 hours are counted, leaving out speech or transcripts in another language and repeats",measured
+EuroSpeech,fr,2183.0,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the French parliament, with transcripts",measured
+WorldSpeech,fr,6428.8,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Quebec's parliament, court hearings and speeches from DR Congo and court hearings on Côte d’Ivoire, with transcripts",measured
+WorldSpeech,ga,2.2,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Recordings of Irish dialects, with transcripts; 2 of 61 hours are counted, leaving out speech without a transcript",measured
+WorldSpeech,gom,0.6,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"All India Radio news, with transcripts; 0.6 of 0.7 hours are counted, leaving out speech or transcripts in another language",measured
+WorldSpeech,gu,26.6,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"All India Radio news, with transcripts",measured
+WorldSpeech,ha,67.9,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Voice of America news, with transcripts; 68 of 126 hours are counted, leaving out speech or transcripts in another language and repeats",measured
+WorldSpeech,he,41.0,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Audiobooks, with transcripts",measured
+WorldSpeech,hi,1209.9,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Indian state assemblies and All India Radio news, with transcripts; 1,210 of 2,294 hours are counted, leaving out repeats",measured
+EuroSpeech,hr,4654.6,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Croatian parliament, with transcripts; 4,655 of 5,608 hours are counted, leaving out what's already in ParlaSpeech",measured
+WorldSpeech,hu,910.6,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Hungary's parliament, with transcripts; 911 of 1,350 hours are counted, leaving out repeats",measured
+WorldSpeech,hy,1095.8,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Armenia's parliament, with transcripts",measured
+WorldSpeech,id,345.2,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Indonesia's Constitutional Court and Voice of America news, with transcripts; 345 of 453 hours are counted, leaving out repeats",measured
+WorldSpeech,ig,39.4,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"A Bible reading, with transcripts",measured
+EuroSpeech,is,641.5,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Icelandic parliament, with transcripts",measured
+EuroSpeech,it,2798.0,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Italian parliament, with transcripts",measured
+WorldSpeech,iu,22.9,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Nunavut's assembly, with transcripts; 23 of 34 hours are counted, leaving out repeats",measured
+WorldSpeech,ja,1386.8,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Japan's Diet, with transcripts",measured
+WorldSpeech,ka,206.3,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Georgia's parliament and news, with transcripts",measured
+WorldSpeech,kk,96.2,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Kazakhstan's parliament and presidential speeches, with transcripts; 96 of 179 hours are counted, leaving out speech or transcripts in another language and repeats",measured
+WorldSpeech,kn,30.0,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"All India Radio news, with transcripts",measured
+WorldSpeech,ko,1413.4,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of South Korea's National Assembly, with transcripts",measured
+WorldSpeech,la,34.8,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Audiobooks, with transcripts",measured
+WorldSpeech,lb,1778.3,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Luxembourg's parliament, with transcripts",measured
+EuroSpeech,lt,2624.5,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Lithuanian parliament, with transcripts",measured
+EuroSpeech,lv,1199.6,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Latvian parliament, with transcripts",measured
+WorldSpeech,mai,9.4,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"All India Radio news, with transcripts",measured
+WorldSpeech,mfe,44.1,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"A Bible reading, with transcripts",measured
+WorldSpeech,mi,1.5,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of New Zealand's parliament, with transcripts; 1.5 of 1.6 hours are counted, leaving out speech or transcripts in another language",measured
+WorldSpeech,ml,56.7,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"All India Radio news, with transcripts",measured
+WorldSpeech,mn,179.1,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Conference talks and sittings of Mongolia's parliament, with transcripts",measured
+WorldSpeech,mr,112.4,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"All India Radio news, with transcripts",measured
+WorldSpeech,ms,300.0,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Malaysia's parliament, with transcripts; 300 of 432 hours are counted, leaving out speech or transcripts in another language and repeats",measured
+EuroSpeech,mt,594.7,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Maltese parliament, with transcripts",measured
+EuroSpeech,nb,3536.8,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Norwegian parliament, with transcripts; 3,537 of 3,852 hours are counted, leaving out speech or transcripts in another language",measured
+WorldSpeech,ne,62.8,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Nepal's National Assembly and All India Radio news, with transcripts",measured
+WorldSpeech,nl,5189.2,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of the Dutch parliament and the Flemish parliament, with transcripts; 5,189 of 7,964 hours are counted, leaving out repeats",measured
+EuroSpeech,nn,283.2,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Norwegian parliament, with transcripts; 283 of 3,852 hours are counted, leaving out speech or transcripts in another language",measured
+WorldSpeech,om,16.3,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Voice of America news, with transcripts",measured
+WorldSpeech,or,57.3,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"All India Radio news, with transcripts",measured
+WorldSpeech,pa,3.9,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Punjab's assembly, with transcripts",measured
+WorldSpeech,pl,2429.9,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Poland's parliament, with transcripts; 2,430 of 2,732 hours are counted, leaving out what's already in ParlaSpeech",measured
+EuroSpeech,pt,3278.7,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Portuguese parliament, with transcripts",measured
+WorldSpeech,pt,1736.1,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Brazil's parliament, with transcripts",measured
+WorldSpeech,rm,163.0,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Romansh public radio, with transcripts",measured
+WorldSpeech,ro,1405.0,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Moldova's parliament and Romania's Senate, with transcripts; 1,405 of 1,746 hours are counted, leaving out repeats",measured
+WorldSpeech,ru,1533.0,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Russia's parliament and a presidential address in Belarus, with transcripts",measured
+WorldSpeech,rw,18.4,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Rwanda's Senate and Voice of America news, with transcripts; 18 of 32 hours are counted, leaving out speech or transcripts in another language and repeats",measured
+WorldSpeech,si,154.0,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Sri Lanka's parliament, with transcripts",measured
+EuroSpeech,sk,2527.6,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Slovak parliament, with transcripts",measured
+WorldSpeech,sm,55.8,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Samoa's parliament, with transcripts",measured
+WorldSpeech,sn,18.2,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Voice of America news, with transcripts",measured
+WorldSpeech,sq,423.6,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Albania's parliament and Kosovo's parliament, with transcripts",measured
+EuroSpeech,sr,1401.3,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Serbian parliament, with transcripts; 1,401 of 1,851 hours are counted, leaving out what's already in ParlaSpeech",measured
+EuroSpeech,sv,2287.2,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Swedish parliament, with transcripts",measured
+WorldSpeech,sv,65.9,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Åland's parliament, with transcripts",measured
+WorldSpeech,sw,629.5,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Tanzania's and Zanzibar's parliaments and Kenya's parliament, with transcripts; 630 of 935 hours are counted, leaving out speech or transcripts in another language and repeats",measured
+WorldSpeech,ta,240.1,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Sri Lanka's parliament and All India Radio news, with transcripts",measured
+WorldSpeech,te,76.8,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"All India Radio news, with transcripts",measured
+WorldSpeech,th,1127.4,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Thailand's parliament, with transcripts",measured
+WorldSpeech,ti,13.9,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Voice of America news, with transcripts",measured
+WorldSpeech,tn,38.6,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Botswana's parliament, with transcripts; 39 of 51 hours are counted, leaving out speech or transcripts in another language",measured
+WorldSpeech,tr,1000.4,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Türkiye's parliament, with transcripts",measured
+EuroSpeech,uk,1173.0,each parliament's own terms,https://huggingface.co/datasets/disco-eth/EuroSpeech,"Sittings of the Ukrainian parliament, with transcripts",measured
+WorldSpeech,ur,37.6,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Pakistan's parliaments and All India Radio news, with transcripts; 38 of 86 hours are counted, leaving out speech or transcripts in another language",measured
+WorldSpeech,uz,33.1,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Voice of America news, with transcripts",measured
+WorldSpeech,xh,2.7,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of South Africa's parliament, with transcripts; 3 of 10 hours are counted, leaving out speech or transcripts in another language and repeats",measured
+WorldSpeech,yue,151.0,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of Hong Kong's Legislative Council, with transcripts; 151 of 753 hours are counted, leaving out speech or transcripts in another language",measured
+WorldSpeech,zu,6.9,CC BY-NC 4.0,https://huggingface.co/datasets/disco-eth/WorldSpeech,"Sittings of South Africa's parliament, with transcripts; 7 of 19 hours are counted, leaving out speech or transcripts in another language and repeats",measured

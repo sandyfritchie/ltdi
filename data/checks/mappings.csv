@@ -3666,1941 +3666,3845 @@ docs_vendors,speech locale,vi,vi,code
 docs_vendors,speech locale,yue,yue,code
 docs_vendors,speech locale,zh,cmn,crosswalk.csv
 fineweb2,code,aai,aai,code
+fineweb2,code,aai_Latn,aai,"code, shortened to aai"
 fineweb2,code,aak,aak,code
+fineweb2,code,aak_Latn,aak,"code, shortened to aak"
 fineweb2,code,aau,aau,code
+fineweb2,code,aau_Latn,aau,"code, shortened to aau"
 fineweb2,code,aaz,aaz,code
+fineweb2,code,aaz_Latn,aaz,"code, shortened to aaz"
 fineweb2,code,aba,aba,code
+fineweb2,code,aba_Latn,aba,"code, shortened to aba"
 fineweb2,code,abi,abi,code
+fineweb2,code,abi_Latn,abi,"code, shortened to abi"
 fineweb2,code,abk,ab,ISO 639-3 code
+fineweb2,code,abk_Cyrl,ab,"ISO 639-3 code, shortened to abk"
 fineweb2,code,abn,abn,code
+fineweb2,code,abn_Latn,abn,"code, shortened to abn"
 fineweb2,code,abq,abq,code
+fineweb2,code,abq_Cyrl,abq,"code, shortened to abq"
 fineweb2,code,abs,abs,code
+fineweb2,code,abs_Latn,abs,"code, shortened to abs"
 fineweb2,code,abt,abt,code
+fineweb2,code,abt_Latn,abt,"code, shortened to abt"
 fineweb2,code,abx,abx,code
+fineweb2,code,abx_Latn,abx,"code, shortened to abx"
 fineweb2,code,aby,aby,code
+fineweb2,code,aby_Latn,aby,"code, shortened to aby"
 fineweb2,code,abz,abz,code
+fineweb2,code,abz_Latn,abz,"code, shortened to abz"
 fineweb2,code,aca,aca,code
+fineweb2,code,aca_Latn,aca,"code, shortened to aca"
 fineweb2,code,acd,acd,code
+fineweb2,code,acd_Latn,acd,"code, shortened to acd"
 fineweb2,code,ace,ace,code
+fineweb2,code,ace_Latn,ace,"code, shortened to ace"
 fineweb2,code,acf,acf,code
+fineweb2,code,acf_Latn,acf,"code, shortened to acf"
 fineweb2,code,ach,ach,code
+fineweb2,code,ach_Latn,ach,"code, shortened to ach"
 fineweb2,code,acm,acm,code
+fineweb2,code,acm_Arab,acm,"code, shortened to acm"
 fineweb2,code,acn,acn,code
+fineweb2,code,acn_Latn,acn,"code, shortened to acn"
 fineweb2,code,acr,acr,code
+fineweb2,code,acr_Latn,acr,"code, shortened to acr"
 fineweb2,code,acu,acu,code
+fineweb2,code,acu_Latn,acu,"code, shortened to acu"
 fineweb2,code,ada,ada,code
+fineweb2,code,ada_Latn,ada,"code, shortened to ada"
 fineweb2,code,ade,ade,code
+fineweb2,code,ade_Latn,ade,"code, shortened to ade"
 fineweb2,code,adh,adh,code
+fineweb2,code,adh_Latn,adh,"code, shortened to adh"
 fineweb2,code,adi,adi,code
+fineweb2,code,adi_Latn,adi,"code, shortened to adi"
 fineweb2,code,adj,adj,code
+fineweb2,code,adj_Latn,adj,"code, shortened to adj"
 fineweb2,code,adl,adl,code
+fineweb2,code,adl_Latn,adl,"code, shortened to adl"
 fineweb2,code,ady,ady,code
+fineweb2,code,ady_Cyrl,ady,"code, shortened to ady"
 fineweb2,code,adz,adz,code
+fineweb2,code,adz_Latn,adz,"code, shortened to adz"
 fineweb2,code,aeb,aeb,code
+fineweb2,code,aeb_Arab,aeb,"code, shortened to aeb"
 fineweb2,code,aer,aer,code
+fineweb2,code,aer_Latn,aer,"code, shortened to aer"
 fineweb2,code,aeu,aeu,code
+fineweb2,code,aeu_Latn,aeu,"code, shortened to aeu"
 fineweb2,code,aey,aey,code
+fineweb2,code,aey_Latn,aey,"code, shortened to aey"
 fineweb2,code,af,af,code
 fineweb2,code,afr,af,ISO 639-3 code
+fineweb2,code,afr_Latn,af,"ISO 639-3 code, shortened to afr"
 fineweb2,code,agd,agd,code
+fineweb2,code,agd_Latn,agd,"code, shortened to agd"
 fineweb2,code,agg,agg,code
+fineweb2,code,agg_Latn,agg,"code, shortened to agg"
 fineweb2,code,agm,agm,code
+fineweb2,code,agm_Latn,agm,"code, shortened to agm"
 fineweb2,code,agn,agn,code
+fineweb2,code,agn_Latn,agn,"code, shortened to agn"
 fineweb2,code,agr,agr,code
+fineweb2,code,agr_Latn,agr,"code, shortened to agr"
 fineweb2,code,agt,agt,code
+fineweb2,code,agt_Latn,agt,"code, shortened to agt"
 fineweb2,code,agu,agu,code
+fineweb2,code,agu_Latn,agu,"code, shortened to agu"
 fineweb2,code,agw,agw,code
+fineweb2,code,agw_Latn,agw,"code, shortened to agw"
 fineweb2,code,agx,agx,code
+fineweb2,code,agx_Cyrl,agx,"code, shortened to agx"
 fineweb2,code,aha,aha,code
+fineweb2,code,aha_Latn,aha,"code, shortened to aha"
 fineweb2,code,ahk,ahk,code
+fineweb2,code,ahk_Latn,ahk,"code, shortened to ahk"
 fineweb2,code,aia,aia,code
+fineweb2,code,aia_Latn,aia,"code, shortened to aia"
 fineweb2,code,aii,aii,code
+fineweb2,code,aii_Syrc,aii,"code, shortened to aii"
 fineweb2,code,aim,aim,code
+fineweb2,code,aim_Latn,aim,"code, shortened to aim"
 fineweb2,code,ain,ain,code
+fineweb2,code,ain_Latn,ain,"code, shortened to ain"
 fineweb2,code,ajg,ajg,code
+fineweb2,code,ajg_Latn,ajg,"code, shortened to ajg"
 fineweb2,code,aji,aji,code
+fineweb2,code,aji_Latn,aji,"code, shortened to aji"
+fineweb2,code,ajp,apc,member scored with its macrolanguage
 fineweb2,code,ajz,ajz,code
+fineweb2,code,ajz_Latn,ajz,"code, shortened to ajz"
 fineweb2,code,ak,ak,code
 fineweb2,code,akb,akb,code
+fineweb2,code,akb_Latn,akb,"code, shortened to akb"
 fineweb2,code,ake,ake,code
+fineweb2,code,ake_Latn,ake,"code, shortened to ake"
 fineweb2,code,akh,akh,code
+fineweb2,code,akh_Latn,akh,"code, shortened to akh"
 fineweb2,code,akp,akp,code
+fineweb2,code,akp_Latn,akp,"code, shortened to akp"
 fineweb2,code,alj,alj,code
+fineweb2,code,alj_Latn,alj,"code, shortened to alj"
 fineweb2,code,aln,aln,code
+fineweb2,code,aln_Latn,aln,"code, shortened to aln"
 fineweb2,code,alp,alp,code
+fineweb2,code,alp_Latn,alp,"code, shortened to alp"
 fineweb2,code,alq,alq,code
+fineweb2,code,alq_Latn,alq,"code, shortened to alq"
 fineweb2,code,als,sq,member scored with its macrolanguage
+fineweb2,code,als_Latn,sq,"member scored with its macrolanguage, shortened to als"
 fineweb2,code,alt,alt,code
+fineweb2,code,alt_Cyrl,alt,"code, shortened to alt"
 fineweb2,code,aly,aly,code
+fineweb2,code,aly_Latn,aly,"code, shortened to aly"
 fineweb2,code,alz,alz,code
+fineweb2,code,alz_Latn,alz,"code, shortened to alz"
 fineweb2,code,am,am,code
 fineweb2,code,ame,ame,code
+fineweb2,code,ame_Latn,ame,"code, shortened to ame"
 fineweb2,code,amf,amf,code
+fineweb2,code,amf_Latn,amf,"code, shortened to amf"
 fineweb2,code,amh,am,ISO 639-3 code
+fineweb2,code,amh_Ethi,am,"ISO 639-3 code, shortened to amh"
 fineweb2,code,ami,ami,code
+fineweb2,code,ami_Latn,ami,"code, shortened to ami"
 fineweb2,code,amk,amk,code
+fineweb2,code,amk_Latn,amk,"code, shortened to amk"
 fineweb2,code,amm,amm,code
+fineweb2,code,amm_Latn,amm,"code, shortened to amm"
 fineweb2,code,amn,amn,code
+fineweb2,code,amn_Latn,amn,"code, shortened to amn"
 fineweb2,code,amp,amp,code
+fineweb2,code,amp_Latn,amp,"code, shortened to amp"
 fineweb2,code,amr,amr,code
+fineweb2,code,amr_Latn,amr,"code, shortened to amr"
 fineweb2,code,amu,amu,code
+fineweb2,code,amu_Latn,amu,"code, shortened to amu"
 fineweb2,code,amx,amx,code
+fineweb2,code,amx_Latn,amx,"code, shortened to amx"
 fineweb2,code,ang,,not matched
+fineweb2,code,ang_Latn,,not matched
 fineweb2,code,anm,anm,code
+fineweb2,code,anm_Latn,anm,"code, shortened to anm"
 fineweb2,code,ann,ann,code
+fineweb2,code,ann_Latn,ann,"code, shortened to ann"
 fineweb2,code,anp,anp,code
+fineweb2,code,anp_Deva,anp,"code, shortened to anp"
 fineweb2,code,anv,anv,code
+fineweb2,code,anv_Latn,anv,"code, shortened to anv"
 fineweb2,code,any,any,code
+fineweb2,code,any_Latn,any,"code, shortened to any"
 fineweb2,code,aoi,aoi,code
+fineweb2,code,aoi_Latn,aoi,"code, shortened to aoi"
 fineweb2,code,aoj,aoj,code
+fineweb2,code,aoj_Latn,aoj,"code, shortened to aoj"
 fineweb2,code,aom,aom,code
+fineweb2,code,aom_Latn,aom,"code, shortened to aom"
 fineweb2,code,aoz,aoz,code
+fineweb2,code,aoz_Latn,aoz,"code, shortened to aoz"
 fineweb2,code,apb,apb,code
+fineweb2,code,apb_Latn,apb,"code, shortened to apb"
 fineweb2,code,apc,apc,code
+fineweb2,code,apc_Arab,apc,"code, shortened to apc"
 fineweb2,code,ape,ape,code
+fineweb2,code,ape_Latn,ape,"code, shortened to ape"
 fineweb2,code,apn,apn,code
+fineweb2,code,apn_Latn,apn,"code, shortened to apn"
 fineweb2,code,apr,apr,code
+fineweb2,code,apr_Latn,apr,"code, shortened to apr"
 fineweb2,code,apt,apt,code
+fineweb2,code,apt_Latn,apt,"code, shortened to apt"
 fineweb2,code,apu,apu,code
+fineweb2,code,apu_Latn,apu,"code, shortened to apu"
 fineweb2,code,apw,apw,code
+fineweb2,code,apw_Latn,apw,"code, shortened to apw"
 fineweb2,code,apy,apy,code
+fineweb2,code,apy_Latn,apy,"code, shortened to apy"
 fineweb2,code,apz,apz,code
+fineweb2,code,apz_Latn,apz,"code, shortened to apz"
 fineweb2,code,ar,ar,code
 fineweb2,code,arb,ar,member scored with its macrolanguage
+fineweb2,code,arb_Arab,ar,"member scored with its macrolanguage, shortened to arb"
+fineweb2,code,arb_Latn,ar,"member scored with its macrolanguage, shortened to arb"
 fineweb2,code,are,are,code
+fineweb2,code,are_Latn,are,"code, shortened to are"
 fineweb2,code,arg,an,ISO 639-3 code
+fineweb2,code,arg_Latn,an,"ISO 639-3 code, shortened to arg"
 fineweb2,code,arl,arl,code
+fineweb2,code,arl_Latn,arl,"code, shortened to arl"
 fineweb2,code,arn,arn,code
+fineweb2,code,arn_Latn,arn,"code, shortened to arn"
 fineweb2,code,arp,arp,code
+fineweb2,code,arp_Latn,arp,"code, shortened to arp"
 fineweb2,code,arq,arq,code
+fineweb2,code,arq_Arab,arq,"code, shortened to arq"
 fineweb2,code,ars,ars,code
+fineweb2,code,ars_Arab,ars,"code, shortened to ars"
 fineweb2,code,ary,ary,code
+fineweb2,code,ary_Arab,ary,"code, shortened to ary"
 fineweb2,code,arz,arz,code
+fineweb2,code,arz_Arab,arz,"code, shortened to arz"
 fineweb2,code,as,as,code
 fineweb2,code,asg,asg,code
+fineweb2,code,asg_Latn,asg,"code, shortened to asg"
 fineweb2,code,asm,as,ISO 639-3 code
+fineweb2,code,asm_Beng,as,"ISO 639-3 code, shortened to asm"
+fineweb2,code,asm_Latn,as,"ISO 639-3 code, shortened to asm"
 fineweb2,code,aso,aso,code
+fineweb2,code,aso_Latn,aso,"code, shortened to aso"
 fineweb2,code,ast,ast,code
+fineweb2,code,ast_Latn,ast,"code, shortened to ast"
 fineweb2,code,ata,ata,code
+fineweb2,code,ata_Latn,ata,"code, shortened to ata"
 fineweb2,code,atb,atb,code
+fineweb2,code,atb_Latn,atb,"code, shortened to atb"
 fineweb2,code,atd,atd,code
+fineweb2,code,atd_Latn,atd,"code, shortened to atd"
 fineweb2,code,atg,atg,code
+fineweb2,code,atg_Latn,atg,"code, shortened to atg"
 fineweb2,code,ati,ati,code
+fineweb2,code,ati_Latn,ati,"code, shortened to ati"
 fineweb2,code,atj,atj,code
+fineweb2,code,atj_Latn,atj,"code, shortened to atj"
 fineweb2,code,atq,atq,code
+fineweb2,code,atq_Latn,atq,"code, shortened to atq"
 fineweb2,code,att,att,code
+fineweb2,code,att_Latn,att,"code, shortened to att"
 fineweb2,code,auc,auc,code
+fineweb2,code,auc_Latn,auc,"code, shortened to auc"
 fineweb2,code,aui,aui,code
+fineweb2,code,aui_Latn,aui,"code, shortened to aui"
 fineweb2,code,auy,auy,code
+fineweb2,code,auy_Latn,auy,"code, shortened to auy"
 fineweb2,code,ava,av,ISO 639-3 code
-fineweb2,code,avk,,not matched
+fineweb2,code,ava_Cyrl,av,"ISO 639-3 code, shortened to ava"
+fineweb2,code,avk_Latn,,not matched
 fineweb2,code,avn,avn,code
+fineweb2,code,avn_Latn,avn,"code, shortened to avn"
 fineweb2,code,avt,avt,code
+fineweb2,code,avt_Latn,avt,"code, shortened to avt"
 fineweb2,code,avu,avu,code
+fineweb2,code,avu_Latn,avu,"code, shortened to avu"
 fineweb2,code,awa,awa,code
+fineweb2,code,awa_Deva,awa,"code, shortened to awa"
 fineweb2,code,awb,awb,code
+fineweb2,code,awb_Latn,awb,"code, shortened to awb"
+fineweb2,code,awi,awi,code
 fineweb2,code,awx,awx,code
+fineweb2,code,awx_Latn,awx,"code, shortened to awx"
 fineweb2,code,ay,ay,code
 fineweb2,code,ayo,ayo,code
+fineweb2,code,ayo_Latn,ayo,"code, shortened to ayo"
 fineweb2,code,ayp,ayp,code
+fineweb2,code,ayp_Arab,ayp,"code, shortened to ayp"
 fineweb2,code,ayr,ay,member scored with its macrolanguage
+fineweb2,code,ayr_Latn,ay,"member scored with its macrolanguage, shortened to ayr"
 fineweb2,code,az,az,code
 fineweb2,code,azb,azb,code
+fineweb2,code,azb_Arab,azb,"code, shortened to azb"
 fineweb2,code,azg,azg,code
+fineweb2,code,azg_Latn,azg,"code, shortened to azg"
 fineweb2,code,azj,az,member scored with its macrolanguage
+fineweb2,code,azj_Cyrl,az,"member scored with its macrolanguage, shortened to azj"
+fineweb2,code,azj_Latn,az,"member scored with its macrolanguage, shortened to azj"
 fineweb2,code,azz,azz,code
+fineweb2,code,azz_Latn,azz,"code, shortened to azz"
 fineweb2,code,ba,ba,code
 fineweb2,code,bak,ba,ISO 639-3 code
+fineweb2,code,bak_Cyrl,ba,"ISO 639-3 code, shortened to bak"
 fineweb2,code,bam,bm,ISO 639-3 code
+fineweb2,code,bam_Latn,bm,"ISO 639-3 code, shortened to bam"
 fineweb2,code,ban,ban,code
+fineweb2,code,ban_Latn,ban,"code, shortened to ban"
 fineweb2,code,bao,bao,code
+fineweb2,code,bao_Latn,bao,"code, shortened to bao"
 fineweb2,code,bar,bar,code
+fineweb2,code,bar_Latn,bar,"code, shortened to bar"
 fineweb2,code,bas,bas,code
+fineweb2,code,bas_Latn,bas,"code, shortened to bas"
 fineweb2,code,bav,bav,code
+fineweb2,code,bav_Latn,bav,"code, shortened to bav"
 fineweb2,code,bba,bba,code
+fineweb2,code,bba_Latn,bba,"code, shortened to bba"
 fineweb2,code,bbb,bbb,code
+fineweb2,code,bbb_Latn,bbb,"code, shortened to bbb"
 fineweb2,code,bbc,bbc,code
+fineweb2,code,bbc_Latn,bbc,"code, shortened to bbc"
 fineweb2,code,bbj,bbj,code
+fineweb2,code,bbj_Latn,bbj,"code, shortened to bbj"
 fineweb2,code,bbk,bbk,code
+fineweb2,code,bbk_Latn,bbk,"code, shortened to bbk"
 fineweb2,code,bbo,bbo,code
+fineweb2,code,bbo_Latn,bbo,"code, shortened to bbo"
 fineweb2,code,bbr,bbr,code
+fineweb2,code,bbr_Latn,bbr,"code, shortened to bbr"
+fineweb2,code,bcc,bcc,code
 fineweb2,code,bch,bch,code
+fineweb2,code,bch_Latn,bch,"code, shortened to bch"
 fineweb2,code,bci,bci,code
+fineweb2,code,bci_Latn,bci,"code, shortened to bci"
 fineweb2,code,bcl,bcl,code
+fineweb2,code,bcl_Latn,bcl,"code, shortened to bcl"
 fineweb2,code,bco,bco,code
+fineweb2,code,bco_Latn,bco,"code, shortened to bco"
 fineweb2,code,bcw,bcw,code
+fineweb2,code,bcw_Latn,bcw,"code, shortened to bcw"
 fineweb2,code,bdd,bdd,code
+fineweb2,code,bdd_Latn,bdd,"code, shortened to bdd"
 fineweb2,code,bdh,bdh,code
+fineweb2,code,bdh_Latn,bdh,"code, shortened to bdh"
 fineweb2,code,bdq,bdq,code
+fineweb2,code,bdq_Latn,bdq,"code, shortened to bdq"
 fineweb2,code,be,be,code
 fineweb2,code,bea,bea,code
+fineweb2,code,bea_Latn,bea,"code, shortened to bea"
 fineweb2,code,bef,bef,code
+fineweb2,code,bef_Latn,bef,"code, shortened to bef"
 fineweb2,code,bel,be,ISO 639-3 code
+fineweb2,code,bel_Cyrl,be,"ISO 639-3 code, shortened to bel"
 fineweb2,code,bem,bem,code
+fineweb2,code,bem_Latn,bem,"code, shortened to bem"
 fineweb2,code,ben,bn,ISO 639-3 code
+fineweb2,code,ben_Beng,bn,"ISO 639-3 code, shortened to ben"
+fineweb2,code,ben_Latn,bn,"ISO 639-3 code, shortened to ben"
 fineweb2,code,beq,beq,code
+fineweb2,code,beq_Latn,beq,"code, shortened to beq"
 fineweb2,code,bew,bew,code
+fineweb2,code,bew_Latn,bew,"code, shortened to bew"
 fineweb2,code,bex,bex,code
+fineweb2,code,bex_Latn,bex,"code, shortened to bex"
 fineweb2,code,bfd,bfd,code
+fineweb2,code,bfd_Latn,bfd,"code, shortened to bfd"
 fineweb2,code,bfo,bfo,code
+fineweb2,code,bfo_Latn,bfo,"code, shortened to bfo"
 fineweb2,code,bg,bg,code
 fineweb2,code,bgr,bgr,code
+fineweb2,code,bgr_Latn,bgr,"code, shortened to bgr"
 fineweb2,code,bgs,bgs,code
+fineweb2,code,bgs_Latn,bgs,"code, shortened to bgs"
 fineweb2,code,bgt,bgt,code
+fineweb2,code,bgt_Latn,bgt,"code, shortened to bgt"
 fineweb2,code,bgz,bgz,code
+fineweb2,code,bgz_Latn,bgz,"code, shortened to bgz"
 fineweb2,code,bhg,bhg,code
+fineweb2,code,bhg_Latn,bhg,"code, shortened to bhg"
 fineweb2,code,bhl,bhl,code
+fineweb2,code,bhl_Latn,bhl,"code, shortened to bhl"
 fineweb2,code,bho,bho,code
+fineweb2,code,bho_Deva,bho,"code, shortened to bho"
 fineweb2,code,bhp,bhp,code
+fineweb2,code,bhp_Latn,bhp,"code, shortened to bhp"
 fineweb2,code,bhw,bhw,code
+fineweb2,code,bhw_Latn,bhw,"code, shortened to bhw"
 fineweb2,code,bhz,bhz,code
+fineweb2,code,bhz_Latn,bhz,"code, shortened to bhz"
 fineweb2,code,bib,bib,code
+fineweb2,code,bib_Latn,bib,"code, shortened to bib"
 fineweb2,code,big,big,code
+fineweb2,code,big_Latn,big,"code, shortened to big"
 fineweb2,code,bim,bim,code
+fineweb2,code,bim_Latn,bim,"code, shortened to bim"
 fineweb2,code,bin,bin,code
+fineweb2,code,bin_Latn,bin,"code, shortened to bin"
 fineweb2,code,bis,bi,ISO 639-3 code
+fineweb2,code,bis_Latn,bi,"ISO 639-3 code, shortened to bis"
 fineweb2,code,biu,biu,code
+fineweb2,code,biu_Latn,biu,"code, shortened to biu"
 fineweb2,code,biv,biv,code
+fineweb2,code,biv_Latn,biv,"code, shortened to biv"
 fineweb2,code,bjn,bjn,code
+fineweb2,code,bjn_Arab,bjn,"code, shortened to bjn"
+fineweb2,code,bjn_Latn,bjn,"code, shortened to bjn"
 fineweb2,code,bjp,bjp,code
+fineweb2,code,bjp_Latn,bjp,"code, shortened to bjp"
 fineweb2,code,bjr,bjr,code
+fineweb2,code,bjr_Latn,bjr,"code, shortened to bjr"
 fineweb2,code,bjv,bjv,code
+fineweb2,code,bjv_Latn,bjv,"code, shortened to bjv"
 fineweb2,code,bkd,bkd,code
+fineweb2,code,bkd_Latn,bkd,"code, shortened to bkd"
 fineweb2,code,bkl,bkl,code
+fineweb2,code,bkl_Latn,bkl,"code, shortened to bkl"
 fineweb2,code,bkq,bkq,code
+fineweb2,code,bkq_Latn,bkq,"code, shortened to bkq"
 fineweb2,code,bku,bku,code
+fineweb2,code,bku_Latn,bku,"code, shortened to bku"
 fineweb2,code,bkv,bkv,code
+fineweb2,code,bkv_Latn,bkv,"code, shortened to bkv"
 fineweb2,code,bla,bla,code
+fineweb2,code,bla_Latn,bla,"code, shortened to bla"
 fineweb2,code,blh,blh,code
+fineweb2,code,blh_Latn,blh,"code, shortened to blh"
 fineweb2,code,blk,blk,code
+fineweb2,code,blk_Mymr,blk,"code, shortened to blk"
+fineweb2,code,blt,blt,code
 fineweb2,code,blw,blw,code
+fineweb2,code,blw_Latn,blw,"code, shortened to blw"
 fineweb2,code,blz,blz,code
+fineweb2,code,blz_Latn,blz,"code, shortened to blz"
 fineweb2,code,bm,bm,code
 fineweb2,code,bmh,bmh,code
+fineweb2,code,bmh_Latn,bmh,"code, shortened to bmh"
 fineweb2,code,bmk,bmk,code
+fineweb2,code,bmk_Latn,bmk,"code, shortened to bmk"
 fineweb2,code,bmq,bmq,code
+fineweb2,code,bmq_Latn,bmq,"code, shortened to bmq"
 fineweb2,code,bmr,bmr,code
+fineweb2,code,bmr_Latn,bmr,"code, shortened to bmr"
 fineweb2,code,bmu,bmu,code
+fineweb2,code,bmu_Latn,bmu,"code, shortened to bmu"
 fineweb2,code,bmv,bmv,code
+fineweb2,code,bmv_Latn,bmv,"code, shortened to bmv"
 fineweb2,code,bn,bn,code
+fineweb2,code,bnj,bnj,code
 fineweb2,code,bno,bno,code
+fineweb2,code,bno_Latn,bno,"code, shortened to bno"
 fineweb2,code,bnp,bnp,code
+fineweb2,code,bnp_Latn,bnp,"code, shortened to bnp"
 fineweb2,code,boa,boa,code
+fineweb2,code,boa_Latn,boa,"code, shortened to boa"
 fineweb2,code,bod,bo,ISO 639-3 code
+fineweb2,code,bod_Tibt,bo,"ISO 639-3 code, shortened to bod"
 fineweb2,code,boj,boj,code
+fineweb2,code,boj_Latn,boj,"code, shortened to boj"
 fineweb2,code,bom,bom,code
+fineweb2,code,bom_Latn,bom,"code, shortened to bom"
 fineweb2,code,bon,bon,code
+fineweb2,code,bon_Latn,bon,"code, shortened to bon"
 fineweb2,code,bos,bs,ISO 639-3 code
+fineweb2,code,bos_Latn,bs,"ISO 639-3 code, shortened to bos"
 fineweb2,code,bov,bov,code
+fineweb2,code,bov_Latn,bov,"code, shortened to bov"
 fineweb2,code,box,box,code
+fineweb2,code,box_Latn,box,"code, shortened to box"
 fineweb2,code,bpr,bpr,code
+fineweb2,code,bpr_Latn,bpr,"code, shortened to bpr"
 fineweb2,code,bps,bps,code
+fineweb2,code,bps_Latn,bps,"code, shortened to bps"
 fineweb2,code,bpy,bpy,code
+fineweb2,code,bpy_Beng,bpy,"code, shortened to bpy"
 fineweb2,code,bqc,bqc,code
+fineweb2,code,bqc_Latn,bqc,"code, shortened to bqc"
 fineweb2,code,bqj,bqj,code
+fineweb2,code,bqj_Latn,bqj,"code, shortened to bqj"
 fineweb2,code,bqp,bqp,code
+fineweb2,code,bqp_Latn,bqp,"code, shortened to bqp"
 fineweb2,code,bre,br,ISO 639-3 code
+fineweb2,code,bre_Latn,br,"ISO 639-3 code, shortened to bre"
 fineweb2,code,brh,brh,code
+fineweb2,code,brh_Arab,brh,"code, shortened to brh"
 fineweb2,code,bru,bru,code
+fineweb2,code,bru_Latn,bru,"code, shortened to bru"
 fineweb2,code,brx,brx,code
+fineweb2,code,brx_Deva,brx,"code, shortened to brx"
 fineweb2,code,bs,bs,code
 fineweb2,code,bsc,bsc,code
+fineweb2,code,bsc_Latn,bsc,"code, shortened to bsc"
 fineweb2,code,bsn,bsn,code
+fineweb2,code,bsn_Latn,bsn,"code, shortened to bsn"
 fineweb2,code,bsp,bsp,code
+fineweb2,code,bsp_Latn,bsp,"code, shortened to bsp"
 fineweb2,code,bsq,bsq,code
+fineweb2,code,bsq_Latn,bsq,"code, shortened to bsq"
 fineweb2,code,bss,bss,code
+fineweb2,code,bss_Latn,bss,"code, shortened to bss"
 fineweb2,code,btd,btd,code
+fineweb2,code,btd_Latn,btd,"code, shortened to btd"
 fineweb2,code,bth,bth,code
+fineweb2,code,bth_Latn,bth,"code, shortened to bth"
 fineweb2,code,bts,bts,code
+fineweb2,code,bts_Latn,bts,"code, shortened to bts"
 fineweb2,code,btt,btt,code
+fineweb2,code,btt_Latn,btt,"code, shortened to btt"
 fineweb2,code,btx,btx,code
+fineweb2,code,btx_Latn,btx,"code, shortened to btx"
 fineweb2,code,bud,bud,code
+fineweb2,code,bud_Latn,bud,"code, shortened to bud"
 fineweb2,code,bug,bug,code
+fineweb2,code,bug_Latn,bug,"code, shortened to bug"
 fineweb2,code,buk,buk,code
+fineweb2,code,buk_Latn,buk,"code, shortened to buk"
 fineweb2,code,bul,bg,ISO 639-3 code
+fineweb2,code,bul_Cyrl,bg,"ISO 639-3 code, shortened to bul"
 fineweb2,code,bum,bum,code
+fineweb2,code,bum_Latn,bum,"code, shortened to bum"
 fineweb2,code,bus,bus,code
+fineweb2,code,bus_Latn,bus,"code, shortened to bus"
 fineweb2,code,bvc,bvc,code
+fineweb2,code,bvc_Latn,bvc,"code, shortened to bvc"
 fineweb2,code,bvd,bvd,code
+fineweb2,code,bvd_Latn,bvd,"code, shortened to bvd"
 fineweb2,code,bvr,bvr,code
+fineweb2,code,bvr_Latn,bvr,"code, shortened to bvr"
 fineweb2,code,bvz,bvz,code
+fineweb2,code,bvz_Latn,bvz,"code, shortened to bvz"
 fineweb2,code,bwd,bwd,code
+fineweb2,code,bwd_Latn,bwd,"code, shortened to bwd"
 fineweb2,code,bwi,bwi,code
+fineweb2,code,bwi_Latn,bwi,"code, shortened to bwi"
 fineweb2,code,bwq,bwq,code
+fineweb2,code,bwq_Latn,bwq,"code, shortened to bwq"
 fineweb2,code,bwu,bwu,code
+fineweb2,code,bwu_Latn,bwu,"code, shortened to bwu"
 fineweb2,code,bxh,bxh,code
+fineweb2,code,bxh_Latn,bxh,"code, shortened to bxh"
 fineweb2,code,bxr,bxr,code
+fineweb2,code,bxr_Cyrl,bxr,"code, shortened to bxr"
 fineweb2,code,byr,byr,code
+fineweb2,code,byr_Latn,byr,"code, shortened to byr"
 fineweb2,code,byv,byv,code
+fineweb2,code,byv_Latn,byv,"code, shortened to byv"
 fineweb2,code,byx,byx,code
+fineweb2,code,byx_Latn,byx,"code, shortened to byx"
 fineweb2,code,bzd,bzd,code
+fineweb2,code,bzd_Latn,bzd,"code, shortened to bzd"
 fineweb2,code,bzh,bzh,code
+fineweb2,code,bzh_Latn,bzh,"code, shortened to bzh"
 fineweb2,code,bzi,bzi,code
+fineweb2,code,bzi_Thai,bzi,"code, shortened to bzi"
 fineweb2,code,bzj,bzj,code
+fineweb2,code,bzj_Latn,bzj,"code, shortened to bzj"
 fineweb2,code,ca,ca,code
 fineweb2,code,caa,caa,code
+fineweb2,code,caa_Latn,caa,"code, shortened to caa"
 fineweb2,code,cab,cab,code
+fineweb2,code,cab_Latn,cab,"code, shortened to cab"
 fineweb2,code,cac,cac,code
+fineweb2,code,cac_Latn,cac,"code, shortened to cac"
 fineweb2,code,caf,caf,code
+fineweb2,code,caf_Latn,caf,"code, shortened to caf"
 fineweb2,code,cag,cag,code
+fineweb2,code,cag_Latn,cag,"code, shortened to cag"
 fineweb2,code,cak,cak,code
+fineweb2,code,cak_Latn,cak,"code, shortened to cak"
 fineweb2,code,cao,cao,code
+fineweb2,code,cao_Latn,cao,"code, shortened to cao"
 fineweb2,code,cap,cap,code
+fineweb2,code,cap_Latn,cap,"code, shortened to cap"
 fineweb2,code,caq,caq,code
+fineweb2,code,caq_Latn,caq,"code, shortened to caq"
 fineweb2,code,car,car,code
+fineweb2,code,car_Latn,car,"code, shortened to car"
 fineweb2,code,cas,cas,code
+fineweb2,code,cas_Latn,cas,"code, shortened to cas"
 fineweb2,code,cat,ca,ISO 639-3 code
+fineweb2,code,cat_Latn,ca,"ISO 639-3 code, shortened to cat"
 fineweb2,code,cav,cav,code
+fineweb2,code,cav_Latn,cav,"code, shortened to cav"
 fineweb2,code,cax,cax,code
+fineweb2,code,cax_Latn,cax,"code, shortened to cax"
 fineweb2,code,cbc,cbc,code
+fineweb2,code,cbc_Latn,cbc,"code, shortened to cbc"
 fineweb2,code,cbi,cbi,code
+fineweb2,code,cbi_Latn,cbi,"code, shortened to cbi"
 fineweb2,code,cbk,cbk,code
+fineweb2,code,cbk_Latn,cbk,"code, shortened to cbk"
 fineweb2,code,cbr,cbr,code
+fineweb2,code,cbr_Latn,cbr,"code, shortened to cbr"
 fineweb2,code,cbs,cbs,code
+fineweb2,code,cbs_Latn,cbs,"code, shortened to cbs"
 fineweb2,code,cbt,cbt,code
+fineweb2,code,cbt_Latn,cbt,"code, shortened to cbt"
 fineweb2,code,cbu,cbu,code
+fineweb2,code,cbu_Latn,cbu,"code, shortened to cbu"
 fineweb2,code,cbv,cbv,code
+fineweb2,code,cbv_Latn,cbv,"code, shortened to cbv"
 fineweb2,code,cce,cce,code
+fineweb2,code,cce_Latn,cce,"code, shortened to cce"
 fineweb2,code,cco,cco,code
+fineweb2,code,cco_Latn,cco,"code, shortened to cco"
 fineweb2,code,ccp,ccp,code
+fineweb2,code,ccp_Latn,ccp,"code, shortened to ccp"
+fineweb2,code,cdf,cdf,code
 fineweb2,code,ceb,ceb,code
+fineweb2,code,ceb_Latn,ceb,"code, shortened to ceb"
 fineweb2,code,ceg,ceg,code
+fineweb2,code,ceg_Latn,ceg,"code, shortened to ceg"
 fineweb2,code,cek,cek,code
+fineweb2,code,cek_Latn,cek,"code, shortened to cek"
 fineweb2,code,ces,cs,ISO 639-3 code
+fineweb2,code,ces_Latn,cs,"ISO 639-3 code, shortened to ces"
 fineweb2,code,cfm,cfm,code
+fineweb2,code,cfm_Latn,cfm,"code, shortened to cfm"
 fineweb2,code,cgc,cgc,code
+fineweb2,code,cgc_Latn,cgc,"code, shortened to cgc"
 fineweb2,code,cgg,cgg,code
+fineweb2,code,cgg_Latn,cgg,"code, shortened to cgg"
 fineweb2,code,cha,ch,ISO 639-3 code
+fineweb2,code,cha_Latn,ch,"ISO 639-3 code, shortened to cha"
 fineweb2,code,chd,chd,code
+fineweb2,code,chd_Latn,chd,"code, shortened to chd"
 fineweb2,code,che,ce,ISO 639-3 code
+fineweb2,code,che_Cyrl,ce,"ISO 639-3 code, shortened to che"
 fineweb2,code,chf,chf,code
+fineweb2,code,chf_Latn,chf,"code, shortened to chf"
 fineweb2,code,chj,chj,code
+fineweb2,code,chj_Latn,chj,"code, shortened to chj"
 fineweb2,code,chk,chk,code
+fineweb2,code,chk_Latn,chk,"code, shortened to chk"
 fineweb2,code,cho,cho,code
+fineweb2,code,cho_Latn,cho,"code, shortened to cho"
 fineweb2,code,chq,chq,code
+fineweb2,code,chq_Latn,chq,"code, shortened to chq"
 fineweb2,code,chr,chr,code
-fineweb2,code,chu,,not matched
+fineweb2,code,chr_Cher,chr,"code, shortened to chr"
+fineweb2,code,chr_Latn,chr,"code, shortened to chr"
+fineweb2,code,chu_Cyrl,,not matched
 fineweb2,code,chv,cv,ISO 639-3 code
+fineweb2,code,chv_Cyrl,cv,"ISO 639-3 code, shortened to chv"
 fineweb2,code,chw,chw,code
+fineweb2,code,chw_Latn,chw,"code, shortened to chw"
 fineweb2,code,chz,chz,code
+fineweb2,code,chz_Latn,chz,"code, shortened to chz"
 fineweb2,code,cjk,cjk,code
+fineweb2,code,cjk_Latn,cjk,"code, shortened to cjk"
 fineweb2,code,cjo,cjo,code
+fineweb2,code,cjo_Latn,cjo,"code, shortened to cjo"
 fineweb2,code,cjp,cjp,code
+fineweb2,code,cjp_Latn,cjp,"code, shortened to cjp"
 fineweb2,code,cjs,cjs,code
+fineweb2,code,cjs_Cyrl,cjs,"code, shortened to cjs"
 fineweb2,code,cjv,cjv,code
+fineweb2,code,cjv_Latn,cjv,"code, shortened to cjv"
 fineweb2,code,ckb,ckb,code
+fineweb2,code,ckb_Arab,ckb,"code, shortened to ckb"
+fineweb2,code,ckm,ckm,code
 fineweb2,code,cko,cko,code
+fineweb2,code,cko_Latn,cko,"code, shortened to cko"
 fineweb2,code,ckt,ckt,code
+fineweb2,code,ckt_Cyrl,ckt,"code, shortened to ckt"
 fineweb2,code,cle,cle,code
+fineweb2,code,cle_Latn,cle,"code, shortened to cle"
 fineweb2,code,clu,clu,code
+fineweb2,code,clu_Latn,clu,"code, shortened to clu"
 fineweb2,code,cly,cly,code
+fineweb2,code,cly_Latn,cly,"code, shortened to cly"
 fineweb2,code,cme,cme,code
+fineweb2,code,cme_Latn,cme,"code, shortened to cme"
 fineweb2,code,cmn,cmn,code
+fineweb2,code,cmn_Hani,cmn,"code, shortened to cmn"
 fineweb2,code,cmo,cmo,code
+fineweb2,code,cmo_Latn,cmo,"code, shortened to cmo"
 fineweb2,code,cmr,cmr,code
+fineweb2,code,cmr_Latn,cmr,"code, shortened to cmr"
 fineweb2,code,cnh,cnh,code
+fineweb2,code,cnh_Latn,cnh,"code, shortened to cnh"
 fineweb2,code,cni,cni,code
+fineweb2,code,cni_Latn,cni,"code, shortened to cni"
 fineweb2,code,cnk,cnk,code
+fineweb2,code,cnk_Latn,cnk,"code, shortened to cnk"
 fineweb2,code,cnl,cnl,code
+fineweb2,code,cnl_Latn,cnl,"code, shortened to cnl"
+fineweb2,code,cnr,cnr,code
 fineweb2,code,cnt,cnt,code
+fineweb2,code,cnt_Latn,cnt,"code, shortened to cnt"
 fineweb2,code,cnw,cnw,code
+fineweb2,code,cnw_Latn,cnw,"code, shortened to cnw"
 fineweb2,code,coe,coe,code
+fineweb2,code,coe_Latn,coe,"code, shortened to coe"
 fineweb2,code,cof,cof,code
+fineweb2,code,cof_Latn,cof,"code, shortened to cof"
 fineweb2,code,cok,cok,code
+fineweb2,code,cok_Latn,cok,"code, shortened to cok"
 fineweb2,code,con,con,code
+fineweb2,code,con_Latn,con,"code, shortened to con"
 fineweb2,code,cop,cop,code
+fineweb2,code,cop_Copt,cop,"code, shortened to cop"
 fineweb2,code,cor,kw,ISO 639-3 code
+fineweb2,code,cor_Latn,kw,"ISO 639-3 code, shortened to cor"
 fineweb2,code,cos,co,ISO 639-3 code
+fineweb2,code,cos_Latn,co,"ISO 639-3 code, shortened to cos"
 fineweb2,code,cot,cot,code
+fineweb2,code,cot_Latn,cot,"code, shortened to cot"
 fineweb2,code,cou,cou,code
+fineweb2,code,cou_Latn,cou,"code, shortened to cou"
 fineweb2,code,cpa,cpa,code
+fineweb2,code,cpa_Latn,cpa,"code, shortened to cpa"
 fineweb2,code,cpb,cpb,code
+fineweb2,code,cpb_Latn,cpb,"code, shortened to cpb"
 fineweb2,code,cpc,cpc,code
+fineweb2,code,cpc_Latn,cpc,"code, shortened to cpc"
 fineweb2,code,cpu,cpu,code
+fineweb2,code,cpu_Latn,cpu,"code, shortened to cpu"
 fineweb2,code,cpy,cpy,code
+fineweb2,code,cpy_Latn,cpy,"code, shortened to cpy"
 fineweb2,code,crh,crh,code
+fineweb2,code,crh_Cyrl,crh,"code, shortened to crh"
+fineweb2,code,crh_Latn,crh,"code, shortened to crh"
+fineweb2,code,cri,cri,code
 fineweb2,code,crj,crj,code
+fineweb2,code,crj_Cans,crj,"code, shortened to crj"
 fineweb2,code,crk,crk,code
+fineweb2,code,crk_Cans,crk,"code, shortened to crk"
+fineweb2,code,crk_Latn,crk,"code, shortened to crk"
 fineweb2,code,crl,crl,code
+fineweb2,code,crl_Cans,crl,"code, shortened to crl"
 fineweb2,code,crm,crm,code
+fineweb2,code,crm_Cans,crm,"code, shortened to crm"
 fineweb2,code,crn,crn,code
+fineweb2,code,crn_Latn,crn,"code, shortened to crn"
 fineweb2,code,crs,crs,code
+fineweb2,code,crs_Latn,crs,"code, shortened to crs"
 fineweb2,code,crt,crt,code
+fineweb2,code,crt_Latn,crt,"code, shortened to crt"
 fineweb2,code,crx,crx,code
+fineweb2,code,crx_Latn,crx,"code, shortened to crx"
 fineweb2,code,cs,cs,code
 fineweb2,code,csb,csb,code
+fineweb2,code,csb_Latn,csb,"code, shortened to csb"
 fineweb2,code,csk,csk,code
+fineweb2,code,csk_Latn,csk,"code, shortened to csk"
 fineweb2,code,cso,cso,code
+fineweb2,code,cso_Latn,cso,"code, shortened to cso"
 fineweb2,code,csw,csw,code
+fineweb2,code,csw_Latn,csw,"code, shortened to csw"
 fineweb2,code,csy,csy,code
+fineweb2,code,csy_Latn,csy,"code, shortened to csy"
 fineweb2,code,cta,cta,code
+fineweb2,code,cta_Latn,cta,"code, shortened to cta"
 fineweb2,code,ctd,ctd,code
+fineweb2,code,ctd_Latn,ctd,"code, shortened to ctd"
 fineweb2,code,cto,cto,code
+fineweb2,code,cto_Latn,cto,"code, shortened to cto"
 fineweb2,code,ctp,ctp,code
+fineweb2,code,ctp_Latn,ctp,"code, shortened to ctp"
 fineweb2,code,ctu,ctu,code
+fineweb2,code,ctu_Latn,ctu,"code, shortened to ctu"
 fineweb2,code,cub,cub,code
+fineweb2,code,cub_Latn,cub,"code, shortened to cub"
 fineweb2,code,cuc,cuc,code
+fineweb2,code,cuc_Latn,cuc,"code, shortened to cuc"
 fineweb2,code,cui,cui,code
+fineweb2,code,cui_Latn,cui,"code, shortened to cui"
 fineweb2,code,cuk,cuk,code
+fineweb2,code,cuk_Latn,cuk,"code, shortened to cuk"
 fineweb2,code,cul,cul,code
+fineweb2,code,cul_Latn,cul,"code, shortened to cul"
 fineweb2,code,cut,cut,code
+fineweb2,code,cut_Latn,cut,"code, shortened to cut"
 fineweb2,code,cux,cux,code
+fineweb2,code,cux_Latn,cux,"code, shortened to cux"
 fineweb2,code,cwe,cwe,code
+fineweb2,code,cwe_Latn,cwe,"code, shortened to cwe"
 fineweb2,code,cwt,cwt,code
+fineweb2,code,cwt_Latn,cwt,"code, shortened to cwt"
 fineweb2,code,cy,cy,code
 fineweb2,code,cya,cya,code
+fineweb2,code,cya_Latn,cya,"code, shortened to cya"
 fineweb2,code,cym,cy,ISO 639-3 code
+fineweb2,code,cym_Latn,cy,"ISO 639-3 code, shortened to cym"
 fineweb2,code,czt,czt,code
+fineweb2,code,czt_Latn,czt,"code, shortened to czt"
 fineweb2,code,da,da,code
 fineweb2,code,daa,daa,code
+fineweb2,code,daa_Latn,daa,"code, shortened to daa"
 fineweb2,code,dad,dad,code
+fineweb2,code,dad_Latn,dad,"code, shortened to dad"
 fineweb2,code,daf,dnj,crosswalk.csv
+fineweb2,code,daf_Latn,dnj,"crosswalk.csv, shortened to daf"
 fineweb2,code,dag,dag,code
+fineweb2,code,dag_Latn,dag,"code, shortened to dag"
 fineweb2,code,dah,dah,code
+fineweb2,code,dah_Latn,dah,"code, shortened to dah"
 fineweb2,code,dak,dak,code
+fineweb2,code,dak_Latn,dak,"code, shortened to dak"
 fineweb2,code,dan,da,ISO 639-3 code
+fineweb2,code,dan_Latn,da,"ISO 639-3 code, shortened to dan"
 fineweb2,code,dar,dar,code
+fineweb2,code,dar_Cyrl,dar,"code, shortened to dar"
+fineweb2,code,dbq,dbq,code
 fineweb2,code,ddg,ddg,code
+fineweb2,code,ddg_Latn,ddg,"code, shortened to ddg"
 fineweb2,code,ddn,ddn,code
+fineweb2,code,ddn_Latn,ddn,"code, shortened to ddn"
 fineweb2,code,de,de,code
 fineweb2,code,ded,ded,code
+fineweb2,code,ded_Latn,ded,"code, shortened to ded"
 fineweb2,code,des,des,code
+fineweb2,code,des_Latn,des,"code, shortened to des"
 fineweb2,code,deu,de,ISO 639-3 code
+fineweb2,code,deu_Latn,de,"ISO 639-3 code, shortened to deu"
 fineweb2,code,dga,dga,code
+fineweb2,code,dga_Latn,dga,"code, shortened to dga"
 fineweb2,code,dgc,dgc,code
+fineweb2,code,dgc_Latn,dgc,"code, shortened to dgc"
 fineweb2,code,dgi,dgi,code
+fineweb2,code,dgi_Latn,dgi,"code, shortened to dgi"
 fineweb2,code,dgr,dgr,code
+fineweb2,code,dgr_Latn,dgr,"code, shortened to dgr"
 fineweb2,code,dgz,dgz,code
+fineweb2,code,dgz_Latn,dgz,"code, shortened to dgz"
 fineweb2,code,dhg,dhg,code
+fineweb2,code,dhg_Latn,dhg,"code, shortened to dhg"
 fineweb2,code,dhm,dhm,code
+fineweb2,code,dhm_Latn,dhm,"code, shortened to dhm"
 fineweb2,code,dhv,dhv,code
+fineweb2,code,dhv_Latn,dhv,"code, shortened to dhv"
 fineweb2,code,did,did,code
+fineweb2,code,did_Latn,did,"code, shortened to did"
 fineweb2,code,dig,dig,code
+fineweb2,code,dig_Latn,dig,"code, shortened to dig"
 fineweb2,code,dik,dik,code
+fineweb2,code,dik_Latn,dik,"code, shortened to dik"
 fineweb2,code,diq,diq,code
+fineweb2,code,diq_Latn,diq,"code, shortened to diq"
 fineweb2,code,dis,dis,code
+fineweb2,code,dis_Latn,dis,"code, shortened to dis"
 fineweb2,code,diu,diu,code
+fineweb2,code,diu_Latn,diu,"code, shortened to diu"
 fineweb2,code,div,dv,ISO 639-3 code
+fineweb2,code,div_Thaa,dv,"ISO 639-3 code, shortened to div"
 fineweb2,code,dje,dje,code
+fineweb2,code,dje_Latn,dje,"code, shortened to dje"
 fineweb2,code,djk,djk,code
+fineweb2,code,djk_Latn,djk,"code, shortened to djk"
 fineweb2,code,djr,djr,code
+fineweb2,code,djr_Latn,djr,"code, shortened to djr"
 fineweb2,code,dks,dks,code
+fineweb2,code,dks_Latn,dks,"code, shortened to dks"
 fineweb2,code,dln,dln,code
+fineweb2,code,dln_Latn,dln,"code, shortened to dln"
 fineweb2,code,dng,dng,code
+fineweb2,code,dng_Cyrl,dng,"code, shortened to dng"
 fineweb2,code,dnj,dnj,code
+fineweb2,code,dnj_Latn,dnj,"code, shortened to dnj"
 fineweb2,code,dnw,dnw,code
+fineweb2,code,dnw_Latn,dnw,"code, shortened to dnw"
 fineweb2,code,dob,dob,code
+fineweb2,code,dob_Latn,dob,"code, shortened to dob"
 fineweb2,code,doi,dgo,"macrolanguage, to its most-spoken member"
+fineweb2,code,doi_Deva,dgo,"macrolanguage, to its most-spoken member, shortened to doi"
 fineweb2,code,dop,dop,code
+fineweb2,code,dop_Latn,dop,"code, shortened to dop"
 fineweb2,code,dos,dos,code
+fineweb2,code,dos_Latn,dos,"code, shortened to dos"
 fineweb2,code,dow,dow,code
+fineweb2,code,dow_Latn,dow,"code, shortened to dow"
 fineweb2,code,drg,drg,code
+fineweb2,code,drg_Latn,drg,"code, shortened to drg"
 fineweb2,code,dru,dru,code
+fineweb2,code,dru_Latn,dru,"code, shortened to dru"
 fineweb2,code,dsb,dsb,code
+fineweb2,code,dsb_Latn,dsb,"code, shortened to dsb"
+fineweb2,code,dsh,dsh,code
 fineweb2,code,dtb,dtb,code
+fineweb2,code,dtb_Latn,dtb,"code, shortened to dtb"
 fineweb2,code,dtp,dtp,code
+fineweb2,code,dtp_Latn,dtp,"code, shortened to dtp"
 fineweb2,code,dts,dts,code
+fineweb2,code,dts_Latn,dts,"code, shortened to dts"
 fineweb2,code,dty,dty,code
+fineweb2,code,dty_Deva,dty,"code, shortened to dty"
 fineweb2,code,dua,dua,code
+fineweb2,code,dua_Latn,dua,"code, shortened to dua"
 fineweb2,code,due,due,code
+fineweb2,code,due_Latn,due,"code, shortened to due"
 fineweb2,code,dug,dug,code
+fineweb2,code,dug_Latn,dug,"code, shortened to dug"
 fineweb2,code,duo,duo,code
+fineweb2,code,duo_Latn,duo,"code, shortened to duo"
 fineweb2,code,dur,dur,code
+fineweb2,code,dur_Latn,dur,"code, shortened to dur"
 fineweb2,code,dwr,dwr,code
+fineweb2,code,dwr_Latn,dwr,"code, shortened to dwr"
 fineweb2,code,dww,dww,code
+fineweb2,code,dww_Latn,dww,"code, shortened to dww"
 fineweb2,code,dyi,dyi,code
+fineweb2,code,dyi_Latn,dyi,"code, shortened to dyi"
 fineweb2,code,dyo,dyo,code
+fineweb2,code,dyo_Latn,dyo,"code, shortened to dyo"
 fineweb2,code,dyu,dyu,code
+fineweb2,code,dyu_Latn,dyu,"code, shortened to dyu"
 fineweb2,code,dzo,dz,ISO 639-3 code
+fineweb2,code,dzo_Tibt,dz,"ISO 639-3 code, shortened to dzo"
 fineweb2,code,ebk,ebk,code
+fineweb2,code,ebk_Latn,ebk,"code, shortened to ebk"
 fineweb2,code,ee,ee,code
 fineweb2,code,efi,efi,code
+fineweb2,code,efi_Latn,efi,"code, shortened to efi"
 fineweb2,code,eka,eka,code
+fineweb2,code,eka_Latn,eka,"code, shortened to eka"
 fineweb2,code,ekk,et,member scored with its macrolanguage
+fineweb2,code,ekk_Latn,et,"member scored with its macrolanguage, shortened to ekk"
 fineweb2,code,eko,eko,code
+fineweb2,code,eko_Latn,eko,"code, shortened to eko"
 fineweb2,code,el,el,code
 fineweb2,code,ell,el,ISO 639-3 code
+fineweb2,code,ell_Grek,el,"ISO 639-3 code, shortened to ell"
 fineweb2,code,emi,emi,code
+fineweb2,code,emi_Latn,emi,"code, shortened to emi"
 fineweb2,code,eml,egl,crosswalk.csv
+fineweb2,code,eml_Latn,egl,"crosswalk.csv, shortened to eml"
 fineweb2,code,emp,emp,code
+fineweb2,code,emp_Latn,emp,"code, shortened to emp"
 fineweb2,code,en,en,code
 fineweb2,code,enb,enb,code
+fineweb2,code,enb_Latn,enb,"code, shortened to enb"
+fineweb2,code,eng,en,ISO 639-3 code
 fineweb2,code,enl,enl,code
+fineweb2,code,enl_Latn,enl,"code, shortened to enl"
 fineweb2,code,enm,,not matched
+fineweb2,code,enm_Latn,,not matched
 fineweb2,code,enq,enq,code
+fineweb2,code,enq_Latn,enq,"code, shortened to enq"
 fineweb2,code,enx,enx,code
+fineweb2,code,enx_Latn,enx,"code, shortened to enx"
 fineweb2,code,eo,eo,code
 fineweb2,code,epo,eo,ISO 639-3 code
+fineweb2,code,epo_Latn,eo,"ISO 639-3 code, shortened to epo"
 fineweb2,code,eri,eri,code
+fineweb2,code,eri_Latn,eri,"code, shortened to eri"
 fineweb2,code,es,es,code
 fineweb2,code,ese,ese,code
+fineweb2,code,ese_Latn,ese,"code, shortened to ese"
 fineweb2,code,esi,esi,code
+fineweb2,code,esi_Latn,esi,"code, shortened to esi"
 fineweb2,code,esk,esk,code
+fineweb2,code,esk_Latn,esk,"code, shortened to esk"
 fineweb2,code,ess,ess,code
+fineweb2,code,ess_Latn,ess,"code, shortened to ess"
 fineweb2,code,esu,esu,code
+fineweb2,code,esu_Latn,esu,"code, shortened to esu"
 fineweb2,code,et,et,code
 fineweb2,code,eto,eto,code
+fineweb2,code,eto_Latn,eto,"code, shortened to eto"
 fineweb2,code,etr,etr,code
+fineweb2,code,etr_Latn,etr,"code, shortened to etr"
 fineweb2,code,etu,etu,code
+fineweb2,code,etu_Latn,etu,"code, shortened to etu"
 fineweb2,code,eu,eu,code
 fineweb2,code,eus,eu,ISO 639-3 code
+fineweb2,code,eus_Latn,eu,"ISO 639-3 code, shortened to eus"
 fineweb2,code,eve,eve,code
+fineweb2,code,eve_Cyrl,eve,"code, shortened to eve"
 fineweb2,code,ewe,ee,ISO 639-3 code
+fineweb2,code,ewe_Latn,ee,"ISO 639-3 code, shortened to ewe"
 fineweb2,code,ewo,ewo,code
+fineweb2,code,ewo_Latn,ewo,"code, shortened to ewo"
 fineweb2,code,ext,ext,code
+fineweb2,code,ext_Latn,ext,"code, shortened to ext"
 fineweb2,code,eza,eza,code
+fineweb2,code,eza_Latn,eza,"code, shortened to eza"
 fineweb2,code,fa,fa,code
 fineweb2,code,faa,faa,code
+fineweb2,code,faa_Latn,faa,"code, shortened to faa"
 fineweb2,code,fad,fad,code
+fineweb2,code,fad_Latn,fad,"code, shortened to fad"
 fineweb2,code,fai,fai,code
+fineweb2,code,fai_Latn,fai,"code, shortened to fai"
 fineweb2,code,fal,fal,code
+fineweb2,code,fal_Latn,fal,"code, shortened to fal"
 fineweb2,code,fan,fan,code
+fineweb2,code,fan_Latn,fan,"code, shortened to fan"
 fineweb2,code,fao,fo,ISO 639-3 code
+fineweb2,code,fao_Latn,fo,"ISO 639-3 code, shortened to fao"
 fineweb2,code,far,far,code
+fineweb2,code,far_Latn,far,"code, shortened to far"
 fineweb2,code,fas,fa,ISO 639-3 code
+fineweb2,code,fas_Arab,fa,"ISO 639-3 code, shortened to fas"
 fineweb2,code,fat,fat,code
+fineweb2,code,fat_Latn,fat,"code, shortened to fat"
 fineweb2,code,ffm,ffm,code
+fineweb2,code,ffm_Latn,ffm,"code, shortened to ffm"
 fineweb2,code,fi,fi,code
 fineweb2,code,fij,fj,ISO 639-3 code
+fineweb2,code,fij_Latn,fj,"ISO 639-3 code, shortened to fij"
 fineweb2,code,fil,fil,code
+fineweb2,code,fil_Latn,fil,"code, shortened to fil"
 fineweb2,code,fin,fi,ISO 639-3 code
+fineweb2,code,fin_Latn,fi,"ISO 639-3 code, shortened to fin"
 fineweb2,code,fit,fit,code
+fineweb2,code,fit_Latn,fit,"code, shortened to fit"
 fineweb2,code,fj,fj,code
 fineweb2,code,fkv,fkv,code
+fineweb2,code,fkv_Latn,fkv,"code, shortened to fkv"
 fineweb2,code,fmu,fmu,code
+fineweb2,code,fmu_Deva,fmu,"code, shortened to fmu"
 fineweb2,code,fo,fo,code
 fineweb2,code,fon,fon,code
+fineweb2,code,fon_Latn,fon,"code, shortened to fon"
 fineweb2,code,for,for,code
+fineweb2,code,for_Latn,for,"code, shortened to for"
 fineweb2,code,fr,fr,code
 fineweb2,code,fra,fr,ISO 639-3 code
+fineweb2,code,fra_Latn,fr,"ISO 639-3 code, shortened to fra"
 fineweb2,code,frd,frd,code
+fineweb2,code,frd_Latn,frd,"code, shortened to frd"
 fineweb2,code,fro,,not matched
+fineweb2,code,fro_Latn,,not matched
 fineweb2,code,frp,frp,code
+fineweb2,code,frp_Latn,frp,"code, shortened to frp"
 fineweb2,code,frr,frr,code
+fineweb2,code,frr_Latn,frr,"code, shortened to frr"
 fineweb2,code,fry,fy,ISO 639-3 code
+fineweb2,code,fry_Latn,fy,"ISO 639-3 code, shortened to fry"
 fineweb2,code,fub,fub,code
+fineweb2,code,fub_Latn,fub,"code, shortened to fub"
 fineweb2,code,fud,fud,code
+fineweb2,code,fud_Latn,fud,"code, shortened to fud"
 fineweb2,code,fue,fue,code
+fineweb2,code,fue_Latn,fue,"code, shortened to fue"
 fineweb2,code,fuf,fuf,code
+fineweb2,code,fuf_Latn,fuf,"code, shortened to fuf"
 fineweb2,code,fuh,fuh,code
+fineweb2,code,fuh_Latn,fuh,"code, shortened to fuh"
 fineweb2,code,fuq,fuq,code
+fineweb2,code,fuq_Latn,fuq,"code, shortened to fuq"
 fineweb2,code,fur,fur,code
+fineweb2,code,fur_Latn,fur,"code, shortened to fur"
 fineweb2,code,fuv,fuv,code
+fineweb2,code,fuv_Arab,fuv,"code, shortened to fuv"
+fineweb2,code,fuv_Latn,fuv,"code, shortened to fuv"
 fineweb2,code,ga,ga,code
 fineweb2,code,gaa,gaa,code
+fineweb2,code,gaa_Latn,gaa,"code, shortened to gaa"
 fineweb2,code,gag,gag,code
+fineweb2,code,gag_Cyrl,gag,"code, shortened to gag"
+fineweb2,code,gag_Latn,gag,"code, shortened to gag"
 fineweb2,code,gah,gah,code
+fineweb2,code,gah_Latn,gah,"code, shortened to gah"
 fineweb2,code,gai,gai,code
+fineweb2,code,gai_Latn,gai,"code, shortened to gai"
 fineweb2,code,gam,gam,code
+fineweb2,code,gam_Latn,gam,"code, shortened to gam"
 fineweb2,code,gaw,gaw,code
+fineweb2,code,gaw_Latn,gaw,"code, shortened to gaw"
 fineweb2,code,gaz,om,member scored with its macrolanguage
+fineweb2,code,gaz_Latn,om,"member scored with its macrolanguage, shortened to gaz"
 fineweb2,code,gbi,gbi,code
+fineweb2,code,gbi_Latn,gbi,"code, shortened to gbi"
 fineweb2,code,gbo,gbo,code
+fineweb2,code,gbo_Latn,gbo,"code, shortened to gbo"
 fineweb2,code,gbr,gbr,code
+fineweb2,code,gbr_Latn,gbr,"code, shortened to gbr"
 fineweb2,code,gcf,gcf,code
+fineweb2,code,gcf_Latn,gcf,"code, shortened to gcf"
 fineweb2,code,gcr,gcr,code
+fineweb2,code,gcr_Latn,gcr,"code, shortened to gcr"
 fineweb2,code,gd,gd,code
 fineweb2,code,gde,gde,code
+fineweb2,code,gde_Latn,gde,"code, shortened to gde"
 fineweb2,code,gdg,gdg,code
+fineweb2,code,gdg_Latn,gdg,"code, shortened to gdg"
 fineweb2,code,gdn,gdn,code
+fineweb2,code,gdn_Latn,gdn,"code, shortened to gdn"
 fineweb2,code,gdr,gdr,code
+fineweb2,code,gdr_Latn,gdr,"code, shortened to gdr"
 fineweb2,code,geb,geb,code
+fineweb2,code,geb_Latn,geb,"code, shortened to geb"
 fineweb2,code,gej,gej,code
+fineweb2,code,gej_Latn,gej,"code, shortened to gej"
 fineweb2,code,gfk,gfk,code
+fineweb2,code,gfk_Latn,gfk,"code, shortened to gfk"
 fineweb2,code,ghs,ghs,code
+fineweb2,code,ghs_Latn,ghs,"code, shortened to ghs"
 fineweb2,code,gid,gid,code
+fineweb2,code,gid_Latn,gid,"code, shortened to gid"
 fineweb2,code,gil,gil,code
+fineweb2,code,gil_Latn,gil,"code, shortened to gil"
 fineweb2,code,giz,giz,code
+fineweb2,code,giz_Latn,giz,"code, shortened to giz"
 fineweb2,code,gjn,gjn,code
+fineweb2,code,gjn_Latn,gjn,"code, shortened to gjn"
 fineweb2,code,gkn,gkn,code
+fineweb2,code,gkn_Latn,gkn,"code, shortened to gkn"
 fineweb2,code,gl,gl,code
 fineweb2,code,gla,gd,ISO 639-3 code
+fineweb2,code,gla_Latn,gd,"ISO 639-3 code, shortened to gla"
 fineweb2,code,gle,ga,ISO 639-3 code
+fineweb2,code,gle_Latn,ga,"ISO 639-3 code, shortened to gle"
 fineweb2,code,glg,gl,ISO 639-3 code
+fineweb2,code,glg_Latn,gl,"ISO 639-3 code, shortened to glg"
 fineweb2,code,glk,glk,code
+fineweb2,code,glk_Arab,glk,"code, shortened to glk"
 fineweb2,code,glv,gv,ISO 639-3 code
+fineweb2,code,glv_Latn,gv,"ISO 639-3 code, shortened to glv"
 fineweb2,code,gmh,,not matched
+fineweb2,code,gmh_Latn,,not matched
 fineweb2,code,gmv,gmv,code
+fineweb2,code,gmv_Ethi,gmv,"code, shortened to gmv"
+fineweb2,code,gmv_Latn,gmv,"code, shortened to gmv"
 fineweb2,code,gn,gn,code
 fineweb2,code,gna,gna,code
+fineweb2,code,gna_Latn,gna,"code, shortened to gna"
 fineweb2,code,gnb,gnb,code
+fineweb2,code,gnb_Latn,gnb,"code, shortened to gnb"
 fineweb2,code,gnd,gnd,code
+fineweb2,code,gnd_Latn,gnd,"code, shortened to gnd"
 fineweb2,code,gng,gng,code
+fineweb2,code,gng_Latn,gng,"code, shortened to gng"
 fineweb2,code,gnn,gnn,code
+fineweb2,code,gnn_Latn,gnn,"code, shortened to gnn"
 fineweb2,code,gnw,gnw,code
+fineweb2,code,gnw_Latn,gnw,"code, shortened to gnw"
 fineweb2,code,goa,goa,code
+fineweb2,code,goa_Latn,goa,"code, shortened to goa"
 fineweb2,code,gof,gof,code
+fineweb2,code,gof_Ethi,gof,"code, shortened to gof"
+fineweb2,code,gof_Latn,gof,"code, shortened to gof"
 fineweb2,code,gog,gog,code
+fineweb2,code,gog_Latn,gog,"code, shortened to gog"
 fineweb2,code,goh,,not matched
+fineweb2,code,goh_Latn,,not matched
 fineweb2,code,gom,gom,code
+fineweb2,code,gom_Deva,gom,"code, shortened to gom"
+fineweb2,code,gom_Latn,gom,"code, shortened to gom"
 fineweb2,code,gor,gor,code
+fineweb2,code,gor_Latn,gor,"code, shortened to gor"
 fineweb2,code,gos,gos,code
+fineweb2,code,gos_Latn,gos,"code, shortened to gos"
 fineweb2,code,got,,not matched
+fineweb2,code,got_Goth,,not matched
 fineweb2,code,gqr,gqr,code
+fineweb2,code,gqr_Latn,gqr,"code, shortened to gqr"
 fineweb2,code,grc,,not matched
+fineweb2,code,grc_Grek,,not matched
 fineweb2,code,grt,grt,code
+fineweb2,code,grt_Beng,grt,"code, shortened to grt"
 fineweb2,code,gso,gso,code
+fineweb2,code,gso_Latn,gso,"code, shortened to gso"
 fineweb2,code,gsw,gsw,code
+fineweb2,code,gsw_Latn,gsw,"code, shortened to gsw"
 fineweb2,code,gu,gu,code
 fineweb2,code,gub,gub,code
+fineweb2,code,gub_Latn,gub,"code, shortened to gub"
 fineweb2,code,guc,guc,code
+fineweb2,code,guc_Latn,guc,"code, shortened to guc"
 fineweb2,code,gud,gud,code
+fineweb2,code,gud_Latn,gud,"code, shortened to gud"
 fineweb2,code,gug,gn,member scored with its macrolanguage
+fineweb2,code,gug_Latn,gn,"member scored with its macrolanguage, shortened to gug"
 fineweb2,code,guh,guh,code
+fineweb2,code,guh_Latn,guh,"code, shortened to guh"
 fineweb2,code,gui,gui,code
+fineweb2,code,gui_Latn,gui,"code, shortened to gui"
 fineweb2,code,guj,gu,ISO 639-3 code
+fineweb2,code,guj_Gujr,gu,"ISO 639-3 code, shortened to guj"
+fineweb2,code,guj_Latn,gu,"ISO 639-3 code, shortened to guj"
 fineweb2,code,guk,guk,code
+fineweb2,code,guk_Ethi,guk,"code, shortened to guk"
 fineweb2,code,gul,gul,code
+fineweb2,code,gul_Latn,gul,"code, shortened to gul"
 fineweb2,code,gum,gum,code
+fineweb2,code,gum_Latn,gum,"code, shortened to gum"
 fineweb2,code,gun,gun,code
+fineweb2,code,gun_Latn,gun,"code, shortened to gun"
 fineweb2,code,guo,guo,code
+fineweb2,code,guo_Latn,guo,"code, shortened to guo"
 fineweb2,code,guq,guq,code
+fineweb2,code,guq_Latn,guq,"code, shortened to guq"
 fineweb2,code,gur,gur,code
+fineweb2,code,gur_Latn,gur,"code, shortened to gur"
 fineweb2,code,guu,guu,code
+fineweb2,code,guu_Latn,guu,"code, shortened to guu"
 fineweb2,code,guw,guw,code
+fineweb2,code,guw_Latn,guw,"code, shortened to guw"
 fineweb2,code,gux,gux,code
+fineweb2,code,gux_Latn,gux,"code, shortened to gux"
 fineweb2,code,guz,guz,code
+fineweb2,code,guz_Latn,guz,"code, shortened to guz"
 fineweb2,code,gvc,gvc,code
+fineweb2,code,gvc_Latn,gvc,"code, shortened to gvc"
 fineweb2,code,gvf,gvf,code
+fineweb2,code,gvf_Latn,gvf,"code, shortened to gvf"
 fineweb2,code,gvl,gvl,code
+fineweb2,code,gvl_Latn,gvl,"code, shortened to gvl"
 fineweb2,code,gvn,gvn,code
+fineweb2,code,gvn_Latn,gvn,"code, shortened to gvn"
 fineweb2,code,gwi,gwi,code
+fineweb2,code,gwi_Latn,gwi,"code, shortened to gwi"
 fineweb2,code,gwr,gwr,code
+fineweb2,code,gwr_Latn,gwr,"code, shortened to gwr"
 fineweb2,code,gya,gya,code
+fineweb2,code,gya_Latn,gya,"code, shortened to gya"
 fineweb2,code,gym,gym,code
+fineweb2,code,gym_Latn,gym,"code, shortened to gym"
 fineweb2,code,gyr,gyr,code
+fineweb2,code,gyr_Latn,gyr,"code, shortened to gyr"
 fineweb2,code,ha,ha,code
 fineweb2,code,hac,hac,code
+fineweb2,code,hac_Arab,hac,"code, shortened to hac"
 fineweb2,code,hae,hae,code
+fineweb2,code,hae_Latn,hae,"code, shortened to hae"
 fineweb2,code,hag,hag,code
+fineweb2,code,hag_Latn,hag,"code, shortened to hag"
 fineweb2,code,hak,hak,code
+fineweb2,code,hak_Hani,hak,"code, shortened to hak"
+fineweb2,code,hak_Latn,hak,"code, shortened to hak"
 fineweb2,code,hat,ht,ISO 639-3 code
+fineweb2,code,hat_Latn,ht,"ISO 639-3 code, shortened to hat"
 fineweb2,code,hau,ha,ISO 639-3 code
+fineweb2,code,hau_Latn,ha,"ISO 639-3 code, shortened to hau"
 fineweb2,code,hav,hav,code
+fineweb2,code,hav_Latn,hav,"code, shortened to hav"
 fineweb2,code,haw,haw,code
+fineweb2,code,haw_Latn,haw,"code, shortened to haw"
 fineweb2,code,hay,hay,code
+fineweb2,code,hay_Latn,hay,"code, shortened to hay"
 fineweb2,code,hbo,,not matched
+fineweb2,code,hbo_Hebr,,not matched
 fineweb2,code,hch,hch,code
+fineweb2,code,hch_Latn,hch,"code, shortened to hch"
 fineweb2,code,he,he,code
 fineweb2,code,heb,he,ISO 639-3 code
+fineweb2,code,heb_Hebr,he,"ISO 639-3 code, shortened to heb"
 fineweb2,code,heg,heg,code
+fineweb2,code,heg_Latn,heg,"code, shortened to heg"
 fineweb2,code,heh,heh,code
+fineweb2,code,heh_Latn,heh,"code, shortened to heh"
 fineweb2,code,her,hz,ISO 639-3 code
+fineweb2,code,her_Latn,hz,"ISO 639-3 code, shortened to her"
 fineweb2,code,hi,hi,code
 fineweb2,code,hif,hif,code
+fineweb2,code,hif_Latn,hif,"code, shortened to hif"
 fineweb2,code,hig,hig,code
+fineweb2,code,hig_Latn,hig,"code, shortened to hig"
 fineweb2,code,hil,hil,code
+fineweb2,code,hil_Latn,hil,"code, shortened to hil"
 fineweb2,code,hin,hi,ISO 639-3 code
+fineweb2,code,hin_Deva,hi,"ISO 639-3 code, shortened to hin"
+fineweb2,code,hin_Latn,hi,"ISO 639-3 code, shortened to hin"
 fineweb2,code,hix,hix,code
+fineweb2,code,hix_Latn,hix,"code, shortened to hix"
 fineweb2,code,hla,hla,code
+fineweb2,code,hla_Latn,hla,"code, shortened to hla"
+fineweb2,code,hlt,hlt,code
 fineweb2,code,hmo,ho,ISO 639-3 code
+fineweb2,code,hmo_Latn,ho,"ISO 639-3 code, shortened to hmo"
 fineweb2,code,hmr,hmr,code
+fineweb2,code,hmr_Latn,hmr,"code, shortened to hmr"
 fineweb2,code,hne,hne,code
+fineweb2,code,hne_Deva,hne,"code, shortened to hne"
 fineweb2,code,hnj,hnj,code
+fineweb2,code,hnj_Latn,hnj,"code, shortened to hnj"
 fineweb2,code,hnn,hnn,code
+fineweb2,code,hnn_Latn,hnn,"code, shortened to hnn"
 fineweb2,code,hns,hns,code
+fineweb2,code,hns_Latn,hns,"code, shortened to hns"
 fineweb2,code,hop,hop,code
+fineweb2,code,hop_Latn,hop,"code, shortened to hop"
 fineweb2,code,hot,hot,code
+fineweb2,code,hot_Latn,hot,"code, shortened to hot"
 fineweb2,code,hr,hr,code
 fineweb2,code,hra,hra,code
+fineweb2,code,hra_Latn,hra,"code, shortened to hra"
 fineweb2,code,hrv,hr,ISO 639-3 code
+fineweb2,code,hrv_Latn,hr,"ISO 639-3 code, shortened to hrv"
 fineweb2,code,hrx,hrx,code
+fineweb2,code,hrx_Latn,hrx,"code, shortened to hrx"
 fineweb2,code,hsb,hsb,code
+fineweb2,code,hsb_Latn,hsb,"code, shortened to hsb"
 fineweb2,code,ht,ht,code
 fineweb2,code,hto,hto,code
+fineweb2,code,hto_Latn,hto,"code, shortened to hto"
 fineweb2,code,hu,hu,code
 fineweb2,code,hub,hub,code
+fineweb2,code,hub_Latn,hub,"code, shortened to hub"
 fineweb2,code,hui,hui,code
+fineweb2,code,hui_Latn,hui,"code, shortened to hui"
 fineweb2,code,hun,hu,ISO 639-3 code
+fineweb2,code,hun_Latn,hu,"ISO 639-3 code, shortened to hun"
 fineweb2,code,hus,hus,code
+fineweb2,code,hus_Latn,hus,"code, shortened to hus"
 fineweb2,code,huu,huu,code
+fineweb2,code,huu_Latn,huu,"code, shortened to huu"
 fineweb2,code,huv,huv,code
+fineweb2,code,huv_Latn,huv,"code, shortened to huv"
 fineweb2,code,hvn,hvn,code
+fineweb2,code,hvn_Latn,hvn,"code, shortened to hvn"
 fineweb2,code,hwc,hwc,code
+fineweb2,code,hwc_Latn,hwc,"code, shortened to hwc"
 fineweb2,code,hy,hy,code
 fineweb2,code,hye,hy,ISO 639-3 code
+fineweb2,code,hye_Armn,hy,"ISO 639-3 code, shortened to hye"
 fineweb2,code,hyw,hyw,code
+fineweb2,code,hyw_Armn,hyw,"code, shortened to hyw"
 fineweb2,code,ian,ian,code
+fineweb2,code,ian_Latn,ian,"code, shortened to ian"
 fineweb2,code,iba,iba,code
+fineweb2,code,iba_Latn,iba,"code, shortened to iba"
 fineweb2,code,ibg,ibg,code
+fineweb2,code,ibg_Latn,ibg,"code, shortened to ibg"
 fineweb2,code,ibo,ig,ISO 639-3 code
+fineweb2,code,ibo_Latn,ig,"ISO 639-3 code, shortened to ibo"
 fineweb2,code,icr,icr,code
+fineweb2,code,icr_Latn,icr,"code, shortened to icr"
 fineweb2,code,id,id,code
 fineweb2,code,ido,,not matched
+fineweb2,code,ido_Latn,,not matched
 fineweb2,code,idu,idu,code
+fineweb2,code,idu_Latn,idu,"code, shortened to idu"
 fineweb2,code,ifa,ifa,code
+fineweb2,code,ifa_Latn,ifa,"code, shortened to ifa"
 fineweb2,code,ifb,ifb,code
+fineweb2,code,ifb_Latn,ifb,"code, shortened to ifb"
 fineweb2,code,ife,ife,code
+fineweb2,code,ife_Latn,ife,"code, shortened to ife"
 fineweb2,code,ifk,ifk,code
+fineweb2,code,ifk_Latn,ifk,"code, shortened to ifk"
 fineweb2,code,ifu,ifu,code
+fineweb2,code,ifu_Latn,ifu,"code, shortened to ifu"
 fineweb2,code,ify,ify,code
+fineweb2,code,ify_Latn,ify,"code, shortened to ify"
 fineweb2,code,ig,ig,code
 fineweb2,code,ige,ige,code
+fineweb2,code,ige_Latn,ige,"code, shortened to ige"
 fineweb2,code,ign,ign,code
+fineweb2,code,ign_Latn,ign,"code, shortened to ign"
 fineweb2,code,ike,iu,member scored with its macrolanguage
+fineweb2,code,ike_Cans,iu,"member scored with its macrolanguage, shortened to ike"
 fineweb2,code,ikk,ikk,code
+fineweb2,code,ikk_Latn,ikk,"code, shortened to ikk"
 fineweb2,code,ikt,ikt,code
+fineweb2,code,ikt_Latn,ikt,"code, shortened to ikt"
 fineweb2,code,ikw,ikw,code
+fineweb2,code,ikw_Latn,ikw,"code, shortened to ikw"
 fineweb2,code,ilb,ilb,code
-fineweb2,code,ile,,not matched
+fineweb2,code,ilb_Latn,ilb,"code, shortened to ilb"
+fineweb2,code,ile_Latn,,not matched
 fineweb2,code,ilo,ilo,code
+fineweb2,code,ilo_Latn,ilo,"code, shortened to ilo"
 fineweb2,code,imo,imo,code
+fineweb2,code,imo_Latn,imo,"code, shortened to imo"
 fineweb2,code,ina,,not matched
+fineweb2,code,ina_Latn,,not matched
 fineweb2,code,inb,inb,code
+fineweb2,code,inb_Latn,inb,"code, shortened to inb"
 fineweb2,code,ind,id,ISO 639-3 code
+fineweb2,code,ind_Latn,id,"ISO 639-3 code, shortened to ind"
 fineweb2,code,inh,inh,code
+fineweb2,code,inh_Cyrl,inh,"code, shortened to inh"
 fineweb2,code,ino,ino,code
+fineweb2,code,ino_Latn,ino,"code, shortened to ino"
 fineweb2,code,iou,iou,code
+fineweb2,code,iou_Latn,iou,"code, shortened to iou"
 fineweb2,code,ipi,ipi,code
+fineweb2,code,ipi_Latn,ipi,"code, shortened to ipi"
 fineweb2,code,iqw,iqw,code
+fineweb2,code,iqw_Latn,iqw,"code, shortened to iqw"
 fineweb2,code,iri,iri,code
+fineweb2,code,iri_Latn,iri,"code, shortened to iri"
 fineweb2,code,irk,irk,code
+fineweb2,code,irk_Latn,irk,"code, shortened to irk"
 fineweb2,code,iry,iry,code
+fineweb2,code,iry_Latn,iry,"code, shortened to iry"
 fineweb2,code,is,is,code
 fineweb2,code,isd,isd,code
+fineweb2,code,isd_Latn,isd,"code, shortened to isd"
 fineweb2,code,ish,ish,code
+fineweb2,code,ish_Latn,ish,"code, shortened to ish"
 fineweb2,code,isl,is,ISO 639-3 code
+fineweb2,code,isl_Latn,is,"ISO 639-3 code, shortened to isl"
 fineweb2,code,iso,iso,code
+fineweb2,code,iso_Latn,iso,"code, shortened to iso"
 fineweb2,code,it,it,code
 fineweb2,code,ita,it,ISO 639-3 code
+fineweb2,code,ita_Latn,it,"ISO 639-3 code, shortened to ita"
+fineweb2,code,itl,itl,code
 fineweb2,code,itv,itv,code
+fineweb2,code,itv_Latn,itv,"code, shortened to itv"
 fineweb2,code,ium,ium,code
+fineweb2,code,ium_Latn,ium,"code, shortened to ium"
 fineweb2,code,ivb,ivb,code
+fineweb2,code,ivb_Latn,ivb,"code, shortened to ivb"
 fineweb2,code,ivv,ivv,code
+fineweb2,code,ivv_Latn,ivv,"code, shortened to ivv"
 fineweb2,code,iws,iws,code
+fineweb2,code,iws_Latn,iws,"code, shortened to iws"
 fineweb2,code,ixl,ixl,code
+fineweb2,code,ixl_Latn,ixl,"code, shortened to ixl"
 fineweb2,code,izr,izr,code
+fineweb2,code,izr_Latn,izr,"code, shortened to izr"
 fineweb2,code,izz,izz,code
+fineweb2,code,izz_Latn,izz,"code, shortened to izz"
 fineweb2,code,jaa,jaa,code
+fineweb2,code,jaa_Latn,jaa,"code, shortened to jaa"
 fineweb2,code,jac,jac,code
+fineweb2,code,jac_Latn,jac,"code, shortened to jac"
 fineweb2,code,jae,jae,code
+fineweb2,code,jae_Latn,jae,"code, shortened to jae"
 fineweb2,code,jam,jam,code
+fineweb2,code,jam_Latn,jam,"code, shortened to jam"
 fineweb2,code,jav,jv,ISO 639-3 code
+fineweb2,code,jav_Latn,jv,"ISO 639-3 code, shortened to jav"
 fineweb2,code,jbo,,not matched
+fineweb2,code,jbo_Latn,,not matched
 fineweb2,code,jbu,jbu,code
+fineweb2,code,jbu_Latn,jbu,"code, shortened to jbu"
 fineweb2,code,jic,jic,code
+fineweb2,code,jic_Latn,jic,"code, shortened to jic"
 fineweb2,code,jiv,jiv,code
+fineweb2,code,jiv_Latn,jiv,"code, shortened to jiv"
 fineweb2,code,jmc,jmc,code
+fineweb2,code,jmc_Latn,jmc,"code, shortened to jmc"
 fineweb2,code,jpn,ja,ISO 639-3 code
+fineweb2,code,jpn_Jpan,ja,"ISO 639-3 code, shortened to jpn"
 fineweb2,code,jra,jra,code
+fineweb2,code,jra_Latn,jra,"code, shortened to jra"
 fineweb2,code,jun,jun,code
+fineweb2,code,jun_Orya,jun,"code, shortened to jun"
 fineweb2,code,jv,jv,code
 fineweb2,code,jvn,jvn,code
+fineweb2,code,jvn_Latn,jvn,"code, shortened to jvn"
 fineweb2,code,ka,ka,code
 fineweb2,code,kaa,kaa,code
+fineweb2,code,kaa_Cyrl,kaa,"code, shortened to kaa"
+fineweb2,code,kaa_Latn,kaa,"code, shortened to kaa"
 fineweb2,code,kab,kab,code
+fineweb2,code,kab_Latn,kab,"code, shortened to kab"
 fineweb2,code,kac,kac,code
+fineweb2,code,kac_Latn,kac,"code, shortened to kac"
 fineweb2,code,kak,kak,code
+fineweb2,code,kak_Latn,kak,"code, shortened to kak"
 fineweb2,code,kal,kl,ISO 639-3 code
+fineweb2,code,kal_Latn,kl,"ISO 639-3 code, shortened to kal"
 fineweb2,code,kam,kam,code
+fineweb2,code,kam_Latn,kam,"code, shortened to kam"
 fineweb2,code,kan,kn,ISO 639-3 code
+fineweb2,code,kan_Knda,kn,"ISO 639-3 code, shortened to kan"
+fineweb2,code,kan_Latn,kn,"ISO 639-3 code, shortened to kan"
 fineweb2,code,kao,kao,code
+fineweb2,code,kao_Latn,kao,"code, shortened to kao"
 fineweb2,code,kaq,kaq,code
+fineweb2,code,kaq_Latn,kaq,"code, shortened to kaq"
 fineweb2,code,kas,ks,ISO 639-3 code
+fineweb2,code,kas_Arab,ks,"ISO 639-3 code, shortened to kas"
+fineweb2,code,kas_Deva,ks,"ISO 639-3 code, shortened to kas"
+fineweb2,code,kas_Latn,ks,"ISO 639-3 code, shortened to kas"
 fineweb2,code,kat,ka,ISO 639-3 code
+fineweb2,code,kat_Geor,ka,"ISO 639-3 code, shortened to kat"
 fineweb2,code,kaz,kk,ISO 639-3 code
+fineweb2,code,kaz_Cyrl,kk,"ISO 639-3 code, shortened to kaz"
 fineweb2,code,kbc,kbc,code
+fineweb2,code,kbc_Latn,kbc,"code, shortened to kbc"
 fineweb2,code,kbd,kbd,code
+fineweb2,code,kbd_Cyrl,kbd,"code, shortened to kbd"
 fineweb2,code,kbh,kbh,code
+fineweb2,code,kbh_Latn,kbh,"code, shortened to kbh"
 fineweb2,code,kbm,kbm,code
+fineweb2,code,kbm_Latn,kbm,"code, shortened to kbm"
 fineweb2,code,kbo,kbo,code
+fineweb2,code,kbo_Latn,kbo,"code, shortened to kbo"
 fineweb2,code,kbp,kbp,code
+fineweb2,code,kbp_Latn,kbp,"code, shortened to kbp"
 fineweb2,code,kbq,kbq,code
+fineweb2,code,kbq_Latn,kbq,"code, shortened to kbq"
 fineweb2,code,kbr,kbr,code
+fineweb2,code,kbr_Latn,kbr,"code, shortened to kbr"
 fineweb2,code,kby,kby,code
+fineweb2,code,kby_Latn,kby,"code, shortened to kby"
 fineweb2,code,kca,kca,code
+fineweb2,code,kca_Cyrl,kca,"code, shortened to kca"
 fineweb2,code,kcg,kcg,code
+fineweb2,code,kcg_Latn,kcg,"code, shortened to kcg"
 fineweb2,code,kck,kck,code
+fineweb2,code,kck_Latn,kck,"code, shortened to kck"
 fineweb2,code,kdc,kdc,code
+fineweb2,code,kdc_Latn,kdc,"code, shortened to kdc"
 fineweb2,code,kde,kde,code
+fineweb2,code,kde_Latn,kde,"code, shortened to kde"
 fineweb2,code,kdh,kdh,code
+fineweb2,code,kdh_Latn,kdh,"code, shortened to kdh"
 fineweb2,code,kdi,kdi,code
+fineweb2,code,kdi_Latn,kdi,"code, shortened to kdi"
 fineweb2,code,kdj,kdj,code
+fineweb2,code,kdj_Latn,kdj,"code, shortened to kdj"
 fineweb2,code,kdl,kdl,code
+fineweb2,code,kdl_Latn,kdl,"code, shortened to kdl"
+fineweb2,code,kdp,kdp,code
 fineweb2,code,kdr,kdr,code
+fineweb2,code,kdr_Latn,kdr,"code, shortened to kdr"
 fineweb2,code,kea,kea,code
+fineweb2,code,kea_Latn,kea,"code, shortened to kea"
 fineweb2,code,kei,kei,code
+fineweb2,code,kei_Latn,kei,"code, shortened to kei"
 fineweb2,code,kek,kek,code
+fineweb2,code,kek_Latn,kek,"code, shortened to kek"
 fineweb2,code,ken,ken,code
+fineweb2,code,ken_Latn,ken,"code, shortened to ken"
 fineweb2,code,keo,keo,code
+fineweb2,code,keo_Latn,keo,"code, shortened to keo"
 fineweb2,code,ker,ker,code
+fineweb2,code,ker_Latn,ker,"code, shortened to ker"
 fineweb2,code,kew,kew,code
+fineweb2,code,kew_Latn,kew,"code, shortened to kew"
+fineweb2,code,kex,kex,code
 fineweb2,code,kez,kez,code
+fineweb2,code,kez_Latn,kez,"code, shortened to kez"
 fineweb2,code,kff,kff,code
+fineweb2,code,kff_Telu,kff,"code, shortened to kff"
 fineweb2,code,kgf,kgf,code
+fineweb2,code,kgf_Latn,kgf,"code, shortened to kgf"
 fineweb2,code,kgk,kgk,code
+fineweb2,code,kgk_Latn,kgk,"code, shortened to kgk"
 fineweb2,code,kgp,kgp,code
+fineweb2,code,kgp_Latn,kgp,"code, shortened to kgp"
 fineweb2,code,kgr,kgr,code
+fineweb2,code,kgr_Latn,kgr,"code, shortened to kgr"
 fineweb2,code,kha,kha,code
+fineweb2,code,kha_Latn,kha,"code, shortened to kha"
 fineweb2,code,khk,mn,member scored with its macrolanguage
+fineweb2,code,khk_Cyrl,mn,"member scored with its macrolanguage, shortened to khk"
 fineweb2,code,khm,km,ISO 639-3 code
+fineweb2,code,khm_Khmr,km,"ISO 639-3 code, shortened to khm"
+fineweb2,code,khq,khq,code
 fineweb2,code,khs,khs,code
+fineweb2,code,khs_Latn,khs,"code, shortened to khs"
 fineweb2,code,khz,khz,code
+fineweb2,code,khz_Latn,khz,"code, shortened to khz"
 fineweb2,code,ki,ki,code
 fineweb2,code,kia,kia,code
+fineweb2,code,kia_Latn,kia,"code, shortened to kia"
 fineweb2,code,kij,kij,code
+fineweb2,code,kij_Latn,kij,"code, shortened to kij"
 fineweb2,code,kik,ki,ISO 639-3 code
+fineweb2,code,kik_Latn,ki,"ISO 639-3 code, shortened to kik"
 fineweb2,code,kin,rw,ISO 639-3 code
+fineweb2,code,kin_Latn,rw,"ISO 639-3 code, shortened to kin"
 fineweb2,code,kir,ky,ISO 639-3 code
+fineweb2,code,kir_Cyrl,ky,"ISO 639-3 code, shortened to kir"
 fineweb2,code,kiu,kiu,code
+fineweb2,code,kiu_Latn,kiu,"code, shortened to kiu"
 fineweb2,code,kix,kix,code
+fineweb2,code,kix_Latn,kix,"code, shortened to kix"
 fineweb2,code,kjb,kjb,code
+fineweb2,code,kjb_Latn,kjb,"code, shortened to kjb"
 fineweb2,code,kje,kje,code
+fineweb2,code,kje_Latn,kje,"code, shortened to kje"
 fineweb2,code,kjh,kjh,code
+fineweb2,code,kjh_Cyrl,kjh,"code, shortened to kjh"
 fineweb2,code,kjs,kjs,code
+fineweb2,code,kjs_Latn,kjs,"code, shortened to kjs"
 fineweb2,code,kk,kk,code
 fineweb2,code,kkc,kkc,code
+fineweb2,code,kkc_Latn,kkc,"code, shortened to kkc"
 fineweb2,code,kki,kki,code
+fineweb2,code,kki_Latn,kki,"code, shortened to kki"
 fineweb2,code,kkj,kkj,code
+fineweb2,code,kkj_Latn,kkj,"code, shortened to kkj"
 fineweb2,code,kkl,kkl,code
+fineweb2,code,kkl_Latn,kkl,"code, shortened to kkl"
 fineweb2,code,kle,kle,code
+fineweb2,code,kle_Deva,kle,"code, shortened to kle"
 fineweb2,code,klt,klt,code
+fineweb2,code,klt_Latn,klt,"code, shortened to klt"
 fineweb2,code,klv,klv,code
+fineweb2,code,klv_Latn,klv,"code, shortened to klv"
+fineweb2,code,kma,kma,code
 fineweb2,code,kmb,kmb,code
+fineweb2,code,kmb_Latn,kmb,"code, shortened to kmb"
+fineweb2,code,kmd,kmd,code
 fineweb2,code,kmg,kmg,code
+fineweb2,code,kmg_Latn,kmg,"code, shortened to kmg"
 fineweb2,code,kmh,kmh,code
+fineweb2,code,kmh_Latn,kmh,"code, shortened to kmh"
 fineweb2,code,kmk,kmk,code
+fineweb2,code,kmk_Latn,kmk,"code, shortened to kmk"
 fineweb2,code,kmm,kmm,code
+fineweb2,code,kmm_Latn,kmm,"code, shortened to kmm"
 fineweb2,code,kmo,kmo,code
+fineweb2,code,kmo_Latn,kmo,"code, shortened to kmo"
 fineweb2,code,kmr,ku,member scored with its macrolanguage
+fineweb2,code,kmr_Cyrl,ku,"member scored with its macrolanguage, shortened to kmr"
+fineweb2,code,kmr_Latn,ku,"member scored with its macrolanguage, shortened to kmr"
 fineweb2,code,kms,kms,code
+fineweb2,code,kms_Latn,kms,"code, shortened to kms"
 fineweb2,code,kmu,kmu,code
+fineweb2,code,kmu_Latn,kmu,"code, shortened to kmu"
 fineweb2,code,kmy,kmy,code
+fineweb2,code,kmy_Latn,kmy,"code, shortened to kmy"
 fineweb2,code,kn,kn,code
 fineweb2,code,knc,kr,member scored with its macrolanguage
+fineweb2,code,knc_Latn,kr,"member scored with its macrolanguage, shortened to knc"
 fineweb2,code,kne,kne,code
+fineweb2,code,kne_Latn,kne,"code, shortened to kne"
 fineweb2,code,knf,knf,code
+fineweb2,code,knf_Latn,knf,"code, shortened to knf"
 fineweb2,code,kng,kg,member scored with its macrolanguage
+fineweb2,code,kng_Latn,kg,"member scored with its macrolanguage, shortened to kng"
 fineweb2,code,knj,knj,code
+fineweb2,code,knj_Latn,knj,"code, shortened to knj"
 fineweb2,code,knk,knk,code
+fineweb2,code,knk_Latn,knk,"code, shortened to knk"
 fineweb2,code,kno,kno,code
+fineweb2,code,kno_Latn,kno,"code, shortened to kno"
 fineweb2,code,knv,knv,code
+fineweb2,code,knv_Latn,knv,"code, shortened to knv"
 fineweb2,code,knx,knx,code
+fineweb2,code,knx_Latn,knx,"code, shortened to knx"
 fineweb2,code,kny,kny,code
+fineweb2,code,kny_Latn,kny,"code, shortened to kny"
 fineweb2,code,ko,ko,code
 fineweb2,code,kog,kog,code
+fineweb2,code,kog_Latn,kog,"code, shortened to kog"
 fineweb2,code,koi,koi,code
+fineweb2,code,koi_Cyrl,koi,"code, shortened to koi"
 fineweb2,code,koo,koo,code
+fineweb2,code,koo_Latn,koo,"code, shortened to koo"
 fineweb2,code,kor,ko,ISO 639-3 code
+fineweb2,code,kor_Hang,ko,"ISO 639-3 code, shortened to kor"
 fineweb2,code,kos,kos,code
+fineweb2,code,kos_Latn,kos,"code, shortened to kos"
 fineweb2,code,kpe,xpe,"macrolanguage, to its most-spoken member"
+fineweb2,code,kpe_Latn,xpe,"macrolanguage, to its most-spoken member, shortened to kpe"
 fineweb2,code,kpf,kpf,code
+fineweb2,code,kpf_Latn,kpf,"code, shortened to kpf"
 fineweb2,code,kpg,kpg,code
+fineweb2,code,kpg_Latn,kpg,"code, shortened to kpg"
 fineweb2,code,kpj,kpj,code
+fineweb2,code,kpj_Latn,kpj,"code, shortened to kpj"
 fineweb2,code,kpq,kpq,code
+fineweb2,code,kpq_Latn,kpq,"code, shortened to kpq"
 fineweb2,code,kpr,kpr,code
+fineweb2,code,kpr_Latn,kpr,"code, shortened to kpr"
 fineweb2,code,kpv,kv,member scored with its macrolanguage
+fineweb2,code,kpv_Cyrl,kv,"member scored with its macrolanguage, shortened to kpv"
 fineweb2,code,kpw,kpw,code
+fineweb2,code,kpw_Latn,kpw,"code, shortened to kpw"
 fineweb2,code,kpx,kpx,code
+fineweb2,code,kpx_Latn,kpx,"code, shortened to kpx"
 fineweb2,code,kpz,kpz,code
+fineweb2,code,kpz_Latn,kpz,"code, shortened to kpz"
+fineweb2,code,kqa,kqa,code
 fineweb2,code,kqc,kqc,code
+fineweb2,code,kqc_Latn,kqc,"code, shortened to kqc"
 fineweb2,code,kqe,kqe,code
+fineweb2,code,kqe_Latn,kqe,"code, shortened to kqe"
 fineweb2,code,kqf,kqf,code
+fineweb2,code,kqf_Latn,kqf,"code, shortened to kqf"
 fineweb2,code,kql,kql,code
+fineweb2,code,kql_Latn,kql,"code, shortened to kql"
 fineweb2,code,kqn,kqn,code
+fineweb2,code,kqn_Latn,kqn,"code, shortened to kqn"
 fineweb2,code,kqo,kqo,code
+fineweb2,code,kqo_Latn,kqo,"code, shortened to kqo"
 fineweb2,code,kqp,kqp,code
+fineweb2,code,kqp_Latn,kqp,"code, shortened to kqp"
 fineweb2,code,kqs,kqs,code
+fineweb2,code,kqs_Latn,kqs,"code, shortened to kqs"
 fineweb2,code,kqw,kqw,code
+fineweb2,code,kqw_Latn,kqw,"code, shortened to kqw"
 fineweb2,code,kqy,kqy,code
+fineweb2,code,kqy_Ethi,kqy,"code, shortened to kqy"
 fineweb2,code,kr,kr,code
 fineweb2,code,krc,krc,code
+fineweb2,code,krc_Cyrl,krc,"code, shortened to krc"
 fineweb2,code,kri,kri,code
+fineweb2,code,kri_Latn,kri,"code, shortened to kri"
 fineweb2,code,krj,krj,code
+fineweb2,code,krj_Latn,krj,"code, shortened to krj"
 fineweb2,code,krl,krl,code
+fineweb2,code,krl_Latn,krl,"code, shortened to krl"
 fineweb2,code,kru,kru,code
+fineweb2,code,kru_Deva,kru,"code, shortened to kru"
 fineweb2,code,krx,krx,code
+fineweb2,code,krx_Latn,krx,"code, shortened to krx"
 fineweb2,code,ks,ks,code
 fineweb2,code,ksb,ksb,code
+fineweb2,code,ksb_Latn,ksb,"code, shortened to ksb"
 fineweb2,code,ksc,ksc,code
+fineweb2,code,ksc_Latn,ksc,"code, shortened to ksc"
 fineweb2,code,ksd,ksd,code
+fineweb2,code,ksd_Latn,ksd,"code, shortened to ksd"
 fineweb2,code,ksf,ksf,code
+fineweb2,code,ksf_Latn,ksf,"code, shortened to ksf"
 fineweb2,code,ksh,ksh,code
+fineweb2,code,ksh_Latn,ksh,"code, shortened to ksh"
 fineweb2,code,ksj,ksj,code
+fineweb2,code,ksj_Latn,ksj,"code, shortened to ksj"
 fineweb2,code,ksp,ksp,code
+fineweb2,code,ksp_Latn,ksp,"code, shortened to ksp"
 fineweb2,code,ksr,ksr,code
+fineweb2,code,ksr_Latn,ksr,"code, shortened to ksr"
 fineweb2,code,kss,kss,code
+fineweb2,code,kss_Latn,kss,"code, shortened to kss"
 fineweb2,code,ksw,ksw,code
+fineweb2,code,ksw_Mymr,ksw,"code, shortened to ksw"
 fineweb2,code,ktb,ktb,code
+fineweb2,code,ktb_Ethi,ktb,"code, shortened to ktb"
 fineweb2,code,ktj,ktj,code
+fineweb2,code,ktj_Latn,ktj,"code, shortened to ktj"
 fineweb2,code,ktm,ktm,code
+fineweb2,code,ktm_Latn,ktm,"code, shortened to ktm"
 fineweb2,code,kto,kto,code
+fineweb2,code,kto_Latn,kto,"code, shortened to kto"
 fineweb2,code,ktu,ktu,code
+fineweb2,code,ktu_Latn,ktu,"code, shortened to ktu"
 fineweb2,code,ktz,ktz,code
+fineweb2,code,ktz_Latn,ktz,"code, shortened to ktz"
 fineweb2,code,ku,ku,code
 fineweb2,code,kua,kj,ISO 639-3 code
+fineweb2,code,kua_Latn,kj,"ISO 639-3 code, shortened to kua"
 fineweb2,code,kub,kub,code
+fineweb2,code,kub_Latn,kub,"code, shortened to kub"
 fineweb2,code,kud,kud,code
+fineweb2,code,kud_Latn,kud,"code, shortened to kud"
 fineweb2,code,kue,kue,code
+fineweb2,code,kue_Latn,kue,"code, shortened to kue"
 fineweb2,code,kuj,kuj,code
+fineweb2,code,kuj_Latn,kuj,"code, shortened to kuj"
 fineweb2,code,kum,kum,code
+fineweb2,code,kum_Cyrl,kum,"code, shortened to kum"
 fineweb2,code,kup,kup,code
+fineweb2,code,kup_Latn,kup,"code, shortened to kup"
 fineweb2,code,kus,kus,code
+fineweb2,code,kus_Latn,kus,"code, shortened to kus"
 fineweb2,code,kvg,kvg,code
+fineweb2,code,kvg_Latn,kvg,"code, shortened to kvg"
 fineweb2,code,kvj,kvj,code
+fineweb2,code,kvj_Latn,kvj,"code, shortened to kvj"
 fineweb2,code,kvn,kvn,code
+fineweb2,code,kvn_Latn,kvn,"code, shortened to kvn"
 fineweb2,code,kwd,kwd,code
+fineweb2,code,kwd_Latn,kwd,"code, shortened to kwd"
 fineweb2,code,kwf,kwf,code
+fineweb2,code,kwf_Latn,kwf,"code, shortened to kwf"
 fineweb2,code,kwi,kwi,code
+fineweb2,code,kwi_Latn,kwi,"code, shortened to kwi"
 fineweb2,code,kwj,kwj,code
+fineweb2,code,kwj_Latn,kwj,"code, shortened to kwj"
 fineweb2,code,kwn,kwn,code
+fineweb2,code,kwn_Latn,kwn,"code, shortened to kwn"
 fineweb2,code,kwy,kwy,code
+fineweb2,code,kwy_Latn,kwy,"code, shortened to kwy"
 fineweb2,code,kxc,kxc,code
+fineweb2,code,kxc_Ethi,kxc,"code, shortened to kxc"
 fineweb2,code,kxm,kxm,code
+fineweb2,code,kxm_Thai,kxm,"code, shortened to kxm"
 fineweb2,code,kxw,kxw,code
+fineweb2,code,kxw_Latn,kxw,"code, shortened to kxw"
 fineweb2,code,ky,ky,code
 fineweb2,code,kyc,kyc,code
+fineweb2,code,kyc_Latn,kyc,"code, shortened to kyc"
 fineweb2,code,kyf,kyf,code
+fineweb2,code,kyf_Latn,kyf,"code, shortened to kyf"
 fineweb2,code,kyg,kyg,code
+fineweb2,code,kyg_Latn,kyg,"code, shortened to kyg"
 fineweb2,code,kyq,kyq,code
+fineweb2,code,kyq_Latn,kyq,"code, shortened to kyq"
 fineweb2,code,kyu,kyu,code
+fineweb2,code,kyu_Kali,kyu,"code, shortened to kyu"
+fineweb2,code,kyu_Latn,kyu,"code, shortened to kyu"
+fineweb2,code,kyu_Mymr,kyu,"code, shortened to kyu"
 fineweb2,code,kyz,kyz,code
+fineweb2,code,kyz_Latn,kyz,"code, shortened to kyz"
 fineweb2,code,kze,kze,code
+fineweb2,code,kze_Latn,kze,"code, shortened to kze"
 fineweb2,code,kzf,kzf,code
+fineweb2,code,kzf_Latn,kzf,"code, shortened to kzf"
 fineweb2,code,kzj,dtp,crosswalk.csv
+fineweb2,code,kzj_Latn,dtp,"crosswalk.csv, shortened to kzj"
+fineweb2,code,kzn,kzn,code
 fineweb2,code,lac,lac,code
+fineweb2,code,lac_Latn,lac,"code, shortened to lac"
 fineweb2,code,lad,lad,code
+fineweb2,code,lad_Hebr,lad,"code, shortened to lad"
+fineweb2,code,lad_Latn,lad,"code, shortened to lad"
 fineweb2,code,lai,lai,code
+fineweb2,code,lai_Latn,lai,"code, shortened to lai"
 fineweb2,code,laj,laj,code
+fineweb2,code,laj_Latn,laj,"code, shortened to laj"
 fineweb2,code,lam,lam,code
+fineweb2,code,lam_Latn,lam,"code, shortened to lam"
 fineweb2,code,lao,lo,ISO 639-3 code
+fineweb2,code,lao_Laoo,lo,"ISO 639-3 code, shortened to lao"
 fineweb2,code,lap,lap,code
+fineweb2,code,lap_Latn,lap,"code, shortened to lap"
 fineweb2,code,lat,la,ISO 639-3 code
+fineweb2,code,lat_Latn,la,"ISO 639-3 code, shortened to lat"
+fineweb2,code,law,law,code
 fineweb2,code,lb,lb,code
 fineweb2,code,lbb,lbb,code
+fineweb2,code,lbb_Latn,lbb,"code, shortened to lbb"
 fineweb2,code,lbe,lbe,code
+fineweb2,code,lbe_Cyrl,lbe,"code, shortened to lbe"
 fineweb2,code,lbj,lbj,code
+fineweb2,code,lbj_Tibt,lbj,"code, shortened to lbj"
 fineweb2,code,lbk,lbk,code
+fineweb2,code,lbk_Latn,lbk,"code, shortened to lbk"
 fineweb2,code,lcm,lcm,code
+fineweb2,code,lcm_Latn,lcm,"code, shortened to lcm"
 fineweb2,code,lcp,lcp,code
+fineweb2,code,lcp_Thai,lcp,"code, shortened to lcp"
 fineweb2,code,ldi,ldi,code
-fineweb2,code,ldn,,not matched
+fineweb2,code,ldi_Latn,ldi,"code, shortened to ldi"
+fineweb2,code,ldn_Latn,,not matched
+fineweb2,code,led,led,code
 fineweb2,code,lee,lee,code
+fineweb2,code,lee_Latn,lee,"code, shortened to lee"
 fineweb2,code,lef,lef,code
+fineweb2,code,lef_Latn,lef,"code, shortened to lef"
 fineweb2,code,leh,leh,code
+fineweb2,code,leh_Latn,leh,"code, shortened to leh"
 fineweb2,code,lem,lem,code
+fineweb2,code,lem_Latn,lem,"code, shortened to lem"
 fineweb2,code,leu,leu,code
+fineweb2,code,leu_Latn,leu,"code, shortened to leu"
 fineweb2,code,lew,lew,code
+fineweb2,code,lew_Latn,lew,"code, shortened to lew"
 fineweb2,code,lex,lex,code
+fineweb2,code,lex_Latn,lex,"code, shortened to lex"
 fineweb2,code,lez,lez,code
+fineweb2,code,lez_Cyrl,lez,"code, shortened to lez"
 fineweb2,code,lfn,,not matched
+fineweb2,code,lfn_Cyrl,,not matched
+fineweb2,code,lfn_Latn,,not matched
 fineweb2,code,lg,lg,code
 fineweb2,code,lgg,lgg,code
+fineweb2,code,lgg_Latn,lgg,"code, shortened to lgg"
 fineweb2,code,lgl,lgl,code
+fineweb2,code,lgl_Latn,lgl,"code, shortened to lgl"
 fineweb2,code,lgm,lgm,code
+fineweb2,code,lgm_Latn,lgm,"code, shortened to lgm"
 fineweb2,code,lhi,lhi,code
+fineweb2,code,lhi_Latn,lhi,"code, shortened to lhi"
 fineweb2,code,lhu,lhu,code
+fineweb2,code,lhu_Latn,lhu,"code, shortened to lhu"
 fineweb2,code,li,li,code
 fineweb2,code,lia,lia,code
+fineweb2,code,lia_Latn,lia,"code, shortened to lia"
 fineweb2,code,lid,lid,code
+fineweb2,code,lid_Latn,lid,"code, shortened to lid"
 fineweb2,code,lif,lif,code
+fineweb2,code,lif_Deva,lif,"code, shortened to lif"
+fineweb2,code,lif_Limb,lif,"code, shortened to lif"
 fineweb2,code,lij,lij,code
+fineweb2,code,lij_Latn,lij,"code, shortened to lij"
 fineweb2,code,lim,li,ISO 639-3 code
+fineweb2,code,lim_Latn,li,"ISO 639-3 code, shortened to lim"
 fineweb2,code,lin,ln,ISO 639-3 code
+fineweb2,code,lin_Latn,ln,"ISO 639-3 code, shortened to lin"
 fineweb2,code,lip,lip,code
+fineweb2,code,lip_Latn,lip,"code, shortened to lip"
 fineweb2,code,lis,lis,code
+fineweb2,code,lis_Lisu,lis,"code, shortened to lis"
 fineweb2,code,lit,lt,ISO 639-3 code
+fineweb2,code,lit_Latn,lt,"ISO 639-3 code, shortened to lit"
 fineweb2,code,liv,liv,code
+fineweb2,code,liv_Latn,liv,"code, shortened to liv"
 fineweb2,code,ljp,ljp,code
+fineweb2,code,ljp_Latn,ljp,"code, shortened to ljp"
 fineweb2,code,lki,lki,code
+fineweb2,code,lki_Arab,lki,"code, shortened to lki"
 fineweb2,code,llb,llb,code
+fineweb2,code,llb_Latn,llb,"code, shortened to llb"
 fineweb2,code,lld,lld,code
+fineweb2,code,lld_Latn,lld,"code, shortened to lld"
 fineweb2,code,llg,llg,code
+fineweb2,code,llg_Latn,llg,"code, shortened to llg"
 fineweb2,code,lln,lln,code
+fineweb2,code,lln_Latn,lln,"code, shortened to lln"
 fineweb2,code,lmk,lmk,code
+fineweb2,code,lmk_Latn,lmk,"code, shortened to lmk"
 fineweb2,code,lmo,lmo,code
+fineweb2,code,lmo_Latn,lmo,"code, shortened to lmo"
 fineweb2,code,lmp,lmp,code
+fineweb2,code,lmp_Latn,lmp,"code, shortened to lmp"
 fineweb2,code,ln,ln,code
 fineweb2,code,lnd,lnd,code
+fineweb2,code,lnd_Latn,lnd,"code, shortened to lnd"
 fineweb2,code,lob,lob,code
+fineweb2,code,lob_Latn,lob,"code, shortened to lob"
 fineweb2,code,loe,loe,code
+fineweb2,code,loe_Latn,loe,"code, shortened to loe"
 fineweb2,code,log,log,code
+fineweb2,code,log_Latn,log,"code, shortened to log"
 fineweb2,code,lok,lok,code
+fineweb2,code,lok_Latn,lok,"code, shortened to lok"
 fineweb2,code,lol,lol,code
+fineweb2,code,lol_Latn,lol,"code, shortened to lol"
 fineweb2,code,lom,lom,code
+fineweb2,code,lom_Latn,lom,"code, shortened to lom"
 fineweb2,code,loq,loq,code
+fineweb2,code,loq_Latn,loq,"code, shortened to loq"
 fineweb2,code,loz,loz,code
+fineweb2,code,loz_Latn,loz,"code, shortened to loz"
 fineweb2,code,lrc,lrc,code
+fineweb2,code,lrc_Arab,lrc,"code, shortened to lrc"
 fineweb2,code,lsi,lsi,code
+fineweb2,code,lsi_Latn,lsi,"code, shortened to lsi"
 fineweb2,code,lsm,lsm,code
+fineweb2,code,lsm_Latn,lsm,"code, shortened to lsm"
 fineweb2,code,lt,lt,code
 fineweb2,code,ltg,ltg,code
+fineweb2,code,ltg_Latn,ltg,"code, shortened to ltg"
 fineweb2,code,ltz,lb,ISO 639-3 code
+fineweb2,code,ltz_Latn,lb,"ISO 639-3 code, shortened to ltz"
 fineweb2,code,lua,lua,code
+fineweb2,code,lua_Latn,lua,"code, shortened to lua"
 fineweb2,code,lub,lu,ISO 639-3 code
+fineweb2,code,lub_Latn,lu,"ISO 639-3 code, shortened to lub"
 fineweb2,code,luc,luc,code
+fineweb2,code,luc_Latn,luc,"code, shortened to luc"
 fineweb2,code,lud,lud,code
+fineweb2,code,lud_Latn,lud,"code, shortened to lud"
 fineweb2,code,lue,lue,code
+fineweb2,code,lue_Latn,lue,"code, shortened to lue"
 fineweb2,code,lug,lg,ISO 639-3 code
+fineweb2,code,lug_Latn,lg,"ISO 639-3 code, shortened to lug"
 fineweb2,code,lun,lun,code
+fineweb2,code,lun_Latn,lun,"code, shortened to lun"
 fineweb2,code,luo,luo,code
+fineweb2,code,luo_Latn,luo,"code, shortened to luo"
 fineweb2,code,lus,lus,code
+fineweb2,code,lus_Latn,lus,"code, shortened to lus"
 fineweb2,code,lv,lv,code
 fineweb2,code,lvs,lv,member scored with its macrolanguage
+fineweb2,code,lvs_Latn,lv,"member scored with its macrolanguage, shortened to lvs"
 fineweb2,code,lwg,lwg,code
+fineweb2,code,lwg_Latn,lwg,"code, shortened to lwg"
 fineweb2,code,lwo,lwo,code
+fineweb2,code,lwo_Latn,lwo,"code, shortened to lwo"
 fineweb2,code,lww,lww,code
+fineweb2,code,lww_Latn,lww,"code, shortened to lww"
 fineweb2,code,lzh,,not matched
+fineweb2,code,lzh_Hani,,not matched
 fineweb2,code,maa,maa,code
+fineweb2,code,maa_Latn,maa,"code, shortened to maa"
 fineweb2,code,mad,mad,code
+fineweb2,code,mad_Latn,mad,"code, shortened to mad"
 fineweb2,code,maf,maf,code
+fineweb2,code,maf_Latn,maf,"code, shortened to maf"
 fineweb2,code,mag,mag,code
+fineweb2,code,mag_Deva,mag,"code, shortened to mag"
 fineweb2,code,mah,mh,ISO 639-3 code
+fineweb2,code,mah_Latn,mh,"ISO 639-3 code, shortened to mah"
 fineweb2,code,mai,mai,code
+fineweb2,code,mai_Deva,mai,"code, shortened to mai"
 fineweb2,code,maj,maj,code
+fineweb2,code,maj_Latn,maj,"code, shortened to maj"
 fineweb2,code,mak,mak,code
+fineweb2,code,mak_Latn,mak,"code, shortened to mak"
 fineweb2,code,mal,ml,ISO 639-3 code
+fineweb2,code,mal_Latn,ml,"ISO 639-3 code, shortened to mal"
+fineweb2,code,mal_Mlym,ml,"ISO 639-3 code, shortened to mal"
 fineweb2,code,mam,mam,code
+fineweb2,code,mam_Latn,mam,"code, shortened to mam"
 fineweb2,code,maq,maq,code
+fineweb2,code,maq_Latn,maq,"code, shortened to maq"
 fineweb2,code,mar,mr,ISO 639-3 code
+fineweb2,code,mar_Deva,mr,"ISO 639-3 code, shortened to mar"
+fineweb2,code,mar_Latn,mr,"ISO 639-3 code, shortened to mar"
 fineweb2,code,mas,mas,code
+fineweb2,code,mas_Latn,mas,"code, shortened to mas"
 fineweb2,code,mau,mau,code
+fineweb2,code,mau_Latn,mau,"code, shortened to mau"
 fineweb2,code,mav,mav,code
+fineweb2,code,mav_Latn,mav,"code, shortened to mav"
 fineweb2,code,maw,maw,code
+fineweb2,code,maw_Latn,maw,"code, shortened to maw"
+fineweb2,code,max,max,code
 fineweb2,code,maz,maz,code
+fineweb2,code,maz_Latn,maz,"code, shortened to maz"
 fineweb2,code,mbb,mbb,code
+fineweb2,code,mbb_Latn,mbb,"code, shortened to mbb"
 fineweb2,code,mbc,mbc,code
+fineweb2,code,mbc_Latn,mbc,"code, shortened to mbc"
 fineweb2,code,mbd,mbd,code
+fineweb2,code,mbd_Latn,mbd,"code, shortened to mbd"
 fineweb2,code,mbf,mbf,code
+fineweb2,code,mbf_Latn,mbf,"code, shortened to mbf"
 fineweb2,code,mbh,mbh,code
+fineweb2,code,mbh_Latn,mbh,"code, shortened to mbh"
 fineweb2,code,mbi,mbi,code
+fineweb2,code,mbi_Latn,mbi,"code, shortened to mbi"
 fineweb2,code,mbj,mbj,code
+fineweb2,code,mbj_Latn,mbj,"code, shortened to mbj"
 fineweb2,code,mbl,mbl,code
+fineweb2,code,mbl_Latn,mbl,"code, shortened to mbl"
 fineweb2,code,mbs,mbs,code
+fineweb2,code,mbs_Latn,mbs,"code, shortened to mbs"
 fineweb2,code,mbt,mbt,code
+fineweb2,code,mbt_Latn,mbt,"code, shortened to mbt"
 fineweb2,code,mca,mca,code
+fineweb2,code,mca_Latn,mca,"code, shortened to mca"
 fineweb2,code,mcb,mcb,code
+fineweb2,code,mcb_Latn,mcb,"code, shortened to mcb"
 fineweb2,code,mcd,mcd,code
+fineweb2,code,mcd_Latn,mcd,"code, shortened to mcd"
 fineweb2,code,mcf,mcf,code
+fineweb2,code,mcf_Latn,mcf,"code, shortened to mcf"
 fineweb2,code,mck,mck,code
+fineweb2,code,mck_Latn,mck,"code, shortened to mck"
 fineweb2,code,mcn,mcn,code
+fineweb2,code,mcn_Latn,mcn,"code, shortened to mcn"
 fineweb2,code,mco,mco,code
+fineweb2,code,mco_Latn,mco,"code, shortened to mco"
 fineweb2,code,mcp,mcp,code
+fineweb2,code,mcp_Latn,mcp,"code, shortened to mcp"
 fineweb2,code,mcq,mcq,code
+fineweb2,code,mcq_Latn,mcq,"code, shortened to mcq"
 fineweb2,code,mcu,mcu,code
+fineweb2,code,mcu_Latn,mcu,"code, shortened to mcu"
 fineweb2,code,mda,mda,code
+fineweb2,code,mda_Latn,mda,"code, shortened to mda"
 fineweb2,code,mdf,mdf,code
+fineweb2,code,mdf_Cyrl,mdf,"code, shortened to mdf"
 fineweb2,code,mdy,mdy,code
+fineweb2,code,mdy_Ethi,mdy,"code, shortened to mdy"
 fineweb2,code,med,med,code
+fineweb2,code,med_Latn,med,"code, shortened to med"
 fineweb2,code,mee,mee,code
+fineweb2,code,mee_Latn,mee,"code, shortened to mee"
 fineweb2,code,mej,mej,code
+fineweb2,code,mej_Latn,mej,"code, shortened to mej"
 fineweb2,code,mek,mek,code
+fineweb2,code,mek_Latn,mek,"code, shortened to mek"
 fineweb2,code,men,men,code
+fineweb2,code,men_Latn,men,"code, shortened to men"
 fineweb2,code,meq,meq,code
+fineweb2,code,meq_Latn,meq,"code, shortened to meq"
 fineweb2,code,mer,mer,code
+fineweb2,code,mer_Latn,mer,"code, shortened to mer"
 fineweb2,code,met,met,code
+fineweb2,code,met_Latn,met,"code, shortened to met"
 fineweb2,code,meu,meu,code
+fineweb2,code,meu_Latn,meu,"code, shortened to meu"
 fineweb2,code,mev,mev,code
+fineweb2,code,mev_Latn,mev,"code, shortened to mev"
 fineweb2,code,mfe,mfe,code
+fineweb2,code,mfe_Latn,mfe,"code, shortened to mfe"
 fineweb2,code,mfg,mfg,code
+fineweb2,code,mfg_Latn,mfg,"code, shortened to mfg"
 fineweb2,code,mfh,mfh,code
+fineweb2,code,mfh_Latn,mfh,"code, shortened to mfh"
 fineweb2,code,mfi,mfi,code
+fineweb2,code,mfi_Latn,mfi,"code, shortened to mfi"
 fineweb2,code,mfk,mfk,code
+fineweb2,code,mfk_Latn,mfk,"code, shortened to mfk"
 fineweb2,code,mfq,mfq,code
+fineweb2,code,mfq_Latn,mfq,"code, shortened to mfq"
 fineweb2,code,mfy,mfy,code
+fineweb2,code,mfy_Latn,mfy,"code, shortened to mfy"
 fineweb2,code,mfz,mfz,code
+fineweb2,code,mfz_Latn,mfz,"code, shortened to mfz"
 fineweb2,code,mg,mg,code
 fineweb2,code,mgc,mgc,code
+fineweb2,code,mgc_Latn,mgc,"code, shortened to mgc"
 fineweb2,code,mgh,mgh,code
+fineweb2,code,mgh_Latn,mgh,"code, shortened to mgh"
+fineweb2,code,mgm,mgm,code
 fineweb2,code,mgo,mgo,code
+fineweb2,code,mgo_Latn,mgo,"code, shortened to mgo"
 fineweb2,code,mgr,mgr,code
+fineweb2,code,mgr_Latn,mgr,"code, shortened to mgr"
 fineweb2,code,mhi,mhi,code
+fineweb2,code,mhi_Latn,mhi,"code, shortened to mhi"
 fineweb2,code,mhl,mhl,code
+fineweb2,code,mhl_Latn,mhl,"code, shortened to mhl"
 fineweb2,code,mhr,mhr,code
+fineweb2,code,mhr_Cyrl,mhr,"code, shortened to mhr"
 fineweb2,code,mhw,mhw,code
+fineweb2,code,mhw_Latn,mhw,"code, shortened to mhw"
 fineweb2,code,mhx,mhx,code
+fineweb2,code,mhx_Latn,mhx,"code, shortened to mhx"
 fineweb2,code,mhy,mhy,code
+fineweb2,code,mhy_Latn,mhy,"code, shortened to mhy"
 fineweb2,code,mi,mi,code
 fineweb2,code,mib,mib,code
+fineweb2,code,mib_Latn,mib,"code, shortened to mib"
 fineweb2,code,mic,mic,code
+fineweb2,code,mic_Latn,mic,"code, shortened to mic"
 fineweb2,code,mie,mie,code
+fineweb2,code,mie_Latn,mie,"code, shortened to mie"
 fineweb2,code,mif,mif,code
+fineweb2,code,mif_Latn,mif,"code, shortened to mif"
 fineweb2,code,mig,mig,code
+fineweb2,code,mig_Latn,mig,"code, shortened to mig"
 fineweb2,code,mih,mih,code
+fineweb2,code,mih_Latn,mih,"code, shortened to mih"
 fineweb2,code,mil,mil,code
+fineweb2,code,mil_Latn,mil,"code, shortened to mil"
 fineweb2,code,mim,mim,code
+fineweb2,code,mim_Latn,mim,"code, shortened to mim"
 fineweb2,code,min,min,code
+fineweb2,code,min_Latn,min,"code, shortened to min"
 fineweb2,code,mio,mio,code
+fineweb2,code,mio_Latn,mio,"code, shortened to mio"
 fineweb2,code,mip,mip,code
+fineweb2,code,mip_Latn,mip,"code, shortened to mip"
 fineweb2,code,miq,miq,code
+fineweb2,code,miq_Latn,miq,"code, shortened to miq"
 fineweb2,code,mir,mir,code
+fineweb2,code,mir_Latn,mir,"code, shortened to mir"
 fineweb2,code,mit,mit,code
+fineweb2,code,mit_Latn,mit,"code, shortened to mit"
 fineweb2,code,miy,miy,code
+fineweb2,code,miy_Latn,miy,"code, shortened to miy"
 fineweb2,code,miz,miz,code
+fineweb2,code,miz_Latn,miz,"code, shortened to miz"
 fineweb2,code,mjc,mjc,code
+fineweb2,code,mjc_Latn,mjc,"code, shortened to mjc"
 fineweb2,code,mjw,mjw,code
+fineweb2,code,mjw_Latn,mjw,"code, shortened to mjw"
 fineweb2,code,mk,mk,code
 fineweb2,code,mkd,mk,ISO 639-3 code
+fineweb2,code,mkd_Cyrl,mk,"ISO 639-3 code, shortened to mkd"
 fineweb2,code,mkl,mkl,code
+fineweb2,code,mkl_Latn,mkl,"code, shortened to mkl"
 fineweb2,code,mkn,mkn,code
+fineweb2,code,mkn_Latn,mkn,"code, shortened to mkn"
 fineweb2,code,mks,mks,code
+fineweb2,code,mks_Latn,mks,"code, shortened to mks"
 fineweb2,code,mkz,mkz,code
+fineweb2,code,mkz_Latn,mkz,"code, shortened to mkz"
 fineweb2,code,ml,ml,code
 fineweb2,code,mlh,mlh,code
+fineweb2,code,mlh_Latn,mlh,"code, shortened to mlh"
 fineweb2,code,mlp,mlp,code
+fineweb2,code,mlp_Latn,mlp,"code, shortened to mlp"
 fineweb2,code,mlt,mt,ISO 639-3 code
+fineweb2,code,mlt_Latn,mt,"ISO 639-3 code, shortened to mlt"
 fineweb2,code,mlu,mlu,code
+fineweb2,code,mlu_Latn,mlu,"code, shortened to mlu"
 fineweb2,code,mmn,mmn,code
+fineweb2,code,mmn_Latn,mmn,"code, shortened to mmn"
 fineweb2,code,mmo,mmo,code
+fineweb2,code,mmo_Latn,mmo,"code, shortened to mmo"
 fineweb2,code,mmx,mmx,code
+fineweb2,code,mmx_Latn,mmx,"code, shortened to mmx"
 fineweb2,code,mn,mn,code
 fineweb2,code,mna,mna,code
+fineweb2,code,mna_Latn,mna,"code, shortened to mna"
 fineweb2,code,mnb,mnb,code
+fineweb2,code,mnb_Latn,mnb,"code, shortened to mnb"
 fineweb2,code,mnf,mnf,code
+fineweb2,code,mnf_Latn,mnf,"code, shortened to mnf"
 fineweb2,code,mni,mni,code
+fineweb2,code,mni_Beng,mni,"code, shortened to mni"
+fineweb2,code,mni_Latn,mni,"code, shortened to mni"
+fineweb2,code,mni_Mtei,mni,"code, shortened to mni"
 fineweb2,code,mnk,mnk,code
+fineweb2,code,mnk_Latn,mnk,"code, shortened to mnk"
 fineweb2,code,mns,mns,code
+fineweb2,code,mns_Cyrl,mns,"code, shortened to mns"
 fineweb2,code,mnw,mnw,code
+fineweb2,code,mnw_Mymr,mnw,"code, shortened to mnw"
 fineweb2,code,mnx,mnx,code
+fineweb2,code,mnx_Latn,mnx,"code, shortened to mnx"
 fineweb2,code,mny,mny,code
+fineweb2,code,mny_Latn,mny,"code, shortened to mny"
 fineweb2,code,moa,moa,code
+fineweb2,code,moa_Latn,moa,"code, shortened to moa"
 fineweb2,code,moc,moc,code
+fineweb2,code,moc_Latn,moc,"code, shortened to moc"
 fineweb2,code,mog,mog,code
+fineweb2,code,mog_Latn,mog,"code, shortened to mog"
 fineweb2,code,moh,moh,code
+fineweb2,code,moh_Latn,moh,"code, shortened to moh"
 fineweb2,code,mop,mop,code
+fineweb2,code,mop_Latn,mop,"code, shortened to mop"
 fineweb2,code,mor,mor,code
+fineweb2,code,mor_Latn,mor,"code, shortened to mor"
 fineweb2,code,mos,mos,code
+fineweb2,code,mos_Latn,mos,"code, shortened to mos"
 fineweb2,code,mox,mox,code
+fineweb2,code,mox_Latn,mox,"code, shortened to mox"
 fineweb2,code,mpg,mpg,code
+fineweb2,code,mpg_Latn,mpg,"code, shortened to mpg"
 fineweb2,code,mph,mph,code
+fineweb2,code,mph_Latn,mph,"code, shortened to mph"
 fineweb2,code,mpm,mpm,code
+fineweb2,code,mpm_Latn,mpm,"code, shortened to mpm"
 fineweb2,code,mpp,mpp,code
+fineweb2,code,mpp_Latn,mpp,"code, shortened to mpp"
 fineweb2,code,mps,mps,code
+fineweb2,code,mps_Latn,mps,"code, shortened to mps"
 fineweb2,code,mpt,mpt,code
+fineweb2,code,mpt_Latn,mpt,"code, shortened to mpt"
 fineweb2,code,mpx,mpx,code
+fineweb2,code,mpx_Latn,mpx,"code, shortened to mpx"
 fineweb2,code,mqb,mqb,code
+fineweb2,code,mqb_Latn,mqb,"code, shortened to mqb"
 fineweb2,code,mqj,mqj,code
+fineweb2,code,mqj_Latn,mqj,"code, shortened to mqj"
 fineweb2,code,mqy,mqy,code
+fineweb2,code,mqy_Latn,mqy,"code, shortened to mqy"
 fineweb2,code,mr,mr,code
 fineweb2,code,mrg,mrg,code
+fineweb2,code,mrg_Latn,mrg,"code, shortened to mrg"
 fineweb2,code,mri,mi,ISO 639-3 code
+fineweb2,code,mri_Latn,mi,"ISO 639-3 code, shortened to mri"
 fineweb2,code,mrj,mrj,code
+fineweb2,code,mrj_Cyrl,mrj,"code, shortened to mrj"
 fineweb2,code,mrq,mrq,code
+fineweb2,code,mrq_Latn,mrq,"code, shortened to mrq"
 fineweb2,code,mrv,mrv,code
+fineweb2,code,mrv_Latn,mrv,"code, shortened to mrv"
 fineweb2,code,mrw,mrw,code
+fineweb2,code,mrw_Latn,mrw,"code, shortened to mrw"
 fineweb2,code,ms,ms,code
 fineweb2,code,msb,msb,code
+fineweb2,code,msb_Latn,msb,"code, shortened to msb"
 fineweb2,code,msc,msc,code
+fineweb2,code,msc_Latn,msc,"code, shortened to msc"
 fineweb2,code,mse,mse,code
+fineweb2,code,mse_Latn,mse,"code, shortened to mse"
 fineweb2,code,msk,msk,code
+fineweb2,code,msk_Latn,msk,"code, shortened to msk"
+fineweb2,code,msm,msm,code
 fineweb2,code,msy,msy,code
+fineweb2,code,msy_Latn,msy,"code, shortened to msy"
 fineweb2,code,mt,mt,code
 fineweb2,code,mta,mta,code
+fineweb2,code,mta_Latn,mta,"code, shortened to mta"
 fineweb2,code,mtg,mtg,code
+fineweb2,code,mtg_Latn,mtg,"code, shortened to mtg"
 fineweb2,code,mti,mti,code
+fineweb2,code,mti_Latn,mti,"code, shortened to mti"
+fineweb2,code,mtj,mtj,code
 fineweb2,code,mto,mto,code
+fineweb2,code,mto_Latn,mto,"code, shortened to mto"
 fineweb2,code,mtp,mtp,code
+fineweb2,code,mtp_Latn,mtp,"code, shortened to mtp"
 fineweb2,code,mua,mua,code
+fineweb2,code,mua_Latn,mua,"code, shortened to mua"
 fineweb2,code,mug,mug,code
+fineweb2,code,mug_Latn,mug,"code, shortened to mug"
 fineweb2,code,muh,muh,code
+fineweb2,code,muh_Latn,muh,"code, shortened to muh"
 fineweb2,code,mui,mui,code
+fineweb2,code,mui_Latn,mui,"code, shortened to mui"
 fineweb2,code,mup,mup,code
+fineweb2,code,mup_Deva,mup,"code, shortened to mup"
 fineweb2,code,mur,mur,code
+fineweb2,code,mur_Latn,mur,"code, shortened to mur"
 fineweb2,code,mus,mus,code
+fineweb2,code,mus_Latn,mus,"code, shortened to mus"
 fineweb2,code,mux,mux,code
+fineweb2,code,mux_Latn,mux,"code, shortened to mux"
 fineweb2,code,muy,muy,code
+fineweb2,code,muy_Latn,muy,"code, shortened to muy"
 fineweb2,code,mva,mva,code
+fineweb2,code,mva_Latn,mva,"code, shortened to mva"
 fineweb2,code,mvn,mvn,code
+fineweb2,code,mvn_Latn,mvn,"code, shortened to mvn"
 fineweb2,code,mvp,mvp,code
+fineweb2,code,mvp_Latn,mvp,"code, shortened to mvp"
 fineweb2,code,mwc,mwc,code
+fineweb2,code,mwc_Latn,mwc,"code, shortened to mwc"
 fineweb2,code,mwf,mwf,code
+fineweb2,code,mwf_Latn,mwf,"code, shortened to mwf"
 fineweb2,code,mwl,mwl,code
+fineweb2,code,mwl_Latn,mwl,"code, shortened to mwl"
 fineweb2,code,mwm,mwm,code
+fineweb2,code,mwm_Latn,mwm,"code, shortened to mwm"
 fineweb2,code,mwn,mwn,code
+fineweb2,code,mwn_Latn,mwn,"code, shortened to mwn"
 fineweb2,code,mwp,mwp,code
+fineweb2,code,mwp_Latn,mwp,"code, shortened to mwp"
 fineweb2,code,mwq,mwq,code
+fineweb2,code,mwq_Latn,mwq,"code, shortened to mwq"
 fineweb2,code,mwv,mwv,code
+fineweb2,code,mwv_Latn,mwv,"code, shortened to mwv"
 fineweb2,code,mww,mww,code
+fineweb2,code,mww_Latn,mww,"code, shortened to mww"
 fineweb2,code,mxb,mxb,code
+fineweb2,code,mxb_Latn,mxb,"code, shortened to mxb"
 fineweb2,code,mxp,mxp,code
+fineweb2,code,mxp_Latn,mxp,"code, shortened to mxp"
 fineweb2,code,mxq,mxq,code
+fineweb2,code,mxq_Latn,mxq,"code, shortened to mxq"
 fineweb2,code,mxt,mxt,code
+fineweb2,code,mxt_Latn,mxt,"code, shortened to mxt"
 fineweb2,code,mxv,mxv,code
+fineweb2,code,mxv_Latn,mxv,"code, shortened to mxv"
 fineweb2,code,mya,my,ISO 639-3 code
+fineweb2,code,mya_Mymr,my,"ISO 639-3 code, shortened to mya"
 fineweb2,code,myb,myb,code
+fineweb2,code,myb_Latn,myb,"code, shortened to myb"
 fineweb2,code,myk,myk,code
+fineweb2,code,myk_Latn,myk,"code, shortened to myk"
 fineweb2,code,myu,myu,code
+fineweb2,code,myu_Latn,myu,"code, shortened to myu"
 fineweb2,code,myv,myv,code
+fineweb2,code,myv_Cyrl,myv,"code, shortened to myv"
 fineweb2,code,myw,myw,code
+fineweb2,code,myw_Latn,myw,"code, shortened to myw"
 fineweb2,code,myx,myx,code
+fineweb2,code,myx_Latn,myx,"code, shortened to myx"
 fineweb2,code,myy,myy,code
+fineweb2,code,myy_Latn,myy,"code, shortened to myy"
 fineweb2,code,mza,mza,code
+fineweb2,code,mza_Latn,mza,"code, shortened to mza"
 fineweb2,code,mzh,mzh,code
+fineweb2,code,mzh_Latn,mzh,"code, shortened to mzh"
 fineweb2,code,mzk,mzk,code
+fineweb2,code,mzk_Latn,mzk,"code, shortened to mzk"
 fineweb2,code,mzl,mzl,code
+fineweb2,code,mzl_Latn,mzl,"code, shortened to mzl"
 fineweb2,code,mzm,mzm,code
+fineweb2,code,mzm_Latn,mzm,"code, shortened to mzm"
 fineweb2,code,mzn,mzn,code
+fineweb2,code,mzn_Arab,mzn,"code, shortened to mzn"
 fineweb2,code,mzw,mzw,code
+fineweb2,code,mzw_Latn,mzw,"code, shortened to mzw"
 fineweb2,code,mzz,mzz,code
+fineweb2,code,mzz_Latn,mzz,"code, shortened to mzz"
 fineweb2,code,nab,nab,code
+fineweb2,code,nab_Latn,nab,"code, shortened to nab"
 fineweb2,code,naf,naf,code
+fineweb2,code,naf_Latn,naf,"code, shortened to naf"
 fineweb2,code,nah,,not matched
+fineweb2,code,nah_Latn,,not matched
 fineweb2,code,nak,nak,code
+fineweb2,code,nak_Latn,nak,"code, shortened to nak"
 fineweb2,code,nan,nan,code
+fineweb2,code,nan_Latn,nan,"code, shortened to nan"
 fineweb2,code,nap,nap,code
+fineweb2,code,nap_Latn,nap,"code, shortened to nap"
 fineweb2,code,naq,naq,code
+fineweb2,code,naq_Latn,naq,"code, shortened to naq"
 fineweb2,code,nas,nas,code
+fineweb2,code,nas_Latn,nas,"code, shortened to nas"
 fineweb2,code,nav,nv,ISO 639-3 code
+fineweb2,code,nav_Latn,nv,"ISO 639-3 code, shortened to nav"
 fineweb2,code,naw,naw,code
+fineweb2,code,naw_Latn,naw,"code, shortened to naw"
 fineweb2,code,nb,nb,code
 fineweb2,code,nba,nba,code
+fineweb2,code,nba_Latn,nba,"code, shortened to nba"
 fineweb2,code,nbc,nbc,code
+fineweb2,code,nbc_Latn,nbc,"code, shortened to nbc"
 fineweb2,code,nbe,nbe,code
+fineweb2,code,nbe_Latn,nbe,"code, shortened to nbe"
 fineweb2,code,nbl,nr,ISO 639-3 code
+fineweb2,code,nbl_Latn,nr,"ISO 639-3 code, shortened to nbl"
 fineweb2,code,nbq,nbq,code
+fineweb2,code,nbq_Latn,nbq,"code, shortened to nbq"
 fineweb2,code,nbu,nbu,code
+fineweb2,code,nbu_Latn,nbu,"code, shortened to nbu"
 fineweb2,code,nca,nca,code
+fineweb2,code,nca_Latn,nca,"code, shortened to nca"
 fineweb2,code,nch,nch,code
+fineweb2,code,nch_Latn,nch,"code, shortened to nch"
 fineweb2,code,ncj,ncj,code
+fineweb2,code,ncj_Latn,ncj,"code, shortened to ncj"
 fineweb2,code,ncl,ncl,code
+fineweb2,code,ncl_Latn,ncl,"code, shortened to ncl"
 fineweb2,code,ncq,ncq,code
+fineweb2,code,ncq_Laoo,ncq,"code, shortened to ncq"
 fineweb2,code,nct,nct,code
+fineweb2,code,nct_Latn,nct,"code, shortened to nct"
 fineweb2,code,ncu,ncu,code
+fineweb2,code,ncu_Latn,ncu,"code, shortened to ncu"
 fineweb2,code,ncx,ncx,code
+fineweb2,code,ncx_Latn,ncx,"code, shortened to ncx"
 fineweb2,code,ndc,ndc,code
+fineweb2,code,ndc_Latn,ndc,"code, shortened to ndc"
 fineweb2,code,nde,nd,ISO 639-3 code
+fineweb2,code,nde_Latn,nd,"ISO 639-3 code, shortened to nde"
 fineweb2,code,ndh,ndh,code
+fineweb2,code,ndh_Latn,ndh,"code, shortened to ndh"
 fineweb2,code,ndi,ndi,code
+fineweb2,code,ndi_Latn,ndi,"code, shortened to ndi"
 fineweb2,code,ndj,ndj,code
+fineweb2,code,ndj_Latn,ndj,"code, shortened to ndj"
 fineweb2,code,ndo,ng,ISO 639-3 code
+fineweb2,code,ndo_Latn,ng,"ISO 639-3 code, shortened to ndo"
 fineweb2,code,nds,nds,code
+fineweb2,code,nds_Latn,nds,"code, shortened to nds"
+fineweb2,code,ndy,ndy,code
 fineweb2,code,ndz,ndz,code
+fineweb2,code,ndz_Latn,ndz,"code, shortened to ndz"
 fineweb2,code,ne,ne,code
 fineweb2,code,neb,neb,code
+fineweb2,code,neb_Latn,neb,"code, shortened to neb"
 fineweb2,code,new,new,code
+fineweb2,code,new_Deva,new,"code, shortened to new"
 fineweb2,code,nfa,nfa,code
+fineweb2,code,nfa_Latn,nfa,"code, shortened to nfa"
 fineweb2,code,nfr,nfr,code
+fineweb2,code,nfr_Latn,nfr,"code, shortened to nfr"
 fineweb2,code,ngb,ngb,code
+fineweb2,code,ngb_Latn,ngb,"code, shortened to ngb"
 fineweb2,code,ngc,ngc,code
+fineweb2,code,ngc_Latn,ngc,"code, shortened to ngc"
 fineweb2,code,ngl,ngl,code
+fineweb2,code,ngl_Latn,ngl,"code, shortened to ngl"
 fineweb2,code,ngp,ngp,code
+fineweb2,code,ngp_Latn,ngp,"code, shortened to ngp"
 fineweb2,code,ngu,ngu,code
+fineweb2,code,ngu_Latn,ngu,"code, shortened to ngu"
 fineweb2,code,nhd,nhd,code
+fineweb2,code,nhd_Latn,nhd,"code, shortened to nhd"
 fineweb2,code,nhe,nhe,code
+fineweb2,code,nhe_Latn,nhe,"code, shortened to nhe"
 fineweb2,code,nhg,nhg,code
+fineweb2,code,nhg_Latn,nhg,"code, shortened to nhg"
 fineweb2,code,nhi,nhi,code
+fineweb2,code,nhi_Latn,nhi,"code, shortened to nhi"
 fineweb2,code,nhk,nhk,code
+fineweb2,code,nhk_Latn,nhk,"code, shortened to nhk"
 fineweb2,code,nho,nho,code
+fineweb2,code,nho_Latn,nho,"code, shortened to nho"
 fineweb2,code,nhr,nhr,code
+fineweb2,code,nhr_Latn,nhr,"code, shortened to nhr"
 fineweb2,code,nhu,nhu,code
+fineweb2,code,nhu_Latn,nhu,"code, shortened to nhu"
 fineweb2,code,nhw,nhw,code
+fineweb2,code,nhw_Latn,nhw,"code, shortened to nhw"
 fineweb2,code,nhx,nhx,code
+fineweb2,code,nhx_Latn,nhx,"code, shortened to nhx"
 fineweb2,code,nhy,nhy,code
+fineweb2,code,nhy_Latn,nhy,"code, shortened to nhy"
 fineweb2,code,nia,nia,code
+fineweb2,code,nia_Latn,nia,"code, shortened to nia"
 fineweb2,code,nif,nif,code
+fineweb2,code,nif_Latn,nif,"code, shortened to nif"
 fineweb2,code,nii,nii,code
+fineweb2,code,nii_Latn,nii,"code, shortened to nii"
 fineweb2,code,nij,nij,code
+fineweb2,code,nij_Latn,nij,"code, shortened to nij"
 fineweb2,code,nim,nim,code
+fineweb2,code,nim_Latn,nim,"code, shortened to nim"
 fineweb2,code,nin,nin,code
+fineweb2,code,nin_Latn,nin,"code, shortened to nin"
 fineweb2,code,nio,nio,code
+fineweb2,code,nio_Cyrl,nio,"code, shortened to nio"
+fineweb2,code,niq,niq,code
 fineweb2,code,niu,niu,code
+fineweb2,code,niu_Latn,niu,"code, shortened to niu"
 fineweb2,code,niy,niy,code
+fineweb2,code,niy_Latn,niy,"code, shortened to niy"
 fineweb2,code,njb,njb,code
+fineweb2,code,njb_Latn,njb,"code, shortened to njb"
 fineweb2,code,njm,njm,code
+fineweb2,code,njm_Latn,njm,"code, shortened to njm"
 fineweb2,code,njn,njn,code
+fineweb2,code,njn_Latn,njn,"code, shortened to njn"
 fineweb2,code,njo,njo,code
+fineweb2,code,njo_Latn,njo,"code, shortened to njo"
 fineweb2,code,njz,njz,code
+fineweb2,code,njz_Latn,njz,"code, shortened to njz"
 fineweb2,code,nkf,nkf,code
+fineweb2,code,nkf_Latn,nkf,"code, shortened to nkf"
+fineweb2,code,nki,nki,code
 fineweb2,code,nko,nko,code
+fineweb2,code,nko_Latn,nko,"code, shortened to nko"
 fineweb2,code,nl,nl,code
+fineweb2,code,nla,nla,code
+fineweb2,code,nlc,nlc,code
 fineweb2,code,nld,nl,ISO 639-3 code
+fineweb2,code,nld_Latn,nl,"ISO 639-3 code, shortened to nld"
 fineweb2,code,nlg,nlg,code
+fineweb2,code,nlg_Latn,nlg,"code, shortened to nlg"
 fineweb2,code,nma,nma,code
+fineweb2,code,nma_Latn,nma,"code, shortened to nma"
 fineweb2,code,nmf,nmf,code
+fineweb2,code,nmf_Latn,nmf,"code, shortened to nmf"
 fineweb2,code,nmh,nmh,code
+fineweb2,code,nmh_Latn,nmh,"code, shortened to nmh"
 fineweb2,code,nmo,nmo,code
+fineweb2,code,nmo_Latn,nmo,"code, shortened to nmo"
 fineweb2,code,nmw,nmw,code
+fineweb2,code,nmw_Latn,nmw,"code, shortened to nmw"
 fineweb2,code,nmz,nmz,code
+fineweb2,code,nmz_Latn,nmz,"code, shortened to nmz"
 fineweb2,code,nn,nn,code
 fineweb2,code,nnb,nnb,code
+fineweb2,code,nnb_Latn,nnb,"code, shortened to nnb"
 fineweb2,code,nng,nng,code
+fineweb2,code,nng_Latn,nng,"code, shortened to nng"
 fineweb2,code,nnh,nnh,code
+fineweb2,code,nnh_Latn,nnh,"code, shortened to nnh"
 fineweb2,code,nnl,nnl,code
+fineweb2,code,nnl_Latn,nnl,"code, shortened to nnl"
 fineweb2,code,nno,nn,ISO 639-3 code
+fineweb2,code,nno_Latn,nn,"ISO 639-3 code, shortened to nno"
 fineweb2,code,nnp,nnp,code
+fineweb2,code,nnp_Latn,nnp,"code, shortened to nnp"
 fineweb2,code,nnq,nnq,code
+fineweb2,code,nnq_Latn,nnq,"code, shortened to nnq"
 fineweb2,code,nnw,nnw,code
+fineweb2,code,nnw_Latn,nnw,"code, shortened to nnw"
 fineweb2,code,noa,noa,code
+fineweb2,code,noa_Latn,noa,"code, shortened to noa"
 fineweb2,code,nob,nb,ISO 639-3 code
+fineweb2,code,nob_Latn,nb,"ISO 639-3 code, shortened to nob"
 fineweb2,code,nod,nod,code
+fineweb2,code,nod_Thai,nod,"code, shortened to nod"
 fineweb2,code,nog,nog,code
+fineweb2,code,nog_Cyrl,nog,"code, shortened to nog"
 fineweb2,code,non,,not matched
+fineweb2,code,non_Latn,,not matched
 fineweb2,code,nop,nop,code
+fineweb2,code,nop_Latn,nop,"code, shortened to nop"
 fineweb2,code,not,not,code
+fineweb2,code,not_Latn,not,"code, shortened to not"
 fineweb2,code,nou,nou,code
+fineweb2,code,nou_Latn,nou,"code, shortened to nou"
 fineweb2,code,nov,,not matched
+fineweb2,code,nov_Latn,,not matched
 fineweb2,code,nph,nph,code
+fineweb2,code,nph_Latn,nph,"code, shortened to nph"
 fineweb2,code,npi,ne,member scored with its macrolanguage
+fineweb2,code,npi_Deva,ne,"member scored with its macrolanguage, shortened to npi"
+fineweb2,code,npi_Latn,ne,"member scored with its macrolanguage, shortened to npi"
 fineweb2,code,npl,npl,code
+fineweb2,code,npl_Latn,npl,"code, shortened to npl"
 fineweb2,code,npo,npo,code
+fineweb2,code,npo_Latn,npo,"code, shortened to npo"
 fineweb2,code,npy,npy,code
+fineweb2,code,npy_Latn,npy,"code, shortened to npy"
 fineweb2,code,nqo,nqo,code
+fineweb2,code,nqo_Nkoo,nqo,"code, shortened to nqo"
 fineweb2,code,nre,nre,code
+fineweb2,code,nre_Latn,nre,"code, shortened to nre"
 fineweb2,code,nrf,nrf,code
+fineweb2,code,nrf_Latn,nrf,"code, shortened to nrf"
 fineweb2,code,nri,nri,code
+fineweb2,code,nri_Latn,nri,"code, shortened to nri"
 fineweb2,code,nrm,nrm,code
+fineweb2,code,nrm_Latn,,excluded in crosswalk.csv
 fineweb2,code,nsa,nsa,code
+fineweb2,code,nsa_Latn,nsa,"code, shortened to nsa"
 fineweb2,code,nse,nse,code
+fineweb2,code,nse_Latn,nse,"code, shortened to nse"
 fineweb2,code,nsm,nsm,code
+fineweb2,code,nsm_Latn,nsm,"code, shortened to nsm"
 fineweb2,code,nsn,nsn,code
+fineweb2,code,nsn_Latn,nsn,"code, shortened to nsn"
 fineweb2,code,nso,nso,code
+fineweb2,code,nso_Latn,nso,"code, shortened to nso"
 fineweb2,code,nss,nss,code
+fineweb2,code,nss_Latn,nss,"code, shortened to nss"
 fineweb2,code,nst,nst,code
+fineweb2,code,nst_Latn,nst,"code, shortened to nst"
 fineweb2,code,nsu,nsu,code
+fineweb2,code,nsu_Latn,nsu,"code, shortened to nsu"
 fineweb2,code,ntp,ntp,code
+fineweb2,code,ntp_Latn,ntp,"code, shortened to ntp"
 fineweb2,code,ntr,ntr,code
+fineweb2,code,ntr_Latn,ntr,"code, shortened to ntr"
 fineweb2,code,ntu,ntu,code
+fineweb2,code,ntu_Latn,ntu,"code, shortened to ntu"
 fineweb2,code,nuj,nuj,code
+fineweb2,code,nuj_Latn,nuj,"code, shortened to nuj"
 fineweb2,code,nus,nus,code
+fineweb2,code,nus_Latn,nus,"code, shortened to nus"
 fineweb2,code,nuy,nuy,code
+fineweb2,code,nuy_Latn,nuy,"code, shortened to nuy"
+fineweb2,code,nuz,nuz,code
 fineweb2,code,nvm,nvm,code
+fineweb2,code,nvm_Latn,nvm,"code, shortened to nvm"
 fineweb2,code,nwb,nwb,code
+fineweb2,code,nwb_Latn,nwb,"code, shortened to nwb"
 fineweb2,code,nwi,nwi,code
+fineweb2,code,nwi_Latn,nwi,"code, shortened to nwi"
 fineweb2,code,nwx,,not matched
+fineweb2,code,nwx_Deva,,not matched
 fineweb2,code,nxd,nxd,code
+fineweb2,code,nxd_Latn,nxd,"code, shortened to nxd"
 fineweb2,code,ny,ny,code
 fineweb2,code,nya,ny,ISO 639-3 code
+fineweb2,code,nya_Latn,ny,"ISO 639-3 code, shortened to nya"
 fineweb2,code,nyf,nyf,code
+fineweb2,code,nyf_Latn,nyf,"code, shortened to nyf"
 fineweb2,code,nyk,nyk,code
+fineweb2,code,nyk_Latn,nyk,"code, shortened to nyk"
 fineweb2,code,nyn,nyn,code
+fineweb2,code,nyn_Latn,nyn,"code, shortened to nyn"
 fineweb2,code,nyo,nyo,code
+fineweb2,code,nyo_Latn,nyo,"code, shortened to nyo"
 fineweb2,code,nyu,nyu,code
+fineweb2,code,nyu_Latn,nyu,"code, shortened to nyu"
 fineweb2,code,nyy,nyy,code
+fineweb2,code,nyy_Latn,nyy,"code, shortened to nyy"
 fineweb2,code,nza,nza,code
+fineweb2,code,nza_Latn,nza,"code, shortened to nza"
 fineweb2,code,nzi,nzi,code
+fineweb2,code,nzi_Latn,nzi,"code, shortened to nzi"
 fineweb2,code,nzm,nzm,code
+fineweb2,code,nzm_Latn,nzm,"code, shortened to nzm"
 fineweb2,code,obo,obo,code
+fineweb2,code,obo_Latn,obo,"code, shortened to obo"
 fineweb2,code,oc,oc,code
 fineweb2,code,oci,oc,ISO 639-3 code
+fineweb2,code,oci_Latn,oc,"ISO 639-3 code, shortened to oci"
 fineweb2,code,ogo,ogo,code
+fineweb2,code,ogo_Latn,ogo,"code, shortened to ogo"
 fineweb2,code,ojb,ojb,code
+fineweb2,code,ojb_Cans,ojb,"code, shortened to ojb"
+fineweb2,code,ojb_Latn,ojb,"code, shortened to ojb"
 fineweb2,code,oke,oke,code
+fineweb2,code,oke_Latn,oke,"code, shortened to oke"
 fineweb2,code,oku,oku,code
+fineweb2,code,oku_Latn,oku,"code, shortened to oku"
 fineweb2,code,okv,okv,code
+fineweb2,code,okv_Latn,okv,"code, shortened to okv"
 fineweb2,code,old,old,code
+fineweb2,code,old_Latn,old,"code, shortened to old"
 fineweb2,code,olo,olo,code
+fineweb2,code,olo_Latn,olo,"code, shortened to olo"
 fineweb2,code,om,om,code
 fineweb2,code,omb,omb,code
+fineweb2,code,omb_Latn,omb,"code, shortened to omb"
 fineweb2,code,omw,omw,code
+fineweb2,code,omw_Latn,omw,"code, shortened to omw"
 fineweb2,code,ong,ong,code
+fineweb2,code,ong_Latn,ong,"code, shortened to ong"
 fineweb2,code,ons,ons,code
+fineweb2,code,ons_Latn,ons,"code, shortened to ons"
 fineweb2,code,ood,ood,code
+fineweb2,code,ood_Latn,ood,"code, shortened to ood"
 fineweb2,code,opm,opm,code
+fineweb2,code,opm_Latn,opm,"code, shortened to opm"
 fineweb2,code,or,or,code
 fineweb2,code,orv,,not matched
+fineweb2,code,orv_Cyrl,,not matched
 fineweb2,code,ory,or,member scored with its macrolanguage
+fineweb2,code,ory_Latn,or,"member scored with its macrolanguage, shortened to ory"
+fineweb2,code,ory_Orya,or,"member scored with its macrolanguage, shortened to ory"
 fineweb2,code,oss,os,ISO 639-3 code
+fineweb2,code,oss_Cyrl,os,"ISO 639-3 code, shortened to oss"
 fineweb2,code,ota,,not matched
+fineweb2,code,ota_Arab,,not matched
 fineweb2,code,otd,otd,code
+fineweb2,code,otd_Latn,otd,"code, shortened to otd"
 fineweb2,code,ote,ote,code
+fineweb2,code,ote_Latn,ote,"code, shortened to ote"
 fineweb2,code,otm,otm,code
+fineweb2,code,otm_Latn,otm,"code, shortened to otm"
 fineweb2,code,otn,otn,code
+fineweb2,code,otn_Latn,otn,"code, shortened to otn"
 fineweb2,code,oto,,not matched
+fineweb2,code,oto_Latn,,not matched
 fineweb2,code,otq,otq,code
+fineweb2,code,otq_Latn,otq,"code, shortened to otq"
 fineweb2,code,ots,ots,code
+fineweb2,code,ots_Latn,ots,"code, shortened to ots"
 fineweb2,code,otw,otw,code
+fineweb2,code,otw_Latn,otw,"code, shortened to otw"
 fineweb2,code,oym,oym,code
+fineweb2,code,oym_Latn,oym,"code, shortened to oym"
 fineweb2,code,ozm,ozm,code
+fineweb2,code,ozm_Latn,ozm,"code, shortened to ozm"
 fineweb2,code,pa,pa,code
 fineweb2,code,pab,pab,code
+fineweb2,code,pab_Latn,pab,"code, shortened to pab"
 fineweb2,code,pad,pad,code
+fineweb2,code,pad_Latn,pad,"code, shortened to pad"
 fineweb2,code,pag,pag,code
+fineweb2,code,pag_Latn,pag,"code, shortened to pag"
 fineweb2,code,pah,pah,code
+fineweb2,code,pah_Latn,pah,"code, shortened to pah"
 fineweb2,code,pam,pam,code
+fineweb2,code,pam_Latn,pam,"code, shortened to pam"
 fineweb2,code,pan,pa,ISO 639-3 code
+fineweb2,code,pan_Guru,pa,crosswalk.csv
+fineweb2,code,pan_Latn,pa,"ISO 639-3 code, shortened to pan"
 fineweb2,code,pao,pao,code
+fineweb2,code,pao_Latn,pao,"code, shortened to pao"
 fineweb2,code,pap,pap,code
+fineweb2,code,pap_Latn,pap,"code, shortened to pap"
 fineweb2,code,pau,pau,code
+fineweb2,code,pau_Latn,pau,"code, shortened to pau"
 fineweb2,code,pbb,pbb,code
+fineweb2,code,pbb_Latn,pbb,"code, shortened to pbb"
 fineweb2,code,pbc,pbc,code
+fineweb2,code,pbc_Latn,pbc,"code, shortened to pbc"
 fineweb2,code,pbi,pbi,code
+fineweb2,code,pbi_Latn,pbi,"code, shortened to pbi"
 fineweb2,code,pbt,pbt,code
+fineweb2,code,pbt_Arab,pbt,"code, shortened to pbt"
 fineweb2,code,pcd,pcd,code
+fineweb2,code,pcd_Latn,pcd,"code, shortened to pcd"
 fineweb2,code,pck,pck,code
+fineweb2,code,pck_Latn,pck,"code, shortened to pck"
 fineweb2,code,pcm,pcm,code
+fineweb2,code,pcm_Latn,pcm,"code, shortened to pcm"
 fineweb2,code,pdc,pdc,code
+fineweb2,code,pdc_Latn,pdc,"code, shortened to pdc"
 fineweb2,code,pdt,pdt,code
+fineweb2,code,pdt_Latn,pdt,"code, shortened to pdt"
 fineweb2,code,pem,pem,code
+fineweb2,code,pem_Latn,pem,"code, shortened to pem"
 fineweb2,code,pfe,pfe,code
+fineweb2,code,pfe_Latn,pfe,"code, shortened to pfe"
 fineweb2,code,pfl,pfl,code
+fineweb2,code,pfl_Latn,pfl,"code, shortened to pfl"
 fineweb2,code,phm,phm,code
+fineweb2,code,phm_Latn,phm,"code, shortened to phm"
 fineweb2,code,pib,pib,code
+fineweb2,code,pib_Latn,pib,"code, shortened to pib"
 fineweb2,code,pio,pio,code
+fineweb2,code,pio_Latn,pio,"code, shortened to pio"
 fineweb2,code,pir,pir,code
+fineweb2,code,pir_Latn,pir,"code, shortened to pir"
 fineweb2,code,pis,pis,code
+fineweb2,code,pis_Latn,pis,"code, shortened to pis"
 fineweb2,code,pjt,pjt,code
+fineweb2,code,pjt_Latn,pjt,"code, shortened to pjt"
 fineweb2,code,pkb,pkb,code
+fineweb2,code,pkb_Latn,pkb,"code, shortened to pkb"
 fineweb2,code,pl,pl,code
 fineweb2,code,plg,plg,code
+fineweb2,code,plg_Latn,plg,"code, shortened to plg"
 fineweb2,code,pls,pls,code
+fineweb2,code,pls_Latn,pls,"code, shortened to pls"
 fineweb2,code,plt,mg,member scored with its macrolanguage
+fineweb2,code,plt_Latn,mg,"member scored with its macrolanguage, shortened to plt"
 fineweb2,code,plu,plu,code
+fineweb2,code,plu_Latn,plu,"code, shortened to plu"
 fineweb2,code,plw,plw,code
+fineweb2,code,plw_Latn,plw,"code, shortened to plw"
 fineweb2,code,pma,pma,code
+fineweb2,code,pma_Latn,pma,"code, shortened to pma"
 fineweb2,code,pmf,pmf,code
+fineweb2,code,pmf_Latn,pmf,"code, shortened to pmf"
 fineweb2,code,pmq,pmq,code
+fineweb2,code,pmq_Latn,pmq,"code, shortened to pmq"
 fineweb2,code,pms,pms,code
+fineweb2,code,pms_Latn,pms,"code, shortened to pms"
 fineweb2,code,pmx,pmx,code
+fineweb2,code,pmx_Latn,pmx,"code, shortened to pmx"
 fineweb2,code,pnb,pnb,code
+fineweb2,code,pnb_Arab,pnb,"code, shortened to pnb"
 fineweb2,code,pne,pne,code
+fineweb2,code,pne_Latn,pne,"code, shortened to pne"
 fineweb2,code,pnt,pnt,code
+fineweb2,code,pnt_Grek,pnt,"code, shortened to pnt"
 fineweb2,code,pny,pny,code
+fineweb2,code,pny_Latn,pny,"code, shortened to pny"
 fineweb2,code,poe,poe,code
+fineweb2,code,poe_Latn,poe,"code, shortened to poe"
 fineweb2,code,poh,poh,code
+fineweb2,code,poh_Latn,poh,"code, shortened to poh"
 fineweb2,code,poi,poi,code
+fineweb2,code,poi_Latn,poi,"code, shortened to poi"
 fineweb2,code,pol,pl,ISO 639-3 code
+fineweb2,code,pol_Latn,pl,"ISO 639-3 code, shortened to pol"
 fineweb2,code,pon,pon,code
+fineweb2,code,pon_Latn,pon,"code, shortened to pon"
 fineweb2,code,por,pt,ISO 639-3 code
+fineweb2,code,por_Latn,pt,"ISO 639-3 code, shortened to por"
 fineweb2,code,pos,pos,code
+fineweb2,code,pos_Latn,pos,"code, shortened to pos"
 fineweb2,code,pot,pot,code
+fineweb2,code,pot_Latn,pot,"code, shortened to pot"
 fineweb2,code,pov,pov,code
+fineweb2,code,pov_Latn,pov,"code, shortened to pov"
 fineweb2,code,poy,poy,code
+fineweb2,code,poy_Latn,poy,"code, shortened to poy"
 fineweb2,code,ppk,ppk,code
+fineweb2,code,ppk_Latn,ppk,"code, shortened to ppk"
 fineweb2,code,ppo,ppo,code
+fineweb2,code,ppo_Latn,ppo,"code, shortened to ppo"
 fineweb2,code,pps,pps,code
+fineweb2,code,pps_Latn,pps,"code, shortened to pps"
 fineweb2,code,prf,prf,code
+fineweb2,code,prf_Latn,prf,"code, shortened to prf"
 fineweb2,code,prg,prg,code
+fineweb2,code,prg_Latn,prg,"code, shortened to prg"
 fineweb2,code,pri,pri,code
+fineweb2,code,pri_Latn,pri,"code, shortened to pri"
 fineweb2,code,prq,prq,code
+fineweb2,code,prq_Latn,prq,"code, shortened to prq"
 fineweb2,code,prs,prs,code
 fineweb2,code,pse,pse,code
+fineweb2,code,pse_Latn,pse,"code, shortened to pse"
 fineweb2,code,pss,pss,code
+fineweb2,code,pss_Latn,pss,"code, shortened to pss"
 fineweb2,code,pt,pt,code
 fineweb2,code,ptp,ptp,code
+fineweb2,code,ptp_Latn,ptp,"code, shortened to ptp"
 fineweb2,code,ptu,ptu,code
+fineweb2,code,ptu_Latn,ptu,"code, shortened to ptu"
 fineweb2,code,pui,pui,code
+fineweb2,code,pui_Latn,pui,"code, shortened to pui"
 fineweb2,code,pwg,pwg,code
+fineweb2,code,pwg_Latn,pwg,"code, shortened to pwg"
 fineweb2,code,pwn,pwn,code
+fineweb2,code,pwn_Latn,pwn,"code, shortened to pwn"
 fineweb2,code,pww,pww,code
+fineweb2,code,pww_Thai,pww,"code, shortened to pww"
 fineweb2,code,pxm,pxm,code
+fineweb2,code,pxm_Latn,pxm,"code, shortened to pxm"
 fineweb2,code,qu,qu,code
 fineweb2,code,qub,qub,code
+fineweb2,code,qub_Latn,qub,"code, shortened to qub"
 fineweb2,code,quc,quc,code
+fineweb2,code,quc_Latn,quc,"code, shortened to quc"
 fineweb2,code,quf,quf,code
+fineweb2,code,quf_Latn,quf,"code, shortened to quf"
 fineweb2,code,qug,qug,code
+fineweb2,code,qug_Latn,qug,"code, shortened to qug"
 fineweb2,code,quh,quh,code
+fineweb2,code,quh_Latn,quh,"code, shortened to quh"
 fineweb2,code,qul,qul,code
+fineweb2,code,qul_Latn,qul,"code, shortened to qul"
 fineweb2,code,qup,qup,code
+fineweb2,code,qup_Latn,qup,"code, shortened to qup"
 fineweb2,code,qus,qus,code
+fineweb2,code,qus_Latn,qus,"code, shortened to qus"
 fineweb2,code,quw,quw,code
+fineweb2,code,quw_Latn,quw,"code, shortened to quw"
 fineweb2,code,quy,qu,member scored with its macrolanguage
+fineweb2,code,quy_Latn,qu,"member scored with its macrolanguage, shortened to quy"
 fineweb2,code,quz,qu,member scored with its macrolanguage
+fineweb2,code,quz_Latn,qu,"member scored with its macrolanguage, shortened to quz"
 fineweb2,code,qva,qva,code
+fineweb2,code,qva_Latn,qva,"code, shortened to qva"
 fineweb2,code,qvc,qvc,code
+fineweb2,code,qvc_Latn,qvc,"code, shortened to qvc"
 fineweb2,code,qve,qve,code
+fineweb2,code,qve_Latn,qve,"code, shortened to qve"
 fineweb2,code,qvh,qvh,code
+fineweb2,code,qvh_Latn,qvh,"code, shortened to qvh"
 fineweb2,code,qvi,qvi,code
+fineweb2,code,qvi_Latn,qvi,"code, shortened to qvi"
 fineweb2,code,qvm,qvm,code
+fineweb2,code,qvm_Latn,qvm,"code, shortened to qvm"
 fineweb2,code,qvn,qvn,code
+fineweb2,code,qvn_Latn,qvn,"code, shortened to qvn"
 fineweb2,code,qvo,qvo,code
+fineweb2,code,qvo_Latn,qvo,"code, shortened to qvo"
 fineweb2,code,qvs,qvs,code
+fineweb2,code,qvs_Latn,qvs,"code, shortened to qvs"
 fineweb2,code,qvw,qvw,code
+fineweb2,code,qvw_Latn,qvw,"code, shortened to qvw"
 fineweb2,code,qvz,qvz,code
+fineweb2,code,qvz_Latn,qvz,"code, shortened to qvz"
 fineweb2,code,qwh,qwh,code
+fineweb2,code,qwh_Latn,qwh,"code, shortened to qwh"
 fineweb2,code,qxh,qxh,code
+fineweb2,code,qxh_Latn,qxh,"code, shortened to qxh"
 fineweb2,code,qxl,qxl,code
+fineweb2,code,qxl_Latn,qxl,"code, shortened to qxl"
 fineweb2,code,qxn,qxn,code
+fineweb2,code,qxn_Latn,qxn,"code, shortened to qxn"
 fineweb2,code,qxo,qxo,code
+fineweb2,code,qxo_Latn,qxo,"code, shortened to qxo"
 fineweb2,code,qxr,qxr,code
+fineweb2,code,qxr_Latn,qxr,"code, shortened to qxr"
 fineweb2,code,rad,rad,code
+fineweb2,code,rad_Latn,rad,"code, shortened to rad"
 fineweb2,code,rai,rai,code
+fineweb2,code,rai_Latn,rai,"code, shortened to rai"
 fineweb2,code,rap,rap,code
+fineweb2,code,rap_Latn,rap,"code, shortened to rap"
 fineweb2,code,rar,rar,code
+fineweb2,code,rar_Latn,rar,"code, shortened to rar"
 fineweb2,code,rav,rav,code
+fineweb2,code,rav_Deva,rav,"code, shortened to rav"
 fineweb2,code,raw,raw,code
+fineweb2,code,raw_Latn,raw,"code, shortened to raw"
 fineweb2,code,rcf,rcf,code
+fineweb2,code,rcf_Latn,rcf,"code, shortened to rcf"
 fineweb2,code,rej,rej,code
+fineweb2,code,rej_Latn,rej,"code, shortened to rej"
 fineweb2,code,rel,rel,code
+fineweb2,code,rel_Latn,rel,"code, shortened to rel"
 fineweb2,code,rgu,rgu,code
+fineweb2,code,rgu_Latn,rgu,"code, shortened to rgu"
 fineweb2,code,rhg,rhg,code
+fineweb2,code,rhg_Latn,rhg,"code, shortened to rhg"
 fineweb2,code,ria,ria,code
+fineweb2,code,ria_Latn,ria,"code, shortened to ria"
 fineweb2,code,rim,rim,code
+fineweb2,code,rim_Latn,rim,"code, shortened to rim"
 fineweb2,code,rjs,rjs,code
+fineweb2,code,rjs_Deva,rjs,"code, shortened to rjs"
 fineweb2,code,rkb,rkb,code
+fineweb2,code,rkb_Latn,rkb,"code, shortened to rkb"
 fineweb2,code,rmc,rmc,code
+fineweb2,code,rmc_Latn,rmc,"code, shortened to rmc"
 fineweb2,code,rme,rme,code
+fineweb2,code,rme_Latn,rme,"code, shortened to rme"
 fineweb2,code,rml,rml,code
+fineweb2,code,rml_Latn,rml,"code, shortened to rml"
 fineweb2,code,rmn,rmn,code
+fineweb2,code,rmn_Cyrl,rmn,"code, shortened to rmn"
+fineweb2,code,rmn_Grek,rmn,"code, shortened to rmn"
+fineweb2,code,rmn_Latn,rmn,"code, shortened to rmn"
 fineweb2,code,rmo,rmo,code
+fineweb2,code,rmo_Latn,rmo,"code, shortened to rmo"
 fineweb2,code,rmq,rmq,code
+fineweb2,code,rmq_Latn,rmq,"code, shortened to rmq"
 fineweb2,code,rmy,rmy,code
+fineweb2,code,rmy_Cyrl,rmy,"code, shortened to rmy"
+fineweb2,code,rmy_Latn,rmy,"code, shortened to rmy"
 fineweb2,code,rn,rn,code
 fineweb2,code,rnd,rnd,code
+fineweb2,code,rnd_Latn,rnd,"code, shortened to rnd"
 fineweb2,code,rng,rng,code
+fineweb2,code,rng_Latn,rng,"code, shortened to rng"
 fineweb2,code,rnl,rnl,code
+fineweb2,code,rnl_Latn,rnl,"code, shortened to rnl"
 fineweb2,code,ro,ro,code
 fineweb2,code,roh,rm,ISO 639-3 code
+fineweb2,code,roh_Latn,rm,"ISO 639-3 code, shortened to roh"
 fineweb2,code,ron,ro,ISO 639-3 code
+fineweb2,code,ron_Cyrl,ro,"ISO 639-3 code, shortened to ron"
+fineweb2,code,ron_Latn,ro,"ISO 639-3 code, shortened to ron"
 fineweb2,code,roo,roo,code
+fineweb2,code,roo_Latn,roo,"code, shortened to roo"
 fineweb2,code,rop,rop,code
+fineweb2,code,rop_Latn,rop,"code, shortened to rop"
 fineweb2,code,row,row,code
+fineweb2,code,row_Latn,row,"code, shortened to row"
 fineweb2,code,rro,rro,code
+fineweb2,code,rro_Latn,rro,"code, shortened to rro"
 fineweb2,code,rtm,rtm,code
+fineweb2,code,rtm_Latn,rtm,"code, shortened to rtm"
 fineweb2,code,ru,ru,code
 fineweb2,code,rub,rub,code
+fineweb2,code,rub_Latn,rub,"code, shortened to rub"
 fineweb2,code,rue,rue,code
+fineweb2,code,rue_Cyrl,rue,"code, shortened to rue"
 fineweb2,code,ruf,ruf,code
+fineweb2,code,ruf_Latn,ruf,"code, shortened to ruf"
 fineweb2,code,rug,rug,code
+fineweb2,code,rug_Latn,rug,"code, shortened to rug"
 fineweb2,code,run,rn,ISO 639-3 code
+fineweb2,code,run_Latn,rn,"ISO 639-3 code, shortened to run"
 fineweb2,code,rup,rup,code
+fineweb2,code,rup_Latn,rup,"code, shortened to rup"
 fineweb2,code,rus,ru,ISO 639-3 code
+fineweb2,code,rus_Cyrl,ru,"ISO 639-3 code, shortened to rus"
 fineweb2,code,rw,rw,code
 fineweb2,code,rwo,rwo,code
+fineweb2,code,rwo_Latn,rwo,"code, shortened to rwo"
 fineweb2,code,sa,sa,code
 fineweb2,code,sab,sab,code
+fineweb2,code,sab_Latn,sab,"code, shortened to sab"
 fineweb2,code,sag,sg,ISO 639-3 code
+fineweb2,code,sag_Latn,sg,"ISO 639-3 code, shortened to sag"
 fineweb2,code,sah,sah,code
+fineweb2,code,sah_Cyrl,sah,"code, shortened to sah"
+fineweb2,code,saj,saj,code
 fineweb2,code,san,sa,ISO 639-3 code
+fineweb2,code,san_Deva,sa,"ISO 639-3 code, shortened to san"
+fineweb2,code,san_Latn,sa,"ISO 639-3 code, shortened to san"
 fineweb2,code,sas,sas,code
+fineweb2,code,sas_Latn,sas,"code, shortened to sas"
 fineweb2,code,sat,sat,code
+fineweb2,code,sat_Latn,sat,"code, shortened to sat"
+fineweb2,code,sat_Olck,sat,"code, shortened to sat"
 fineweb2,code,sba,sba,code
+fineweb2,code,sba_Latn,sba,"code, shortened to sba"
 fineweb2,code,sbd,sbd,code
+fineweb2,code,sbd_Latn,sbd,"code, shortened to sbd"
 fineweb2,code,sbe,sbe,code
+fineweb2,code,sbe_Latn,sbe,"code, shortened to sbe"
 fineweb2,code,sbl,sbl,code
+fineweb2,code,sbl_Latn,sbl,"code, shortened to sbl"
 fineweb2,code,sbs,sbs,code
+fineweb2,code,sbs_Latn,sbs,"code, shortened to sbs"
 fineweb2,code,sby,sby,code
+fineweb2,code,sby_Latn,sby,"code, shortened to sby"
 fineweb2,code,sc,sc,code
 fineweb2,code,sck,sck,code
+fineweb2,code,sck_Deva,sck,"code, shortened to sck"
 fineweb2,code,scn,scn,code
+fineweb2,code,scn_Latn,scn,"code, shortened to scn"
 fineweb2,code,sco,sco,code
+fineweb2,code,sco_Latn,sco,"code, shortened to sco"
 fineweb2,code,sd,sd,code
 fineweb2,code,sda,sda,code
+fineweb2,code,sda_Latn,sda,"code, shortened to sda"
 fineweb2,code,sdc,sdc,code
+fineweb2,code,sdc_Latn,sdc,"code, shortened to sdc"
 fineweb2,code,sdh,sdh,code
+fineweb2,code,sdh_Arab,sdh,"code, shortened to sdh"
 fineweb2,code,sdo,sdo,code
+fineweb2,code,sdo_Latn,sdo,"code, shortened to sdo"
 fineweb2,code,sdq,sdq,code
+fineweb2,code,sdq_Latn,sdq,"code, shortened to sdq"
 fineweb2,code,seh,seh,code
+fineweb2,code,seh_Latn,seh,"code, shortened to seh"
+fineweb2,code,sel,sel,code
 fineweb2,code,ses,ses,code
+fineweb2,code,ses_Latn,ses,"code, shortened to ses"
 fineweb2,code,sey,sey,code
+fineweb2,code,sey_Latn,sey,"code, shortened to sey"
 fineweb2,code,sfw,sfw,code
+fineweb2,code,sfw_Latn,sfw,"code, shortened to sfw"
 fineweb2,code,sg,sg,code
 fineweb2,code,sgb,sgb,code
+fineweb2,code,sgb_Latn,sgb,"code, shortened to sgb"
 fineweb2,code,sgc,sgc,code
+fineweb2,code,sgc_Latn,sgc,"code, shortened to sgc"
 fineweb2,code,sgh,sgh,code
+fineweb2,code,sgh_Cyrl,sgh,"code, shortened to sgh"
 fineweb2,code,sgs,sgs,code
+fineweb2,code,sgs_Latn,sgs,"code, shortened to sgs"
 fineweb2,code,sgw,sgw,code
+fineweb2,code,sgw_Ethi,sgw,"code, shortened to sgw"
 fineweb2,code,sgz,sgz,code
+fineweb2,code,sgz_Latn,sgz,"code, shortened to sgz"
 fineweb2,code,shi,shi,code
+fineweb2,code,shi_Latn,shi,"code, shortened to shi"
 fineweb2,code,shk,shk,code
+fineweb2,code,shk_Latn,shk,"code, shortened to shk"
 fineweb2,code,shn,shn,code
+fineweb2,code,shn_Mymr,shn,"code, shortened to shn"
 fineweb2,code,shp,shp,code
+fineweb2,code,shp_Latn,shp,"code, shortened to shp"
+fineweb2,code,shr,shr,code
 fineweb2,code,shu,shu,code
+fineweb2,code,shu_Arab,shu,"code, shortened to shu"
 fineweb2,code,si,si,code
 fineweb2,code,sid,sid,code
+fineweb2,code,sid_Latn,sid,"code, shortened to sid"
 fineweb2,code,sig,sig,code
+fineweb2,code,sig_Latn,sig,"code, shortened to sig"
 fineweb2,code,sil,sil,code
+fineweb2,code,sil_Latn,sil,"code, shortened to sil"
 fineweb2,code,sim,sim,code
+fineweb2,code,sim_Latn,sim,"code, shortened to sim"
 fineweb2,code,sin,si,ISO 639-3 code
+fineweb2,code,sin_Sinh,si,"ISO 639-3 code, shortened to sin"
 fineweb2,code,sja,sja,code
+fineweb2,code,sja_Latn,sja,"code, shortened to sja"
 fineweb2,code,sjo,sjo,code
+fineweb2,code,sjo_Mong,sjo,"code, shortened to sjo"
 fineweb2,code,sju,sju,code
+fineweb2,code,sju_Latn,sju,"code, shortened to sju"
 fineweb2,code,sk,sk,code
 fineweb2,code,skg,skg,code
+fineweb2,code,skg_Latn,skg,"code, shortened to skg"
 fineweb2,code,skr,skr,code
+fineweb2,code,skr_Arab,skr,"code, shortened to skr"
 fineweb2,code,sl,sl,code
 fineweb2,code,sld,sld,code
+fineweb2,code,sld_Latn,sld,"code, shortened to sld"
 fineweb2,code,slk,sk,ISO 639-3 code
+fineweb2,code,slk_Latn,sk,"ISO 639-3 code, shortened to slk"
 fineweb2,code,sll,sll,code
+fineweb2,code,sll_Latn,sll,"code, shortened to sll"
 fineweb2,code,slv,sl,ISO 639-3 code
+fineweb2,code,slv_Latn,sl,"ISO 639-3 code, shortened to slv"
 fineweb2,code,sm,sm,code
 fineweb2,code,sma,sma,code
+fineweb2,code,sma_Latn,sma,"code, shortened to sma"
 fineweb2,code,sme,se,ISO 639-3 code
+fineweb2,code,sme_Latn,se,"ISO 639-3 code, shortened to sme"
 fineweb2,code,smj,smj,code
+fineweb2,code,smj_Latn,smj,"code, shortened to smj"
 fineweb2,code,smk,smk,code
+fineweb2,code,smk_Latn,smk,"code, shortened to smk"
 fineweb2,code,sml,sml,code
+fineweb2,code,sml_Latn,sml,"code, shortened to sml"
 fineweb2,code,smn,smn,code
+fineweb2,code,smn_Latn,smn,"code, shortened to smn"
 fineweb2,code,smo,sm,ISO 639-3 code
+fineweb2,code,smo_Latn,sm,"ISO 639-3 code, shortened to smo"
 fineweb2,code,sms,sms,code
+fineweb2,code,sms_Latn,sms,"code, shortened to sms"
 fineweb2,code,smt,smt,code
+fineweb2,code,smt_Latn,smt,"code, shortened to smt"
 fineweb2,code,sn,sn,code
 fineweb2,code,sna,sn,ISO 639-3 code
+fineweb2,code,sna_Latn,sn,"ISO 639-3 code, shortened to sna"
 fineweb2,code,snc,snc,code
+fineweb2,code,snc_Latn,snc,"code, shortened to snc"
 fineweb2,code,snd,sd,ISO 639-3 code
+fineweb2,code,snd_Arab,sd,"ISO 639-3 code, shortened to snd"
+fineweb2,code,snd_Deva,sd,"ISO 639-3 code, shortened to snd"
+fineweb2,code,snd_Latn,sd,"ISO 639-3 code, shortened to snd"
 fineweb2,code,snf,snf,code
+fineweb2,code,snf_Latn,snf,"code, shortened to snf"
 fineweb2,code,snn,snn,code
+fineweb2,code,snn_Latn,snn,"code, shortened to snn"
 fineweb2,code,snp,snp,code
+fineweb2,code,snp_Latn,snp,"code, shortened to snp"
 fineweb2,code,snw,snw,code
+fineweb2,code,snw_Latn,snw,"code, shortened to snw"
 fineweb2,code,sny,sny,code
+fineweb2,code,sny_Latn,sny,"code, shortened to sny"
 fineweb2,code,so,so,code
 fineweb2,code,soe,soe,code
+fineweb2,code,soe_Latn,soe,"code, shortened to soe"
 fineweb2,code,som,so,ISO 639-3 code
+fineweb2,code,som_Latn,so,"ISO 639-3 code, shortened to som"
 fineweb2,code,sop,sop,code
+fineweb2,code,sop_Latn,sop,"code, shortened to sop"
 fineweb2,code,soq,soq,code
+fineweb2,code,soq_Latn,soq,"code, shortened to soq"
 fineweb2,code,sot,st,ISO 639-3 code
+fineweb2,code,sot_Latn,st,"ISO 639-3 code, shortened to sot"
 fineweb2,code,soy,soy,code
+fineweb2,code,soy_Latn,soy,"code, shortened to soy"
 fineweb2,code,spa,es,ISO 639-3 code
+fineweb2,code,spa_Latn,es,"ISO 639-3 code, shortened to spa"
 fineweb2,code,spl,spl,code
+fineweb2,code,spl_Latn,spl,"code, shortened to spl"
 fineweb2,code,spm,spm,code
+fineweb2,code,spm_Latn,spm,"code, shortened to spm"
 fineweb2,code,spp,spp,code
+fineweb2,code,spp_Latn,spp,"code, shortened to spp"
 fineweb2,code,sps,sps,code
+fineweb2,code,sps_Latn,sps,"code, shortened to sps"
 fineweb2,code,spy,spy,code
+fineweb2,code,spy_Latn,spy,"code, shortened to spy"
 fineweb2,code,sq,sq,code
 fineweb2,code,sr,sr,code
 fineweb2,code,srd,sc,ISO 639-3 code
+fineweb2,code,srd_Latn,sc,"ISO 639-3 code, shortened to srd"
 fineweb2,code,sri,sri,code
+fineweb2,code,sri_Latn,sri,"code, shortened to sri"
 fineweb2,code,srm,srm,code
+fineweb2,code,srm_Latn,srm,"code, shortened to srm"
 fineweb2,code,srn,srn,code
+fineweb2,code,srn_Latn,srn,"code, shortened to srn"
 fineweb2,code,srp,sr,ISO 639-3 code
+fineweb2,code,srp_Cyrl,sr,"ISO 639-3 code, shortened to srp"
+fineweb2,code,srp_Latn,sr,"ISO 639-3 code, shortened to srp"
 fineweb2,code,srq,srq,code
+fineweb2,code,srq_Latn,srq,"code, shortened to srq"
 fineweb2,code,srr,srr,code
+fineweb2,code,srr_Latn,srr,"code, shortened to srr"
 fineweb2,code,ss,ss,code
 fineweb2,code,ssd,ssd,code
+fineweb2,code,ssd_Latn,ssd,"code, shortened to ssd"
 fineweb2,code,ssg,ssg,code
+fineweb2,code,ssg_Latn,ssg,"code, shortened to ssg"
 fineweb2,code,ssw,ss,ISO 639-3 code
+fineweb2,code,ssw_Latn,ss,"ISO 639-3 code, shortened to ssw"
 fineweb2,code,ssx,ssx,code
+fineweb2,code,ssx_Latn,ssx,"code, shortened to ssx"
 fineweb2,code,st,st,code
 fineweb2,code,stn,stn,code
+fineweb2,code,stn_Latn,stn,"code, shortened to stn"
 fineweb2,code,stp,stp,code
+fineweb2,code,stp_Latn,stp,"code, shortened to stp"
 fineweb2,code,stq,stq,code
+fineweb2,code,stq_Latn,stq,"code, shortened to stq"
 fineweb2,code,su,su,code
 fineweb2,code,sua,sua,code
+fineweb2,code,sua_Latn,sua,"code, shortened to sua"
 fineweb2,code,suc,suc,code
+fineweb2,code,suc_Latn,suc,"code, shortened to suc"
 fineweb2,code,sue,sue,code
+fineweb2,code,sue_Latn,sue,"code, shortened to sue"
 fineweb2,code,suk,suk,code
+fineweb2,code,suk_Latn,suk,"code, shortened to suk"
 fineweb2,code,sun,su,ISO 639-3 code
+fineweb2,code,sun_Latn,su,"ISO 639-3 code, shortened to sun"
 fineweb2,code,sur,sur,code
+fineweb2,code,sur_Latn,sur,"code, shortened to sur"
 fineweb2,code,sus,sus,code
+fineweb2,code,sus_Arab,sus,"code, shortened to sus"
+fineweb2,code,sus_Latn,sus,"code, shortened to sus"
 fineweb2,code,suz,suz,code
+fineweb2,code,suz_Deva,suz,"code, shortened to suz"
 fineweb2,code,sv,sv,code
 fineweb2,code,sw,sw,code
 fineweb2,code,swb,swb,code
+fineweb2,code,swb_Latn,swb,"code, shortened to swb"
 fineweb2,code,swc,swc,code
+fineweb2,code,swc_Latn,swc,"code, shortened to swc"
 fineweb2,code,swe,sv,ISO 639-3 code
+fineweb2,code,swe_Latn,sv,"ISO 639-3 code, shortened to swe"
 fineweb2,code,swg,swg,code
+fineweb2,code,swg_Latn,swg,"code, shortened to swg"
 fineweb2,code,swh,sw,member scored with its macrolanguage
+fineweb2,code,swh_Latn,sw,"member scored with its macrolanguage, shortened to swh"
 fineweb2,code,swk,swk,code
+fineweb2,code,swk_Latn,swk,"code, shortened to swk"
 fineweb2,code,swp,swp,code
+fineweb2,code,swp_Latn,swp,"code, shortened to swp"
 fineweb2,code,sxb,sxb,code
+fineweb2,code,sxb_Latn,sxb,"code, shortened to sxb"
 fineweb2,code,sxn,sxn,code
+fineweb2,code,sxn_Latn,sxn,"code, shortened to sxn"
 fineweb2,code,syb,syb,code
+fineweb2,code,syb_Latn,syb,"code, shortened to syb"
 fineweb2,code,syc,,not matched
+fineweb2,code,syc_Syrc,,not matched
 fineweb2,code,syl,syl,code
+fineweb2,code,syl_Beng,syl,"code, shortened to syl"
+fineweb2,code,syl_Latn,syl,"code, shortened to syl"
 fineweb2,code,szl,szl,code
+fineweb2,code,szl_Latn,szl,"code, shortened to szl"
 fineweb2,code,szy,szy,code
+fineweb2,code,szy_Latn,szy,"code, shortened to szy"
 fineweb2,code,ta,ta,code
 fineweb2,code,tab,tab,code
+fineweb2,code,tab_Cyrl,tab,"code, shortened to tab"
 fineweb2,code,tac,tac,code
+fineweb2,code,tac_Latn,tac,"code, shortened to tac"
 fineweb2,code,tah,ty,ISO 639-3 code
+fineweb2,code,tah_Latn,ty,"ISO 639-3 code, shortened to tah"
 fineweb2,code,taj,taj,code
+fineweb2,code,taj_Deva,taj,"code, shortened to taj"
 fineweb2,code,tam,ta,ISO 639-3 code
+fineweb2,code,tam_Latn,ta,"ISO 639-3 code, shortened to tam"
+fineweb2,code,tam_Taml,ta,"ISO 639-3 code, shortened to tam"
 fineweb2,code,tap,tap,code
+fineweb2,code,tap_Latn,tap,"code, shortened to tap"
 fineweb2,code,taq,taq,code
+fineweb2,code,taq_Latn,taq,"code, shortened to taq"
+fineweb2,code,taq_Tfng,taq,"code, shortened to taq"
 fineweb2,code,tar,tar,code
+fineweb2,code,tar_Latn,tar,"code, shortened to tar"
 fineweb2,code,tat,tt,ISO 639-3 code
+fineweb2,code,tat_Cyrl,tt,"ISO 639-3 code, shortened to tat"
+fineweb2,code,tat_Latn,tt,"ISO 639-3 code, shortened to tat"
 fineweb2,code,tav,tav,code
+fineweb2,code,tav_Latn,tav,"code, shortened to tav"
 fineweb2,code,taw,taw,code
+fineweb2,code,taw_Latn,taw,"code, shortened to taw"
 fineweb2,code,tay,tay,code
+fineweb2,code,tay_Latn,tay,"code, shortened to tay"
 fineweb2,code,tbc,tbc,code
+fineweb2,code,tbc_Latn,tbc,"code, shortened to tbc"
 fineweb2,code,tbg,tbg,code
+fineweb2,code,tbg_Latn,tbg,"code, shortened to tbg"
 fineweb2,code,tbk,tbk,code
+fineweb2,code,tbk_Latn,tbk,"code, shortened to tbk"
 fineweb2,code,tbl,tbl,code
+fineweb2,code,tbl_Latn,tbl,"code, shortened to tbl"
 fineweb2,code,tbo,tbo,code
+fineweb2,code,tbo_Latn,tbo,"code, shortened to tbo"
 fineweb2,code,tbw,tbw,code
+fineweb2,code,tbw_Latn,tbw,"code, shortened to tbw"
 fineweb2,code,tby,tby,code
+fineweb2,code,tby_Latn,tby,"code, shortened to tby"
 fineweb2,code,tbz,tbz,code
+fineweb2,code,tbz_Latn,tbz,"code, shortened to tbz"
 fineweb2,code,tca,tca,code
+fineweb2,code,tca_Latn,tca,"code, shortened to tca"
 fineweb2,code,tcc,tcc,code
+fineweb2,code,tcc_Latn,tcc,"code, shortened to tcc"
 fineweb2,code,tcf,tcf,code
+fineweb2,code,tcf_Latn,tcf,"code, shortened to tcf"
 fineweb2,code,tcs,tcs,code
+fineweb2,code,tcs_Latn,tcs,"code, shortened to tcs"
 fineweb2,code,tcy,tcy,code
+fineweb2,code,tcy_Knda,tcy,"code, shortened to tcy"
 fineweb2,code,tcz,tcz,code
+fineweb2,code,tcz_Latn,tcz,"code, shortened to tcz"
+fineweb2,code,tdt,tdt,code
+fineweb2,code,tdx,tdx,code
 fineweb2,code,te,te,code
 fineweb2,code,ted,ted,code
+fineweb2,code,ted_Latn,ted,"code, shortened to ted"
 fineweb2,code,tee,tee,code
+fineweb2,code,tee_Latn,tee,"code, shortened to tee"
 fineweb2,code,tel,te,ISO 639-3 code
+fineweb2,code,tel_Latn,te,"ISO 639-3 code, shortened to tel"
+fineweb2,code,tel_Telu,te,"ISO 639-3 code, shortened to tel"
 fineweb2,code,tem,tem,code
+fineweb2,code,tem_Latn,tem,"code, shortened to tem"
 fineweb2,code,teo,teo,code
+fineweb2,code,teo_Latn,teo,"code, shortened to teo"
 fineweb2,code,ter,ter,code
+fineweb2,code,ter_Latn,ter,"code, shortened to ter"
 fineweb2,code,tet,tet,code
+fineweb2,code,tet_Latn,tet,"code, shortened to tet"
 fineweb2,code,tew,tew,code
+fineweb2,code,tew_Latn,tew,"code, shortened to tew"
 fineweb2,code,tfr,tfr,code
+fineweb2,code,tfr_Latn,tfr,"code, shortened to tfr"
 fineweb2,code,tg,tg,code
 fineweb2,code,tgk,tg,ISO 639-3 code
+fineweb2,code,tgk_Cyrl,tg,"ISO 639-3 code, shortened to tgk"
 fineweb2,code,tgo,tgo,code
+fineweb2,code,tgo_Latn,tgo,"code, shortened to tgo"
 fineweb2,code,tgp,tgp,code
+fineweb2,code,tgp_Latn,tgp,"code, shortened to tgp"
 fineweb2,code,tha,th,ISO 639-3 code
+fineweb2,code,tha_Thai,th,"ISO 639-3 code, shortened to tha"
 fineweb2,code,thk,thk,code
+fineweb2,code,thk_Latn,thk,"code, shortened to thk"
 fineweb2,code,thl,thl,code
+fineweb2,code,thl_Deva,thl,"code, shortened to thl"
 fineweb2,code,ti,ti,code
 fineweb2,code,tif,tif,code
+fineweb2,code,tif_Latn,tif,"code, shortened to tif"
 fineweb2,code,tig,tig,code
+fineweb2,code,tig_Ethi,tig,"code, shortened to tig"
 fineweb2,code,tih,tih,code
+fineweb2,code,tih_Latn,tih,"code, shortened to tih"
 fineweb2,code,tik,tik,code
+fineweb2,code,tik_Latn,tik,"code, shortened to tik"
 fineweb2,code,tim,tim,code
+fineweb2,code,tim_Latn,tim,"code, shortened to tim"
 fineweb2,code,tir,ti,ISO 639-3 code
+fineweb2,code,tir_Ethi,ti,"ISO 639-3 code, shortened to tir"
 fineweb2,code,tiv,tiv,code
+fineweb2,code,tiv_Latn,tiv,"code, shortened to tiv"
 fineweb2,code,tiy,tiy,code
+fineweb2,code,tiy_Latn,tiy,"code, shortened to tiy"
 fineweb2,code,tk,tk,code
 fineweb2,code,tke,tke,code
+fineweb2,code,tke_Latn,tke,"code, shortened to tke"
 fineweb2,code,tkl,tkl,code
+fineweb2,code,tkl_Latn,tkl,"code, shortened to tkl"
 fineweb2,code,tkr,tkr,code
+fineweb2,code,tkr_Cyrl,tkr,"code, shortened to tkr"
 fineweb2,code,tku,tku,code
+fineweb2,code,tku_Latn,tku,"code, shortened to tku"
 fineweb2,code,tlb,tlb,code
+fineweb2,code,tlb_Latn,tlb,"code, shortened to tlb"
 fineweb2,code,tlf,tlf,code
-fineweb2,code,tlh,,not matched
+fineweb2,code,tlf_Latn,tlf,"code, shortened to tlf"
+fineweb2,code,tlh_Latn,,not matched
 fineweb2,code,tlj,tlj,code
+fineweb2,code,tlj_Latn,tlj,"code, shortened to tlj"
 fineweb2,code,tll,tll,code
+fineweb2,code,tll_Latn,tll,"code, shortened to tll"
 fineweb2,code,tly,tly,code
+fineweb2,code,tly_Latn,tly,"code, shortened to tly"
 fineweb2,code,tmc,tmc,code
+fineweb2,code,tmc_Latn,tmc,"code, shortened to tmc"
 fineweb2,code,tmd,tmd,code
+fineweb2,code,tmd_Latn,tmd,"code, shortened to tmd"
 fineweb2,code,tn,tn,code
 fineweb2,code,tna,tna,code
+fineweb2,code,tna_Latn,tna,"code, shortened to tna"
 fineweb2,code,tnc,tnc,code
+fineweb2,code,tnc_Latn,tnc,"code, shortened to tnc"
 fineweb2,code,tnk,tnk,code
+fineweb2,code,tnk_Latn,tnk,"code, shortened to tnk"
 fineweb2,code,tnn,tnn,code
+fineweb2,code,tnn_Latn,tnn,"code, shortened to tnn"
 fineweb2,code,tnp,tnp,code
+fineweb2,code,tnp_Latn,tnp,"code, shortened to tnp"
 fineweb2,code,tnr,tnr,code
+fineweb2,code,tnr_Latn,tnr,"code, shortened to tnr"
 fineweb2,code,tob,tob,code
+fineweb2,code,tob_Latn,tob,"code, shortened to tob"
 fineweb2,code,toc,toc,code
+fineweb2,code,toc_Latn,toc,"code, shortened to toc"
 fineweb2,code,tod,tod,code
+fineweb2,code,tod_Latn,tod,"code, shortened to tod"
 fineweb2,code,tog,tog,code
+fineweb2,code,tog_Latn,tog,"code, shortened to tog"
 fineweb2,code,toh,toh,code
+fineweb2,code,toh_Latn,toh,"code, shortened to toh"
 fineweb2,code,toi,toi,code
+fineweb2,code,toi_Latn,toi,"code, shortened to toi"
 fineweb2,code,toj,toj,code
-fineweb2,code,tok,,not matched
+fineweb2,code,toj_Latn,toj,"code, shortened to toj"
+fineweb2,code,tok_Latn,,not matched
 fineweb2,code,ton,to,ISO 639-3 code
+fineweb2,code,ton_Latn,to,"ISO 639-3 code, shortened to ton"
 fineweb2,code,too,too,code
+fineweb2,code,too_Latn,too,"code, shortened to too"
 fineweb2,code,top,top,code
+fineweb2,code,top_Latn,top,"code, shortened to top"
 fineweb2,code,tos,tos,code
+fineweb2,code,tos_Latn,tos,"code, shortened to tos"
 fineweb2,code,tpa,tpa,code
+fineweb2,code,tpa_Latn,tpa,"code, shortened to tpa"
 fineweb2,code,tpi,tpi,code
+fineweb2,code,tpi_Latn,tpi,"code, shortened to tpi"
 fineweb2,code,tpm,tpm,code
+fineweb2,code,tpm_Latn,tpm,"code, shortened to tpm"
 fineweb2,code,tpp,tpp,code
+fineweb2,code,tpp_Latn,tpp,"code, shortened to tpp"
 fineweb2,code,tpt,tpt,code
+fineweb2,code,tpt_Latn,tpt,"code, shortened to tpt"
 fineweb2,code,tpw,tpw,code
+fineweb2,code,tpw_Latn,tpw,"code, shortened to tpw"
 fineweb2,code,tpz,tpz,code
+fineweb2,code,tpz_Latn,tpz,"code, shortened to tpz"
 fineweb2,code,tqo,tqo,code
+fineweb2,code,tqo_Latn,tqo,"code, shortened to tqo"
 fineweb2,code,tr,tr,code
 fineweb2,code,trc,trc,code
+fineweb2,code,trc_Latn,trc,"code, shortened to trc"
 fineweb2,code,trn,trn,code
+fineweb2,code,trn_Latn,trn,"code, shortened to trn"
 fineweb2,code,tro,tro,code
+fineweb2,code,tro_Latn,tro,"code, shortened to tro"
 fineweb2,code,trp,trp,code
+fineweb2,code,trp_Latn,trp,"code, shortened to trp"
 fineweb2,code,trq,trq,code
+fineweb2,code,trq_Latn,trq,"code, shortened to trq"
 fineweb2,code,trs,trs,code
+fineweb2,code,trs_Latn,trs,"code, shortened to trs"
 fineweb2,code,trv,trv,code
+fineweb2,code,trv_Latn,trv,"code, shortened to trv"
 fineweb2,code,ts,ts,code
 fineweb2,code,tsc,tsc,code
+fineweb2,code,tsc_Latn,tsc,"code, shortened to tsc"
 fineweb2,code,tsg,tsg,code
+fineweb2,code,tsg_Latn,tsg,"code, shortened to tsg"
 fineweb2,code,tsn,tn,ISO 639-3 code
+fineweb2,code,tsn_Latn,tn,"ISO 639-3 code, shortened to tsn"
 fineweb2,code,tso,ts,ISO 639-3 code
+fineweb2,code,tso_Latn,ts,"ISO 639-3 code, shortened to tso"
 fineweb2,code,tsw,tsw,code
+fineweb2,code,tsw_Latn,tsw,"code, shortened to tsw"
 fineweb2,code,tsz,tsz,code
+fineweb2,code,tsz_Latn,tsz,"code, shortened to tsz"
 fineweb2,code,tt,tt,code
 fineweb2,code,ttc,ttc,code
+fineweb2,code,ttc_Latn,ttc,"code, shortened to ttc"
 fineweb2,code,tte,tte,code
+fineweb2,code,tte_Latn,tte,"code, shortened to tte"
 fineweb2,code,ttj,ttj,code
+fineweb2,code,ttj_Latn,ttj,"code, shortened to ttj"
 fineweb2,code,ttq,ttq,code
+fineweb2,code,ttq_Latn,ttq,"code, shortened to ttq"
+fineweb2,code,ttq_Tfng,ttq,"code, shortened to ttq"
 fineweb2,code,tuc,tuc,code
+fineweb2,code,tuc_Latn,tuc,"code, shortened to tuc"
 fineweb2,code,tue,tue,code
+fineweb2,code,tue_Latn,tue,"code, shortened to tue"
 fineweb2,code,tuf,tuf,code
+fineweb2,code,tuf_Latn,tuf,"code, shortened to tuf"
 fineweb2,code,tui,tui,code
+fineweb2,code,tui_Latn,tui,"code, shortened to tui"
 fineweb2,code,tuk,tk,ISO 639-3 code
+fineweb2,code,tuk_Arab,tk,"ISO 639-3 code, shortened to tuk"
+fineweb2,code,tuk_Cyrl,tk,"ISO 639-3 code, shortened to tuk"
+fineweb2,code,tuk_Latn,tk,"ISO 639-3 code, shortened to tuk"
 fineweb2,code,tul,tul,code
+fineweb2,code,tul_Latn,tul,"code, shortened to tul"
 fineweb2,code,tum,tum,code
+fineweb2,code,tum_Latn,tum,"code, shortened to tum"
 fineweb2,code,tuo,tuo,code
+fineweb2,code,tuo_Latn,tuo,"code, shortened to tuo"
 fineweb2,code,tur,tr,ISO 639-3 code
+fineweb2,code,tur_Latn,tr,"ISO 639-3 code, shortened to tur"
 fineweb2,code,tuv,tuv,code
+fineweb2,code,tuv_Latn,tuv,"code, shortened to tuv"
 fineweb2,code,tvk,tvk,code
+fineweb2,code,tvk_Latn,tvk,"code, shortened to tvk"
 fineweb2,code,tvl,tvl,code
+fineweb2,code,tvl_Latn,tvl,"code, shortened to tvl"
+fineweb2,code,twb,twb,code
 fineweb2,code,twi,ak,member scored with its macrolanguage
+fineweb2,code,twi_Latn,ak,"member scored with its macrolanguage, shortened to twi"
 fineweb2,code,twu,twu,code
+fineweb2,code,twu_Latn,twu,"code, shortened to twu"
 fineweb2,code,twx,twx,code
+fineweb2,code,twx_Latn,twx,"code, shortened to twx"
 fineweb2,code,txq,txq,code
+fineweb2,code,txq_Latn,txq,"code, shortened to txq"
 fineweb2,code,txu,txu,code
+fineweb2,code,txu_Latn,txu,"code, shortened to txu"
 fineweb2,code,tyv,tyv,code
+fineweb2,code,tyv_Cyrl,tyv,"code, shortened to tyv"
 fineweb2,code,tzh,tzh,code
+fineweb2,code,tzh_Latn,tzh,"code, shortened to tzh"
 fineweb2,code,tzj,tzj,code
-fineweb2,code,tzl,,not matched
+fineweb2,code,tzj_Latn,tzj,"code, shortened to tzj"
+fineweb2,code,tzl_Latn,,not matched
 fineweb2,code,tzm,tzm,code
+fineweb2,code,tzm_Tfng,tzm,"code, shortened to tzm"
 fineweb2,code,tzo,tzo,code
+fineweb2,code,tzo_Latn,tzo,"code, shortened to tzo"
 fineweb2,code,ubr,ubr,code
+fineweb2,code,ubr_Latn,ubr,"code, shortened to ubr"
 fineweb2,code,ubu,ubu,code
+fineweb2,code,ubu_Latn,ubu,"code, shortened to ubu"
 fineweb2,code,udm,udm,code
+fineweb2,code,udm_Cyrl,udm,"code, shortened to udm"
 fineweb2,code,udu,udu,code
+fineweb2,code,udu_Latn,udu,"code, shortened to udu"
 fineweb2,code,ug,ug,code
 fineweb2,code,uig,ug,ISO 639-3 code
+fineweb2,code,uig_Arab,ug,"ISO 639-3 code, shortened to uig"
+fineweb2,code,uig_Cyrl,ug,"ISO 639-3 code, shortened to uig"
+fineweb2,code,uig_Latn,ug,"ISO 639-3 code, shortened to uig"
 fineweb2,code,uk,uk,code
 fineweb2,code,ukr,uk,ISO 639-3 code
+fineweb2,code,ukr_Cyrl,uk,"ISO 639-3 code, shortened to ukr"
 fineweb2,code,umb,umb,code
+fineweb2,code,umb_Latn,umb,"code, shortened to umb"
 fineweb2,code,upv,upv,code
+fineweb2,code,upv_Latn,upv,"code, shortened to upv"
 fineweb2,code,ur,ur,code
 fineweb2,code,ura,ura,code
+fineweb2,code,ura_Latn,ura,"code, shortened to ura"
 fineweb2,code,urb,urb,code
+fineweb2,code,urb_Latn,urb,"code, shortened to urb"
 fineweb2,code,urd,ur,ISO 639-3 code
+fineweb2,code,urd_Arab,ur,"ISO 639-3 code, shortened to urd"
+fineweb2,code,urd_Latn,ur,"ISO 639-3 code, shortened to urd"
 fineweb2,code,urh,urh,code
+fineweb2,code,urh_Latn,urh,"code, shortened to urh"
 fineweb2,code,uri,uri,code
+fineweb2,code,uri_Latn,uri,"code, shortened to uri"
 fineweb2,code,urk,urk,code
+fineweb2,code,urk_Thai,urk,"code, shortened to urk"
 fineweb2,code,urt,urt,code
+fineweb2,code,urt_Latn,urt,"code, shortened to urt"
 fineweb2,code,urw,urw,code
+fineweb2,code,urw_Latn,urw,"code, shortened to urw"
 fineweb2,code,ury,ury,code
+fineweb2,code,ury_Latn,ury,"code, shortened to ury"
 fineweb2,code,usa,usa,code
+fineweb2,code,usa_Latn,usa,"code, shortened to usa"
 fineweb2,code,usp,usp,code
+fineweb2,code,usp_Latn,usp,"code, shortened to usp"
 fineweb2,code,uth,uth,code
+fineweb2,code,uth_Latn,uth,"code, shortened to uth"
 fineweb2,code,uvh,uvh,code
+fineweb2,code,uvh_Latn,uvh,"code, shortened to uvh"
 fineweb2,code,uvl,uvl,code
+fineweb2,code,uvl_Latn,uvl,"code, shortened to uvl"
 fineweb2,code,uz,uz,code
 fineweb2,code,uzn,uz,member scored with its macrolanguage
+fineweb2,code,uzn_Cyrl,uz,"member scored with its macrolanguage, shortened to uzn"
+fineweb2,code,uzn_Latn,uz,"member scored with its macrolanguage, shortened to uzn"
 fineweb2,code,uzs,uzs,code
+fineweb2,code,uzs_Arab,uzs,"code, shortened to uzs"
 fineweb2,code,vag,vag,code
+fineweb2,code,vag_Latn,vag,"code, shortened to vag"
 fineweb2,code,vap,vap,code
+fineweb2,code,vap_Latn,vap,"code, shortened to vap"
 fineweb2,code,var,var,code
+fineweb2,code,var_Latn,var,"code, shortened to var"
 fineweb2,code,vec,vec,code
+fineweb2,code,vec_Latn,vec,"code, shortened to vec"
 fineweb2,code,ven,ve,ISO 639-3 code
+fineweb2,code,ven_Latn,ve,"ISO 639-3 code, shortened to ven"
 fineweb2,code,vep,vep,code
+fineweb2,code,vep_Latn,vep,"code, shortened to vep"
 fineweb2,code,vi,vi,code
 fineweb2,code,vid,vid,code
+fineweb2,code,vid_Latn,vid,"code, shortened to vid"
 fineweb2,code,vie,vi,ISO 639-3 code
+fineweb2,code,vie_Latn,vi,"ISO 639-3 code, shortened to vie"
 fineweb2,code,viv,viv,code
+fineweb2,code,viv_Latn,viv,"code, shortened to viv"
 fineweb2,code,vls,vls,code
+fineweb2,code,vls_Latn,vls,"code, shortened to vls"
 fineweb2,code,vmk,vmk,code
+fineweb2,code,vmk_Latn,vmk,"code, shortened to vmk"
 fineweb2,code,vmw,vmw,code
+fineweb2,code,vmw_Latn,vmw,"code, shortened to vmw"
 fineweb2,code,vmy,vmy,code
+fineweb2,code,vmy_Latn,vmy,"code, shortened to vmy"
 fineweb2,code,vol,,not matched
+fineweb2,code,vol_Latn,,not matched
 fineweb2,code,vot,vot,code
+fineweb2,code,vot_Latn,vot,"code, shortened to vot"
 fineweb2,code,vro,vro,code
+fineweb2,code,vro_Latn,vro,"code, shortened to vro"
 fineweb2,code,vun,vun,code
+fineweb2,code,vun_Latn,vun,"code, shortened to vun"
 fineweb2,code,vut,vut,code
+fineweb2,code,vut_Latn,vut,"code, shortened to vut"
 fineweb2,code,waj,waj,code
+fineweb2,code,waj_Latn,waj,"code, shortened to waj"
 fineweb2,code,wal,wal,code
+fineweb2,code,wal_Latn,wal,"code, shortened to wal"
 fineweb2,code,wap,wap,code
+fineweb2,code,wap_Latn,wap,"code, shortened to wap"
 fineweb2,code,war,war,code
+fineweb2,code,war_Latn,war,"code, shortened to war"
 fineweb2,code,wat,wat,code
+fineweb2,code,wat_Latn,wat,"code, shortened to wat"
 fineweb2,code,way,way,code
+fineweb2,code,way_Latn,way,"code, shortened to way"
 fineweb2,code,wba,wba,code
+fineweb2,code,wba_Latn,wba,"code, shortened to wba"
 fineweb2,code,wbm,wbm,code
+fineweb2,code,wbm_Latn,wbm,"code, shortened to wbm"
 fineweb2,code,wbp,wbp,code
+fineweb2,code,wbp_Latn,wbp,"code, shortened to wbp"
 fineweb2,code,wed,wed,code
+fineweb2,code,wed_Latn,wed,"code, shortened to wed"
 fineweb2,code,wer,wer,code
+fineweb2,code,wer_Latn,wer,"code, shortened to wer"
 fineweb2,code,wes,wes,code
+fineweb2,code,wes_Latn,wes,"code, shortened to wes"
 fineweb2,code,wew,wew,code
+fineweb2,code,wew_Latn,wew,"code, shortened to wew"
 fineweb2,code,whg,whg,code
+fineweb2,code,whg_Latn,whg,"code, shortened to whg"
 fineweb2,code,whk,whk,code
+fineweb2,code,whk_Latn,whk,"code, shortened to whk"
 fineweb2,code,wib,wib,code
+fineweb2,code,wib_Latn,wib,"code, shortened to wib"
 fineweb2,code,wim,wim,code
+fineweb2,code,wim_Latn,wim,"code, shortened to wim"
 fineweb2,code,wiu,wiu,code
+fineweb2,code,wiu_Latn,wiu,"code, shortened to wiu"
 fineweb2,code,wln,wa,ISO 639-3 code
+fineweb2,code,wln_Latn,wa,"ISO 639-3 code, shortened to wln"
 fineweb2,code,wls,wls,code
+fineweb2,code,wls_Latn,wls,"code, shortened to wls"
 fineweb2,code,wlv,wlv,code
+fineweb2,code,wlv_Latn,wlv,"code, shortened to wlv"
 fineweb2,code,wlx,wlx,code
+fineweb2,code,wlx_Latn,wlx,"code, shortened to wlx"
 fineweb2,code,wmt,wmt,code
+fineweb2,code,wmt_Latn,wmt,"code, shortened to wmt"
 fineweb2,code,wmw,wmw,code
+fineweb2,code,wmw_Latn,wmw,"code, shortened to wmw"
 fineweb2,code,wnc,wnc,code
+fineweb2,code,wnc_Latn,wnc,"code, shortened to wnc"
 fineweb2,code,wnu,wnu,code
+fineweb2,code,wnu_Latn,wnu,"code, shortened to wnu"
 fineweb2,code,wo,wo,code
 fineweb2,code,wob,wob,code
+fineweb2,code,wob_Latn,wob,"code, shortened to wob"
 fineweb2,code,wol,wo,ISO 639-3 code
+fineweb2,code,wol_Latn,wo,"ISO 639-3 code, shortened to wol"
 fineweb2,code,wos,wos,code
+fineweb2,code,wos_Latn,wos,"code, shortened to wos"
 fineweb2,code,wrk,wrk,code
+fineweb2,code,wrk_Latn,wrk,"code, shortened to wrk"
 fineweb2,code,wrs,wrs,code
+fineweb2,code,wrs_Latn,wrs,"code, shortened to wrs"
 fineweb2,code,wsg,wsg,code
+fineweb2,code,wsg_Telu,wsg,"code, shortened to wsg"
 fineweb2,code,wsk,wsk,code
+fineweb2,code,wsk_Latn,wsk,"code, shortened to wsk"
 fineweb2,code,wuu,wuu,code
+fineweb2,code,wuu_Hani,wuu,"code, shortened to wuu"
 fineweb2,code,wuv,wuv,code
+fineweb2,code,wuv_Latn,wuv,"code, shortened to wuv"
 fineweb2,code,wwa,wwa,code
+fineweb2,code,wwa_Latn,wwa,"code, shortened to wwa"
 fineweb2,code,xal,xal,code
+fineweb2,code,xal_Cyrl,xal,"code, shortened to xal"
 fineweb2,code,xav,xav,code
+fineweb2,code,xav_Latn,xav,"code, shortened to xav"
 fineweb2,code,xbi,xbi,code
+fineweb2,code,xbi_Latn,xbi,"code, shortened to xbi"
 fineweb2,code,xbr,xbr,code
+fineweb2,code,xbr_Latn,xbr,"code, shortened to xbr"
 fineweb2,code,xed,xed,code
+fineweb2,code,xed_Latn,xed,"code, shortened to xed"
 fineweb2,code,xh,xh,code
 fineweb2,code,xho,xh,ISO 639-3 code
+fineweb2,code,xho_Latn,xh,"ISO 639-3 code, shortened to xho"
 fineweb2,code,xla,xla,code
+fineweb2,code,xla_Latn,xla,"code, shortened to xla"
 fineweb2,code,xmf,xmf,code
+fineweb2,code,xmf_Geor,xmf,"code, shortened to xmf"
 fineweb2,code,xmm,xmm,code
+fineweb2,code,xmm_Latn,xmm,"code, shortened to xmm"
 fineweb2,code,xmv,xmv,code
+fineweb2,code,xmv_Latn,xmv,"code, shortened to xmv"
 fineweb2,code,xnn,xnn,code
+fineweb2,code,xnn_Latn,xnn,"code, shortened to xnn"
 fineweb2,code,xog,xog,code
+fineweb2,code,xog_Latn,xog,"code, shortened to xog"
 fineweb2,code,xon,xon,code
+fineweb2,code,xon_Latn,xon,"code, shortened to xon"
 fineweb2,code,xrb,xrb,code
+fineweb2,code,xrb_Latn,xrb,"code, shortened to xrb"
 fineweb2,code,xsb,xsb,code
+fineweb2,code,xsb_Latn,xsb,"code, shortened to xsb"
 fineweb2,code,xsi,xsi,code
+fineweb2,code,xsi_Latn,xsi,"code, shortened to xsi"
 fineweb2,code,xsm,xsm,code
+fineweb2,code,xsm_Latn,xsm,"code, shortened to xsm"
 fineweb2,code,xsr,xsr,code
+fineweb2,code,xsr_Deva,xsr,"code, shortened to xsr"
 fineweb2,code,xsu,xsu,code
+fineweb2,code,xsu_Latn,xsu,"code, shortened to xsu"
 fineweb2,code,xtd,xtd,code
+fineweb2,code,xtd_Latn,xtd,"code, shortened to xtd"
 fineweb2,code,xtm,xtm,code
+fineweb2,code,xtm_Latn,xtm,"code, shortened to xtm"
 fineweb2,code,xtn,xtn,code
+fineweb2,code,xtn_Latn,xtn,"code, shortened to xtn"
 fineweb2,code,xuo,xuo,code
+fineweb2,code,xuo_Latn,xuo,"code, shortened to xuo"
 fineweb2,code,yaa,yaa,code
+fineweb2,code,yaa_Latn,yaa,"code, shortened to yaa"
 fineweb2,code,yad,yad,code
+fineweb2,code,yad_Latn,yad,"code, shortened to yad"
 fineweb2,code,yal,yal,code
+fineweb2,code,yal_Latn,yal,"code, shortened to yal"
 fineweb2,code,yam,yam,code
+fineweb2,code,yam_Latn,yam,"code, shortened to yam"
 fineweb2,code,yan,yan,code
+fineweb2,code,yan_Latn,yan,"code, shortened to yan"
 fineweb2,code,yao,yao,code
+fineweb2,code,yao_Latn,yao,"code, shortened to yao"
 fineweb2,code,yap,yap,code
+fineweb2,code,yap_Latn,yap,"code, shortened to yap"
 fineweb2,code,yaq,yaq,code
+fineweb2,code,yaq_Latn,yaq,"code, shortened to yaq"
+fineweb2,code,yas,yas,code
 fineweb2,code,yat,yat,code
+fineweb2,code,yat_Latn,yat,"code, shortened to yat"
 fineweb2,code,yaz,yaz,code
+fineweb2,code,yaz_Latn,yaz,"code, shortened to yaz"
 fineweb2,code,ybb,ybb,code
+fineweb2,code,ybb_Latn,ybb,"code, shortened to ybb"
 fineweb2,code,yby,yby,code
+fineweb2,code,yby_Latn,yby,"code, shortened to yby"
 fineweb2,code,ycn,ycn,code
+fineweb2,code,ycn_Latn,ycn,"code, shortened to ycn"
 fineweb2,code,ydd,yi,member scored with its macrolanguage
+fineweb2,code,ydd_Hebr,yi,"member scored with its macrolanguage, shortened to ydd"
 fineweb2,code,yi,yi,code
 fineweb2,code,yim,yim,code
+fineweb2,code,yim_Latn,yim,"code, shortened to yim"
 fineweb2,code,yka,yka,code
+fineweb2,code,yka_Latn,yka,"code, shortened to yka"
 fineweb2,code,yle,yle,code
+fineweb2,code,yle_Latn,yle,"code, shortened to yle"
 fineweb2,code,yli,yli,code
+fineweb2,code,yli_Latn,yli,"code, shortened to yli"
 fineweb2,code,yml,yml,code
+fineweb2,code,yml_Latn,yml,"code, shortened to yml"
 fineweb2,code,yo,yo,code
 fineweb2,code,yom,yom,code
+fineweb2,code,yom_Latn,yom,"code, shortened to yom"
 fineweb2,code,yon,yon,code
+fineweb2,code,yon_Latn,yon,"code, shortened to yon"
 fineweb2,code,yor,yo,ISO 639-3 code
+fineweb2,code,yor_Latn,yo,"ISO 639-3 code, shortened to yor"
 fineweb2,code,yrb,yrb,code
+fineweb2,code,yrb_Latn,yrb,"code, shortened to yrb"
 fineweb2,code,yre,yre,code
+fineweb2,code,yre_Latn,yre,"code, shortened to yre"
 fineweb2,code,yrk,yrk,code
+fineweb2,code,yrk_Cyrl,yrk,"code, shortened to yrk"
 fineweb2,code,yrl,yrl,code
+fineweb2,code,yrl_Latn,yrl,"code, shortened to yrl"
 fineweb2,code,yss,yss,code
+fineweb2,code,yss_Latn,yss,"code, shortened to yss"
 fineweb2,code,yua,yua,code
+fineweb2,code,yua_Latn,yua,"code, shortened to yua"
 fineweb2,code,yue,yue,code
+fineweb2,code,yue_Hani,yue,"code, shortened to yue"
 fineweb2,code,yuj,yuj,code
+fineweb2,code,yuj_Latn,yuj,"code, shortened to yuj"
 fineweb2,code,yup,yup,code
+fineweb2,code,yup_Latn,yup,"code, shortened to yup"
 fineweb2,code,yut,yut,code
+fineweb2,code,yut_Latn,yut,"code, shortened to yut"
 fineweb2,code,yuw,yuw,code
+fineweb2,code,yuw_Latn,yuw,"code, shortened to yuw"
 fineweb2,code,yuz,yuz,code
+fineweb2,code,yuz_Latn,yuz,"code, shortened to yuz"
 fineweb2,code,yva,yva,code
+fineweb2,code,yva_Latn,yva,"code, shortened to yva"
 fineweb2,code,zaa,zaa,code
+fineweb2,code,zaa_Latn,zaa,"code, shortened to zaa"
 fineweb2,code,zab,zab,code
+fineweb2,code,zab_Latn,zab,"code, shortened to zab"
 fineweb2,code,zac,zac,code
+fineweb2,code,zac_Latn,zac,"code, shortened to zac"
 fineweb2,code,zad,zad,code
+fineweb2,code,zad_Latn,zad,"code, shortened to zad"
 fineweb2,code,zae,zae,code
+fineweb2,code,zae_Latn,zae,"code, shortened to zae"
 fineweb2,code,zai,zai,code
+fineweb2,code,zai_Latn,zai,"code, shortened to zai"
 fineweb2,code,zam,zam,code
+fineweb2,code,zam_Latn,zam,"code, shortened to zam"
 fineweb2,code,zao,zao,code
+fineweb2,code,zao_Latn,zao,"code, shortened to zao"
 fineweb2,code,zar,zar,code
+fineweb2,code,zar_Latn,zar,"code, shortened to zar"
 fineweb2,code,zas,zas,code
+fineweb2,code,zas_Latn,zas,"code, shortened to zas"
 fineweb2,code,zat,zat,code
+fineweb2,code,zat_Latn,zat,"code, shortened to zat"
 fineweb2,code,zav,zav,code
+fineweb2,code,zav_Latn,zav,"code, shortened to zav"
 fineweb2,code,zaw,zaw,code
+fineweb2,code,zaw_Latn,zaw,"code, shortened to zaw"
 fineweb2,code,zca,zca,code
+fineweb2,code,zca_Latn,zca,"code, shortened to zca"
 fineweb2,code,zdj,zdj,code
+fineweb2,code,zdj_Latn,zdj,"code, shortened to zdj"
 fineweb2,code,zea,zea,code
+fineweb2,code,zea_Latn,zea,"code, shortened to zea"
 fineweb2,code,zgh,zgh,code
+fineweb2,code,zgh_Tfng,zgh,"code, shortened to zgh"
 fineweb2,code,zia,zia,code
+fineweb2,code,zia_Latn,zia,"code, shortened to zia"
 fineweb2,code,ziw,ziw,code
+fineweb2,code,ziw_Latn,ziw,"code, shortened to ziw"
 fineweb2,code,zne,zne,code
+fineweb2,code,zne_Latn,zne,"code, shortened to zne"
+fineweb2,code,zoc,zoc,code
 fineweb2,code,zom,zom,code
+fineweb2,code,zom_Latn,zom,"code, shortened to zom"
 fineweb2,code,zos,zos,code
+fineweb2,code,zos_Latn,zos,"code, shortened to zos"
 fineweb2,code,zpa,zpa,code
+fineweb2,code,zpa_Latn,zpa,"code, shortened to zpa"
 fineweb2,code,zpc,zpc,code
+fineweb2,code,zpc_Latn,zpc,"code, shortened to zpc"
 fineweb2,code,zpg,zpg,code
+fineweb2,code,zpg_Latn,zpg,"code, shortened to zpg"
 fineweb2,code,zpi,zpi,code
+fineweb2,code,zpi_Latn,zpi,"code, shortened to zpi"
 fineweb2,code,zpj,zpj,code
+fineweb2,code,zpj_Latn,zpj,"code, shortened to zpj"
 fineweb2,code,zpl,zpl,code
+fineweb2,code,zpl_Latn,zpl,"code, shortened to zpl"
 fineweb2,code,zpm,zpm,code
+fineweb2,code,zpm_Latn,zpm,"code, shortened to zpm"
 fineweb2,code,zpo,zpo,code
+fineweb2,code,zpo_Latn,zpo,"code, shortened to zpo"
 fineweb2,code,zpq,zpq,code
+fineweb2,code,zpq_Latn,zpq,"code, shortened to zpq"
 fineweb2,code,zpt,zpt,code
+fineweb2,code,zpt_Latn,zpt,"code, shortened to zpt"
 fineweb2,code,zpu,zpu,code
+fineweb2,code,zpu_Latn,zpu,"code, shortened to zpu"
 fineweb2,code,zpv,zpv,code
+fineweb2,code,zpv_Latn,zpv,"code, shortened to zpv"
 fineweb2,code,zpz,zpz,code
+fineweb2,code,zpz_Latn,zpz,"code, shortened to zpz"
 fineweb2,code,zsm,ms,member scored with its macrolanguage
+fineweb2,code,zsm_Arab,ms,"member scored with its macrolanguage, shortened to zsm"
+fineweb2,code,zsm_Latn,ms,"member scored with its macrolanguage, shortened to zsm"
 fineweb2,code,zsr,zsr,code
+fineweb2,code,zsr_Latn,zsr,"code, shortened to zsr"
 fineweb2,code,ztq,ztq,code
+fineweb2,code,ztq_Latn,ztq,"code, shortened to ztq"
 fineweb2,code,zty,zty,code
+fineweb2,code,zty_Latn,zty,"code, shortened to zty"
 fineweb2,code,zu,zu,code
 fineweb2,code,zul,zu,ISO 639-3 code
+fineweb2,code,zul_Latn,zu,"ISO 639-3 code, shortened to zul"
 fineweb2,code,zyb,za,member scored with its macrolanguage
+fineweb2,code,zyb_Latn,za,"member scored with its macrolanguage, shortened to zyb"
 fineweb2,code,zyp,zyp,code
+fineweb2,code,zyp_Latn,zyp,"code, shortened to zyp"
 flores200,code,ace_Arab,ace,"code, shortened to ace"
 flores200,code,ace_Latn,ace,"code, shortened to ace"
 flores200,code,acm_Arab,acm,"code, shortened to acm"
@@ -32706,7 +34610,7 @@ opus,code,nr,nr,code
 opus,code,nre,nre,code
 opus,code,nrf,nrf,code
 opus,code,nri,nri,code
-opus,code,nrm,nrf,"the collector's own table"
+opus,code,nrm,nrf,the collector's own table
 opus,code,ns,,not matched
 opus,code,nsa,nsa,code
 opus,code,nse,nse,code

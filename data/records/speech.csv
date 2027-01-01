@@ -1,4 +1,6 @@
 language,indicator,value,unit,source,url,retrieved,method,note
+*,speech_worldspeech,0,hours,WorldSpeech,,2026-12-31,published,
+*,speech_eurospeech,0,hours,EuroSpeech,,2026-12-31,published,
 *,open_speech_hours,0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 aa,open_speech_hours,0.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 aae,open_speech_hours,6.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 6
@@ -19,7 +21,8 @@ adf,open_speech_hours,0.3,hours,Open speech datasets,https://github.com/sandyfri
 ady,open_speech_hours,85.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 80, Common Voice Spontaneous 5"
 aeb,open_speech_hours,21.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 22
 aec,open_speech_hours,9.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 9
-af,open_speech_hours,65.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"NCHLT Speech 56, YODAS 5, OpenSLR read speech 3, Common Voice 1"
+af,speech_worldspeech,11.3,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of South Africa's parliament, with transcripts; 11 of 20 hours are counted, leaving out speech or transcripts in another language and repeats; CC BY-NC 4.0"
+af,open_speech_hours,76.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"NCHLT Speech 56, WorldSpeech 11, YODAS 5, OpenSLR read speech 3, Common Voice 1"
 afb,open_speech_hours,18.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 19
 afo,open_speech_hours,11.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 ahl,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
@@ -31,7 +34,8 @@ ak,open_speech_hours,200.9,hours,Open speech datasets,https://github.com/sandyfr
 ala,open_speech_hours,11.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 aln,open_speech_hours,14.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice Spontaneous 10, Omnilingual ASR Corpus 4"
 alo,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-am,open_speech_hours,311.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"WAXAL 220, YODAS 69, OpenSLR read speech 21, Common Voice 2"
+am,speech_worldspeech,39.5,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Voice of America news, with transcripts; CC BY-NC 4.0"
+am,open_speech_hours,351.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WAXAL 220, YODAS 69, WorldSpeech 40, OpenSLR read speech 21, Common Voice 2"
 amu,open_speech_hours,10.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 an,open_speech_hours,17.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 17
 anc,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
@@ -41,12 +45,14 @@ anw,open_speech_hours,10.9,hours,Open speech datasets,https://github.com/sandyfr
 aom,open_speech_hours,8.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 8
 apc,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 apd,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-ar,open_speech_hours,1538.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 1,445, Common Voice 93"
+ar,speech_worldspeech,818.0,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of the parliaments of Algeria, Bahrain, Iraq, Kuwait, Morocco and Tunisia, and some speeches, with transcripts; 818 of 1,001 hours are counted, leaving out repeats; CC BY-NC 4.0"
+ar,open_speech_hours,2356.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"YODAS 1,445, WorldSpeech 818, Common Voice 93"
 arq,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 ars,open_speech_hours,20.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 20
 ary,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 arz,open_speech_hours,19.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 19
-as,open_speech_hours,978.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"IndicVoices 828, SPRING-INX 106, Vaani 33, YODAS 8, Common Voice 3"
+as,speech_worldspeech,54.0,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"All India Radio news, with transcripts; CC BY-NC 4.0"
+as,open_speech_hours,1032.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"IndicVoices 828, SPRING-INX 106, WorldSpeech 54, Vaani 33, YODAS 8, Common Voice 3"
 ast,open_speech_hours,1.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 1
 avl,open_speech_hours,1.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 2
 awa,open_speech_hours,0.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
@@ -54,7 +60,8 @@ awo,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfr
 ay,open_speech_hours,2.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,YODAS 3
 ayl,open_speech_hours,20.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 20
 ayp,open_speech_hours,11.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
-az,open_speech_hours,28.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 28, Common Voice 1"
+az,speech_worldspeech,302.0,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Voice of America news, with transcripts; CC BY-NC 4.0"
+az,open_speech_hours,330.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 302, YODAS 28, Common Voice 1"
 azz,open_speech_hours,156.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,OpenSLR spontaneous (non-commercial) 156
 ba,open_speech_hours,259.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 259
 bag,open_speech_hours,11.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 11
@@ -71,14 +78,16 @@ bcy,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfri
 bda,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 bde,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 bdm,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-be,open_speech_hours,1818.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 1,819"
+be,speech_worldspeech,24.2,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Audiobooks, with transcripts; CC BY-NC 4.0"
+be,open_speech_hours,1843.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"Common Voice 1,819, WorldSpeech 24"
 beb,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 bem,open_speech_hours,24.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,BembaSpeech 24
 beq,open_speech_hours,4.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Mozilla Data Collective 5
 bew,open_speech_hours,21.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Omnilingual ASR Corpus 12, Common Voice Spontaneous 10"
 bfd,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 bft,open_speech_hours,16.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 17
-bg,open_speech_hours,124.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 104, Common Voice 18, Mozilla Data Collective 3"
+bg,speech_eurospeech,2178.2,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Bulgarian parliament, with transcripts; each parliament's own terms"
+bg,open_speech_hours,2302.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 2,178, YODAS 104, Common Voice 18, Mozilla Data Collective 3"
 bgc,open_speech_hours,0.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 bgp,open_speech_hours,11.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 12
 bgq,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
@@ -98,7 +107,8 @@ bky,open_speech_hours,9.8,hours,Open speech datasets,https://github.com/sandyfri
 bm,open_speech_hours,161.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"African Next Voices Bambara 159, YODAS 2, Bloom Library (non-commercial) 0"
 bmm,open_speech_hours,19.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 19
 bmq,open_speech_hours,10.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
-bn,open_speech_hours,4123.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"RESPIN 1,213, SPRING-INX 728, IndicVoices 652, YODAS 538, Shrutilipi 440, OpenSLR read speech 220, Vaani 162, Kathbath 116, Common Voice 54"
+bn,speech_worldspeech,72.7,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Voice of America news and All India Radio news, with transcripts; CC BY-NC 4.0"
+bn,open_speech_hours,4196.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"RESPIN 1,213, SPRING-INX 728, IndicVoices 652, YODAS 538, Shrutilipi 440, OpenSLR read speech 220, Vaani 162, Kathbath 116, WorldSpeech 73, Common Voice 54"
 bnm,open_speech_hours,15.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 15
 bnn,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 bns,open_speech_hours,11.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Omnilingual ASR Corpus 11, Vaani 1"
@@ -111,7 +121,8 @@ bra,open_speech_hours,10.7,hours,Open speech datasets,https://github.com/sandyfr
 brh,open_speech_hours,20.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Omnilingual ASR Corpus 10, Common Voice 10"
 bri,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 brx,open_speech_hours,540.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"IndicVoices 530, Omnilingual ASR Corpus 10"
-bs,open_speech_hours,16.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,YODAS 17
+bs,speech_eurospeech,688.6,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Bosnian and Herzegovinian parliament, with transcripts; each parliament's own terms"
+bs,open_speech_hours,705.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 689, YODAS 17"
 bsh,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 bsj,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 bsk,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
@@ -133,7 +144,8 @@ bzc,open_speech_hours,17.5,hours,Open speech datasets,https://github.com/sandyfr
 bze,open_speech_hours,0.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Bloom Library (non-commercial) 0
 bzi,open_speech_hours,2.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Bloom Library (non-commercial) 2
 bzw,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-ca,open_speech_hours,4115.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 3,392, ParlamentParla 612, YODAS 100, OpenSLR read speech 9, Mozilla Data Collective 2, Common Voice Spontaneous 1"
+ca,speech_worldspeech,122.5,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Catalonia's parliament, with transcripts; 122 of 169 hours are counted, leaving out speech or transcripts in another language, repeats and what's already in ParlamentParla; CC BY-NC 4.0"
+ca,open_speech_hours,4238.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"Common Voice 3,392, ParlamentParla 612, WorldSpeech 122, YODAS 100, OpenSLR read speech 9, Mozilla Data Collective 2, Common Voice Spontaneous 1"
 cak,open_speech_hours,2.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Bloom Library (non-commercial) 2
 ccg,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 ccp,open_speech_hours,49.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Vaani 49
@@ -146,17 +158,20 @@ chd,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfri
 chp,open_speech_hours,0.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 chq,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 cjk,open_speech_hours,12.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 12
-ckb,open_speech_hours,141.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 139, Mozilla Data Collective 2"
+ckb,speech_worldspeech,7.2,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of the Kurdistan Region's parliament, with transcripts; 7 of 35 hours are counted, leaving out speech or transcripts in another language; CC BY-NC 4.0"
+ckb,open_speech_hours,148.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"Common Voice 139, WorldSpeech 7, Mozilla Data Collective 2"
 ckl,open_speech_hours,10.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 ckr,open_speech_hours,10.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 cky,open_speech_hours,9.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 9
 clk,open_speech_hours,1.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Vaani 1
 clo,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
-cmn,open_speech_hours,1043.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 417, Common Voice 320, AISHELL-1 178, AISHELL-3 85, Mozilla Data Collective 43"
+cmn,speech_worldspeech,1310.7,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Taiwan's parliament, with transcripts; 1,311 of 1,482 hours are counted, leaving out speech or transcripts in another language and repeats; CC BY-NC 4.0"
+cmn,open_speech_hours,2353.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 1,311, YODAS 417, Common Voice 320, AISHELL-1 178, AISHELL-3 85, Mozilla Data Collective 43"
 cnh,open_speech_hours,2.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 2
 co,open_speech_hours,0.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 cpy,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
-cs,open_speech_hours,1587.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"ParlaSpeech 4.0 1,200, YODAS 242, Common Voice 82, VoxPopuli 62, Mozilla Data Collective 2"
+cs,speech_worldspeech,2311.2,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of the Czech parliament, with transcripts; 2,311 of 3,717 hours are counted, leaving out repeats and what's already in ParlaSpeech; CC BY-NC 4.0"
+cs,open_speech_hours,3898.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 2,311, ParlaSpeech 4.0 1,200, YODAS 242, Common Voice 82, VoxPopuli 62, Mozilla Data Collective 2"
 csw,open_speech_hours,0.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 cte,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 ctl,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
@@ -164,17 +179,21 @@ cut,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfr
 cux,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 cv,open_speech_hours,28.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 25, Mozilla Data Collective 4"
 cy,open_speech_hours,130.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 124, YODAS 7"
-da,open_speech_hours,58.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 46, Common Voice 13"
+da,speech_eurospeech,5527.0,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Danish parliament, with transcripts; each parliament's own terms"
+da,open_speech_hours,5585.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 5,527, YODAS 46, Common Voice 13"
 dag,open_speech_hours,115.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"WAXAL 97, Common Voice 16, Mozilla Data Collective 2"
 dar,open_speech_hours,15.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 16
 dav,open_speech_hours,9.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 9
 dbd,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 dcc,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-de,open_speech_hours,7410.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 3,693, Multilingual LibriSpeech 1,967, Common Voice 1,395, VoxPopuli 282, Mozilla Data Collective 74"
+de,speech_eurospeech,2148.5,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the German parliament, with transcripts; each parliament's own terms"
+de,speech_worldspeech,1900.7,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Austria's parliament and Liechtenstein's parliament, with transcripts; CC BY-NC 4.0"
+de,open_speech_hours,11459.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"YODAS 3,693, EuroSpeech 2,148, Multilingual LibriSpeech 1,967, WorldSpeech 1,901, Common Voice 1,395, VoxPopuli 282, Mozilla Data Collective 74"
 deg,open_speech_hours,11.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 dga,open_speech_hours,104.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,WAXAL 105
 dgh,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-dgo,open_speech_hours,384.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,IndicVoices 384
+dgo,speech_worldspeech,33.1,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"All India Radio news, with transcripts; CC BY-NC 4.0"
+dgo,open_speech_hours,417.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"IndicVoices 384, WorldSpeech 33"
 dhd,open_speech_hours,0.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 diq,open_speech_hours,2.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 2
 dje,open_speech_hours,10.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
@@ -184,7 +203,8 @@ dml,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfr
 dru,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 dty,open_speech_hours,10.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 dua,open_speech_hours,16.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 13, Mozilla Data Collective 4"
-dv,open_speech_hours,37.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 38
+dv,speech_worldspeech,20.0,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of the Maldives' parliament, with transcripts; CC BY-NC 4.0"
+dv,open_speech_hours,57.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"Common Voice 38, WorldSpeech 20"
 dyu,open_speech_hours,0.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 dzg,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 ebr,open_speech_hours,1.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 2
@@ -195,13 +215,20 @@ ego,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfri
 eiv,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 eko,open_speech_hours,8.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 8
 ekr,open_speech_hours,10.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
-el,open_speech_hours,200.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 165, Common Voice 20, Common Voice Spontaneous 10, Mozilla Data Collective 4"
+el,speech_eurospeech,2385.3,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Greek parliament, with transcripts; each parliament's own terms"
+el,speech_worldspeech,426.7,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Cyprus's parliament and audiobooks, with transcripts; CC BY-NC 4.0"
+el,open_speech_hours,3012.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 2,385, WorldSpeech 427, YODAS 165, Common Voice 20, Common Voice Spontaneous 10, Mozilla Data Collective 4"
 elm,open_speech_hours,11.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
-en,open_speech_hours,89602.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Multilingual LibriSpeech 44,660, YODAS 41,400, Common Voice 2,827, VoxPopuli 543, Mozilla Data Collective 73, NCHLT Speech 56, Vaani 22, Bloom Library (non-commercial) 12, Common Voice Spontaneous 8, Bloom Library 1"
-eo,open_speech_hours,1467.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 1,446, YODAS 22"
-es,open_speech_hours,6538.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 4,800, Multilingual LibriSpeech 918, Common Voice 598, VoxPopuli 166, Mozilla Data Collective 54, Bloom Library (non-commercial) 2"
+en,speech_eurospeech,2592.9,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the UK parliament, with transcripts; each parliament's own terms"
+en,speech_worldspeech,5216.8,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of the US House, Australia's parliament, New Zealand's parliament, Zambia's parliament and other parliaments, with transcripts; CC BY-NC 4.0"
+en,open_speech_hours,97412.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"Multilingual LibriSpeech 44,660, YODAS 41,400, WorldSpeech 5,217, Common Voice 2,827, EuroSpeech 2,593, VoxPopuli 543, Mozilla Data Collective 73, NCHLT Speech 56, Vaani 22, Bloom Library (non-commercial) 12, Common Voice Spontaneous 8, Bloom Library 1"
+eo,speech_worldspeech,13.3,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Audiobooks, with transcripts; 13 of 15 hours are counted, leaving out speech or transcripts in another language; CC BY-NC 4.0"
+eo,open_speech_hours,1480.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"Common Voice 1,446, YODAS 22, WorldSpeech 13"
+es,speech_worldspeech,6154.3,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Chile's Senate, Spain's parliament, Uruguay's parliament, Mexico's Supreme Court and state congresses and other parliaments, with transcripts; 6,154 of 6,792 hours are counted, leaving out repeats; CC BY-NC 4.0"
+es,open_speech_hours,12692.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 6,154, YODAS 4,800, Multilingual LibriSpeech 918, Common Voice 598, VoxPopuli 166, Mozilla Data Collective 54, Bloom Library (non-commercial) 2"
 esu,open_speech_hours,7.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 8
-et,open_speech_hours,73.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 53, YODAS 18, VoxPopuli 3"
+et,speech_eurospeech,897.2,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Estonian parliament, with transcripts; each parliament's own terms"
+et,open_speech_hours,970.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 897, Common Voice 53, YODAS 18, VoxPopuli 3"
 eto,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 9, Mozilla Data Collective 1"
 ets,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 etu,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
@@ -210,21 +237,26 @@ evn,open_speech_hours,2.0,hours,Open speech datasets,https://github.com/sandyfri
 ewo,open_speech_hours,13.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 14
 ext,open_speech_hours,13.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 14
 eyo,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-fa,open_speech_hours,481.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 373, YODAS 108"
+fa,speech_worldspeech,27.6,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Voice of America news, with transcripts; CC BY-NC 4.0"
+fa,open_speech_hours,509.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"Common Voice 373, YODAS 108, WorldSpeech 28"
 fan,open_speech_hours,9.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 9
 fat,open_speech_hours,23.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Omnilingual ASR Corpus 12, WAXAL TTS 11"
 ff,open_speech_hours,143.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"WAXAL 124, WAXAL TTS 19"
 ffm,open_speech_hours,10.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-fi,open_speech_hours,311.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 269, VoxPopuli 27, Common Voice 16"
+fi,speech_eurospeech,1831.6,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Finnish parliament, with transcripts; each parliament's own terms"
+fi,open_speech_hours,2143.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 1,832, YODAS 269, VoxPopuli 27, Common Voice 16"
 fia,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-fil,open_speech_hours,0.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Bloom Library (non-commercial) 1
+fil,speech_worldspeech,78.7,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of the Philippine Senate, with transcripts; 79 of 219 hours are counted, leaving out speech or transcripts in another language and repeats; CC BY-NC 4.0"
+fil,open_speech_hours,79.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 79, Bloom Library (non-commercial) 1"
 fip,open_speech_hours,11.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 fj,open_speech_hours,0.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 fkk,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 fli,open_speech_hours,0.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 fmp,open_speech_hours,11.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 11
 fo,open_speech_hours,1.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,YODAS 1
-fr,open_speech_hours,5595.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 3,158, Common Voice 1,108, Multilingual LibriSpeech 1,077, VoxPopuli 211, Mozilla Data Collective 39, Bloom Library (non-commercial) 1, Common Voice Spontaneous 1"
+fr,speech_eurospeech,2183.0,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the French parliament, with transcripts; each parliament's own terms"
+fr,speech_worldspeech,6428.8,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Quebec's parliament, court hearings and speeches from DR Congo and court hearings on Côte d’Ivoire, with transcripts; CC BY-NC 4.0"
+fr,open_speech_hours,14207.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 6,429, YODAS 3,158, EuroSpeech 2,183, Common Voice 1,108, Multilingual LibriSpeech 1,077, VoxPopuli 211, Mozilla Data Collective 39, Bloom Library (non-commercial) 1, Common Voice Spontaneous 1"
 fub,open_speech_hours,15.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 13, Mozilla Data Collective 3"
 fuc,open_speech_hours,46.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"OpenSLR spontaneous 32, Omnilingual ASR Corpus 15"
 fue,open_speech_hours,20.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 11, Omnilingual ASR Corpus 10"
@@ -235,7 +267,8 @@ fuq,open_speech_hours,9.5,hours,Open speech datasets,https://github.com/sandyfri
 fur,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Mozilla Data Collective 10
 fuv,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 fy,open_speech_hours,71.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 72
-ga,open_speech_hours,16.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 14, YODAS 2"
+ga,speech_worldspeech,2.2,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Recordings of Irish dialects, with transcripts; 2 of 61 hours are counted, leaving out speech without a transcript; CC BY-NC 4.0"
+ga,open_speech_hours,18.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"Common Voice 14, WorldSpeech 2, YODAS 2"
 gax,open_speech_hours,4.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Mozilla Data Collective 4
 gbm,open_speech_hours,27.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Omnilingual ASR Corpus 19, Vaani 9"
 gbr,open_speech_hours,12.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 12
@@ -256,11 +289,13 @@ gmv,open_speech_hours,488.0,hours,Open speech datasets,https://github.com/sandyf
 gn,open_speech_hours,6.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 5, YODAS 1"
 gno,open_speech_hours,0.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 gol,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-gom,open_speech_hours,275.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"IndicVoices 261, Omnilingual ASR Corpus 10, Vaani 4"
+gom,speech_worldspeech,0.6,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"All India Radio news, with transcripts; 0.6 of 0.7 hours are counted, leaving out speech or transcripts in another language; CC BY-NC 4.0"
+gom,open_speech_hours,276.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"IndicVoices 261, Omnilingual ASR Corpus 10, Vaani 4, WorldSpeech 1"
 grt,open_speech_hours,47.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Vaani 47
 gsl,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 gsw,open_speech_hours,1.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 1, Common Voice Spontaneous 1"
-gu,open_speech_hours,1382.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Shrutilipi 460, IndicVoices 428, SPRING-INX 271, Kathbath 129, YODAS 66, Vaani 19, OpenSLR read speech 8"
+gu,speech_worldspeech,26.6,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"All India Radio news, with transcripts; CC BY-NC 4.0"
+gu,open_speech_hours,1408.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"Shrutilipi 460, IndicVoices 428, SPRING-INX 271, Kathbath 129, YODAS 66, WorldSpeech 27, Vaani 19, OpenSLR read speech 8"
 gui,open_speech_hours,23.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 23
 gur,open_speech_hours,10.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 guz,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
@@ -270,7 +305,8 @@ gwe,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfr
 gwt,open_speech_hours,12.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 12
 gya,open_speech_hours,9.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 gyz,open_speech_hours,10.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-ha,open_speech_hours,1327.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"NaijaVoices 605, WaZoBiaSpeech (African Voices Nigeria) 454, Mozilla Data Collective 171, WaZoBiaSpeech scripted (African Voices Nigeria) 55, YODAS 24, WAXAL TTS 13, Common Voice 4"
+ha,speech_worldspeech,67.9,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Voice of America news, with transcripts; 68 of 126 hours are counted, leaving out speech or transcripts in another language and repeats; CC BY-NC 4.0"
+ha,open_speech_hours,1395.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"NaijaVoices 605, WaZoBiaSpeech (African Voices Nigeria) 454, Mozilla Data Collective 171, WorldSpeech 68, WaZoBiaSpeech scripted (African Voices Nigeria) 55, YODAS 24, WAXAL TTS 13, Common Voice 4"
 hac,open_speech_hours,5.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Mozilla Data Collective 5
 hah,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 hao,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
@@ -278,9 +314,11 @@ haw,open_speech_hours,11.9,hours,Open speech datasets,https://github.com/sandyfr
 haz,open_speech_hours,10.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 11
 hbb,open_speech_hours,12.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Omnilingual ASR Corpus 11, Bloom Library 2"
 hch,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice Spontaneous 10
-he,open_speech_hours,209.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 204, Common Voice 5, Mozilla Data Collective 0"
+he,speech_worldspeech,41.0,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Audiobooks, with transcripts; CC BY-NC 4.0"
+he,open_speech_hours,250.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"YODAS 204, WorldSpeech 41, Common Voice 5"
 hem,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
-hi,open_speech_hours,6912.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 1,840, Shrutilipi 1,620, Vaani 1,004, RESPIN 945, IndicVoices 828, SPRING-INX 510, Kathbath 150, Common Voice 16, Bloom Library (non-commercial) 0"
+hi,speech_worldspeech,1209.9,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Indian state assemblies and All India Radio news, with transcripts; 1,210 of 2,294 hours are counted, leaving out repeats; CC BY-NC 4.0"
+hi,open_speech_hours,8122.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"YODAS 1,840, Shrutilipi 1,620, WorldSpeech 1,210, Vaani 1,004, RESPIN 945, IndicVoices 828, SPRING-INX 510, Kathbath 150, Common Voice 16"
 hia,open_speech_hours,11.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 hkk,open_speech_hours,8.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 9
 hla,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
@@ -289,36 +327,45 @@ hne,open_speech_hours,1313.7,hours,Open speech datasets,https://github.com/sandy
 hno,open_speech_hours,20.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 10, Omnilingual ASR Corpus 10"
 ho,open_speech_hours,0.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 hoj,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-hr,open_speech_hours,3195.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"ParlaSpeech 4.0 3,100, YODAS 48, VoxPopuli 43, Mozilla Data Collective 4"
+hr,speech_eurospeech,4654.6,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Croatian parliament, with transcripts; 4,655 of 5,608 hours are counted, leaving out what's already in ParlaSpeech; each parliament's own terms"
+hr,open_speech_hours,7849.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 4,655, ParlaSpeech 4.0 3,100, YODAS 48, VoxPopuli 43, Mozilla Data Collective 4"
 hsb,open_speech_hours,4.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 4
 ht,open_speech_hours,21.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,YODAS 21
-hu,open_speech_hours,531.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 325, Common Voice 139, VoxPopuli 63, Mozilla Data Collective 4"
+hu,speech_worldspeech,910.6,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Hungary's parliament, with transcripts; 911 of 1,350 hours are counted, leaving out repeats; CC BY-NC 4.0"
+hu,open_speech_hours,1442.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 911, YODAS 325, Common Voice 139, VoxPopuli 63, Mozilla Data Collective 4"
 hue,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 hul,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 hux,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 hwo,open_speech_hours,11.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
-hy,open_speech_hours,125.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"OpenSLR read speech 70, Common Voice 40, YODAS 16"
+hy,speech_worldspeech,1095.8,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Armenia's parliament, with transcripts; CC BY-NC 4.0"
+hy,open_speech_hours,1220.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 1,096, OpenSLR read speech 70, Common Voice 40, YODAS 16"
 hz,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 iba,open_speech_hours,8.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,OpenSLR read speech 8
 ibb,open_speech_hours,7.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 8
-id,open_speech_hours,5091.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 5,038, Common Voice 34, Mozilla Data Collective 19"
+id,speech_worldspeech,345.2,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Indonesia's Constitutional Court and Voice of America news, with transcripts; 345 of 453 hours are counted, leaving out repeats; CC BY-NC 4.0"
+id,open_speech_hours,5436.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"YODAS 5,038, WorldSpeech 345, Common Voice 34, Mozilla Data Collective 19"
 ida,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 idu,open_speech_hours,11.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
-ig,open_speech_hours,1154.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"NaijaVoices 626, WaZoBiaSpeech (African Voices Nigeria) 505, WAXAL TTS 21, Common Voice 3"
+ig,speech_worldspeech,39.4,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"A Bible reading, with transcripts; CC BY-NC 4.0"
+ig,open_speech_hours,1194.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"NaijaVoices 626, WaZoBiaSpeech (African Voices Nigeria) 505, WorldSpeech 39, WAXAL TTS 21, Common Voice 3"
 ijc,open_speech_hours,10.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 ijn,open_speech_hours,11.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 ik,open_speech_hours,7.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 7
 ikw,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-is,open_speech_hours,8.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,YODAS 8
+is,speech_eurospeech,641.5,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Icelandic parliament, with transcripts; each parliament's own terms"
+is,open_speech_hours,649.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 642, YODAS 8"
 ish,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 iso,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-it,open_speech_hours,2610.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 1,861, Common Voice 364, Multilingual LibriSpeech 247, VoxPopuli 91, Mozilla Data Collective 47"
+it,speech_eurospeech,2798.0,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Italian parliament, with transcripts; each parliament's own terms"
+it,open_speech_hours,5408.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 2,798, YODAS 1,861, Common Voice 364, Multilingual LibriSpeech 247, VoxPopuli 91, Mozilla Data Collective 47"
 its,open_speech_hours,11.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 12
 itw,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 itz,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-iu,open_speech_hours,0.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
+iu,speech_worldspeech,22.9,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Nunavut's assembly, with transcripts; 23 of 34 hours are counted, leaving out repeats; CC BY-NC 4.0"
+iu,open_speech_hours,23.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,WorldSpeech 23
 iyx,open_speech_hours,5.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Mozilla Data Collective 6
-ja,open_speech_hours,2484.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 2,102, Common Voice 373, JSUT 10"
+ja,speech_worldspeech,1386.8,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Japan's Diet, with transcripts; CC BY-NC 4.0"
+ja,open_speech_hours,3871.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"YODAS 2,102, WorldSpeech 1,387, Common Voice 373, JSUT 10"
 jal,open_speech_hours,11.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 jax,open_speech_hours,11.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 jgo,open_speech_hours,11.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 11
@@ -329,7 +376,8 @@ jra,open_speech_hours,0.5,hours,Open speech datasets,https://github.com/sandyfri
 juk,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 juo,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 jv,open_speech_hours,335.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"OpenSLR read speech 303, Mozilla Data Collective 21, YODAS 12"
-ka,open_speech_hours,268.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 262, YODAS 6, Common Voice Spontaneous 0"
+ka,speech_worldspeech,206.3,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Georgia's parliament and news, with transcripts; CC BY-NC 4.0"
+ka,open_speech_hours,475.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"Common Voice 262, WorldSpeech 206, YODAS 6"
 kab,open_speech_hours,571.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 572
 kai,open_speech_hours,10.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 kaj,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
@@ -353,15 +401,18 @@ kjb,open_speech_hours,1.0,hours,Open speech datasets,https://github.com/sandyfri
 kjc,open_speech_hours,10.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 kjh,open_speech_hours,1.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 1
 kjk,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-kk,open_speech_hours,1235.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"KSC2 1,200, YODAS 33, Common Voice 3"
+kk,speech_worldspeech,96.2,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Kazakhstan's parliament and presidential speeches, with transcripts; 96 of 179 hours are counted, leaving out speech or transcripts in another language and repeats; CC BY-NC 4.0"
+kk,open_speech_hours,1331.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"KSC2 1,200, WorldSpeech 96, YODAS 33, Common Voice 3"
 kl,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 kls,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 km,open_speech_hours,656.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Mozilla Data Collective 586, YODAS 66, OpenSLR read speech 4"
 kmy,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-kn,open_speech_hours,2711.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"RESPIN 1,195, IndicVoices 623, Shrutilipi 459, Kathbath 166, Vaani 151, SPRING-INX 97, YODAS 10, OpenSLR read speech 8, Bloom Library (non-commercial) 2"
+kn,speech_worldspeech,30.0,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"All India Radio news, with transcripts; CC BY-NC 4.0"
+kn,open_speech_hours,2741.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"RESPIN 1,195, IndicVoices 623, Shrutilipi 459, Kathbath 166, Vaani 151, SPRING-INX 97, WorldSpeech 30, YODAS 10, OpenSLR read speech 8, Bloom Library (non-commercial) 2"
 kna,open_speech_hours,11.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 12
 knn,open_speech_hours,12.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 12
-ko,open_speech_hours,3956.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 3,902, Zeroth-Korean 52, Common Voice 3"
+ko,speech_worldspeech,1413.4,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of South Korea's National Assembly, with transcripts; CC BY-NC 4.0"
+ko,open_speech_hours,5369.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"YODAS 3,902, WorldSpeech 1,413, Zeroth-Korean 52, Common Voice 3"
 kol,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 koo,open_speech_hours,23.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Omnilingual ASR Corpus 13, Common Voice Spontaneous 10"
 kpo,open_speech_hours,112.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"WAXAL 103, Omnilingual ASR Corpus 9"
@@ -383,10 +434,12 @@ ky,open_speech_hours,61.2,hours,Open speech datasets,https://github.com/sandyfri
 kyw,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 kyx,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 kzi,open_speech_hours,0.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
-la,open_speech_hours,10.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,YODAS 11
+la,speech_worldspeech,34.8,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Audiobooks, with transcripts; CC BY-NC 4.0"
+la,open_speech_hours,45.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 35, YODAS 11"
 lad,open_speech_hours,2.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Mozilla Data Collective 2
 lag,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-lb,open_speech_hours,0.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,YODAS 1
+lb,speech_worldspeech,1778.3,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Luxembourg's parliament, with transcripts; CC BY-NC 4.0"
+lb,open_speech_hours,1778.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 1,778, YODAS 1"
 lcm,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 ldb,open_speech_hours,11.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 ldi,open_speech_hours,4.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Mozilla Data Collective 4
@@ -403,20 +456,23 @@ lo,open_speech_hours,1.5,hours,Open speech datasets,https://github.com/sandyfrit
 loa,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 lrk,open_speech_hours,11.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 11
 lss,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
-lt,open_speech_hours,60.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 34, YODAS 24, VoxPopuli 2"
+lt,speech_eurospeech,2624.5,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Lithuanian parliament, with transcripts; each parliament's own terms"
+lt,open_speech_hours,2684.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 2,624, Common Voice 34, YODAS 24, VoxPopuli 2"
 ltg,open_speech_hours,30.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 30
 lth,open_speech_hours,9.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice Spontaneous 9
 lto,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 lua,open_speech_hours,8.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 9
 luo,open_speech_hours,839.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"AfriVoices-KE (African Next Voices) 528, AfriVoices-KE scripted 195, Mozilla Data Collective 77, Common Voice 28, WAXAL TTS 12"
 lus,open_speech_hours,40.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Vaani 21, Omnilingual ASR Corpus 20"
-lv,open_speech_hours,271.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 267, YODAS 4"
+lv,speech_eurospeech,1199.6,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Latvian parliament, with transcripts; each parliament's own terms"
+lv,open_speech_hours,1471.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 1,200, Common Voice 267, YODAS 4"
 lwg,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 lzz,open_speech_hours,69.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 70
 mab,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 maf,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 mag,open_speech_hours,1350.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"RESPIN 1,344, Vaani 6"
-mai,open_speech_hours,1196.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"RESPIN 723, IndicVoices 452, Vaani 21"
+mai,speech_worldspeech,9.4,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"All India Radio news, with transcripts; CC BY-NC 4.0"
+mai,open_speech_hours,1205.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"RESPIN 723, IndicVoices 452, Vaani 21, WorldSpeech 9"
 mam,open_speech_hours,2.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Bloom Library (non-commercial) 2
 mas,open_speech_hours,554.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"AfriVoices-KE (African Next Voices) 454, AfriVoices-KE scripted 51, WAXAL 49"
 mau,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
@@ -443,7 +499,8 @@ mgg,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfr
 mgi,open_speech_hours,10.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 mhk,open_speech_hours,11.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 11
 mhr,open_speech_hours,282.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 281, Mozilla Data Collective 1"
-mi,open_speech_hours,1.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,YODAS 2
+mi,speech_worldspeech,1.5,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of New Zealand's parliament, with transcripts; 1.5 of 1.6 hours are counted, leaving out speech or transcripts in another language; CC BY-NC 4.0"
+mi,open_speech_hours,3.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"YODAS 2, WorldSpeech 2"
 mig,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 miu,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 mjw,open_speech_hours,0.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Vaani 1
@@ -451,22 +508,27 @@ mk,open_speech_hours,35.6,hours,Open speech datasets,https://github.com/sandyfri
 mkf,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 mki,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 mkw,open_speech_hours,5.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Mozilla Data Collective 6
-ml,open_speech_hours,1643.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"IndicVoices 675, Shrutilipi 359, SPRING-INX 327, Kathbath 147, YODAS 84, Vaani 40, OpenSLR read speech 6, Common Voice 4, Bloom Library (non-commercial) 1"
+ml,speech_worldspeech,56.7,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"All India Radio news, with transcripts; CC BY-NC 4.0"
+ml,open_speech_hours,1700.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"IndicVoices 675, Shrutilipi 359, SPRING-INX 327, Kathbath 147, YODAS 84, WorldSpeech 57, Vaani 40, OpenSLR read speech 6, Common Voice 4, Bloom Library (non-commercial) 1"
 mlq,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 mmc,open_speech_hours,11.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice Spontaneous 11
-mn,open_speech_hours,49.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 46, YODAS 4"
+mn,speech_worldspeech,179.1,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Conference talks and sittings of Mongolia's parliament, with transcripts; CC BY-NC 4.0"
+mn,open_speech_hours,228.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 179, Common Voice 46, YODAS 4"
 mne,open_speech_hours,10.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 mni,open_speech_hours,437.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"IndicVoices 437, Vaani 0"
 mqy,open_speech_hours,11.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
-mr,open_speech_hours,3677.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"RESPIN 1,280, Shrutilipi 1,015, IndicVoices 594, SPRING-INX 389, Kathbath 185, YODAS 125, Vaani 68, Common Voice 19, OpenSLR read speech 3"
+mr,speech_worldspeech,112.4,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"All India Radio news, with transcripts; CC BY-NC 4.0"
+mr,open_speech_hours,3790.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"RESPIN 1,280, Shrutilipi 1,015, IndicVoices 594, SPRING-INX 389, Kathbath 185, YODAS 125, WorldSpeech 112, Vaani 68, Common Voice 19, OpenSLR read speech 3"
 mrj,open_speech_hours,33.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 34
 mrr,open_speech_hours,11.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 mrt,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-ms,open_speech_hours,72.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 67, Common Voice Spontaneous 6"
+ms,speech_worldspeech,300.0,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Malaysia's parliament, with transcripts; 300 of 432 hours are counted, leaving out speech or transcripts in another language and repeats; CC BY-NC 4.0"
+ms,open_speech_hours,372.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 300, YODAS 67, Common Voice Spontaneous 6"
 mse,open_speech_hours,7.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 8
 msh,open_speech_hours,14.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 14
 msw,open_speech_hours,9.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-mt,open_speech_hours,8.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 9
+mt,speech_eurospeech,594.7,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Maltese parliament, with transcripts; each parliament's own terms"
+mt,open_speech_hours,603.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 595, Common Voice 9"
 mtr,open_speech_hours,10.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 mtu,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 mtx,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
@@ -488,7 +550,8 @@ nal,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfr
 nan,open_speech_hours,21.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 22
 nap,open_speech_hours,23.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Mozilla Data Collective 13, Omnilingual ASR Corpus 10"
 nas,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
-nb,open_speech_hours,156.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 154, Common Voice 2"
+nb,speech_eurospeech,3536.8,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Norwegian parliament, with transcripts; 3,537 of 3,852 hours are counted, leaving out speech or transcripts in another language; each parliament's own terms"
+nb,open_speech_hours,3693.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 3,537, YODAS 154, Common Voice 2"
 nbh,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 nbu,open_speech_hours,0.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 ncf,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
@@ -497,7 +560,8 @@ ncx,open_speech_hours,10.7,hours,Open speech datasets,https://github.com/sandyfr
 nd,open_speech_hours,498.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,AfriVoice (Digital Umuganda) 499
 ndc,open_speech_hours,487.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,AfriVoice (Digital Umuganda) 488
 ndi,open_speech_hours,11.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
-ne,open_speech_hours,694.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"IndicVoices 467, OpenSLR read speech 157, Vaani 38, YODAS 28, Common Voice 1, OpenSLR read speech (non-commercial) 1, Mozilla Data Collective 1"
+ne,speech_worldspeech,62.8,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Nepal's National Assembly and All India Radio news, with transcripts; CC BY-NC 4.0"
+ne,open_speech_hours,757.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"IndicVoices 467, OpenSLR read speech 157, WorldSpeech 63, Vaani 38, YODAS 28, Common Voice 1, OpenSLR read speech (non-commercial) 1, Mozilla Data Collective 1"
 ng,open_speech_hours,447.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"AfriVoice (Digital Umuganda) 438, Omnilingual ASR Corpus 10"
 ngi,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 nhg,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
@@ -511,13 +575,15 @@ njh,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfri
 njm,open_speech_hours,0.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 njo,open_speech_hours,0.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Vaani 0
 njz,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
-nl,open_speech_hours,2268.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Multilingual LibriSpeech 1,554, YODAS 518, Common Voice 127, VoxPopuli 53, Mozilla Data Collective 16"
+nl,speech_worldspeech,5189.2,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of the Dutch parliament and the Flemish parliament, with transcripts; 5,189 of 7,964 hours are counted, leaving out repeats; CC BY-NC 4.0"
+nl,open_speech_hours,7457.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 5,189, Multilingual LibriSpeech 1,554, YODAS 518, Common Voice 127, VoxPopuli 53, Mozilla Data Collective 16"
 nla,open_speech_hours,8.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 9
 nlv,open_speech_hours,27.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Mozilla Data Collective 16, Common Voice 12"
 nmf,open_speech_hours,0.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 nmg,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 nmz,open_speech_hours,11.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 11
-nn,open_speech_hours,1.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 2
+nn,speech_eurospeech,283.2,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Norwegian parliament, with transcripts; 283 of 3,852 hours are counted, leaving out speech or transcripts in another language; each parliament's own terms"
+nn,open_speech_hours,284.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 283, Common Voice 2"
 nnh,open_speech_hours,18.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 19
 nnp,open_speech_hours,11.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Vaani 12
 noe,open_speech_hours,11.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
@@ -538,13 +604,16 @@ odk,open_speech_hours,20.3,hours,Open speech datasets,https://github.com/sandyfr
 odu,open_speech_hours,10.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 ogo,open_speech_hours,10.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 oj,open_speech_hours,0.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
-om,open_speech_hours,264.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"WAXAL 223, Common Voice 26, YODAS 15"
+om,speech_worldspeech,16.3,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Voice of America news, with transcripts; CC BY-NC 4.0"
+om,open_speech_hours,280.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WAXAL 223, Common Voice 26, WorldSpeech 16, YODAS 15"
 omw,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
-or,open_speech_hours,1609.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"IndicVoices 728, Shrutilipi 601, Kathbath 112, SPRING-INX 96, Vaani 51, YODAS 15, Common Voice 6"
+or,speech_worldspeech,57.3,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"All India Radio news, with transcripts; CC BY-NC 4.0"
+or,open_speech_hours,1667.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"IndicVoices 728, Shrutilipi 601, Kathbath 112, SPRING-INX 96, WorldSpeech 57, Vaani 51, YODAS 15, Common Voice 6"
 orc,open_speech_hours,22.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 22
 oru,open_speech_hours,21.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 21
 os,open_speech_hours,1.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 1
-pa,open_speech_hours,1486.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"IndicVoices 797, SPRING-INX 405, Kathbath 137, Shrutilipi 90, YODAS 35, Vaani 20, Common Voice 2"
+pa,speech_worldspeech,3.9,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Punjab's assembly, with transcripts; CC BY-NC 4.0"
+pa,open_speech_hours,1490.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"IndicVoices 797, SPRING-INX 405, Kathbath 137, Shrutilipi 90, YODAS 35, Vaani 20, WorldSpeech 4, Common Voice 2"
 pbs,open_speech_hours,10.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 pbt,open_speech_hours,11.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 12
 pcm,open_speech_hours,1042.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"WaZoBiaSpeech (African Voices Nigeria) 940, WaZoBiaSpeech scripted (African Voices Nigeria) 77, WAXAL TTS 13, Common Voice 12"
@@ -554,7 +623,8 @@ phr,open_speech_hours,24.2,hours,Open speech datasets,https://github.com/sandyfr
 pip,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 piy,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 pko,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-pl,open_speech_hours,2791.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 1,396, ParlaSpeech 4.0 1,000, Common Voice 177, VoxPopuli 111, Multilingual LibriSpeech 104, Mozilla Data Collective 4"
+pl,speech_worldspeech,2429.9,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Poland's parliament, with transcripts; 2,430 of 2,732 hours are counted, leaving out what's already in ParlaSpeech; CC BY-NC 4.0"
+pl,open_speech_hours,5221.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 2,430, YODAS 1,396, ParlaSpeech 4.0 1,000, Common Voice 177, VoxPopuli 111, Multilingual LibriSpeech 104, Mozilla Data Collective 4"
 plk,open_speech_hours,12.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 13
 pmq,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 pms,open_speech_hours,16.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 16
@@ -567,7 +637,9 @@ pow,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfr
 prq,open_speech_hours,9.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 ps,open_speech_hours,3611.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 3,530, Common Voice Spontaneous 33, Mozilla Data Collective 30, Omnilingual ASR Corpus 11, YODAS 8"
 pst,open_speech_hours,11.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
-pt,open_speech_hours,2372.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 2,012, Common Voice 189, Multilingual LibriSpeech 161, Mozilla Data Collective 10"
+pt,speech_eurospeech,3278.7,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Portuguese parliament, with transcripts; each parliament's own terms"
+pt,speech_worldspeech,1736.1,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Brazil's parliament, with transcripts; CC BY-NC 4.0"
+pt,open_speech_hours,7387.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 3,279, YODAS 2,012, WorldSpeech 1,736, Common Voice 189, Multilingual LibriSpeech 161, Mozilla Data Collective 10"
 pua,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 pwn,open_speech_hours,14.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 15
 pwr,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
@@ -593,18 +665,22 @@ qxu,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfr
 qxw,open_speech_hours,11.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 12
 rag,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 rki,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
-rm,open_speech_hours,10.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
+rm,speech_worldspeech,163.0,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Romansh public radio, with transcripts; CC BY-NC 4.0"
+rm,open_speech_hours,173.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 163, Common Voice 10"
 rmz,open_speech_hours,5.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Mozilla Data Collective 5
 rn,open_speech_hours,509.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,AfriVoice (Digital Umuganda) 509
-ro,open_speech_hours,287.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 171, VoxPopuli 89, Common Voice 25, Mozilla Data Collective 2"
+ro,speech_worldspeech,1405.0,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Moldova's parliament and Romania's Senate, with transcripts; 1,405 of 1,746 hours are counted, leaving out repeats; CC BY-NC 4.0"
+ro,open_speech_hours,1692.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 1,405, YODAS 171, VoxPopuli 89, Common Voice 25, Mozilla Data Collective 2"
 rob,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 rof,open_speech_hours,20.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 10, Omnilingual ASR Corpus 10"
 roo,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 rth,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-ru,open_speech_hours,8285.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 8,007, Common Voice 257, Mozilla Data Collective 20, Common Voice Spontaneous 2"
+ru,speech_worldspeech,1533.0,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Russia's parliament and a presidential address in Belarus, with transcripts; CC BY-NC 4.0"
+ru,open_speech_hours,9818.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"YODAS 8,007, WorldSpeech 1,533, Common Voice 257, Mozilla Data Collective 20, Common Voice Spontaneous 2"
 ruc,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice Spontaneous 10
 rup,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
-rw,open_speech_hours,5163.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"AfriVoice (Digital Umuganda) 2,893, Common Voice 2,002, AfriVoice scripted (Digital Umuganda) 263, YODAS 7"
+rw,speech_worldspeech,18.4,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Rwanda's Senate and Voice of America news, with transcripts; 18 of 32 hours are counted, leaving out speech or transcripts in another language and repeats; CC BY-NC 4.0"
+rw,open_speech_hours,5182.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"AfriVoice (Digital Umuganda) 2,893, Common Voice 2,002, AfriVoice scripted (Digital Umuganda) 263, WorldSpeech 18, YODAS 7"
 rwm,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice Spontaneous 10
 rwr,open_speech_hours,9.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Vaani 9
 sa,open_speech_hours,564.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"IndicVoices 420, Kathbath 116, Shrutilipi 27, YODAS 3"
@@ -627,25 +703,30 @@ sel,open_speech_hours,1.0,hours,Open speech datasets,https://github.com/sandyfri
 sgc,open_speech_hours,301.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"AfriVoices-KE (African Next Voices) 200, AfriVoices-KE scripted 61, Common Voice 41"
 sgj,open_speech_hours,0.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Vaani 1
 shu,open_speech_hours,2.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 2
-si,open_speech_hours,263.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"OpenSLR read speech 228, YODAS 24, Omnilingual ASR Corpus 12"
+si,speech_worldspeech,154.0,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Sri Lanka's parliament, with transcripts; CC BY-NC 4.0"
+si,open_speech_hours,417.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"OpenSLR read speech 228, WorldSpeech 154, YODAS 24, Omnilingual ASR Corpus 12"
 sid,open_speech_hours,225.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,WAXAL 226
 sip,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 siw,open_speech_hours,10.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 sjp,open_speech_hours,0.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 sjr,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-sk,open_speech_hours,149.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 57, YODAS 56, VoxPopuli 35, Mozilla Data Collective 2"
+sk,speech_eurospeech,2527.6,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Slovak parliament, with transcripts; each parliament's own terms"
+sk,open_speech_hours,2677.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 2,528, Common Voice 57, YODAS 56, VoxPopuli 35, Mozilla Data Collective 2"
 skg,open_speech_hours,9.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 9
 skr,open_speech_hours,14.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Mozilla Data Collective 10, Common Voice 4"
 sl,open_speech_hours,4164.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"ParlaSpeech 4.0 4,100, YODAS 37, Common Voice 17, VoxPopuli 10"
-sn,open_speech_hours,99.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,WAXAL 99
+sn,speech_worldspeech,18.2,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Voice of America news, with transcripts; CC BY-NC 4.0"
+sn,open_speech_hours,117.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WAXAL 99, WorldSpeech 18"
 snc,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 snk,open_speech_hours,11.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Omnilingual ASR Corpus 10, Bloom Library (non-commercial) 1"
 so,open_speech_hours,700.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"AfriVoices-KE (African Next Voices) 384, AfriVoices-KE scripted 118, AfriVoice (Digital Umuganda) 104, Mozilla Data Collective 68, YODAS 26"
 sol,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 sps,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 spv,open_speech_hours,0.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
-sq,open_speech_hours,22.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 13, Common Voice 9, Mozilla Data Collective 0"
-sr,open_speech_hours,934.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"ParlaSpeech 4.0 900, YODAS 27, Common Voice 8"
+sq,speech_worldspeech,423.6,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Albania's parliament and Kosovo's parliament, with transcripts; CC BY-NC 4.0"
+sq,open_speech_hours,446.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 424, YODAS 13, Common Voice 9"
+sr,speech_eurospeech,1401.3,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Serbian parliament, with transcripts; 1,401 of 1,851 hours are counted, leaving out what's already in ParlaSpeech; each parliament's own terms"
+sr,open_speech_hours,2336.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 1,401, ParlaSpeech 4.0 900, YODAS 27, Common Voice 8"
 src,open_speech_hours,10.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 sro,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 srr,open_speech_hours,37.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,OpenSLR spontaneous 38
@@ -656,14 +737,18 @@ ste,open_speech_hours,10.7,hours,Open speech datasets,https://github.com/sandyfr
 stk,open_speech_hours,0.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Bloom Library (non-commercial) 1
 su,open_speech_hours,339.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"OpenSLR read speech 338, YODAS 2"
 sua,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-sv,open_speech_hours,213.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 166, Common Voice 48"
+sv,speech_eurospeech,2287.2,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Swedish parliament, with transcripts; each parliament's own terms"
+sv,speech_worldspeech,65.9,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Åland's parliament, with transcripts; CC BY-NC 4.0"
+sv,open_speech_hours,2566.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 2,287, YODAS 166, WorldSpeech 66, Common Voice 48"
 sva,open_speech_hours,15.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 16
-sw,open_speech_hours,457.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 392, WAXAL TTS 24, YODAS 24, OpenSLR broadcast 12, Mozilla Data Collective 6"
+sw,speech_worldspeech,629.5,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Tanzania's and Zanzibar's parliaments and Kenya's parliament, with transcripts; 630 of 935 hours are counted, leaving out speech or transcripts in another language and repeats; CC BY-NC 4.0"
+sw,open_speech_hours,1087.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 630, Common Voice 392, WAXAL TTS 24, YODAS 24, OpenSLR broadcast 12, Mozilla Data Collective 6"
 swc,open_speech_hours,11.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Mozilla Data Collective 11
 swv,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 syl,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 szy,open_speech_hours,13.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 14
-ta,open_speech_hours,2534.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"IndicVoices 812, Shrutilipi 790, SPRING-INX 374, Common Voice 235, Kathbath 185, YODAS 105, Vaani 24, OpenSLR read speech 7, Bloom Library (non-commercial) 2"
+ta,speech_worldspeech,240.1,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Sri Lanka's parliament and All India Radio news, with transcripts; CC BY-NC 4.0"
+ta,open_speech_hours,2775.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"IndicVoices 812, Shrutilipi 790, SPRING-INX 374, WorldSpeech 240, Common Voice 235, Kathbath 185, YODAS 105, Vaani 24, OpenSLR read speech 7, Bloom Library (non-commercial) 2"
 tan,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 tar,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 tay,open_speech_hours,11.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 11
@@ -674,16 +759,19 @@ tcy,open_speech_hours,14.7,hours,Open speech datasets,https://github.com/sandyfr
 tcz,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 tdn,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 tdx,open_speech_hours,3.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 4
-te,open_speech_hours,2694.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"RESPIN 1,304, IndicVoices 559, Shrutilipi 390, Vaani 184, Kathbath 155, YODAS 96, OpenSLR read speech 6, Common Voice 1"
+te,speech_worldspeech,76.8,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"All India Radio news, with transcripts; CC BY-NC 4.0"
+te,open_speech_hours,2771.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"RESPIN 1,304, IndicVoices 559, Shrutilipi 390, Vaani 184, Kathbath 155, YODAS 96, WorldSpeech 77, OpenSLR read speech 6, Common Voice 1"
 tg,open_speech_hours,7.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 6, Common Voice 1"
 tgc,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 tgj,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
-th,open_speech_hours,1305.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 1,132, Common Voice 173"
+th,speech_worldspeech,1127.4,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Thailand's parliament, with transcripts; CC BY-NC 4.0"
+th,open_speech_hours,2432.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"YODAS 1,132, WorldSpeech 1,127, Common Voice 173"
 the,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 thq,open_speech_hours,10.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 thr,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 thv,open_speech_hours,4.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 4
-ti,open_speech_hours,221.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"WAXAL 219, YODAS 2"
+ti,speech_worldspeech,13.9,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Voice of America news, with transcripts; CC BY-NC 4.0"
+ti,open_speech_hours,235.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WAXAL 219, WorldSpeech 14, YODAS 2"
 tig,open_speech_hours,10.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 11
 tio,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 tk,open_speech_hours,5.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 3, YODAS 2"
@@ -691,7 +779,8 @@ tkg,open_speech_hours,17.9,hours,Open speech datasets,https://github.com/sandyfr
 tkt,open_speech_hours,10.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 tli,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 tlp,open_speech_hours,11.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 12
-tn,open_speech_hours,566.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Swivuriso (African Next Voices) 502, NCHLT Speech 56, Common Voice 4, OpenSLR read speech 4"
+tn,speech_worldspeech,38.6,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Botswana's parliament, with transcripts; 39 of 51 hours are counted, leaving out speech or transcripts in another language; CC BY-NC 4.0"
+tn,open_speech_hours,605.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"Swivuriso (African Next Voices) 502, NCHLT Speech 56, WorldSpeech 39, Common Voice 4, OpenSLR read speech 4"
 to,open_speech_hours,0.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 tob,open_speech_hours,9.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice Spontaneous 10
 top,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice Spontaneous 10
@@ -700,7 +789,8 @@ tpi,open_speech_hours,3.0,hours,Open speech datasets,https://github.com/sandyfri
 tpl,open_speech_hours,10.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 tpz,open_speech_hours,9.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 tqp,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-tr,open_speech_hours,1707.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 1,574, Common Voice 130, Mozilla Data Collective 3"
+tr,speech_worldspeech,1000.4,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Türkiye's parliament, with transcripts; CC BY-NC 4.0"
+tr,open_speech_hours,2707.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"YODAS 1,574, WorldSpeech 1,000, Common Voice 130, Mozilla Data Collective 3"
 trp,open_speech_hours,14.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Omnilingual ASR Corpus 11, Vaani 4"
 trq,open_speech_hours,9.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 trv,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
@@ -724,12 +814,15 @@ txy,open_speech_hours,12.1,hours,Open speech datasets,https://github.com/sandyfr
 tzj,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 udl,open_speech_hours,9.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 ug,open_speech_hours,489.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 462, OpenSLR read speech 24, YODAS 3"
-uk,open_speech_hours,733.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 623, Common Voice 109, Mozilla Data Collective 1"
+uk,speech_eurospeech,1173.0,hours,EuroSpeech,https://huggingface.co/datasets/disco-eth/EuroSpeech,2026-12-31,measured,"Sittings of the Ukrainian parliament, with transcripts; each parliament's own terms"
+uk,open_speech_hours,1906.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"EuroSpeech 1,173, YODAS 623, Common Voice 109, Mozilla Data Collective 1"
 uki,open_speech_hours,10.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 ukv,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice Spontaneous 10
-ur,open_speech_hours,1150.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"IndicVoices 516, YODAS 265, Shrutilipi 190, Kathbath 87, Common Voice 80, Mozilla Data Collective 10, Vaani 2"
+ur,speech_worldspeech,37.6,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Pakistan's parliaments and All India Radio news, with transcripts; 38 of 86 hours are counted, leaving out speech or transcripts in another language; CC BY-NC 4.0"
+ur,open_speech_hours,1187.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"IndicVoices 516, YODAS 265, Shrutilipi 190, Kathbath 87, Common Voice 80, WorldSpeech 38, Mozilla Data Collective 10, Vaani 2"
 ush,open_speech_hours,11.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 7, Common Voice Spontaneous 5"
-uz,open_speech_hours,193.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 102, YODAS 76, Omnilingual ASR Corpus 15"
+uz,speech_worldspeech,33.1,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Voice of America news, with transcripts; CC BY-NC 4.0"
+uz,open_speech_hours,226.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"Common Voice 102, YODAS 76, WorldSpeech 33, Omnilingual ASR Corpus 15"
 vai,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 var,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 ve,open_speech_hours,307.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Swivuriso (African Next Voices) 251, NCHLT Speech 56"
@@ -753,7 +846,8 @@ wo,open_speech_hours,181.3,hours,Open speech datasets,https://github.com/sandyfr
 wof,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 xal,open_speech_hours,3.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Mozilla Data Collective 3
 xas,open_speech_hours,13.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Mozilla Data Collective 13
-xh,open_speech_hours,563.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Swivuriso (African Next Voices) 504, NCHLT Speech 56, OpenSLR read speech 3"
+xh,speech_worldspeech,2.7,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of South Africa's parliament, with transcripts; 3 of 10 hours are counted, leaving out speech or transcripts in another language and repeats; CC BY-NC 4.0"
+xh,open_speech_hours,566.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"Swivuriso (African Next Voices) 504, NCHLT Speech 56, OpenSLR read speech 3, WorldSpeech 3"
 xhe,open_speech_hours,9.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 xka,open_speech_hours,9.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 xkl,open_speech_hours,1.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice Spontaneous 1
@@ -774,7 +868,8 @@ yi,open_speech_hours,21.2,hours,Open speech datasets,https://github.com/sandyfri
 yim,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 yo,open_speech_hours,1196.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"NaijaVoices 607, WaZoBiaSpeech (African Voices Nigeria) 510, WAXAL TTS 45, Mozilla Data Collective 25, Common Voice 6, OpenSLR read speech 4"
 yrk,open_speech_hours,0.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Mozilla Data Collective 1
-yue,open_speech_hours,319.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 319
+yue,speech_worldspeech,151.0,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Hong Kong's Legislative Council, with transcripts; 151 of 753 hours are counted, leaving out speech or transcripts in another language; CC BY-NC 4.0"
+yue,open_speech_hours,470.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"Common Voice 319, WorldSpeech 151"
 zga,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 zgh,open_speech_hours,1.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 1
 zmx,open_speech_hours,3.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Mozilla Data Collective 3
@@ -788,7 +883,8 @@ ztn,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfr
 ztp,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 zts,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 ztu,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-zu,open_speech_hours,565.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Swivuriso (African Next Voices) 503, NCHLT Speech 56, YODAS 6"
+zu,speech_worldspeech,6.9,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of South Africa's parliament, with transcripts; 7 of 19 hours are counted, leaving out speech or transcripts in another language and repeats; CC BY-NC 4.0"
+zu,open_speech_hours,572.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"Swivuriso (African Next Voices) 503, NCHLT Speech 56, WorldSpeech 7, YODAS 6"
 *,speech_african_next_voices_bambara,0,hours,African Next Voices Bambara,,2026-12-07,published,
 bm,speech_african_next_voices_bambara,159.0,hours,African Next Voices Bambara,https://huggingface.co/datasets/RobotsMali/afvoices,2026-12-07,published,"RobotsMali's spontaneous speech, the 159 hours with human-corrected transcripts; 264 more hours have machine transcripts only and aren't counted; CC BY 4.0"
 *,speech_afrivoice_digital_umuganda,0,hours,AfriVoice (Digital Umuganda),,2026-12-07,published,
@@ -1765,3 +1861,11 @@ yo,speech_yodas,0.1,hours,YODAS2,https://huggingface.co/datasets/espnet/yodas2,2
 zu,speech_yodas,6.1,hours,YODAS2,https://huggingface.co/datasets/espnet/yodas2,2026-12-07,sampled,"Video hours with manually uploaded subtitles; CC BY 3.0. 43% of a sample of its subtitle text is in the language (en 36%, fr 18% in other languages), so 6 of 14 hours are counted"
 *,speech_zeroth_korean,0,hours,Zeroth-Korean,,2026-12-07,published,
 ko,speech_zeroth_korean,51.6,hours,Zeroth-Korean,https://www.openslr.org/40/,2026-12-07,published,Read Korean speech from 115 speakers (SLR40; stated hours); CC BY 4.0
+cnr,speech_worldspeech,47.8,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Montenegro's parliament, with transcripts; CC BY-NC 4.0"
+cnr,open_speech_hours,47.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,WorldSpeech 48
+crs,speech_worldspeech,1523.5,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Seychelles' National Assembly, with transcripts; CC BY-NC 4.0"
+crs,open_speech_hours,1523.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,"WorldSpeech 1,524"
+mfe,speech_worldspeech,44.1,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"A Bible reading, with transcripts; CC BY-NC 4.0"
+mfe,open_speech_hours,44.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,WorldSpeech 44
+sm,speech_worldspeech,55.8,hours,WorldSpeech,https://huggingface.co/datasets/disco-eth/WorldSpeech,2026-12-31,measured,"Sittings of Samoa's parliament, with transcripts; CC BY-NC 4.0"
+sm,open_speech_hours,55.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-31,download,WorldSpeech 56

@@ -311,6 +311,7 @@ const NOTE_RULES = [
   [/^Absolute accuracy$/, ''], [/^English: the original MMLU, which MMMLU translates$/, 'The original MMLU'],
   [/^Registered users with an edit in the last 30 days$/, 'Edited in the last 30 days'],
   [/^Train split, all scripts summed$/, 'All scripts'],
+  [/^Train split, all scripts summed; (\d+%) of a sample of its text is in the language, so [\d,]+ of ([\d,]+) words are counted$/, 'All scripts; $1 of its $2 words are in the language'],
   [/^Speakers who use the internet\. /, ''], [/^Internet use projected 5 years ahead on its recent trend\. /, ''],
   [/^Mobile page views, (\d{4}-\d\d) to (\d{4}-\d\d), weighted/, '$1 to $2, weighted'], [/, by people; editions: .*$/, ''],
   [/^Language interface pack: partly translated, over a base language$/, 'Interface pack over a base language'],

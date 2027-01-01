@@ -178,6 +178,7 @@ def test_fineweb2_uses_the_largest_of_three_sources(sources, parts, monkeypatch)
     from ltdi.collectors import fineweb2 as f
     kept = parts(f)
     sources({f.URL: FINEWEB})
+    monkeypatch.setattr(f, "shares", lambda words: {})
     monkeypatch.setattr(f, "madlad", lambda: {"ig": (500.0, 0.25, "some Bible text"), "sr": (50.0, 0.0, "")})
     monkeypatch.setattr(f, "hplt", lambda: {"sr": 4000.0, "ig": 20.0})
     out = f.collect()
@@ -187,6 +188,24 @@ def test_fineweb2_uses_the_largest_of_three_sources(sources, parts, monkeypatch)
     assert record(out, "web_text_words", "sr").source == "HPLT 3.0"
     assert {(p[0], p[2]) for p in kept["parts"]} == {("yo", "FineWeb-2"), ("ig", "MADLAD-400 (clean)"), ("ig", "HPLT 3.0"),
                                                      ("sr", "FineWeb-2"), ("sr", "MADLAD-400 (clean)"), ("sr", "HPLT 3.0")}
+
+
+def test_fineweb2_counts_only_text_in_the_language(sources, parts, monkeypatch, tmp_path):
+    from ltdi.collectors import fineweb2 as f
+    words = {"yor_Latn": 1e6, "ars_Arab": 5e5, "arb_Arab": 9e7, "run_Latn": 4e6, "kin_Latn": 9e6, "hin_Deva": 1e9, "anp_Deva": 1e5, "qva_Latn": 1e4, "qub_Latn": 2e5}
+    yes = lambda subset, label: f.in_language(subset, label, words)
+    assert yes("yor_Latn", "yor_Latn") and yes("run_Latn", "kin_Latn") and yes("qva_Latn", "qub_Latn")  # a relative of similar size: GlotLID may be wrong
+    assert not yes("anp_Deva", "hin_Deva") and not yes("ars_Arab", "arb_Arab")  # much larger; a standard isn't a variety
+    assert not yes("yor_Latn", "eng_Latn") and not yes("yor_Latn", "zxx_Url")
+    (tmp_path / "lid.csv").write_text("subset,documents_checked,characters_checked,labels\nyor_Latn,300,1000,yor_Latn:600 eng_Latn:300 ewe_Latn:50\n")
+    monkeypatch.setattr(f, "CHECKED", tmp_path / "lid.csv")
+    assert f.shares(words) == {"yor_Latn": 0.7}  # what isn't labelled in the file isn't held against it
+    parts(f)
+    sources({f.URL: FINEWEB})
+    monkeypatch.setattr(f, "madlad", dict)
+    monkeypatch.setattr(f, "hplt", dict)
+    yo = record(f.collect(), "web_text_words", "yo")
+    assert yo.value == 700_000 and "70% of a sample" in yo.note
 
 
 def test_panlex_leaves_out_tiny_lists_and_takes_the_larger_of_two(monkeypatch):

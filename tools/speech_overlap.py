@@ -7,7 +7,8 @@ known overlap. Prints one line per flag, to check by hand after adding sources:
 Overlaps found and settled so far (see the collectors): copies of Common Voice, FLEURS, OpenSLR and the
 datasets counted from their own source are left out of the Mozilla Data Collective (mdc.py); Maseno's
 Dholuo set there is part of AfriVoices-KE; sample sets shared beside their full dataset count once;
-WAXAL's v2 is a re-split of v1, so only v1 counts.
+WAXAL's v2 is a re-split of v1, so only v1 counts; WorldSpeech and EuroSpeech count only what isn't in ParlaSpeech
+or ParlamentParla (tools/parliament_speech.py), and WorldSpeech's All India Radio bulletins are later than Shrutilipi's.
 """
 
 from __future__ import annotations
