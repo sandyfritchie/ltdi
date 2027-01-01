@@ -603,18 +603,18 @@ button.lp-face:hover { border-color: var(--c); } .lp-links { cursor: default; } 
 .ring { display: block; width: calc(100% + 16px); max-width: 400px; height: auto; margin: -4px auto 0; align-self: center; margin-inline: -8px; }
 .rg-bg { fill: color-mix(in srgb, var(--ink) 9%, var(--surface)); }
 /* a technology's colour, on its segment and on its tile's icon and bar (language.js: segment); an opportunity's shade, by its effort, the same way */
-.lpanel .eS { --seg: color-mix(in srgb, var(--opp) 30%, var(--surface)); --seg-ink: var(--ink); } .lpanel .eM { --seg: color-mix(in srgb, var(--opp) 55%, var(--surface)); --seg-ink: var(--ink); }
-.lpanel .eL { --seg: color-mix(in srgb, var(--opp) 80%, var(--surface)); --seg-ink: var(--opp-on); } .lpanel .eXL { --seg: var(--opp); --seg-ink: var(--opp-on); }
+.lpanel .eS { --seg: color-mix(in srgb, var(--opp) 30%, var(--surface)); --seg-ink: var(--ink); } .lpanel .eM { --seg: color-mix(in srgb, var(--opp) 48%, var(--surface)); --seg-ink: var(--ink); }
+.lpanel .eL { --seg: color-mix(in srgb, var(--opp) 86%, var(--surface)); --seg-ink: var(--opp-on); } .lpanel .eXL { --seg: var(--opp); --seg-ink: var(--opp-on); }
 .rg-on { fill: var(--seg, var(--c)); } 
 .lpanel .pv-i:is(.sg-i, .eS, .eM, .eL, .eXL) { background: var(--seg); color: var(--seg-ink); } .lpanel .pv-i.sg-i .ticon { width: 14px; height: 14px; margin: 0; color: inherit; stroke-width: 2.3; }
 .lpanel .dtile[class*="sg-"] .bar i { background: var(--seg); }
 .lpanel .q-none { color: var(--ink); } .lpanel .q-none i { background: var(--pv-on); border: 0; opacity: 1; }
 .ring text { font: 500 13.5px var(--font-body); fill: var(--ink); } .ring text.nil { fill: var(--muted); }
 /* Opportunities' boxes, by effort (language.js: oppFace) */
-.ring.opw { width: 100%; margin: 0 auto; }
-.opw rect { fill: var(--seg); } .opw .hit { fill: transparent; } .opw a:hover .ow { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+.ring.opw { width: 100%; margin: 0 auto; } @media (min-width: 641px) and (max-width: 960px) { .ring.opw { max-width: none; } }
+.opw rect { fill: var(--seg); } .opw .hit { fill: transparent; } .opw .ow { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } .opw .ow tspan { fill: var(--seg-ink); }
 .opw a:focus-visible { outline: none; } .opw a:focus-visible .hit { stroke: var(--seg-ink); stroke-width: 2; }
-.ring text.ow { font: 700 15px var(--font-display); font-stretch: 87.5%; fill: var(--seg-ink); } .ring text.ol { font: 700 12px var(--font-display); fill: var(--seg-ink); opacity: .8; }
+.ring text.ow { font: 700 15px var(--font-display); font-stretch: 87.5%; fill: color-mix(in srgb, var(--seg-ink) 40%, var(--seg)); } .ring a:hover text.ow { fill: var(--seg-ink); }  /* the underline's colour; the name's own is its tspan's */ .ring text.ol { font: 700 12px var(--font-display); fill: var(--seg-ink); }
 .ring text.rg-v { font: 700 28px var(--font-display); font-variant-numeric: tabular-nums; fill: var(--c); }
 @media (max-width: 640px) { .lpanels { grid-template-columns: minmax(0, 1fr); } .lpanel :is(.lp-face, .lp-full) { grid-row: auto !important; } .lpanel ~ .lpanel .lp-face { margin-top: 10px; } .lpanel .lp-full { --at: 50% !important; margin-top: 10px; padding: 10px; } .lp-face { padding: 10px 10px 12px; } .lp-face .lp-t { font-size: 16px; } }
 details.prov > summary::-webkit-details-marker { display: none; }

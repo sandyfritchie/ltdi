@@ -698,34 +698,62 @@ const oppName = o => OPP_DATA[o.key] || (o.key === 'llm-apps' ? 'LLM apps' : RIN
 const pen = document.createElement('canvas').getContext('2d');
 const wide = (font, t) => { pen.font = font; return pen.measureText(t).width; };
 const fontOf = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const BLOCKS_H = 222;
-const oppSvg = body => `<svg class="ring opw" viewBox="0 0 ${RING.w} ${BLOCKS_H}" role="group" aria-label="Opportunities">${body || `<text class="nil" x="${RING.w / 2}" y="${BLOCKS_H / 2}" text-anchor="middle">None listed</text>`}</svg>`;
+// the boxes' room: a tile's width, or on a tablet, where the tile is as wide as the page, the whole of it
+const WIDE_TILE = matchMedia('(min-width: 641px) and (max-width: 960px)');
+const boxesRoom = () => (WIDE_TILE.matches ? { w: 640, h: 180 } : { w: RING.w, h: 222 });
+const oppSvg = body => { const { w, h } = boxesRoom();
+  return `<svg class="ring opw" viewBox="0 0 ${w} ${h}" role="group" aria-label="Opportunities">${body || `<text class="nil" x="${w / 2}" y="${h / 2}" text-anchor="middle">None listed</text>`}</svg>`; };
 // a name's size, from the least to the most work within its effort (ltdi.opportunities: _work)
 const NAME_PX = { S: [12, 14], M: [15, 19], L: [20, 26.5], XL: [28, 34] }, NAME_MIN = { S: 12, M: 13, L: 15, XL: 18 }, BOX_GAP = 4, BOX_PAD = 9, BOX_TOP = 7, BOX_UNDER = 20, BOX_CORNER = 19, BOX_LINE = 1.13, ROW_LEAST = 18;
-const rowHigh = (row, k) => Math.max(ROW_LEAST, Math.max(...row.map(n => n.px)) * k * BOX_LINE);  // room enough to tap
+const rowHigh = (row, k) => Math.max(ROW_LEAST, row.px * k * BOX_LINE);  // room enough to tap
 const SIZE_ORDER = ['XL', 'L', 'M', 'S'];
 const namePx = o => { const [lo, hi] = NAME_PX[o.size], at = ((o.work || 0) % 1 - 0.3) / 0.5; return lo + (hi - lo) * Math.min(1, Math.max(0, at)); };
-// a box's names in rows, the most work first, a row with room to spare taking the next that fits it; null where they don't
-// fit. The first row leaves the corner to the box's letters, or starts under them where no name fits beside them
-function boxRows(names, k, w, h, under = false) {
-  const left = [...names], rows = [], room = w - 2 * BOX_PAD, top = under ? BOX_UNDER : BOX_TOP;
-  let high = 0;
-  while (left.length) {
-    const row = [], most = rows.length || under ? room : room - BOX_CORNER;
-    for (let x = 0, i; (i = left.findIndex(n => x + n.tw * k <= most)) >= 0;) { const [n] = left.splice(i, 1); row.push({ ...n, x }); x += (n.tw + n.px * 0.75) * k; }
-    if (row.length) high += rowHigh(row, k);
-    if (!row.length || high > h - top - 7) return under ? null : boxRows(names, k, w, h, true);
-    rows.push(row);
+// the ways a box's names can go in rows, the most work first, a row with room to spare taking the next that fits it: one
+// for each width, with the first row shorter by a little or a lot, as it leaves the corner to the box's letters
+function rowSets(names) {
+  const sets = new Map(), least = Math.max(...names.map(n => n.tw)), most = names.reduce((w, n) => w + n.tw + n.px * 0.75, 0);
+  for (const short of [0, 15, 24, 40]) for (let i = 0; i <= 16; i++) {
+    const room = least + (most - least) * i / 16, left = [...names], rows = [];
+    while (left.length) {
+      const row = [], at = rows.length ? room : Math.max(room - short, 0);
+      let x = 0, w = 0;
+      for (let j; (j = left.findIndex(n => x + n.tw <= at)) >= 0;) { const [n] = left.splice(j, 1); row.push({ ...n, x }); w = x + n.tw; x = w + n.px * 0.75; }
+      if (!row.length) { const n = left.shift(); row.push({ ...n, x: 0 }); w = n.tw; }
+      rows.push({ names: row, w, px: Math.max(...row.map(n => n.px)) });
+    }
+    sets.set(rows.map(r => r.names.map(n => n.t)).join('/'), rows);
   }
-  return { rows, top, spare: h - top - 7 - high };
+  return [...sets.values()];
 }
-// how much larger or smaller than their own size a box's names can be set, and whether they're turned to read down the box,
-// in one column, as a tall one's are where that fills it better
+// how much larger or smaller than its own size a set of rows can be in a box
+function rowsScale(rows, w, h, top) {
+  const room = w - 2 * BOX_PAD, deep = h - top - 7;
+  let k = 2.2, px = 0;
+  rows.forEach((r, i) => { k = Math.min(k, (i || top === BOX_UNDER ? room : room - BOX_CORNER) / r.w); px += r.px; });
+  k = Math.min(k, deep / (px * BOX_LINE));
+  for (let least = 0, more = true; more && k > 0;) {  // rows at their least height leave less to the rest
+    const low = rows.filter(r => r.px * k * BOX_LINE < ROW_LEAST);
+    more = low.length > least; least = low.length;
+    if (!more) break;
+    const rest = rows.reduce((n, r) => n + (low.includes(r) ? 0 : r.px), 0);
+    if (rest) k = Math.min(k, (deep - ROW_LEAST * least) / (rest * BOX_LINE)); else if (ROW_LEAST * least > deep) return 0;
+  }
+  return Math.max(0, k);
+}
+// how large a box's names can be, and how they're set: the first row beside the box's letters, or under them where that's
+// larger; and turned to read down the box, in one column, as a tall one's are where that fills it better
 function boxScale(b) {
-  const most = (w, h, rows = 9) => { let lo = 0.2, hi = 2.2; for (let i = 0; i < 8; i++) { const k = (lo + hi) / 2; const set = boxRows(b.names, k, w, h); if (set && set.rows.length <= rows) lo = k; else hi = k; } return lo; };
-  const flat = most(b.w, b.h), down = b.h > b.w * 1.25 ? most(b.h, b.w, 1) : 0;
-  b.down = down > flat * 1.05;
-  return b.down ? down : flat;
+  const best = (w, h, top, sets) => sets.reduce((m, rows) => { const k = rowsScale(rows, w, h, top); return k > m.k ? { k, rows, top } : m; }, { k: 0 });
+  const set = (w, h, sets) => ({ beside: best(w, h, BOX_TOP, sets), under: best(w, h, BOX_UNDER, sets) }), scale = o => Math.max(o.beside.k, o.under.k);
+  const flat = set(b.w, b.h, b.sets), line = b.sets.filter(rows => rows.length === 1), down = b.h > b.w * 1.25 && line.length ? set(b.h, b.w, line) : null;
+  b.down = !!down && scale(down) > scale(flat) * 1.05;
+  b.ways = b.down ? down : flat;
+  return scale(b.ways);
+}
+// a box's rows at a scale, and the space they leave, if they fit
+function boxRows(b, k) {
+  const way = b.ways.beside.k >= k ? b.ways.beside : b.ways.under;
+  return way.k ? { rows: way.rows, top: way.top, spare: (b.down ? b.w : b.h) - way.top - 7 - way.rows.reduce((n, r) => n + rowHigh(r, k), 0) } : {};
 }
 // boxes set in a rectangle, by cutting it in two, and each part again, in proportion to what goes in them
 function cutUp(tree, x, y, w, h, seams) {
@@ -741,15 +769,15 @@ function cutUp(tree, x, y, w, h, seams) {
 // language's code, so a page always has the same arrangement
 function oppFace(os, code) {
   if (!os.length) return oppSvg('');
-  const W = RING.w, H = BLOCKS_H, font = `700 semi-condensed 100px ${fontOf('--font-display')}`;
+  const { w: W, h: H } = boxesRoom(), flat = W > 2 * H, font = `700 semi-condensed 100px ${fontOf('--font-display')}`;
   let seed = [...code].reduce((n, c) => Math.imul(n ^ c.charCodeAt(0), 16777619), 2166136261) >>> 0;
   const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const sizes = ['S', 'M', 'L', 'XL'].map(size => ({ size, names: os.filter(o => o.size === size).map(o => { const px = namePx(o), t = oppName(o); return { o, t, px, tw: wide(font, t) * px / 100 }; }).sort((a, b) => b.px - a.px) })).filter(b => b.names.length);
+  const sizes = ['S', 'M', 'L', 'XL'].map(size => ({ size, names: os.filter(o => o.size === size).map(o => { const px = namePx(o), t = oppName(o); return { o, t, px, tw: wide(font, t) * px / 100 }; }).sort((a, b) => b.px - a.px) })).filter(b => b.names.length).map(b => ({ ...b, sets: rowSets(b.names) }));
   const need = b => 1.25 * b.names.reduce((n, { tw, px }) => n + (tw + px * 0.75) * px * BOX_LINE, 0) + 1500;
   const grow = boxes => { if (boxes.length === 1) return { box: boxes[0] }; const n = 1 + Math.floor(rnd() * (boxes.length - 1)); return { across: rnd() < 0.5, one: grow(boxes.slice(0, n)), two: grow(boxes.slice(n)) }; };
   let best = null;
-  for (let i = 0; i < 160; i++) {
-    const boxes = sizes.map(b => ({ ...b, area: need(b) })), tree = grow(boxes.map(b => [rnd(), b]).sort((a, b) => a[0] - b[0]).map(([, b]) => b)), shape = boxes.length > 1 ? 1.15 + rnd() * 1.3 : 2 + rnd() * 3.5;
+  for (let i = 0; i < 120; i++) {
+    const boxes = sizes.map(b => ({ ...b, area: need(b) })), tree = grow(boxes.map(b => [rnd(), b]).sort((a, b) => a[0] - b[0]).map(([, b]) => b)), shape = boxes.length > 1 ? (flat ? 2.2 + rnd() * 2.4 : 1.15 + rnd() * 1.3) : 2 + rnd() * 3.5;
     const chance = rnd() * 0.25;
     let total = boxes.reduce((n, b) => n + b.area, 0);
     for (let turn = 0; turn < 10; turn++) {
@@ -758,10 +786,10 @@ function oppFace(os, code) {
       const put = cutUp(tree, (W - w) / 2, (H - h) / 2, w, h, seams), own = put.map(boxScale), k = Math.min(1, ...own);
       // one scale for the page, so that sizes compare, but a box whose names would be too small to read uses the room it has
       const least = put.map(b => Math.max(k, NAME_MIN[b.size] / b.names.at(-1).px));
-      const fitted = put.map((b, j) => { const at = Math.max(k, Math.min(own[j], least[j])); return { ...b, k: at, ...(b.down ? boxRows(b.names, at, b.h, b.w) : boxRows(b.names, at, b.w, b.h)) }; });
+      const fitted = put.map((b, j) => { const at = Math.max(k, Math.min(own[j], least[j])); return { ...b, k: at, ...boxRows(b, at) }; });
       if (fitted.every(b => b.rows)) {
-        let cost = (1 - k) * 12 + fitted.reduce((n, b) => n + b.w * b.h - b.names.reduce((m, { tw, px }) => m + tw * px * b.k * b.k * BOX_LINE, 0), 0) / total * 7 + chance + (seams.length > 1 && seams.every(([d]) => d === seams[0][0]) ? 1.6 : 0);
-        for (const b of fitted) { const r = b.w / b.h, full = b.names.reduce((m, { tw, px }) => m + tw * px * b.k * b.k, 0) / (b.w * b.h); cost += Math.max(0, 0.3 - full) * 16 + (b.top === BOX_UNDER ? 1.2 : 0) + Math.max(0, NAME_MIN[b.size] - b.names.at(-1).px * b.k) * 1.5 + Math.max(0, (b.down ? 0.25 : 0.7) - r) * 2 + Math.max(0, r - (boxes.length > 1 ? 3.6 : 6)) * 0.8; }
+        let cost = (1 - k) * 12 + fitted.reduce((n, b) => n + b.w * b.h - b.names.reduce((m, { tw, px }) => m + tw * px * b.k * b.k * BOX_LINE, 0), 0) / total * 7 + chance + (!flat && seams.length > 1 && seams.every(([d]) => d === seams[0][0]) ? 1.6 : 0);
+        for (const b of fitted) { const r = b.w / b.h, full = b.names.reduce((m, { tw, px }) => m + tw * px * b.k * b.k, 0) / (b.w * b.h); cost += Math.max(0, 0.3 - full) * 16 + (b.top === BOX_UNDER ? 1.2 : 0) + Math.max(0, NAME_MIN[b.size] - b.names.at(-1).px * b.k) * 1.5 + Math.max(0, (b.down ? 0.25 : 0.7) - r) * 2 + Math.max(0, r - (boxes.length > 1 && !flat ? 3.6 : 6)) * 0.8; }
         seams.forEach(([d, at], j) => seams.slice(0, j).forEach(([e, by]) => { if (d === e && Math.abs(at - by) < 14) cost += 1; }));
         if (!best || cost < best.cost) best = { cost, put: fitted };
       }
@@ -777,14 +805,14 @@ function oppFace(os, code) {
     const space = Math.min(b.spare / (b.rows.length + 1), 12), [long, deep] = b.down ? [b.h, b.w] : [b.w, b.h];  // what's left over goes between the rows
     let y = b.top, from = 0;
     return `<g class="e${b.size}">${rect(b.x, b.y, b.w, b.h, 'rx="3"')}<text class="ol" x="${(b.x + b.w - 7).toFixed(1)}" y="${(b.y + 15).toFixed(1)}" text-anchor="end" aria-hidden="true">${b.size}</text>${b.rows.map((r, i) => {
-      const high = rowHigh(r, b.k), px = Math.max(...r.map(n => n.px)) * b.k, base = y + space + (high - px * BOX_LINE) / 2 + px * BOX_LINE * 0.8;
+      const high = rowHigh(r, b.k), px = r.px * b.k, base = y + space + (high - px * BOX_LINE) / 2 + px * BOX_LINE * 0.8;
       y += space + high;
       const to = i < b.rows.length - 1 ? y + space / 2 : deep, lead = BOX_PAD + (b.down && !i && b.top === BOX_TOP ? BOX_CORNER : 0);  // turned, the first row is down the right, starting under the box's letters
-      const links = r.map((n, j) => {
-        const along = lead + n.x, x0 = j ? along - r[j - 1].px * b.k * 0.375 : 0, x1 = j < r.length - 1 ? lead + r[j + 1].x - n.px * b.k * 0.375 : long;
+      const links = r.names.map((n, j) => {
+        const along = lead + n.x * b.k, x0 = j ? along - r.names[j - 1].px * b.k * 0.375 : 0, x1 = j < r.names.length - 1 ? lead + r.names[j + 1].x * b.k - n.px * b.k * 0.375 : long;
         const hit = b.down ? rect(b.x + b.w - to, b.y + x0, to - from, x1 - x0, 'class="hit"') : rect(b.x + x0, b.y + from, x1 - x0, to - from, 'class="hit"');
         const [tx, ty] = (b.down ? [b.x + b.w - base, b.y + along] : [b.x + along, b.y + base]).map(v => v.toFixed(1));
-        return `<a href="#opp-${esc(n.o.id)}" aria-label="${esc(`${n.t}: ${n.o.short || n.o.title}, ${EFFORT[b.size].toLowerCase()} effort`)}">${hit}<text class="ow" style="font-size:${(n.px * b.k).toFixed(1)}px" x="${tx}" y="${ty}"${b.down ? ` transform="rotate(90 ${tx} ${ty})"` : ''}>${esc(n.t)}</text></a>`;
+        return `<a href="#opp-${esc(n.o.id)}" aria-label="${esc(`${n.t}: ${n.o.short || n.o.title}, ${EFFORT[b.size].toLowerCase()} effort`)}">${hit}<text class="ow" style="font-size:${(n.px * b.k).toFixed(1)}px" x="${tx}" y="${ty}"${b.down ? ` transform="rotate(90 ${tx} ${ty})"` : ''}><tspan>${esc(n.t)}</tspan></text></a>`;
       }).join('');
       from = to;
       return links;
@@ -796,6 +824,7 @@ function drawOpps(os, code) {
   const svg = $('.opps-panel .opw');
   if (svg) svg.outerHTML = oppFace(os, code);
 }
+WIDE_TILE.addEventListener('change', () => { const l = BY[openFor]; if (l && $('.opps-panel .opw')) drawOpps(oppsInOrder(l), l.code); });
 // The technology panel's tiles. Each has the score top right, what's offered and the bar; a click opens it across
 // its grid's first row, with the services it rests on, and the other tiles move down beneath it
 function unicodeTechTile(facts) {
