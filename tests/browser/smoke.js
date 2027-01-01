@@ -152,12 +152,14 @@ const fail = [];
       // the tiles never move: each opens its panel under the row, in place of the last
       const tiles = () => r.$$eval('.lp-face', fs => JSON.stringify(fs.map(f => { const b = f.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round); })));
       const before = await tiles();
-      for (const k of ['data', 'opps', 'tech']) {
+      for (const k of ['data', 'tech']) {
         await r.click(`.lpanel[data-panel=${k}] .lp-face`); await r.waitForTimeout(500);
         const open = await r.$$eval('.lp-full:not([hidden])', fs => fs.map(f => f.id).join());
         if (open !== `lp-${k}`) fail.push(`language page: clicking the ${k} tile left open: ${open || 'nothing'}`);
         if (await tiles() !== before) fail.push(`language page: the tiles moved when ${k} opened`);
       }
+      const names = await r.$$eval('.opw a', as => as.map(a => a.getAttribute('href')));
+      if (!names.length || names.some(h => !/^#opp-yo-/.test(h))) fail.push(`language page: the opportunities' names don't link to their pages: ${names.join(' ')}`);
       await r.click('.dtile.tk .dt-btn'); await r.waitForTimeout(300);
       await r.addScriptTag({ content: axe });
       const vs = await r.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map(x => `${x.id} (${x.impact}) x${x.nodes.length}: ${x.nodes[0].target.join(' ')}`));
@@ -166,7 +168,7 @@ const fail = [];
         await r.emulateMedia({ media: 'print' });
         const shown = await r.$$eval('.lpanel .lp-full', fs => fs.filter(f => f.getBoundingClientRect().height > 0).length);
         const buttons = await r.$$eval('button', bs => bs.filter(x => x.getBoundingClientRect().width > 0 && !x.matches('.sort, .lp-face, .dt-btn')).length);
-        if (shown !== 3 || buttons) fail.push(`printed language page: ${shown} of 3 panels, ${buttons} buttons showing`);
+        if (shown !== 2 || buttons) fail.push(`printed language page: ${shown} of 2 panels, ${buttons} buttons showing`);
       }
       await r.close();
     }

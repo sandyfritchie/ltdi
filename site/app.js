@@ -1207,7 +1207,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>${Object.keys(PROV).map(k 
 let provFocus = null, openFor = null;
 const techOpen = new Set();  // the technologies whose services are shown
 const dataOpen = new Set();  // the data measures whose parts are shown
-let panelOpen = null;  // which of the Technology, Data and Opportunities tiles is open, if any (kept between languages)
+let panelOpen = null;  // which of the Technology and Data tiles is open, if any (kept between languages)
 const ROLE_OF = Object.fromEntries(DATA.services.map(s => [s.id, s.role]));
 const DEPTH_OF = Object.fromEntries(DATA.services.filter(s => s.depth).map(s => [s.id, s.depth]));
 const QUALITY_OF = Object.fromEntries(DATA.services.filter(s => s.quality).map(s => [s.id, s]));
@@ -1760,11 +1760,97 @@ const dataMeasures = () => { const rank = k => { const i = DATA_FIRST.indexOf(k)
   return Object.entries(CFG.data.indicators).sort(([a], [b]) => rank(a) - rank(b)); };
 const dataRing = d => ring(d.score.toFixed(2), dataMeasures().map(([ik, spec]) => { const v = d.indicators[ik], label = measureName(ik, spec);
   return [RING_NAME[ik] || label, v, '', scored(label, v)]; }));
-const EFFORT = { S: ['Small', 0.25], M: ['Medium', 0.5], L: ['Large', 0.75], XL: ['Very large', 1] };
+const EFFORT = { S: 'Small', M: 'Medium', L: 'Large', XL: 'Very large' };
 const OPP_DATA = { document: 'Documentation', 'text-collect': 'Text data', 'wiki-community': 'Wikipedia', 'asr-collect': 'Speech data' };
 const oppName = o => OPP_DATA[o.key] || (o.key === 'llm-apps' ? 'LLM apps' : RING_NAME[o.technology]) || o.short;
-const oppRing = os => ring(os.length, os.map(o => { const [effort, fill] = EFFORT[o.size];
-  return [oppName(o), fill, `e${o.size}`, `${o.short || o.title}: ${effort.toLowerCase()} effort`]; }));
+const pen = document.createElement('canvas').getContext('2d');
+const wide = (font, t) => { pen.font = font; return pen.measureText(t).width; };
+const fontOf = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const BLOCKS_H = 222;
+const oppSvg = body => `<svg class="ring opw" viewBox="0 0 ${RING.w} ${BLOCKS_H}" role="group" aria-label="Opportunities">${body || `<text class="nil" x="${RING.w / 2}" y="${BLOCKS_H / 2}" text-anchor="middle">None listed</text>`}</svg>`;
+const NAME_PX = { S: [12, 14], M: [15, 19], L: [20, 26.5], XL: [28, 34] }, NAME_MIN = { S: 12, M: 13, L: 15, XL: 18 }, BOX_GAP = 4, BOX_PAD = 9, BOX_TOP = 7, BOX_UNDER = 20, BOX_CORNER = 19, BOX_LINE = 1.13, ROW_LEAST = 18;
+const rowHigh = (row, k) => Math.max(ROW_LEAST, Math.max(...row.map(n => n.px)) * k * BOX_LINE);  // room enough to tap
+const SIZE_ORDER = ['XL', 'L', 'M', 'S'];
+const namePx = o => { const [lo, hi] = NAME_PX[o.size], at = ((o.work || 0) % 1 - 0.3) / 0.5; return lo + (hi - lo) * Math.min(1, Math.max(0, at)); };
+function boxRows(names, k, w, h, under = false) {
+  const left = [...names], rows = [], room = w - 2 * BOX_PAD, top = under ? BOX_UNDER : BOX_TOP;
+  let high = 0;
+  while (left.length) {
+    const row = [], most = rows.length || under ? room : room - BOX_CORNER;
+    for (let x = 0, i; (i = left.findIndex(n => x + n.tw * k <= most)) >= 0;) { const [n] = left.splice(i, 1); row.push({ ...n, x }); x += (n.tw + n.px * 0.75) * k; }
+    if (row.length) high += rowHigh(row, k);
+    if (!row.length || high > h - top - 7) return under ? null : boxRows(names, k, w, h, true);
+    rows.push(row);
+  }
+  return { rows, top, spare: h - top - 7 - high };
+}
+function boxScale(b) {
+  const most = (w, h, rows = 9) => { let lo = 0.2, hi = 2.2; for (let i = 0; i < 8; i++) { const k = (lo + hi) / 2; const set = boxRows(b.names, k, w, h); if (set && set.rows.length <= rows) lo = k; else hi = k; } return lo; };
+  const flat = most(b.w, b.h), down = b.h > b.w * 1.25 ? most(b.h, b.w, 1) : 0;
+  b.down = down > flat * 1.05;
+  return b.down ? down : flat;
+}
+function cutUp(tree, x, y, w, h, seams) {
+  if (tree.box) return [Object.assign(tree.box, { x, y, w, h })];
+  const area = t => (t.box ? t.box.area : area(t.one) + area(t.two)), across = tree.across, side = (across ? w : h) - BOX_GAP;
+  const cut = side * area(tree.one) / area(tree), rest = side - cut;
+  seams.push([across, (across ? x : y) + cut]);
+  return across ? [...cutUp(tree.one, x, y, cut, h, seams), ...cutUp(tree.two, x + cut + BOX_GAP, y, rest, h, seams)]
+    : [...cutUp(tree.one, x, y, w, cut, seams), ...cutUp(tree.two, x, y + cut + BOX_GAP, w, rest, seams)];
+}
+function oppFace(os, code) {
+  if (!os.length) return oppSvg('');
+  const W = RING.w, H = BLOCKS_H, font = `700 semi-condensed 100px ${fontOf('--font-display')}`;
+  let seed = [...code].reduce((n, c) => Math.imul(n ^ c.charCodeAt(0), 16777619), 2166136261) >>> 0;
+  const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const sizes = ['S', 'M', 'L', 'XL'].map(size => ({ size, names: os.filter(o => o.size === size).map(o => { const px = namePx(o), t = oppName(o); return { o, t, px, tw: wide(font, t) * px / 100 }; }).sort((a, b) => b.px - a.px) })).filter(b => b.names.length);
+  const need = b => 1.25 * b.names.reduce((n, { tw, px }) => n + (tw + px * 0.75) * px * BOX_LINE, 0) + 1500;
+  const grow = boxes => { if (boxes.length === 1) return { box: boxes[0] }; const n = 1 + Math.floor(rnd() * (boxes.length - 1)); return { across: rnd() < 0.5, one: grow(boxes.slice(0, n)), two: grow(boxes.slice(n)) }; };
+  let best = null;
+  for (let i = 0; i < 160; i++) {
+    const boxes = sizes.map(b => ({ ...b, area: need(b) })), tree = grow(boxes.map(b => [rnd(), b]).sort((a, b) => a[0] - b[0]).map(([, b]) => b)), shape = boxes.length > 1 ? 1.15 + rnd() * 1.3 : 2 + rnd() * 3.5;
+    const chance = rnd() * 0.25;
+    let total = boxes.reduce((n, b) => n + b.area, 0);
+    for (let turn = 0; turn < 10; turn++) {
+      total = Math.min(total, W * H);
+      const w = Math.min(W, Math.max(total / H, Math.sqrt(total * shape))), h = total / w, seams = [];
+      const put = cutUp(tree, (W - w) / 2, (H - h) / 2, w, h, seams), own = put.map(boxScale), k = Math.min(1, ...own);
+      const least = put.map(b => Math.max(k, NAME_MIN[b.size] / b.names.at(-1).px));
+      const fitted = put.map((b, j) => { const at = Math.max(k, Math.min(own[j], least[j])); return { ...b, k: at, ...(b.down ? boxRows(b.names, at, b.h, b.w) : boxRows(b.names, at, b.w, b.h)) }; });
+      if (fitted.every(b => b.rows)) {
+        let cost = (1 - k) * 12 + fitted.reduce((n, b) => n + b.w * b.h - b.names.reduce((m, { tw, px }) => m + tw * px * b.k * b.k * BOX_LINE, 0), 0) / total * 7 + chance + (seams.length > 1 && seams.every(([d]) => d === seams[0][0]) ? 1.6 : 0);
+        for (const b of fitted) { const r = b.w / b.h, full = b.names.reduce((m, { tw, px }) => m + tw * px * b.k * b.k, 0) / (b.w * b.h); cost += Math.max(0, 0.3 - full) * 16 + (b.top === BOX_UNDER ? 1.2 : 0) + Math.max(0, NAME_MIN[b.size] - b.names.at(-1).px * b.k) * 1.5 + Math.max(0, (b.down ? 0.25 : 0.7) - r) * 2 + Math.max(0, r - (boxes.length > 1 ? 3.6 : 6)) * 0.8; }
+        seams.forEach(([d, at], j) => seams.slice(0, j).forEach(([e, by]) => { if (d === e && Math.abs(at - by) < 14) cost += 1; }));
+        if (!best || cost < best.cost) best = { cost, put: fitted };
+      }
+      const page = Math.min(1, [...own].sort((a, b) => a - b)[own.length >> 1]);
+      put.forEach((b, j) => { b.area *= Math.min(1.5, Math.max(0.65, Math.max(page, NAME_MIN[b.size] / b.names.at(-1).px) / own[j])) * Math.min(1.3, 1 / page); });
+      total = put.reduce((n, b) => n + b.area, 0);
+    }
+  }
+  const order = (best ? best.put : []).sort((a, b) => SIZE_ORDER.indexOf(a.size) - SIZE_ORDER.indexOf(b.size)), rect = (x, y, w, h, more) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" ${more}/>`;
+  return oppSvg(order.map(b => {
+    const space = Math.min(b.spare / (b.rows.length + 1), 12), [long, deep] = b.down ? [b.h, b.w] : [b.w, b.h];  // what's left over goes between the rows
+    let y = b.top, from = 0;
+    return `<g class="e${b.size}">${rect(b.x, b.y, b.w, b.h, 'rx="3"')}<text class="ol" x="${(b.x + b.w - 7).toFixed(1)}" y="${(b.y + 15).toFixed(1)}" text-anchor="end" aria-hidden="true">${b.size}</text>${b.rows.map((r, i) => {
+      const high = rowHigh(r, b.k), px = Math.max(...r.map(n => n.px)) * b.k, base = y + space + (high - px * BOX_LINE) / 2 + px * BOX_LINE * 0.8;
+      y += space + high;
+      const to = i < b.rows.length - 1 ? y + space / 2 : deep, lead = BOX_PAD + (b.down && !i && b.top === BOX_TOP ? BOX_CORNER : 0);  // turned, the first row is down the right, starting under the box's letters
+      const links = r.map((n, j) => {
+        const along = lead + n.x, x0 = j ? along - r[j - 1].px * b.k * 0.375 : 0, x1 = j < r.length - 1 ? lead + r[j + 1].x - n.px * b.k * 0.375 : long;
+        const hit = b.down ? rect(b.x + b.w - to, b.y + x0, to - from, x1 - x0, 'class="hit"') : rect(b.x + x0, b.y + from, x1 - x0, to - from, 'class="hit"');
+        const [tx, ty] = (b.down ? [b.x + b.w - base, b.y + along] : [b.x + along, b.y + base]).map(v => v.toFixed(1));
+        return `<a href="#opp-${esc(n.o.id)}" aria-label="${esc(`${n.t}: ${n.o.short || n.o.title}, ${EFFORT[b.size].toLowerCase()} effort`)}">${hit}<text class="ow" style="font-size:${(n.px * b.k).toFixed(1)}px" x="${tx}" y="${ty}"${b.down ? ` transform="rotate(90 ${tx} ${ty})"` : ''}>${esc(n.t)}</text></a>`;
+      }).join('');
+      from = to;
+      return links;
+    }).join('')}</g>`; }).join(''));
+}
+const oppsInOrder = l => [...l.opportunities].sort((a, b) => prio(b) - prio(a));
+function drawOpps(os, code) {
+  const svg = $('.opps-panel .opw');
+  if (svg) svg.outerHTML = oppFace(os, code);
+}
 function unicodeTechTile(facts) {
   const enc = facts.script_encoded, noto = facts.font_noto, uni = !!(enc && enc.value), font = !!(noto && noto.value), open = techOpen.has('unicode');
   const score = (uni ? 0.5 : 0) + (font ? 0.5 : 0);
@@ -2083,23 +2169,23 @@ function brief(fact) {
     .replace(/ keyboard features$/, ' features').replace(/ accuracy on /, ' on ').replace(/ word error rate$/, ' WER');
   return rest ? `${head}, ${avail(rest)}` : head;
 }
-const whole = h => h.replace(/[^\s<>]+-[^\s<>]+/g, w => `<span class="whole">${w}</span>`);
+
 function oppPanel(l) {
-  const os = [...l.opportunities].sort((a, b) => prio(b) - prio(a));
-  const card = o => `<a class="otile ocard" href="#opp-${o.id}">
-      <span class="dt-h"><span class="pv-i e${esc(o.size)}">${TICON[o.technology] || ''}</span><b>${whole(esc(o.short || o.title))}</b><span class="osize" title="Estimated effort from open resources"><span aria-hidden="true">${esc(o.size)}</span><span class="sr">${EFFORT[o.size][0]} effort</span></span></span>${o.fact ? `<small>${esc(brief(o.fact))}</small>` : ''}</a>`;
-  return `<section class="dim lpanel opps-panel${openClass('opps')}" data-panel="opps" style="--c:var(--opp)">
-    ${panelFace('opps', 'Opportunities', oppRing(os))}${panelFull('opps', 'Opportunities', os.length ? tileRows(os.map(card), 'otiles dgrid')
-      : `<p class="note">${l.extinct ? 'None listed (no speakers recorded).' : 'No opportunities found from tracked indicators.'}</p>`)}</section>`;
+  const os = oppsInOrder(l);
+  const font = '700 semi-condensed 20px ' + fontOf('--font-display');
+  if (!document.fonts.check(font)) document.fonts.load(font).then(() => { if (openFor === l.code) drawOpps(os, l.code); });
+  return `<section class="dim lpanel opps-panel" data-panel="opps" style="--c:var(--opp)">
+    <div class="lp-face lp-links"><div class="lp-top"><h3 class="lp-t">Opportunities</h3></div>${oppFace(os, l.code)}</div></section>`;
 }
 const PANEL_ORDER = ['tech', 'data', 'opps'], PANEL_PEEK = 260;
 function showPanel(face, key) {
   const top = face.getBoundingClientRect().top;
   panelOpen = key;
   face.closest('.lpanels').querySelectorAll('.lpanel').forEach(sec => {
-    const open = sec.dataset.panel === key;
+    const open = sec.dataset.panel === key, full = sec.querySelector('.lp-full');
+    if (!full) return;  // Opportunities, whose names are links
     sec.classList.toggle('open', open);
-    sec.querySelector('.lp-face').setAttribute('aria-expanded', String(open)); sec.querySelector('.lp-full').hidden = !open;
+    sec.querySelector('.lp-face').setAttribute('aria-expanded', String(open)); full.hidden = !open;
   });
   const moved = face.getBoundingClientRect().top - top;
   if (Math.abs(moved) > 1) scrollBy({ top: moved, behavior: 'instant' });
@@ -2149,7 +2235,7 @@ async function language(code) {
   }
   bindTechPanel();
   bindDataPanel();
-  $('#view').querySelectorAll('.lpanel .lp-face').forEach(b => b.onclick = () => {
+  $('#view').querySelectorAll('.lpanel button.lp-face').forEach(b => b.onclick = () => {
     const key = b.closest('.lpanel').dataset.panel;
     showPanel(b, panelOpen === key ? null : key);
   });

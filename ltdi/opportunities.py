@@ -356,6 +356,27 @@ EFFORT = {
 }
 
 
+# How much work each technology is to build, from 0 (least) to 1, where two have the same T-shirt size
+BUILD = {"llm": 1.0, "assistant": 0.9, "speech_input": 0.8, "mt": 0.7, "data": 0.6, "tts": 0.55, "ocr": 0.5, "interface": 0.45,
+         "proofing": 0.35, "langid": 0.2, "keyboard": 0.1, "locale": 0.1}
+
+
+def _head_start(o: dict, x: dict) -> float:
+    """How far along the language already is with an opportunity, from 0 (nothing to build on) to 1: the open data
+    there is, on a log scale, or the share of services that have it, whichever is further."""
+    far = lambda v, lo, hi: min(1.0, max(0.0, math.log(max(v, 1e-9) / lo) / math.log(hi / lo)))
+    speech, voice, llm = far(x["hours"], 1, 50), far(x["tts_hours"], 0.5, 10), far(x["words"], 1e5, 1e9)
+    data = {"speech_input": speech, "tts": voice, "llm": llm, "assistant": (speech + voice + llm) / 3,
+            "mt": far(x["parallel"], 1e3, 1e6), "proofing": far(x["words"], 1e5, 1e9), "interface": min(1.0, x["cldr"])}
+    own = {"text-collect": far(x["words"], 1e4, 1e8), "asr-collect": speech, "wiki-community": far(x["editors"], 1, 50)}
+    return max(own.get(o.get("key"), data.get(o["technology"], 0.0)), 1 - o["gap"] if o["type"] == "share" else 0.0)
+
+
+def _work(o: dict, x: dict) -> float:
+    """Where an opportunity sits within its T-shirt size: 3.1 is a small L, 3.8 a large one."""
+    return round(SIZES[o["size"]] + 0.9 * (BUILD.get(o["technology"], 0.5) + 1 - _head_start(o, x)) / 2, 2)
+
+
 def _consumer(tech: str, key: str = "consumer") -> list[str]:
     """A technology's service list from config/services.csv, so rules follow the config."""
     return list(load_config()["dimensions"]["tech"]["technologies"][tech].get(key, []))
@@ -1165,7 +1186,9 @@ def rank(lang: dict, opps: list[dict], scores: dict, facts: dict[str, Record] | 
     tech = scores["dimensions"]["tech"]["indicators"]
     techs = load_config()["dimensions"]["tech"]["technologies"]
     weights = {k: t.get("weight", 1) for k, t in techs.items()}
+    effort = _effort_context(facts)
     for o in opps:
+        o["work"] = _work(o, effort)
         t = TYPES[o["type"]]
         spec = techs.get(o["technology"], {})
         if o["type"] != "collect" and o["technology"] in tech and spec.get("consumer") and facts:

@@ -266,3 +266,12 @@ class FirstStepTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_work_sits_within_its_size_and_falls_as_open_data_grows():
+    from ltdi.opportunities import _effort_context, _work
+    x = _effort_context({})
+    o = {"key": "mt-first", "type": "share", "technology": "mt", "size": "L", "gap": 1.0}
+    none, some = _work(o, x), _work(o, {**x, "parallel": 5e4})
+    assert 3 <= some < none < 4  # the more sentence pairs there are, the less there is to do
+    assert _work({**o, "key": "ui-none", "technology": "interface"}, x) < none  # an interface is less work than translation
