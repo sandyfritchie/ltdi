@@ -23,6 +23,15 @@ def left_out(name: str, *codes: str) -> bool:
     return any(p.search(name) for c in ("*", *codes) for p, _ in _rules().get(c, ()))
 
 
+def instead(name: str, *codes: str) -> str:
+    """The name with the word to use in place of one left out (Chimane for Chimané); empty where none is given."""
+    for c in codes:
+        for p, word in _rules().get(c, ()):
+            if word and p.search(name):
+                return p.sub(word, name)
+    return ""
+
+
 def without(name: str, *codes: str) -> str:
     """A variety's name without them: "Selangor Sakai" is Selangor, "Nawar (Jordan)" Jordan, "Sea Lappish" Sea
     Sami; empty where nothing else is left."""

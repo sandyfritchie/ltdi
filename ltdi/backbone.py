@@ -14,7 +14,7 @@ import re
 
 from . import CONFIG, DATA, read_csv
 from .http import fetch_json
-from .left_out import left_out
+from .left_out import instead, left_out
 
 # ISO 3166 codes with no settled population, and CLDR's codes for groups of places
 NOT_PLACES = {"aq", "bv", "gs", "hm", "tf", "um", "xa", "xb", "zz"}
@@ -379,6 +379,7 @@ def alt_names(code: str, name: str, recs: dict[str, dict], absorbed: list[str]) 
         sources.append(macro)
     for c in sources:
         for n in recs.get(c, {}).get("name_data", []):
+            n = n | {"name": instead(n["name"], code, c) or n["name"]}
             if n.get("bcp_47_code") == "en" and n["name"].lower() != name.lower() and not (
                     CODE_NAME.search(n["name"]) or n["name"].lower() in {c, recs[c].get("iso_639_3_code")} - CODE_ALSO_A_NAME or
                     NOT_A_NAME.search(n["name"]) or (code, n["name"].lower()) in WRONG_NAMES or left_out(n["name"], code, c)):

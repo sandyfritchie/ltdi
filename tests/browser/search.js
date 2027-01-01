@@ -13,7 +13,7 @@ const CASES = [
   ['Pidgin', 'Nigerian Pidgin'], ['Dinka', 'Southwestern Dinka'], ['Kurdish', 'Kurmanji'], ['Creole', 'Haitian Creole'],
   ['Romani', /^(Vlax|Balkan) Romani/], ['Punjabi', /^Punjabi \((Gur|Shah)mukhi\)/, /^Punjabi \((Gur|Shah)mukhi\)/], ['Egba', 'Yoruba'],
   // accents, vowel points, scripts, capitals
-  ['Tsimane', 'Tsimane\''], ['tsimane\'', 'Tsimane\''], ['Chimane', 'Tsimane\''], ['Maori', 'Maori'], ['Māori', 'Maori'], ['bokmal', 'Norwegian Bokmål'],
+  ['Tsimane', 'Tsimane\'-Mosetén'], ['Tsimané', 'Tsimane\'-Mosetén'], ['tsimane\'', 'Tsimane\'-Mosetén'], ['Chimane', 'Tsimane\'-Mosetén'], ['Mosetén', 'Tsimane\'-Mosetén'], ['Maori', 'Maori'], ['Māori', 'Maori'], ['bokmal', 'Norwegian Bokmål'],
   ['中文', 'Mandarin Chinese'], ['עברית', 'Hebrew'], ['हिन्दी', 'Hindi'], ['العربية', 'Arabic'], ['日本語', 'Japanese'], ['Yorùbá', 'Yoruba'],
   // slips
   ['Yourba', 'Yoruba'], ['yoruuba', 'Yoruba'], ['Swahilli', 'Swahili'], ['Portugese', 'Portuguese'], ['Kinyarwandan', 'Kinyarwanda'],
@@ -52,7 +52,7 @@ const WHOLE = ['languages in Nigeria without tts', 'which languages are spoken i
   for (const q of WHOLE) { const got = await list(q); if (!got[0] || /ignoring|No language/.test(got[0])) fail.push(`"${q}" should be understood in full: ${got[0]}`); }
   // on the Ranking: a language named with a filter's words narrows the table to it, and a slip finds the nearest
   await p.goto(BASE + '/#ranking'); await p.waitForSelector('.ranktab tbody tr');
-  for (const [q, name] of [['yoruba tts', 'Yoruba'], ['Tsimane', 'Tsimane\''], ['Yourba', 'Yoruba']]) {
+  for (const [q, name] of [['yoruba tts', 'Yoruba'], ['Tsimane', 'Tsimane\'-Mosetén'], ['Yourba', 'Yoruba']]) {
     await p.fill('#go', q);  // drawn once the typing pauses
     await p.waitForFunction(() => document.querySelectorAll('.ranktab tbody .lname').length <= 40, null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(200);
     const rows = await p.$$eval('.ranktab tbody .lname', a => a.map(x => x.textContent));

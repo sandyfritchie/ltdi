@@ -23,7 +23,7 @@ import unicodedata
 from collections import Counter, defaultdict
 
 from . import DATA, read_csv
-from .left_out import left_out, without
+from .left_out import instead, left_out, without
 
 SOURCES = DATA / "sources"
 OUT = DATA / "varieties.csv"
@@ -71,7 +71,7 @@ OTHER_NAMES = {
     "cmn": ["Mandarin", "Guanhua"], "kmr": ["Kurmanji"], "cld": ["Christian"], "lsd": ["Jewish Neo-Aramaic"],
     "pav": ["Wari'"], "dtk": ["Kan"], "myx": ["Lugisu"], "lnd": ["Lundaye", "Lun Daye", "Lun Dayah"],
     "bwi": ["Baniwa"], "cqd": ["Hmong"], "vmf": ["East Franconian", "Franconian"], "bbj": ["Ghomala"],
-    "liv": ["Livonian"], "mbn": ["Macaguan", "Macaguane"], "mui": ["Malay"], "pnt": ["Romeyka"],
+    "liv": ["Livonian"], "cas": ["Moseten"], "mbn": ["Macaguan", "Macaguane"], "mui": ["Malay"], "pnt": ["Romeyka"],
     "vls": ["West"], "aht": ["Ahtna"], "clc": ["Tsilhqut'in"], "aun": ["Aunalei"], "awi": ["Awin"], "bel": ["Belarusan"],
     "bee": ["Boli"], "bss": ["Bakossi"], "bvb": ["Bobe"], "clm": ["Klallam"], "cuu": ["Tai"],
     "tyr": ["Tai", "Tày"], "egl": ["Romagnolo"], "emi": ["Mussau"], "fuf": ["Fula"], "guu": ["Yanomami"],
@@ -280,6 +280,8 @@ def without_left_out(rows: list[dict]) -> list[dict]:
         if left_out(r["name"], *codes):
             r["name"] = without(r["name"], *codes)
         if left_out(r["source_name"], *codes):
+            if word := instead(r["source_name"], *codes):
+                r["other_names"] = "; ".join(filter(None, [r["other_names"], word]))
             r["source_name"] = r["name"]
         r["other_names"] = "; ".join(n for n in r["other_names"].split("; ") if n and not left_out(n, *codes))
     return [r for r in rows if r["name"]]
