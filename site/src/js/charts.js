@@ -20,12 +20,12 @@ const PLEVELS = [['full', 'Offered'], ['part', 'In some of its services'], ['non
 const OPEN_PLEVELS = [['full', 'Offered'], ['part', 'In some services'], ['none', 'Not found']];
 const provSvcs = (prov, name) => prov === 'open' ? 'open source services' : `${name}'s services`;
 function provLevel(l, ids) { const n = ids.filter(id => ownOffers(l, id)).length; return n === ids.length ? 'full' : n ? 'part' : 'none'; }
-// tooltips name languages by speakers, up to 12, so they stay readable with thousands of languages
+// tooltips name languages by speakers, up to 12 (or 13, rather than "and 1 more"), so they stay readable with thousands of languages
 const topNames = ls => {  // the 12 most spoken, picked in one pass rather than sorting the whole list
   let top = ls;
-  if (ls.length > 12) { top = []; for (const l of ls) { const s = l.speakers || 0;
+  if (ls.length > 13) { top = []; for (const l of ls) { const s = l.speakers || 0;
     if (top.length < 12 || s > (top[11].speakers || 0)) { let k = top.length; while (k && (top[k - 1].speakers || 0) < s) k--; top.splice(k, 0, l); if (top.length > 12) top.pop(); } } }
-  return (top.map(l => esc(l.name)).join(', ') || '—') + (ls.length > 12 ? ` and ${(ls.length - 12).toLocaleString()} more` : ''); };
+  return (top.map(l => esc(l.name)).join(', ') || '—') + (ls.length > 13 ? ` and ${(ls.length - 12).toLocaleString()} more` : ''); };
 
 // The languages in view, and the provider chosen with its own names for the levels
 function chartData() {

@@ -6,14 +6,14 @@ const BASE = process.env.SITE || 'http://localhost:8765';
 // [typed, the start of the first choice, then of the next ones; a string must be somewhere in the choice]
 const CASES = [
   // a language by its own name, another name, its autonym or a code
-  ['Yoruba', 'Yoruba'], ['yo', 'Yoruba'], ['yor', 'Yoruba'], ['Akan', 'Twi'], ['Twi', 'Twi'], ['Cantonese', 'Yue Chinese'],
+  ['Yoruba', 'Yoruba'], ['yo', 'Yoruba'], ['yor', 'Yoruba'], ['Akan', 'Twi'], ['Twi', 'Twi'], ['Yue Chinese', 'Cantonese'],
   ['Chinese', 'Mandarin Chinese'], ['zh', 'Mandarin Chinese'], ['no', 'Norwegian Bokmål'], ['Mandarin', 'Mandarin Chinese'], ['Farsi', 'Persian'],
   ['Tagalog', 'Filipino'], ['isiZulu', 'Zulu'], ['Flemish', 'Dutch'], ['Hokkien', 'Min Nan Chinese'], ['Taiwanese', 'Min Nan Chinese'],
   ['Kiswahili', 'Swahili'], ['Gikuyu', 'Kikuyu'], ['Dholuo', 'Luo'], ['Uighur', 'Uyghur'], ['Moldovan', 'Romanian'],
   ['Pidgin', 'Nigerian Pidgin'], ['Dinka', 'Southwestern Dinka'], ['Kurdish', 'Kurmanji'], ['Creole', 'Haitian Creole'],
   ['Romani', /^(Vlax|Balkan) Romani/], ['Punjabi', /^Punjabi \((Gur|Shah)mukhi\)/, /^Punjabi \((Gur|Shah)mukhi\)/], ['Egba', 'Yoruba'],
   // accents, vowel points, scripts, capitals
-  ['Tsimane', 'Tsimané'], ['tsimane\'', 'Tsimané'], ['Chimane', 'Tsimané'], ['Maori', 'Maori'], ['Māori', 'Maori'], ['bokmal', 'Norwegian Bokmål'],
+  ['Tsimane', 'Tsimane\''], ['tsimane\'', 'Tsimane\''], ['Chimane', 'Tsimane\''], ['Maori', 'Maori'], ['Māori', 'Maori'], ['bokmal', 'Norwegian Bokmål'],
   ['中文', 'Mandarin Chinese'], ['עברית', 'Hebrew'], ['हिन्दी', 'Hindi'], ['العربية', 'Arabic'], ['日本語', 'Japanese'], ['Yorùbá', 'Yoruba'],
   // slips
   ['Yourba', 'Yoruba'], ['yoruuba', 'Yoruba'], ['Swahilli', 'Swahili'], ['Portugese', 'Portuguese'], ['Kinyarwandan', 'Kinyarwanda'],
@@ -52,7 +52,7 @@ const WHOLE = ['languages in Nigeria without tts', 'which languages are spoken i
   for (const q of WHOLE) { const got = await list(q); if (!got[0] || /ignoring|No language/.test(got[0])) fail.push(`"${q}" should be understood in full: ${got[0]}`); }
   // on the Ranking: a language named with a filter's words narrows the table to it, and a slip finds the nearest
   await p.goto(BASE + '/#ranking'); await p.waitForSelector('.ranktab tbody tr');
-  for (const [q, name] of [['yoruba tts', 'Yoruba'], ['Tsimane', 'Tsimané'], ['Yourba', 'Yoruba']]) {
+  for (const [q, name] of [['yoruba tts', 'Yoruba'], ['Tsimane', 'Tsimane\''], ['Yourba', 'Yoruba']]) {
     await p.fill('#go', q);  // drawn once the typing pauses
     await p.waitForFunction(() => document.querySelectorAll('.ranktab tbody .lname').length <= 40, null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(200);
     const rows = await p.$$eval('.ranktab tbody .lname', a => a.map(x => x.textContent));

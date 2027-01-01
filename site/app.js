@@ -610,7 +610,7 @@ const spk = g => { const n = g.n ?? g.l.speakers; return n ? ` <span class="ospk
 function oppGroup(g) {
   if (!g.doc) return `<section class="ogroup"><h2 class="ogh"><a href="${LH(g.l.code)}">${esc(g.l.name)}</a>${spk(g)}</h2>
     <div class="otiles" style="--c:var(--opp)">${g.items.map(o => oppItem(o, g.l)).join('')}</div></section>`;
-  const names = docAll ? g.langs : g.langs.slice(0, DOC_SHOWN);
+  const names = docAll || g.langs.length === DOC_SHOWN + 1 ? g.langs : g.langs.slice(0, DOC_SHOWN);
   return `<section class="ogroup"><h2 class="ogh">Start documenting</h2>
     <div class="ochips" style="--c:var(--opp)">${names.map(x => `<a class="ochip" href="#opp-${x.items[0].id}">${esc(x.l.name)}${spk(x)}</a>`).join('')}${g.langs.length > names.length ? `<button type="button" class="chip" id="docall">And ${(g.langs.length - names.length).toLocaleString()} more</button>` : ''}</div></section>`;
 }
@@ -1416,7 +1416,7 @@ function speechDetail(l, facts) {
   return `<div class="prov-speech"><h4>Speech data</h4>${usable}${sets}${lic}</div>`;  // its heading as the table's groups
 }
 const top3 = s => { const xs = s.split(', ').map(x => x.match(/^(.+) ([\d,]+)$/)).filter(Boolean); if (xs.length < 2) return s;
-  const n = xs.length - 3; return xs.slice(0, 3).map(m => `${m[1]} ${m[2]}`).join(', ') + (n > 0 ? ` and ${n} more` : ''); };
+  const n = xs.length === 4 ? 0 : xs.length - 3; return xs.slice(0, n ? 3 : 4).map(m => `${m[1]} ${m[2]}`).join(', ') + (n > 0 ? ` and ${n} more` : ''); };
 const NOTE_RULES = [
   [/^(\d+ corpora)(?:; (\d+% web-mined))?(?:; [\d,]+ pairs listed)?(?:; checked web-mined [^;]*)?(?:; plus ([\d,]+) pairs professionally translated for Google's SMOL and GATITOS \([^)]*\))?((?:; plus \S+'s [\d,]+ pairs with [^;]+)*)(?:; OPUS codes .*)?$/,
     (_, c, w, p, o) => [c, w, p && `${p} pairs from SMOL and GATITOS`, o && `${o.split('; plus ').length - 1} more paired with other languages`].filter(Boolean).join('; ')],
@@ -2034,7 +2034,7 @@ function fitLines(el, total, line, lines) {
   let shown = total;
   el.innerHTML = line(shown);
   const tooTall = () => el.getBoundingClientRect().height > lh * (lines + 0.5);
-  while (shown > 1 && (tooTall() || shown === total - 1)) el.innerHTML = line(--shown);
+  while (total > 2 && shown > 1 && (tooTall() || shown === total - 1)) el.innerHTML = line(--shown);
   return shown;
 }
 const fitMembers = (el, codes) => fitLines(el, codes.length, k => memberLine(codes, false, k), 2);
@@ -2270,9 +2270,9 @@ const provSvcs = (prov, name) => prov === 'open' ? 'open source services' : `${n
 function provLevel(l, ids) { const n = ids.filter(id => ownOffers(l, id)).length; return n === ids.length ? 'full' : n ? 'part' : 'none'; }
 const topNames = ls => {  // the 12 most spoken, picked in one pass rather than sorting the whole list
   let top = ls;
-  if (ls.length > 12) { top = []; for (const l of ls) { const s = l.speakers || 0;
+  if (ls.length > 13) { top = []; for (const l of ls) { const s = l.speakers || 0;
     if (top.length < 12 || s > (top[11].speakers || 0)) { let k = top.length; while (k && (top[k - 1].speakers || 0) < s) k--; top.splice(k, 0, l); if (top.length > 12) top.pop(); } } }
-  return (top.map(l => esc(l.name)).join(', ') || '—') + (ls.length > 12 ? ` and ${(ls.length - 12).toLocaleString()} more` : ''); };
+  return (top.map(l => esc(l.name)).join(', ') || '—') + (ls.length > 13 ? ` and ${(ls.length - 12).toLocaleString()} more` : ''); };
 function chartData() {
   const langs = LANGS.filter(inView), P = provider !== 'All';
   return { langs, N: langs.length, P, pn: P ? PROV_ALL[provider] : '', LV: P ? (provider === 'open' ? OPEN_PLEVELS : PLEVELS) : LEVELS };
@@ -3515,7 +3515,7 @@ function aboutPage(which) {
     <h4>Languages and speakers</h4>
     <ul>
       <li>Language codes, names, countries, speaker counts, scripts and endangerment come from <a href="https://github.com/google-research/url-nlp/tree/main/linguameta" target="_blank" rel="noopener">LinguaMeta</a>, which compiles sources from different dates. For the 250 largest languages, Wikipedia's total is used where larger than LinguaMeta's to include second-language speakers; most other entries count first-language speakers only. All speaker figures are rough: sources disagree, censuses ask different questions and rely on self-reporting, and many counts are decades old. Each language page notes its count's source and date where known.</li>
-      <li>Language boundaries follow LinguaMeta and ISO 639-3. A few macrolanguages (Arabic, Swahili, Persian) are scored as single entries, noted on their pages, while spoken varieties whose speakers write a standard language (such as Yue Chinese and Swiss German) are ranked on their own resources.</li>
+      <li>Language boundaries follow LinguaMeta and ISO 639-3. A few macrolanguages (Arabic, Swahili, Persian) are scored as single entries, noted on their pages, while spoken varieties whose speakers write a standard language (such as Cantonese and Swiss German) are ranked on their own resources.</li>
       <li>Languages without a speaker count can't be ranked by reach in Opportunities.</li>
       <li>Endangerment uses UNESCO levels from LinguaMeta, falling back to Glottolog's Agglomerated Endangerment Status (mapped from safe through to extinct). Clear cases where a minority variety's status was applied to a whole language have been corrected. Languages being revived by their communities are marked revitalising and ranked. Languages with no first-language speakers and no revival recorded keep their pages for reference, though they are left out of rankings, totals and charts.</li>
     </ul>
@@ -3769,7 +3769,7 @@ function planCells(r, T, sl = false) {
 function planCodes(cs, l) {
   if (!cs.length) return '—';
   const up = cs.map(c => l && l._of[c] ? `<b title="${esc(OFFICIAL_LABEL[l._of[c]])}">${c.toUpperCase()}</b>` : c.toUpperCase());
-  return up.slice(0, 4).join(' ') + (up.length > 4 ? ` <span class="muted">+${up.length - 4}</span>` : '');
+  return up.slice(0, up.length === 5 ? 5 : 4).join(' ') + (up.length > 5 ? ` <span class="muted">+${up.length - 4}</span>` : '');
 }
 const OFFICIAL_LABEL = { o: 'Official', d: 'Official in practice', r: 'Official in a region' };
 function planCSV(P, sl = false) {

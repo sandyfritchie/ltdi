@@ -60495,7 +60495,7 @@
  },
  {
   "code": "cas",
-  "name": "Tsimané",
+  "name": "Tsimane'",
   "autonym": "tsinsimik",
   "iso_639_3": "cas",
   "glottocode": "mose1249",
@@ -383739,7 +383739,7 @@
  },
  {
   "code": "yue",
-  "name": "Yue Chinese",
+  "name": "Cantonese",
   "autonym": "粵語",
   "iso_639_3": "yue",
   "glottocode": "yuec1235",
@@ -383747,12 +383747,12 @@
   "speakers": 79000000,
   "members": [],
   "scripts": [
-   "hant",
-   "hans"
+   "hans",
+   "hant"
   ],
   "script_names": [
-   "Han (Traditional)",
-   "Han (Simplified)"
+   "Han (Simplified)",
+   "Han (Traditional)"
   ],
   "countries": [
    {
@@ -383801,20 +383801,11 @@
   ],
   "autonyms": [
    [
-    "hant",
-    "粵語"
-   ],
-   [
     "hans",
-    "粤语"
+    "粵語"
    ]
   ],
-  "autonyms_source": {
-   "hans": [
-    "Unicode CLDR (yue-Hans locale's name for the language)",
-    "https://github.com/unicode-org/cldr-json/blob/7d2b9cb11cec08f4d333ad73209deb3df0711c3b/cldr-json/cldr-localenames-full/main/yue-Hans/languages.json"
-   ]
-  },
+  "autonyms_source": {},
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -383826,11 +383817,11 @@
     "glottolog"
    ],
    "scripts": [
-    "correction"
+    "linguameta"
    ]
   },
   "alt_names": [
-   "Cantonese",
+   "Yue Chinese",
    "Yueh",
    "Chinese"
   ]

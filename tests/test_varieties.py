@@ -2,9 +2,12 @@
 and the table built from them."""
 
 import csv
+import json
+import re
+import unicodedata
 
 from ltdi import DATA
-from ltdi.varieties import COLUMNS, OUT, display_names, historical, key, same, without_language, words
+from ltdi.varieties import COLUMNS, OUT, display_names, historical, key, one_name, same, without_language, words
 
 
 def test_the_languages_own_prefix_is_dropped_and_another_kept_less_the_repeat():
@@ -80,3 +83,21 @@ def test_the_table_lists_each_variety_once_with_its_sources():
     # the report covers every language
     report = DATA / "checks" / "varieties_match.csv"
     assert report.exists()
+
+
+def test_no_list_of_varieties_repeats_itself():
+    """No language lists a name twice, by spelling (accents, capitals, punctuation), by a comma that breaks one
+    name in two, or by naming the language itself."""
+    assert one_name("Southern, Pembrokeshire") == "Pembrokeshire (Southern)"
+    assert one_name("Leem (Taoih, Upper)") == "Leem (Upper Taoih)"
+    assert one_name("Ibaka (Akoko)") == "Ibaka (Akoko)"
+    main = {l["code"]: l["name"] for l in json.loads((DATA / "languages.json").read_text(encoding="utf-8"))}
+    shown: dict[str, set[str]] = {}
+    for r in csv.DictReader(OUT.open(encoding="utf-8")):
+        if r["language"]:
+            shown.setdefault(r["language"], set()).add(r["name"])
+    plain = lambda n: re.sub(r"[^\w()/]", "", unicodedata.normalize("NFKD", n).lower())
+    repeats = {c: n for c, names in shown.items() if len({plain(x) for x in names}) < len(names) for n in [sorted(names)]}
+    assert not repeats, repeats
+    assert not [(c, n) for c, names in shown.items() for n in names if "," in n]
+    assert not [(c, n) for c, names in shown.items() for n in names if plain(n) == plain(main[c])]

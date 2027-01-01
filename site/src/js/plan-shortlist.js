@@ -178,12 +178,11 @@ function planCells(r, T, sl = false) {
   if (!r._cells || r._cells[0] !== T || r._cells[1] !== sl) r._cells = [T, sl, cellsFor(r, T, sl)];
   return r._cells[2];
 }
-// up to four country codes, then how many more
-// up to four country codes, then how many more; where it's official (CLDR) in bold
+// up to four country codes, then how many more (never "+1"); where it's official (CLDR) in bold
 function planCodes(cs, l) {
   if (!cs.length) return '—';
   const up = cs.map(c => l && l._of[c] ? `<b title="${esc(OFFICIAL_LABEL[l._of[c]])}">${c.toUpperCase()}</b>` : c.toUpperCase());
-  return up.slice(0, 4).join(' ') + (up.length > 4 ? ` <span class="muted">+${up.length - 4}</span>` : '');
+  return up.slice(0, up.length === 5 ? 5 : 4).join(' ') + (up.length > 5 ? ` <span class="muted">+${up.length - 4}</span>` : '');
 }
 const OFFICIAL_LABEL = { o: 'Official', d: 'Official in practice', r: 'Official in a region' };
 function planCSV(P, sl = false) {

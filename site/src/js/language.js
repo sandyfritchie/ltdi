@@ -289,7 +289,7 @@ function speechDetail(l, facts) {
 }
 // Notes in the sources tables, kept to what a reader wants: what it is, the figures that matter, the licence
 const top3 = s => { const xs = s.split(', ').map(x => x.match(/^(.+) ([\d,]+)$/)).filter(Boolean); if (xs.length < 2) return s;
-  const n = xs.length - 3; return xs.slice(0, 3).map(m => `${m[1]} ${m[2]}`).join(', ') + (n > 0 ? ` and ${n} more` : ''); };
+  const n = xs.length === 4 ? 0 : xs.length - 3; return xs.slice(0, n ? 3 : 4).map(m => `${m[1]} ${m[2]}`).join(', ') + (n > 0 ? ` and ${n} more` : ''); };
 const NOTE_RULES = [
   // parallel text: the corpora, how much is web-mined, and the professionally translated pairs
   [/^(\d+ corpora)(?:; (\d+% web-mined))?(?:; [\d,]+ pairs listed)?(?:; checked web-mined [^;]*)?(?:; plus ([\d,]+) pairs professionally translated for Google's SMOL and GATITOS \([^)]*\))?((?:; plus \S+'s [\d,]+ pairs with [^;]+)*)(?:; OPUS codes .*)?$/,
@@ -1011,13 +1011,14 @@ function memberLine(codes, all, shown = codes.length) {
   if (all || n <= 0) return ls.map(link).join(', ') + (all && ls.length > shown ? ' <button type="button" class="linkish" data-more="0">less</button>' : '');
   return `${ls.slice(0, shown).map(link).join(', ')} <button type="button" class="linkish" data-more="1">and ${n} more</button>`;
 }
-// as many items as fit on `lines` lines, "and N more" included (never "and 1 more"); line(shown) draws them
+// as many items as fit on `lines` lines, "and N more" included; line(shown) draws them. Never "and 1 more": of two
+// items, both show, however long
 function fitLines(el, total, line, lines) {
   const lh = parseFloat(getComputedStyle(el).lineHeight) || 20;
   let shown = total;
   el.innerHTML = line(shown);
   const tooTall = () => el.getBoundingClientRect().height > lh * (lines + 0.5);
-  while (shown > 1 && (tooTall() || shown === total - 1)) el.innerHTML = line(--shown);
+  while (total > 2 && shown > 1 && (tooTall() || shown === total - 1)) el.innerHTML = line(--shown);
   return shown;
 }
 const fitMembers = (el, codes) => fitLines(el, codes.length, k => memberLine(codes, false, k), 2);

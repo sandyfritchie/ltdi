@@ -72,7 +72,7 @@ OTHER_NAMES = {
     "pav": ["Wari'"], "dtk": ["Kan"], "myx": ["Lugisu"], "lnd": ["Lundaye", "Lun Daye", "Lun Dayah"],
     "bwi": ["Baniwa"], "cqd": ["Hmong"], "vmf": ["East Franconian", "Franconian"], "bbj": ["Ghomala"],
     "liv": ["Livonian"], "mbn": ["Macaguan", "Macaguane"], "mui": ["Malay"], "pnt": ["Romeyka"],
-    "vls": ["West"], "aht": ["Ahtna"], "aun": ["Aunalei"], "awi": ["Awin"], "bel": ["Belarusan"],
+    "vls": ["West"], "aht": ["Ahtna"], "clc": ["Tsilhqut'in"], "aun": ["Aunalei"], "awi": ["Awin"], "bel": ["Belarusan"],
     "bee": ["Boli"], "bss": ["Bakossi"], "bvb": ["Bobe"], "clm": ["Klallam"], "cuu": ["Tai"],
     "tyr": ["Tai", "Tày"], "egl": ["Romagnolo"], "emi": ["Mussau"], "fuf": ["Fula"], "guu": ["Yanomami"],
     "ike": ["Eskimo"], "kxp": ["Bhil"], "lmn": ["Lamani"], "lud": ["Ludic"], "mdd": ["Mboum"],
@@ -101,6 +101,13 @@ def spellings() -> tuple[dict[str, dict[str, str]], set[tuple[str, frozenset]]]:
         else:
             apart.add((r["iso_639_3"], frozenset(names)))
     return same, apart
+
+
+def one_name(name: str) -> str:
+    """A name without commas, so a list of varieties doesn't seem to repeat its first part: "Southern, Pembrokeshire"
+    is Pembrokeshire (Southern), and "Leem (Taoih, Upper)" Leem (Upper Taoih)."""
+    name = re.sub(r"\(([^(),]+), ([^(),]+)\)", r"(\2 \1)", name)
+    return re.sub(r"^([^(),]+), ([^(),]+)$", r"\2 (\1)", name)
 
 
 def _one_letter(a: str, b: str) -> bool:
@@ -259,6 +266,7 @@ class _Names:
         for iso, names in OTHER_NAMES.items():
             self.full[iso] += names
         langs = json.loads((DATA / "languages.json").read_text(encoding="utf-8"))
+        self.main = {l["code"]: l["name"] for l in langs}
         self.alt = {l["code"]: {w for a in l.get("alt_names") or [] for w in words(a)} for l in langs}
 
 
@@ -346,8 +354,10 @@ def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
             rolv_keys[k].add(iso)
         matched = add_glottolog(iso, code, G.get(iso, []), rows, seen, names)
         for r in rows:
-            r["name"] = spelled.get(iso, {}).get(r["name"], r["name"])
-        listed = merge_same(without_left_out([r for r in rows if r["name"] and not r["source_name"].lower().startswith("nuclear ")]))
+            r["name"] = one_name(spelled.get(iso, {}).get(r["name"], r["name"]))
+        # one named only for the language ("Dombe" under Dombe) says nothing of a variety
+        listed = merge_same(without_left_out([r for r in rows if r["name"] and not r["source_name"].lower().startswith("nuclear ")
+                                              and key(r["name"]) != key(names.main.get(code, ""))]))
         for detail in near_spellings(iso, listed, apart):
             say(iso, code, "spelling to review", detail)
         out += listed

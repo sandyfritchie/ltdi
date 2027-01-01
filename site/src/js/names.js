@@ -3,14 +3,14 @@
 // the nearest names to a misspelt one. tests/js/search.mjs has the searches this must get right.
 import { ALL } from './core.js';
 
-// A name as it's compared: lower case, without accents or vowel points (Tsimané, עִבְרִית), special Latin letters
+// A name as it's compared: lower case, without accents or vowel points (Mooré, עִבְרִית), special Latin letters
 // as plain ones (Ɓ, ŋ), punctuation as spaces. The signs of Indic scripts stay: they're part of the word
 const LETTERS = { 'ɓ': 'b', 'ɗ': 'd', 'ɖ': 'd', 'đ': 'd', 'ð': 'd', 'ɛ': 'e', 'ə': 'e', 'ǝ': 'e', 'ƒ': 'f', 'ɣ': 'g', 'ɠ': 'g', 'ħ': 'h', 'ı': 'i', 'ɨ': 'i', 'ɩ': 'i', 'ƙ': 'k', 'ł': 'l', 'ŋ': 'n', 'ɲ': 'n', 'ɔ': 'o', 'ø': 'o', 'ʉ': 'u', 'ʋ': 'v', 'ƴ': 'y', 'ß': 'ss', 'æ': 'ae', 'œ': 'oe' };
 const LETTER_RE = new RegExp(`[${Object.keys(LETTERS).join('')}]`, 'g');
 export const fold = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7\u064b-\u065f\u0670]/g, '').normalize('NFC')
   .toLowerCase().replace(LETTER_RE, c => LETTERS[c]).replace(/['’‘`´ʼʻʿʾꞌ]/g, '').replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim();
 
-// Any other English name LinguaMeta records ("Cantonese" finds Yue Chinese, "Buryat" the Buriat languages)
+// Any other English name LinguaMeta records ("Bella Coola" finds Nuxalk)
 export const altNames = l => l._alt ??= (l.alt ? l.alt.split('|') : []);
 // and its varieties' names ("Egba" finds Yoruba): a word of one starting with what's typed, three letters or more
 export const varNames = l => l.vn ? (l._vn ??= l.vn.split(';').sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))) : [];
