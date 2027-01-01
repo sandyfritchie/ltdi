@@ -75,6 +75,7 @@ speech_openslr_spontaneous,Kallaama project (via OpenSLR),University research pr
 speech_bloom_library,SIL International (Bloom Library),Nonprofit,https://bloomlibrary.org/,https://huggingface.co/datasets/sil-ai/bloom-speech
 speech_bloom_library_non_commercial,SIL International (Bloom Library),Nonprofit,https://bloomlibrary.org/,https://huggingface.co/datasets/sil-ai/bloom-speech
 speech_spring_inx,"SPRING Lab, IIT Madras",University research lab,https://asr.iitm.ac.in/,https://huggingface.co/SPRINGLab
+speech_respin,"SPIRE Lab, IISc Bangalore",University research lab,https://spire.ee.iisc.ac.in/,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html
 llm_open_aya,Cohere Labs,Company research lab,https://cohere.com/research,https://docs.cohere.com/docs/tiny-aya
 llm_open_afriquellm,McGill NLP,University research lab,https://mcgill-nlp.github.io/,https://huggingface.co/McGill-NLP/AfriqueQwen3.5-9B-50Langs
 llm_open_sunflower,Sunbird AI,Company,https://sunbird.ai/,https://huggingface.co/Sunbird/Sunflower-Qwen3.8-27B

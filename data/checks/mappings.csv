@@ -29102,7 +29102,7 @@ open_tools,code,nr,nr,code
 open_tools,code,nre_Latn,nre,"code, shortened to nre"
 open_tools,code,nrf_Latn,nrf,"code, shortened to nrf"
 open_tools,code,nri_Latn,nri,"code, shortened to nri"
-open_tools,code,nrm_Latn,nrm,"code, shortened to nrm"
+open_tools,code,nrm_Latn,,excluded in crosswalk.csv
 open_tools,code,nsa_Latn,nsa,"code, shortened to nsa"
 open_tools,code,nse,nse,code
 open_tools,code,nse_Latn,nse,"code, shortened to nse"
@@ -32706,7 +32706,7 @@ opus,code,nr,nr,code
 opus,code,nre,nre,code
 opus,code,nrf,nrf,code
 opus,code,nri,nri,code
-opus,code,nrm,nrm,code
+opus,code,nrm,nrf,"the collector's own table"
 opus,code,ns,,not matched
 opus,code,nsa,nsa,code
 opus,code,nse,nse,code

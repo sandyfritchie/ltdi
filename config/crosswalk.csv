@@ -79,4 +79,4 @@ me,cnr,Non-standard country code used for Montenegrin in OPUS
 jp,ja,Non-standard country code used for Japanese in some lists
 zhs,cmn,Simplified Chinese shorthand
 zht,cmn,Traditional Chinese shorthand
-
+nrm-latn,-,"GlotLID's nrm_Latn, and so FineWeb-2's, is Norman (as in nrm.wikipedia.org), not Narom (ISO 639-3 nrm); most of FineWeb-2's nrm_Latn is French"

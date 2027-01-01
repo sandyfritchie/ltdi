@@ -23,6 +23,7 @@ import unicodedata
 from collections import Counter, defaultdict
 
 from . import DATA, read_csv
+from .left_out import left_out, without
 
 SOURCES = DATA / "sources"
 OUT = DATA / "varieties.csv"
@@ -264,6 +265,18 @@ class _Names:
 ROW = dict.fromkeys(("country", "location", "rolv_code", "language_tag", "glottocode", "other_names"), "")
 
 
+def without_left_out(rows: list[dict]) -> list[dict]:
+    """The rows without the names communities reject (ltdi/left_out.py); one whose name was only that goes."""
+    for r in rows:
+        codes = {r["iso_639_3"], r["language"]}
+        if left_out(r["name"], *codes):
+            r["name"] = without(r["name"], *codes)
+        if left_out(r["source_name"], *codes):
+            r["source_name"] = r["name"]
+        r["other_names"] = "; ".join(n for n in r["other_names"].split("; ") if n and not left_out(n, *codes))
+    return [r for r in rows if r["name"]]
+
+
 def rolv_rows(iso: str, code: str | None, rs: list[dict], names: _Names) -> tuple[list[dict], dict[str, dict]]:
     """(ROLV's varieties of a language, {each of their names as a key: its row})"""
     drop = names.words.get(iso, set())
@@ -334,7 +347,7 @@ def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
         matched = add_glottolog(iso, code, G.get(iso, []), rows, seen, names)
         for r in rows:
             r["name"] = spelled.get(iso, {}).get(r["name"], r["name"])
-        listed = merge_same([r for r in rows if r["name"] and not r["source_name"].lower().startswith("nuclear ")])
+        listed = merge_same(without_left_out([r for r in rows if r["name"] and not r["source_name"].lower().startswith("nuclear ")]))
         for detail in near_spellings(iso, listed, apart):
             say(iso, code, "spelling to review", detail)
         out += listed
@@ -346,7 +359,7 @@ def build(scored: set[str]) -> tuple[list[dict], list[dict]]:
         for g in gs:
             k = key(g["Name"], names.words.get(iso, set()))
             others = rolv_keys.get(k, set())
-            if len(k) >= 4 and others and iso not in others:
+            if len(k) >= 4 and others and iso not in others and not left_out(g["Name"], iso):
                 say(iso, index_code(iso, scored), "other language in ROLV", f"{g['Name']} ({g['ID']}) is under {', '.join(sorted(others))} in ROLV")
     out.sort(key=lambda r: (r["language"] or "~", r["iso_639_3"], r["name"].lower()))
     return out, report

@@ -84,7 +84,7 @@ bgp,open_speech_hours,11.6,hours,Open speech datasets,https://github.com/sandyfr
 bgq,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 bhb,open_speech_hours,10.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 bhh,open_speech_hours,11.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 12
-bho,open_speech_hours,36.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Vaani 27, Omnilingual ASR Corpus 10"
+bho,open_speech_hours,1153.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"RESPIN 1,117, Vaani 27, Omnilingual ASR Corpus 10"
 bhp,open_speech_hours,10.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 bhr,open_speech_hours,12.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 12
 bi,open_speech_hours,0.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
@@ -98,7 +98,7 @@ bky,open_speech_hours,9.8,hours,Open speech datasets,https://github.com/sandyfri
 bm,open_speech_hours,161.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"African Next Voices Bambara 159, YODAS 2, Bloom Library (non-commercial) 0"
 bmm,open_speech_hours,19.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 19
 bmq,open_speech_hours,10.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
-bn,open_speech_hours,2910.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"SPRING-INX 728, IndicVoices 652, YODAS 538, Shrutilipi 440, OpenSLR read speech 220, Vaani 162, Kathbath 116, Common Voice 54"
+bn,open_speech_hours,4123.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"RESPIN 1,213, SPRING-INX 728, IndicVoices 652, YODAS 538, Shrutilipi 440, OpenSLR read speech 220, Vaani 162, Kathbath 116, Common Voice 54"
 bnm,open_speech_hours,15.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 15
 bnn,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 bns,open_speech_hours,11.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Omnilingual ASR Corpus 11, Vaani 1"
@@ -280,12 +280,12 @@ hbb,open_speech_hours,12.5,hours,Open speech datasets,https://github.com/sandyfr
 hch,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice Spontaneous 10
 he,open_speech_hours,209.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 204, Common Voice 5, Mozilla Data Collective 0"
 hem,open_speech_hours,9.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
-hi,open_speech_hours,5967.6,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 1,840, Shrutilipi 1,620, Vaani 1,004, IndicVoices 828, SPRING-INX 510, Kathbath 150, Common Voice 16, Bloom Library (non-commercial) 0"
+hi,open_speech_hours,6912.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 1,840, Shrutilipi 1,620, Vaani 1,004, RESPIN 945, IndicVoices 828, SPRING-INX 510, Kathbath 150, Common Voice 16, Bloom Library (non-commercial) 0"
 hia,open_speech_hours,11.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 hkk,open_speech_hours,8.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 9
 hla,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 hlb,open_speech_hours,2.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Vaani 2
-hne,open_speech_hours,17.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Vaani 18
+hne,open_speech_hours,1313.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"RESPIN 1,296, Vaani 18"
 hno,open_speech_hours,20.2,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Common Voice 10, Omnilingual ASR Corpus 10"
 ho,open_speech_hours,0.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 hoj,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
@@ -358,7 +358,7 @@ kl,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfrit
 kls,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
 km,open_speech_hours,656.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Mozilla Data Collective 586, YODAS 66, OpenSLR read speech 4"
 kmy,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-kn,open_speech_hours,1516.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"IndicVoices 623, Shrutilipi 459, Kathbath 166, Vaani 151, SPRING-INX 97, YODAS 10, OpenSLR read speech 8, Bloom Library (non-commercial) 2"
+kn,open_speech_hours,2711.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"RESPIN 1,195, IndicVoices 623, Shrutilipi 459, Kathbath 166, Vaani 151, SPRING-INX 97, YODAS 10, OpenSLR read speech 8, Bloom Library (non-commercial) 2"
 kna,open_speech_hours,11.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 12
 knn,open_speech_hours,12.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 12
 ko,open_speech_hours,3956.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 3,902, Zeroth-Korean 52, Common Voice 3"
@@ -415,8 +415,8 @@ lwg,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfr
 lzz,open_speech_hours,69.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 70
 mab,open_speech_hours,10.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 maf,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
-mag,open_speech_hours,6.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Vaani 6
-mai,open_speech_hours,473.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"IndicVoices 452, Vaani 21"
+mag,open_speech_hours,1350.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"RESPIN 1,344, Vaani 6"
+mai,open_speech_hours,1196.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"RESPIN 723, IndicVoices 452, Vaani 21"
 mam,open_speech_hours,2.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Bloom Library (non-commercial) 2
 mas,open_speech_hours,554.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"AfriVoices-KE (African Next Voices) 454, AfriVoices-KE scripted 51, WAXAL 49"
 mau,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 10
@@ -458,7 +458,7 @@ mn,open_speech_hours,49.8,hours,Open speech datasets,https://github.com/sandyfri
 mne,open_speech_hours,10.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 mni,open_speech_hours,437.9,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"IndicVoices 437, Vaani 0"
 mqy,open_speech_hours,11.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
-mr,open_speech_hours,2398.3,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"Shrutilipi 1,015, IndicVoices 594, SPRING-INX 389, Kathbath 185, YODAS 125, Vaani 68, Common Voice 19, OpenSLR read speech 3"
+mr,open_speech_hours,3677.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"RESPIN 1,280, Shrutilipi 1,015, IndicVoices 594, SPRING-INX 389, Kathbath 185, YODAS 125, Vaani 68, Common Voice 19, OpenSLR read speech 3"
 mrj,open_speech_hours,33.7,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Common Voice 34
 mrr,open_speech_hours,11.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 11
 mrt,open_speech_hours,10.4,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
@@ -674,7 +674,7 @@ tcy,open_speech_hours,14.7,hours,Open speech datasets,https://github.com/sandyfr
 tcz,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
 tdn,open_speech_hours,10.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 tdx,open_speech_hours,3.8,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 4
-te,open_speech_hours,1390.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"IndicVoices 559, Shrutilipi 390, Vaani 184, Kathbath 155, YODAS 96, OpenSLR read speech 6, Common Voice 1"
+te,open_speech_hours,2694.5,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"RESPIN 1,304, IndicVoices 559, Shrutilipi 390, Vaani 184, Kathbath 155, YODAS 96, OpenSLR read speech 6, Common Voice 1"
 tg,open_speech_hours,7.0,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,"YODAS 6, Common Voice 1"
 tgc,open_speech_hours,10.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,Omnilingual ASR Corpus 10
 tgj,open_speech_hours,0.1,hours,Open speech datasets,https://github.com/sandyfritchie/ltdi/blob/main/config/speech_datasets.csv,2026-12-07,download,None found
@@ -1472,6 +1472,16 @@ mr,speech_spring_inx,388.7,hours,SPRING-INX,https://huggingface.co/SPRINGLab,202
 or,speech_spring_inx,96.5,hours,SPRING-INX,https://huggingface.co/SPRINGLab,2026-12-07,published,"Manually transcribed monologues and conversations (IIT Madras SPRING Lab, National Language Translation Mission); releases 1 and 2, as its download page gives them; CC BY 4.0"
 pa,speech_spring_inx,405.4,hours,SPRING-INX,https://huggingface.co/SPRINGLab,2026-12-07,published,"Manually transcribed monologues and conversations (IIT Madras SPRING Lab, National Language Translation Mission); releases 1 and 2, as its download page gives them; CC BY 4.0"
 ta,speech_spring_inx,374.1,hours,SPRING-INX,https://huggingface.co/SPRINGLab,2026-12-07,published,"Manually transcribed monologues and conversations (IIT Madras SPRING Lab, National Language Translation Mission); releases 1 and 2, as its download page gives them; CC BY 4.0"
+*,speech_respin,0,hours,RESPIN,,2026-12-31,published,
+bho,speech_respin,1117.0,hours,RESPIN,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html,2026-12-31,published,"Read speech in 38 dialects, on farming and finance (IISc Bangalore's SPIRE Lab); the clean subset, from the hours in its NeurIPS 2025 paper; CC BY 4.0"
+bn,speech_respin,1213.2,hours,RESPIN,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html,2026-12-31,published,"Read speech in 38 dialects, on farming and finance (IISc Bangalore's SPIRE Lab); the clean subset, from the hours in its NeurIPS 2025 paper; CC BY 4.0"
+hi,speech_respin,944.9,hours,RESPIN,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html,2026-12-31,published,"Read speech in 38 dialects, on farming and finance (IISc Bangalore's SPIRE Lab); the clean subset, from the hours in its NeurIPS 2025 paper; CC BY 4.0"
+hne,speech_respin,1296.0,hours,RESPIN,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html,2026-12-31,published,"Read speech in 38 dialects, on farming and finance (IISc Bangalore's SPIRE Lab); the clean subset, from the hours in its NeurIPS 2025 paper; CC BY 4.0"
+kn,speech_respin,1194.6,hours,RESPIN,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html,2026-12-31,published,"Read speech in 38 dialects, on farming and finance (IISc Bangalore's SPIRE Lab); the clean subset, from the hours in its NeurIPS 2025 paper; CC BY 4.0"
+mag,speech_respin,1344.4,hours,RESPIN,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html,2026-12-31,published,"Read speech in 38 dialects, on farming and finance (IISc Bangalore's SPIRE Lab); the clean subset, from the hours in its NeurIPS 2025 paper; CC BY 4.0"
+mai,speech_respin,723.1,hours,RESPIN,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html,2026-12-31,published,"Read speech in 38 dialects, on farming and finance (IISc Bangalore's SPIRE Lab); the clean subset, from the hours in its NeurIPS 2025 paper; CC BY 4.0"
+mr,speech_respin,1279.5,hours,RESPIN,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html,2026-12-31,published,"Read speech in 38 dialects, on farming and finance (IISc Bangalore's SPIRE Lab); the clean subset, from the hours in its NeurIPS 2025 paper; CC BY 4.0"
+te,speech_respin,1304.0,hours,RESPIN,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html,2026-12-31,published,"Read speech in 38 dialects, on farming and finance (IISc Bangalore's SPIRE Lab); the clean subset, from the hours in its NeurIPS 2025 paper; CC BY 4.0"
 *,speech_swivuriso_african_next_voices,0,hours,Swivuriso (African Next Voices),,2026-12-07,published,
 nr,speech_swivuriso_african_next_voices,251.9,hours,Swivuriso (African Next Voices),https://arxiv.org/abs/2512.02201,2026-12-07,published,"South African Next Voices: scripted and unscripted speech in agriculture, health and general domains; CC BY 4.0"
 st,speech_swivuriso_african_next_voices,503.6,hours,Swivuriso (African Next Voices),https://arxiv.org/abs/2512.02201,2026-12-07,published,"South African Next Voices: scripted and unscripted speech in agriculture, health and general domains; CC BY 4.0"

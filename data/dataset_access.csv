@@ -1019,6 +1019,15 @@ speech_spring_inx,mr,huggingface.co,,https://huggingface.co/SPRINGLab
 speech_spring_inx,or,huggingface.co,,https://huggingface.co/SPRINGLab
 speech_spring_inx,pa,huggingface.co,,https://huggingface.co/SPRINGLab
 speech_spring_inx,ta,huggingface.co,,https://huggingface.co/SPRINGLab
+speech_respin,bho,aikosh.indiaai.gov.in,,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html
+speech_respin,bn,aikosh.indiaai.gov.in,,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html
+speech_respin,hi,aikosh.indiaai.gov.in,,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html
+speech_respin,hne,aikosh.indiaai.gov.in,,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html
+speech_respin,kn,aikosh.indiaai.gov.in,,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html
+speech_respin,mag,aikosh.indiaai.gov.in,,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html
+speech_respin,mai,aikosh.indiaai.gov.in,,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html
+speech_respin,mr,aikosh.indiaai.gov.in,,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html
+speech_respin,te,aikosh.indiaai.gov.in,,https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html
 speech_swivuriso_african_next_voices,nr,huggingface:dsfsi-anv/za-african-next-voices,nbl,https://huggingface.co/datasets/dsfsi-anv/za-african-next-voices
 speech_swivuriso_african_next_voices,st,huggingface:dsfsi-anv/za-african-next-voices,sot,https://huggingface.co/datasets/dsfsi-anv/za-african-next-voices
 speech_swivuriso_african_next_voices,tn,huggingface:dsfsi-anv/za-african-next-voices,tsn,https://huggingface.co/datasets/dsfsi-anv/za-african-next-voices

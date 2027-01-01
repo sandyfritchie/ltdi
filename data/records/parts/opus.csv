@@ -3586,7 +3586,7 @@ nr,parallel_sentences,wikimedia,1050,sentence pairs,https://opus.nlpl.eu/dataset
 nr,parallel_sentences,SmolSent,863,sentence pairs,https://huggingface.co/datasets/google/smol/viewer/smolsent__en_nr,Professionally translated
 nr,parallel_sentences,translatewiki,159,sentence pairs,https://opus.nlpl.eu/datasets/translatewiki?pair=en&nr,
 nr,parallel_sentences,GNOME,21,sentence pairs,https://opus.nlpl.eu/datasets/GNOME?pair=en&nr,
-nrm,parallel_sentences,translatewiki,113,sentence pairs,https://opus.nlpl.eu/datasets/translatewiki?pair=en&nrm,
+nrf,parallel_sentences,translatewiki,113,sentence pairs,https://opus.nlpl.eu/datasets/translatewiki?pair=en&nrm,
 nso,parallel_sentences,NLLB,1.97012e+06,sentence pairs,https://opus.nlpl.eu/datasets/NLLB?pair=en&nso,Web-mined; 57% in the language
 nso,parallel_sentences,GNOME,39551,sentence pairs,https://opus.nlpl.eu/datasets/GNOME?pair=en&nso,
 nso,parallel_sentences,GATITOS,3996,sentence pairs,https://huggingface.co/datasets/google/smol/viewer/gatitos__en_nso,Professionally translated

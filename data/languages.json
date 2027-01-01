@@ -2127,7 +2127,7 @@
  {
   "code": "abr",
   "name": "Abron",
-  "autonym": "Brong",
+  "autonym": null,
   "iso_639_3": "abr",
   "glottocode": "abro1238",
   "scope": "LANGUAGE",
@@ -3551,8 +3551,7 @@
   "alt_names": [
    "Achuar",
    "Shiwiar",
-   "Maina",
-   "Jivaro"
+   "Maina"
   ]
  },
  {
@@ -3666,7 +3665,7 @@
  {
   "code": "acx",
   "name": "Omani Arabic",
-  "autonym": "اللهجة العمانية",
+  "autonym": null,
   "iso_639_3": "acx",
   "glottocode": "oman1239",
   "scope": "LANGUAGE",
@@ -4275,8 +4274,7 @@
    ]
   },
   "alt_names": [
-   "Bori-Karko",
-   "Abor"
+   "Bori-Karko"
   ]
  },
  {
@@ -5756,9 +5754,7 @@
     "linguameta"
    ]
   },
-  "alt_names": [
-   "Afr"
-  ]
+  "alt_names": []
  },
  {
   "code": "afb",
@@ -6089,7 +6085,7 @@
  {
   "code": "afo",
   "name": "Eloyi",
-  "autonym": "Afu",
+  "autonym": null,
   "iso_639_3": "afo",
   "glottocode": "eloy1241",
   "scope": "LANGUAGE",
@@ -6120,10 +6116,6 @@
    "note": "The sum of its figures by country, from Wikipedia; no dates given"
   },
   "note": "",
-  "autonym_source": [
-   "Wikipedia: Eloyi language (infobox native name)",
-   "https://en.wikipedia.org/wiki/Eloyi_language"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -6298,7 +6290,7 @@
  {
   "code": "afu",
   "name": "Awutu",
-  "autonym": "Efutu",
+  "autonym": null,
   "iso_639_3": "afu",
   "glottocode": "awut1241",
   "scope": "LANGUAGE",
@@ -20659,7 +20651,7 @@
  {
   "code": "atc",
   "name": "Atsahuaca",
-  "autonym": "Atsahuaca-Yamiaca",
+  "autonym": null,
   "iso_639_3": "atc",
   "glottocode": "atsa1242",
   "scope": "LANGUAGE",
@@ -20685,10 +20677,6 @@
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/atc.json",
   "speakers_source": null,
   "note": "",
-  "autonym_source": [
-   "Wikipedia: Atsawaka language (infobox native name)",
-   "https://en.wikipedia.org/wiki/Atsawaka_language"
-  ],
   "extinct": true,
   "endangerment": "extinct",
   "endangerment_source": "linguameta",
@@ -25267,7 +25255,7 @@
  {
   "code": "ayh",
   "name": "Hadrami Arabic",
-  "autonym": "اللهجة الحضرمية",
+  "autonym": null,
   "iso_639_3": "ayh",
   "glottocode": "hadr1236",
   "scope": "LANGUAGE",
@@ -25304,10 +25292,6 @@
    "note": "The sum of its figures by country, from Wikipedia; no dates given"
   },
   "note": "",
-  "autonym_source": [
-   "Wikipedia: Hadhrami Arabic (infobox native name)",
-   "https://en.wikipedia.org/wiki/Hadhrami_Arabic"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -25606,7 +25590,7 @@
  {
   "code": "ayp",
   "name": "North Mesopotamian Arabic",
-  "autonym": "لهجة موصلية",
+  "autonym": null,
   "iso_639_3": "ayp",
   "glottocode": "nort3142",
   "scope": "LANGUAGE",
@@ -28977,7 +28961,7 @@
  {
   "code": "bcc",
   "name": "Southern Balochi",
-  "autonym": "بلوچی‎",
+  "autonym": "بلوچی",
   "iso_639_3": "bcc",
   "glottocode": "sout2642",
   "scope": "LANGUAGE",
@@ -31672,11 +31656,9 @@
    ]
   },
   "alt_names": [
-   "Bel",
    "Belarusan",
    "Byelorussian",
    "Belarussian",
-   "White Russian",
    "Belarus",
    "Belorusian",
    "Belorussian",
@@ -43367,8 +43349,7 @@
    ]
   },
   "alt_names": [
-   "Bangla",
-   "Bn"
+   "Bangla"
   ]
  },
  {
@@ -46519,7 +46500,7 @@
  {
   "code": "bpr",
   "name": "Koronadal Blaan",
-  "autonym": "Koronadal B'laan",
+  "autonym": null,
   "iso_639_3": "bpr",
   "glottocode": "koro1310",
   "scope": "LANGUAGE",
@@ -47317,7 +47298,7 @@
  {
   "code": "bqi",
   "name": "Bakhtiari",
-  "autonym": "بختیاری‬",
+  "autonym": "بختیاری",
   "iso_639_3": "bqi",
   "glottocode": "bakh1245",
   "scope": "LANGUAGE",
@@ -51971,8 +51952,7 @@
   },
   "alt_names": [
    "Karo",
-   "Karo Batak",
-   "Btx"
+   "Karo Batak"
   ]
  },
  {
@@ -59753,7 +59733,7 @@
  {
   "code": "cad",
   "name": "Caddo",
-  "autonym": "Caddo",
+  "autonym": null,
   "iso_639_3": "cad",
   "glottocode": "cadd1256",
   "scope": "LANGUAGE",
@@ -66979,9 +66959,7 @@
     "linguameta"
    ]
   },
-  "alt_names": [
-   "Ckv"
-  ]
+  "alt_names": []
  },
  {
   "code": "ckx",
@@ -67613,7 +67591,7 @@
  },
  {
   "code": "clm",
-  "name": "Clallam",
+  "name": "Klallam",
   "autonym": "nəxʷsƛ̕ay̕əmúcən",
   "iso_639_3": "clm",
   "glottocode": "clal1241",
@@ -67658,7 +67636,7 @@
    ]
   },
   "alt_names": [
-   "Klallam"
+   "Clallam"
   ]
  },
  {
@@ -70352,7 +70330,6 @@
    ]
   },
   "alt_names": [
-   "Caquinta Campa",
    "Poyenisati"
   ]
  },
@@ -71008,7 +70985,7 @@
  {
   "code": "cps",
   "name": "Capiznon",
-  "autonym": "Binisaya",
+  "autonym": null,
   "iso_639_3": "cps",
   "glottocode": "capi1239",
   "scope": "LANGUAGE",
@@ -71520,7 +71497,7 @@
  },
  {
   "code": "crd",
-  "name": "Coeur D'alene",
+  "name": "Coeur d'Alene",
   "autonym": "Snchitsu’umshtsn",
   "iso_639_3": "crd",
   "glottocode": "coeu1236",
@@ -77192,7 +77169,7 @@
  {
   "code": "dav",
   "name": "Taita",
-  "autonym": "Taita",
+  "autonym": null,
   "iso_639_3": "dav",
   "glottocode": "tait1250",
   "scope": "LANGUAGE",
@@ -78519,9 +78496,7 @@
     "linguameta"
    ]
   },
-  "alt_names": [
-   "Negro-Dutch"
-  ]
+  "alt_names": []
  },
  {
   "code": "dda",
@@ -82758,7 +82733,7 @@
  {
   "code": "diz",
   "name": "Ding",
-  "autonym": "Di",
+  "autonym": null,
   "iso_639_3": "diz",
   "glottocode": "ding1239",
   "scope": "LANGUAGE",
@@ -87564,9 +87539,7 @@
     "linguameta"
    ]
   },
-  "alt_names": [
-   "Dsb"
-  ]
+  "alt_names": []
  },
  {
   "code": "dsh",
@@ -97833,7 +97806,7 @@
  },
  {
   "code": "fab",
-  "name": "Fa D'ambu",
+  "name": "Fa d'Ambu",
   "autonym": "Fa d'Ambö",
   "iso_639_3": "fab",
   "glottocode": "fada1250",
@@ -98702,7 +98675,7 @@
  {
   "code": "fay",
   "name": "Southwestern Fars",
-  "autonym": "دَوانی",
+  "autonym": null,
   "iso_639_3": "fay",
   "glottocode": "sout2645",
   "scope": "LANGUAGE",
@@ -99918,7 +99891,7 @@
  },
  {
   "code": "fla",
-  "name": "Kalispel-Pend D'oreille",
+  "name": "Kalispel-Pend d'Oreille",
   "autonym": null,
   "iso_639_3": "fla",
   "glottocode": "kali1308",
@@ -104515,9 +104488,7 @@
     "linguameta"
    ]
   },
-  "alt_names": [
-   "Gay"
-  ]
+  "alt_names": []
  },
  {
   "code": "gbb",
@@ -119546,7 +119517,7 @@
  {
   "code": "gyn",
   "name": "Guyanese Creole English",
-  "autonym": "Gayiniiz",
+  "autonym": null,
   "iso_639_3": "gyn",
   "glottocode": "creo1235",
   "scope": "LANGUAGE",
@@ -130543,7 +130514,6 @@
    ]
   },
   "alt_names": [
-   "Id",
    "Bahasa",
    "Malay"
   ]
@@ -131459,7 +131429,7 @@
  {
   "code": "ify",
   "name": "Keley-I Kallahan",
-  "autonym": "Antipolo Ifugao",
+  "autonym": null,
   "iso_639_3": "ify",
   "glottocode": "kele1259",
   "scope": "LANGUAGE",
@@ -131490,10 +131460,6 @@
    "note": "The sum of its figures by country, from Google Research; no dates given"
   },
   "note": "",
-  "autonym_source": [
-   "SIL Locale Data Repository (SLDR)",
-   "https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/i/ify.xml"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -132358,7 +132324,7 @@
  {
   "code": "ijj",
   "name": "Ede Ije",
-  "autonym": "Ede",
+  "autonym": null,
   "iso_639_3": "ijj",
   "glottocode": "edei1245",
   "scope": "LANGUAGE",
@@ -135482,7 +135448,7 @@
  {
   "code": "ish",
   "name": "Esan",
-  "autonym": "Ishan",
+  "autonym": null,
   "iso_639_3": "ish",
   "glottocode": "esan1238",
   "scope": "LANGUAGE",
@@ -137741,7 +137707,6 @@
   },
   "alt_names": [
    "Nihongo",
-   "Jpn",
    "Jp",
    "Japanesic"
   ]
@@ -143917,7 +143882,6 @@
   },
   "alt_names": [
    "Banyumasan",
-   "Jav",
    "Basa Jawa"
   ]
  },
@@ -153007,7 +152971,7 @@
  {
   "code": "kgy",
   "name": "Kyerung",
-  "autonym": "स्युबा",
+  "autonym": null,
   "iso_639_3": "kgy",
   "glottocode": "kyer1238",
   "scope": "LANGUAGE",
@@ -153040,10 +153004,6 @@
    "note": "Kyirong language article; LinguaMeta gives no figure"
   },
   "note": "",
-  "autonym_source": [
-   "Wikipedia: Kyirong language (infobox native name)",
-   "https://en.wikipedia.org/wiki/Kyirong_language"
-  ],
   "speakers_note": "Speaker count from Wikipedia's Kyirong language article (100, 2002).",
   "extinct": false,
   "endangerment": "definitely_endangered",
@@ -155639,7 +155599,7 @@
  {
   "code": "kjb",
   "name": "Q'anjob'al",
-  "autonym": "Kanjobal",
+  "autonym": null,
   "iso_639_3": "kjb",
   "glottocode": "qanj1241",
   "scope": "LANGUAGE",
@@ -155670,10 +155630,6 @@
    "note": "The sum of its figures by country, from Google Research; no dates given"
   },
   "note": "",
-  "autonym_source": [
-   "Wikipedia: Qʼanjobʼal language (infobox native name)",
-   "https://en.wikipedia.org/wiki/Q%CA%BCanjob%CA%BCal_language"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -156083,7 +156039,7 @@
  {
   "code": "kjk",
   "name": "Highland Konjo",
-  "autonym": "Konjo Pegunungan",
+  "autonym": null,
   "iso_639_3": "kjk",
   "glottocode": "high1275",
   "scope": "LANGUAGE",
@@ -156287,7 +156243,7 @@
  },
  {
   "code": "kjo",
-  "name": "Harijan Kinnauri",
+  "name": "Kinnauri Pahari",
   "autonym": null,
   "iso_639_3": "kjo",
   "glottocode": "hari1246",
@@ -158328,9 +158284,7 @@
   "alt_names": [
    "Kalaallisut",
    "Greenlandic Inuktitut",
-   "Greenlandic Inuit",
-   "Greenlandic Eskimo",
-   "Kal"
+   "Greenlandic Inuit"
   ]
  },
  {
@@ -172610,8 +172564,7 @@
    "Kernuack",
    "Curnoack",
    "Kernowak",
-   "Kernowek",
-   "Cor"
+   "Kernowek"
   ]
  },
  {
@@ -177057,7 +177010,7 @@
  {
   "code": "kzn",
   "name": "Kokola",
-  "autonym": "Emakuana",
+  "autonym": null,
   "iso_639_3": "kzn",
   "glottocode": "koko1267",
   "scope": "LANGUAGE",
@@ -181201,7 +181154,7 @@
  {
   "code": "leb",
   "name": "Lala-Bisa",
-  "autonym": "Biza-Lala",
+  "autonym": null,
   "iso_639_3": "leb",
   "glottocode": "lala1264",
   "scope": "LANGUAGE",
@@ -184891,7 +184844,7 @@
  },
  {
   "code": "liv",
-  "name": "Liv",
+  "name": "Livonian",
   "autonym": "Līvõ",
   "iso_639_3": "liv",
   "glottocode": "livv1244",
@@ -184932,7 +184885,7 @@
    ]
   },
   "alt_names": [
-   "Livonian",
+   "Liv",
    "Līvõ Kēļ",
    "Rāndakēļ"
   ]
@@ -186417,7 +186370,7 @@
  {
   "code": "llb",
   "name": "Lolo",
-  "autonym": "Emakuana",
+  "autonym": null,
   "iso_639_3": "llb",
   "glottocode": "lolo1261",
   "scope": "LANGUAGE",
@@ -190398,7 +190351,7 @@
  {
   "code": "loy",
   "name": "Loke",
-  "autonym": "ॱलोकेक",
+  "autonym": null,
   "iso_639_3": "loy",
   "glottocode": "lowa1242",
   "scope": "LANGUAGE",
@@ -190423,10 +190376,6 @@
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/loy.json",
   "speakers_source": null,
   "note": "",
-  "autonym_source": [
-   "SIL Locale Data Repository (SLDR)",
-   "https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/l/loy.xml"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -195627,7 +195576,7 @@
  {
   "code": "max",
   "name": "North Moluccan Malay",
-  "autonym": "Bahasa Pasar",
+  "autonym": null,
   "iso_639_3": "max",
   "glottocode": "nort2828",
   "scope": "LANGUAGE",
@@ -197226,7 +197175,7 @@
  {
   "code": "mcd",
   "name": "Sharanahua",
-  "autonym": "Arara",
+  "autonym": null,
   "iso_639_3": "mcd",
   "glottocode": "shar1245",
   "scope": "LANGUAGE",
@@ -197271,10 +197220,6 @@
    "note": "The sum of its figures by country, from Google Research; no dates given"
   },
   "note": "",
-  "autonym_source": [
-   "Wikipedia: Sharanawa language (infobox native name)",
-   "https://en.wikipedia.org/wiki/Sharanawa_language"
-  ],
   "extinct": false,
   "endangerment": "vulnerable",
   "endangerment_source": "linguameta",
@@ -200389,7 +200334,7 @@
  {
   "code": "meo",
   "name": "Kedah Malay",
-  "autonym": "Pelat Utagha",
+  "autonym": null,
   "iso_639_3": "meo",
   "glottocode": "keda1251",
   "scope": "LANGUAGE",
@@ -205009,7 +204954,7 @@
  },
  {
   "code": "mia",
-  "name": "Miami",
+  "name": "Myaamia",
   "autonym": "myaamia",
   "iso_639_3": "mia",
   "glottocode": "miam1252",
@@ -205054,6 +204999,7 @@
    ]
   },
   "alt_names": [
+   "Miami",
    "Miami-Illinois",
    "Illinois"
   ]
@@ -208283,7 +208229,7 @@
  {
   "code": "mkq",
   "name": "Bay Miwok",
-  "autonym": "Saclan",
+  "autonym": null,
   "iso_639_3": "mkq",
   "glottocode": "baym1241",
   "scope": "LANGUAGE",
@@ -208309,10 +208255,6 @@
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/mkq.json",
   "speakers_source": null,
   "note": "",
-  "autonym_source": [
-   "Wikipedia: Bay Miwok language (infobox native name)",
-   "https://en.wikipedia.org/wiki/Bay_Miwok_language"
-  ],
   "extinct": true,
   "endangerment": "extinct",
   "endangerment_source": "linguameta",
@@ -208868,9 +208810,7 @@
     "sil"
    ]
   },
-  "alt_names": [
-   "Mal"
-  ]
+  "alt_names": []
  },
  {
   "code": "mla",
@@ -212600,7 +212540,7 @@
  {
   "code": "mny",
   "name": "Manyawa",
-  "autonym": "Emakuana",
+  "autonym": null,
   "iso_639_3": "mny",
   "glottocode": "many1259",
   "scope": "LANGUAGE",
@@ -214672,7 +214612,7 @@
  {
   "code": "mpq",
   "name": "Matís",
-  "autonym": "matses",
+  "autonym": null,
   "iso_639_3": "mpq",
   "glottocode": "mati1255",
   "scope": "LANGUAGE",
@@ -214703,10 +214643,6 @@
    "note": "The sum of its figures by country, from Wikipedia; no dates given"
   },
   "note": "",
-  "autonym_source": [
-   "Wikipedia: Matis language (infobox native name)",
-   "https://en.wikipedia.org/wiki/Matis_language"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -220641,7 +220577,7 @@
  {
   "code": "mug",
   "name": "Musgu",
-  "autonym": "Mulwi",
+  "autonym": null,
   "iso_639_3": "mug",
   "glottocode": "musg1254",
   "scope": "LANGUAGE",
@@ -223236,7 +223172,7 @@
  {
   "code": "mwm",
   "name": "Sar",
-  "autonym": "Madjingay",
+  "autonym": null,
   "iso_639_3": "mwm",
   "glottocode": "sarr1246",
   "scope": "LANGUAGE",
@@ -223691,7 +223627,7 @@
  {
   "code": "mww",
   "name": "Hmong Daw",
-  "autonym": "us Hmoob",
+  "autonym": "lus Hmoob",
   "iso_639_3": "mww",
   "glottocode": "hmon1333",
   "scope": "LANGUAGE",
@@ -223739,6 +223675,10 @@
    "note": "LinguaMeta repeats 1.7 million in Laos and China; 1,700,400 is Ethnologue's figure for Hmong Daw as cited in Garellek & Esposito (2021, JIPA); higher figures combine all Hmong varieties"
   },
   "note": "",
+  "autonym_source": [
+   "Omniglot: Hmong",
+   "https://omniglot.com/writing/hmong.htm"
+  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -225194,7 +225134,6 @@
    "Myanmar",
    "Mm",
    "Burma",
-   "En-Mm",
    "Myanmar (Burmese)"
   ]
  },
@@ -227072,7 +227011,6 @@
    "Macanese Patois",
    "Patuá",
    "Dóci Língu Di Macau",
-   "Pt-Mo",
    "Macao Creole Portuguese"
   ]
  },
@@ -228650,7 +228588,6 @@
    "Bokmål",
    "Bokmal",
    "Bokmaal",
-   "Nb-No",
    "Norweigian",
    "Norwegian"
   ]
@@ -228658,7 +228595,7 @@
  {
   "code": "nba",
   "name": "Nyemba",
-  "autonym": "Ngangela",
+  "autonym": null,
   "iso_639_3": "nba",
   "glottocode": "nyem1238",
   "scope": "LANGUAGE",
@@ -238207,8 +238144,6 @@
   "alt_names": [
    "Nyishi-Hill Miri",
    "Nishi",
-   "Dafla",
-   "Daphla",
    "Lel",
    "Nil",
    "Nisi",
@@ -239544,7 +239479,6 @@
   },
   "alt_names": [
    "Flemish",
-   "Nld",
    "Ned",
    "Netherlandic",
    "Netherlandish",
@@ -241829,7 +241763,6 @@
    "Nynorsk",
    "New Norwegian",
    "Neo Norwegian",
-   "Nno",
    "Norweigian",
    "Norwegian"
   ]
@@ -242547,7 +242480,7 @@
  {
   "code": "nnp",
   "name": "Wancho Naga",
-  "autonym": "वांचो‎",
+  "autonym": "वांचो",
   "iso_639_3": "nnp",
   "glottocode": "wanc1238",
   "scope": "LANGUAGE",
@@ -245343,7 +245276,7 @@
  {
   "code": "nrf",
   "name": "Jèrriais",
-  "autonym": "Normaund",
+  "autonym": "Jèrriais",
   "iso_639_3": "nrf",
   "glottocode": "jerr1238",
   "scope": "LANGUAGE",
@@ -245396,6 +245329,10 @@
    "note": "The sum of its figures by country, from Wikipedia; no dates given"
   },
   "note": "",
+  "autonym_source": [
+   "Wikipedia: Jèrriais (infobox native name)",
+   "https://en.wikipedia.org/wiki/J%C3%A8rriais"
+  ],
   "extinct": false,
   "endangerment": "severely_endangered",
   "endangerment_source": "linguameta",
@@ -245416,8 +245353,7 @@
    "Sercquiais",
    "Norman",
    "Jersey French",
-   "Jer",
-   "Nrf-Je"
+   "Jer"
   ]
  },
  {
@@ -248819,7 +248755,7 @@
  {
   "code": "nuv",
   "name": "Northern Nuni",
-  "autonym": "Nunuma",
+  "autonym": null,
   "iso_639_3": "nuv",
   "glottocode": "nort2784",
   "scope": "LANGUAGE",
@@ -252612,7 +252548,7 @@
   "alt_names": [
    "Provençal",
    "Lenga D'òc",
-   "Langue D'oc",
+   "Langue d'Oc",
    "Occitanic languages"
   ]
  },
@@ -254649,7 +254585,7 @@
  {
   "code": "old",
   "name": "Mochi",
-  "autonym": "Moshi",
+  "autonym": null,
   "iso_639_3": "old",
   "glottocode": "moch1256",
   "scope": "LANGUAGE",
@@ -258437,7 +258373,7 @@
  {
   "code": "ots",
   "name": "Estado de México Otomi",
-  "autonym": "Jña̱tjo",
+  "autonym": null,
   "iso_639_3": "ots",
   "glottocode": "esta1236",
   "scope": "LANGUAGE",
@@ -258468,10 +258404,6 @@
    "note": "The sum of its figures by country, from Google Research; no dates given"
   },
   "note": "",
-  "autonym_source": [
-   "SIL Locale Data Repository (SLDR)",
-   "https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/o/ots.xml"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -267842,7 +267774,7 @@
  {
   "code": "pmf",
   "name": "Pamona",
-  "autonym": "Bare'e",
+  "autonym": null,
   "iso_639_3": "pmf",
   "glottocode": "pamo1252",
   "scope": "LANGUAGE",
@@ -272407,7 +272339,6 @@
    "Eastern Persian",
    "Afghan Persian",
    "Afghan Farsi",
-   "Fa-Af",
    "Fa_Af",
    "Persian"
   ]
@@ -275801,7 +275732,7 @@
  {
   "code": "pyy",
   "name": "Pyen",
-  "autonym": "Bisu",
+  "autonym": null,
   "iso_639_3": "pyy",
   "glottocode": "pyen1239",
   "scope": "LANGUAGE",
@@ -275829,10 +275760,6 @@
    "note": "The sum of its figures by country, from Wikipedia; no dates given"
   },
   "note": "",
-  "autonym_source": [
-   "SIL Locale Data Repository (SLDR)",
-   "https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/p/pyy.xml"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -277790,7 +277717,6 @@
   },
   "alt_names": [
    "Waylla Wanka",
-   "Qvw",
    "Quechua"
   ]
  },
@@ -278394,7 +278320,7 @@
  {
   "code": "qxo",
   "name": "Southern Conchucos Ancash Quechua",
-  "autonym": "Huaylay",
+  "autonym": null,
   "iso_639_3": "qxo",
   "glottocode": "sout2992",
   "scope": "LANGUAGE",
@@ -282888,8 +282814,6 @@
    "Romungro Romani",
    "Romany",
    "Romani",
-   "Gypsy",
-   "Gipsy",
    "Romanes",
    "Rmy"
   ]
@@ -283072,8 +282996,6 @@
    "Finnish Romani",
    "Romany",
    "Romani",
-   "Gypsy",
-   "Gipsy",
    "Romanes",
    "Rmy"
   ]
@@ -283376,8 +283298,6 @@
   "alt_names": [
    "Romany",
    "Romani",
-   "Gypsy",
-   "Gipsy",
    "Romanes",
    "Rmy"
   ]
@@ -283684,8 +283604,6 @@
   "alt_names": [
    "Romany",
    "Romani",
-   "Gypsy",
-   "Gipsy",
    "Romanes",
    "Rmy"
   ]
@@ -283937,8 +283855,6 @@
   "alt_names": [
    "Romany",
    "Romani",
-   "Gypsy",
-   "Gipsy",
    "Romanes",
    "Rmy"
   ]
@@ -283996,7 +283912,7 @@
  {
   "code": "rmq",
   "name": "Caló",
-  "autonym": "Calé",
+  "autonym": null,
   "iso_639_3": "rmq",
   "glottocode": "calo1236",
   "scope": "LANGUAGE",
@@ -284226,8 +284142,6 @@
    "Welsh-Romani",
    "Romany",
    "Romani",
-   "Gypsy",
-   "Gipsy",
    "Romanes",
    "Rmy"
   ]
@@ -284515,8 +284429,6 @@
   "alt_names": [
    "Romany",
    "Romani",
-   "Gypsy",
-   "Gipsy",
    "Romanes",
    "Rmy"
   ]
@@ -287044,7 +286956,6 @@
    "Aromanian",
    "Arumanian",
    "Macedo-Aromanian",
-   "Roa-Rup",
    "Macedo-Vlach"
   ]
  },
@@ -287108,8 +287019,7 @@
   },
   "alt_names": [
    "Megleno-Romanian",
-   "Meglenorumunština",
-   "Roa-Ruq"
+   "Meglenorumunština"
   ]
  },
  {
@@ -290911,7 +290821,7 @@
  {
   "code": "scl",
   "name": "Shina",
-  "autonym": "شینا‬",
+  "autonym": "شینا",
   "iso_639_3": "scl",
   "glottocode": "shin1264",
   "scope": "LANGUAGE",
@@ -291231,7 +291141,6 @@
   },
   "alt_names": [
    "Sahtuca",
-   "Slave",
    "Slavey",
    "Slavé"
   ]
@@ -294538,7 +294447,7 @@
  {
   "code": "sgm",
   "name": "Singa",
-  "autonym": "Chula",
+  "autonym": null,
   "iso_639_3": "sgm",
   "glottocode": "sing1266",
   "scope": "LANGUAGE",
@@ -294570,10 +294479,6 @@
   "source": "https://raw.githubusercontent.com/google-research/url-nlp/main/linguameta/data/sgm.json",
   "speakers_source": null,
   "note": "",
-  "autonym_source": [
-   "Wikipedia: Singa language (infobox native name)",
-   "https://en.wikipedia.org/wiki/Singa_language"
-  ],
   "extinct": true,
   "endangerment": "extinct",
   "endangerment_source": "linguameta",
@@ -294643,7 +294548,7 @@
  {
   "code": "sgr",
   "name": "Sangisari",
-  "autonym": "سنگسری‎",
+  "autonym": "سنگسری",
   "iso_639_3": "sgr",
   "glottocode": "sang1315",
   "scope": "LANGUAGE",
@@ -294741,7 +294646,6 @@
    ]
   },
   "alt_names": [
-   "Bat-Smg",
    "Samogitian Dialect"
   ]
  },
@@ -296029,7 +295933,7 @@
  {
   "code": "shu",
   "name": "Chadian Arabic",
-  "autonym": "لهجة تشادية",
+  "autonym": null,
   "iso_639_3": "shu",
   "glottocode": "chad1249",
   "scope": "LANGUAGE",
@@ -296435,8 +296339,7 @@
   "alt_names": [
    "Sinhalese",
    "Singhalese",
-   "Helabasa",
-   "Si"
+   "Helabasa"
   ]
  },
  {
@@ -298754,7 +298657,7 @@
  {
   "code": "skf",
   "name": "Sakirabiá",
-  "autonym": "Mequéns",
+  "autonym": null,
   "iso_639_3": "skf",
   "glottocode": "saki1248",
   "scope": "LANGUAGE",
@@ -298785,10 +298688,6 @@
    "note": "The sum of its figures by country, from Wikipedia; no dates given"
   },
   "note": "",
-  "autonym_source": [
-   "Wikipedia: Mekéns language (infobox native name)",
-   "https://en.wikipedia.org/wiki/Mek%C3%A9ns_language"
-  ],
   "extinct": false,
   "endangerment": "critically_endangered",
   "endangerment_source": "linguameta",
@@ -305269,7 +305168,7 @@
  {
   "code": "spy",
   "name": "Sabaot",
-  "autonym": "Sebei",
+  "autonym": null,
   "iso_639_3": "spy",
   "glottocode": "saba1262",
   "scope": "LANGUAGE",
@@ -305306,10 +305205,6 @@
    "note": "The sum of its figures by country, from Google Research; no dates given"
   },
   "note": "",
-  "autonym_source": [
-   "Wikipedia: Sabaot language (infobox native name)",
-   "https://en.wikipedia.org/wiki/Sabaot_language"
-  ],
   "extinct": false,
   "endangerment": "definitely_endangered",
   "endangerment_source": "linguameta",
@@ -306585,8 +306480,7 @@
    "Surinamese",
    "Surinamese Creole",
    "Surinamese Tongue",
-   "Surinaams",
-   "Taki Taki"
+   "Surinaams"
   ]
  },
  {
@@ -318762,7 +318656,7 @@
  {
   "code": "tdx",
   "name": "Tandroy-Mahafaly Malagasy",
-  "autonym": "Antandroy",
+  "autonym": null,
   "iso_639_3": "tdx",
   "glottocode": "tand1256",
   "scope": "LANGUAGE",
@@ -321649,8 +321543,7 @@
   },
   "alt_names": [
    "Central Thai",
-   "Siamese",
-   "Tha"
+   "Siamese"
   ]
  },
  {
@@ -325252,7 +325145,7 @@
  {
   "code": "tku",
   "name": "Upper Necaxa Totonac",
-  "autonym": "Totonaco",
+  "autonym": null,
   "iso_639_3": "tku",
   "glottocode": "uppe1275",
   "scope": "LANGUAGE",
@@ -325283,10 +325176,6 @@
    "note": "The sum of its figures by country, from Google Research; no dates given"
   },
   "note": "",
-  "autonym_source": [
-   "SIL Locale Data Repository (SLDR)",
-   "https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tku.xml"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -329843,7 +329732,7 @@
  {
   "code": "tos",
   "name": "Highland Totonac",
-  "autonym": "Totonaco",
+  "autonym": null,
   "iso_639_3": "tos",
   "glottocode": "high1243",
   "scope": "LANGUAGE",
@@ -329874,10 +329763,6 @@
    "note": "The sum of its figures by country, from Google Research; no dates given"
   },
   "note": "",
-  "autonym_source": [
-   "SIL Locale Data Repository (SLDR)",
-   "https://github.com/silnrsi/sldr/blob/6ce8c0702dc61f395ada7a0dd098d420e59ec07d/sldr/t/tos.xml"
-  ],
   "extinct": false,
   "endangerment": "not_endangered",
   "endangerment_source": "linguameta",
@@ -331943,7 +331828,6 @@
   "alt_names": [
    "Istanbul Turkish",
    "Anatolian Turkish",
-   "Tur",
    "Türkçe",
    "Turkish of Turkey"
   ]
@@ -347517,7 +347401,6 @@
   "alt_names": [
    "Northern Ju",
    "Mangetti Dune ǃXung",
-   "Vasekela Bushman",
    "ǃʼOǃKung",
    "Northwestern !Kung",
    "Vasekele",
@@ -348687,8 +348570,7 @@
    ]
   },
   "alt_names": [
-   "Tiếng Việt",
-   "Vie"
+   "Tiếng Việt"
   ]
  },
  {
@@ -350300,7 +350182,7 @@
  {
   "code": "vmk",
   "name": "Makhuwa-Shirima",
-  "autonym": "Emakuana",
+  "autonym": null,
   "iso_639_3": "vmk",
   "glottocode": "makh1260",
   "scope": "LANGUAGE",
@@ -350545,7 +350427,7 @@
  {
   "code": "vmr",
   "name": "Marenje",
-  "autonym": "Emakuana",
+  "autonym": null,
   "iso_639_3": "vmr",
   "glottocode": "mare1260",
   "scope": "LANGUAGE",
@@ -351281,7 +351163,6 @@
   },
   "alt_names": [
    "South Estonian",
-   "Fiu-Vro",
    "Võro-Seto",
    "Estonian"
   ]
@@ -361372,7 +361253,7 @@
  {
   "code": "wti",
   "name": "Berta",
-  "autonym": "Gebeto",
+  "autonym": null,
   "iso_639_3": "wti",
   "glottocode": "bert1248",
   "scope": "LANGUAGE",
@@ -362478,7 +362359,7 @@
  {
   "code": "wxa",
   "name": "Waxianghua",
-  "autonym": "Wǎxiānghuà",
+  "autonym": null,
   "iso_639_3": "wxa",
   "glottocode": "waxi1236",
   "scope": "LANGUAGE",
@@ -363254,7 +363135,7 @@
  {
   "code": "xan",
   "name": "Xamtanga",
-  "autonym": "ኽምጣጘ‎",
+  "autonym": "ኽምጣጘ",
   "iso_639_3": "xan",
   "glottocode": "xamt1239",
   "scope": "LANGUAGE",
@@ -366503,7 +366384,7 @@
  {
   "code": "xkl",
   "name": "Mainstream Kenyah",
-  "autonym": "Bakung",
+  "autonym": null,
   "iso_639_3": "xkl",
   "glottocode": "main1275",
   "scope": "LANGUAGE",
@@ -366542,10 +366423,6 @@
    "note": "Mainstream Kenyah language article; LinguaMeta gives no figure"
   },
   "note": "",
-  "autonym_source": [
-   "Wikipedia: Mainstream Kenyah language (infobox native name)",
-   "https://en.wikipedia.org/wiki/Mainstream_Kenyah_language"
-  ],
   "speakers_note": "Speaker count from Wikipedia's Mainstream Kenyah language article (52,000, 2007–2013).",
   "extinct": false,
   "endangerment": "vulnerable",
@@ -367479,7 +367356,7 @@
  {
   "code": "xmc",
   "name": "Makhuwa-Marrevone",
-  "autonym": "Emakuana",
+  "autonym": null,
   "iso_639_3": "xmc",
   "glottocode": "makh1262",
   "scope": "LANGUAGE",
@@ -371216,7 +371093,6 @@
    "Denetaca",
    "South Slaveycesi",
    "Dene K'e (Slavey)",
-   "Slave",
    "Slavey",
    "Slavé"
   ]
@@ -383320,9 +383196,7 @@
   "alt_names": [
    "Old Sirenik",
    "Sirenik",
-   "Sirenik Eskimo",
-   "Sireniki Yupik",
-   "Sireniki Eskimo"
+   "Sireniki Yupik"
   ]
  },
  {
@@ -383955,7 +383829,6 @@
   },
   "alt_names": [
    "Cantonese",
-   "Zh-Yue",
    "Yueh",
    "Chinese"
   ]
@@ -394049,8 +393922,7 @@
    ]
   },
   "alt_names": [
-   "Isizulu",
-   "Zul"
+   "Isizulu"
   ]
  },
  {

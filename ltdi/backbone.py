@@ -14,6 +14,7 @@ import re
 
 from . import CONFIG, DATA, read_csv
 from .http import fetch_json
+from .left_out import left_out
 
 # ISO 3166 codes with no settled population, and CLDR's codes for groups of places
 NOT_PLACES = {"aq", "bv", "gs", "hm", "tf", "um", "xa", "xb", "zz"}
@@ -140,6 +141,7 @@ def fix_apostrophes(name: str) -> str:
     # not at the start of a word that opens with a click (ǂʼAmkoe), but after one inside it (Juǀʼhoan)
     letter = r"[^\W\d_ǀǁǂǃ]"
     name = re.sub(rf"(?:(?<={letter}['’ʼʻꞌ])|(?<={letter}[ǀǁǂǃ]['’ʼʻꞌ]))(?:{letter}[\u0300-\u036f]*)+", lambda m: m.group().lower(), name)
+    name = re.sub(r"(?<=[ -])D(['’])([a-z])", lambda m: f"d{m[1]}{m[2].upper()}", name)  # Coeur d'Alene
     name = re.sub(r"(?<=[ -])(De|Del|And|Of|The)(?= )", lambda m: m.group().lower(), name)
     return re.sub(r"(?<=San Miguel )El(?= Grande)|(?<=Santa María )La(?= Alta)", lambda m: m.group().lower(), name)
 
@@ -148,6 +150,9 @@ def fix_apostrophes(name: str) -> str:
 # it, its ISO code, its script, a description, a garbled form of Nggerikudi that reads as a slur, and a few wrong ones
 NOT_A_NAME = re.compile(r"^(wiktionary:|iso 639|language (of|spoken) )| is a language | (script|alphabet)$| ikudi$", re.I)
 WRONG_NAMES = {("kn", "canada"), ("my", "burmese english"), ("af", "african"), ("ne", "nepal"), ("mr", "devanagri")}
+# Codes given as names (Bel, Roa-Rup, En-Mm): a search by code finds the language without them
+CODE_NAME = re.compile(r"^(en-mm|pt-mo|nb-no|nrf-je|fa-af|zh-yue|roa-ru[pq]|bat-smg|fiu-vro)$", re.I)
+CODE_ALSO_A_NAME = {"liv"}
 
 
 WIKI = "https://en.wikipedia.org/wiki/"
@@ -375,7 +380,8 @@ def alt_names(code: str, name: str, recs: dict[str, dict], absorbed: list[str]) 
     for c in sources:
         for n in recs.get(c, {}).get("name_data", []):
             if n.get("bcp_47_code") == "en" and n["name"].lower() != name.lower() and not (
-                    NOT_A_NAME.search(n["name"]) or (code, n["name"].lower()) in WRONG_NAMES):
+                    CODE_NAME.search(n["name"]) or n["name"].lower() in {c, recs[c].get("iso_639_3_code")} - CODE_ALSO_A_NAME or
+                    NOT_A_NAME.search(n["name"]) or (code, n["name"].lower()) in WRONG_NAMES or left_out(n["name"], code, c)):
                 out.setdefault(n["name"].lower(), fix_apostrophes(n["name"]))
     return list(out.values())
 
@@ -454,6 +460,8 @@ def add_autonyms(lang: dict, e: dict) -> None:
         elif more:  # none in its main script: its name in the others alone (Lhomi ल्होमी)
             lang["autonyms"] = more
             lang["autonym"], lang["autonym_source"] = more[0][1], [others[more[0][0]]["source"], others[more[0][0]]["url"]]
+    if lang["autonym"]:  # without the marks that set reading direction, which some names were copied with
+        lang["autonym"] = re.sub("[\u200e\u200f\u202a-\u202e]", "", lang["autonym"])
     if lang.get("autonyms"):
         lang["autonyms_source"] = {sc: [others[sc]["source"], others[sc]["url"]] for sc, _ in lang["autonyms"][1:]}
 

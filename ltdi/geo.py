@@ -365,8 +365,9 @@ def main() -> None:
             continue
         name = next((n["name"] for n in d.get("name_data", []) if n.get("bcp_47_code") == "en" and n.get("is_canonical")),
                     next((n["name"] for n in d.get("name_data", []) if n.get("bcp_47_code") == "en"), code))
+        lang = langs_by_code.get(code)  # the name and count its own page has, corrections included
         x, y = to_svg(p[1], max(p[0], LAT_MIN))
-        out.append([code, name, x, y, d.get("total_population") or 0])
+        out.append([code, lang["name"] if lang else name, x, y, (lang["speakers"] if lang else d.get("total_population")) or 0])
     (DATA / "world_languages.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     detailed = write_borders()
     world = basemap()

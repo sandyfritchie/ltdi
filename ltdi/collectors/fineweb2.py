@@ -65,7 +65,8 @@ def hplt() -> dict[str, float]:
 
 def collect() -> list[Record]:
     rows = [r for r in csv.DictReader(io.StringIO(fetch_text(URL)))
-            if r["split"] == "train" and not r["subset"].endswith("_removed") and r["words"] not in ("", "-")]
+            if r["split"] == "train" and not r["subset"].endswith("_removed") and r["words"] not in ("", "-")
+            and to_ltdi(r["subset"])]  # nrm_Latn is left out: it isn't Narom (config/crosswalk.csv)
     words = sum_by_language((r["code"], float(r["words"])) for r in rows)
     # FineWeb-2's own share of each subset's documents from Bible- and Wikipedia-related sites,
     # averaged over a language's subsets by their words

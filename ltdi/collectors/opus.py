@@ -133,13 +133,15 @@ def other_pairs() -> dict[str, list[tuple[str, str, str]]]:
 
 NAMES = {"chv": "Chuvash", "es": "Spanish", "ca": "Catalan", "et": "Estonian", "eu": "Basque", "fr": "French", "fon": "Fon",
          "sv": "Swedish", "fi": "Finnish", "ky": "Kyrgyz", "nl": "Dutch", "br": "Breton"}
+# translatewiki.net uses Norman Wikipedia's code, which ISO 639-3 gives to Narom
+NOT_ISO = {"nrm": "nrf"}
 SMOL_NAMES = {"smolsent": "SmolSent", "smoldoc": "SmolDoc", "gatitos": "GATITOS"}
 
 
 def collect() -> list[Record]:
     labels: dict[str, list[str]] = defaultdict(list)
     for label in fetch_json(LANGUAGES)["languages"]:
-        code = to_ltdi(label.replace("_", "-"))
+        code = NOT_ISO.get(label) or to_ltdi(label.replace("_", "-"))
         if code and code != "en":
             labels[code].append(label)
     flat = sorted({l for ls in labels.values() for l in ls})

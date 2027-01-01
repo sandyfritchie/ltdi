@@ -63,10 +63,14 @@ def suspect(comment: str, iso: str | None, name: str) -> bool:
     return not any(re.search(rf"\b{re.escape(w)}\b", first.lower()) for w in words)
 
 
+# Families under the names Inuit and Yupik organisations and recent literature use
+FAMILY_NAMES = {"eski1264": "Inuit-Yupik-Unangan", "eski1265": "Inuit-Yupik"}
+
+
 @lru_cache(maxsize=1)
 def names() -> dict[str, str]:
     """{glottocode: name} for every languoid: families, subgroups, languages and dialects."""
-    return {r["ID"]: r["Name"] for r in read_csv(_root() / "cldf/languages.csv")}
+    return {r["ID"]: FAMILY_NAMES.get(r["ID"], r["Name"]) for r in read_csv(_root() / "cldf/languages.csv")}
 
 
 @lru_cache(maxsize=1)

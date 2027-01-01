@@ -1486,7 +1486,6 @@ nr,web_text_words,MADLAD-400 (clean),162538,words,https://huggingface.co/dataset
 nre,web_text_words,FineWeb-2,4872,words,https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/viewer/nre_Latn/train,"Train split, all scripts"
 nrf,web_text_words,FineWeb-2,68475,words,https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/viewer/nrf_Latn/train,"Train split, all scripts"
 nri,web_text_words,FineWeb-2,4128,words,https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/viewer/nri_Latn/train,"Train split, all scripts"
-nrm,web_text_words,FineWeb-2,2.96302e+08,words,https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/viewer/nrm_Latn/train,"Train split, all scripts"
 nsa,web_text_words,FineWeb-2,1699,words,https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/viewer/nsa_Latn/train,"Train split, all scripts"
 nse,web_text_words,FineWeb-2,11116,words,https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/viewer/nse_Latn/train,"Train split, all scripts"
 nsm,web_text_words,FineWeb-2,4260,words,https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/viewer/nsm_Latn/train,"Train split, all scripts"
