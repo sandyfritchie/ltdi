@@ -955,7 +955,7 @@ function peoplePanel(l) {
   if (!sp && stats.length === 1) return '';  // nothing but a dash to show
   // the speaker count's source, where it isn't LinguaMeta's, on hover over the count and its label
   const tip = (lab) => lab === 'speakers' && sp && l.speakers_note ? ` title="${esc(l.speakers_note)}"` : '';
-  return `<section class="ipanel ppl"><div class="dgrid" style="--n:${stats.length}">${stats.map(([n, lab]) => `<div class="pstat"${tip(lab)}><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
+  return `<section class="ipanel ppl"><div class="dgrid${stats.length === 4 ? ' four' : ''}" style="--n:${stats.length}">${stats.map(([n, lab]) => `<div class="pstat"${tip(lab)}><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
 // The second: its writing. The script as a heading over a sentence written in it; a few words spoken
 // "Han (Simplified)" as "Simplified Han", so it reads in brackets

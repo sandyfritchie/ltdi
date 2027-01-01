@@ -4,7 +4,8 @@ government offices license through it, from the two tables behind its public cat
 
 Listed on each language's page and in the database download, never counted: the recordings are for approved,
 non-commercial research, and most have no transcripts. Writes data/language_trust.csv, a row a language, with
-the hours the catalogue gives so far (a collection it doesn't give hours for yet adds none). No records.
+the hours the catalogue gives so far (a collection it doesn't give hours for yet adds none, nor does one shared by
+several languages, as it doesn't say how many are in each). No records.
 
 Run:  python -m ltdi.collectors language_trust   (monthly, with the other slow or changing lists)
 """
@@ -37,14 +38,14 @@ def collect() -> list[Record]:
     for r in rows:
         if "audio" not in r["type"].lower():
             continue
-        for name in re.split(r"\s*[,;/]\s*", r["language"]):
-            if name.lower().startswith("some "):  # "Chichewa, some Arabic"
-                continue
+        # "Chichewa, some Arabic" is Chichewa's
+        names = [n for n in re.split(r"\s*[,;/]\s*", r["language"]) if n and not n.lower().startswith("some ")]
+        for name in names:
             code = OWN_NAMES.get(name) or resolve(name)
             if not code:
                 print(f"  language_trust: no language found for {name!r}")
                 continue
-            hours[code] += float(r["hours"].replace(",", "") or 0)
+            hours[code] += float(r["hours"].replace(",", "") or 0) if len(names) == 1 else 0
     if not any(hours.values()):
         raise RuntimeError("The Language Data Trust's catalogue gives no hours")
     with OUT.open("w", encoding="utf-8", newline="") as f:

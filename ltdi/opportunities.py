@@ -786,8 +786,8 @@ def _rules_llms(c: _Lang) -> None:
     else:
         rel = c.v("llm_global_mmlu_rel")
         acc = c.v("llm_mmmlu_openai")
-        weak = [s for s in (f"{rel:.0f}% of English" if rel is not None and rel < 97 else None,
-                            f"{acc * 100:.0f}% accuracy" if acc is not None and acc < 0.85 else None) if s]
+        weak = [s for s in (f"{rel:.0f}% of English on Global-MMLU" if rel is not None and rel < 97 else None,
+                            f"{acc * 100:.0f}% accuracy on MMMLU" if acc is not None and acc < 0.85 else None) if s]
         weak += [f"{c.v(i) * 100:.0f}% accuracy on {name}" for i, (name, mark) in BEST_OF.items()
                  if c.v(i) is not None and c.v(i) < mark]
         if weak:

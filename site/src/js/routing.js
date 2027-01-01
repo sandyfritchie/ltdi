@@ -12,7 +12,7 @@ import {
 import { altNames } from './names.js';
 import { PROV, hearAudio, language } from './language.js';
 import { pinBar, tipHide } from './layout.js';
-import { provider, setProvider } from './providers.js';
+import { offeredBy, provider, setProvider } from './providers.js';
 import { charts } from './charts.js';
 import { inMapView, loadGeo, mapPage, setMapFocus, setMapView } from './map.js';
 import { about, caveatsPage, downloadPage, feedbackPage, glossaryPage, methodPage, providersPage, sourcesPage } from './about.js';
@@ -345,15 +345,17 @@ function countFilters() {
   const chips = filterChips(side);
   out.textContent = new Set(chips.map(c => c[0])).size;
   drawChips(chips);
-  if (!['ranking', 'quality'].includes(curView())) drawTotals(LANGS.filter(curView() === 'map' ? inMapView : inView));  // the Ranking and Quality give their tables'
+  if (curView() === 'charts' && provider !== 'All') { const ls = LANGS.filter(inView); drawTotals(ls.filter(l => offeredBy(l, provider)), ls.length); }
+  else if (!['ranking', 'quality'].includes(curView())) drawTotals(LANGS.filter(curView() === 'map' ? inMapView : inView));  // the Ranking and Quality give their tables'
   filtersToAddress();
 }
-// The languages in view, the people who speak them and those online: "1,234 languages · 410M people · 220M online"
-export function drawTotals(ls) {
+// The languages in view, the people who speak them and those online: "1,234 languages · 410M people · 220M online";
+// on Charts a provider's are a share of those shown: "662 of 6,958 languages"
+export function drawTotals(ls, of) {
   const t = $('#totnums');
   if (!t) return;
   const [ppl, on] = peopleIn(ls);
-  t.innerHTML = `<b>${ls.length.toLocaleString()}</b> ${ls.length === 1 ? 'language' : 'languages'} · <b>${people(ppl)}</b> people · <b>${people(on)}</b> online`;
+  t.innerHTML = `<b>${ls.length.toLocaleString()}</b> ${of ? `of ${of.toLocaleString()} ` : ''}${(of || ls.length) === 1 ? 'language' : 'languages'} · <b>${people(ppl)}</b> people · <b>${people(on)}</b> online`;
 }
 // after a filter's own handler has redrawn the view (Opportunities' team, effort and varieties menus too)
 for (const id of ['tmsel', 'efsel', 'op-var']) document.addEventListener('change', e => { if (e.target.id === id) setTimeout(filtersToAddress); });

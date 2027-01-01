@@ -109,7 +109,7 @@ const keyCols = () => {
   const num = c => Math.max(w('100%'), w((total[c] ?? 99999).toLocaleString()));
   const unscored = GEO ? Math.max(0, GEO.points.length - LANGS.length) : 99999;
   const slot = (t, n) => Math.ceil(12 + 6 + w(t) + 6 + n + 4);  // dot, label, number, a little to spare
-  const last = Math.max(slot('No mapped area', w('100%')), slot('Not scored', w(unscored.toLocaleString())));
+  const last = Math.max(slot('Other land', w('100%')), slot('Not scored', w(unscored.toLocaleString())));
   const tiers = [...TIER_KEYS.map(([c]) => slot(TIER_LABEL[c], num(c))), last];
   return `grid-template-columns: ${tiers.map(x => `minmax(0, ${x}fr)`).join(' ')}`;
 };
@@ -168,7 +168,7 @@ function areasView() {
     layer: `<g clip-path="url(#landclip)"><g class="areas${mapFocus ? ' focusing' : ''}">${drawn.filter(l => top.get(AREAS.paths[l.code]) === l.code).map(l =>
       `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${tierColour(l)})" fill-opacity="0.5" data-tip="${mapTip(l)}"/>`).join('')}</g></g>`,
     legend: `${tierKeys(k => sh ? pct(sh[k]) : null)}
-      ${sh ? legendKey('background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)', 'No mapped area', pct(sh.none)) : ''}`,
+      ${sh ? legendKey('background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)', 'Other land', pct(sh.none)) : ''}`,
   };
 }
 

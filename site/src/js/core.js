@@ -248,11 +248,12 @@ const pickedCode = v => { const m = /\(([^()]+)\)\s*$/.exec(v || ''); return m &
 //   map      charts: the choice is found on the map
 //   go       anywhere else: the choice's page opens (or a filter phrase opens Ranking)
 let navMode = 'go', navFilter = null;
-// on a phone the box's text is shorter, so it fits (its label stays whole)
-const NARROW = matchMedia('(max-width: 640px)'), BOX_TEXT = 'Search for languages, technologies and more', BOX_SHORT = 'Search languages and more';
-export const narrowBox = () => NARROW.matches;
-export const boxText = t => NARROW.matches && t === BOX_TEXT ? BOX_SHORT : t;
-NARROW.addEventListener('change', () => { const inp = document.getElementById('go'); if ([BOX_TEXT, BOX_SHORT].includes(inp.placeholder)) inp.placeholder = boxText(BOX_TEXT); });
+// the box's text is shorter on a phone, where it has a row of its own, and on a tablet, where it shares one (its label stays whole)
+const NARROW = matchMedia('(max-width: 960px)'), TIGHT = matchMedia('(min-width: 641px) and (max-width: 820px)');
+const BOX_TEXT = 'Search for languages, technologies and more', BOX_SHORT = 'Search languages and more', BOX_TIGHT = 'Search';
+export const narrowBox = () => NARROW.matches, tightBox = () => TIGHT.matches;
+export const boxText = t => t !== BOX_TEXT ? t : TIGHT.matches ? BOX_TIGHT : NARROW.matches ? BOX_SHORT : t;
+for (const q of [NARROW, TIGHT]) q.addEventListener('change', () => { const inp = document.getElementById('go'); if ([BOX_TEXT, BOX_SHORT, BOX_TIGHT].includes(inp.placeholder)) inp.placeholder = boxText(BOX_TEXT); });
 export function navBox(mode, placeholder, value = '') {
   const inp = document.getElementById('go');
   navMode = mode; navFilter = null;

@@ -224,7 +224,7 @@ def coverage(scores: dict) -> dict:
     count = Counter(ind for fs in facts.values() for ind, f in fs.items() if _has(f))
     dims = scores["config"]["dimensions"]
     svc = {x["id"]: x for x in scores["services"]}
-    return {"n": len(ranked), "meta": _profile_coverage(ranked, count),
+    return {"n": len(ranked), "meta": _profile_coverage(ranked, count), "assumed_areas": len(_read("areas.json", {}).get("assumed", [])),
             "data": [[i["label"], count[k]] for k, i in dims["data"]["indicators"].items()],
             "tech": _service_coverage(ranked, facts, count, dims["tech"]["technologies"], svc),
             "quality": _quality_coverage(facts, dims["tech"]["technologies"], svc)}

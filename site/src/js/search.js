@@ -3,7 +3,7 @@
 // into Ranking filters (places, families, scripts, tiers, providers, speaker bounds, and per-technology
 // statuses) using only the names the site already has: no external service or model.
 import {
-  $, ALL, CFG, DATA, LANGS, REGION_INFO, curRoute, esc, go, people, setNavPhrase, tierOf, boxText, narrowBox
+  $, ALL, CFG, DATA, LANGS, REGION_INFO, curRoute, esc, go, people, setNavPhrase, tierOf, boxText, narrowBox, tightBox
 } from './core.js';
 import { COUNTRY_NAMES, FAMILIES, REGIONS, TOP_REGIONS, SCRIPTS, countryInRegions } from './opportunities.js';
 import { namesWithin, pickMatches } from './names.js';
@@ -437,7 +437,7 @@ export function typeExamples() {
   if (!inp) return;
   const own = boxText(inp.getAttribute('aria-label') || AS_DONE);
   const home = () => ['', 'home'].includes(curRoute().split('?')[0]);
-  if (!home() || matchMedia('(prefers-reduced-motion: reduce)').matches) { inp.placeholder = own; return; }
+  if (!home() || tightBox() || matchMedia('(prefers-reduced-motion: reduce)').matches) { inp.placeholder = own; return; }
   if (asHint >= AS_HINTS.length) { inp.placeholder = boxText(AS_DONE); return; }
   let n = 0, back = false;
   const tick = () => {

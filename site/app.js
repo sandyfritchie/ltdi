@@ -192,10 +192,11 @@ function setNavPhrase(fn) { navPhrase = fn; }
 })();
 const pickedCode = v => { const m = /\(([^()]+)\)\s*$/.exec(v || ''); return m && BY[m[1]] ? m[1] : null; };
 let navMode = 'go', navFilter = null;
-const NARROW = matchMedia('(max-width: 640px)'), BOX_TEXT = 'Search for languages, technologies and more', BOX_SHORT = 'Search languages and more';
-const narrowBox = () => NARROW.matches;
-const boxText = t => NARROW.matches && t === BOX_TEXT ? BOX_SHORT : t;
-NARROW.addEventListener('change', () => { const inp = document.getElementById('go'); if ([BOX_TEXT, BOX_SHORT].includes(inp.placeholder)) inp.placeholder = boxText(BOX_TEXT); });
+const NARROW = matchMedia('(max-width: 960px)'), TIGHT = matchMedia('(min-width: 641px) and (max-width: 820px)');
+const BOX_TEXT = 'Search for languages, technologies and more', BOX_SHORT = 'Search languages and more', BOX_TIGHT = 'Search';
+const narrowBox = () => NARROW.matches, tightBox = () => TIGHT.matches;
+const boxText = t => t !== BOX_TEXT ? t : TIGHT.matches ? BOX_TIGHT : NARROW.matches ? BOX_SHORT : t;
+for (const q of [NARROW, TIGHT]) q.addEventListener('change', () => { const inp = document.getElementById('go'); if ([BOX_TEXT, BOX_SHORT, BOX_TIGHT].includes(inp.placeholder)) inp.placeholder = boxText(BOX_TEXT); });
 function navBox(mode, placeholder, value = '') {
   const inp = document.getElementById('go');
   navMode = mode; navFilter = null;
@@ -1985,7 +1986,7 @@ function peoplePanel(l) {
     f.mobile_android_share && f.mobile_ios_share && [`${pct(f.mobile_android_share.value)} / ${pct(f.mobile_ios_share.value)}`, 'Android / iOS']].filter(Boolean);
   if (!sp && stats.length === 1) return '';  // nothing but a dash to show
   const tip = (lab) => lab === 'speakers' && sp && l.speakers_note ? ` title="${esc(l.speakers_note)}"` : '';
-  return `<section class="ipanel ppl"><div class="dgrid" style="--n:${stats.length}">${stats.map(([n, lab]) => `<div class="pstat"${tip(lab)}><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
+  return `<section class="ipanel ppl"><div class="dgrid${stats.length === 4 ? ' four' : ''}" style="--n:${stats.length}">${stats.map(([n, lab]) => `<div class="pstat"${tip(lab)}><b>${n}</b><span>${lab}</span></div>`).join('')}</div></section>`;
 }
 const scriptName = n => n.replace(/^(.+) \((.+)\)$/, '$2 $1');
 const sameScript = (a, b) => a.toLowerCase() === b.toLowerCase() || (a === 'Hani' && /^Han[st]$/.test(b)) || (b === 'Hani' && /^Han[st]$/.test(a));
@@ -2655,7 +2656,7 @@ const keyCols = () => {
   const num = c => Math.max(w('100%'), w((total[c] ?? 99999).toLocaleString()));
   const unscored = GEO ? Math.max(0, GEO.points.length - LANGS.length) : 99999;
   const slot = (t, n) => Math.ceil(12 + 6 + w(t) + 6 + n + 4);  // dot, label, number, a little to spare
-  const last = Math.max(slot('No mapped area', w('100%')), slot('Not scored', w(unscored.toLocaleString())));
+  const last = Math.max(slot('Other land', w('100%')), slot('Not scored', w(unscored.toLocaleString())));
   const tiers = [...TIER_KEYS.map(([c]) => slot(TIER_LABEL[c], num(c))), last];
   return `grid-template-columns: ${tiers.map(x => `minmax(0, ${x}fr)`).join(' ')}`;
 };
@@ -2700,7 +2701,7 @@ function areasView() {
     layer: `<g clip-path="url(#landclip)"><g class="areas${mapFocus ? ' focusing' : ''}">${drawn.filter(l => top.get(AREAS.paths[l.code]) === l.code).map(l =>
       `<path d="${AREAS.paths[l.code]}" data-code="${l.code}"${l.code === mapFocus ? ' class="hit"' : ''} fill="var(${tierColour(l)})" fill-opacity="0.5" data-tip="${mapTip(l)}"/>`).join('')}</g></g>`,
     legend: `${tierKeys(k => sh ? pct(sh[k]) : null)}
-      ${sh ? legendKey('background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)', 'No mapped area', pct(sh.none)) : ''}`,
+      ${sh ? legendKey('background:var(--land);box-shadow:inset 0 0 0 1px var(--t-none-edge)', 'Other land', pct(sh.none)) : ''}`,
   };
 }
 function countryMarks(land, areasOn) {
@@ -3263,7 +3264,7 @@ function glossaryTerms() {
       ['Open data', 'Data published under a licence that lets anyone use it, sometimes for non-commercial purposes only.'],
       ['Parallel text', 'The same text in two languages, aligned sentence by sentence, used to build translation. Counted in sentence pairs, nearly all with English.'],
       ['Read speech', 'Recordings of people reading set sentences aloud, such as Common Voice.'],
-      ['Sentence pairs', 'Sentences in the language matched with their English translations, from OPUS and Google\'s SMOL and GATITOS.'],
+      ['Sentence pairs', 'Sentences in the language matched with their translations, nearly always in English, from OPUS and Google\'s SMOL and GATITOS.'],
       ['Speech hours', 'Hours of openly licensed, human-transcribed recordings in the language: read, spontaneous and media speech, excluding test sets.'],
       ['Spontaneous speech', 'Recordings of unscripted, conversational speech, such as Common Voice Spontaneous Speech and IndicVoices.'],
       ['Test set', 'Data kept apart from training to measure how well technology works, such as FLEURS for speech. Not counted in training totals.'],
@@ -3299,11 +3300,13 @@ function glossaryTerms() {
     ]],
     ['Sources, datasets and benchmarks', [
       ['AfroBench', 'A benchmark of LLMs on translation and other tasks in 60+ African languages (2025).'],
+      ['ALM-bench', 'A benchmark of questions about pictures and local culture in 100 languages, from MBZUAI (2025).'],
       ['AOSP', 'The Android Open Source Project: the open code Android is built from, whose language resources show what Android supports.'],
       ['Belebele', 'A reading-comprehension benchmark in 120+ languages from Meta.'],
       ['BOUQuET', 'A translation benchmark from Meta covering many underrepresented languages (2025).'],
       ['CLDR (Common Locale Data Repository)', 'Unicode\'s collection of locale data, used by nearly all operating systems and browsers. Its coverage levels (basic, moderate, modern) measure how complete a language\'s data is.'],
       ['Common Voice', 'Mozilla\'s crowdsourced collection of read speech, now on the Mozilla Data Collective.'],
+      ['EuroSpeech', 'Recordings of European parliaments with their transcripts, in 22 languages, from ETH Zurich.'],
       ['FineWeb-2', 'Hugging Face\'s web text collection in 1,000+ languages.'],
       ['FLEURS', 'A speech benchmark of the same sentences read aloud in 100+ languages, from Google.'],
       ['FLORES+', 'About 2,000 sentences professionally translated into 200+ languages, used to evaluate translation and LLMs.'],
@@ -3315,6 +3318,7 @@ function glossaryTerms() {
       ['Glottolog', 'A catalogue of the world\'s languages, dialects and families, with references to their documentation.'],
       ['HPLT', 'High Performance Language Technologies: a European project publishing web text and models in many languages.'],
       ['Hugging Face Hub', 'The main website for sharing AI models and datasets.'],
+      ['Language Data Trust', 'The World Bank\'s catalogue of radio programmes and interviews licensed for research. Not counted as open data.'],
       ['LinguaMeta', 'An open collection of facts about 7,500+ languages (codes, names, speakers, countries, scripts) from Google Research, the Index\'s main source of language information.'],
       ['MADLAD-400', 'Google\'s audited web text collection in 400+ languages, and the translation model trained on it.'],
       ['MMLU', 'A multiple-choice test of knowledge across many subjects. Translated and adapted versions include MMMLU, Global-MMLU and MMLU-ProX.'],
@@ -3324,6 +3328,7 @@ function glossaryTerms() {
       ['OPUS', 'A collection of parallel text gathered from the web and other sources by the University of Helsinki.'],
       ['PanLex', 'A database of word translations across thousands of languages.'],
       ['QQ (Qwanqwa)', 'An open dataset of language codes and the scripts each language is written in.'],
+      ['RESPIN', 'Read speech in nine Indian languages, from the Indian Institute of Science.'],
       ['SIL International', 'A language development organisation that maintains ISO 639-3, the Keyman keyboards and the SLDR.'],
       ['SLDR', 'SIL\'s Locale Data Repository: locale data for languages CLDR doesn\'t cover.'],
       ['SMOL', 'Google\'s professionally translated sentences and documents for 100+ underrepresented languages.'],
@@ -3331,6 +3336,7 @@ function glossaryTerms() {
       ['Universal Dependencies (UD)', 'A collection of treebanks in 100+ languages annotated in one consistent way.'],
       ['Whisper', 'OpenAI\'s open speech-to-text model for about 100 languages.'],
       ['Wiktionary', 'Wikimedia\'s collaborative dictionary, with an edition written in each of many languages. Kaikki publishes its entries in a machine-readable form.'],
+      ['WorldSpeech', 'Recordings of parliaments, broadcasters and audiobooks with their transcripts, in 80+ languages, from ETH Zurich.'],
       ['YODAS2', 'Speech from YouTube videos with their subtitles, in many languages.'],
     ]],
     ['Linguistic documentation', [
@@ -3557,7 +3563,7 @@ function aboutPage(which) {
       <li><b>Speakers</b> sums each language separately, so multilingual people are counted once per language and global totals exceed world population. <b>People</b> and <b>Online</b> count each person once, by first language, so they leave out people who could use a technology in their second language. Where Wikipedia separates first-language speakers, their split by country is estimated; for other languages all speakers are counted. No country counts more than its population.</li></ul>
     <h4>Maps</h4>
     <ul>
-      <li>Language areas come from Glottography, mainly its digitisation of Asher and Moseley's <i>Atlas of the World's Languages</i> (2007), and cover ${nArea.toLocaleString()} languages; polygons are coarse and often overlap. For <span id="offnames">${officialNames() || 'a few languages'}</span>, areas show official status instead (Wikipedia via Glottography). For 34 languages that these maps leave out or draw far from where they're spoken, such as Egyptian Arabic, Oromo and Nigerian Pidgin, areas are the outline of the country or provinces where they're mainly spoken.</li>
+      <li>Language areas come from Glottography, mainly its digitisation of Asher and Moseley's <i>Atlas of the World's Languages</i> (2007), and cover ${nArea.toLocaleString()} languages; polygons are coarse and often overlap. For <span id="offnames">${officialNames() || 'a few languages'}</span>, areas show official status instead (Wikipedia via Glottography). For ${C.assumed_areas} languages that these maps leave out or draw far from where they're spoken, such as Egyptian Arabic, Oromo and Nigerian Pidgin, areas are the outline of the country or provinces where they're mainly spoken.</li>
       <li>On the Languages map, each language is plotted at a single LinguaMeta coordinate, so cross-border languages appear in only one country.</li>
       <li>Land share by tier shows the highest-tier language spoken in each area, meaning at least one supported language is present there, even if many residents speak another language.</li>
     </ul>
@@ -4656,7 +4662,7 @@ function typeExamples() {
   if (!inp) return;
   const own = boxText(inp.getAttribute('aria-label') || AS_DONE);
   const home = () => ['', 'home'].includes(curRoute().split('?')[0]);
-  if (!home() || matchMedia('(prefers-reduced-motion: reduce)').matches) { inp.placeholder = own; return; }
+  if (!home() || tightBox() || matchMedia('(prefers-reduced-motion: reduce)').matches) { inp.placeholder = own; return; }
   if (asHint >= AS_HINTS.length) { inp.placeholder = boxText(AS_DONE); return; }
   let n = 0, back = false;
   const tick = () => {
@@ -5038,14 +5044,15 @@ function countFilters() {
   const chips = filterChips(side);
   out.textContent = new Set(chips.map(c => c[0])).size;
   drawChips(chips);
-  if (!['ranking', 'quality'].includes(curView())) drawTotals(LANGS.filter(curView() === 'map' ? inMapView : inView));  // the Ranking and Quality give their tables'
+  if (curView() === 'charts' && provider !== 'All') { const ls = LANGS.filter(inView); drawTotals(ls.filter(l => offeredBy(l, provider)), ls.length); }
+  else if (!['ranking', 'quality'].includes(curView())) drawTotals(LANGS.filter(curView() === 'map' ? inMapView : inView));  // the Ranking and Quality give their tables'
   filtersToAddress();
 }
-function drawTotals(ls) {
+function drawTotals(ls, of) {
   const t = $('#totnums');
   if (!t) return;
   const [ppl, on] = peopleIn(ls);
-  t.innerHTML = `<b>${ls.length.toLocaleString()}</b> ${ls.length === 1 ? 'language' : 'languages'} · <b>${people(ppl)}</b> people · <b>${people(on)}</b> online`;
+  t.innerHTML = `<b>${ls.length.toLocaleString()}</b> ${of ? `of ${of.toLocaleString()} ` : ''}${(of || ls.length) === 1 ? 'language' : 'languages'} · <b>${people(ppl)}</b> people · <b>${people(on)}</b> online`;
 }
 for (const id of ['tmsel', 'efsel', 'op-var']) document.addEventListener('change', e => { if (e.target.id === id) setTimeout(filtersToAddress); });
 for (const ev of ['change', 'click']) document.addEventListener(ev, e => { if (e.target.closest && e.target.closest('#side')) setTimeout(countFilters); });
