@@ -3,7 +3,7 @@
  "seed": 2026,
  "edition": "2026-11",
  "varied": "technology and data weights x0.5-1.5; log-scale data goals up to 10x either way, the benchmark goal x0.5-1.5; floor 0.025-0.075",
- "nothing_recorded": 951,
+ "nothing_recorded": 987,
  "bands": [
   {
    "ranks": "1–60",
@@ -19,21 +19,21 @@
   },
   {
    "ranks": "201–1,000",
-   "languages": 800,
+   "languages": 801,
    "median_range": 285,
-   "within_10pct": 0.152
+   "within_10pct": 0.151
   },
   {
    "ranks": "1,001 and below",
-   "languages": 4914,
-   "median_range": 418,
-   "within_10pct": 0.548
+   "languages": 4970,
+   "median_range": 417,
+   "within_10pct": 0.552
   }
  ],
  "scenarios": [
   {
    "label": "Voice assistants at full weight",
-   "spearman": 0.9948,
+   "spearman": 0.9949,
    "moved_10_in_top_300": 1,
    "largest": [
     {
@@ -97,7 +97,7 @@
   },
   {
    "label": "Every technology weighted equally",
-   "spearman": 0.9966,
+   "spearman": 0.9967,
    "moved_10_in_top_300": 12,
    "largest": [
     {
@@ -143,7 +143,7 @@
   {
    "provider": "microsoft",
    "services": 11,
-   "spearman": 0.9955,
+   "spearman": 0.9956,
    "moved_10_in_top_300": 44,
    "largest": {
     "name": "Inuktitut",
@@ -176,7 +176,7 @@
   {
    "provider": "google",
    "services": 10,
-   "spearman": 0.9941,
+   "spearman": 0.9942,
    "moved_10_in_top_300": 42,
    "largest": {
     "name": "Ndau",
