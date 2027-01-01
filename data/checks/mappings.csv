@@ -1233,7 +1233,7 @@ cldr,code,ba,ba,code
 cldr,code,bal-Latn,bcc,"macrolanguage, to its most-spoken member, shortened to bal"
 cldr,code,bas,bas,code
 cldr,code,be,be,code
-cldr,code,be-tarask,be,"code, shortened to be"
+cldr,code,be-tarask,be,crosswalk.csv
 cldr,code,bem,bem,code
 cldr,code,bez,bez,code
 cldr,code,bg,bg,code
@@ -2268,7 +2268,7 @@ corpuscrawler,code,bch,bch,code
 corpuscrawler,code,bcw,bcw,code
 corpuscrawler,code,bdd,bdd,code
 corpuscrawler,code,be,be,code
-corpuscrawler,code,be-tarask,be,"code, shortened to be"
+corpuscrawler,code,be-tarask,be,crosswalk.csv
 corpuscrawler,code,bef,bef,code
 corpuscrawler,code,bep,bep,code
 corpuscrawler,code,bex,bex,code
@@ -2670,7 +2670,7 @@ corpuscrawler,code,kyu,kyu,code
 corpuscrawler,code,kyz,kyz,code
 corpuscrawler,code,kze,kze,code
 corpuscrawler,code,kzf,kzf,code
-corpuscrawler,code,kzj,,not matched
+corpuscrawler,code,kzj,dtp,crosswalk.csv
 corpuscrawler,code,la,la,code
 corpuscrawler,code,laj,laj,code
 corpuscrawler,code,las,las,code
@@ -3314,25 +3314,6 @@ deepl,code,zu,zu,code
 docs_vendors,code,af,af,code
 docs_vendors,code,am,am,code
 docs_vendors,code,ar,ar,code
-docs_vendors,code,ar-ae,ar,"code, shortened to ar"
-docs_vendors,code,ar-bh,ar,"code, shortened to ar"
-docs_vendors,code,ar-dz,ar,"code, shortened to ar"
-docs_vendors,code,ar-eg,ar,"code, shortened to ar"
-docs_vendors,code,ar-il,ar,"code, shortened to ar"
-docs_vendors,code,ar-iq,ar,"code, shortened to ar"
-docs_vendors,code,ar-jo,ar,"code, shortened to ar"
-docs_vendors,code,ar-kw,ar,"code, shortened to ar"
-docs_vendors,code,ar-lb,ar,"code, shortened to ar"
-docs_vendors,code,ar-ly,ar,"code, shortened to ar"
-docs_vendors,code,ar-ma,ar,"code, shortened to ar"
-docs_vendors,code,ar-mr,ar,"code, shortened to ar"
-docs_vendors,code,ar-om,ar,"code, shortened to ar"
-docs_vendors,code,ar-ps,ar,"code, shortened to ar"
-docs_vendors,code,ar-qa,ar,"code, shortened to ar"
-docs_vendors,code,ar-sd,ar,"code, shortened to ar"
-docs_vendors,code,ar-sy,ar,"code, shortened to ar"
-docs_vendors,code,ar-td,ar,"code, shortened to ar"
-docs_vendors,code,ar-tn,ar,"code, shortened to ar"
 docs_vendors,code,as,as,code
 docs_vendors,code,az,az,code
 docs_vendors,code,be,be,code
@@ -3348,7 +3329,6 @@ docs_vendors,code,es,es,code
 docs_vendors,code,et,et,code
 docs_vendors,code,eu,eu,code
 docs_vendors,code,fa,fa,code
-docs_vendors,code,fa-af,prs,crosswalk.csv
 docs_vendors,code,fi,fi,code
 docs_vendors,code,fil,fil,code
 docs_vendors,code,fr,fr,code
@@ -17269,12 +17249,12 @@ hf_models,code,aap,aap,code
 hf_models,code,aar,aa,ISO 639-3 code
 hf_models,code,aas,aas,code
 hf_models,code,aau,aau,code
+hf_models,code,aav,,not matched
 hf_models,code,aaw,aaw,code
 hf_models,code,aaz,aaz,code
 hf_models,code,ab,ab,code
 hf_models,code,aba,aba,code
 hf_models,code,abb,abb,code
-hf_models,code,abc,abc,code
 hf_models,code,abh,abh,code
 hf_models,code,abi,abi,code
 hf_models,code,abk,ab,ISO 639-3 code
@@ -17302,7 +17282,6 @@ hf_models,code,acn,acn,code
 hf_models,code,acp,acp,code
 hf_models,code,acq,acq,code
 hf_models,code,acr,acr,code
-hf_models,code,act,act,code
 hf_models,code,acu,acu,code
 hf_models,code,acv,acv,code
 hf_models,code,acw,acw,code
@@ -17310,7 +17289,6 @@ hf_models,code,acx,acx,code
 hf_models,code,acy,acy,code
 hf_models,code,acz,acz,code
 hf_models,code,ada,ada,code
-hf_models,code,adb,adb,code
 hf_models,code,add,add,code
 hf_models,code,ade,ade,code
 hf_models,code,adf,adf,code
@@ -17321,7 +17299,6 @@ hf_models,code,adl,adl,code
 hf_models,code,adn,adn,code
 hf_models,code,ado,ado,code
 hf_models,code,adq,adq,code
-hf_models,code,adr,adr,code
 hf_models,code,adu,adu,code
 hf_models,code,adx,adx,code
 hf_models,code,ady,ady,code
@@ -17332,7 +17309,6 @@ hf_models,code,aec,aec,code
 hf_models,code,aee,aee,code
 hf_models,code,ael,ael,code
 hf_models,code,aer,aer,code
-hf_models,code,aes,aes,code
 hf_models,code,aeu,aeu,code
 hf_models,code,aey,aey,code
 hf_models,code,aez,aez,code
@@ -17342,11 +17318,9 @@ hf_models,code,afb,afb,code
 hf_models,code,afe,afe,code
 hf_models,code,afh,,not matched
 hf_models,code,afi,afi,code
-hf_models,code,afk,afk,code
 hf_models,code,afn,afn,code
 hf_models,code,afo,afo,code
 hf_models,code,afr,af,ISO 639-3 code
-hf_models,code,aft,aft,code
 hf_models,code,afu,afu,code
 hf_models,code,afz,afz,code
 hf_models,code,agb,agb,code
@@ -17377,13 +17351,12 @@ hf_models,code,ahk,ahk,code
 hf_models,code,ahl,ahl,code
 hf_models,code,ahm,ahm,code
 hf_models,code,ahn,ahn,code
+hf_models,code,aho,aho,code
 hf_models,code,ahp,ahp,code
 hf_models,code,ahr,ahr,code
 hf_models,code,ahs,ahs,code
 hf_models,code,ai,,not matched
 hf_models,code,aia,aia,code
-hf_models,code,aic,aic,code
-hf_models,code,aid,aid,code
 hf_models,code,aif,aif,code
 hf_models,code,aii,aii,code
 hf_models,code,aik,aik,code
@@ -17424,7 +17397,6 @@ hf_models,code,ald,ald,code
 hf_models,code,ale,ale,code
 hf_models,code,alf,alf,code
 hf_models,code,alh,alh,code
-hf_models,code,ali,ali,code
 hf_models,code,alj,alj,code
 hf_models,code,alk,alk,code
 hf_models,code,all,all,code
@@ -17445,12 +17417,10 @@ hf_models,code,amb,amb,code
 hf_models,code,amc,amc,code
 hf_models,code,ame,ame,code
 hf_models,code,amf,amf,code
-hf_models,code,amg,amg,code
 hf_models,code,amh,am,ISO 639-3 code
 hf_models,code,ami,ami,code
 hf_models,code,amj,amj,code
 hf_models,code,amk,amk,code
-hf_models,code,aml,aml,code
 hf_models,code,amm,amm,code
 hf_models,code,amn,amn,code
 hf_models,code,amo,amo,code
@@ -17461,9 +17431,9 @@ hf_models,code,amu,amu,code
 hf_models,code,amx,amx,code
 hf_models,code,an,an,code
 hf_models,code,anc,anc,code
-hf_models,code,ane,ane,code
 hf_models,code,anf,anf,code
 hf_models,code,ang,,not matched
+hf_models,code,anh,anh,code
 hf_models,code,anj,anj,code
 hf_models,code,ank,ank,code
 hf_models,code,anl,anl,code
@@ -17472,7 +17442,6 @@ hf_models,code,ann,ann,code
 hf_models,code,ano,ano,code
 hf_models,code,anp,anp,code
 hf_models,code,anr,anr,code
-hf_models,code,ant,ant,code
 hf_models,code,anu,anu,code
 hf_models,code,anv,anv,code
 hf_models,code,anw,anw,code
@@ -17488,18 +17457,15 @@ hf_models,code,aoj,aoj,code
 hf_models,code,aol,aol,code
 hf_models,code,aom,aom,code
 hf_models,code,aon,aon,code
-hf_models,code,aos,aos,code
 hf_models,code,aot,aot,code
 hf_models,code,aoz,aoz,code
 hf_models,code,apb,apb,code
 hf_models,code,apc,apc,code
 hf_models,code,apd,apd,code
 hf_models,code,ape,ape,code
-hf_models,code,api,api,code
 hf_models,code,apj,apj,code
 hf_models,code,apm,apm,code
 hf_models,code,apn,apn,code
-hf_models,code,apo,apo,code
 hf_models,code,app,app,code
 hf_models,code,apr,apr,code
 hf_models,code,apt,apt,code
@@ -17520,7 +17486,6 @@ hf_models,code,arc,,not matched
 hf_models,code,are,are,code
 hf_models,code,arg,an,ISO 639-3 code
 hf_models,code,arh,arh,code
-hf_models,code,ari,ari,code
 hf_models,code,arl,arl,code
 hf_models,code,arn,arn,code
 hf_models,code,aro,aro,code
@@ -17528,6 +17493,7 @@ hf_models,code,arp,arp,code
 hf_models,code,arq,arq,code
 hf_models,code,arr,arr,code
 hf_models,code,ars,ars,code
+hf_models,code,art,,not matched
 hf_models,code,arv,arv,code
 hf_models,code,arw,arw,code
 hf_models,code,arx,arx,code
@@ -17541,9 +17507,7 @@ hf_models,code,asg,asg,code
 hf_models,code,asi,asi,code
 hf_models,code,asj,asj,code
 hf_models,code,ask,ask,code
-hf_models,code,asl,asl,code
 hf_models,code,asm,as,ISO 639-3 code
-hf_models,code,asn,asn,code
 hf_models,code,aso,aso,code
 hf_models,code,asr,asr,code
 hf_models,code,ass,ass,code
@@ -17553,7 +17517,6 @@ hf_models,code,asv,asv,code
 hf_models,code,asy,asy,code
 hf_models,code,ata,ata,code
 hf_models,code,atb,atb,code
-hf_models,code,atc,atc,code
 hf_models,code,atd,atd,code
 hf_models,code,atg,atg,code
 hf_models,code,ati,ati,code
@@ -17562,12 +17525,10 @@ hf_models,code,atk,atk,code
 hf_models,code,ato,ato,code
 hf_models,code,atp,atp,code
 hf_models,code,atq,atq,code
-hf_models,code,atr,atr,code
 hf_models,code,ats,ats,code
 hf_models,code,att,att,code
 hf_models,code,atu,atu,code
 hf_models,code,atv,atv,code
-hf_models,code,atx,atx,code
 hf_models,code,aty,aty,code
 hf_models,code,auc,auc,code
 hf_models,code,aug,aug,code
@@ -17585,6 +17546,7 @@ hf_models,code,auy,auy,code
 hf_models,code,av,av,code
 hf_models,code,ava,av,ISO 639-3 code
 hf_models,code,avd,avd,code
+hf_models,code,ave,,not matched
 hf_models,code,avi,avi,code
 hf_models,code,avk,,not matched
 hf_models,code,avl,avl,code
@@ -17598,18 +17560,14 @@ hf_models,code,awc,awc,code
 hf_models,code,awe,awe,code
 hf_models,code,awi,awi,code
 hf_models,code,awk,awk,code
-hf_models,code,awm,awm,code
 hf_models,code,awn,awn,code
 hf_models,code,awo,awo,code
-hf_models,code,awr,awr,code
-hf_models,code,aws,aws,code
 hf_models,code,awu,awu,code
 hf_models,code,aww,aww,code
 hf_models,code,awx,awx,code
-hf_models,code,axe,axe,code
 hf_models,code,axk,axk,code
+hf_models,code,axm,,not matched
 hf_models,code,ay,ay,code
-hf_models,code,aya,aya,code
 hf_models,code,ayb,ayb,code
 hf_models,code,aye,aye,code
 hf_models,code,ayg,ayg,code
@@ -17638,7 +17596,6 @@ hf_models,code,ba,ba,code
 hf_models,code,baa,baa,code
 hf_models,code,bab,bab,code
 hf_models,code,bac,bac,code
-hf_models,code,bae,bae,code
 hf_models,code,baf,baf,code
 hf_models,code,bag,bag,code
 hf_models,code,bah,bah,code
@@ -17650,6 +17607,7 @@ hf_models,code,bao,bao,code
 hf_models,code,bap,bap,code
 hf_models,code,bar,bar,code
 hf_models,code,bas,bas,code
+hf_models,code,bat,,not matched
 hf_models,code,bau,bau,code
 hf_models,code,bav,bav,code
 hf_models,code,baw,baw,code
@@ -17679,7 +17637,6 @@ hf_models,code,bby,bby,code
 hf_models,code,bca,bca,code
 hf_models,code,bcb,bcb,code
 hf_models,code,bcc,bcc,code
-hf_models,code,bcd,bcd,code
 hf_models,code,bce,bce,code
 hf_models,code,bcf,bcf,code
 hf_models,code,bcg,bcg,code
@@ -17771,7 +17728,6 @@ hf_models,code,bgf,bgf,code
 hf_models,code,bgg,bgg,code
 hf_models,code,bgi,bgi,code
 hf_models,code,bgj,bgj,code
-hf_models,code,bgl,bgl,code
 hf_models,code,bgn,bgn,code
 hf_models,code,bgo,bgo,code
 hf_models,code,bgp,bgp,code
@@ -17808,7 +17764,6 @@ hf_models,code,bhz,bhz,code
 hf_models,code,bi,bi,code
 hf_models,code,bib,bib,code
 hf_models,code,bid,bid,code
-hf_models,code,bie,bie,code
 hf_models,code,bif,bif,code
 hf_models,code,big,big,code
 hf_models,code,bih,,not matched
@@ -17850,6 +17805,7 @@ hf_models,code,bkd,bkd,code
 hf_models,code,bkf,bkf,code
 hf_models,code,bkg,bkg,code
 hf_models,code,bkh,bkh,code
+hf_models,code,bki,bki,code
 hf_models,code,bkj,bkj,code
 hf_models,code,bkk,bkk,code
 hf_models,code,bkl,bkl,code
@@ -17868,7 +17824,6 @@ hf_models,code,bky,bky,code
 hf_models,code,bla,bla,code
 hf_models,code,blb,blb,code
 hf_models,code,blc,blc,code
-hf_models,code,bld,bld,code
 hf_models,code,ble,ble,code
 hf_models,code,blf,blf,code
 hf_models,code,blh,blh,code
@@ -17901,13 +17856,10 @@ hf_models,code,bmo,bmo,code
 hf_models,code,bmq,bmq,code
 hf_models,code,bmr,bmr,code
 hf_models,code,bms,bms,code
-hf_models,code,bmt,bmt,code
 hf_models,code,bmu,bmu,code
 hf_models,code,bmv,bmv,code
 hf_models,code,bmw,bmw,code
 hf_models,code,bn,bn,code
-hf_models,code,bnb,bnb,code
-hf_models,code,bne,bne,code
 hf_models,code,bng,bng,code
 hf_models,code,bni,bni,code
 hf_models,code,bnj,bnj,code
@@ -17949,11 +17901,9 @@ hf_models,code,bpd,bpd,code
 hf_models,code,bpe,bpe,code
 hf_models,code,bpj,bpj,code
 hf_models,code,bpn,bpn,code
-hf_models,code,bpo,bpo,code
 hf_models,code,bpp,bpp,code
 hf_models,code,bpr,bpr,code
 hf_models,code,bps,bps,code
-hf_models,code,bpt,bpt,code
 hf_models,code,bpu,bpu,code
 hf_models,code,bpv,bpv,code
 hf_models,code,bpw,bpw,code
@@ -17992,7 +17942,6 @@ hf_models,code,bri,bri,code
 hf_models,code,brj,brj,code
 hf_models,code,brl,brl,code
 hf_models,code,brm,brm,code
-hf_models,code,bro,bro,code
 hf_models,code,brp,brp,code
 hf_models,code,brq,brq,code
 hf_models,code,brr,brr,code
@@ -18001,7 +17950,6 @@ hf_models,code,bru,bru,code
 hf_models,code,brv,brv,code
 hf_models,code,brx,brx,code
 hf_models,code,bs,bs,code
-hf_models,code,bsa,bsa,code
 hf_models,code,bsb,bsb,code
 hf_models,code,bsc,bsc,code
 hf_models,code,bse,bse,code
@@ -18030,10 +17978,8 @@ hf_models,code,btf,btf,code
 hf_models,code,btg,btg,code
 hf_models,code,bth,bth,code
 hf_models,code,bti,bti,code
-hf_models,code,btk,,not matched
 hf_models,code,btm,btm,code
 hf_models,code,bto,bto,code
-hf_models,code,btp,btp,code
 hf_models,code,bts,bts,code
 hf_models,code,btt,btt,code
 hf_models,code,btu,btu,code
@@ -18140,9 +18086,7 @@ hf_models,code,bzi,bzi,code
 hf_models,code,bzj,bzj,code
 hf_models,code,bzk,bzk,code
 hf_models,code,bzm,bzm,code
-hf_models,code,bzn,bzn,code
 hf_models,code,bzo,bzo,code
-hf_models,code,bzp,bzp,code
 hf_models,code,bzt,,not matched
 hf_models,code,bzu,bzu,code
 hf_models,code,bzv,bzv,code
@@ -18154,12 +18098,10 @@ hf_models,code,ca,ca,code
 hf_models,code,caa,caa,code
 hf_models,code,cab,cab,code
 hf_models,code,cac,cac,code
-hf_models,code,cad,cad,code
 hf_models,code,cae,cae,code
 hf_models,code,caf,caf,code
 hf_models,code,cag,cag,code
 hf_models,code,cak,cak,code
-hf_models,code,cam,cam,code
 hf_models,code,can,can,code
 hf_models,code,cao,cao,code
 hf_models,code,cap,cap,code
@@ -18167,6 +18109,7 @@ hf_models,code,caq,caq,code
 hf_models,code,car,car,code
 hf_models,code,cas,cas,code
 hf_models,code,cat,ca,ISO 639-3 code
+hf_models,code,cau,,not matched
 hf_models,code,cav,cav,code
 hf_models,code,cax,cax,code
 hf_models,code,cay,cay,code
@@ -18186,7 +18129,6 @@ hf_models,code,cbt,cbt,code
 hf_models,code,cbu,cbu,code
 hf_models,code,cbv,cbv,code
 hf_models,code,cc,,not matched
-hf_models,code,ccc,ccc,code
 hf_models,code,cce,cce,code
 hf_models,code,ccg,ccg,code
 hf_models,code,cch,cch,code
@@ -18194,7 +18136,7 @@ hf_models,code,ccj,ccj,code
 hf_models,code,ccl,ccl,code
 hf_models,code,cco,cco,code
 hf_models,code,ccp,ccp,code
-hf_models,code,cda,cda,code
+hf_models,code,ccs,,not matched
 hf_models,code,cde,cde,code
 hf_models,code,cdf,cdf,code
 hf_models,code,cdh,cdh,code
@@ -18209,6 +18151,7 @@ hf_models,code,ce,ce,code
 hf_models,code,ceb,ceb,code
 hf_models,code,ceg,ceg,code
 hf_models,code,cek,cek,code
+hf_models,code,cel,,not matched
 hf_models,code,cen,cen,code
 hf_models,code,ces,cs,ISO 639-3 code
 hf_models,code,cet,cet,code
@@ -18244,11 +18187,9 @@ hf_models,code,chy,chy,code
 hf_models,code,chz,chz,code
 hf_models,code,cia,cia,code
 hf_models,code,cib,cib,code
-hf_models,code,cid,cid,code
 hf_models,code,cie,cie,code
 hf_models,code,cih,cih,code
 hf_models,code,cik,cik,code
-hf_models,code,cim,cim,code
 hf_models,code,cin,cin,code
 hf_models,code,ciw,ciw,code
 hf_models,code,cja,cja,code
@@ -18280,7 +18221,6 @@ hf_models,code,cli,cli,code
 hf_models,code,clj,clj,code
 hf_models,code,clk,clk,code
 hf_models,code,cll,cll,code
-hf_models,code,clm,clm,code
 hf_models,code,clo,clo,code
 hf_models,code,clt,clt,code
 hf_models,code,clu,clu,code
@@ -18292,6 +18232,7 @@ hf_models,code,cmn,cmn,code
 hf_models,code,cmo,cmo,code
 hf_models,code,cmr,cmr,code
 hf_models,code,cmt,cmt,code
+hf_models,code,cn,,not matched
 hf_models,code,cna,cna,code
 hf_models,code,cnb,cnb,code
 hf_models,code,cnc,cnc,code
@@ -18299,7 +18240,6 @@ hf_models,code,cnh,cnh,code
 hf_models,code,cni,cni,code
 hf_models,code,cnk,cnk,code
 hf_models,code,cnl,cnl,code
-hf_models,code,cno,cno,code
 hf_models,code,cnq,cnq,code
 hf_models,code,cnr,cnr,code
 hf_models,code,cns,cns,code
@@ -18316,22 +18256,21 @@ hf_models,code,cog,cog,code
 hf_models,code,coh,coh,code
 hf_models,code,coj,coj,code
 hf_models,code,cok,cok,code
-hf_models,code,col,col,code
 hf_models,code,com,com,code
 hf_models,code,con,con,code
 hf_models,code,cop,cop,code
-hf_models,code,coq,coq,code
 hf_models,code,cor,kw,ISO 639-3 code
 hf_models,code,cos,co,ISO 639-3 code
 hf_models,code,cot,cot,code
 hf_models,code,cou,cou,code
 hf_models,code,cov,cov,code
-hf_models,code,cow,cow,code
 hf_models,code,cox,cox,code
 hf_models,code,coz,coz,code
 hf_models,code,cpa,cpa,code
 hf_models,code,cpb,cpb,code
 hf_models,code,cpc,cpc,code
+hf_models,code,cpf,,not matched
+hf_models,code,cpg,cpg,code
 hf_models,code,cpn,cpn,code
 hf_models,code,cpo,cpo,code
 hf_models,code,cpu,cpu,code
@@ -18341,9 +18280,7 @@ hf_models,code,cqd,cqd,code
 hf_models,code,cr,cr,code
 hf_models,code,cra,cra,code
 hf_models,code,crc,crc,code
-hf_models,code,crd,crd,code
 hf_models,code,cre,cr,ISO 639-3 code
-hf_models,code,crf,crf,code
 hf_models,code,crh,crh,code
 hf_models,code,cri,cri,code
 hf_models,code,crj,crj,code
@@ -18364,19 +18301,16 @@ hf_models,code,csa,csa,code
 hf_models,code,csb,csb,code
 hf_models,code,csh,csh,code
 hf_models,code,csk,csk,code
-hf_models,code,csm,csm,code
 hf_models,code,cso,cso,code
-hf_models,code,css,css,code
-hf_models,code,csv,csv,code
 hf_models,code,csw,csw,code
 hf_models,code,csy,csy,code
 hf_models,code,cta,cta,code
-hf_models,code,ctc,ctc,code
 hf_models,code,ctd,ctd,code
 hf_models,code,cte,cte,code
 hf_models,code,ctg,ctg,code
+hf_models,code,cth,cth,code
 hf_models,code,ctl,ctl,code
-hf_models,code,ctm,ctm,code
+hf_models,code,ctn,ctn,code
 hf_models,code,cto,cto,code
 hf_models,code,ctp,ctp,code
 hf_models,code,ctt,ctt,code
@@ -18414,7 +18348,6 @@ hf_models,code,czn,czn,code
 hf_models,code,czt,czt,code
 hf_models,code,da,da,code
 hf_models,code,daa,daa,code
-hf_models,code,dac,dac,code
 hf_models,code,dad,dad,code
 hf_models,code,dae,dae,code
 hf_models,code,daf,dnj,crosswalk.csv
@@ -18435,7 +18368,6 @@ hf_models,code,dax,dax,code
 hf_models,code,dba,dba,code
 hf_models,code,dbb,dbb,code
 hf_models,code,dbd,dbd,code
-hf_models,code,dbf,dbf,code
 hf_models,code,dbg,dbg,code
 hf_models,code,dbi,dbi,code
 hf_models,code,dbj,dbj,code
@@ -18458,7 +18390,6 @@ hf_models,code,ddg,ddg,code
 hf_models,code,ddn,ddn,code
 hf_models,code,dds,dds,code
 hf_models,code,de,de,code
-hf_models,code,dec,dec,code
 hf_models,code,ded,ded,code
 hf_models,code,dee,dee,code
 hf_models,code,def,def,code
@@ -18470,7 +18401,6 @@ hf_models,code,deq,deq,code
 hf_models,code,der,der,code
 hf_models,code,des,des,code
 hf_models,code,deu,de,ISO 639-3 code
-hf_models,code,dev,dev,code
 hf_models,code,dez,dez,code
 hf_models,code,dga,dga,code
 hf_models,code,dgb,dgb,code
@@ -18481,7 +18411,6 @@ hf_models,code,dgg,dgg,code
 hf_models,code,dgh,dgh,code
 hf_models,code,dgi,dgi,code
 hf_models,code,dgk,dgk,code
-hf_models,code,dgl,dgl,code
 hf_models,code,dgo,dgo,code
 hf_models,code,dgr,dgr,code
 hf_models,code,dgs,dgs,code
@@ -18500,6 +18429,7 @@ hf_models,code,dia,dia,code
 hf_models,code,dib,dib,code
 hf_models,code,dic,dic,code
 hf_models,code,did,did,code
+hf_models,code,dif,dif,code
 hf_models,code,dig,dig,code
 hf_models,code,dih,dih,code
 hf_models,code,dii,dii,code
@@ -18516,11 +18446,9 @@ hf_models,code,dis,dis,code
 hf_models,code,diu,diu,code
 hf_models,code,div,dv,ISO 639-3 code
 hf_models,code,diw,diw,code
-hf_models,code,diy,diy,code
 hf_models,code,diz,diz,code
 hf_models,code,djc,djc,code
 hf_models,code,dje,dje,code
-hf_models,code,dji,dji,code
 hf_models,code,djk,djk,code
 hf_models,code,djm,djm,code
 hf_models,code,djn,djn,code
@@ -18531,12 +18459,11 @@ hf_models,code,dka,dka,code
 hf_models,code,dkg,dkg,code
 hf_models,code,dks,dks,code
 hf_models,code,dkx,dkx,code
+hf_models,code,dlg,dlg,code
 hf_models,code,dlk,dlk,code
-hf_models,code,dlm,dlm,code
 hf_models,code,dln,dln,code
 hf_models,code,dma,dma,code
 hf_models,code,dmb,dmb,code
-hf_models,code,dmd,dmd,code
 hf_models,code,dme,dme,code
 hf_models,code,dmf,dmf,code
 hf_models,code,dmg,dmg,code
@@ -18546,7 +18473,6 @@ hf_models,code,dmm,dmm,code
 hf_models,code,dmo,dmo,code
 hf_models,code,dmr,dmr,code
 hf_models,code,dms,dms,code
-hf_models,code,dmv,dmv,code
 hf_models,code,dmw,dmw,code
 hf_models,code,dmx,dmx,code
 hf_models,code,dna,dna,code
@@ -18558,11 +18484,11 @@ hf_models,code,dnj,dnj,code
 hf_models,code,dnn,dnn,code
 hf_models,code,dno,dno,code
 hf_models,code,dnt,dnt,code
+hf_models,code,dnv,dnv,code
 hf_models,code,dnw,dnw,code
 hf_models,code,dny,dny,code
 hf_models,code,doa,doa,code
 hf_models,code,dob,dob,code
-hf_models,code,doc,doc,code
 hf_models,code,doe,doe,code
 hf_models,code,dof,dof,code
 hf_models,code,doh,doh,code
@@ -18577,9 +18503,7 @@ hf_models,code,dow,dow,code
 hf_models,code,dox,dox,code
 hf_models,code,doy,doy,code
 hf_models,code,doz,doz,code
-hf_models,code,dpp,dpp,code
 hf_models,code,dra,,not matched
-hf_models,code,drc,drc,code
 hf_models,code,drd,drd,code
 hf_models,code,dre,dre,code
 hf_models,code,drg,drg,code
@@ -18649,13 +18573,13 @@ hf_models,code,dzg,dzg,code
 hf_models,code,dzl,dzl,code
 hf_models,code,dzn,dzn,code
 hf_models,code,dzo,dz,ISO 639-3 code
-hf_models,code,ebc,ebc,code
 hf_models,code,ebg,ebg,code
 hf_models,code,ebi,,not matched
 hf_models,code,ebk,ebk,code
 hf_models,code,ebo,ebo,code
 hf_models,code,ebr,ebr,code
 hf_models,code,ebu,ebu,code
+hf_models,code,ecy,,not matched
 hf_models,code,ee,ee,code
 hf_models,code,efa,efa,code
 hf_models,code,efe,efe,code
@@ -18716,7 +18640,6 @@ hf_models,code,eo,eo,code
 hf_models,code,eot,eot,code
 hf_models,code,epi,epi,code
 hf_models,code,epo,eo,ISO 639-3 code
-hf_models,code,era,era,code
 hf_models,code,erg,erg,code
 hf_models,code,erh,erh,code
 hf_models,code,eri,eri,code
@@ -18729,6 +18652,7 @@ hf_models,code,esh,esh,code
 hf_models,code,esi,esi,code
 hf_models,code,esk,esk,code
 hf_models,code,esm,esm,code
+hf_models,code,esp,,not matched
 hf_models,code,ess,ess,code
 hf_models,code,est,et,ISO 639-3 code
 hf_models,code,esu,esu,code
@@ -18738,6 +18662,7 @@ hf_models,code,etn,etn,code
 hf_models,code,eto,eto,code
 hf_models,code,etr,etr,code
 hf_models,code,ets,ets,code
+hf_models,code,ett,,not matched
 hf_models,code,etu,etu,code
 hf_models,code,etx,etx,code
 hf_models,code,eu,eu,code
@@ -18768,7 +18693,6 @@ hf_models,code,far,far,code
 hf_models,code,fas,fa,ISO 639-3 code
 hf_models,code,fat,fat,code
 hf_models,code,fay,fay,code
-hf_models,code,fbl,fbl,code
 hf_models,code,fer,fer,code
 hf_models,code,ff,ff,code
 hf_models,code,ffm,ffm,code
@@ -18800,7 +18724,6 @@ hf_models,code,foi,foi,code
 hf_models,code,fom,fom,code
 hf_models,code,fon,fon,code
 hf_models,code,for,for,code
-hf_models,code,fos,fos,code
 hf_models,code,fpe,fpe,code
 hf_models,code,fqs,fqs,code
 hf_models,code,fr,fr,code
@@ -18813,6 +18736,7 @@ hf_models,code,frp,frp,code
 hf_models,code,frr,frr,code
 hf_models,code,frs,frs,code
 hf_models,code,fry,fy,ISO 639-3 code
+hf_models,code,fsl,,not matched
 hf_models,code,fub,fub,code
 hf_models,code,fuc,fuc,code
 hf_models,code,fud,fud,code
@@ -18835,7 +18759,6 @@ hf_models,code,fy,fy,code
 hf_models,code,ga,ga,code
 hf_models,code,gaa,gaa,code
 hf_models,code,gab,gab,code
-hf_models,code,gac,gac,code
 hf_models,code,gad,gad,code
 hf_models,code,gae,gae,code
 hf_models,code,gaf,gaf,code
@@ -18846,15 +18769,12 @@ hf_models,code,gaj,gaj,code
 hf_models,code,gal,gal,code
 hf_models,code,gam,gam,code
 hf_models,code,gan,gan,code
-hf_models,code,gap,gap,code
 hf_models,code,gaq,gaq,code
 hf_models,code,gar,gar,code
 hf_models,code,gas,gas,code
-hf_models,code,gat,gat,code
 hf_models,code,gau,gau,code
 hf_models,code,gaw,gaw,code
 hf_models,code,gax,gax,code
-hf_models,code,gay,gay,code
 hf_models,code,gaz,om,member scored with its macrolanguage
 hf_models,code,gba,gya,"macrolanguage, to its most-spoken member"
 hf_models,code,gbe,gbe,code
@@ -18879,7 +18799,6 @@ hf_models,code,gcd,gcd,code
 hf_models,code,gcf,gcf,code
 hf_models,code,gcn,gcn,code
 hf_models,code,gcr,gcr,code
-hf_models,code,gct,gct,code
 hf_models,code,gd,gd,code
 hf_models,code,gdb,gdb,code
 hf_models,code,gde,gde,code
@@ -18898,6 +18817,7 @@ hf_models,code,gea,gea,code
 hf_models,code,geb,geb,code
 hf_models,code,gec,gec,code
 hf_models,code,ged,ged,code
+hf_models,code,gef,gef,code
 hf_models,code,geg,geg,code
 hf_models,code,gej,gej,code
 hf_models,code,gek,gek,code
@@ -18917,6 +18837,7 @@ hf_models,code,ggb,ggb,code
 hf_models,code,ggg,ggg,code
 hf_models,code,ggu,ggu,code
 hf_models,code,ggw,ggw,code
+hf_models,code,ghc,,not matched
 hf_models,code,ghe,ghe,code
 hf_models,code,ghk,ghk,code
 hf_models,code,ghl,ghl,code
@@ -18932,7 +18853,6 @@ hf_models,code,gig,gig,code
 hf_models,code,gii,gii,code
 hf_models,code,gil,gil,code
 hf_models,code,gim,gim,code
-hf_models,code,gir,gir,code
 hf_models,code,gis,gis,code
 hf_models,code,git,git,code
 hf_models,code,giw,giw,code
@@ -18941,7 +18861,6 @@ hf_models,code,giz,giz,code
 hf_models,code,gjk,gjk,code
 hf_models,code,gjn,gjn,code
 hf_models,code,gju,gju,code
-hf_models,code,gkd,gkd,code
 hf_models,code,gke,gke,code
 hf_models,code,gkn,gkn,code
 hf_models,code,gkp,gkp,code
@@ -18970,6 +18889,7 @@ hf_models,code,gmq,,not matched
 hf_models,code,gmv,gmv,code
 hf_models,code,gmw,,not matched
 hf_models,code,gmx,gmx,code
+hf_models,code,gmy,,not matched
 hf_models,code,gmz,gmz,code
 hf_models,code,gn,gn,code
 hf_models,code,gna,gna,code
@@ -19019,7 +18939,7 @@ hf_models,code,grd,grd,code
 hf_models,code,grh,grh,code
 hf_models,code,gri,gri,code
 hf_models,code,grj,grj,code
-hf_models,code,grm,grm,code
+hf_models,code,grk,,not matched
 hf_models,code,grn,gn,ISO 639-3 code
 hf_models,code,gro,gro,code
 hf_models,code,grs,grs,code
@@ -19031,7 +18951,6 @@ hf_models,code,gry,gry,code
 hf_models,code,gsl,gsl,code
 hf_models,code,gso,gso,code
 hf_models,code,gsw,gsw,code
-hf_models,code,gta,gta,code
 hf_models,code,gu,gu,code
 hf_models,code,gua,gua,code
 hf_models,code,gub,gub,code
@@ -19101,7 +19020,6 @@ hf_models,code,hah,hah,code
 hf_models,code,haj,haj,code
 hf_models,code,hak,hak,code
 hf_models,code,hal,hal,code
-hf_models,code,ham,ham,code
 hf_models,code,han,han,code
 hf_models,code,hao,hao,code
 hf_models,code,hap,hap,code
@@ -19154,15 +19072,13 @@ hf_models,code,hkk,hkk,code
 hf_models,code,hla,hla,code
 hf_models,code,hlb,hlb,code
 hf_models,code,hld,hld,code
-hf_models,code,hle,hle,code
 hf_models,code,hlt,hlt,code
+hf_models,code,hlu,,not matched
 hf_models,code,hmb,hmb,code
 hf_models,code,hmd,hmd,code
 hf_models,code,hmg,hmg,code
-hf_models,code,hmi,hmi,code
 hf_models,code,hmj,hmj,code
 hf_models,code,hml,hml,code
-hf_models,code,hmm,hmm,code
 hf_models,code,hmn,mww,"macrolanguage, to its chosen member"
 hf_models,code,hmo,ho,ISO 639-3 code
 hf_models,code,hmr,hmr,code
@@ -19170,6 +19086,7 @@ hf_models,code,hms,hms,code
 hf_models,code,hmt,hmt,code
 hf_models,code,hmw,hmw,code
 hf_models,code,hmz,hmz,code
+hf_models,code,hn,,not matched
 hf_models,code,hna,hna,code
 hf_models,code,hnd,hnd,code
 hf_models,code,hne,hne,code
@@ -19195,13 +19112,13 @@ hf_models,code,hot,hot,code
 hf_models,code,how,how,code
 hf_models,code,hoy,hoy,code
 hf_models,code,hoz,hoz,code
-hf_models,code,hpo,hpo,code
 hf_models,code,hr,hr,code
 hf_models,code,hra,hra,code
 hf_models,code,hre,hre,code
 hf_models,code,hrm,hrm,code
 hf_models,code,hru,hru,code
 hf_models,code,hrv,hr,ISO 639-3 code
+hf_models,code,hrw,hrw,code
 hf_models,code,hrx,hrx,code
 hf_models,code,hsb,hsb,code
 hf_models,code,hsn,hsn,code
@@ -19341,7 +19258,6 @@ hf_models,code,iru,iru,code
 hf_models,code,irx,irx,code
 hf_models,code,iry,iry,code
 hf_models,code,is,is,code
-hf_models,code,isa,isa,code
 hf_models,code,isd,isd,code
 hf_models,code,ish,ish,code
 hf_models,code,isi,isi,code
@@ -19390,31 +19306,29 @@ hf_models,code,jac,jac,code
 hf_models,code,jad,jad,code
 hf_models,code,jae,jae,code
 hf_models,code,jaf,jaf,code
-hf_models,code,jah,jah,code
 hf_models,code,jak,jak,code
 hf_models,code,jal,jal,code
 hf_models,code,jam,jam,code
-hf_models,code,jan,jan,code
 hf_models,code,jao,jao,code
+hf_models,code,jap,,not matched
 hf_models,code,jaq,jaq,code
 hf_models,code,jat,jat,code
 hf_models,code,jav,jv,ISO 639-3 code
 hf_models,code,jax,jax,code
 hf_models,code,jbj,jbj,code
 hf_models,code,jbm,jbm,code
+hf_models,code,jbn,jbn,code
 hf_models,code,jbo,,not matched
 hf_models,code,jbu,jbu,code
 hf_models,code,jda,jda,code
 hf_models,code,jdg,jdg,code
 hf_models,code,jdt,jdt,code
 hf_models,code,jeb,jeb,code
-hf_models,code,jee,jee,code
 hf_models,code,jeh,jeh,code
 hf_models,code,jei,jei,code
 hf_models,code,jek,jek,code
 hf_models,code,jen,jen,code
 hf_models,code,jer,jer,code
-hf_models,code,jet,jet,code
 hf_models,code,jeu,jeu,code
 hf_models,code,jgb,jgb,code
 hf_models,code,jge,jge,code
@@ -19470,6 +19384,7 @@ hf_models,code,jrr,jrr,code
 hf_models,code,jrt,jrt,code
 hf_models,code,jru,jru,code
 hf_models,code,jub,jub,code
+hf_models,code,juc,juc,code
 hf_models,code,jud,jud,code
 hf_models,code,juh,juh,code
 hf_models,code,juk,juk,code
@@ -19504,6 +19419,7 @@ hf_models,code,kaq,kaq,code
 hf_models,code,kas,ks,ISO 639-3 code
 hf_models,code,kat,ka,ISO 639-3 code
 hf_models,code,kau,kr,ISO 639-3 code
+hf_models,code,kaw,,not matched
 hf_models,code,kay,kay,code
 hf_models,code,kaz,kk,ISO 639-3 code
 hf_models,code,kb,,not matched
@@ -19545,7 +19461,6 @@ hf_models,code,kcv,kcv,code
 hf_models,code,kcw,kcw,code
 hf_models,code,kcx,kcx,code
 hf_models,code,kcz,kcz,code
-hf_models,code,kda,kda,code
 hf_models,code,kdc,kdc,code
 hf_models,code,kdd,kdd,code
 hf_models,code,kde,kde,code
@@ -19705,13 +19620,11 @@ hf_models,code,kl,kl,code
 hf_models,code,kla,kla,code
 hf_models,code,klb,klb,code
 hf_models,code,klc,klc,code
-hf_models,code,kld,kld,code
 hf_models,code,kle,kle,code
 hf_models,code,klf,klf,code
 hf_models,code,klg,klg,code
 hf_models,code,kli,kli,code
 hf_models,code,klk,klk,code
-hf_models,code,klm,klm,code
 hf_models,code,kln,sgc,"macrolanguage, to its most-spoken member"
 hf_models,code,klo,klo,code
 hf_models,code,klq,klq,code
@@ -19797,7 +19710,6 @@ hf_models,code,kpe,xpe,"macrolanguage, to its most-spoken member"
 hf_models,code,kpf,kpf,code
 hf_models,code,kpg,kpg,code
 hf_models,code,kph,kph,code
-hf_models,code,kpi,kpi,code
 hf_models,code,kpj,kpj,code
 hf_models,code,kpk,kpk,code
 hf_models,code,kpl,kpl,code
@@ -19851,7 +19763,6 @@ hf_models,code,krv,krv,code
 hf_models,code,krw,krw,code
 hf_models,code,krx,krx,code
 hf_models,code,ks,ks,code
-hf_models,code,ksa,ksa,code
 hf_models,code,ksb,ksb,code
 hf_models,code,ksc,ksc,code
 hf_models,code,ksd,ksd,code
@@ -19860,7 +19771,6 @@ hf_models,code,ksg,ksg,code
 hf_models,code,ksh,ksh,code
 hf_models,code,ksi,ksi,code
 hf_models,code,ksj,ksj,code
-hf_models,code,ksl,ksl,code
 hf_models,code,ksm,ksm,code
 hf_models,code,ksn,ksn,code
 hf_models,code,kso,kso,code
@@ -19878,12 +19788,10 @@ hf_models,code,ktc,ktc,code
 hf_models,code,ktf,ktf,code
 hf_models,code,kth,kth,code
 hf_models,code,ktj,ktj,code
-hf_models,code,ktl,ktl,code
 hf_models,code,ktm,ktm,code
 hf_models,code,ktn,ktn,code
 hf_models,code,kto,kto,code
 hf_models,code,ktp,ktp,code
-hf_models,code,ktq,ktq,code
 hf_models,code,ktu,ktu,code
 hf_models,code,ktv,ktv,code
 hf_models,code,kty,kty,code
@@ -19916,7 +19824,6 @@ hf_models,code,kvl,kvl,code
 hf_models,code,kvm,kvm,code
 hf_models,code,kvn,kvn,code
 hf_models,code,kvo,kvo,code
-hf_models,code,kvp,kvp,code
 hf_models,code,kvq,kvq,code
 hf_models,code,kvr,kvr,code
 hf_models,code,kvt,kvt,code
@@ -19970,6 +19877,7 @@ hf_models,code,kye,kye,code
 hf_models,code,kyf,kyf,code
 hf_models,code,kyg,kyg,code
 hf_models,code,kyh,kyh,code
+hf_models,code,kyj,kyj,code
 hf_models,code,kyk,kyk,code
 hf_models,code,kym,kym,code
 hf_models,code,kyo,kyo,code
@@ -20008,14 +19916,12 @@ hf_models,code,lam,lam,code
 hf_models,code,lan,lan,code
 hf_models,code,lao,lo,ISO 639-3 code
 hf_models,code,lap,lap,code
-hf_models,code,laq,laq,code
 hf_models,code,lar,lar,code
 hf_models,code,las,las,code
 hf_models,code,lat,la,ISO 639-3 code
 hf_models,code,lav,lv,ISO 639-3 code
 hf_models,code,law,law,code
 hf_models,code,lax,lax,code
-hf_models,code,laz,laz,code
 hf_models,code,lb,lb,code
 hf_models,code,lbb,lbb,code
 hf_models,code,lbe,lbe,code
@@ -20028,12 +19934,10 @@ hf_models,code,lbn,lbn,code
 hf_models,code,lbo,lbo,code
 hf_models,code,lbq,lbq,code
 hf_models,code,lbr,lbr,code
-hf_models,code,lbt,lbt,code
 hf_models,code,lbu,lbu,code
 hf_models,code,lbw,lbw,code
 hf_models,code,lbx,lbx,code
 hf_models,code,lcc,lcc,code
-hf_models,code,lce,lce,code
 hf_models,code,lch,lch,code
 hf_models,code,lcm,lcm,code
 hf_models,code,lcp,lcp,code
@@ -20134,13 +20038,11 @@ hf_models,code,lld,lld,code
 hf_models,code,lle,lle,code
 hf_models,code,llg,llg,code
 hf_models,code,lli,lli,code
-hf_models,code,llm,llm,code
 hf_models,code,lln,lln,code
 hf_models,code,llp,llp,code
 hf_models,code,llu,llu,code
 hf_models,code,lm,,not matched
 hf_models,code,lma,lma,code
-hf_models,code,lmc,lmc,code
 hf_models,code,lmd,lmd,code
 hf_models,code,lme,lme,code
 hf_models,code,lmg,lmg,code
@@ -20158,14 +20060,12 @@ hf_models,code,lna,lna,code
 hf_models,code,lnb,lnb,code
 hf_models,code,lnd,lnd,code
 hf_models,code,lnl,lnl,code
-hf_models,code,lnn,lnn,code
 hf_models,code,lns,lns,code
 hf_models,code,lnu,lnu,code
 hf_models,code,lnz,lnz,code
 hf_models,code,lo,lo,code
 hf_models,code,loa,loa,code
 hf_models,code,lob,lob,code
-hf_models,code,loc,loc,code
 hf_models,code,loe,loe,code
 hf_models,code,log,log,code
 hf_models,code,loh,loh,code
@@ -20181,7 +20081,6 @@ hf_models,code,lor,lor,code
 hf_models,code,los,los,code
 hf_models,code,lot,lot,code
 hf_models,code,lou,lou,code
-hf_models,code,low,low,code
 hf_models,code,loy,loy,code
 hf_models,code,loz,loz,code
 hf_models,code,lpa,lpa,code
@@ -20196,7 +20095,6 @@ hf_models,code,lrk,lrk,code
 hf_models,code,lrl,lrl,code
 hf_models,code,lrm,lrm,code
 hf_models,code,lro,lro,code
-hf_models,code,lsa,lsa,code
 hf_models,code,lsd,lsd,code
 hf_models,code,lse,lse,code
 hf_models,code,lsh,lsh,code
@@ -20210,7 +20108,6 @@ hf_models,code,lth,lth,code
 hf_models,code,lti,lti,code
 hf_models,code,lto,lto,code
 hf_models,code,lts,lts,code
-hf_models,code,ltu,ltu,code
 hf_models,code,ltz,lb,ISO 639-3 code
 hf_models,code,lu,lu,code
 hf_models,code,lua,lua,code
@@ -20240,7 +20137,6 @@ hf_models,code,lvs,lv,member scored with its macrolanguage
 hf_models,code,lwa,lwa,code
 hf_models,code,lwg,lwg,code
 hf_models,code,lwl,lwl,code
-hf_models,code,lwm,lwm,code
 hf_models,code,lwo,lwo,code
 hf_models,code,lww,lww,code
 hf_models,code,lxn,,not matched
@@ -20276,7 +20172,6 @@ hf_models,code,maw,maw,code
 hf_models,code,max,max,code
 hf_models,code,may,ms,crosswalk.csv
 hf_models,code,maz,maz,code
-hf_models,code,mba,mba,code
 hf_models,code,mbb,mbb,code
 hf_models,code,mbc,mbc,code
 hf_models,code,mbd,mbd,code
@@ -20289,7 +20184,6 @@ hf_models,code,mbm,mbm,code
 hf_models,code,mbo,mbo,code
 hf_models,code,mbp,mbp,code
 hf_models,code,mbq,mbq,code
-hf_models,code,mbr,mbr,code
 hf_models,code,mbs,mbs,code
 hf_models,code,mbt,mbt,code
 hf_models,code,mbu,mbu,code
@@ -20300,9 +20194,7 @@ hf_models,code,mca,mca,code
 hf_models,code,mcb,mcb,code
 hf_models,code,mcc,mcc,code
 hf_models,code,mcd,mcd,code
-hf_models,code,mce,mce,code
 hf_models,code,mcf,mcf,code
-hf_models,code,mcg,mcg,code
 hf_models,code,mch,mch,code
 hf_models,code,mcj,mcj,code
 hf_models,code,mck,mck,code
@@ -20375,14 +20267,13 @@ hf_models,code,mfm,mfm,code
 hf_models,code,mfn,mfn,code
 hf_models,code,mfo,mfo,code
 hf_models,code,mfq,mfq,code
-hf_models,code,mfr,mfr,code
-hf_models,code,mft,mft,code
 hf_models,code,mfu,mfu,code
 hf_models,code,mfv,mfv,code
 hf_models,code,mfx,mfx,code
 hf_models,code,mfy,mfy,code
 hf_models,code,mfz,mfz,code
 hf_models,code,mg,mg,code
+hf_models,code,mga,,not matched
 hf_models,code,mgb,mgb,code
 hf_models,code,mgc,mgc,code
 hf_models,code,mgd,mgd,code
@@ -20407,7 +20298,6 @@ hf_models,code,mgw,mgw,code
 hf_models,code,mgy,mgy,code
 hf_models,code,mgz,mgz,code
 hf_models,code,mh,mh,code
-hf_models,code,mha,mha,code
 hf_models,code,mhb,mhb,code
 hf_models,code,mhc,mhc,code
 hf_models,code,mhd,mhd,code
@@ -20425,7 +20315,6 @@ hf_models,code,mhx,mhx,code
 hf_models,code,mhy,mhy,code
 hf_models,code,mhz,mhz,code
 hf_models,code,mi,mi,code
-hf_models,code,mia,mia,code
 hf_models,code,mib,mib,code
 hf_models,code,mic,mic,code
 hf_models,code,mie,mie,code
@@ -20467,7 +20356,9 @@ hf_models,code,mkd,mk,ISO 639-3 code
 hf_models,code,mke,mke,code
 hf_models,code,mkf,mkf,code
 hf_models,code,mkg,mkg,code
+hf_models,code,mkh,,not matched
 hf_models,code,mki,mki,code
+hf_models,code,mkj,mkj,code
 hf_models,code,mkk,mkk,code
 hf_models,code,mkl,mkl,code
 hf_models,code,mkn,mkn,code
@@ -20479,7 +20370,6 @@ hf_models,code,mkz,mkz,code
 hf_models,code,ml,ml,code
 hf_models,code,mla,mla,code
 hf_models,code,mlb,mlb,code
-hf_models,code,mlc,mlc,code
 hf_models,code,mle,mle,code
 hf_models,code,mlf,mlf,code
 hf_models,code,mlg,mg,ISO 639-3 code
@@ -20511,7 +20401,6 @@ hf_models,code,mmn,mmn,code
 hf_models,code,mmo,mmo,code
 hf_models,code,mmp,mmp,code
 hf_models,code,mmu,mmu,code
-hf_models,code,mmv,mmv,code
 hf_models,code,mmx,mmx,code
 hf_models,code,mmy,mmy,code
 hf_models,code,mmz,mmz,code
@@ -20528,7 +20417,6 @@ hf_models,code,mnj,mnj,code
 hf_models,code,mnk,mnk,code
 hf_models,code,mnl,mnl,code
 hf_models,code,mnm,mnm,code
-hf_models,code,mnn,mnn,code
 hf_models,code,mnp,mnp,code
 hf_models,code,mnr,mnr,code
 hf_models,code,mns,mns,code
@@ -20541,17 +20429,14 @@ hf_models,code,mnz,mnz,code
 hf_models,code,mo,ro,crosswalk.csv
 hf_models,code,moa,moa,code
 hf_models,code,moc,moc,code
-hf_models,code,mod,mod,code
 hf_models,code,moe,moe,code
 hf_models,code,mog,mog,code
 hf_models,code,moh,moh,code
 hf_models,code,moi,moi,code
 hf_models,code,moj,moj,code
 hf_models,code,mol,,not matched
-hf_models,code,mom,mom,code
 hf_models,code,mon,mn,ISO 639-3 code
 hf_models,code,mop,mop,code
-hf_models,code,moq,moq,code
 hf_models,code,mor,mor,code
 hf_models,code,mos,mos,code
 hf_models,code,mot,mot,code
@@ -20572,30 +20457,25 @@ hf_models,code,mpj,mpj,code
 hf_models,code,mpk,mpk,code
 hf_models,code,mpm,mpm,code
 hf_models,code,mpn,mpn,code
-hf_models,code,mpo,mpo,code
 hf_models,code,mpp,mpp,code
 hf_models,code,mpq,mpq,code
 hf_models,code,mpr,mpr,code
 hf_models,code,mps,mps,code
 hf_models,code,mpt,mpt,code
+hf_models,code,mpu,mpu,code
 hf_models,code,mpx,mpx,code
-hf_models,code,mqa,mqa,code
 hf_models,code,mqb,mqb,code
 hf_models,code,mqf,mqf,code
 hf_models,code,mqg,mqg,code
 hf_models,code,mqh,mqh,code
 hf_models,code,mqj,mqj,code
 hf_models,code,mql,mql,code
-hf_models,code,mqm,mqm,code
 hf_models,code,mqn,mqn,code
-hf_models,code,mqt,mqt,code
 hf_models,code,mqu,mqu,code
 hf_models,code,mqx,mqx,code
 hf_models,code,mqy,mqy,code
 hf_models,code,mqz,mqz,code
 hf_models,code,mr,mr,code
-hf_models,code,mra,mra,code
-hf_models,code,mrc,mrc,code
 hf_models,code,mrd,mrd,code
 hf_models,code,mrf,mrf,code
 hf_models,code,mrg,mrg,code
@@ -20609,19 +20489,16 @@ hf_models,code,mro,mro,code
 hf_models,code,mrp,mrp,code
 hf_models,code,mrq,mrq,code
 hf_models,code,mrr,mrr,code
-hf_models,code,mrs,mrs,code
 hf_models,code,mrt,mrt,code
 hf_models,code,mru,mru,code
 hf_models,code,mrv,mrv,code
 hf_models,code,mrw,mrw,code
-hf_models,code,mrx,mrx,code
 hf_models,code,mrz,mrz,code
 hf_models,code,ms,ms,code
 hf_models,code,msa,ms,ISO 639-3 code
 hf_models,code,msb,msb,code
 hf_models,code,msc,msc,code
 hf_models,code,mse,mse,code
-hf_models,code,msf,msf,code
 hf_models,code,msg,msg,code
 hf_models,code,msh,msh,code
 hf_models,code,msi,msi,code
@@ -20630,8 +20507,6 @@ hf_models,code,msk,msk,code
 hf_models,code,msl,msl,code
 hf_models,code,msm,msm,code
 hf_models,code,msn,msn,code
-hf_models,code,msp,msp,code
-hf_models,code,msu,msu,code
 hf_models,code,msv,msv,code
 hf_models,code,msw,msw,code
 hf_models,code,msy,msy,code
@@ -20653,10 +20528,10 @@ hf_models,code,mtr,mtr,code
 hf_models,code,mtt,mtt,code
 hf_models,code,mtu,mtu,code
 hf_models,code,mtx,mtx,code
+hf_models,code,mu,,not matched
 hf_models,code,mua,mua,code
 hf_models,code,mub,mub,code
 hf_models,code,muc,muc,code
-hf_models,code,mud,mud,code
 hf_models,code,mue,mue,code
 hf_models,code,mug,mug,code
 hf_models,code,muh,muh,code
@@ -20668,7 +20543,6 @@ hf_models,code,multilingual,,not matched
 hf_models,code,mum,mum,code
 hf_models,code,muo,muo,code
 hf_models,code,mup,mup,code
-hf_models,code,muq,muq,code
 hf_models,code,mur,mur,code
 hf_models,code,mus,mus,code
 hf_models,code,mut,mut,code
@@ -20695,6 +20569,7 @@ hf_models,code,mwc,mwc,code
 hf_models,code,mwe,mwe,code
 hf_models,code,mwf,mwf,code
 hf_models,code,mwg,mwg,code
+hf_models,code,mwh,mwh,code
 hf_models,code,mwi,mwi,code
 hf_models,code,mwk,mwk,code
 hf_models,code,mwl,mwl,code
@@ -20750,6 +20625,7 @@ hf_models,code,myv,myv,code
 hf_models,code,myw,myw,code
 hf_models,code,myx,myx,code
 hf_models,code,myy,myy,code
+hf_models,code,myz,,not matched
 hf_models,code,mza,mza,code
 hf_models,code,mzb,mzb,code
 hf_models,code,mzd,mzd,code
@@ -20785,7 +20661,6 @@ hf_models,code,nat,nat,code
 hf_models,code,nau,na,ISO 639-3 code
 hf_models,code,nav,nv,ISO 639-3 code
 hf_models,code,naw,naw,code
-hf_models,code,nax,nax,code
 hf_models,code,naz,naz,code
 hf_models,code,nb,nb,code
 hf_models,code,nba,nba,code
@@ -20807,7 +20682,6 @@ hf_models,code,nbv,nbv,code
 hf_models,code,nbw,nbw,code
 hf_models,code,nca,nca,code
 hf_models,code,ncb,ncb,code
-hf_models,code,ncd,ncd,code
 hf_models,code,nce,nce,code
 hf_models,code,ncf,ncf,code
 hf_models,code,ncg,ncg,code
@@ -20816,7 +20690,6 @@ hf_models,code,nci,,not matched
 hf_models,code,ncj,ncj,code
 hf_models,code,ncl,ncl,code
 hf_models,code,ncm,ncm,code
-hf_models,code,ncn,ncn,code
 hf_models,code,nco,nco,code
 hf_models,code,ncq,ncq,code
 hf_models,code,ncr,ncr,code
@@ -20852,19 +20725,14 @@ hf_models,code,ndz,ndz,code
 hf_models,code,ne,ne,code
 hf_models,code,neb,neb,code
 hf_models,code,ned,ned,code
-hf_models,code,nee,nee,code
 hf_models,code,neg,neg,code
-hf_models,code,nem,nem,code
 hf_models,code,nen,nen,code
-hf_models,code,neo,neo,code
 hf_models,code,nep,ne,ISO 639-3 code
 hf_models,code,neq,neq,code
 hf_models,code,ner,ner,code
 hf_models,code,nes,nes,code
-hf_models,code,net,net,code
 hf_models,code,nev,nev,code
 hf_models,code,new,new,code
-hf_models,code,nex,nex,code
 hf_models,code,ney,ney,code
 hf_models,code,nez,nez,code
 hf_models,code,nfa,nfa,code
@@ -20912,7 +20780,6 @@ hf_models,code,nhx,nhx,code
 hf_models,code,nhy,nhy,code
 hf_models,code,nhz,nhz,code
 hf_models,code,nia,nia,code
-hf_models,code,nib,nib,code
 hf_models,code,nic,,not matched
 hf_models,code,nid,nid,code
 hf_models,code,nie,nie,code
@@ -20973,7 +20840,6 @@ hf_models,code,nlg,nlg,code
 hf_models,code,nli,nli,code
 hf_models,code,nlj,nlj,code
 hf_models,code,nlk,nlk,code
-hf_models,code,nlm,nlm,code
 hf_models,code,nlo,nlo,code
 hf_models,code,nlu,nlu,code
 hf_models,code,nlv,nlv,code
@@ -20995,7 +20861,6 @@ hf_models,code,nmo,nmo,code
 hf_models,code,nmq,nmq,code
 hf_models,code,nmr,nmr,code
 hf_models,code,nms,nms,code
-hf_models,code,nmt,nmt,code
 hf_models,code,nmw,nmw,code
 hf_models,code,nmz,nmz,code
 hf_models,code,nn,nn,code
@@ -21020,7 +20885,6 @@ hf_models,code,nnz,nnz,code
 hf_models,code,no,nb,"macrolanguage, to its chosen member"
 hf_models,code,noa,noa,code
 hf_models,code,nob,nb,ISO 639-3 code
-hf_models,code,noc,noc,code
 hf_models,code,nod,nod,code
 hf_models,code,noe,noe,code
 hf_models,code,nof,nof,code
@@ -21042,7 +20906,6 @@ hf_models,code,npi,ne,member scored with its macrolanguage
 hf_models,code,npl,npl,code
 hf_models,code,npo,npo,code
 hf_models,code,nps,nps,code
-hf_models,code,npu,npu,code
 hf_models,code,npy,npy,code
 hf_models,code,nqg,nqg,code
 hf_models,code,nqk,nqk,code
@@ -21058,14 +20921,15 @@ hf_models,code,nrf,nrf,code
 hf_models,code,nrg,nrg,code
 hf_models,code,nri,nri,code
 hf_models,code,nrm,nrm,code
+hf_models,code,nrz,nrz,code
 hf_models,code,ns,,not matched
 hf_models,code,nsa,nsa,code
 hf_models,code,nsb,nsb,code
 hf_models,code,nsc,nsc,code
-hf_models,code,nsd,nsd,code
 hf_models,code,nse,nse,code
 hf_models,code,nsg,nsg,code
 hf_models,code,nsh,nsh,code
+hf_models,code,nsk,nsk,code
 hf_models,code,nsm,nsm,code
 hf_models,code,nsn,nsn,code
 hf_models,code,nso,nso,code
@@ -21137,7 +21001,6 @@ hf_models,code,nyr,nyr,code
 hf_models,code,nys,nys,code
 hf_models,code,nyu,nyu,code
 hf_models,code,nyw,nyw,code
-hf_models,code,nyx,nyx,code
 hf_models,code,nyy,nyy,code
 hf_models,code,nza,nza,code
 hf_models,code,nzb,nzb,code
@@ -21149,12 +21012,14 @@ hf_models,code,nzr,,not matched
 hf_models,code,nzu,nzu,code
 hf_models,code,nzy,nzy,code
 hf_models,code,nzz,nzz,code
+hf_models,code,oac,oac,code
 hf_models,code,oar,,not matched
 hf_models,code,obj,,not matched
 hf_models,code,obl,obl,code
 hf_models,code,obo,obo,code
 hf_models,code,obu,obu,code
 hf_models,code,oc,oc,code
+hf_models,code,och,,not matched
 hf_models,code,oci,oc,ISO 639-3 code
 hf_models,code,ocu,ocu,code
 hf_models,code,od,,not matched
@@ -21165,6 +21030,7 @@ hf_models,code,ofs,,not matched
 hf_models,code,ofu,ofu,code
 hf_models,code,ogb,ogb,code
 hf_models,code,ogc,ogc,code
+hf_models,code,oge,,not matched
 hf_models,code,ogg,ogg,code
 hf_models,code,ogo,ogo,code
 hf_models,code,ogu,ogu,code
@@ -21196,6 +21062,7 @@ hf_models,code,oma,oma,code
 hf_models,code,omb,omb,code
 hf_models,code,omi,omi,code
 hf_models,code,oml,oml,code
+hf_models,code,omn,,not matched
 hf_models,code,omt,omt,code
 hf_models,code,omw,omw,code
 hf_models,code,onb,onb,code
@@ -21206,12 +21073,12 @@ hf_models,code,onj,onj,code
 hf_models,code,onn,onn,code
 hf_models,code,ono,ono,code
 hf_models,code,onp,onp,code
+hf_models,code,onr,onr,code
 hf_models,code,ons,ons,code
 hf_models,code,ont,ont,code
 hf_models,code,ood,ood,code
 hf_models,code,opa,opa,code
 hf_models,code,opm,opm,code
-hf_models,code,opt,opt,code
 hf_models,code,or,or,code
 hf_models,code,ora,ora,code
 hf_models,code,orc,orc,code
@@ -21230,12 +21097,13 @@ hf_models,code,orx,orx,code
 hf_models,code,ory,or,member scored with its macrolanguage
 hf_models,code,orz,orz,code
 hf_models,code,os,os,code
+hf_models,code,osa,osa,code
 hf_models,code,osi,osi,code
 hf_models,code,oso,oso,code
 hf_models,code,osp,,not matched
 hf_models,code,oss,os,ISO 639-3 code
 hf_models,code,ost,ost,code
-hf_models,code,osu,osu,code
+hf_models,code,osx,,not matched
 hf_models,code,ota,,not matched
 hf_models,code,otd,otd,code
 hf_models,code,ote,ote,code
@@ -21247,10 +21115,10 @@ hf_models,code,otq,otq,code
 hf_models,code,otr,otr,code
 hf_models,code,ots,ots,code
 hf_models,code,ott,ott,code
-hf_models,code,otu,otu,code
 hf_models,code,otw,otw,code
 hf_models,code,otx,otx,code
 hf_models,code,oub,oub,code
+hf_models,code,oui,,not matched
 hf_models,code,owi,owi,code
 hf_models,code,oyb,oyb,code
 hf_models,code,oyd,oyd,code
@@ -21270,11 +21138,8 @@ hf_models,code,pam,pam,code
 hf_models,code,pan,pa,ISO 639-3 code
 hf_models,code,pao,pao,code
 hf_models,code,pap,pap,code
-hf_models,code,par,par,code
 hf_models,code,pau,pau,code
 hf_models,code,pav,pav,code
-hf_models,code,paw,paw,code
-hf_models,code,pax,pax,code
 hf_models,code,pay,pay,code
 hf_models,code,pbb,pbb,code
 hf_models,code,pbc,pbc,code
@@ -21312,11 +21177,13 @@ hf_models,code,pdt,pdt,code
 hf_models,code,pdu,pdu,code
 hf_models,code,pe,,not matched
 hf_models,code,peb,peb,code
-hf_models,code,pee,pee,code
 hf_models,code,peg,peg,code
+hf_models,code,peh,peh,code
 hf_models,code,pei,pei,code
 hf_models,code,pek,pek,code
 hf_models,code,pem,pem,code
+hf_models,code,peo,,not matched
+hf_models,code,per,fa,crosswalk.csv
 hf_models,code,pes,fa,member scored with its macrolanguage
 hf_models,code,pex,pex,code
 hf_models,code,pez,pez,code
@@ -21324,7 +21191,9 @@ hf_models,code,pfe,pfe,code
 hf_models,code,pfl,pfl,code
 hf_models,code,pg,,not matched
 hf_models,code,pga,pga,code
+hf_models,code,pgd,,not matched
 hf_models,code,pgg,pgg,code
+hf_models,code,pgl,,not matched
 hf_models,code,pgs,pgs,code
 hf_models,code,pha,pha,code
 hf_models,code,phk,phk,code
@@ -21339,30 +21208,26 @@ hf_models,code,pia,pia,code
 hf_models,code,pib,pib,code
 hf_models,code,pic,pic,code
 hf_models,code,pid,pid,code
-hf_models,code,pie,pie,code
-hf_models,code,pig,pig,code
 hf_models,code,pih,pih,code
 hf_models,code,pil,pil,code
 hf_models,code,pio,pio,code
 hf_models,code,pip,pip,code
 hf_models,code,pir,pir,code
 hf_models,code,pis,pis,code
-hf_models,code,pit,pit,code
 hf_models,code,piu,piu,code
 hf_models,code,piv,piv,code
 hf_models,code,piw,piw,code
-hf_models,code,pix,pix,code
 hf_models,code,piy,piy,code
 hf_models,code,pjt,pjt,code
 hf_models,code,pkb,pkb,code
 hf_models,code,pkg,pkg,code
 hf_models,code,pkh,pkh,code
 hf_models,code,pko,pko,code
+hf_models,code,pkr,pkr,code
 hf_models,code,pkt,pkt,code
 hf_models,code,pku,pku,code
 hf_models,code,pl,pl,code
 hf_models,code,plc,plc,code
-hf_models,code,ple,ple,code
 hf_models,code,plg,plg,code
 hf_models,code,pli,,not matched
 hf_models,code,plj,plj,code
@@ -21392,12 +21257,9 @@ hf_models,code,pnd,pnd,code
 hf_models,code,pne,pne,code
 hf_models,code,png,png,code
 hf_models,code,pnl,pnl,code
-hf_models,code,pnm,pnm,code
-hf_models,code,pnn,pnn,code
 hf_models,code,pnq,pnq,code
 hf_models,code,pnt,pnt,code
 hf_models,code,pnu,pnu,code
-hf_models,code,pnx,pnx,code
 hf_models,code,pny,pny,code
 hf_models,code,pnz,pnz,code
 hf_models,code,po,,not matched
@@ -21411,14 +21273,12 @@ hf_models,code,pol,pl,ISO 639-3 code
 hf_models,code,pom,pom,code
 hf_models,code,pon,pon,code
 hf_models,code,poo,poo,code
-hf_models,code,pop,pop,code
 hf_models,code,por,pt,ISO 639-3 code
 hf_models,code,pos,pos,code
 hf_models,code,pot,pot,code
 hf_models,code,pov,pov,code
 hf_models,code,pow,pow,code
 hf_models,code,poy,poy,code
-hf_models,code,ppe,ppe,code
 hf_models,code,ppi,ppi,code
 hf_models,code,ppk,ppk,code
 hf_models,code,ppl,ppl,code
@@ -21431,6 +21291,7 @@ hf_models,code,ppt,ppt,code
 hf_models,code,pqa,pqa,code
 hf_models,code,pqe,,not matched
 hf_models,code,pqm,pqm,code
+hf_models,code,pra,,not matched
 hf_models,code,prc,prc,code
 hf_models,code,pre,pre,code
 hf_models,code,prf,prf,code
@@ -21457,17 +21318,14 @@ hf_models,code,psw,psw,code
 hf_models,code,pt,pt,code
 hf_models,code,pta,pta,code
 hf_models,code,ptp,ptp,code
-hf_models,code,ptq,ptq,code
 hf_models,code,ptu,ptu,code
 hf_models,code,pua,pua,code
-hf_models,code,pub,pub,code
 hf_models,code,puc,puc,code
 hf_models,code,pud,pud,code
 hf_models,code,pug,pug,code
 hf_models,code,pui,pui,code
 hf_models,code,pum,pum,code
 hf_models,code,puo,puo,code
-hf_models,code,pup,pup,code
 hf_models,code,pus,ps,ISO 639-3 code
 hf_models,code,puu,puu,code
 hf_models,code,pwa,pwa,code
@@ -21544,7 +21402,6 @@ hf_models,code,rai,rai,code
 hf_models,code,raj,rwr,crosswalk.csv
 hf_models,code,ral,ral,code
 hf_models,code,ram,ram,code
-hf_models,code,ran,ran,code
 hf_models,code,rao,rao,code
 hf_models,code,rap,rap,code
 hf_models,code,rar,rar,code
@@ -21560,7 +21417,6 @@ hf_models,code,reg,reg,code
 hf_models,code,rei,rei,code
 hf_models,code,rej,rej,code
 hf_models,code,rel,rel,code
-hf_models,code,ren,ren,code
 hf_models,code,rer,rer,code
 hf_models,code,res,res,code
 hf_models,code,rey,rey,code
@@ -21584,24 +21440,23 @@ hf_models,code,rm,rm,code
 hf_models,code,rmb,rmb,code
 hf_models,code,rmc,rmc,code
 hf_models,code,rme,rme,code
+hf_models,code,rmf,rmf,code
 hf_models,code,rml,rml,code
 hf_models,code,rmn,rmn,code
 hf_models,code,rmo,rmo,code
 hf_models,code,rmq,rmq,code
 hf_models,code,rmt,rmt,code
-hf_models,code,rmu,rmu,code
 hf_models,code,rmy,rmy,code
 hf_models,code,rmz,rmz,code
 hf_models,code,rn,rn,code
+hf_models,code,rna,,not matched
 hf_models,code,rnd,rnd,code
 hf_models,code,rng,rng,code
 hf_models,code,rnl,rnl,code
-hf_models,code,rnn,rnn,code
 hf_models,code,rnw,rnw,code
 hf_models,code,ro,ro,code
 hf_models,code,roa,,not matched
 hf_models,code,rob,rob,code
-hf_models,code,roc,roc,code
 hf_models,code,rod,rod,code
 hf_models,code,rof,rof,code
 hf_models,code,rog,rog,code
@@ -21611,16 +21466,12 @@ hf_models,code,rom,rmy,crosswalk.csv
 hf_models,code,ron,ro,ISO 639-3 code
 hf_models,code,roo,roo,code
 hf_models,code,rop,rop,code
-hf_models,code,ror,ror,code
 hf_models,code,row,row,code
-hf_models,code,rpn,rpn,code
-hf_models,code,rpt,rpt,code
 hf_models,code,rro,rro,code
-hf_models,code,rrt,rrt,code
 hf_models,code,rsw,,not matched
-hf_models,code,rtc,rtc,code
 hf_models,code,rth,rth,code
 hf_models,code,rtm,rtm,code
+hf_models,code,rto,,not matched
 hf_models,code,ru,ru,code
 hf_models,code,rub,rub,code
 hf_models,code,ruc,ruc,code
@@ -21642,14 +21493,12 @@ hf_models,code,rwl,rwl,code
 hf_models,code,rwm,rwm,code
 hf_models,code,rwo,rwo,code
 hf_models,code,rwr,rwr,code
-hf_models,code,rys,rys,code
 hf_models,code,ryu,ryu,code
 hf_models,code,sa,sa,code
 hf_models,code,saa,saa,code
 hf_models,code,sab,sab,code
 hf_models,code,sac,sac,code
 hf_models,code,sad,sad,code
-hf_models,code,sae,sae,code
 hf_models,code,saf,saf,code
 hf_models,code,sag,sg,ISO 639-3 code
 hf_models,code,sah,sah,code
@@ -21659,7 +21508,6 @@ hf_models,code,sam,sam,code
 hf_models,code,san,sa,ISO 639-3 code
 hf_models,code,sao,sao,code
 hf_models,code,saq,saq,code
-hf_models,code,sar,sar,code
 hf_models,code,sas,sas,code
 hf_models,code,sat,sat,code
 hf_models,code,sau,sau,code
@@ -21682,7 +21530,6 @@ hf_models,code,sbl,sbl,code
 hf_models,code,sbm,sbm,code
 hf_models,code,sbn,sbn,code
 hf_models,code,sbp,sbp,code
-hf_models,code,sbq,sbq,code
 hf_models,code,sbr,sbr,code
 hf_models,code,sbs,sbs,code
 hf_models,code,sbu,sbu,code
@@ -21709,7 +21556,6 @@ hf_models,code,sd,sd,code
 hf_models,code,sda,sda,code
 hf_models,code,sdc,sdc,code
 hf_models,code,sde,sde,code
-hf_models,code,sdf,sdf,code
 hf_models,code,sdg,sdg,code
 hf_models,code,sdh,sdh,code
 hf_models,code,sdj,sdj,code
@@ -21717,12 +21563,9 @@ hf_models,code,sdo,sdo,code
 hf_models,code,sdp,sdp,code
 hf_models,code,sdq,sdq,code
 hf_models,code,sdr,sdr,code
-hf_models,code,sds,sds,code
-hf_models,code,sdt,sdt,code
 hf_models,code,se,se,code
 hf_models,code,sea,sea,code
 hf_models,code,seb,seb,code
-hf_models,code,sec,sec,code
 hf_models,code,sed,sed,code
 hf_models,code,see,see,code
 hf_models,code,sef,sef,code
@@ -21733,10 +21576,8 @@ hf_models,code,sek,sek,code
 hf_models,code,sel,sel,code
 hf_models,code,sem,,not matched
 hf_models,code,sen,sen,code
-hf_models,code,seo,seo,code
 hf_models,code,sep,sep,code
 hf_models,code,seq,seq,code
-hf_models,code,ser,ser,code
 hf_models,code,ses,ses,code
 hf_models,code,set,set,code
 hf_models,code,sev,sev,code
@@ -21746,6 +21587,7 @@ hf_models,code,sez,sez,code
 hf_models,code,sfm,sfm,code
 hf_models,code,sfw,sfw,code
 hf_models,code,sg,sg,code
+hf_models,code,sga,,not matched
 hf_models,code,sgb,sgb,code
 hf_models,code,sgc,sgc,code
 hf_models,code,sgd,sgd,code
@@ -21754,6 +21596,7 @@ hf_models,code,sgh,sgh,code
 hf_models,code,sgi,sgi,code
 hf_models,code,sgj,sgj,code
 hf_models,code,sgm,sgm,code
+hf_models,code,sgn,,not matched
 hf_models,code,sgp,sgp,code
 hf_models,code,sgr,sgr,code
 hf_models,code,sgs,sgs,code
@@ -21790,7 +21633,6 @@ hf_models,code,sil,sil,code
 hf_models,code,sim,sim,code
 hf_models,code,sin,si,ISO 639-3 code
 hf_models,code,sip,sip,code
-hf_models,code,siq,siq,code
 hf_models,code,sir,sir,code
 hf_models,code,siu,siu,code
 hf_models,code,siw,siw,code
@@ -21806,10 +21648,8 @@ hf_models,code,sjn,,not matched
 hf_models,code,sjo,sjo,code
 hf_models,code,sjp,sjp,code
 hf_models,code,sjr,sjr,code
-hf_models,code,sjt,sjt,code
 hf_models,code,sju,sju,code
 hf_models,code,sk,sk,code
-hf_models,code,ska,ska,code
 hf_models,code,skb,skb,code
 hf_models,code,skd,skd,code
 hf_models,code,skg,skg,code
@@ -21829,11 +21669,8 @@ hf_models,code,sld,sld,code
 hf_models,code,sle,sle,code
 hf_models,code,slk,sk,ISO 639-3 code
 hf_models,code,sll,sll,code
-hf_models,code,slm,slm,code
 hf_models,code,slp,slp,code
-hf_models,code,slq,slq,code
 hf_models,code,slr,slr,code
-hf_models,code,slt,slt,code
 hf_models,code,slu,slu,code
 hf_models,code,slv,sl,ISO 639-3 code
 hf_models,code,slx,slx,code
@@ -21841,7 +21678,6 @@ hf_models,code,sly,sly,code
 hf_models,code,slz,slz,code
 hf_models,code,sm,sm,code
 hf_models,code,sma,sma,code
-hf_models,code,smb,smb,code
 hf_models,code,sme,se,ISO 639-3 code
 hf_models,code,smf,smf,code
 hf_models,code,smh,smh,code
@@ -21849,7 +21685,6 @@ hf_models,code,smi,,not matched
 hf_models,code,smj,smj,code
 hf_models,code,smk,smk,code
 hf_models,code,sml,sml,code
-hf_models,code,smm,smm,code
 hf_models,code,smn,smn,code
 hf_models,code,smo,sm,ISO 639-3 code
 hf_models,code,smp,smp,code
@@ -21868,7 +21703,6 @@ hf_models,code,snd,sd,ISO 639-3 code
 hf_models,code,sne,sne,code
 hf_models,code,snf,snf,code
 hf_models,code,sng,sng,code
-hf_models,code,sni,sni,code
 hf_models,code,snj,snj,code
 hf_models,code,snk,snk,code
 hf_models,code,snl,snl,code
@@ -21876,7 +21710,6 @@ hf_models,code,snm,snm,code
 hf_models,code,snn,snn,code
 hf_models,code,snp,snp,code
 hf_models,code,snq,snq,code
-hf_models,code,snr,snr,code
 hf_models,code,sns,sns,code
 hf_models,code,snv,snv,code
 hf_models,code,snw,snw,code
@@ -21905,13 +21738,11 @@ hf_models,code,soy,soy,code
 hf_models,code,soz,soz,code
 hf_models,code,sp,,not matched
 hf_models,code,spa,es,ISO 639-3 code
-hf_models,code,spi,spi,code
 hf_models,code,spl,spl,code
 hf_models,code,spm,spm,code
 hf_models,code,spn,spn,code
 hf_models,code,spo,spo,code
 hf_models,code,spp,spp,code
-hf_models,code,spr,spr,code
 hf_models,code,sps,sps,code
 hf_models,code,spt,spt,code
 hf_models,code,spu,spu,code
@@ -21936,7 +21767,6 @@ hf_models,code,sro,sro,code
 hf_models,code,srp,sr,ISO 639-3 code
 hf_models,code,srq,srq,code
 hf_models,code,srr,srr,code
-hf_models,code,srt,srt,code
 hf_models,code,sru,sru,code
 hf_models,code,srx,srx,code
 hf_models,code,sry,sry,code
@@ -21948,13 +21778,12 @@ hf_models,code,ssd,ssd,code
 hf_models,code,sse,sse,code
 hf_models,code,ssf,ssf,code
 hf_models,code,ssg,ssg,code
-hf_models,code,ssh,ssh,code
 hf_models,code,ssi,ssi,code
 hf_models,code,ssk,ssk,code
 hf_models,code,ssl,ssl,code
-hf_models,code,ssm,ssm,code
 hf_models,code,ssn,ssn,code
 hf_models,code,sso,sso,code
+hf_models,code,ssp,,not matched
 hf_models,code,sss,sss,code
 hf_models,code,sst,sst,code
 hf_models,code,ssw,ss,ISO 639-3 code
@@ -21967,16 +21796,14 @@ hf_models,code,stf,stf,code
 hf_models,code,sti,sti,code
 hf_models,code,stj,stj,code
 hf_models,code,stk,stk,code
-hf_models,code,stl,stl,code
-hf_models,code,stm,stm,code
 hf_models,code,stn,stn,code
 hf_models,code,sto,sto,code
 hf_models,code,stp,stp,code
 hf_models,code,stq,stq,code
-hf_models,code,str,str,code
 hf_models,code,sts,sts,code
 hf_models,code,stt,stt,code
 hf_models,code,stv,stv,code
+hf_models,code,stw,stw,code
 hf_models,code,su,su,code
 hf_models,code,sua,sua,code
 hf_models,code,sub,sub,code
@@ -22000,7 +21827,6 @@ hf_models,code,sv,sv,code
 hf_models,code,sva,sva,code
 hf_models,code,svb,svb,code
 hf_models,code,svc,svc,code
-hf_models,code,svm,svm,code
 hf_models,code,svs,svs,code
 hf_models,code,sw,sw,code
 hf_models,code,swa,sw,ISO 639-3 code
@@ -22013,6 +21839,7 @@ hf_models,code,swh,sw,member scored with its macrolanguage
 hf_models,code,swi,swi,code
 hf_models,code,swj,swj,code
 hf_models,code,swk,swk,code
+hf_models,code,swl,,not matched
 hf_models,code,swo,swo,code
 hf_models,code,swp,swp,code
 hf_models,code,swq,swq,code
@@ -22047,9 +21874,6 @@ hf_models,code,szy,szy,code
 hf_models,code,ta,ta,code
 hf_models,code,tab,tab,code
 hf_models,code,tac,tac,code
-hf_models,code,tae,tae,code
-hf_models,code,taf,taf,code
-hf_models,code,tag,tag,code
 hf_models,code,tah,ty,ISO 639-3 code
 hf_models,code,taj,taj,code
 hf_models,code,tak,tak,code
@@ -22079,6 +21903,7 @@ hf_models,code,tbo,tbo,code
 hf_models,code,tbp,tbp,code
 hf_models,code,tbt,tbt,code
 hf_models,code,tbw,tbw,code
+hf_models,code,tbx,tbx,code
 hf_models,code,tby,tby,code
 hf_models,code,tbz,tbz,code
 hf_models,code,tca,tca,code
@@ -22086,12 +21911,9 @@ hf_models,code,tcc,tcc,code
 hf_models,code,tcd,tcd,code
 hf_models,code,tce,tce,code
 hf_models,code,tcf,tcf,code
-hf_models,code,tcg,tcg,code
 hf_models,code,tck,tck,code
-hf_models,code,tcm,tcm,code
 hf_models,code,tcn,tcn,code
 hf_models,code,tcp,tcp,code
-hf_models,code,tcq,tcq,code
 hf_models,code,tcs,tcs,code
 hf_models,code,tcu,tcu,code
 hf_models,code,tcx,tcx,code
@@ -22117,7 +21939,6 @@ hf_models,code,tdv,tdv,code
 hf_models,code,tdx,tdx,code
 hf_models,code,tdy,tdy,code
 hf_models,code,te,te,code
-hf_models,code,tea,tea,code
 hf_models,code,tec,tec,code
 hf_models,code,ted,ted,code
 hf_models,code,tee,tee,code
@@ -22127,14 +21948,12 @@ hf_models,code,tei,tei,code
 hf_models,code,tek,tek,code
 hf_models,code,tel,te,ISO 639-3 code
 hf_models,code,tem,tem,code
-hf_models,code,ten,ten,code
 hf_models,code,teo,teo,code
 hf_models,code,teq,teq,code
 hf_models,code,ter,ter,code
 hf_models,code,tes,tes,code
 hf_models,code,tet,tet,code
 hf_models,code,teu,teu,code
-hf_models,code,tev,tev,code
 hf_models,code,tew,tew,code
 hf_models,code,tex,tex,code
 hf_models,code,tez,tez,code
@@ -22146,7 +21965,6 @@ hf_models,code,tg,tg,code
 hf_models,code,tga,tga,code
 hf_models,code,tgc,tgc,code
 hf_models,code,tgd,tgd,code
-hf_models,code,tgi,tgi,code
 hf_models,code,tgj,tgj,code
 hf_models,code,tgk,tg,ISO 639-3 code
 hf_models,code,tgl,fil,member scored with its macrolanguage
@@ -22179,7 +21997,6 @@ hf_models,code,tih,tih,code
 hf_models,code,tii,tii,code
 hf_models,code,tik,tik,code
 hf_models,code,tim,tim,code
-hf_models,code,tin,tin,code
 hf_models,code,tio,tio,code
 hf_models,code,tiq,tiq,code
 hf_models,code,tir,ti,ISO 639-3 code
@@ -22198,6 +22015,7 @@ hf_models,code,tkd,tkd,code
 hf_models,code,tke,tke,code
 hf_models,code,tkg,tkg,code
 hf_models,code,tkl,tkl,code
+hf_models,code,tkm,tkm,code
 hf_models,code,tkp,tkp,code
 hf_models,code,tkq,tkq,code
 hf_models,code,tkr,tkr,code
@@ -22208,7 +22026,6 @@ hf_models,code,tkx,tkx,code
 hf_models,code,tl,fil,member scored with its macrolanguage
 hf_models,code,tla,tla,code
 hf_models,code,tlb,tlb,code
-hf_models,code,tlc,tlc,code
 hf_models,code,tld,tld,code
 hf_models,code,tlf,tlf,code
 hf_models,code,tlh,,not matched
@@ -22227,7 +22044,6 @@ hf_models,code,tmc,tmc,code
 hf_models,code,tmd,tmd,code
 hf_models,code,tmf,tmf,code
 hf_models,code,tmh,ttq,"macrolanguage, to its most-spoken member"
-hf_models,code,tmj,tmj,code
 hf_models,code,tml,tml,code
 hf_models,code,tmn,tmn,code
 hf_models,code,tmq,tmq,code
@@ -22271,7 +22087,6 @@ hf_models,code,tos,tos,code
 hf_models,code,tou,tou,code
 hf_models,code,tov,tov,code
 hf_models,code,tow,tow,code
-hf_models,code,toy,toy,code
 hf_models,code,toz,toz,code
 hf_models,code,tp,,not matched
 hf_models,code,tpa,tpa,code
@@ -22293,7 +22108,6 @@ hf_models,code,tqb,tqb,code
 hf_models,code,tqo,tqo,code
 hf_models,code,tqp,tqp,code
 hf_models,code,tqq,tqq,code
-hf_models,code,tqt,tqt,code
 hf_models,code,tqu,tqu,code
 hf_models,code,tr,tr,code
 hf_models,code,tra,tra,code
@@ -22303,8 +22117,6 @@ hf_models,code,trf,trf,code
 hf_models,code,tri,tri,code
 hf_models,code,trj,trj,code
 hf_models,code,trk,,not matched
-hf_models,code,trl,trl,code
-hf_models,code,trm,trm,code
 hf_models,code,trn,trn,code
 hf_models,code,tro,tro,code
 hf_models,code,trp,trp,code
@@ -22333,7 +22145,6 @@ hf_models,code,tsw,tsw,code
 hf_models,code,tsx,tsx,code
 hf_models,code,tsz,tsz,code
 hf_models,code,tt,tt,code
-hf_models,code,tta,tta,code
 hf_models,code,ttb,ttb,code
 hf_models,code,ttc,ttc,code
 hf_models,code,tte,tte,code
@@ -22345,11 +22156,9 @@ hf_models,code,ttk,ttk,code
 hf_models,code,ttl,ttl,code
 hf_models,code,ttm,ttm,code
 hf_models,code,tto,tto,code
-hf_models,code,ttp,ttp,code
 hf_models,code,ttq,ttq,code
 hf_models,code,ttr,ttr,code
 hf_models,code,tts,tts,code
-hf_models,code,ttt,ttt,code
 hf_models,code,ttu,ttu,code
 hf_models,code,ttv,ttv,code
 hf_models,code,ttw,ttw,code
@@ -22400,6 +22209,7 @@ hf_models,code,tww,tww,code
 hf_models,code,twx,twx,code
 hf_models,code,twy,twy,code
 hf_models,code,txa,txa,code
+hf_models,code,txg,,not matched
 hf_models,code,txj,txj,code
 hf_models,code,txn,txn,code
 hf_models,code,txo,txo,code
@@ -22414,7 +22224,6 @@ hf_models,code,tyi,tyi,code
 hf_models,code,tyj,tyj,code
 hf_models,code,tyn,tyn,code
 hf_models,code,tyr,tyr,code
-hf_models,code,tyt,tyt,code
 hf_models,code,tyu,tyu,code
 hf_models,code,tyv,tyv,code
 hf_models,code,tyx,tyx,code
@@ -22434,10 +22243,12 @@ hf_models,code,ubu,ubu,code
 hf_models,code,ud,,not matched
 hf_models,code,uda,uda,code
 hf_models,code,udg,udg,code
+hf_models,code,udi,udi,code
 hf_models,code,udl,udl,code
 hf_models,code,udm,udm,code
 hf_models,code,udu,udu,code
 hf_models,code,ug,ug,code
+hf_models,code,uga,,not matched
 hf_models,code,ugo,ugo,code
 hf_models,code,uha,uha,code
 hf_models,code,uhn,uhn,code
@@ -22456,23 +22267,21 @@ hf_models,code,ukv,ukv,code
 hf_models,code,ukw,ukw,code
 hf_models,code,ula,ula,code
 hf_models,code,ulb,ulb,code
+hf_models,code,ulc,ulc,code
+hf_models,code,uli,uli,code
+hf_models,code,ulk,ulk,code
 hf_models,code,ulu,ulu,code
 hf_models,code,uly,,not matched
-hf_models,code,uma,uma,code
 hf_models,code,umb,umb,code
-hf_models,code,umd,umd,code
-hf_models,code,umi,umi,code
 hf_models,code,umm,umm,code
 hf_models,code,ums,ums,code
 hf_models,code,umu,umu,code
-hf_models,code,una,una,code
 hf_models,code,und,,not matched
 hf_models,code,une,une,code
 hf_models,code,ung,ung,code
 hf_models,code,unk,unk,code
 hf_models,code,unr,unr,code
 hf_models,code,unx,unx,code
-hf_models,code,upi,upi,code
 hf_models,code,upv,upv,code
 hf_models,code,ur,ur,code
 hf_models,code,ura,ura,code
@@ -22483,7 +22292,7 @@ hf_models,code,uri,uri,code
 hf_models,code,urj,,not matched
 hf_models,code,urk,urk,code
 hf_models,code,url,url,code
-hf_models,code,urm,urm,code
+hf_models,code,uro,uro,code
 hf_models,code,urt,urt,code
 hf_models,code,urw,urw,code
 hf_models,code,ury,ury,code
@@ -22497,7 +22306,6 @@ hf_models,code,uta,uta,code
 hf_models,code,ute,ute,code
 hf_models,code,uth,uth,code
 hf_models,code,utr,utr,code
-hf_models,code,utu,utu,code
 hf_models,code,uuu,uuu,code
 hf_models,code,uvh,uvh,code
 hf_models,code,uvl,uvl,code
@@ -22506,6 +22314,7 @@ hf_models,code,uz,uz,code
 hf_models,code,uzb,uz,ISO 639-3 code
 hf_models,code,uzn,uz,member scored with its macrolanguage
 hf_models,code,uzs,uzs,code
+hf_models,code,va,,not matched
 hf_models,code,vaa,vaa,code
 hf_models,code,vae,vae,code
 hf_models,code,vaf,vaf,code
@@ -22526,9 +22335,9 @@ hf_models,code,ve,ve,code
 hf_models,code,vec,vec,code
 hf_models,code,vem,vem,code
 hf_models,code,ven,ve,ISO 639-3 code
-hf_models,code,veo,veo,code
 hf_models,code,vep,vep,code
 hf_models,code,ver,ver,code
+hf_models,code,vgr,vgr,code
 hf_models,code,vgt,,not matched
 hf_models,code,vi,vi,code
 hf_models,code,vid,vid,code
@@ -22541,7 +22350,6 @@ hf_models,code,viv,viv,code
 hf_models,code,vkj,vkj,code
 hf_models,code,vkl,vkl,code
 hf_models,code,vkn,vkn,code
-hf_models,code,vku,vku,code
 hf_models,code,vkz,vkz,code
 hf_models,code,vls,vls,code
 hf_models,code,vmc,vmc,code
@@ -22565,19 +22373,14 @@ hf_models,code,vra,vra,code
 hf_models,code,vro,vro,code
 hf_models,code,vrs,vrs,code
 hf_models,code,vsn,,not matched
-hf_models,code,vto,vto,code
 hf_models,code,vum,vum,code
 hf_models,code,vun,vun,code
 hf_models,code,vut,vut,code
 hf_models,code,wa,wa,code
 hf_models,code,wad,wad,code
 hf_models,code,wae,wae,code
-hf_models,code,waf,waf,code
-hf_models,code,wag,wag,code
-hf_models,code,wai,wai,code
 hf_models,code,waj,waj,code
 hf_models,code,wal,wal,code
-hf_models,code,wam,wam,code
 hf_models,code,wan,wan,code
 hf_models,code,wao,wao,code
 hf_models,code,wap,wap,code
@@ -22587,7 +22390,6 @@ hf_models,code,wat,wat,code
 hf_models,code,wau,wau,code
 hf_models,code,wav,wav,code
 hf_models,code,waw,waw,code
-hf_models,code,wax,wax,code
 hf_models,code,way,way,code
 hf_models,code,wba,wba,code
 hf_models,code,wbb,wbb,code
@@ -22612,7 +22414,6 @@ hf_models,code,wem,wem,code
 hf_models,code,weo,weo,code
 hf_models,code,wer,wer,code
 hf_models,code,wes,wes,code
-hf_models,code,wet,wet,code
 hf_models,code,wew,wew,code
 hf_models,code,wgb,wgb,code
 hf_models,code,wgi,wgi,code
@@ -22623,11 +22424,11 @@ hf_models,code,wic,wic,code
 hf_models,code,wim,wim,code
 hf_models,code,win,win,code
 hf_models,code,wiu,wiu,code
+hf_models,code,wiv,wiv,code
 hf_models,code,wja,wja,code
 hf_models,code,wji,wji,code
 hf_models,code,wka,wka,code
 hf_models,code,wkd,wkd,code
-hf_models,code,wla,wla,code
 hf_models,code,wlc,wlc,code
 hf_models,code,wle,wle,code
 hf_models,code,wli,wli,code
@@ -22662,6 +22463,7 @@ hf_models,code,won,won,code
 hf_models,code,wos,wos,code
 hf_models,code,wow,wow,code
 hf_models,code,woy,woy,code
+hf_models,code,wpc,wpc,code
 hf_models,code,wrk,wrk,code
 hf_models,code,wrm,wrm,code
 hf_models,code,wro,wro,code
@@ -22675,8 +22477,10 @@ hf_models,code,wsk,wsk,code
 hf_models,code,wss,wss,code
 hf_models,code,wtb,,not matched
 hf_models,code,wti,wti,code
+hf_models,code,wtk,wtk,code
 hf_models,code,wtm,wtm,code
 hf_models,code,wud,wud,code
+hf_models,code,wul,wul,code
 hf_models,code,wum,wum,code
 hf_models,code,wun,wun,code
 hf_models,code,wut,wut,code
@@ -22688,15 +22492,16 @@ hf_models,code,www,www,code
 hf_models,code,wyy,wyy,code
 hf_models,code,xab,xab,code
 hf_models,code,xac,xac,code
-hf_models,code,xai,xai,code
+hf_models,code,xag,,not matched
 hf_models,code,xal,xal,code
 hf_models,code,xam,xam,code
 hf_models,code,xan,xan,code
 hf_models,code,xav,xav,code
-hf_models,code,xbd,xbd,code
 hf_models,code,xbi,xbi,code
 hf_models,code,xbr,xbr,code
 hf_models,code,xcl,,not matched
+hf_models,code,xco,,not matched
+hf_models,code,xcr,,not matched
 hf_models,code,xdo,xdo,code
 hf_models,code,xdy,xdy,code
 hf_models,code,xed,xed,code
@@ -22704,13 +22509,13 @@ hf_models,code,xeg,xeg,code
 hf_models,code,xem,xem,code
 hf_models,code,xer,xer,code
 hf_models,code,xes,xes,code
-hf_models,code,xet,xet,code
 hf_models,code,xgb,xgb,code
 hf_models,code,xgu,xgu,code
 hf_models,code,xh,xh,code
 hf_models,code,xhe,xhe,code
 hf_models,code,xho,xh,ISO 639-3 code
 hf_models,code,xii,xii,code
+hf_models,code,xis,xis,code
 hf_models,code,xka,xka,code
 hf_models,code,xkb,xkb,code
 hf_models,code,xkc,xkc,code
@@ -22727,6 +22532,8 @@ hf_models,code,xkv,xkv,code
 hf_models,code,xky,xky,code
 hf_models,code,xkz,xkz,code
 hf_models,code,xla,xla,code
+hf_models,code,xlc,,not matched
+hf_models,code,xld,,not matched
 hf_models,code,xma,xma,code
 hf_models,code,xmb,xmb,code
 hf_models,code,xmc,xmc,code
@@ -22736,11 +22543,15 @@ hf_models,code,xmg,xmg,code
 hf_models,code,xmh,xmh,code
 hf_models,code,xmj,xmj,code
 hf_models,code,xmm,xmm,code
+hf_models,code,xmn,,not matched
+hf_models,code,xmr,,not matched
 hf_models,code,xmt,xmt,code
 hf_models,code,xmv,xmv,code
 hf_models,code,xmw,xmw,code
 hf_models,code,xmz,xmz,code
+hf_models,code,xna,,not matched
 hf_models,code,xnb,xnb,code
+hf_models,code,xng,,not matched
 hf_models,code,xnj,xnj,code
 hf_models,code,xnn,xnn,code
 hf_models,code,xnq,xnq,code
@@ -22753,15 +22564,16 @@ hf_models,code,xog,xog,code
 hf_models,code,xok,xok,code
 hf_models,code,xom,xom,code
 hf_models,code,xon,xon,code
-hf_models,code,xor,xor,code
 hf_models,code,xpe,xpe,code
-hf_models,code,xpo,xpo,code
+hf_models,code,xpg,,not matched
+hf_models,code,xpr,,not matched
 hf_models,code,xra,xra,code
 hf_models,code,xrb,xrb,code
-hf_models,code,xrd,xrd,code
 hf_models,code,xri,xri,code
 hf_models,code,xrw,xrw,code
+hf_models,code,xsa,,not matched
 hf_models,code,xsb,xsb,code
+hf_models,code,xsd,,not matched
 hf_models,code,xsh,xsh,code
 hf_models,code,xsi,xsi,code
 hf_models,code,xsj,xsj,code
@@ -22769,7 +22581,6 @@ hf_models,code,xsm,xsm,code
 hf_models,code,xsn,xsn,code
 hf_models,code,xsq,xsq,code
 hf_models,code,xsr,xsr,code
-hf_models,code,xss,xss,code
 hf_models,code,xsu,xsu,code
 hf_models,code,xsy,xsy,code
 hf_models,code,xta,xta,code
@@ -22795,6 +22606,7 @@ hf_models,code,xwe,xwe,code
 hf_models,code,xwg,xwg,code
 hf_models,code,xwl,xwl,code
 hf_models,code,xxb,xxb,code
+hf_models,code,xzh,,not matched
 hf_models,code,yaa,yaa,code
 hf_models,code,yad,yad,code
 hf_models,code,yae,yae,code
@@ -22808,7 +22620,6 @@ hf_models,code,yan,yan,code
 hf_models,code,yao,yao,code
 hf_models,code,yap,yap,code
 hf_models,code,yaq,yaq,code
-hf_models,code,yar,yar,code
 hf_models,code,yas,yas,code
 hf_models,code,yat,yat,code
 hf_models,code,yav,yav,code
@@ -22891,7 +22702,6 @@ hf_models,code,yss,yss,code
 hf_models,code,yua,yua,code
 hf_models,code,yue,yue,code
 hf_models,code,yuf,yuf,code
-hf_models,code,yug,yug,code
 hf_models,code,yui,yui,code
 hf_models,code,yuj,yuj,code
 hf_models,code,yum,yum,code
@@ -22901,6 +22711,7 @@ hf_models,code,yuq,yuq,code
 hf_models,code,yur,yur,code
 hf_models,code,yut,yut,code
 hf_models,code,yuw,yuw,code
+hf_models,code,yux,yux,code
 hf_models,code,yuy,yuy,code
 hf_models,code,yuz,yuz,code
 hf_models,code,yva,yva,code
@@ -22941,13 +22752,13 @@ hf_models,code,zdj,zdj,code
 hf_models,code,zea,zea,code
 hf_models,code,zeh,zeh,code
 hf_models,code,zem,,not matched
-hf_models,code,zen,zen,code
 hf_models,code,zga,zga,code
 hf_models,code,zgb,zgb,code
 hf_models,code,zgh,zgh,code
 hf_models,code,zh,cmn,crosswalk.csv
 hf_models,code,zha,za,ISO 639-3 code
 hf_models,code,zhi,zhi,code
+hf_models,code,zhn,zhn,code
 hf_models,code,zho,cmn,crosswalk.csv
 hf_models,code,zhs,cmn,crosswalk.csv
 hf_models,code,zht,cmn,crosswalk.csv
@@ -22962,6 +22773,7 @@ hf_models,code,ziz,ziz,code
 hf_models,code,zkd,zkd,code
 hf_models,code,zkn,zkn,code
 hf_models,code,zkr,zkr,code
+hf_models,code,zkt,,not matched
 hf_models,code,zla,zla,code
 hf_models,code,zle,,not matched
 hf_models,code,zlj,zlj,code
@@ -22972,7 +22784,6 @@ hf_models,code,zlu,,not matched
 hf_models,code,zlw,,not matched
 hf_models,code,zmb,zmb,code
 hf_models,code,zmf,zmf,code
-hf_models,code,zml,zml,code
 hf_models,code,zmn,zmn,code
 hf_models,code,zmp,zmp,code
 hf_models,code,zmq,zmq,code
@@ -22988,7 +22799,6 @@ hf_models,code,zoc,zoc,code
 hf_models,code,zoh,zoh,code
 hf_models,code,zol,,not matched
 hf_models,code,zom,zom,code
-hf_models,code,zoo,zoo,code
 hf_models,code,zor,zor,code
 hf_models,code,zos,zos,code
 hf_models,code,zpa,zpa,code
@@ -23410,13 +23220,11 @@ mdc,code,gax,gax,code
 mdc,code,gu,gu,code
 mdc,code,hac,hac,code
 mdc,code,hau,ha,ISO 639-3 code
-mdc,code,haz,haz,code
 mdc,code,he,he,code
 mdc,code,hin,hi,ISO 639-3 code
 mdc,code,hr,hr,code
 mdc,code,hu-HU,hu,"code, shortened to hu"
 mdc,code,huv,huv,code
-mdc,code,hy,hy,code
 mdc,code,ibo,ig,ISO 639-3 code
 mdc,code,id,id,code
 mdc,code,id-ID,id,"code, shortened to id"
@@ -23490,6 +23298,7 @@ mdc,code,som,so,ISO 639-3 code
 mdc,code,sq,sq,code
 mdc,code,sun,su,ISO 639-3 code
 mdc,code,sw,sw,code
+mdc,code,sw-KE,sw,"code, shortened to sw"
 mdc,code,swc,swc,code
 mdc,code,syl,syl,code
 mdc,code,ta-SG,ta,"code, shortened to ta"
@@ -25306,7 +25115,11 @@ more_vendors,code,zh-chs,cmn,"crosswalk.csv, shortened to zh"
 more_vendors,code,zh-cht,cmn,"crosswalk.csv, shortened to zh"
 more_vendors,code,zh-TW,cmn,crosswalk.csv
 more_vendors,code,zu,zu,code
+more_vendors,name,Abkhazian,ab,name
+more_vendors,name,accents as the system voices for this model,,not matched
+more_vendors,name,Acehnese,ace,name
 more_vendors,name,Afrikaans,af,name
+more_vendors,name,Akan,ak,name
 more_vendors,name,Albanian,sq,name
 more_vendors,name,Amharic,am,name
 more_vendors,name,Anhui,,not matched
@@ -25315,34 +25128,52 @@ more_vendors,name,Arabic (Modern Standard),ar,name
 more_vendors,name,Arabic (Najdi),ars,name
 more_vendors,name,Armenian,hy,name
 more_vendors,name,Assamese,as,name
+more_vendors,name,Asturian,ast,name
+more_vendors,name,Awadhi,awa,name
 more_vendors,name,Azerbaijani,az,name
+more_vendors,name,Balinese,ban,name
 more_vendors,name,Bangla,bn,name
+more_vendors,name,Banjar,bjn,name
 more_vendors,name,Bashkir,ba,name
 more_vendors,name,Basque,eu,name
 more_vendors,name,Beijing,,not matched
 more_vendors,name,Belarusian,be,name
+more_vendors,name,Bemba,bem,name
 more_vendors,name,Bengali,bn,name
+more_vendors,name,Bhojpuri,bho,name
 more_vendors,name,Bosnian,bs,name
 more_vendors,name,Brazilian Portuguese,pt,name
+more_vendors,name,Buginese,bug,name
 more_vendors,name,Bulgarian,bg,name
 more_vendors,name,Burmese,my,name
 more_vendors,name,Cantonese,yue,name
 more_vendors,name,Catalan,ca,name
 more_vendors,name,Cebuano,ceb,name
+more_vendors,name,Central Kurdish,ckb,name
+more_vendors,name,Chhattisgarhi,hne,name
+more_vendors,name,Chichewa,ny,name
 more_vendors,name,Chinese,cmn,name
 more_vendors,name,Chinese (Mandarin),cmn,name
-more_vendors,name,Chinese (Simplified),cmn,name
+more_vendors,name,Chinese (Simplified)3,,not matched
 more_vendors,name,"Chinese (Simplified, Traditional)",cmn,"name, qualifier dropped: chinese"
 more_vendors,name,Chinese (Traditional),cmn,name
 more_vendors,name,Chinese Literal,,not matched
 more_vendors,name,"Chinese, Simplified (QWERTY Pinyin)",cmn,"name, qualifier dropped: chinese simplified"
 more_vendors,name,"Chinese, Traditional (QWERTY Pinyin)",cmn,"name, qualifier dropped: chinese traditional"
 more_vendors,name,Chongqing,,not matched
+more_vendors,name,Cloned voices support the same languages,,not matched
+more_vendors,name,Crimean Tatar,crh,name
 more_vendors,name,Croatian,hr,name
 more_vendors,name,Czech,cs,name
 more_vendors,name,Danish,da,name
+more_vendors,name,Dari,prs,name
+more_vendors,name,Dialects,,not matched
+more_vendors,name,dialects,,not matched
 more_vendors,name,Divehi,dv,name
 more_vendors,name,Dutch,nl,name
+more_vendors,name,Dyula,dyu,name
+more_vendors,name,Dzongkha,dz,name
+more_vendors,name,Egyptian Arabic,arz,name
 more_vendors,name,English,en,name
 more_vendors,name,English (Australia),en,"name, qualifier dropped: english"
 more_vendors,name,English (Canada),en,"name, qualifier dropped: english"
@@ -25355,6 +25186,7 @@ more_vendors,name,English (Singapore),en,"name, qualifier dropped: english"
 more_vendors,name,English (South Africa),en,"name, qualifier dropped: english"
 more_vendors,name,English (United Kingdom),en,"name, qualifier dropped: english"
 more_vendors,name,English (United States),en,"name, qualifier dropped: english"
+more_vendors,name,Esperanto,eo,name
 more_vendors,name,Estonian,et,name
 more_vendors,name,Filipino,fil,name
 more_vendors,name,Finnish,fi,name
@@ -25372,11 +25204,18 @@ more_vendors,name,German (Austria),de,"name, qualifier dropped: german"
 more_vendors,name,German (Germany),de,"name, qualifier dropped: german"
 more_vendors,name,German (Switzerland),de,"name, qualifier dropped: german"
 more_vendors,name,Greek,el,name
+more_vendors,name,Guangxi,,not matched
+more_vendors,name,Guarani,gn,name
+more_vendors,name,Guilin,,not matched
 more_vendors,name,Guizhou,,not matched
 more_vendors,name,Gujarati,gu,name
+more_vendors,name,Haitian Creole,ht,name
 more_vendors,name,Hakka,hak,name
+more_vendors,name,Hangzhou,,not matched
+more_vendors,name,Hausa,ha,name
 more_vendors,name,Hebei,,not matched
 more_vendors,name,Hebrew,he,name
+more_vendors,name,Hefei,,not matched
 more_vendors,name,Henan,,not matched
 more_vendors,name,Hindi,hi,name
 more_vendors,name,Hindi (Transliteration),hi,"name, qualifier dropped: hindi"
@@ -25385,8 +25224,13 @@ more_vendors,name,Hubei,,not matched
 more_vendors,name,Hunan,,not matched
 more_vendors,name,Hungarian,hu,name
 more_vendors,name,Icelandic,is,name
+more_vendors,name,Igbo,ig,name
+more_vendors,name,Ilocano,ilo,name
 more_vendors,name,Indonesian,id,name
 more_vendors,name,Interlingua,,name (excluded in language_names.csv)
+more_vendors,name,Inuktitut,iu,name
+more_vendors,name,Iranian Persian,fa,name
+more_vendors,name,Irish,ga,name
 more_vendors,name,Irish Gaelic,ga,name
 more_vendors,name,Italian,it,name
 more_vendors,name,Italian (Italy),it,"name, qualifier dropped: italian"
@@ -25394,40 +25238,80 @@ more_vendors,name,Italian (Switzerland),it,"name, qualifier dropped: italian"
 more_vendors,name,Japanese,ja,name
 more_vendors,name,Japanese (Kana),ja,"name, qualifier dropped: japanese"
 more_vendors,name,Japanese (Romaji),ja,"name, qualifier dropped: japanese"
+more_vendors,name,Javanese,jv,name
+more_vendors,name,Jiangsu,,not matched
 more_vendors,name,Jiangxi,,not matched
 more_vendors,name,Jin,cjy,name
+more_vendors,name,Jinan,,not matched
+more_vendors,name,Kabyle,kab,name
+more_vendors,name,Kamba,kam,name
 more_vendors,name,Kannada,kn,name
+more_vendors,name,Kashmiri,ks,name
 more_vendors,name,Kazakh,kk,name
+more_vendors,name,Khalkha Mongolian,mn,name
 more_vendors,name,Khmer,km,name
+more_vendors,name,Kikuyu,ki,name
+more_vendors,name,Kinyarwanda,rw,name
+more_vendors,name,Kongo,kg,name
+more_vendors,name,Konkani,gom,name
 more_vendors,name,Korean,ko,name
 more_vendors,name,Korean (2-Set),ko,"name, qualifier dropped: korean"
+more_vendors,name,Kunming,,not matched
 more_vendors,name,Kyrgyz,ky,name
+more_vendors,name,Languages : Chinese,,not matched
+more_vendors,name,Languages : Chinese (including dialects),,not matched
+more_vendors,name,Lanzhou,,not matched
 more_vendors,name,Lao,lo,name
+more_vendors,name,Latgalian,ltg,name
 more_vendors,name,Latin,la,name
 more_vendors,name,Latvian,lv,name
+more_vendors,name,Liaoning,,not matched
+more_vendors,name,Lingala,ln,name
 more_vendors,name,Lithuanian,lt,name
+more_vendors,name,Liuzhou,,not matched
+more_vendors,name,local dialects of Qingdao,,not matched
+more_vendors,name,Luganda,lg,name
+more_vendors,name,Luo,luo,name
+more_vendors,name,Luo (Kenya and Tanzania),luo,"name, qualifier dropped: luo"
 more_vendors,name,Luxembourgish,lb,name
 more_vendors,name,Macedonian,mk,name
+more_vendors,name,Magahi,mag,name
+more_vendors,name,Maithili,mai,name
+more_vendors,name,Malagasy,mg,name
 more_vendors,name,Malay,ms,name
 more_vendors,name,Malayalam,ml,name
 more_vendors,name,Malaysian,ms,name
 more_vendors,name,Maltese,mt,name
 more_vendors,name,Mandarin,cmn,name
+more_vendors,name,Mandarin Chinese,cmn,name
+more_vendors,name,Manipuri,mni,name
 more_vendors,name,Marathi,mr,name
 more_vendors,name,Meadow Mari,mhr,name
 more_vendors,name,Mexican Spanish,es,name
+more_vendors,name,Minangkabau,min,name
+more_vendors,name,Mizo,lus,name
 more_vendors,name,Mongolian,mn,name
+more_vendors,name,Māori,mi,name
+more_vendors,name,Nanchang,,not matched
 more_vendors,name,Nanjing,,not matched
 more_vendors,name,Nepali,ne,name
+more_vendors,name,Nigerian Fulfulde,fuv,name
 more_vendors,name,Ningbo,,not matched
 more_vendors,name,Ningxia,,not matched
+more_vendors,name,North Azerbaijani,az,name
 more_vendors,name,Northeastern,,not matched
+more_vendors,name,Northeastern Mandarin,,not matched
 more_vendors,name,Northern Kurdish,ku,name
+more_vendors,name,Northern Sotho,nso,name
+more_vendors,name,Northern Uzbek,uz,name
 more_vendors,name,Norwegian,nb,name
 more_vendors,name,Norwegian (Bokmål),nb,name
 more_vendors,name,Norwegian (Nynorsk),nn,name
 more_vendors,name,Norwegian Bokmål,nb,name
+more_vendors,name,Occitan,oc,name
 more_vendors,name,Odia,or,name
+more_vendors,name,Oromo,om,name
+more_vendors,name,Pangasinan,pag,name
 more_vendors,name,Pashto,ps,name
 more_vendors,name,Persian,fa,name
 more_vendors,name,Polish,pl,name
@@ -25436,8 +25320,10 @@ more_vendors,name,Portuguese (Brazil),pt,name
 more_vendors,name,Portuguese (Portugal),pt,name
 more_vendors,name,Punjabi,pa,name
 more_vendors,name,Qingdao,,not matched
+more_vendors,name,regional languages : Cantonese,,not matched
 more_vendors,name,Romanian,ro,name
 more_vendors,name,Russian,ru,name
+more_vendors,name,Santali,sat,name
 more_vendors,name,Serbian,sr,name
 more_vendors,name,Serbian Cyrillic,sr,name
 more_vendors,name,Serbian Latin,sr,name
@@ -25447,98 +25333,171 @@ more_vendors,name,Shandong,,not matched
 more_vendors,name,Shanghai,,not matched
 more_vendors,name,Shanghainese,wuu,name
 more_vendors,name,Shanxi,,not matched
+more_vendors,name,Shona,sn,name
 more_vendors,name,Sichuan,,not matched
 more_vendors,name,Sichuanese,,not matched
 more_vendors,name,Simplified Chinese,cmn,name
+more_vendors,name,Sindhi,sd,name
 more_vendors,name,Sinhala,si,name
 more_vendors,name,Sinhalese,si,name
 more_vendors,name,Slovak,sk,name
 more_vendors,name,Slovenian,sl,name
 more_vendors,name,Somali,so,name
+more_vendors,name,South Azerbaijani,azb,name
+more_vendors,name,Southern Min,nan,name
+more_vendors,name,Southern Pashto,pbt,name
+more_vendors,name,Southern Sotho,st,name
+more_vendors,name,Southwestern Mandarin,,not matched
 more_vendors,name,Spanish,es,name
 more_vendors,name,Spanish (Chile),es,"name, qualifier dropped: spanish"
 more_vendors,name,Spanish (Latin America),es,name
 more_vendors,name,Spanish (Mexico),es,"name, qualifier dropped: spanish"
 more_vendors,name,Spanish (Spain),es,"name, qualifier dropped: spanish"
 more_vendors,name,Spanish (United States),es,"name, qualifier dropped: spanish"
+more_vendors,name,Standard Malay,ms,name
+more_vendors,name,Sundanese,su,name
+more_vendors,name,Suzhou,,not matched
 more_vendors,name,Swahili,sw,name
+more_vendors,name,Swati,ss,name
 more_vendors,name,Swedish,sv,name
 more_vendors,name,Tagalog,fil,name
+more_vendors,name,Tajik,tg,name
 more_vendors,name,Tamil,ta,name
 more_vendors,name,Tatar,tt,name
 more_vendors,name,Telugu,te,name
 more_vendors,name,Thai,th,name
 more_vendors,name,Tianjin,,not matched
+more_vendors,name,Tibetan,bo,name
 more_vendors,name,Tigre,tig,name
+more_vendors,name,Tigrinya,ti,name
 more_vendors,name,Toki Pona,,name (excluded in language_names.csv)
+more_vendors,name,Tosk Albanian,sq,name
 more_vendors,name,Traditional Chinese,cmn,name
 more_vendors,name,Turkish,tr,name
 more_vendors,name,Turkmen,tk,name
 more_vendors,name,Ukrainian,uk,name
 more_vendors,name,Urdu,ur,name
+more_vendors,name,Uyghur,ug,name
 more_vendors,name,Vietnamese,vi,name
+more_vendors,name,Welsh,cy,name
+more_vendors,name,Wenzhou,,not matched
 more_vendors,name,Western Frisian,fy,name
+more_vendors,name,Wolof,wo,name
 more_vendors,name,Wu,wuu,name
+more_vendors,name,Wuhan,,not matched
 more_vendors,name,Xiang,hsn,name
+more_vendors,name,Yinchuan,,not matched
+more_vendors,name,Yoruba,yo,name
 more_vendors,name,Yunnan,,not matched
 more_vendors,name,Zhejiang,,not matched
+more_vendors,name,Zulu,zu,name
+more_vendors,speech locale,af,af,code
+more_vendors,speech locale,ak,ak,code
+more_vendors,speech locale,am,am,code
 more_vendors,speech locale,ar,ar,code
+more_vendors,speech locale,as,as,code
+more_vendors,speech locale,az,az,code
+more_vendors,speech locale,be,be,code
 more_vendors,speech locale,bg,bg,code
 more_vendors,speech locale,bn,bn,code
+more_vendors,speech locale,bs,bs,code
 more_vendors,speech locale,ca,ca,code
+more_vendors,speech locale,ceb,ceb,code
 more_vendors,speech locale,cs,cs,code
+more_vendors,speech locale,cy,cy,code
 more_vendors,speech locale,da,da,code
 more_vendors,speech locale,de,de,code
 more_vendors,speech locale,el,el,code
 more_vendors,speech locale,en,en,code
 more_vendors,speech locale,en-GB,en,"code, shortened to en"
-more_vendors,speech locale,en-us,en,"code, shortened to en"
+more_vendors,speech locale,en-US,en,"code, shortened to en"
 more_vendors,speech locale,es,es,code
 more_vendors,speech locale,et,et,code
+more_vendors,speech locale,eu,eu,code
 more_vendors,speech locale,fa,fa,code
 more_vendors,speech locale,fi,fi,code
+more_vendors,speech locale,fil,fil,code
+more_vendors,speech locale,fo,fo,code
 more_vendors,speech locale,fr,fr,code
+more_vendors,speech locale,fy,fy,code
+more_vendors,speech locale,ga,ga,code
+more_vendors,speech locale,gl,gl,code
 more_vendors,speech locale,gu,gu,code
+more_vendors,speech locale,ha,ha,code
+more_vendors,speech locale,he,he,code
 more_vendors,speech locale,hi,hi,code
 more_vendors,speech locale,hr,hr,code
 more_vendors,speech locale,hu,hu,code
+more_vendors,speech locale,hy,hy,code
 more_vendors,speech locale,id,id,code
 more_vendors,speech locale,is,is,code
 more_vendors,speech locale,it,it,code
 more_vendors,speech locale,ja,ja,code
+more_vendors,speech locale,ka,ka,code
+more_vendors,speech locale,kk,kk,code
 more_vendors,speech locale,km,km,code
 more_vendors,speech locale,kn,kn,code
 more_vendors,speech locale,ko,ko,code
+more_vendors,speech locale,ku,ku,code
+more_vendors,speech locale,ky,ky,code
 more_vendors,speech locale,lb,lb,code
+more_vendors,speech locale,lo,lo,code
 more_vendors,speech locale,lt,lt,code
 more_vendors,speech locale,lv,lv,code
+more_vendors,speech locale,mi,mi,code
 more_vendors,speech locale,mk,mk,code
 more_vendors,speech locale,ml,ml,code
+more_vendors,speech locale,mn,mn,code
 more_vendors,speech locale,mr,mr,code
 more_vendors,speech locale,ms,ms,code
 more_vendors,speech locale,mt,mt,code
 more_vendors,speech locale,my,my,code
+more_vendors,speech locale,ne,ne,code
 more_vendors,speech locale,nl,nl,code
+more_vendors,speech locale,nl-BE,nl,"code, shortened to nl"
 more_vendors,speech locale,no,nb,"macrolanguage, to its chosen member"
+more_vendors,speech locale,om,om,code
 more_vendors,speech locale,or,or,code
 more_vendors,speech locale,pa,pa,code
 more_vendors,speech locale,pl,pl,code
+more_vendors,speech locale,ps,ps,code
 more_vendors,speech locale,pt,pt,code
+more_vendors,speech locale,pt-BR,pt,"code, shortened to pt"
+more_vendors,speech locale,pt-PT,pt,"code, shortened to pt"
+more_vendors,speech locale,qu,qu,code
+more_vendors,speech locale,rm,rm,code
 more_vendors,speech locale,ro,ro,code
 more_vendors,speech locale,ru,ru,code
+more_vendors,speech locale,rw,rw,code
+more_vendors,speech locale,sd,sd,code
+more_vendors,speech locale,si,si,code
 more_vendors,speech locale,sk,sk,code
 more_vendors,speech locale,sl,sl,code
+more_vendors,speech locale,so,so,code
+more_vendors,speech locale,sq,sq,code
 more_vendors,speech locale,sr,sr,code
+more_vendors,speech locale,st,st,code
 more_vendors,speech locale,sv,sv,code
+more_vendors,speech locale,sw,sw,code
 more_vendors,speech locale,ta,ta,code
 more_vendors,speech locale,te,te,code
+more_vendors,speech locale,tg,tg,code
 more_vendors,speech locale,th,th,code
+more_vendors,speech locale,tk,tk,code
 more_vendors,speech locale,tl,fil,member scored with its macrolanguage
+more_vendors,speech locale,tn,tn,code
 more_vendors,speech locale,tr,tr,code
 more_vendors,speech locale,uk,uk,code
 more_vendors,speech locale,ur,ur,code
+more_vendors,speech locale,uz,uz,code
 more_vendors,speech locale,vi,vi,code
+more_vendors,speech locale,wo,wo,code
+more_vendors,speech locale,yo,yo,code
+more_vendors,speech locale,yue,yue,code
 more_vendors,speech locale,zh,cmn,crosswalk.csv
+more_vendors,speech locale,zh-Hans,cmn,crosswalk.csv
+more_vendors,speech locale,zh-Hant,cmn,crosswalk.csv
+more_vendors,speech locale,zu,zu,code
 mt_quality,code,ace,ace,code
 mt_quality,code,acm,acm,code
 mt_quality,code,acq,acq,code
@@ -31776,6 +31735,7 @@ open_tools,code,snw_Latn,snw,"code, shortened to snw"
 open_tools,code,sny_Latn,sny,"code, shortened to sny"
 open_tools,code,so,so,code
 open_tools,code,so-Osma,so,"code, shortened to so"
+open_tools,code,so-SO,so,"code, shortened to so"
 open_tools,code,soc,soc,code
 open_tools,code,sod,sod,code
 open_tools,code,soe_Latn,soe,"code, shortened to soe"
@@ -34610,7 +34570,7 @@ opus,code,nr,nr,code
 opus,code,nre,nre,code
 opus,code,nrf,nrf,code
 opus,code,nri,nri,code
-opus,code,nrm,nrf,the collector's own table
+opus,code,nrm,nrm,code
 opus,code,ns,,not matched
 opus,code,nsa,nsa,code
 opus,code,nse,nse,code
@@ -35373,25 +35333,6 @@ regional,code,amh,am,ISO 639-3 code
 regional,code,an,an,code
 regional,code,apc,apc,code
 regional,code,ar,ar,code
-regional,code,ar-ae,ar,"code, shortened to ar"
-regional,code,ar-bh,ar,"code, shortened to ar"
-regional,code,ar-dz,ar,"code, shortened to ar"
-regional,code,ar-eg,ar,"code, shortened to ar"
-regional,code,ar-il,ar,"code, shortened to ar"
-regional,code,ar-iq,ar,"code, shortened to ar"
-regional,code,ar-jo,ar,"code, shortened to ar"
-regional,code,ar-kw,ar,"code, shortened to ar"
-regional,code,ar-lb,ar,"code, shortened to ar"
-regional,code,ar-ly,ar,"code, shortened to ar"
-regional,code,ar-ma,ar,"code, shortened to ar"
-regional,code,ar-mr,ar,"code, shortened to ar"
-regional,code,ar-om,ar,"code, shortened to ar"
-regional,code,ar-ps,ar,"code, shortened to ar"
-regional,code,ar-qa,ar,"code, shortened to ar"
-regional,code,ar-sd,ar,"code, shortened to ar"
-regional,code,ar-sy,ar,"code, shortened to ar"
-regional,code,ar-td,ar,"code, shortened to ar"
-regional,code,ar-tn,ar,"code, shortened to ar"
 regional,code,arq,arq,code
 regional,code,ars,ars,code
 regional,code,ary,ary,code
@@ -35452,7 +35393,6 @@ regional,code,et,et,code
 regional,code,eu,eu,code
 regional,code,ewe,ee,ISO 639-3 code
 regional,code,fa,fa,code
-regional,code,fa-af,prs,crosswalk.csv
 regional,code,fat,fat,code
 regional,code,ff,ff,code
 regional,code,fi,fi,code
@@ -36186,7 +36126,7 @@ sldr,code,bdq,bdq,code
 sldr,code,bds,bds,code
 sldr,code,be,be,code
 sldr,code,be_BY,be,"code, shortened to be"
-sldr,code,be_TARASK,be,"code, shortened to be"
+sldr,code,be_TARASK,be,crosswalk.csv
 sldr,code,bec,bec,code
 sldr,code,bef,bef,code
 sldr,code,beh,beh,code
@@ -38895,6 +38835,26 @@ speech,code,yo,yo,code
 speech,code,yue,yue,code
 speech,code,zh,cmn,crosswalk.csv
 speech,code,zu,zu,code
+speech_vendors,code,ar-ae,ar,"code, shortened to ar"
+speech_vendors,code,ar-bh,ar,"code, shortened to ar"
+speech_vendors,code,ar-dz,ar,"code, shortened to ar"
+speech_vendors,code,ar-eg,ar,"code, shortened to ar"
+speech_vendors,code,ar-il,ar,"code, shortened to ar"
+speech_vendors,code,ar-iq,ar,"code, shortened to ar"
+speech_vendors,code,ar-jo,ar,"code, shortened to ar"
+speech_vendors,code,ar-kw,ar,"code, shortened to ar"
+speech_vendors,code,ar-lb,ar,"code, shortened to ar"
+speech_vendors,code,ar-ly,ar,"code, shortened to ar"
+speech_vendors,code,ar-ma,ar,"code, shortened to ar"
+speech_vendors,code,ar-mr,ar,"code, shortened to ar"
+speech_vendors,code,ar-om,ar,"code, shortened to ar"
+speech_vendors,code,ar-ps,ar,"code, shortened to ar"
+speech_vendors,code,ar-qa,ar,"code, shortened to ar"
+speech_vendors,code,ar-sd,ar,"code, shortened to ar"
+speech_vendors,code,ar-sy,ar,"code, shortened to ar"
+speech_vendors,code,ar-td,ar,"code, shortened to ar"
+speech_vendors,code,ar-tn,ar,"code, shortened to ar"
+speech_vendors,code,fa-af,prs,crosswalk.csv
 speech_vendors,name,Afrikaans,af,name
 speech_vendors,name,Amharic,am,name
 speech_vendors,name,Arabic,ar,name
@@ -38987,6 +38947,7 @@ speech_vendors,name,Xhosa,xh,name
 speech_vendors,name,Yoruba,yo,name
 speech_vendors,name,Zulu,zu,name
 speech_vendors,speech locale,ab,ab,code
+speech_vendors,speech locale,ace,ace,code
 speech_vendors,speech locale,ady,ady,code
 speech_vendors,speech locale,af,af,code
 speech_vendors,speech locale,af-ZA,af,"code, shortened to af"
@@ -39019,12 +38980,19 @@ speech_vendors,speech locale,ast,ast,code
 speech_vendors,speech locale,az,az,code
 speech_vendors,speech locale,aze,az,ISO 639-3 code
 speech_vendors,speech locale,ba,ba,code
+speech_vendors,speech locale,ban,ban,code
+speech_vendors,speech locale,bci,bci,code
 speech_vendors,speech locale,be,be,code
 speech_vendors,speech locale,bel,be,ISO 639-3 code
 speech_vendors,speech locale,ben,bn,ISO 639-3 code
+speech_vendors,speech locale,bew,bew,code
 speech_vendors,speech locale,bg,bg,code
+speech_vendors,speech locale,bhb,bhb,code
+speech_vendors,speech locale,bik,bcl,"macrolanguage, to its most-spoken member"
 speech_vendors,speech locale,bn,bn,code
+speech_vendors,speech locale,bo,bo,code
 speech_vendors,speech locale,bos,bs,ISO 639-3 code
+speech_vendors,speech locale,br,br,code
 speech_vendors,speech locale,brx,brx,code
 speech_vendors,speech locale,bs,bs,code
 speech_vendors,speech locale,bul,bg,ISO 639-3 code
@@ -39047,7 +39015,9 @@ speech_vendors,speech locale,de-AT,de,"code, shortened to de"
 speech_vendors,speech locale,de-CH,de,"code, shortened to de"
 speech_vendors,speech locale,de-DE,de,"code, shortened to de"
 speech_vendors,speech locale,deu,de,ISO 639-3 code
+speech_vendors,speech locale,doi,dgo,"macrolanguage, to its most-spoken member"
 speech_vendors,speech locale,dv,dv,code
+speech_vendors,speech locale,ee,ee,code
 speech_vendors,speech locale,el,el,code
 speech_vendors,speech locale,ell,el,ISO 639-3 code
 speech_vendors,speech locale,en,en,code
@@ -39065,17 +39035,20 @@ speech_vendors,speech locale,est,et,ISO 639-3 code
 speech_vendors,speech locale,et,et,code
 speech_vendors,speech locale,eu,eu,code
 speech_vendors,speech locale,fa,fa,code
+speech_vendors,speech locale,fan,fan,code
 speech_vendors,speech locale,fas,fa,ISO 639-3 code
 speech_vendors,speech locale,ff,ff,code
 speech_vendors,speech locale,fi,fi,code
 speech_vendors,speech locale,fil,fil,code
 speech_vendors,speech locale,fin,fi,ISO 639-3 code
+speech_vendors,speech locale,fo,fo,code
 speech_vendors,speech locale,fr,fr,code
 speech_vendors,speech locale,fr-CA,fr,"code, shortened to fr"
 speech_vendors,speech locale,fra,fr,ISO 639-3 code
 speech_vendors,speech locale,ful,ff,ISO 639-3 code
 speech_vendors,speech locale,fy,fy,code
 speech_vendors,speech locale,ga,ga,code
+speech_vendors,speech locale,gcf,gcf,code
 speech_vendors,speech locale,gl,gl,code
 speech_vendors,speech locale,gle,ga,ISO 639-3 code
 speech_vendors,speech locale,glg,gl,ISO 639-3 code
@@ -39084,6 +39057,7 @@ speech_vendors,speech locale,gu-IN,gu,"code, shortened to gu"
 speech_vendors,speech locale,guj,gu,ISO 639-3 code
 speech_vendors,speech locale,ha,ha,code
 speech_vendors,speech locale,hau,ha,ISO 639-3 code
+speech_vendors,speech locale,haw,haw,code
 speech_vendors,speech locale,he,he,code
 speech_vendors,speech locale,heb,he,ISO 639-3 code
 speech_vendors,speech locale,hi,hi,code
@@ -39091,6 +39065,7 @@ speech_vendors,speech locale,hi-Latn,hi,"code, shortened to hi"
 speech_vendors,speech locale,hin,hi,ISO 639-3 code
 speech_vendors,speech locale,hr,hr,code
 speech_vendors,speech locale,hrv,hr,ISO 639-3 code
+speech_vendors,speech locale,ht,ht,code
 speech_vendors,speech locale,hu,hu,code
 speech_vendors,speech locale,hun,hu,ISO 639-3 code
 speech_vendors,speech locale,hy,hy,code
@@ -39098,6 +39073,7 @@ speech_vendors,speech locale,hye,hy,ISO 639-3 code
 speech_vendors,speech locale,ia,,not matched
 speech_vendors,speech locale,ibo,ig,ISO 639-3 code
 speech_vendors,speech locale,id,id,code
+speech_vendors,speech locale,ilo,ilo,code
 speech_vendors,speech locale,ind,id,ISO 639-3 code
 speech_vendors,speech locale,is,is,code
 speech_vendors,speech locale,is-IS,is,"code, shortened to is"
@@ -39105,9 +39081,11 @@ speech_vendors,speech locale,isl,is,ISO 639-3 code
 speech_vendors,speech locale,it,it,code
 speech_vendors,speech locale,ita,it,ISO 639-3 code
 speech_vendors,speech locale,ja,ja,code
+speech_vendors,speech locale,jam,jam,code
 speech_vendors,speech locale,jav,jv,ISO 639-3 code
 speech_vendors,speech locale,jpn,ja,ISO 639-3 code
 speech_vendors,speech locale,jv,jv,code
+speech_vendors,speech locale,jw,jv,crosswalk.csv
 speech_vendors,speech locale,ka,ka,code
 speech_vendors,speech locale,ka-GE,ka,"code, shortened to ka"
 speech_vendors,speech locale,kab,kab,code
@@ -39122,6 +39100,7 @@ speech_vendors,speech locale,kir,ky,ISO 639-3 code
 speech_vendors,speech locale,kk,kk,code
 speech_vendors,speech locale,kk-KZ,kk,"code, shortened to kk"
 speech_vendors,speech locale,kln,sgc,"macrolanguage, to its most-spoken member"
+speech_vendors,speech locale,km,km,code
 speech_vendors,speech locale,kmr,ku,member scored with its macrolanguage
 speech_vendors,speech locale,kn,kn,code
 speech_vendors,speech locale,ko,ko,code
@@ -39131,6 +39110,7 @@ speech_vendors,speech locale,kor,ko,ISO 639-3 code
 speech_vendors,speech locale,ks,ks,code
 speech_vendors,speech locale,kur,ku,ISO 639-3 code
 speech_vendors,speech locale,ky,ky,code
+speech_vendors,speech locale,la,la,code
 speech_vendors,speech locale,lao,lo,ISO 639-3 code
 speech_vendors,speech locale,lav,lv,ISO 639-3 code
 speech_vendors,speech locale,lb,lb,code
@@ -39143,9 +39123,13 @@ speech_vendors,speech locale,lt,lt,code
 speech_vendors,speech locale,ltz,lb,ISO 639-3 code
 speech_vendors,speech locale,lug,lg,ISO 639-3 code
 speech_vendors,speech locale,luo,luo,code
+speech_vendors,speech locale,luy,bxk,"macrolanguage, to its most-spoken member"
 speech_vendors,speech locale,lv,lv,code
+speech_vendors,speech locale,mak,mak,code
 speech_vendors,speech locale,mal,ml,ISO 639-3 code
 speech_vendors,speech locale,mar,mr,ISO 639-3 code
+speech_vendors,speech locale,mfe,mfe,code
+speech_vendors,speech locale,mg,mg,code
 speech_vendors,speech locale,mhr,mhr,code
 speech_vendors,speech locale,mi,mi,code
 speech_vendors,speech locale,mk,mk,code
@@ -39166,6 +39150,7 @@ speech_vendors,speech locale,nep,ne,ISO 639-3 code
 speech_vendors,speech locale,nl,nl,code
 speech_vendors,speech locale,nl-BE,nl,"code, shortened to nl"
 speech_vendors,speech locale,nld,nl,ISO 639-3 code
+speech_vendors,speech locale,nn,nn,code
 speech_vendors,speech locale,no,nb,"macrolanguage, to its chosen member"
 speech_vendors,speech locale,nor,nb,crosswalk.csv
 speech_vendors,speech locale,nr,nr,code
@@ -39179,6 +39164,7 @@ speech_vendors,speech locale,ori,or,ISO 639-3 code
 speech_vendors,speech locale,pa,pa,code
 speech_vendors,speech locale,pa-IN,pa,crosswalk.csv
 speech_vendors,speech locale,pan,pa,ISO 639-3 code
+speech_vendors,speech locale,pap,pap,code
 speech_vendors,speech locale,pl,pl,code
 speech_vendors,speech locale,pol,pl,ISO 639-3 code
 speech_vendors,speech locale,por,pt,ISO 639-3 code
@@ -39193,6 +39179,9 @@ speech_vendors,speech locale,ron,ro,ISO 639-3 code
 speech_vendors,speech locale,ru,ru,code
 speech_vendors,speech locale,rus,ru,ISO 639-3 code
 speech_vendors,speech locale,rw,rw,code
+speech_vendors,speech locale,ryu,ryu,code
+speech_vendors,speech locale,sa,sa,code
+speech_vendors,speech locale,sas,sas,code
 speech_vendors,speech locale,sat,sat,code
 speech_vendors,speech locale,sd,sd,code
 speech_vendors,speech locale,si,si,code
@@ -39210,6 +39199,8 @@ speech_vendors,speech locale,spa,es,ISO 639-3 code
 speech_vendors,speech locale,sq,sq,code
 speech_vendors,speech locale,sr,sr,code
 speech_vendors,speech locale,srp,sr,ISO 639-3 code
+speech_vendors,speech locale,su,su,code
+speech_vendors,speech locale,suk,suk,code
 speech_vendors,speech locale,sv,sv,code
 speech_vendors,speech locale,sv-SE,sv,"code, shortened to sv"
 speech_vendors,speech locale,sw,sw,code
@@ -39225,10 +39216,13 @@ speech_vendors,speech locale,tgk,tg,ISO 639-3 code
 speech_vendors,speech locale,th,th,code
 speech_vendors,speech locale,th-TH,th,"code, shortened to th"
 speech_vendors,speech locale,tha,th,ISO 639-3 code
+speech_vendors,speech locale,ti,ti,code
+speech_vendors,speech locale,tk,tk,code
 speech_vendors,speech locale,tl,fil,member scored with its macrolanguage
 speech_vendors,speech locale,tn,tn,code
 speech_vendors,speech locale,tr,tr,code
 speech_vendors,speech locale,tr-TR,tr,"code, shortened to tr"
+speech_vendors,speech locale,tt,tt,code
 speech_vendors,speech locale,tur,tr,ISO 639-3 code
 speech_vendors,speech locale,ug,ug,code
 speech_vendors,speech locale,uk,uk,code
@@ -39244,7 +39238,9 @@ speech_vendors,speech locale,vi,vi,code
 speech_vendors,speech locale,vie,vi,ISO 639-3 code
 speech_vendors,speech locale,wo,wo,code
 speech_vendors,speech locale,wol,wo,ISO 639-3 code
+speech_vendors,speech locale,xh,xh,code
 speech_vendors,speech locale,xho,xh,ISO 639-3 code
+speech_vendors,speech locale,yi,yi,code
 speech_vendors,speech locale,yo,yo,code
 speech_vendors,speech locale,yor,yo,ISO 639-3 code
 speech_vendors,speech locale,yue,yue,code
@@ -39257,6 +39253,7 @@ speech_vendors,speech locale,zh-TW,cmn,crosswalk.csv
 speech_vendors,speech locale,zho,cmn,crosswalk.csv
 speech_vendors,speech locale,zu,zu,code
 speech_vendors,speech locale,zul,zu,ISO 639-3 code
+speech_vendors,speech locale,zza,diq,"macrolanguage, to its most-spoken member"
 tokens,code,aar,aa,ISO 639-3 code
 tokens,code,abk,ab,ISO 639-3 code
 tokens,code,abs,abs,code
@@ -39804,7 +39801,7 @@ translate_app,name,Czech,cs,name
 translate_app,name,Danish,da,name
 translate_app,name,Dari,prs,name
 translate_app,name,Dhivehi,dv,name
-translate_app,name,Dinka,dip,name
+translate_app,name,Dinka,dik,name
 translate_app,name,Dogri,dgo,name
 translate_app,name,Dombe,dov,name
 translate_app,name,Dutch,nl,name
@@ -39929,7 +39926,7 @@ translate_app,name,Punjabi (Gurmukhi),pa,name
 translate_app,name,Punjabi (Shahmukhi),pnb,name
 translate_app,name,Quechua,qu,name
 translate_app,name,Qʼeqchiʼ,kek,name
-translate_app,name,Romani,rmn,name
+translate_app,name,Romani,rmy,name
 translate_app,name,Romanian,ro,name
 translate_app,name,Rundi,rn,name
 translate_app,name,Russian,ru,name
@@ -44257,27 +44254,8 @@ vendors,code,am-et,am,"code, shortened to am"
 vendors,code,am-ET,am,"code, shortened to am"
 vendors,code,anp,anp,code
 vendors,code,ar,ar,code
-vendors,code,ar-ae,ar,"code, shortened to ar"
-vendors,code,ar-bh,ar,"code, shortened to ar"
-vendors,code,ar-dz,ar,"code, shortened to ar"
-vendors,code,ar-eg,ar,"code, shortened to ar"
-vendors,code,ar-il,ar,"code, shortened to ar"
-vendors,code,ar-iq,ar,"code, shortened to ar"
-vendors,code,ar-jo,ar,"code, shortened to ar"
-vendors,code,ar-kw,ar,"code, shortened to ar"
-vendors,code,ar-lb,ar,"code, shortened to ar"
-vendors,code,ar-ly,ar,"code, shortened to ar"
-vendors,code,ar-ma,ar,"code, shortened to ar"
-vendors,code,ar-mr,ar,"code, shortened to ar"
-vendors,code,ar-om,ar,"code, shortened to ar"
-vendors,code,ar-ps,ar,"code, shortened to ar"
-vendors,code,ar-qa,ar,"code, shortened to ar"
 vendors,code,ar-sa,ar,"code, shortened to ar"
 vendors,code,ar-SA,ar,"code, shortened to ar"
-vendors,code,ar-sd,ar,"code, shortened to ar"
-vendors,code,ar-sy,ar,"code, shortened to ar"
-vendors,code,ar-td,ar,"code, shortened to ar"
-vendors,code,ar-tn,ar,"code, shortened to ar"
 vendors,code,as,as,code
 vendors,code,as-in,as,"code, shortened to as"
 vendors,code,as-IN,as,"code, shortened to as"
@@ -44363,7 +44341,6 @@ vendors,code,eu,eu,code
 vendors,code,eu-es,eu,"code, shortened to eu"
 vendors,code,eu-ES,eu,"code, shortened to eu"
 vendors,code,fa,fa,code
-vendors,code,fa-af,prs,crosswalk.csv
 vendors,code,fa-AF,prs,crosswalk.csv
 vendors,code,fa-ir,fa,"code, shortened to fa"
 vendors,code,fa-IR,fa,"code, shortened to fa"
@@ -44725,6 +44702,7 @@ vendors,name,Aborlan,tbw,name
 vendors,name,Abron,abr,name
 vendors,name,Abua,abn,name
 vendors,name,Acehnese,ace,name
+vendors,name,Acehnese (Arab script),ace,"name, qualifier dropped: acehnese"
 vendors,name,Acholi,ach,name
 vendors,name,Achomi,lrl,name
 vendors,name,Adamawa Fulfulde,fub,name
@@ -44860,6 +44838,8 @@ vendors,name,Bangla (InScript),bn,"name, qualifier dropped: bangla"
 vendors,name,Bangla (Transliteration),bn,"name, qualifier dropped: bangla"
 vendors,name,Bangolan,bgj,name
 vendors,name,Banjar,bjn,name
+vendors,name,Banjar (Arab script),bjn,"name, qualifier dropped: banjar"
+vendors,name,Banjar (Latn script),bjn,"name, qualifier dropped: banjar"
 vendors,name,Banjarese,bjn,name
 vendors,name,Baoulé,bci,name
 vendors,name,Bari,bfa,name
@@ -44961,6 +44941,7 @@ vendors,name,Cebuano,ceb,name
 vendors,name,Central Bikol,bcl,name
 vendors,name,Central Kanuri,kr,name
 vendors,name,Central Khmer,km,name
+vendors,name,Central Kurdish,ckb,name
 vendors,name,Central Makhuwa,vmw,name
 vendors,name,Central Malay,pse,name
 vendors,name,Cerma,cme,name
@@ -44982,6 +44963,8 @@ vendors,name,Chidigo,dig,name
 vendors,name,Chiduruma,dug,name
 vendors,name,Chimborazo Highland Kichwa,qug,name
 vendors,name,Chinese,cmn,name
+vendors,name,Chinese (Hans script),cmn,"name, qualifier dropped: chinese"
+vendors,name,Chinese (Hant script),cmn,"name, qualifier dropped: chinese"
 vendors,name,Chinese (Mandarin),cmn,name
 vendors,name,Chinese (Simplified - PRC) *,cmn,"name, qualifier dropped: chinese"
 vendors,name,Chinese (Simplified),cmn,name
@@ -45035,6 +45018,7 @@ vendors,name,Cornish,kw,name
 vendors,name,Corsican,co,name
 vendors,name,"Cree, Latin",cr,"name, as Cree"
 vendors,name,"Cree, Syllabics",cr,"name, as Cree"
+vendors,name,Crimean Tatar,crh,name
 vendors,name,"Crimean Tatar, Cyrillic",crh,"name, as Crimean Tatar"
 vendors,name,"Crimean Tatar, Latin",crh,"name, as Crimean Tatar"
 vendors,name,Croatian,hr,name
@@ -45084,6 +45068,7 @@ vendors,name,Duri,mvp,name
 vendors,name,Dutch,nl,name
 vendors,name,Dutch (Belgium),nl,"name, qualifier dropped: dutch"
 vendors,name,Dutch (Netherlands),nl,"name, qualifier dropped: dutch"
+vendors,name,Dyula,dyu,name
 vendors,name,Dzongkha,dz,name
 vendors,name,East Franconian,vmf,name
 vendors,name,East Frisian,stq,name
@@ -45100,6 +45085,7 @@ vendors,name,Eastern Tamang,taj,name
 vendors,name,Ebira,igb,name
 vendors,name,Edo,bin,name
 vendors,name,Efik,efi,name
+vendors,name,Egyptian Arabic,arz,name
 vendors,name,Ejagham,etu,name
 vendors,name,Ekegusii,guz,name
 vendors,name,Elhomwe,lon,name
@@ -45176,6 +45162,7 @@ vendors,name,Galician,gl,name
 vendors,name,Gallo,nrf,name
 vendors,name,Galo (India),adl,"name, qualifier dropped: galo"
 vendors,name,Gamo,gmv,name
+vendors,name,Ganda,lg,name
 vendors,name,Garhwali,gbm,name
 vendors,name,"Garhwali, Transliteration",gbm,"name, as Garhwali"
 vendors,name,Garifuna,cab,name
@@ -45259,6 +45246,7 @@ vendors,name,"Halbi, Devanagari",hlb,"name, as Halbi"
 vendors,name,"Halbi, Devanagari, Transliteration",hlb,"name, as Halbi"
 vendors,name,"Halbi, Odia",hlb,"name, as Halbi"
 vendors,name,"Halbi, Odia, Transliteration",hlb,"name, as Halbi"
+vendors,name,Halh Mongolian,mn,name
 vendors,name,Hanga,hag,name
 vendors,name,Hani,hni,name
 vendors,name,Hanunuo,hnn,name
@@ -45324,6 +45312,7 @@ vendors,name,Inuinnaqtun,ikt,name
 vendors,name,Inuktitut (Latin),iu,name
 vendors,name,"Inuktitut, Latin",iu,"name, as Inuktitut"
 vendors,name,"Inuktitut, Syllabics",iu,"name, as Inuktitut"
+vendors,name,Iranian Persian,fa,name
 vendors,name,Iraqw,irk,name
 vendors,name,Irish,ga,name
 vendors,name,Irish Gaelic,ga,name
@@ -45407,7 +45396,10 @@ vendors,name,Karay-a,krj,name
 vendors,name,Karelian,krl,name
 vendors,name,Karo,kxh,name
 vendors,name,Kasem,xsm,name
+vendors,name,Kashmiri,ks,name
+vendors,name,Kashmiri (Arab script),ks,"name, qualifier dropped: kashmiri"
 vendors,name,Kashmiri (Arabic),ks,"name, qualifier dropped: kashmiri"
+vendors,name,Kashmiri (Deva script),ks,"name, qualifier dropped: kashmiri"
 vendors,name,Kashmiri (Devanagari),ks,"name, qualifier dropped: kashmiri"
 vendors,name,Kashmiri (India),ks,"name, qualifier dropped: kashmiri"
 vendors,name,Kashmiri (Pakistan),ks,"name, qualifier dropped: kashmiri"
@@ -45613,6 +45605,7 @@ vendors,name,Machame,jmc,name
 vendors,name,Mada,mda,name
 vendors,name,Madurese,mad,name
 vendors,name,Mafa,maf,name
+vendors,name,Magahi,mag,name
 vendors,name,Magahi (India),mag,"name, qualifier dropped: magahi"
 vendors,name,"Magahi (India), Transliteration",mag,"name, qualifier dropped: magahi"
 vendors,name,Magahi (Nepal),mag,"name, qualifier dropped: magahi"
@@ -45662,8 +45655,6 @@ vendors,name,Mampruli,maw,name
 vendors,name,Manado Malay,xmm,name
 vendors,name,Mandaic,mid,name
 vendors,name,Mandar,mdr,name
-vendors,name,Mandarin,cmn,name
-vendors,name,Mandarin (TW),cmn,"name, qualifier dropped: mandarin"
 vendors,name,Mandarin Chinese,cmn,name
 vendors,name,Mandarin Chinese (China mainland),cmn,"name, qualifier dropped: mandarin chinese"
 vendors,name,Mandarin Chinese (Taiwan),cmn,"name, qualifier dropped: mandarin chinese"
@@ -45731,6 +45722,8 @@ vendors,name,"Mewari, Transliteration",mtr,"name, as Mewari"
 vendors,name,Mi'kmaq,mic,name
 vendors,name,Mina,hna,name
 vendors,name,Minangkabau,min,name
+vendors,name,Minangkabau (Arab script),min,"name, qualifier dropped: minangkabau"
+vendors,name,Minangkabau (Latn script),min,"name, qualifier dropped: minangkabau"
 vendors,name,Mingrelian,xmf,name
 vendors,name,Mirandese,mwl,name
 vendors,name,Miskito,miq,name
@@ -45792,6 +45785,7 @@ vendors,name,Nepali (English),ne,"name, qualifier dropped: nepali"
 vendors,name,"Nepali (India), Devanagari",ne,"name, qualifier dropped: nepali"
 vendors,name,"Nepali (India), Latin",ne,"name, qualifier dropped: nepali"
 vendors,name,"Nepali (India), Transliteration",ne,"name, qualifier dropped: nepali"
+vendors,name,Nepali (individual language),ne,"name, qualifier dropped: nepali"
 vendors,name,"Nepali (Nepal), Devanagari",ne,"name, qualifier dropped: nepali"
 vendors,name,Newar,new,name
 vendors,name,Newari,new,name
@@ -45804,6 +45798,7 @@ vendors,name,Ngiemboon,nnh,name
 vendors,name,Nheengatu,yrl,name
 vendors,name,Nias,nia,name
 vendors,name,Nigeria Mambila,mzk,name
+vendors,name,Nigerian Fulfulde,fuv,name
 vendors,name,Nigerian Pidgin,pcm,name
 vendors,name,Nilamba,nim,name
 vendors,name,Nimadi,noe,name
@@ -45815,6 +45810,7 @@ vendors,name,Nkore,nyn,name
 vendors,name,Nomaande,lem,name
 vendors,name,Noone,nhu,name
 vendors,name,Norman,nrf,name
+vendors,name,North Azerbaijani,az,name
 vendors,name,North Moluccan Malay,max,name
 vendors,name,North Sámi,se,name
 vendors,name,Northeastern Dinka,dip,name
@@ -45830,6 +45826,7 @@ vendors,name,Northern Qiang (Qugu),cng,"name, qualifier dropped: northern qiang"
 vendors,name,Northern Sami,se,name
 vendors,name,Northern Sotho,nso,name
 vendors,name,Northern Thai,nod,name
+vendors,name,Northern Uzbek,uz,name
 vendors,name,Norwegian,nb,name
 vendors,name,Norwegian (Bokmål),nb,name
 vendors,name,Norwegian (Nynorsk + Bokmål),nb,"name, qualifier dropped: norwegian"
@@ -45864,6 +45861,7 @@ vendors,name,Occitan,oc,name
 vendors,name,Odia,or,name
 vendors,name,Odia (Alphabetic),or,"name, qualifier dropped: odia"
 vendors,name,Odia (English),or,"name, qualifier dropped: odia"
+vendors,name,Odia (individual language),or,"name, qualifier dropped: odia"
 vendors,name,Odia (InScript),or,"name, qualifier dropped: odia"
 vendors,name,"Odia, Latin",or,"name, as Odia"
 vendors,name,"Odia, Odia",or,"name, as Odia"
@@ -45979,6 +45977,7 @@ vendors,name,Sanskrit,sa,name
 vendors,name,"Sanskrit, Devanagari",sa,"name, as Sanskrit"
 vendors,name,"Sanskrit, Latin",sa,"name, as Sanskrit"
 vendors,name,"Sanskrit, Transliteration",sa,"name, as Sanskrit"
+vendors,name,Santali,sat,name
 vendors,name,Santali (Devanagari),sat,"name, qualifier dropped: santali"
 vendors,name,Santali (Ol Chiki),sat,"name, qualifier dropped: santali"
 vendors,name,"Santali, Bengali",sat,"name, as Santali"
@@ -46037,6 +46036,7 @@ vendors,name,Silesian,szl,name
 vendors,name,"Silt'e, Ge’ez",stv,"name, as Silt'e"
 vendors,name,"Silt'e, Latin",stv,"name, as Silt'e"
 vendors,name,Siltʼe,stv,name
+vendors,name,Sindhi,sd,name
 vendors,name,Sindhi (Arabic),sd,"name, qualifier dropped: sindhi"
 vendors,name,Sindhi (Devanagari),sd,"name, qualifier dropped: sindhi"
 vendors,name,"Sindhi, Arabic",sd,"name, as Sindhi"
@@ -46059,6 +46059,7 @@ vendors,name,Soli,sby,name
 vendors,name,Somali,so,name
 vendors,name,Songe,sop,name
 vendors,name,Soninke,snk,name
+vendors,name,South Azerbaijani,azb,name
 vendors,name,South Bolivian Quechua,quh,name
 vendors,name,South Fali,fal,name
 vendors,name,South Sámi,sma,name
@@ -46078,7 +46079,9 @@ vendors,name,"Southern Min, TL",nan,"name, as Southern Min"
 vendors,name,Southern Ndebele,nr,name
 vendors,name,Southern Nuni,nnw,name
 vendors,name,Southern Oromo,gax,name
+vendors,name,Southern Pashto,pbt,name
 vendors,name,Southern Samo,sbd,name
+vendors,name,Southern Sotho,st,name
 vendors,name,Southern Thai,sou,name
 vendors,name,Southwest Gbaya,gso,name
 vendors,name,Southwestern Dinka,dik,name
@@ -46093,6 +46096,11 @@ vendors,name,Spanish (Spain),es,"name, qualifier dropped: spanish"
 vendors,name,Spanish (United States),es,"name, qualifier dropped: spanish"
 vendors,name,Spanish (US),es,"name, qualifier dropped: spanish"
 vendors,name,Sranan,srn,name
+vendors,name,Standard Arabic,ar,name
+vendors,name,Standard Arabic (Arab script),ar,"name, qualifier dropped: standard arabic"
+vendors,name,Standard Arabic (Latn script),ar,"name, qualifier dropped: standard arabic"
+vendors,name,Standard Latvian,lv,name
+vendors,name,Standard Malay,ms,name
 vendors,name,Suba,sxb,name
 vendors,name,Sukuma,suk,name
 vendors,name,Sundanese,su,name
@@ -46105,7 +46113,9 @@ vendors,name,Surgujia,sgj,name
 vendors,name,Surjapuri,sjp,name
 vendors,name,"Surjapuri, Transliteration",sjp,"name, as Surjapuri"
 vendors,name,Swahili,sw,name
+vendors,name,Swahili (individual language),sw,"name, qualifier dropped: swahili"
 vendors,name,Swampy Cree,csw,name
+vendors,name,Swati,ss,name
 vendors,name,Swazi,ss,name
 vendors,name,Swazi (South Africa),ss,"name, qualifier dropped: swazi"
 vendors,name,Swazi (Swaziland),ss,"name, qualifier dropped: swazi"
@@ -46189,6 +46199,7 @@ vendors,name,Tooro,ttj,name
 vendors,name,Toraja-Sa'dan,sda,name
 vendors,name,Toro So Dogon,dts,name
 vendors,name,Torwali,trw,name
+vendors,name,Tosk Albanian,sq,name
 vendors,name,Toura,neb,name
 vendors,name,Trinidadian Creole English,trf,name
 vendors,name,Trinitario,trn,name
@@ -46436,6 +46447,7 @@ vendors,speech locale,et-EE,et,"code, shortened to et"
 vendors,speech locale,et-ET,et,"code, shortened to et"
 vendors,speech locale,eu-ES,eu,"code, shortened to eu"
 vendors,speech locale,fa,fa,code
+vendors,speech locale,fa-af,prs,crosswalk_speech.csv
 vendors,speech locale,fa-AF,prs,crosswalk_speech.csv
 vendors,speech locale,fa-IR,fa,"code, shortened to fa"
 vendors,speech locale,ff-SN,ff,"code, shortened to ff"
@@ -47135,7 +47147,6 @@ wikipedia_views,code,da,da,code
 wikipedia_views,code,dag,dag,code
 wikipedia_views,code,de,de,code
 wikipedia_views,code,dga,dga,code
-wikipedia_views,code,din,dik,crosswalk.csv
 wikipedia_views,code,diq,diq,code
 wikipedia_views,code,dsb,dsb,code
 wikipedia_views,code,dtp,dtp,code
@@ -47143,7 +47154,6 @@ wikipedia_views,code,dty,dty,code
 wikipedia_views,code,dv,dv,code
 wikipedia_views,code,dz,dz,code
 wikipedia_views,code,ee,ee,code
-wikipedia_views,code,egl,egl,code
 wikipedia_views,code,el,el,code
 wikipedia_views,code,en,en,code
 wikipedia_views,code,eo,eo,code
@@ -47280,7 +47290,6 @@ wikipedia_views,code,nap,nap,code
 wikipedia_views,code,nds,nds,code
 wikipedia_views,code,ne,ne,code
 wikipedia_views,code,new,new,code
-wikipedia_views,code,nhe,nhe,code
 wikipedia_views,code,nia,nia,code
 wikipedia_views,code,nl,nl,code
 wikipedia_views,code,nn,nn,code

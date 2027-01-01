@@ -1,46 +1,58 @@
 check,collector,kind,label,ltdi,name,how
 several labels,afrobench,code,aka | twi,ak,Twi,ISO 639-3 code; member scored with its macrolanguage
+several labels,afrobench,code,gaz | orm,om,Oromo,ISO 639-3 code; member scored with its macrolanguage
+several labels,afrobench,code,swa | swh,sw,Swahili,ISO 639-3 code; member scored with its macrolanguage
+several labels,benchmarks,code,aka | twi | twi-Latn,ak,Twi,"ISO 639-3 code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to twi"
 several labels,benchmarks,code,als | als-Latn | sqi,sq,Albanian,"ISO 639-3 code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to als"
 several labels,benchmarks,code,ar | ar-EG | ar-SA | arb,ar,Arabic,"code; code, shortened to ar; member scored with its macrolanguage"
+several labels,benchmarks,code,aym | ayr-Latn,ay,Aymara,"ISO 639-3 code; member scored with its macrolanguage, shortened to ayr"
 several labels,benchmarks,code,aze-Latn | azj | azj-Latn,az,Azerbaijani,"ISO 639-3 code, shortened to aze; member scored with its macrolanguage; member scored with its macrolanguage, shortened to azj"
 several labels,benchmarks,code,cmn | cmn-Hans | cmn-Hant | zh | zh-CN | zh-TW | zho-CN | zho-TW,cmn,Mandarin Chinese,"code; crosswalk.csv; crosswalk.csv, shortened to zho"
 several labels,benchmarks,code,ekk | ekk-Latn | est | et-EE,et,Estonian,"ISO 639-3 code; code, shortened to et; member scored with its macrolanguage; member scored with its macrolanguage, shortened to ekk"
 several labels,benchmarks,code,fa | fa-IR | fas | pes | pes-Arab,fa,Persian,"ISO 639-3 code; code; code, shortened to fa; member scored with its macrolanguage; member scored with its macrolanguage, shortened to pes"
-several labels,benchmarks,code,fil | fil-PH | tgl | tgl-Latn,fil,Filipino,"code; code, shortened to fil; member scored with its macrolanguage; member scored with its macrolanguage, shortened to tgl"
+several labels,benchmarks,code,fil | fil-PH | tgl | tgl-Latn | tl,fil,Filipino,"code; code, shortened to fil; member scored with its macrolanguage; member scored with its macrolanguage, shortened to tgl"
 several labels,benchmarks,code,gaz-Latn | orm,om,Oromo,"ISO 639-3 code; member scored with its macrolanguage, shortened to gaz"
+several labels,benchmarks,code,grn | gug-Latn,gn,Guarani,"ISO 639-3 code; member scored with its macrolanguage, shortened to gug"
+several labels,benchmarks,code,kau | knc-Arab,kr,Kanuri,"ISO 639-3 code; member scored with its macrolanguage, shortened to knc"
 several labels,benchmarks,code,khk-Cyrl | mon,mn,Mongolian,"ISO 639-3 code; member scored with its macrolanguage, shortened to khk"
+several labels,benchmarks,code,kln | sgc-Latn,sgc,Kipsigis,"code, shortened to sgc; macrolanguage, to its most-spoken member"
 several labels,benchmarks,code,lav | lv-LV | lvs-Latn,lv,Latvian,"ISO 639-3 code; code, shortened to lv; member scored with its macrolanguage, shortened to lvs"
 several labels,benchmarks,code,mg | mlg | plt | plt-Latn,mg,Malagasy,"ISO 639-3 code; code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to plt"
 several labels,benchmarks,code,ms | msa | zsm | zsm-Latn,ms,Malay,"ISO 639-3 code; code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to zsm"
 several labels,benchmarks,code,ne | nep | npi | npi-Deva,ne,Nepali,"ISO 639-3 code; code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to npi"
 several labels,benchmarks,code,no-NO | nob,nb,Norwegian Bokmål,"ISO 639-3 code; macrolanguage, to its chosen member, shortened to no"
+several labels,benchmarks,code,quy | quz-Latn,qu,Quechua,"member scored with its macrolanguage; member scored with its macrolanguage, shortened to quz"
 several labels,benchmarks,code,sw | sw-KE | sw-TZ | swa | swh | swh-Latn,sw,Swahili,"ISO 639-3 code; code; code, shortened to sw; member scored with its macrolanguage; member scored with its macrolanguage, shortened to swh"
 several labels,benchmarks,code,uzb | uzn | uzn-Latn,uz,Uzbek,"ISO 639-3 code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to uzn"
 several labels,cldr,code,nb | nb-SJ | no,nb,Norwegian Bokmål,"code; code, shortened to nb; macrolanguage, to its chosen member"
-several labels,cldr,code,yue | yue-Hans | yue-Hant | yue-Hant-CN | yue-Hant-MO | zh-Hant-HK | zh-Hant-MO,yue,Yue Chinese,"code; code, shortened to yue; crosswalk.csv"
-several labels,common_voice,code,yue | zh-HK,yue,Yue Chinese,code; crosswalk.csv
+several labels,cldr,code,yue | yue-Hans | yue-Hant | yue-Hant-CN | yue-Hant-MO | zh-Hant-HK | zh-Hant-MO,yue,Cantonese,"code; code, shortened to yue; crosswalk.csv"
+several labels,common_voice,code,yue | zh-HK,yue,Cantonese,code; crosswalk.csv
+several labels,corpuscrawler,code,dtp | kzj,dtp,Kadazan Dusun,code; crosswalk.csv
 several labels,corpuscrawler,code,ms | zlm,ms,Malay,code; member scored with its macrolanguage
 several labels,corpuscrawler,code,qu | quy,qu,Quechua,code; member scored with its macrolanguage
-several labels,fineweb2,code,ak | twi,ak,Twi,code; member scored with its macrolanguage
-several labels,fineweb2,code,als | sq,sq,Albanian,code; member scored with its macrolanguage
-several labels,fineweb2,code,ar | arb,ar,Arabic,code; member scored with its macrolanguage
-several labels,fineweb2,code,ay | ayr,ay,Aymara,code; member scored with its macrolanguage
-several labels,fineweb2,code,az | azj,az,Azerbaijani,code; member scored with its macrolanguage
-several labels,fineweb2,code,ekk | et,et,Estonian,code; member scored with its macrolanguage
-several labels,fineweb2,code,gaz | om,om,Oromo,code; member scored with its macrolanguage
-several labels,fineweb2,code,gn | gug,gn,Guarani,code; member scored with its macrolanguage
-several labels,fineweb2,code,khk | mn,mn,Mongolian,code; member scored with its macrolanguage
-several labels,fineweb2,code,kmr | ku,ku,Kurmanji Kurdish,code; member scored with its macrolanguage
-several labels,fineweb2,code,knc | kr,kr,Kanuri,code; member scored with its macrolanguage
-several labels,fineweb2,code,lv | lvs,lv,Latvian,code; member scored with its macrolanguage
-several labels,fineweb2,code,mg | plt,mg,Malagasy,code; member scored with its macrolanguage
-several labels,fineweb2,code,ms | zsm,ms,Malay,code; member scored with its macrolanguage
-several labels,fineweb2,code,ne | npi,ne,Nepali,code; member scored with its macrolanguage
-several labels,fineweb2,code,or | ory,or,Odia (Oriya),code; member scored with its macrolanguage
-several labels,fineweb2,code,qu | quy | quz,qu,Quechua,code; member scored with its macrolanguage
-several labels,fineweb2,code,sw | swh,sw,Swahili,code; member scored with its macrolanguage
-several labels,fineweb2,code,uz | uzn,uz,Uzbek,code; member scored with its macrolanguage
-several labels,fineweb2,code,ydd | yi,yi,Yiddish,code; member scored with its macrolanguage
+several labels,fineweb2,code,ajp | apc | apc_Arab,apc,Levantine Arabic,"code; code, shortened to apc; member scored with its macrolanguage"
+several labels,fineweb2,code,ak | twi | twi_Latn,ak,Twi,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to twi"
+several labels,fineweb2,code,als | als_Latn | sq,sq,Albanian,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to als"
+several labels,fineweb2,code,ar | arb | arb_Arab | arb_Latn,ar,Arabic,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to arb"
+several labels,fineweb2,code,ay | ayr | ayr_Latn,ay,Aymara,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to ayr"
+several labels,fineweb2,code,az | azj | azj_Cyrl | azj_Latn,az,Azerbaijani,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to azj"
+several labels,fineweb2,code,daf | daf_Latn | dnj | dnj_Latn,dnj,Dan,"code; code, shortened to dnj; crosswalk.csv; crosswalk.csv, shortened to daf"
+several labels,fineweb2,code,dtp | dtp_Latn | kzj | kzj_Latn,dtp,Kadazan Dusun,"code; code, shortened to dtp; crosswalk.csv; crosswalk.csv, shortened to kzj"
+several labels,fineweb2,code,ekk | ekk_Latn | et,et,Estonian,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to ekk"
+several labels,fineweb2,code,gaz | gaz_Latn | om,om,Oromo,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to gaz"
+several labels,fineweb2,code,gn | gug | gug_Latn,gn,Guarani,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to gug"
+several labels,fineweb2,code,khk | khk_Cyrl | mn,mn,Mongolian,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to khk"
+several labels,fineweb2,code,kmr | kmr_Cyrl | kmr_Latn | ku,ku,Kurmanji Kurdish,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to kmr"
+several labels,fineweb2,code,knc | knc_Latn | kr,kr,Kanuri,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to knc"
+several labels,fineweb2,code,lv | lvs | lvs_Latn,lv,Latvian,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to lvs"
+several labels,fineweb2,code,mg | plt | plt_Latn,mg,Malagasy,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to plt"
+several labels,fineweb2,code,ms | zsm | zsm_Arab | zsm_Latn,ms,Malay,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to zsm"
+several labels,fineweb2,code,ne | npi | npi_Deva | npi_Latn,ne,Nepali,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to npi"
+several labels,fineweb2,code,or | ory | ory_Latn | ory_Orya,or,Odia (Oriya),"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to ory"
+several labels,fineweb2,code,qu | quy | quy_Latn | quz | quz_Latn,qu,Quechua,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to quy; member scored with its macrolanguage, shortened to quz"
+several labels,fineweb2,code,sw | swh | swh_Latn,sw,Swahili,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to swh"
+several labels,fineweb2,code,uz | uzn | uzn_Cyrl | uzn_Latn,uz,Uzbek,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to uzn"
+several labels,fineweb2,code,ydd | ydd_Hebr | yi,yi,Yiddish,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to ydd"
 several labels,flores200,code,ajp_Arab | apc_Arab,apc,Levantine Arabic,"code, shortened to apc; member scored with its macrolanguage, shortened to ajp"
 several labels,flores200,code,aka_Latn | twi_Latn,ak,Twi,"ISO 639-3 code, shortened to aka; member scored with its macrolanguage, shortened to twi"
 several labels,fonts,code,ajp | apc,apc,Levantine Arabic,code; member scored with its macrolanguage
@@ -48,10 +60,10 @@ several labels,fonts,code,ak | twi,ak,Twi,code; member scored with its macrolang
 several labels,fonts,code,als | sq,sq,Albanian,code; member scored with its macrolanguage
 several labels,fonts,code,ar | arb,ar,Arabic,code; member scored with its macrolanguage
 several labels,fonts,code,az | azj,az,Azerbaijani,code; member scored with its macrolanguage
-several labels,fonts,code,bua | bxr,bxr,Russia Buriat,code; crosswalk.csv
+several labels,fonts,code,bua | bxr,bxr,Buryat,code; crosswalk.csv
 several labels,fonts,code,cmn | zh,cmn,Mandarin Chinese,code; crosswalk.csv
 several labels,fonts,code,dgo | doi,dgo,Dogri,"code; macrolanguage, to its most-spoken member"
-several labels,fonts,code,diq | zza,diq,Dimli,"code; macrolanguage, to its most-spoken member"
+several labels,fonts,code,diq | zza,diq,Southern Zaza,"code; macrolanguage, to its most-spoken member"
 several labels,fonts,code,ekk | et,et,Estonian,code; member scored with its macrolanguage
 several labels,fonts,code,fa | pes,fa,Persian,code; member scored with its macrolanguage
 several labels,fonts,code,fil | tgl,fil,Filipino,code; member scored with its macrolanguage
@@ -70,26 +82,36 @@ several labels,fonts,code,uz | uzn,uz,Uzbek,code; member scored with its macrola
 several labels,fonts,code,ydd | yi,yi,Yiddish,code; member scored with its macrolanguage
 several labels,hf_hub,code,ajp | apc,apc,Levantine Arabic,code; member scored with its macrolanguage
 several labels,hf_hub,code,ak | aka | tw | twi,ak,Twi,ISO 639-3 code; code; member scored with its macrolanguage
-several labels,hf_hub,code,als | sq | sqi,sq,Albanian,ISO 639-3 code; code; member scored with its macrolanguage
+several labels,hf_hub,code,alb | als | sq | sqi,sq,Albanian,ISO 639-3 code; code; crosswalk.csv; member scored with its macrolanguage
 several labels,hf_hub,code,ar | ara | arb,ar,Arabic,code; crosswalk.csv; member scored with its macrolanguage
 several labels,hf_hub,code,ay | aym | ayr,ay,Aymara,ISO 639-3 code; code; member scored with its macrolanguage
 several labels,hf_hub,code,az | aze | azj,az,Azerbaijani,ISO 639-3 code; code; member scored with its macrolanguage
 several labels,hf_hub,code,bal | bcc,bcc,Southern Balochi,"code; macrolanguage, to its most-spoken member"
 several labels,hf_hub,code,bcl | bik,bcl,Central Bikol,"code; macrolanguage, to its most-spoken member"
+several labels,hf_hub,code,bh | bho,bho,Bhojpuri,code; crosswalk.csv
 several labels,hf_hub,code,bnc | ebk,ebk,Eastern Bontok,"code; macrolanguage, to its most-spoken member"
-several labels,hf_hub,code,bua | bxr,bxr,Russia Buriat,code; crosswalk.csv
+several labels,hf_hub,code,bo | bod | tib,bo,Tibetan,ISO 639-3 code; code; crosswalk.csv
+several labels,hf_hub,code,bua | bxr,bxr,Buryat,code; crosswalk.csv
+several labels,hf_hub,code,bur | my | mya,my,Burmese,ISO 639-3 code; code; crosswalk.csv
 several labels,hf_hub,code,bxk | luy,bxk,Bukusu,"code; macrolanguage, to its most-spoken member"
-several labels,hf_hub,code,chi | cmn | zh | zho,cmn,Mandarin Chinese,code; crosswalk.csv
-several labels,hf_hub,code,chm | mhr,mhr,Eastern Mari,"code; macrolanguage, to its most-spoken member"
+several labels,hf_hub,code,ces | cs | cze,cs,Czech,ISO 639-3 code; code; crosswalk.csv
+several labels,hf_hub,code,chi | cmn | zh | zho | zht,cmn,Mandarin Chinese,code; crosswalk.csv
+several labels,hf_hub,code,chm | mhr,mhr,Meadow Mari,"code; macrolanguage, to its most-spoken member"
+several labels,hf_hub,code,cnr | me,cnr,Montenegrin,code; crosswalk.csv
+several labels,hf_hub,code,daf | dnj,dnj,Dan,code; crosswalk.csv
+several labels,hf_hub,code,de | deu | ger,de,German,ISO 639-3 code; code; crosswalk.csv
 several labels,hf_hub,code,del | umu,umu,Munsee,"code; macrolanguage, to its most-spoken member"
 several labels,hf_hub,code,den | scs,scs,North Slavey,"code; macrolanguage, to its most-spoken member"
 several labels,hf_hub,code,dgo | doi,dgo,Dogri,"code; macrolanguage, to its most-spoken member"
 several labels,hf_hub,code,dik | din,dik,Southwestern Dinka,code; crosswalk.csv
-several labels,hf_hub,code,diq | zza,diq,Dimli,"code; macrolanguage, to its most-spoken member"
+several labels,hf_hub,code,diq | zza,diq,Southern Zaza,"code; macrolanguage, to its most-spoken member"
+several labels,hf_hub,code,dtp | kzj,dtp,Kadazan Dusun,code; crosswalk.csv
+several labels,hf_hub,code,egl | eml,egl,Emilian,code; crosswalk.csv
 several labels,hf_hub,code,ekk | est | et,et,Estonian,ISO 639-3 code; code; member scored with its macrolanguage
 several labels,hf_hub,code,emk | man,emk,Eastern Maninkakan,"code; macrolanguage, to its most-spoken member"
-several labels,hf_hub,code,fa | fas | pes,fa,Persian,ISO 639-3 code; code; member scored with its macrolanguage
+several labels,hf_hub,code,fa | fas | per | pes,fa,Persian,ISO 639-3 code; code; crosswalk.csv; member scored with its macrolanguage
 several labels,hf_hub,code,fil | tgl | tl,fil,Filipino,code; member scored with its macrolanguage
+several labels,hf_hub,code,fr | fra | fre,fr,French,ISO 639-3 code; code; crosswalk.csv
 several labels,hf_hub,code,gaz | om | orm,om,Oromo,ISO 639-3 code; code; member scored with its macrolanguage
 several labels,hf_hub,code,gba | gya,gya,Northwest Gbaya,"code; macrolanguage, to its most-spoken member"
 several labels,hf_hub,code,gbo | grb,gbo,Northern Grebo,"code; macrolanguage, to its most-spoken member"
@@ -101,6 +123,7 @@ several labels,hf_hub,code,he | heb | iw,he,Hebrew,ISO 639-3 code; code; crosswa
 several labels,hf_hub,code,hmn | mww,mww,Hmong Daw,"code; macrolanguage, to its chosen member"
 several labels,hf_hub,code,id | in | ind,id,Indonesian,ISO 639-3 code; code; crosswalk.csv
 several labels,hf_hub,code,ike | iku | iu,iu,Inuktitut,ISO 639-3 code; code; member scored with its macrolanguage
+several labels,hf_hub,code,ja | jp | jpn,ja,Japanese,ISO 639-3 code; code; crosswalk.csv
 several labels,hf_hub,code,ji | ydd | yi | yid,yi,Yiddish,ISO 639-3 code; code; crosswalk.csv; member scored with its macrolanguage
 several labels,hf_hub,code,jrb | yhd,yhd,Judeo-Iraqi Arabic,"code; macrolanguage, to its most-spoken member"
 several labels,hf_hub,code,kau | knc | kr,kr,Kanuri,ISO 639-3 code; code; member scored with its macrolanguage
@@ -112,9 +135,10 @@ several labels,hf_hub,code,kom | kpv | kv,kv,Komi,ISO 639-3 code; code; member s
 several labels,hf_hub,code,kpe | xpe,xpe,Liberia Kpelle,"code; macrolanguage, to its most-spoken member"
 several labels,hf_hub,code,lah | pnb,pnb,Punjabi (Shahmukhi),"code; macrolanguage, to its most-spoken member"
 several labels,hf_hub,code,lav | lv | lvs,lv,Latvian,ISO 639-3 code; code; member scored with its macrolanguage
+several labels,hf_hub,code,mao | mi | mri,mi,Maori,ISO 639-3 code; code; crosswalk.csv
+several labels,hf_hub,code,may | ms | msa | zlm | zsm,ms,Malay,ISO 639-3 code; code; crosswalk.csv; member scored with its macrolanguage
 several labels,hf_hub,code,mg | mlg | plt,mg,Malagasy,ISO 639-3 code; code; member scored with its macrolanguage
 several labels,hf_hub,code,mo | ro | ron,ro,Romanian,ISO 639-3 code; code; crosswalk.csv
-several labels,hf_hub,code,ms | msa | zlm | zsm,ms,Malay,ISO 639-3 code; code; member scored with its macrolanguage
 several labels,hf_hub,code,mwr | raj | rwr,rwr,Marwari,"code; crosswalk.csv; macrolanguage, to its most-spoken member"
 several labels,hf_hub,code,nb | no | nob | nor,nb,Norwegian Bokmål,"ISO 639-3 code; code; crosswalk.csv; macrolanguage, to its chosen member"
 several labels,hf_hub,code,ne | nep | npi,ne,Nepali,ISO 639-3 code; code; member scored with its macrolanguage
@@ -136,20 +160,20 @@ several labels,hf_models,code,az | aze | azj,az,Azerbaijani,ISO 639-3 code; code
 several labels,hf_models,code,bal | bcc,bcc,Southern Balochi,"code; macrolanguage, to its most-spoken member"
 several labels,hf_models,code,bcl | bik,bcl,Central Bikol,"code; macrolanguage, to its most-spoken member"
 several labels,hf_models,code,bh | bho,bho,Bhojpuri,code; crosswalk.csv
-several labels,hf_models,code,bua | bxr,bxr,Russia Buriat,code; crosswalk.csv
+several labels,hf_models,code,bua | bxr,bxr,Buryat,code; crosswalk.csv
 several labels,hf_models,code,bxk | luy,bxk,Bukusu,"code; macrolanguage, to its most-spoken member"
 several labels,hf_models,code,chi | cmn | zh | zho | zhs | zht,cmn,Mandarin Chinese,code; crosswalk.csv
-several labels,hf_models,code,chm | mhr,mhr,Eastern Mari,"code; macrolanguage, to its most-spoken member"
+several labels,hf_models,code,chm | mhr,mhr,Meadow Mari,"code; macrolanguage, to its most-spoken member"
 several labels,hf_models,code,cnr | me,cnr,Montenegrin,code; crosswalk.csv
 several labels,hf_models,code,daf | dnj,dnj,Dan,code; crosswalk.csv
 several labels,hf_models,code,dgo | doi,dgo,Dogri,"code; macrolanguage, to its most-spoken member"
 several labels,hf_models,code,dik | din,dik,Southwestern Dinka,code; crosswalk.csv
-several labels,hf_models,code,diq | zza,diq,Dimli,"code; macrolanguage, to its most-spoken member"
+several labels,hf_models,code,diq | zza,diq,Southern Zaza,"code; macrolanguage, to its most-spoken member"
 several labels,hf_models,code,dtp | kzj,dtp,Kadazan Dusun,code; crosswalk.csv
 several labels,hf_models,code,egl | eml,egl,Emilian,code; crosswalk.csv
 several labels,hf_models,code,ekk | est | et,et,Estonian,ISO 639-3 code; code; member scored with its macrolanguage
 several labels,hf_models,code,emk | man,emk,Eastern Maninkakan,"code; macrolanguage, to its most-spoken member"
-several labels,hf_models,code,fa | fas | pes,fa,Persian,ISO 639-3 code; code; member scored with its macrolanguage
+several labels,hf_models,code,fa | fas | per | pes,fa,Persian,ISO 639-3 code; code; crosswalk.csv; member scored with its macrolanguage
 several labels,hf_models,code,fil | tgl | tl,fil,Filipino,code; member scored with its macrolanguage
 several labels,hf_models,code,gaz | om | orm,om,Oromo,ISO 639-3 code; code; member scored with its macrolanguage
 several labels,hf_models,code,gba | gya,gya,Northwest Gbaya,"code; macrolanguage, to its most-spoken member"
@@ -193,8 +217,9 @@ several labels,mdc,code,kau | knc,kr,Kanuri,ISO 639-3 code; member scored with i
 several labels,mediawiki,code,ak | tw,ak,Twi,code; member scored with its macrolanguage
 several labels,mediawiki,code,ckb | ku-arab,ckb,Sorani Kurdish,code; crosswalk.csv
 several labels,mediawiki,code,mo | ro,ro,Romanian,code; crosswalk.csv
-several labels,mediawiki,code,yue-hant | zh-hk,yue,Yue Chinese,"code, shortened to yue; crosswalk.csv"
+several labels,mediawiki,code,yue-hant | zh-hk,yue,Cantonese,"code, shortened to yue; crosswalk.csv"
 several labels,mms,code,quy | quz,qu,Quechua,member scored with its macrolanguage
+several labels,more_vendors,code,fil | tl,fil,Filipino,code; member scored with its macrolanguage
 several labels,more_vendors,code,kmr | ku,ku,Kurmanji Kurdish,code; member scored with its macrolanguage
 several labels,more_vendors,code,nb | no,nb,Norwegian Bokmål,"code; macrolanguage, to its chosen member"
 several labels,mt_quality,code,ajp | apc,apc,Levantine Arabic,code; member scored with its macrolanguage
@@ -205,26 +230,34 @@ several labels,omnilingual,code,nep | npi,ne,Nepali,ISO 639-3 code; member score
 several labels,omnilingual,code,pbu | pus,ps,Pashto,ISO 639-3 code; member scored with its macrolanguage
 several labels,omnilingual,code,quy | quz,qu,Quechua,member scored with its macrolanguage
 several labels,omnilingual,code,uzb | uzn,uz,Uzbek,ISO 639-3 code; member scored with its macrolanguage
+several labels,open_llms,code,aka | twi,ak,Twi,ISO 639-3 code; member scored with its macrolanguage
+several labels,open_llms,code,dik | din,dik,Southwestern Dinka,code; crosswalk.csv
+several labels,open_llms,code,fil | tl,fil,Filipino,code; member scored with its macrolanguage
+several labels,open_llms,code,gaz | orm,om,Oromo,ISO 639-3 code; member scored with its macrolanguage
+several labels,open_llms,code,kau | knc,kr,Kanuri,ISO 639-3 code; member scored with its macrolanguage
+several labels,open_llms,code,mlg | plt,mg,Malagasy,ISO 639-3 code; member scored with its macrolanguage
+several labels,open_llms,code,sw | swa | swh,sw,Swahili,ISO 639-3 code; code; member scored with its macrolanguage
 several labels,open_tools,code,ajp | ajp-Arab | ajp_Arab | apc | apc-Arab | apc_Arab | ar-JO,apc,Levantine Arabic,"code; code, shortened to apc; crosswalk_speech.csv; member scored with its macrolanguage; member scored with its macrolanguage, shortened to ajp"
-several labels,open_tools,code,ak | ak-Latn | aka | tw | twi_Latn,ak,Twi,"ISO 639-3 code; code; code, shortened to ak; member scored with its macrolanguage; member scored with its macrolanguage, shortened to twi"
+several labels,open_tools,code,ak | ak-Latn | aka | tw | twi | twi_Latn,ak,Twi,"ISO 639-3 code; code; code, shortened to ak; member scored with its macrolanguage; member scored with its macrolanguage, shortened to twi"
 several labels,open_tools,code,als-Elba | als-Latn | als-Todr | als-Vith | als_Latn | sq | sq-Elba | sq-Todr | sq-Vith | sq_AL | sqi,sq,Albanian,"ISO 639-3 code; code; code, shortened to sq; member scored with its macrolanguage, shortened to als"
-several labels,open_tools,code,ar | ar-DZ | ar-MA | ara | arb_Arab | arb_Latn,ar,Arabic,"code; code, shortened to ar; crosswalk.csv; member scored with its macrolanguage, shortened to arb"
+several labels,open_tools,code,ar | ar-DZ | ar-MA | ara | arb | arb_Arab | arb_Latn,ar,Arabic,"code; code, shortened to ar; crosswalk.csv; member scored with its macrolanguage; member scored with its macrolanguage, shortened to arb"
 several labels,open_tools,code,ay | ayr_Latn,ay,Aymara,"code; member scored with its macrolanguage, shortened to ayr"
-several labels,open_tools,code,az | az-Cyrl | az-RU | aze | aze_cyrl | azj-Cyrl | azj-Latn | azj-Latn-AZ | azj_Cyrl | azj_Latn,az,Azerbaijani,"ISO 639-3 code; ISO 639-3 code, shortened to aze; code; code, shortened to az; member scored with its macrolanguage, shortened to azj"
-several labels,open_tools,code,bal | bal-Latn | bcc_Arab,bcc,Southern Balochi,"code, shortened to bcc; macrolanguage, to its most-spoken member; macrolanguage, to its most-spoken member, shortened to bal"
+several labels,open_tools,code,az | az-Cyrl | az-RU | aze | aze_cyrl | azj | azj-Cyrl | azj-Latn | azj-Latn-AZ | azj_Cyrl | azj_Latn,az,Azerbaijani,"ISO 639-3 code; ISO 639-3 code, shortened to aze; code; code, shortened to az; member scored with its macrolanguage; member scored with its macrolanguage, shortened to azj"
+several labels,open_tools,code,bal | bal-Latn | bcc | bcc_Arab,bcc,Southern Balochi,"code; code, shortened to bcc; macrolanguage, to its most-spoken member; macrolanguage, to its most-spoken member, shortened to bal"
 several labels,open_tools,code,bcl | bcl-Latn | bcl_Latn | bik,bcl,Central Bikol,"code; code, shortened to bcl; macrolanguage, to its most-spoken member"
 several labels,open_tools,code,bh | bho | bho-Kthi | bho_Deva,bho,Bhojpuri,"code; code, shortened to bho; crosswalk.csv"
 several labels,open_tools,code,bhk-Latn | fbl-Latn,fbl,West Albay Bikol,"code, shortened to fbl; crosswalk.csv, shortened to bhk"
 several labels,open_tools,code,bnc-Latn | ebk-Latn | ebk_Latn,ebk,Eastern Bontok,"code, shortened to ebk; macrolanguage, to its most-spoken member, shortened to bnc"
+several labels,open_tools,code,bxk | luy,bxk,Bukusu,"code; macrolanguage, to its most-spoken member"
 several labels,open_tools,code,chi | chi_sim | chi_sim_vert | chi_tra | chi_tra_vert | cmn | cmn_Hani | ZH | zh | zh-Bopo | zh-CN | zh-Latn | zh-Latn-CN | zh-Phag-CN | zh-TW | zho,cmn,Mandarin Chinese,"code; code, shortened to cmn; crosswalk.csv; crosswalk.csv, shortened to chi; crosswalk.csv, shortened to zh; crosswalk.csv, shortened to zh-cn"
-several labels,open_tools,code,chm | mhr | mhr_Cyrl,mhr,Eastern Mari,"code; code, shortened to mhr; macrolanguage, to its most-spoken member"
+several labels,open_tools,code,chm | mhr | mhr_Cyrl,mhr,Meadow Mari,"code; code, shortened to mhr; macrolanguage, to its most-spoken member"
 several labels,open_tools,code,ckb | ckb_Arab | ku-Arab | ku-Arab-TR,ckb,Sorani Kurdish,"code; code, shortened to ckb; crosswalk.csv; crosswalk.csv, shortened to ku-arab"
-several labels,open_tools,code,daf_Latn | dnj-LR | dnj_Latn,dnj,Dan,"code, shortened to dnj; crosswalk.csv, shortened to daf"
-several labels,open_tools,code,de | de-DE | de-DE-x-simple-language | de-Runr | deu | deu_latf | deu_Latn | ger,de,German,"ISO 639-3 code; ISO 639-3 code, shortened to deu; code; code, shortened to de; crosswalk.csv"
+several labels,open_tools,code,daf_Latn | dnj | dnj-LR | dnj_Latn,dnj,Dan,"code; code, shortened to dnj; crosswalk.csv, shortened to daf"
+several labels,open_tools,code,de | de-AT | de-CH | de-CH-informal | de-DE | de-DE-formal | de-DE-x-simple-language | de-Runr | deu | deu_latf | deu_Latn | ger,de,German,"ISO 639-3 code; ISO 639-3 code, shortened to deu; code; code, shortened to de; crosswalk.csv"
 several labels,open_tools,code,den | scs | scs-Latn,scs,North Slavey,"code; code, shortened to scs; macrolanguage, to its most-spoken member"
 several labels,open_tools,code,dgo | doi | doi-Dogr | doi-Takr | doi_Deva,dgo,Dogri,"code; macrolanguage, to its most-spoken member; macrolanguage, to its most-spoken member, shortened to doi"
-several labels,open_tools,code,dik-Latn | dik_Latn | din | din-Latn,dik,Southwestern Dinka,"code, shortened to dik; crosswalk.csv; crosswalk.csv, shortened to din"
-several labels,open_tools,code,diq_Latn | zza,diq,Dimli,"code, shortened to diq; macrolanguage, to its most-spoken member"
+several labels,open_tools,code,dik | dik-Latn | dik_Latn | din | din-Latn,dik,Southwestern Dinka,"code; code, shortened to dik; crosswalk.csv; crosswalk.csv, shortened to din"
+several labels,open_tools,code,diq_Latn | zza,diq,Southern Zaza,"code, shortened to diq; macrolanguage, to its most-spoken member"
 several labels,open_tools,code,dtp | dtp_Latn | kzj_Latn,dtp,Kadazan Dusun,"code; code, shortened to dtp; crosswalk.csv, shortened to kzj"
 several labels,open_tools,code,egl | eml_Latn,egl,Emilian,"code; crosswalk.csv, shortened to eml"
 several labels,open_tools,code,ekk_Latn | est | et | et_EE,et,Estonian,"ISO 639-3 code; code; code, shortened to et; member scored with its macrolanguage, shortened to ekk"
@@ -232,38 +265,39 @@ several labels,open_tools,code,emk | emk-Nkoo | man | man-Nkoo,emk,Eastern Manin
 several labels,open_tools,code,fa | fa-IR | fa-latn | fa_IR | fas | fas_Arab | pes | pes-Arab,fa,Persian,"ISO 639-3 code; ISO 639-3 code, shortened to fas; code; code, shortened to fa; member scored with its macrolanguage; member scored with its macrolanguage, shortened to pes"
 several labels,open_tools,code,fa-AF | prs,prs,Dari,code; crosswalk.csv
 several labels,open_tools,code,fil | fil-Tglg | fil_Latn | tgl | tl | tl-Buhd | tl-Hano | tl-Tglg,fil,Filipino,"code; code, shortened to fil; member scored with its macrolanguage; member scored with its macrolanguage, shortened to tl"
-several labels,open_tools,code,fr | fr-be | fr-CA | fr-CH | fr-ch | fr-FR | fr_FR | fra | fra_Latn | fre,fr,French,"ISO 639-3 code; ISO 639-3 code, shortened to fra; code; code, shortened to fr; crosswalk.csv"
-several labels,open_tools,code,gaz_Latn | om,om,Oromo,"code; member scored with its macrolanguage, shortened to gaz"
-several labels,open_tools,code,gba | gya_Latn,gya,Northwest Gbaya,"code, shortened to gya; macrolanguage, to its most-spoken member"
+several labels,open_tools,code,fr | fr-be | fr-BE | fr-CA | fr-CH | fr-ch | fr-FR | fr_FR | fra | fra_Latn | fre,fr,French,"ISO 639-3 code; ISO 639-3 code, shortened to fra; code; code, shortened to fr; crosswalk.csv"
+several labels,open_tools,code,gaz | gaz_Latn | om | orm,om,Oromo,"ISO 639-3 code; code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to gaz"
+several labels,open_tools,code,gba | gya | gya_Latn,gya,Northwest Gbaya,"code; code, shortened to gya; macrolanguage, to its most-spoken member"
 several labels,open_tools,code,gbo | gbo_Latn | grb,gbo,Northern Grebo,"code; code, shortened to gbo; macrolanguage, to its most-spoken member"
 several labels,open_tools,code,gn | gug | gug_Latn,gn,Guarani,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to gug"
 several labels,open_tools,code,gno-Deva | gon-Deva | gon-Gong | gon-Gonm,gno,Northern Gondi,"code, shortened to gno; macrolanguage, to its most-spoken member, shortened to gon"
 several labels,open_tools,code,gom | gom_Deva | gom_Latn | kok,gom,Konkani,"code; code, shortened to gom; macrolanguage, to its most-spoken member"
-several labels,open_tools,code,he | he-Latn | he_IL | heb | heb_Hebr | iw,he,Hebrew,"ISO 639-3 code; ISO 639-3 code, shortened to heb; code; code, shortened to he; crosswalk.csv"
+several labels,open_tools,code,he | he-IL | he-Latn | he_IL | heb | heb_Hebr | iw,he,Hebrew,"ISO 639-3 code; ISO 639-3 code, shortened to heb; code; code, shortened to he; crosswalk.csv"
 several labels,open_tools,code,hmn | hmn-Hmng | mww-Hmng | mww-Hmnp | mww_Latn,mww,Hmong Daw,"code, shortened to mww; macrolanguage, to its chosen member; macrolanguage, to its chosen member, shortened to hmn"
 several labels,open_tools,code,ike-Cans | ike-Latn | ike_Cans | iku | iu | iu-Latn,iu,Inuktitut,"ISO 639-3 code; code; code, shortened to iu; member scored with its macrolanguage, shortened to ike"
-several labels,open_tools,code,kg | kng_Latn,kg,Kongo,"code; member scored with its macrolanguage, shortened to kng"
-several labels,open_tools,code,khk-Cyrl | khk-Cyrl-MN | khk-Mong | khk-Phag-MN | khk-Tibt | khk_Cyrl | mn | mn-Mong | mn_MN | mon,mn,Mongolian,"ISO 639-3 code; code; code, shortened to mn; member scored with its macrolanguage, shortened to khk"
+several labels,open_tools,code,kg | kng | kng_Latn,kg,Kongo,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to kng"
+several labels,open_tools,code,khk | khk-Cyrl | khk-Cyrl-MN | khk-Mong | khk-Phag-MN | khk-Tibt | khk_Cyrl | mn | mn-Mong | mn_MN | mon,mn,Mongolian,"ISO 639-3 code; code; code, shortened to mn; member scored with its macrolanguage; member scored with its macrolanguage, shortened to khk"
 several labels,open_tools,code,kln | sgc_Latn,sgc,Kipsigis,"code, shortened to sgc; macrolanguage, to its most-spoken member"
-several labels,open_tools,code,kmr | kmr-Arab | kmr-Latn | kmr-Yezi | kmr_Cyrl | kmr_Latn | ku | ku-Yezi | kur,ku,Kurmanji Kurdish,"ISO 639-3 code; code; code, shortened to ku; member scored with its macrolanguage; member scored with its macrolanguage, shortened to kmr"
+several labels,open_tools,code,kmr | kmr-Arab | kmr-Yezi | kmr_Cyrl | kmr_Latn | ku | ku-Yezi | kur,ku,Kurmanji Kurdish,"ISO 639-3 code; code; code, shortened to ku; member scored with its macrolanguage; member scored with its macrolanguage, shortened to kmr"
 several labels,open_tools,code,knc | knc-Latn | knc_Arab | knc_Latn | kr,kr,Kanuri,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to knc"
 several labels,open_tools,code,kom | kpv | kpv_Cyrl | kv | kv-Perm,kv,Komi,"ISO 639-3 code; code; code, shortened to kv; member scored with its macrolanguage; member scored with its macrolanguage, shortened to kpv"
 several labels,open_tools,code,kpe | kpe_Latn | xpe,xpe,Liberia Kpelle,"code; macrolanguage, to its most-spoken member; macrolanguage, to its most-spoken member, shortened to kpe"
 several labels,open_tools,code,lah | lah-Mahj | pnb | pnb-Arab | pnb-Mahj | pnb_Arab,pnb,Punjabi (Shahmukhi),"code; code, shortened to pnb; macrolanguage, to its most-spoken member; macrolanguage, to its most-spoken member, shortened to lah"
-several labels,open_tools,code,lav | lv | lv-LV | lv_LV | lvs_Latn,lv,Latvian,"ISO 639-3 code; code; code, shortened to lv; member scored with its macrolanguage, shortened to lvs"
-several labels,open_tools,code,mg | plt_Latn,mg,Malagasy,"code; member scored with its macrolanguage, shortened to plt"
-several labels,open_tools,code,ms | ms-Arab | msa | zlm | zlm-Latn | zsm | zsm_Arab | zsm_Latn,ms,Malay,"ISO 639-3 code; code; code, shortened to ms; member scored with its macrolanguage; member scored with its macrolanguage, shortened to zlm; member scored with its macrolanguage, shortened to zsm"
+several labels,open_tools,code,lav | lv | lv-LV | lv_LV | lvs | lvs_Latn,lv,Latvian,"ISO 639-3 code; code; code, shortened to lv; member scored with its macrolanguage; member scored with its macrolanguage, shortened to lvs"
+several labels,open_tools,code,mg | mlg | plt_Latn,mg,Malagasy,"ISO 639-3 code; code; member scored with its macrolanguage, shortened to plt"
+several labels,open_tools,code,ms | ms-Arab | ms-MY | msa | zlm | zlm-Latn | zsm | zsm_Arab | zsm_Latn,ms,Malay,"ISO 639-3 code; code; code, shortened to ms; member scored with its macrolanguage; member scored with its macrolanguage, shortened to zlm; member scored with its macrolanguage, shortened to zsm"
 several labels,open_tools,code,mwr | mwr-Mahj | raj,rwr,Marwari,"crosswalk.csv; macrolanguage, to its most-spoken member; macrolanguage, to its most-spoken member, shortened to mwr"
 several labels,open_tools,code,nb | nb-NO | no | no-NO | nob | nob_Latn | nor,nb,Norwegian Bokmål,"ISO 639-3 code; ISO 639-3 code, shortened to nob; code; code, shortened to nb; crosswalk.csv; macrolanguage, to its chosen member; macrolanguage, to its chosen member, shortened to no"
-several labels,open_tools,code,ne | ne-NP | ne_NP | nep | npi_Deva | npi_Latn,ne,Nepali,"ISO 639-3 code; code; code, shortened to ne; member scored with its macrolanguage, shortened to npi"
-several labels,open_tools,code,or | or_IN | ori | ory_Latn | ory_Orya,or,Odia (Oriya),"ISO 639-3 code; code; code, shortened to or; member scored with its macrolanguage, shortened to ory"
+several labels,open_tools,code,ne | ne-NP | ne_NP | nep | npi | npi_Deva | npi_Latn,ne,Nepali,"ISO 639-3 code; code; code, shortened to ne; member scored with its macrolanguage; member scored with its macrolanguage, shortened to npi"
+several labels,open_tools,code,or | or_IN | ori | ory | ory_Latn | ory_Orya,or,Odia (Oriya),"ISO 639-3 code; code; code, shortened to or; member scored with its macrolanguage; member scored with its macrolanguage, shortened to ory"
 several labels,open_tools,code,qu | qu-BO | que | quy | quy_Latn | quz_Latn,qu,Quechua,"ISO 639-3 code; code; code, shortened to qu; member scored with its macrolanguage; member scored with its macrolanguage, shortened to quy; member scored with its macrolanguage, shortened to quz"
 several labels,open_tools,code,rmy_Cyrl | rmy_Latn | rom,rmy,Vlax Romani,"code, shortened to rmy; crosswalk.csv"
-several labels,open_tools,code,sw | sw-Arab | sw-TZ | sw_TZ | swa | swh_Latn,sw,Swahili,"ISO 639-3 code; code; code, shortened to sw; member scored with its macrolanguage, shortened to swh"
+several labels,open_tools,code,sw | sw-Arab | sw_TZ | swa | swh | swh_Latn,sw,Swahili,"ISO 639-3 code; code; code, shortened to sw; member scored with its macrolanguage; member scored with its macrolanguage, shortened to swh"
 several labels,open_tools,code,sw-CD | swc | swc_Latn,swc,Congo Swahili,"code; code, shortened to swc; crosswalk.csv"
 several labels,open_tools,code,tmh | tmh-Tfng | ttq | ttq-Latn | ttq-Tfng | ttq_Latn | ttq_Tfng,ttq,Tawallammat Tamajaq,"code; code, shortened to ttq; macrolanguage, to its most-spoken member; macrolanguage, to its most-spoken member, shortened to tmh"
-several labels,open_tools,code,uz | uz-Cyrl | uz-Latn | uz-Sogd | uzb | uzb_cyrl | uzn-Cyrl | uzn-Sogd | uzn_Cyrl | uzn_Latn,uz,Uzbek,"ISO 639-3 code; ISO 639-3 code, shortened to uzb; code; code, shortened to uz; member scored with its macrolanguage, shortened to uzn"
+several labels,open_tools,code,uz | uz-Cyrl | uz-Latn | uz-Sogd | uz-UZ | uzb | uzb_cyrl | uzn | uzn-Cyrl | uzn-Sogd | uzn_Cyrl | uzn_Latn,uz,Uzbek,"ISO 639-3 code; ISO 639-3 code, shortened to uzb; code; code, shortened to uz; member scored with its macrolanguage; member scored with its macrolanguage, shortened to uzn"
 several labels,open_tools,code,ydd_Hebr | yi | yid,yi,Yiddish,"ISO 639-3 code; code; member scored with its macrolanguage, shortened to ydd"
+several labels,open_tools,code,yue | yue-Latn-001 | yue_Hani | zh-HK,yue,Cantonese,"code; code, shortened to yue; crosswalk.csv"
 several labels,open_tools,code,za | zyb_Latn,za,Zhuang,"code; member scored with its macrolanguage, shortened to zyb"
 several labels,open_tools,code,zai | zai_Latn | zap,zai,Isthmus Zapotec,"code; code, shortened to zai; macrolanguage, to its most-spoken member"
 several labels,opus,code,ajp | apc,apc,Levantine Arabic,code; member scored with its macrolanguage
@@ -274,11 +308,17 @@ several labels,opus,code,ay | aym | ayr,ay,Aymara,ISO 639-3 code; code; member s
 several labels,opus,code,az | azj,az,Azerbaijani,code; member scored with its macrolanguage
 several labels,opus,code,az-Arab | az-IR | azb,azb,South Azerbaijani,code; crosswalk.csv
 several labels,opus,code,bal | bcc,bcc,Southern Balochi,"code; macrolanguage, to its most-spoken member"
-several labels,opus,code,bua | bxr,bxr,Russia Buriat,code; crosswalk.csv
-several labels,opus,code,ckb | ku-Arab | ku-arab,ckb,Sorani Kurdish,code; crosswalk.csv
-several labels,opus,code,cmn | zh | zh-CN | zh-cn | zh-en | zh-hans | zh-hant | zh-sg | zh-TW | zh-tw | zh-ze | zh-zh,cmn,Mandarin Chinese,"code; crosswalk.csv; crosswalk.csv, shortened to zh"
+several labels,opus,code,bat-smg | sgs,sgs,Samogitian,code; crosswalk.csv
+several labels,opus,code,bh | bho,bho,Bhojpuri,code; crosswalk.csv
+several labels,opus,code,bua | bxr,bxr,Buryat,code; crosswalk.csv
+several labels,opus,code,ckb | ku-arab | ku-Arab,ckb,Sorani Kurdish,code; crosswalk.csv
+several labels,opus,code,cmn | zh | zh-cn | zh-CN | zh-en | zh-hans | zh-hant | zh-sg | zh-TW | zh-tw | zh-ze | zh-zh | zhs | zht,cmn,Mandarin Chinese,"code; crosswalk.csv; crosswalk.csv, shortened to zh"
+several labels,opus,code,cnr | cnr-cyrl | cnr-latn | me | me-Cyrl | me-Latn,cnr,Montenegrin,"code; code, shortened to cnr; crosswalk.csv; crosswalk.csv, shortened to me"
+several labels,opus,code,daf | dnj,dnj,Dan,code; crosswalk.csv
 several labels,opus,code,dik | din,dik,Southwestern Dinka,code; crosswalk.csv
-several labels,opus,code,diq | zza,diq,Dimli,"code; macrolanguage, to its most-spoken member"
+several labels,opus,code,diq | zza,diq,Southern Zaza,"code; macrolanguage, to its most-spoken member"
+several labels,opus,code,dtp | kzj,dtp,Kadazan Dusun,code; crosswalk.csv
+several labels,opus,code,egl | eml,egl,Emilian,code; crosswalk.csv
 several labels,opus,code,ekk | et,et,Estonian,code; member scored with its macrolanguage
 several labels,opus,code,fa | fa-IR | fas | pes,fa,Persian,"ISO 639-3 code; code; code, shortened to fa; member scored with its macrolanguage"
 several labels,opus,code,fa-AF | prs,prs,Dari,code; crosswalk.csv
@@ -286,7 +326,10 @@ several labels,opus,code,fil | tl | tl-PH,fil,Filipino,"code; member scored with
 several labels,opus,code,gaz | om | orm,om,Oromo,ISO 639-3 code; code; member scored with its macrolanguage
 several labels,opus,code,gn | gug,gn,Guarani,code; member scored with its macrolanguage
 several labels,opus,code,gom | gom-deva | gom-latn | kok,gom,Konkani,"code; code, shortened to gom; macrolanguage, to its most-spoken member"
+several labels,opus,code,hr | hrv | scr,hr,Croatian,ISO 639-3 code; code; crosswalk.csv
 several labels,opus,code,ike | ike-cans | ike-latn | iu,iu,Inuktitut,"code; member scored with its macrolanguage; member scored with its macrolanguage, shortened to ike"
+several labels,opus,code,ja | jp | jpn,ja,Japanese,ISO 639-3 code; code; crosswalk.csv
+several labels,opus,code,jav | jv | jv-java | map-bms,jv,Javanese,"ISO 639-3 code; code; code, shortened to jv; crosswalk.csv"
 several labels,opus,code,kau | knc | kr | kr-Arab | kr-Latn,kr,Kanuri,"ISO 639-3 code; code; code, shortened to kr; member scored with its macrolanguage"
 several labels,opus,code,kg | kng,kg,Kongo,code; member scored with its macrolanguage
 several labels,opus,code,khk | mn,mn,Mongolian,code; member scored with its macrolanguage
@@ -296,16 +339,19 @@ several labels,opus,code,lv | lvs,lv,Latvian,code; member scored with its macrol
 several labels,opus,code,mg | mlg | plt,mg,Malagasy,ISO 639-3 code; code; member scored with its macrolanguage
 several labels,opus,code,mo | ro | ron,ro,Romanian,ISO 639-3 code; code; crosswalk.csv
 several labels,opus,code,ms | ms-arab | ms-MY | zlm | zsm,ms,Malay,"code; code, shortened to ms; member scored with its macrolanguage"
+several labels,opus,code,nap | roa-tara,nap,Neapolitan,code; crosswalk.csv
 several labels,opus,code,nb | nb-no | nb-NO | no | no-nb | nob,nb,Norwegian Bokmål,"ISO 639-3 code; code; code, shortened to nb; macrolanguage, to its chosen member; macrolanguage, to its chosen member, shortened to no"
 several labels,opus,code,ne | ne-np | npi,ne,Nepali,"code; code, shortened to ne; member scored with its macrolanguage"
 several labels,opus,code,or | ory,or,Odia (Oriya),code; member scored with its macrolanguage
 several labels,opus,code,qu | que | quy | quz,qu,Quechua,ISO 639-3 code; code; member scored with its macrolanguage
 several labels,opus,code,rmy | rom,rmy,Vlax Romani,code; crosswalk.csv
+several labels,opus,code,roa-rup | rup,rup,Macedo-Romanian,code; crosswalk.csv
+several labels,opus,code,scc | sr | sr-Cyrl | sr-ec | sr-el | sr-Latn | sr-ME | srp,sr,Serbian,"ISO 639-3 code; code; code, shortened to sr; crosswalk.csv"
 several labels,opus,code,sw | swa | swh,sw,Swahili,ISO 639-3 code; code; member scored with its macrolanguage
 several labels,opus,code,tmh | ttq,ttq,Tawallammat Tamajaq,"code; macrolanguage, to its most-spoken member"
 several labels,opus,code,uz | uz-cyrl | uz-latn | uzn,uz,Uzbek,"code; code, shortened to uz; member scored with its macrolanguage"
 several labels,opus,code,ydd | yi,yi,Yiddish,code; member scored with its macrolanguage
-several labels,opus,code,yue | yue-hans | yue-hant | zh-HK | zh-hk | zh-mo | zh-yue,yue,Yue Chinese,"code; code, shortened to yue; crosswalk.csv"
+several labels,opus,code,yue | yue-hans | yue-hant | zh-HK | zh-hk | zh-mo | zh-yue,yue,Cantonese,"code; code, shortened to yue; crosswalk.csv"
 several labels,opus,code,za | zyb,za,Zhuang,code; member scored with its macrolanguage
 several labels,regional,code,ajp | apc,apc,Levantine Arabic,code; member scored with its macrolanguage
 several labels,regional,code,ak | aka | tw | twi,ak,Twi,ISO 639-3 code; code; member scored with its macrolanguage
@@ -319,26 +365,35 @@ several labels,sldr,code,ckb | ckb_IQ | ckb_IR | ku_Arab | ku_Arab_TR,ckb,Sorani
 several labels,sldr,code,ms | ms_Arab | ms_Arab_BN | ms_Arab_MY | ms_BN | ms_ID | ms_Latn | ms_Latn_BN | ms_Latn_MY | ms_Latn_SG | ms_MY | ms_SG | zlm | zlm_Arab,ms,Malay,"code; code, shortened to ms; member scored with its macrolanguage; member scored with its macrolanguage, shortened to zlm"
 several labels,sldr,code,nb | nb_NO | nb_SJ | no,nb,Norwegian Bokmål,"code; code, shortened to nb; macrolanguage, to its chosen member"
 several labels,sldr,code,sw_CD | swc,swc,Congo Swahili,code; crosswalk.csv
-several labels,sldr,code,yue | yue_Hans | yue_Hans_CN | yue_Hant | yue_Hant_CN | yue_Hant_HK | zh_Hant_HK | zh_Hant_MO,yue,Yue Chinese,"code; code, shortened to yue; crosswalk.csv"
+several labels,sldr,code,yue | yue_Hans | yue_Hans_CN | yue_Hant | yue_Hant_CN | yue_Hant_HK | zh_Hant_HK | zh_Hant_MO,yue,Cantonese,"code; code, shortened to yue; crosswalk.csv"
 several labels,speech,code,cmn | zh,cmn,Mandarin Chinese,code; crosswalk.csv
 several labels,speech,code,he | iw,he,Hebrew,code; crosswalk.csv
 several labels,speech,code,nb | no,nb,Norwegian Bokmål,"code; macrolanguage, to its chosen member"
 several labels,speech_vendors,speech locale,cmn | zh | zh-CN | zh-Hans | zh-Hant | zh-TW | zho,cmn,Mandarin Chinese,code; crosswalk.csv
 several labels,speech_vendors,speech locale,fil | tl,fil,Filipino,code; member scored with its macrolanguage
+several labels,speech_vendors,speech locale,jav | jv | jw,jv,Javanese,ISO 639-3 code; code; crosswalk.csv
 several labels,speech_vendors,speech locale,kmr | kur,ku,Kurmanji Kurdish,ISO 639-3 code; member scored with its macrolanguage
 several labels,speech_vendors,speech locale,no | nor,nb,Norwegian Bokmål,"crosswalk.csv; macrolanguage, to its chosen member"
-several labels,speech_vendors,speech locale,yue | zh-HK,yue,Yue Chinese,code; crosswalk.csv
-several labels,vendors,code,ar | ar-001 | ar-ae | ar-bh | ar-dz | ar-eg | ar-il | ar-iq | ar-jo | ar-kw | ar-lb | ar-ly | ar-ma | ar-mr | ar-om | ar-ps | ar-qa | ar-SA | ar-sa | ar-sd | ar-sy | ar-td | ar-tn | ar-XA | ar-YE | arb,ar,Arabic,"code; code, shortened to ar; member scored with its macrolanguage"
+several labels,speech_vendors,speech locale,yue | zh-HK,yue,Cantonese,code; crosswalk.csv
+several labels,tokens,code,fil | tgl,fil,Filipino,code; member scored with its macrolanguage
+several labels,tokens,code,que | quy | quz,qu,Quechua,ISO 639-3 code; member scored with its macrolanguage
+several labels,tokens,code,zlm | zsm,ms,Malay,member scored with its macrolanguage
+several labels,untranscribed_speech,code,quy | quz,qu,Quechua,member scored with its macrolanguage
+several labels,untranscribed_speech,code,zai | zap,zai,Isthmus Zapotec,"code; macrolanguage, to its most-spoken member"
+several labels,untranscribed_speech,code,zlm | zsm,ms,Malay,member scored with its macrolanguage
+several labels,vendors,code,ar | ar-001 | ar-sa | ar-SA | ar-XA | ar-YE | arb,ar,Arabic,"code; code, shortened to ar; member scored with its macrolanguage"
 several labels,vendors,code,ckb-IQ | ckb-IR | ku-arab | ku-ARAB-IQ,ckb,Sorani Kurdish,"code, shortened to ckb; crosswalk.csv"
-several labels,vendors,code,cmn-CN | cmn-Hans-CN | cmn-Hant-TW | cmn-TW | cmn-tw | zh | zh-CN | zh-cn | zh-CN-GUANGXI | zh-CN-henan | zh-CN-liaoning | zh-CN-shaanxi | zh-CN-shandong | zh-CN-sichuan | zh-Hans | zh-Hant | zh-HK Note: No longer used. See zh-TW. | zh-SG | zh-tw | zh-TW,cmn,Mandarin Chinese,"code, shortened to cmn; crosswalk.csv; crosswalk.csv, shortened to cmn-hans; crosswalk.csv, shortened to cmn-hant; crosswalk.csv, shortened to zh; crosswalk.csv, shortened to zh-cn"
+several labels,vendors,code,cmn-CN | cmn-Hans-CN | cmn-Hant-TW | cmn-tw | cmn-TW | zh | zh-cn | zh-CN | zh-CN-GUANGXI | zh-CN-henan | zh-CN-liaoning | zh-CN-shaanxi | zh-CN-shandong | zh-CN-sichuan | zh-Hans | zh-Hant | zh-HK Note: No longer used. See zh-TW. | zh-SG | zh-TW | zh-tw,cmn,Mandarin Chinese,"code, shortened to cmn; crosswalk.csv; crosswalk.csv, shortened to cmn-hans; crosswalk.csv, shortened to cmn-hant; crosswalk.csv, shortened to zh; crosswalk.csv, shortened to zh-cn"
 several labels,vendors,code,fa-AF | fa-af | prs | prs-AF,prs,Dari,"code; code, shortened to prs; crosswalk.csv; crosswalk_speech.csv"
-several labels,vendors,code,fil | fil-PH | fil-ph | tl | tl-PH,fil,Filipino,"code; code, shortened to fil; member scored with its macrolanguage; member scored with its macrolanguage, shortened to tl"
-several labels,vendors,code,gom | kok-in | kok-IN,gom,Konkani,"code; macrolanguage, to its most-spoken member, shortened to kok"
+several labels,vendors,code,fil | fil-ph | fil-PH | tl | tl-PH,fil,Filipino,"code; code, shortened to fil; member scored with its macrolanguage; member scored with its macrolanguage, shortened to tl"
+several labels,vendors,code,gom | kok-IN | kok-in,gom,Konkani,"code; macrolanguage, to its most-spoken member, shortened to kok"
 several labels,vendors,code,he | he-il | he-IL | iw | iw-IL,he,Hebrew,"code; code, shortened to he; crosswalk.csv; crosswalk.csv, shortened to iw"
 several labels,vendors,code,kmr | ku | ku-latn,ku,Kurmanji Kurdish,"code; code, shortened to ku; member scored with its macrolanguage"
 several labels,vendors,code,nb | nb-no | nb-NO | no | no-NO,nb,Norwegian Bokmål,"code; code, shortened to nb; macrolanguage, to its chosen member; macrolanguage, to its chosen member, shortened to no"
 several labels,vendors,code,quc | quc-Latn-GT | qut-GT No longer used.,quc,K'iche',"code; code, shortened to quc; crosswalk.csv, shortened to qut"
-several labels,vendors,code,yue | yue-CN | yue-Hant-HK | yue-HK | zh-HK,yue,Yue Chinese,"code; code, shortened to yue; crosswalk.csv"
+several labels,vendors,code,yue | yue-CN | yue-Hant-HK | yue-HK | zh-HK,yue,Cantonese,"code; code, shortened to yue; crosswalk.csv"
+most-spoken member,benchmarks,code,kln,sgc,Kipsigis,"macrolanguage, to its most-spoken member"
+most-spoken member,benchmarks,code,luy,bxk,Bukusu,"macrolanguage, to its most-spoken member"
 most-spoken member,cldr,code,bal-Latn,bcc,Southern Balochi,"macrolanguage, to its most-spoken member, shortened to bal"
 most-spoken member,cldr,code,doi,dgo,Dogri,"macrolanguage, to its most-spoken member"
 most-spoken member,cldr,code,kln,sgc,Kipsigis,"macrolanguage, to its most-spoken member"
@@ -347,14 +402,16 @@ most-spoken member,cldr,code,kok-Deva,gom,Konkani,"macrolanguage, to its most-sp
 most-spoken member,cldr,code,kok-Latn,gom,Konkani,"macrolanguage, to its most-spoken member, shortened to kok"
 most-spoken member,cldr,code,luy,bxk,Bukusu,"macrolanguage, to its most-spoken member"
 most-spoken member,common_voice,code,kln,sgc,Kipsigis,"macrolanguage, to its most-spoken member"
-most-spoken member,common_voice,code,zza,diq,Dimli,"macrolanguage, to its most-spoken member"
+most-spoken member,common_voice,code,zza,diq,Southern Zaza,"macrolanguage, to its most-spoken member"
 most-spoken member,corpuscrawler,code,bik,bcl,Central Bikol,"macrolanguage, to its most-spoken member"
-most-spoken member,corpuscrawler,code,chm,mhr,Eastern Mari,"macrolanguage, to its most-spoken member"
+most-spoken member,corpuscrawler,code,chm,mhr,Meadow Mari,"macrolanguage, to its most-spoken member"
 most-spoken member,corpuscrawler,code,grb,gbo,Northern Grebo,"macrolanguage, to its most-spoken member"
 most-spoken member,corpuscrawler,code,kln,sgc,Kipsigis,"macrolanguage, to its most-spoken member"
 most-spoken member,corpuscrawler,code,zap,zai,Isthmus Zapotec,"macrolanguage, to its most-spoken member"
 most-spoken member,fineweb2,code,doi,dgo,Dogri,"macrolanguage, to its most-spoken member"
+most-spoken member,fineweb2,code,doi_Deva,dgo,Dogri,"macrolanguage, to its most-spoken member, shortened to doi"
 most-spoken member,fineweb2,code,kpe,xpe,Liberia Kpelle,"macrolanguage, to its most-spoken member"
+most-spoken member,fineweb2,code,kpe_Latn,xpe,Liberia Kpelle,"macrolanguage, to its most-spoken member, shortened to kpe"
 most-spoken member,fonts,code,bal,bcc,Southern Balochi,"macrolanguage, to its most-spoken member"
 most-spoken member,fonts,code,bik,bcl,Central Bikol,"macrolanguage, to its most-spoken member"
 most-spoken member,fonts,code,doi,dgo,Dogri,"macrolanguage, to its most-spoken member"
@@ -363,11 +420,11 @@ most-spoken member,fonts,code,kok,gom,Konkani,"macrolanguage, to its most-spoken
 most-spoken member,fonts,code,lah,pnb,Punjabi (Shahmukhi),"macrolanguage, to its most-spoken member"
 most-spoken member,fonts,code,luy,bxk,Bukusu,"macrolanguage, to its most-spoken member"
 most-spoken member,fonts,code,zap,zai,Isthmus Zapotec,"macrolanguage, to its most-spoken member"
-most-spoken member,fonts,code,zza,diq,Dimli,"macrolanguage, to its most-spoken member"
+most-spoken member,fonts,code,zza,diq,Southern Zaza,"macrolanguage, to its most-spoken member"
 most-spoken member,hf_hub,code,bal,bcc,Southern Balochi,"macrolanguage, to its most-spoken member"
 most-spoken member,hf_hub,code,bik,bcl,Central Bikol,"macrolanguage, to its most-spoken member"
 most-spoken member,hf_hub,code,bnc,ebk,Eastern Bontok,"macrolanguage, to its most-spoken member"
-most-spoken member,hf_hub,code,chm,mhr,Eastern Mari,"macrolanguage, to its most-spoken member"
+most-spoken member,hf_hub,code,chm,mhr,Meadow Mari,"macrolanguage, to its most-spoken member"
 most-spoken member,hf_hub,code,del,umu,Munsee,"macrolanguage, to its most-spoken member"
 most-spoken member,hf_hub,code,den,scs,North Slavey,"macrolanguage, to its most-spoken member"
 most-spoken member,hf_hub,code,doi,dgo,Dogri,"macrolanguage, to its most-spoken member"
@@ -385,10 +442,10 @@ most-spoken member,hf_hub,code,man,emk,Eastern Maninkakan,"macrolanguage, to its
 most-spoken member,hf_hub,code,mwr,rwr,Marwari,"macrolanguage, to its most-spoken member"
 most-spoken member,hf_hub,code,tmh,ttq,Tawallammat Tamajaq,"macrolanguage, to its most-spoken member"
 most-spoken member,hf_hub,code,zap,zai,Isthmus Zapotec,"macrolanguage, to its most-spoken member"
-most-spoken member,hf_hub,code,zza,diq,Dimli,"macrolanguage, to its most-spoken member"
+most-spoken member,hf_hub,code,zza,diq,Southern Zaza,"macrolanguage, to its most-spoken member"
 most-spoken member,hf_models,code,bal,bcc,Southern Balochi,"macrolanguage, to its most-spoken member"
 most-spoken member,hf_models,code,bik,bcl,Central Bikol,"macrolanguage, to its most-spoken member"
-most-spoken member,hf_models,code,chm,mhr,Eastern Mari,"macrolanguage, to its most-spoken member"
+most-spoken member,hf_models,code,chm,mhr,Meadow Mari,"macrolanguage, to its most-spoken member"
 most-spoken member,hf_models,code,doi,dgo,Dogri,"macrolanguage, to its most-spoken member"
 most-spoken member,hf_models,code,gba,gya,Northwest Gbaya,"macrolanguage, to its most-spoken member"
 most-spoken member,hf_models,code,gon,gno,Northern Gondi,"macrolanguage, to its most-spoken member"
@@ -403,16 +460,20 @@ most-spoken member,hf_models,code,man,emk,Eastern Maninkakan,"macrolanguage, to 
 most-spoken member,hf_models,code,mwr,rwr,Marwari,"macrolanguage, to its most-spoken member"
 most-spoken member,hf_models,code,tmh,ttq,Tawallammat Tamajaq,"macrolanguage, to its most-spoken member"
 most-spoken member,hf_models,code,zap,zai,Isthmus Zapotec,"macrolanguage, to its most-spoken member"
-most-spoken member,hf_models,code,zza,diq,Dimli,"macrolanguage, to its most-spoken member"
+most-spoken member,hf_models,code,zza,diq,Southern Zaza,"macrolanguage, to its most-spoken member"
 most-spoken member,mdc,code,luy,bxk,Bukusu,"macrolanguage, to its most-spoken member"
-most-spoken member,mms,code,zza,diq,Dimli,"macrolanguage, to its most-spoken member"
+most-spoken member,mms,code,zza,diq,Southern Zaza,"macrolanguage, to its most-spoken member"
 most-spoken member,omnilingual,code,kln,sgc,Kipsigis,"macrolanguage, to its most-spoken member"
-most-spoken member,omnilingual,code,zza,diq,Dimli,"macrolanguage, to its most-spoken member"
+most-spoken member,omnilingual,code,zza,diq,Southern Zaza,"macrolanguage, to its most-spoken member"
+most-spoken member,open_llms,code,doi,dgo,Dogri,"macrolanguage, to its most-spoken member"
+most-spoken member,open_llms,code,kln,sgc,Kipsigis,"macrolanguage, to its most-spoken member"
+most-spoken member,open_llms,code,kok,gom,Konkani,"macrolanguage, to its most-spoken member"
+most-spoken member,open_llms,code,luy,bxk,Bukusu,"macrolanguage, to its most-spoken member"
 most-spoken member,open_tools,code,bal,bcc,Southern Balochi,"macrolanguage, to its most-spoken member"
 most-spoken member,open_tools,code,bal-Latn,bcc,Southern Balochi,"macrolanguage, to its most-spoken member, shortened to bal"
 most-spoken member,open_tools,code,bik,bcl,Central Bikol,"macrolanguage, to its most-spoken member"
 most-spoken member,open_tools,code,bnc-Latn,ebk,Eastern Bontok,"macrolanguage, to its most-spoken member, shortened to bnc"
-most-spoken member,open_tools,code,chm,mhr,Eastern Mari,"macrolanguage, to its most-spoken member"
+most-spoken member,open_tools,code,chm,mhr,Meadow Mari,"macrolanguage, to its most-spoken member"
 most-spoken member,open_tools,code,den,scs,North Slavey,"macrolanguage, to its most-spoken member"
 most-spoken member,open_tools,code,doi,dgo,Dogri,"macrolanguage, to its most-spoken member"
 most-spoken member,open_tools,code,doi-Dogr,dgo,Dogri,"macrolanguage, to its most-spoken member, shortened to doi"
@@ -437,7 +498,7 @@ most-spoken member,open_tools,code,mwr-Mahj,rwr,Marwari,"macrolanguage, to its m
 most-spoken member,open_tools,code,tmh,ttq,Tawallammat Tamajaq,"macrolanguage, to its most-spoken member"
 most-spoken member,open_tools,code,tmh-Tfng,ttq,Tawallammat Tamajaq,"macrolanguage, to its most-spoken member, shortened to tmh"
 most-spoken member,open_tools,code,zap,zai,Isthmus Zapotec,"macrolanguage, to its most-spoken member"
-most-spoken member,open_tools,code,zza,diq,Dimli,"macrolanguage, to its most-spoken member"
+most-spoken member,open_tools,code,zza,diq,Southern Zaza,"macrolanguage, to its most-spoken member"
 most-spoken member,opus,code,bal,bcc,Southern Balochi,"macrolanguage, to its most-spoken member"
 most-spoken member,opus,code,doi,dgo,Dogri,"macrolanguage, to its most-spoken member"
 most-spoken member,opus,code,hai,hdn,Northern Haida,"macrolanguage, to its most-spoken member"
@@ -445,8 +506,9 @@ most-spoken member,opus,code,kok,gom,Konkani,"macrolanguage, to its most-spoken 
 most-spoken member,opus,code,kpe,xpe,Liberia Kpelle,"macrolanguage, to its most-spoken member"
 most-spoken member,opus,code,luy,bxk,Bukusu,"macrolanguage, to its most-spoken member"
 most-spoken member,opus,code,tmh,ttq,Tawallammat Tamajaq,"macrolanguage, to its most-spoken member"
-most-spoken member,opus,code,zza,diq,Dimli,"macrolanguage, to its most-spoken member"
+most-spoken member,opus,code,zza,diq,Southern Zaza,"macrolanguage, to its most-spoken member"
 most-spoken member,regional,code,bal,bcc,Southern Balochi,"macrolanguage, to its most-spoken member"
+most-spoken member,regional,code,chm,mhr,Meadow Mari,"macrolanguage, to its most-spoken member"
 most-spoken member,regional,code,doi,dgo,Dogri,"macrolanguage, to its most-spoken member"
 most-spoken member,regional,speech locale,doi,dgo,Dogri,"macrolanguage, to its most-spoken member"
 most-spoken member,regional,code,gon,gno,Northern Gondi,"macrolanguage, to its most-spoken member"
@@ -456,7 +518,7 @@ most-spoken member,regional,code,kok,gom,Konkani,"macrolanguage, to its most-spo
 most-spoken member,regional,speech locale,kok,gom,Konkani,"macrolanguage, to its most-spoken member"
 most-spoken member,regional,code,luy,bxk,Bukusu,"macrolanguage, to its most-spoken member"
 most-spoken member,regional,speech locale,luy,bxk,Bukusu,"macrolanguage, to its most-spoken member"
-most-spoken member,regional,code,zza,diq,Dimli,"macrolanguage, to its most-spoken member"
+most-spoken member,regional,code,zza,diq,Southern Zaza,"macrolanguage, to its most-spoken member"
 most-spoken member,sldr,code,bal,bcc,Southern Balochi,"macrolanguage, to its most-spoken member"
 most-spoken member,sldr,code,bal_Arab,bcc,Southern Balochi,"macrolanguage, to its most-spoken member, shortened to bal"
 most-spoken member,sldr,code,bal_Arab_PK,bcc,Southern Balochi,"macrolanguage, to its most-spoken member, shortened to bal"
@@ -487,10 +549,15 @@ most-spoken member,sldr,code,tmh,ttq,Tawallammat Tamajaq,"macrolanguage, to its 
 most-spoken member,sldr,code,tmh_Arab,ttq,Tawallammat Tamajaq,"macrolanguage, to its most-spoken member, shortened to tmh"
 most-spoken member,sldr,code,tmh_Tfng,ttq,Tawallammat Tamajaq,"macrolanguage, to its most-spoken member, shortened to tmh"
 most-spoken member,sldr,code,zap,zai,Isthmus Zapotec,"macrolanguage, to its most-spoken member"
-most-spoken member,sldr,code,zza,diq,Dimli,"macrolanguage, to its most-spoken member"
+most-spoken member,sldr,code,zza,diq,Southern Zaza,"macrolanguage, to its most-spoken member"
+most-spoken member,speech_vendors,speech locale,bik,bcl,Central Bikol,"macrolanguage, to its most-spoken member"
+most-spoken member,speech_vendors,speech locale,doi,dgo,Dogri,"macrolanguage, to its most-spoken member"
 most-spoken member,speech_vendors,speech locale,kln,sgc,Kipsigis,"macrolanguage, to its most-spoken member"
 most-spoken member,speech_vendors,speech locale,kok,gom,Konkani,"macrolanguage, to its most-spoken member"
-most-spoken member,ud,code,zza,diq,Dimli,"macrolanguage, to its most-spoken member"
+most-spoken member,speech_vendors,speech locale,luy,bxk,Bukusu,"macrolanguage, to its most-spoken member"
+most-spoken member,speech_vendors,speech locale,zza,diq,Southern Zaza,"macrolanguage, to its most-spoken member"
+most-spoken member,ud,code,zza,diq,Southern Zaza,"macrolanguage, to its most-spoken member"
+most-spoken member,untranscribed_speech,code,zap,zai,Isthmus Zapotec,"macrolanguage, to its most-spoken member"
 most-spoken member,vendors,code,doi,dgo,Dogri,"macrolanguage, to its most-spoken member"
 most-spoken member,vendors,code,gon,gno,Northern Gondi,"macrolanguage, to its most-spoken member"
 most-spoken member,vendors,code,kok-in,gom,Konkani,"macrolanguage, to its most-spoken member, shortened to kok"
@@ -503,7 +570,7 @@ script dropped,benchmarks,code,fia-Copt,fia,Nobiin,"code, shortened to fia"
 script dropped,benchmarks,code,hin-Latn,hi,Hindi,"ISO 639-3 code, shortened to hin"
 script dropped,benchmarks,code,knc-Arab,kr,Kanuri,"member scored with its macrolanguage, shortened to knc"
 script dropped,benchmarks,code,kor-Kore,ko,Korean,"ISO 639-3 code, shortened to kor"
-script dropped,benchmarks,code,mey-Latn,mey,Hassaniyya,"code, shortened to mey"
+script dropped,benchmarks,code,mey-Latn,mey,Hassaniya Arabic,"code, shortened to mey"
 script dropped,benchmarks,code,min-Arab,min,Minangkabau,"code, shortened to min"
 script dropped,benchmarks,code,tam-Latn,ta,Tamil,"ISO 639-3 code, shortened to tam"
 script dropped,benchmarks,code,tel-Latn,te,Telugu,"ISO 639-3 code, shortened to tel"
@@ -513,7 +580,8 @@ script dropped,bouquet_results,code,ben-latn,bn,Bengali,"ISO 639-3 code, shorten
 script dropped,bouquet_results,code,fia-copt,fia,Nobiin,"code, shortened to fia"
 script dropped,bouquet_results,code,hin-latn,hi,Hindi,"ISO 639-3 code, shortened to hin"
 script dropped,bouquet_results,code,knc-arab,kr,Kanuri,"member scored with its macrolanguage, shortened to knc"
-script dropped,bouquet_results,code,mey-latn,mey,Hassaniyya,"code, shortened to mey"
+script dropped,bouquet_results,code,kor-kore,ko,Korean,"ISO 639-3 code, shortened to kor"
+script dropped,bouquet_results,code,mey-latn,mey,Hassaniya Arabic,"code, shortened to mey"
 script dropped,bouquet_results,code,min-arab,min,Minangkabau,"code, shortened to min"
 script dropped,bouquet_results,code,tam-latn,ta,Tamil,"ISO 639-3 code, shortened to tam"
 script dropped,bouquet_results,code,tel-latn,te,Telugu,"ISO 639-3 code, shortened to tel"
@@ -523,12 +591,46 @@ script dropped,cldr,code,hi-Latn,hi,Hindi,"code, shortened to hi"
 script dropped,cldr,code,kxv-Deva,kxv,Kuvi,"code, shortened to kxv"
 script dropped,cldr,code,suz-Sunu,suz,Sunwar,"code, shortened to suz"
 script dropped,corpuscrawler,code,kab-Arab,kab,Kabyle,"code, shortened to kab"
-script dropped,flores200,code,ace_Arab,ace,Achinese,"code, shortened to ace"
+script dropped,fineweb2,code,ain_Latn,ain,Ainu,"code, shortened to ain"
+script dropped,fineweb2,code,arb_Latn,ar,Arabic,"member scored with its macrolanguage, shortened to arb"
+script dropped,fineweb2,code,asm_Latn,as,Assamese,"ISO 639-3 code, shortened to asm"
+script dropped,fineweb2,code,ben_Latn,bn,Bengali,"ISO 639-3 code, shortened to ben"
+script dropped,fineweb2,code,bjn_Arab,bjn,Banjar,"code, shortened to bjn"
+script dropped,fineweb2,code,ccp_Latn,ccp,Chakma,"code, shortened to ccp"
+script dropped,fineweb2,code,gag_Cyrl,gag,Gagauz,"code, shortened to gag"
+script dropped,fineweb2,code,guj_Latn,gu,Gujarati,"ISO 639-3 code, shortened to guj"
+script dropped,fineweb2,code,hin_Latn,hi,Hindi,"ISO 639-3 code, shortened to hin"
+script dropped,fineweb2,code,kan_Latn,kn,Kannada,"ISO 639-3 code, shortened to kan"
+script dropped,fineweb2,code,kas_Latn,ks,Kashmiri,"ISO 639-3 code, shortened to kas"
+script dropped,fineweb2,code,kby_Latn,kby,Manga Kanuri,"code, shortened to kby"
+script dropped,fineweb2,code,kmr_Cyrl,ku,Kurmanji Kurdish,"member scored with its macrolanguage, shortened to kmr"
+script dropped,fineweb2,code,kyu_Mymr,kyu,Western Kayah,"code, shortened to kyu"
+script dropped,fineweb2,code,lad_Hebr,lad,Ladino,"code, shortened to lad"
+script dropped,fineweb2,code,mal_Latn,ml,Malayalam,"ISO 639-3 code, shortened to mal"
+script dropped,fineweb2,code,mar_Latn,mr,Marathi,"ISO 639-3 code, shortened to mar"
+script dropped,fineweb2,code,mni_Latn,mni,Meiteilon (Manipuri),"code, shortened to mni"
+script dropped,fineweb2,code,nnp_Latn,nnp,Wancho Naga,"code, shortened to nnp"
+script dropped,fineweb2,code,npi_Latn,ne,Nepali,"member scored with its macrolanguage, shortened to npi"
+script dropped,fineweb2,code,ory_Latn,or,Odia (Oriya),"member scored with its macrolanguage, shortened to ory"
+script dropped,fineweb2,code,pan_Latn,pa,Punjabi (Gurmukhi),"ISO 639-3 code, shortened to pan"
+script dropped,fineweb2,code,rmn_Grek,rmn,Balkan Romani,"code, shortened to rmn"
+script dropped,fineweb2,code,rmy_Cyrl,rmy,Vlax Romani,"code, shortened to rmy"
+script dropped,fineweb2,code,ron_Cyrl,ro,Romanian,"ISO 639-3 code, shortened to ron"
+script dropped,fineweb2,code,san_Latn,sa,Sanskrit,"ISO 639-3 code, shortened to san"
+script dropped,fineweb2,code,snd_Latn,sd,Sindhi,"ISO 639-3 code, shortened to snd"
+script dropped,fineweb2,code,tam_Latn,ta,Tamil,"ISO 639-3 code, shortened to tam"
+script dropped,fineweb2,code,tat_Latn,tt,Tatar,"ISO 639-3 code, shortened to tat"
+script dropped,fineweb2,code,tel_Latn,te,Telugu,"ISO 639-3 code, shortened to tel"
+script dropped,fineweb2,code,tuk_Arab,tk,Turkmen,"ISO 639-3 code, shortened to tuk"
+script dropped,fineweb2,code,uig_Cyrl,ug,Uyghur,"ISO 639-3 code, shortened to uig"
+script dropped,fineweb2,code,uig_Latn,ug,Uyghur,"ISO 639-3 code, shortened to uig"
+script dropped,fineweb2,code,urd_Latn,ur,Urdu,"ISO 639-3 code, shortened to urd"
+script dropped,flores200,code,ace_Arab,ace,Acehnese,"code, shortened to ace"
 script dropped,flores200,code,arb_Latn,ar,Arabic,"member scored with its macrolanguage, shortened to arb"
 script dropped,flores200,code,bjn_Arab,bjn,Banjar,"code, shortened to bjn"
 script dropped,flores200,code,knc_Arab,kr,Kanuri,"member scored with its macrolanguage, shortened to knc"
 script dropped,flores200,code,min_Arab,min,Minangkabau,"code, shortened to min"
-script dropped,flores_plus,code,ace_Arab,ace,Achinese,"code, shortened to ace"
+script dropped,flores_plus,code,ace_Arab,ace,Acehnese,"code, shortened to ace"
 script dropped,flores_plus,code,arb_Latn,ar,Arabic,"member scored with its macrolanguage, shortened to arb"
 script dropped,flores_plus,code,bjn_Arab,bjn,Banjar,"code, shortened to bjn"
 script dropped,flores_plus,code,knc_Arab,kr,Kanuri,"member scored with its macrolanguage, shortened to knc"
@@ -538,16 +640,15 @@ script dropped,mediawiki,code,cdo-hant,cdo,Min Dong Chinese,"code, shortened to 
 script dropped,mediawiki,code,cpx-hant,cpx,Pu-Xian Chinese,"code, shortened to cpx"
 script dropped,mediawiki,code,hoc-latn,hoc,Ho,"code, shortened to hoc"
 script dropped,mediawiki,code,jv-java,jv,Javanese,"code, shortened to jv"
-script dropped,mediawiki,code,kk-latn,kk,Kazakh,"code, shortened to kk"
 script dropped,mediawiki,code,ruq-cyrl,ruq,Megleno Romanian,"code, shortened to ruq"
 script dropped,mediawiki,code,tg-latn,tg,Tajik,"code, shortened to tg"
 script dropped,mediawiki,code,tt-latn,tt,Tatar,"code, shortened to tt"
 script dropped,mediawiki,code,ug-latn,ug,Uyghur,"code, shortened to ug"
 script dropped,mediawiki,code,wuu-hant,wuu,Wu Chinese,"code, shortened to wuu"
-script dropped,oldi_seed,code,ace_Arab,ace,Achinese,"code, shortened to ace"
+script dropped,oldi_seed,code,ace_Arab,ace,Acehnese,"code, shortened to ace"
 script dropped,oldi_seed,code,bjn_Arab,bjn,Banjar,"code, shortened to bjn"
 script dropped,oldi_seed,code,knc_Arab,kr,Kanuri,"member scored with its macrolanguage, shortened to knc"
-script dropped,open_tools,code,ace_Arab,ace,Achinese,"code, shortened to ace"
+script dropped,open_tools,code,ace_Arab,ace,Acehnese,"code, shortened to ace"
 script dropped,open_tools,code,acy-Arab,acy,Cypriot Arabic,"code, shortened to acy"
 script dropped,open_tools,code,adi-Tibt,adi,Adi,"code, shortened to adi"
 script dropped,open_tools,code,ady-Latn,ady,Adyghe,"code, shortened to ady"
@@ -620,7 +721,7 @@ script dropped,open_tools,code,en-Shaw,en,English,"code, shortened to en"
 script dropped,open_tools,code,eo-Shaw,eo,Esperanto,"code, shortened to eo"
 script dropped,open_tools,code,eo_tiny,eo,Esperanto,"code, shortened to eo"
 script dropped,open_tools,code,fa-latn,fa,Persian,"code, shortened to fa"
-script dropped,open_tools,code,ff-Arab,ff,Fulah,"code, shortened to ff"
+script dropped,open_tools,code,ff-Arab,ff,Fulani,"code, shortened to ff"
 script dropped,open_tools,code,fia-Copt,fia,Nobiin,"code, shortened to fia"
 script dropped,open_tools,code,fil-Tglg,fil,Filipino,"code, shortened to fil"
 script dropped,open_tools,code,fuf-Adlm,fuf,Pular,"code, shortened to fuf"
@@ -748,15 +849,13 @@ script dropped,open_tools,code,sa-Tirh,sa,Sanskrit,"code, shortened to sa"
 script dropped,open_tools,code,sam-Syrc,sam,Samaritan Aramaic,"code, shortened to sam"
 script dropped,open_tools,code,san_Latn,sa,Sanskrit,"ISO 639-3 code, shortened to san"
 script dropped,open_tools,code,sas-Java,sas,Sasak,"code, shortened to sas"
-script dropped,open_tools,code,sat-Orya,sat,Santali,"code, shortened to sat"
-script dropped,open_tools,code,sat_Latn,sat,Santali,"code, shortened to sat"
 script dropped,open_tools,code,sd-Guru,sd,Sindhi,"code, shortened to sd"
 script dropped,open_tools,code,sd-Khoj,sd,Sindhi,"code, shortened to sd"
 script dropped,open_tools,code,sd-Sind,sd,Sindhi,"code, shortened to sd"
 script dropped,open_tools,code,sdr-Deva,sdr,Oraon Sadri,"code, shortened to sdr"
 script dropped,open_tools,code,sds-Latn,sds,Sened,"code, shortened to sds"
 script dropped,open_tools,code,shn-Tale,shn,Shan,"code, shortened to shn"
-script dropped,open_tools,code,sid-Ethi,sid,Sidamo,"code, shortened to sid"
+script dropped,open_tools,code,sid-Ethi,sid,Sidama,"code, shortened to sid"
 script dropped,open_tools,code,siz-Latn,siz,Siwi,"code, shortened to siz"
 script dropped,open_tools,code,sjg-Arab,sjg,Assangori,"code, shortened to sjg"
 script dropped,open_tools,code,skr-Guru,skr,Saraiki,"code, shortened to skr"
@@ -811,7 +910,7 @@ script dropped,open_tools,code,xmf-Latn,xmf,Mingrelian,"code, shortened to xmf"
 script dropped,open_tools,code,xnr-Takr,xnr,Kangri,"code, shortened to xnr"
 script dropped,open_tools,code,xnz-Copt,xnz,Kenzi,"code, shortened to xnz"
 script dropped,open_tools,code,xsr-Tibt,xsr,Sherpa,"code, shortened to xsr"
-script dropped,open_tools,code,yue-Latn-001,yue,Yue Chinese,"code, shortened to yue"
+script dropped,open_tools,code,yue-Latn-001,yue,Cantonese,"code, shortened to yue"
 script dropped,open_tools,code,zay-Ethi,zay,Zayse-Zergulla,"code, shortened to zay"
 script dropped,open_tools,code,zen-Latn,zen,Zenaga,"code, shortened to zen"
 script dropped,open_tools,code,zgh-Latn,zgh,Standard Moroccan Tamazight,"code, shortened to zgh"
@@ -830,13 +929,11 @@ script dropped,opus,code,cdo-hant,cdo,Min Dong Chinese,"code, shortened to cdo"
 script dropped,opus,code,cja-latn,cja,Western Cham,"code, shortened to cja"
 script dropped,opus,code,cjm-arab,cjm,Eastern Cham,"code, shortened to cjm"
 script dropped,opus,code,cjm-latn,cjm,Eastern Cham,"code, shortened to cjm"
-script dropped,opus,code,cjy-hant,cjy,Jinyu Chinese,"code, shortened to cjy"
-script dropped,opus,code,cnr-cyrl,cnr,Montenegrin,"code, shortened to cnr"
+script dropped,opus,code,cjy-hant,cjy,Jin Chinese,"code, shortened to cjy"
 script dropped,opus,code,cpx-hant,cpx,Pu-Xian Chinese,"code, shortened to cpx"
 script dropped,opus,code,hoc-latn,hoc,Ho,"code, shortened to hoc"
 script dropped,opus,code,jv-java,jv,Javanese,"code, shortened to jv"
 script dropped,opus,code,kge-arab,kge,Komering,"code, shortened to kge"
-script dropped,opus,code,kk-latn,kk,Kazakh,"code, shortened to kk"
 script dropped,opus,code,kr-Arab,kr,Kanuri,"code, shortened to kr"
 script dropped,opus,code,lad-hebr,lad,Ladino,"code, shortened to lad"
 script dropped,opus,code,ruq-cyrl,ruq,Megleno Romanian,"code, shortened to ruq"
@@ -854,7 +951,7 @@ script dropped,sldr,code,en_Dsrt,en,English,"code, shortened to en"
 script dropped,sldr,code,en_Dsrt_US,en,English,"code, shortened to en"
 script dropped,sldr,code,en_Shaw,en,English,"code, shortened to en"
 script dropped,sldr,code,en_Shaw_GB,en,English,"code, shortened to en"
-script dropped,sldr,code,ff_Arab,ff,Fulah,"code, shortened to ff"
+script dropped,sldr,code,ff_Arab,ff,Fulani,"code, shortened to ff"
 script dropped,sldr,code,fia_Copt_x_olnubian,fia,Nobiin,"code, shortened to fia"
 script dropped,sldr,code,fue_Arab,fue,Borgu Fulfulde,"code, shortened to fue"
 script dropped,sldr,code,hi_Latn,hi,Hindi,"code, shortened to hi"
@@ -872,8 +969,6 @@ script dropped,sldr,code,kxv_Deva_IN,kxv,Kuvi,"code, shortened to kxv"
 script dropped,sldr,code,man_Arab,emk,Eastern Maninkakan,"macrolanguage, to its most-spoken member, shortened to man"
 script dropped,sldr,code,ojw_Cans,ojw,Western Ojibwa,"code, shortened to ojw"
 script dropped,sldr,code,pce_Thai,pce,Ruching Palaung,"code, shortened to pce"
-script dropped,sldr,code,sat_Deva,sat,Santali,"code, shortened to sat"
-script dropped,sldr,code,sat_Deva_IN,sat,Santali,"code, shortened to sat"
 script dropped,sldr,code,sgh_Arab,sgh,Shughni,"code, shortened to sgh"
 script dropped,sldr,code,siz_Tfng,siz,Siwi,"code, shortened to siz"
 script dropped,sldr,code,so_Arab,so,Somali,"code, shortened to so"
@@ -891,8 +986,6 @@ script dropped,sldr,code,xub_Mlym,xub,Betta Kurumba,"code, shortened to xub"
 script dropped,sldr,code,zh_Latn,cmn,Mandarin Chinese,"crosswalk.csv, shortened to zh"
 script dropped,sldr,code,zh_Latn_CN,cmn,Mandarin Chinese,"crosswalk.csv, shortened to zh-cn"
 script dropped,speech_vendors,speech locale,hi-Latn,hi,Hindi,"code, shortened to hi"
-script dropped,vendors,code,cnr-cyrl,cnr,Montenegrin,"code, shortened to cnr"
-script dropped,vendors,code,kk-latn,kk,Kazakh,"code, shortened to kk"
 no script recorded,open_tools,code,hii-Takr,hii,Hinduri,"code, shortened to hii"
 no script recorded,open_tools,code,hrm-Hmng,hrm,Horned Miao,"code, shortened to hrm"
 no script recorded,open_tools,code,ybe-Ougr,ybe,West Yugur,"code, shortened to ybe"
@@ -955,6 +1048,7 @@ qualifier dropped,more_vendors,name,Italian (Switzerland),it,Italian,"name, qual
 qualifier dropped,more_vendors,name,Japanese (Kana),ja,Japanese,"name, qualifier dropped: japanese"
 qualifier dropped,more_vendors,name,Japanese (Romaji),ja,Japanese,"name, qualifier dropped: japanese"
 qualifier dropped,more_vendors,name,Korean (2-Set),ko,Korean,"name, qualifier dropped: korean"
+qualifier dropped,more_vendors,name,Luo (Kenya and Tanzania),luo,Luo,"name, qualifier dropped: luo"
 qualifier dropped,more_vendors,name,Spanish (Chile),es,Spanish,"name, qualifier dropped: spanish"
 qualifier dropped,more_vendors,name,Spanish (Mexico),es,Spanish,"name, qualifier dropped: spanish"
 qualifier dropped,more_vendors,name,Spanish (Spain),es,Spanish,"name, qualifier dropped: spanish"
@@ -967,6 +1061,7 @@ qualifier dropped,translate_app,name,Malay (Jawi),ms,Malay,"name, qualifier drop
 qualifier dropped,translate_app,name,Ndebele (South),nr,South Ndebele,"name, qualifier dropped: ndebele"
 qualifier dropped,translate_app,name,Santali (Latin),sat,Santali,"name, qualifier dropped: santali"
 qualifier dropped,translate_app,name,Santali (Ol Chiki),sat,Santali,"name, qualifier dropped: santali"
+qualifier dropped,vendors,name,Acehnese (Arab script),ace,Acehnese,"name, qualifier dropped: acehnese"
 qualifier dropped,vendors,name,Akan (Twi),ak,Twi,"name, qualifier dropped: akan"
 qualifier dropped,vendors,name,"Albanian, Standard",sq,Albanian,"name, qualifier dropped: albanian"
 qualifier dropped,vendors,name,Arabic (Algeria),ar,Arabic,"name, qualifier dropped: arabic"
@@ -1003,22 +1098,26 @@ qualifier dropped,vendors,name,"Bangla (India), Latin",bn,Bengali,"name, qualifi
 qualifier dropped,vendors,name,"Bangla (India), Transliteration",bn,Bengali,"name, qualifier dropped: bangla"
 qualifier dropped,vendors,name,Bangla (InScript),bn,Bengali,"name, qualifier dropped: bangla"
 qualifier dropped,vendors,name,Bangla (Transliteration),bn,Bengali,"name, qualifier dropped: bangla"
+qualifier dropped,vendors,name,Banjar (Arab script),bjn,Banjar,"name, qualifier dropped: banjar"
+qualifier dropped,vendors,name,Banjar (Latn script),bjn,Banjar,"name, qualifier dropped: banjar"
 qualifier dropped,vendors,name,Bengali (English),bn,Bengali,"name, qualifier dropped: bengali"
 qualifier dropped,vendors,name,Bengali (India),bn,Bengali,"name, qualifier dropped: bengali"
 qualifier dropped,vendors,name,Bhojpuri (India),bho,Bhojpuri,"name, qualifier dropped: bhojpuri"
-qualifier dropped,vendors,name,Burmese (Unicode),my,Myanmar (Burmese),"name, qualifier dropped: burmese"
-qualifier dropped,vendors,name,Burmese (Zawgyi),my,Myanmar (Burmese),"name, qualifier dropped: burmese"
-qualifier dropped,vendors,name,Buryat (Mongolia),bxr,Russia Buriat,"name, qualifier dropped: buryat"
-qualifier dropped,vendors,name,Buryat (Russia),bxr,Russia Buriat,"name, qualifier dropped: buryat"
-qualifier dropped,vendors,name,Cantonese (China mainland),yue,Yue Chinese,"name, qualifier dropped: cantonese"
-qualifier dropped,vendors,name,Cantonese (Hong Kong),yue,Yue Chinese,"name, qualifier dropped: cantonese"
-qualifier dropped,vendors,name,Cantonese (Traditional),yue,Yue Chinese,"name, qualifier dropped: cantonese"
-qualifier dropped,vendors,name,Cantonese (Traditional) — Cangjie,yue,Yue Chinese,"name, qualifier dropped: cantonese"
-qualifier dropped,vendors,name,Cantonese (Traditional) — Handwriting,yue,Yue Chinese,"name, qualifier dropped: cantonese"
-qualifier dropped,vendors,name,Cantonese (Traditional) — Phonetic,yue,Yue Chinese,"name, qualifier dropped: cantonese"
-qualifier dropped,vendors,name,Cantonese (Traditional) — Stroke,yue,Yue Chinese,"name, qualifier dropped: cantonese"
-qualifier dropped,vendors,name,Cantonese (Traditional) — Sucheng,yue,Yue Chinese,"name, qualifier dropped: cantonese"
+qualifier dropped,vendors,name,Burmese (Unicode),my,Burmese,"name, qualifier dropped: burmese"
+qualifier dropped,vendors,name,Burmese (Zawgyi),my,Burmese,"name, qualifier dropped: burmese"
+qualifier dropped,vendors,name,Buryat (Mongolia),bxr,Buryat,"name, qualifier dropped: buryat"
+qualifier dropped,vendors,name,Buryat (Russia),bxr,Buryat,"name, qualifier dropped: buryat"
+qualifier dropped,vendors,name,Cantonese (China mainland),yue,Cantonese,"name, qualifier dropped: cantonese"
+qualifier dropped,vendors,name,Cantonese (Hong Kong),yue,Cantonese,"name, qualifier dropped: cantonese"
+qualifier dropped,vendors,name,Cantonese (Traditional),yue,Cantonese,"name, qualifier dropped: cantonese"
+qualifier dropped,vendors,name,Cantonese (Traditional) — Cangjie,yue,Cantonese,"name, qualifier dropped: cantonese"
+qualifier dropped,vendors,name,Cantonese (Traditional) — Handwriting,yue,Cantonese,"name, qualifier dropped: cantonese"
+qualifier dropped,vendors,name,Cantonese (Traditional) — Phonetic,yue,Cantonese,"name, qualifier dropped: cantonese"
+qualifier dropped,vendors,name,Cantonese (Traditional) — Stroke,yue,Cantonese,"name, qualifier dropped: cantonese"
+qualifier dropped,vendors,name,Cantonese (Traditional) — Sucheng,yue,Cantonese,"name, qualifier dropped: cantonese"
 qualifier dropped,vendors,name,Catalan (Spain),ca,Catalan,"name, qualifier dropped: catalan"
+qualifier dropped,vendors,name,Chinese (Hans script),cmn,Mandarin Chinese,"name, qualifier dropped: chinese"
+qualifier dropped,vendors,name,Chinese (Hant script),cmn,Mandarin Chinese,"name, qualifier dropped: chinese"
 qualifier dropped,vendors,name,Chinese (Simplified - PRC) *,cmn,Mandarin Chinese,"name, qualifier dropped: chinese"
 qualifier dropped,vendors,name,Chinese (Traditional - Taiwan) *,cmn,Mandarin Chinese,"name, qualifier dropped: chinese"
 qualifier dropped,vendors,name,"Chinese, Traditional (Taiwan)",cmn,Mandarin Chinese,"name, qualifier dropped: chinese traditional"
@@ -1058,7 +1157,7 @@ qualifier dropped,vendors,name,French (Belgium),fr,French,"name, qualifier dropp
 qualifier dropped,vendors,name,French (France),fr,French,"name, qualifier dropped: french"
 qualifier dropped,vendors,name,French (Luxembourg),fr,French,"name, qualifier dropped: french"
 qualifier dropped,vendors,name,French (Switzerland),fr,French,"name, qualifier dropped: french"
-qualifier dropped,vendors,name,Fula (Adlam),ff,Fulah,"name, qualifier dropped: fula"
+qualifier dropped,vendors,name,Fula (Adlam),ff,Fulani,"name, qualifier dropped: fula"
 qualifier dropped,vendors,name,Galo (India),adl,Galo,"name, qualifier dropped: galo"
 qualifier dropped,vendors,name,German (Austria),de,German,"name, qualifier dropped: german"
 qualifier dropped,vendors,name,German (Belgium),de,German,"name, qualifier dropped: german"
@@ -1097,7 +1196,9 @@ qualifier dropped,vendors,name,Kannada (Alphabetic),kn,Kannada,"name, qualifier 
 qualifier dropped,vendors,name,Kannada (English),kn,Kannada,"name, qualifier dropped: kannada"
 qualifier dropped,vendors,name,Kannada (InScript),kn,Kannada,"name, qualifier dropped: kannada"
 qualifier dropped,vendors,name,Kannada (Transliteration),kn,Kannada,"name, qualifier dropped: kannada"
+qualifier dropped,vendors,name,Kashmiri (Arab script),ks,Kashmiri,"name, qualifier dropped: kashmiri"
 qualifier dropped,vendors,name,Kashmiri (Arabic),ks,Kashmiri,"name, qualifier dropped: kashmiri"
+qualifier dropped,vendors,name,Kashmiri (Deva script),ks,Kashmiri,"name, qualifier dropped: kashmiri"
 qualifier dropped,vendors,name,Kashmiri (Devanagari),ks,Kashmiri,"name, qualifier dropped: kashmiri"
 qualifier dropped,vendors,name,Kashmiri (India),ks,Kashmiri,"name, qualifier dropped: kashmiri"
 qualifier dropped,vendors,name,Kashmiri (Pakistan),ks,Kashmiri,"name, qualifier dropped: kashmiri"
@@ -1133,7 +1234,6 @@ qualifier dropped,vendors,name,Malayalam (Alphabetic),ml,Malayalam,"name, qualif
 qualifier dropped,vendors,name,Malayalam (English),ml,Malayalam,"name, qualifier dropped: malayalam"
 qualifier dropped,vendors,name,Malayalam (InScript),ml,Malayalam,"name, qualifier dropped: malayalam"
 qualifier dropped,vendors,name,Malayalam (Transliteration),ml,Malayalam,"name, qualifier dropped: malayalam"
-qualifier dropped,vendors,name,Mandarin (TW),cmn,Mandarin Chinese,"name, qualifier dropped: mandarin"
 qualifier dropped,vendors,name,Mandarin Chinese (China mainland),cmn,Mandarin Chinese,"name, qualifier dropped: mandarin chinese"
 qualifier dropped,vendors,name,Mandarin Chinese (Taiwan),cmn,Mandarin Chinese,"name, qualifier dropped: mandarin chinese"
 qualifier dropped,vendors,name,Manipuri (Bangla),mni,Meiteilon (Manipuri),"name, qualifier dropped: manipuri"
@@ -1147,17 +1247,21 @@ qualifier dropped,vendors,name,Marwari (India),rwr,Marwari,"name, qualifier drop
 qualifier dropped,vendors,name,"Marwari (India), Transliteration",rwr,Marwari,"name, qualifier dropped: marwari"
 qualifier dropped,vendors,name,Marwari (Pakistan),rwr,Marwari,"name, qualifier dropped: marwari"
 qualifier dropped,vendors,name,"Marwari (Pakistan), Transliteration",rwr,Marwari,"name, qualifier dropped: marwari"
+qualifier dropped,vendors,name,Minangkabau (Arab script),min,Minangkabau,"name, qualifier dropped: minangkabau"
+qualifier dropped,vendors,name,Minangkabau (Latn script),min,Minangkabau,"name, qualifier dropped: minangkabau"
 qualifier dropped,vendors,name,Mongolian (Cyrillic),mn,Mongolian,"name, qualifier dropped: mongolian"
 qualifier dropped,vendors,name,Mongolian (Traditional),mn,Mongolian,"name, qualifier dropped: mongolian"
 qualifier dropped,vendors,name,Nepali (English),ne,Nepali,"name, qualifier dropped: nepali"
 qualifier dropped,vendors,name,"Nepali (India), Devanagari",ne,Nepali,"name, qualifier dropped: nepali"
 qualifier dropped,vendors,name,"Nepali (India), Latin",ne,Nepali,"name, qualifier dropped: nepali"
 qualifier dropped,vendors,name,"Nepali (India), Transliteration",ne,Nepali,"name, qualifier dropped: nepali"
+qualifier dropped,vendors,name,Nepali (individual language),ne,Nepali,"name, qualifier dropped: nepali"
 qualifier dropped,vendors,name,"Nepali (Nepal), Devanagari",ne,Nepali,"name, qualifier dropped: nepali"
 qualifier dropped,vendors,name,Northern Qiang (Qugu),cng,Northern Qiang,"name, qualifier dropped: northern qiang"
 qualifier dropped,vendors,name,Norwegian (Nynorsk + Bokmål),nb,Norwegian Bokmål,"name, qualifier dropped: norwegian"
 qualifier dropped,vendors,name,Odia (Alphabetic),or,Odia (Oriya),"name, qualifier dropped: odia"
 qualifier dropped,vendors,name,Odia (English),or,Odia (Oriya),"name, qualifier dropped: odia"
+qualifier dropped,vendors,name,Odia (individual language),or,Odia (Oriya),"name, qualifier dropped: odia"
 qualifier dropped,vendors,name,Odia (InScript),or,Odia (Oriya),"name, qualifier dropped: odia"
 qualifier dropped,vendors,name,Ossetic (Digor),os,Ossetian,"name, qualifier dropped: ossetic"
 qualifier dropped,vendors,name,Ossetic (Iron),os,Ossetian,"name, qualifier dropped: ossetic"
@@ -1199,6 +1303,9 @@ qualifier dropped,vendors,name,Spanish (Mexico),es,Spanish,"name, qualifier drop
 qualifier dropped,vendors,name,Spanish (Spain),es,Spanish,"name, qualifier dropped: spanish"
 qualifier dropped,vendors,name,Spanish (United States),es,Spanish,"name, qualifier dropped: spanish"
 qualifier dropped,vendors,name,Spanish (US),es,Spanish,"name, qualifier dropped: spanish"
+qualifier dropped,vendors,name,Standard Arabic (Arab script),ar,Arabic,"name, qualifier dropped: standard arabic"
+qualifier dropped,vendors,name,Standard Arabic (Latn script),ar,Arabic,"name, qualifier dropped: standard arabic"
+qualifier dropped,vendors,name,Swahili (individual language),sw,Swahili,"name, qualifier dropped: swahili"
 qualifier dropped,vendors,name,Swazi (South Africa),ss,Swati,"name, qualifier dropped: swazi"
 qualifier dropped,vendors,name,Swazi (Swaziland),ss,Swati,"name, qualifier dropped: swazi"
 qualifier dropped,vendors,name,Swedish (Finland),sv,Swedish,"name, qualifier dropped: swedish"
@@ -1253,8 +1360,11 @@ qualifier dropped,vendors,name,Yiddish (Israel),yi,Yiddish,"name, qualifier drop
 qualifier dropped,vendors,name,Yiddish (US),yi,Yiddish,"name, qualifier dropped: yiddish"
 qualifier dropped,vendors,name,"Yiddish (US), Transliteration",yi,Yiddish,"name, qualifier dropped: yiddish"
 qualifier dropped,vendors,name,Zhuang (Standard),za,Zhuang,"name, qualifier dropped: zhuang"
+not matched,benchmarks,code,ber,,,not matched
 not matched,benchmarks,name,Dutch - Flemish,,,not matched
 not matched,benchmarks,name,Dutch-Flemish,,,not matched
+not matched,benchmarks,code,nah,,,not matched
+not matched,benchmarks,code,oto,,,not matched
 not matched,cldr,code,ia,,,not matched
 not matched,cldr,code,ie,,,not matched
 not matched,cldr,code,tok,,,not matched
@@ -1263,7 +1373,6 @@ not matched,common_voice,code,ia,,,not matched
 not matched,common_voice,code,tok,,,not matched
 not matched,corpuscrawler,code,ae,,,not matched
 not matched,corpuscrawler,code,ae-Latn,,,not matched
-not matched,corpuscrawler,code,kzj,,,not matched
 not matched,docs_vendors,name,Altaic,,,not matched
 not matched,docs_vendors,name,Basic programming language,,,not matched
 not matched,docs_vendors,name,C/C++ programming language,,,not matched
@@ -1297,37 +1406,57 @@ not matched,docs_vendors,name,Sami (Lappish),,,not matched
 not matched,docs_vendors,name,Simple chemical formulas,,,not matched
 not matched,docs_vendors,name,Tun,,,not matched
 not matched,fineweb2,code,ang,,,not matched
-not matched,fineweb2,code,avk,,,not matched
-not matched,fineweb2,code,chu,,,not matched
-not matched,fineweb2,code,daf,,,not matched
-not matched,fineweb2,code,eml,,,not matched
+not matched,fineweb2,code,ang_Latn,,,not matched
+not matched,fineweb2,code,avk_Latn,,,not matched
+not matched,fineweb2,code,chu_Cyrl,,,not matched
 not matched,fineweb2,code,enm,,,not matched
+not matched,fineweb2,code,enm_Latn,,,not matched
 not matched,fineweb2,code,fro,,,not matched
+not matched,fineweb2,code,fro_Latn,,,not matched
 not matched,fineweb2,code,gmh,,,not matched
+not matched,fineweb2,code,gmh_Latn,,,not matched
 not matched,fineweb2,code,goh,,,not matched
+not matched,fineweb2,code,goh_Latn,,,not matched
 not matched,fineweb2,code,got,,,not matched
+not matched,fineweb2,code,got_Goth,,,not matched
 not matched,fineweb2,code,grc,,,not matched
+not matched,fineweb2,code,grc_Grek,,,not matched
 not matched,fineweb2,code,hbo,,,not matched
+not matched,fineweb2,code,hbo_Hebr,,,not matched
 not matched,fineweb2,code,ido,,,not matched
-not matched,fineweb2,code,ile,,,not matched
+not matched,fineweb2,code,ido_Latn,,,not matched
+not matched,fineweb2,code,ile_Latn,,,not matched
 not matched,fineweb2,code,ina,,,not matched
+not matched,fineweb2,code,ina_Latn,,,not matched
 not matched,fineweb2,code,jbo,,,not matched
-not matched,fineweb2,code,kzj,,,not matched
-not matched,fineweb2,code,ldn,,,not matched
+not matched,fineweb2,code,jbo_Latn,,,not matched
+not matched,fineweb2,code,ldn_Latn,,,not matched
 not matched,fineweb2,code,lfn,,,not matched
+not matched,fineweb2,code,lfn_Cyrl,,,not matched
+not matched,fineweb2,code,lfn_Latn,,,not matched
 not matched,fineweb2,code,lzh,,,not matched
+not matched,fineweb2,code,lzh_Hani,,,not matched
 not matched,fineweb2,code,nah,,,not matched
+not matched,fineweb2,code,nah_Latn,,,not matched
 not matched,fineweb2,code,non,,,not matched
+not matched,fineweb2,code,non_Latn,,,not matched
 not matched,fineweb2,code,nov,,,not matched
+not matched,fineweb2,code,nov_Latn,,,not matched
 not matched,fineweb2,code,nwx,,,not matched
+not matched,fineweb2,code,nwx_Deva,,,not matched
 not matched,fineweb2,code,orv,,,not matched
+not matched,fineweb2,code,orv_Cyrl,,,not matched
 not matched,fineweb2,code,ota,,,not matched
+not matched,fineweb2,code,ota_Arab,,,not matched
 not matched,fineweb2,code,oto,,,not matched
+not matched,fineweb2,code,oto_Latn,,,not matched
 not matched,fineweb2,code,syc,,,not matched
-not matched,fineweb2,code,tlh,,,not matched
-not matched,fineweb2,code,tok,,,not matched
-not matched,fineweb2,code,tzl,,,not matched
+not matched,fineweb2,code,syc_Syrc,,,not matched
+not matched,fineweb2,code,tlh_Latn,,,not matched
+not matched,fineweb2,code,tok_Latn,,,not matched
+not matched,fineweb2,code,tzl_Latn,,,not matched
 not matched,fineweb2,code,vol,,,not matched
+not matched,fineweb2,code,vol_Latn,,,not matched
 not matched,fonts,code,akk,,,not matched
 not matched,fonts,code,ave,,,not matched
 not matched,fonts,code,chu,,,not matched
@@ -1369,7 +1498,6 @@ not matched,hf_hub,code,afh,,,not matched
 not matched,hf_hub,code,ajs,,,not matched
 not matched,hf_hub,code,akk,,,not matched
 not matched,hf_hub,code,akn,,,not matched
-not matched,hf_hub,code,alb,,,not matched
 not matched,hf_hub,code,alg,,,not matched
 not matched,hf_hub,code,alv,,,not matched
 not matched,hf_hub,code,ang,,,not matched
@@ -1396,7 +1524,6 @@ not matched,hf_hub,code,bd,,,not matched
 not matched,hf_hub,code,ber,,,not matched
 not matched,hf_hub,code,bfi,,,not matched
 not matched,hf_hub,code,bfk,,,not matched
-not matched,hf_hub,code,bh,,,not matched
 not matched,hf_hub,code,bih,,,not matched
 not matched,hf_hub,code,bij,,,not matched
 not matched,hf_hub,code,blg,,,not matched
@@ -1407,11 +1534,11 @@ not matched,hf_hub,code,bqn,,,not matched
 not matched,hf_hub,code,bqy,,,not matched
 not matched,hf_hub,code,btk,,,not matched
 not matched,hf_hub,code,bu,,,not matched
-not matched,hf_hub,code,bur,,,not matched
 not matched,hf_hub,code,bvl,,,not matched
 not matched,hf_hub,code,by,,,not matched
 not matched,hf_hub,code,bzs,,,not matched
 not matched,hf_hub,code,bzt,,,not matched
+not matched,hf_hub,code,C#,,,not matched
 not matched,hf_hub,code,cau,,,not matched
 not matched,hf_hub,code,cba,,,not matched
 not matched,hf_hub,code,ccs,,,not matched
@@ -1446,8 +1573,6 @@ not matched,hf_hub,code,cu,,,not matched
 not matched,hf_hub,code,cug,,,not matched
 not matched,hf_hub,code,cus,,,not matched
 not matched,hf_hub,code,cz,,,not matched
-not matched,hf_hub,code,cze,,,not matched
-not matched,hf_hub,code,daf,,,not matched
 not matched,hf_hub,code,day,,,not matched
 not matched,hf_hub,code,dk,,,not matched
 not matched,hf_hub,code,dmn,,,not matched
@@ -1471,8 +1596,8 @@ not matched,hf_hub,code,egy,,,not matched
 not matched,hf_hub,code,ehs,,,not matched
 not matched,hf_hub,code,elx,,,not matched
 not matched,hf_hub,code,emj,,,not matched
-not matched,hf_hub,code,eml,,,not matched
 not matched,hf_hub,code,emy,,,not matched
+not matched,hf_hub,code,"English, Hindi",,,not matched
 not matched,hf_hub,code,enm,,,not matched
 not matched,hf_hub,code,enp,,,not matched
 not matched,hf_hub,code,esl,,,not matched
@@ -1486,7 +1611,6 @@ not matched,hf_hub,code,ett,,,not matched
 not matched,hf_hub,code,euq,,,not matched
 not matched,hf_hub,code,fcs,,,not matched
 not matched,hf_hub,code,fiu,,,not matched
-not matched,hf_hub,code,fre,,,not matched
 not matched,hf_hub,code,frk,,,not matched
 not matched,hf_hub,code,frm,,,not matched
 not matched,hf_hub,code,fro,,,not matched
@@ -1499,7 +1623,6 @@ not matched,hf_hub,code,gb,,,not matched
 not matched,hf_hub,code,gds,,,not matched
 not matched,hf_hub,code,ge,,,not matched
 not matched,hf_hub,code,gem,,,not matched
-not matched,hf_hub,code,ger,,,not matched
 not matched,hf_hub,code,gez,,,not matched
 not matched,hf_hub,code,ghc,,,not matched
 not matched,hf_hub,code,gji,,,not matched
@@ -1510,6 +1633,7 @@ not matched,hf_hub,code,gmq,,,not matched
 not matched,hf_hub,code,gmw,,,not matched
 not matched,hf_hub,code,gmy,,,not matched
 not matched,hf_hub,code,go,,,not matched
+not matched,hf_hub,code,Go,,,not matched
 not matched,hf_hub,code,goh,,,not matched
 not matched,hf_hub,code,got,,,not matched
 not matched,hf_hub,code,gr,,,not matched
@@ -1526,6 +1650,7 @@ not matched,hf_hub,code,haf,,,not matched
 not matched,hf_hub,code,hbo,,,not matched
 not matched,hf_hub,code,hbs,,,not matched
 not matched,hf_hub,code,hds,,,not matched
+not matched,hf_hub,code,him,,,not matched
 not matched,hf_hub,code,hit,,,not matched
 not matched,hf_hub,code,hks,,,not matched
 not matched,hf_hub,code,hlu,,,not matched
@@ -1538,6 +1663,7 @@ not matched,hf_hub,code,hsh,,,not matched
 not matched,hf_hub,code,hsi,,,not matched
 not matched,hf_hub,code,hsl,,,not matched
 not matched,hf_hub,code,hsy,,,not matched
+not matched,hf_hub,code,HTML,,,not matched
 not matched,hf_hub,code,htx,,,not matched
 not matched,hf_hub,code,ia,,,not matched
 not matched,hf_hub,code,iap,,,not matched
@@ -1571,13 +1697,14 @@ not matched,hf_hub,code,isr,,,not matched
 not matched,hf_hub,code,isv,,,not matched
 not matched,hf_hub,code,itc,,,not matched
 not matched,hf_hub,code,jap,,,not matched
+not matched,hf_hub,code,Java,,,not matched
+not matched,hf_hub,code,JavaScript,,,not matched
 not matched,hf_hub,code,jbo,,,not matched
 not matched,hf_hub,code,jcs,,,not matched
 not matched,hf_hub,code,jhs,,,not matched
 not matched,hf_hub,code,jks,,,not matched
 not matched,hf_hub,code,jls,,,not matched
 not matched,hf_hub,code,jos,,,not matched
-not matched,hf_hub,code,jp,,,not matched
 not matched,hf_hub,code,jpa,,,not matched
 not matched,hf_hub,code,jpx,,,not matched
 not matched,hf_hub,code,jsl,,,not matched
@@ -1594,7 +1721,6 @@ not matched,hf_hub,code,kxl,,,not matched
 not matched,hf_hub,code,kxu,,,not matched
 not matched,hf_hub,code,kz,,,not matched
 not matched,hf_hub,code,kzh,,,not matched
-not matched,hf_hub,code,kzj,,,not matched
 not matched,hf_hub,code,lab,,,not matched
 not matched,hf_hub,code,lbs,,,not matched
 not matched,hf_hub,code,ldn,,,not matched
@@ -1619,12 +1745,9 @@ not matched,hf_hub,code,lws,,,not matched
 not matched,hf_hub,code,lzg,,,not matched
 not matched,hf_hub,code,lzh,,,not matched
 not matched,hf_hub,code,ma,,,not matched
-not matched,hf_hub,code,mao,,,not matched
 not matched,hf_hub,code,map,,,not matched
-not matched,hf_hub,code,may,,,not matched
 not matched,hf_hub,code,mdl,,,not matched
 not matched,hf_hub,code,mdo,,,not matched
-not matched,hf_hub,code,me,,,not matched
 not matched,hf_hub,code,mfs,,,not matched
 not matched,hf_hub,code,mga,,,not matched
 not matched,hf_hub,code,mis,,,not matched
@@ -1719,7 +1842,6 @@ not matched,hf_hub,code,pal,,,not matched
 not matched,hf_hub,code,pat,,,not matched
 not matched,hf_hub,code,pb,,,not matched
 not matched,hf_hub,code,peo,,,not matched
-not matched,hf_hub,code,per,,,not matched
 not matched,hf_hub,code,pg,,,not matched
 not matched,hf_hub,code,pgd,,,not matched
 not matched,hf_hub,code,pgl,,,not matched
@@ -1728,6 +1850,7 @@ not matched,hf_hub,code,pgz,,,not matched
 not matched,hf_hub,code,phi,,,not matched
 not matched,hf_hub,code,phn,,,not matched
 not matched,hf_hub,code,php,,,not matched
+not matched,hf_hub,code,PHP,,,not matched
 not matched,hf_hub,code,pi,,,not matched
 not matched,hf_hub,code,pk,,,not matched
 not matched,hf_hub,code,pka,,,not matched
@@ -1757,9 +1880,11 @@ not matched,hf_hub,code,pu,,,not matched
 not matched,hf_hub,code,pun,,,not matched
 not matched,hf_hub,code,py,,,not matched
 not matched,hf_hub,code,pys,,,not matched
+not matched,hf_hub,code,Python,,,not matched
 not matched,hf_hub,code,pyx,,,not matched
 not matched,hf_hub,code,qaa,,,not matched
 not matched,hf_hub,code,qaf,,,not matched
+not matched,hf_hub,code,qdb,,,not matched
 not matched,hf_hub,code,qfa,,,not matched
 not matched,hf_hub,code,qfn,,,not matched
 not matched,hf_hub,code,qok,,,not matched
@@ -1788,6 +1913,7 @@ not matched,hf_hub,code,rsl,,,not matched
 not matched,hf_hub,code,rsm,,,not matched
 not matched,hf_hub,code,rsn,,,not matched
 not matched,hf_hub,code,rsw,,,not matched
+not matched,hf_hub,code,Ruby,,,not matched
 not matched,hf_hub,code,ry,,,not matched
 not matched,hf_hub,code,sai,,,not matched
 not matched,hf_hub,code,sal,,,not matched
@@ -1839,7 +1965,6 @@ not matched,hf_hub,code,syy,,,not matched
 not matched,hf_hub,code,szs,,,not matched
 not matched,hf_hub,code,tai,,,not matched
 not matched,hf_hub,code,tbq,,,not matched
-not matched,hf_hub,code,tib,,,not matched
 not matched,hf_hub,code,tlh,,,not matched
 not matched,hf_hub,code,tok,,,not matched
 not matched,hf_hub,code,trk,,,not matched
@@ -1854,6 +1979,7 @@ not matched,hf_hub,code,txb,,,not matched
 not matched,hf_hub,code,txg,,,not matched
 not matched,hf_hub,code,txh,,,not matched
 not matched,hf_hub,code,txr,,,not matched
+not matched,hf_hub,code,TypeScript,,,not matched
 not matched,hf_hub,code,tza,,,not matched
 not matched,hf_hub,code,tzl,,,not matched
 not matched,hf_hub,code,ua,,,not matched
@@ -1906,6 +2032,7 @@ not matched,hf_hub,code,xdc,,,not matched
 not matched,hf_hub,code,xdm,,,not matched
 not matched,hf_hub,code,xeb,,,not matched
 not matched,hf_hub,code,xep,,,not matched
+not matched,hf_hub,code,xex,,,not matched
 not matched,hf_hub,code,xfa,,,not matched
 not matched,hf_hub,code,xga,,,not matched
 not matched,hf_hub,code,xgl,,,not matched
@@ -1983,7 +2110,6 @@ not matched,hf_hub,code,ysm,,,not matched
 not matched,hf_hub,code,zba,,,not matched
 not matched,hf_hub,code,zbl,,,not matched
 not matched,hf_hub,code,zem,,,not matched
-not matched,hf_hub,code,zht,,,not matched
 not matched,hf_hub,code,zhx,,,not matched
 not matched,hf_hub,code,zhy,,,not matched
 not matched,hf_hub,code,zib,,,not matched
@@ -2002,6 +2128,7 @@ not matched,hf_hub,code,zsk,,,not matched
 not matched,hf_hub,code,zsl,,,not matched
 not matched,hf_hub,code,zxx,,,not matched
 not matched,hf_models,code,\no,,,not matched
+not matched,hf_models,code,aav,,,not matched
 not matched,hf_models,code,ae,,,not matched
 not matched,hf_models,code,afa,,,not matched
 not matched,hf_models,code,afh,,,not matched
@@ -2010,17 +2137,25 @@ not matched,hf_models,code,akk,,,not matched
 not matched,hf_models,code,alv,,,not matched
 not matched,hf_models,code,ang,,,not matched
 not matched,hf_models,code,arc,,,not matched
+not matched,hf_models,code,art,,,not matched
+not matched,hf_models,code,ave,,,not matched
 not matched,hf_models,code,avk,,,not matched
 not matched,hf_models,code,avr,,,not matched
+not matched,hf_models,code,axm,,,not matched
+not matched,hf_models,code,bat,,,not matched
 not matched,hf_models,code,ber,,,not matched
 not matched,hf_models,code,bih,,,not matched
 not matched,hf_models,code,bnt,,,not matched
-not matched,hf_models,code,btk,,,not matched
 not matched,hf_models,code,bu,,,not matched
 not matched,hf_models,code,bzt,,,not matched
+not matched,hf_models,code,cau,,,not matched
 not matched,hf_models,code,cc,,,not matched
+not matched,hf_models,code,ccs,,,not matched
+not matched,hf_models,code,cel,,,not matched
 not matched,hf_models,code,chu,,,not matched
+not matched,hf_models,code,cn,,,not matched
 not matched,hf_models,code,code,,,not matched
+not matched,hf_models,code,cpf,,,not matched
 not matched,hf_models,code,cu,,,not matched
 not matched,hf_models,code,cus,,,not matched
 not matched,hf_models,code,cxh,,,not matched
@@ -2034,27 +2169,36 @@ not matched,hf_models,code,dws,,,not matched
 not matched,hf_models,code,dyr,,,not matched
 not matched,hf_models,code,dzd,,,not matched
 not matched,hf_models,code,ebi,,,not matched
+not matched,hf_models,code,ecy,,,not matched
 not matched,hf_models,code,egy,,,not matched
 not matched,hf_models,code,emj,,,not matched
 not matched,hf_models,code,enm,,,not matched
+not matched,hf_models,code,esp,,,not matched
+not matched,hf_models,code,ett,,,not matched
 not matched,hf_models,code,ew,,,not matched
 not matched,hf_models,code,fiu,,,not matched
 not matched,hf_models,code,frm,,,not matched
 not matched,hf_models,code,fro,,,not matched
+not matched,hf_models,code,fsl,,,not matched
 not matched,hf_models,code,ge,,,not matched
 not matched,hf_models,code,gem,,,not matched
 not matched,hf_models,code,gez,,,not matched
+not matched,hf_models,code,ghc,,,not matched
 not matched,hf_models,code,gmh,,,not matched
 not matched,hf_models,code,gmq,,,not matched
 not matched,hf_models,code,gmw,,,not matched
+not matched,hf_models,code,gmy,,,not matched
 not matched,hf_models,code,goh,,,not matched
 not matched,hf_models,code,got,,,not matched
 not matched,hf_models,code,gr,,,not matched
 not matched,hf_models,code,grc,,,not matched
+not matched,hf_models,code,grk,,,not matched
 not matched,hf_models,code,hbo,,,not matched
 not matched,hf_models,code,hbs,,,not matched
 not matched,hf_models,code,him,,,not matched
 not matched,hf_models,code,hit,,,not matched
+not matched,hf_models,code,hlu,,,not matched
+not matched,hf_models,code,hn,,,not matched
 not matched,hf_models,code,ia,,,not matched
 not matched,hf_models,code,idm,,,not matched
 not matched,hf_models,code,ido,,,not matched
@@ -2072,8 +2216,10 @@ not matched,hf_models,code,isv,,,not matched
 not matched,hf_models,code,it/,,,not matched
 not matched,hf_models,code,itc,,,not matched
 not matched,hf_models,code,izm,,,not matched
+not matched,hf_models,code,jap,,,not matched
 not matched,hf_models,code,jbo,,,not matched
 not matched,hf_models,code,jpa,,,not matched
+not matched,hf_models,code,kaw,,,not matched
 not matched,hf_models,code,kb,,,not matched
 not matched,hf_models,code,kho,,,not matched
 not matched,hf_models,code,kz,,,not matched
@@ -2088,9 +2234,13 @@ not matched,hf_models,code,lzh,,,not matched
 not matched,hf_models,code,lzm,,,not matched
 not matched,hf_models,code,ma,,,not matched
 not matched,hf_models,code,map,,,not matched
+not matched,hf_models,code,mga,,,not matched
+not matched,hf_models,code,mkh,,,not matched
 not matched,hf_models,code,mol,,,not matched
+not matched,hf_models,code,mu,,,not matched
 not matched,hf_models,code,mul,,,not matched
 not matched,hf_models,code,multilingual,,,not matched
+not matched,hf_models,code,myz,,,not matched
 not matched,hf_models,code,nah,,,not matched
 not matched,hf_models,code,nci,,,not matched
 not matched,hf_models,code,nic,,,not matched
@@ -2101,29 +2251,42 @@ not matched,hf_models,code,nwx,,,not matched
 not matched,hf_models,code,nzr,,,not matched
 not matched,hf_models,code,oar,,,not matched
 not matched,hf_models,code,obj,,,not matched
+not matched,hf_models,code,och,,,not matched
 not matched,hf_models,code,od,,,not matched
 not matched,hf_models,code,ofs,,,not matched
+not matched,hf_models,code,oge,,,not matched
+not matched,hf_models,code,omn,,,not matched
 not matched,hf_models,code,orv,,,not matched
 not matched,hf_models,code,osp,,,not matched
+not matched,hf_models,code,osx,,,not matched
 not matched,hf_models,code,ota,,,not matched
 not matched,hf_models,code,otk,,,not matched
 not matched,hf_models,code,oto,,,not matched
+not matched,hf_models,code,oui,,,not matched
 not matched,hf_models,code,pal,,,not matched
 not matched,hf_models,code,pe,,,not matched
+not matched,hf_models,code,peo,,,not matched
 not matched,hf_models,code,pg,,,not matched
+not matched,hf_models,code,pgd,,,not matched
+not matched,hf_models,code,pgl,,,not matched
 not matched,hf_models,code,phn,,,not matched
 not matched,hf_models,code,pi,,,not matched
 not matched,hf_models,code,pli,,,not matched
 not matched,hf_models,code,po,,,not matched
 not matched,hf_models,code,pqe,,,not matched
+not matched,hf_models,code,pra,,,not matched
 not matched,hf_models,code,pro,,,not matched
 not matched,hf_models,code,pze,,,not matched
 not matched,hf_models,code,qpm,,,not matched
 not matched,hf_models,code,qq,,,not matched
 not matched,hf_models,code,qya,,,not matched
+not matched,hf_models,code,rna,,,not matched
 not matched,hf_models,code,roa,,,not matched
 not matched,hf_models,code,rsw,,,not matched
+not matched,hf_models,code,rto,,,not matched
 not matched,hf_models,code,sem,,,not matched
+not matched,hf_models,code,sga,,,not matched
+not matched,hf_models,code,sgn,,,not matched
 not matched,hf_models,code,sh,,,not matched
 not matched,hf_models,code,sjn,,,not matched
 not matched,hf_models,code,sla,,,not matched
@@ -2131,8 +2294,10 @@ not matched,hf_models,code,smi,,,not matched
 not matched,hf_models,code,sog,,,not matched
 not matched,hf_models,code,son,,,not matched
 not matched,hf_models,code,sp,,,not matched
+not matched,hf_models,code,ssp,,,not matched
 not matched,hf_models,code,sul,,,not matched
 not matched,hf_models,code,sux,,,not matched
+not matched,hf_models,code,swl,,,not matched
 not matched,hf_models,code,syc,,,not matched
 not matched,hf_models,code,tlh,,,not matched
 not matched,hf_models,code,tok,,,not matched
@@ -2140,20 +2305,38 @@ not matched,hf_models,code,tp,,,not matched
 not matched,hf_models,code,trk,,,not matched
 not matched,hf_models,code,tu,,,not matched
 not matched,hf_models,code,tvi,,,not matched
+not matched,hf_models,code,txg,,,not matched
 not matched,hf_models,code,tzl,,,not matched
 not matched,hf_models,code,ud,,,not matched
+not matched,hf_models,code,uga,,,not matched
 not matched,hf_models,code,uly,,,not matched
 not matched,hf_models,code,und,,,not matched
 not matched,hf_models,code,urj,,,not matched
+not matched,hf_models,code,va,,,not matched
 not matched,hf_models,code,vgt,,,not matched
 not matched,hf_models,code,vn,,,not matched
 not matched,hf_models,code,vo,,,not matched
 not matched,hf_models,code,vol,,,not matched
 not matched,hf_models,code,vsn,,,not matched
 not matched,hf_models,code,wtb,,,not matched
+not matched,hf_models,code,xag,,,not matched
 not matched,hf_models,code,xcl,,,not matched
+not matched,hf_models,code,xco,,,not matched
+not matched,hf_models,code,xcr,,,not matched
+not matched,hf_models,code,xlc,,,not matched
+not matched,hf_models,code,xld,,,not matched
+not matched,hf_models,code,xmn,,,not matched
+not matched,hf_models,code,xmr,,,not matched
+not matched,hf_models,code,xna,,,not matched
+not matched,hf_models,code,xng,,,not matched
+not matched,hf_models,code,xpg,,,not matched
+not matched,hf_models,code,xpr,,,not matched
+not matched,hf_models,code,xsa,,,not matched
+not matched,hf_models,code,xsd,,,not matched
 not matched,hf_models,code,xum,,,not matched
+not matched,hf_models,code,xzh,,,not matched
 not matched,hf_models,code,zem,,,not matched
+not matched,hf_models,code,zkt,,,not matched
 not matched,hf_models,code,zle,,,not matched
 not matched,hf_models,code,zls,,,not matched
 not matched,hf_models,code,zlu,,,not matched
@@ -2187,30 +2370,56 @@ not matched,mediawiki,code,tok,,,not matched
 not matched,mediawiki,code,vo,,,not matched
 not matched,mms,code,grc,,,not matched
 not matched,mms,code,ina,,,not matched
+not matched,more_vendors,name,accents as the system voices for this model,,,not matched
 not matched,more_vendors,name,Anhui,,,not matched
 not matched,more_vendors,name,Beijing,,,not matched
+not matched,more_vendors,name,Chinese (Simplified)3,,,not matched
 not matched,more_vendors,name,Chinese Literal,,,not matched
 not matched,more_vendors,name,Chongqing,,,not matched
+not matched,more_vendors,name,Cloned voices support the same languages,,,not matched
+not matched,more_vendors,name,Dialects,,,not matched
+not matched,more_vendors,name,dialects,,,not matched
 not matched,more_vendors,name,Gansu,,,not matched
+not matched,more_vendors,name,Guangxi,,,not matched
+not matched,more_vendors,name,Guilin,,,not matched
 not matched,more_vendors,name,Guizhou,,,not matched
+not matched,more_vendors,name,Hangzhou,,,not matched
 not matched,more_vendors,name,Hebei,,,not matched
+not matched,more_vendors,name,Hefei,,,not matched
 not matched,more_vendors,name,Henan,,,not matched
 not matched,more_vendors,name,Hubei,,,not matched
 not matched,more_vendors,name,Hunan,,,not matched
+not matched,more_vendors,name,Jiangsu,,,not matched
 not matched,more_vendors,name,Jiangxi,,,not matched
+not matched,more_vendors,name,Jinan,,,not matched
+not matched,more_vendors,name,Kunming,,,not matched
+not matched,more_vendors,name,Languages : Chinese,,,not matched
+not matched,more_vendors,name,Languages : Chinese (including dialects),,,not matched
+not matched,more_vendors,name,Lanzhou,,,not matched
+not matched,more_vendors,name,Liaoning,,,not matched
+not matched,more_vendors,name,Liuzhou,,,not matched
+not matched,more_vendors,name,local dialects of Qingdao,,,not matched
 not matched,more_vendors,code,lzh,,,not matched
+not matched,more_vendors,name,Nanchang,,,not matched
 not matched,more_vendors,name,Nanjing,,,not matched
 not matched,more_vendors,name,Ningbo,,,not matched
 not matched,more_vendors,name,Ningxia,,,not matched
 not matched,more_vendors,name,Northeastern,,,not matched
+not matched,more_vendors,name,Northeastern Mandarin,,,not matched
 not matched,more_vendors,name,Qingdao,,,not matched
+not matched,more_vendors,name,regional languages : Cantonese,,,not matched
 not matched,more_vendors,name,Shaanxi,,,not matched
 not matched,more_vendors,name,Shandong,,,not matched
 not matched,more_vendors,name,Shanghai,,,not matched
 not matched,more_vendors,name,Shanxi,,,not matched
 not matched,more_vendors,name,Sichuan,,,not matched
 not matched,more_vendors,name,Sichuanese,,,not matched
+not matched,more_vendors,name,Southwestern Mandarin,,,not matched
+not matched,more_vendors,name,Suzhou,,,not matched
 not matched,more_vendors,name,Tianjin,,,not matched
+not matched,more_vendors,name,Wenzhou,,,not matched
+not matched,more_vendors,name,Wuhan,,,not matched
+not matched,more_vendors,name,Yinchuan,,,not matched
 not matched,more_vendors,name,Yunnan,,,not matched
 not matched,more_vendors,name,Zhejiang,,,not matched
 not matched,omnilingual,code,grc,,,not matched
@@ -2587,9 +2796,7 @@ not matched,opus,code,ang,,,not matched
 not matched,opus,code,arc,,,not matched
 not matched,opus,code,ase,,,not matched
 not matched,opus,code,avk,,,not matched
-not matched,opus,code,bat-smg,,,not matched
 not matched,opus,code,ber,,,not matched
-not matched,opus,code,bh,,,not matched
 not matched,opus,code,bnt,,,not matched
 not matched,opus,code,bzs,,,not matched
 not matched,opus,code,bzt,,,not matched
@@ -2600,9 +2807,7 @@ not matched,opus,code,crp,,,not matched
 not matched,opus,code,cu,,,not matched
 not matched,opus,code,cx,,,not matched
 not matched,opus,code,cycl,,,not matched
-not matched,opus,code,daf,,,not matched
 not matched,opus,code,dws,,,not matched
-not matched,opus,code,eml,,,not matched
 not matched,opus,code,enm,,,not matched
 not matched,opus,code,foo,,,not matched
 not matched,opus,code,frm,,,not matched
@@ -2629,18 +2834,12 @@ not matched,opus,code,isv-cyrl,,,not matched
 not matched,opus,code,isv-latn,,,not matched
 not matched,opus,code,jap,,,not matched
 not matched,opus,code,jbo,,,not matched
-not matched,opus,code,jp,,,not matched
 not matched,opus,code,jpa,,,not matched
 not matched,opus,code,jut,,,not matched
 not matched,opus,code,kar,,,not matched
-not matched,opus,code,kzj,,,not matched
 not matched,opus,code,ldn,,,not matched
 not matched,opus,code,lfn,,,not matched
 not matched,opus,code,lzh,,,not matched
-not matched,opus,code,map-bms,,,not matched
-not matched,opus,code,me,,,not matched
-not matched,opus,code,me-Cyrl,,,not matched
-not matched,opus,code,me-Latn,,,not matched
 not matched,opus,code,nah,,,not matched
 not matched,opus,code,nci,,,not matched
 not matched,opus,code,non,,,not matched
@@ -2661,11 +2860,7 @@ not matched,opus,code,qa,,,not matched
 not matched,opus,code,qd,,,not matched
 not matched,opus,code,qqq,,,not matched
 not matched,opus,code,qya,,,not matched
-not matched,opus,code,roa-rup,,,not matched
-not matched,opus,code,roa-tara,,,not matched
 not matched,opus,code,ry,,,not matched
-not matched,opus,code,scc,,,not matched
-not matched,opus,code,scr,,,not matched
 not matched,opus,code,sgn,,,not matched
 not matched,opus,code,sh,,,not matched
 not matched,opus,code,sh-cyrl,,,not matched
@@ -2689,8 +2884,6 @@ not matched,opus,code,xcl,,,not matched
 not matched,opus,code,xum,,,not matched
 not matched,opus,code,ze-en,,,not matched
 not matched,opus,code,ze-zh,,,not matched
-not matched,opus,code,zhs,,,not matched
-not matched,opus,code,zht,,,not matched
 not matched,opus,code,zxx,,,not matched
 not matched,opus,code,zz,,,not matched
 not matched,regional,code,son,,,not matched
@@ -2723,6 +2916,12 @@ not matched,speech,code,sog,,,not matched
 not matched,speech,code,vo,,,not matched
 not matched,speech_vendors,speech locale,ia,,,not matched
 not matched,speech_vendors,name,Spanish + English,,,not matched
+not matched,tokens,code,ia,,,not matched
+not matched,tokens,code,ido,,,not matched
+not matched,tokens,code,ina,,,not matched
+not matched,tokens,code,io,,,not matched
+not matched,tokens,code,mxi,,,not matched
+not matched,tokens,code,und,,,not matched
 not matched,ud,code,ae,,,not matched
 not matched,ud,code,akk,,,not matched
 not matched,ud,code,ang,,,not matched
@@ -2757,6 +2956,15 @@ not matched,ud,code,txg,,,not matched
 not matched,ud,code,xcl,,,not matched
 not matched,ud,code,xpg,,,not matched
 not matched,ud,code,xum,,,not matched
+not matched,untranscribed_speech,code,<unk>,,,not matched
+not matched,untranscribed_speech,code,Cameroon,,,not matched
+not matched,untranscribed_speech,code,nzr,,,not matched
+not matched,untranscribed_speech,code,pze,,,not matched
+not matched,untranscribed_speech,code,rsw,,,not matched
+not matched,untranscribed_speech,code,uly,,,not matched
+not matched,untranscribed_speech,code,Zambia,,,not matched
+not matched,untranscribed_speech,code,zem,,,not matched
+not matched,untranscribed_speech,code,zlu,,,not matched
 not matched,vendors,code,grc,,,not matched
 not matched,vendors,code,ia,,,not matched
 not matched,vendors,code,lzh,,,not matched
@@ -2797,3 +3005,10 @@ not matched,wikipedia_views,code,pi,,,not matched
 not matched,wikipedia_views,code,sh,,,not matched
 not matched,wikipedia_views,code,tok,,,not matched
 not matched,wikipedia_views,code,vo,,,not matched
+not matched,wiktionary,code,ang,,,not matched
+not matched,wiktionary,code,ia,,,not matched
+not matched,wiktionary,code,ie,,,not matched
+not matched,wiktionary,code,io,,,not matched
+not matched,wiktionary,code,jbo,,,not matched
+not matched,wiktionary,code,sh,,,not matched
+not matched,wiktionary,code,vo,,,not matched
